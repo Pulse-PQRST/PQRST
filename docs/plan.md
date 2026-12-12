@@ -35,7 +35,9 @@ PR은 쌓인 순서대로: `feat/db-migration-v1` → `main`, `feat/capture-func
 - [ ] 시뮬레이터 Safari·사진 앱에서 공유 확장 — `apps/mobile/README.md` "공유 확장" 절 (Linux에선 빌드만 확인됨)
 - [ ] 시뮬레이터 한 바퀴 — 온보딩 → 공유 → 검토 저장 → 퀴즈 → 결과 → 알림 예약 (`apps/mobile/README.md` "한 바퀴 확인")
 - [ ] CI `supabase` 잡 스모크(분석 → 다시 시도 → 저장 → 재저장 → 퀴즈 → 채점 → 완료) 첫 통과
-- [ ] 클라우드 Supabase 프로젝트 생성 → GitHub 저장소 변수 `SUPABASE_PROJECT_REF`·`SUPABASE_PUBLISHABLE_KEY`, 비밀 `SUPABASE_ACCESS_TOKEN`·`SUPABASE_DB_PASSWORD` (넣기 전까지 deploy 잡은 건너뜀)
+- [x] 클라우드 Supabase 프로젝트 — `ckddkgjnajlcccfidyok` (PQRST, 서울, Postgres 17, gmail 계정). 12/13 Supabase 커넥터로 마이그레이션 2개 적용(원격 기록 버전을 레포 파일명과 맞춤 → `db push`가 다시 안 돌림), 스키마 지문(컬럼·제약·인덱스·정책·함수 본문)이 로컬과 같음 확인. 익명 로그인 켬. 앱 `apps/mobile/.env`는 이 프로젝트를 가리킴(Docker 없는 Mac용)
+- [ ] Edge Function 4개 배포 — Mac에서 `supabase functions deploy --use-api --project-ref ckddkgjnajlcccfidyok` (Docker 없이), `ANTHROPIC_API_KEY` 비밀값 확인
+- [ ] GitHub 저장소 변수 `SUPABASE_PROJECT_REF=ckddkgjnajlcccfidyok`·`SUPABASE_PUBLISHABLE_KEY`, 비밀 `SUPABASE_ACCESS_TOKEN`·`SUPABASE_DB_PASSWORD` (넣기 전까지 deploy 잡은 건너뜀)
 - [ ] Anthropic API 키 → `supabase secrets set ANTHROPIC_API_KEY=...` — 없으면 분석이 `failed`(`llm_missing_api_key`)로 끝남. 로컬은 `supabase/functions/.env`에 `ANTHROPIC_API_KEY=` (커밋 금지)
 - [ ] 실제 Haiku로 추출 품질 확인 — 키 넣고 `SMOKE_EXPECT_LLM=1 ./supabase/scripts/smoke-capture.sh`, 평가 문장 30개(H2)
 
@@ -261,5 +263,5 @@ PQRST/
 - [x] §4 ⚠️ 항목과 "답 원문 저장" 확정
 - [ ] §8 미결 4건 정리
 - [x] GitHub 레포 (`HYE0NU/PQRST`)
-- [ ] Supabase 클라우드 프로젝트 생성 + GitHub Actions 변수·비밀 (§0)
+- [x] Supabase 클라우드 프로젝트 생성 (`ckddkgjnajlcccfidyok`) · [ ] GitHub Actions 변수·비밀 (§0)
 - [ ] Anthropic API 키 등록 (§0)

@@ -11,7 +11,7 @@ cp .env.example .env          # 로컬 Supabase 값 채우기 (아래)
 ```bash
 # 레포 루트에서
 supabase start                 # 마이그레이션 자동 적용
-supabase status                # API URL, Publishable key → apps/mobile/.env
+./apps/mobile/scripts/write-local-env.sh   # supabase status의 API URL·Publishable key → apps/mobile/.env
 supabase functions serve       # /capture 등 (다른 터미널)
 
 # apps/mobile에서 — APP_VARIANT는 사람마다 다르게 (무료 Personal Team 번들 ID 충돌 방지)
