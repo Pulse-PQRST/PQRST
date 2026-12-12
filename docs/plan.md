@@ -43,7 +43,6 @@ PR은 쌓인 순서대로: `feat/db-migration-v1` → `main`, `feat/capture-func
   - 대시보드 → Edge Functions → Secrets → `ANTHROPIC_API_KEY` 추가
   - 넣은 뒤: 검토 탭에서 실패 항목 "다시 시도", 또는 `SMOKE_EXPECT_LLM=1`로 스모크
 - [ ] GitHub 저장소 변수 `SUPABASE_PROJECT_REF=ckddkgjnajlcccfidyok`·`SUPABASE_PUBLISHABLE_KEY`, 비밀 `SUPABASE_ACCESS_TOKEN`·`SUPABASE_DB_PASSWORD` (넣기 전까지 deploy 잡은 건너뜀)
-- [ ] Anthropic API 키 → `supabase secrets set ANTHROPIC_API_KEY=...` — 없으면 분석이 `failed`(`llm_missing_api_key`)로 끝남. 로컬은 `supabase/functions/.env`에 `ANTHROPIC_API_KEY=` (커밋 금지)
 - [ ] 실제 Haiku로 추출 품질 확인 — 키 넣고 `SMOKE_EXPECT_LLM=1 ./supabase/scripts/smoke-capture.sh`, 평가 문장 30개(H2)
 
 **구현하면서 계획과 달라진 것**
@@ -269,4 +268,4 @@ PQRST/
 - [ ] §8 미결 4건 정리
 - [x] GitHub 레포 (`HYE0NU/PQRST`)
 - [x] Supabase 클라우드 프로젝트 생성 (`ckddkgjnajlcccfidyok`) · [ ] GitHub Actions 변수·비밀 (§0)
-- [ ] Anthropic API 키 등록 (§0)
+- [x] Anthropic API 키 — 로컬 `supabase/functions/.env` · [ ] 클라우드 Secrets (§0)
