@@ -12,7 +12,7 @@
 
 ---
 
-## 0. 진행 현황 (12/13 새벽 기준)
+## 0. 진행 현황 (12/13 기준)
 
 | 항목 | 상태 | 브랜치 · 위치 |
 | --- | --- | --- |
@@ -20,22 +20,27 @@
 | `/capture` | ✅ 구현. 단위 테스트 12개 통과, 스모크 스크립트 `supabase/scripts/smoke-capture.sh` | `feat/capture-function` · `supabase/functions/capture/` |
 | Expo 앱 뼈대 | ✅ SDK 58 + Expo Router, 익명 로그인, 탭 4개 자리. 타입·린트·iOS 번들 통과 | `feat/app-skeleton-ci` · `apps/mobile/` |
 | CI | ✅ 작성: functions · supabase(진짜 로컬 Supabase로 DB 테스트 + `/capture` 스모크) · app · deploy | `feat/app-skeleton-ci` · `.github/workflows/ci.yml` |
-| `analyze` | ⏳ 빈 함수 — captures가 `analyzing`에 머묾 (12/14) | `supabase/functions/_shared/analyze.ts` |
+| `analyze` + 다시 시도 | ✅ 구현. Haiku 5.5(effort high) 1회 + 뜻 매칭 보조(low), 첫 AI 문제 생성, 중복 자동 재저장·자동 저장. 단위 테스트 10개 | `feat/analyze` · `supabase/functions/_shared/analyze.ts`, `_shared/prompts/`, `functions/analyze/` |
+| `/confirm` + RPC v1 | ✅ 구현. 검토 확정·새 뜻·재저장(Again)을 RPC 한 번에. RPC DB 검사 28개, TS 단위 테스트 11개 | `feat/analyze` · `functions/confirm/`, `_shared/confirm.ts`, `migrations/20261213120000_rpc_v1.sql`, `tests/db/rpc_v1.sql` |
 
-PR은 쌓인 순서대로: `feat/db-migration-v1` → `main`, `feat/capture-function` → `feat/db-migration-v1`, `feat/app-skeleton-ci` → `feat/capture-function`. CI 파일은 마지막 브랜치에만 있어서 마지막 PR에서 처음 돈다.
+PR은 쌓인 순서대로: `feat/db-migration-v1` → `main`, `feat/capture-function` → `feat/db-migration-v1`, `feat/app-skeleton-ci` → `feat/capture-function`, `feat/analyze` → `feat/app-skeleton-ci`. CI 파일은 `feat/app-skeleton-ci`부터 있어서 그 PR에서 처음 돈다.
 
 **아직 확인 안 된 것 (12/13 "끝났다는 기준")**
 - [ ] CI 첫 실행 통과 — 실제 Supabase(CLI 3.6.0) 위에서는 아직 한 번도 안 돌려봄
 - [ ] 시뮬레이터에서 앱 실행 — `apps/mobile/README.md` 순서. 홈의 "개발용 연결 확인"에 익명 사용자·학습 언어가 보이면 통과
 - [ ] 클라우드 Supabase 프로젝트 생성 → GitHub 저장소 변수 `SUPABASE_PROJECT_REF`·`SUPABASE_PUBLISHABLE_KEY`, 비밀 `SUPABASE_ACCESS_TOKEN`·`SUPABASE_DB_PASSWORD` (넣기 전까지 deploy 잡은 건너뜀)
-- [ ] Anthropic API 키 → `supabase secrets set ANTHROPIC_API_KEY=...` (12/14 `analyze` 전에 필요)
+- [ ] Anthropic API 키 → `supabase secrets set ANTHROPIC_API_KEY=...` — 없으면 분석이 `failed`(`llm_missing_api_key`)로 끝남. 로컬은 `supabase/functions/.env`에 `ANTHROPIC_API_KEY=` (커밋 금지)
+- [ ] 실제 Haiku로 추출 품질 확인 — 키 넣고 `SMOKE_EXPECT_LLM=1 ./supabase/scripts/smoke-capture.sh`, 평가 문장 30개(H2)
 
 **구현하면서 계획과 달라진 것**
 - Supabase CLI 3.x는 설정 파일이 `supabase/config.jsonc` (toml 아님). 익명 로그인 켬, `capture`는 `verify_jwt=false`
 - 사용자 JWT 확인: `@supabase/server`의 `'user'` 모드는 비대칭 서명 키(kid)만 받아서 로컬 CLI의 HS256 토큰을 거절 → publishable 키 검사만 SDK에 맡기고, 사용자 JWT는 supabase-js `getClaims`로 확인. 다른 Edge Function도 같은 방식으로
 - `/capture`는 모든 호출에 `apikey: <publishable>` 필수. 앱 안은 + `Authorization: Bearer`, 공유 시트는 + `X-Capture-Token`. 시트가 `client_capture_id`(uuid)를 보내면 재전송해도 1건
 - H1 `share_sent` 이벤트는 `/capture`가 서버에서 기록 (나머지 시트 이벤트는 앱이 열릴 때 전송)
-- 기본값으로 정한 것 12건 → `docs/questions.md` "구현 중 추가"
+- FSRS는 앱이 아니라 **서버(Edge Function)가 계산** — 재저장 Again이 서버에서 일어나서 한 곳에 모음. ts-fsrs는 **5.4 고정**(6.x는 cards 칸이 안 맞음)
+- §3.2의 `feedback` 함수는 따로 만들지 않고 `grade`의 작문 채점 응답에 피드백을 같이 받는다 (호출 1회 절약)
+- §5 RPC 이름: `confirm_candidates`→`apply_confirm`, `submit_review`→`apply_review` (service_role 전용, 앱은 `/confirm`·`/grade`)
+- 기본값으로 정한 것 → `docs/questions.md` "구현 중 추가" (12/13 낮 23건)
 
 ---
 

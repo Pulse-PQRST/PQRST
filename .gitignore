@@ -17,3 +17,6 @@ supabase/.branches/
 
 # os
 .DS_Store
+
+# deno (함수별 lock은 커밋하지 않음 — CLI가 배포 때 다시 받음)
+supabase/functions/**/deno.lock

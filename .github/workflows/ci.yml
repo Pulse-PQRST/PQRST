@@ -24,10 +24,11 @@ jobs:
       - uses: denoland/setup-deno@v2
         with:
           deno-version: v2.x
-      - run: deno fmt --check --config capture/deno.json capture _shared
-      - run: deno lint --config capture/deno.json capture _shared
-      - run: deno check --config capture/deno.json capture/index.ts
-      - run: deno test --config capture/deno.json capture/
+      # 함수마다 deno.json(import map)이 같아서 capture/deno.json 하나로 _shared까지 검사 (폴더는 직접 나열해야 함)
+      - run: deno fmt --check --config capture/deno.json */
+      - run: deno lint --config capture/deno.json */
+      - run: for f in */index.ts; do deno check --config "$(dirname "$f")/deno.json" "$f"; done
+      - run: deno test --config capture/deno.json */
 
   # 진짜 로컬 Supabase(Docker)에서: 마이그레이션 → DB 테스트 → /capture 스모크
   supabase:
@@ -44,8 +45,8 @@ jobs:
           supabase status -o env | sed -n 's/^\(API_URL\|DB_URL\|PUBLISHABLE_KEY\)=/\1=/p' | tr -d '"' >> "$GITHUB_ENV"
       - name: db lint
         run: supabase db lint --level warning --fail-on error
-      - name: DB tests (schema, RLS, cascade)
-        run: psql "$DB_URL" -v ON_ERROR_STOP=1 -f supabase/tests/db/schema_v1.sql
+      - name: DB tests (schema, RLS, cascade, RPC)
+        run: for f in supabase/tests/db/*.sql; do psql "$DB_URL" -v ON_ERROR_STOP=1 -f "$f"; done
       - name: Serve functions
         run: |
           supabase functions serve > /tmp/functions.log 2>&1 &

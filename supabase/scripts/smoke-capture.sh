@@ -5,7 +5,10 @@
 #   원격:  SUPABASE_URL=https://<ref>.supabase.co SUPABASE_PUBLISHABLE_KEY=sb_publishable_... ./supabase/scripts/smoke-capture.sh
 #
 # 하는 일: 익명 가입 → 학습 언어 es → 앱 안 텍스트 → capture token 발급 → 공유 텍스트
-#          → 잘못된 토큰 401 → 내 captures 목록 확인. 필요: curl, jq
+#          → 잘못된 토큰 401 → 내 captures 목록 → 분석 끝날 때까지 대기 → /analyze 다시 시도
+#          → /confirm 직접 입력 → today_quiz. 필요: curl, jq
+#   ANTHROPIC_API_KEY가 함수에 없으면 분석은 failed(llm_missing_api_key)로 끝나는 게 정상.
+#   SMOKE_EXPECT_LLM=1이면 분석 성공(done·duplicate)을 요구한다.
 set -euo pipefail
 
 if [[ -z "${SUPABASE_URL:-}" || -z "${SUPABASE_PUBLISHABLE_KEY:-}" ]]; then
@@ -81,7 +84,7 @@ code=$(curl -sS -o /tmp/smoke.out -w '%{http_code}' -X POST "$API/functions/v1/c
   -d "{\"source\":\"in_app_text\",\"text\":\"$LONG\"}")
 expect 422 "$code" "$(cat /tmp/smoke.out)"
 
-step "내 captures (2건, status=analyzing — analyze 구현 전)"
+step "내 captures (2건)"
 curl -sS "$API/rest/v1/captures?select=source,status,raw_text,source_app&order=created_at" \
   -H "apikey: $KEY" -H "authorization: Bearer $JWT" | jq -c '.[]'
 n=$(curl -sS "$API/rest/v1/captures?select=id" -H "apikey: $KEY" -H "authorization: Bearer $JWT" | jq length)
@@ -91,5 +94,56 @@ step "share_sent 이벤트 1건 (응답 뒤 백그라운드로 기록)"
 sleep 1
 n=$(curl -sS "$API/rest/v1/events?select=id&name=eq.share_sent" -H "apikey: $KEY" -H "authorization: Bearer $JWT" | jq length)
 expect 1 "$n" "events"
+
+step "분석 끝날 때까지 (최대 120초)"
+for i in $(seq 1 60); do
+  left=$(curl -sS "$API/rest/v1/captures?select=id&status=eq.analyzing" -H "apikey: $KEY" -H "authorization: Bearer $JWT" | jq length)
+  [[ "$left" == 0 ]] && break
+  sleep 2
+done
+curl -sS "$API/rest/v1/captures?select=source,status,error&order=created_at" -H "apikey: $KEY" -H "authorization: Bearer $JWT" | jq -c '.[]'
+expect 0 "$left" "analyzing 남은 수"
+if [[ "${SMOKE_EXPECT_LLM:-0}" == 1 ]]; then
+  bad=$(curl -sS "$API/rest/v1/captures?select=id&status=eq.failed" -H "apikey: $KEY" -H "authorization: Bearer $JWT" | jq length)
+  expect 0 "$bad" "failed 수 (SMOKE_EXPECT_LLM=1)"
+  n=$(curl -sS "$API/rest/v1/candidates?select=id" -H "apikey: $KEY" -H "authorization: Bearer $JWT" | jq length)
+  [[ "$n" -ge 1 ]] || { echo "FAIL: candidates 0"; exit 1; }
+  echo "ok candidates $n"
+fi
+
+INAPP=$(curl -sS "$API/rest/v1/captures?select=id,status&source=eq.in_app_text" -H "apikey: $KEY" -H "authorization: Bearer $JWT")
+INAPP_ID=$(jq -r '.[0].id' <<<"$INAPP"); INAPP_STATUS=$(jq -r '.[0].status' <<<"$INAPP")
+
+step "/analyze 다시 시도 (failed일 때만 202, 아니면 409)"
+code=$(curl -sS -o /tmp/smoke.out -w '%{http_code}' -X POST "$API/functions/v1/analyze" \
+  -H "apikey: $KEY" -H "authorization: Bearer $JWT" -H 'content-type: application/json' -d "{\"capture_id\":\"$INAPP_ID\"}")
+if [[ "$INAPP_STATUS" == failed ]]; then expect 202 "$code" "$(cat /tmp/smoke.out)"; else expect 409 "$code" "$(cat /tmp/smoke.out)"; fi
+for i in $(seq 1 60); do
+  st=$(curl -sS "$API/rest/v1/captures?select=status&id=eq.$INAPP_ID" -H "apikey: $KEY" -H "authorization: Bearer $JWT" | jq -r '.[0].status')
+  [[ "$st" != analyzing ]] && break
+  sleep 2
+done
+echo "ok 다시 시도 후 status=$st"
+
+step "/confirm 직접 입력 (5-4) → 새 표현"
+code=$(curl -sS -o /tmp/smoke.out -w '%{http_code}' -X POST "$API/functions/v1/confirm" \
+  -H "apikey: $KEY" -H "authorization: Bearer $JWT" -H 'content-type: application/json' \
+  -d "{\"capture_id\":\"$INAPP_ID\",\"items\":[{\"expression\":\"papá\",\"context_sentence\":\"¿Me pasas la papa, papá?\",\"senses\":[{\"meaning\":\"아빠\"}]}]}")
+expect 200 "$code" "$(jq -c '.items[0] | {expression, outcome}' /tmp/smoke.out)"
+outcome=$(jq -r '.items[0].outcome' /tmp/smoke.out)
+[[ "$outcome" == new || "$outcome" == new_sense || "$outcome" == resaved ]] || { echo "FAIL outcome=$outcome"; exit 1; }
+
+step "/confirm 같은 뜻 다시 → resaved (F7)"
+SENSE=$(jq -r '.items[0].senses[0].sense_id' /tmp/smoke.out)
+code=$(curl -sS -o /tmp/smoke.out -w '%{http_code}' -X POST "$API/functions/v1/confirm" \
+  -H "apikey: $KEY" -H "authorization: Bearer $JWT" -H 'content-type: application/json' \
+  -d "{\"capture_id\":\"$INAPP_ID\",\"items\":[{\"expression\":\"papá\",\"senses\":[{\"meaning\":\"아빠\",\"matched_sense_id\":\"$SENSE\"}]}]}")
+expect 200 "$code" "$(jq -c '.items[0] | {expression, outcome}' /tmp/smoke.out)"
+[[ "$(jq -r '.items[0].outcome' /tmp/smoke.out)" == resaved ]] || { echo "FAIL: not resaved"; exit 1; }
+
+step "today_quiz (저장한 표현이 문제로)"
+Q=$(curl -sS -X POST "$API/rest/v1/rpc/today_quiz" -H "apikey: $KEY" -H "authorization: Bearer $JWT" \
+  -H 'content-type: application/json' -d '{"p_limit":20}')
+echo "$Q" | jq -c '.[] | {type, expression, meaning}'
 
 echo; echo "PASS"

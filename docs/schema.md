@@ -183,5 +183,11 @@
 - **capture token**: `rpc('create_capture_token', {p_label})`가 원문 토큰(`pqc_…`)을 한 번만 돌려주고 DB엔 `sha256` hex만 저장. `/capture`는 헤더 토큰을 같은 방식으로 해시해서 `revoked_at is null`인 행을 찾고 `last_used_at`을 갱신.
 - **권한**: anon은 아무것도 못 함. authenticated는 자기 행 CRUD(RLS `user_id = auth.uid()`), events는 insert·select만. service_role(Edge Functions)은 RLS 우회.
 - **Storage**: `captures` 버킷 비공개, 10MB, jpeg·png·heic·webp. 객체 경로 `{user_id}/{capture_id}.jpg`(버킷 이름이 앞에 붙어 schema §2의 `captures/{user_id}/{id}.jpg`가 됨).
-- **v1에 없는 것**: §5의 RPC(`confirm_candidates`, `submit_review`, `complete_quiz_session`)는 해당 기능(F5·F6·F7) PR에서 별도 마이그레이션으로 추가.
+- **RPC는 `20261213120000_rpc_v1.sql`** (§5의 묶음을 구현하면서 이름·나눔이 바뀜)
+  - `apply_confirm(user, payload)` — §5 `confirm_candidates`. 새 표현·새 뜻·재저장(문맥 +1, Again)·문제 생성·후보 상태·이벤트를 한 번에. **service_role 전용** — 앱은 `/confirm` 함수, 자동 저장·중복은 `analyze`가 부름
+  - `apply_review(user, payload)` — §5 `submit_review`. 카드 갱신·review_logs·문제 사용 처리·세션 집계. **service_role 전용** — 앱은 `/grade` 함수
+  - `today_quiz(limit)` — due 카드마다 문제 1개. 유형은 `quiz_type_rank(카드 상태, reps, 유형)`: New→플래시카드, Learning→빈칸, Review→빈칸·작문 번갈아
+  - `complete_quiz_session(session)` — 완료 시각, streak(같은 날 그대로·어제 했으면 +1·아니면 1), `quiz_completed` 이벤트
+  - `add_sense(expression, meaning)` — 9-4 뜻 직접 추가 (뜻 + 카드 + 플래시카드)
+- **FSRS 계산은 Edge Function**(ts-fsrs 5.4, `_shared/fsrs.ts`)이 하고 RPC는 받은 카드 상태를 그대로 쓴다. AI 문제(`cloze_ai`·`compose_ai`)는 한 번 쓰면 `used`, 나머지 유형은 다시 쓴다.
 

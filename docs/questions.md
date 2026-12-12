@@ -30,3 +30,14 @@
 - [ ] (12/13) [앱] 하단 탭 구성 — 기본값: 홈 · 검토 · 저장 목록 · 설정 4개, 퀴즈·온보딩은 탭 밖 화면 / 영향: `apps/mobile/src/app/_layout.tsx`만
 - [ ] (12/13) [앱] 세션 저장소 — 기본값: Supabase 권장대로 AsyncStorage(익명 세션만이라 암호화 안 함) / 영향: 정식 로그인을 붙이면 SecureStore 암호화 검토
 - [ ] (12/13) [iOS] 무료 Personal Team의 App Group — 기본값: `group.com.pqrst.app.<APP_VARIANT>`로 사람마다 분리. 시뮬레이터는 서명 검사가 느슨해서, 실기기 서명에서 되는지는 12/14 공유 확장 스파이크에서 확인 / 영향: 안 되면 capture token을 확장과 나눠 쓰는 방식(F1) 변경
+- [ ] (12/13) [analyze] 후보를 하나도 못 찾으면 — 기본값: `failed` + `no_expressions` → 검토 탭에서 "다시 시도"·직접 입력 / 영향: 검토 탭 실패 문구
+- [ ] (12/13) [analyze] "중복"(duplicate) 판정 — 기본값: 추천 후보(없으면 전체)의 원문 뜻이 전부 이미 저장된 뜻이면 서버가 바로 재저장(문맥 +1, Again)하고 나머지 후보는 버림 → 검토 탭엔 7-2 "이미 저장된 표현이에요." + '확인'만 / 영향: 중복 문장 속 다른 쉬운 단어는 저장 못 함
+- [ ] (12/13) [analyze] 자동 저장 켬 — 기본값: 추천 후보의 원문 뜻만 자동 저장, 추천 아닌 후보는 검토 탭에 남김 / 영향: 자동 저장 사용자의 검토 탭 항목 수
+- [ ] (12/13) [analyze] 후보·뜻 개수 — 기본값: 후보 최대 8개, 표현마다 뜻 최대 3개(원문 뜻 1개 + 헷갈릴 만한 다른 뜻). 프롬프트는 영어, 뜻 풀이는 한국어 / 영향: 검토 탭 길이, 토큰 비용
+- [ ] (12/13) [analyze] 첫 AI 문제 — 기본값: AI 예문 빈칸(c)·작문(e)은 원문 뜻에만 analyze가 만들고, 다른 뜻은 플래시카드·저장 문맥 문제만 / 영향: 나중에 체크한 다른 뜻은 AI 문제가 늦게 생김 (다음 문제 생성 때)
+- [ ] (12/13) [analyze] HEIC 스크린샷 — 기본값: Anthropic API가 HEIC를 못 읽어서 앱이 JPEG로 바꿔 올림. 서버에 HEIC가 오면 `failed`·`unsupported_image_type` / 영향: 공유 확장·앱 안 사진 추가가 변환을 꼭 해야 함
+- [ ] (12/13) [analyze] 다시 시도 조건 — 기본값: `failed`이거나 `analyzing`에 2분 넘게 머문 것만. 검토 전 후보는 지우고 처음부터 / 영향: `/analyze` 함수
+- [ ] (12/13) [FSRS] ts-fsrs 버전 — 기본값: **5.4 고정**. 6.x(FSRS-7)는 카드에 `stabilityFast` 칸이 더 필요해서 지금 cards 테이블과 안 맞음 / 영향: 올리려면 cards 칸 추가 마이그레이션
+- [ ] (12/13) [FSRS] 계산 위치 — 기본값: plan.md §3.1은 앱이었지만 **서버(Edge Function)에서 계산**. 재저장 Again이 서버에서 일어나서 계산을 한 곳에 모음 / 영향: 앱에 ts-fsrs 없음, 오프라인 퀴즈 불가
+- [ ] (12/13) [RPC] 쓰기 권한 — 기본값: `apply_confirm`·`apply_review`는 service_role만 실행(앱은 `/confirm`·`/grade` 함수로). `today_quiz`·`complete_quiz_session`·`add_sense`는 앱이 직접. cards·review_logs 직접 쓰기는 RLS상 여전히 가능(막지 않음) / 영향: 막으려면 authenticated의 insert·update 권한 회수 마이그레이션
+- [ ] (12/13) [F7] 재저장 시점 — 기본값: 저장하는 순간 Again(아직 학습 중인 새 카드도 Again → 1분 뒤 다시 출제) / 영향: 같은 날 여러 번 공유하면 그날 퀴즈에 다시 나옴

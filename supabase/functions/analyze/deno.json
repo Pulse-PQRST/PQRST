@@ -1,0 +1,17 @@
+{
+  "imports": {
+    "@supabase/server": "npm:@supabase/server@^1",
+    "@supabase/supabase-js": "npm:@supabase/supabase-js@^2",
+    "ts-fsrs": "npm:ts-fsrs@~5.4.2"
+  },
+  "lint": {
+    "rules": {
+      "exclude": [
+        "require-await"
+      ]
+    }
+  },
+  "fmt": {
+    "lineWidth": 120
+  }
+}

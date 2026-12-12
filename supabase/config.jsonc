@@ -495,12 +495,25 @@
       // "format_options": "{\"keywordCase\":\"upper\",\"indent\":2,\"maxWidth\":180,\"commaStyle\":\"trailing\"}",
     }
   },
+  // 모두 verify_jwt=false — 새 키(publishable)는 JWT가 아니라서, 인증은 함수 코드가 한다 (_shared/auth.ts)
   "functions": {
     "capture": {
       "enabled": true,
       "verify_jwt": false,
       "import_map": "./functions/capture/deno.json",
       "entrypoint": "./functions/capture/index.ts"
+    },
+    "analyze": {
+      "enabled": true,
+      "verify_jwt": false,
+      "import_map": "./functions/analyze/deno.json",
+      "entrypoint": "./functions/analyze/index.ts"
+    },
+    "confirm": {
+      "enabled": true,
+      "verify_jwt": false,
+      "import_map": "./functions/confirm/deno.json",
+      "entrypoint": "./functions/confirm/index.ts"
     }
   }
 }
