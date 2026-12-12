@@ -1,0 +1,19 @@
+# deps / build
+node_modules/
+dist/
+.expo/
+ios/
+android/
+
+# secrets
+.env
+.env.*
+!.env.example
+supabase/functions/.env
+
+# supabase local state
+supabase/.temp/
+supabase/.branches/
+
+# os
+.DS_Store

@@ -1,6 +1,7 @@
 # 데이터 스키마 (권장안 v1)
 
 - 상태: **12/13 팀 확인 완료 → 마이그레이션 v1로 확정** (D3·D8·D9 팀 의견 반영)
+- 구현: `supabase/migrations/20261213011500_schema_v1.sql` (§6 구현 메모)
 - 원칙: 화면·문구는 쉽게 바꾸고, **무엇을 저장할지만 신중하게** (2차 피드백 판단 원칙 4)
 - 정본: 이 파일. 실제 정의는 `supabase/migrations/`가 따르고, 바뀌면 이 파일도 같은 PR에서 고쳐요.
 
@@ -167,3 +168,20 @@
 - Storage `captures` 버킷 비공개, 경로 첫 폴더 = user_id 정책.
 - 삭제는 soft delete(`deleted_at`). 퀴즈 조회에서 제외.
 - 자주 쓰는 쓰기 묶음은 RPC로: `confirm_candidates(capture_id, selections)`, `submit_review(...)`, `complete_quiz_session(...)` — 앱에서 여러 테이블을 따로 쓰다 중간에 끊기는 일 방지.
+
+---
+
+## 6. 구현 메모 (마이그레이션 v1)
+
+위 설계를 SQL로 옮기면서 정한 세부 사항이에요. 바꾸려면 새 마이그레이션 + 이 절 수정.
+
+- **norm_key는 DB가 계산**(generated column): `normalize_expression(coalesce(base_form, text))` = NFC 정규화 → 소문자 → 앞뒤 공백 제거 → 연속 공백 1칸. 악센트 유지(D3). 앱·Edge Function이 n-gram 조회할 때도 같은 규칙(TS: `s.normalize('NFC').toLowerCase().trim().replace(/\s+/g, ' ')`). candidates도 같은 방식(`coalesce(base_form, expression)`).
+- **복합 FK로 사용자 섞임 방지**: 하위 테이블은 `(부모 id, user_id)`로 부모를 참조 → 다른 사용자의 표현·뜻·카드에 행을 달 수 없음. contexts는 `(sense_id, expression_id, user_id)` 하나로 "뜻과 표현이 서로 맞는지"까지 보장.
+- **삭제 동작**: auth.users 삭제 → 모든 행 cascade. 표현·뜻은 soft delete가 기본이고, hard delete하면 아래로 cascade. capture를 지우면 candidates는 같이 지워지고 contexts.capture_id만 null. quiz_items·sessions를 지우면 review_logs의 해당 칸만 null.
+- **cards.state는 smallint 0~3**(ts-fsrs `State` 숫자 그대로: 0 New · 1 Learning · 2 Review · 3 Relearning). D7(text+CHECK)의 예외 — 변환 실수를 줄이려고.
+- **profiles 행은 가입 트리거가 생성**(`on_auth_user_created`, 익명 포함). 앱은 select·update만 가능.
+- **capture token**: `rpc('create_capture_token', {p_label})`가 원문 토큰(`pqc_…`)을 한 번만 돌려주고 DB엔 `sha256` hex만 저장. `/capture`는 헤더 토큰을 같은 방식으로 해시해서 `revoked_at is null`인 행을 찾고 `last_used_at`을 갱신.
+- **권한**: anon은 아무것도 못 함. authenticated는 자기 행 CRUD(RLS `user_id = auth.uid()`), events는 insert·select만. service_role(Edge Functions)은 RLS 우회.
+- **Storage**: `captures` 버킷 비공개, 10MB, jpeg·png·heic·webp. 객체 경로 `{user_id}/{capture_id}.jpg`(버킷 이름이 앞에 붙어 schema §2의 `captures/{user_id}/{id}.jpg`가 됨).
+- **v1에 없는 것**: §5의 RPC(`confirm_candidates`, `submit_review`, `complete_quiz_session`)는 해당 기능(F5·F6·F7) PR에서 별도 마이그레이션으로 추가.
+

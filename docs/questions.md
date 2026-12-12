@@ -18,3 +18,9 @@
 <!-- 구현 세션이 여기에 계속 추가 -->
 - [ ] (12/13) [Auth] 익명 로그인 캡차(Turnstile/hCaptcha) — 기본값: MVP는 캡차 없이 Supabase 기본 rate limit + Anthropic 월 지출 한도로 막음 / 영향: 남용 시 익명 사용자·DB 행·API 비용 증가, 넣으면 앱 로그인 흐름 수정
 - [ ] (12/13) [Auth] 정식 로그인 여부 — 기본값: MVP는 익명 로그인만. 시간이 남으면 설정의 "로그인 및 프로필"(9-5)에 이메일 인증 코드로 계정 연결(같은 user id 유지, 스키마·RLS 변경 없음). Apple 로그인은 유료 계정 필요라 제외 / 영향: 앱 삭제·기기 변경 시 데이터 복구 불가
+- [ ] (12/13) [스키마] norm_key 기준 — 기본값: base_form이 있으면 base_form, 없으면 표현 원문으로 DB가 계산(generated column) / 영향: "같은 표현" 판정, analyze가 돌려주는 base_form 품질에 좌우됨
+- [ ] (12/13) [스키마] 쓰기 RPC를 v1에 넣을지 — 기본값: v1은 테이블·RLS만, RPC는 F5·F6·F7 PR에서 추가. 그 전까진 앱이 자기 행을 직접 씀 / 영향: RPC 도입 시 cards·review_logs 직접 쓰기를 막을지 다시 결정
+- [ ] (12/13) [스키마] cards.state를 smallint(ts-fsrs 숫자)로 — 기본값: 0~3 CHECK, D7 예외 / 영향: 대시보드에서 상태가 숫자로 보임
+- [ ] (12/13) [Storage] captures 버킷 제한 — 기본값: 10MB, jpeg·png·heic·webp / 영향: 큰 스크린샷·다른 형식 업로드 실패
+- [ ] (12/13) [검토 탭] 분석 완료 반영 방식 — 기본값: Realtime 구독 없이 탭 포커스·당겨서 새로고침 때 다시 조회 / 영향: 분석이 끝나도 화면을 다시 볼 때까지 안 바뀜
+- [ ] (12/13) [이벤트] 공유 확장 이벤트 기록 경로 — 기본값: events.user_id는 필수라 확장은 직접 못 씀. `share_sent`는 `/capture`가 서버에서 기록, 나머지(share_opened·share_over_limit·share_cancelled)는 App Group에 모았다가 앱이 열릴 때 전송 / 영향: 앱을 안 열면 H1 이탈 이벤트가 늦게 들어옴
