@@ -186,7 +186,7 @@ PQRST/
 | 0-2 | 현우 댓글 "서브 텍스트 바꿔야 할듯" | 위 확정 문구로 해결된 것으로 보여요 — 맞는지 확인만 |
 | 0-3·0-4 | 설명 한 줄(현우) vs 두 줄(용성) | 원칙 2·4상 아무거나 괜찮아요. 기본 컴포넌트에 맞는 쪽(한 줄 + 서브텍스트)으로 |
 | 8-1·8-2 | 알림 문구 (말투 미정) | 8-1에 용성안 "○○, 기억나시나요?" 넛지 채택 추천, 8-2는 현우안 "연속 N일째! 오늘 안에 복습을 마무리해주세요" |
-| 6 | 답 원문 저장 | §4 미결 항목 참고 (저장 권장) |
+| 6 | 답 원문 저장 | ✅ 12/13 확정: MVP 기간 한정 저장 (schema.md D9) |
 
 ---
 
@@ -194,7 +194,7 @@ PQRST/
 
 | 가설 | 지표 | 이벤트 |
 | --- | --- | --- |
-| H1 | 공유 → 전송 완료율, 300자 초과 후 이탈률, 전송 후 앱을 열지 않은 비율 | `share_opened`, `share_over_limit`, `share_sent`, `share_cancelled` |
+| H1 | 공유 → 전송 완료율, 300자 초과 후 이탈률, 전송 후 앱을 열지 않은 비율 | `share_opened`, `share_over_limit`, `share_sent`, `share_cancelled`, `app_opened{from: notification·share·direct}` |
 | H2 | 수정 없이 확정한 비율, 직접 입력·뜻 추가 비율 | `review_confirmed{edited, manual_added}` |
 | H3 | 사용자당 JSON 가져오기 수 | `llm_import` |
 | H4 | D1·D3·D7 퀴즈 완료율, 재저장 비율 추이 | `quiz_completed`, `resave_detected` |
@@ -215,6 +215,6 @@ PQRST/
 ## 11. 오늘 밤 / 내일 아침 할 일
 - [ ] Mac 2명: Xcode + iOS 시뮬레이터 설치 확인
 - [ ] Windows 1명: 담당 트랙 확정 (백엔드·프롬프트 추천)
-- [ ] §4 ⚠️ 항목과 "답 원문 저장" 확정
+- [x] §4 ⚠️ 항목과 "답 원문 저장" 확정
 - [ ] §8 미결 4건 정리
 - [ ] GitHub 레포·Supabase 프로젝트 생성, Anthropic API 키 등록
