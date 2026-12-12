@@ -26,7 +26,8 @@ export function AppOpenedTracker() {
       const from: From = recent ? 'notification' : url?.includes('from=share') ? 'share' : 'direct';
       logEvent('app_opened', { from, cold: true });
       if (recent) {
-        openUrlFrom(response);
+        // 첫 화면이 다 뜬 다음에 이동 (루트 내비게이터가 준비되기 전에 push하면 무시된다)
+        setTimeout(() => openUrlFrom(response), 400);
         Notifications.clearLastNotificationResponseAsync().catch(() => {});
       }
     })();
