@@ -35,6 +35,14 @@ export default ({ config }: ConfigContext): ExpoConfig => ({
   },
   plugins: [
     'expo-router',
+    // 공유 확장 (targets/share) — App Group은 아래 entitlements와 같은 값
+    'expo-targets',
+    // 무료 Personal Team은 푸시(aps-environment) 권한이 없어서 끔 — 로컬 알림(F8)만
+    ['expo-notifications', { enableRemoteNotifications: false }],
+    [
+      'expo-image-picker',
+      { photosPermission: '사진에서 저장할 문장을 골라요.', cameraPermission: false, microphonePermission: false },
+    ],
     [
       'expo-splash-screen',
       { backgroundColor: '#208AEF', image: './assets/images/splash-icon.png', imageWidth: 76 },

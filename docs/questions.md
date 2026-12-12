@@ -41,3 +41,10 @@
 - [ ] (12/13) [FSRS] 계산 위치 — 기본값: plan.md §3.1은 앱이었지만 **서버(Edge Function)에서 계산**. 재저장 Again이 서버에서 일어나서 계산을 한 곳에 모음 / 영향: 앱에 ts-fsrs 없음, 오프라인 퀴즈 불가
 - [ ] (12/13) [RPC] 쓰기 권한 — 기본값: `apply_confirm`·`apply_review`는 service_role만 실행(앱은 `/confirm`·`/grade` 함수로). `today_quiz`·`complete_quiz_session`·`add_sense`는 앱이 직접. cards·review_logs 직접 쓰기는 RLS상 여전히 가능(막지 않음) / 영향: 막으려면 authenticated의 insert·update 권한 회수 마이그레이션
 - [ ] (12/13) [F7] 재저장 시점 — 기본값: 저장하는 순간 Again(아직 학습 중인 새 카드도 Again → 1분 뒤 다시 출제) / 영향: 같은 날 여러 번 공유하면 그날 퀴즈에 다시 나옴
+- [ ] (12/13) [F1] 공유 확장 라이브러리 — 기본값: `expo-targets` 2.6 (SDK 58에서 테스트됐다고 명시). `expo-share-extension`은 호환표가 SDK 54까지라 제외. SDK 57 고정 없이 진행 / 영향: `targets/share/`, `metro.config.js`
+- [ ] (12/13) [F1] capture token 저장 위치 — 기본값: App Group 공유 저장소(UserDefaults, expo-targets `AppGroupStorage`). plan의 "App Group 키체인"보다 약하지만 토큰은 공유 전용이고 언제든 폐기 가능(`capture_tokens.revoked_at`) / 영향: 키체인으로 바꾸려면 `keychainSharing` + SecureStore
+- [ ] (12/13) [F1] 선택 없이 Safari 공유 버튼(URL만) — 기본값: URL은 저장하지 않고 빈 입력창 + "공유할 문장을 붙여넣거나 입력해 주세요." / 영향: 시트 문구
+- [ ] (12/13) [F1] 시트 문구 — 기본값: 확장 이름 "표현 저장", 전송 후 "보냈어요 · 분석이 끝나면 검토 탭에 보여요." 0.9초 뒤 자동 닫힘, 실패 시 "다시 보내기" / 영향: `targets/share/ShareSheet.tsx`
+- [ ] (12/13) [F1] 시트에서 앱 열기 — 기본값: token 없음·온보딩 전이면 "앱 열기" 버튼 + "앱이 열리지 않으면 직접 열어 주세요" 안내 (공유 확장에서 앱 열기를 막는 iOS 버전이 있음) / 영향: 첫 사용 흐름
+- [ ] (12/13) [F1] 원격 푸시 권한 — 기본값: `expo-notifications`의 `enableRemoteNotifications: false` (무료 Personal Team은 aps-environment로 서명 불가). 로컬 알림(F8)은 그대로 / 영향: 유료 계정 생기면 true로
+- [ ] (12/13) [F2] 스크린샷 업로드 — 기본값: 공유 이미지는 1장만, 긴 변 1600px·JPEG 품질 0.7로 줄여 업로드 / 영향: 작은 글씨 인식률, 업로드 속도
