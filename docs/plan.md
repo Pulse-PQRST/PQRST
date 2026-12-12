@@ -31,7 +31,7 @@ PR은 쌓인 순서대로: `feat/db-migration-v1` → `main`, `feat/capture-func
 
 **아직 확인 안 된 것 (12/13 "끝났다는 기준")**
 - [ ] CI 첫 실행 통과 — 실제 Supabase(CLI 3.6.0) 위에서는 아직 한 번도 안 돌려봄
-- [ ] 시뮬레이터에서 앱 실행 — `apps/mobile/README.md` 순서. 홈의 "개발용 연결 확인"에 익명 사용자·학습 언어가 보이면 통과
+- [ ] 시뮬레이터에서 앱 실행 — `apps/mobile/README.md` 순서. 온보딩 첫 화면이 뜨면 익명 로그인 → profiles 트리거 → RLS 조회까지 동작 (설정 탭 "계정"에 익명 ID)
 - [ ] 시뮬레이터 Safari·사진 앱에서 공유 확장 — `apps/mobile/README.md` "공유 확장" 절 (Linux에선 빌드만 확인됨)
 - [ ] 시뮬레이터 한 바퀴 — 온보딩 → 공유 → 검토 저장 → 퀴즈 → 결과 → 알림 예약 (`apps/mobile/README.md` "한 바퀴 확인")
 - [ ] CI `supabase` 잡 스모크(분석 → 다시 시도 → 저장 → 재저장 → 퀴즈 → 채점 → 완료) 첫 통과

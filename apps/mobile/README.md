@@ -17,7 +17,9 @@ supabase functions serve       # /capture 등 (다른 터미널)
 # apps/mobile에서 — APP_VARIANT는 사람마다 다르게 (무료 Personal Team 번들 ID 충돌 방지)
 APP_VARIANT=hyeonu npx expo run:ios
 ```
-홈 화면 아래 "개발용 연결 확인"에 `사용자 xxxxxxxx… (익명)`과 `학습 언어 미설정 · 레벨 A1`이 보이면 익명 로그인 → profiles 트리거 → RLS 조회까지 동작하는 것.
+온보딩 첫 화면("어떤 언어를 배우고 있나요?")이 뜨면 익명 로그인 → profiles 트리거 → RLS 조회까지 동작하는 것. 서버에 못 붙으면 "서버에 연결하지 못했어요"가 뜬다. 온보딩 뒤 설정 탭 "계정"에 익명 ID가 보인다.
+
+분석까지 돌리려면 레포 루트 `supabase/functions/.env`(커밋 금지)에 `ANTHROPIC_API_KEY=...`를 넣고 `supabase functions serve`.
 
 ## 확인 명령
 ```bash
