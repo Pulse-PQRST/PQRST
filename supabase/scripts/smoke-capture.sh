@@ -141,9 +141,30 @@ code=$(curl -sS -o /tmp/smoke.out -w '%{http_code}' -X POST "$API/functions/v1/c
 expect 200 "$code" "$(jq -c '.items[0] | {expression, outcome}' /tmp/smoke.out)"
 [[ "$(jq -r '.items[0].outcome' /tmp/smoke.out)" == resaved ]] || { echo "FAIL: not resaved"; exit 1; }
 
+step "/confirm 새 표현 하나 더 (재저장한 papá는 Again이라 1분 뒤 due)"
+code=$(curl -sS -o /tmp/smoke.out -w '%{http_code}' -X POST "$API/functions/v1/confirm" \
+  -H "apikey: $KEY" -H "authorization: Bearer $JWT" -H 'content-type: application/json' \
+  -d "{\"capture_id\":\"$INAPP_ID\",\"items\":[{\"expression\":\"pasar\",\"context_sentence\":\"¿Me pasas la papa, papá?\",\"senses\":[{\"meaning\":\"건네주다\"}]}]}")
+expect 200 "$code" "$(jq -c '.items[0] | {expression, outcome}' /tmp/smoke.out)"
+
 step "today_quiz (저장한 표현이 문제로)"
 Q=$(curl -sS -X POST "$API/rest/v1/rpc/today_quiz" -H "apikey: $KEY" -H "authorization: Bearer $JWT" \
   -H 'content-type: application/json' -d '{"p_limit":20}')
 echo "$Q" | jq -c '.[] | {type, expression, meaning}'
+n=$(jq length <<<"$Q"); [[ "$n" -ge 1 ]] || { echo "FAIL: today_quiz 비어 있음"; exit 1; }
+
+step "퀴즈 세션 → /grade (새 카드는 플래시카드, 자가 평가 3) → 완료"
+SID=$(curl -sS -X POST "$API/rest/v1/quiz_sessions" -H "apikey: $KEY" -H "authorization: Bearer $JWT" \
+  -H 'content-type: application/json' -H 'prefer: return=representation' -d "{\"local_date\":\"$(date +%F)\"}" | jq -r '.[0].id')
+QI=$(jq -r '.[0].quiz_item_id' <<<"$Q"); CARD=$(jq -r '.[0].card_id' <<<"$Q"); TYPE=$(jq -r '.[0].type' <<<"$Q")
+if [[ "$TYPE" == flashcard ]]; then BODY="{\"quiz_item_id\":\"$QI\",\"card_id\":\"$CARD\",\"session_id\":\"$SID\",\"self_rating\":3,\"latency_ms\":1200}"
+else BODY="{\"quiz_item_id\":\"$QI\",\"card_id\":\"$CARD\",\"session_id\":\"$SID\",\"answer_text\":\"\",\"latency_ms\":1200}"; fi
+code=$(curl -sS -o /tmp/smoke.out -w '%{http_code}' -X POST "$API/functions/v1/grade" \
+  -H "apikey: $KEY" -H "authorization: Bearer $JWT" -H 'content-type: application/json' -d "$BODY")
+expect 200 "$code" "$(jq -c '{is_correct, rating, judged_by, next_due}' /tmp/smoke.out)"
+DONE=$(curl -sS -X POST "$API/rest/v1/rpc/complete_quiz_session" -H "apikey: $KEY" -H "authorization: Bearer $JWT" \
+  -H 'content-type: application/json' -d "{\"p_session_id\":\"$SID\"}")
+echo "$DONE" | jq -c .
+[[ "$(jq -r .seen_count <<<"$DONE")" == 1 && "$(jq -r .streak_days <<<"$DONE")" == 1 ]] || { echo "FAIL: session $DONE"; exit 1; }
 
 echo; echo "PASS"
