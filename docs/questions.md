@@ -16,3 +16,4 @@
 
 ## 구현 중 추가
 <!-- 구현 세션이 여기에 계속 추가 -->
+- [ ] (12/13) [Auth] 익명 로그인 캡차(Turnstile/hCaptcha) — 기본값: MVP는 캡차 없이 Supabase 기본 rate limit + Anthropic 월 지출 한도로 막음 / 영향: 남용 시 익명 사용자·DB 행·API 비용 증가, 넣으면 앱 로그인 흐름 수정
