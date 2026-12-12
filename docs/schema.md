@@ -1,0 +1,168 @@
+# 데이터 스키마 (권장안 v1)
+
+- 상태: **권장안 — 12/13 팀 확인 후 마이그레이션 v1로 확정**
+- 원칙: 화면·문구는 쉽게 바꾸고, **무엇을 저장할지만 신중하게** (2차 피드백 판단 원칙 4)
+- 정본: 이 파일. 실제 정의는 `supabase/migrations/`가 따르고, 바뀌면 이 파일도 같은 PR에서 고쳐요.
+
+---
+
+## 1. 핵심 결정 (요약)
+
+| # | 결정 | 이유 |
+| --- | --- | --- |
+| D1 | **표현 → 뜻 → 문맥** 3단 구조 | 같은 표현의 다른 뜻(7-4 삭제 후에도 "새 뜻이 추가됐어요"), 9-4 뜻 수동 추가, "N번 저장함"을 모두 한 구조로 처리 |
+| D2 | **복습 카드는 뜻마다 1장** | 새 뜻은 새 카드, 같은 뜻을 다시 저장하면 그 카드만 Again. 문제 유형(a~e)은 카드 숙련도에 따라 출제 시점에 고름 |
+| D3 | 표현은 `(user_id, lang, norm_key)`로 유일 | 학습 언어를 바꿔도 섞이지 않게. `norm_key` = 소문자 + 공백 정리. **악센트는 지우지 않음**(papa ≠ papá) |
+| D4 | "N번 저장함" = 표현에 달린 `contexts` 수 | 따로 세지 않음 → 숫자가 어긋날 일 없음 |
+| D5 | 상태 라벨 컬럼 없음 | MVP에서 라벨 삭제. 필요하면 `cards.state`로 계산 |
+| D6 | 알림 설정은 `profiles.notification_settings` JSON 한 칸 | 2차 결정. 구조가 바뀌어도 마이그레이션 불필요 |
+| D7 | 분류값은 Postgres enum 대신 **text + CHECK** | enum은 값 추가·삭제가 번거로움. CHECK는 마이그레이션 한 줄로 바뀜 |
+| D8 | AI 원본 출력(`captures.llm_output`)과 프롬프트 버전 저장 | H2(추출 정확도) 분석과 프롬프트 개선에 필요. 나중엔 되살릴 수 없음 |
+| D9 | **답 원문은 `review_logs.answer_text`에 저장** (아래 §4) | 채점 규칙이 바뀌어도 재계산 가능, 작문 피드백 생성에 필요 |
+| D10 | 화면에 보이는 모든 문제는 `quiz_items` 한 행 | 플래시카드든 AI 예문이든 기록 형식이 같아져서 퀴즈 로직에 예외가 없음 |
+
+---
+
+## 2. 테이블
+
+### profiles
+| 컬럼 | 타입 | 비고 |
+| --- | --- | --- |
+| id | uuid PK | = auth.users.id (익명 로그인 포함) |
+| native_lang | text | 기본 'ko' |
+| target_lang | text | 'en', 'es' … |
+| level | text | CEFR 'A1'~'C2'. 설정에서 변경 가능. "모르겠어요" → 'A1' |
+| auto_save | bool | 기본 false |
+| notification_settings | jsonb | 아래 예시 |
+| timezone | text | 기본 'Asia/Seoul' |
+| streak_days / last_study_date / freeze_available | int / date / int | 퀴즈 완료 시 갱신하는 캐시값 |
+| onboarded_at, created_at | timestamptz | |
+
+```json
+{ "enabled": true, "skipped": false, "study_time": null, "nudge_time": "21:00", "quiet": ["23:00", "08:00"] }
+```
+`study_time`이 null이면 최근 학습 시간을 앱이 계산(건너뛰기 기본값). `quiet`은 MVP에선 고정값.
+
+### capture_tokens — 공유 확장 전용 인증
+`id, user_id, token_hash (unique), label, created_at, last_used_at, revoked_at`
+토큰 원문은 기기(App Group 키체인)에만, DB엔 SHA-256 해시만.
+
+### captures — 입력 1건
+| 컬럼 | 비고 |
+| --- | --- |
+| id, user_id, lang | |
+| source | `share_text` · `share_image` · `in_app_text` · `in_app_image` · `ask` · `llm_import` |
+| raw_text | text 입력일 때. `share_text`·`in_app_text`는 300자 이하 CHECK |
+| image_path | Storage `captures/{user_id}/{id}.jpg` (비공개) |
+| source_app | 공유한 앱 (알 수 있을 때만) |
+| status | `analyzing` · `done` · `failed` · `duplicate`(후보 전부가 이미 저장된 뜻) |
+| error | 실패 사유 |
+| model, prompt_version, llm_output jsonb | D8 |
+| created_at, analyzed_at, reviewed_at, dismissed_at | 검토 탭 상태 계산용 |
+
+### candidates — AI가 제안한 표현 (검토 탭 데이터)
+| 컬럼 | 비고 |
+| --- | --- |
+| id, capture_id, user_id, position | |
+| expression, base_form, norm_key, pos, cefr_level, article | article: 성이 있는 언어의 명사만 ("el") |
+| recommended, is_easy | 추천 여부 / 쉬운 단어(기본 접힘) |
+| senses jsonb | `[{meaning, in_context, matched_sense_id}]` — `in_context`만 기본 체크, `matched_sense_id`가 있으면 기존 뜻(재저장) |
+| context_sentence | 원문에서 표현이 쓰인 문장 (F4는 답변 속 문장) |
+| quiz_seed jsonb | AI 예문·빈칸 정답 후보 (저장 시 `quiz_items`로 옮김) |
+| origin | `ai` · `manual`(5-4 직접 입력) |
+| state | `pending` · `saved` · `discarded` |
+| edited | 사용자가 고쳤는지 (H2 지표) |
+
+### expressions
+`id, user_id, lang, text, base_form, norm_key, created_at, updated_at, deleted_at`
+- 부분 유일 인덱스: `unique (user_id, lang, norm_key) where deleted_at is null`
+
+### senses
+`id, expression_id, user_id, meaning, pos, cefr_level, article, created_by ('ai'|'user'), created_at, updated_at, deleted_at`
+
+### contexts — 저장할 때마다 1행
+`id, sense_id, expression_id, user_id, sentence, source, capture_id, source_app, saved_at`
+- 같은 뜻을 다시 저장 = 새 context 1행 + 그 카드 Again
+- 9-3 "N번 저장함" = `count(*) where expression_id = ?`
+
+### cards — 뜻마다 1장 (ts-fsrs 상태)
+`id, sense_id (unique), user_id, due, stability, difficulty, elapsed_days, scheduled_days, learning_steps, reps, lapses, state, last_review, created_at`
+- 인덱스 `(user_id, due)` — 오늘의 퀴즈 조회
+
+### quiz_items — 출제되는 문제
+| 컬럼 | 비고 |
+| --- | --- |
+| id, sense_id, user_id | |
+| type | `flashcard` · `cloze_saved` · `cloze_ai` · `compose_saved` · `compose_ai` (은석 1차 댓글 a~e) |
+| context_id | 저장 문맥 기반(b, d)일 때 |
+| prompt jsonb | 문장, 빈칸 위치, 힌트 |
+| accepted_answers text[] | 규칙 채점용 정답 후보 |
+| model_answer | 작문 모범 답안 |
+| status | `ready` · `used` · `retired` |
+| created_at, used_at | |
+- a·b·d는 저장 시점에 바로 생성(AI 호출 없음), c·e는 `analyze`가 첫 문제를 같이 만들고 사용 후 다음 문제를 백그라운드 생성.
+
+### quiz_sessions
+`id, user_id, local_date, started_at, completed_at, seen_count, composed_count, correct_count`
+- 6-5 "오늘 본 표현 N개 · 만든 문장 N개", streak·freeze 계산
+
+### review_logs — 문제 하나 풀 때마다 1행
+| 컬럼 | 비고 |
+| --- | --- |
+| id, user_id, card_id, quiz_item_id, session_id | |
+| rating | FSRS 1~4 (정답 Good=3, 오답 Again=1, 플래시카드는 자가 평가) |
+| is_correct | 플래시카드는 null |
+| judged_by | `rule` · `llm` · `self` · `resave` |
+| judge_status | `pending`('확인 중') · `done` |
+| answer_text | 빈칸·작문만, 최대 500자. 플래시카드는 null |
+| feedback jsonb | 작문 AI 피드백 |
+| fsrs_log jsonb | ts-fsrs ReviewLog(이전 상태) — 되돌리기·재계산용 |
+| latency_ms, created_at | |
+
+### events — 가설 지표
+`id bigint identity, user_id, name, props jsonb, client_ts, created_at` · 인덱스 `(name, created_at)`
+
+---
+
+## 3. 흐름별로 어떤 행이 생기나
+
+| 상황 | 생기는 행 |
+| --- | --- |
+| 공유 1번 | captures 1 → (분석 후) candidates N |
+| 검토에서 새 표현 확정 | expressions 1, senses k, contexts k, cards k, quiz_items(a·b·d + c·e 첫 문제) |
+| 같은 표현·새 뜻 | senses +1, contexts +1, cards +1 → 7-2 "새 뜻이 추가됐어요" |
+| 같은 표현·같은 뜻 (재저장) | contexts +1, 해당 cards Again, review_logs 1 (`judged_by='resave'`) → 7-2 "이미 저장된 표현이에요." |
+| 퀴즈 한 문제 | review_logs 1, cards 갱신, quiz_items.status |
+
+재저장으로 생긴 Again은 `judged_by='resave'`로 남겨서 퀴즈 기록과 구분해요.
+
+### 뜻 매칭 (같은 뜻인지 판단) — Haiku 1회 유지 방법
+1. 분석 전에 입력 문장의 1~4단어 묶음과 겹치는 기존 `norm_key`를 조회해서, 그 표현들의 뜻 목록을 프롬프트에 같이 넣음
+2. Haiku가 후보마다 `matched_sense_id`(같은 뜻) 또는 null(새 뜻)을 돌려줌. **애매하면 새 뜻**
+3. 활용형 때문에 1번에서 못 찾았는데 추출 후 `norm_key`가 기존과 겹치면, 그 후보만 가벼운 추가 호출(low)로 매칭
+
+---
+
+## 4. 답 원문 저장 — 여러 번 풀면 여러 번 저장되나?
+
+**네, 푼 횟수만큼 저장돼요. 다만 새 테이블이나 새 행이 생기는 게 아니라, 어차피 생기는 `review_logs` 행의 칸 하나예요.**
+- `review_logs`는 FSRS 이력(되돌리기, 나중에 파라미터 최적화, H4 지표) 때문에 원문을 안 넣어도 문제마다 1행씩 쌓여요.
+- 용량: 하루 10문제 × 평균 60자 ≈ 사용자당 월 20KB 수준이라 무시할 만해요.
+- 같은 문제를 여러 번 푼 답은 오히려 쓸모가 있어요(같은 빈칸을 처음엔 틀리고 나중엔 맞혔는지).
+
+그래도 줄이고 싶다면 이렇게 조정할 수 있어요 (권장 순):
+1. **기본 권장:** 빈칸·작문만 저장, 플래시카드는 null, 최대 500자
+2. 정답이면서 정답 후보와 정확히 같은 답은 저장하지 않음(null) → 틀렸거나 애매한 답만 남음
+3. 90일 지난 답은 null로 지우는 정리 작업 추가 (MVP 이후)
+
+→ MVP는 1번으로 구현하고, 2번은 검토 항목으로 남겨둬요 (`docs/questions.md`).
+
+---
+
+## 5. 보안·운영
+
+- **RLS**: 모든 테이블에 `user_id` 컬럼을 두고 `user_id = auth.uid()`만 읽기·쓰기. 하위 테이블도 조인 없이 정책 한 줄로.
+- Edge Functions는 service role로 쓰기. `/capture`는 capture token 해시로 사용자 확인.
+- Storage `captures` 버킷 비공개, 경로 첫 폴더 = user_id 정책.
+- 삭제는 soft delete(`deleted_at`). 퀴즈 조회에서 제외.
+- 자주 쓰는 쓰기 묶음은 RPC로: `confirm_candidates(capture_id, selections)`, `submit_review(...)`, `complete_quiz_session(...)` — 앱에서 여러 테이블을 따로 쓰다 중간에 끊기는 일 방지.
