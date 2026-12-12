@@ -24,3 +24,6 @@
 - [ ] (12/13) [Storage] captures 버킷 제한 — 기본값: 10MB, jpeg·png·heic·webp / 영향: 큰 스크린샷·다른 형식 업로드 실패
 - [ ] (12/13) [검토 탭] 분석 완료 반영 방식 — 기본값: Realtime 구독 없이 탭 포커스·당겨서 새로고침 때 다시 조회 / 영향: 분석이 끝나도 화면을 다시 볼 때까지 안 바뀜
 - [ ] (12/13) [이벤트] 공유 확장 이벤트 기록 경로 — 기본값: events.user_id는 필수라 확장은 직접 못 씀. `share_sent`는 `/capture`가 서버에서 기록, 나머지(share_opened·share_over_limit·share_cancelled)는 App Group에 모았다가 앱이 열릴 때 전송 / 영향: 앱을 안 열면 H1 이탈 이벤트가 늦게 들어옴
+- [ ] (12/13) [capture] 온보딩 전(학습 언어 없음)에 공유하면 — 기본값: `/capture`가 409 `onboarding_required`, 공유 시트는 "앱에서 학습 언어를 먼저 정해 주세요" 안내 / 영향: 공유 확장 문구(F1)
+- [ ] (12/13) [capture] 공유 시트 재시도 — 기본값: 시트가 `client_capture_id`(uuid)를 만들어 보내면 재전송해도 1건만 생김 / 영향: 공유 확장 구현(F1)이 이 값을 만들어야 함
+- [ ] (12/13) [capture] 분석 대기 — 기본값: `analyze`는 아직 빈 함수라 captures가 `analyzing`에 머묾 (12/14 구현) / 영향: 그 전까진 검토 탭에 결과 없음
