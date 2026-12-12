@@ -12,11 +12,38 @@
 
 ---
 
+## 0. 진행 현황 (12/13 새벽 기준)
+
+| 항목 | 상태 | 브랜치 · 위치 |
+| --- | --- | --- |
+| DB 마이그레이션 v1 | ✅ 구현. 로컬 Postgres에서 스키마·RLS·cascade 검사 28개 통과 | `feat/db-migration-v1` · `supabase/migrations/20261213011500_schema_v1.sql`, `supabase/tests/db/schema_v1.sql` |
+| `/capture` | ✅ 구현. 단위 테스트 12개 통과, 스모크 스크립트 `supabase/scripts/smoke-capture.sh` | `feat/capture-function` · `supabase/functions/capture/` |
+| Expo 앱 뼈대 | ✅ SDK 58 + Expo Router, 익명 로그인, 탭 4개 자리. 타입·린트·iOS 번들 통과 | `feat/app-skeleton-ci` · `apps/mobile/` |
+| CI | ✅ 작성: functions · supabase(진짜 로컬 Supabase로 DB 테스트 + `/capture` 스모크) · app · deploy | `feat/app-skeleton-ci` · `.github/workflows/ci.yml` |
+| `analyze` | ⏳ 빈 함수 — captures가 `analyzing`에 머묾 (12/14) | `supabase/functions/_shared/analyze.ts` |
+
+PR은 쌓인 순서대로: `feat/db-migration-v1` → `main`, `feat/capture-function` → `feat/db-migration-v1`, `feat/app-skeleton-ci` → `feat/capture-function`. CI 파일은 마지막 브랜치에만 있어서 마지막 PR에서 처음 돈다.
+
+**아직 확인 안 된 것 (12/13 "끝났다는 기준")**
+- [ ] CI 첫 실행 통과 — 실제 Supabase(CLI 3.6.0) 위에서는 아직 한 번도 안 돌려봄
+- [ ] 시뮬레이터에서 앱 실행 — `apps/mobile/README.md` 순서. 홈의 "개발용 연결 확인"에 익명 사용자·학습 언어가 보이면 통과
+- [ ] 클라우드 Supabase 프로젝트 생성 → GitHub 저장소 변수 `SUPABASE_PROJECT_REF`·`SUPABASE_PUBLISHABLE_KEY`, 비밀 `SUPABASE_ACCESS_TOKEN`·`SUPABASE_DB_PASSWORD` (넣기 전까지 deploy 잡은 건너뜀)
+- [ ] Anthropic API 키 → `supabase secrets set ANTHROPIC_API_KEY=...` (12/14 `analyze` 전에 필요)
+
+**구현하면서 계획과 달라진 것**
+- Supabase CLI 3.x는 설정 파일이 `supabase/config.jsonc` (toml 아님). 익명 로그인 켬, `capture`는 `verify_jwt=false`
+- 사용자 JWT 확인: `@supabase/server`의 `'user'` 모드는 비대칭 서명 키(kid)만 받아서 로컬 CLI의 HS256 토큰을 거절 → publishable 키 검사만 SDK에 맡기고, 사용자 JWT는 supabase-js `getClaims`로 확인. 다른 Edge Function도 같은 방식으로
+- `/capture`는 모든 호출에 `apikey: <publishable>` 필수. 앱 안은 + `Authorization: Bearer`, 공유 시트는 + `X-Capture-Token`. 시트가 `client_capture_id`(uuid)를 보내면 재전송해도 1건
+- H1 `share_sent` 이벤트는 `/capture`가 서버에서 기록 (나머지 시트 이벤트는 앱이 열릴 때 전송)
+- 기본값으로 정한 것 12건 → `docs/questions.md` "구현 중 추가"
+
+---
+
 ## 1. 일정 (구현은 현우 Mac에서 Claude Code로 순차 진행)
 
 | 날짜 | 구현 (현우) | 팀원 | 끝났다는 기준 |
 | --- | --- | --- | --- |
-| 12/13 (일) | 레포·Supabase·Expo 뼈대, **DB 마이그레이션 v1** `(high)`, `/capture` | §4 ⚠️·§8 미결 확정 | 시뮬레이터에서 앱 실행, CI 통과 |
+| 12/13 (일) ✅ 코드 | 레포·Supabase·Expo 뼈대, **DB 마이그레이션 v1** `(high)`, `/capture` | §4 ⚠️·§8 미결 확정 | 시뮬레이터에서 앱 실행, CI 통과 |
 | 12/14 (월) | iOS 공유 확장(F1) `(high)` + `analyze` `(high)` | 추출 평가 문장 30개 준비 | Safari 공유 → 서버 분석 → 원래 앱 복귀 |
 | 12/15 (화) | F5 검토 탭, 뜻 매칭 `(high)`, F7 재저장 | 평가 문장으로 추출 품질 확인 | 공유 → 검토 → 저장 |
 | 12/16 (수) | F6 퀴즈, 채점·FSRS `(high)` | 퀴즈 문구·알림 문구 확정 | 저장 → 퀴즈 → 복습 주기 반영 |
@@ -113,7 +140,7 @@
 ```
 PQRST/
 ├─ apps/mobile/          # Expo Router 앱 + 공유 시트 타깃
-├─ supabase/{migrations,functions,seed.sql}
+├─ supabase/{config.jsonc,migrations,functions,tests/db,scripts,seed.sql}
 ├─ docs/                 # 정본: plan.md, schema.md, questions.md
 └─ .github/workflows/
 ```
@@ -219,4 +246,6 @@ PQRST/
 - [ ] Windows 1명: 담당 트랙 확정 (백엔드·프롬프트 추천)
 - [x] §4 ⚠️ 항목과 "답 원문 저장" 확정
 - [ ] §8 미결 4건 정리
-- [ ] GitHub 레포·Supabase 프로젝트 생성, Anthropic API 키 등록
+- [x] GitHub 레포 (`HYE0NU/PQRST`)
+- [ ] Supabase 클라우드 프로젝트 생성 + GitHub Actions 변수·비밀 (§0)
+- [ ] Anthropic API 키 등록 (§0)
