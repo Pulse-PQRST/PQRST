@@ -1,6 +1,6 @@
 # MVP 개발·배포 계획 (가칭 PQRST / jupjup)
 
-- 작성: 2026-12-12 (토), 2차 피드백 반영본 · 마감: **2026-12-19 (토)**
+- 작성: 2026-12-12 (토), 2차 피드백 반영본 · 12/13 백엔드 위치 결정(§3.3) 추가 · 마감: **2026-12-19 (토)**
 - 기준: Notion「MVP 개발」(가설 H1~H4, 기술 스택, User Flow F0~F9), Figma `User Flow (Wireframe) 2` 댓글 전체, 2차 피드백 추천안 문서(석·현 답변 포함)
 - 이 파일이 계획의 정본이에요. Notion에는 위치만 적어 주세요(팀 규칙).
 
@@ -26,6 +26,8 @@
 | `/grade` (F6 채점) | ✅ 구현. 규칙(악센트·띄어쓰기 무시) → Haiku low, 작문 피드백 같이, ts-fsrs, 다음 AI 문제 백그라운드 생성. 단위 테스트 7개 | `feat/app-flows` · `functions/grade/`, `_shared/grade.ts`, `_shared/prompts/grade_v1.ts`·`next_item_v1.ts` |
 | 앱 화면 F0·F5·F6·F7·F8·F9 + 앱 안 추가 | ✅ 코드. 온보딩 5단계, 검토 탭(배지·다시 시도·뜻 고르기·직접 입력·7-2), 퀴즈(플래시카드·빈칸·작문·결과), 로컬 알림, 저장 목록·표현 상세·뜻 추가, 설정, 홈(streak·붙여넣기·사진). 타입·린트·iOS 번들 통과. **시뮬레이터 확인 필요** | `feat/app-flows` · `apps/mobile/src/app/`, `src/lib/` |
 | F3 JSON 가져오기 · F4 즉석 질문 | ⏸ 빼는 순서대로 안 함 (Should) | — |
+| 백엔드 위치 결정 | ✅ 12/13 결정: 함수는 Supabase 유지, 웹·관리자는 이후 Vercel(화면만) — §3.3 | — |
+| 관리자 메뉴·통계 항목 | ❓ 결정 필요 → `docs/questions.md` "관리자·통계" | — |
 
 PR은 쌓인 순서대로: `feat/db-migration-v1` → `main`, `feat/capture-function` → `feat/db-migration-v1`, `feat/app-skeleton-ci` → `feat/capture-function`, `feat/analyze` → `feat/app-skeleton-ci`, `feat/F1-share` → `feat/analyze`, `feat/app-flows` → `feat/F1-share`. CI 파일은 `feat/app-skeleton-ci`부터 있어서 그 PR에서 처음 돈다.
 
@@ -93,6 +95,7 @@ PR은 쌓인 순서대로: `feat/db-migration-v1` → `main`, `feat/capture-func
 | Should | F4 앱 내 즉석 질문 | 자유 입력만(예문 뽑기·단어장 칩 없음). 답변에서 그 표현이 쓰인 문장을 예문으로 저장. 난이도 표기 유지 |
 | Should | 분석 완료 서버 푸시 | 자동 저장 끔일 때 "(단어) 외 N개" 형식. **Android만** (iOS 무료 계정은 원격 푸시 불가) |
 | Should | F3 LLM 연동 | JSON 붙여넣기/공유로 가져오기 (플러그인·MCP 제외) |
+| MVP 이후 | 웹 버전 · 관리자 페이지 | Next.js on Vercel, 화면만 (§3.3). MVP 기간 통계는 DB view + Supabase 대시보드. 관리자 메뉴·통계 항목은 `docs/questions.md` "관리자·통계"에서 결정 |
 | 제외 | 오늘의 추천 탭, 홈 위젯, Voice to text, 새 콘텐츠 추천, MCP 연동, 햄버거 메뉴 | |
 
 ---
@@ -114,6 +117,7 @@ PR은 쌓인 순서대로: `feat/db-migration-v1` → `main`, `feat/capture-func
        중복 뜻 → F7(Again) · 자동 저장 켬 → 저장 · 끔 → 검토 탭 + 푸시
                      ▼
            [Postgres + RLS]  ← 앱(Expo Router, supabase-js, ts-fsrs)
+                             ← (MVP 이후) 웹·관리자(Next.js on Vercel) — 같은 API·DB view
 ```
 
 ### 3.1 앱
@@ -136,6 +140,23 @@ PR은 쌓인 순서대로: `feat/db-migration-v1` → `main`, `feat/capture-func
 | `import-llm` | F3 JSON 검증 후 검토 탭으로 (Haiku 호출 없음) |
 
 **문제 출제 시점** (은석 1차 댓글의 a~e 유형): 플래시카드·저장 문맥 빈칸·저장 문맥 작문(a, b, d)은 저장된 데이터로 바로 만들고, AI 예문 빈칸·작문(c, e)은 **저장할 때 `analyze`가 첫 문제를 같이 만들고, 그 문제를 풀고 나면 다음 문제를 백그라운드로 미리 생성**(1안). 자정 일괄 생성(2안)은 몰림, 퀴즈 시작 시 생성(3안)은 대기 시간 문제가 있어서요.
+
+### 3.3 백엔드 위치 결정 (12/13, 개발자 피드백 검토)
+
+피드백 "React Native를 공유 창구·껍질로 두고, 내부는 Vercel + Next.js 웹으로"를 **무료 플랜 기준, 이후 기능 추가까지 고려해서** 검토한 결과예요. 코드를 다시 짜는 비용은 판단에서 뺐어요(구현은 AI가 맡음).
+
+| 부분 | 위치 | 이유 |
+| --- | --- | --- |
+| 사용자 요청 함수 (`capture`·`analyze`·`confirm`·`grade`, 이후 F3·F4·외부 LLM·MCP 연동·예약 작업) | **Supabase Edge Functions 유지** | "짧은 요청 + LLM 응답 대기 + DB 쓰기" 형태라 한계(CPU 2초·메모리 256MB·무료 150초)에 안 닿음. LLM 대기는 비동기 I/O라 CPU 시간에 안 들어감. DB·Auth·Storage와 한곳에서 관리. 무료 플랜에 상업 이용 제한 없음, 월 50만 호출 |
+| 앱 화면 | **Expo(React Native) 유지** | 공유 확장·로컬 알림이 네이티브 기능. WebView 껍질로 가면 세션 공유·브리지 작업이 새로 생김 |
+| 웹 버전 · 관리자 페이지 (MVP 이후) | **Next.js on Vercel, 화면만** | 같은 Edge Function API와 DB view를 읽음. 백엔드를 두 곳으로 나누지 않음. 외부 iPhone 설치 불가(§7) 문제도 웹으로 검토·퀴즈를 열어 보완 가능. Vercel Hobby는 비상업 개인 용도만 → 유료화하면 Pro |
+| 무거운 미디어 처리 (릴스·유튜브 자막·음성 추출, ffmpeg 등 — 하게 되면) | 별도 작업 서버 또는 외부 API | Supabase·Vercel 무료 함수 모두 한계를 넘음 |
+
+**나중에 옮기기 쉽게 지킬 것** (지금 코드가 이미 이 구조)
+- 비즈니스 로직은 `_shared/`의 순수 함수로, Supabase에 묶인 코드는 각 함수의 `index.ts`·`deps.ts`에만
+- 앱·웹은 Edge Function API와 RLS가 걸린 조회로만 백엔드를 씀
+- 통계·집계는 DB view·RPC로 — 관리자 화면을 어디에 만들든 그대로 씀
+- 함수 하나가 한계에 걸리면(로그에 546 `wall clock time limit reached`, CPU 초과) 그 함수만 옮김
 
 ---
 
@@ -160,6 +181,7 @@ PR은 쌓인 순서대로: `feat/db-migration-v1` → `main`, `feat/capture-func
 ```
 PQRST/
 ├─ apps/mobile/          # Expo Router 앱 + 공유 시트 타깃
+├─ apps/web/             # (MVP 이후) Next.js 웹·관리자 — Vercel
 ├─ supabase/{config.jsonc,migrations,functions,tests/db,scripts,seed.sql}
 ├─ docs/                 # 정본: plan.md, schema.md, questions.md
 └─ .github/workflows/
@@ -167,6 +189,7 @@ PQRST/
 - PR 기반, `main` 직접 수정 금지. 브랜치 `feat/F1-share-text` 형식.
 - Supabase 클라우드 1개(prod) + 각자 로컬 `supabase start`.
 - 비밀값은 `supabase secrets set ANTHROPIC_API_KEY ...` (레포에 넣지 않기).
+- **env는 배포 대상별로 나눔** (루트에 모으지 않음): `supabase/functions/.env`(로컬 함수 비밀값, 클라우드는 `supabase secrets`) · `apps/mobile/.env`(`EXPO_PUBLIC_*` 공개값만) · 웹을 붙이면 `apps/web/.env` + Vercel 프로젝트 설정. 비밀값과 공개값을 한 파일에 섞지 않아요 — 비밀값이 앱·웹 번들에 들어가는 실수를 막으려고.
 - GitHub Actions: PR → 타입체크·린트·`supabase db lint` / `main` → `supabase db push` + `supabase functions deploy`.
 - 배포 후 스모크 테스트: `/capture`에 샘플 → `status=done` 확인.
 
@@ -193,7 +216,7 @@ PQRST/
 - Personal Team은 사람마다 분리돼 있어서 두 Mac이 같은 번들 ID·App Group을 쓸 수 없어요 → `app.config.ts`에서 `APP_VARIANT`로 개발자별 접미사 (예: `com.pqrst.app.hyeonu`).
 - 설치 후 7일 지나면 다시 설치. 12/19 발표 직전에 재설치.
 - 원격 푸시 불가 → "분석 완료 푸시"는 iOS에서 빠짐. 검토 탭 배지로 대체.
-- 외부 사람 iPhone에는 설치 불가 → **H1~H4 검증은 팀원 iPhone 2대 사용 기록이 중심**이 돼요. 외부 테스트가 필요해지면 그때 Android APK 빌드(무료) 또는 유료 계정을 검토.
+- 외부 사람 iPhone에는 설치 불가 → **H1~H4 검증은 팀원 iPhone 2대 사용 기록이 중심**이 돼요. 외부 테스트가 필요해지면 그때 Android APK 빌드(무료), 웹 버전(§3.3, 공유 제외 기능만) 또는 유료 계정을 검토.
 
 ### Windows 팀원 역할 (iOS 시뮬레이터를 못 쓰므로)
 플랫폼과 상관없는 부분을 맡는 걸 추천: Supabase 스키마·Edge Functions·Haiku 프롬프트(추출 품질 = H2) 또는 채점 규칙·FSRS 로직처럼 화면 없는 코드. 화면 작업을 한다면 Android 에뮬레이터로 같은 화면을 확인.
@@ -248,18 +271,23 @@ PQRST/
 | H3 | 사용자당 JSON 가져오기 수 | `llm_import` |
 | H4 | D1·D3·D7 퀴즈 완료율, 재저장 비율 추이 | `quiz_completed`, `resave_detected` |
 
+**보는 방법 (12/13 결정):** 지표는 DB view(또는 RPC)로 만들어서 MVP 기간엔 Supabase 대시보드에서 보고, 관리자 페이지(§3.3, MVP 이후)도 같은 view를 읽는다. **관리자 메뉴와 위 표 외에 더 모을 통계는 아직 미정** → `docs/questions.md` "관리자·통계". 새 이벤트를 추가하면 데이터 수집이 바뀌므로 판단 원칙 4에 따라 신중하게 정한다.
+
 ---
 
 ## 10. 리스크
 
 | 리스크 | 대응 |
 | --- | --- |
-| iOS 외부 배포 불가 | 팀원 iPhone 기록으로 검증, 필요 시 Android APK 추가 (§7) |
+| iOS 외부 배포 불가 | 팀원 iPhone 기록으로 검증, 필요 시 Android APK 또는 웹 버전(공유 제외) 추가 (§7, §3.3) |
 | 시뮬레이터와 실기기 차이(확장 메모리) | 12/18 실기기 확인, 이미지는 업로드 전 축소 |
 | 공유 시트 라이브러리 SDK 호환 | 스파이크에서 판단, SDK 57 고정 또는 앱 열기 방식으로 후퇴 |
 | 뜻 매칭 오판 | "애매하면 새 뜻" 규칙. 잘못 쪼갠 건 나중에 합칠 수 있음 |
 | 스크린샷에서 엉뚱한 영역 추출 | 마크업 우선 → 가장 큰 텍스트 덩어리. 실패 시 검토 탭에서 직접 입력 |
 | 7일에 범위 과다 | Must 먼저, 12/17 기능 동결 |
+| Edge Function 한계 (CPU 2초·메모리 256MB·무료 150초) | 현재 함수는 LLM 대기 위주라 여유. 로그에 546·CPU 초과가 보이면 그 함수만 분리 (§3.3) |
+| Supabase 무료 프로젝트가 오래 안 쓰면 일시정지될 수 있음 | 테스트 공백기 뒤·12/19 발표 전 대시보드에서 상태 확인 |
+| 로컬에선 백그라운드 분석이 끝까지 안 돌 수 있음 (CLI가 응답 뒤 인스턴스 종료) | 로컬에서 `analyzing`에 멈춰도 클라우드에서 한 번 더 확인 |
 
 ## 11. 오늘 밤 / 내일 아침 할 일
 - [ ] Mac 2명: Xcode + iOS 시뮬레이터 설치 확인
@@ -269,3 +297,5 @@ PQRST/
 - [x] GitHub 레포 (`HYE0NU/PQRST`)
 - [x] Supabase 클라우드 프로젝트 생성 (`ckddkgjnajlcccfidyok`) · [ ] GitHub Actions 변수·비밀 (§0)
 - [x] Anthropic API 키 — 로컬 `supabase/functions/.env` · [ ] 클라우드 Secrets (§0)
+- [x] 백엔드 위치 결정 (§3.3)
+- [ ] 관리자 메뉴·통계 항목 결정 (`docs/questions.md` "관리자·통계")
