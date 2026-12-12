@@ -1,0 +1,98 @@
+// 오늘의 퀴즈 (F6) — today_quiz RPC → 문제마다 /grade → complete_quiz_session RPC
+import { supabase } from './supabase';
+
+export type QuizType = 'flashcard' | 'cloze_saved' | 'cloze_ai' | 'compose_saved' | 'compose_ai';
+
+export interface QuizItem {
+  quiz_item_id: string;
+  card_id: string;
+  sense_id: string;
+  type: QuizType;
+  prompt: {
+    front?: string;
+    back?: string;
+    hint?: string | null;
+    sentence?: string;
+    translation?: string;
+    instruction?: string;
+    context?: string;
+  };
+  model_answer: string | null;
+  expression: string;
+  meaning: string;
+  article: string | null;
+  context: string | null;
+  card_state: number;
+}
+
+export interface GradeResult {
+  is_correct: boolean | null;
+  rating: number;
+  judged_by: string;
+  correct_answer: string | null;
+  spelling_note: string | null;
+  feedback: { text: string; corrected?: string } | null;
+  next_due: string;
+}
+
+export const QUIZ_LIMIT = 20;
+
+export async function fetchTodayQuiz(limit = QUIZ_LIMIT): Promise<QuizItem[]> {
+  const { data, error } = await supabase.rpc('today_quiz', { p_limit: limit });
+  if (error) throw error;
+  return (data ?? []) as QuizItem[];
+}
+
+export async function countDueToday(): Promise<number> {
+  return (await fetchTodayQuiz(50)).length;
+}
+
+/** 기기 기준 오늘 날짜 (streak는 사용자 날짜로, schema.md quiz_sessions.local_date) */
+export function localDate(d = new Date()): string {
+  const p = (n: number) => String(n).padStart(2, '0');
+  return `${d.getFullYear()}-${p(d.getMonth() + 1)}-${p(d.getDate())}`;
+}
+
+export async function startSession(): Promise<string> {
+  const { data, error } = await supabase
+    .from('quiz_sessions')
+    .insert({ local_date: localDate() })
+    .select('id')
+    .single();
+  if (error) throw error;
+  return data.id as string;
+}
+
+export async function grade(input: {
+  item: QuizItem;
+  sessionId: string;
+  answer?: string;
+  selfRating?: 1 | 2 | 3 | 4;
+  latencyMs: number;
+}): Promise<GradeResult> {
+  const { data, error } = await supabase.functions.invoke('grade', {
+    body: {
+      quiz_item_id: input.item.quiz_item_id,
+      card_id: input.item.card_id,
+      session_id: input.sessionId,
+      answer_text: input.answer ?? null,
+      self_rating: input.selfRating ?? null,
+      latency_ms: Math.round(input.latencyMs),
+    },
+  });
+  if (error) throw error;
+  return data as GradeResult;
+}
+
+export interface SessionSummary {
+  seen_count: number;
+  composed_count: number;
+  correct_count: number;
+  streak_days: number;
+}
+
+export async function completeSession(sessionId: string): Promise<SessionSummary> {
+  const { data, error } = await supabase.rpc('complete_quiz_session', { p_session_id: sessionId });
+  if (error) throw error;
+  return data as SessionSummary;
+}

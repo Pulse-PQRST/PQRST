@@ -1,0 +1,187 @@
+// 검토 탭 (F5) 데이터 — captures + candidates를 읽고 화면 상태를 계산한다
+import { supabase } from './supabase';
+
+export interface CandidateSense {
+  meaning: string;
+  in_context: boolean;
+  matched_sense_id: string | null;
+}
+
+export interface Candidate {
+  id: string;
+  position: number;
+  expression: string;
+  base_form: string | null;
+  pos: string | null;
+  cefr_level: string | null;
+  article: string | null;
+  recommended: boolean;
+  is_easy: boolean;
+  senses: CandidateSense[];
+  context_sentence: string | null;
+  state: 'pending' | 'saved' | 'discarded';
+}
+
+export interface Capture {
+  id: string;
+  source: string;
+  raw_text: string | null;
+  image_path: string | null;
+  source_app: string | null;
+  status: 'analyzing' | 'done' | 'failed' | 'duplicate';
+  error: string | null;
+  created_at: string;
+  analyzed_at: string | null;
+  reviewed_at: string | null;
+  dismissed_at: string | null;
+  candidates: Candidate[];
+}
+
+/** 화면에 보이는 상태 (5-1) */
+export type InboxState =
+  | 'analyzing' // 분석 중
+  | 'stuck' // 2분 넘게 분석 중 → 다시 시도
+  | 'failed' // 실패 → 다시 시도
+  | 'pending' // 검토할 표현 N개
+  | 'duplicate' // 이미 저장된 표현이에요 (F7)
+  | 'auto_saved' // 자동 저장됨
+  | 'done'; // 검토 끝 (목록에서 숨김)
+
+const STUCK_MS = 2 * 60 * 1000;
+
+export function inboxState(c: Capture, now = Date.now()): InboxState {
+  if (c.reviewed_at || c.dismissed_at) return 'done';
+  if (c.status === 'analyzing') return now - new Date(c.created_at).getTime() > STUCK_MS ? 'stuck' : 'analyzing';
+  if (c.status === 'failed') return 'failed';
+  if (c.status === 'duplicate') return 'duplicate';
+  if (c.candidates.some((x) => x.state === 'pending')) return 'pending';
+  if (c.candidates.some((x) => x.state === 'saved')) return 'auto_saved';
+  return 'done';
+}
+
+/** 배지·홈 버튼: 사용자가 봐야 하는 것 (분석 중은 제외) */
+export function needsAttention(s: InboxState): boolean {
+  return s === 'pending' || s === 'failed' || s === 'stuck' || s === 'duplicate' || s === 'auto_saved';
+}
+
+const CAPTURE_COLUMNS =
+  'id, source, raw_text, image_path, source_app, status, error, created_at, analyzed_at, reviewed_at, dismissed_at, ' +
+  'candidates(id, position, expression, base_form, pos, cefr_level, article, recommended, is_easy, senses, context_sentence, state)';
+
+export async function fetchInbox(): Promise<Capture[]> {
+  const { data, error } = await supabase
+    .from('captures')
+    .select(CAPTURE_COLUMNS)
+    .is('reviewed_at', null)
+    .is('dismissed_at', null)
+    .order('created_at', { ascending: false })
+    .limit(50);
+  if (error) throw error;
+  return (data as unknown as Capture[]).map(sortCandidates);
+}
+
+export async function fetchCapture(id: string): Promise<Capture | null> {
+  const { data, error } = await supabase.from('captures').select(CAPTURE_COLUMNS).eq('id', id).maybeSingle();
+  if (error) throw error;
+  return data ? sortCandidates(data as unknown as Capture) : null;
+}
+
+function sortCandidates(c: Capture): Capture {
+  return { ...c, candidates: [...(c.candidates ?? [])].sort((a, b) => a.position - b.position) };
+}
+
+/** 검토 끝 표시 (F7 '확인', 자동 저장 확인) */
+export async function markReviewed(id: string) {
+  const { error } = await supabase.from('captures').update({ reviewed_at: new Date().toISOString() }).eq('id', id);
+  if (error) throw error;
+}
+
+/** 목록에서 지우기 (실패한 것 등) */
+export async function dismiss(id: string) {
+  const { error } = await supabase.from('captures').update({ dismissed_at: new Date().toISOString() }).eq('id', id);
+  if (error) throw error;
+}
+
+export async function retryAnalysis(id: string): Promise<string | null> {
+  const { error } = await supabase.functions.invoke('analyze', { body: { capture_id: id } });
+  return error ? error.message : null;
+}
+
+// /confirm (supabase/functions/_shared/confirm.ts Selection과 같은 모양)
+export interface SelectionSense {
+  meaning: string;
+  index?: number | null;
+  matched_sense_id?: string | null;
+}
+export interface Selection {
+  candidate_id?: string | null;
+  expression: string;
+  base_form?: string | null;
+  context_sentence?: string | null;
+  senses: SelectionSense[];
+  edited?: boolean;
+}
+export interface ConfirmItem {
+  expression_id: string;
+  expression: string;
+  outcome: 'new' | 'new_sense' | 'resaved';
+  senses: { sense_id: string; meaning: string; outcome: 'new' | 'resaved' }[];
+}
+
+export async function confirm(captureId: string, items: Selection[]): Promise<ConfirmItem[]> {
+  const { data, error } = await supabase.functions.invoke('confirm', { body: { capture_id: captureId, items } });
+  if (error) throw error;
+  return (data as { items: ConfirmItem[] }).items;
+}
+
+/** 지난 문맥 보기 (7-2) */
+export async function fetchContexts(expressionId: string) {
+  const { data, error } = await supabase
+    .from('contexts')
+    .select('id, sentence, source, source_app, saved_at, senses(meaning)')
+    .eq('expression_id', expressionId)
+    .order('saved_at', { ascending: false })
+    .limit(20);
+  if (error) throw error;
+  return data as unknown as {
+    id: string;
+    sentence: string | null;
+    source: string;
+    source_app: string | null;
+    saved_at: string;
+    senses: { meaning: string } | null;
+  }[];
+}
+
+/** 매칭된 기존 뜻의 표현 id (7-2 지난 문맥 보기용) */
+export async function expressionIdOfSense(senseId: string): Promise<string | null> {
+  const { data } = await supabase.from('senses').select('expression_id').eq('id', senseId).maybeSingle();
+  return data?.expression_id ?? null;
+}
+
+export async function imageUrl(path: string): Promise<string | null> {
+  const { data } = await supabase.storage.from('captures').createSignedUrl(path, 600);
+  return data?.signedUrl ?? null;
+}
+
+export function relativeTime(iso: string, now = Date.now()): string {
+  const m = Math.round((now - new Date(iso).getTime()) / 60000);
+  if (m < 1) return '방금';
+  if (m < 60) return `${m}분 전`;
+  const h = Math.round(m / 60);
+  if (h < 24) return `${h}시간 전`;
+  return `${Math.round(h / 24)}일 전`;
+}
+
+export function errorText(code: string | null): string {
+  switch (code) {
+    case 'no_expressions':
+      return '저장할 표현을 찾지 못했어요.';
+    case 'unsupported_image_type':
+      return '이 이미지는 읽을 수 없어요.';
+    case 'llm_missing_api_key':
+      return '분석 서버 설정이 안 돼 있어요. (개발: ANTHROPIC_API_KEY)';
+    default:
+      return '분석하지 못했어요.';
+  }
+}

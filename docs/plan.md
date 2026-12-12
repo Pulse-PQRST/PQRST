@@ -23,13 +23,18 @@
 | `analyze` + 다시 시도 | ✅ 구현. Haiku 5.5(effort high) 1회 + 뜻 매칭 보조(low), 첫 AI 문제 생성, 중복 자동 재저장·자동 저장. 단위 테스트 10개 | `feat/analyze` · `supabase/functions/_shared/analyze.ts`, `_shared/prompts/`, `functions/analyze/` |
 | `/confirm` + RPC v1 | ✅ 구현. 검토 확정·새 뜻·재저장(Again)을 RPC 한 번에. RPC DB 검사 28개, TS 단위 테스트 11개 | `feat/analyze` · `functions/confirm/`, `_shared/confirm.ts`, `migrations/20261213120000_rpc_v1.sql`, `tests/db/rpc_v1.sql` |
 | F1·F2 iOS 공유 확장 | ✅ 코드. `expo-targets` 2.6(SDK 58), 300자 줄이기·자동 닫힘·이미지 축소 업로드·이벤트 큐·capture token. Linux에서 iOS prebuild(확장 타깃·App Group·번들 ID)와 확장 JS 번들 확인. **시뮬레이터 확인 필요** | `feat/F1-share` · `apps/mobile/targets/share/`, `src/lib/capture-client.ts`, `src/lib/share-*.ts` |
+| `/grade` (F6 채점) | ✅ 구현. 규칙(악센트·띄어쓰기 무시) → Haiku low, 작문 피드백 같이, ts-fsrs, 다음 AI 문제 백그라운드 생성. 단위 테스트 7개 | `feat/app-flows` · `functions/grade/`, `_shared/grade.ts`, `_shared/prompts/grade_v1.ts`·`next_item_v1.ts` |
+| 앱 화면 F0·F5·F6·F7·F8·F9 + 앱 안 추가 | ✅ 코드. 온보딩 5단계, 검토 탭(배지·다시 시도·뜻 고르기·직접 입력·7-2), 퀴즈(플래시카드·빈칸·작문·결과), 로컬 알림, 저장 목록·표현 상세·뜻 추가, 설정, 홈(streak·붙여넣기·사진). 타입·린트·iOS 번들 통과. **시뮬레이터 확인 필요** | `feat/app-flows` · `apps/mobile/src/app/`, `src/lib/` |
+| F3 JSON 가져오기 · F4 즉석 질문 | ⏸ 빼는 순서대로 안 함 (Should) | — |
 
-PR은 쌓인 순서대로: `feat/db-migration-v1` → `main`, `feat/capture-function` → `feat/db-migration-v1`, `feat/app-skeleton-ci` → `feat/capture-function`, `feat/analyze` → `feat/app-skeleton-ci`, `feat/F1-share` → `feat/analyze`. CI 파일은 `feat/app-skeleton-ci`부터 있어서 그 PR에서 처음 돈다.
+PR은 쌓인 순서대로: `feat/db-migration-v1` → `main`, `feat/capture-function` → `feat/db-migration-v1`, `feat/app-skeleton-ci` → `feat/capture-function`, `feat/analyze` → `feat/app-skeleton-ci`, `feat/F1-share` → `feat/analyze`, `feat/app-flows` → `feat/F1-share`. CI 파일은 `feat/app-skeleton-ci`부터 있어서 그 PR에서 처음 돈다.
 
 **아직 확인 안 된 것 (12/13 "끝났다는 기준")**
 - [ ] CI 첫 실행 통과 — 실제 Supabase(CLI 3.6.0) 위에서는 아직 한 번도 안 돌려봄
 - [ ] 시뮬레이터에서 앱 실행 — `apps/mobile/README.md` 순서. 홈의 "개발용 연결 확인"에 익명 사용자·학습 언어가 보이면 통과
 - [ ] 시뮬레이터 Safari·사진 앱에서 공유 확장 — `apps/mobile/README.md` "공유 확장" 절 (Linux에선 빌드만 확인됨)
+- [ ] 시뮬레이터 한 바퀴 — 온보딩 → 공유 → 검토 저장 → 퀴즈 → 결과 → 알림 예약 (`apps/mobile/README.md` "한 바퀴 확인")
+- [ ] CI `supabase` 잡 스모크(분석 → 다시 시도 → 저장 → 재저장 → 퀴즈 → 채점 → 완료) 첫 통과
 - [ ] 클라우드 Supabase 프로젝트 생성 → GitHub 저장소 변수 `SUPABASE_PROJECT_REF`·`SUPABASE_PUBLISHABLE_KEY`, 비밀 `SUPABASE_ACCESS_TOKEN`·`SUPABASE_DB_PASSWORD` (넣기 전까지 deploy 잡은 건너뜀)
 - [ ] Anthropic API 키 → `supabase secrets set ANTHROPIC_API_KEY=...` — 없으면 분석이 `failed`(`llm_missing_api_key`)로 끝남. 로컬은 `supabase/functions/.env`에 `ANTHROPIC_API_KEY=` (커밋 금지)
 - [ ] 실제 Haiku로 추출 품질 확인 — 키 넣고 `SMOKE_EXPECT_LLM=1 ./supabase/scripts/smoke-capture.sh`, 평가 문장 30개(H2)

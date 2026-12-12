@@ -1,0 +1,101 @@
+// profiles 행 (학습 언어·레벨·자동 저장·알림 설정·streak) — 앱 전체에서 같이 쓴다
+import { createContext, type ReactNode, useCallback, useContext, useEffect, useState } from 'react';
+
+import { supabase } from './supabase';
+
+export interface NotificationSettings {
+  enabled: boolean;
+  skipped: boolean;
+  study_time: string | null; // "HH:MM", null이면 최근 학습 시간으로 계산 (schema.md D6)
+  nudge_time: string; // 재촉 알림 "21:00"
+  quiet: [string, string]; // MVP 고정 ["23:00","08:00"]
+}
+
+export interface Profile {
+  id: string;
+  native_lang: string;
+  target_lang: string | null;
+  level: string;
+  auto_save: boolean;
+  notification_settings: NotificationSettings;
+  timezone: string;
+  streak_days: number;
+  last_study_date: string | null;
+  onboarded_at: string | null;
+}
+
+type ProfileState =
+  { status: 'loading' } | { status: 'ready'; profile: Profile } | { status: 'error'; message: string };
+
+const Ctx = createContext<{
+  state: ProfileState;
+  refresh: () => Promise<void>;
+  update: (patch: Partial<Omit<Profile, 'id'>>) => Promise<string | null>;
+}>({ state: { status: 'loading' }, refresh: async () => {}, update: async () => null });
+
+const COLUMNS =
+  'id, native_lang, target_lang, level, auto_save, notification_settings, timezone, streak_days, last_study_date, onboarded_at';
+
+export function ProfileProvider({ userId, children }: { userId: string; children: ReactNode }) {
+  const [state, setState] = useState<ProfileState>({ status: 'loading' });
+
+  const refresh = useCallback(
+    () =>
+      Promise.resolve(supabase.from('profiles').select(COLUMNS).eq('id', userId).maybeSingle()).then(
+        ({ data, error }) => {
+          if (error) setState({ status: 'error', message: error.message });
+          else if (!data) setState({ status: 'error', message: 'profiles 행이 없어요 (가입 트리거 확인).' });
+          else setState({ status: 'ready', profile: data as Profile });
+        },
+      ),
+    [userId],
+  );
+
+  const update = useCallback(
+    async (patch: Partial<Omit<Profile, 'id'>>) => {
+      const { data, error } = await supabase.from('profiles').update(patch).eq('id', userId).select(COLUMNS).single();
+      if (error) return error.message;
+      setState({ status: 'ready', profile: data as Profile });
+      return null;
+    },
+    [userId],
+  );
+
+  useEffect(() => {
+    refresh();
+  }, [refresh]);
+
+  return <Ctx.Provider value={{ state, refresh, update }}>{children}</Ctx.Provider>;
+}
+
+export function useProfileState() {
+  return useContext(Ctx);
+}
+
+/** ready 상태 아래에서만 */
+export function useProfile() {
+  const { state, refresh, update } = useContext(Ctx);
+  if (state.status !== 'ready') throw new Error('useProfile은 프로필을 불러온 뒤에만 쓸 수 있어요.');
+  return { profile: state.profile, refresh, update };
+}
+
+export const LANGUAGES: { code: string; label: string; flag: string }[] = [
+  { code: 'en', label: '영어', flag: '🇺🇸' },
+  { code: 'es', label: '스페인어', flag: '🇪🇸' },
+  { code: 'fr', label: '프랑스어', flag: '🇫🇷' },
+  { code: 'de', label: '독일어', flag: '🇩🇪' },
+  { code: 'ja', label: '일본어', flag: '🇯🇵' },
+];
+
+export const LEVELS: { code: string; label: string; sub: string }[] = [
+  { code: 'A1', label: '처음이에요', sub: '인사, 간단한 단어' },
+  { code: 'A2', label: '기초', sub: '짧은 일상 대화' },
+  { code: 'B1', label: '중급', sub: '익숙한 주제는 이해해요' },
+  { code: 'B2', label: '중상급', sub: '뉴스·영상 대부분 이해해요' },
+  { code: 'C1', label: '고급', sub: '복잡한 글도 읽어요' },
+  { code: 'C2', label: '원어민 수준', sub: '' },
+];
+
+export function languageOf(code: string | null | undefined) {
+  return LANGUAGES.find((l) => l.code === code);
+}
