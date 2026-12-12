@@ -34,9 +34,11 @@ PR은 쌓인 순서대로: `feat/db-migration-v1` → `main`, `feat/capture-func
 - [ ] 시뮬레이터에서 앱 실행 — `apps/mobile/README.md` 순서. 온보딩 첫 화면이 뜨면 익명 로그인 → profiles 트리거 → RLS 조회까지 동작 (설정 탭 "계정"에 익명 ID)
 - [ ] 시뮬레이터 Safari·사진 앱에서 공유 확장 — `apps/mobile/README.md` "공유 확장" 절 (Linux에선 빌드만 확인됨)
 - [ ] 시뮬레이터 한 바퀴 — 온보딩 → 공유 → 검토 저장 → 퀴즈 → 결과 → 알림 예약 (`apps/mobile/README.md` "한 바퀴 확인")
-- [ ] CI `supabase` 잡 스모크(분석 → 다시 시도 → 저장 → 재저장 → 퀴즈 → 채점 → 완료) 첫 통과
+- [ ] CI `supabase` 잡 스모크 첫 통과 (같은 스크립트가 클라우드에선 12/13 PASS)
 - [x] 클라우드 Supabase 프로젝트 — `ckddkgjnajlcccfidyok` (PQRST, 서울, Postgres 17, gmail 계정). 12/13 Supabase 커넥터로 마이그레이션 2개 적용(원격 기록 버전을 레포 파일명과 맞춤 → `db push`가 다시 안 돌림), 스키마 지문(컬럼·제약·인덱스·정책·함수 본문)이 로컬과 같음 확인. 익명 로그인 켬. 앱 `apps/mobile/.env`는 이 프로젝트를 가리킴(Docker 없는 Mac용)
-- [ ] Edge Function 4개 배포 — Mac에서 `supabase functions deploy --use-api --project-ref ckddkgjnajlcccfidyok` (Docker 없이), `ANTHROPIC_API_KEY` 비밀값 확인
+- [x] Edge Function 4개 배포 (12/13, Mac CLI `--use-api`) — capture·analyze·confirm·grade 모두 ACTIVE, verify_jwt=false
+- [x] 클라우드 스모크 `smoke-capture.sh` PASS (12/13) — 익명 가입 → 공유·앱 안 텍스트 → 다시 시도 → 직접 입력 저장 → 재저장 → today_quiz → /grade → 세션 완료(streak 1)
+- [ ] **클라우드 `ANTHROPIC_API_KEY` 비밀값 없음** — 스모크 분석 2건이 `failed`(`llm_missing_api_key`). `supabase secrets set --env-file supabase/functions/.env --project-ref ckddkgjnajlcccfidyok` 후 `SMOKE_EXPECT_LLM=1`로 다시
 - [ ] GitHub 저장소 변수 `SUPABASE_PROJECT_REF=ckddkgjnajlcccfidyok`·`SUPABASE_PUBLISHABLE_KEY`, 비밀 `SUPABASE_ACCESS_TOKEN`·`SUPABASE_DB_PASSWORD` (넣기 전까지 deploy 잡은 건너뜀)
 - [ ] Anthropic API 키 → `supabase secrets set ANTHROPIC_API_KEY=...` — 없으면 분석이 `failed`(`llm_missing_api_key`)로 끝남. 로컬은 `supabase/functions/.env`에 `ANTHROPIC_API_KEY=` (커밋 금지)
 - [ ] 실제 Haiku로 추출 품질 확인 — 키 넣고 `SMOKE_EXPECT_LLM=1 ./supabase/scripts/smoke-capture.sh`, 평가 문장 30개(H2)
