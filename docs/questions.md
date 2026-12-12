@@ -27,3 +27,6 @@
 - [ ] (12/13) [capture] 온보딩 전(학습 언어 없음)에 공유하면 — 기본값: `/capture`가 409 `onboarding_required`, 공유 시트는 "앱에서 학습 언어를 먼저 정해 주세요" 안내 / 영향: 공유 확장 문구(F1)
 - [ ] (12/13) [capture] 공유 시트 재시도 — 기본값: 시트가 `client_capture_id`(uuid)를 만들어 보내면 재전송해도 1건만 생김 / 영향: 공유 확장 구현(F1)이 이 값을 만들어야 함
 - [ ] (12/13) [capture] 분석 대기 — 기본값: `analyze`는 아직 빈 함수라 captures가 `analyzing`에 머묾 (12/14 구현) / 영향: 그 전까진 검토 탭에 결과 없음
+- [ ] (12/13) [앱] 하단 탭 구성 — 기본값: 홈 · 검토 · 저장 목록 · 설정 4개, 퀴즈·온보딩은 탭 밖 화면 / 영향: `apps/mobile/src/app/_layout.tsx`만
+- [ ] (12/13) [앱] 세션 저장소 — 기본값: Supabase 권장대로 AsyncStorage(익명 세션만이라 암호화 안 함) / 영향: 정식 로그인을 붙이면 SecureStore 암호화 검토
+- [ ] (12/13) [iOS] 무료 Personal Team의 App Group — 기본값: `group.com.pqrst.app.<APP_VARIANT>`로 사람마다 분리. 시뮬레이터는 서명 검사가 느슨해서, 실기기 서명에서 되는지는 12/14 공유 확장 스파이크에서 확인 / 영향: 안 되면 capture token을 확장과 나눠 쓰는 방식(F1) 변경
