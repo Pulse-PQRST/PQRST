@@ -5,14 +5,25 @@ import { createDeps } from "./deps.ts";
 
 export default {
   async fetch(req: Request): Promise<Response> {
-    // 'user': Authorization의 사용자 JWT (앱 안) / 'publishable:*': apikey 헤더의 publishable 키 (공유 시트)
-    // JWT가 있는데 틀리면 publishable로 내려가지 않고 바로 거절된다 (@supabase/server 동작).
-    const { data: ctx, error } = await createSupabaseContext(req, { auth: ["user", "publishable:*"] });
+    // 1) 모든 호출: apikey 헤더에 우리 publishable 키 (@supabase/server가 timing-safe로 비교)
+    const { data: ctx, error } = await createSupabaseContext(req, { auth: "publishable:*" });
     if (error) return Response.json({ error: "unauthorized" }, { status: error.status ?? 401 });
 
-    const auth: Auth = ctx.authMode === "user" && ctx.userClaims
-      ? { mode: "user", userId: ctx.userClaims.id }
-      : { mode: "publishable" };
+    // 2) 앱 안 호출은 Authorization: Bearer <사용자 JWT>도 보낸다.
+    //    @supabase/server의 'user' 모드는 비대칭 서명 키(kid)만 받아서 로컬 CLI의 HS256 토큰을 거절하므로,
+    //    두 방식을 다 확인하는 supabase-js getClaims를 쓴다 (비대칭이면 JWKS로 로컬 검증, 아니면 Auth 서버 확인).
+    const bearer = req.headers.get("authorization")?.match(/^Bearer\s+(\S+)$/i)?.[1];
+    let auth: Auth = { mode: "publishable" };
+    if (bearer) {
+      // 형식이 깨진 토큰이면 getClaims가 error를 돌려주지 않고 throw한다 → 401로 처리
+      const claims = await ctx.supabaseAdmin.auth.getClaims(bearer)
+        .then(({ data, error }) => (error ? null : data?.claims))
+        .catch(() => null);
+      if (!claims?.sub || claims.role !== "authenticated") {
+        return Response.json({ error: "invalid_jwt" }, { status: 401 });
+      }
+      auth = { mode: "user", userId: claims.sub };
+    }
 
     return handleCapture(req, auth, createDeps(ctx.supabaseAdmin));
   },

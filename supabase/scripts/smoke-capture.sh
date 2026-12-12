@@ -49,7 +49,7 @@ TOKEN=$(curl -sS -X POST "$API/rest/v1/rpc/create_capture_token" \
 echo "ok ${TOKEN:0:8}…"
 
 step "공유 텍스트 (publishable 키 + capture token, JWT 없음) — 두 번 보내도 1건"
-CID=$(uuidgen | tr 'A-Z' 'a-z')
+CID=$( (uuidgen 2>/dev/null || cat /proc/sys/kernel/random/uuid) | tr 'A-Z' 'a-z')
 for i in 1 2; do
   code=$(curl -sS -o /tmp/smoke.out -w '%{http_code}' -X POST "$API/functions/v1/capture" \
     -H "apikey: $KEY" -H "x-capture-token: $TOKEN" -H 'content-type: application/json' \
@@ -61,6 +61,17 @@ step "잘못된 토큰 → 401"
 code=$(curl -sS -o /tmp/smoke.out -w '%{http_code}' -X POST "$API/functions/v1/capture" \
   -H "apikey: $KEY" -H "x-capture-token: pqc_wrong" -H 'content-type: application/json' \
   -d '{"source":"share_text","text":"x"}')
+expect 401 "$code" "$(cat /tmp/smoke.out)"
+
+step "잘못된 JWT → 401"
+code=$(curl -sS -o /tmp/smoke.out -w '%{http_code}' -X POST "$API/functions/v1/capture" \
+  -H "apikey: $KEY" -H "authorization: Bearer not.a.jwt" -H 'content-type: application/json' \
+  -d '{"source":"in_app_text","text":"x"}')
+expect 401 "$code" "$(cat /tmp/smoke.out)"
+
+step "apikey 없음 → 401"
+code=$(curl -sS -o /tmp/smoke.out -w '%{http_code}' -X POST "$API/functions/v1/capture" \
+  -H "x-capture-token: $TOKEN" -H 'content-type: application/json' -d '{"source":"share_text","text":"x"}')
 expect 401 "$code" "$(cat /tmp/smoke.out)"
 
 step "300자 초과 → 422"

@@ -1,9 +1,9 @@
 // POST /capture — 공유 시트·앱 안 입력 1건을 받아 captures 행을 만들고 202로 바로 응답한다.
 // 분석(analyze)은 응답 뒤 백그라운드에서 돈다 (plan.md §3).
 //
-// 인증 (CLAUDE.md: 새 키는 apikey 헤더, 호출자는 코드에서 확인)
-//   - 앱 안:     Authorization: Bearer <사용자 JWT>                 → source in_app_text · in_app_image
-//   - 공유 시트: apikey: <publishable> + X-Capture-Token: pqc_…     → source share_text · share_image
+// 인증 (CLAUDE.md: 새 키는 apikey 헤더, 호출자는 코드에서 확인) — 둘 다 apikey: <publishable> 필수
+//   - 앱 안:     + Authorization: Bearer <사용자 JWT>   → source in_app_text · in_app_image
+//   - 공유 시트: + X-Capture-Token: pqc_…               → source share_text · share_image
 //
 // 요청 본문
 //   - 텍스트: application/json   { source, text, source_app?, client_capture_id? }
