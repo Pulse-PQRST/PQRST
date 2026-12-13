@@ -88,8 +88,10 @@ select pg_temp.check('sync: switching language keeps that language''s level',
   (select level from public.user_languages where lang = 'es') = 'A1');
 
 -- 쓰기 권한 회수 · 서버 전용 테이블
+set local role service_role;   -- v3부터 표현·뜻은 서버가 씀
 insert into public.expressions (id, lang, text) values ('e0000000-0000-0000-0000-000000000001', 'en', 'transparency');
 insert into public.senses (id, expression_id, meaning) values ('50000000-0000-0000-0000-000000000001', 'e0000000-0000-0000-0000-000000000001', '투명성');
+set local role authenticated;
 select pg_temp.expect_fail('app cannot insert cards', $q$insert into public.cards (sense_id) values ('50000000-0000-0000-0000-000000000001')$q$);
 select pg_temp.expect_fail('app cannot update cards', $q$update public.cards set reps = 1$q$);
 select pg_temp.expect_fail('app cannot insert review_logs',
@@ -167,7 +169,8 @@ select pg_temp.check('#23: in-context sense keeps its saved-context quiz',
     where s.meaning = '명료함' and q.type = 'cloze_saved' and q.context_id is not null) = 1);
 select pg_temp.check('#23: N번 저장함 (by capture) = 1',
   (select count(distinct coalesce(ctx.capture_id, ctx.id)) from public.contexts ctx
-     join public.expressions e on e.id = ctx.expression_id where e.text = 'clarity') = 1);
+     join public.senses s on s.id = ctx.sense_id join public.expressions e on e.id = s.expression_id
+    where e.text = 'clarity') = 1);
 select pg_temp.check('#23: missing in_context counts as in context (manual·resave)',
   (select (:'r1'::jsonb -> 'items' -> 0 ->> 'outcome') = 'new'));
 

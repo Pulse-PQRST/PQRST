@@ -208,3 +208,31 @@ plan.md §12-C·D·I-② · §13.3 · §12-A #23 ②. 테스트 `supabase/tests/
 | **admin 스키마** (새) | 관리자 웹 집계 view 자리. usage·select는 service_role만. 로컬 `config.jsonc` `api.schemas`에 추가, **클라우드는 대시보드 Exposed schemas에 따로 추가** |
 | apply_confirm (#23 ②) | `senses[].in_context`(없으면 true). false면 `contexts.sentence = null`, 그 뜻의 `uses_context` 문제는 안 만듦. 문맥 행은 남김(출처·`capture_id` → D4로 세도 1번). 기존 데이터도 같은 기준으로 정리(문장 null, 그 문맥 문제 삭제, 플래시카드 힌트 제거) |
 | **evaluate_level(user, lang)** (새) | 적응형 레벨 — `level_auto` 언어만. 최근 채점(rule·llm) 30개 정답률·현재 레벨 이상 카드 정답률·쉬운 단어 펼쳐 저장한 비율로 한 단계 올림·내림(A1~B2), 쿨다운 7일 + 새 채점 20개. 바뀌면 `level_changed` 이벤트. service_role만 — `/grade` 세션 완료에서 호출은 plan §12 순서 7 |
+
+
+## 8. 마이그레이션 v3 (12/13, `20261213180000_v3_lang_fk.sql`)
+
+plan.md §14 (5차 결정). 테스트 `supabase/tests/db/v3.sql` (37개) — 이전 테스트(`schema_v1`·`rpc_v1`·`v2`)도 v3 쓰기 규칙에 맞춰 학습 데이터는 service_role로 만들도록 고침.
+
+| 바뀐 것 | 내용 |
+| --- | --- |
+| **FK 한 칸으로** (§14.4) | `candidates.capture_id`, `senses.expression_id`, `contexts.sense_id`·`capture_id`, `cards.sense_id`, `quiz_items.sense_id`·`context_id`, `review_logs.card_id`·`quiz_item_id`·`session_id`. cascade·set null 동작은 v1 그대로. FK 대상용 `unique (id, user_id)`·`unique (id, expression_id, user_id)` 삭제. §6 "복합 FK로 사용자 섞임 방지"는 이제 아래 쓰기 규칙 + RPC 소유 확인 + 테스트가 맡음 |
+| contexts | `expression_id` **삭제**(뜻을 거쳐 찾음 — D4 'N번 저장함'은 `senses → contexts`로 셈), `translation`(문장 번역), `is_truncated`(잘린 문장 → 저장 문맥 문제 b·d 안 만듦) |
+| senses | `article` → **`grammar jsonb`**(기존 값은 `{"article": …}`), `reading`(ja 히라가나 · zh 성조 병음, 뜻마다), `tip` |
+| expressions · candidates | `kind` (`word`·`phrase`·`idiom`) |
+| candidates | `context_translation`·`context_truncated` 추가, `article`·`cefr_level` 삭제 → `senses` jsonb 안으로: `[{meaning, reading, cefr, grammar, tip, in_context, matched_sense_id}]` (기존 행은 옮김) |
+| `normalize_expression` | NFC → **NFKC**(전각·반각 같게, 악센트는 그대로 — D3). `norm_key` generated 칸은 다시 만들어 값 재계산(유일 인덱스 포함). TS `normalizeExpression`도 같이 |
+| **쓰기 규칙** | 읽기는 RLS, 쓰기는 service_role(Edge Function)·security definer RPC. authenticated는 `captures`·`candidates`·`expressions`·`senses`·`contexts`·`quiz_items`·`quiz_sessions`의 insert·update·delete 회수 후 **칸 단위만**: `expressions(deleted_at)`·`senses(meaning)`·`captures(reviewed_at, dismissed_at)` update, `quiz_sessions` insert. `profiles` update·`events` insert·`user_languages`·`capture_tokens`(RPC)는 그대로 |
+| apply_confirm | item `kind`·`translation`·`is_truncated`, sense `grammar`·`reading`·`tip`·`cefr_level`(이상값은 null). 잘린 문장이면 문장·번역은 저장하고 `uses_context` 문제는 안 만듦. AI 문제(c·e)는 payload에 없음 — 저장 뒤 백그라운드(#28) |
+| add_sense | `(expression, meaning, example default null)` — 예문이 있으면 `contexts`(source `manual`) 1행 + 플래시카드 힌트. 2인자 버전은 지움(앱이 contexts에 직접 쓰던 9-4 예문 추가를 옮김) |
+| today_quiz | `article` 대신 `grammar`·`reading`·`tip`·`context_translation` (옛 앱 호환으로 `article` = `grammar.article`도 같이) |
+| complete_quiz_session | security definer + `auth.uid()` 소유 확인 (quiz_sessions update 회수 뒤에도 동작) |
+
+**grammar 키 (언어별, CHECK 없음 — 앱은 아는 키만 읽음)**
+
+| 언어 | 키 |
+| --- | --- |
+| es·fr·de·it·pt 등 성이 있는 언어 (명사) | `gender` (`m`·`f`·`n`), `article` (el·la·der·die·das…), `plural` |
+| ja | `verb_class` (`godan`·`ichidan`·`irregular`), 형용사면 `adj_class` (`i`·`na`) |
+| zh | `measure_word` (양사, 예: 个·本) |
+| en 등 | 보통 `{}` |
