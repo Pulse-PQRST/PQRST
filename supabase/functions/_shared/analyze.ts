@@ -100,7 +100,7 @@ export async function runAnalysis(deps: AnalyzeDeps, captureId: string): Promise
 
     // 1. 기존 뜻 (텍스트일 때만 미리 조회)
     const preSaved = capture.raw_text
-      ? await deps.findSaved(capture.user_id, capture.lang, ngrams(capture.raw_text))
+      ? await deps.findSaved(capture.user_id, capture.lang, ngrams(capture.raw_text, 4, 400, capture.lang))
       : [];
     const existing = preSaved.flatMap((e) =>
       e.senses.map((s) => ({ sense_id: s.id, expression: e.text, meaning: s.meaning }))

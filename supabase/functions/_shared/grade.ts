@@ -6,7 +6,7 @@
 import type { SupabaseClient } from "@supabase/supabase-js";
 import type { CallClaude } from "./anthropic.ts";
 import { type CardRow, type Grade, Rating, review } from "./fsrs.ts";
-import { looseKey } from "./text.ts";
+import { answerKey, looseKey, pinyinKey } from "./text.ts";
 import * as gradeP from "./prompts/grade_v1.ts";
 import * as nextP from "./prompts/next_item_v1.ts";
 
@@ -36,6 +36,8 @@ export interface GradeContext {
   expression: string;
   meaning: string;
   lang: string;
+  /** 뜻의 읽기 (ja 가나 · zh 병음) — 읽기로 맞힌 답에 원래 표기를 같이 보여줄 때 */
+  reading?: string | null;
 }
 
 export interface Verdict {
@@ -71,11 +73,20 @@ export function parseGradeRequest(body: unknown): GradeRequest {
   };
 }
 
-/** 규칙 채점 — 악센트·대소문자·띄어쓰기·문장부호 무시 */
-export function ruleMatch(answer: string, accepted: string[]): { ok: boolean; exact: boolean; match: string | null } {
-  const a = looseKey(answer);
+/**
+ * 규칙 채점 — 악센트·대소문자·띄어쓰기·문장부호·전각/반각 무시 (§14.3)
+ *   ja: 가타카나 = 히라가나, accepted에 읽기(reading)가 들어 있으면 가나로 쓴 답도 정답
+ *   zh: 병음 답은 성조 무시 (xíng = xing2 = xing)
+ */
+export function ruleMatch(
+  answer: string,
+  accepted: string[],
+  lang?: string,
+): { ok: boolean; exact: boolean; match: string | null } {
+  const a = answerKey(answer, lang);
   if (!a) return { ok: false, exact: false, match: null };
-  const hit = accepted.find((x) => looseKey(x) === a) ?? null;
+  const keys = (x: string) => lang === "zh" ? [looseKey(x), pinyinKey(x)] : [looseKey(x)];
+  const hit = accepted.find((x) => keys(x).includes(a)) ?? null;
   return { ok: !!hit, exact: !!hit && hit.normalize("NFC").trim() === answer.normalize("NFC").trim(), match: hit };
 }
 
@@ -108,8 +119,16 @@ export async function judge(ctx: GradeContext, req: GradeRequest, claude: CallCl
   if (!answer) return verdict(false, "rule"); // '모르겠어요'
 
   if (item.type === "cloze_saved" || item.type === "cloze_ai") {
-    const m = ruleMatch(answer, item.accepted_answers);
-    if (m.ok) return verdict(true, "rule", { correct_answer: m.match, spelling_note: m.exact ? null : m.match });
+    const m = ruleMatch(answer, item.accepted_answers, ctx.lang);
+    if (m.ok) {
+      // 읽기(가나·병음)로 맞혔으면 원래 표기(漢字)를 같이 보여줌: "食べる (たべる)"
+      const model = item.model_answer ?? item.accepted_answers[0] ?? m.match;
+      const byReading = !!ctx.reading && m.match === ctx.reading && model !== m.match;
+      return verdict(true, "rule", {
+        correct_answer: byReading ? model : m.match,
+        spelling_note: byReading ? `${model} (${ctx.reading})` : m.exact ? null : m.match,
+      });
+    }
     if (!claude) return verdict(false, "rule");
     try {
       const input: gradeP.GradeInput = {
@@ -195,7 +214,7 @@ export async function loadContext(admin: SupabaseClient, userId: string, req: Gr
   if (e2) throw e2;
   if (!card || card.sense_id !== item.sense_id) throw new GradeError(404, "card_not_found");
   const { data: sense, error: e3 } = await admin.from("senses")
-    .select("meaning, expressions(text, base_form, lang)").eq("id", item.sense_id).single();
+    .select("meaning, reading, expressions(text, base_form, lang)").eq("id", item.sense_id).single();
   if (e3) throw e3;
   // deno-lint-ignore no-explicit-any
   const ex = (sense as any).expressions;
@@ -205,6 +224,7 @@ export async function loadContext(admin: SupabaseClient, userId: string, req: Gr
     expression: ex.base_form ?? ex.text,
     meaning: sense.meaning,
     lang: ex.lang,
+    reading: (sense as { reading?: string | null }).reading ?? null,
   };
 }
 
