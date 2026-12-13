@@ -789,6 +789,23 @@ export function EmptyState({
   );
 }
 
+/** 목록 자리 로딩 — 스피너를 EmptyState 아이콘과 같은 자리에 (언어를 바꿀 때 스피너 → 빈 화면/목록으로 자리가 안 튀게, #26) */
+export function LoadingBlock() {
+  return (
+    <View style={[styles.empty, { paddingVertical: 64 }]} accessibilityLabel="불러오는 중">
+      <View style={{ height: 72, justifyContent: 'center' }}>
+        <ActivityIndicator />
+      </View>
+    </View>
+  );
+}
+
+/** 글자 자리 로딩 막대 — 결과가 숫자든 빈 상태 문구든 미리 단정하지 않게 (#25) */
+export function Skeleton({ width, height, style }: { width: number | `${number}%`; height: number; style?: ViewStyle }) {
+  const c = useColors();
+  return <View style={[{ width, height, borderRadius: 6, backgroundColor: c.fillPressed }, style]} />;
+}
+
 export function Center({ children }: { children: ReactNode }) {
   return <View style={styles.center}>{children}</View>;
 }

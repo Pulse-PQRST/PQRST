@@ -2,9 +2,9 @@
 //   언어 칩(학습 언어들) → 검색(표현·뜻·문맥, 표현 일치가 맨 위) → 'N개' + 정렬 → 표현 목록(다음 복습 '내일·3일 후')
 import { router, useFocusEffect } from 'expo-router';
 import { useCallback, useMemo, useState } from 'react';
-import { ActivityIndicator, Pressable, RefreshControl, ScrollView, StyleSheet, View } from 'react-native';
+import { Pressable, RefreshControl, ScrollView, StyleSheet, View } from 'react-native';
 
-import { Chip, EmptyState, ErrorText, Icon, Input, ListItem, T, TopBar, useColors } from '@/components/ui';
+import { Chip, EmptyState, ErrorText, Icon, Input, ListItem, LoadingBlock, T, TopBar, useColors } from '@/components/ui';
 import {
   dueLabel,
   fetchLibrary,
@@ -144,7 +144,7 @@ export default function Library() {
 
         <View style={{ zIndex: 0 }}>
           {error && <ErrorText>{error}</ErrorText>}
-          {!list && !error && <ActivityIndicator style={{ marginTop: 24 }} />}
+          {!list && !error && <LoadingBlock />}
           {list && !shown.length && (
             query.trim() ? (
               <EmptyState symbol="magnifyingglass" title="찾는 표현이 없어요" />

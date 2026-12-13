@@ -21,6 +21,7 @@ import {
   Page,
   Radio,
   Sheet,
+  Skeleton,
   T,
   useColors,
   useToast,
@@ -115,14 +116,15 @@ export default function Home() {
         {/* 로딩·숫자·빈 상태가 같은 두 줄 틀 — 언어를 바꿀 때 블럭 높이가 안 바뀌어 아래가 안 움직임 (plan.md §12-A #21) */}
         <View style={styles.quizLines}>
           {quiz === null ? (
-            <>
-              <T style={[styles.bigNumber, { color: c.hint }]} accessibilityLabel="불러오는 중">
-                –문제
-              </T>
-              <T v="text" style={{ color: c.hint }}>
-                복습 – · 새 카드 –
-              </T>
-            </>
+            // 결과(숫자 / '오늘은 쉬어요')를 미리 단정하지 않는 회색 막대 두 줄 — 줄 높이는 그대로 (#25)
+            <View style={{ gap: 4 }} accessibilityLabel="불러오는 중">
+              <View style={styles.skeletonLine34}>
+                <Skeleton width={96} height={24} />
+              </View>
+              <View style={styles.skeletonLine19}>
+                <Skeleton width={150} height={14} />
+              </View>
+            </View>
           ) : quiz.total ? (
             <>
               <T style={styles.bigNumber}>{quiz.total}문제</T>
@@ -324,6 +326,8 @@ const styles = StyleSheet.create({
   streak: { flexDirection: 'row', alignItems: 'center', padding: 20 },
   bigNumber: { fontSize: 28, fontWeight: '700', lineHeight: 34 },
   quizLines: { minHeight: 57, gap: 4, justifyContent: 'center' },
+  skeletonLine34: { height: 34, justifyContent: 'center' },
+  skeletonLine19: { height: 19, justifyContent: 'center' },
   quizEmptyTitle: { lineHeight: 34 },
   inputRow: { flexDirection: 'row', alignItems: 'center', gap: 8 },
   seeAll: { minHeight: 44, justifyContent: 'center', alignSelf: 'flex-end' },
