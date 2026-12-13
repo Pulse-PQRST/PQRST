@@ -28,7 +28,7 @@
 | F3 JSON 가져오기 · F4 즉석 질문 | ⏸ 빼는 순서대로 안 함 (Should) | — |
 | 백엔드 위치 결정 | ✅ 12/13 결정: 함수는 Supabase 유지, 웹·관리자는 이후 Vercel(화면만) — §3.3 | — |
 | 와이어프레임 v3 화면 | ✅ 코드 커밋 (12/13 오후, 로컬) | `feat/ui-wireframe-v3` |
-| 3차 피드백 29건 (시뮬레이터 확인 + Figma 댓글 대조) | ✅ 코드 — §12 순서 0~8 전부 (12/13 17시 세션: 2.8·4~8). 타입·린트·`npm test` 19개·iOS JS 번들 통과. **시뮬레이터 확인 필요**, 마이그레이션 v2는 **클라우드 적용 전** | `feat/feedback-3` (`feat/ui-wireframe-v3` 위, 로컬 커밋·푸시 전) |
+| 3차 피드백 29건 (시뮬레이터 확인 + Figma 댓글 대조) | ✅ 코드 — §12 순서 0~8 전부 (12/13 17시 세션: 2.8·4~8). 타입·린트·`npm test` 19개·iOS JS 번들 통과. **시뮬레이터 확인 필요**, 마이그레이션 v2·v3·admin view는 **클라우드 적용됨(12/13 17시)**, 함수 재배포는 남음(§11) | `feat/feedback-3` (`feat/ui-wireframe-v3` 위, 로컬 커밋·푸시 전) |
 | 관리자 웹·운영 지표·LLM 비용 | ✅ 코드 — §13.6 순서 1~5 (12/13 17시): `llm_calls` 기록·하루 상한, 이벤트 3개+α, 검토 뜻 수정, admin view 19개, `apps/web`(Next.js 16) 타입·린트·build 통과. **Vercel 연결·관리자 계정·클라우드 적용은 사람 작업** (§11). 순서 6(Should)은 안 함 | `feat/feedback-3` (같은 브랜치에 이어서 — 마이그레이션이 v2·v3에 걸쳐 있어서) |
 | 분석 출력 형식 v2 · 일본어·중국어 · FK 단순화 | ✅ 코드 — §14.7 순서 1~4 (12/13 17시): 마이그레이션 v3·`text.ts`·`extract_v2`(medium)·저장 뒤 첫 AI 문제·앱 표시. DB 테스트 162개·deno 64개. 순서 5(클라우드: 학습 데이터 비우기 → v2·v3·admin view 적용 → 함수 재배포)·6(ja·zh 평가)은 남음 | `feat/feedback-3` |
 
@@ -319,7 +319,8 @@ PQRST/
 - [ ] Vercel 프로젝트 만들고 GitHub 레포 연결(Root Directory `apps/web`), env 3개 (§13.4, `apps/web/README.md`)
 - [ ] 관리자 계정(이메일) 만들고 `app_metadata.role = 'admin'` 지정 (SQL은 `apps/web/README.md`)
 - [ ] 클라우드 대시보드 → Data API → Exposed schemas에 `admin` 추가 (관리자 웹이 view를 읽음)
-- [ ] §14.7 순서 5 클라우드 적용 — 학습 데이터 비우기(되돌릴 수 없음) → 마이그레이션 v2·v3·admin view → 함수 5개 재배포(`define` 새로) → `SMOKE_EXPECT_LLM=1` 스모크
+- [x] §14.7 순서 5 클라우드 DB (12/13 17시, 현우 승인, Supabase 커넥터) — 학습 데이터 비움(captures 26·expressions 7·세션 3·채점 6, profiles streak 0 / profiles 4·capture_tokens 3·events 40 남김) → 마이그레이션 v2·v3·admin view·`revoke_trigger_fn` 적용, 원격 기록 버전을 레포 파일명과 맞춤 → **스키마 지문이 로컬과 같음**(함수·제약·인덱스·정책·권한·칸 권한·admin view 해시 일치)
+- [ ] **함수 5개 재배포 — 지금 클라우드는 새 DB + 옛 함수라 분석·저장이 실패함.** Mac 터미널에서 `cd ~/Projects/PQRST && supabase functions deploy --project-ref ckddkgjnajlcccfidyok --use-api` (capture·analyze·confirm·grade + 새 `define`, `config.jsonc`가 모두 verify_jwt=false). 이 환경에선 supabase.com API가 막혀 커넥터로 소스 380KB를 손으로 옮겨야 해서 안 함 → 그다음 `SMOKE_EXPECT_LLM=1 ./supabase/scripts/smoke-capture.sh`(클라우드 URL·publishable 키)
 - [ ] 앱 다시 빌드 (`npx expo run:ios`) — 이번 세션 화면이 `@expo/ui`(SwiftUI 슬라이더·시간 휠·순서 바꾸기 목록)를 처음 써서 네이티브 빌드가 새로 필요
 - [ ] 팀 공지: 발표 끝날 때까지 앱 삭제 금지 (§13.5)
 - [ ] §12 3차 피드백 "확인할 것" 11건 답 (없으면 추천안대로 진행)
@@ -636,7 +637,7 @@ alter table public.profiles
 | 2.6 ✅ 코드 | B #22 5-2 표현 고르기 뜻 문구·안내 줄 삭제·후보 행 한 줄 (12/13 추가) | 5-2에 개발 메모 문구 없음, 후보 행이 펼쳐도 한 줄이고 '뜻 N개'가 보임 |
 | 2.7 ✅ 코드 | A #23 ① 'N번 저장함' 캡처 단위로 세기 · G #24 토스트 하단(탭 막대·footer·키보드 위) (12/13 추가) | 뜻 2개 저장해도 '1번 저장함'. 토스트가 탭 막대·키보드·하단 버튼에 안 가림 |
 | 2.8 ✅ 코드 | B #29 6-5 결과 화면 섹션 간격·틀린 문제 행에 뜻 (12/13 추가) | 요약·틀린 문제·오늘 본 표현이 간격으로 갈라져 보임, 틀린 문제 행에 뜻이 보임 |
-| 3 ✅ 코드 · ⏳ 클라우드 적용(§14.7 순서 5에서 v3와 같이) | C 마이그레이션 v2 `(high)` + `analyze` 레벨 조회 + §13.3 (`llm_calls`·권한 회수·`admin` 스키마) + #23 ② 다른 뜻 문맥 문장 null | 로컬 DB 테스트(RLS·기존 행 옮기기·권한 회수) 통과, 클라우드 적용, `schema.md` 갱신 |
+| 3 ✅ 코드 · ✅ 클라우드 DB(12/13 17시) | C 마이그레이션 v2 `(high)` + `analyze` 레벨 조회 + §13.3 (`llm_calls`·권한 회수·`admin` 스키마) + #23 ② 다른 뜻 문맥 문장 null | 로컬 DB 테스트(RLS·기존 행 옮기기·권한 회수) 통과, 클라우드 적용, `schema.md` 갱신 |
 | 4 ✅ 코드 | C·D 화면 (0-2 언어별, 설정 언어·레벨·알림 시간·받지 않을 시간) | 앱 재설치 없이 설정이 DB에서 다시 불러와짐, 알림 예약 목록이 설정과 맞음 |
 | 5 ✅ 코드 | E 슬라이더 | 6칸 이동, 손 뗀 값이 홈 '오늘의 퀴즈' 문제 수에 반영 |
 | 6 ✅ 코드 | H #19 `define` 함수 + 5-4 연결 (`llm_calls` 기록이 있어야 해서 순서 3 뒤) | 후보에 없는 표현을 직접 넣으면 뜻이 자동으로 채워짐, 실패 시 직접 입력으로 넘어감, `llm_calls`에 `define` 행 |
@@ -939,7 +940,7 @@ v2(`20261213160000`)는 코드·로컬 테스트가 끝났고 클라우드 적�
 | 2 ✅ | `text.ts` (NFKC·n-gram·`looseKey`·가나·병음) | deno 테스트: が≠か, たべる = 食べる(reading), xing2 = xíng, 中文 문장에서 n-gram으로 기존 표현 찾음 |
 | 3 ✅ 코드 | `extract_v2`(씨앗 없이, effort **medium** — #28)·`analyze`·`confirm`(저장 뒤 첫 AI 문제 백그라운드 생성, `quiz_items_v1` — #28)·`grade` | deno 테스트 통과, 로컬에서 es·ja·zh 문장 하나씩 분석 → 검토 → 저장 |
 | 4 ✅ 코드 | 앱 select·표시 | 타입·린트 통과, 시뮬레이터에서 성 표기·읽기·tip·문맥 번역이 보임 |
-| 5 | 클라우드: 학습 데이터 비우기 → v2·v3 적용 → 함수 재배포 → 스모크 | `SMOKE_EXPECT_LLM=1` 스모크 PASS, 스키마 지문이 로컬과 같음 |
+| 5 ✅ DB · ⏳ 함수·스모크 | 클라우드: 학습 데이터 비우기 → v2·v3 적용 → 함수 재배포 → 스모크 | `SMOKE_EXPECT_LLM=1` 스모크 PASS, 스키마 지문이 로컬과 같음 |
 | 6 | ja·zh 평가 문장 몇 개 (`eval-hard-words.sh`에 추가) | 읽기·뜻 매칭·채점(가나·병음) 결과를 `questions.md` [analyze] 품질에 기록 · #28: high·medium 분석 시간·품질 비교(`llm_calls.latency_ms`), 문장 하나 5초 이하 목표 |
 
 ### 14.8 확인할 것 (답 없으면 기본값대로)
