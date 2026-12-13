@@ -112,25 +112,35 @@ export default function Home() {
         <T v="meta" style={{ fontSize: 13 }}>
           오늘의 퀴즈
         </T>
-        {quiz === null ? (
-          <ActivityIndicator style={{ alignSelf: 'flex-start', marginVertical: 8 }} />
-        ) : quiz.total ? (
-          <>
-            <T style={styles.bigNumber}>{quiz.total}문제</T>
-            <T v="text" style={{ color: c.sub }}>
-              복습 {quiz.review} · 새 카드 {quiz.fresh}
-            </T>
-          </>
-        ) : (
-          <>
-            <T v="title" style={{ marginVertical: 4 }}>
-              {studiedToday ? '오늘 퀴즈 끝!' : '오늘은 쉬어요'}
-            </T>
-            <T v="text" style={{ color: c.sub }}>
-              복습할 표현이 생기면 여기에 보여요
-            </T>
-          </>
-        )}
+        {/* 로딩·숫자·빈 상태가 같은 두 줄 틀 — 언어를 바꿀 때 블럭 높이가 안 바뀌어 아래가 안 움직임 (plan.md §12-A #21) */}
+        <View style={styles.quizLines}>
+          {quiz === null ? (
+            <>
+              <T style={[styles.bigNumber, { color: c.hint }]} accessibilityLabel="불러오는 중">
+                –문제
+              </T>
+              <T v="text" style={{ color: c.hint }}>
+                복습 – · 새 카드 –
+              </T>
+            </>
+          ) : quiz.total ? (
+            <>
+              <T style={styles.bigNumber}>{quiz.total}문제</T>
+              <T v="text" style={{ color: c.sub }}>
+                복습 {quiz.review} · 새 카드 {quiz.fresh}
+              </T>
+            </>
+          ) : (
+            <>
+              <T v="title" style={styles.quizEmptyTitle}>
+                {studiedToday ? '오늘 퀴즈 끝!' : '오늘은 쉬어요'}
+              </T>
+              <T v="text" style={{ color: c.sub }}>
+                복습할 표현이 생기면 여기에 보여요
+              </T>
+            </>
+          )}
+        </View>
         <View style={{ gap: 8, marginTop: 16 }}>
           <Button title="학습 시작" disabled={!quiz?.total} onPress={() => router.push('/quiz')} />
           <Button
@@ -309,6 +319,8 @@ const styles = StyleSheet.create({
   },
   streak: { flexDirection: 'row', alignItems: 'center', padding: 20 },
   bigNumber: { fontSize: 28, fontWeight: '700', lineHeight: 34 },
+  quizLines: { minHeight: 57, gap: 4, justifyContent: 'center' },
+  quizEmptyTitle: { lineHeight: 34 },
   inputRow: { flexDirection: 'row', alignItems: 'center', gap: 8 },
   seeAll: { minHeight: 44, justifyContent: 'center', alignSelf: 'flex-end' },
   send: { width: 46, height: 44, borderRadius: 999, alignItems: 'center', justifyContent: 'center' },
