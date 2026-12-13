@@ -87,6 +87,13 @@ jobs:
           EXPO_PUBLIC_SUPABASE_URL: http://127.0.0.1:54321
           EXPO_PUBLIC_SUPABASE_PUBLISHABLE_KEY: sb_publishable_ci
         run: npx expo export --platform ios --output-dir /tmp/expo-export
+      # 사용자 웹 (plan.md §11.1) — Vercel과 같은 명령. 웹에서 안 되는 iOS 부품이 섞이면 여기서 깨진다
+      - name: Bundle web
+        env:
+          APP_VARIANT: web
+          EXPO_PUBLIC_SUPABASE_URL: http://127.0.0.1:54321
+          EXPO_PUBLIC_SUPABASE_PUBLISHABLE_KEY: sb_publishable_ci
+        run: npx expo export --platform web --output-dir /tmp/expo-web && test -f /tmp/expo-web/manifest.json
 
   # 관리자 웹 (plan.md §13.4): 타입·린트·next build. 배포는 Vercel GitHub 연동이 함
   web:
