@@ -22,7 +22,7 @@
 - **iOS 우선.** 개발은 iOS 시뮬레이터(`npx expo run:ios`). Expo Go는 공유 확장이 안 되므로 쓰지 않는다.
 - 공유 시트: 시트 안 UI + 전송 후 원래 앱 복귀가 필요 → `expo-sharing`(앱을 여는 방식) 말고 커스텀 뷰 확장(`expo-share-extension` 또는 `expo-targets`). Expo SDK 호환을 먼저 확인하고 안 되면 SDK 57 고정.
 - 번들 ID: 유료 Apple 계정 없음(Xcode 무료 Personal Team). `app.config.ts`에서 `APP_VARIANT` 환경변수로 접미사(`com.pqrst.app.<이름>`, App Group도 동일).
-- 원격 푸시 없음(iOS 무료 계정). 분석 완료는 검토 탭 배지로. 복습 알림은 `expo-notifications` 로컬 예약.
+- 원격 푸시 없음(iOS 무료 계정). 분석 완료는 홈 탭 배지로(검토 목록은 홈 버튼으로 들어가는 화면). 복습 알림은 `expo-notifications` 로컬 예약.
 - 백엔드: Supabase (Postgres + RLS, Auth 익명 로그인, Edge Functions, Storage), `supabase/`
 - Supabase 키: 새 키(publishable `sb_publishable_...` / secret `sb_secret_...`)를 쓴다. legacy anon·service_role 키는 쓰지 않는다. 새 키는 `apikey` 헤더로 보내고, Edge Function은 `verify_jwt`에만 기대지 말고 코드에서 호출자를 확인한다.
 - AI: Anthropic API, 모델 `claude-haiku-5-5`. 추출은 effort high 1회 호출, 채점 보조는 low. 프롬프트는 `supabase/functions/_shared/prompts/`에 버전과 함께.

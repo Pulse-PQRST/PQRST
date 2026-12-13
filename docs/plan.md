@@ -1,6 +1,6 @@
 # MVP 개발·배포 계획 (가칭 PQRST / jupjup)
 
-- 작성: 2026-12-12 (토), 2차 피드백 반영본 · 12/13 백엔드 위치 결정(§3.3) 추가 · 마감: **2026-12-19 (토)**
+- 작성: 2026-12-12 (토), 2차 피드백 반영본 · 12/13 백엔드 위치 결정(§3.3)·3차 피드백(§12)·4차 결정(§13 관리자 웹·운영 지표·비용) 추가 · 마감: **2026-12-19 (토)**
 - 기준: Notion「MVP 개발」(가설 H1~H4, 기술 스택, User Flow F0~F9), Figma `User Flow (Wireframe) 2` 댓글 전체, 2차 피드백 추천안 문서(석·현 답변 포함)
 - 이 파일이 계획의 정본이에요. Notion에는 위치만 적어 주세요(팀 규칙).
 
@@ -27,7 +27,8 @@
 | 앱 화면 F0·F5·F6·F7·F8·F9 + 앱 안 추가 | ✅ 코드. 온보딩 5단계, 검토 탭(배지·다시 시도·뜻 고르기·직접 입력·7-2), 퀴즈(플래시카드·빈칸·작문·결과), 로컬 알림, 저장 목록·표현 상세·뜻 추가, 설정, 홈(streak·붙여넣기·사진). 타입·린트·iOS 번들 통과. **시뮬레이터 확인 필요** | `feat/app-flows` · `apps/mobile/src/app/`, `src/lib/` |
 | F3 JSON 가져오기 · F4 즉석 질문 | ⏸ 빼는 순서대로 안 함 (Should) | — |
 | 백엔드 위치 결정 | ✅ 12/13 결정: 함수는 Supabase 유지, 웹·관리자는 이후 Vercel(화면만) — §3.3 | — |
-| 관리자 메뉴·통계 항목 | ❓ 결정 필요 → `docs/questions.md` "관리자·통계" | — |
+| 3차 피드백 19건 (시뮬레이터 확인 + Figma 댓글 대조) | 📝 계획만 — §12. 저장 목록 `[object Object]`는 원인 확인(API 400), 분석 실패는 API 키 문제(401) | `feat/feedback-3` (예정, `feat/ui-wireframe-v3` 위에) |
+| 관리자 웹·운영 지표·LLM 비용 | 📝 12/13 결정, 계획만 — §13. §1 순서 7(마이그레이션 v2 뒤 바로), 기능 동결 대상 밖 | `feat/admin-web` (예정) |
 
 PR은 쌓인 순서대로: `feat/db-migration-v1` → `main`, `feat/capture-function` → `feat/db-migration-v1`, `feat/app-skeleton-ci` → `feat/capture-function`, `feat/analyze` → `feat/app-skeleton-ci`, `feat/F1-share` → `feat/analyze`, `feat/app-flows` → `feat/F1-share`. CI 파일은 `feat/app-skeleton-ci`부터 있어서 그 PR에서 처음 돈다.
 
@@ -36,11 +37,12 @@ PR은 쌓인 순서대로: `feat/db-migration-v1` → `main`, `feat/capture-func
 - [ ] 시뮬레이터에서 앱 실행 — `apps/mobile/README.md` 순서. 온보딩 첫 화면이 뜨면 익명 로그인 → profiles 트리거 → RLS 조회까지 동작 (설정 탭 "계정"에 익명 ID)
 - [ ] 시뮬레이터 Safari·사진 앱에서 공유 확장 — `apps/mobile/README.md` "공유 확장" 절 (Linux에선 빌드만 확인됨)
 - [ ] 시뮬레이터 한 바퀴 — 온보딩 → 공유 → 검토 저장 → 퀴즈 → 결과 → 알림 예약 (`apps/mobile/README.md` "한 바퀴 확인")
+- [ ] 실기기 서명에서 App Group 동작 (무료 Personal Team, `group.com.pqrst.app.<APP_VARIANT>`) — §1 순서 8 실기기 확인 때. 안 되면 capture token 공유 방식(F1) 변경
 - [ ] CI `supabase` 잡 스모크 첫 통과 (같은 스크립트가 클라우드에선 12/13 PASS)
 - [x] 클라우드 Supabase 프로젝트 — `ckddkgjnajlcccfidyok` (PQRST, 서울, Postgres 17, gmail 계정). 12/13 Supabase 커넥터로 마이그레이션 2개 적용(원격 기록 버전을 레포 파일명과 맞춤 → `db push`가 다시 안 돌림), 스키마 지문(컬럼·제약·인덱스·정책·함수 본문)이 로컬과 같음 확인. 익명 로그인 켬. 앱 `apps/mobile/.env`는 이 프로젝트를 가리킴(Docker 없는 Mac용)
 - [x] Edge Function 4개 배포 (12/13, Mac CLI `--use-api`) — capture·analyze·confirm·grade 모두 ACTIVE, verify_jwt=false
 - [x] 클라우드 스모크 `smoke-capture.sh` PASS (12/13) — 익명 가입 → 공유·앱 안 텍스트 → 다시 시도 → 직접 입력 저장 → 재저장 → today_quiz → /grade → 세션 완료(streak 1)
-- [ ] **클라우드 `ANTHROPIC_API_KEY` 비밀값 없음** — 스모크 분석 2건이 `failed`(`llm_missing_api_key`). `supabase/functions/.env`는 로컬 `supabase functions serve` 전용이라 배포해도 안 올라감 → 클라우드 함수는 프로젝트 Secrets만 읽음. 넣는 법(둘 중 하나, 재배포 불필요):
+- [ ] **클라우드 `ANTHROPIC_API_KEY`가 거절됨 (12/13 06:53~)** — 비밀값은 들어갔지만 Anthropic이 `401 authentication_error: invalid x-api-key`로 거절 → 앱에서 넣은 표현이 전부 `failed`(`llm_http_401`). 로컬 `supabase/functions/.env` 값이 `sk-ant-usr…`로 시작하는데, Claude Console에서 만든 API 키는 보통 `sk-ant-api03-`으로 시작함 → **Console(API Keys)에서 새 키를 만들어** 로컬 `.env`와 클라우드 Secrets 둘 다 교체. (그 전 05:08 2건은 `llm_missing_api_key`) `supabase/functions/.env`는 로컬 `supabase functions serve` 전용이라 배포해도 안 올라감 → 클라우드 함수는 프로젝트 Secrets만 읽음. 넣는 법(둘 중 하나, 재배포 불필요):
   - `supabase secrets set --env-file supabase/functions/.env --project-ref ckddkgjnajlcccfidyok`
   - 대시보드 → Edge Functions → Secrets → `ANTHROPIC_API_KEY` 추가
   - 넣은 뒤: 검토 탭에서 실패 항목 "다시 시도", 또는 `SMOKE_EXPECT_LLM=1`로 스모크
@@ -59,19 +61,23 @@ PR은 쌓인 순서대로: `feat/db-migration-v1` → `main`, `feat/capture-func
 
 ---
 
-## 1. 일정 (구현은 현우 Mac에서 Claude Code로 순차 진행)
+## 1. 진행 순서 (구현은 현우 Mac에서 Claude Code로 순차 진행)
 
-| 날짜 | 구현 (현우) | 팀원 | 끝났다는 기준 |
+날짜는 정하지 않는다. **앞 단계가 끝나면 바로 다음 단계로** 넘어간다 (일정이 빠듯해서 최대한 빨리). 마감은 제출일 하나뿐.
+
+| 순서 | 구현 (현우) | 팀원 | 끝났다는 기준 |
 | --- | --- | --- | --- |
-| 12/13 (일) ✅ 코드 | 레포·Supabase·Expo 뼈대, **DB 마이그레이션 v1** `(high)`, `/capture` | §4 ⚠️·§8 미결 확정 | 시뮬레이터에서 앱 실행, CI 통과 |
-| 12/14 (월) ✅ 코드 (12/13) | iOS 공유 확장(F1) `(high)` + `analyze` `(high)` | 추출 평가 문장 30개 준비 | Safari 공유 → 서버 분석 → 원래 앱 복귀 |
-| 12/15 (화) ✅ 코드 (12/13) | F5 검토 탭, 뜻 매칭 `(high)`, F7 재저장 | 평가 문장으로 추출 품질 확인 | 공유 → 검토 → 저장 |
-| 12/16 (수) ✅ 코드 (12/13) | F6 퀴즈, 채점·FSRS `(high)` | 퀴즈 문구·알림 문구 확정 | 저장 → 퀴즈 → 복습 주기 반영 |
-| 12/17 (목) ✅ 코드 (12/13) | F8 알림, F9 목록·설정, F2 스크린샷, 앱 안 사진 추가, F0 · **기능 동결** | 시뮬레이터 QA (Mac 팀원) | Must 전부 동작 |
-| 12/18 (금) | 버그 수정, **실제 iPhone 설치 확인** | QA·버그 리포트 | 실기기에서 한 바퀴 |
-| 12/19 (토) | 마무리, Notion 기록 | 발표 준비 | 제출 |
+| 1 ✅ 코드 | 레포·Supabase·Expo 뼈대, **DB 마이그레이션 v1** `(high)`, `/capture` | §4 ⚠️·§8 미결 확정 | 시뮬레이터에서 앱 실행, CI 통과 |
+| 2 ✅ 코드 | iOS 공유 확장(F1) `(high)` + `analyze` `(high)` | 추출 평가 문장 30개 준비 | Safari 공유 → 서버 분석 → 원래 앱 복귀 |
+| 3 ✅ 코드 | F5 검토 탭, 뜻 매칭 `(high)`, F7 재저장 | 평가 문장으로 추출 품질 확인 | 공유 → 검토 → 저장 |
+| 4 ✅ 코드 | F6 퀴즈, 채점·FSRS `(high)` | 퀴즈 문구·알림 문구 확정 | 저장 → 퀴즈 → 복습 주기 반영 |
+| 5 ✅ 코드 | F8 알림, F9 목록·설정, F2 스크린샷, 앱 안 사진 추가, F0 | 시뮬레이터 QA (Mac 팀원) | Must 전부 동작 |
+| 6 | §12 3차 피드백 (§12 순서표 0 → 8: 버그 → 문구 → 마이그레이션 v2 → 알림·설정 화면 → 슬라이더 → …) | 시뮬레이터 QA | §12 순서표의 기준 |
+| 7 | §13 관리자 웹 (§13.6 순서표). 마이그레이션 v2(§12 순서 3)가 들어가면 6과 겹쳐 진행 | 지표 화면 확인 | §13.6 순서표의 기준 |
+| 8 | **기능 동결**(6이 끝나면) → 버그 수정, **실제 iPhone 설치 확인** | QA·버그 리포트 | 실기기에서 한 바퀴 |
+| 9 | 마무리, Notion 기록 | 발표 준비 | 제출 |
 
-**12/13 메모:** 12/14~12/17 코드는 미리 끝냄. 각 날짜의 "끝났다는 기준"(시뮬레이터 흐름)은 아직 — §0 "아직 확인 안 된 것" 참고. 남은 날은 시뮬레이터 확인·버그 수정·추출 품질(H2)에 쓴다.
+**메모:** 순서 1~5 코드는 12/13에 끝냄. 각 단계의 "끝났다는 기준"(시뮬레이터 흐름)은 아직 — §0 "아직 확인 안 된 것" 참고. 시뮬레이터 확인·추출 품질(H2)은 6과 같이 진행. 관리자 웹(7)은 앱 사용자 기능이 아니라서 기능 동결 대상 밖 — 8과 겹쳐도 됨.
 
 **Claude Code effort:** 기본 medium(Opus 5.5). `(high)` 표시 작업은 세션 시작 전에 high로 올린다 — 되돌리기 어렵거나 디버깅이 긴 작업(마이그레이션·RLS, 공유 확장, `analyze`·뜻 매칭 프롬프트, 채점·FSRS).
 
@@ -83,20 +89,23 @@ PR은 쌓인 순서대로: `feat/db-migration-v1` → `main`, `feat/capture-func
 
 | 우선 | 흐름 | MVP 버전 |
 | --- | --- | --- |
-| Must | F1 텍스트 공유 | 300자 초과 시 시트에서 직접 줄이기(1-3b) 유지 → "보냈어요" 자동 닫힘. 1-3(텍스트 선택 단계)은 삭제 |
+| Must | F1 텍스트 공유 | 300자 초과 시 시트에서 직접 줄이기(1-3b) 유지 → "보냈어요" 자동 닫힘. ~~1-3(텍스트 선택 단계)은 삭제~~ → **12/13: 1-3 문장 고르기를 MVP에 넣어 봄** (§12-I) |
 | Must | F2 스크린샷 공유 | **2-4 '문질러 선택' 삭제.** 스크린샷 → (선택) OS 크롭·마크업(2-2) → 공유 → 바로 전송. 서버가 마크업 영역, 없으면 가장 큰 텍스트 덩어리 기준으로 추출 |
 | Must | 앱 안에서 추가 | **포함(석·현 합의).** 홈 검색창과 F4 질문 채팅창에 사진 추가 버튼. 같은 분석 API에 `source=in_app` |
 | Must | F5 검토 탭 | 상태(분석 중·완료·실패·중복), 실패 버튼은 "다시 시도". 원문에서 쓰인 뜻만 기본 체크. 쉬운 단어는 접어두고 펼치기 |
 | Must | F6 오늘의 퀴즈 | 채점 **정답/오답 2단계**('거의 정답' 없음, 악센트·띄어쓰기 차이는 정답 처리 + 올바른 표기 표시). 작문은 스피너 → 결과 아이콘, 버튼은 '다음'만. 결과 화면에 "오늘 본 표현 N개 · 만든 문장 N개" |
 | Must | F7 재저장 | 7-4 분기 삭제 → 7-2 하나로. 문구 "이미 저장된 표현이에요.", 보조 문구 삭제, 지난 문맥 보기 유지, 버튼 **'확인'**. 새 뜻이면 "새 뜻이 추가됐어요" 한 줄. 출처 추가·Again은 서버가 자동 처리 |
-| Must | F8 복습 알림 | 온보딩에서 '건너뛰기' 허용 → 기본값(최근 학습 시간 + 21시 재촉) 자동. 밤 23~8시 고정 무음. '알림 받지 않을 시간' 설정은 없음 |
-| Must | F9 저장 목록·설정 | 상태 라벨 삭제, "다시 찾아봄" → "N번 저장함", **9-4에서 뜻 수동 추가 가능**, 설정에서 레벨 변경, 설정값은 화살표 왼쪽 우측정렬 |
-| Must | F0 온보딩 | 이전은 좌상단 뒤로가기, 선택 전 '다음' 비활성. 0-2 서브텍스트에 "앞으로의 학습에 적용돼요. 설정에서 바꿀 수 있어요." |
+| Must | F8 복습 알림 | 온보딩에서 '건너뛰기' 허용 → 기본값(최근 학습 시간 + 21시 재촉) 자동. **12/13 3차(§12-D): 알림 시간 여러 개(time picker), 밤 무음 기본 없음, '알림 받지 않을 시간'은 따로 켜는 설정** |
+| Must | F9 저장 목록·설정 | 상태 라벨 삭제, "다시 찾아봄" → "N번 저장함", **9-4에서 뜻 수동 추가 가능**, 설정에서 레벨 변경, 설정값은 화살표 왼쪽 우측정렬. **12/13 3차(§12-C): 레벨은 언어별, 학습 언어 순서 바꾸기, 설정을 계정(DB)에 저장** |
+| Must | F0 온보딩 | 이전은 좌상단 뒤로가기, 선택 전 '다음' 비활성. 0-2 서브텍스트에 "앞으로의 학습에 적용돼요. 설정에서 바꿀 수 있어요." **12/13: '잘 모르겠어요'는 A1에서 시작해 퀴즈 결과로 레벨 자동 조정(적응형)** (§12-I) |
 | Should | F4 앱 내 즉석 질문 | 자유 입력만(예문 뽑기·단어장 칩 없음). 답변에서 그 표현이 쓰인 문장을 예문으로 저장. 난이도 표기 유지 |
 | Should | 분석 완료 서버 푸시 | 자동 저장 끔일 때 "(단어) 외 N개" 형식. **Android만** (iOS 무료 계정은 원격 푸시 불가) |
 | Should | F3 LLM 연동 | JSON 붙여넣기/공유로 가져오기 (플러그인·MCP 제외) |
-| MVP 이후 | 웹 버전 · 관리자 페이지 | Next.js on Vercel, 화면만 (§3.3). MVP 기간 통계는 DB view + Supabase 대시보드. 관리자 메뉴·통계 항목은 `docs/questions.md` "관리자·통계"에서 결정 |
+| Must (내부) | 관리자 웹 | **12/13 결정으로 지금 만듦** — Next.js on Vercel, 지표 대시보드·사용자·캡처 원문 열람·LLM 비용 (§13) |
+| MVP 이후 | 웹 버전 (사용자용) | Next.js on Vercel, 화면만 (§3.3) |
 | 제외 | 오늘의 추천 탭, 홈 위젯, Voice to text, 새 콘텐츠 추천, MCP 연동, 햄버거 메뉴 | |
+
+**F 번호와 사용 순서:** F 번호는 Notion User Flow의 묶음 순서(F0 온보딩 · F1~F4 입력 방법 · F5 검토 · F6 퀴즈 · F7 재저장 · F8 알림 · F9 목록·설정)라 실제 사용 순서와 다르다. Figma 화면 번호(0-1~9-5)·브랜치·코드·`questions.md`가 모두 이 번호를 쓰므로 **번호는 바꾸지 않는다** (12/13 결정). 사용 순서: F0 → F1·F2·앱 안 추가(·F3·F4) → F5 → F7 → F6 → F8 → F9.
 
 ---
 
@@ -117,7 +126,7 @@ PR은 쌓인 순서대로: `feat/db-migration-v1` → `main`, `feat/capture-func
        중복 뜻 → F7(Again) · 자동 저장 켬 → 저장 · 끔 → 검토 탭 + 푸시
                      ▼
            [Postgres + RLS]  ← 앱(Expo Router, supabase-js, ts-fsrs)
-                             ← (MVP 이후) 웹·관리자(Next.js on Vercel) — 같은 API·DB view
+                             ← 관리자 웹(Next.js on Vercel, §13) · (MVP 이후) 사용자 웹 — 같은 API·DB view
 ```
 
 ### 3.1 앱
@@ -149,7 +158,7 @@ PR은 쌓인 순서대로: `feat/db-migration-v1` → `main`, `feat/capture-func
 | --- | --- | --- |
 | 사용자 요청 함수 (`capture`·`analyze`·`confirm`·`grade`, 이후 F3·F4·외부 LLM·MCP 연동·예약 작업) | **Supabase Edge Functions 유지** | "짧은 요청 + LLM 응답 대기 + DB 쓰기" 형태라 한계(CPU 2초·메모리 256MB·무료 150초)에 안 닿음. LLM 대기는 비동기 I/O라 CPU 시간에 안 들어감. DB·Auth·Storage와 한곳에서 관리. 무료 플랜에 상업 이용 제한 없음, 월 50만 호출 |
 | 앱 화면 | **Expo(React Native) 유지** | 공유 확장·로컬 알림이 네이티브 기능. WebView 껍질로 가면 세션 공유·브리지 작업이 새로 생김 |
-| 웹 버전 · 관리자 페이지 (MVP 이후) | **Next.js on Vercel, 화면만** | 같은 Edge Function API와 DB view를 읽음. 백엔드를 두 곳으로 나누지 않음. 외부 iPhone 설치 불가(§7) 문제도 웹으로 검토·퀴즈를 열어 보완 가능. Vercel Hobby는 비상업 개인 용도만 → 유료화하면 Pro |
+| 관리자 페이지 (§13) · 웹 버전 (MVP 이후) | **Next.js on Vercel, 화면만** | 같은 Edge Function API와 DB view를 읽음. 백엔드를 두 곳으로 나누지 않음. 외부 iPhone 설치 불가(§7) 문제도 웹으로 검토·퀴즈를 열어 보완 가능. Vercel Hobby는 비상업 개인 용도만 → 유료화하면 Pro |
 | 무거운 미디어 처리 (릴스·유튜브 자막·음성 추출, ffmpeg 등 — 하게 되면) | 별도 작업 서버 또는 외부 API | Supabase·Vercel 무료 함수 모두 한계를 넘음 |
 
 **나중에 옮기기 쉽게 지킬 것** (지금 코드가 이미 이 구조)
@@ -171,7 +180,7 @@ PR은 쌓인 순서대로: `feat/db-migration-v1` → `main`, `feat/capture-func
 | 사람 | 역할 |
 | --- | --- |
 | 정현우 (Mac) | **MVP 구현 대부분** — Claude Code로 앱·백엔드·배포. PR은 계속 올리고 셀프 머지 전에 팀원 한 명이 훑어보기 |
-| Mac 팀원 | 시뮬레이터 QA(`main` 받아서 `run:ios`), 화면·문구 검토, 12/18 실기기 확인 |
+| Mac 팀원 | 시뮬레이터 QA(`main` 받아서 `run:ios`), 화면·문구 검토, 실기기 확인(§1 순서 8) |
 | Windows 팀원 | Haiku 추출 평가 세트(H2): 실제로 저장하고 싶었던 문장 30개 + 기대 결과 → 결과 비교. Supabase 대시보드로 데이터 확인, 알림·퀴즈 문구 |
 
 ---
@@ -181,7 +190,7 @@ PR은 쌓인 순서대로: `feat/db-migration-v1` → `main`, `feat/capture-func
 ```
 PQRST/
 ├─ apps/mobile/          # Expo Router 앱 + 공유 시트 타깃
-├─ apps/web/             # (MVP 이후) Next.js 웹·관리자 — Vercel
+├─ apps/web/             # Next.js 관리자 웹(§13) · 이후 사용자 웹 — Vercel
 ├─ supabase/{config.jsonc,migrations,functions,tests/db,scripts,seed.sql}
 ├─ docs/                 # 정본: plan.md, schema.md, questions.md
 └─ .github/workflows/
@@ -210,11 +219,11 @@ PQRST/
 - 시뮬레이터로 확인이 안 되는 것
   - 공유 확장 **메모리 한도**와 실제 속도 (시뮬레이터는 Mac 자원을 씀)
   - 다른 실제 앱(인스타·유튜브 등)에서 공유하는 흐름
-  - → **12/18 QA 때 한 번은 실제 iPhone에 설치해서 확인** (그때만 iPhone 개발자 모드 1회 켜기 + Xcode 무료 Personal Team 서명)
+  - → **실기기 확인 단계(§1 순서 8)에서 한 번은 실제 iPhone에 설치해서 확인** (그때만 iPhone 개발자 모드 1회 켜기 + Xcode 무료 Personal Team 서명)
 
 ### 실기기 설치 (데모·최종 확인용)
 - Personal Team은 사람마다 분리돼 있어서 두 Mac이 같은 번들 ID·App Group을 쓸 수 없어요 → `app.config.ts`에서 `APP_VARIANT`로 개발자별 접미사 (예: `com.pqrst.app.hyeonu`).
-- 설치 후 7일 지나면 다시 설치. 12/19 발표 직전에 재설치.
+- 설치 후 7일 지나면 다시 설치. 발표 직전에 재설치.
 - 원격 푸시 불가 → "분석 완료 푸시"는 iOS에서 빠짐. 검토 탭 배지로 대체.
 - 외부 사람 iPhone에는 설치 불가 → **H1~H4 검증은 팀원 iPhone 2대 사용 기록이 중심**이 돼요. 외부 테스트가 필요해지면 그때 Android APK 빌드(무료), 웹 버전(§3.3, 공유 제외 기능만) 또는 유료 계정을 검토.
 
@@ -234,7 +243,7 @@ PQRST/
 | 0-1·0-2·4-2·5-2 | 체크박스 원형·우측 끝 배치로 통일, 선택 시 명확한 대비 |
 | 0-2 | 서브텍스트 "앞으로의 학습에 적용돼요. 설정에서 바꿀 수 있어요." · 좌상단 뒤로가기 · 다음 버튼 비활성→활성 |
 | 0-3·0-5 | 하단 안내 문구를 위로 올림 / 0-5 하단 안내문구 삭제, 아이콘 크게 |
-| 0-4 | 미선택 시 회색 '건너뛰기' → 기본값 자동 적용. 시간 추가 팝업·'받지 않을 시간' 없음 |
+| 0-4 | 미선택 시 회색 '건너뛰기' → 기본값 자동 적용. ~~시간 추가 팝업·'받지 않을 시간' 없음~~ → 3차에서 바뀜 (§12-D) |
 | 홈 | 설정은 하단 탭 유지 · streak 숫자만 크게·굵게 · 국기 크게 · 검색창에 사진 추가 버튼 |
 | 홈 | '검토할 표현'(왼쪽) · '학습 시작'(오른쪽), notch 대신 버튼 활성 상태로 검토할 게 있음 표시 |
 | 1-5 | 푸시 문구 "(단어) 외 N개" 유지 |
@@ -252,12 +261,12 @@ PQRST/
 | 9-4 | 뜻 추가 가능, '취소'는 '저장'과 같은 크기(색·굵기만 다르게), 성 표기는 해당 언어 명사만 |
 | 9-5 | 설정값 우측정렬 · 프로필 블록 분리('로그인 및 프로필') · 메뉴 그룹 간격 넓힘 · 슬라이더 핸들 크게 |
 
-### 아직 안 정해진 것 → `docs/questions.md`로 옮겨 관리 (구현은 기본값으로 진행)
-| 화면 | 쟁점 | 제 의견 |
+### 2차 때 안 정해졌던 것 → 12/13 모두 확정 (§13.5)
+| 화면 | 쟁점 | 결정 |
 | --- | --- | --- |
-| 0-2 | 현우 댓글 "서브 텍스트 바꿔야 할듯" | 위 확정 문구로 해결된 것으로 보여요 — 맞는지 확인만 |
-| 0-3·0-4 | 설명 한 줄(현우) vs 두 줄(용성) | 원칙 2·4상 아무거나 괜찮아요. 기본 컴포넌트에 맞는 쪽(한 줄 + 서브텍스트)으로 |
-| 8-1·8-2 | 알림 문구 (말투 미정) | 8-1에 용성안 "○○, 기억나시나요?" 넛지 채택 추천, 8-2는 현우안 "연속 N일째! 오늘 안에 복습을 마무리해주세요" |
+| 0-2 | 현우 댓글 "서브 텍스트 바꿔야 할듯" | ✅ 12/13 위 확정 문구 유지 |
+| 0-3·0-4 | 설명 한 줄(현우) vs 두 줄(용성) | ✅ 12/13 한 줄 + 회색 서브텍스트 |
+| 8-1·8-2 | 알림 문구 (말투 미정) | ✅ 12/13 8-1 용성안 "○○, 기억나시나요? 지금 복습하러 가기", 8-2 현우안 "연속 N일째! 오늘 안에 복습을 마무리해주세요" |
 | 6 | 답 원문 저장 | ✅ 12/13 확정: MVP 기간 한정 저장 (schema.md D9) |
 
 ---
@@ -267,11 +276,11 @@ PQRST/
 | 가설 | 지표 | 이벤트 |
 | --- | --- | --- |
 | H1 | 공유 → 전송 완료율, 300자 초과 후 이탈률, 전송 후 앱을 열지 않은 비율 | `share_opened`, `share_over_limit`, `share_sent`, `share_cancelled`, `app_opened{from: notification·share·direct}` |
-| H2 | 수정 없이 확정한 비율, 직접 입력·뜻 추가 비율 | `review_confirmed{edited, manual_added}` |
+| H2 | 수정 없이 확정한 비율, 직접 입력·뜻 추가 비율, 저장 뒤 뜻 수정 비율 | `review_confirmed{edited, manual_added}`, `sense_edited` (12/13 추가) |
 | H3 | 사용자당 JSON 가져오기 수 | `llm_import` |
 | H4 | D1·D3·D7 퀴즈 완료율, 재저장 비율 추이 | `quiz_completed`, `resave_detected` |
 
-**보는 방법 (12/13 결정):** 지표는 DB view(또는 RPC)로 만들어서 MVP 기간엔 Supabase 대시보드에서 보고, 관리자 페이지(§3.3, MVP 이후)도 같은 view를 읽는다. **관리자 메뉴와 위 표 외에 더 모을 통계는 아직 미정** → `docs/questions.md` "관리자·통계". 새 이벤트를 추가하면 데이터 수집이 바뀌므로 판단 원칙 4에 따라 신중하게 정한다.
+**보는 방법 (12/13 결정):** 지표는 `admin` 스키마의 DB view로 만들고 **관리자 웹(§13)** 에서 본다. 그 전까지는 Supabase 대시보드. 위 가설 지표 외 운영 지표(성장·온보딩·분석 품질·학습·알림·콘텐츠·비용)와 새 이벤트(`onboarding_step`·`sense_edited`·`setting_changed`), LLM 사용량 테이블(`llm_calls`)은 §13.2·13.3.
 
 ---
 
@@ -280,22 +289,414 @@ PQRST/
 | 리스크 | 대응 |
 | --- | --- |
 | iOS 외부 배포 불가 | 팀원 iPhone 기록으로 검증, 필요 시 Android APK 또는 웹 버전(공유 제외) 추가 (§7, §3.3) |
-| 시뮬레이터와 실기기 차이(확장 메모리) | 12/18 실기기 확인, 이미지는 업로드 전 축소 |
+| 시뮬레이터와 실기기 차이(확장 메모리) | 실기기 확인(§1 순서 8), 이미지는 업로드 전 축소 |
 | 공유 시트 라이브러리 SDK 호환 | 스파이크에서 판단, SDK 57 고정 또는 앱 열기 방식으로 후퇴 |
 | 뜻 매칭 오판 | "애매하면 새 뜻" 규칙. 잘못 쪼갠 건 나중에 합칠 수 있음 |
 | 스크린샷에서 엉뚱한 영역 추출 | 마크업 우선 → 가장 큰 텍스트 덩어리. 실패 시 검토 탭에서 직접 입력 |
-| 7일에 범위 과다 | Must 먼저, 12/17 기능 동결 |
+| 남은 기간에 범위 과다 | Must 먼저, §12 뒤 기능 동결 (§1) |
 | Edge Function 한계 (CPU 2초·메모리 256MB·무료 150초) | 현재 함수는 LLM 대기 위주라 여유. 로그에 546·CPU 초과가 보이면 그 함수만 분리 (§3.3) |
-| Supabase 무료 프로젝트가 오래 안 쓰면 일시정지될 수 있음 | 테스트 공백기 뒤·12/19 발표 전 대시보드에서 상태 확인 |
+| Supabase 무료 프로젝트가 오래 안 쓰면 일시정지될 수 있음 | 테스트 공백기 뒤·발표 전 대시보드에서 상태 확인 |
 | 로컬에선 백그라운드 분석이 끝까지 안 돌 수 있음 (CLI가 응답 뒤 인스턴스 종료) | 로컬에서 `analyzing`에 멈춰도 클라우드에서 한 번 더 확인 |
+| Anthropic Console이 학교 계정이라 사용량·월 한도를 바로 못 봄 | 호출마다 `llm_calls`에 토큰·비용 기록, 관리자 웹 `/costs`, 하루 예산 상한 (§13.3) |
+| 관리자 웹의 secret 키 노출 | 서버 컴포넌트·Route Handler에서만 사용, `NEXT_PUBLIC_` 금지, `admin` view는 service_role만 (§13.1) |
+| 익명 계정이라 앱을 지우면 데이터가 사라짐 (H4 D7 지표가 팀원 기기 2대에 달림) | 팀 규칙 "발표 끝날 때까지 앱 삭제 금지", 재설치는 Xcode 덮어 설치 (§13.5) |
 
-## 11. 오늘 밤 / 내일 아침 할 일
+## 11. 바로 할 일
 - [ ] Mac 2명: Xcode + iOS 시뮬레이터 설치 확인
 - [ ] Windows 1명: 담당 트랙 확정 (백엔드·프롬프트 추천)
 - [x] §4 ⚠️ 항목과 "답 원문 저장" 확정
-- [ ] §8 미결 4건 정리
+- [x] §8 미결 4건 정리 (12/13, §13.5)
 - [x] GitHub 레포 (`HYE0NU/PQRST`)
 - [x] Supabase 클라우드 프로젝트 생성 (`ckddkgjnajlcccfidyok`) · [ ] GitHub Actions 변수·비밀 (§0)
 - [x] Anthropic API 키 — 로컬 `supabase/functions/.env` · [ ] 클라우드 Secrets (§0)
 - [x] 백엔드 위치 결정 (§3.3)
-- [ ] 관리자 메뉴·통계 항목 결정 (`docs/questions.md` "관리자·통계")
+- [x] 관리자 메뉴·통계 항목 결정 (12/13, §13)
+- [ ] Vercel 프로젝트 만들고 GitHub 레포 연결(Root Directory `apps/web`), env 3개 (§13.4)
+- [ ] 관리자 계정(이메일) 만들고 `app_metadata.role = 'admin'` 지정
+- [ ] 팀 공지: 발표 끝날 때까지 앱 삭제 금지 (§13.5)
+- [ ] §12 3차 피드백 "확인할 것" 11건 답 (없으면 추천안대로 진행)
+
+---
+
+## 12. 3차 피드백 — 시뮬레이터 확인 후 수정 목록 (12/13)
+
+현우가 시뮬레이터(iPhone 18 Pro Max)에서 `feat/ui-wireframe-v3` 화면을 보고 낸 15건 + Figma 댓글과 대조해서 찾은 4건(#16~19, 아래 H). **버그(A) 먼저**, DB가 바뀌는 것(C)은 마이그레이션 v2 한 번으로 묶는다(판단 원칙 4). 브랜치 `feat/feedback-3` (`feat/ui-wireframe-v3` 위).
+
+| # | 요청 | 결정 · 추천안 | 묶음 |
+| --- | --- | --- | --- |
+| 1 | 0-2 "지금 수준은 어느 정도인가요?"를 언어별로 | 0-1에서 고른 언어마다 0-2를 한 화면씩 ("영어 수준은 어느 정도인가요?") | C |
+| 2 | 기본 알림 = 최근 공부한 시간대, time picker로 여러 개, 밤 제한 없음, 나라별 시간대 | 자동(최근 공부 시간대) 1줄 + 직접 추가한 시간들. 밤 무음 기본 없음. **위치 권한은 필요 없음** — 로컬 알림이 기기 시계를 따름 | D |
+| 3 | 0-5 "이렇게 저장해요" 블록 안에 GIF | 가능 (`expo-image`가 GIF·애니메이션 WebP 재생). 지금은 자리만, 파일 오면 교체 | B |
+| 4 | 저장 목록 빈 화면에 `[object Object]` + 가운데가 심심함 | **버그 — 원인 확인됨**(아래 A). 빈 화면엔 옅은 회색 아이콘 + 안내 | A·B |
+| 5 | 학습 언어 여러 개 골라도 "지금 공부 중"이 하나만, 순서 바꾸기 | 고른 언어 모두 "공부 중". 행 왼쪽 핸들(≡)로 위아래 이동 | B·C |
+| 6 | 설정 레벨도 언어별로 | '레벨' 시트 위에 언어 칩, 아래 레벨 목록 | C |
+| 7 | '알림 받지 않을 시간 · 시간 추가' → '알림 시간', time picker, 받지 않을 시간은 따로 | '알림 시간' 시트 + **'알림 받지 않을 시간' 행 따로**(기본 없음, 켜면 시작·끝 2개) | D |
+| 8 | 로그인 subtext | "익명 (기능 준비 중)" | B |
+| 9 | 출제량 5~30, 5 단위, 슬라이더가 안 매끄러움 | 6칸 슬라이더 + 숫자 표시. 지금은 **슬라이더가 아니라 점 3개를 누르는 버튼**이라 드래그 자체가 없음 → 진짜 슬라이더로 | E |
+| 10 | 계정이 생기면 설정도 저장돼야 | 기기에만 있던 설정(학습 언어·출제량·쉬운 단어 가리기)을 DB로 | C |
+| 11 | 홈 스크롤이 리스트 끝을 넘어감, 최근 저장 길이 제한? | iOS 기본 바운스만 남기고 끝 아래 빈 공간 없애기. 최근 저장 **5개 + '전체 보기 →'** | A |
+| 12 | 홈 우상단 언어 칩이 글자만 | 국기 + 코드 (🇺🇸 EN · 🇪🇸 ES · 🇯🇵 JA · 🇨🇳 ZH) | B |
+| 13 | 다크 모드 가독성 | 흐린 글자(hint)·안 보이는 테두리(line·divider) 색 올리기, 색 빠진 글자 고치기, 공유 시트 팔레트 맞추기 (아래 F) | F |
+| 14 | 저장 완료 같은 토스트가 하단 탭 막대에 가려짐, 다른 알림도 비슷할 듯 | 토스트를 **화면 위쪽**(상태 표시줄 아래)으로 옮기고 앱 전체에서 한 곳에서 띄움 (아래 G) | G |
+| 15 | 표현을 입력하면 '실패'로 뜸 | **코드 버그 아님 — 클라우드 API 키가 거절됨(401)**. 새 키로 바꾸고 '다시 시도'. 실패 카드에 이유 한 줄 표시 (아래 G) | G |
+| 16 | (Figma #108·#113) 0-2 서브텍스트 | 앱이 와이어프레임 v3 문구("추출할 표현의 난이도에 반영돼요…")로 되어 있음 → 확정 문구 **"앞으로의 학습에 적용돼요. 설정에서 바꿀 수 있어요."** | H |
+| 17 | (Figma #92) 7-2 제목 | 앱 "이미 저장된 내용이에요." → 확정 **"이미 저장된 표현이에요."**, 보조 문구 없음, 버튼 '확인' | H |
+| 18 | (Figma #91·#31·#56) 6-5 결과 | 앱 "N문제 · 정답 x · 오답 y" → 확정 **"오늘 본 표현 N개 · 만든 문장 N개"** + '틀린 문제·피드백'과 '오늘 본 표현' 목록 | H |
+| 19 | (Figma #15) 5-4 직접 입력 | 숨긴 표현 일치 검색 → 없으면 **Haiku(low)가 뜻을 만들어 후보에 추가**. 지금은 사용자가 뜻을 직접 적음 | H |
+| + | (같은 스크린샷) 홈 탭 배지에 **'0'** 이 보임 | 0이면 배지를 그리지 않기 | A |
+
+### A. 버그 (먼저)
+
+**#4 저장 목록 `[object Object]` — 원인 확인 (12/13 클라우드 API 로그)**
+- 앱의 `GET /rest/v1/expressions?select=…,senses(…,cards(…)),contexts(sentence,saved_at)` 요청이 **전부 400** (06:42~06:46, en·es 둘 다). 홈 '최근 저장'도 같은 select라 같이 실패하는데, 홈은 `catch`에서 빈 목록을 보여줘서 안 드러났음.
+- 원인: `contexts`에는 `expressions`로 바로 가는 FK가 없음 (`(sense_id, expression_id, user_id) → senses` 복합 FK만). PostgREST는 FK가 있어야 `expressions → contexts`를 임베드함.
+- 고침: select를 `senses(…, cards(…), contexts(sentence, saved_at))`로 바꾸고 앱에서 표현 단위로 펼침. **DB 변경 없음** — senses 복합 FK가 이미 `expression_id` 일치를 보장해서 FK를 더 달 필요가 없음. 표현 상세(`lib/library.ts` 213행 `contexts(id, sense_id, …)`)도 같은 형태라 같이 고침.
+- `[object Object]`: supabase-js의 PostgrestError는 `Error` 인스턴스가 아니라서 `e instanceof Error ? e.message : String(e)`가 객체를 그대로 문자열로 바꿈. `errorMessage(e)` 헬퍼로 `.message`를 꺼냄 (같은 패턴 8곳).
+- 재발 방지: `smoke-capture.sh`에 앱이 쓰는 목록·상세 select를 그대로 한 번씩 호출하는 단계 추가 (CI `supabase` 잡에서 같이 돎).
+
+**홈 탭 배지 '0'**: `NativeTabs.Trigger.Badge hidden={attentionCount === 0}`가 적용 안 되는 것으로 보임 → 0이면 `Badge`를 렌더하지 않음.
+
+**#11 홈 스크롤**
+- 목표 동작: 끝에서 조금 더 당겨졌다가 돌아오는 **iOS 기본 바운스**(`bounces` 기본값). 끝 아래로 빈 공간이 계속 보이면 안 됨. 내용이 화면보다 짧으면 거의 안 움직임(`alwaysBounceVertical` 기본 false 유지).
+- 원인은 시뮬레이터에서 확인. 후보: NativeTabs가 탭 막대 높이만큼 inset을 자동으로 넣는데 `Page`(`components/ui.tsx`)가 `paddingBottom`을 또 줌 / `automaticallyAdjustKeyboardInsets`가 키보드 없을 때도 inset을 남김.
+- 최근 저장: 지금 3개 → **5개 + 아래 '전체 보기 →'(저장 목록 탭으로)**. 홈은 요약이라 그 이상은 저장 목록에서 봄. Pro Max에서 한 화면 + 약간의 스크롤 정도.
+
+### B. 문구 · 작은 화면
+
+- **#8** 설정 > 로그인 sub: "익명 (기능 준비 중)"
+- **#12** `LANGUAGES`에 `flag` 추가 → 홈 언어 칩 "🇺🇸 EN ▾", 언어 시트·저장 목록 칩·설정 학습 언어에도 같이. §8의 홈 '국기 크게' 결정과 맞음. 영어(🇺🇸/🇬🇧)·스페인어(🇪🇸/🇲🇽)처럼 갈릴 수 있지만 MVP는 고정
+- **#5 문구** 설정 학습 언어 시트에서 고른 언어는 모두 "공부 중" (sub: "English · 공부 중")
+- **#4 빈 화면** `EmptyState` 컴포넌트: 세로 가운데에 SF Symbol(`books.vertical`, `expo-symbols` 이미 있음) 72pt 옅은 회색(#d9d9d9 정도) + "아직 저장한 표현이 없어요" + 캡션 "다른 앱에서 공유하면 여기에 모여요". 검색 결과 없음은 `magnifyingglass` + "찾는 표현이 없어요". 검토 목록·홈 최근 저장의 빈 상태도 같은 컴포넌트
+- **#3 0-5 영상 칸** 블록을 펼치면 설명 아래에 영상 칸(세로 화면 녹화라 높이 ~280, radius 12). 파일이 없으면 회색 플레이스홀더 "사용법 영상 준비 중". 파일은 `assets/onboarding/{text,screenshot,in-app}.webp`
+  - 만드는 법: 공유 확장을 시뮬레이터에서 확인한 뒤 `xcrun simctl io booted recordVideo` → ffmpeg로 **애니메이션 WebP**(가로 480, 12fps, 파일당 1MB 이하 목표). GIF도 되지만 같은 화질에 몇 배 큼
+  - 블록 세 개 중 하나만 펼치므로 영상도 한 번에 하나만 재생
+
+### C. 설정을 계정(DB)에 저장 + 언어별 레벨·순서 — 마이그레이션 v2 `(high)`
+
+**왜 지금 DB로 (#10):** 기기에만 있는 설정은 `lib/prefs.tsx`의 학습 언어 목록·출제량·쉬운 단어 가리기. Supabase는 익명 계정에 이메일·Apple 로그인을 **연결**하면 같은 user id가 유지돼서, 지금 DB에 넣어두면 정식 로그인 후에도 그대로 이어지고 다른 기기에서도 복구됨. 언어별 레벨(#1·#6)도 어차피 DB 칸이 필요해서 한 번에.
+
+**마이그레이션 v2 (초안 — 확정 후 `docs/schema.md`에 반영)**
+```sql
+create table public.user_languages (
+  user_id    uuid not null default auth.uid() references auth.users (id) on delete cascade,
+  lang       text not null,
+  level      text not null default 'A1' check (level in ('A1','A2','B1','B2','C1','C2')),
+  position   smallint not null default 0,          -- 설정에서 정한 순서 (홈 언어 칩·저장 목록 칩 순서)
+  created_at timestamptz not null default now(),
+  primary key (user_id, lang)
+);  -- RLS: 본인 행만 select·insert·update·delete
+
+alter table public.profiles
+  add column quiz_size smallint not null default 20 check (quiz_size between 5 and 30 and quiz_size % 5 = 0),
+  add column hide_easy boolean  not null default true;
+
+-- notification_settings 모양 변경 (기존 행 옮기기 포함)
+--   전: {enabled, skipped, study_time, nudge_time, quiet: ["23:00","08:00"]}
+--   후: {enabled, skipped, auto_time: true, times: ["08:00", ...], nudge_time: "21:00", quiet: null | ["HH:MM","HH:MM"]}
+--   study_time이 있던 행은 times = [study_time]
+
+-- 기존 사용자: profiles(target_lang, level) → user_languages 1행
+```
+- `profiles.target_lang`은 "지금 보고 있는 언어"로 그대로 둠 (홈 칩에서 바꿈). `profiles.level`은 v2에서 안 쓰고 다음 정리 때 삭제
+- `analyze`: 레벨을 `user_languages`에서 **캡처의 언어**(`captures.lang`)로 찾고, 없으면 `profiles.level`
+- 앱: `prefs.tsx`의 세 값을 `profile`(+ `user_languages`)로 옮기고, 기기에 남아 있던 값은 첫 실행 때 한 번 DB로 올림
+- **v2에 같이 넣는 것 (12/13 4차, §13.3):** `llm_calls`·`llm_prices`·`app_settings` 테이블, `admin` 스키마, `cards`·`review_logs` 직접 쓰기 권한 회수(+ `add_sense` security definer로)
+
+**화면**
+- **0-2 (#1)**: 0-1에서 고른 언어마다 한 화면씩. 제목 "영어 수준은 어느 정도인가요?", 목록(입문·초급·중급·고급·잘 모르겠어요)은 그대로. 상단 "2/5"는 유지, 뒤로가기는 앞 언어로. 언어마다 선택해야 '다음' 활성 — 한 화면에 여러 언어를 넣는 것보다 헷갈리지 않음(원칙 3)
+- **설정 레벨 (#6)**: 행 sub "영어 중급 · 스페인어 입문" → 시트 위에 언어 칩(국기), 아래 레벨 목록. 고르면 바로 저장
+- **설정 학습 언어 (#5)**: 고른 언어가 위에 순서대로(왼쪽 ≡ 핸들로 이동), 안 고른 언어는 아래에. 1개 이상 유지. 지금 언어를 해제하면 목록 첫 번째로 바뀜
+  - 순서 바꾸기 구현: ① `@expo/ui` SwiftUI `List`의 기본 이동(편집 모드 핸들, iOS 표준 모양, 새 네이티브 모듈 없음) 지원 여부 먼저 확인 ② 안 되면 `react-native-reorderable-list` 또는 `react-native-draggable-flatlist` (둘 다 이미 있는 reanimated·gesture-handler 기반 — reanimated 4.7 호환 확인). 핸들만 잡으면 끌리게(길게 누르기 없음)
+
+### D. 알림 시간 (#2·#7)
+
+- **이름**: 설정 '알림 받지 않을 시간 · 시간 추가' → **'알림 시간'**. 0-4 '알림 시간 추가'도 같은 시트. 0-4 문구 "밤 23:00–08:00에는 알림을 보내지 않아요"는 삭제
+- **'알림 시간' 시트**
+  - 첫 줄 **"최근 공부한 시간대 (자동)"** — 기본 켬, sub에 지금 계산값 "보통 20:30쯤". 계산은 지금 로직 그대로(최근 퀴즈 완료 7번 중앙값, 30분 단위, 기록 없으면 20:00)
+  - 그 아래 직접 추가한 시간들 — 행을 누르면 time picker, 삭제는 스와이프 또는 −, 맨 아래 '+ 시간 추가'. **직접 추가는 5개까지** (iOS 로컬 알림 대기 64개 한도: 7일 × 하루 6개 + 재촉 2개 = 44개)
+  - 자동을 끄고 직접 추가한 시간도 없으면 '복습 알림' 토글을 끈 것과 같다고 안내
+  - 21시 재촉(그날 공부 안 했을 때)은 지금처럼 유지
+  - 같은 날 여러 번 울리면 표현은 날마다·회차마다 다르게, 그날 퀴즈를 끝내면 그날 남은 알림은 취소(지금 규칙과 같음)
+- **time picker**: ① `@expo/ui` SwiftUI DatePicker(시간만, 이미 의존성) ② 안 되면 `@react-native-community/datetimepicker`. 5분 단위
+- **'알림 받지 않을 시간' (#7)**: 설정에 **따로 한 줄** "알림 받지 않을 시간 · 없음 >". 기본 **없음**. 켜면 시작·끝 time picker 2개. 그 사이에 걸리는 알림은 끝나는 시각으로 미루고(지금 `outOfQuiet`), 재촉은 그날 건너뜀. iOS 집중 모드와 겹치는 기능이라 MVP는 이 정도로
+- **나라별 시간대 (#2) — 위치 기반은 필요 없음**
+  - 로컬 알림은 기기 시계 기준으로 예약돼서, 나라를 옮기면 기기 시간대를 따라감. 시간은 "20:30" 같은 벽시계 시간으로 저장하고, 앱을 열 때마다 전부 다시 예약(이미 그렇게 함) → 시간대가 바뀌면 다음에 앱을 열 때 맞춰짐
+  - 서버용(나중의 원격 푸시·통계)으로 `profiles.timezone`을 앱 열 때 기기 값(`Intl.DateTimeFormat().resolvedOptions().timeZone`)으로 갱신. 지금 서버에서 timezone을 쓰는 곳은 없음
+  - 위치 권한은 요청 화면이 하나 더 늘고 거절도 많아서 얻는 게 없음
+
+### E. 출제량 슬라이더 (#9)
+
+- 범위 **5~30, 5 단위 (6칸)**, 기본 20 그대로(기존 10·20·30 값도 유효). 라벨 '적게·보통·많이' 대신 오른쪽에 "20문제"
+- 움직임 — 추천: **① `@expo/ui` SwiftUI Slider(step 5)**. iOS 기본 슬라이더라 드래그가 가장 매끄럽고, 칸에 맞춰 끊어지며 움직임(iOS 설정 앱 글자 크기 슬라이더와 같은 방식). 칸을 지날 때 가벼운 햅틱(`expo-haptics` 추가)
+- 끊어지는 게 어색하면 ② gesture-handler + reanimated로 직접 — 손가락을 부드럽게 따라가고 놓을 때 가까운 칸으로 스냅
+- 값은 손을 뗄 때 한 번 저장 (드래그 중 DB 쓰기 없음)
+
+### F. 다크 모드 가독성 (#13)
+
+**지금 다크 팔레트 점검** (`components/ui.tsx` DARK, WCAG 대비 계산 — 글자 4.5:1, 입력창·카드 테두리 3:1이 기준)
+
+| 토큰 | 지금 값 | 검정 바탕(#000) | 카드(#1c1c1c) 위 | 판단 |
+| --- | --- | --- | --- | --- |
+| text | #f2f2f2 | 18.8 | 15.2 | 괜찮음 |
+| sub | #a3a3a3 | 8.3 | 6.8 | 괜찮음 |
+| hint (플레이스홀더·캡션) | #7a7a7a | 4.9 | **4.0** | 카드·입력창 안에서 흐림 |
+| line (입력창·카드·칩 테두리) | #3d3d3d | **1.9** | **1.6** | 테두리가 거의 안 보임 |
+| divider (리스트 구분선) | #2a2a2a | **1.5** | **1.2** | 행 구분이 안 됨 |
+
+그 밖에
+- 서버 연결 실패 화면(`app/_layout.tsx` 112·113행)의 `<Text>`에 색이 없음 → 다크에서 **검은 바탕에 검은 글씨**
+- 공유 시트(`targets/share/ShareSheet.tsx` 237·238행)는 팔레트를 따로 복사해 씀 → 같이 안 바꾸면 앱과 시트가 달라짐
+
+**바꿀 값** (iOS 시스템 다크 색 기준 — 원칙 2 "OS 기본")
+
+| 토큰 | 지금 → 바꿀 값 | 검정 / 카드 위 대비 |
+| --- | --- | --- |
+| bg | #000000 그대로 (iOS 기본 바탕) | — |
+| fill (카드·입력창 바탕) | #1c1c1c → #1c1c1e | — |
+| fill2 (새로 — 시트 위 카드·눌림) | #2c2c2e | — |
+| sub | #a3a3a3 → #b3b3b3 | 10.0 / 8.1 |
+| hint | #7a7a7a → #8f8f8f | 6.5 / 5.3 |
+| line | #3d3d3d → #636366 | 3.5 / 2.8 |
+| divider | #2a2a2a → #38383a (iOS 구분선) | 1.8 / 1.5 (구분선은 장식이라 3:1 대상 아님) |
+
+- 바텀시트 바탕은 `fill`(#1c1c1e)로 올리고, 시트 안 카드·선택 행은 `fill2` — 지금은 시트와 그 안 카드가 같은 색이면 구분이 안 됨
+- `ShareSheet.tsx` 팔레트를 `ui.tsx` 값과 같게 맞추고, 두 파일에 "바꾸면 같이" 주석
+- **대비 테스트 추가**: 팔레트 값으로 대비를 계산해서 text·sub·hint ≥ 4.5(bg·fill 위), line ≥ 3(bg 위)을 확인하는 단위 테스트 — 나중에 색을 바꿔도 다시 흐려지지 않게
+- 확인: 시뮬레이터 Features → Toggle Appearance(⌘⇧A)로 화면마다 라이트·다크 스크린샷 (온보딩 5, 홈, 저장 목록·상세, 검토, 퀴즈 4종, 설정 + 시트들, 공유 시트)
+- 라이트 모드도 같은 문제가 있음: hint #9e9e9e는 흰 바탕에서 2.7:1, 입력창 테두리 #cccccc는 1.6:1. 이 값은 Figma 와이어프레임 색 그대로라 바꿀지는 확인 필요 (아래 "확인할 것" 6). 바꾼다면 hint #767676(4.5:1), 입력창 테두리 #949494(3:1)
+
+### G. 토스트 위치 (#14) · 분석 실패 (#15)
+
+**#14 토스트가 탭 막대에 가려짐**
+- 원인: 홈 토스트가 `bottom={24}`(`app/(tabs)/index.tsx` 100행)로 화면 맨 아래에 붙는데, iOS 26 NativeTabs의 떠 있는 탭 막대(약 83pt)가 그 위를 덮음. 홈 입력창에 쓰고 보낼 때는 **키보드도 올라와 있어서** 아래쪽 토스트는 두 겹으로 가려짐
+- 같은 문제가 생길 곳: 홈 '보냈어요'(지금 가려짐), 검토 목록 '저장했어요 · N개'(`review.tsx`, `bottom={40}` — 탭 막대는 없지만 홈 인디케이터 바로 위라 빠듯함). `Alert.alert`(설정 알림 꺼짐, 표현 삭제 확인)는 OS 창이라 문제없음
+- 고침: **화면 위쪽 토스트**(상태 표시줄·Dynamic Island 아래 `insets.top + 8`, 위에서 살짝 내려오고 2.2초 뒤 올라감). 탭 막대·키보드·하단 버튼과 겹치지 않음
+  - `ToastProvider`를 루트(`app/_layout.tsx`)에 하나 두고 `useToast().show('보냈어요')`로 어디서든 띄움 → 화면마다 `<Toast bottom=…>`를 따로 놓는 지금 방식 없앰
+  - 종류: 성공(초록 점) / 실패(빨간 점) — 지금은 항상 초록 점
+  - 화면을 옮겨도(예: 저장 → 목록으로 돌아감) 루트에 있어서 끊기지 않음
+- 확인: 홈에서 키보드가 올라온 채로 '보냈어요', 검토 저장 후 '저장했어요', 작은 화면(SE)·Pro Max
+
+**#15 표현을 입력하면 '실패' — 코드 버그 아님, API 키 문제 (12/13 확인)**
+- `captures` 최근 4건 모두 `failed`. 06:53·06:54 2건은 `llm_http_401`, 함수 로그에 Anthropic 응답 `authentication_error: invalid x-api-key`. 05:08 2건은 키가 없을 때(`llm_missing_api_key`)
+- 할 일: Claude Console → API Keys에서 새 키 → `supabase secrets set ANTHROPIC_API_KEY=… --project-ref ckddkgjnajlcccfidyok` + 로컬 `supabase/functions/.env` 교체 → 검토 목록에서 실패 항목 '다시 시도'. 재배포는 필요 없음 (§0 체크리스트)
+- 참고: 06:53·06:54 입력은 영어 단어 "wireframe"인데 지금 언어가 **스페인어**였음 → 키를 고쳐도 스페인어 표현으로는 거의 안 나올 수 있음. 지금 언어와 다른 언어로 보였을 때의 처리(경고·자동 언어 감지)는 아직 없음 — 필요하면 다음 피드백에서
+- 화면 개선: 실패 카드에 이유 한 줄 — `llm_http_401`·`llm_missing_api_key` → "서버 설정 문제로 분석하지 못했어요", 시간 초과·네트워크 → "잠시 뒤 다시 시도해 주세요", 그 밖 → "분석하지 못했어요". 사용자에게 키·코드 이름은 안 보여줌
+
+### H. Figma 댓글 대조 (#16~19)
+
+12/13 jupjup 파일 댓글 전체(스레드 103개, 답글 포함 242개, 해결 처리된 것 없음, 와이어프레임 3 페이지에는 댓글 없음)를 읽고 §8·`wireframe-v3.md`·앱 코드와 맞춰 봤다. 대부분은 §8·§12·§13.5에 이미 있고, **와이어프레임 v3가 댓글 결정과 다르게 그려진 곳**을 앱이 그대로 따라간 4건이 빠져 있었다. 댓글 번호는 Figma 댓글 패널의 `#번호`.
+
+- **#16 0-2 서브텍스트** — 용성 #108 제안 → §8·§13.5 확정 "앞으로의 학습에 적용돼요. 설정에서 바꿀 수 있어요." 앱(`onboarding.tsx` 100행)과 v3는 "추출할 표현의 난이도에 반영돼요…". 문구만 교체
+- **#17 7-2 제목** — 현우 #92 "이미 저장된 표현이에요." + 보조 문구 삭제, 버튼은 은석 답글대로 '확인' 유지(§2 F7). 앱(`capture/[id].tsx` 523행)·v3는 "이미 저장된 내용이에요." + '복습 주기가 초기화됐어요'. 제목 교체, 보조 문구 삭제
+- **#18 6-5 결과** — 현우 #91 "플래시카드는 정답/오답 표시가 애매" → 용성 "오늘 본 단어 N개, 오늘 만든 문장 N개" → 현우 "좋습니다"(§2 F6·§8 6-5 확정). 앱·v3는 "20문제 · 정답 17 · 오답 3"
+  - 위 줄: "오늘 본 표현 N개 · 만든 문장 N개" (정답·오답 수는 안 보여줌)
+  - 목록: '틀린 문제 · 피드백'(은석 #56 "틀린 거 + 피드백") 아래에 **'오늘 본 표현'** 전체(#31 현우·용성 "오늘 배운 거 다시 보기") — 표현을 누르면 9-3 표현 상세
+  - 버튼: '한 세트 더 풀기'·'홈으로' 그대로 (#31에서 검토할 표현·저장 목록 버튼은 빼기로 함 — 이미 없음)
+  - #31의 "플래시카드에서 고른 다시·어려움·쉬움 고치기"는 FSRS 되돌리기가 필요해서 MVP 제외 (아래 "확인할 것" 10)
+- **#19 5-4 직접 입력 뜻 생성** — 은석 #15 "숨긴 표현에서 먼저 찾고 → 없으면 Haiku-low로 뜻 추출", 현우 "일치 검색으로". v3 5-4 문구도 "없으면 뜻을 새로 만들어 후보에 추가". `docs/questions.md`는 "서버 함수가 없어서 사용자가 뜻을 직접 적음"을 기본값으로 둠
+  - 서버: 작은 Edge Function `define` — 입력(표현, 원문 문장, 언어, 레벨) → 뜻 1개(뜻·품사·성·난이도·문맥 예문). Haiku 5.5 effort low, `llm_calls`에 기록(§13.3 `fn` 목록에 `'define'` 추가)
+  - 앱: 시트에서 '추가' → 일치 검색 → 없으면 `define` 호출(스피너) → 결과를 후보에 추가, 뜻은 사용자가 고칠 수 있게(§13.5 뜻 수정과 같은 연필). 실패하면 지금처럼 뜻 직접 입력으로
+  - 이벤트: `review_confirmed{manual_added}` 그대로
+
+**이미 반영돼 있던 것 (확인만)**: 2-4 삭제·2-2 유지(#77), 출제량 슬라이더 5 단위(#5), 9-4 뜻 추가(#45·#102), 9-3 최신 문맥 1개·잘라서 보여주기·저장일(#40·#41), '편집' 용어(#42), 8-2에 개수 대신 streak(#25), 작문 의도 표현은 제출 뒤(#29), 건너뛰기 무제한(#30), 정렬은 드롭다운(#38), 설정 즉시 적용(#57), '다시 시도'(#89), 9-3 '학습 중' 라벨 없앰(#103), 알림 시간 여러 개(#65·#66 → §12-D)
+
+### I. 12/13 확인 답 반영 — 1-3 문장 고르기 · 적응형 레벨
+
+**① F1 1-3 문장 고르기 (Figma #76: "MVP에 넣어 보고 불편하면 수정")**
+- 언제 뜨나: 공유된 텍스트가 **2문장 이상이거나 300자를 넘으면** 1-3. 1문장이고 300자 이하면 지금처럼 바로 전송(1-4)
+- 화면(공유 시트 안): 원문을 문장 블록으로 나눠 보여줌(노션 블록처럼). 탭하면 선택·해제, 선택한 블록은 검은 테두리 + 오른쪽 원형 체크. 기본 선택은 300자 이하면 전체, 넘으면 없음
+  - 아래: "선택 N자 / 300" + '보내기'(0자이거나 300자 넘으면 비활성) + '직접 고치기'(→ 1-3b 편집창에 선택한 문장을 넣어 엶)
+  - 1-3b(300자 초과 → 직접 줄이기)는 '직접 고치기'로 가는 화면으로 남김
+- 문장 나누기: 줄바꿈 + 문장 부호(`. ! ? … 。 ！ ？`) 뒤 공백 기준 정규식 (확장 JS 엔진의 `Intl.Segmenter` 지원이 불확실해서). 약어(Sr., p. ej.)에서 잘못 끊기는 건 이어서 고르면 되니 허용
+- 이미지(F2)·앱 안 추가에는 없음
+- 이벤트(데이터 수집이 바뀜 — 원칙 4): `share_selection{sentences_total, sentences_selected, chars, edited}` 1개 추가 → H1 지표에 "1-3에서 취소한 비율, 고른 문장 수" (§13.2 입력 묶음). 불편한지 판단 근거
+- 구현: `targets/share/ShareSheet.tsx` (iOS 확장 메모리 고려 — 문장 블록은 텍스트만, 300개 이상이면 앞 300문장만)
+
+**② '잘 모르겠어요' → 적응형 레벨 (Figma #12: "일단 초급으로 두고 적응형으로 바꿔나가죠")**
+- 대상: 언어마다 `user_languages.level_auto`. 0-2에서 '잘 모르겠어요'를 고르면 켬(A1에서 시작), 레벨을 직접 고르면 끔. 설정 '레벨' 시트에 언어별 **"자동으로 맞추기"** 토글 — 켜 두면 행 sub에 "자동"
+  - 설정에서 레벨을 직접 바꾸면 자동 맞추기는 꺼짐(토글로 다시 켤 수 있음)
+- 언제 판단: 퀴즈 세션이 끝날 때 서버에서 RPC `evaluate_level(user, lang)` 1번 (`/grade`의 세션 완료 처리 안)
+- 판단 데이터: 그 언어의 **최근 채점 30개** — `review_logs` 중 `judged_by in ('rule','llm')`(플래시카드 자가 평가·재저장 제외), 카드 난이도는 `senses.cefr_level`
+
+| 권장 수치 (12/13 그대로 반영) | 값 |
+| --- | --- |
+| 최소 데이터 | 채점 20개 이상 (첫 조정은 이것만) |
+| 쿨다운 | 두 번째 조정부터: 마지막 변경 뒤 **7일 + 새 채점 20개** |
+| 올림 | 최근 30개 정답률 **≥ 85%** 그리고 현재 레벨 이상 난이도 카드 정답률 **≥ 75%**(그런 카드 10개 이상) |
+| 내림 | 최근 30개 정답률 **< 50%**, 또는 정답률 < 70%이면서 최근 확정한 후보 20개 중 '쉬운 단어'(`candidates.is_easy`)를 펼쳐 저장한 비율 **≥ 30%** |
+| 폭·범위 | 한 번에 한 단계, A1~B2 (화면 4단계 안에서) |
+
+- 수치는 `app_settings`(§13.3)의 `adaptive_level` JSON에 두고 관리자 웹에서 바꿀 수 있게 (코드에 박지 않음)
+- 바뀌면: `user_languages.level`·`level_changed_at` 갱신, 이벤트 `level_changed{lang, from, to, reason: 'auto'|'manual'}`(설정에서 직접 바꿀 때도 기록), 다음 앱 열기 때 위쪽 토스트 "영어 레벨을 초급 → 중급으로 바꿨어요 · 설정에서 바꿀 수 있어요"
+- 반영 범위: 다음 `analyze`부터 추출 난이도·쉬운 단어 기준, 다음 AI 문제(`next_item`) 난이도. 이미 저장된 카드는 그대로
+- DB(마이그레이션 v2, §12-C에 합침): `user_languages`에 `level_auto boolean not null default false`, `level_changed_at timestamptz` 추가 + RPC `evaluate_level`(service_role 전용) + DB 테스트(올림·내림·쿨다운·최소 데이터 경계값)
+- 지표: §13.2 콘텐츠 묶음에 "자동 레벨 변경 횟수·방향, 변경 뒤 정답률"
+
+**③ 6-5 플래시카드 평가 고치기 — 제외** (FSRS 되돌리기 필요, MVP 이후)
+
+**Figma 반영:** §12 A~I 중 화면이 바뀌는 것을 Talk to Figma 요청문으로 정리 → `docs/design/figma-changes-12-13.md` (와이어프레임 3 페이지 기준). Figma를 고친 뒤 `wireframe-v3.md`를 다시 뽑는다
+
+### 순서 · 끝났다는 기준
+
+| 순서 | 작업 | 끝났다는 기준 |
+| --- | --- | --- |
+| 0 | #15 API 키 교체 (코드 아님, 지금 바로) | 앱에서 표현을 넣으면 `done`, 실패 4건 '다시 시도'로 복구 |
+| 1 | A 버그 (저장 목록 select·에러 문구·배지·홈 스크롤) + G 토스트 위쪽 이동·실패 이유 표시 | 저장 목록·홈 최근 저장·표현 상세가 실제 데이터로 뜸, 빈 목록에서 에러 없음. 스모크에 목록 select 추가. 토스트가 키보드·탭 막대에 안 가려짐 |
+| 2 | B 문구·빈 화면·국기·0-5 영상 칸 + F 다크 모드 색 + H #16~18 (0-2·7-2 문구, 6-5 결과) | 시뮬레이터 스크린샷(라이트·다크)으로 확인, 대비 테스트 통과. 6-5에 '오늘 본 표현 N개 · 만든 문장 N개' |
+| 3 | C 마이그레이션 v2 `(high)` + `analyze` 레벨 조회 + §13.3 (`llm_calls`·권한 회수·`admin` 스키마) | 로컬 DB 테스트(RLS·기존 행 옮기기·권한 회수) 통과, 클라우드 적용, `schema.md` 갱신 |
+| 4 | C·D 화면 (0-2 언어별, 설정 언어·레벨·알림 시간·받지 않을 시간) | 앱 재설치 없이 설정이 DB에서 다시 불러와짐, 알림 예약 목록이 설정과 맞음 |
+| 5 | E 슬라이더 | 6칸 이동, 손 뗀 값이 홈 '오늘의 퀴즈' 문제 수에 반영 |
+| 6 | H #19 `define` 함수 + 5-4 연결 (`llm_calls` 기록이 있어야 해서 순서 3 뒤) | 후보에 없는 표현을 직접 넣으면 뜻이 자동으로 채워짐, 실패 시 직접 입력으로 넘어감, `llm_calls`에 `define` 행 |
+| 7 | I-② 적응형 레벨: v2에 칸·RPC 포함(순서 3과 같이) + `/grade` 세션 완료에서 호출 + 설정 토글·토스트 | DB 테스트로 올림·내림·쿨다운 경계 확인, 시뮬레이터에서 정답 20개 뒤 레벨이 오르고 토스트 |
+| 8 | I-① 1-3 문장 고르기 (공유 시트) | 시뮬레이터 Safari에서 여러 문장 공유 → 1-3에서 골라 보내기, 300자 초과 시 보내기 비활성, '직접 고치기' → 1-3b, `share_selection` 이벤트 |
+
+### 확인할 것 (답 없으면 추천안대로)
+1. 0-2 언어별 레벨: **언어마다 한 화면**(추천) vs 한 화면에 언어 탭
+2. 국기: 영어 🇺🇸 · 스페인어 🇪🇸 고정(추천) vs 사용자가 고르기
+3. 최근 저장 **5개 + 전체 보기**(추천) vs 다른 개수
+4. 슬라이더: **칸마다 끊어지며 + 햅틱**(추천, iOS 기본) vs 부드럽게 → 놓을 때 스냅
+5. 직접 추가하는 알림 시간 **5개까지**(추천) vs 다른 개수
+6. 라이트 모드의 hint·입력창 테두리도 대비 기준에 맞게 진하게(추천) vs Figma 색 그대로
+7. 다크 모드에서 특히 안 읽힌 화면이 있으면 스크린샷 — F에 추가
+8. ✅ 12/13 **1-3 텍스트 선택 단계는 MVP에 넣어 봄** (Figma #76) → 아래 I
+9. ✅ 12/13 **'잘 모르겠어요'는 적응형 레벨로 구현** (문구 유지, 수치는 권장안대로) → 아래 I
+10. ✅ 12/13 6-5에서 플래시카드 자가 평가 고치기는 **제외**
+11. (Figma #6·#17) 아직 안 정해진 채 남은 제안 2건 — 검토할 표현이 남았는데 '학습 시작'을 누르면 "검토할 게 있어요" 안내(은석·현우 의견 갈림), 0-5 사용 가이드를 0-3 자동 저장 선택보다 앞에(현우) → 둘 다 지금대로(추천)
+
+---
+
+## 13. 관리자 웹 · 운영 지표 · LLM 비용 (12/13 4차 결정)
+
+`docs/questions.md` 검토(12/13 아침)에서 정한 것. **관리자 웹은 MVP 이후가 아니라 지금 만든다(§1 순서 7).** 앱 사용자가 보는 기능이 아니라서 기능 동결 대상 밖이고, 발표 때 지표 화면으로 쓴다.
+
+### 13.1 결정 요약
+
+| 항목 | 결정 |
+| --- | --- |
+| 위치 | `apps/web` — Next.js(App Router) on **Vercel Hobby**(학교 프로젝트 = 비상업). Vercel에서 GitHub 레포 연결, Root Directory `apps/web`, PR마다 미리보기 주소 |
+| 인증 | Supabase Auth **이메일 로그인(관리자 계정만)** + `app_metadata.role = 'admin'`(대시보드·SQL로 지정). 앱의 익명 로그인과 별개. 로그인 뒤 서버에서 role 확인, 아니면 403 |
+| 데이터 읽기 | 서버 컴포넌트·Route Handler만 `SUPABASE_SECRET_KEY`로 읽음. **secret 키는 브라우저 번들 금지**(`NEXT_PUBLIC_` 금지). 집계 view는 `admin` 스키마 — API에 노출하되 권한은 `service_role`만 |
+| 메뉴 (Must) | ① 지표 대시보드 ② 사용자 목록·사용자별 활동 ③ **캡처 원문·이미지·추출 결과 열람** ④ LLM 사용량·비용 |
+| 메뉴 (Should) | ⑤ 실패 캡처 모아보기·다시 시도 ⑥ 프롬프트 버전별 추출 결과 비교 |
+| 개인정보 | MVP 기간엔 원문 열람의 동의·범위 검토를 하지 않는다. **정식 서비스 전 D8·D9와 같이 재검토** |
+| 시각화 | Next.js 페이지에 Recharts로 직접 (BI 도구 안 씀) |
+| 비용 보기 | 학교 Anthropic Console을 바로 볼 수 없음 → **LLM 호출마다 토큰·비용을 우리 DB(`llm_calls`)에 기록**, USD·KRW로 표시 |
+| 지출 안전장치 | **하루 예산 상한** — 오늘 합계가 상한을 넘으면 LLM을 부르지 않음. 캡차 없이 가는 대신(questions [Auth] 캡차), 확인할 수 없는 Console 월 한도를 대신함 |
+
+### 13.2 운영 지표 (`admin` view)
+
+| 묶음 | 지표 | 데이터 |
+| --- | --- | --- |
+| 성장·활성 | 일별 신규(익명) 가입, DAU·WAU·DAU/WAU, 가입일 묶음별 D1·D3·D7 잔존, 사용자당 앱 열기 수 | `profiles.created_at`, `events(app_opened)` |
+| 온보딩 | 0-1~0-5 단계별 진행·이탈·뒤로가기, 건너뛰기 비율, 완료율 | **새 이벤트** `onboarding_step`, `profiles.onboarded_at` |
+| 입력 (H1) | 캡처 수(경로·출처 앱·텍스트/이미지·언어별), 공유 퍼널(열기→전송, 300자 초과 뒤 이탈, 취소), 전송 뒤 앱을 연 비율, 글자 수 분포 | `captures`, `events(share_*, app_opened)` |
+| 분석 품질·안정성 | 성공·실패율, 실패 코드별 건수, 분석 시간 p50·p95, `analyzing` 정체 건수, 다시 시도 횟수·성공률, 캡처당 후보 수·추천 비율·쉬운 단어 비율 | `captures(status, error, created_at, analyzed_at)`, `candidates`, `llm_calls` |
+| 검토 (H2) | 검토 대기 건수·대기 시간, 확정률, 버린 후보 비율, **뜻 수정 비율**, 직접 입력·뜻 추가 비율, 자동 저장 켠 사용자 비율, 저장 뒤 9-4에서 뜻을 고친 비율 | `candidates(state, edited, origin)`, `captures.reviewed_at`, `profiles.auto_save`, `events(review_confirmed, sense_edited)` |
+| 학습 (H4) | 퀴즈 시작→완료율, 중간 이탈, 유형별 정답률·풀이 시간, 채점 방식 비율(규칙·LLM·자가), LLM 채점 대기, FSRS 상태 분포, 밀린 복습 수, streak 분포, 재저장 비율 | `quiz_sessions`, `review_logs`, `quiz_items.type`, `cards`, `profiles.streak_days` |
+| 알림 | 알림 탭으로 연 비율, 알림 끈 비율, 알림 시간 설정 분포·변경 | `events(app_opened{from:notification}, setting_changed)`, `profiles.notification_settings` |
+| 콘텐츠 | 언어별 표현 수, CEFR·품사 분포, **사용자 레벨 대비 저장 단어 난이도**(쉬움·비슷·어려움), 고른 언어 vs 실제 저장 언어, 전체 사용자 인기 표현 Top N | `expressions`, `senses(cefr_level, pos)`, `user_languages`(§12-C) |
+| 비용 | 일별·함수별·모델별·프롬프트 버전별 호출 수·토큰(입력·출력·캐시)·비용, 사용자당·캡처당·퀴즈 문제당 비용, 실패 호출 비용, 이번 달 누계·월말 예상, 오늘 지출 vs 하루 상한 | **새 테이블** `llm_calls`, `llm_prices`, `app_settings` |
+| 사용자 상세 | 사용자별 타임라인(가입·캡처·검토·퀴즈·설정 변경), 캡처 원문·결과 | 위 테이블 전부 |
+
+Edge Function 자체의 호출 수·에러·지연은 Supabase 대시보드(Functions·Logs)로 본다 — 별도 테이블 안 만듦.
+
+### 13.3 새로 모으는 데이터 — 마이그레이션 v2에 합침 (§12-C)
+
+```sql
+-- LLM 호출 1번 = 1행. 앱(authenticated)은 못 읽고 못 씀(RLS 켜고 정책 없음), 함수(service_role)만 씀
+create table public.llm_calls (
+  id                 bigint generated always as identity primary key,
+  created_at         timestamptz not null default now(),
+  user_id            uuid references auth.users (id) on delete set null,   -- 사용자가 지워져도 비용 기록은 남김
+  fn                 text not null check (fn in ('analyze','sense_match','grade','next_item','define','ask','other')),
+  model              text not null,
+  effort             text,
+  prompt_version     text,
+  capture_id         uuid,
+  review_log_id      uuid,
+  input_tokens       integer not null default 0,
+  output_tokens      integer not null default 0,    -- 생각(thinking) 토큰 포함 — 응답 usage 그대로
+  cache_read_tokens  integer not null default 0,
+  cache_write_tokens integer not null default 0,
+  latency_ms         integer,
+  ok                 boolean not null,
+  error_code         text,
+  cost_usd           numeric(12,8) not null default 0  -- 호출 시점 가격으로 계산해 저장 (가격이 바뀌어도 기록 유지)
+);
+create index llm_calls_created_idx on public.llm_calls (created_at);
+create index llm_calls_fn_created_idx on public.llm_calls (fn, created_at);
+create index llm_calls_capture_idx on public.llm_calls (capture_id) where capture_id is not null;
+
+-- 가격표 (USD / 100만 토큰). 프롬프트가 long_threshold 토큰을 넘으면 long_* 단가
+create table public.llm_prices (
+  model            text not null,
+  effective_from   date not null,
+  input            numeric not null,
+  output           numeric not null,
+  cache_read       numeric not null,
+  cache_write      numeric not null,     -- 5분 캐시
+  long_threshold   integer,
+  long_input       numeric,
+  long_output      numeric,
+  long_cache_read  numeric,
+  long_cache_write numeric,
+  primary key (model, effective_from)
+);
+-- 시드: Haiku 5.5 (2026-10-07 출시 가격, 10만 토큰 이하 / 초과)
+-- insert into llm_prices values ('claude-haiku-5-5','2026-10-07', 0.10,0.50,0.01,0.125, 100000, 0.50,2.50,0.05,0.625);
+
+-- 관리자 웹에서 바꾸는 값
+create table public.app_settings (
+  key        text primary key,          -- 'usd_krw'(환율, 관리자가 입력), 'llm_daily_budget_usd'(하루 상한, 기본 1.0)
+  value      jsonb not null,
+  updated_at timestamptz not null default now()
+);
+
+-- 결정: 앱이 cards·review_logs를 직접 못 쓰게 (FSRS는 서버만 계산)
+revoke insert, update, delete on public.cards, public.review_logs from authenticated;
+-- ⚠️ add_sense()는 지금 security invoker로 cards에 insert함 → v2에서 security definer + auth.uid() 소유 확인으로 바꿔야 위 revoke 뒤에도 동작
+
+-- 집계 view 전용 스키마
+create schema admin;   -- config.jsonc api.schemas에 'admin' 추가, usage·select는 service_role만
+```
+
+**새 이벤트 3개** (테이블 변경 없음, `events`에 그대로)
+- `onboarding_step{step: '0-1'…'0-5', action: 'next'|'back'|'skip', lang?}` — 온보딩 퍼널
+- `sense_edited{sense_id, where: 'review'|'detail'}` — 검토(F5) 또는 표현 상세(9-4)에서 뜻을 고침. 추출이 틀렸다는 신호(H2)
+- `setting_changed{key, from, to}` — 자동 저장·출제량·쉬운 단어 가리기·알림 시간·레벨·학습 언어
+
+**함수 쪽** — `_shared/llm.ts`(Anthropic 호출 한 곳)에서
+- 호출 전: 오늘(Asia/Seoul) `sum(cost_usd)` ≥ `llm_daily_budget_usd`면 부르지 않음 → analyze는 `failed`·`llm_budget_exceeded`(검토 탭 문구 "잠시 뒤 다시 시도해 주세요"), grade는 규칙 채점 결과로(지금 LLM 실패 처리와 같음)
+- 호출 뒤: 응답 `usage`로 토큰을 적고 `llm_prices`로 `cost_usd` 계산해 `llm_calls` insert. 실패한 호출도 기록(`ok=false`)
+
+### 13.4 관리자 웹 구조
+
+- 페이지: `/login` · `/`(오늘 요약 카드 + 7·30일 추이) · `/metrics/{growth,onboarding,capture,analysis,review,learning,notifications,content}` · `/users`, `/users/[id]` · `/captures`(상태·실패 코드·경로·언어·프롬프트 버전 필터), `/captures/[id]`(원문·이미지·`llm_output`·후보·확정 결과·관련 `llm_calls`) · `/costs`(일별·함수별·모델별·사용자당, USD·KRW, 월말 예상, 환율·하루 상한 설정)
+- 이미지: Storage `captures` 버킷은 비공개 → 서버에서 signed URL(짧은 만료)
+- 다시 시도(Should): 관리자 웹 서버가 `/analyze` retry를 secret 키로 호출
+- view 이름 예: `admin.daily_captures`, `admin.analysis_quality`, `admin.share_funnel`, `admin.onboarding_funnel`, `admin.retention_cohort`, `admin.review_quality`, `admin.quiz_stats`, `admin.content_levels`, `admin.llm_cost_daily`
+- env: `apps/web/.env.local`(로컬, 커밋 금지) + Vercel 프로젝트 Environment Variables — `NEXT_PUBLIC_SUPABASE_URL`·`NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY`(공개), `SUPABASE_SECRET_KEY`(서버 전용)
+- CI: `web` 잡(타입체크·린트·`next build`) 추가. 배포는 Vercel GitHub 연동이 함
+
+### 13.5 이번 검토에서 같이 정한 앱·서버 동작
+
+| 항목 | 결정 |
+| --- | --- |
+| F5 검토에서 고치기 | **뜻 글자만 수정 가능**(행의 연필 아이콘). 고치면 `candidates.edited = true`, 기존 뜻 매칭은 풀리고 새 뜻으로. 표현 글자는 수정 안 함 → H2 '수정 없이 확정한 비율'이 잡힘 |
+| 0-3 자동 저장 | Figma대로 **미리 선택**. H2 데이터는 팀원 2명이 테스트할 때 자동 저장을 직접 끄고 모음 |
+| cards·review_logs 쓰기 | v2에서 `authenticated` 권한 회수 (위 SQL) |
+| 정식 로그인 | MVP는 익명만. **팀 규칙: 발표 끝날 때까지 앱을 지우지 않기**(지우면 데이터 복구 불가). 7일 재설치는 Xcode로 덮어 설치 |
+| 학습 언어·레벨 | §12-C `user_languages`로 DB 저장 (기기 저장안 폐기) — 레벨 대비 난이도 분석(13.2 콘텐츠)에 씀 |
+| 캡차 | 넣지 않음. 하루 예산 상한(13.3)으로 비용 남용을 막음 |
+| 문구 | 0-2 확정 문구 유지 · 0-3·0-4 한 줄 + 회색 서브텍스트 · 8-1 "○○, 기억나시나요? 지금 복습하러 가기" · 8-2 "연속 N일째! 오늘 안에 복습을 마무리해주세요" |
+
+### 13.6 순서 · 끝났다는 기준
+
+| 순서 | 작업 | 끝났다는 기준 |
+| --- | --- | --- |
+| 1 | 마이그레이션 v2에 13.3 합침 (§12 순서 3과 함께) `(high)` | 로컬 DB 테스트: 앱 토큰으로 `llm_calls` 조회·`cards` insert 거절, `add_sense` 동작, `admin` view는 service_role만 |
+| 2 | `_shared/llm.ts` 기록 + 하루 예산 상한 | 클라우드 스모크 뒤 `llm_calls` 행·`cost_usd > 0`, 상한을 0으로 두면 `llm_budget_exceeded` |
+| 3 | 앱: 이벤트 3개, 검토 뜻 수정 | 시뮬레이터에서 해당 동작 뒤 `events`·`candidates.edited` 확인 |
+| 4 | `apps/web` 뼈대 + Vercel 연결 + 관리자 로그인 | 미리보기 주소에서 관리자 로그인, 일반 계정은 403 |
+| 5 | admin view + 대시보드·비용·캡처 열람·사용자 목록 | 클라우드 데이터로 숫자가 SQL 직접 조회와 같음 |
+| 6 | 실패 캡처 다시 시도·프롬프트 버전 비교 (Should, 시간 남으면) | — |
