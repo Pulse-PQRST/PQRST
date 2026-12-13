@@ -84,7 +84,7 @@ export default function EditExpression() {
           <Input value={data.base_form ?? data.text} editable={false} />
         </Field>
         <Field label="품사 · 성" locked>
-          <Input value={(first && posLabel(first.pos, first.article)) || '—'} editable={false} />
+          <Input value={(first && posLabel(first.pos, first.grammar)) || '—'} editable={false} />
         </Field>
 
         {data.senses.map((s, i) => {

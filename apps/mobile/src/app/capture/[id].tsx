@@ -45,8 +45,10 @@ import {
   relativeTime,
   retryAnalysis,
   type Selection,
+  type SenseDetails,
 } from '@/lib/review';
 import { errorMessage } from '@/lib/errors';
+import { genderLabel, type Grammar } from '@/lib/lang';
 
 interface SenseDraft {
   key: string;
@@ -55,6 +57,12 @@ interface SenseDraft {
   matched: string | null;
   inContext: boolean;
   checked: boolean;
+  // 뜻 단위 정보 (extract_v2) — 직접 입력은 /define 결과
+  cefr: string | null;
+  grammar: Grammar | null;
+  reading: string | null;
+  tip: string | null;
+  details?: SenseDetails | null;
 }
 
 interface Draft {
@@ -65,8 +73,6 @@ interface Draft {
   expression: string;
   baseForm: string | null;
   pos: string | null;
-  cefr: string | null;
-  article: string | null;
   isEasy: boolean;
   contextSentence: string | null;
   senses: SenseDraft[];
@@ -93,8 +99,6 @@ function toDraft(c: Candidate): Draft {
     expression: c.expression,
     baseForm: c.base_form,
     pos: c.pos,
-    cefr: c.cefr_level,
-    article: c.article,
     isEasy: c.is_easy,
     contextSentence: c.context_sentence,
     senses: c.senses.map((s, i) => ({
@@ -105,6 +109,10 @@ function toDraft(c: Candidate): Draft {
       inContext: s.in_context,
       // 추천 뜻(문맥 뜻)만 기본 체크. 문맥 뜻이 없으면 첫 뜻
       checked: c.senses.some((x) => x.in_context) ? s.in_context : i === 0,
+      cefr: s.cefr ?? null,
+      grammar: s.grammar ?? null,
+      reading: s.reading ?? null,
+      tip: s.tip ?? null,
     })),
   };
 }
@@ -118,11 +126,16 @@ function toSelection(d: Draft): Selection {
     edited: false,
     senses: d.senses
       .filter((s) => s.checked)
-      .map((s) => ({ meaning: s.meaning, index: s.index, matched_sense_id: s.matched })),
+      .map((s) => ({ meaning: s.meaning, index: s.index, matched_sense_id: s.matched, details: s.details ?? null })),
   };
 }
 
-function manualDraft(expression: string, meaning: string, sentence: string | null): Draft {
+function manualDraft(
+  expression: string,
+  meaning: string,
+  sentence: string | null,
+  details: SenseDetails | null = null,
+): Draft {
   const key = `manual:${Date.now()}`;
   return {
     key,
@@ -131,13 +144,25 @@ function manualDraft(expression: string, meaning: string, sentence: string | nul
     expanded: false,
     expression,
     baseForm: null,
-    pos: null,
-    cefr: null,
-    article: null,
+    pos: details?.pos ?? null,
     isEasy: false,
     // 원문에 그 표현이 있을 때만 문맥으로 (빈칸 문제가 생김)
     contextSentence: sentence && sentence.toLowerCase().includes(expression.toLowerCase()) ? sentence : null,
-    senses: [{ key: `${key}:0`, meaning, index: null, matched: null, inContext: true, checked: true }],
+    senses: [
+      {
+        key: `${key}:0`,
+        meaning,
+        index: null,
+        matched: null,
+        inContext: true,
+        checked: true,
+        cefr: details?.cefr ?? null,
+        grammar: details?.grammar ?? null,
+        reading: details?.reading ?? null,
+        tip: details?.tip ?? null,
+        details,
+      },
+    ],
   };
 }
 
@@ -213,9 +238,14 @@ export default function CaptureDetail() {
   return <AlreadySaved capture={capture} top={top} onClose={close} />;
 }
 
-/** 원문 카드 (회색) + '출처 · 시간' */
+/** 원문 카드 (회색) + 문장 번역 + '출처 · 시간' */
 function SourceCard({ capture }: { capture: Capture }) {
+  const c = useColors();
   const [uri, setUri] = useState<string | null>(null);
+  // 문장 번역 (extract_v2 contexts[].translation) — 후보마다 붙어 오니 겹치지 않게 순서대로
+  const translations = [
+    ...new Set(capture.candidates.map((x) => x.context_translation).filter((t): t is string => !!t)),
+  ];
   useEffect(() => {
     if (capture.image_path) imageUrl(capture.image_path).then(setUri);
   }, [capture.image_path]);
@@ -231,6 +261,11 @@ function SourceCard({ capture }: { capture: Capture }) {
           )
         ) : (
           <T v="body">{capture.raw_text}</T>
+        )}
+        {translations.length > 0 && (
+          <T v="sub" style={{ color: c.sub }}>
+            {translations.join(' ')}
+          </T>
         )}
       </Card>
       <T v="tiny">
@@ -354,10 +389,17 @@ function CandidateRow({ draft: d, onChange }: { draft: Draft; onChange: (f: (d: 
   const multi = d.senses.length > 1;
   const main = d.senses.find((s) => s.inContext) ?? d.senses[0];
   const pos = d.pos ? (POS_KO[d.pos.toLowerCase()] ?? d.pos) : null;
-  const gender = d.article ? (['la', 'las', 'die'].includes(d.article.toLowerCase()) ? '(여)' : '(남)') : '';
-  const subParts = [pos ? `${pos}${gender}` : null, main ? `${multi ? `${(main.index ?? 0) + 1}. ` : ''}${main.meaning}` : null]
+  // 성은 뜻마다 다를 수 있어서(el capital / la capital) 문맥 뜻의 grammar.gender (v3)
+  const g = genderLabel(main?.grammar, true);
+  const gender = g ? `(${g})` : '';
+  const subParts = [
+    main?.reading ?? null,
+    pos ? `${pos}${gender}` : null,
+    main ? `${multi ? `${(main.index ?? 0) + 1}. ` : ''}${main.meaning}` : null,
+  ]
     .filter(Boolean)
     .join(' · ');
+  const cefr = main?.cefr ?? null;
   const toggle = () => onChange((x) => ({ ...x, checked: !x.checked }));
 
   return (
@@ -385,7 +427,7 @@ function CandidateRow({ draft: d, onChange }: { draft: Draft; onChange: (f: (d: 
             )}
           </View>
         </View>
-        {d.cefr && <T v="meta">{d.cefr}</T>}
+        {cefr && <T v="meta">{cefr}</T>}
         {multi && (
           <View style={styles.chevron}>
             <Icon name={d.expanded ? 'up' : 'down'} />
@@ -413,9 +455,13 @@ function CandidateRow({ draft: d, onChange }: { draft: Draft; onChange: (f: (d: 
                 <T v="text" style={{ fontWeight: '700' }}>
                   {i + 1}. {s.meaning}
                 </T>
-                {/* 다른 뜻은 sub-text 없음 — 기본 체크는 체크 표시로 이미 보임 (#22) */}
-                {(s.matched || s.inContext) && (
-                  <T v="caption">{s.matched ? '이미 저장된 뜻' : '이 문장에서 쓰인 뜻'}</T>
+                {/* 다른 뜻은 상태 문구 없음 — 기본 체크는 체크 표시로 이미 보임 (#22). 팁·난이도는 뜻마다 (v3) */}
+                {(s.matched || s.inContext || s.tip) && (
+                  <T v="caption">
+                    {[s.matched ? '이미 저장된 뜻' : s.inContext ? '이 문장에서 쓰인 뜻' : null, s.tip]
+                      .filter(Boolean)
+                      .join(' · ')}
+                  </T>
                 )}
               </View>
             </Pressable>

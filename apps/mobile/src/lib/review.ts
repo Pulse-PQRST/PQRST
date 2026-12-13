@@ -1,8 +1,14 @@
 // 검토 탭 (F5) 데이터 — captures + candidates를 읽고 화면 상태를 계산한다
+import type { Grammar } from './lang';
 import { supabase } from './supabase';
 
+/** candidates.senses 한 칸 (extract_v2, schema.md §8) — 난이도·문법·읽기·팁은 뜻 단위 */
 export interface CandidateSense {
   meaning: string;
+  reading?: string | null;
+  cefr?: string | null;
+  grammar?: Grammar | null;
+  tip?: string | null;
   in_context: boolean;
   matched_sense_id: string | null;
 }
@@ -12,13 +18,14 @@ export interface Candidate {
   position: number;
   expression: string;
   base_form: string | null;
+  kind: string | null;
   pos: string | null;
-  cefr_level: string | null;
-  article: string | null;
   recommended: boolean;
   is_easy: boolean;
   senses: CandidateSense[];
   context_sentence: string | null;
+  context_translation: string | null;
+  context_truncated: boolean;
   state: 'pending' | 'saved' | 'discarded';
 }
 
@@ -66,7 +73,7 @@ export function needsAttention(s: InboxState): boolean {
 
 const CAPTURE_COLUMNS =
   'id, source, raw_text, image_path, source_app, status, error, created_at, analyzed_at, reviewed_at, dismissed_at, ' +
-  'candidates(id, position, expression, base_form, pos, cefr_level, article, recommended, is_easy, senses, context_sentence, state)';
+  'candidates(id, position, expression, base_form, kind, pos, recommended, is_easy, senses, context_sentence, context_translation, context_truncated, state)';
 
 export async function fetchInbox(): Promise<Capture[]> {
   const { data, error } = await supabase
@@ -108,10 +115,19 @@ export async function retryAnalysis(id: string): Promise<string | null> {
 }
 
 // /confirm (supabase/functions/_shared/confirm.ts Selection과 같은 모양)
+/** 직접 입력(5-4)에서 /define이 채운 뜻 정보 */
+export interface SenseDetails {
+  reading?: string | null;
+  cefr?: string | null;
+  grammar?: Grammar | null;
+  tip?: string | null;
+  pos?: string | null;
+}
 export interface SelectionSense {
   meaning: string;
   index?: number | null;
   matched_sense_id?: string | null;
+  details?: SenseDetails | null;
 }
 export interface Selection {
   candidate_id?: string | null;
@@ -134,18 +150,19 @@ export async function confirm(captureId: string, items: Selection[]): Promise<Co
   return (data as { items: ConfirmItem[] }).items;
 }
 
-/** 지난 문맥 보기 (7-2) */
+/** 지난 문맥 보기 (7-2) — v3부터 contexts엔 expression_id가 없어서 뜻을 거쳐 거른다 (senses!inner) */
 export async function fetchContexts(expressionId: string) {
   const { data, error } = await supabase
     .from('contexts')
-    .select('id, sentence, source, source_app, saved_at, senses(meaning)')
-    .eq('expression_id', expressionId)
+    .select('id, sentence, translation, source, source_app, saved_at, senses!inner(meaning, expression_id)')
+    .eq('senses.expression_id', expressionId)
     .order('saved_at', { ascending: false })
     .limit(20);
   if (error) throw error;
   return data as unknown as {
     id: string;
     sentence: string | null;
+    translation: string | null;
     source: string;
     source_app: string | null;
     saved_at: string;

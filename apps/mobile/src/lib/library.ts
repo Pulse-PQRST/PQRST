@@ -1,11 +1,13 @@
 // F9 저장 목록 — 표현 → 뜻 → 문맥 (schema.md D1). "N번 저장함" = 문맥을 캡처 단위로 묶은 수 (D4, plan.md §12-A #23)
 //   9-1 오른쪽 '내일·3일 후' = 뜻 카드 중 가장 빠른 다음 복습(cards.due)
+import { genderLabel, type Grammar } from './lang';
 import { supabase } from './supabase';
 
 interface SenseRow {
   id: string;
   meaning: string;
-  article: string | null;
+  grammar: Grammar | null;
+  reading: string | null;
   pos: string | null;
   deleted_at: string | null;
   cards: { due: string; reps: number } | { due: string; reps: number }[] | null;
@@ -18,7 +20,7 @@ export interface LibraryExpression {
   base_form: string | null;
   created_at: string;
   updated_at: string;
-  senses: { id: string; meaning: string; article: string | null; pos: string | null }[];
+  senses: { id: string; meaning: string; grammar: Grammar | null; reading: string | null; pos: string | null }[];
   contexts: { id: string; capture_id: string | null; sentence: string | null; saved_at: string }[];
   nextDue: string | null;
 }
@@ -37,11 +39,10 @@ function cardsOf(s: SenseRow) {
   return Array.isArray(s.cards) ? s.cards : [s.cards];
 }
 
-// contexts는 senses 아래에서 가져온다 — contexts → expressions로 바로 가는 FK가 없어서(senses 복합 FK만)
-//   expressions(…, contexts(…))는 PostgREST가 400을 준다 (plan.md §12-A #4). 앱에서 표현 단위로 펼침
-//   이 select를 바꾸면 supabase/scripts/smoke-capture.sh의 '앱 select' 단계도 같이 바꾼다
+// contexts는 senses 아래에서 가져온다 — v3부터 contexts에는 expression_id가 없고 뜻을 거쳐 찾음 (plan.md §14.4)
+//   앱에서 표현 단위로 펼침. 이 select는 supabase/scripts/smoke-capture.sh의 '앱 select' 단계가 그대로 읽어 호출한다
 export const LIST_COLUMNS =
-  'id, text, base_form, created_at, updated_at, senses(id, meaning, article, pos, deleted_at, cards(due, reps), contexts(id, capture_id, sentence, saved_at))';
+  'id, text, base_form, created_at, updated_at, senses(id, meaning, grammar, reading, pos, deleted_at, cards(due, reps), contexts(id, capture_id, sentence, saved_at))';
 
 /** 뜻별 문맥을 표현 단위로 — 최근 저장이 먼저. 지운 뜻의 문맥도 'N번 저장함'에 들어간다(지금까지와 같음) */
 function flattenContexts<C extends { saved_at: string }>(senses: { contexts: C[] | null }[]): C[] {
@@ -54,7 +55,7 @@ function toLibrary(rows: unknown[]): LibraryExpression[] {
     const dues = senses.flatMap((s) => cardsOf(s).map((c) => c.due)).sort();
     return {
       ...e,
-      senses: senses.map(({ id, meaning, article, pos }) => ({ id, meaning, article, pos })),
+      senses: senses.map(({ id, meaning, grammar, reading, pos }) => ({ id, meaning, grammar, reading, pos })),
       contexts: flattenContexts(e.senses),
       nextDue: dues[0] ?? null,
     };
@@ -167,23 +168,11 @@ const POS: Record<string, string> = {
   idiom: '숙어',
   expression: '표현',
 };
-const GENDER: Record<string, string> = {
-  el: '남성',
-  la: '여성',
-  los: '남성',
-  las: '여성',
-  le: '남성',
-  der: '남성',
-  die: '여성',
-  das: '중성',
-  il: '남성',
-  lo: '남성',
-};
-
-export function posLabel(pos: string | null, article?: string | null): string | null {
-  if (!pos) return null;
+/** '명사 · 여성' — 성은 grammar.gender (v3) */
+export function posLabel(pos: string | null, grammar?: Grammar | null): string | null {
+  const g = genderLabel(grammar);
+  if (!pos) return g;
   const p = POS[pos.toLowerCase()] ?? pos;
-  const g = article ? GENDER[article.toLowerCase()] : null;
   return g ? `${p} · ${g}` : p;
 }
 
@@ -195,6 +184,8 @@ export interface DetailContext {
   sense_id: string;
   capture_id: string | null;
   sentence: string | null;
+  translation: string | null;
+  is_truncated: boolean;
   source: string;
   source_app: string | null;
   saved_at: string;
@@ -202,7 +193,9 @@ export interface DetailContext {
 export interface DetailSense {
   id: string;
   meaning: string;
-  article: string | null;
+  grammar: Grammar | null;
+  reading: string | null;
+  tip: string | null;
   pos: string | null;
   cefr_level: string | null;
   created_by: string;
@@ -213,17 +206,18 @@ export interface ExpressionDetail {
   id: string;
   text: string;
   base_form: string | null;
+  kind: string | null;
   lang: string;
   created_at: string;
   senses: DetailSense[];
   contexts: DetailContext[];
 }
 
-// 목록과 같은 이유로 contexts는 senses 아래에서 (plan.md §12-A #4)
+// 목록과 같은 이유로 contexts는 senses 아래에서 (plan.md §12-A #4, §14.4)
 export const DETAIL_COLUMNS =
-  'id, text, base_form, lang, created_at, ' +
-  'senses(id, meaning, article, pos, cefr_level, created_by, created_at, deleted_at, cards(due, reps), ' +
-  'contexts(id, sense_id, capture_id, sentence, source, source_app, saved_at))';
+  'id, text, base_form, kind, lang, created_at, ' +
+  'senses(id, meaning, grammar, reading, tip, pos, cefr_level, created_by, created_at, deleted_at, cards(due, reps), ' +
+  'contexts(id, sense_id, capture_id, sentence, translation, is_truncated, source, source_app, saved_at))';
 
 export async function fetchExpression(id: string): Promise<ExpressionDetail | null> {
   const { data, error } = await supabase
@@ -235,6 +229,7 @@ export async function fetchExpression(id: string): Promise<ExpressionDetail | nu
   if (!data) return null;
   const d = data as unknown as Omit<ExpressionDetail, 'senses' | 'contexts'> & {
     senses: (Omit<SenseRow, 'contexts'> & {
+      tip: string | null;
       cefr_level: string | null;
       created_by: string;
       created_at: string;
@@ -251,7 +246,9 @@ export async function fetchExpression(id: string): Promise<ExpressionDetail | nu
         return {
           id: s.id,
           meaning: s.meaning,
-          article: s.article,
+          grammar: s.grammar,
+          reading: s.reading,
+          tip: s.tip,
           pos: s.pos,
           cefr_level: s.cefr_level,
           created_by: s.created_by,
@@ -263,18 +260,15 @@ export async function fetchExpression(id: string): Promise<ExpressionDetail | nu
   };
 }
 
-/** 뜻 추가 (뜻 + 카드 + 플래시카드, add_sense RPC) + 예문이 있으면 문맥으로 */
+/** 뜻 추가 — add_sense RPC 한 번에 뜻 + 카드 + 플래시카드 + (예문이 있으면) 문맥 (v3: 앱은 contexts에 직접 못 씀) */
 export async function addSense(expressionId: string, meaning: string, example?: string): Promise<string> {
-  const { data, error } = await supabase.rpc('add_sense', { p_expression_id: expressionId, p_meaning: meaning });
+  const { data, error } = await supabase.rpc('add_sense', {
+    p_expression_id: expressionId,
+    p_meaning: meaning,
+    p_example: example?.trim() || null,
+  });
   if (error) throw error;
-  const senseId = data as string;
-  if (example?.trim()) {
-    const { error: e2 } = await supabase
-      .from('contexts')
-      .insert({ sense_id: senseId, expression_id: expressionId, sentence: example.trim(), source: 'manual' });
-    if (e2) throw e2;
-  }
-  return senseId;
+  return data as string;
 }
 
 export async function updateSenseMeaning(id: string, meaning: string) {

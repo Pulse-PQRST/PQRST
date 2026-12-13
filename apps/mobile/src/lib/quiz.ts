@@ -1,4 +1,5 @@
 // 오늘의 퀴즈 (F6) — today_quiz RPC → 문제마다 /grade → complete_quiz_session RPC
+import type { Grammar } from './lang';
 import { supabase } from './supabase';
 
 export type QuizType = 'flashcard' | 'cloze_saved' | 'cloze_ai' | 'compose_saved' | 'compose_ai';
@@ -16,12 +17,20 @@ export interface QuizItem {
     translation?: string;
     instruction?: string;
     context?: string;
+    reading?: string;
+    /** 플래시카드 앞면 예문 — 저장 뒤 백그라운드에서 붙음 (#28, questions [F6] 추천안 ②) */
+    example?: string;
+    example_translation?: string;
   };
   model_answer: string | null;
   expression: string;
   meaning: string;
+  grammar?: Grammar | null;
   article: string | null;
+  reading?: string | null;
+  tip?: string | null;
   context: string | null;
+  context_translation?: string | null;
   card_state: number;
 }
 

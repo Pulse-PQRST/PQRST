@@ -167,6 +167,22 @@ code=$(curl -sS -o /tmp/smoke.out -w '%{http_code}' -G "$API/rest/v1/expressions
   --data-urlencode "select=$DETAIL_COLS" --data-urlencode "id=eq.$EXPR_ID")
 expect 200 "$code" "$(jq -c '.[0] | {text, senses: (.senses | length)}' /tmp/smoke.out)"
 
+step "9-4 뜻 추가 + 예문 (add_sense RPC 하나로, v3) · 7-2 지난 문맥 (contexts → senses!inner로 거름)"
+code=$(curl -sS -o /tmp/smoke.out -w '%{http_code}' -X POST "$API/rest/v1/rpc/add_sense" \
+  -H "apikey: $KEY" -H "authorization: Bearer $JWT" -H 'content-type: application/json' \
+  -d "{\"p_expression_id\":\"$EXPR_ID\",\"p_meaning\":\"감자(중남미)\",\"p_example\":\"Quiero una papa.\"}")
+expect 200 "$code" "$(cat /tmp/smoke.out)"
+code=$(curl -sS -o /tmp/smoke.out -w '%{http_code}' -G "$API/rest/v1/contexts" \
+  -H "apikey: $KEY" -H "authorization: Bearer $JWT" \
+  --data-urlencode 'select=id,sentence,translation,source,source_app,saved_at,senses!inner(meaning,expression_id)' \
+  --data-urlencode "senses.expression_id=eq.$EXPR_ID" --data-urlencode 'order=saved_at.desc')
+expect 200 "$code" "$(jq -c '[.[] | {sentence, meaning: .senses.meaning}]' /tmp/smoke.out)"
+jq -e 'any(.[]; .sentence == "Quiero una papa.")' /tmp/smoke.out >/dev/null || { echo "FAIL: 뜻 추가 예문이 문맥으로 안 들어감"; exit 1; }
+code=$(curl -sS -o /dev/null -w '%{http_code}' -X POST "$API/rest/v1/contexts" \
+  -H "apikey: $KEY" -H "authorization: Bearer $JWT" -H 'content-type: application/json' \
+  -d "{\"sense_id\":\"$SENSE\",\"source\":\"manual\"}")
+[[ "$code" == 401 || "$code" == 403 ]] || { echo "FAIL: 앱 토큰으로 contexts insert가 $code (v3: 막혀야)"; exit 1; }; echo "ok    app cannot insert contexts ($code)"
+
 step "today_quiz (저장한 표현이 문제로)"
 Q=$(curl -sS -X POST "$API/rest/v1/rpc/today_quiz" -H "apikey: $KEY" -H "authorization: Bearer $JWT" \
   -H 'content-type: application/json' -d '{"p_limit":20}')

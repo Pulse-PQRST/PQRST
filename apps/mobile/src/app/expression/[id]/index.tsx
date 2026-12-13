@@ -19,6 +19,7 @@ import {
   sourceLabel,
 } from '@/lib/library';
 import { errorMessage } from '@/lib/errors';
+import { grammarExtras } from '@/lib/lang';
 
 export default function ExpressionScreen() {
   const { id } = useLocalSearchParams<{ id: string }>();
@@ -62,7 +63,10 @@ export default function ExpressionScreen() {
     );
 
   const first = data.senses[0];
-  const pos = first ? posLabel(first.pos, first.article) : null;
+  const pos = first ? posLabel(first.pos, first.grammar) : null;
+  const extras = first ? grammarExtras(first.grammar) : [];
+  // 읽기(ja·zh)는 뜻마다 다를 수 있음 — 같으면 표현 옆에 한 번, 다르면 뜻마다 (§14.3)
+  const readings = [...new Set(data.senses.map((s) => s.reading).filter((r): r is string => !!r))];
   const dues = data.senses.map((s) => s.due).filter((d): d is string => !!d).sort();
 
   const remove = () =>
@@ -90,13 +94,15 @@ export default function ExpressionScreen() {
         <Card tone="strong" style={{ gap: 12 }}>
           <View style={{ gap: 4 }}>
             <T style={[styles.word, { color: c.text }]}>{data.base_form ?? data.text}</T>
-            {pos && <T v="sub">{pos}</T>}
+            {readings.length === 1 && <T v="sub">{readings[0]}</T>}
+            {(pos || extras.length > 0) && <T v="sub">{[pos, ...extras].filter(Boolean).join(' · ')}</T>}
           </View>
           {data.senses.map((s, i) => (
             <SenseBlock
               key={s.id}
               n={i + 1}
-              meaning={s.meaning}
+              meaning={readings.length > 1 && s.reading ? `${s.meaning} (${s.reading})` : s.meaning}
+              tip={s.tip}
               contexts={data.contexts.filter((x) => x.sense_id === s.id)}
             />
           ))}
@@ -115,7 +121,17 @@ export default function ExpressionScreen() {
   );
 }
 
-function SenseBlock({ n, meaning, contexts }: { n: number; meaning: string; contexts: DetailContext[] }) {
+function SenseBlock({
+  n,
+  meaning,
+  tip,
+  contexts,
+}: {
+  n: number;
+  meaning: string;
+  tip: string | null;
+  contexts: DetailContext[];
+}) {
   const c = useColors();
   const [full, setFull] = useState(false);
   const [past, setPast] = useState(false);
@@ -126,6 +142,7 @@ function SenseBlock({ n, meaning, contexts }: { n: number; meaning: string; cont
       <T v="item">
         {n}. {meaning}
       </T>
+      {tip && <T v="caption">{tip}</T>}
       {latest ? (
         <View style={[styles.context, { backgroundColor: c.fill }]}>
           {(past ? contexts : [latest]).map((x, i) => (
@@ -140,6 +157,7 @@ function SenseBlock({ n, meaning, contexts }: { n: number; meaning: string; cont
                 {x.sentence ?? '(문맥 없음)'}
                 {full ? '' : ' ›'}
               </T>
+              {full && x.translation && <T v="caption">{x.translation}</T>}
               <T v="tiny">
                 {x.source === 'llm_import' && x.source_app ? x.source_app : sourceLabel(x.source)} · {shortDate(x.saved_at)}
               </T>

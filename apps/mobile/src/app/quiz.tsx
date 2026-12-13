@@ -37,6 +37,7 @@ import {
   startSession,
 } from '@/lib/quiz';
 import { errorMessage } from '@/lib/errors';
+import { withArticle } from '@/lib/lang';
 
 type Outcome = {
   item: QuizItem;
@@ -208,7 +209,10 @@ function Flashcard({ item, reps, sessionId, onNext }: QProps) {
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const started = useStartTime();
-  const front = item.prompt.front ?? (item.article ? `${item.article} ${item.expression}` : item.expression);
+  const front = item.prompt.front ?? withArticle(item.expression, item.grammar ?? (item.article ? { article: item.article } : null));
+  const reading = item.prompt.reading ?? item.reading ?? null;
+  // 앞면 예문: 저장 문맥이 있으면 그것, 없으면 저장 뒤 만든 AI 예문 (#28)
+  const frontSentence = item.context ?? item.prompt.example ?? null;
 
   const rate = async (r: 1 | 2 | 3) => {
     setBusy(true);
@@ -250,9 +254,9 @@ function Flashcard({ item, reps, sessionId, onNext }: QProps) {
           <>
             <T v="meta">외국어 → 한국어 · {reps + 1}회째 학습</T>
             <T style={[styles.big, { color: c.text }]}>{front}</T>
-            {item.context && (
+            {frontSentence && (
               <Highlighted
-                sentence={item.context}
+                sentence={frontSentence}
                 target={item.expression}
                 style={[styles.sentence, { color: c.sub }]}
               />
@@ -263,10 +267,15 @@ function Flashcard({ item, reps, sessionId, onNext }: QProps) {
             <T v="heading" style={{ color: c.sub, fontSize: 20 }}>
               {front}
             </T>
+            {reading && <T v="sub">{reading}</T>}
             <T style={[styles.big, { color: c.text }]}>{item.prompt.back ?? item.meaning}</T>
-            {item.context && (
-              <Highlighted sentence={item.context} target={item.expression} style={[styles.example, { color: c.text }]} />
+            {frontSentence && (
+              <Highlighted sentence={frontSentence} target={item.expression} style={[styles.example, { color: c.text }]} />
             )}
+            {(item.context ? item.context_translation : item.prompt.example_translation) && (
+              <T v="caption">{item.context ? item.context_translation : item.prompt.example_translation}</T>
+            )}
+            {item.tip && <T v="caption">{item.tip}</T>}
           </>
         )}
       </Card>
