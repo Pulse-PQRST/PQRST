@@ -1,20 +1,18 @@
-// 하단 탭: 홈 · 검토(F5) · 저장 목록(F9) · 설정 — 퀴즈(F6)·온보딩(F0)은 탭 밖 화면 (docs/questions.md)
-// 검토 탭 배지 = 봐야 할 항목 수 (iOS 원격 푸시 대신, plan.md §7)
+// 하단 탭 (WF/TabBar): 홈 · 저장 목록 · 설정. 검토 목록(F5)은 홈의 '검토할 표현' 버튼으로 들어가는 화면
+// 원격 푸시가 없어서 분석이 끝난 표현 수는 홈 탭 배지로 알린다 (plan.md §7, docs/questions.md)
 import { NativeTabs } from 'expo-router/native-tabs';
 
+import { useColors } from '@/components/ui';
 import { useInbox } from '@/lib/inbox';
 
 export default function TabsLayout() {
+  const c = useColors();
   const { attentionCount } = useInbox();
   return (
-    <NativeTabs>
+    <NativeTabs tintColor={c.text}>
       <NativeTabs.Trigger name="index">
         <NativeTabs.Trigger.Label>홈</NativeTabs.Trigger.Label>
         <NativeTabs.Trigger.Icon sf="house" />
-      </NativeTabs.Trigger>
-      <NativeTabs.Trigger name="review">
-        <NativeTabs.Trigger.Label>검토</NativeTabs.Trigger.Label>
-        <NativeTabs.Trigger.Icon sf="tray" />
         <NativeTabs.Trigger.Badge hidden={attentionCount === 0}>{String(attentionCount)}</NativeTabs.Trigger.Badge>
       </NativeTabs.Trigger>
       <NativeTabs.Trigger name="library">

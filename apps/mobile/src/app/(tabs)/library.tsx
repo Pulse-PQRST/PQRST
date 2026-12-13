@@ -1,54 +1,48 @@
-// F9 저장 목록 — 9-1 필터(검은 배경 + 흰 글자) · 9-2 개수와 정렬 분리, 정렬은 위로 · 9-3 "N번 저장함" (상태 라벨 없음)
+// F9 9-1 저장 목록 · 9-2 정렬 드롭다운
+//   언어 칩(학습 언어들) → 검색(표현·뜻·문맥, 표현 일치가 맨 위) → 'N개' + 정렬 → 표현 목록(다음 복습 '내일·3일 후')
 import { router, useFocusEffect } from 'expo-router';
 import { useCallback, useMemo, useState } from 'react';
-import {
-  ActionSheetIOS,
-  ActivityIndicator,
-  FlatList,
-  Platform,
-  Pressable,
-  RefreshControl,
-  StyleSheet,
-  View,
-} from 'react-native';
+import { ActivityIndicator, Pressable, RefreshControl, ScrollView, StyleSheet, View } from 'react-native';
 
-import { Body, Center, Chevron, Chip, Row, Small, Sub, Title, useColors } from '@/components/ui';
+import { Chip, ErrorText, Icon, Input, ListItem, T, TopBar, useColors } from '@/components/ui';
 import {
+  dueLabel,
   fetchLibrary,
-  isPhrase,
   type LibraryExpression,
-  savedCount,
-  SORT_LABELS,
+  meaningsLine,
+  searchLibrary,
   type SortKey,
+  SORTS,
   sortLibrary,
 } from '@/lib/library';
-import { useProfile } from '@/lib/profile';
-
-type Filter = 'all' | 'word' | 'phrase';
-const FILTERS: { key: Filter; label: string }[] = [
-  { key: 'all', label: '전체' },
-  { key: 'word', label: '단어' },
-  { key: 'phrase', label: '표현' },
-];
+import { usePrefs } from '@/lib/prefs';
+import { languageOf, learningLangs, useProfile } from '@/lib/profile';
 
 export default function Library() {
   const c = useColors();
   const { profile } = useProfile();
+  const { prefs } = usePrefs();
+  const langs = learningLangs(prefs.learningLangs, profile.target_lang);
+  const [lang, setLang] = useState<string | null>(profile.target_lang);
   const [list, setList] = useState<LibraryExpression[] | null>(null);
   const [error, setError] = useState<string | null>(null);
-  const [filter, setFilter] = useState<Filter>('all');
-  const [sort, setSort] = useState<SortKey>('recent');
+  const [query, setQuery] = useState('');
+  const [sort, setSort] = useState<SortKey>('due');
+  const [menu, setMenu] = useState(false);
   const [refreshing, setRefreshing] = useState(false);
 
-  const load = useCallback(async () => {
-    if (!profile.target_lang) return;
-    try {
-      setList(await fetchLibrary(profile.target_lang));
-      setError(null);
-    } catch (e) {
-      setError(e instanceof Error ? e.message : String(e));
-    }
-  }, [profile.target_lang]);
+  const load = useCallback(
+    () =>
+      lang
+        ? fetchLibrary(lang)
+            .then((l) => {
+              setList(l);
+              setError(null);
+            })
+            .catch((e) => setError(e instanceof Error ? e.message : String(e)))
+        : Promise.resolve(),
+    [lang],
+  );
 
   useFocusEffect(
     useCallback(() => {
@@ -57,82 +51,139 @@ export default function Library() {
   );
 
   const shown = useMemo(() => {
-    const f = (list ?? []).filter((e) => (filter === 'all' ? true : filter === 'phrase' ? isPhrase(e) : !isPhrase(e)));
-    return sortLibrary(f, sort);
-  }, [list, filter, sort]);
-
-  const pickSort = () => {
-    const keys = Object.keys(SORT_LABELS) as SortKey[];
-    if (Platform.OS === 'ios') {
-      ActionSheetIOS.showActionSheetWithOptions(
-        { options: [...keys.map((k) => SORT_LABELS[k]), '취소'], cancelButtonIndex: keys.length },
-        (i) => i < keys.length && setSort(keys[i]),
-      );
-    } else {
-      setSort(keys[(keys.indexOf(sort) + 1) % keys.length]);
-    }
-  };
+    if (!list) return [];
+    return query.trim() ? searchLibrary(list, query) : sortLibrary(list, sort);
+  }, [list, query, sort]);
 
   return (
-    <FlatList
-      contentInsetAdjustmentBehavior="automatic"
-      contentContainerStyle={styles.list}
-      data={shown}
-      keyExtractor={(e) => e.id}
-      refreshControl={
-        <RefreshControl
-          refreshing={refreshing}
-          onRefresh={async () => {
-            setRefreshing(true);
-            await load();
-            setRefreshing(false);
-          }}
+    <View style={{ flex: 1, backgroundColor: c.bg }}>
+      <TopBar title="저장 목록" />
+      <ScrollView
+        contentContainerStyle={styles.content}
+        keyboardShouldPersistTaps="handled"
+        keyboardDismissMode="on-drag"
+        refreshControl={
+          <RefreshControl
+            refreshing={refreshing}
+            onRefresh={async () => {
+              setRefreshing(true);
+              await load();
+              setRefreshing(false);
+            }}
+          />
+        }
+      >
+        {langs.length > 1 && (
+          <ScrollView horizontal showsHorizontalScrollIndicator={false} contentContainerStyle={styles.chips}>
+            {langs.map((code) => (
+              <Chip
+                key={code}
+                label={`${languageOf(code)?.label ?? code}${code === lang ? ' ●' : ''}`}
+                selected={code === lang}
+                onPress={() => {
+                  if (code === lang) return;
+                  setList(null);
+                  setLang(code);
+                }}
+              />
+            ))}
+          </ScrollView>
+        )}
+
+        <Input
+          value={query}
+          onChangeText={setQuery}
+          placeholder="표현 · 뜻 · 문맥 검색"
+          autoCapitalize="none"
+          autoCorrect={false}
+          clearButtonMode="while-editing"
+          returnKeyType="search"
         />
-      }
-      ListHeaderComponent={
-        <View style={{ gap: 12 }}>
-          <Title>저장 목록</Title>
-          <View style={styles.headerRow}>
-            <View style={styles.chips}>
-              {FILTERS.map((f) => (
-                <Chip key={f.key} label={f.label} selected={filter === f.key} onPress={() => setFilter(f.key)} />
+
+        <View style={styles.bar}>
+          <T v="meta" style={{ fontSize: 13, flex: 1 }}>
+            {list ? `${shown.length}개` : ''}
+          </T>
+          {!query.trim() && (
+            <Pressable
+              onPress={() => setMenu((v) => !v)}
+              accessibilityRole="button"
+              accessibilityState={{ expanded: menu }}
+              accessibilityLabel={`정렬: ${SORTS.find((s) => s.key === sort)?.label}`}
+              style={styles.sortButton}
+            >
+              <T v="label" style={{ color: c.text }}>
+                {SORTS.find((s) => s.key === sort)?.label}
+              </T>
+              <Icon name={menu ? 'up' : 'down'} size={20} />
+            </Pressable>
+          )}
+          {menu && (
+            <View style={[styles.menu, { backgroundColor: c.bg, borderColor: c.line }]}>
+              {SORTS.map((s) => (
+                <Pressable
+                  key={s.key}
+                  onPress={() => {
+                    setSort(s.key);
+                    setMenu(false);
+                  }}
+                  accessibilityRole="menuitem"
+                  accessibilityState={{ selected: s.key === sort }}
+                  style={styles.menuItem}
+                >
+                  <T v="text" style={[{ flex: 1 }, s.key === sort && { fontWeight: '700' }]}>
+                    {s.label}
+                  </T>
+                  {s.key === sort && <Icon name="check" size={18} />}
+                </Pressable>
               ))}
             </View>
-            <Pressable onPress={pickSort} hitSlop={8} accessibilityRole="button">
-              <Small style={{ color: c.accent }}>{SORT_LABELS[sort]} ▾</Small>
-            </Pressable>
-          </View>
-          <Small>표현 {shown.length}개</Small>
+          )}
         </View>
-      }
-      ListEmptyComponent={
-        list === null && !error ? (
-          <ActivityIndicator style={{ marginTop: 40 }} />
-        ) : (
-          <Center>
-            <Sub>{error ?? '아직 저장한 표현이 없어요.'}</Sub>
-          </Center>
-        )
-      }
-      renderItem={({ item }) => {
-        const article = item.senses.find((s) => s.article)?.article;
-        return (
-          <Row onPress={() => router.push(`/expression/${item.id}`)} right={<Chevron />}>
-            <Body style={{ fontWeight: '600' }}>
-              {article ? `${article} ` : ''}
-              {item.base_form ?? item.text}
-            </Body>
-            <Sub numberOfLines={1}>{item.senses.map((s) => s.meaning).join(' · ')}</Sub>
-            <Small>{savedCount(item)}번 저장함</Small>
-          </Row>
-        );
-      }}
-    />
+
+        <View style={{ zIndex: 0 }}>
+          {error && <ErrorText>{error}</ErrorText>}
+          {!list && !error && <ActivityIndicator style={{ marginTop: 24 }} />}
+          {list && !shown.length && (
+            <T v="sub" style={{ textAlign: 'center', marginTop: 32 }}>
+              {query.trim() ? '찾는 표현이 없어요' : '아직 저장한 표현이 없어요'}
+            </T>
+          )}
+          {shown.map((e, i) => (
+            <ListItem
+              key={e.id}
+              title={e.base_form ?? e.text}
+              sub={meaningsLine(e.senses)}
+              meta={dueLabel(e.nextDue)}
+              divider={i < shown.length - 1}
+              onPress={() => router.push({ pathname: '/expression/[id]', params: { id: e.id } })}
+            />
+          ))}
+        </View>
+
+      </ScrollView>
+    </View>
   );
 }
 
 const styles = StyleSheet.create({
-  list: { padding: 20, gap: 10 },
-  headerRow: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between' },
-  chips: { flexDirection: 'row', gap: 8 },
+  content: { paddingHorizontal: 20, paddingTop: 16, paddingBottom: 32, gap: 12 },
+  chips: { gap: 8 },
+  bar: { flexDirection: 'row', alignItems: 'center', marginBottom: -8, zIndex: 10 },
+  sortButton: { minHeight: 44, flexDirection: 'row', alignItems: 'center', gap: 4 },
+  menu: {
+    position: 'absolute',
+    top: 44,
+    right: 0,
+    width: 190,
+    borderWidth: 1,
+    borderRadius: 12,
+    paddingVertical: 4,
+    zIndex: 10,
+    shadowColor: '#000',
+    shadowOpacity: 0.08,
+    shadowRadius: 12,
+    shadowOffset: { width: 0, height: 4 },
+  },
+  menuItem: { minHeight: 44, flexDirection: 'row', alignItems: 'center', paddingHorizontal: 16 },
 });

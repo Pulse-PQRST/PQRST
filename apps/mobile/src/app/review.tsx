@@ -1,0 +1,172 @@
+// F5 5-1 검토 탭 목록 · 5-5 저장 후 목록(토스트)
+//   항목: '출처 · 시간' + 상태 칩(분석 중… / 고르기 / 실패 / 저장됨) · 원문 · '후보 N개' 또는 '다시 시도 ›'
+//   왼쪽으로 밀어 삭제 · 중복은 여기서 표시하지 않음(저장할 때 F7 안내)
+import { router, useFocusEffect, useLocalSearchParams } from 'expo-router';
+import { useCallback, useEffect, useState } from 'react';
+import { Pressable, RefreshControl, ScrollView, StyleSheet, Text, View } from 'react-native';
+import Swipeable from 'react-native-gesture-handler/ReanimatedSwipeable';
+
+import { Card, Center, Chip, ErrorText, T, Toast, TopBar, useColors, useToast } from '@/components/ui';
+import { useInbox } from '@/lib/inbox';
+import { sourceLabel } from '@/lib/library';
+import { type Capture, dismiss, type InboxState, inboxState, relativeTime, retryAnalysis } from '@/lib/review';
+
+export default function Review() {
+  const c = useColors();
+  const params = useLocalSearchParams<{ saved?: string }>();
+  const { captures, loading, error, refresh } = useInbox();
+  const [refreshing, setRefreshing] = useState(false);
+  const [hidden, setHidden] = useState<string[]>([]);
+  const toast = useToast();
+
+  useFocusEffect(
+    useCallback(() => {
+      refresh();
+    }, [refresh]),
+  );
+
+  // 5-2에서 저장하고 돌아오면 '저장했어요 · N개' (5-5)
+  useEffect(() => {
+    if (params.saved) {
+      toast.show(`저장했어요 · ${params.saved}개`);
+      router.setParams({ saved: undefined });
+    }
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [params.saved]);
+
+  const list = captures.filter((x) => inboxState(x) !== 'done' && !hidden.includes(x.id));
+
+  const remove = async (id: string) => {
+    setHidden((h) => [...h, id]);
+    await dismiss(id).catch(() => setHidden((h) => h.filter((x) => x !== id)));
+    refresh();
+  };
+
+  return (
+    <View style={{ flex: 1, backgroundColor: c.bg }}>
+      <TopBar
+        title="검토할 표현"
+        onBack={() => router.back()}
+        right={
+          <T v="meta" style={{ paddingHorizontal: 12, fontSize: 14 }}>
+            {list.length || ''}
+          </T>
+        }
+      />
+      <ScrollView
+        contentContainerStyle={styles.content}
+        refreshControl={
+          <RefreshControl
+            refreshing={refreshing}
+            onRefresh={async () => {
+              setRefreshing(true);
+              await refresh();
+              setRefreshing(false);
+            }}
+          />
+        }
+      >
+        {error && <ErrorText>{error}</ErrorText>}
+        {!loading && !list.length && (
+          <Center>
+            <T v="heading">검토할 표현이 없어요</T>
+            <T v="sub" style={{ textAlign: 'center' }}>
+              다른 앱에서 문장이나 스크린샷을 공유하면{'\n'}분석이 끝난 뒤 여기에 모여요
+            </T>
+          </Center>
+        )}
+        {list.map((cap) => (
+          <Swipeable
+            key={cap.id}
+            friction={2}
+            rightThreshold={48}
+            overshootRight={false}
+            renderRightActions={() => (
+              <Pressable
+                onPress={() => remove(cap.id)}
+                accessibilityRole="button"
+                accessibilityLabel="삭제"
+                style={[styles.delete, { backgroundColor: c.inverse }]}
+              >
+                <Text style={[styles.deleteText, { color: c.inverseText }]}>삭제</Text>
+              </Pressable>
+            )}
+          >
+            <Item capture={cap} onChanged={refresh} />
+          </Swipeable>
+        ))}
+        {list.length > 0 && (
+          <T v="tiny" style={{ textAlign: 'center', marginTop: 4 }}>
+            왼쪽으로 밀면 삭제할 수 있어요
+          </T>
+        )}
+      </ScrollView>
+      <Toast message={toast.message} onHide={toast.hide} bottom={40} />
+    </View>
+  );
+}
+
+const CHIP: Record<Exclude<InboxState, 'done'>, string> = {
+  analyzing: '분석 중…',
+  stuck: '분석 중…',
+  failed: '실패',
+  pending: '고르기',
+  duplicate: '저장됨',
+  auto_saved: '저장됨',
+};
+
+function Item({ capture, onChanged }: { capture: Capture; onChanged: () => void }) {
+  const c = useColors();
+  const state = inboxState(capture) as Exclude<InboxState, 'done'>;
+  const [retrying, setRetrying] = useState(false);
+  const pending = capture.candidates.filter((x) => x.state === 'pending').length;
+  const saved = capture.candidates.filter((x) => x.state === 'saved');
+  const failed = state === 'failed' || state === 'stuck';
+  const source = capture.source_app && capture.source !== 'share_text' ? capture.source_app : sourceLabel(capture.source);
+  const text =
+    state === 'failed'
+      ? '분석하지 못했어요'
+      : (capture.raw_text ?? (capture.image_path ? '스크린샷 1장' : '')).replace(/\s+/g, ' ');
+
+  const retry = async () => {
+    setRetrying(true);
+    await retryAnalysis(capture.id);
+    setRetrying(false);
+    onChanged();
+  };
+
+  const open = () => router.push({ pathname: '/capture/[id]', params: { id: capture.id } });
+
+  return (
+    <Card onPress={state === 'analyzing' ? undefined : open} style={{ backgroundColor: c.bg }}>
+      <View style={styles.itemTop}>
+        <T v="meta" style={{ flex: 1 }}>
+          {source} · {relativeTime(capture.created_at)}
+        </T>
+        <Chip label={CHIP[state]} tone={failed && state === 'failed' ? 'error' : 'default'} />
+      </View>
+      <T v="text" numberOfLines={1} style={state === 'analyzing' ? { color: c.hint } : undefined}>
+        {text}
+      </T>
+      {state === 'pending' && <T v="caption">후보 {pending}개</T>}
+      {(state === 'duplicate' || state === 'auto_saved') && (
+        <T v="caption">
+          {saved[0]?.base_form ?? saved[0]?.expression}
+          {saved.length > 1 ? ` 외 ${saved.length - 1}개` : ''} 저장됨
+        </T>
+      )}
+      {failed && (
+        <Pressable onPress={retry} disabled={retrying} hitSlop={12} accessibilityRole="button">
+          <T v="caption">{retrying ? '다시 시도하는 중…' : state === 'stuck' ? '오래 걸려요 · 다시 시도 ›' : '다시 시도 ›'}</T>
+        </Pressable>
+      )}
+    </Card>
+  );
+}
+
+const styles = StyleSheet.create({
+  content: { padding: 20, paddingTop: 16, gap: 12, flexGrow: 1 },
+  itemTop: { flexDirection: 'row', alignItems: 'center', gap: 8 },
+  delete: { width: 88, marginLeft: 8, borderRadius: 12, alignItems: 'center', justifyContent: 'center' },
+  deleteText: { fontSize: 14, fontWeight: '700' },
+});

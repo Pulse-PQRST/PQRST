@@ -3,6 +3,7 @@
 //   텍스트 >300자 → 시트에서 직접 줄이기(1-3b) → 보내기
 //   URL만 (선택 없이 Safari 공유 버튼) → 빈 입력창 + "공유할 문장을 붙여넣어 주세요"
 //   이미지 → 축소(JPEG) → 바로 전송 (2-4 '문질러 선택' 없음, 크롭·마크업은 OS 2-2에서)
+//   모양은 Figma 1-3b·1-4: 흑백, 가운데 로고, '취소'(회색), 아래 '보내기' 버튼, 완료는 검정 토스트 '보냈어요'
 // 확장은 메모리 한도가 있어서 supabase-js 없이 fetch만 쓴다 (src/lib/capture-client.ts).
 import { close, getSharedData, openHostApp, type SharedData } from 'expo-targets';
 import { useEffect, useRef, useState } from 'react';
@@ -114,31 +115,20 @@ export default function ShareSheet() {
     <View style={[styles.backdrop]}>
       <View style={[styles.sheet, { backgroundColor: c.bg }]}>
         <View style={styles.header}>
-          <Pressable onPress={cancel} hitSlop={12} accessibilityRole="button">
-            <Text allowFontScaling={false} style={[styles.headerButton, { color: c.accent }]}>
+          <Pressable onPress={cancel} hitSlop={12} accessibilityRole="button" style={{ minWidth: 48 }}>
+            <Text allowFontScaling={false} style={[styles.headerButton, { color: c.sub }]}>
               취소
             </Text>
           </Pressable>
-          <Text allowFontScaling={false} style={[styles.headerTitle, { color: c.text }]}>
-            표현 저장
-          </Text>
-          {phase.kind === 'edit' ? (
-            <Pressable
-              onPress={() => sendText(text)}
-              disabled={over || count === 0}
-              hitSlop={12}
-              accessibilityRole="button"
-            >
-              <Text
-                allowFontScaling={false}
-                style={[styles.headerButton, styles.bold, { color: over || count === 0 ? c.sub : c.accent }]}
-              >
-                보내기
-              </Text>
-            </Pressable>
-          ) : (
-            <View style={{ width: 48 }} />
-          )}
+          <View style={styles.logo}>
+            <Text allowFontScaling={false} style={[styles.logoText, { color: c.text }]}>
+              jupjup
+            </Text>
+            <Text allowFontScaling={false} style={[styles.logoSub, { color: c.hint }]}>
+              가칭
+            </Text>
+          </View>
+          <View style={{ width: 48 }} />
         </View>
 
         {phase.kind === 'sending' && (
@@ -152,41 +142,57 @@ export default function ShareSheet() {
 
         {phase.kind === 'sent' && (
           <View style={styles.center}>
-            <Text allowFontScaling={false} style={styles.check}>
-              ✓
-            </Text>
-            <Text allowFontScaling={false} style={[styles.title, { color: c.text }]}>
-              보냈어요
-            </Text>
-            <Text allowFontScaling={false} style={[styles.body, { color: c.sub }]}>
-              분석이 끝나면 검토 탭에 보여요.
+            <View style={[styles.toast, { backgroundColor: c.inverse }]} accessibilityLiveRegion="polite">
+              <Text allowFontScaling={false} style={[styles.toastText, { color: c.inverseText }]}>
+                보냈어요
+              </Text>
+            </View>
+            <Text allowFontScaling={false} style={[styles.small, { color: c.sub }]}>
+              분석이 끝나면 앱에서 볼 수 있어요
             </Text>
           </View>
         )}
 
         {phase.kind === 'edit' && (
           <View style={styles.editor}>
-            <Text allowFontScaling={false} style={[styles.body, { color: c.sub }]}>
-              {phase.reason === 'over_limit'
-                ? `${TEXT_MAX_CHARS}자까지 보낼 수 있어요. 저장하고 싶은 부분만 남겨 주세요.`
-                : '공유할 문장을 붙여넣거나 입력해 주세요.'}
-            </Text>
             <TextInput
               allowFontScaling={false}
               multiline
               autoFocus
               value={text}
               onChangeText={setText}
+              placeholder="공유할 문장을 붙여넣거나 입력해 주세요"
+              placeholderTextColor={c.hint}
               style={[styles.input, { color: c.text, borderColor: c.border }]}
               textAlignVertical="top"
             />
-            <Text
-              allowFontScaling={false}
-              style={[styles.counter, { color: over ? c.danger : c.sub }]}
-              accessibilityLiveRegion="polite"
+            <View style={styles.counterRow}>
+              <Text allowFontScaling={false} style={[styles.small, { color: c.sub, flex: 1 }]}>
+                {TEXT_MAX_CHARS}자 이하로 줄여주세요 (1~2문장)
+              </Text>
+              <Text
+                allowFontScaling={false}
+                style={[styles.counter, { color: c.text }]}
+                accessibilityLiveRegion="polite"
+              >
+                {over ? `+${count - TEXT_MAX_CHARS} 초과 · ` : ''}
+                {count}/{TEXT_MAX_CHARS}
+              </Text>
+            </View>
+            <Pressable
+              onPress={() => sendText(text)}
+              disabled={over || count === 0}
+              accessibilityRole="button"
+              accessibilityState={{ disabled: over || count === 0 }}
+              style={[styles.button, { backgroundColor: over || count === 0 ? c.fill : c.inverse }]}
             >
-              {count} / {TEXT_MAX_CHARS}
-            </Text>
+              <Text
+                allowFontScaling={false}
+                style={[styles.buttonText, { color: over || count === 0 ? c.hint : c.inverseText }]}
+              >
+                보내기
+              </Text>
+            </Pressable>
           </View>
         )}
 
@@ -196,14 +202,14 @@ export default function ShareSheet() {
               {phase.message}
             </Text>
             <Text allowFontScaling={false} style={[styles.body, { color: c.sub }]}>
-              앱이 열리지 않으면 홈 화면에서 PQRST를 직접 열어 주세요.
+              앱이 열리지 않으면 홈 화면에서 jupjup을 직접 열어 주세요.
             </Text>
             <Pressable
-              style={[styles.button, { backgroundColor: c.accent }]}
+              style={[styles.button, { backgroundColor: c.inverse }]}
               // 앱이 열리면 확장은 스스로 닫힌다. 열리지 않는 iOS 버전도 있어서 안내 문구를 같이 둔다
               onPress={() => openHostApp('?from=share')}
             >
-              <Text allowFontScaling={false} style={styles.buttonText}>
+              <Text allowFontScaling={false} style={[styles.buttonText, { color: c.inverseText }]}>
                 앱 열기
               </Text>
             </Pressable>
@@ -215,8 +221,8 @@ export default function ShareSheet() {
             <Text allowFontScaling={false} style={[styles.title, { color: c.text }]}>
               {phase.message}
             </Text>
-            <Pressable style={[styles.button, { backgroundColor: c.accent }]} onPress={phase.retry}>
-              <Text allowFontScaling={false} style={styles.buttonText}>
+            <Pressable style={[styles.button, { backgroundColor: c.inverse }]} onPress={phase.retry}>
+              <Text allowFontScaling={false} style={[styles.buttonText, { color: c.inverseText }]}>
                 다시 보내기
               </Text>
             </Pressable>
@@ -228,8 +234,8 @@ export default function ShareSheet() {
 }
 
 const palette = {
-  light: { bg: '#FFFFFF', text: '#000000', sub: '#6C6C70', accent: '#007AFF', border: '#C6C6C8', danger: '#D70015' },
-  dark: { bg: '#1C1C1E', text: '#FFFFFF', sub: '#9A9A9F', accent: '#0A84FF', border: '#3A3A3C', danger: '#FF453A' },
+  light: { bg: '#ffffff', text: '#1a1a1a', sub: '#6b6b6b', hint: '#9e9e9e', border: '#cccccc', fill: '#f5f5f5', inverse: '#1a1a1a', inverseText: '#ffffff' },
+  dark: { bg: '#1c1c1c', text: '#f2f2f2', sub: '#a3a3a3', hint: '#7a7a7a', border: '#3d3d3d', fill: '#2a2a2a', inverse: '#f2f2f2', inverseText: '#111111' },
 };
 
 const styles = StyleSheet.create({
@@ -239,26 +245,30 @@ const styles = StyleSheet.create({
     flexDirection: 'row',
     justifyContent: 'space-between',
     alignItems: 'center',
-    paddingHorizontal: 16,
+    paddingHorizontal: 20,
     paddingVertical: 14,
   },
-  headerTitle: { fontSize: 17, fontWeight: '600' },
-  headerButton: { fontSize: 17, minWidth: 48 },
-  bold: { fontWeight: '600', textAlign: 'right' },
+  headerButton: { fontSize: 15 },
+  logo: { flexDirection: 'row', alignItems: 'baseline', gap: 4 },
+  logoText: { fontSize: 18, fontWeight: '700' },
+  logoSub: { fontSize: 10 },
   center: { alignItems: 'center', justifyContent: 'center', gap: 10, padding: 24, flex: 1 },
-  check: { fontSize: 44, color: '#34C759' },
+  toast: { minHeight: 49, borderRadius: 12, paddingHorizontal: 24, justifyContent: 'center' },
+  toastText: { fontSize: 14, fontWeight: '700' },
+  small: { fontSize: 12 },
   title: { fontSize: 17, fontWeight: '600', textAlign: 'center' },
   body: { fontSize: 15, textAlign: 'center' },
-  editor: { paddingHorizontal: 16, gap: 8 },
+  editor: { paddingHorizontal: 20, gap: 12 },
+  counterRow: { flexDirection: 'row', alignItems: 'center', gap: 8 },
   input: {
     minHeight: 160,
     maxHeight: 280,
-    borderWidth: StyleSheet.hairlineWidth,
-    borderRadius: 8,
-    padding: 10,
-    fontSize: 16,
+    borderWidth: 1,
+    borderRadius: 12,
+    padding: 16,
+    fontSize: 14,
   },
-  counter: { alignSelf: 'flex-end', fontSize: 13, fontVariant: ['tabular-nums'] },
-  button: { marginTop: 8, paddingHorizontal: 20, paddingVertical: 12, borderRadius: 10 },
-  buttonText: { color: '#FFFFFF', fontSize: 16, fontWeight: '600' },
+  counter: { fontSize: 13, fontWeight: '700', fontVariant: ['tabular-nums'] },
+  button: { height: 52, paddingHorizontal: 20, borderRadius: 12, alignItems: 'center', justifyContent: 'center', alignSelf: 'stretch' },
+  buttonText: { fontSize: 15, fontWeight: '700' },
 });

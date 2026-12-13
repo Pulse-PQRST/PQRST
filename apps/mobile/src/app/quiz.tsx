@@ -1,112 +1,172 @@
-// F6 오늘의 퀴즈 — 플래시카드(자가 평가) · 빈칸 · 작문
-//   채점은 정답/오답 2단계, 악센트·띄어쓰기 차이는 정답 + 올바른 표기 표시 (plan.md §2 F6)
-//   작문: 스피너 → 결과 아이콘, 버튼은 '다음'만 (6-4) · 결과: "오늘 본 표현 N개 · 만든 문장 N개" (6-5)
-//   어느 뜻을 묻는지 힌트(뜻)를 보여준다 (schema.md D2)
+// F6 오늘의 퀴즈 (Figma 6-1 ~ 6-5)
+//   TopBar '오늘의 퀴즈' + '건너뛰기' · 진행 막대 + 'n / N'
+//   플래시카드: 앞(외국어 → 한국어 · n회째 학습, 예문 속 대상 표현 굵게+밑줄 D2) → 뒤 → 다시·어려움·쉬움
+//   빈칸: 앱에서 바로 채점(/grade 규칙) → 정답 초록 / 오답 빨강 · '다음 문제'
+//   작문: 제출 → Haiku(low) 채점을 기다리지 않고 '다음'. 결과는 결과 화면에 붙는다
+//   결과: 'n문제 · 정답 x · 오답 y' + 틀린 문제·작문 피드백 · 한 세트 더 풀기 / 홈으로
 import { router } from 'expo-router';
-import { useEffect, useRef, useState } from 'react';
-import { ActivityIndicator, Pressable, ScrollView, StyleSheet, Text, TextInput, View } from 'react-native';
-import { useSafeAreaInsets } from 'react-native-safe-area-context';
+import { type ReactNode, useCallback, useEffect, useRef, useState } from 'react';
+import { ActivityIndicator, StyleSheet, Text, View } from 'react-native';
 
-import { Body, Button, Card, Center, Heading, Small, Sub, Title, useColors } from '@/components/ui';
+import {
+  Button,
+  Card,
+  Center,
+  Chip,
+  ErrorText,
+  Icon,
+  Input,
+  ListItem,
+  Page,
+  ProgressBar,
+  SectionLabel,
+  T,
+  TopBar,
+  useColors,
+} from '@/components/ui';
+import { usePrefs } from '@/lib/prefs';
 import { useProfile } from '@/lib/profile';
 import {
   completeSession,
+  fetchReps,
   fetchTodayQuiz,
   grade,
   type GradeResult,
   type QuizItem,
-  type SessionSummary,
   startSession,
 } from '@/lib/quiz';
+
+type Outcome = {
+  item: QuizItem;
+  answer: string | null;
+  rating?: 1 | 2 | 3 | 4;
+  result: GradeResult | null; // 작문은 채점이 끝나면 채워짐
+  pending?: Promise<GradeResult | null>;
+};
 
 type Phase =
   | { kind: 'loading' }
   | { kind: 'empty' }
   | { kind: 'error'; message: string }
   | { kind: 'running' }
-  | { kind: 'done'; summary: SessionSummary };
+  | { kind: 'finishing' }
+  | { kind: 'done'; outcomes: Outcome[] };
+
+type Prepared =
+  | { kind: 'ready'; items: QuizItem[]; reps: Record<string, number>; sessionId: string }
+  | { kind: 'empty' }
+  | { kind: 'error'; message: string };
+
+async function prepare(size: number): Promise<Prepared> {
+  try {
+    const items = await fetchTodayQuiz(size);
+    if (!items.length) return { kind: 'empty' };
+    const [sessionId, reps] = await Promise.all([
+      startSession(),
+      fetchReps(items.map((i) => i.card_id)).catch(() => ({})),
+    ]);
+    return { kind: 'ready', items, reps, sessionId };
+  } catch (e) {
+    return { kind: 'error', message: e instanceof Error ? e.message : String(e) };
+  }
+}
 
 export default function Quiz() {
-  const insets = useSafeAreaInsets();
   const c = useColors();
+  const { prefs } = usePrefs();
   const { refresh: refreshProfile } = useProfile();
   const [phase, setPhase] = useState<Phase>({ kind: 'loading' });
   const [items, setItems] = useState<QuizItem[]>([]);
+  const [reps, setReps] = useState<Record<string, number>>({});
   const [index, setIndex] = useState(0);
   const [sessionId, setSessionId] = useState<string | null>(null);
+  const outcomes = useRef<Outcome[]>([]);
 
-  useEffect(() => {
-    (async () => {
-      try {
-        const list = await fetchTodayQuiz();
-        if (!list.length) return setPhase({ kind: 'empty' });
-        setSessionId(await startSession());
-        setItems(list);
-        setPhase({ kind: 'running' });
-      } catch (e) {
-        setPhase({ kind: 'error', message: e instanceof Error ? e.message : String(e) });
-      }
-    })();
+  const apply = useCallback((p: Prepared) => {
+    if (p.kind !== 'ready') return setPhase(p);
+    setSessionId(p.sessionId);
+    setReps(p.reps);
+    setItems(p.items);
+    setPhase({ kind: 'running' });
   }, []);
 
-  const next = async () => {
+  useEffect(() => {
+    prepare(prefs.quizSize).then(apply);
+  }, [prefs.quizSize, apply]);
+
+  const again = () => {
+    outcomes.current = [];
+    setIndex(0);
+    setPhase({ kind: 'loading' });
+    prepare(prefs.quizSize).then(apply);
+  };
+
+  const next = async (outcome?: Outcome) => {
+    if (outcome) outcomes.current.push(outcome);
     if (index + 1 < items.length) return setIndex(index + 1);
+    setPhase({ kind: 'finishing' });
     try {
-      const summary = await completeSession(sessionId!);
-      setPhase({ kind: 'done', summary });
-      // streak·마지막 학습일이 바뀌면 알림이 다시 예약된다 (오늘 재촉 알림 취소, useNotificationSync)
-      refreshProfile();
+      // 작문 채점이 다 끝난 뒤 세션을 닫는다 (review_logs가 있어야 집계됨)
+      await Promise.allSettled(outcomes.current.map((o) => o.pending));
+      if (sessionId) await completeSession(sessionId);
+      refreshProfile(); // streak·마지막 학습일 → 알림 다시 예약 (오늘 재촉 알림 취소)
+      setPhase({ kind: 'done', outcomes: [...outcomes.current] });
     } catch (e) {
       setPhase({ kind: 'error', message: e instanceof Error ? e.message : String(e) });
     }
   };
 
-  const closeButton = (
-    <Pressable onPress={() => router.back()} hitSlop={12} accessibilityLabel="닫기">
-      <Text style={[styles.close, { color: c.sub }]}>✕</Text>
-    </Pressable>
+  const running = phase.kind === 'running' && items[index] && sessionId;
+  const top = (
+    <TopBar
+      title="오늘의 퀴즈"
+      onBack={() => router.back()}
+      right={running ? { label: '건너뛰기', onPress: () => next() } : undefined}
+    />
   );
 
-  return (
-    <View
-      style={[styles.root, { paddingTop: insets.top + 8, paddingBottom: insets.bottom + 8, backgroundColor: c.bg }]}
-    >
-      <View style={styles.top}>
-        {closeButton}
-        {phase.kind === 'running' && (
-          <Small style={{ fontVariant: ['tabular-nums'] }}>
-            {index + 1} / {items.length}
-          </Small>
-        )}
-        <View style={{ width: 24 }} />
-      </View>
+  if (phase.kind === 'done') return <Result outcomes={phase.outcomes} top={top} onAgain={again} />;
 
-      {phase.kind === 'loading' && (
+  return (
+    <View style={{ flex: 1, backgroundColor: c.bg }}>
+      {top}
+      {running ? (
+        <>
+          <View style={styles.progress}>
+            <ProgressBar value={(index + 1) / items.length} />
+            <T v="meta" style={{ fontVariant: ['tabular-nums'] }}>
+              {index + 1} / {items.length}
+            </T>
+          </View>
+          <QuestionView
+            key={items[index].quiz_item_id}
+            item={items[index]}
+            reps={reps[items[index].card_id] ?? 0}
+            sessionId={sessionId!}
+            onNext={next}
+          />
+        </>
+      ) : (
         <Center>
-          <ActivityIndicator />
+          {(phase.kind === 'loading' || phase.kind === 'finishing') && <ActivityIndicator />}
+          {phase.kind === 'finishing' && <T v="sub">결과를 모으고 있어요</T>}
+          {phase.kind === 'error' && <ErrorText>{phase.message}</ErrorText>}
+          {phase.kind === 'empty' && (
+            <>
+              <T v="heading">오늘 복습할 표현이 없어요</T>
+              <T v="sub">다른 앱에서 문장을 공유해 표현을 저장해 보세요.</T>
+            </>
+          )}
         </Center>
       )}
-      {phase.kind === 'error' && (
-        <Center>
-          <Sub>{phase.message}</Sub>
-        </Center>
-      )}
-      {phase.kind === 'empty' && (
-        <Center>
-          <Heading>오늘 복습할 표현이 없어요</Heading>
-          <Sub>다른 앱에서 문장을 공유해 표현을 저장해 보세요.</Sub>
-          <Button title="닫기" kind="secondary" onPress={() => router.back()} />
-        </Center>
-      )}
-      {phase.kind === 'running' && items[index] && sessionId && (
-        <QuestionView key={items[index].quiz_item_id} item={items[index]} sessionId={sessionId} onNext={next} />
-      )}
-      {phase.kind === 'done' && <Result summary={phase.summary} />}
     </View>
   );
 }
 
-/** 문제가 화면에 나온 시각 (latency_ms) — 렌더 중에 Date.now()를 부르지 않게 effect에서 */
+/** 문제가 나온 뒤 걸린 시간 (latency_ms) */
+const since = (t: number) => Date.now() - t;
+
+/** 문제가 화면에 나온 시각 (latency_ms) */
 function useStartTime() {
   const ref = useRef(0);
   useEffect(() => {
@@ -115,23 +175,44 @@ function useStartTime() {
   return ref;
 }
 
-function QuestionView({ item, sessionId, onNext }: { item: QuizItem; sessionId: string; onNext: () => void }) {
-  if (item.type === 'flashcard') return <Flashcard item={item} sessionId={sessionId} onNext={onNext} />;
-  return <Written item={item} sessionId={sessionId} onNext={onNext} />;
+type QProps = { item: QuizItem; reps: number; sessionId: string; onNext: (o: Outcome) => void };
+
+function QuestionView(props: QProps) {
+  if (props.item.type === 'flashcard') return <Flashcard {...props} />;
+  if (props.item.type === 'compose_saved' || props.item.type === 'compose_ai') return <Compose {...props} />;
+  return <Cloze {...props} />;
 }
 
-function Flashcard({ item, sessionId, onNext }: { item: QuizItem; sessionId: string; onNext: () => void }) {
-  const [revealed, setRevealed] = useState(false);
+/** 예문 속 대상 표현을 굵게 + 밑줄 (D2) */
+function Highlighted({ sentence, target, style }: { sentence: string; target: string; style?: object }) {
+  const c = useColors();
+  const i = target ? sentence.toLowerCase().indexOf(target.toLowerCase()) : -1;
+  if (i < 0) return <Text style={style}>{sentence}</Text>;
+  return (
+    <Text style={style}>
+      {sentence.slice(0, i)}
+      <Text style={{ fontWeight: '700', textDecorationLine: 'underline', color: c.text }}>
+        {sentence.slice(i, i + target.length)}
+      </Text>
+      {sentence.slice(i + target.length)}
+    </Text>
+  );
+}
+
+// 6-1 · 6-2
+function Flashcard({ item, reps, sessionId, onNext }: QProps) {
+  const c = useColors();
+  const [flipped, setFlipped] = useState(false);
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const started = useStartTime();
   const front = item.prompt.front ?? (item.article ? `${item.article} ${item.expression}` : item.expression);
 
-  const rate = async (r: 1 | 2 | 3 | 4) => {
+  const rate = async (r: 1 | 2 | 3) => {
     setBusy(true);
     try {
-      await grade({ item, sessionId, selfRating: r, latencyMs: Date.now() - started.current });
-      onNext();
+      const result = await grade({ item, sessionId, selfRating: r, latencyMs: since(started.current) });
+      onNext({ item, answer: null, rating: r, result });
     } catch (e) {
       setError(e instanceof Error ? e.message : '저장하지 못했어요');
       setBusy(false);
@@ -139,35 +220,61 @@ function Flashcard({ item, sessionId, onNext }: { item: QuizItem; sessionId: str
   };
 
   return (
-    <View style={styles.body}>
-      <View style={styles.question}>
-        <Small>이 표현의 뜻은?</Small>
-        <Title style={{ textAlign: 'center' }}>{front}</Title>
-        {item.context && <Sub style={{ textAlign: 'center' }}>“{item.context}”</Sub>}
-        {revealed && (
-          <Card style={{ alignSelf: 'stretch' }}>
-            <Heading style={{ textAlign: 'center' }}>{item.prompt.back ?? item.meaning}</Heading>
-          </Card>
+    <Page
+      scroll={false}
+      footer={
+        <>
+          {error && <ErrorText>{error}</ErrorText>}
+          {flipped ? (
+            <View style={styles.rateRow}>
+              {(
+                [
+                  [1, '다시'],
+                  [2, '어려움'],
+                  [3, '쉬움'],
+                ] as const
+              ).map(([r, label]) => (
+                <Button key={r} title={label} kind="secondary" style={{ flex: 1 }} disabled={busy} onPress={() => rate(r)} />
+              ))}
+            </View>
+          ) : (
+            <Button title="뒤집기" onPress={() => setFlipped(true)} />
+          )}
+        </>
+      }
+    >
+      <Card style={styles.quizCard}>
+        {!flipped ? (
+          <>
+            <T v="meta">외국어 → 한국어 · {reps + 1}회째 학습</T>
+            <T style={[styles.big, { color: c.text }]}>{front}</T>
+            {item.context && (
+              <Highlighted
+                sentence={item.context}
+                target={item.expression}
+                style={[styles.sentence, { color: c.sub }]}
+              />
+            )}
+          </>
+        ) : (
+          <>
+            <T v="heading" style={{ color: c.sub, fontSize: 20 }}>
+              {front}
+            </T>
+            <T style={[styles.big, { color: c.text }]}>{item.prompt.back ?? item.meaning}</T>
+            {item.context && (
+              <Highlighted sentence={item.context} target={item.expression} style={[styles.example, { color: c.text }]} />
+            )}
+          </>
         )}
-      </View>
-      {error && <Small style={{ color: '#D70015' }}>{error}</Small>}
-      {!revealed ? (
-        <Button title="뜻 보기" onPress={() => setRevealed(true)} />
-      ) : (
-        <View style={styles.rateGrid}>
-          <Button title="몰랐어요" kind="secondary" style={styles.rate} onPress={() => rate(1)} disabled={busy} />
-          <Button title="헷갈렸어요" kind="secondary" style={styles.rate} onPress={() => rate(2)} disabled={busy} />
-          <Button title="알았어요" style={styles.rate} onPress={() => rate(3)} disabled={busy} />
-          <Button title="쉬웠어요" kind="secondary" style={styles.rate} onPress={() => rate(4)} disabled={busy} />
-        </View>
-      )}
-    </View>
+      </Card>
+    </Page>
   );
 }
 
-function Written({ item, sessionId, onNext }: { item: QuizItem; sessionId: string; onNext: () => void }) {
+// 6-3 빈칸 단답형 · 즉시 채점
+function Cloze({ item, sessionId, onNext }: QProps) {
   const c = useColors();
-  const compose = item.type === 'compose_saved' || item.type === 'compose_ai';
   const [answer, setAnswer] = useState('');
   const [checking, setChecking] = useState(false);
   const [result, setResult] = useState<GradeResult | null>(null);
@@ -178,7 +285,7 @@ function Written({ item, sessionId, onNext }: { item: QuizItem; sessionId: strin
     setChecking(true);
     setError(null);
     try {
-      setResult(await grade({ item, sessionId, answer: value, latencyMs: Date.now() - started.current }));
+      setResult(await grade({ item, sessionId, answer: value, latencyMs: since(started.current) }));
     } catch (e) {
       setError(e instanceof Error ? e.message : '채점하지 못했어요');
     } finally {
@@ -186,99 +293,224 @@ function Written({ item, sessionId, onNext }: { item: QuizItem; sessionId: strin
     }
   };
 
+  const ok = result?.is_correct === true;
   return (
-    <ScrollView
-      contentContainerStyle={styles.body}
-      keyboardShouldPersistTaps="handled"
-      automaticallyAdjustKeyboardInsets
+    <Page
+      footer={
+        <>
+          {error && <ErrorText>{error}</ErrorText>}
+          {result ? (
+            <Button title="다음 문제" onPress={() => onNext({ item, answer, result })} />
+          ) : (
+            <View style={styles.rateRow}>
+              <Button title="모르겠어요" kind="ghost" style={{ flex: 1 }} disabled={checking} onPress={() => submit('')} />
+              <Button
+                title="확인"
+                style={{ flex: 1 }}
+                disabled={!answer.trim()}
+                loading={checking}
+                onPress={() => submit(answer)}
+              />
+            </View>
+          )}
+        </>
+      }
     >
-      <View style={styles.question}>
-        <Small>{compose ? '문장 만들기' : '빈칸 채우기'}</Small>
-        {compose ? (
-          <>
-            <Heading style={{ textAlign: 'center' }}>{item.prompt.instruction}</Heading>
-            {item.prompt.context && <Sub style={{ textAlign: 'center' }}>참고: “{item.prompt.context}”</Sub>}
-          </>
-        ) : (
-          <>
-            <Heading style={{ textAlign: 'center' }}>{item.prompt.sentence}</Heading>
-            {item.prompt.translation ? <Sub style={{ textAlign: 'center' }}>{item.prompt.translation}</Sub> : null}
-          </>
-        )}
+      <View style={{ gap: 8 }}>
+        <T v="meta" style={{ fontSize: 13 }}>
+          빈칸을 채워보세요
+        </T>
+        {item.prompt.translation ? <T v="text" style={{ color: c.sub }}>{item.prompt.translation}</T> : null}
+        <T style={[styles.clozeSentence, { color: c.text }]}>{item.prompt.sentence}</T>
         {/* 어느 뜻을 묻는지 (D2) */}
-        <Small>힌트: {item.prompt.hint ?? item.meaning}</Small>
+        <T v="caption">힌트: {item.prompt.hint ?? item.meaning}</T>
       </View>
-
-      <TextInput
+      <Input
         value={answer}
         onChangeText={setAnswer}
         editable={!result && !checking}
-        placeholder={compose ? '문장을 써 주세요' : '빈칸에 들어갈 말'}
-        placeholderTextColor={c.sub}
+        placeholder="빈칸에 들어갈 말"
         autoCapitalize="none"
         autoCorrect={false}
-        multiline={compose}
-        style={[styles.answer, { color: c.text, borderColor: c.border, minHeight: compose ? 100 : 50 }]}
-        onSubmitEditing={() => !compose && answer.trim() && submit(answer)}
+        autoFocus
+        returnKeyType="done"
+        onSubmitEditing={() => answer.trim() && !result && submit(answer)}
+        containerStyle={result ? { backgroundColor: c.divider } : undefined}
+        style={{ fontSize: 15, fontWeight: '500', color: c.text }}
+        right={result ? <View style={{ paddingHorizontal: 12 }}>
+          <Icon name={ok ? 'check' : 'close'} size={20} color={ok ? c.success : c.error} />
+        </View> : undefined}
       />
-
-      {error && <Small style={{ color: c.danger }}>{error}</Small>}
-
-      {checking && <ActivityIndicator size="large" />}
-
       {result && (
-        <Card>
-          <Text style={[styles.icon, { color: result.is_correct ? c.success : c.danger }]}>
-            {result.is_correct ? '○' : '✕'}
-          </Text>
-          {result.spelling_note && <Body>올바른 표기: {result.spelling_note}</Body>}
-          {!result.is_correct && result.correct_answer && !compose && <Body>정답: {result.correct_answer}</Body>}
-          {result.feedback?.text ? <Sub>{result.feedback.text}</Sub> : null}
-          {compose && result.feedback?.corrected && result.feedback.corrected !== answer.trim() && (
-            <Body>고친 문장: {result.feedback.corrected}</Body>
-          )}
-          {compose && !result.is_correct && result.correct_answer && <Sub>예시: {result.correct_answer}</Sub>}
-        </Card>
+        <View
+          style={[
+            styles.verdict,
+            ok
+              ? { backgroundColor: c.successBg, borderColor: c.success }
+              : { backgroundColor: c.errorBg, borderColor: c.error },
+          ]}
+        >
+          <T v="item" style={{ color: ok ? c.success : c.error }}>
+            {ok ? '정답' : '오답'}
+          </T>
+          {!ok && result.correct_answer && <T v="sub" style={{ color: c.text }}>정답: {result.correct_answer}</T>}
+          {result.spelling_note && <T v="sub" style={{ color: c.text }}>올바른 표기: {result.spelling_note}</T>}
+        </View>
       )}
-
-      {result ? (
-        <Button title="다음" onPress={onNext} />
-      ) : (
-        !checking && (
-          <View style={styles.twoButtons}>
-            <Button title="모르겠어요" kind="secondary" style={{ flex: 1 }} onPress={() => submit('')} />
-            <Button title="확인" style={{ flex: 1 }} disabled={!answer.trim()} onPress={() => submit(answer)} />
-          </View>
-        )
-      )}
-    </ScrollView>
+    </Page>
   );
 }
 
-function Result({ summary }: { summary: SessionSummary }) {
+// 6-4 작문 · 제출 후 AI 채점 중에도 다음으로
+function Compose({ item, sessionId, onNext }: QProps) {
   const c = useColors();
+  const [answer, setAnswer] = useState('');
+  const [submitted, setSubmitted] = useState(false);
+  const [result, setResult] = useState<GradeResult | null>(null);
+  const started = useStartTime();
+  // 결과 화면에서 채점이 끝난 값을 읽도록 같은 객체를 넘긴다
+  const outcome = useRef<Outcome | null>(null);
+
+  const submit = () => {
+    setSubmitted(true);
+    const o: Outcome = { item, answer, result: null };
+    o.pending = grade({ item, sessionId, answer, latencyMs: since(started.current) })
+      .then((r) => {
+        o.result = r;
+        setResult(r);
+        return r;
+      })
+      .catch(() => null);
+    outcome.current = o;
+  };
+
   return (
-    <Center>
-      <Text style={[styles.streak, { color: c.text }]}>{summary.streak_days}</Text>
-      <Sub>일 연속</Sub>
-      <Heading style={{ textAlign: 'center', marginTop: 12 }}>
-        오늘 본 표현 {summary.seen_count}개 · 만든 문장 {summary.composed_count}개
-      </Heading>
-      <Button title="완료" onPress={() => router.back()} style={{ alignSelf: 'stretch', marginTop: 24 }} />
-    </Center>
+    <Page
+      footer={
+        submitted ? (
+          <Button title="다음" onPress={() => outcome.current && onNext(outcome.current)} />
+        ) : (
+          <Button title="제출" disabled={!answer.trim()} onPress={submit} />
+        )
+      }
+    >
+      <View style={{ gap: 8 }}>
+        <T v="meta" style={{ fontSize: 13 }}>
+          이 뜻이 되도록 써보세요
+        </T>
+        <T v="heading" style={{ fontSize: 16 }}>
+          {item.prompt.instruction}
+        </T>
+        {item.prompt.context ? <T v="caption">참고: “{item.prompt.context}”</T> : null}
+      </View>
+      {!submitted ? (
+        <Input
+          value={answer}
+          onChangeText={setAnswer}
+          placeholder="문장을 써 주세요"
+          autoCapitalize="none"
+          autoCorrect={false}
+          multiline
+          autoFocus
+        />
+      ) : (
+        <>
+          <Card tone="fill">
+            <T v="text">{answer}</T>
+          </Card>
+          <View style={styles.gradeRow}>
+            {result ? (
+              <T v="item" style={{ color: result.is_correct ? c.success : c.error }}>
+                {result.is_correct ? '정답' : '다시 보기'}
+              </T>
+            ) : (
+              <>
+                <T v="body" style={{ fontSize: 13 }}>
+                  AI 채점 중…
+                </T>
+                <Chip label="확인 중" />
+              </>
+            )}
+          </View>
+          {result?.feedback?.text ? <T v="sub">{result.feedback.text}</T> : null}
+          {!result && <T v="caption">기다리지 않고 다음 문제로 넘어갈 수 있어요. 결과는 결과 화면에 붙어요.</T>}
+          {(item.model_answer || result?.correct_answer) && (
+            <View style={{ gap: 8 }}>
+              <T v="caption" style={{ fontWeight: '700' }}>
+                모범 답안
+              </T>
+              <T v="body">{result?.feedback?.corrected ?? item.model_answer ?? result?.correct_answer}</T>
+            </View>
+          )}
+          <T v="sub">출제 의도: {item.expression}</T>
+        </>
+      )}
+    </Page>
+  );
+}
+
+// 6-5 퀴즈 완료 · 결과
+function Result({ outcomes, top, onAgain }: { outcomes: Outcome[]; top: ReactNode; onAgain: () => void }) {
+  const c = useColors();
+  const correct = (o: Outcome) => (o.rating ? o.rating >= 3 : o.result?.is_correct === true);
+  const right = outcomes.filter(correct).length;
+  const review = outcomes.filter(
+    (o) => !correct(o) || ((o.item.type === 'compose_saved' || o.item.type === 'compose_ai') && o.result?.feedback?.text),
+  );
+
+  const line = (o: Outcome) => {
+    if (o.rating) return '플래시카드 · 다시';
+    if (o.item.type === 'compose_saved' || o.item.type === 'compose_ai')
+      return `작문 · ${o.result?.feedback?.text ?? (o.result ? '' : '채점 결과를 받지 못했어요')}`;
+    return `빈칸 · 입력: ${o.answer || '(모름)'} → 정답: ${o.result?.correct_answer ?? o.item.expression}`;
+  };
+
+  return (
+    <Page
+      top={top}
+      footer={
+        <>
+          <Button title="한 세트 더 풀기" onPress={onAgain} />
+          <Button title="홈으로" kind="secondary" onPress={() => router.back()} />
+        </>
+      }
+    >
+      <View style={[styles.celebrate, { backgroundColor: c.fill }]}>
+        <Icon name="check" size={56} color={c.success} />
+      </View>
+      <View style={{ gap: 8 }}>
+        <T v="display">오늘 퀴즈 끝!</T>
+        <T v="text" style={{ color: c.sub }}>
+          {outcomes.length}문제 · 정답 {right} · 오답 {outcomes.length - right}
+        </T>
+      </View>
+      {review.length > 0 && (
+        <View style={{ gap: 4 }}>
+          <SectionLabel>틀린 문제 · 작문 피드백</SectionLabel>
+          {review.map((o, i) => (
+            <ListItem
+              key={o.item.quiz_item_id}
+              title={o.item.expression}
+              sub={line(o)}
+              meta={correct(o) ? '피드백' : '오답'}
+              divider={i < review.length - 1}
+            />
+          ))}
+        </View>
+      )}
+    </Page>
   );
 }
 
 const styles = StyleSheet.create({
-  root: { flex: 1, paddingHorizontal: 20 },
-  top: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', height: 36 },
-  close: { fontSize: 22 },
-  body: { flexGrow: 1, gap: 16, paddingVertical: 12 },
-  question: { flexGrow: 1, alignItems: 'center', justifyContent: 'center', gap: 12, minHeight: 220 },
-  rateGrid: { flexDirection: 'row', flexWrap: 'wrap', gap: 10 },
-  rate: { flexBasis: '47%', flexGrow: 1 },
-  answer: { borderWidth: StyleSheet.hairlineWidth, borderRadius: 10, padding: 12, fontSize: 17 },
-  icon: { fontSize: 40, textAlign: 'center', fontWeight: '700' },
-  twoButtons: { flexDirection: 'row', gap: 10 },
-  streak: { fontSize: 64, fontWeight: '800' },
+  progress: { paddingHorizontal: 20, paddingTop: 16, gap: 8 },
+  quizCard: { flex: 1, alignItems: 'center', justifyContent: 'center', gap: 16, padding: 24, marginBottom: 8 },
+  big: { fontSize: 36, fontWeight: '700', lineHeight: 44, textAlign: 'center' },
+  sentence: { fontSize: 15, lineHeight: 21, textAlign: 'center' },
+  example: { fontSize: 14, lineHeight: 20, textAlign: 'center' },
+  clozeSentence: { fontSize: 17, fontWeight: '700', lineHeight: 24 },
+  verdict: { borderWidth: 1, borderRadius: 12, padding: 16, gap: 4 },
+  rateRow: { flexDirection: 'row', gap: 8 },
+  gradeRow: { flexDirection: 'row', alignItems: 'center', gap: 8 },
+  celebrate: { height: 140, borderRadius: 12, alignItems: 'center', justifyContent: 'center' },
 });

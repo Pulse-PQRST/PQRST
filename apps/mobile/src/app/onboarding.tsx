@@ -1,171 +1,357 @@
-// F0 온보딩 — 0-1 학습 언어 · 0-2 레벨 · 0-3 알림 허용 · 0-4 알림 시간 · 0-5 공유 방법
-//   이전은 좌상단 뒤로가기, 선택 전 '다음' 비활성 (plan.md §2 F0)
-//   0-4 미선택 시 회색 '건너뛰기' → 기본값(최근 학습 시간 + 21시 재촉) 자동. 시간 추가 팝업·'받지 않을 시간' 없음
-import { SymbolView } from 'expo-symbols';
+// F0 온보딩 (Figma 0-1 ~ 0-5) — 학습 언어(여러 개) · 레벨 · 자동 저장 · 알림 · 공유 방법
+//   0-1은 로고만, 0-2부터 TopBar(뒤로 + "n/5"). 각 단계 '다음'은 아래 고정 버튼
+//   0-4 '건너뛰기' / 0-5 '시작하기'로 건너뛰면 기본값(최근 학습 시간 + 21시 재촉)
 import { type ReactNode, useState } from 'react';
-import { Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
+import { Pressable, StyleSheet, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
-import { Body, Button, Check, Row, Small, Sub, Title, useColors } from '@/components/ui';
+import {
+  AccordionHeader,
+  Button,
+  Card,
+  Checkbox,
+  ErrorText,
+  ListItem,
+  Logo,
+  Page,
+  Radio,
+  Sheet,
+  T,
+  TopBar,
+  useColors,
+} from '@/components/ui';
 import { logEvent } from '@/lib/events';
 import { requestPermission } from '@/lib/notifications';
-import { LANGUAGES, LEVELS, type NotificationSettings, useProfile } from '@/lib/profile';
-
-const TIMES = [
-  { value: '08:00', label: '아침', sub: '오전 8시' },
-  { value: '12:30', label: '점심', sub: '낮 12시 30분' },
-  { value: '19:00', label: '저녁', sub: '오후 7시' },
-  { value: '21:30', label: '밤', sub: '밤 9시 30분' },
-];
+import { ROUTINE_TIMES, usePrefs } from '@/lib/prefs';
+import { LANGUAGES, LEVEL_UNKNOWN, LEVELS, type NotificationSettings, useProfile } from '@/lib/profile';
 
 export default function Onboarding() {
-  const insets = useSafeAreaInsets();
-  const c = useColors();
   const { profile, update } = useProfile();
+  const { setPrefs } = usePrefs();
   const [step, setStep] = useState(0);
-  const [lang, setLang] = useState<string | null>(profile.target_lang);
+  const [langs, setLangs] = useState<string[]>(profile.target_lang ? [profile.target_lang] : []);
   const [level, setLevel] = useState<string | null>(null);
-  const [allowed, setAllowed] = useState<boolean | null>(null);
-  const [time, setTime] = useState<string | null>(null);
+  const [autoSave, setAutoSave] = useState(true);
+  const [notify, setNotify] = useState<boolean | null>(null);
+  const [routine, setRoutine] = useState<string | null>(null);
+  const [timeSheet, setTimeSheet] = useState(false);
+  const [open, setOpen] = useState(0);
   const [saving, setSaving] = useState(false);
   const [error, setError] = useState<string | null>(null);
 
-  const finish = async (skippedTime: boolean) => {
+  const toggleLang = (code: string) =>
+    setLangs((ls) => (ls.includes(code) ? ls.filter((x) => x !== code) : [...ls, code]));
+
+  const finish = async () => {
     setSaving(true);
+    // 고른 순서가 아니라 목록 순서로 첫 언어를 지금 언어로 (홈 우상단에서 바꿀 수 있음)
+    const ordered = LANGUAGES.map((l) => l.code).filter((c) => langs.includes(c));
+    setPrefs({ learningLangs: ordered });
     const settings: NotificationSettings = {
       ...profile.notification_settings,
-      enabled: allowed !== false,
-      skipped: skippedTime,
-      study_time: skippedTime ? null : time,
+      enabled: notify === true,
+      skipped: !routine,
+      study_time: routine,
     };
     const err = await update({
-      target_lang: lang,
-      level: !level || level === 'unknown' ? 'A1' : level, // '모르겠어요' → A1 (schema.md profiles)
+      target_lang: ordered[0],
+      level: !level || level === LEVEL_UNKNOWN.code ? 'A1' : level,
+      auto_save: autoSave,
       notification_settings: settings,
       onboarded_at: new Date().toISOString(),
     });
     setSaving(false);
     if (err) return setError(err);
-    logEvent('onboarding_completed', { lang, level, notifications: allowed, time: skippedTime ? null : time });
+    logEvent('onboarding_completed', { langs: ordered, level, auto_save: autoSave, notifications: notify, routine });
     // onboarded_at이 생기면 루트 Stack.Protected가 탭으로 바꾼다
   };
 
-  const back =
-    step > 0 ? (
-      <Pressable onPress={() => setStep(step - 1)} hitSlop={12} accessibilityLabel="뒤로">
-        <Text style={[styles.back, { color: c.accent }]}>‹</Text>
-      </Pressable>
-    ) : (
-      <View style={{ height: 34 }} />
-    );
+  const back = () => setStep((s) => Math.max(0, s - 1));
+  const top = step === 0 ? <FirstTop /> : <TopBar title={`${step + 1}/5`} onBack={back} />;
 
-  const steps = [
-    // 0-1
-    <Step key="lang" title="어떤 언어를 배우고 있나요?" sub="공유한 문장 중 이 언어만 골라서 저장해요.">
-      {LANGUAGES.map((l) => (
-        <Row key={l.code} onPress={() => setLang(l.code)} right={<Check checked={lang === l.code} />}>
-          <Body>
-            {l.flag} {l.label}
-          </Body>
-        </Row>
-      ))}
-    </Step>,
-    // 0-2
-    <Step key="level" title="지금 실력은 어느 정도예요?" sub="앞으로의 학습에 적용돼요. 설정에서 바꿀 수 있어요.">
-      {LEVELS.map((l) => (
-        <Row key={l.code} onPress={() => setLevel(l.code)} right={<Check checked={level === l.code} />}>
-          <Body>
-            {l.label} <Small>{l.code}</Small>
-          </Body>
-          {l.sub ? <Sub>{l.sub}</Sub> : null}
-        </Row>
-      ))}
-      <Row onPress={() => setLevel('unknown')} right={<Check checked={level === 'unknown'} />}>
-        <Body>모르겠어요</Body>
-        <Sub>처음 단계(A1)부터 시작해요</Sub>
-      </Row>
-    </Step>,
-    // 0-3
-    <Step key="notify" title="복습 알림을 받을까요?" sub="잊어버릴 때쯤 저장한 표현을 다시 보여드려요.">
-      <View style={styles.bigIcon}>
-        <SymbolView name="bell.badge" size={88} tintColor={c.accent} />
-      </View>
-    </Step>,
-    // 0-4
-    <Step key="time" title="언제 복습할까요?" sub="정하지 않으면 최근 학습 시간에 맞춰 알려드려요.">
-      {TIMES.map((t) => (
-        <Row key={t.value} onPress={() => setTime(t.value)} right={<Check checked={time === t.value} />}>
-          <Body>{t.label}</Body>
-          <Sub>{t.sub}</Sub>
-        </Row>
-      ))}
-    </Step>,
-    // 0-5
-    <Step key="share" title="다른 앱에서 바로 저장해요" sub="문장을 고르고 공유 → ‘표현 저장’을 누르면 끝이에요.">
-      <View style={styles.bigIcon}>
-        <SymbolView name="square.and.arrow.up" size={96} tintColor={c.accent} />
-      </View>
-      <Sub style={{ textAlign: 'center' }}>처음엔 공유 시트 맨 끝 ‘더 보기’에서 ‘표현 저장’을 켜 주세요.</Sub>
-    </Step>,
-  ];
-
-  const footer = [
-    <Button key="0" title="다음" disabled={!lang} onPress={() => setStep(1)} />,
-    <Button key="1" title="다음" disabled={!level} onPress={() => setStep(2)} />,
-    <View key="2" style={styles.twoButtons}>
-      <Button
-        title="나중에"
-        kind="secondary"
-        style={{ flex: 1 }}
-        onPress={() => {
-          setAllowed(false);
-          setStep(4);
-        }}
-      />
-      <Button
-        title="알림 받기"
-        style={{ flex: 1 }}
-        onPress={async () => {
-          setAllowed(await requestPermission());
-          setStep(3);
-        }}
-      />
-    </View>,
-    time ? (
-      <Button key="3" title="다음" onPress={() => setStep(4)} />
-    ) : (
-      // 미선택 시 회색 '건너뛰기' → 기본값 (2차 피드백 0-4)
-      <Button key="3" title="건너뛰기" kind="secondary" onPress={() => setStep(4)} />
-    ),
-    <Button key="4" title="시작하기" loading={saving} onPress={() => finish(!time)} />,
+  const pages: { body: ReactNode; footer: ReactNode }[] = [
+    // 0-1 학습 언어 선택
+    {
+      body: (
+        <>
+          <Heading title="어떤 언어를 공부하나요?" sub="1개 이상 골라주세요" />
+          <View>
+            {LANGUAGES.map((l) => (
+              <ListItem
+                key={l.code}
+                title={l.label}
+                sub={l.native}
+                selected={langs.includes(l.code)}
+                onPress={() => toggleLang(l.code)}
+                right={<Checkbox checked={langs.includes(l.code)} />}
+              />
+            ))}
+          </View>
+        </>
+      ),
+      footer: <Button title="다음" disabled={!langs.length} onPress={() => setStep(1)} />,
+    },
+    // 0-2 레벨 선택
+    {
+      body: (
+        <>
+          <Heading
+            title="지금 수준은 어느 정도인가요?"
+            sub="추출할 표현의 난이도에 반영돼요. 설정에서 바꿀 수 있어요"
+          />
+          <View>
+            {[...LEVELS, LEVEL_UNKNOWN].map((l) => (
+              <ListItem
+                key={l.code}
+                title={l.label}
+                sub={l.sub}
+                selected={level === l.code}
+                onPress={() => setLevel(l.code)}
+                right={<Radio selected={level === l.code} />}
+              />
+            ))}
+          </View>
+        </>
+      ),
+      footer: <Button title="다음" disabled={!level} onPress={() => setStep(2)} />,
+    },
+    // 0-3 자동 저장 설정
+    {
+      body: (
+        <>
+          <Heading title={'공유한 표현,\n어떻게 저장할까요?'} />
+          <Choice
+            selected={autoSave}
+            title="자동 저장"
+            sub="추천 표현·뜻으로 바로 저장. 공유만 하면 끝"
+            onPress={() => setAutoSave(true)}
+          />
+          <Choice
+            selected={!autoSave}
+            title="직접 고르기"
+            sub="검토 탭에 모아두고, 분석이 끝나면 알림으로 골라요"
+            onPress={() => setAutoSave(false)}
+          />
+          <T v="sub">설정에서 언제든 바꿀 수 있어요</T>
+        </>
+      ),
+      footer: <Button title="다음" onPress={() => setStep(3)} />,
+    },
+    // 0-4 알림 권한
+    {
+      body: (
+        <>
+          <Heading title={'복습할 때가 되면\n알려드려요'} />
+          <View style={{ gap: 8 }}>
+            <T v="sub">기본: 최근 공부한 시간대에 1번 + 안 했으면 21시에 한 번 더</T>
+            <T v="caption">밤 23:00–08:00에는 알림을 보내지 않아요</T>
+          </View>
+          <ListItem
+            title="알림 시간 추가"
+            sub={routine ? `매일 ${routine}` : '정해둔 시간에 루틴처럼'}
+            onPress={() => setTimeSheet(true)}
+            right={<T v="meta">{routine ? '변경' : '+ 추가'}</T>}
+          />
+          <NotificationPreview />
+        </>
+      ),
+      footer: (
+        <>
+          <Button
+            title="다음"
+            onPress={async () => {
+              setNotify(await requestPermission());
+              setStep(4);
+            }}
+          />
+          <Button
+            title="건너뛰기"
+            kind="ghost"
+            onPress={() => {
+              setNotify(false);
+              setRoutine(null);
+              setStep(4);
+            }}
+          />
+        </>
+      ),
+    },
+    // 0-5 공유 방법 안내 — 하나를 펼치면 나머지는 접힘
+    {
+      body: (
+        <>
+          <Heading title="이렇게 저장해요" />
+          <Guide n={1} title="텍스트: 선택 → 공유 → 앱 선택" open={open === 1} onToggle={() => setOpen(open === 1 ? 0 : 1)}>
+            <T v="caption">1~2문장, 300자까지</T>
+            <Steps
+              items={[
+                '다른 앱에서 궁금한 문장을 길게 눌러 선택해요',
+                "'공유…'를 누르고 앱 목록에서 jupjup을 골라요",
+                "처음엔 목록 끝 '더보기'에서 jupjup을 켜 주세요",
+              ]}
+            />
+          </Guide>
+          <Guide n={2} title="스크린샷: 찍고 → 공유" open={open === 2} onToggle={() => setOpen(open === 2 ? 0 : 2)}>
+            <Steps
+              items={[
+                '자막이나 글이 보이는 화면을 캡처해요',
+                '썸네일을 눌러 공유 → jupjup을 골라요',
+                '궁금한 부분만 보내면 더 정확해요',
+              ]}
+            />
+          </Guide>
+          <Guide n={3} title="앱에서 바로 저장하기" open={open === 3} onToggle={() => setOpen(open === 3 ? 0 : 3)}>
+            <Steps items={['홈 입력창에 문장을 붙여넣거나', '사진 버튼으로 스크린샷을 골라 보내요']} />
+          </Guide>
+          {error && <ErrorText>{error}</ErrorText>}
+        </>
+      ),
+      footer: <Button title="시작하기" loading={saving} onPress={finish} />,
+    },
   ];
 
   return (
-    <View
-      style={[styles.root, { paddingTop: insets.top + 8, paddingBottom: insets.bottom + 12, backgroundColor: c.bg }]}
-    >
-      {back}
-      <ScrollView contentContainerStyle={{ gap: 10, paddingVertical: 8 }}>{steps[step]}</ScrollView>
-      {error && <Small style={{ color: c.danger }}>{error}</Small>}
-      {footer[step]}
+    <>
+      <Page top={top} footer={pages[step].footer} contentStyle={{ gap: 24 }}>
+        {pages[step].body}
+      </Page>
+      <Sheet visible={timeSheet} onClose={() => setTimeSheet(false)} title="알림 시간 추가">
+        <T v="sub">매일 이 시간에 복습 알림을 보내요</T>
+        <View style={styles.timeGrid}>
+          {ROUTINE_TIMES.map((t) => (
+            <View key={t} style={styles.timeCell}>
+              <Button
+                title={t}
+                kind={routine === t ? 'primary' : 'secondary'}
+                onPress={() => {
+                  setRoutine(t);
+                  setTimeSheet(false);
+                }}
+              />
+            </View>
+          ))}
+        </View>
+        {routine && (
+          <Button
+            title="시간 빼기"
+            kind="ghost"
+            onPress={() => {
+              setRoutine(null);
+              setTimeSheet(false);
+            }}
+          />
+        )}
+      </Sheet>
+    </>
+  );
+}
+
+function FirstTop() {
+  const insets = useSafeAreaInsets();
+  return (
+    <View style={{ paddingTop: insets.top + 16, paddingHorizontal: 20 }}>
+      <Logo />
     </View>
   );
 }
 
-function Step({ title, sub, children }: { title: string; sub: string; children: ReactNode }) {
+function Heading({ title, sub }: { title: string; sub?: string }) {
+  const c = useColors();
   return (
-    <View style={{ gap: 10 }}>
-      {/* 안내 문구는 위로 (2차 피드백 0-3·0-5), 제목 한 줄 + 회색 서브텍스트 */}
-      <Title>{title}</Title>
-      <Sub>{sub}</Sub>
-      <View style={{ gap: 8, marginTop: 8 }}>{children}</View>
+    <View style={{ gap: 8 }}>
+      <T v="display">{title}</T>
+      {sub ? <T v="text" style={{ color: c.sub }}>{sub}</T> : null}
     </View>
+  );
+}
+
+function Choice({ selected, title, sub, onPress }: { selected: boolean; title: string; sub: string; onPress: () => void }) {
+  return (
+    <Card tone={selected ? 'strong' : 'outline'} onPress={onPress} style={{ flexDirection: 'row', gap: 12, padding: 20 }}>
+      <Radio selected={selected} />
+      <View style={{ flex: 1, gap: 4 }}>
+        <T v="heading" style={{ fontSize: 16 }}>
+          {title}
+        </T>
+        <T v="sub">{sub}</T>
+      </View>
+    </Card>
+  );
+}
+
+function Guide({
+  n,
+  title,
+  open,
+  onToggle,
+  children,
+}: {
+  n: number;
+  title: string;
+  open: boolean;
+  onToggle: () => void;
+  children: ReactNode;
+}) {
+  const c = useColors();
+  return (
+    <Card style={{ paddingVertical: 4, gap: 0 }} tone={open ? 'strong' : 'outline'}>
+      <AccordionHeader
+        title={title}
+        open={open}
+        onToggle={onToggle}
+        leading={
+          <View style={[styles.badge, { backgroundColor: c.inverse }]}>
+            <T v="label" style={{ color: c.inverseText }}>
+              {n}
+            </T>
+          </View>
+        }
+      />
+      {open && <View style={{ gap: 12, paddingBottom: 16 }}>{children}</View>}
+    </Card>
+  );
+}
+
+function Steps({ items }: { items: string[] }) {
+  return (
+    <View style={{ gap: 8 }}>
+      {items.map((s, i) => (
+        <T key={s} v="text">
+          {i + 1}. {s}
+        </T>
+      ))}
+    </View>
+  );
+}
+
+/** 알림 예시 (F8 8-1 모양 그대로) */
+function NotificationPreview() {
+  const c = useColors();
+  return (
+    <Pressable disabled style={[styles.preview, { backgroundColor: c.fill }]}>
+      <View style={[styles.previewCard, { backgroundColor: c.bg, borderColor: c.line }]}>
+        <View style={[styles.appIcon, { backgroundColor: c.inverse }]} />
+        <View style={{ flex: 1, gap: 2 }}>
+          <T v="text" style={{ fontWeight: '700' }}>
+            오늘의 표현
+          </T>
+          <T v="sub">papel — 1. 역할 · 2. 종이</T>
+          <T v="sub">예) jugar un papel importante</T>
+        </View>
+        <T v="tiny">지금</T>
+      </View>
+      <T v="tiny" style={{ textAlign: 'center' }}>
+        알림 예시
+      </T>
+    </Pressable>
   );
 }
 
 const styles = StyleSheet.create({
-  root: { flex: 1, paddingHorizontal: 20, gap: 8 },
-  back: { fontSize: 34, fontWeight: '600', height: 34, lineHeight: 36 },
-  twoButtons: { flexDirection: 'row', gap: 10 },
-  bigIcon: { alignItems: 'center', paddingVertical: 32 },
+  badge: { width: 24, height: 24, borderRadius: 12, alignItems: 'center', justifyContent: 'center' },
+  timeGrid: { flexDirection: 'row', flexWrap: 'wrap', gap: 8 },
+  timeCell: { width: '31%', flexGrow: 1 },
+  preview: { borderRadius: 12, padding: 16, gap: 8 },
+  previewCard: { borderWidth: 1, borderRadius: 18, padding: 15, flexDirection: 'row', gap: 10, alignItems: 'flex-start' },
+  appIcon: { width: 32, height: 32, borderRadius: 8 },
 });

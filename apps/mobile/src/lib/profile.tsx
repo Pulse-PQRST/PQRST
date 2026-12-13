@@ -20,6 +20,7 @@ export interface Profile {
   notification_settings: NotificationSettings;
   timezone: string;
   streak_days: number;
+  freeze_available: number;
   last_study_date: string | null;
   onboarded_at: string | null;
 }
@@ -34,7 +35,7 @@ const Ctx = createContext<{
 }>({ state: { status: 'loading' }, refresh: async () => {}, update: async () => null });
 
 const COLUMNS =
-  'id, native_lang, target_lang, level, auto_save, notification_settings, timezone, streak_days, last_study_date, onboarded_at';
+  'id, native_lang, target_lang, level, auto_save, notification_settings, timezone, streak_days, freeze_available, last_study_date, onboarded_at';
 
 export function ProfileProvider({ userId, children }: { userId: string; children: ReactNode }) {
   const [state, setState] = useState<ProfileState>({ status: 'loading' });
@@ -79,23 +80,35 @@ export function useProfile() {
   return { profile: state.profile, refresh, update };
 }
 
-export const LANGUAGES: { code: string; label: string; flag: string }[] = [
-  { code: 'en', label: '영어', flag: '🇺🇸' },
-  { code: 'es', label: '스페인어', flag: '🇪🇸' },
-  { code: 'fr', label: '프랑스어', flag: '🇫🇷' },
-  { code: 'de', label: '독일어', flag: '🇩🇪' },
-  { code: 'ja', label: '일본어', flag: '🇯🇵' },
+// 0-1 학습 언어 (Figma: 영·서·일·중). short = 홈 우상단 언어 칩
+export const LANGUAGES: { code: string; label: string; native: string; short: string }[] = [
+  { code: 'en', label: '영어', native: 'English', short: 'EN' },
+  { code: 'es', label: '스페인어', native: 'Español', short: 'ES' },
+  { code: 'ja', label: '일본어', native: '日本語', short: 'JA' },
+  { code: 'zh', label: '중국어', native: '中文', short: 'ZH' },
 ];
 
+// 0-2 레벨 — 화면에는 4단계 + '잘 모르겠어요'(→ A1). DB는 CEFR 코드 그대로
 export const LEVELS: { code: string; label: string; sub: string }[] = [
-  { code: 'A1', label: '처음이에요', sub: '인사, 간단한 단어' },
-  { code: 'A2', label: '기초', sub: '짧은 일상 대화' },
-  { code: 'B1', label: '중급', sub: '익숙한 주제는 이해해요' },
-  { code: 'B2', label: '중상급', sub: '뉴스·영상 대부분 이해해요' },
-  { code: 'C1', label: '고급', sub: '복잡한 글도 읽어요' },
-  { code: 'C2', label: '원어민 수준', sub: '' },
+  { code: 'A1', label: '입문', sub: '인사·기본 단어' },
+  { code: 'A2', label: '초급', sub: '간단한 일상 회화' },
+  { code: 'B1', label: '중급', sub: '일상 대화, 기사 일부' },
+  { code: 'B2', label: '고급', sub: '기사·영상 대부분 이해' },
 ];
+export const LEVEL_UNKNOWN = { code: 'unknown', label: '잘 모르겠어요', sub: '초급(A1)에서 시작해 공부하면서 맞춰가요' };
+
+export function levelLabel(code: string): string {
+  if (code === 'C1' || code === 'C2') return '고급';
+  return LEVELS.find((l) => l.code === code)?.label ?? code;
+}
 
 export function languageOf(code: string | null | undefined) {
   return LANGUAGES.find((l) => l.code === code);
+}
+
+/** 기기에 저장된 학습 언어 목록 + 지금 언어 (목록이 비어 있으면 지금 언어 하나) */
+export function learningLangs(saved: string[], current: string | null): string[] {
+  const list = saved.filter((c) => LANGUAGES.some((l) => l.code === c));
+  if (current && !list.includes(current)) list.unshift(current);
+  return list;
 }

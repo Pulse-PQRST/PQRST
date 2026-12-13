@@ -96,3 +96,11 @@ export async function completeSession(sessionId: string): Promise<SessionSummary
   if (error) throw error;
   return data as SessionSummary;
 }
+
+/** 'n회째 학습' — today_quiz에 reps가 없어서 카드에서 따로 (6-1) */
+export async function fetchReps(cardIds: string[]): Promise<Record<string, number>> {
+  if (!cardIds.length) return {};
+  const { data, error } = await supabase.from('cards').select('id, reps').in('id', cardIds);
+  if (error) throw error;
+  return Object.fromEntries((data ?? []).map((r) => [r.id as string, r.reps as number]));
+}

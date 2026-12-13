@@ -1,82 +1,266 @@
-// 기본 컴포넌트만 (판단 원칙 2: 디자인은 최소로). 다크 모드에서 글자가 안 보이지 않게 색만 맞춘다.
-// 2차 피드백: 체크박스는 원형·우측 끝, '취소'는 '저장'과 같은 크기(색·굵기만 다르게), 행 전체 터치
-import type { ReactNode } from 'react';
+// Figma 'User Flow (Wireframe) 3'의 Wireframe Kit을 옮긴 공통 컴포넌트 (docs/design/wireframe-v3.md)
+//   흑백 + 상태색(정답·완료 = success, 오답·실패 = error)만. 간격 단위 4, 화면 좌우 20
+//   버튼 52 · 입력창 48 · 칩 32 · 리스트 행 68 · radius 4/8/12/999 · 카드 안쪽 16
+import { SymbolView, type SymbolViewProps } from 'expo-symbols';
+import { type ReactNode, useEffect, useState } from 'react';
 import {
   ActivityIndicator,
+  KeyboardAvoidingView,
+  Modal,
+  Platform,
   Pressable,
   ScrollView,
   StyleSheet,
+  Switch,
   Text,
+  TextInput,
+  type TextInputProps,
   type TextProps,
+  type TextStyle,
   useColorScheme,
   View,
   type ViewStyle,
 } from 'react-native';
+import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
-export function useColors() {
-  const dark = useColorScheme() === 'dark';
-  return dark
-    ? {
-        text: '#FFFFFF',
-        sub: '#9A9A9F',
-        bg: '#000000',
-        card: '#1C1C1E',
-        border: '#38383A',
-        accent: '#0A84FF',
-        danger: '#FF453A',
-        success: '#30D158',
-        inverse: '#FFFFFF',
-        inverseText: '#000000',
-      }
-    : {
-        text: '#000000',
-        sub: '#6C6C70',
-        bg: '#F2F2F7',
-        card: '#FFFFFF',
-        border: '#C6C6C8',
-        accent: '#007AFF',
-        danger: '#D70015',
-        success: '#248A3D',
-        inverse: '#000000',
-        inverseText: '#FFFFFF',
-      };
+// ---------------------------------------------------------------------------
+// 색
+// ---------------------------------------------------------------------------
+const LIGHT = {
+  text: '#1a1a1a',
+  sub: '#6b6b6b',
+  hint: '#9e9e9e',
+  line: '#cccccc',
+  divider: '#e6e6e6',
+  fill: '#f5f5f5',
+  bg: '#ffffff',
+  inverse: '#1a1a1a',
+  inverseText: '#ffffff',
+  success: '#16a34a',
+  successBg: '#f0fdf4',
+  error: '#dc2626',
+  errorBg: '#fef2f2',
+  dim: 'rgba(0,0,0,0.35)',
+};
+const DARK: typeof LIGHT = {
+  text: '#f2f2f2',
+  sub: '#a3a3a3',
+  hint: '#7a7a7a',
+  line: '#3d3d3d',
+  divider: '#2a2a2a',
+  fill: '#1c1c1c',
+  bg: '#000000',
+  inverse: '#f2f2f2',
+  inverseText: '#111111',
+  success: '#22c55e',
+  successBg: '#0f2a17',
+  error: '#f87171',
+  errorBg: '#3b1212',
+  dim: 'rgba(0,0,0,0.6)',
+};
+export type Colors = typeof LIGHT;
+
+export function useColors(): Colors {
+  return useColorScheme() === 'dark' ? DARK : LIGHT;
 }
 
-export function Screen({ children, scroll = true }: { children: ReactNode; scroll?: boolean }) {
-  if (!scroll) return <View style={[styles.screen, { flex: 1 }]}>{children}</View>;
+// ---------------------------------------------------------------------------
+// 글자
+// ---------------------------------------------------------------------------
+type Variant =
+  | 'display' // 24 Bold — 온보딩·결과 제목
+  | 'title' // 22 Bold
+  | 'heading' // 18 Bold — 시트·팝업 제목
+  | 'item' // 15 Bold — 리스트 제목, 버튼
+  | 'body' // 15 Medium — 원문
+  | 'text' // 14 Regular
+  | 'sub' // 13 Regular 회색
+  | 'label' // 13 Bold 회색 — 섹션 라벨
+  | 'caption' // 12 Regular 회색
+  | 'meta' // 12 Medium 회색
+  | 'tiny'; // 11 Regular 연회색
+
+const VARIANTS: Record<Variant, TextStyle & { tone: 'text' | 'sub' | 'hint' }> = {
+  display: { fontSize: 24, fontWeight: '700', lineHeight: 30, tone: 'text' },
+  title: { fontSize: 22, fontWeight: '700', lineHeight: 27, tone: 'text' },
+  heading: { fontSize: 18, fontWeight: '700', lineHeight: 22, tone: 'text' },
+  item: { fontSize: 15, fontWeight: '700', lineHeight: 19, tone: 'text' },
+  body: { fontSize: 15, fontWeight: '500', lineHeight: 20, tone: 'text' },
+  text: { fontSize: 14, fontWeight: '400', lineHeight: 19, tone: 'text' },
+  sub: { fontSize: 13, fontWeight: '400', lineHeight: 17, tone: 'sub' },
+  label: { fontSize: 13, fontWeight: '700', lineHeight: 16, tone: 'sub' },
+  caption: { fontSize: 12, fontWeight: '400', lineHeight: 15, tone: 'sub' },
+  meta: { fontSize: 12, fontWeight: '500', lineHeight: 15, tone: 'sub' },
+  tiny: { fontSize: 11, fontWeight: '400', lineHeight: 14, tone: 'hint' },
+};
+
+export function T({ v = 'text', style, ...props }: TextProps & { v?: Variant }) {
+  const c = useColors();
+  const { tone, ...base } = VARIANTS[v];
+  return <Text {...props} style={[base, { color: c[tone] }, style]} />;
+}
+
+// ---------------------------------------------------------------------------
+// 아이콘 (Figma icon/chevron-left · close · chevron-down · chevron-up · image)
+// ---------------------------------------------------------------------------
+const ICONS = {
+  back: 'chevron.left',
+  close: 'xmark',
+  down: 'chevron.down',
+  up: 'chevron.up',
+  right: 'chevron.right',
+  image: 'photo',
+  check: 'checkmark',
+  send: 'arrow.up',
+} as const satisfies Record<string, SymbolViewProps['name']>;
+export type IconName = keyof typeof ICONS;
+
+export function Icon({ name, size = 24, color }: { name: IconName; size?: number; color?: string }) {
+  const c = useColors();
+  return <SymbolView name={ICONS[name]} size={size * 0.8} tintColor={color ?? c.text} style={{ width: size, height: size }} />;
+}
+
+/** 44×44 터치 영역 */
+export function IconButton({
+  name,
+  onPress,
+  label,
+  color,
+  disabled,
+}: {
+  name: IconName;
+  onPress?: () => void;
+  label: string;
+  color?: string;
+  disabled?: boolean;
+}) {
   return (
-    <ScrollView contentInsetAdjustmentBehavior="automatic" contentContainerStyle={styles.screen}>
-      {children}
-    </ScrollView>
+    <Pressable
+      onPress={onPress}
+      disabled={disabled || !onPress}
+      accessibilityRole="button"
+      accessibilityLabel={label}
+      style={({ pressed }) => [styles.iconButton, pressed && { opacity: 0.5 }]}
+    >
+      <Icon name={name} color={color} />
+    </Pressable>
   );
 }
 
-export function Title(props: TextProps) {
+// ---------------------------------------------------------------------------
+// 화면 틀 — WF/TopBar(52) + 본문(좌우 20, 위 16) + 아래 버튼 영역
+// ---------------------------------------------------------------------------
+export type BarAction = { label: string; onPress: () => void; disabled?: boolean; bold?: boolean };
+
+export function TopBar({
+  title,
+  onBack,
+  left,
+  right,
+}: {
+  title?: string;
+  onBack?: () => void;
+  left?: BarAction;
+  right?: BarAction | ReactNode;
+}) {
   const c = useColors();
-  return <Text {...props} style={[styles.title, { color: c.text }, props.style]} />;
+  const insets = useSafeAreaInsets();
+  const rightNode =
+    right && typeof right === 'object' && 'label' in (right as BarAction) ? (
+      <BarText action={right as BarAction} />
+    ) : (
+      (right as ReactNode)
+    );
+  return (
+    <View style={{ paddingTop: insets.top, backgroundColor: c.bg }}>
+      <View style={[styles.topBar, { borderBottomColor: c.divider }]}>
+        <View style={styles.topSide}>
+          {onBack ? <IconButton name="back" label="뒤로" onPress={onBack} /> : left ? <BarText action={left} /> : null}
+        </View>
+        <T v="item" style={styles.topTitle} numberOfLines={1}>
+          {title}
+        </T>
+        <View style={[styles.topSide, { alignItems: 'flex-end' }]}>{rightNode}</View>
+      </View>
+    </View>
+  );
 }
 
-export function Heading(props: TextProps) {
+function BarText({ action }: { action: BarAction }) {
   const c = useColors();
-  return <Text {...props} style={[styles.heading, { color: c.text }, props.style]} />;
+  return (
+    <Pressable
+      onPress={action.onPress}
+      disabled={action.disabled}
+      hitSlop={8}
+      accessibilityRole="button"
+      style={styles.barText}
+    >
+      <Text
+        style={{
+          fontSize: 14,
+          fontWeight: action.bold ? '700' : '500',
+          color: action.disabled ? c.hint : action.bold ? c.text : c.sub,
+        }}
+      >
+        {action.label}
+      </Text>
+    </Pressable>
+  );
 }
 
-export function Body(props: TextProps) {
+/** 탭 화면이 아닌 곳은 footer가 홈 인디케이터 위로 올라간다 */
+export function Page({
+  top,
+  children,
+  footer,
+  scroll = true,
+  inTab = false,
+  contentStyle,
+  overlay,
+}: {
+  top?: ReactNode;
+  children: ReactNode;
+  footer?: ReactNode;
+  scroll?: boolean;
+  inTab?: boolean;
+  contentStyle?: ViewStyle;
+  overlay?: ReactNode;
+}) {
   const c = useColors();
-  return <Text {...props} style={[styles.body, { color: c.text }, props.style]} />;
+  const insets = useSafeAreaInsets();
+  const bottom = inTab ? 16 : Math.max(insets.bottom, 8) + 8;
+  const body = scroll ? (
+    <ScrollView
+      style={{ flex: 1 }}
+      contentContainerStyle={[styles.content, !footer && { paddingBottom: bottom + 16 }, contentStyle]}
+      keyboardShouldPersistTaps="handled"
+      automaticallyAdjustKeyboardInsets
+    >
+      {children}
+    </ScrollView>
+  ) : (
+    <View style={[styles.content, { flex: 1 }, contentStyle]}>{children}</View>
+  );
+  return (
+    <View style={{ flex: 1, backgroundColor: c.bg }}>
+      {top}
+      {footer ? (
+        <KeyboardAvoidingView style={{ flex: 1 }} behavior={Platform.OS === 'ios' ? 'padding' : undefined}>
+          {body}
+          <View style={[styles.footer, { paddingBottom: bottom }]}>{footer}</View>
+        </KeyboardAvoidingView>
+      ) : (
+        body
+      )}
+      {overlay}
+    </View>
+  );
 }
 
-export function Sub(props: TextProps) {
-  const c = useColors();
-  return <Text {...props} style={[styles.body, { color: c.sub }, props.style]} />;
-}
-
-export function Small(props: TextProps) {
-  const c = useColors();
-  return <Text {...props} style={[styles.small, { color: c.sub }, props.style]} />;
-}
-
-/** 큰 버튼. primary=채움, secondary=같은 크기 테두리 (2차 피드백 9-4) */
+// ---------------------------------------------------------------------------
+// 버튼 — 높이 52 · radius 12 · 15 Bold (Primary 채움 / Secondary 테두리 / Ghost 회색 채움)
+// ---------------------------------------------------------------------------
 export function Button({
   title,
   onPress,
@@ -87,14 +271,14 @@ export function Button({
 }: {
   title: string;
   onPress: () => void;
-  kind?: 'primary' | 'secondary' | 'danger';
+  kind?: 'primary' | 'secondary' | 'ghost';
   disabled?: boolean;
   loading?: boolean;
   style?: ViewStyle;
 }) {
   const c = useColors();
-  const filled = kind === 'primary';
-  const color = kind === 'danger' ? c.danger : c.accent;
+  const bg = kind === 'primary' ? (disabled ? c.line : c.inverse) : kind === 'ghost' ? c.fill : 'transparent';
+  const fg = kind === 'primary' ? c.inverseText : disabled ? c.hint : c.text;
   return (
     <Pressable
       accessibilityRole="button"
@@ -103,20 +287,16 @@ export function Button({
       onPress={onPress}
       style={({ pressed }) => [
         styles.button,
-        filled ? { backgroundColor: disabled ? c.border : color } : { borderColor: color, borderWidth: 1 },
+        { backgroundColor: bg },
+        kind === 'secondary' && { borderWidth: 1, borderColor: c.line },
         pressed && { opacity: 0.7 },
         style,
       ]}
     >
       {loading ? (
-        <ActivityIndicator color={filled ? '#FFFFFF' : color} />
+        <ActivityIndicator color={fg} />
       ) : (
-        <Text
-          style={[
-            styles.buttonText,
-            { color: filled ? '#FFFFFF' : disabled ? c.sub : color, fontWeight: filled ? '600' : '400' },
-          ]}
-        >
+        <Text style={[styles.buttonText, { color: fg }]} numberOfLines={1}>
           {title}
         </Text>
       )}
@@ -124,87 +304,430 @@ export function Button({
   );
 }
 
-/** 원형 체크 (우측 끝) — 선택 시 채움 */
-export function Check({ checked }: { checked: boolean }) {
+/** '+ 후보에 없으면 직접 입력' · '+ 뜻 추가' — 테두리 행, 왼쪽 정렬, 높이 48 */
+export function AddRow({ label, onPress }: { label: string; onPress: () => void }) {
+  const c = useColors();
+  return (
+    <Pressable
+      onPress={onPress}
+      accessibilityRole="button"
+      style={({ pressed }) => [styles.addRow, { borderColor: c.line }, pressed && { opacity: 0.6 }]}
+    >
+      <Text style={{ fontSize: 15, fontWeight: '500', color: c.sub }}>{label}</Text>
+    </Pressable>
+  );
+}
+
+// ---------------------------------------------------------------------------
+// 선택 표시 — 체크(■/□), 라디오(●/○)
+// ---------------------------------------------------------------------------
+export function Checkbox({ checked }: { checked: boolean }) {
   const c = useColors();
   return (
     <View
-      style={[styles.check, checked ? { backgroundColor: c.accent, borderColor: c.accent } : { borderColor: c.border }]}
+      style={[styles.checkbox, { borderColor: c.text }, checked && { backgroundColor: c.inverse }]}
+      accessibilityElementsHidden
     >
-      {checked && <Text style={styles.checkMark}>✓</Text>}
+      {checked && <Icon name="check" size={14} color={c.inverseText} />}
     </View>
   );
 }
 
-/** 행 전체가 눌리는 목록 행 */
-export function Row({
-  children,
-  onPress,
+export function Radio({ selected }: { selected: boolean }) {
+  const c = useColors();
+  return (
+    <View style={[styles.radio, { borderColor: selected ? c.text : c.line }]} accessibilityElementsHidden>
+      {selected && <View style={[styles.radioDot, { backgroundColor: c.text }]} />}
+    </View>
+  );
+}
+
+export function Toggle({ value, onChange, label }: { value: boolean; onChange: (v: boolean) => void; label?: string }) {
+  const c = useColors();
+  return (
+    <Switch
+      value={value}
+      onValueChange={onChange}
+      trackColor={{ true: c.inverse, false: c.line }}
+      ios_backgroundColor={c.line}
+      accessibilityLabel={label}
+    />
+  );
+}
+
+// ---------------------------------------------------------------------------
+// 목록 · 카드 · 칩
+// ---------------------------------------------------------------------------
+/** WF/ListItem — 행 68, 제목 15 Bold, 보조 12, 오른쪽 메타 12 Medium, 행 사이는 구분선 */
+export function ListItem({
+  title,
+  sub,
+  meta,
   right,
-  style,
+  onPress,
+  divider = true,
+  selected,
 }: {
-  children: ReactNode;
-  onPress?: () => void;
+  title: string;
+  sub?: string | null;
+  meta?: string | null;
   right?: ReactNode;
-  style?: ViewStyle;
+  onPress?: () => void;
+  divider?: boolean;
+  selected?: boolean;
 }) {
   const c = useColors();
   return (
     <Pressable
       onPress={onPress}
       disabled={!onPress}
-      style={({ pressed }) => [styles.row, { backgroundColor: c.card }, pressed && onPress && { opacity: 0.6 }, style]}
+      accessibilityRole={onPress ? 'button' : undefined}
+      accessibilityState={selected === undefined ? undefined : { selected }}
+      style={({ pressed }) => [
+        styles.listItem,
+        divider && { borderBottomWidth: StyleSheet.hairlineWidth, borderBottomColor: c.line },
+        pressed && onPress && { opacity: 0.6 },
+      ]}
     >
-      <View style={{ flex: 1, gap: 2 }}>{children}</View>
+      <View style={{ flex: 1, gap: 4 }}>
+        <T v="item" numberOfLines={1}>
+          {title}
+        </T>
+        {sub ? (
+          <T v="caption" numberOfLines={2}>
+            {sub}
+          </T>
+        ) : null}
+      </View>
+      {meta ? <T v="meta">{meta}</T> : null}
       {right}
     </Pressable>
   );
 }
 
-/** 크고 굵은 화살표 (2차 피드백 5-2) */
-export function Chevron() {
+export function Card({
+  children,
+  style,
+  tone = 'outline',
+  onPress,
+}: {
+  children: ReactNode;
+  style?: ViewStyle;
+  tone?: 'outline' | 'fill' | 'strong';
+  onPress?: () => void;
+}) {
   const c = useColors();
-  return <Text style={[styles.chevron, { color: c.sub }]}>›</Text>;
+  const look: ViewStyle =
+    tone === 'fill'
+      ? { backgroundColor: c.fill }
+      : { borderWidth: 1, borderColor: tone === 'strong' ? c.text : c.line, backgroundColor: c.bg };
+  if (onPress)
+    return (
+      <Pressable
+        onPress={onPress}
+        accessibilityRole="button"
+        style={({ pressed }) => [styles.card, look, pressed && { opacity: 0.6 }, style]}
+      >
+        {children}
+      </Pressable>
+    );
+  return <View style={[styles.card, look, style]}>{children}</View>;
 }
 
-/** 선택 배지: 검은 배경 + 흰 글자 (2차 피드백 9-1) */
-export function Chip({ label, selected, onPress }: { label: string; selected: boolean; onPress: () => void }) {
+/** WF/Chip — 높이 32 pill. selected면 검정 채움 */
+export function Chip({
+  label,
+  selected,
+  onPress,
+  tone = 'default',
+  right,
+}: {
+  label: string;
+  selected?: boolean;
+  onPress?: () => void;
+  tone?: 'default' | 'error';
+  right?: ReactNode;
+}) {
   const c = useColors();
+  const border = tone === 'error' ? c.error : selected ? c.inverse : c.hint;
+  const color = tone === 'error' ? c.error : selected ? c.inverseText : c.text;
   return (
     <Pressable
       onPress={onPress}
-      style={[
-        styles.chip,
-        selected ? { backgroundColor: c.inverse, borderColor: c.inverse } : { borderColor: c.border },
-      ]}
+      disabled={!onPress}
+      accessibilityRole={onPress ? 'button' : undefined}
+      accessibilityState={selected === undefined ? undefined : { selected }}
+      style={[styles.chip, { borderColor: border, backgroundColor: selected ? c.inverse : c.bg }]}
     >
-      <Text style={{ color: selected ? c.inverseText : c.text, fontSize: 14 }}>{label}</Text>
+      <Text style={{ fontSize: 13, fontWeight: '500', color }}>{label}</Text>
+      {right}
     </Pressable>
   );
 }
 
-export function Card({ children, style }: { children: ReactNode; style?: ViewStyle }) {
+export function SectionLabel({ children, right }: { children: ReactNode; right?: ReactNode }) {
+  return (
+    <View style={styles.sectionLabel}>
+      <T v="label" style={{ flex: 1 }}>
+        {children}
+      </T>
+      {right}
+    </View>
+  );
+}
+
+/** 입력창 — 높이 48, 좌우 16, radius 12 */
+export function Input({
+  right,
+  style,
+  containerStyle,
+  ...props
+}: TextInputProps & { right?: ReactNode; containerStyle?: ViewStyle }) {
   const c = useColors();
-  return <View style={[styles.card, { backgroundColor: c.card }, style]}>{children}</View>;
+  const editable = props.editable !== false;
+  return (
+    <View
+      style={[
+        styles.input,
+        { borderColor: c.line, backgroundColor: editable ? c.bg : c.fill },
+        props.multiline && { alignItems: 'flex-start', minHeight: 96 },
+        containerStyle,
+      ]}
+    >
+      <TextInput
+        placeholderTextColor={c.hint}
+        {...props}
+        style={[
+          { flex: 1, fontSize: 14, color: editable ? c.text : c.hint, paddingVertical: 12 },
+          props.multiline && { textAlignVertical: 'top' },
+          style,
+        ]}
+      />
+      {right}
+    </View>
+  );
+}
+
+/** 라벨(12 Bold 회색) + 입력 — 9-4 편집 */
+export function Field({
+  label,
+  locked,
+  children,
+}: {
+  label: string;
+  locked?: boolean;
+  children: ReactNode;
+}) {
+  return (
+    <View style={{ gap: 12 }}>
+      <View style={styles.sectionLabel}>
+        <T v="caption" style={{ fontWeight: '700', flex: 1 }}>
+          {label}
+        </T>
+        {locked && (
+          <T v="tiny" style={{ fontWeight: '500' }}>
+            수정 불가
+          </T>
+        )}
+      </View>
+      {children}
+    </View>
+  );
+}
+
+/** 아코디언 머리 — 52, 테두리, 오른쪽 44×44 펼치기 */
+export function AccordionHeader({
+  title,
+  open,
+  onToggle,
+  leading,
+}: {
+  title: string;
+  open: boolean;
+  onToggle: () => void;
+  leading?: ReactNode;
+}) {
+  return (
+    <Pressable
+      onPress={onToggle}
+      accessibilityRole="button"
+      accessibilityState={{ expanded: open }}
+      style={styles.accordionHeader}
+    >
+      {leading}
+      <T v="item" style={{ flex: 1 }} numberOfLines={1}>
+        {title}
+      </T>
+      <View style={styles.iconButton}>
+        <Icon name={open ? 'up' : 'down'} />
+      </View>
+    </Pressable>
+  );
+}
+
+export function ProgressBar({ value }: { value: number }) {
+  const c = useColors();
+  return (
+    <View style={[styles.progress, { backgroundColor: c.divider }]}>
+      <View
+        style={[styles.progressFill, { backgroundColor: c.inverse, width: `${Math.round(Math.min(1, value) * 100)}%` }]}
+      />
+    </View>
+  );
+}
+
+export function Logo() {
+  return (
+    <View style={{ flexDirection: 'row', alignItems: 'baseline', gap: 4 }}>
+      <T v="heading">jupjup</T>
+      <T v="tiny" style={{ fontSize: 10 }}>
+        가칭
+      </T>
+    </View>
+  );
+}
+
+// ---------------------------------------------------------------------------
+// 오버레이 — 시트(아래에서), 팝업(가운데, 340), 토스트
+// ---------------------------------------------------------------------------
+export function Sheet({
+  visible,
+  onClose,
+  title,
+  children,
+}: {
+  visible: boolean;
+  onClose: () => void;
+  title?: string;
+  children: ReactNode;
+}) {
+  const c = useColors();
+  const insets = useSafeAreaInsets();
+  return (
+    <Modal visible={visible} transparent animationType="slide" onRequestClose={onClose}>
+      <KeyboardAvoidingView style={{ flex: 1 }} behavior={Platform.OS === 'ios' ? 'padding' : undefined}>
+        <Pressable style={[StyleSheet.absoluteFill, { backgroundColor: c.dim }]} onPress={onClose} />
+        <View style={{ flex: 1 }} pointerEvents="box-none" />
+        <View style={[styles.sheet, { backgroundColor: c.bg, paddingBottom: Math.max(insets.bottom, 12) + 8 }]}>
+          <View style={[styles.grabber, { backgroundColor: c.line }]} />
+          {title ? <T v="heading">{title}</T> : null}
+          {children}
+        </View>
+      </KeyboardAvoidingView>
+    </Modal>
+  );
+}
+
+export function Dialog({ visible, children }: { visible: boolean; children: ReactNode }) {
+  const c = useColors();
+  return (
+    <Modal visible={visible} transparent animationType="fade">
+      <View style={[styles.dialogDim, { backgroundColor: c.dim }]}>
+        <View style={[styles.dialog, { backgroundColor: c.bg }]}>{children}</View>
+      </View>
+    </Modal>
+  );
+}
+
+/** 검정 토스트 + 상태 점(초록) — 2.2초 뒤 사라짐 */
+export function Toast({ message, onHide, bottom = 96 }: { message: string | null; onHide: () => void; bottom?: number }) {
+  const c = useColors();
+  useEffect(() => {
+    if (!message) return;
+    const t = setTimeout(onHide, 2200);
+    return () => clearTimeout(t);
+  }, [message, onHide]);
+  if (!message) return null;
+  return (
+    <View pointerEvents="none" style={[styles.toastWrap, { bottom }]}>
+      <View style={[styles.toast, { backgroundColor: c.inverse }]} accessibilityLiveRegion="polite">
+        <View style={[styles.toastDot, { backgroundColor: c.success }]} />
+        <Text style={{ color: c.inverseText, fontSize: 14, fontWeight: '700' }}>{message}</Text>
+      </View>
+    </View>
+  );
+}
+
+export function useToast() {
+  const [message, setMessage] = useState<string | null>(null);
+  return { message, show: setMessage, hide: () => setMessage(null) };
 }
 
 export function Center({ children }: { children: ReactNode }) {
   return <View style={styles.center}>{children}</View>;
 }
 
+export function Loading() {
+  const c = useColors();
+  return (
+    <View style={[styles.center, { backgroundColor: c.bg }]}>
+      <ActivityIndicator />
+    </View>
+  );
+}
+
+export function ErrorText({ children }: { children: ReactNode }) {
+  const c = useColors();
+  return <T v="caption" style={{ color: c.error }}>{children}</T>;
+}
+
 const styles = StyleSheet.create({
-  screen: { padding: 20, gap: 12 },
-  title: { fontSize: 28, fontWeight: '700' },
-  heading: { fontSize: 20, fontWeight: '600' },
-  body: { fontSize: 16 },
-  small: { fontSize: 13 },
-  button: { minHeight: 50, borderRadius: 12, alignItems: 'center', justifyContent: 'center', paddingHorizontal: 16 },
-  buttonText: { fontSize: 17 },
-  check: { width: 26, height: 26, borderRadius: 13, borderWidth: 2, alignItems: 'center', justifyContent: 'center' },
-  checkMark: { color: '#FFFFFF', fontSize: 15, fontWeight: '700' },
-  row: { flexDirection: 'row', alignItems: 'center', gap: 12, padding: 14, borderRadius: 12 },
-  chevron: { fontSize: 28, fontWeight: '600', marginTop: -4 },
-  chip: { paddingHorizontal: 12, paddingVertical: 6, borderRadius: 16, borderWidth: 1 },
-  card: { borderRadius: 12, padding: 14, gap: 8 },
+  topBar: {
+    height: 52,
+    flexDirection: 'row',
+    alignItems: 'center',
+    paddingHorizontal: 8,
+    borderBottomWidth: StyleSheet.hairlineWidth,
+  },
+  topSide: { width: 80, justifyContent: 'center' },
+  topTitle: { flex: 1, textAlign: 'center', fontSize: 16 },
+  barText: { minHeight: 44, justifyContent: 'center', paddingHorizontal: 12 },
+  content: { paddingHorizontal: 20, paddingTop: 16, gap: 16 },
+  footer: { paddingHorizontal: 20, paddingTop: 12, gap: 8 },
+  iconButton: { width: 44, height: 44, alignItems: 'center', justifyContent: 'center' },
+  button: {
+    height: 52,
+    borderRadius: 12,
+    alignItems: 'center',
+    justifyContent: 'center',
+    paddingHorizontal: 16,
+  },
+  buttonText: { fontSize: 15, fontWeight: '700' },
+  addRow: { height: 48, borderWidth: 1, borderRadius: 12, justifyContent: 'center', paddingHorizontal: 17 },
+  checkbox: { width: 20, height: 20, borderRadius: 4, borderWidth: 2, alignItems: 'center', justifyContent: 'center' },
+  radio: { width: 20, height: 20, borderRadius: 10, borderWidth: 2, alignItems: 'center', justifyContent: 'center' },
+  radioDot: { width: 10, height: 10, borderRadius: 5 },
+  listItem: { minHeight: 68, flexDirection: 'row', alignItems: 'center', gap: 12, paddingVertical: 12 },
+  card: { borderRadius: 12, padding: 16, gap: 8 },
+  chip: {
+    height: 32,
+    borderRadius: 999,
+    borderWidth: 1,
+    paddingHorizontal: 12,
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: 4,
+    alignSelf: 'flex-start',
+  },
+  sectionLabel: { flexDirection: 'row', alignItems: 'center', gap: 8 },
+  input: {
+    minHeight: 48,
+    borderWidth: 1,
+    borderRadius: 12,
+    paddingLeft: 16,
+    paddingRight: 4,
+    flexDirection: 'row',
+    alignItems: 'center',
+  },
+  accordionHeader: { minHeight: 52, flexDirection: 'row', alignItems: 'center', gap: 8 },
+  progress: { height: 4, borderRadius: 999, overflow: 'hidden' },
+  progressFill: { height: 4, borderRadius: 999 },
+  sheet: { borderTopLeftRadius: 16, borderTopRightRadius: 16, paddingHorizontal: 20, paddingTop: 8, gap: 16 },
+  grabber: { width: 36, height: 4, borderRadius: 2, alignSelf: 'center', marginBottom: 4 },
+  dialogDim: { flex: 1, alignItems: 'center', justifyContent: 'center', padding: 20 },
+  dialog: { width: '100%', maxWidth: 340, borderRadius: 12, padding: 20, gap: 12 },
+  toastWrap: { position: 'absolute', left: 20, right: 20 },
+  toast: { minHeight: 49, borderRadius: 12, flexDirection: 'row', alignItems: 'center', gap: 8, paddingHorizontal: 16 },
+  toastDot: { width: 8, height: 8, borderRadius: 4 },
   center: { flex: 1, alignItems: 'center', justifyContent: 'center', gap: 12, padding: 24 },
 });

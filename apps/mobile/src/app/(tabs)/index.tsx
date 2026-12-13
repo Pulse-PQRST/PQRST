@@ -1,11 +1,30 @@
-// 홈 — streak(숫자만 크게·굵게) · 국기 크게 · 검색창(앱 안에서 추가: 텍스트·사진) · '검토할 표현'(왼쪽) '학습 시작'(오른쪽)
-//   버튼 활성 상태로 "검토할 게 있음/오늘 퀴즈 있음"을 보여준다 (2차 피드백 홈)
+// 홈 (Figma F0 '홈') — 로고 + 학습 언어 칩 · streak 카드 · 오늘의 퀴즈 카드(학습 시작 / 검토할 표현)
+//   · 앱에서 바로 저장(입력창 + 사진) · 최근 저장
+//   입력창: Figma는 F4 '궁금한 표현 바로 물어보기'지만 F4는 범위 밖이라 같은 자리에서 '앱 안에서 추가'(/capture) — docs/questions.md
 import * as ImagePicker from 'expo-image-picker';
 import { router, useFocusEffect } from 'expo-router';
 import { useCallback, useState } from 'react';
-import { Pressable, StyleSheet, Text, TextInput, View } from 'react-native';
+import { ActivityIndicator, Pressable, StyleSheet, View } from 'react-native';
+import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
-import { Button, Card, Screen, Small, Sub, useColors } from '@/components/ui';
+import {
+  Button,
+  Card,
+  Chip,
+  ErrorText,
+  Icon,
+  IconButton,
+  Input,
+  ListItem,
+  Logo,
+  Page,
+  Radio,
+  Sheet,
+  T,
+  Toast,
+  useColors,
+  useToast,
+} from '@/components/ui';
 import {
   captureErrorMessage,
   charCount,
@@ -15,58 +34,172 @@ import {
   TEXT_MAX_CHARS,
 } from '@/lib/capture-client';
 import { useInbox } from '@/lib/inbox';
-import { languageOf, useProfile } from '@/lib/profile';
-import { countDueToday } from '@/lib/quiz';
+import { dueLabel, fetchRecent, type LibraryExpression, meaningsLine } from '@/lib/library';
+import { usePrefs } from '@/lib/prefs';
+import { languageOf, learningLangs, useProfile } from '@/lib/profile';
+import { fetchTodayQuiz, localDate } from '@/lib/quiz';
 import { supabase } from '@/lib/supabase';
+
+interface QuizCount {
+  total: number;
+  review: number;
+  fresh: number;
+}
 
 export default function Home() {
   const c = useColors();
-  const { profile, refresh: refreshProfile } = useProfile();
+  const insets = useSafeAreaInsets();
+  const { profile, refresh: refreshProfile, update } = useProfile();
+  const { prefs } = usePrefs();
   const { attentionCount, refresh: refreshInbox } = useInbox();
-  const [due, setDue] = useState<number | null>(null);
+  const [quiz, setQuiz] = useState<QuizCount | null>(null);
+  const [recent, setRecent] = useState<LibraryExpression[] | null>(null);
+  const [langSheet, setLangSheet] = useState(false);
+  const toast = useToast();
   const lang = languageOf(profile.target_lang);
+  const langs = learningLangs(prefs.learningLangs, profile.target_lang);
 
-  useFocusEffect(
-    useCallback(() => {
-      refreshProfile();
-      refreshInbox();
-      countDueToday()
-        .then(setDue)
-        .catch(() => setDue(null));
-    }, [refreshProfile, refreshInbox]),
-  );
+  const load = useCallback(() => {
+    refreshProfile();
+    refreshInbox();
+    fetchTodayQuiz(prefs.quizSize)
+      .then((items) => {
+        const fresh = items.filter((i) => i.card_state === 0).length;
+        setQuiz({ total: items.length, fresh, review: items.length - fresh });
+      })
+      .catch(() => setQuiz(null));
+    if (profile.target_lang)
+      fetchRecent(profile.target_lang)
+        .then(setRecent)
+        .catch(() => setRecent([]));
+  }, [refreshProfile, refreshInbox, prefs.quizSize, profile.target_lang]);
+
+  useFocusEffect(load);
+
+  const studiedToday = profile.last_study_date === localDate();
 
   return (
-    <Screen>
-      <View style={styles.top}>
-        <Text style={styles.flag} accessibilityLabel={lang?.label}>
-          {lang?.flag ?? '🌐'}
-        </Text>
-        <View style={styles.streak}>
-          <Text style={[styles.streakNumber, { color: c.text }]}>{profile.streak_days}</Text>
-          <Sub>일 연속</Sub>
+    <Page
+      inTab
+      top={
+        <View style={[styles.header, { paddingTop: insets.top + 8 }]}>
+          <Logo />
+          <Pressable
+            onPress={() => setLangSheet(true)}
+            accessibilityRole="button"
+            accessibilityLabel={`학습 언어 ${lang?.label ?? ''} 바꾸기`}
+            style={[styles.langButton, { borderColor: c.line }]}
+          >
+            <T v="meta" style={{ color: c.text, fontWeight: '700' }}>
+              {lang?.short ?? '—'}
+            </T>
+            <Icon name="down" size={16} />
+          </Pressable>
         </View>
+      }
+      overlay={<Toast message={toast.message} onHide={toast.hide} bottom={24} />}
+    >
+      {/* streak */}
+      <Card tone="fill" style={styles.streak}>
+        <View style={{ flex: 1, gap: 4 }}>
+          <T v="title">연속 {profile.streak_days}일</T>
+          <T v="sub">{studiedToday ? '오늘 학습 완료!' : '오늘도 이어가요'}</T>
+        </View>
+        <Chip label={`freeze ${profile.freeze_available}`} />
+      </Card>
+
+      {/* 오늘의 퀴즈 */}
+      <Card style={{ padding: 20, gap: 4 }}>
+        <T v="meta" style={{ fontSize: 13 }}>
+          오늘의 퀴즈
+        </T>
+        {quiz === null ? (
+          <ActivityIndicator style={{ alignSelf: 'flex-start', marginVertical: 8 }} />
+        ) : quiz.total ? (
+          <>
+            <T style={styles.bigNumber}>{quiz.total}문제</T>
+            <T v="text" style={{ color: c.sub }}>
+              복습 {quiz.review} · 새 카드 {quiz.fresh}
+            </T>
+          </>
+        ) : (
+          <>
+            <T v="title" style={{ marginVertical: 4 }}>
+              {studiedToday ? '오늘 퀴즈 끝!' : '오늘은 쉬어요'}
+            </T>
+            <T v="text" style={{ color: c.sub }}>
+              복습할 표현이 생기면 여기에 보여요
+            </T>
+          </>
+        )}
+        <View style={{ gap: 8, marginTop: 16 }}>
+          <Button title="학습 시작" disabled={!quiz?.total} onPress={() => router.push('/quiz')} />
+          <Button
+            title={attentionCount ? `검토할 표현 ${attentionCount} ●` : '검토할 표현'}
+            kind="secondary"
+            onPress={() => router.push('/review')}
+          />
+        </View>
+      </Card>
+
+      {/* 앱에서 바로 저장 */}
+      <QuickAdd
+        onSent={() => {
+          toast.show('보냈어요');
+          refreshInbox();
+        }}
+      />
+
+      {/* 최근 저장 */}
+      <View style={{ gap: 4 }}>
+        <T v="item">최근 저장</T>
+        {recent === null ? (
+          <ActivityIndicator style={{ alignSelf: 'flex-start', marginTop: 8 }} />
+        ) : recent.length ? (
+          recent.map((e, i) => (
+            <ListItem
+              key={e.id}
+              title={e.base_form ?? e.text}
+              sub={meaningsLine(e.senses)}
+              meta={dueLabel(e.nextDue)}
+              divider={i < recent.length - 1}
+              onPress={() => router.push({ pathname: '/expression/[id]', params: { id: e.id } })}
+            />
+          ))
+        ) : (
+          <T v="sub" style={{ marginTop: 4 }}>
+            다른 앱에서 문장을 공유하면 여기에 쌓여요
+          </T>
+        )}
       </View>
 
-      <QuickAdd onSent={() => refreshInbox()} />
-
-      <View style={styles.buttons}>
-        <Button
-          title={attentionCount ? `검토할 표현 ${attentionCount}` : '검토할 표현'}
-          kind={attentionCount ? 'primary' : 'secondary'}
-          style={{ flex: 1 }}
-          onPress={() => router.navigate('/review')}
-        />
-        <Button
-          title={due ? `학습 시작 ${due}` : '학습 시작'}
-          kind={due ? 'primary' : 'secondary'}
-          style={{ flex: 1 }}
-          disabled={due === 0}
-          onPress={() => router.push('/quiz')}
-        />
-      </View>
-      {due === 0 && <Small style={{ textAlign: 'right' }}>오늘 복습할 표현이 없어요</Small>}
-    </Screen>
+      <Sheet visible={langSheet} onClose={() => setLangSheet(false)} title="학습 언어">
+        <View>
+          {langs.map((code, i) => {
+            const l = languageOf(code);
+            return (
+              <ListItem
+                key={code}
+                title={l?.label ?? code}
+                sub={l?.native}
+                divider={i < langs.length - 1}
+                selected={code === profile.target_lang}
+                right={<Radio selected={code === profile.target_lang} />}
+                onPress={async () => {
+                  setLangSheet(false);
+                  if (code !== profile.target_lang) {
+                    setRecent(null);
+                    setQuiz(null);
+                    await update({ target_lang: code });
+                  }
+                }}
+              />
+            );
+          })}
+        </View>
+        <T v="caption">학습 언어 추가·삭제는 설정에서 할 수 있어요</T>
+      </Sheet>
+    </Page>
   );
 }
 
@@ -75,8 +208,9 @@ function QuickAdd({ onSent }: { onSent: () => void }) {
   const c = useColors();
   const [text, setText] = useState('');
   const [busy, setBusy] = useState(false);
-  const [message, setMessage] = useState<string | null>(null);
+  const [error, setError] = useState<string | null>(null);
   const count = charCount(text);
+  const over = count > TEXT_MAX_CHARS;
 
   const jwt = async () => (await supabase.auth.getSession()).data.session?.access_token ?? '';
 
@@ -84,22 +218,20 @@ function QuickAdd({ onSent }: { onSent: () => void }) {
     setBusy(false);
     if (ok) {
       setText('');
-      setMessage('보냈어요. 분석이 끝나면 검토 탭에 보여요.');
       onSent();
-    } else {
-      setMessage(captureErrorMessage(code ?? ''));
-    }
+    } else setError(captureErrorMessage(code ?? ''));
   };
 
   const sendText = async () => {
+    if (!count || over) return;
     setBusy(true);
-    setMessage(null);
+    setError(null);
     const r = await sendCaptureText({ kind: 'jwt', jwt: await jwt() }, { text, clientId: newClientId() });
     done(r.ok, r.ok ? undefined : r.code);
   };
 
   const pickImage = async () => {
-    setMessage(null);
+    setError(null);
     const picked = await ImagePicker.launchImageLibraryAsync({ mediaTypes: ['images'], quality: 1 });
     if (picked.canceled || !picked.assets[0]) return;
     setBusy(true);
@@ -111,55 +243,60 @@ function QuickAdd({ onSent }: { onSent: () => void }) {
   };
 
   return (
-    <Card>
-      <View style={[styles.search, { borderColor: c.border }]}>
-        <TextInput
+    <View style={{ gap: 12 }}>
+      <T v="item">앱에서 바로 저장</T>
+      <View style={styles.inputRow}>
+        <Input
+          containerStyle={{ flex: 1 }}
           value={text}
           onChangeText={setText}
-          placeholder="저장할 문장을 붙여넣기"
-          placeholderTextColor={c.sub}
-          multiline
-          style={[styles.searchInput, { color: c.text }]}
+          placeholder="문장을 붙여넣으세요"
+          returnKeyType="send"
+          onSubmitEditing={sendText}
+          editable={!busy}
+          right={<IconButton name="image" label="사진 추가" onPress={pickImage} disabled={busy} />}
         />
-        <Pressable onPress={pickImage} hitSlop={10} accessibilityLabel="사진 추가" disabled={busy}>
-          <Text style={[styles.photo, { color: c.accent }]}>사진</Text>
+        <Pressable
+          onPress={sendText}
+          disabled={!count || over || busy}
+          accessibilityRole="button"
+          accessibilityLabel="보내기"
+          style={[styles.send, { backgroundColor: !count || over ? c.line : c.inverse }]}
+        >
+          {busy ? <ActivityIndicator color={c.inverseText} /> : <Icon name="send" size={20} color={c.inverseText} />}
         </Pressable>
       </View>
       {count > 0 && (
-        <View style={styles.sendRow}>
-          <Small style={{ color: count > TEXT_MAX_CHARS ? c.danger : c.sub }}>
-            {count} / {TEXT_MAX_CHARS}
-          </Small>
-          <Button
-            title="보내기"
-            onPress={sendText}
-            loading={busy}
-            disabled={count > TEXT_MAX_CHARS}
-            style={styles.send}
-          />
-        </View>
+        <T v="caption" style={over ? { color: c.error, fontWeight: '700' } : undefined}>
+          {over ? `+${count - TEXT_MAX_CHARS} 초과 · ` : ''}
+          {count}/{TEXT_MAX_CHARS}
+        </T>
       )}
-      {message && <Small>{message}</Small>}
-    </Card>
+      {error && <ErrorText>{error}</ErrorText>}
+    </View>
   );
 }
 
 const styles = StyleSheet.create({
-  top: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', marginBottom: 8 },
-  flag: { fontSize: 44 },
-  streak: { flexDirection: 'row', alignItems: 'baseline', gap: 6 },
-  streakNumber: { fontSize: 48, fontWeight: '800', fontVariant: ['tabular-nums'] },
-  search: {
+  header: {
     flexDirection: 'row',
     alignItems: 'center',
-    borderWidth: StyleSheet.hairlineWidth,
-    borderRadius: 10,
-    gap: 8,
-    paddingHorizontal: 10,
+    justifyContent: 'space-between',
+    paddingHorizontal: 20,
+    paddingBottom: 8,
   },
-  searchInput: { flex: 1, fontSize: 16, minHeight: 44, maxHeight: 120, paddingVertical: 10 },
-  photo: { fontSize: 15, fontWeight: '600' },
-  sendRow: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between' },
-  send: { minHeight: 38, paddingHorizontal: 16 },
-  buttons: { flexDirection: 'row', gap: 12, marginTop: 8 },
+  langButton: {
+    height: 44,
+    minWidth: 44,
+    borderWidth: 1,
+    borderRadius: 999,
+    paddingHorizontal: 12,
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: 4,
+  },
+  streak: { flexDirection: 'row', alignItems: 'center', padding: 20 },
+  bigNumber: { fontSize: 28, fontWeight: '700', lineHeight: 34 },
+  inputRow: { flexDirection: 'row', alignItems: 'center', gap: 8 },
+  send: { width: 46, height: 44, borderRadius: 999, alignItems: 'center', justifyContent: 'center' },
 });

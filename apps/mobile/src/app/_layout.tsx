@@ -2,9 +2,11 @@ import { DarkTheme, DefaultTheme, Stack, ThemeProvider } from 'expo-router';
 import * as SplashScreen from 'expo-splash-screen';
 import { useEffect } from 'react';
 import { ActivityIndicator, AppState, Button, StyleSheet, Text, useColorScheme, View } from 'react-native';
+import { GestureHandlerRootView } from 'react-native-gesture-handler';
 
 import { AppOpenedTracker } from '@/lib/app-opened';
 import { InboxProvider } from '@/lib/inbox';
+import { PrefsProvider, usePrefs } from '@/lib/prefs';
 import { useNotificationSync } from '@/lib/notifications';
 import { ProfileProvider, useProfileState } from '@/lib/profile';
 import { SessionProvider, useSessionState } from '@/lib/session';
@@ -15,11 +17,15 @@ SplashScreen.preventAutoHideAsync();
 export default function RootLayout() {
   const scheme = useColorScheme();
   return (
-    <ThemeProvider value={scheme === 'dark' ? DarkTheme : DefaultTheme}>
-      <SessionProvider>
-        <Gate />
-      </SessionProvider>
-    </ThemeProvider>
+    <GestureHandlerRootView style={{ flex: 1 }}>
+      <ThemeProvider value={scheme === 'dark' ? DarkTheme : DefaultTheme}>
+        <PrefsProvider>
+          <SessionProvider>
+            <Gate />
+          </SessionProvider>
+        </PrefsProvider>
+      </ThemeProvider>
+    </GestureHandlerRootView>
   );
 }
 
@@ -41,30 +47,34 @@ function Gate() {
   );
 }
 
-// 온보딩(F0) 전에는 온보딩만, 끝나면 탭·퀴즈(F6)·검토 상세(F5)·표현 상세(F9)
+// 온보딩(F0) 전에는 온보딩만, 끝나면 탭(홈·저장 목록·설정) + 탭 밖 화면
+//   검토 목록(F5 5-1)·표현 고르기(5-2)·퀴즈(F6)·표현 상세(9-3)·편집(9-4). 화면 위 막대는 각 화면의 TopBar
 function AppStack() {
   const { state, refresh } = useProfileState();
+  const { ready: prefsReady } = usePrefs();
 
   useEffect(() => {
-    if (state.status !== 'loading') SplashScreen.hideAsync();
-  }, [state.status]);
+    if (state.status !== 'loading' && prefsReady) SplashScreen.hideAsync();
+  }, [state.status, prefsReady]);
 
-  if (state.status === 'loading') return <Loading />;
+  if (state.status === 'loading' || !prefsReady) return <Loading />;
   if (state.status === 'error') return <ErrorView message={state.message} onRetry={refresh} />;
 
   const onboarded = !!state.profile.onboarded_at && !!state.profile.target_lang;
   return (
     <InboxProvider>
       {onboarded && <OnboardedEffects />}
-      <Stack screenOptions={{ headerBackButtonDisplayMode: 'minimal' }}>
+      <Stack screenOptions={{ headerShown: false }}>
         <Stack.Protected guard={onboarded}>
-          <Stack.Screen name="(tabs)" options={{ headerShown: false }} />
-          <Stack.Screen name="quiz" options={{ presentation: 'fullScreenModal', headerShown: false }} />
-          <Stack.Screen name="capture/[id]" options={{ title: '검토' }} />
-          <Stack.Screen name="expression/[id]" options={{ title: '' }} />
+          <Stack.Screen name="(tabs)" />
+          <Stack.Screen name="review" />
+          <Stack.Screen name="capture/[id]" />
+          <Stack.Screen name="quiz" options={{ presentation: 'fullScreenModal', gestureEnabled: false }} />
+          <Stack.Screen name="expression/[id]/index" />
+          <Stack.Screen name="expression/[id]/edit" options={{ presentation: 'modal' }} />
         </Stack.Protected>
         <Stack.Protected guard={!onboarded}>
-          <Stack.Screen name="onboarding" options={{ headerShown: false }} />
+          <Stack.Screen name="onboarding" />
         </Stack.Protected>
       </Stack>
     </InboxProvider>
