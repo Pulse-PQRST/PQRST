@@ -28,9 +28,9 @@
 | F3 JSON 가져오기 · F4 즉석 질문 | ⏸ 빼는 순서대로 안 함 (Should) | — |
 | 백엔드 위치 결정 | ✅ 12/13 결정: 함수는 Supabase 유지, 웹·관리자는 이후 Vercel(화면만) — §3.3 | — |
 | 와이어프레임 v3 화면 | ✅ 코드 커밋 (12/13 오후, 로컬) | `feat/ui-wireframe-v3` |
-| 3차 피드백 19건 (시뮬레이터 확인 + Figma 댓글 대조) | 🔨 진행 중 — §12 순서 0~2.7 ✅ (코드는 시뮬레이터 확인 전), 순서 3 마이그레이션 v2 코드·로컬 테스트 ✅ · 클라우드 적용 전(12/13 오후, 타입·린트·대비 테스트 통과, **시뮬레이터 확인 필요**). 순서 0(API 키)은 사람 작업 남음, 다음은 순서 3 마이그레이션 v2 `(high)` | `feat/feedback-3` (`feat/ui-wireframe-v3` 위, 로컬 커밋·푸시 전) |
-| 관리자 웹·운영 지표·LLM 비용 | 📝 12/13 결정, 계획만 — §13. §1 순서 7(마이그레이션 v2 뒤 바로), 기능 동결 대상 밖 | `feat/admin-web` (예정) |
-| 분석 출력 형식 v2 · 일본어·중국어 · FK 단순화 | 📝 12/13 결정, 계획만 — §14. 마이그레이션 v3를 v2와 같이 클라우드에 적용 | `feat/feedback-3` (§12 순서 3 클라우드 적용 전) |
+| 3차 피드백 29건 (시뮬레이터 확인 + Figma 댓글 대조) | ✅ 코드 — §12 순서 0~8 전부 (12/13 17시 세션: 2.8·4~8). 타입·린트·`npm test` 19개·iOS JS 번들 통과. **시뮬레이터 확인 필요**, 마이그레이션 v2는 **클라우드 적용 전** | `feat/feedback-3` (`feat/ui-wireframe-v3` 위, 로컬 커밋·푸시 전) |
+| 관리자 웹·운영 지표·LLM 비용 | ✅ 코드 — §13.6 순서 1~5 (12/13 17시): `llm_calls` 기록·하루 상한, 이벤트 3개+α, 검토 뜻 수정, admin view 19개, `apps/web`(Next.js 16) 타입·린트·build 통과. **Vercel 연결·관리자 계정·클라우드 적용은 사람 작업** (§11). 순서 6(Should)은 안 함 | `feat/feedback-3` (같은 브랜치에 이어서 — 마이그레이션이 v2·v3에 걸쳐 있어서) |
+| 분석 출력 형식 v2 · 일본어·중국어 · FK 단순화 | ✅ 코드 — §14.7 순서 1~4 (12/13 17시): 마이그레이션 v3·`text.ts`·`extract_v2`(medium)·저장 뒤 첫 AI 문제·앱 표시. DB 테스트 162개·deno 64개. 순서 5(클라우드: 학습 데이터 비우기 → v2·v3·admin view 적용 → 함수 재배포)·6(ja·zh 평가)은 남음 | `feat/feedback-3` |
 
 PR은 쌓인 순서대로: `feat/db-migration-v1` → `main`, `feat/capture-function` → `feat/db-migration-v1`, `feat/app-skeleton-ci` → `feat/capture-function`, `feat/analyze` → `feat/app-skeleton-ci`, `feat/F1-share` → `feat/analyze`, `feat/app-flows` → `feat/F1-share`. CI 파일은 `feat/app-skeleton-ci`부터 있어서 그 PR에서 처음 돈다.
 
@@ -316,8 +316,11 @@ PQRST/
 - [x] Anthropic API 키 — 로컬 `supabase/functions/.env` · [ ] 클라우드 Secrets (§0)
 - [x] 백엔드 위치 결정 (§3.3)
 - [x] 관리자 메뉴·통계 항목 결정 (12/13, §13)
-- [ ] Vercel 프로젝트 만들고 GitHub 레포 연결(Root Directory `apps/web`), env 3개 (§13.4)
-- [ ] 관리자 계정(이메일) 만들고 `app_metadata.role = 'admin'` 지정
+- [ ] Vercel 프로젝트 만들고 GitHub 레포 연결(Root Directory `apps/web`), env 3개 (§13.4, `apps/web/README.md`)
+- [ ] 관리자 계정(이메일) 만들고 `app_metadata.role = 'admin'` 지정 (SQL은 `apps/web/README.md`)
+- [ ] 클라우드 대시보드 → Data API → Exposed schemas에 `admin` 추가 (관리자 웹이 view를 읽음)
+- [ ] §14.7 순서 5 클라우드 적용 — 학습 데이터 비우기(되돌릴 수 없음) → 마이그레이션 v2·v3·admin view → 함수 5개 재배포(`define` 새로) → `SMOKE_EXPECT_LLM=1` 스모크
+- [ ] 앱 다시 빌드 (`npx expo run:ios`) — 이번 세션 화면이 `@expo/ui`(SwiftUI 슬라이더·시간 휠·순서 바꾸기 목록)를 처음 써서 네이티브 빌드가 새로 필요
 - [ ] 팀 공지: 발표 끝날 때까지 앱 삭제 금지 (§13.5)
 - [ ] §12 3차 피드백 "확인할 것" 11건 답 (없으면 추천안대로 진행)
 - [ ] §14.8 "확인할 것" 3건 답 (없으면 기본값대로)
@@ -632,13 +635,13 @@ alter table public.profiles
 | 2.5 ✅ 코드 | A #20 검토 목록 눌림 시 '삭제' 비침 · #21 홈 언어 바꿀 때 퀴즈 블럭 높이 흔들림 (12/13 추가) | 누르는 동안 '삭제'가 안 보임, 밀면 정상. 홈에서 언어를 바꿔도 아래 블럭이 안 움직임 |
 | 2.6 ✅ 코드 | B #22 5-2 표현 고르기 뜻 문구·안내 줄 삭제·후보 행 한 줄 (12/13 추가) | 5-2에 개발 메모 문구 없음, 후보 행이 펼쳐도 한 줄이고 '뜻 N개'가 보임 |
 | 2.7 ✅ 코드 | A #23 ① 'N번 저장함' 캡처 단위로 세기 · G #24 토스트 하단(탭 막대·footer·키보드 위) (12/13 추가) | 뜻 2개 저장해도 '1번 저장함'. 토스트가 탭 막대·키보드·하단 버튼에 안 가림 |
-| 2.8 | B #29 6-5 결과 화면 섹션 간격·틀린 문제 행에 뜻 (12/13 추가) | 요약·틀린 문제·오늘 본 표현이 간격으로 갈라져 보임, 틀린 문제 행에 뜻이 보임 |
+| 2.8 ✅ 코드 | B #29 6-5 결과 화면 섹션 간격·틀린 문제 행에 뜻 (12/13 추가) | 요약·틀린 문제·오늘 본 표현이 간격으로 갈라져 보임, 틀린 문제 행에 뜻이 보임 |
 | 3 ✅ 코드 · ⏳ 클라우드 적용(§14.7 순서 5에서 v3와 같이) | C 마이그레이션 v2 `(high)` + `analyze` 레벨 조회 + §13.3 (`llm_calls`·권한 회수·`admin` 스키마) + #23 ② 다른 뜻 문맥 문장 null | 로컬 DB 테스트(RLS·기존 행 옮기기·권한 회수) 통과, 클라우드 적용, `schema.md` 갱신 |
-| 4 | C·D 화면 (0-2 언어별, 설정 언어·레벨·알림 시간·받지 않을 시간) | 앱 재설치 없이 설정이 DB에서 다시 불러와짐, 알림 예약 목록이 설정과 맞음 |
-| 5 | E 슬라이더 | 6칸 이동, 손 뗀 값이 홈 '오늘의 퀴즈' 문제 수에 반영 |
-| 6 | H #19 `define` 함수 + 5-4 연결 (`llm_calls` 기록이 있어야 해서 순서 3 뒤) | 후보에 없는 표현을 직접 넣으면 뜻이 자동으로 채워짐, 실패 시 직접 입력으로 넘어감, `llm_calls`에 `define` 행 |
-| 7 | I-② 적응형 레벨: v2에 칸·RPC 포함(순서 3과 같이) + `/grade` 세션 완료에서 호출 + 설정 토글·토스트 | DB 테스트로 올림·내림·쿨다운 경계 확인, 시뮬레이터에서 정답 20개 뒤 레벨이 오르고 토스트 |
-| 8 | I-① 1-3 문장 고르기 (공유 시트) | 시뮬레이터 Safari에서 여러 문장 공유 → 1-3에서 골라 보내기, 300자 초과 시 보내기 비활성, '직접 고치기' → 1-3b, `share_selection` 이벤트 |
+| 4 ✅ 코드 | C·D 화면 (0-2 언어별, 설정 언어·레벨·알림 시간·받지 않을 시간) | 앱 재설치 없이 설정이 DB에서 다시 불러와짐, 알림 예약 목록이 설정과 맞음 |
+| 5 ✅ 코드 | E 슬라이더 | 6칸 이동, 손 뗀 값이 홈 '오늘의 퀴즈' 문제 수에 반영 |
+| 6 ✅ 코드 | H #19 `define` 함수 + 5-4 연결 (`llm_calls` 기록이 있어야 해서 순서 3 뒤) | 후보에 없는 표현을 직접 넣으면 뜻이 자동으로 채워짐, 실패 시 직접 입력으로 넘어감, `llm_calls`에 `define` 행 |
+| 7 ✅ 코드 | I-② 적응형 레벨: v2에 칸·RPC 포함(순서 3과 같이) + `/grade` 세션 완료에서 호출 + 설정 토글·토스트 | DB 테스트로 올림·내림·쿨다운 경계 확인, 시뮬레이터에서 정답 20개 뒤 레벨이 오르고 토스트 |
+| 8 ✅ 코드 | I-① 1-3 문장 고르기 (공유 시트) | 시뮬레이터 Safari에서 여러 문장 공유 → 1-3에서 골라 보내기, 300자 초과 시 보내기 비활성, '직접 고치기' → 1-3b, `share_selection` 이벤트 |
 
 **순서 1·2 진행 기록 (12/13 오후, `feat/feedback-3`)**
 - 커밋: `106a045` A·G, `01175c8` B·F·H. 타입체크·린트(공유 시트 기존 에러 `set-state-in-effect`도 고침)·`npm test`(팔레트 대비 7개) 통과
@@ -659,6 +662,17 @@ alter table public.profiles
   - 계획과 다르게 한 것: ① 전환기 트리거 `profiles_sync_user_language` 추가 — 순서 4 화면 전까지 앱이 `profiles.level`에 쓰는데 analyze가 `user_languages`를 먼저 보면 설정 변경이 무시돼서 ② `notification_settings`에 `study_time`을 남김(지금 앱이 읽음), 직접 고른 시간이 있으면 `auto_time=false` ③ `evaluate_level` 호출 연결(`/grade`)은 순서 7에서
   - 클라우드 적용 시 바뀌는 데이터(12/13 미리보기): 문맥 문장 1건 null·저장 문맥 문제 2건 삭제(#23 transparency 테스트 데이터), `user_languages` 4행 생성. 적용 뒤 함수 `analyze`·`confirm` 재배포, 대시보드 Exposed schemas에 `admin`
 - 시뮬레이터에서 볼 것: 저장 목록·홈 최근 저장·표현 상세가 데이터로 뜨는지, 홈 끝 스크롤, 키보드 올라온 채 '보냈어요' 토스트, 실패 카드 문구, 라이트·다크 스크린샷(온보딩·홈·저장 목록·검토·퀴즈·설정 시트·공유 시트)
+
+**12/13 17시 세션 기록 (Claude, `feat/feedback-3`, 커밋 `9215175`~)** — §12 순서 2.8·4~8, §14.7 순서 1~4, §13.6 순서 2~5를 한 번에
+- 확인한 것: DB 테스트 **162개**(v1 rpc 28 · v1 스키마 32 · v2 44 · v3 44 · admin view 14, Postgres 16 + Supabase 흉내에서 마이그레이션 5개 전부 적용 후), v1·v2 데이터를 넣고 v3를 올리는 이전도 확인(article → grammar, 후보 cefr·article → senses jsonb, 전각 표현 norm_key 재계산). deno **64개**(fmt·lint·check 포함). 앱 `tsc`·`expo lint`·`npm test` **19개**·**iOS JS 번들**(`expo export`, 1970 모듈 — 이 환경에선 Metro가 멈추지 않음). 관리자 웹 `tsc`·`eslint`·`next build`, 번들에 secret 키 없음
+- 못 한 것: 시뮬레이터(이 환경에 Xcode 없음), 로컬 Supabase 스택 스모크(Docker 데몬 없음 — CI `supabase` 잡이 돌림), 실제 Haiku 호출(supabase.co·api.anthropic.com 막힘), 관리자 웹 실제 로그인
+- §14 v3 (`20261213180000_v3_lang_fk.sql`): 계획대로 + ① **`llm_calls` 비용을 DB 트리거가 계산**(`llm_calls_set_cost`, 가격표는 한 곳) ② `llm_budget_status()` RPC(오늘 서울 합계·상한) ③ `complete_quiz_session`이 **`evaluate_level`을 부르고 결과를 같이 돌려줌**(앱이 세션 완료를 이 RPC로 해서 `/grade` 대신 여기 — §12 순서 7) ④ `today_quiz`는 옛 앱 호환으로 `article`(= `grammar.article`)도 계속 줌
+- #28: `extract_v2`(effort medium, 씨앗 없음) → 저장 뒤 `_shared/quiz_items.ts`가 새 뜻을 모아 Haiku low 1회(`quiz_items_v1`)로 c·e 첫 문제 + **플래시카드 앞면 예문**(questions [F6] 추천안 ②)을 백그라운드로. `/confirm`·자동 저장·재저장 모두. 측정은 `llm_calls.latency_ms`(관리자 웹 /metrics/analysis · /costs 프롬프트 버전별)
+- ja·zh: 읽기는 **기본형의 것**이라 활용형 빈칸(食べた)엔 가나 정답을 안 넣음(테스트로 잡은 버그). 병음 답은 성조 무시(xíng = xing2 = xing), ü는 v·u도 같게
+- §12 순서 4·5: 설정은 `user_languages`·`profiles`로(`usePrefs`는 DB 값을 읽는 얇은 hook으로 바꿔서 다른 화면 수정 없음), 옛 기기 값은 온보딩 뒤 첫 실행 때 1회 업로드(DB가 기본값일 때만 덮어씀). **SwiftUI 컨트롤(`@expo/ui`, 이미 의존성)** — 출제량 `Slider`(step 5), 시간 `DatePicker`(시간만, 5분 단위로 맞춤), 학습 언어 `List`(편집 모드: ≡ 끌기 · − 빼기). 화면은 `components/NativeControls.tsx`만 써서 시뮬레이터에서 안 맞으면 그 파일만 바꿈. 햅틱(`expo-haptics`)은 새 네이티브 모듈이라 안 넣음. 알림 계획은 순수 함수(`lib/notify-plan.ts`) + 테스트 5개(무음 구간 자정 넘김, 64개 한도: 최대 44개)
+- §12 순서 6·8: `define` 함수(5-4, Haiku low) + 앱에서 고칠 수 있게 · 공유 시트 1-3(문장 나누기 순수 함수 + 테스트 5개, 정규식 대신 글자 단위 스캔 — 3.5 같은 소수점에서 안 끊김)
+- §13: 이벤트 `onboarding_step`·`sense_edited`·`setting_changed`(+ `level_changed`(수동)·`share_selection`), 검토 뜻 수정(연필 → 매칭 풀고 새 뜻, `candidates.edited`), admin view 19개(`20261213190000_admin_views.sql`), `apps/web`. 다시 시도 버튼(Should)은 `/analyze`가 사용자 JWT만 받아서 안 함
+- 시뮬레이터에서 볼 것(이번 세션분): 설정 — 슬라이더 끌기·숫자·홈 문제 수 반영, 학습 언어 ≡ 끌기·− 빼기(편집 모드 모양), 레벨 시트 칩·자동 토글, 알림 시간 시트 시간 휠·추가·빼기, 받지 않을 시간 / 온보딩 0-2가 언어마다 / 5-4 직접 입력이 뜻을 채우는지 / 검토 연필 / 6-5 간격 / 공유 시트 1-3(여러 문장 Safari 공유) / 플래시카드 예문·읽기·팁 / 성 표기(das → 중성)
 
 ### 확인할 것 (답 없으면 추천안대로)
 1. 0-2 언어별 레벨: **언어마다 한 화면**(추천) vs 한 화면에 언어 탭
@@ -804,11 +818,11 @@ create schema admin;   -- config.jsonc api.schemas에 'admin' 추가, usage·sel
 
 | 순서 | 작업 | 끝났다는 기준 |
 | --- | --- | --- |
-| 1 | 마이그레이션 v2에 13.3 합침 (§12 순서 3과 함께) `(high)` | 로컬 DB 테스트: 앱 토큰으로 `llm_calls` 조회·`cards` insert 거절, `add_sense` 동작, `admin` view는 service_role만 |
-| 2 | `_shared/llm.ts` 기록 + 하루 예산 상한 | 클라우드 스모크 뒤 `llm_calls` 행·`cost_usd > 0`, 상한을 0으로 두면 `llm_budget_exceeded` |
-| 3 | 앱: 이벤트 3개, 검토 뜻 수정 | 시뮬레이터에서 해당 동작 뒤 `events`·`candidates.edited` 확인 |
-| 4 | `apps/web` 뼈대 + Vercel 연결 + 관리자 로그인 | 미리보기 주소에서 관리자 로그인, 일반 계정은 403 |
-| 5 | admin view + 대시보드·비용·캡처 열람·사용자 목록 | 클라우드 데이터로 숫자가 SQL 직접 조회와 같음 |
+| 1 ✅ 코드 | 마이그레이션 v2에 13.3 합침 (§12 순서 3과 함께) `(high)` | 로컬 DB 테스트: 앱 토큰으로 `llm_calls` 조회·`cards` insert 거절, `add_sense` 동작, `admin` view는 service_role만 |
+| 2 ✅ 코드 | `_shared/llm.ts` 기록 + 하루 예산 상한 | 클라우드 스모크 뒤 `llm_calls` 행·`cost_usd > 0`, 상한을 0으로 두면 `llm_budget_exceeded` |
+| 3 ✅ 코드 | 앱: 이벤트 3개, 검토 뜻 수정 | 시뮬레이터에서 해당 동작 뒤 `events`·`candidates.edited` 확인 |
+| 4 ✅ 코드 · ⏳ Vercel | `apps/web` 뼈대 + Vercel 연결 + 관리자 로그인 | 미리보기 주소에서 관리자 로그인, 일반 계정은 403 |
+| 5 ✅ 코드 · ⏳ 클라우드 | admin view + 대시보드·비용·캡처 열람·사용자 목록 | 클라우드 데이터로 숫자가 SQL 직접 조회와 같음 |
 | 6 | 실패 캡처 다시 시도·프롬프트 버전 비교 (Should, 시간 남으면) | — |
 
 ---
@@ -921,10 +935,10 @@ v2(`20261213160000`)는 코드·로컬 테스트가 끝났고 클라우드 적�
 
 | 순서 | 작업 | 끝났다는 기준 |
 | --- | --- | --- |
-| 1 | 마이그레이션 v3 + DB 테스트 `(high)` | v1·v2·v3 테스트 전부 통과, 14.4 DB 테스트 통과 |
-| 2 | `text.ts` (NFKC·n-gram·`looseKey`·가나·병음) | deno 테스트: が≠か, たべる = 食べる(reading), xing2 = xíng, 中文 문장에서 n-gram으로 기존 표현 찾음 |
-| 3 | `extract_v2`(씨앗 없이, effort **medium** — #28)·`analyze`·`confirm`(저장 뒤 첫 AI 문제 백그라운드 생성, `quiz_items_v1` — #28)·`grade` | deno 테스트 통과, 로컬에서 es·ja·zh 문장 하나씩 분석 → 검토 → 저장 |
-| 4 | 앱 select·표시 | 타입·린트 통과, 시뮬레이터에서 성 표기·읽기·tip·문맥 번역이 보임 |
+| 1 ✅ | 마이그레이션 v3 + DB 테스트 `(high)` | v1·v2·v3 테스트 전부 통과, 14.4 DB 테스트 통과 |
+| 2 ✅ | `text.ts` (NFKC·n-gram·`looseKey`·가나·병음) | deno 테스트: が≠か, たべる = 食べる(reading), xing2 = xíng, 中文 문장에서 n-gram으로 기존 표현 찾음 |
+| 3 ✅ 코드 | `extract_v2`(씨앗 없이, effort **medium** — #28)·`analyze`·`confirm`(저장 뒤 첫 AI 문제 백그라운드 생성, `quiz_items_v1` — #28)·`grade` | deno 테스트 통과, 로컬에서 es·ja·zh 문장 하나씩 분석 → 검토 → 저장 |
+| 4 ✅ 코드 | 앱 select·표시 | 타입·린트 통과, 시뮬레이터에서 성 표기·읽기·tip·문맥 번역이 보임 |
 | 5 | 클라우드: 학습 데이터 비우기 → v2·v3 적용 → 함수 재배포 → 스모크 | `SMOKE_EXPECT_LLM=1` 스모크 PASS, 스키마 지문이 로컬과 같음 |
 | 6 | ja·zh 평가 문장 몇 개 (`eval-hard-words.sh`에 추가) | 읽기·뜻 매칭·채점(가나·병음) 결과를 `questions.md` [analyze] 품질에 기록 · #28: high·medium 분석 시간·품질 비교(`llm_calls.latency_ms`), 문장 하나 5초 이하 목표 |
 

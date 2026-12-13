@@ -236,3 +236,23 @@ plan.md §14 (5차 결정). 테스트 `supabase/tests/db/v3.sql` (37개) — 이
 | ja | `verb_class` (`godan`·`ichidan`·`irregular`), 형용사면 `adj_class` (`i`·`na`) |
 | zh | `measure_word` (양사, 예: 个·本) |
 | en 등 | 보통 `{}` |
+
+
+## 9. 관리자 view (12/13, `20261213190000_admin_views.sql`)
+
+plan.md §13.2·13.4. `admin` 스키마, service_role만 읽음(관리자 웹이 서버에서 secret 키로). 날짜는 Asia/Seoul. 테스트 `supabase/tests/db/admin_views.sql`.
+
+| view | 내용 |
+| --- | --- |
+| `user_activity_days` | 사용자·활동한 날 (앱 열기·공유 전송·검토 확정·퀴즈 완료 이벤트 또는 캡처) |
+| `daily_overview` | 최근 90일: 신규·DAU·WAU·캡처·실패·검토 확정·퀴즈 완료·LLM 비용 |
+| `retention_cohort` | 가입일 묶음별 D1·D3·D7 |
+| `onboarding_funnel` | `onboarding_step` 단계·행동별 |
+| `share_funnel` | 일별 공유 열기·300자 초과·1-3 선택·전송·취소·실패, 공유/알림으로 앱 열기 |
+| `capture_stats` · `analysis_errors` | 일·경로·언어별 결과·멈춤·분석 시간 p50/p95 · 실패 코드별 |
+| `review_quality` · `sense_edits` | 후보 저장·버림·대기·고쳐서 저장·직접 입력·쉬운 단어 · 뜻 수정(검토·9-4) |
+| `quiz_stats` · `card_states` · `quiz_sessions_daily` | 유형별 정답률·풀이 시간·채점 방식 · FSRS 상태·밀린 복습 · 세션 시작·완료 |
+| `notification_settings` | 알림 켬·자동·직접 시간·받지 않을 시간·건너뛰기 |
+| `content_levels` · `top_expressions` · `level_changes` | 언어·CEFR별 뜻(사용자 레벨 대비 쉬움·비슷·어려움) · 인기 표현 · 레벨 변경 |
+| `llm_cost_daily` | 일·함수·모델·프롬프트 버전별 호출·실패·토큰·비용·지연 p50/p95 |
+| `users` · `user_timeline` | 사용자별 요약(언어·캡처·표현·퀴즈·마지막 활동·비용) · 이벤트+캡처 타임라인 |
