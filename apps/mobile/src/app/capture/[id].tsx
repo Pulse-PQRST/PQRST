@@ -1,6 +1,6 @@
 // F5 5-2 표현 고르기 · 5-3 뜻 펼치기 · 5-4 직접 입력 시트 · F7 7-2/7-3 저장 후 중복 안내
 //   원문 카드(회색) → '후보 표현 · 난이도순' + '쉬운 단어 가리기' → 후보 행(왼쪽 체크, 오른쪽 CEFR)
-//   다의어는 행을 누르면 아래로 펼침, 추천 뜻(문맥 뜻) 기본 체크 · 그대로 저장하면 추천 뜻만
+//   다의어는 행을 누르면 아래로 펼침, 추천 뜻(문맥 뜻) 기본 체크 · 후보 행 sub-text는 항상 한 줄 (plan.md §12-B #22)
 //   저장 → /confirm → 이미 있던 표현이면 7-2 팝업('이미 저장된 표현이에요.' / '새 뜻이 추가됐어요'), 아니면 목록 + 토스트
 import { Image } from 'expo-image';
 import { router, useLocalSearchParams } from 'expo-router';
@@ -351,7 +351,6 @@ function Picker({
 }
 
 function CandidateRow({ draft: d, onChange }: { draft: Draft; onChange: (f: (d: Draft) => Draft) => void }) {
-  const c = useColors();
   const multi = d.senses.length > 1;
   const main = d.senses.find((s) => s.inContext) ?? d.senses[0];
   const pos = d.pos ? (POS_KO[d.pos.toLowerCase()] ?? d.pos) : null;
@@ -374,10 +373,17 @@ function CandidateRow({ draft: d, onChange }: { draft: Draft; onChange: (f: (d: 
         </Pressable>
         <View style={{ flex: 1, gap: 2 }}>
           <T v="item">{d.expression}</T>
-          <T v="caption" numberOfLines={d.expanded ? undefined : 1}>
-            {subParts}
-            {multi ? ` — 뜻 ${d.senses.length}개` : ''}
-          </T>
+          {/* 펼침과 상관없이 한 줄: 앞은 '…'로 줄이고 '뜻 N개'는 잘리지 않게 고정 (#22) */}
+          <View style={styles.subLine}>
+            <T v="caption" numberOfLines={1} style={{ flex: 1 }}>
+              {subParts}
+            </T>
+            {multi && (
+              <T v="caption" style={{ flexShrink: 0 }}>
+                뜻 {d.senses.length}개
+              </T>
+            )}
+          </View>
         </View>
         {d.cefr && <T v="meta">{d.cefr}</T>}
         {multi && (
@@ -388,7 +394,7 @@ function CandidateRow({ draft: d, onChange }: { draft: Draft; onChange: (f: (d: 
       </Pressable>
 
       {d.expanded && (
-        <Card tone="fill" style={{ gap: 0, paddingVertical: 4, marginBottom: 8 }}>
+        <Card tone="fill" style={{ gap: 0, paddingVertical: 8, marginBottom: 8 }}>
           {d.senses.map((s, i) => (
             <Pressable
               key={s.key}
@@ -407,19 +413,13 @@ function CandidateRow({ draft: d, onChange }: { draft: Draft; onChange: (f: (d: 
                 <T v="text" style={{ fontWeight: '700' }}>
                   {i + 1}. {s.meaning}
                 </T>
-                <T v="caption">
-                  {s.matched
-                    ? '이미 저장된 뜻'
-                    : s.inContext
-                      ? '문맥 뜻 · 추천 (기본 체크)'
-                      : '출처 없이 저장 (단어 단독 추가처럼)'}
-                </T>
+                {/* 다른 뜻은 sub-text 없음 — 기본 체크는 체크 표시로 이미 보임 (#22) */}
+                {(s.matched || s.inContext) && (
+                  <T v="caption">{s.matched ? '이미 저장된 뜻' : '이 문장에서 쓰인 뜻'}</T>
+                )}
               </View>
             </Pressable>
           ))}
-          <T v="caption" style={{ paddingVertical: 8, color: c.hint }}>
-            그대로 저장하면 추천 뜻만 저장돼요
-          </T>
         </Card>
       )}
     </View>
@@ -494,7 +494,7 @@ function ManualSheet({
       <T v="caption">
         {needMeaning
           ? `후보에 없는 표현이에요. 뜻을 적어 주세요${sentence ? ' (원문이 문맥으로 저장돼요)' : ''}`
-          : '숨긴 표현에서 먼저 찾고(일치 검색), 없으면 뜻을 적어 후보에 추가해요'}
+          : '후보에 없는 표현을 적어 주세요'}
       </T>
       <Button title="추가" disabled={!expr.trim() || (needMeaning && !meaning.trim())} onPress={submit} />
     </Sheet>
@@ -710,6 +710,7 @@ function Failed({
 }
 
 const styles = StyleSheet.create({
+  subLine: { flexDirection: 'row', alignItems: 'center', gap: 8 },
   image: { width: '100%', height: 240, borderRadius: 8 },
   candidate: { minHeight: 58, flexDirection: 'row', alignItems: 'center', gap: 12, paddingVertical: 6 },
   chevron: { width: 44, height: 44, alignItems: 'center', justifyContent: 'center', marginRight: -12 },
