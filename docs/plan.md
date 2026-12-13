@@ -43,12 +43,13 @@ PR은 쌓인 순서대로: `feat/db-migration-v1` → `main`, `feat/capture-func
 - [x] 클라우드 Supabase 프로젝트 — `ckddkgjnajlcccfidyok` (PQRST, 서울, Postgres 17, gmail 계정). 12/13 Supabase 커넥터로 마이그레이션 2개 적용(원격 기록 버전을 레포 파일명과 맞춤 → `db push`가 다시 안 돌림), 스키마 지문(컬럼·제약·인덱스·정책·함수 본문)이 로컬과 같음 확인. 익명 로그인 켬. 앱 `apps/mobile/.env`는 이 프로젝트를 가리킴(Docker 없는 Mac용)
 - [x] Edge Function 4개 배포 (12/13, Mac CLI `--use-api`) — capture·analyze·confirm·grade 모두 ACTIVE, verify_jwt=false
 - [x] 클라우드 스모크 `smoke-capture.sh` PASS (12/13) — 익명 가입 → 공유·앱 안 텍스트 → 다시 시도 → 직접 입력 저장 → 재저장 → today_quiz → /grade → 세션 완료(streak 1)
-- [ ] **클라우드 `ANTHROPIC_API_KEY`가 거절됨 (12/13 06:53~)** — 비밀값은 들어갔지만 Anthropic이 `401 authentication_error: invalid x-api-key`로 거절 → 앱에서 넣은 표현이 전부 `failed`(`llm_http_401`). 로컬 `supabase/functions/.env` 값이 `sk-ant-usr…`로 시작하는데, Claude Console에서 만든 API 키는 보통 `sk-ant-api03-`으로 시작함 → **Console(API Keys)에서 새 키를 만들어** 로컬 `.env`와 클라우드 Secrets 둘 다 교체. (그 전 05:08 2건은 `llm_missing_api_key`) `supabase/functions/.env`는 로컬 `supabase functions serve` 전용이라 배포해도 안 올라감 → 클라우드 함수는 프로젝트 Secrets만 읽음. 넣는 법(둘 중 하나, 재배포 불필요):
+- [x] **12/13 15시 해결 — 새 키로 교체, 이후 캡처 전부 `done`, `SMOKE_EXPECT_LLM=1` 스모크 PASS(앱 저장 목록·상세 select 200 포함).** 아래는 원래 기록: **클라우드 `ANTHROPIC_API_KEY`가 거절됨 (12/13 06:53~)** — 비밀값은 들어갔지만 Anthropic이 `401 authentication_error: invalid x-api-key`로 거절 → 앱에서 넣은 표현이 전부 `failed`(`llm_http_401`). 로컬 `supabase/functions/.env` 값이 `sk-ant-usr…`로 시작하는데, Claude Console에서 만든 API 키는 보통 `sk-ant-api03-`으로 시작함 → **Console(API Keys)에서 새 키를 만들어** 로컬 `.env`와 클라우드 Secrets 둘 다 교체. (그 전 05:08 2건은 `llm_missing_api_key`) `supabase/functions/.env`는 로컬 `supabase functions serve` 전용이라 배포해도 안 올라감 → 클라우드 함수는 프로젝트 Secrets만 읽음. 넣는 법(둘 중 하나, 재배포 불필요):
   - `supabase secrets set --env-file supabase/functions/.env --project-ref ckddkgjnajlcccfidyok`
   - 대시보드 → Edge Functions → Secrets → `ANTHROPIC_API_KEY` 추가
   - 넣은 뒤: 검토 탭에서 실패 항목 "다시 시도", 또는 `SMOKE_EXPECT_LLM=1`로 스모크
 - [ ] GitHub 저장소 변수 `SUPABASE_PROJECT_REF=ckddkgjnajlcccfidyok`·`SUPABASE_PUBLISHABLE_KEY`, 비밀 `SUPABASE_ACCESS_TOKEN`·`SUPABASE_DB_PASSWORD` (넣기 전까지 deploy 잡은 건너뜀)
 - [ ] 실제 Haiku로 추출 품질 확인 — 키 넣고 `SMOKE_EXPECT_LLM=1 ./supabase/scripts/smoke-capture.sh`, 평가 문장 30개(H2)
+  - 12/13 15시 1차(Claude, `supabase/scripts/eval-hard-words.sh`, 레벨 B1): 고난도 문장 14개(영어 10·스페인어 4) **전부 `done`, 3~12초**. 어려운 단어·숙어를 거의 다 뽑고 뜻 풀이도 맞음, 활용형은 기본형으로(sidestepping→sidestep, tildó de→tildar de, dio su brazo a torcer→dar su brazo a torcer). 놓친 것·틀린 것 4건은 `docs/questions.md` [analyze] 품질 → 팀원 평가 30개(H2)는 그대로 필요
 
 **구현하면서 계획과 달라진 것**
 - Supabase CLI 3.x는 설정 파일이 `supabase/config.jsonc` (toml 아님). 익명 로그인 켬, `capture`는 `verify_jwt=false`
@@ -589,11 +590,11 @@ alter table public.profiles
 
 | 순서 | 작업 | 끝났다는 기준 |
 | --- | --- | --- |
-| 0 ⏳ 사람 | #15 API 키 교체 (코드 아님, 지금 바로) | 앱에서 표현을 넣으면 `done`, 실패 4건 '다시 시도'로 복구 |
+| 0 ✅ | #15 API 키 교체 (코드 아님, 지금 바로) | 앱에서 표현을 넣으면 `done`, 실패 4건 '다시 시도'로 복구 |
 | 1 ✅ 코드 | A 버그 (저장 목록 select·에러 문구·배지·홈 스크롤) + G 토스트 위쪽 이동·실패 이유 표시 | 저장 목록·홈 최근 저장·표현 상세가 실제 데이터로 뜸, 빈 목록에서 에러 없음. 스모크에 목록 select 추가. 토스트가 키보드·탭 막대에 안 가려짐 |
 | 2 ✅ 코드 | B 문구·빈 화면·국기·0-5 영상 칸 + F 다크 모드 색 + H #16~18 (0-2·7-2 문구, 6-5 결과) | 시뮬레이터 스크린샷(라이트·다크)으로 확인, 대비 테스트 통과. 6-5에 '오늘 본 표현 N개 · 만든 문장 N개' |
 | 2.5 ✅ 코드 | A #20 검토 목록 눌림 시 '삭제' 비침 · #21 홈 언어 바꿀 때 퀴즈 블럭 높이 흔들림 (12/13 추가) | 누르는 동안 '삭제'가 안 보임, 밀면 정상. 홈에서 언어를 바꿔도 아래 블럭이 안 움직임 |
-| 2.6 | B #22 5-2 표현 고르기 뜻 문구·안내 줄 삭제·후보 행 한 줄 (12/13 추가) | 5-2에 개발 메모 문구 없음, 후보 행이 펼쳐도 한 줄이고 '뜻 N개'가 보임 |
+| 2.6 ✅ 코드 | B #22 5-2 표현 고르기 뜻 문구·안내 줄 삭제·후보 행 한 줄 (12/13 추가) | 5-2에 개발 메모 문구 없음, 후보 행이 펼쳐도 한 줄이고 '뜻 N개'가 보임 |
 | 2.7 | A #23 ① 'N번 저장함' 캡처 단위로 세기 · G #24 토스트 하단(탭 막대·footer·키보드 위) (12/13 추가) | 뜻 2개 저장해도 '1번 저장함'. 토스트가 탭 막대·키보드·하단 버튼에 안 가림 |
 | 3 | C 마이그레이션 v2 `(high)` + `analyze` 레벨 조회 + §13.3 (`llm_calls`·권한 회수·`admin` 스키마) + #23 ② 다른 뜻 문맥 문장 null | 로컬 DB 테스트(RLS·기존 행 옮기기·권한 회수) 통과, 클라우드 적용, `schema.md` 갱신 |
 | 4 | C·D 화면 (0-2 언어별, 설정 언어·레벨·알림 시간·받지 않을 시간) | 앱 재설치 없이 설정이 DB에서 다시 불러와짐, 알림 예약 목록이 설정과 맞음 |
@@ -613,6 +614,8 @@ alter table public.profiles
 - #20 (`1476fc8`): `Card` 눌림을 투명도 → 바탕색(outline·strong은 `fill`, fill은 새 토큰 `fillPressed` 라이트 #ebebeb·다크 #3a3a3c). 눌림 색을 `style` 뒤에 둬서 검토 카드의 `backgroundColor: c.bg`보다 이김
 - #21 (`226f750`): 계획대로 로딩도 '–문제 / 복습 – · 새 카드 –'(hint 색) 두 줄 틀, 빈 상태 제목 줄 높이 34, 감싼 View `minHeight: 57`
 - iOS JS 번들(`expo export`)은 이 환경(Linux VM)에서 Metro가 시작 단계에서 멈춰 확인 못 함 → CI app 잡·Mac에서 확인
+- #22 (`dfe1161`): 뜻 행 sub-text '이 문장에서 쓰인 뜻'·'이미 저장된 뜻'만(다른 뜻은 없음), 안내 줄 삭제, 후보 행은 앞을 '…'로 줄이고 '뜻 N개' 고정, 5-4 캡션 '후보에 없는 표현을 적어 주세요'
+- (12/13 현우 요청) 메인 버튼 다크 모드 (`91c67cc`): 새 토큰 `primary`·`onPrimary`(다크 순백 #fff + 검정 글자, 라이트 #1a1a1a + 흰 글자), 비활성 메인 버튼은 `disabledBg` + hint 글자 — 전엔 다크에서 비활성 '학습 시작'이 짙은 회색 위 검정 글자라 거의 안 보였음. 홈 보내기 버튼도 같게. 대비 테스트 9개(메인 버튼 7:1, 비활성 3:1)
 - 시뮬레이터에서 볼 것: 저장 목록·홈 최근 저장·표현 상세가 데이터로 뜨는지, 홈 끝 스크롤, 키보드 올라온 채 '보냈어요' 토스트, 실패 카드 문구, 라이트·다크 스크린샷(온보딩·홈·저장 목록·검토·퀴즈·설정 시트·공유 시트)
 
 ### 확인할 것 (답 없으면 추천안대로)
