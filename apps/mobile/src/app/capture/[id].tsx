@@ -34,6 +34,7 @@ import {
   type Capture,
   type ConfirmItem,
   confirm,
+  defineExpression,
   dismiss,
   errorText,
   expressionIdOfSense,
@@ -48,6 +49,7 @@ import {
   type SenseDetails,
 } from '@/lib/review';
 import { errorMessage } from '@/lib/errors';
+import { logEvent } from '@/lib/events';
 import { genderLabel, type Grammar } from '@/lib/lang';
 
 interface SenseDraft {
@@ -63,6 +65,8 @@ interface SenseDraft {
   reading: string | null;
   tip: string | null;
   details?: SenseDetails | null;
+  /** 검토에서 뜻 글자를 고쳤는지 (§13.5 — 고치면 기존 뜻 매칭은 풀리고 새 뜻으로, candidates.edited) */
+  edited?: boolean;
 }
 
 interface Draft {
@@ -123,7 +127,7 @@ function toSelection(d: Draft): Selection {
     expression: d.expression,
     base_form: d.baseForm,
     context_sentence: d.contextSentence,
-    edited: false,
+    edited: d.senses.some((s) => s.checked && s.edited),
     senses: d.senses
       .filter((s) => s.checked)
       .map((s) => ({ meaning: s.meaning, index: s.index, matched_sense_id: s.matched, details: s.details ?? null })),
@@ -135,6 +139,7 @@ function manualDraft(
   meaning: string,
   sentence: string | null,
   details: SenseDetails | null = null,
+  baseForm: string | null = null,
 ): Draft {
   const key = `manual:${Date.now()}`;
   return {
@@ -143,7 +148,7 @@ function manualDraft(
     checked: true,
     expanded: false,
     expression,
-    baseForm: null,
+    baseForm,
     pos: details?.pos ?? null,
     isEasy: false,
     // 원문에 그 표현이 있을 때만 문맥으로 (빈칸 문제가 생김)
@@ -297,8 +302,11 @@ function Picker({
   const [saving, setSaving] = useState(false);
   const [saveError, setSaveError] = useState<string | null>(null);
   const [result, setResult] = useState<ConfirmItem[] | null>(null);
+  const [editing, setEditing] = useState<{ draftKey: string; senseKey: string } | null>(null);
 
   const patch = (key: string, f: (d: Draft) => Draft) => setDrafts((ds) => ds.map((d) => (d.key === key ? f(d) : d)));
+  const editingDraft = editing ? drafts.find((d) => d.key === editing.draftKey) : undefined;
+  const editingSense = editingDraft?.senses.find((x) => x.key === editing?.senseKey);
   const visible = drafts.filter((d) => !(prefs.hideEasy && d.isEasy && !revealed.includes(d.key) && !d.checked));
   const selections = drafts
     .filter((d) => d.checked)
@@ -356,7 +364,12 @@ function Picker({
           </SectionLabel>
           <View>
             {visible.map((d) => (
-              <CandidateRow key={d.key} draft={d} onChange={(f) => patch(d.key, f)} />
+              <CandidateRow
+                key={d.key}
+                draft={d}
+                onChange={(f) => patch(d.key, f)}
+                onEditSense={(senseKey) => setEditing({ draftKey: d.key, senseKey })}
+              />
             ))}
             {!visible.length && <T v="sub">쉬운 단어만 있어요. ‘쉬운 단어 가리기’를 꺼 보세요.</T>}
           </View>
@@ -369,14 +382,34 @@ function Picker({
         onClose={() => setManualOpen(false)}
         hidden={drafts.filter((d) => !visible.includes(d))}
         sentence={capture.raw_text}
+        lang={capture.lang}
         onReveal={(key) => {
           setRevealed((r) => [...r, key]);
           patch(key, (d) => ({ ...d, checked: true }));
           setManualOpen(false);
         }}
-        onAdd={(expr, meaning) => {
-          setDrafts((ds) => [...ds, manualDraft(expr, meaning, capture.raw_text)]);
+        onAdd={(expr, meaning, details, baseForm) => {
+          setDrafts((ds) => [...ds, manualDraft(expr, meaning, capture.raw_text, details, baseForm)]);
           setManualOpen(false);
+        }}
+      />
+
+      <EditMeaningSheet
+        meaning={editingSense?.meaning ?? null}
+        onClose={() => setEditing(null)}
+        onSave={(meaning) => {
+          if (!editing || !editingSense) return;
+          if (meaning !== editingSense.meaning) {
+            patch(editing.draftKey, (d) => ({
+              ...d,
+              checked: true,
+              senses: d.senses.map((x) =>
+                x.key === editing.senseKey ? { ...x, meaning, edited: true, matched: null, tip: null, checked: true } : x,
+              ),
+            }));
+            logEvent('sense_edited', { candidate_id: editingDraft?.candidateId ?? null, where: 'review' });
+          }
+          setEditing(null);
         }}
       />
 
@@ -385,7 +418,15 @@ function Picker({
   );
 }
 
-function CandidateRow({ draft: d, onChange }: { draft: Draft; onChange: (f: (d: Draft) => Draft) => void }) {
+function CandidateRow({
+  draft: d,
+  onChange,
+  onEditSense,
+}: {
+  draft: Draft;
+  onChange: (f: (d: Draft) => Draft) => void;
+  onEditSense: (senseKey: string) => void;
+}) {
   const multi = d.senses.length > 1;
   const main = d.senses.find((s) => s.inContext) ?? d.senses[0];
   const pos = d.pos ? (POS_KO[d.pos.toLowerCase()] ?? d.pos) : null;
@@ -428,6 +469,8 @@ function CandidateRow({ draft: d, onChange }: { draft: Draft; onChange: (f: (d: 
           </View>
         </View>
         {cefr && <T v="meta">{cefr}</T>}
+        {/* 뜻 글자만 고칠 수 있음 (§13.5) — 뜻이 하나면 행에서, 여럿이면 펼친 뜻마다 */}
+        {!multi && main && <IconButton name="edit" label="뜻 고치기" onPress={() => onEditSense(main.key)} />}
         {multi && (
           <View style={styles.chevron}>
             <Icon name={d.expanded ? 'up' : 'down'} />
@@ -464,6 +507,7 @@ function CandidateRow({ draft: d, onChange }: { draft: Draft; onChange: (f: (d: 
                   </T>
                 )}
               </View>
+              <IconButton name="edit" label={`${i + 1}번 뜻 고치기`} onPress={() => onEditSense(s.key)} />
             </Pressable>
           ))}
         </Card>
@@ -472,12 +516,41 @@ function CandidateRow({ draft: d, onChange }: { draft: Draft; onChange: (f: (d: 
   );
 }
 
-/** 5-4 직접 입력 — 숨긴 표현에서 먼저 찾고, 없으면 뜻을 적어 후보에 추가 */
+/** 검토에서 뜻 글자 고치기 (§13.5) — 표현 글자는 안 고침 */
+function EditMeaningSheet({
+  meaning,
+  onClose,
+  onSave,
+}: {
+  meaning: string | null;
+  onClose: () => void;
+  onSave: (meaning: string) => void;
+}) {
+  const [text, setText] = useState(meaning ?? '');
+  const [shownFor, setShownFor] = useState(meaning);
+  if (shownFor !== meaning) {
+    setShownFor(meaning);
+    setText(meaning ?? '');
+  }
+  return (
+    <Sheet visible={meaning !== null} onClose={onClose} title="뜻 고치기">
+      <Input value={text} onChangeText={setText} placeholder="뜻" autoFocus onSubmitEditing={() => text.trim() && onSave(text.trim())} />
+      <T v="caption">고친 뜻은 새 뜻으로 저장돼요</T>
+      <Button title="저장" disabled={!text.trim()} onPress={() => onSave(text.trim())} />
+    </Sheet>
+  );
+}
+
+/**
+ * 5-4 직접 입력 — 숨긴 표현에서 먼저 찾고(일치), 없으면 /define(Haiku low)이 뜻을 채워 후보에 추가 (§12-H #19).
+ * 채운 뜻은 고칠 수 있고, 실패하면 뜻을 직접 적는다
+ */
 function ManualSheet({
   visible,
   onClose,
   hidden,
   sentence,
+  lang,
   onReveal,
   onAdd,
 }: {
@@ -485,33 +558,51 @@ function ManualSheet({
   onClose: () => void;
   hidden: Draft[];
   sentence: string | null;
+  lang: string;
   onReveal: (key: string) => void;
-  onAdd: (expr: string, meaning: string) => void;
+  onAdd: (expr: string, meaning: string, details: SenseDetails | null, baseForm: string | null) => void;
 }) {
   const [expr, setExpr] = useState('');
   const [meaning, setMeaning] = useState('');
-  const [needMeaning, setNeedMeaning] = useState(false);
+  const [phase, setPhase] = useState<'input' | 'defining' | 'defined' | 'manual'>('input');
+  const [defined, setDefined] = useState<{ meaning: string; details: SenseDetails; baseForm: string | null } | null>(null);
 
   const reset = () => {
     setExpr('');
     setMeaning('');
-    setNeedMeaning(false);
+    setPhase('input');
+    setDefined(null);
   };
 
-  const submit = () => {
-    const q = expr.trim().toLowerCase();
+  const submit = async () => {
+    const q = expr.trim();
     if (!q) return;
-    const hit = hidden.find((d) => d.expression.toLowerCase() === q || (d.baseForm ?? '').toLowerCase() === q);
-    if (hit) {
-      onReveal(hit.key);
-      return reset();
+    if (phase === 'input') {
+      const lq = q.toLowerCase();
+      const hit = hidden.find((d) => d.expression.toLowerCase() === lq || (d.baseForm ?? '').toLowerCase() === lq);
+      if (hit) {
+        onReveal(hit.key);
+        return reset();
+      }
+      setPhase('defining');
+      const r = await defineExpression(q, sentence, lang).catch(() => null);
+      if (r) {
+        setDefined({ meaning: r.meaning, details: r.details, baseForm: r.base_form });
+        setMeaning(r.meaning);
+        setPhase('defined');
+      } else {
+        setPhase('manual');
+      }
+      return;
     }
-    if (!needMeaning) return setNeedMeaning(true);
     if (!meaning.trim()) return;
-    onAdd(expr.trim(), meaning.trim());
+    // AI가 채운 뜻을 고쳤으면 난이도·문법은 그대로 두고 팁만 버림
+    const details = defined ? { ...defined.details, tip: meaning.trim() === defined.meaning ? defined.details.tip : null } : null;
+    onAdd(q, meaning.trim(), details, defined?.baseForm ?? null);
     reset();
   };
 
+  const needMeaning = phase === 'defined' || phase === 'manual';
   return (
     <Sheet
       visible={visible}
@@ -525,7 +616,8 @@ function ManualSheet({
         value={expr}
         onChangeText={(t) => {
           setExpr(t);
-          setNeedMeaning(false);
+          setPhase('input');
+          setDefined(null);
         }}
         placeholder="저장할 표현"
         autoCapitalize="none"
@@ -535,14 +627,23 @@ function ManualSheet({
         onSubmitEditing={submit}
       />
       {needMeaning && (
-        <Input value={meaning} onChangeText={setMeaning} placeholder="뜻 (예: 역할)" autoFocus onSubmitEditing={submit} />
+        <Input value={meaning} onChangeText={setMeaning} placeholder="뜻 (예: 역할)" autoFocus={phase === 'manual'} onSubmitEditing={submit} />
       )}
       <T v="caption">
-        {needMeaning
-          ? `후보에 없는 표현이에요. 뜻을 적어 주세요${sentence ? ' (원문이 문맥으로 저장돼요)' : ''}`
-          : '후보에 없는 표현을 적어 주세요'}
+        {phase === 'defining'
+          ? '뜻을 찾고 있어요…'
+          : phase === 'defined'
+            ? `뜻을 채웠어요 · 고칠 수 있어요${sentence ? ' (원문이 문맥으로 저장돼요)' : ''}`
+            : phase === 'manual'
+              ? `뜻을 찾지 못했어요. 뜻을 적어 주세요${sentence ? ' (원문이 문맥으로 저장돼요)' : ''}`
+              : '후보에 없는 표현을 적어 주세요'}
       </T>
-      <Button title="추가" disabled={!expr.trim() || (needMeaning && !meaning.trim())} onPress={submit} />
+      <Button
+        title="추가"
+        loading={phase === 'defining'}
+        disabled={!expr.trim() || (needMeaning && !meaning.trim())}
+        onPress={submit}
+      />
     </Sheet>
   );
 }
@@ -744,9 +845,10 @@ function Failed({
         onClose={() => setSheet(false)}
         hidden={[]}
         sentence={capture.raw_text}
+        lang={capture.lang}
         onReveal={() => {}}
-        onAdd={(e, m) => {
-          setManual((ds) => [...ds, manualDraft(e, m, capture.raw_text)]);
+        onAdd={(e, m, details, baseForm) => {
+          setManual((ds) => [...ds, manualDraft(e, m, capture.raw_text, details, baseForm)]);
           setSheet(false);
         }}
       />

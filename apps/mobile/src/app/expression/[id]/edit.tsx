@@ -16,6 +16,7 @@ import {
   updateSenseMeaning,
 } from '@/lib/library';
 import { errorMessage } from '@/lib/errors';
+import { logEvent } from '@/lib/events';
 
 export default function EditExpression() {
   const { id } = useLocalSearchParams<{ id: string }>();
@@ -51,7 +52,10 @@ export default function EditExpression() {
     setSaving(true);
     setError(null);
     try {
-      for (const s of changed) await updateSenseMeaning(s.id, meanings[s.id]);
+      for (const s of changed) {
+        await updateSenseMeaning(s.id, meanings[s.id]);
+        logEvent('sense_edited', { sense_id: s.id, where: 'detail' }); // 저장 뒤 9-4에서 뜻을 고침 (H2, §13.3)
+      }
       router.back();
     } catch (e) {
       setError(errorMessage(e, '저장하지 못했어요'));

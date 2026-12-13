@@ -31,6 +31,7 @@ export interface Candidate {
 
 export interface Capture {
   id: string;
+  lang: string;
   source: string;
   raw_text: string | null;
   image_path: string | null;
@@ -72,7 +73,7 @@ export function needsAttention(s: InboxState): boolean {
 }
 
 const CAPTURE_COLUMNS =
-  'id, source, raw_text, image_path, source_app, status, error, created_at, analyzed_at, reviewed_at, dismissed_at, ' +
+  'id, lang, source, raw_text, image_path, source_app, status, error, created_at, analyzed_at, reviewed_at, dismissed_at, ' +
   'candidates(id, position, expression, base_form, kind, pos, recommended, is_easy, senses, context_sentence, context_translation, context_truncated, state)';
 
 export async function fetchInbox(): Promise<Capture[]> {
@@ -142,6 +143,19 @@ export interface ConfirmItem {
   expression: string;
   outcome: 'new' | 'new_sense' | 'resaved';
   senses: { sense_id: string; meaning: string; outcome: 'new' | 'resaved' }[];
+}
+
+/** 5-4 직접 입력 — 후보에 없는 표현의 뜻 하나를 Haiku(low)가 채움 (/define, plan.md §12-H #19). 실패하면 null → 뜻 직접 입력 */
+export interface DefineResult {
+  expression: string;
+  base_form: string | null;
+  meaning: string;
+  details: SenseDetails;
+}
+export async function defineExpression(expression: string, sentence: string | null, lang: string): Promise<DefineResult | null> {
+  const { data, error } = await supabase.functions.invoke('define', { body: { expression, sentence, lang } });
+  if (error || !data?.meaning) return null;
+  return data as DefineResult;
 }
 
 export async function confirm(captureId: string, items: Selection[]): Promise<ConfirmItem[]> {
