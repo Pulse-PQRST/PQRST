@@ -487,3 +487,59 @@ end;
 $$;
 revoke execute on function public.complete_quiz_session(uuid) from public, anon;
 grant execute on function public.complete_quiz_session(uuid) to authenticated;
+
+
+-- -----------------------------------------------------------------------------
+-- 6. LLM 비용 (§13.3·13.6 순서 2) — _shared/llm.ts가 호출마다 토큰만 넣으면 DB가 가격표로 cost_usd를 채움
+-- -----------------------------------------------------------------------------
+-- 호출 시점 가격: 그 모델의 effective_from ≤ 호출일 중 가장 최근 행. 프롬프트(입력+캐시) 토큰이 long_threshold를 넘으면 long_* 단가
+create or replace function public.llm_calls_set_cost()
+returns trigger
+language plpgsql
+security definer
+set search_path = ''
+as $$
+declare
+  p      public.llm_prices;
+  v_long boolean;
+begin
+  if new.cost_usd is not null and new.cost_usd > 0 then return new; end if;
+  select * into p from public.llm_prices
+   where model = new.model and effective_from <= (new.created_at at time zone 'UTC')::date
+   order by effective_from desc limit 1;
+  if p.model is null then
+    new.cost_usd := 0;
+    return new;
+  end if;
+  v_long := p.long_threshold is not null
+            and new.input_tokens + new.cache_read_tokens + new.cache_write_tokens > p.long_threshold;
+  new.cost_usd := round((
+      new.input_tokens       * case when v_long then coalesce(p.long_input, p.input) else p.input end
+    + new.output_tokens      * case when v_long then coalesce(p.long_output, p.output) else p.output end
+    + new.cache_read_tokens  * case when v_long then coalesce(p.long_cache_read, p.cache_read) else p.cache_read end
+    + new.cache_write_tokens * case when v_long then coalesce(p.long_cache_write, p.cache_write) else p.cache_write end
+  ) / 1000000.0, 8);
+  return new;
+end;
+$$;
+create trigger llm_calls_set_cost
+  before insert on public.llm_calls
+  for each row execute function public.llm_calls_set_cost();
+revoke execute on function public.llm_calls_set_cost() from public, anon, authenticated;
+
+-- 오늘(Asia/Seoul) 지출 vs 하루 상한 — 함수가 LLM을 부르기 전에 확인 (넘으면 llm_budget_exceeded)
+create or replace function public.llm_budget_status()
+returns jsonb
+language sql
+stable
+security definer
+set search_path = ''
+as $$
+  select jsonb_build_object(
+    'spent_usd', coalesce((select sum(cost_usd) from public.llm_calls
+                            where created_at >= (date_trunc('day', now() at time zone 'Asia/Seoul') at time zone 'Asia/Seoul')), 0),
+    'budget_usd', (select case when jsonb_typeof(value) = 'number' then (value #>> '{}')::numeric end
+                     from public.app_settings where key = 'llm_daily_budget_usd'))
+$$;
+revoke execute on function public.llm_budget_status() from public, anon, authenticated;
+grant execute on function public.llm_budget_status() to service_role;

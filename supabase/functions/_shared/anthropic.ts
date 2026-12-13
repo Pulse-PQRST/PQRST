@@ -11,12 +11,23 @@ export type ContentBlock =
   | { type: "text"; text: string }
   | { type: "image"; source: { type: "base64"; media_type: string; data: string } };
 
+/** llm_calls 기록용 (_shared/llm.ts) — 호출 내용에는 영향 없음 */
+export type LlmFn = "analyze" | "sense_match" | "grade" | "next_item" | "define" | "ask" | "other";
+export interface LlmLogMeta {
+  fn: LlmFn;
+  userId?: string | null;
+  captureId?: string | null;
+  reviewLogId?: string | null;
+  promptVersion?: string | null;
+}
+
 export interface ClaudeRequest {
   system: string;
   content: ContentBlock[];
   schema: Record<string, unknown>;
   effort: Effort;
   maxTokens: number;
+  log?: LlmLogMeta;
 }
 
 export interface ClaudeResult {
@@ -27,12 +38,20 @@ export interface ClaudeResult {
 }
 
 export class LlmError extends Error {
+  /** 응답은 왔지만 쓸 수 없을 때(max_tokens·refusal·invalid_json)도 토큰은 썼으므로 기록용으로 붙임 */
+  usage: unknown = null;
+  model: string | null = null;
   constructor(readonly code: string, message?: string) {
     super(message ?? code);
   }
 }
 
 export type CallClaude = (req: ClaudeRequest) => Promise<ClaudeResult>;
+
+/** 지금 쓰는 모델 이름 (실패한 호출 기록용) */
+export function modelFromEnv(): string {
+  return Deno.env.get("ANTHROPIC_MODEL") || DEFAULT_MODEL;
+}
 
 /** 환경변수 ANTHROPIC_API_KEY(필수), ANTHROPIC_MODEL(선택) */
 export function claudeFromEnv(fetchImpl: typeof fetch = fetch): CallClaude {
@@ -84,15 +103,20 @@ export async function callClaude(
 
     // deno-lint-ignore no-explicit-any
     const data: any = await res.json();
-    if (data.stop_reason === "refusal") throw new LlmError("refusal");
-    if (data.stop_reason === "max_tokens") throw new LlmError("max_tokens");
+    const withUsage = (e: LlmError) => {
+      e.usage = data.usage ?? null;
+      e.model = data.model ?? opts.model;
+      return e;
+    };
+    if (data.stop_reason === "refusal") throw withUsage(new LlmError("refusal"));
+    if (data.stop_reason === "max_tokens") throw withUsage(new LlmError("max_tokens"));
     // deno-lint-ignore no-explicit-any
     const text = (data.content ?? []).filter((b: any) => b.type === "text").map((b: any) => b.text).join("");
     let json: unknown;
     try {
       json = JSON.parse(text);
     } catch {
-      throw new LlmError("invalid_json", text.slice(0, 200));
+      throw withUsage(new LlmError("invalid_json", text.slice(0, 200)));
     }
     return { json, model: data.model ?? opts.model, stopReason: data.stop_reason ?? null, usage: data.usage ?? null };
   }

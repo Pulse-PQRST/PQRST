@@ -234,5 +234,30 @@ select pg_temp.check('user delete cascades everything',
   + (select count(*) from public.contexts where user_id = 'aaaaaaaa-0000-0000-0000-000000000001')
   + (select count(*) from public.captures where user_id = 'aaaaaaaa-0000-0000-0000-000000000001') = 0);
 
+-- ---------------- LLM 비용: 가격표로 cost_usd 자동 · 하루 상한 (§13.3) ----------------
+set local role service_role;
+insert into public.llm_calls (fn, model, input_tokens, output_tokens, cache_read_tokens, ok)
+  values ('analyze', 'claude-haiku-5-5', 2000, 1000, 1000, true);
+select pg_temp.check('cost from llm_prices: 2000×0.10 + 1000×0.50 + 1000×0.01 per 1M = 0.00071',
+  (select cost_usd from public.llm_calls order by id desc limit 1) = 0.00071);
+insert into public.llm_calls (fn, model, input_tokens, output_tokens, ok)
+  values ('analyze', 'claude-haiku-5-5', 150000, 1000, true);
+select pg_temp.check('long prompt (> 100k) uses long_* prices: 150000×0.50 + 1000×2.50 per 1M = 0.0775',
+  (select cost_usd from public.llm_calls order by id desc limit 1) = 0.0775);
+insert into public.llm_calls (fn, model, input_tokens, output_tokens, ok, error_code)
+  values ('grade', 'unknown-model', 100, 100, false, 'http_500');
+select pg_temp.check('unknown model → cost 0, failed call still recorded',
+  (select cost_usd = 0 and not ok from public.llm_calls order by id desc limit 1));
+select pg_temp.check('llm_budget_status: today spent and budget 1.0',
+  (select (s ->> 'spent_usd')::numeric >= 0.07821 and (s ->> 'budget_usd')::numeric = 1.0
+     from (select public.llm_budget_status() as s) x));
+update public.app_settings set value = '0' where key = 'llm_daily_budget_usd';
+select pg_temp.check('llm_budget_status: budget 0 → spent ≥ budget',
+  (select (s ->> 'spent_usd')::numeric >= (s ->> 'budget_usd')::numeric from (select public.llm_budget_status() as s) x));
+reset role;
+set local role authenticated;
+select pg_temp.expect_fail('app cannot call llm_budget_status', $q$select public.llm_budget_status()$q$);
+reset role;
+
 \echo 'v3: all checks passed'
 rollback;
