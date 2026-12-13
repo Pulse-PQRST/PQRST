@@ -96,12 +96,38 @@ const ICONS = {
   plus: 'plus',
   minus: 'minus.circle',
   grip: 'line.3.horizontal',
-} as const satisfies Record<string, SymbolViewProps['name']>;
+} as const satisfies Record<string, SFSymbolName>;
 export type IconName = keyof typeof ICONS;
+
+// 웹·Android (plan.md §11.1): expo-symbols가 같은 자리에 Material Symbols 글꼴을 그린다. iOS는 그대로 SF Symbol
+type SFSymbolName = Extract<SymbolViewProps['name'], string>;
+type MaterialName = NonNullable<Exclude<SymbolViewProps['name'], string>['android']>;
+const MATERIAL: Partial<Record<SFSymbolName, MaterialName>> = {
+  'chevron.left': 'chevron_left',
+  xmark: 'close',
+  'chevron.down': 'expand_more',
+  'chevron.up': 'expand_less',
+  'chevron.right': 'chevron_right',
+  photo: 'image',
+  checkmark: 'check',
+  'arrow.up': 'arrow_upward',
+  pencil: 'edit',
+  plus: 'add',
+  'minus.circle': 'remove_circle',
+  'line.3.horizontal': 'drag_handle',
+  // 빈 화면 (EmptyState)
+  'books.vertical': 'menu_book',
+  magnifyingglass: 'search',
+  tray: 'inbox',
+};
+function symbolName(sf: SFSymbolName): SymbolViewProps['name'] {
+  const md = MATERIAL[sf];
+  return md ? { ios: sf, android: md, web: md } : sf;
+}
 
 export function Icon({ name, size = 24, color }: { name: IconName; size?: number; color?: string }) {
   const c = useColors();
-  return <SymbolView name={ICONS[name]} size={size * 0.8} tintColor={color ?? c.text} style={{ width: size, height: size }} />;
+  return <SymbolView name={symbolName(ICONS[name])} size={size * 0.8} tintColor={color ?? c.text} style={{ width: size, height: size }} />;
 }
 
 /** 44×44 터치 영역 */
@@ -771,7 +797,7 @@ export function EmptyState({
   caption,
   compact = false,
 }: {
-  symbol: SymbolViewProps['name'];
+  symbol: SFSymbolName;
   title: string;
   caption?: string;
   compact?: boolean;
@@ -780,7 +806,7 @@ export function EmptyState({
   const size = compact ? 40 : 72;
   return (
     <View style={[styles.empty, compact ? { paddingVertical: 16 } : { paddingVertical: 64 }]} accessible accessibilityLabel={[title, caption].filter(Boolean).join('. ')}>
-      <SymbolView name={symbol} size={size} tintColor={c.ghost} style={{ width: size, height: size }} />
+      <SymbolView name={symbolName(symbol)} size={size} tintColor={c.ghost} style={{ width: size, height: size }} />
       <T v={compact ? 'text' : 'item'} style={{ color: c.sub, textAlign: 'center' }}>
         {title}
       </T>

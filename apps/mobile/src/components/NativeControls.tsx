@@ -1,53 +1,40 @@
-// iOS 기본 컨트롤 (SwiftUI, @expo/ui) — plan.md §12-C #5·§12-D·§12-E 추천안 ①
-//   출제량 슬라이더(5~30, 5 단위) · 시간 고르기(5분 단위). 순서 바꾸기 목록은 DragList.tsx(끌기 핸들)로 옮김
-//   @expo/ui는 이미 의존성(새 네이티브 모듈 없음). 화면은 이 파일의 컴포넌트만 쓰게 해서, 안 맞으면 여기만 바꾼다
-//   (시뮬레이터 확인 전: 대안은 gesture-handler + reanimated 직접 구현 / @react-native-community/datetimepicker)
-import { DatePicker, Host, Slider } from '@expo/ui/swift-ui';
-import { labelsHidden } from '@expo/ui/swift-ui/modifiers';
+// 웹·Android용 컨트롤 (plan.md §11.1·§11.2) — iOS는 NativeControls.ios.tsx(SwiftUI, @expo/ui)를 Metro가 대신 고른다.
+//   @expo/ui SwiftUI 부품은 iOS에서만 돌아서, 같은 이름·같은 props로 기본 버튼 조합을 둔다 (iOS 코드는 그대로)
+//   출제량: − 15문제 + (5 단위) · 시간: 시 −/+ · 분 −/+ (5분 단위)
 import { useState } from 'react';
 import { View } from 'react-native';
 
 import { QUIZ_MAX, QUIZ_MIN, QUIZ_STEP } from '@/lib/prefs';
 
-import { T, useColors } from './ui';
+import { IconButton, T, useColors } from './ui';
 
-/** 출제량 — 칸(5 단위)마다 끊어지며 움직이는 iOS 기본 슬라이더. 값은 손을 뗄 때 한 번 저장 (드래그 중 DB 쓰기 없음) */
+/** 출제량 — 누를 때마다 5씩. 값은 누를 때 바로 저장 (iOS 슬라이더의 손 뗄 때 저장과 같은 횟수) */
 export function QuizSizeSlider({ value, onCommit }: { value: number; onCommit: (v: number) => void }) {
   const c = useColors();
   const [live, setLive] = useState(value);
-  // 저장된 값이 바뀌면(다른 화면·기기) 따라감 — effect 대신 렌더 중 맞춤
   const [synced, setSynced] = useState(value);
   if (synced !== value) {
     setSynced(value);
     setLive(value);
   }
-  const snap = (v: number) => Math.min(QUIZ_MAX, Math.max(QUIZ_MIN, Math.round(v / QUIZ_STEP) * QUIZ_STEP));
+  const step = (d: number) => {
+    const v = Math.min(QUIZ_MAX, Math.max(QUIZ_MIN, live + d * QUIZ_STEP));
+    if (v === live) return;
+    setLive(v);
+    onCommit(v);
+  };
   return (
-    <View style={{ flexDirection: 'row', alignItems: 'center', gap: 12, marginTop: 8 }}>
-      <Host matchContents={{ vertical: true }} style={{ flex: 1 }}>
-        <Slider
-          value={live}
-          min={QUIZ_MIN}
-          max={QUIZ_MAX}
-          step={QUIZ_STEP}
-          onValueChange={(v) => setLive(snap(v))}
-          onEditingChanged={(editing) => {
-            if (!editing) onCommit(snap(live));
-          }}
-        />
-      </Host>
-      <T v="meta" style={{ minWidth: 48, textAlign: 'right', color: c.text }} accessibilityLiveRegion="polite">
+    <View style={{ flexDirection: 'row', alignItems: 'center', gap: 8, marginTop: 8 }}>
+      <IconButton name="minus" label="출제량 줄이기" onPress={() => step(-1)} disabled={live <= QUIZ_MIN} />
+      <T v="item" style={{ minWidth: 64, textAlign: 'center', color: c.text }} accessibilityLiveRegion="polite">
         {live}문제
+      </T>
+      <IconButton name="plus" label="출제량 늘리기" onPress={() => step(1)} disabled={live >= QUIZ_MAX} />
+      <T v="caption" style={{ flex: 1, textAlign: 'right' }}>
+        {QUIZ_MIN}~{QUIZ_MAX}
       </T>
     </View>
   );
-}
-
-function toDate(hhmm: string): Date {
-  const [h, m] = hhmm.split(':').map(Number);
-  const d = new Date();
-  d.setHours(h || 0, m || 0, 0, 0);
-  return d;
 }
 
 /** "HH:MM" — 5분 단위로 맞춤 */
@@ -57,17 +44,25 @@ export function toHHMM(d: Date): string {
   return `${String(h).padStart(2, '0')}:${String(total % 60).padStart(2, '0')}`;
 }
 
-/** 시간 하나 — 누르면 iOS 시간 휠 */
+/** 분 단위 더하기, 하루를 넘으면 돌아감 */
+export function addMinutes(hhmm: string, delta: number): string {
+  const [h, m] = hhmm.split(':').map(Number);
+  const total = ((((h || 0) * 60 + (m || 0) + delta) % 1440) + 1440) % 1440;
+  return `${String(Math.floor(total / 60)).padStart(2, '0')}:${String(total % 60).padStart(2, '0')}`;
+}
+
+/** 시간 하나 — 시 −/+ · 분 −/+ (5분) */
 export function TimePicker({ value, onChange }: { value: string; onChange: (hhmm: string) => void }) {
   return (
-    <Host matchContents>
-      <DatePicker
-        selection={toDate(value)}
-        displayedComponents={['hourAndMinute']}
-        modifiers={[labelsHidden()]}
-        onDateChange={(d) => onChange(toHHMM(d))}
-      />
-    </Host>
+    <View style={{ flexDirection: 'row', alignItems: 'center' }}>
+      <IconButton name="down" label={`${value}에서 1시간 빼기`} onPress={() => onChange(addMinutes(value, -60))} />
+      <IconButton name="back" label={`${value}에서 5분 빼기`} onPress={() => onChange(addMinutes(value, -5))} />
+      <T v="item" style={{ minWidth: 52, textAlign: 'center' }}>
+        {value}
+      </T>
+      <IconButton name="right" label={`${value}에 5분 더하기`} onPress={() => onChange(addMinutes(value, 5))} />
+      <IconButton name="up" label={`${value}에 1시간 더하기`} onPress={() => onChange(addMinutes(value, 60))} />
+    </View>
   );
 }
 

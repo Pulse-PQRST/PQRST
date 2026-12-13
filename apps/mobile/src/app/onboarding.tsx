@@ -3,9 +3,10 @@
 //   0-2는 0-1에서 고른 언어마다 한 화면 (plan.md §12-C #1). 상단 "2/5"는 그대로, 뒤로는 앞 언어로
 //   '잘 모르겠어요' → A1에서 시작 + 그 언어 자동으로 맞추기(적응형, §12-I ②)
 //   0-4 '건너뛰기' / 0-5 '시작하기'로 건너뛰면 기본값(최근 공부한 시간대 + 21시 재촉). 단계마다 onboarding_step 이벤트(§13.3)
+//   웹(§11.1): 0-1에 브라우저 데이터 안내, 0-4는 알림 없음 안내 + '다음'(건너뛰기와 같음). 웹·Android: 0-5는 '앱에서 바로 저장하기'만
 import { Image } from 'expo-image';
 import { type ReactNode, useState } from 'react';
-import { Pressable, StyleSheet, View } from 'react-native';
+import { Platform, Pressable, StyleSheet, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 import {
@@ -29,6 +30,10 @@ import { LANGUAGES, LEVEL_UNKNOWN, LEVELS, languageOf, type NotificationSettings
 
 /** 화면 이름 (이벤트 step) — 레벨은 언어마다 '0-2' */
 const STEP_NAME = ['0-1', '0-2', '0-3', '0-4', '0-5'] as const;
+
+/** 웹은 로컬 알림 없음, 공유 시트는 iOS만 (plan.md §11.1·§11.2) */
+const IS_WEB = Platform.OS === 'web';
+const HAS_SHARE_SHEET = Platform.OS === 'ios';
 
 export default function Onboarding() {
   const { profile, update, saveLanguages } = useProfile();
@@ -121,6 +126,9 @@ export default function Onboarding() {
               />
             ))}
           </View>
+          {IS_WEB && (
+            <T v="caption">로그인 없이 쓰는 계정이라, 브라우저 데이터(쿠키·사이트 데이터)를 지우면 저장한 표현도 사라져요.</T>
+          )}
         </>
       ),
       footer: <Button title="다음" disabled={!langs.length} onPress={() => go('next')} />,
@@ -172,7 +180,26 @@ export default function Onboarding() {
       footer: <Button title="다음" onPress={() => go('next')} />,
     },
     // 0-4 알림 권한 — 밤 무음 기본 없음(§12-D), 시간은 여러 개
-    '0-4': {
+    '0-4': IS_WEB
+      ? {
+          body: (
+            <>
+              <Heading title={'복습 알림은\n앱에서만 돼요'} />
+              <T v="sub">웹에서는 홈의 오늘의 퀴즈로 복습해요</T>
+            </>
+          ),
+          footer: (
+            <Button
+              title="다음"
+              onPress={() => {
+                setNotify(false);
+                setTimes([]);
+                go('skip');
+              }}
+            />
+          ),
+        }
+      : {
       body: (
         <>
           <Heading title={'복습할 때가 되면\n알려드려요'} />
@@ -212,6 +239,8 @@ export default function Onboarding() {
       body: (
         <>
           <Heading title="이렇게 저장해요" />
+          {HAS_SHARE_SHEET && (
+          <>
           <Guide n={1} title="텍스트: 선택 → 공유 → 앱 선택" open={open === 1} onToggle={() => setOpen(open === 1 ? 0 : 1)}>
             <T v="caption">1~2문장, 300자까지</T>
             <Steps
@@ -233,7 +262,14 @@ export default function Onboarding() {
             />
             <GuideVideo kind="screenshot" />
           </Guide>
-          <Guide n={3} title="앱에서 바로 저장하기" open={open === 3} onToggle={() => setOpen(open === 3 ? 0 : 3)}>
+          </>
+          )}
+          <Guide
+            n={HAS_SHARE_SHEET ? 3 : 1}
+            title="앱에서 바로 저장하기"
+            open={open === 3 || !HAS_SHARE_SHEET}
+            onToggle={() => setOpen(open === 3 ? 0 : 3)}
+          >
             <Steps items={['홈 입력창에 문장을 붙여넣거나', '사진 버튼으로 스크린샷을 골라 보내요']} />
             <GuideVideo kind="in_app" />
           </Guide>

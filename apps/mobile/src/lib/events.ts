@@ -1,4 +1,6 @@
 // 가설 지표 이벤트 (plan.md §9) — events 테이블에 직접 insert (RLS: 내 행만, 수정·삭제 불가)
+import { Platform } from 'react-native';
+
 import { supabase } from './supabase';
 
 export type EventName =
@@ -23,15 +25,23 @@ export function logSettingChanged(key: string, from: unknown, to: unknown) {
   logEvent('setting_changed', { key, from, to });
 }
 
+/** 어느 앱에서 남긴 이벤트인지 (plan.md §11.1 지표 구분) — props.platform: ios | web | android. DB 변경 없음 */
+export const PLATFORM = Platform.OS;
+
 export async function logEvent(name: EventName, props: Record<string, unknown> = {}, clientTs = new Date()) {
-  const { error } = await supabase.from('events').insert({ name, props, client_ts: clientTs.toISOString() });
+  const { error } = await supabase
+    .from('events')
+    .insert({ name, props: { platform: PLATFORM, ...props }, client_ts: clientTs.toISOString() });
   if (error) console.warn('event', name, error.message);
   return !error;
 }
 
 export async function logEvents(rows: { name: string; props: Record<string, unknown>; client_ts: string }[]) {
   if (!rows.length) return true;
-  const { error } = await supabase.from('events').insert(rows);
+  // 공유 확장이 쌓은 이벤트(iOS만)도 같은 키로
+  const { error } = await supabase
+    .from('events')
+    .insert(rows.map((r) => ({ ...r, props: { platform: PLATFORM, ...r.props } })));
   if (error) console.warn('events', error.message);
   return !error;
 }
