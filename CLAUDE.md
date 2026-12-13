@@ -25,7 +25,7 @@
 - 원격 푸시 없음(iOS 무료 계정). 분석 완료는 홈 탭 배지로(검토 목록은 홈 버튼으로 들어가는 화면). 복습 알림은 `expo-notifications` 로컬 예약.
 - 백엔드: Supabase (Postgres + RLS, Auth 익명 로그인, Edge Functions, Storage), `supabase/`
 - Supabase 키: 새 키(publishable `sb_publishable_...` / secret `sb_secret_...`)를 쓴다. legacy anon·service_role 키는 쓰지 않는다. 새 키는 `apikey` 헤더로 보내고, Edge Function은 `verify_jwt`에만 기대지 말고 코드에서 호출자를 확인한다.
-- AI: Anthropic API, 모델 `claude-haiku-5-5`. 추출은 effort high 1회 호출, 채점 보조는 low. 프롬프트는 `supabase/functions/_shared/prompts/`에 버전과 함께.
+- AI: Anthropic API, 모델 `claude-haiku-5-5`. 추출은 effort medium 1회 호출(12/13 #28, 원래 high — 품질이 떨어지면 되돌림), 채점 보조·첫 AI 문제 생성은 low. AI 문제(c·e)는 저장 뒤 백그라운드로 만든다(analyze 출력에 없음). 프롬프트는 `supabase/functions/_shared/prompts/`에 버전과 함께.
 - 복습: `ts-fsrs`
 
 ## 확인

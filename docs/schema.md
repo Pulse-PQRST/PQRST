@@ -69,7 +69,7 @@
 | recommended, is_easy | 추천 여부 / 쉬운 단어(기본 접힘) |
 | senses jsonb | `[{meaning, in_context, matched_sense_id}]` — `in_context`만 기본 체크, `matched_sense_id`가 있으면 기존 뜻(재저장) |
 | context_sentence | 원문에서 표현이 쓰인 문장 (F4는 답변 속 문장) |
-| quiz_seed jsonb | AI 예문·빈칸 정답 후보 (저장 시 `quiz_items`로 옮김) |
+| quiz_seed jsonb | AI 예문·빈칸 정답 후보 (저장 시 `quiz_items`로 옮김) — **12/13 #28부터 안 채움**(AI 문제는 저장 뒤 생성), 다음 정리 때 삭제 |
 | origin | `ai` · `manual`(5-4 직접 입력) |
 | state | `pending` · `saved` · `discarded` |
 | edited | 사용자가 고쳤는지 (H2 지표) |
@@ -101,7 +101,7 @@
 | model_answer | 작문 모범 답안 |
 | status | `ready` · `used` · `retired` |
 | created_at, used_at | |
-- a·b·d는 저장 시점에 바로 생성(AI 호출 없음), c·e는 `analyze`가 첫 문제를 같이 만들고 사용 후 다음 문제를 백그라운드 생성.
+- a·b·d는 저장 시점에 바로 생성(AI 호출 없음), c·e는 ~~`analyze`가 첫 문제를 같이 만들고~~ **저장 직후 백그라운드에서 첫 문제를 만들고(12/13 #28)** 사용 후 다음 문제를 백그라운드 생성.
 
 ### quiz_sessions
 `id, user_id, local_date, started_at, completed_at, seen_count, composed_count, correct_count`

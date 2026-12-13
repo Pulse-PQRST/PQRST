@@ -124,9 +124,9 @@ PR은 쌓인 순서대로: `feat/db-migration-v1` → `main`, `feat/capture-func
            [Edge Function: capture] → 202 즉시 응답 → 시트 닫힘, 원래 앱 복귀
                      │ EdgeRuntime.waitUntil(analyze)
                      ▼
-           [analyze] Claude Haiku 5.5 (high, 1회)
+           [analyze] Claude Haiku 5.5 (medium, 1회 — 12/13 #28, 원래 high)
              입력: 원문/이미지 + 사용자 레벨 + 같은 표현의 기존 뜻 목록
-             출력: 후보 표현, 뜻(기존 뜻 ID 또는 새 뜻), 난이도, 예문, 빈칸 정답 후보
+             출력: 후보 표현, 뜻(기존 뜻 ID 또는 새 뜻), 난이도 — AI 문제는 저장 뒤 백그라운드(#28)
                      │
        중복 뜻 → F7(Again) · 자동 저장 켬 → 저장 · 끔 → 검토 탭 + 푸시
                      ▼
@@ -153,7 +153,7 @@ PR은 쌓인 순서대로: `feat/db-migration-v1` → `main`, `feat/capture-func
 | `ask` | F4 질문 → 답변 + 표현 후보 + 표현이 쓰인 문장 |
 | `import-llm` | F3 JSON 검증 후 검토 탭으로 (Haiku 호출 없음) |
 
-**문제 출제 시점** (은석 1차 댓글의 a~e 유형): 플래시카드·저장 문맥 빈칸·저장 문맥 작문(a, b, d)은 저장된 데이터로 바로 만들고, AI 예문 빈칸·작문(c, e)은 **저장할 때 `analyze`가 첫 문제를 같이 만들고, 그 문제를 풀고 나면 다음 문제를 백그라운드로 미리 생성**(1안). 자정 일괄 생성(2안)은 몰림, 퀴즈 시작 시 생성(3안)은 대기 시간 문제가 있어서요.
+**문제 출제 시점** (은석 1차 댓글의 a~e 유형): 플래시카드·저장 문맥 빈칸·저장 문맥 작문(a, b, d)은 저장된 데이터로 바로 만들고, AI 예문 빈칸·작문(c, e)은 ~~저장할 때 `analyze`가 첫 문제를 같이 만들고~~ → **12/13 #28: 저장 직후 백그라운드에서 첫 문제를 만들고**(analyze 응답을 줄여 검토 목록에 빨리 뜨게), **그 문제를 풀고 나면 다음 문제를 백그라운드로 미리 생성**(1안). 자정 일괄 생성(2안)은 몰림, 퀴즈 시작 시 생성(3안)은 대기 시간 문제가 있어서요.
 
 ### 3.3 백엔드 위치 결정 (12/13, 개발자 피드백 검토)
 
@@ -357,7 +357,7 @@ PQRST/
 | 25 | (12/13 15시) 홈 로딩 중 '–문제'가 보였다가 문제 없는 언어면 '오늘은 쉬어요'로 바뀌어 어색함 (#21 고친 것의 후속) | 로딩은 결과를 단정하지 않는 **회색 막대 두 줄**(같은 줄 높이 34·19) → 숫자든 빈 상태든 자연스럽게 바뀜 | A |
 | 26 | (12/13 15시) 저장 목록에서 언어를 바꿀 때 로딩 스피너 위치 | 스피너를 목록 맨 위(24pt 아래) → **빈 화면 아이콘 자리**(`LoadingBlock`)로. 빈 언어면 같은 자리에 아이콘이 뜸 | A |
 | 27 | (12/13 15시) 설정 학습 언어 목록에서 순서 바꾸기 → 홈·저장 목록 등 다른 화면 언어 순서에도 | §12-C #5와 같은 것 — `user_languages.position`(v2)에 저장, 홈 언어 시트·저장 목록 칩·설정이 이 순서. **순서 4에서**(v2 클라우드 적용 필요) | C |
-| 28 | (12/13 15시) 분석 3~12초가 김 — Vercel로 줄일 수 있나? | **Vercel로는 안 줄어듦** — 시간 대부분이 Haiku 생성(effort high 생각 + 후보·뜻·첫 문제 JSON)이고 서버 위치와 무관. 줄이는 법은 아래 G #28 | G |
+| 28 | (12/13 15시) 분석 3~12초가 김 — Vercel로 줄일 수 있나? | **Vercel로는 안 줄어듦**(시간 대부분이 Haiku 생성). **12/13 16시 결정: ① 첫 AI 문제 생성을 analyze에서 빼서 저장 뒤 백그라운드로 ② analyze effort high → medium** — §14.7 순서 3(`extract_v2`)에 합침 (아래 G #28) | G |
 | 29 | (12/13 15시 40분) 6-5 퀴즈 완료 화면에서 '오늘 퀴즈 끝 · 오늘 본 표현·만든 문장' / '틀린 문제 · 작문 피드백' / '오늘 본 표현' 세 덩어리가 구분이 안 됨 — 구분선·블록·간격 중 디자인 원칙으로 결정 | **간격 + 섹션 제목**(블록·구분선 안 씀). 원칙 2(기본 컴포넌트)와 9-5 설정의 '그룹 간격 넓힘' 결정과 같은 방식 (아래 B) | B |
 | + | (같은 스크린샷) 홈 탭 배지에 **'0'** 이 보임 | 0이면 배지를 그리지 않기 | A |
 
@@ -549,11 +549,18 @@ alter table public.profiles
 
 **#28 분석 시간 3~12초 (12/13 고난도 14문장: 단어 하나 3초, 문장 6~12초)**
 - Vercel로 옮겨도 거의 그대로: 시간은 Anthropic 쪽 생성 시간이 대부분. 우리 함수 → Anthropic 왕복은 한 번에 0.2초 안팎이라 호스팅 위치로 줄일 수 있는 건 1초 미만. Vercel 기본 리전(미국 동부)은 오히려 서울 DB와 멀어짐. 공유는 202로 바로 닫혀서 사용자가 기다리는 건 앱 안 입력·검토 목록뿐 (§3.3 결정 그대로)
-- 줄이는 법 (효과 큰 순):
-  1. **첫 AI 문제(빈칸·작문 시드)를 analyze 밖으로** — 지금은 후보마다 문제까지 한 응답에 만들어 출력 토큰이 큼. 후보·뜻만 먼저 저장(검토 목록에 바로 뜸) → 문제는 저장 뒤 백그라운드(`next_item`처럼). 체감 시간이 가장 많이 줄 것
-  2. **effort high → medium** — 생각 토큰이 줄어 빨라짐. 평가 세트(`eval-hard-words.sh` + 팀원 30개)로 품질 비교 후 결정
-  3. 시스템 프롬프트 캐시 — 입력 처리 시간이 조금 줄고 비용도 줄어듦
-- 먼저 할 일: `_shared/llm.ts`가 `llm_calls.latency_ms`·토큰을 기록하게(§13.6 순서 2) → 호출별(추출·뜻 매칭) 시간과 출력 토큰을 보고 1·2 중 고름
+- **12/13 16시 결정 (현우): ①·② 둘 다 함.** ③ 시스템 프롬프트 캐시는 효과가 작아 보류
+- **① 첫 AI 문제를 저장 뒤 백그라운드로**
+  - analyze(`extract_v2`) 출력에서 뜻별 `cloze`·`compose` 씨앗을 뺌 → 후보·뜻·난이도만. 출력 토큰이 줄어 검토 목록에 빨리 뜸. `candidates.quiz_seed`는 더 안 채움(칸은 다음 정리 때 삭제)
+  - 저장할 때(`/confirm`, analyze 안의 자동 저장·재저장 모두) 지금처럼 **AI 없이 만드는 문제는 바로**: 플래시카드(a)·저장 문맥 빈칸(b)·저장 문맥 작문(d)
+  - 응답 뒤 `EdgeRuntime.waitUntil`로 **AI 예문 빈칸(c)·작문(e) 첫 문제**: 그 저장에서 새로 생긴 뜻을 모아 **Haiku 1회(effort low)**, 뜻마다 c·e 하나씩 → `quiz_items`. 프롬프트 `quiz_items_v1`(새로, `next_item_v1`을 여러 뜻용으로), `llm_calls.fn = 'next_item'`
+  - 같이 하면 좋은 것: 이 호출에서 뜻마다 예문 1개를 같이 받아 플래시카드 앞면 예문으로 (`docs/questions.md` [F6] 플래시카드 예문 추천안 ②, 추가 호출 없음)
+  - 실패하면 AI 문제만 없음 — a·b·d는 이미 있고, 다음 `next_item`이 채움. 저장 응답은 그대로 빠름
+  - 저장 직후 바로 퀴즈를 열면 c·e가 아직 없을 수 있음(몇 초) → 그날 문제는 a·b·d로 나옴. 받아들임
+- **② analyze effort high → medium** (뜻 매칭 보조는 low 그대로)
+  - 상수 한 줄이라 되돌리기 쉬움. `eval-hard-words.sh`(14문장, 결과 `docs/questions.md` [analyze] 품질)와 팀원 30개로 high·medium을 비교해서 **놓친 단어·틀린 뜻이 늘면 high로 되돌림**
+- 측정: `_shared/llm.ts`가 `llm_calls.latency_ms`·토큰을 기록(§13.6 순서 2) → 바꾸기 전·후 analyze 시간 비교. 목표: 문장 하나 **5초 이하**
+- 순서: §14.7 순서 3(`extract_v2`·`analyze`·`confirm`·`grade`)에서 같이. 측정을 위해 §13.6 순서 2(`llm.ts` 기록)를 그 앞에
 
 **#15 표현을 입력하면 '실패' — 코드 버그 아님, API 키 문제 (12/13 확인)**
 - `captures` 최근 4건 모두 `failed`. 06:53·06:54 2건은 `llm_http_401`, 함수 로그에 Anthropic 응답 `authentication_error: invalid x-api-key`. 05:08 2건은 키가 없을 때(`llm_missing_api_key`)
@@ -626,7 +633,7 @@ alter table public.profiles
 | 2.6 ✅ 코드 | B #22 5-2 표현 고르기 뜻 문구·안내 줄 삭제·후보 행 한 줄 (12/13 추가) | 5-2에 개발 메모 문구 없음, 후보 행이 펼쳐도 한 줄이고 '뜻 N개'가 보임 |
 | 2.7 ✅ 코드 | A #23 ① 'N번 저장함' 캡처 단위로 세기 · G #24 토스트 하단(탭 막대·footer·키보드 위) (12/13 추가) | 뜻 2개 저장해도 '1번 저장함'. 토스트가 탭 막대·키보드·하단 버튼에 안 가림 |
 | 2.8 | B #29 6-5 결과 화면 섹션 간격·틀린 문제 행에 뜻 (12/13 추가) | 요약·틀린 문제·오늘 본 표현이 간격으로 갈라져 보임, 틀린 문제 행에 뜻이 보임 |
-| 3 ✅ 코드 · ⏳ 클라우드 적용 | C 마이그레이션 v2 `(high)` + `analyze` 레벨 조회 + §13.3 (`llm_calls`·권한 회수·`admin` 스키마) + #23 ② 다른 뜻 문맥 문장 null | 로컬 DB 테스트(RLS·기존 행 옮기기·권한 회수) 통과, 클라우드 적용, `schema.md` 갱신 |
+| 3 ✅ 코드 · ⏳ 클라우드 적용(§14.7 순서 5에서 v3와 같이) | C 마이그레이션 v2 `(high)` + `analyze` 레벨 조회 + §13.3 (`llm_calls`·권한 회수·`admin` 스키마) + #23 ② 다른 뜻 문맥 문장 null | 로컬 DB 테스트(RLS·기존 행 옮기기·권한 회수) 통과, 클라우드 적용, `schema.md` 갱신 |
 | 4 | C·D 화면 (0-2 언어별, 설정 언어·레벨·알림 시간·받지 않을 시간) | 앱 재설치 없이 설정이 DB에서 다시 불러와짐, 알림 예약 목록이 설정과 맞음 |
 | 5 | E 슬라이더 | 6칸 이동, 손 뗀 값이 홈 '오늘의 퀴즈' 문제 수에 반영 |
 | 6 | H #19 `define` 함수 + 5-4 연결 (`llm_calls` 기록이 있어야 해서 순서 3 뒤) | 후보에 없는 표현을 직접 넣으면 뜻이 자동으로 채워짐, 실패 시 직접 입력으로 넘어감, `llm_calls`에 `define` 행 |
@@ -823,7 +830,7 @@ create schema admin;   -- config.jsonc api.schemas에 'admin' 추가, usage·sel
 | `reading` | **뜻 단위** — 行 xíng(가다) / háng(줄·업종), 上手 じょうず / うわて. ja는 히라가나, zh는 성조 부호 병음, 그 밖 언어는 null |
 | `tip` | 뜻 단위. 쉬운 단어거나 필요 없으면 null |
 | `surface_number` | 넣지 않음 — 뜻이 아니라 문장 속 형태 정보이고 쓰는 곳 없음 |
-| `matched_sense_id`·`in_context`·문제 씨앗(`cloze`·`compose`) | **그대로 유지.** 제안안에서 빠져 있었지만 재저장(D1·F7)과 AI 문제(c·e)에 필요. `contextual_sense_ref`·`recommended_sense_ref`는 넣지 않고 `in_context` 하나 (확인할 것 1) |
+| `matched_sense_id`·`in_context`·문제 씨앗(`cloze`·`compose`) | `matched_sense_id`·`in_context`는 **그대로 유지**(재저장 D1·F7에 필요). `contextual_sense_ref`·`recommended_sense_ref`는 넣지 않고 `in_context` 하나 (확인할 것 1). **문제 씨앗 `cloze`·`compose`는 12/13 16시 #28 결정으로 출력에서 뺌** — 저장 뒤 백그라운드 생성(§12-G #28) |
 | `recommended`·`is_easy` | 그대로 (후보 단위) |
 | `_ko` 붙은 이름 | 안 씀. `meaning`·`translation`·`tip`은 `profiles.native_lang`으로 출력 (지금 프롬프트와 같음) |
 | 레벨 체계 | ja·zh도 **CEFR 하나** (JLPT·HSK 안 씀) — `user_languages.level`·적응형 레벨(§12-I)과 그대로 비교 |
@@ -850,12 +857,10 @@ create schema admin;   -- config.jsonc api.schemas에 'admin' 추가, usage·sel
         { "meaning": "역할", "reading": null, "cefr": "B1",
           "grammar": { "gender": "m", "article": "el" },
           "tip": "jugar un papel = 역할을 하다",
-          "in_context": true, "matched_sense_id": null,
-          "cloze": { "...": "지금과 같음" }, "compose": { "...": "지금과 같음" } },
+          "in_context": true, "matched_sense_id": null },   // cloze·compose 씨앗은 #28로 뺌 — 저장 뒤 생성
         { "meaning": "종이", "reading": null, "cefr": "A1",
           "grammar": { "gender": "m", "article": "el" },
-          "tip": null, "in_context": false, "matched_sense_id": "<기존 sense id>",
-          "cloze": null, "compose": null }
+          "tip": null, "in_context": false, "matched_sense_id": "<기존 sense id>" }
       ]
     }
   ]
@@ -918,10 +923,10 @@ v2(`20261213160000`)는 코드·로컬 테스트가 끝났고 클라우드 적�
 | --- | --- | --- |
 | 1 | 마이그레이션 v3 + DB 테스트 `(high)` | v1·v2·v3 테스트 전부 통과, 14.4 DB 테스트 통과 |
 | 2 | `text.ts` (NFKC·n-gram·`looseKey`·가나·병음) | deno 테스트: が≠か, たべる = 食べる(reading), xing2 = xíng, 中文 문장에서 n-gram으로 기존 표현 찾음 |
-| 3 | `extract_v2`·`analyze`·`confirm`·`grade` | deno 테스트 통과, 로컬에서 es·ja·zh 문장 하나씩 분석 → 검토 → 저장 |
+| 3 | `extract_v2`(씨앗 없이, effort **medium** — #28)·`analyze`·`confirm`(저장 뒤 첫 AI 문제 백그라운드 생성, `quiz_items_v1` — #28)·`grade` | deno 테스트 통과, 로컬에서 es·ja·zh 문장 하나씩 분석 → 검토 → 저장 |
 | 4 | 앱 select·표시 | 타입·린트 통과, 시뮬레이터에서 성 표기·읽기·tip·문맥 번역이 보임 |
 | 5 | 클라우드: 학습 데이터 비우기 → v2·v3 적용 → 함수 재배포 → 스모크 | `SMOKE_EXPECT_LLM=1` 스모크 PASS, 스키마 지문이 로컬과 같음 |
-| 6 | ja·zh 평가 문장 몇 개 (`eval-hard-words.sh`에 추가) | 읽기·뜻 매칭·채점(가나·병음) 결과를 `questions.md` [analyze] 품질에 기록 |
+| 6 | ja·zh 평가 문장 몇 개 (`eval-hard-words.sh`에 추가) | 읽기·뜻 매칭·채점(가나·병음) 결과를 `questions.md` [analyze] 품질에 기록 · #28: high·medium 분석 시간·품질 비교(`llm_calls.latency_ms`), 문장 하나 5초 이하 목표 |
 
 ### 14.8 확인할 것 (답 없으면 기본값대로)
 1. 원문에서 쓰인 뜻과 기본 체크할 뜻이 다른 경우가 있나? — 기본값: 없음, `in_context` 하나로 둘 다 처리
