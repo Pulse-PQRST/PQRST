@@ -195,8 +195,15 @@ select pg_temp.check('today_quiz: grammar · article(from grammar) · tip · con
 
 -- complete_quiz_session: definer (quiz_sessions update 회수 뒤에도 동작)
 insert into public.quiz_sessions (id, local_date) values ('5e550000-0000-0000-0000-000000000001', date '2026-12-13');
-select pg_temp.check('complete_quiz_session works for the owner',
-  (public.complete_quiz_session('5e550000-0000-0000-0000-000000000001') ->> 'streak_days')::int = 1);
+select public.complete_quiz_session('5e550000-0000-0000-0000-000000000001') as done1 \gset
+select pg_temp.check('complete_quiz_session works for the owner + returns level evaluation',
+  (:'done1'::jsonb ->> 'streak_days')::int = 1 and :'done1'::jsonb -> 'level' ->> 'reason' = 'not_auto');
+
+-- 적응형 레벨이 켜진 언어: 세션 완료가 evaluate_level을 부름 (채점 20개 미만 → not_enough_data)
+update public.user_languages set level_auto = true where lang = 'es';
+insert into public.quiz_sessions (id, local_date) values ('5e550000-0000-0000-0000-000000000002', date '2026-12-13');
+select pg_temp.check('complete_quiz_session runs evaluate_level for the current language',
+  public.complete_quiz_session('5e550000-0000-0000-0000-000000000002') -> 'level' ->> 'reason' = 'not_enough_data');
 
 -- 다른 사용자
 select pg_temp.act_as('bbbbbbbb-0000-0000-0000-000000000002');
@@ -219,7 +226,7 @@ delete from public.captures where id = 'c0000000-0000-0000-0000-000000000001';
 select pg_temp.check('capture delete: candidates gone, contexts.capture_id null',
   (select count(*) from public.candidates where capture_id = 'c0000000-0000-0000-0000-000000000001') = 0
   and (select capture_id is null from public.contexts x join public.senses s on s.id = x.sense_id where s.meaning = '수도'));
-delete from public.quiz_sessions where id = '5e550000-0000-0000-0000-000000000001';
+delete from public.quiz_sessions where id in ('5e550000-0000-0000-0000-000000000001', '5e550000-0000-0000-0000-000000000002');
 delete from public.senses where id = :'papel_sense';
 select pg_temp.check('sense delete cascades: cards · quiz_items · contexts',
   (select count(*) from public.cards where sense_id = :'papel_sense')

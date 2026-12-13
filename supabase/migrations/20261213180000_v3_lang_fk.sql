@@ -441,6 +441,8 @@ grant execute on function public.today_quiz(integer) to authenticated;
 
 
 -- 5-4. complete_quiz_session — security definer (quiz_sessions update 권한을 회수해서). 소유 확인은 auth.uid()
+--   + 적응형 레벨(§12-I ②): 세션이 끝나면 지금 언어로 evaluate_level 한 번 → 결과를 'level'로 같이 돌려줌
+--     (앱은 세션 완료를 이 RPC로 하므로 /grade 대신 여기서 부른다. 같은 날 두 번째 세션도 평가 — 쿨다운이 막음)
 create or replace function public.complete_quiz_session(p_session_id uuid)
 returns jsonb
 language plpgsql
@@ -452,6 +454,8 @@ declare
   v_s      public.quiz_sessions;
   v_streak integer;
   v_first  boolean;
+  v_lang   text;
+  v_level  jsonb;
 begin
   if v_uid is null then
     raise exception 'not_authenticated' using errcode = '42501';
@@ -470,7 +474,7 @@ begin
       else 1 end,
     last_study_date = greatest(coalesce(p.last_study_date, v_s.local_date), v_s.local_date)
   where p.id = v_uid
-  returning streak_days into v_streak;
+  returning streak_days, target_lang into v_streak, v_lang;
 
   v_first := not exists (
     select 1 from public.quiz_sessions
@@ -481,8 +485,13 @@ begin
     'session_id', v_s.id, 'local_date', v_s.local_date, 'seen', v_s.seen_count,
     'composed', v_s.composed_count, 'correct', v_s.correct_count, 'first_today', v_first));
 
+  if v_lang is not null then
+    v_level := public.evaluate_level(v_uid, v_lang);
+  end if;
+
   return jsonb_build_object('seen_count', v_s.seen_count, 'composed_count', v_s.composed_count,
-                            'correct_count', v_s.correct_count, 'streak_days', v_streak);
+                            'correct_count', v_s.correct_count, 'streak_days', v_streak,
+                            'level', coalesce(v_level, jsonb_build_object('changed', false)));
 end;
 $$;
 revoke execute on function public.complete_quiz_session(uuid) from public, anon;

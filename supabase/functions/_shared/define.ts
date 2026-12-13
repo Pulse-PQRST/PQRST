@@ -1,0 +1,77 @@
+// 5-4 직접 입력 → 뜻 하나 (plan.md §12-H #19). Haiku 5.5 effort low, llm_calls fn 'define'
+//   결과는 /confirm Selection의 senses[].details로 그대로 돌아온다 (_shared/confirm.ts SenseDetails)
+import type { CallClaude } from "./anthropic.ts";
+import { cleanGrammar, type SenseDetails } from "./confirm.ts";
+import * as p from "./prompts/define_v1.ts";
+
+export class DefineError extends Error {
+  constructor(readonly status: number, readonly code: string) {
+    super(code);
+  }
+}
+
+export interface DefineRequest {
+  expression: string;
+  sentence: string | null;
+  lang: string;
+}
+
+export interface DefineResult {
+  expression: string;
+  base_form: string | null;
+  meaning: string;
+  details: SenseDetails;
+}
+
+const LEVELS = ["A1", "A2", "B1", "B2", "C1", "C2"];
+
+export function parseDefineRequest(body: unknown): DefineRequest {
+  // deno-lint-ignore no-explicit-any
+  const b = body as any;
+  const expression = typeof b?.expression === "string" ? b.expression.trim().slice(0, 100) : "";
+  if (!expression) throw new DefineError(400, "empty_expression");
+  const lang = typeof b?.lang === "string" && /^[a-z]{2}$/.test(b.lang) ? b.lang : "";
+  if (!lang) throw new DefineError(400, "invalid_lang");
+  const sentence = typeof b?.sentence === "string" && b.sentence.trim() ? b.sentence.trim().slice(0, 500) : null;
+  return { expression, sentence, lang };
+}
+
+export async function define(
+  req: DefineRequest,
+  ctx: { level: string; nativeLang: string; userId: string },
+  claude: CallClaude,
+): Promise<DefineResult> {
+  const input: p.DefineInput = {
+    targetLang: req.lang,
+    nativeLang: ctx.nativeLang,
+    level: ctx.level,
+    expression: req.expression,
+    sentence: req.sentence,
+  };
+  const res = await claude({
+    system: p.buildSystem(input),
+    content: [{ type: "text", text: p.buildUserText(input) }],
+    schema: p.SCHEMA,
+    effort: "low",
+    maxTokens: 2000,
+    log: { fn: "define", userId: ctx.userId, promptVersion: p.PROMPT_VERSION },
+  });
+  // deno-lint-ignore no-explicit-any
+  const j = res.json as any;
+  const s = (v: unknown, max = 200) => (typeof v === "string" && v.trim() ? v.trim().slice(0, max) : null);
+  const meaning = s(j?.meaning);
+  if (!meaning) throw new DefineError(422, "no_meaning");
+  const needsReading = req.lang === "ja" || req.lang === "zh";
+  return {
+    expression: req.expression,
+    base_form: s(j?.base_form, 100),
+    meaning,
+    details: {
+      reading: needsReading ? s(j?.reading, 100) : null,
+      cefr: LEVELS.includes(j?.cefr) ? j.cefr : null,
+      grammar: cleanGrammar(j?.grammar),
+      tip: s(j?.tip),
+      pos: s(j?.pos, 20),
+    },
+  };
+}

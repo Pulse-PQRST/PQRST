@@ -520,6 +520,12 @@
       "verify_jwt": false,
       "import_map": "./functions/grade/deno.json",
       "entrypoint": "./functions/grade/index.ts"
+    },
+    "define": {
+      "enabled": true,
+      "verify_jwt": false,
+      "import_map": "./functions/define/deno.json",
+      "entrypoint": "./functions/define/index.ts"
     }
   }
 }
