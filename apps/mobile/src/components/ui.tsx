@@ -407,7 +407,14 @@ export function Card({
       <Pressable
         onPress={onPress}
         accessibilityRole="button"
-        style={({ pressed }) => [styles.card, look, pressed && { opacity: 0.6 }, style]}
+        // 눌림은 투명도 대신 바탕색으로 — 카드가 항상 불투명해서 Swipeable 뒤의 '삭제' 버튼이 비치지 않음 (plan.md §12-A #20)
+        //   style의 backgroundColor보다 뒤에 둬서 눌림 색이 이김
+        style={({ pressed }) => [
+          styles.card,
+          look,
+          style,
+          pressed && { backgroundColor: tone === 'fill' ? c.fillPressed : c.fill },
+        ]}
       >
         {children}
       </Pressable>

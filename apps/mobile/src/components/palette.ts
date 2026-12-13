@@ -11,6 +11,7 @@ export const LIGHT = {
   fill: '#f5f5f5', // 카드·입력창 바탕
   fill2: '#f5f5f5', // 시트·팝업 안 카드 (라이트는 시트가 흰색이라 fill과 같음)
   sheet: '#ffffff', // 바텀시트·팝업 바탕
+  fillPressed: '#ebebeb', // fill 카드를 누르는 동안 (불투명 — 뒤가 비치지 않게)
   bg: '#ffffff',
   inverse: '#1a1a1a',
   inverseText: '#ffffff',
@@ -32,6 +33,7 @@ export const DARK: Colors = {
   fill: '#1c1c1e',
   fill2: '#2c2c2e',
   sheet: '#1c1c1e',
+  fillPressed: '#3a3a3c',
   bg: '#000000',
   inverse: '#f2f2f2',
   inverseText: '#111111',
