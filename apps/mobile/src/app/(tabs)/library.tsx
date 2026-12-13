@@ -17,6 +17,7 @@ import {
 } from '@/lib/library';
 import { usePrefs } from '@/lib/prefs';
 import { languageOf, learningLangs, useProfile } from '@/lib/profile';
+import { errorMessage } from '@/lib/errors';
 
 export default function Library() {
   const c = useColors();
@@ -39,7 +40,7 @@ export default function Library() {
               setList(l);
               setError(null);
             })
-            .catch((e) => setError(e instanceof Error ? e.message : String(e)))
+            .catch((e) => setError(errorMessage(e)))
         : Promise.resolve(),
     [lang],
   );

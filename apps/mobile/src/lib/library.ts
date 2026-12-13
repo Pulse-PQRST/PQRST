@@ -9,6 +9,7 @@ interface SenseRow {
   pos: string | null;
   deleted_at: string | null;
   cards: { due: string; reps: number } | { due: string; reps: number }[] | null;
+  contexts: { sentence: string | null; saved_at: string }[] | null;
 }
 
 export interface LibraryExpression {
@@ -36,16 +37,25 @@ function cardsOf(s: SenseRow) {
   return Array.isArray(s.cards) ? s.cards : [s.cards];
 }
 
-const LIST_COLUMNS =
-  'id, text, base_form, created_at, updated_at, senses(id, meaning, article, pos, deleted_at, cards(due, reps)), contexts(sentence, saved_at)';
+// contexts는 senses 아래에서 가져온다 — contexts → expressions로 바로 가는 FK가 없어서(senses 복합 FK만)
+//   expressions(…, contexts(…))는 PostgREST가 400을 준다 (plan.md §12-A #4). 앱에서 표현 단위로 펼침
+//   이 select를 바꾸면 supabase/scripts/smoke-capture.sh의 '앱 select' 단계도 같이 바꾼다
+export const LIST_COLUMNS =
+  'id, text, base_form, created_at, updated_at, senses(id, meaning, article, pos, deleted_at, cards(due, reps), contexts(sentence, saved_at))';
+
+/** 뜻별 문맥을 표현 단위로 — 최근 저장이 먼저. 지운 뜻의 문맥도 'N번 저장함'에 들어간다(지금까지와 같음) */
+function flattenContexts<C extends { saved_at: string }>(senses: { contexts: C[] | null }[]): C[] {
+  return senses.flatMap((s) => s.contexts ?? []).sort((a, b) => b.saved_at.localeCompare(a.saved_at));
+}
 
 function toLibrary(rows: unknown[]): LibraryExpression[] {
-  return (rows as (Omit<LibraryExpression, 'senses' | 'nextDue'> & { senses: SenseRow[] })[]).map((e) => {
+  return (rows as (Omit<LibraryExpression, 'senses' | 'contexts' | 'nextDue'> & { senses: SenseRow[] })[]).map((e) => {
     const senses = e.senses.filter((s) => !s.deleted_at);
     const dues = senses.flatMap((s) => cardsOf(s).map((c) => c.due)).sort();
     return {
       ...e,
       senses: senses.map(({ id, meaning, article, pos }) => ({ id, meaning, article, pos })),
+      contexts: flattenContexts(e.senses),
       nextDue: dues[0] ?? null,
     };
   });
@@ -63,8 +73,10 @@ export async function fetchLibrary(lang: string): Promise<LibraryExpression[]> {
   return toLibrary(data ?? []);
 }
 
-/** 홈 '최근 저장' */
-export async function fetchRecent(lang: string, limit = 3): Promise<LibraryExpression[]> {
+export const RECENT_LIMIT = 5;
+
+/** 홈 '최근 저장' 5개 + '전체 보기' (plan.md §12-A #11) */
+export async function fetchRecent(lang: string, limit = RECENT_LIMIT): Promise<LibraryExpression[]> {
   const { data, error } = await supabase
     .from('expressions')
     .select(LIST_COLUMNS)
@@ -204,20 +216,27 @@ export interface ExpressionDetail {
   contexts: DetailContext[];
 }
 
+// 목록과 같은 이유로 contexts는 senses 아래에서 (plan.md §12-A #4)
+export const DETAIL_COLUMNS =
+  'id, text, base_form, lang, created_at, ' +
+  'senses(id, meaning, article, pos, cefr_level, created_by, created_at, deleted_at, cards(due, reps), ' +
+  'contexts(id, sense_id, sentence, source, source_app, saved_at))';
+
 export async function fetchExpression(id: string): Promise<ExpressionDetail | null> {
   const { data, error } = await supabase
     .from('expressions')
-    .select(
-      'id, text, base_form, lang, created_at, ' +
-        'senses(id, meaning, article, pos, cefr_level, created_by, created_at, deleted_at, cards(due, reps)), ' +
-        'contexts(id, sense_id, sentence, source, source_app, saved_at)',
-    )
+    .select(DETAIL_COLUMNS)
     .eq('id', id)
     .maybeSingle();
   if (error) throw error;
   if (!data) return null;
-  const d = data as unknown as Omit<ExpressionDetail, 'senses'> & {
-    senses: (SenseRow & { cefr_level: string | null; created_by: string; created_at: string })[];
+  const d = data as unknown as Omit<ExpressionDetail, 'senses' | 'contexts'> & {
+    senses: (Omit<SenseRow, 'contexts'> & {
+      cefr_level: string | null;
+      created_by: string;
+      created_at: string;
+      contexts: DetailContext[] | null;
+    })[];
   };
   return {
     ...d,
@@ -237,7 +256,7 @@ export async function fetchExpression(id: string): Promise<ExpressionDetail | nu
           reps: card?.reps ?? 0,
         };
       }),
-    contexts: [...d.contexts].sort((a, b) => b.saved_at.localeCompare(a.saved_at)),
+    contexts: flattenContexts(d.senses),
   };
 }
 

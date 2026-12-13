@@ -4,6 +4,7 @@ import { createContext, type ReactNode, useCallback, useContext, useEffect, useM
 import { AppState } from 'react-native';
 
 import { type Capture, fetchInbox, inboxState, needsAttention } from './review';
+import { errorMessage } from './errors';
 
 interface InboxValue {
   captures: Capture[];
@@ -37,7 +38,7 @@ export function InboxProvider({ children }: { children: ReactNode }) {
         setCaptures(list);
         setError(null);
       })
-      .catch((e) => setError(e instanceof Error ? e.message : String(e)))
+      .catch((e) => setError(errorMessage(e)))
       .finally(() => {
         inFlight.current = false;
         setLoading(false);

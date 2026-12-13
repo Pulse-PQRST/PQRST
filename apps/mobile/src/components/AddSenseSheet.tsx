@@ -3,6 +3,7 @@ import { useState } from 'react';
 
 import { Button, ErrorText, Input, Sheet, T } from '@/components/ui';
 import { addSense } from '@/lib/library';
+import { errorMessage } from '@/lib/errors';
 
 export function AddSenseSheet({
   expressionId,
@@ -36,7 +37,7 @@ export function AddSenseSheet({
       close();
       onAdded();
     } catch (e) {
-      setError(e instanceof Error ? e.message : '추가하지 못했어요');
+      setError(errorMessage(e, '추가하지 못했어요'));
     } finally {
       setBusy(false);
     }

@@ -6,7 +6,7 @@
 #
 # 하는 일: 익명 가입 → 학습 언어 es → 앱 안 텍스트 → capture token 발급 → 공유 텍스트
 #          → 잘못된 토큰 401 → 내 captures 목록 → 분석 끝날 때까지 대기 → /analyze 다시 시도
-#          → /confirm 직접 입력 → today_quiz. 필요: curl, jq
+#          → /confirm 직접 입력 → 앱 저장 목록·상세 select → today_quiz. 필요: curl, jq, perl
 #   ANTHROPIC_API_KEY가 함수에 없으면 분석은 failed(llm_missing_api_key)로 끝나는 게 정상.
 #   SMOKE_EXPECT_LLM=1이면 분석 성공(done·duplicate)을 요구한다.
 set -euo pipefail
@@ -146,6 +146,26 @@ code=$(curl -sS -o /tmp/smoke.out -w '%{http_code}' -X POST "$API/functions/v1/c
   -H "apikey: $KEY" -H "authorization: Bearer $JWT" -H 'content-type: application/json' \
   -d "{\"capture_id\":\"$INAPP_ID\",\"items\":[{\"expression\":\"pasar\",\"context_sentence\":\"¿Me pasas la papa, papá?\",\"senses\":[{\"meaning\":\"건네주다\"}]}]}")
 expect 200 "$code" "$(jq -c '.items[0] | {expression, outcome}' /tmp/smoke.out)"
+
+step "앱이 쓰는 저장 목록·표현 상세 select 그대로 (apps/mobile/src/lib/library.ts) — 400이면 실패"
+# select 문자열은 library.ts에서 직접 읽는다 → 앱 select를 바꿔도 스모크가 같이 따라감 (plan.md §12-A #4)
+LIB="$(dirname "$0")/../../apps/mobile/src/lib/library.ts"
+cols() { perl -0ne 'if (/export const '"$1"' =\s*((?:\x27[^\x27]*\x27\s*\+?\s*)+);/) { $x=$1; $x=~s/\x27\s*\+\s*\x27//g; $x=~s/\x27//g; print $x }' "$LIB"; }
+LIST_COLS=$(cols LIST_COLUMNS); DETAIL_COLS=$(cols DETAIL_COLUMNS)
+[[ -n "$LIST_COLS" && -n "$DETAIL_COLS" ]] || { echo "FAIL: library.ts에서 LIST_COLUMNS·DETAIL_COLUMNS를 못 읽음"; exit 1; }
+code=$(curl -sS -o /tmp/smoke.out -w '%{http_code}' -G "$API/rest/v1/expressions" \
+  -H "apikey: $KEY" -H "authorization: Bearer $JWT" \
+  --data-urlencode "select=$LIST_COLS" --data-urlencode 'lang=eq.es' --data-urlencode 'deleted_at=is.null' \
+  --data-urlencode 'order=created_at.desc')
+expect 200 "$code" "$(jq -c '[.[] | {text, contexts: ([.senses[].contexts | length] | add)}]' /tmp/smoke.out)"
+n=$(jq length /tmp/smoke.out); [[ "$n" -ge 2 ]] || { echo "FAIL: 저장 목록 $n개 (2개 이상이어야)"; exit 1; }
+ctx=$(jq '[.[] | select(.text == "papá") | .senses[].contexts | length] | add // 0' /tmp/smoke.out)
+[[ "$ctx" -ge 1 ]] || { echo "FAIL: papá 문맥이 senses 아래에 없음"; exit 1; }
+EXPR_ID=$(jq -r '.[] | select(.text == "papá") | .id' /tmp/smoke.out | head -1)
+code=$(curl -sS -o /tmp/smoke.out -w '%{http_code}' -G "$API/rest/v1/expressions" \
+  -H "apikey: $KEY" -H "authorization: Bearer $JWT" \
+  --data-urlencode "select=$DETAIL_COLS" --data-urlencode "id=eq.$EXPR_ID")
+expect 200 "$code" "$(jq -c '.[0] | {text, senses: (.senses | length)}' /tmp/smoke.out)"
 
 step "today_quiz (저장한 표현이 문제로)"
 Q=$(curl -sS -X POST "$API/rest/v1/rpc/today_quiz" -H "apikey: $KEY" -H "authorization: Bearer $JWT" \

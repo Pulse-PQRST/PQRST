@@ -15,6 +15,7 @@ import {
   sourceLabel,
   updateSenseMeaning,
 } from '@/lib/library';
+import { errorMessage } from '@/lib/errors';
 
 export default function EditExpression() {
   const { id } = useLocalSearchParams<{ id: string }>();
@@ -35,7 +36,7 @@ export default function EditExpression() {
             setOpen((o) => o ?? d.senses[0]?.id ?? null);
           }
         })
-        .catch((e) => setError(e instanceof Error ? e.message : String(e))),
+        .catch((e) => setError(errorMessage(e))),
     [id],
   );
 
@@ -53,7 +54,7 @@ export default function EditExpression() {
       for (const s of changed) await updateSenseMeaning(s.id, meanings[s.id]);
       router.back();
     } catch (e) {
-      setError(e instanceof Error ? e.message : '저장하지 못했어요');
+      setError(errorMessage(e, '저장하지 못했어요'));
       setSaving(false);
     }
   };

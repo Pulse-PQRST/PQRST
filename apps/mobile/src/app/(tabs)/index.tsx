@@ -21,7 +21,6 @@ import {
   Radio,
   Sheet,
   T,
-  Toast,
   useColors,
   useToast,
 } from '@/components/ui';
@@ -34,7 +33,7 @@ import {
   TEXT_MAX_CHARS,
 } from '@/lib/capture-client';
 import { useInbox } from '@/lib/inbox';
-import { dueLabel, fetchRecent, type LibraryExpression, meaningsLine } from '@/lib/library';
+import { dueLabel, fetchRecent, type LibraryExpression, meaningsLine, RECENT_LIMIT } from '@/lib/library';
 import { usePrefs } from '@/lib/prefs';
 import { languageOf, learningLangs, useProfile } from '@/lib/profile';
 import { fetchTodayQuiz, localDate } from '@/lib/quiz';
@@ -97,7 +96,6 @@ export default function Home() {
           </Pressable>
         </View>
       }
-      overlay={<Toast message={toast.message} onHide={toast.hide} bottom={24} />}
     >
       {/* streak */}
       <Card tone="fill" style={styles.streak}>
@@ -156,16 +154,31 @@ export default function Home() {
         {recent === null ? (
           <ActivityIndicator style={{ alignSelf: 'flex-start', marginTop: 8 }} />
         ) : recent.length ? (
-          recent.map((e, i) => (
-            <ListItem
-              key={e.id}
-              title={e.base_form ?? e.text}
-              sub={meaningsLine(e.senses)}
-              meta={dueLabel(e.nextDue)}
-              divider={i < recent.length - 1}
-              onPress={() => router.push({ pathname: '/expression/[id]', params: { id: e.id } })}
-            />
-          ))
+          <>
+            {recent.map((e, i) => (
+              <ListItem
+                key={e.id}
+                title={e.base_form ?? e.text}
+                sub={meaningsLine(e.senses)}
+                meta={dueLabel(e.nextDue)}
+                divider={i < recent.length - 1}
+                onPress={() => router.push({ pathname: '/expression/[id]', params: { id: e.id } })}
+              />
+            ))}
+            {/* 5개가 꽉 차면 더 있을 수 있음 → 저장 목록 탭으로 (plan.md §12-A #11) */}
+            {recent.length >= RECENT_LIMIT && (
+              <Pressable
+                onPress={() => router.navigate('/library')}
+                accessibilityRole="link"
+                hitSlop={8}
+                style={styles.seeAll}
+              >
+                <T v="meta" style={{ color: c.sub, fontSize: 14 }}>
+                  전체 보기 →
+                </T>
+              </Pressable>
+            )}
+          </>
         ) : (
           <T v="sub" style={{ marginTop: 4 }}>
             다른 앱에서 문장을 공유하면 여기에 쌓여요
@@ -298,5 +311,6 @@ const styles = StyleSheet.create({
   streak: { flexDirection: 'row', alignItems: 'center', padding: 20 },
   bigNumber: { fontSize: 28, fontWeight: '700', lineHeight: 34 },
   inputRow: { flexDirection: 'row', alignItems: 'center', gap: 8 },
+  seeAll: { minHeight: 44, justifyContent: 'center', alignSelf: 'flex-end' },
   send: { width: 46, height: 44, borderRadius: 999, alignItems: 'center', justifyContent: 'center' },
 });

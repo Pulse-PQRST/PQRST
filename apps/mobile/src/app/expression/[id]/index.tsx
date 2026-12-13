@@ -17,6 +17,7 @@ import {
   shortDate,
   sourceLabel,
 } from '@/lib/library';
+import { errorMessage } from '@/lib/errors';
 
 export default function ExpressionScreen() {
   const { id } = useLocalSearchParams<{ id: string }>();
@@ -30,7 +31,7 @@ export default function ExpressionScreen() {
     () =>
       fetchExpression(id)
         .then(setData)
-        .catch((e) => setError(e instanceof Error ? e.message : String(e))),
+        .catch((e) => setError(errorMessage(e))),
     [id],
   );
 
@@ -75,7 +76,7 @@ export default function ExpressionScreen() {
             await deleteExpression(data.id);
             router.back();
           } catch (e) {
-            setError(e instanceof Error ? e.message : String(e));
+            setError(errorMessage(e));
             setDeleting(false);
           }
         },

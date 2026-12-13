@@ -4,6 +4,7 @@ import { useEffect } from 'react';
 import { ActivityIndicator, AppState, Button, StyleSheet, Text, useColorScheme, View } from 'react-native';
 import { GestureHandlerRootView } from 'react-native-gesture-handler';
 
+import { ToastProvider } from '@/components/ui';
 import { AppOpenedTracker } from '@/lib/app-opened';
 import { InboxProvider } from '@/lib/inbox';
 import { PrefsProvider, usePrefs } from '@/lib/prefs';
@@ -19,11 +20,14 @@ export default function RootLayout() {
   return (
     <GestureHandlerRootView style={{ flex: 1 }}>
       <ThemeProvider value={scheme === 'dark' ? DarkTheme : DefaultTheme}>
-        <PrefsProvider>
-          <SessionProvider>
-            <Gate />
-          </SessionProvider>
-        </PrefsProvider>
+        {/* 토스트는 루트 하나 (plan.md §12-G). 네이티브 모달(퀴즈·편집) 위에는 안 보이므로 모달 안에서는 쓰지 않는다 */}
+        <ToastProvider>
+          <PrefsProvider>
+            <SessionProvider>
+              <Gate />
+            </SessionProvider>
+          </PrefsProvider>
+        </ToastProvider>
       </ThemeProvider>
     </GestureHandlerRootView>
   );

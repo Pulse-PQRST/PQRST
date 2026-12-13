@@ -39,10 +39,21 @@ function initialText(d: SharedData | null): string {
 export default function ShareSheet() {
   const dark = useColorScheme() === 'dark';
   const c = dark ? palette.dark : palette.light;
-  const data = useRef<SharedData | null>(null);
+  // 공유된 내용은 처음 렌더에서 한 번 읽고, 첫 화면(보내는 중 / 직접 고치기)도 여기서 정한다
+  //   — effect 안에서 setState를 바로 부르지 않게 (react-hooks/set-state-in-effect)
+  const [shared] = useState(() => {
+    const d = getSharedData();
+    const t = initialText(d);
+    return { data: d, image: d?.images?.[0], text: t, over: charCount(t) > TEXT_MAX_CHARS };
+  });
   const clientId = useRef(newClientId());
-  const [text, setText] = useState('');
-  const [phase, setPhase] = useState<Phase>({ kind: 'sending' });
+  const [text, setText] = useState(() => (!shared.image && shared.over ? shared.text : ''));
+  const [phase, setPhase] = useState<Phase>(() => {
+    if (shared.image) return { kind: 'sending' };
+    if (!shared.text) return { kind: 'edit', reason: 'no_text' };
+    if (shared.over) return { kind: 'edit', reason: 'over_limit' };
+    return { kind: 'sending' };
+  });
 
   const finish = (result: CaptureResult, kind: 'text' | 'image', resend: () => void) => {
     if (result.ok) {
@@ -78,27 +89,16 @@ export default function ShareSheet() {
   };
 
   useEffect(() => {
-    const d = getSharedData();
-    data.current = d;
-    const image = d?.images?.[0];
-    const t = initialText(d);
+    const { data: d, image, text: t, over } = shared;
     queueEvent('share_opened', {
       kind: image ? 'image' : 'text',
       chars: image ? null : charCount(t),
       has_url: !!(d?.url || d?.webpageUrl),
     });
 
-    if (image) {
-      sendImage(image);
-    } else if (!t) {
-      setPhase({ kind: 'edit', reason: 'no_text' });
-    } else if (charCount(t) > TEXT_MAX_CHARS) {
-      queueEvent('share_over_limit', { chars: charCount(t) });
-      setText(t);
-      setPhase({ kind: 'edit', reason: 'over_limit' });
-    } else {
-      sendText(t);
-    }
+    if (image) sendImage(image);
+    else if (t && over) queueEvent('share_over_limit', { chars: charCount(t) });
+    else if (t) sendText(t);
     // 처음 한 번만
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);

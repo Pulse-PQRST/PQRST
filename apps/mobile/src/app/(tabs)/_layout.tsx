@@ -13,7 +13,8 @@ export default function TabsLayout() {
       <NativeTabs.Trigger name="index">
         <NativeTabs.Trigger.Label>홈</NativeTabs.Trigger.Label>
         <NativeTabs.Trigger.Icon sf="house" />
-        <NativeTabs.Trigger.Badge hidden={attentionCount === 0}>{String(attentionCount)}</NativeTabs.Trigger.Badge>
+        {/* hidden={count === 0}이 시뮬레이터에서 '0'을 그대로 그려서 0이면 아예 안 넣는다 (plan.md §12-A) */}
+        {attentionCount > 0 && <NativeTabs.Trigger.Badge>{String(attentionCount)}</NativeTabs.Trigger.Badge>}
       </NativeTabs.Trigger>
       <NativeTabs.Trigger name="library">
         <NativeTabs.Trigger.Label>저장 목록</NativeTabs.Trigger.Label>

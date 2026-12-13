@@ -46,6 +46,7 @@ import {
   retryAnalysis,
   type Selection,
 } from '@/lib/review';
+import { errorMessage } from '@/lib/errors';
 
 interface SenseDraft {
   key: string;
@@ -150,7 +151,7 @@ export default function CaptureDetail() {
     () =>
       fetchCapture(id)
         .then(setCapture)
-        .catch((e) => setError(e instanceof Error ? e.message : String(e))),
+        .catch((e) => setError(errorMessage(e))),
     [id],
   );
 
@@ -277,7 +278,7 @@ function Picker({
       if (items.some((i) => i.outcome !== 'new')) setResult(items);
       else onClose({ saved: items.length });
     } catch (e) {
-      setSaveError(e instanceof Error ? e.message : '저장하지 못했어요.');
+      setSaveError(errorMessage(e, '저장하지 못했어요.'));
     } finally {
       setSaving(false);
     }

@@ -173,15 +173,23 @@ export function relativeTime(iso: string, now = Date.now()): string {
   return `${Math.round(h / 24)}일 전`;
 }
 
+/** 실패 이유 한 줄 (plan.md §12-G #15) — 사용자에게 키·코드 이름은 보여주지 않는다 */
 export function errorText(code: string | null): string {
-  switch (code) {
-    case 'no_expressions':
-      return '저장할 표현을 찾지 못했어요.';
-    case 'unsupported_image_type':
-      return '이 이미지는 읽을 수 없어요.';
-    case 'llm_missing_api_key':
-      return '분석 서버 설정이 안 돼 있어요. (개발: ANTHROPIC_API_KEY)';
-    default:
-      return '분석하지 못했어요.';
-  }
+  if (!code) return '분석하지 못했어요.';
+  if (code === 'no_expressions') return '저장할 표현을 찾지 못했어요.';
+  if (code === 'unsupported_image_type') return '이 이미지는 읽을 수 없어요.';
+  // 키가 없거나 거절됨(401·403) → 사용자가 할 수 있는 게 없음
+  if (code === 'llm_missing_api_key' || code === 'llm_http_401' || code === 'llm_http_403')
+    return '서버 설정 문제로 분석하지 못했어요.';
+  // 시간 초과·네트워크·과부하·하루 예산 상한 → 다시 시도하면 될 수 있음
+  if (
+    code === 'llm_network' ||
+    code === 'llm_budget_exceeded' ||
+    code === 'llm_http_408' ||
+    code === 'llm_http_429' ||
+    /^llm_http_5\d\d$/.test(code) ||
+    code.includes('timeout')
+  )
+    return '잠시 뒤 다시 시도해 주세요.';
+  return '분석하지 못했어요.';
 }

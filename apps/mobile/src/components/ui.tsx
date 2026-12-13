@@ -2,9 +2,11 @@
 //   흑백 + 상태색(정답·완료 = success, 오답·실패 = error)만. 간격 단위 4, 화면 좌우 20
 //   버튼 52 · 입력창 48 · 칩 32 · 리스트 행 68 · radius 4/8/12/999 · 카드 안쪽 16
 import { SymbolView, type SymbolViewProps } from 'expo-symbols';
-import { type ReactNode, useEffect, useState } from 'react';
+import { createContext, type ReactNode, useCallback, useContext, useEffect, useMemo, useRef, useState } from 'react';
 import {
   ActivityIndicator,
+  Animated,
+  Easing,
   KeyboardAvoidingView,
   Modal,
   Platform,
@@ -230,10 +232,13 @@ export function Page({
   const c = useColors();
   const insets = useSafeAreaInsets();
   const bottom = inTab ? 16 : Math.max(insets.bottom, 8) + 8;
+  // 탭 화면: react-native-screens 탭이 첫 ScrollView의 contentInsetAdjustmentBehavior를 automatic으로 바꿔서
+  //   탭 막대 높이만큼 아래 inset을 이미 넣는다 → 여기서 더 주면 끝 아래 빈 공간이 생김 (plan.md §12-A #11)
+  const scrollBottom = inTab ? 16 : bottom + 16;
   const body = scroll ? (
     <ScrollView
       style={{ flex: 1 }}
-      contentContainerStyle={[styles.content, !footer && { paddingBottom: bottom + 16 }, contentStyle]}
+      contentContainerStyle={[styles.content, !footer && { paddingBottom: scrollBottom }, contentStyle]}
       keyboardShouldPersistTaps="handled"
       automaticallyAdjustKeyboardInsets
     >
@@ -629,28 +634,67 @@ export function Dialog({ visible, children }: { visible: boolean; children: Reac
   );
 }
 
-/** 검정 토스트 + 상태 점(초록) — 2.2초 뒤 사라짐 */
-export function Toast({ message, onHide, bottom = 96 }: { message: string | null; onHide: () => void; bottom?: number }) {
-  const c = useColors();
-  useEffect(() => {
-    if (!message) return;
-    const t = setTimeout(onHide, 2200);
-    return () => clearTimeout(t);
-  }, [message, onHide]);
-  if (!message) return null;
+// ---------------------------------------------------------------------------
+// 토스트 — 화면 위쪽(상태 표시줄·Dynamic Island 아래)에서 내려오고 2.2초 뒤 올라감 (plan.md §12-G #14)
+//   아래쪽은 iOS 26 떠 있는 탭 막대·키보드에 가려져서 위로. 루트(app/_layout.tsx)의 ToastProvider 하나가 띄우고
+//   화면에서는 useToast().show('보냈어요') / show('…', 'error'). 화면을 옮겨도 끊기지 않음
+// ---------------------------------------------------------------------------
+export type ToastKind = 'success' | 'error';
+interface ToastState {
+  id: number;
+  message: string;
+  kind: ToastKind;
+}
+const ToastCtx = createContext<{ show: (message: string, kind?: ToastKind) => void }>({ show: () => {} });
+
+export const TOAST_MS = 2200;
+
+export function ToastProvider({ children }: { children: ReactNode }) {
+  const [toast, setToast] = useState<ToastState | null>(null);
+  const seq = useRef(0);
+  const show = useCallback((message: string, kind: ToastKind = 'success') => {
+    seq.current += 1;
+    setToast({ id: seq.current, message, kind });
+  }, []);
+  const value = useMemo(() => ({ show }), [show]);
   return (
-    <View pointerEvents="none" style={[styles.toastWrap, { bottom }]}>
-      <View style={[styles.toast, { backgroundColor: c.inverse }]} accessibilityLiveRegion="polite">
-        <View style={[styles.toastDot, { backgroundColor: c.success }]} />
-        <Text style={{ color: c.inverseText, fontSize: 14, fontWeight: '700' }}>{message}</Text>
-      </View>
-    </View>
+    <ToastCtx.Provider value={value}>
+      {children}
+      {toast && <ToastView key={toast.id} toast={toast} onDone={() => setToast((t) => (t?.id === toast.id ? null : t))} />}
+    </ToastCtx.Provider>
   );
 }
 
 export function useToast() {
-  const [message, setMessage] = useState<string | null>(null);
-  return { message, show: setMessage, hide: () => setMessage(null) };
+  return useContext(ToastCtx);
+}
+
+function ToastView({ toast, onDone }: { toast: ToastState; onDone: () => void }) {
+  const c = useColors();
+  const insets = useSafeAreaInsets();
+  const [anim] = useState(() => new Animated.Value(0));
+  useEffect(() => {
+    const seqAnim = Animated.sequence([
+      Animated.timing(anim, { toValue: 1, duration: 220, easing: Easing.out(Easing.cubic), useNativeDriver: true }),
+      Animated.delay(TOAST_MS),
+      Animated.timing(anim, { toValue: 0, duration: 180, easing: Easing.in(Easing.cubic), useNativeDriver: true }),
+    ]);
+    seqAnim.start(({ finished }) => finished && onDone());
+    return () => seqAnim.stop();
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
+  const translateY = anim.interpolate({ inputRange: [0, 1], outputRange: [-24, 0] });
+  return (
+    <Animated.View
+      pointerEvents="none"
+      style={[styles.toastWrap, { top: insets.top + 8, opacity: anim, transform: [{ translateY }] }]}
+    >
+      <View style={[styles.toast, { backgroundColor: c.inverse }]} accessibilityLiveRegion="polite" accessibilityRole="alert">
+        <View style={[styles.toastDot, { backgroundColor: toast.kind === 'error' ? c.error : c.success }]} />
+        <Text style={{ flex: 1, color: c.inverseText, fontSize: 14, fontWeight: '700' }}>{toast.message}</Text>
+      </View>
+    </Animated.View>
+  );
 }
 
 export function Center({ children }: { children: ReactNode }) {
@@ -726,7 +770,7 @@ const styles = StyleSheet.create({
   grabber: { width: 36, height: 4, borderRadius: 2, alignSelf: 'center', marginBottom: 4 },
   dialogDim: { flex: 1, alignItems: 'center', justifyContent: 'center', padding: 20 },
   dialog: { width: '100%', maxWidth: 340, borderRadius: 12, padding: 20, gap: 12 },
-  toastWrap: { position: 'absolute', left: 20, right: 20 },
+  toastWrap: { position: 'absolute', left: 20, right: 20, zIndex: 1000, elevation: 10 },
   toast: { minHeight: 49, borderRadius: 12, flexDirection: 'row', alignItems: 'center', gap: 8, paddingHorizontal: 16 },
   toastDot: { width: 8, height: 8, borderRadius: 4 },
   center: { flex: 1, alignItems: 'center', justifyContent: 'center', gap: 12, padding: 24 },

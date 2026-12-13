@@ -6,10 +6,10 @@ import { useCallback, useEffect, useState } from 'react';
 import { Pressable, RefreshControl, ScrollView, StyleSheet, Text, View } from 'react-native';
 import Swipeable from 'react-native-gesture-handler/ReanimatedSwipeable';
 
-import { Card, Center, Chip, ErrorText, T, Toast, TopBar, useColors, useToast } from '@/components/ui';
+import { Card, Center, Chip, ErrorText, T, TopBar, useColors, useToast } from '@/components/ui';
 import { useInbox } from '@/lib/inbox';
 import { sourceLabel } from '@/lib/library';
-import { type Capture, dismiss, type InboxState, inboxState, relativeTime, retryAnalysis } from '@/lib/review';
+import { type Capture, dismiss, errorText, type InboxState, inboxState, relativeTime, retryAnalysis } from '@/lib/review';
 
 export default function Review() {
   const c = useColors();
@@ -101,7 +101,6 @@ export default function Review() {
           </T>
         )}
       </ScrollView>
-      <Toast message={toast.message} onHide={toast.hide} bottom={40} />
     </View>
   );
 }
@@ -125,7 +124,7 @@ function Item({ capture, onChanged }: { capture: Capture; onChanged: () => void 
   const source = capture.source_app && capture.source !== 'share_text' ? capture.source_app : sourceLabel(capture.source);
   const text =
     state === 'failed'
-      ? '분석하지 못했어요'
+      ? errorText(capture.error)
       : (capture.raw_text ?? (capture.image_path ? '스크린샷 1장' : '')).replace(/\s+/g, ' ');
 
   const retry = async () => {

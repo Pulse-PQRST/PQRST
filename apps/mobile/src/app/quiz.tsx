@@ -35,6 +35,7 @@ import {
   type QuizItem,
   startSession,
 } from '@/lib/quiz';
+import { errorMessage } from '@/lib/errors';
 
 type Outcome = {
   item: QuizItem;
@@ -67,7 +68,7 @@ async function prepare(size: number): Promise<Prepared> {
     ]);
     return { kind: 'ready', items, reps, sessionId };
   } catch (e) {
-    return { kind: 'error', message: e instanceof Error ? e.message : String(e) };
+    return { kind: 'error', message: errorMessage(e) };
   }
 }
 
@@ -112,7 +113,7 @@ export default function Quiz() {
       refreshProfile(); // streak·마지막 학습일 → 알림 다시 예약 (오늘 재촉 알림 취소)
       setPhase({ kind: 'done', outcomes: [...outcomes.current] });
     } catch (e) {
-      setPhase({ kind: 'error', message: e instanceof Error ? e.message : String(e) });
+      setPhase({ kind: 'error', message: errorMessage(e) });
     }
   };
 
@@ -214,7 +215,7 @@ function Flashcard({ item, reps, sessionId, onNext }: QProps) {
       const result = await grade({ item, sessionId, selfRating: r, latencyMs: since(started.current) });
       onNext({ item, answer: null, rating: r, result });
     } catch (e) {
-      setError(e instanceof Error ? e.message : '저장하지 못했어요');
+      setError(errorMessage(e, '저장하지 못했어요'));
       setBusy(false);
     }
   };
@@ -287,7 +288,7 @@ function Cloze({ item, sessionId, onNext }: QProps) {
     try {
       setResult(await grade({ item, sessionId, answer: value, latencyMs: since(started.current) }));
     } catch (e) {
-      setError(e instanceof Error ? e.message : '채점하지 못했어요');
+      setError(errorMessage(e, '채점하지 못했어요'));
     } finally {
       setChecking(false);
     }
