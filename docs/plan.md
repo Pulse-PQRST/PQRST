@@ -1,6 +1,6 @@
 # MVP 개발·배포 계획 (가칭 PQRST / jupjup)
 
-- 작성: 2026-12-12 (토), 2차 피드백 반영본 · 12/13 백엔드 위치 결정(§3.3)·3차 피드백(§12)·4차 결정(§13 관리자 웹·운영 지표·비용) 추가 · 마감: **2026-12-19 (토)**
+- 작성: 2026-12-12 (토), 2차 피드백 반영본 · 12/13 백엔드 위치 결정(§3.3)·3차 피드백(§12)·4차 결정(§13 관리자 웹·운영 지표·비용)·5차 결정(§14 분석 출력·언어별 특성·FK 단순화) 추가 · 마감: **2026-12-19 (토)**
 - 기준: Notion「MVP 개발」(가설 H1~H4, 기술 스택, User Flow F0~F9), Figma `User Flow (Wireframe) 2` 댓글 전체, 2차 피드백 추천안 문서(석·현 답변 포함)
 - 이 파일이 계획의 정본이에요. Notion에는 위치만 적어 주세요(팀 규칙).
 
@@ -30,6 +30,7 @@
 | 와이어프레임 v3 화면 | ✅ 코드 커밋 (12/13 오후, 로컬) | `feat/ui-wireframe-v3` |
 | 3차 피드백 19건 (시뮬레이터 확인 + Figma 댓글 대조) | 🔨 진행 중 — §12 순서 0~2.7 ✅ (코드는 시뮬레이터 확인 전), 순서 3 마이그레이션 v2 코드·로컬 테스트 ✅ · 클라우드 적용 전(12/13 오후, 타입·린트·대비 테스트 통과, **시뮬레이터 확인 필요**). 순서 0(API 키)은 사람 작업 남음, 다음은 순서 3 마이그레이션 v2 `(high)` | `feat/feedback-3` (`feat/ui-wireframe-v3` 위, 로컬 커밋·푸시 전) |
 | 관리자 웹·운영 지표·LLM 비용 | 📝 12/13 결정, 계획만 — §13. §1 순서 7(마이그레이션 v2 뒤 바로), 기능 동결 대상 밖 | `feat/admin-web` (예정) |
+| 분석 출력 형식 v2 · 일본어·중국어 · FK 단순화 | 📝 12/13 결정, 계획만 — §14. 마이그레이션 v3를 v2와 같이 클라우드에 적용 | `feat/feedback-3` (§12 순서 3 클라우드 적용 전) |
 
 PR은 쌓인 순서대로: `feat/db-migration-v1` → `main`, `feat/capture-function` → `feat/db-migration-v1`, `feat/app-skeleton-ci` → `feat/capture-function`, `feat/analyze` → `feat/app-skeleton-ci`, `feat/F1-share` → `feat/analyze`, `feat/app-flows` → `feat/F1-share`. CI 파일은 `feat/app-skeleton-ci`부터 있어서 그 PR에서 처음 돈다.
 
@@ -80,6 +81,8 @@ PR은 쌓인 순서대로: `feat/db-migration-v1` → `main`, `feat/capture-func
 | 9 | 마무리, Notion 기록 | 발표 준비 | 제출 |
 
 **메모:** 순서 1~5 코드는 12/13에 끝냄. 각 단계의 "끝났다는 기준"(시뮬레이터 흐름)은 아직 — §0 "아직 확인 안 된 것" 참고. 시뮬레이터 확인·추출 품질(H2)은 6과 같이 진행. 관리자 웹(7)은 앱 사용자 기능이 아니라서 기능 동결 대상 밖 — 8과 겹쳐도 됨.
+
+**§14 (12/13 5차):** 마이그레이션 v3·`extract_v2`·일본어·중국어 채점은 순서 6 안에서 §12 순서 3의 **클라우드 적용 전에** — v2·v3를 한 번에 올림 (§14.7).
 
 **Claude Code effort:** 기본 medium(Opus 5.5). `(high)` 표시 작업은 세션 시작 전에 high로 올린다 — 되돌리기 어렵거나 디버깅이 긴 작업(마이그레이션·RLS, 공유 확장, `analyze`·뜻 매칭 프롬프트, 채점·FSRS).
 
@@ -317,6 +320,7 @@ PQRST/
 - [ ] 관리자 계정(이메일) 만들고 `app_metadata.role = 'admin'` 지정
 - [ ] 팀 공지: 발표 끝날 때까지 앱 삭제 금지 (§13.5)
 - [ ] §12 3차 피드백 "확인할 것" 11건 답 (없으면 추천안대로 진행)
+- [ ] §14.8 "확인할 것" 3건 답 (없으면 기본값대로)
 
 ---
 
@@ -354,6 +358,7 @@ PQRST/
 | 26 | (12/13 15시) 저장 목록에서 언어를 바꿀 때 로딩 스피너 위치 | 스피너를 목록 맨 위(24pt 아래) → **빈 화면 아이콘 자리**(`LoadingBlock`)로. 빈 언어면 같은 자리에 아이콘이 뜸 | A |
 | 27 | (12/13 15시) 설정 학습 언어 목록에서 순서 바꾸기 → 홈·저장 목록 등 다른 화면 언어 순서에도 | §12-C #5와 같은 것 — `user_languages.position`(v2)에 저장, 홈 언어 시트·저장 목록 칩·설정이 이 순서. **순서 4에서**(v2 클라우드 적용 필요) | C |
 | 28 | (12/13 15시) 분석 3~12초가 김 — Vercel로 줄일 수 있나? | **Vercel로는 안 줄어듦** — 시간 대부분이 Haiku 생성(effort high 생각 + 후보·뜻·첫 문제 JSON)이고 서버 위치와 무관. 줄이는 법은 아래 G #28 | G |
+| 29 | (12/13 15시 40분) 6-5 퀴즈 완료 화면에서 '오늘 퀴즈 끝 · 오늘 본 표현·만든 문장' / '틀린 문제 · 작문 피드백' / '오늘 본 표현' 세 덩어리가 구분이 안 됨 — 구분선·블록·간격 중 디자인 원칙으로 결정 | **간격 + 섹션 제목**(블록·구분선 안 씀). 원칙 2(기본 컴포넌트)와 9-5 설정의 '그룹 간격 넓힘' 결정과 같은 방식 (아래 B) | B |
 | + | (같은 스크린샷) 홈 탭 배지에 **'0'** 이 보임 | 0이면 배지를 그리지 않기 | A |
 
 ### A. 버그 (먼저)
@@ -415,6 +420,17 @@ PQRST/
   - 확인: 시뮬레이터에서 뜻 2개 이상인 후보를 펼쳤다 접었다 해도 행 높이가 그대로, SE 너비에서도 '뜻 N개'가 보임
   - 같이 고칠 문구(같은 questions 항목): 5-4 시트 '숨긴 표현에서 먼저 찾고(일치 검색), 없으면…' → '후보에 없는 표현을 적어 주세요'
 
+- **#29 6-5 결과 화면 덩어리 구분 (12/13 15시 40분)** — `app/quiz.tsx` 결과 화면
+  - 원인: `Page` 내용 간격이 전부 16으로 같고, 섹션 안 `gap: 4`·행 구분선(`divider`)이 섹션 사이보다 더 눈에 띔 → '만든 문장 0개' 바로 아래 '틀린 문제' 제목이 붙어 보이고, '오늘 본 표현' 두 행 사이 선이 오히려 가장 큰 경계처럼 보임
+  - **결정: 간격 + 섹션 제목.** 판단 근거(§ 판단 원칙)
+    - 원칙 2 '기본 컴포넌트' — 새 컴포넌트 없이 간격 값만 바꿈. 설정(9-5)도 '그룹 제목 + 그룹 간격 넓힘'(§8)으로 같은 문제를 풀었음 → 앱 안에서 같은 모양
+    - **구분선은 안 씀**: 행 구분선과 같은 굵기·색이라 섹션 경계와 행 경계가 똑같아 보임(지금 문제의 원인)
+    - **블록(회색 카드)은 안 씀**: 위 체크 아이콘 칸이 이미 `fill` 블록이라 블록이 세 개 쌓이면 무게가 같아지고, 설정·저장 목록 등 다른 목록 화면과도 달라짐. 간격으로 부족하면 그때 iOS inset grouped(섹션마다 `fill` 둥근 블록)로 올림
+  - 값 (8pt 격자): 요약(제목·숫자) → 첫 섹션 **32**, 섹션 → 섹션 **32**, 섹션 제목 → 첫 행 **8**(지금 4). 섹션 안 행 사이 구분선은 유지(섹션 안에서만 보이므로 경계와 헷갈리지 않음). 섹션 제목은 지금 `label`(13·700·sub) 그대로
+  - 구현: 결과 화면만 `contentStyle={{ gap: 32 }}` + 요약 `View`는 `gap: 8` 유지, 섹션 `View`는 `gap: 8`. 다른 화면 간격은 안 건드림
+  - 같이: '틀린 문제' 행 sub에도 **뜻**을 붙임('플래시카드 · 다시' → '간신히, 겨우겨우 · 플래시카드 · 다시') — 같은 표현의 뜻이 여럿이면 어느 뜻을 틀렸는지 지금은 알 수 없음. 플래시카드 앞면 문제는 `questions.md` [F6] '단어만 보고 뜻을 어떻게 맞추나'
+  - 확인: 시뮬레이터에서 틀린 문제 있음·없음, 오늘 본 표현 1개·여러 개, SE·Pro Max, 라이트·다크 스크린샷
+
 ### C. 설정을 계정(DB)에 저장 + 언어별 레벨·순서 — 마이그레이션 v2 `(high)`
 
 **왜 지금 DB로 (#10):** 기기에만 있는 설정은 `lib/prefs.tsx`의 학습 언어 목록·출제량·쉬운 단어 가리기. Supabase는 익명 계정에 이메일·Apple 로그인을 **연결**하면 같은 user id가 유지돼서, 지금 DB에 넣어두면 정식 로그인 후에도 그대로 이어지고 다른 기기에서도 복구됨. 언어별 레벨(#1·#6)도 어차피 DB 칸이 필요해서 한 번에.
@@ -445,6 +461,7 @@ alter table public.profiles
 - `analyze`: 레벨을 `user_languages`에서 **캡처의 언어**(`captures.lang`)로 찾고, 없으면 `profiles.level`
 - 앱: `prefs.tsx`의 세 값을 `profile`(+ `user_languages`)로 옮기고, 기기에 남아 있던 값은 첫 실행 때 한 번 DB로 올림
 - **v2에 같이 넣는 것 (12/13 4차, §13.3):** `llm_calls`·`llm_prices`·`app_settings` 테이블, `admin` 스키마, `cards`·`review_logs` 직접 쓰기 권한 회수(+ `add_sense` security definer로)
+- **v3로 따로 (12/13 5차, §14):** 분석 출력 형식·`grammar`·`reading`·FK 단순화·쓰기 권한 추가 회수. v2는 그대로 두고 클라우드에 v2·v3를 한 번에 적용
 
 **화면**
 - **0-2 (#1)**: 0-1에서 고른 언어마다 한 화면씩. 제목 "영어 수준은 어느 정도인가요?", 목록(입문·초급·중급·고급·잘 모르겠어요)은 그대로. 상단 "2/5"는 유지, 뒤로가기는 앞 언어로. 언어마다 선택해야 '다음' 활성 — 한 화면에 여러 언어를 넣는 것보다 헷갈리지 않음(원칙 3)
@@ -608,6 +625,7 @@ alter table public.profiles
 | 2.5 ✅ 코드 | A #20 검토 목록 눌림 시 '삭제' 비침 · #21 홈 언어 바꿀 때 퀴즈 블럭 높이 흔들림 (12/13 추가) | 누르는 동안 '삭제'가 안 보임, 밀면 정상. 홈에서 언어를 바꿔도 아래 블럭이 안 움직임 |
 | 2.6 ✅ 코드 | B #22 5-2 표현 고르기 뜻 문구·안내 줄 삭제·후보 행 한 줄 (12/13 추가) | 5-2에 개발 메모 문구 없음, 후보 행이 펼쳐도 한 줄이고 '뜻 N개'가 보임 |
 | 2.7 ✅ 코드 | A #23 ① 'N번 저장함' 캡처 단위로 세기 · G #24 토스트 하단(탭 막대·footer·키보드 위) (12/13 추가) | 뜻 2개 저장해도 '1번 저장함'. 토스트가 탭 막대·키보드·하단 버튼에 안 가림 |
+| 2.8 | B #29 6-5 결과 화면 섹션 간격·틀린 문제 행에 뜻 (12/13 추가) | 요약·틀린 문제·오늘 본 표현이 간격으로 갈라져 보임, 틀린 문제 행에 뜻이 보임 |
 | 3 ✅ 코드 · ⏳ 클라우드 적용 | C 마이그레이션 v2 `(high)` + `analyze` 레벨 조회 + §13.3 (`llm_calls`·권한 회수·`admin` 스키마) + #23 ② 다른 뜻 문맥 문장 null | 로컬 DB 테스트(RLS·기존 행 옮기기·권한 회수) 통과, 클라우드 적용, `schema.md` 갱신 |
 | 4 | C·D 화면 (0-2 언어별, 설정 언어·레벨·알림 시간·받지 않을 시간) | 앱 재설치 없이 설정이 DB에서 다시 불러와짐, 알림 예약 목록이 설정과 맞음 |
 | 5 | E 슬라이더 | 6칸 이동, 손 뗀 값이 홈 '오늘의 퀴즈' 문제 수에 반영 |
@@ -785,3 +803,127 @@ create schema admin;   -- config.jsonc api.schemas에 'admin' 추가, usage·sel
 | 4 | `apps/web` 뼈대 + Vercel 연결 + 관리자 로그인 | 미리보기 주소에서 관리자 로그인, 일반 계정은 403 |
 | 5 | admin view + 대시보드·비용·캡처 열람·사용자 목록 | 클라우드 데이터로 숫자가 SQL 직접 조회와 같음 |
 | 6 | 실패 캡처 다시 시도·프롬프트 버전 비교 (Should, 시간 남으면) | — |
+
+---
+
+## 14. 분석 출력 형식 · 언어별 특성 · FK 단순화 (12/13 5차 결정)
+
+처음 제안됐던 LLM 출력 JSON(문맥 분리·`reading`·`language_meta`·`tip_ko`)을 지금 스키마·`extract_v1`과 대조해서 정한 것. **DB는 마이그레이션 v3 한 번**(v2와 같이 클라우드 적용), 프롬프트는 `extract_v2`. 클라우드 데이터는 테스트용이라 지워도 됨(12/13 현우).
+
+### 14.1 결정 요약
+
+| 항목 | 결정 |
+| --- | --- |
+| 문맥 문장 | 후보마다 `context_sentence`를 복사하던 것 → 출력 최상위 `contexts[]`(`id`·`text`·`translation`·`is_truncated`), 후보는 `context_id`로 가리킴. 한 문장에서 후보 여러 개가 보통이라 |
+| 문맥 번역 | **추가.** 저장 시 `contexts.translation` → 검토 화면, 퀴즈에서 어느 뜻을 묻는지 힌트(D2) |
+| `is_truncated` | **추가.** 스크린샷 등에서 잘린 문장. true면 저장 문맥 빈칸(b)·작문(d) 문제를 만들지 않음 |
+| `kind` | **추가.** `word`·`phrase`·`idiom` (`expressions.kind`, `candidates.kind`). 퀴즈 유형 고를 때 참고 |
+| 난이도·문법 정보 위치 | **뜻 단위로.** `cefr`·`grammar`·`reading`·`tip`은 `senses` 안 — papel 종이 A1 / 역할 B1, el capital(자본) / la capital(수도)처럼 뜻마다 다름 |
+| `article` → `grammar` jsonb | 언어별 키: 성이 있는 언어 `gender`(`m`·`f`·`n`)·`article`·`plural`, ja `verb_class`, zh `measure_word`. CHECK 없이 schema.md에 언어별 키 목록. 앱의 성 표기는 `grammar.gender`만 읽음 → `questions.md` [F5] 성 표기 버그(das가 (남))도 같이 해결 |
+| `reading` | **뜻 단위** — 行 xíng(가다) / háng(줄·업종), 上手 じょうず / うわて. ja는 히라가나, zh는 성조 부호 병음, 그 밖 언어는 null |
+| `tip` | 뜻 단위. 쉬운 단어거나 필요 없으면 null |
+| `surface_number` | 넣지 않음 — 뜻이 아니라 문장 속 형태 정보이고 쓰는 곳 없음 |
+| `matched_sense_id`·`in_context`·문제 씨앗(`cloze`·`compose`) | **그대로 유지.** 제안안에서 빠져 있었지만 재저장(D1·F7)과 AI 문제(c·e)에 필요. `contextual_sense_ref`·`recommended_sense_ref`는 넣지 않고 `in_context` 하나 (확인할 것 1) |
+| `recommended`·`is_easy` | 그대로 (후보 단위) |
+| `_ko` 붙은 이름 | 안 씀. `meaning`·`translation`·`tip`은 `profiles.native_lang`으로 출력 (지금 프롬프트와 같음) |
+| 레벨 체계 | ja·zh도 **CEFR 하나** (JLPT·HSK 안 씀) — `user_languages.level`·적응형 레벨(§12-I)과 그대로 비교 |
+
+### 14.2 출력 형식 (`extract_v2`)
+
+```jsonc
+{
+  "language": "es",
+  "contexts": [
+    { "id": "c1", "text": "Ella jugó un papel importante en el proyecto.",
+      "translation": "그녀는 그 프로젝트에서 중요한 역할을 했다.", "is_truncated": false }
+  ],
+  "candidates": [
+    {
+      "context_id": "c1",
+      "expression": "papel",            // 문장 속 형태
+      "base_form": null,                // 기본형 (같으면 null) — 지금과 같음
+      "kind": "word",
+      "pos": "noun",
+      "recommended": true,
+      "is_easy": false,
+      "senses": [
+        { "meaning": "역할", "reading": null, "cefr": "B1",
+          "grammar": { "gender": "m", "article": "el" },
+          "tip": "jugar un papel = 역할을 하다",
+          "in_context": true, "matched_sense_id": null,
+          "cloze": { "...": "지금과 같음" }, "compose": { "...": "지금과 같음" } },
+        { "meaning": "종이", "reading": null, "cefr": "A1",
+          "grammar": { "gender": "m", "article": "el" },
+          "tip": null, "in_context": false, "matched_sense_id": "<기존 sense id>",
+          "cloze": null, "compose": null }
+      ]
+    }
+  ]
+}
+```
+- zh 예: 行 하나에 `{ "meaning": "가다", "reading": "xíng" }`·`{ "meaning": "줄, 업종", "reading": "háng" }` 두 뜻
+- 출력 검사(코드)에 추가: `context_id`가 `contexts`에 있는지, ja·zh 뜻은 `reading`이 비어 있지 않은지
+
+### 14.3 일본어·중국어 처리
+
+- **뜻 매칭 1단계 n-gram**: 지금 `ngrams()`(`_shared/text.ts`)는 공백·문장 부호로 단어를 나눠서, 띄어쓰기 없는 ja·zh는 문장 전체가 한 덩어리 → 기존 뜻을 못 찾음. ja·zh는 **글자 단위 1~4자** n-gram(개수 상한 400 유지). 활용형(食べた → 食べる)은 지금처럼 추출 뒤 `norm_key` 2차 매칭(low)
+- **정규화 NFC → NFKC**: 전각·반각(Ｗ/W, ｶ/カ)을 같게. 악센트는 NFKC에서도 남아서 D3(papa ≠ papá) 그대로. DB `normalize_expression`과 TS `normalizeExpression`을 같이 바꾸고, generated 칸 `norm_key`는 v3에서 다시 계산(함수만 바꾸면 저장된 값이 안 바뀜)
+- **채점 (12/13 결정)**
+  - ja: **가나로만 쓴 답도 정답.** `accepted_answers`에 그 뜻의 `reading`을 같이 넣고, 비교 전에 가타카나 → 히라가나. 맞으면 원래 표기(漢字)를 같이 보여줌
+  - zh: **병음 답도 받음.** 기본값: 성조는 무시하고 정답 + 올바른 성조 표시(스페인어 악센트 규칙 D3과 같게) → `xíng`·`xing2`·`xing` 모두 정답. 숫자 성조는 비교 전에 지움 (확인할 것 2). 한자 답은 그대로 비교, 간체·번체 변환은 MVP 밖
+  - ⚠️ **지금 `looseKey()` 버그 (ja)**: NFD 뒤 결합 문자(`\p{M}`)를 지우는데, 일본어 탁점·반탁점(U+3099·U+309A)도 결합 문자라 같이 지워짐 → が = か, ぱ = は로 채점됨. 결합 문자 제거는 라틴 문자 악센트에만 적용하고 ja 테스트 추가
+- **표시**: 저장 목록·표현 상세·퀴즈에서 `reading`을 표현 옆에 회색 한 줄(후리가나 ruby는 MVP 밖)
+- 300자 한도는 언어 상관없이 같게 둠 (ja·zh는 같은 글자 수에 내용이 더 많지만 그대로)
+
+### 14.4 FK 단순화 (12/13 결정: 단순화)
+
+- **왜:** v1은 하위 테이블이 부모를 `(id, user_id)` 복합 FK로 참조(contexts는 `(sense_id, expression_id, user_id)` 세 칸) → FK 대상용 unique 제약이 늘고(senses·cards 각 2개), 관계가 복잡해 보이고, `expressions → contexts` 직접 FK가 없어서 PostgREST 임베드가 400(§12 #4)이었음. 다른 사용자 데이터 보호는 RLS가 이미 하고 있고, 복합 FK의 실제 효과는 service_role 코드 실수로 사용자가 섞인 행을 DB가 막는 것 → 아래 쓰기 규칙과 테스트로 대신함
+- **FK는 한 칸으로**: `candidates.capture_id`, `senses.expression_id`, `contexts.sense_id`·`capture_id`, `cards.sense_id`, `quiz_items.sense_id`·`context_id`, `review_logs.card_id`·`quiz_item_id`·`session_id`. cascade·set null 동작은 그대로. FK 대상용 `unique (id, user_id)`·`unique (id, expression_id, user_id)` 삭제
+- **`contexts.expression_id` 삭제** — 뜻을 거쳐 찾음(같은 정보가 두 군데 있으면 어긋날 수만 있음). 'N번 저장함'은 이미 senses 아래 contexts로 셈(#23 ①)
+- **`user_id`는 모든 테이블에 유지** → RLS 한 줄 정책(schema.md §5) 그대로
+- **쓰기 규칙: 읽기는 RLS, 쓰기는 service_role(Edge Function)·security definer RPC**
+  - v2의 `cards`·`review_logs` 회수에 더해 `senses`·`contexts`·`quiz_items`·`candidates` insert도 authenticated에서 회수
+  - 앱이 지금 직접 쓰는 곳(12/13 코드 확인) → 칸 단위 grant만 남김: `expressions(deleted_at)`, `senses(meaning)`, `captures(reviewed_at, dismissed_at)`, `profiles`, `events` insert, `quiz_sessions` insert
+  - 9-4 예문 추가(`lib/library.ts`의 `contexts` insert)는 RPC로 옮김 — `add_sense`에 예문 인자를 붙이거나 `add_context(sense_id, sentence)`
+  - RPC는 `user_id`를 인자로 받지 않고 부모 행(capture·expression·sense)에서 꺼내 씀. 앱이 부르는 RPC는 부모 소유자 = `auth.uid()` 확인
+- **DB 테스트**: 남의 sense_id로 RPC 거절, 앱 토큰으로 insert·허용 칸 밖 update 거절, `expressions?select=…,senses(…,contexts(…))` 임베드 동작, cascade·set null 그대로
+
+### 14.5 마이그레이션 v3 (`2026121318xxxx_v3_lang_fk.sql`)
+
+v2(`20261213160000`)는 코드·로컬 테스트가 끝났고 클라우드 적용 전 → **v2는 건드리지 않고 v3를 따로** 만들어 클라우드에 v2·v3를 한 번에 올림.
+- `senses`: `article` → `grammar jsonb not null default '{}'`(기존 값은 `{"article": …}`로 옮김), `reading text`, `tip text` 추가
+- `contexts`: `translation text`, `is_truncated boolean not null default false` 추가, `expression_id` 삭제
+- `expressions`·`candidates`: `kind text check (kind in ('word','phrase','idiom'))` 추가
+- `candidates`: `context_translation`·`context_truncated` 추가, `article`·`cefr_level` 삭제(`senses` jsonb 안으로), `senses` jsonb 모양은 14.2
+- 14.4 FK·unique·권한 변경, RPC(`apply_confirm`·`add_sense`·`today_quiz` 등) 고침
+- `normalize_expression` NFKC + `norm_key` 다시 계산
+- **클라우드 데이터**: 적용 전에 학습 데이터만 1회 SQL로 비움 (마이그레이션 파일에는 안 넣음) — `captures`(→ candidates)·`expressions`(→ senses·contexts·cards·quiz_items)·`quiz_sessions`·`review_logs`, profiles의 streak 값. **남김**: `auth.users`·`profiles`·`user_languages`·`capture_tokens`(팀원 기기 익명 계정과 공유 확장 토큰 유지)·`events`·`llm_calls`. 그래서 옛 모양 `candidates.senses`를 읽는 코드는 만들지 않음, v2 백필(#23 ② 등)도 클라우드에선 해당 행 없음
+- 적용 뒤: `schema.md`에 §8(v3) 추가 + §2 표·§6 구현 메모 갱신, 함수 재배포(`analyze`·`confirm`·`grade`)
+
+### 14.6 코드 영향
+
+| 곳 | 바꿀 것 |
+| --- | --- |
+| `_shared/prompts/extract_v2.ts` (새로) | 14.2 형식, ja·zh `reading` 규칙, 출력 검사. `prompt_version` 올림 |
+| `_shared/text.ts` | NFKC, ja·zh 글자 n-gram, `looseKey` ja 탁점, 가나·병음 채점 키 |
+| `_shared/analyze.ts`·`confirm.ts`·`grade.ts`, `functions/confirm` | 문맥 목록 → 후보, `grammar`·`reading`·`tip`·`kind`·`translation` 저장, `expression_id` 없는 contexts, `accepted_answers`에 reading |
+| 앱 `lib/review.ts`·`library.ts`·`quiz.ts`, `capture/[id].tsx`, `expression/[id]/*`, `quiz.tsx` | select에서 `expression_id`·`article` 빼고 `grammar`·`reading`·`tip`·`translation`, 성 표기는 `grammar.gender`(표 하나로), 9-4 예문 추가는 RPC |
+| 테스트 | DB `tests/db/v3.sql`, deno `text`·`analyze`·`confirm`·`grade`, `smoke-capture.sh`(앱 select 단계 그대로 통과) |
+
+### 14.7 순서 · 끝났다는 기준
+
+§1 순서 6 안에서 **§12 순서 3의 클라우드 적용 전에** 한다(v2·v3를 한 번에 올리려고).
+
+| 순서 | 작업 | 끝났다는 기준 |
+| --- | --- | --- |
+| 1 | 마이그레이션 v3 + DB 테스트 `(high)` | v1·v2·v3 테스트 전부 통과, 14.4 DB 테스트 통과 |
+| 2 | `text.ts` (NFKC·n-gram·`looseKey`·가나·병음) | deno 테스트: が≠か, たべる = 食べる(reading), xing2 = xíng, 中文 문장에서 n-gram으로 기존 표현 찾음 |
+| 3 | `extract_v2`·`analyze`·`confirm`·`grade` | deno 테스트 통과, 로컬에서 es·ja·zh 문장 하나씩 분석 → 검토 → 저장 |
+| 4 | 앱 select·표시 | 타입·린트 통과, 시뮬레이터에서 성 표기·읽기·tip·문맥 번역이 보임 |
+| 5 | 클라우드: 학습 데이터 비우기 → v2·v3 적용 → 함수 재배포 → 스모크 | `SMOKE_EXPECT_LLM=1` 스모크 PASS, 스키마 지문이 로컬과 같음 |
+| 6 | ja·zh 평가 문장 몇 개 (`eval-hard-words.sh`에 추가) | 읽기·뜻 매칭·채점(가나·병음) 결과를 `questions.md` [analyze] 품질에 기록 |
+
+### 14.8 확인할 것 (답 없으면 기본값대로)
+1. 원문에서 쓰인 뜻과 기본 체크할 뜻이 다른 경우가 있나? — 기본값: 없음, `in_context` 하나로 둘 다 처리
+2. 병음 성조 — 기본값: **무시하고 정답 + 올바른 성조 표시**. 성조까지 맞아야 정답으로 하려면 알려 주기
+3. 클라우드 학습 데이터 비우는 범위 — 기본값: 14.5대로 (`events`·`llm_calls`는 남김)
