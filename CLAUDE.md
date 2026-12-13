@@ -27,6 +27,7 @@
 - Supabase 키: 새 키(publishable `sb_publishable_...` / secret `sb_secret_...`)를 쓴다. legacy anon·service_role 키는 쓰지 않는다. 새 키는 `apikey` 헤더로 보내고, Edge Function은 `verify_jwt`에만 기대지 말고 코드에서 호출자를 확인한다.
 - AI: Anthropic API, 모델 `claude-haiku-5-5`. 추출은 effort medium 1회 호출(12/13 #28, 원래 high — 품질이 떨어지면 되돌림), 채점 보조·첫 AI 문제 생성은 low. AI 문제(c·e)는 저장 뒤 백그라운드로 만든다(analyze 출력에 없음). 프롬프트는 `supabase/functions/_shared/prompts/`에 버전과 함께.
 - 복습: `ts-fsrs`
+- 관리자 웹: Next.js 16 (App Router) on Vercel, `apps/web/` (plan.md §13). secret 키는 서버 전용(`src/lib/supabase/admin.ts`), 집계는 `admin` 스키마 view
 
 ## 확인
 - 기능을 끝냈다고 하기 전에 시뮬레이터에서 해당 흐름을 실제로 돌려본다 (공유는 시뮬레이터 Safari·사진 앱에서).
