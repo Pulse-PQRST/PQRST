@@ -88,6 +88,32 @@ jobs:
           EXPO_PUBLIC_SUPABASE_PUBLISHABLE_KEY: sb_publishable_ci
         run: npx expo export --platform ios --output-dir /tmp/expo-export
 
+  # 관리자 웹 (plan.md §13.4): 타입·린트·next build. 배포는 Vercel GitHub 연동이 함
+  web:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: apps/web
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: apps/web/package-lock.json
+      - run: npm ci
+      - run: npx tsc --noEmit
+      - run: npx eslint .
+      - name: next build
+        env:
+          NEXT_TELEMETRY_DISABLED: 1
+          NEXT_PUBLIC_SUPABASE_URL: http://127.0.0.1:54321
+          NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY: sb_publishable_ci
+          SUPABASE_SECRET_KEY: sb_secret_ci
+        run: npx next build
+      - name: secret 키가 브라우저 번들에 없는지
+        run: "! grep -rl 'sb_secret_ci' .next/static"
+
   # main에 머지되면 클라우드 Supabase에 반영. 저장소 변수 SUPABASE_PROJECT_REF를 넣기 전까진 건너뜀.
   deploy:
     if: github.event_name == 'push' && github.ref == 'refs/heads/main' && vars.SUPABASE_PROJECT_REF != ''

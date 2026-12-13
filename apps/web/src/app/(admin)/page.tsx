@@ -1,0 +1,74 @@
+// 오늘 요약 + 7·30일 추이 (plan.md §13.4 '/')
+import { TrendChart } from '@/components/Charts';
+import { ErrorBox, Section, Stat } from '@/components/ui';
+import { krw, num, pct, usd } from '@/lib/format';
+import { appSettings } from '@/lib/settings';
+import { views } from '@/lib/supabase/admin';
+
+type Day = {
+  day: string;
+  new_users: number;
+  dau: number;
+  wau: number;
+  captures: number;
+  captures_failed: number;
+  reviews_confirmed: number;
+  quizzes_completed: number;
+  llm_cost_usd: number;
+};
+
+export default async function Overview() {
+  const [{ data, error }, settings] = await Promise.all([
+    views().from('daily_overview').select('*').order('day', { ascending: true }),
+    appSettings(),
+  ]);
+  const days = ((data ?? []) as Day[]).map((d) => ({ ...d, llm_cost_usd: Number(d.llm_cost_usd) }));
+  const last30 = days.slice(-30);
+  const today = days[days.length - 1];
+  const sum = (k: keyof Day, n: number) => days.slice(-n).reduce((a, d) => a + Number(d[k] ?? 0), 0);
+
+  return (
+    <>
+      <h1>오늘 요약</h1>
+      <p className="muted">Asia/Seoul 기준 · {today?.day ?? ''}</p>
+      <ErrorBox error={error} />
+      {today && (
+        <div className="stats">
+          <Stat label="신규 가입" value={num(today.new_users)} sub={`7일 ${num(sum('new_users', 7))}`} />
+          <Stat label="DAU / WAU" value={`${num(today.dau)} / ${num(today.wau)}`} sub={`DAU/WAU ${pct(today.dau, today.wau)}`} />
+          <Stat label="캡처" value={num(today.captures)} sub={`실패 ${num(today.captures_failed)} (${pct(today.captures_failed, today.captures)})`} />
+          <Stat label="검토 확정" value={num(today.reviews_confirmed)} sub={`7일 ${num(sum('reviews_confirmed', 7))}`} />
+          <Stat label="퀴즈 완료" value={num(today.quizzes_completed)} sub={`7일 ${num(sum('quizzes_completed', 7))}`} />
+          <Stat
+            label="LLM 오늘"
+            value={usd(today.llm_cost_usd)}
+            sub={`상한 ${usd(settings.budgetUsd)} ${krw(today.llm_cost_usd, settings.usdKrw)}`}
+          />
+        </div>
+      )}
+      <div className="grid2">
+        <Section title="활성 사용자 (30일)">
+          <TrendChart data={last30} x="day" series={[{ key: 'dau', label: 'DAU' }, { key: 'new_users', label: '신규' }]} />
+        </Section>
+        <Section title="캡처 (30일)">
+          <TrendChart
+            data={last30.map((d) => ({ ...d, ok: d.captures - d.captures_failed }))}
+            x="day"
+            kind="bar"
+            series={[{ key: 'ok', label: '성공·중복' }, { key: 'captures_failed', label: '실패' }]}
+          />
+        </Section>
+        <Section title="검토 확정 · 퀴즈 완료 (30일)">
+          <TrendChart
+            data={last30}
+            x="day"
+            series={[{ key: 'reviews_confirmed', label: '검토 확정' }, { key: 'quizzes_completed', label: '퀴즈 완료' }]}
+          />
+        </Section>
+        <Section title="LLM 비용 USD (30일)">
+          <TrendChart data={last30} x="day" kind="bar" series={[{ key: 'llm_cost_usd', label: 'USD' }]} />
+        </Section>
+      </div>
+    </>
+  );
+}
