@@ -3,11 +3,12 @@
 //   인증: apikey(publishable) + Authorization: Bearer <사용자 JWT>
 import { authenticateUser, background, json } from "../_shared/auth.ts";
 import { startAnalysis } from "../_shared/analyze.ts";
+import { withCors } from "../_shared/cors.ts";
 
 const STUCK_MS = 2 * 60 * 1000;
 const UUID_RE = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
 
-export default {
+export default withCors({
   async fetch(req: Request): Promise<Response> {
     if (req.method !== "POST") return json(405, { error: "method_not_allowed" });
     const auth = await authenticateUser(req);
@@ -37,4 +38,4 @@ export default {
     background(startAnalysis(admin, captureId), "analyze");
     return json(202, { capture_id: captureId, status: "analyzing" });
   },
-};
+});

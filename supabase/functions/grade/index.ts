@@ -5,8 +5,9 @@
 import { authenticateUser, background, json } from "../_shared/auth.ts";
 import { meteredClaude } from "../_shared/llm.ts";
 import { applyVerdict, generateNextItem, GradeError, judge, loadContext, parseGradeRequest } from "../_shared/grade.ts";
+import { withCors } from "../_shared/cors.ts";
 
-export default {
+export default withCors({
   async fetch(req: Request): Promise<Response> {
     if (req.method !== "POST") return json(405, { error: "method_not_allowed" });
     const auth = await authenticateUser(req);
@@ -35,4 +36,4 @@ export default {
       return json(500, { error: "internal" });
     }
   },
-};
+});
