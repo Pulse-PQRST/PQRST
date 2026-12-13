@@ -14,6 +14,7 @@ import {
   type ExpressionDetail,
   fetchExpression,
   posLabel,
+  savedCount,
   shortDate,
   sourceLabel,
 } from '@/lib/library';
@@ -103,7 +104,7 @@ export default function ExpressionScreen() {
         </Card>
 
         <Card style={styles.stats}>
-          <Stat value={`${data.contexts.length}번`} label="저장함" />
+          <Stat value={`${savedCount(data)}번`} label="저장함" />
           <Stat value={dueLabel(dues[0] ?? null) ?? '—'} label="다음 복습" />
           <Stat value={shortDate(data.created_at)} label="저장일" />
         </Card>

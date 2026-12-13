@@ -1,4 +1,4 @@
-// F9 저장 목록 — 표현 → 뜻 → 문맥 (schema.md D1). "N번 저장함" = contexts 수 (D4)
+// F9 저장 목록 — 표현 → 뜻 → 문맥 (schema.md D1). "N번 저장함" = 문맥을 캡처 단위로 묶은 수 (D4, plan.md §12-A #23)
 //   9-1 오른쪽 '내일·3일 후' = 뜻 카드 중 가장 빠른 다음 복습(cards.due)
 import { supabase } from './supabase';
 
@@ -9,7 +9,7 @@ interface SenseRow {
   pos: string | null;
   deleted_at: string | null;
   cards: { due: string; reps: number } | { due: string; reps: number }[] | null;
-  contexts: { sentence: string | null; saved_at: string }[] | null;
+  contexts: { id: string; capture_id: string | null; sentence: string | null; saved_at: string }[] | null;
 }
 
 export interface LibraryExpression {
@@ -19,7 +19,7 @@ export interface LibraryExpression {
   created_at: string;
   updated_at: string;
   senses: { id: string; meaning: string; article: string | null; pos: string | null }[];
-  contexts: { sentence: string | null; saved_at: string }[];
+  contexts: { id: string; capture_id: string | null; sentence: string | null; saved_at: string }[];
   nextDue: string | null;
 }
 
@@ -41,7 +41,7 @@ function cardsOf(s: SenseRow) {
 //   expressions(…, contexts(…))는 PostgREST가 400을 준다 (plan.md §12-A #4). 앱에서 표현 단위로 펼침
 //   이 select를 바꾸면 supabase/scripts/smoke-capture.sh의 '앱 select' 단계도 같이 바꾼다
 export const LIST_COLUMNS =
-  'id, text, base_form, created_at, updated_at, senses(id, meaning, article, pos, deleted_at, cards(due, reps), contexts(sentence, saved_at))';
+  'id, text, base_form, created_at, updated_at, senses(id, meaning, article, pos, deleted_at, cards(due, reps), contexts(id, capture_id, sentence, saved_at))';
 
 /** 뜻별 문맥을 표현 단위로 — 최근 저장이 먼저. 지운 뜻의 문맥도 'N번 저장함'에 들어간다(지금까지와 같음) */
 function flattenContexts<C extends { saved_at: string }>(senses: { contexts: C[] | null }[]): C[] {
@@ -88,8 +88,10 @@ export async function fetchRecent(lang: string, limit = RECENT_LIMIT): Promise<L
   return toLibrary(data ?? []);
 }
 
-export function savedCount(e: { contexts: unknown[] }): number {
-  return e.contexts.length;
+/** 'N번 저장함' — 한 캡처에서 뜻 여러 개를 저장하면 문맥 행이 뜻마다 생기므로 캡처 단위로 셈.
+ *  캡처 없이 직접 넣은 문맥(9-4 뜻 추가 예문 등)은 각각 1번 */
+export function savedCount(e: { contexts: { id: string; capture_id: string | null }[] }): number {
+  return new Set(e.contexts.map((x) => x.capture_id ?? x.id)).size;
 }
 
 export function isPhrase(e: LibraryExpression): boolean {
@@ -191,6 +193,7 @@ export function posLabel(pos: string | null, article?: string | null): string | 
 export interface DetailContext {
   id: string;
   sense_id: string;
+  capture_id: string | null;
   sentence: string | null;
   source: string;
   source_app: string | null;
@@ -220,7 +223,7 @@ export interface ExpressionDetail {
 export const DETAIL_COLUMNS =
   'id, text, base_form, lang, created_at, ' +
   'senses(id, meaning, article, pos, cefr_level, created_by, created_at, deleted_at, cards(due, reps), ' +
-  'contexts(id, sense_id, sentence, source, source_app, saved_at))';
+  'contexts(id, sense_id, capture_id, sentence, source, source_app, saved_at))';
 
 export async function fetchExpression(id: string): Promise<ExpressionDetail | null> {
   const { data, error } = await supabase
