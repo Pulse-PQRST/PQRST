@@ -21,12 +21,6 @@ export async function authenticateUser(req: Request): Promise<Authed> {
   return { ok: true, admin: ctx.supabaseAdmin, userId: claims.sub };
 }
 
-/** 응답 뒤에도 계속 돌릴 작업 */
-export function background(task: Promise<unknown>, fn: string): void {
-  const safe = task.catch((e) => console.error(JSON.stringify({ fn, background_error: String(e) })));
-  // deno-lint-ignore no-explicit-any
-  const runtime = (globalThis as any).EdgeRuntime;
-  if (runtime?.waitUntil) runtime.waitUntil(safe);
-}
+export { background } from "./background.ts";
 
 export const json = (status: number, body: unknown) => Response.json(body, { status });

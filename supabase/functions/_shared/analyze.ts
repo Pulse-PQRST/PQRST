@@ -1,7 +1,8 @@
-// capture 1건 분석 — Claude Haiku 5.5 (effort high) 1회 + 필요할 때만 뜻 매칭 보조 1회(low) (plan.md §3, schema.md §3)
+// capture 1건 분석 — Claude Haiku 5.5 (effort medium, #28) 1회 + 필요할 때만 뜻 매칭 보조 1회(low) (plan.md §3, schema.md §3)
 //
-//   1. 원문의 1~4단어 묶음 ↔ 기존 norm_key → 이미 저장한 뜻 목록
-//   2. 추출 프롬프트(prompts/extract_v1.ts)에 원문/이미지 + 레벨 + 기존 뜻 → 후보·뜻·첫 AI 문제
+//   1. 원문의 1~4단어(ja·zh는 글자) 묶음 ↔ 기존 norm_key → 이미 저장한 뜻 목록
+//   2. 추출 프롬프트(prompts/extract_v2.ts)에 원문/이미지 + 레벨 + 기존 뜻 → 문맥·후보·뜻(난이도·문법·읽기·팁)
+//      첫 AI 문제는 여기서 만들지 않음 — 저장 뒤 백그라운드 (#28, _shared/quiz_items.ts)
 //   3. 추출 후 norm_key가 기존 표현과 겹치는데 1에서 못 찾았던 후보만 match_v1(low)로 다시 매칭
 //   4. candidates 저장 → status
 //        - 후보 없음                     → failed (no_expressions) — 검토 탭에서 다시 시도·직접 입력
@@ -10,11 +11,13 @@
 //        - 그 외                         → done (검토 탭)
 //   실패하면 failed + error. 다시 시도는 /analyze (functions/analyze).
 import type { SupabaseClient } from "@supabase/supabase-js";
-import { type CallClaude, claudeFromEnv, type ContentBlock, LlmError } from "./anthropic.ts";
-import * as extract from "./prompts/extract_v1.ts";
+import { type CallClaude, type ContentBlock, type Effort, LlmError } from "./anthropic.ts";
+import { meteredClaude } from "./llm.ts";
+import * as extract from "./prompts/extract_v2.ts";
 import * as match from "./prompts/match_v1.ts";
 import { ngrams, normalizeExpression } from "./text.ts";
 import { confirmCandidates } from "./confirm.ts";
+import { background } from "./background.ts";
 
 export interface CaptureForAnalysis {
   id: string;
@@ -39,14 +42,15 @@ export interface CandidateInsert {
   position: number;
   expression: string;
   base_form: string | null;
+  kind: string | null;
   pos: string | null;
-  cefr_level: string | null;
-  article: string | null;
   recommended: boolean;
   is_easy: boolean;
-  senses: { meaning: string; in_context: boolean; matched_sense_id: string | null }[];
+  /** schema.md §8: [{meaning, reading, cefr, grammar, tip, in_context, matched_sense_id}] */
+  senses: extract.SenseOut[];
   context_sentence: string | null;
-  quiz_seed: unknown;
+  context_translation: string | null;
+  context_truncated: boolean;
   origin: "ai";
 }
 
@@ -74,6 +78,8 @@ export interface AnalyzeDeps {
 
 export const ANALYSIS_IMAGE_TYPES = ["image/jpeg", "image/png", "image/webp", "image/gif"];
 const PROMPT_VERSION = `${extract.PROMPT_VERSION}+${match.PROMPT_VERSION}`;
+/** #28 ②: high → medium. 놓친 단어·틀린 뜻이 늘면 high로 되돌림 (eval-hard-words.sh로 비교) */
+export const EXTRACT_EFFORT: Effort = "medium";
 
 export type AnalyzeOutcome = FinishPatch["status"] | "skipped";
 
@@ -122,16 +128,19 @@ export async function runAnalysis(deps: AnalyzeDeps, captureId: string): Promise
       existing,
     };
     content.push({ type: "text", text: extract.buildUserText(input) });
+    const log = { userId: capture.user_id, captureId: capture.id };
     const res = await deps.claude({
       system: extract.buildSystem(input),
       content,
       schema: extract.SCHEMA,
-      effort: "high",
+      effort: EXTRACT_EFFORT,
       maxTokens: 16000,
+      log: { fn: "analyze", promptVersion: extract.PROMPT_VERSION, ...log },
     });
     model = res.model;
     llmOutput.extract = res.json;
-    const out = extract.cleanOutput(res.json, new Set(existing.map((e) => e.sense_id)));
+    const out = extract.cleanOutput(res.json, new Set(existing.map((e) => e.sense_id)), capture.lang);
+    if (out.warnings.length) llmOutput.warnings = out.warnings;
     if (!out.candidates.length) return await fail("no_expressions");
 
     // 3. 활용형 때문에 놓친 기존 표현 → 보조 매칭 (low)
@@ -151,7 +160,7 @@ export async function runAnalysis(deps: AnalyzeDeps, captureId: string): Promise
               key: `${ci}:${si}`,
               expression: c.base_form ?? c.expression,
               meaning: s.meaning,
-              context: c.context_sentence,
+              context: c.context_sentence ?? "",
               saved: saved.senses.map((x) => ({ sense_id: x.id, meaning: x.meaning })),
             });
           }
@@ -164,6 +173,7 @@ export async function runAnalysis(deps: AnalyzeDeps, captureId: string): Promise
           schema: match.SCHEMA,
           effort: "low",
           maxTokens: 4000,
+          log: { fn: "sense_match", promptVersion: match.PROMPT_VERSION, ...log },
         });
         llmOutput.match = m.json;
         // deno-lint-ignore no-explicit-any
@@ -185,20 +195,14 @@ export async function runAnalysis(deps: AnalyzeDeps, captureId: string): Promise
       position: i,
       expression: c.expression,
       base_form: c.base_form,
+      kind: c.kind,
       pos: c.pos,
-      cefr_level: c.cefr_level,
-      article: c.article,
       recommended: c.recommended,
       is_easy: c.is_easy,
-      senses: c.senses.map((s) => ({
-        meaning: s.meaning,
-        in_context: s.in_context,
-        matched_sense_id: s.matched_sense_id,
-      })),
+      senses: c.senses,
       context_sentence: c.context_sentence || null,
-      quiz_seed: c.senses
-        .map((s, index) => ({ index, cloze: s.cloze, compose: s.compose }))
-        .filter((q) => q.cloze || q.compose),
+      context_translation: c.context_translation,
+      context_truncated: c.context_truncated,
       origin: "ai",
     }));
     const ids = await deps.insertCandidates(rows);
@@ -240,7 +244,7 @@ function toBase64(bytes: Uint8Array): string {
   return btoa(s);
 }
 
-export function createAnalyzeDeps(admin: SupabaseClient, claude: CallClaude = claudeFromEnv()): AnalyzeDeps {
+export function createAnalyzeDeps(admin: SupabaseClient, claude: CallClaude = meteredClaude(admin)): AnalyzeDeps {
   const must = <T>(r: { data: T; error: unknown }): T => {
     if (r.error) throw r.error;
     return r.data;
@@ -304,6 +308,8 @@ export function createAnalyzeDeps(admin: SupabaseClient, claude: CallClaude = cl
         markReviewed: false,
         discardOthers,
         onlyCandidateIds: candidateIds,
+        claude, // 새 뜻(자동 저장)의 첫 AI 문제 — 분석 상태를 먼저 끝내도록 백그라운드
+        schedule: (task) => background(task, "quiz_items"),
       });
     },
   };

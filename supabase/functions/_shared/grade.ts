@@ -6,7 +6,7 @@
 import type { SupabaseClient } from "@supabase/supabase-js";
 import type { CallClaude } from "./anthropic.ts";
 import { type CardRow, type Grade, Rating, review } from "./fsrs.ts";
-import { answerKey, looseKey, pinyinKey } from "./text.ts";
+import { acceptedWithReading, answerKey, looseKey, pinyinKey } from "./text.ts";
 import * as gradeP from "./prompts/grade_v1.ts";
 import * as nextP from "./prompts/next_item_v1.ts";
 
@@ -38,6 +38,8 @@ export interface GradeContext {
   lang: string;
   /** 뜻의 읽기 (ja 가나 · zh 병음) — 읽기로 맞힌 답에 원래 표기를 같이 보여줄 때 */
   reading?: string | null;
+  /** llm_calls 기록용 */
+  userId?: string | null;
 }
 
 export interface Verdict {
@@ -147,6 +149,7 @@ export async function judge(ctx: GradeContext, req: GradeRequest, claude: CallCl
         schema: gradeP.CLOZE_SCHEMA,
         effort: "low",
         maxTokens: 2000,
+        log: { fn: "grade", userId: ctx.userId ?? null, promptVersion: gradeP.PROMPT_VERSION },
       });
       // deno-lint-ignore no-explicit-any
       const j = res.json as any;
@@ -182,6 +185,7 @@ export async function judge(ctx: GradeContext, req: GradeRequest, claude: CallCl
       schema: gradeP.COMPOSE_SCHEMA,
       effort: "low",
       maxTokens: 3000,
+      log: { fn: "grade", userId: ctx.userId ?? null, promptVersion: gradeP.PROMPT_VERSION },
     });
     // deno-lint-ignore no-explicit-any
     const j = res.json as any;
@@ -225,6 +229,7 @@ export async function loadContext(admin: SupabaseClient, userId: string, req: Gr
     meaning: sense.meaning,
     lang: ex.lang,
     reading: (sense as { reading?: string | null }).reading ?? null,
+    userId,
   };
 }
 
@@ -273,11 +278,15 @@ export async function generateNextItem(
 
   const { data: prev } = await admin.from("quiz_items").select("prompt")
     .eq("sense_id", ctx.item.sense_id).eq("type", type).order("created_at", { ascending: false }).limit(5);
-  const { data: profile } = await admin.from("profiles").select("level").eq("id", userId).single();
+  // 레벨은 그 언어의 user_languages (적응형 레벨 반영, §12-I ②), 없으면 profiles.level
+  const [{ data: ul }, { data: profile }] = await Promise.all([
+    admin.from("user_languages").select("level").eq("user_id", userId).eq("lang", ctx.lang).maybeSingle(),
+    admin.from("profiles").select("level").eq("id", userId).single(),
+  ]);
   const input: nextP.NextItemInput = {
     type,
     targetLang: ctx.lang,
-    level: profile?.level ?? "A1",
+    level: ul?.level ?? profile?.level ?? "A1",
     expression: ctx.expression,
     meaning: ctx.meaning,
     // deno-lint-ignore no-explicit-any
@@ -289,6 +298,7 @@ export async function generateNextItem(
     schema: type === "cloze_ai" ? nextP.CLOZE_SCHEMA : nextP.COMPOSE_SCHEMA,
     effort: "low",
     maxTokens: 2000,
+    log: { fn: "next_item", userId, promptVersion: nextP.PROMPT_VERSION },
   });
   // deno-lint-ignore no-explicit-any
   const j = res.json as any;
@@ -296,7 +306,10 @@ export async function generateNextItem(
     ? (typeof j?.sentence === "string" && j.sentence.includes("___") && j.answer
       ? {
         prompt: { sentence: j.sentence, translation: j.translation ?? "", hint: ctx.meaning },
-        accepted_answers: [j.answer, ...(Array.isArray(j.accepted_answers) ? j.accepted_answers : [])],
+        accepted_answers: [
+          ...acceptedWithReading(j.answer, [ctx.expression], ctx.reading),
+          ...(Array.isArray(j.accepted_answers) ? j.accepted_answers : []),
+        ],
         model_answer: j.answer,
       }
       : null)

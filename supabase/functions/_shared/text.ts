@@ -98,3 +98,13 @@ export function blankOut(sentence: string, expression: string): { text: string; 
   if (idx < 0) return null;
   return { text: s.slice(0, idx) + "___" + s.slice(idx + e.length), answer: s.slice(idx, idx + e.length) };
 }
+
+/**
+ * 빈칸 정답 후보: 문장 속 형태 + (그 형태가 표현과 같을 때만) 읽기 — ja 가나·zh 병음으로 써도 정답 (§14.3).
+ * 활용형(食べた)은 읽기(たべる)와 맞지 않으니 넣지 않음
+ */
+export function acceptedWithReading(answer: string, forms: string[], reading: string | null | undefined): string[] {
+  const out = [answer];
+  if (reading && forms.some((f) => normalizeExpression(f) === normalizeExpression(answer))) out.push(reading);
+  return out;
+}

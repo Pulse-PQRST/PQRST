@@ -9,39 +9,48 @@ const CAP = "c0000000-0000-0000-0000-000000000001";
 const USER = "aaaaaaaa-0000-0000-0000-000000000001";
 const SAVED_SENSE = "50000000-0000-0000-0000-000000000001";
 
-function sense(meaning: string, inContext: boolean, matched: string | null = null) {
+// extract_v2 출력 모양 (plan.md §14.2)
+const NULL_GRAMMAR = {
+  gender: null,
+  article: null,
+  plural: null,
+  verb_class: null,
+  adj_class: null,
+  measure_word: null,
+};
+function sense(
+  meaning: string,
+  inContext: boolean,
+  matched: string | null = null,
+  extra: Record<string, unknown> = {},
+) {
   return {
     meaning,
+    reading: null,
+    cefr: "B1",
+    grammar: NULL_GRAMMAR,
+    tip: null,
     in_context: inContext,
     matched_sense_id: matched,
-    cloze: inContext
-      ? {
-        sentence: "Me ___ ayer.",
-        answer: "quedé en blanco",
-        accepted_answers: [],
-        translation: "어제 머리가 하얘졌어.",
-      }
-      : null,
-    compose: inContext
-      ? { prompt: "시험에서 아무 생각이 안 났던 일을 말해 보세요.", model_answer: "Me quedé en blanco." }
-      : null,
+    ...extra,
   };
 }
 
 function cand(expression: string, opts: Partial<Record<string, unknown>> = {}) {
   return {
+    context_id: "c1",
     expression,
     base_form: null,
+    kind: "phrase",
     pos: "phrase",
-    cefr_level: "B1",
-    article: null,
     recommended: true,
     is_easy: false,
-    context_sentence: "Me quedé en blanco.",
     senses: [sense("머리가 하얘지다", true)],
     ...opts,
   };
 }
+
+const CONTEXTS = [{ id: "c1", text: "Me quedé en blanco.", translation: "머리가 하얘졌어.", is_truncated: false }];
 
 function setup(over: {
   text?: string | null;
@@ -86,7 +95,11 @@ function setup(over: {
     claude: async (req) => {
       calls.push(req);
       if (over.throwLlm) throw over.throwLlm;
-      const json = req.effort === "low" ? over.matchOutput : over.output;
+      const raw = req.effort === "low" ? over.matchOutput : over.output;
+      // deno-lint-ignore no-explicit-any
+      const json = req.effort !== "low" && raw && !(raw as any).contexts
+        ? { contexts: CONTEXTS, ...(raw as object) }
+        : raw;
       return { json, model: "claude-haiku-5-5", stopReason: "end_turn", usage: null };
     },
     insertCandidates: async (rows) => {
@@ -103,7 +116,7 @@ function setup(over: {
   return { deps, calls, inserted, finished, confirmed, lookups, profileLangs };
 }
 
-Deno.test("text capture → candidates + done (effort high, schema, existing senses in prompt)", async () => {
+Deno.test("text capture → candidates + done (effort medium, schema, existing senses in prompt)", async () => {
   const t = setup({
     output: {
       source_text: "Me quedé en blanco.",
@@ -113,14 +126,19 @@ Deno.test("text capture → candidates + done (effort high, schema, existing sen
   });
   assertEquals(await runAnalysis(t.deps, CAP), "done");
   assertEquals(t.calls.length, 1);
-  assertEquals(t.calls[0].effort, "high");
+  assertEquals(t.calls[0].effort, "medium");
+  assertEquals(t.calls[0].log?.fn, "analyze");
+  assertEquals(t.calls[0].log?.captureId, CAP);
   assert(JSON.stringify(t.calls[0].content).includes(`sense_id=${SAVED_SENSE}`), "existing sense listed");
   assert(t.lookups[0].includes("me quedé en blanco"), "4-gram lookup, accent kept");
   assertEquals(t.inserted.length, 1);
   assertEquals(t.inserted[0].base_form, "quedarse en blanco");
-  assertEquals((t.inserted[0].quiz_seed as unknown[]).length, 1);
+  assertEquals(t.inserted[0].kind, "phrase");
+  assertEquals(t.inserted[0].context_sentence, "Me quedé en blanco.");
+  assertEquals(t.inserted[0].context_translation, "머리가 하얘졌어.");
+  assert(!("quiz_seed" in t.inserted[0]), "#28: no quiz seeds from analyze");
   assertEquals(t.finished[0].status, "done");
-  assertEquals(t.finished[0].prompt_version, "extract-v1+match-v1");
+  assertEquals(t.finished[0].prompt_version, "extract-v2+match-v1");
   assertEquals(t.confirmed.length, 0);
 });
 
@@ -177,7 +195,8 @@ Deno.test("inflected form missed by n-gram → second low-effort match call", as
     matchOutput: { matches: [{ key: "0:0", sense_id: SAVED_SENSE }] },
   });
   assertEquals(await runAnalysis(t.deps, CAP), "duplicate");
-  assertEquals(t.calls.map((c) => c.effort), ["high", "low"]);
+  assertEquals(t.calls.map((c) => c.effort), ["medium", "low"]);
+  assertEquals(t.calls.map((c) => c.log?.fn), ["analyze", "sense_match"]);
   assertEquals(t.inserted[0].senses[0].matched_sense_id, SAVED_SENSE);
 });
 
@@ -220,4 +239,36 @@ Deno.test("not analyzing (already done / retried twice) → skipped", async () =
   const t = setup({ status: "done" });
   assertEquals(await runAnalysis(t.deps, CAP), "skipped");
   assertEquals(t.calls.length, 0);
+});
+
+Deno.test("extract_v2: per-sense grammar/reading/tip kept, truncated context, unknown context_id falls back", async () => {
+  const t = setup({
+    output: {
+      source_text: "…la capital del",
+      contexts: [{ id: "c1", text: "…la capital del", translation: "…의 수도", is_truncated: true }],
+      candidates: [
+        cand("capital", {
+          context_id: "c9",
+          kind: "word",
+          pos: "noun",
+          senses: [
+            sense("수도", true, null, { cefr: "A2", grammar: { ...NULL_GRAMMAR, gender: "f", article: "la" } }),
+            sense("자본", false, null, {
+              cefr: "B1",
+              grammar: { ...NULL_GRAMMAR, gender: "m", article: "el" },
+              tip: "el capital",
+            }),
+          ],
+        }),
+      ],
+    },
+  });
+  assertEquals(await runAnalysis(t.deps, CAP), "done");
+  const c = t.inserted[0];
+  assertEquals(c.context_truncated, true);
+  assertEquals(c.context_sentence, "…la capital del");
+  assertEquals(c.senses.map((s) => [s.cefr, s.grammar.article, s.reading]), [["A2", "la", null], ["B1", "el", null]]);
+  assertEquals(c.senses[1].tip, "el capital");
+  // deno-lint-ignore no-explicit-any
+  assert(((t.finished[0].llm_output as any).warnings as string[]).includes("unknown_context_id:c9"));
 });
