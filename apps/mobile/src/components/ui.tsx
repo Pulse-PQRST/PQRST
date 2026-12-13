@@ -1,12 +1,14 @@
 // Figma 'User Flow (Wireframe) 3'의 Wireframe Kit을 옮긴 공통 컴포넌트 (docs/design/wireframe-v3.md)
 //   흑백 + 상태색(정답·완료 = success, 오답·실패 = error)만. 간격 단위 4, 화면 좌우 20
 //   버튼 52 · 입력창 48 · 칩 32 · 리스트 행 68 · radius 4/8/12/999 · 카드 안쪽 16
+import { useFocusEffect } from 'expo-router';
 import { SymbolView, type SymbolViewProps } from 'expo-symbols';
 import { createContext, type ReactNode, useCallback, useContext, useEffect, useMemo, useRef, useState } from 'react';
 import {
   ActivityIndicator,
   Animated,
   Easing,
+  Keyboard,
   KeyboardAvoidingView,
   Modal,
   Platform,
@@ -208,6 +210,15 @@ export function Page({
   const c = useColors();
   const insets = useSafeAreaInsets();
   const bottom = inTab ? 16 : Math.max(insets.bottom, 8) + 8;
+  const [footerHeight, setFooterHeight] = useState(0);
+  // 토스트가 탭 막대·하단 버튼 위에 뜨게 (plan.md §12-G #24)
+  useToastInset(
+    inTab
+      ? { base: insets.bottom + TAB_BAR_HEIGHT, overKeyboard: 0 }
+      : footer
+        ? { base: footerHeight, overKeyboard: Math.max(footerHeight - bottom, 0) }
+        : { base: 0, overKeyboard: 0 },
+  );
   // 탭 화면: react-native-screens 탭이 첫 ScrollView의 contentInsetAdjustmentBehavior를 automatic으로 바꿔서
   //   탭 막대 높이만큼 아래 inset을 이미 넣는다 → 여기서 더 주면 끝 아래 빈 공간이 생김 (plan.md §12-A #11)
   const scrollBottom = inTab ? 16 : bottom + 16;
@@ -229,7 +240,12 @@ export function Page({
       {footer ? (
         <KeyboardAvoidingView style={{ flex: 1 }} behavior={Platform.OS === 'ios' ? 'padding' : undefined}>
           {body}
-          <View style={[styles.footer, { paddingBottom: bottom }]}>{footer}</View>
+          <View
+            style={[styles.footer, { paddingBottom: bottom }]}
+            onLayout={(e) => setFooterHeight(Math.round(e.nativeEvent.layout.height))}
+          >
+            {footer}
+          </View>
         </KeyboardAvoidingView>
       ) : (
         body
@@ -623,9 +639,10 @@ export function Dialog({ visible, children }: { visible: boolean; children: Reac
 }
 
 // ---------------------------------------------------------------------------
-// 토스트 — 화면 위쪽(상태 표시줄·Dynamic Island 아래)에서 내려오고 2.2초 뒤 올라감 (plan.md §12-G #14)
-//   아래쪽은 iOS 26 떠 있는 탭 막대·키보드에 가려져서 위로. 루트(app/_layout.tsx)의 ToastProvider 하나가 띄우고
-//   화면에서는 useToast().show('보냈어요') / show('…', 'error'). 화면을 옮겨도 끊기지 않음
+// 토스트 — 화면 아래쪽, 가리는 것(탭 막대·하단 버튼·키보드) 바로 위에서 올라오고 2.2초 뒤 내려감 (plan.md §12-G #24)
+//   #14에서 위쪽으로 옮겼다가 #24에서 다시 아래로 — 방금 누른 하단 버튼 가까이에서 결과가 보이게.
+//   루트(app/_layout.tsx)의 ToastProvider 하나가 띄우고, 화면에서는 useToast().show('보냈어요') / show('…', 'error').
+//   아래쪽에 무엇이 있는지는 지금 포커스된 화면의 Page가 알려줌(useToastInset). 키보드는 Provider가 직접 봄
 // ---------------------------------------------------------------------------
 export type ToastKind = 'success' | 'error';
 interface ToastState {
@@ -633,22 +650,56 @@ interface ToastState {
   message: string;
   kind: ToastKind;
 }
+/** 화면 아래에서 토스트를 띄울 높이. base = 키보드가 없을 때(탭 막대·footer 위), overKeyboard = 키보드 위에 더 얹을 높이(footer가 키보드 위로 올라올 때) */
+interface ToastInset {
+  base: number;
+  overKeyboard: number;
+}
 const ToastCtx = createContext<{ show: (message: string, kind?: ToastKind) => void }>({ show: () => {} });
+const ToastInsetCtx = createContext<(owner: number, inset: ToastInset | null) => void>(() => {});
 
 export const TOAST_MS = 2200;
+// iOS 26 떠 있는 탭 막대가 safe area 아래 경계에서 차지하는 높이(대략). NativeTabs는 높이를 주는 API가 없어서 상수 —
+// 시뮬레이터(SE·Pro Max)에서 재고 맞출 것 (plan.md §12-G #24)
+export const TAB_BAR_HEIGHT = 56;
 
 export function ToastProvider({ children }: { children: ReactNode }) {
   const [toast, setToast] = useState<ToastState | null>(null);
+  const [inset, setInset] = useState<{ owner: number; inset: ToastInset } | null>(null);
+  const [keyboard, setKeyboard] = useState(0);
   const seq = useRef(0);
   const show = useCallback((message: string, kind: ToastKind = 'success') => {
     seq.current += 1;
     setToast({ id: seq.current, message, kind });
   }, []);
+  const register = useCallback((owner: number, next: ToastInset | null) => {
+    setInset((cur) => (next ? { owner, inset: next } : cur?.owner === owner ? null : cur));
+  }, []);
+  useEffect(() => {
+    const showEv = Platform.OS === 'ios' ? 'keyboardWillShow' : 'keyboardDidShow';
+    const hideEv = Platform.OS === 'ios' ? 'keyboardWillHide' : 'keyboardDidHide';
+    const a = Keyboard.addListener(showEv, (e) => setKeyboard(e.endCoordinates.height));
+    const b = Keyboard.addListener(hideEv, () => setKeyboard(0));
+    return () => {
+      a.remove();
+      b.remove();
+    };
+  }, []);
   const value = useMemo(() => ({ show }), [show]);
   return (
     <ToastCtx.Provider value={value}>
-      {children}
-      {toast && <ToastView key={toast.id} toast={toast} onDone={() => setToast((t) => (t?.id === toast.id ? null : t))} />}
+      <ToastInsetCtx.Provider value={register}>
+        {children}
+        {toast && (
+          <ToastView
+            key={toast.id}
+            toast={toast}
+            inset={inset?.inset ?? null}
+            keyboard={keyboard}
+            onDone={() => setToast((t) => (t?.id === toast.id ? null : t))}
+          />
+        )}
+      </ToastInsetCtx.Provider>
     </ToastCtx.Provider>
   );
 }
@@ -657,7 +708,31 @@ export function useToast() {
   return useContext(ToastCtx);
 }
 
-function ToastView({ toast, onDone }: { toast: ToastState; onDone: () => void }) {
+let insetOwnerSeq = 0;
+/** 포커스된 동안만 이 화면의 아래 높이를 토스트에 알림 (Page가 씀) */
+function useToastInset(inset: ToastInset) {
+  const register = useContext(ToastInsetCtx);
+  const [owner] = useState(() => ++insetOwnerSeq);
+  const { base, overKeyboard } = inset;
+  useFocusEffect(
+    useCallback(() => {
+      register(owner, { base, overKeyboard });
+      return () => register(owner, null);
+    }, [register, owner, base, overKeyboard]),
+  );
+}
+
+function ToastView({
+  toast,
+  inset,
+  keyboard,
+  onDone,
+}: {
+  toast: ToastState;
+  inset: ToastInset | null;
+  keyboard: number;
+  onDone: () => void;
+}) {
   const c = useColors();
   const insets = useSafeAreaInsets();
   const [anim] = useState(() => new Animated.Value(0));
@@ -671,12 +746,12 @@ function ToastView({ toast, onDone }: { toast: ToastState; onDone: () => void })
     return () => seqAnim.stop();
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
-  const translateY = anim.interpolate({ inputRange: [0, 1], outputRange: [-24, 0] });
+  // 키보드가 있으면 키보드(+ 그 위로 올라온 footer) 위, 없으면 탭 막대·footer 위, 아무것도 없으면 홈 인디케이터 위
+  const bottom =
+    (keyboard > 0 ? keyboard + (inset?.overKeyboard ?? 0) : Math.max(inset?.base ?? 0, insets.bottom)) + 8;
+  const translateY = anim.interpolate({ inputRange: [0, 1], outputRange: [24, 0] });
   return (
-    <Animated.View
-      pointerEvents="none"
-      style={[styles.toastWrap, { top: insets.top + 8, opacity: anim, transform: [{ translateY }] }]}
-    >
+    <Animated.View pointerEvents="none" style={[styles.toastWrap, { bottom, opacity: anim, transform: [{ translateY }] }]}>
       <View style={[styles.toast, { backgroundColor: c.inverse }]} accessibilityLiveRegion="polite" accessibilityRole="alert">
         <View style={[styles.toastDot, { backgroundColor: toast.kind === 'error' ? c.error : c.success }]} />
         <Text style={{ flex: 1, color: c.inverseText, fontSize: 14, fontWeight: '700' }}>{toast.message}</Text>

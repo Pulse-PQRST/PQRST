@@ -20,7 +20,7 @@ export default function RootLayout() {
   return (
     <GestureHandlerRootView style={{ flex: 1 }}>
       <ThemeProvider value={scheme === 'dark' ? DarkTheme : DefaultTheme}>
-        {/* 토스트는 루트 하나 (plan.md §12-G). 네이티브 모달(퀴즈·편집) 위에는 안 보이므로 모달 안에서는 쓰지 않는다 */}
+        {/* 토스트는 루트 하나, 화면 아래쪽 (plan.md §12-G #24). 네이티브 모달(퀴즈·편집) 위에는 안 보이므로 모달 안에서는 쓰지 않는다 */}
         <ToastProvider>
           <PrefsProvider>
             <SessionProvider>
