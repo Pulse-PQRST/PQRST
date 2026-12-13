@@ -258,8 +258,9 @@ export function Button({
   style?: ViewStyle;
 }) {
   const c = useColors();
-  const bg = kind === 'primary' ? (disabled ? c.line : c.inverse) : kind === 'ghost' ? c.fill : 'transparent';
-  const fg = kind === 'primary' ? c.inverseText : disabled ? c.hint : c.text;
+  // 비활성 primary는 회색 바탕 + hint 글자 (전엔 회색 바탕 + 반전 글자라 다크에서 거의 안 보였음)
+  const bg = kind === 'primary' ? (disabled ? c.disabledBg : c.primary) : kind === 'ghost' ? c.fill : 'transparent';
+  const fg = kind === 'primary' ? (disabled ? c.hint : c.onPrimary) : disabled ? c.hint : c.text;
   return (
     <Pressable
       accessibilityRole="button"

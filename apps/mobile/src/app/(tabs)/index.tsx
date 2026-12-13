@@ -283,9 +283,13 @@ function QuickAdd({ onSent }: { onSent: () => void }) {
           disabled={!count || over || busy}
           accessibilityRole="button"
           accessibilityLabel="보내기"
-          style={[styles.send, { backgroundColor: !count || over ? c.line : c.inverse }]}
+          style={[styles.send, { backgroundColor: !count || over ? c.disabledBg : c.primary }]}
         >
-          {busy ? <ActivityIndicator color={c.inverseText} /> : <Icon name="send" size={20} color={c.inverseText} />}
+          {busy ? (
+            <ActivityIndicator color={c.onPrimary} />
+          ) : (
+            <Icon name="send" size={20} color={!count || over ? c.hint : c.onPrimary} />
+          )}
         </Pressable>
       </View>
       {count > 0 && (

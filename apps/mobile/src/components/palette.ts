@@ -15,6 +15,9 @@ export const LIGHT = {
   bg: '#ffffff',
   inverse: '#1a1a1a',
   inverseText: '#ffffff',
+  primary: '#1a1a1a', // 메인 버튼(학습 시작·저장·보내기) 바탕
+  onPrimary: '#ffffff',
+  disabledBg: '#ebebeb', // 비활성 메인 버튼 — 글자는 hint
   success: '#16a34a',
   successBg: '#f0fdf4',
   error: '#dc2626',
@@ -37,6 +40,9 @@ export const DARK: Colors = {
   bg: '#000000',
   inverse: '#f2f2f2',
   inverseText: '#111111',
+  primary: '#ffffff', // 다크에서는 순백 + 검정 글자로 대비 최대 (12/13 현우)
+  onPrimary: '#000000',
+  disabledBg: '#2c2c2e',
   success: '#22c55e',
   successBg: '#0f2a17',
   error: '#f87171',

@@ -23,8 +23,12 @@ for (const [name, p] of [
   test(`${name}: 테두리 3:1 (바탕 위)`, () => {
     assert.ok(contrast(p.line, p.bg) >= 3, `line on bg: ${contrast(p.line, p.bg).toFixed(2)}`);
   });
-  test(`${name}: 반전 버튼 글자 4.5:1`, () => {
+  test(`${name}: 반전·메인 버튼 글자 4.5:1, 메인 버튼 7:1`, () => {
     assert.ok(contrast(p.inverseText, p.inverse) >= 4.5);
+    assert.ok(contrast(p.onPrimary, p.primary) >= 7, `onPrimary: ${contrast(p.onPrimary, p.primary).toFixed(2)}`);
+  });
+  test(`${name}: 비활성 메인 버튼 글자가 읽힘 (3:1)`, () => {
+    assert.ok(contrast(p.hint, p.disabledBg) >= 3, `hint on disabledBg: ${contrast(p.hint, p.disabledBg).toFixed(2)}`);
   });
 }
 
