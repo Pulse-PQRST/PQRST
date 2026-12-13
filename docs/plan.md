@@ -28,7 +28,7 @@
 | F3 JSON 가져오기 · F4 즉석 질문 | ⏸ 빼는 순서대로 안 함 (Should) | — |
 | 백엔드 위치 결정 | ✅ 12/13 결정: 함수는 Supabase 유지, 웹·관리자는 이후 Vercel(화면만) — §3.3 | — |
 | 와이어프레임 v3 화면 | ✅ 코드 커밋 (12/13 오후, 로컬) | `feat/ui-wireframe-v3` |
-| 3차 피드백 19건 (시뮬레이터 확인 + Figma 댓글 대조) | 🔨 진행 중 — §12 순서 0~2.7 ✅ (코드는 시뮬레이터 확인 전)(12/13 오후, 타입·린트·대비 테스트 통과, **시뮬레이터 확인 필요**). 순서 0(API 키)은 사람 작업 남음, 다음은 순서 3 마이그레이션 v2 `(high)` | `feat/feedback-3` (`feat/ui-wireframe-v3` 위, 로컬 커밋·푸시 전) |
+| 3차 피드백 19건 (시뮬레이터 확인 + Figma 댓글 대조) | 🔨 진행 중 — §12 순서 0~2.7 ✅ (코드는 시뮬레이터 확인 전), 순서 3 마이그레이션 v2 코드·로컬 테스트 ✅ · 클라우드 적용 전(12/13 오후, 타입·린트·대비 테스트 통과, **시뮬레이터 확인 필요**). 순서 0(API 키)은 사람 작업 남음, 다음은 순서 3 마이그레이션 v2 `(high)` | `feat/feedback-3` (`feat/ui-wireframe-v3` 위, 로컬 커밋·푸시 전) |
 | 관리자 웹·운영 지표·LLM 비용 | 📝 12/13 결정, 계획만 — §13. §1 순서 7(마이그레이션 v2 뒤 바로), 기능 동결 대상 밖 | `feat/admin-web` (예정) |
 
 PR은 쌓인 순서대로: `feat/db-migration-v1` → `main`, `feat/capture-function` → `feat/db-migration-v1`, `feat/app-skeleton-ci` → `feat/capture-function`, `feat/analyze` → `feat/app-skeleton-ci`, `feat/F1-share` → `feat/analyze`, `feat/app-flows` → `feat/F1-share`. CI 파일은 `feat/app-skeleton-ci`부터 있어서 그 PR에서 처음 돈다.
@@ -596,7 +596,7 @@ alter table public.profiles
 | 2.5 ✅ 코드 | A #20 검토 목록 눌림 시 '삭제' 비침 · #21 홈 언어 바꿀 때 퀴즈 블럭 높이 흔들림 (12/13 추가) | 누르는 동안 '삭제'가 안 보임, 밀면 정상. 홈에서 언어를 바꿔도 아래 블럭이 안 움직임 |
 | 2.6 ✅ 코드 | B #22 5-2 표현 고르기 뜻 문구·안내 줄 삭제·후보 행 한 줄 (12/13 추가) | 5-2에 개발 메모 문구 없음, 후보 행이 펼쳐도 한 줄이고 '뜻 N개'가 보임 |
 | 2.7 ✅ 코드 | A #23 ① 'N번 저장함' 캡처 단위로 세기 · G #24 토스트 하단(탭 막대·footer·키보드 위) (12/13 추가) | 뜻 2개 저장해도 '1번 저장함'. 토스트가 탭 막대·키보드·하단 버튼에 안 가림 |
-| 3 | C 마이그레이션 v2 `(high)` + `analyze` 레벨 조회 + §13.3 (`llm_calls`·권한 회수·`admin` 스키마) + #23 ② 다른 뜻 문맥 문장 null | 로컬 DB 테스트(RLS·기존 행 옮기기·권한 회수) 통과, 클라우드 적용, `schema.md` 갱신 |
+| 3 ✅ 코드 · ⏳ 클라우드 적용 | C 마이그레이션 v2 `(high)` + `analyze` 레벨 조회 + §13.3 (`llm_calls`·권한 회수·`admin` 스키마) + #23 ② 다른 뜻 문맥 문장 null | 로컬 DB 테스트(RLS·기존 행 옮기기·권한 회수) 통과, 클라우드 적용, `schema.md` 갱신 |
 | 4 | C·D 화면 (0-2 언어별, 설정 언어·레벨·알림 시간·받지 않을 시간) | 앱 재설치 없이 설정이 DB에서 다시 불러와짐, 알림 예약 목록이 설정과 맞음 |
 | 5 | E 슬라이더 | 6칸 이동, 손 뗀 값이 홈 '오늘의 퀴즈' 문제 수에 반영 |
 | 6 | H #19 `define` 함수 + 5-4 연결 (`llm_calls` 기록이 있어야 해서 순서 3 뒤) | 후보에 없는 표현을 직접 넣으면 뜻이 자동으로 채워짐, 실패 시 직접 입력으로 넘어감, `llm_calls`에 `define` 행 |
@@ -618,6 +618,9 @@ alter table public.profiles
 - (12/13 현우 요청) 메인 버튼 다크 모드 (`91c67cc`): 새 토큰 `primary`·`onPrimary`(다크 순백 #fff + 검정 글자, 라이트 #1a1a1a + 흰 글자), 비활성 메인 버튼은 `disabledBg` + hint 글자 — 전엔 다크에서 비활성 '학습 시작'이 짙은 회색 위 검정 글자라 거의 안 보였음. 홈 보내기 버튼도 같게. 대비 테스트 9개(메인 버튼 7:1, 비활성 3:1)
 - #23 ① (`7c7da77`): 목록·상세 select의 contexts에 `id, capture_id` 추가, `savedCount` = `capture_id ?? id` Set 크기(표현 상세 '저장함'·정렬 '다시 본 순' 둘 다), `schema.md` D4 갱신. ②(다른 뜻 문장 null)는 순서 3 마이그레이션 v2에서
 - #24: 토스트 위치만 아래로 — `Page`가 포커스된 동안 아래 높이를 알림(`useToastInset`: 탭 화면 `insets.bottom + TAB_BAR_HEIGHT(56, 시뮬레이터에서 재고 맞출 것)`, footer 화면은 footer `onLayout` 높이), 키보드는 Provider가 `keyboardWillShow` 높이로 직접. 키보드 + footer면 footer 위. 아래에서 올라오고 내려감
+- 순서 3 (`18d2085`): `20261213160000_v2_settings_llm_admin.sql` — 내용은 `schema.md` §7. Postgres 16 + Supabase 흉내(auth·storage·역할)에서 v1 28 + v1 스키마 29 + **v2 44개** 통과, v1 데이터를 넣고 v2를 올리는 백필도 확인. 함수: `analyze` 레벨을 캡처 언어의 `user_languages`에서(테스트 +1), `confirm`이 뜻마다 `in_context`(테스트 +1) → deno 42개 통과
+  - 계획과 다르게 한 것: ① 전환기 트리거 `profiles_sync_user_language` 추가 — 순서 4 화면 전까지 앱이 `profiles.level`에 쓰는데 analyze가 `user_languages`를 먼저 보면 설정 변경이 무시돼서 ② `notification_settings`에 `study_time`을 남김(지금 앱이 읽음), 직접 고른 시간이 있으면 `auto_time=false` ③ `evaluate_level` 호출 연결(`/grade`)은 순서 7에서
+  - 클라우드 적용 시 바뀌는 데이터(12/13 미리보기): 문맥 문장 1건 null·저장 문맥 문제 2건 삭제(#23 transparency 테스트 데이터), `user_languages` 4행 생성. 적용 뒤 함수 `analyze`·`confirm` 재배포, 대시보드 Exposed schemas에 `admin`
 - 시뮬레이터에서 볼 것: 저장 목록·홈 최근 저장·표현 상세가 데이터로 뜨는지, 홈 끝 스크롤, 키보드 올라온 채 '보냈어요' 토스트, 실패 카드 문구, 라이트·다크 스크린샷(온보딩·홈·저장 목록·검토·퀴즈·설정 시트·공유 시트)
 
 ### 확인할 것 (답 없으면 추천안대로)
