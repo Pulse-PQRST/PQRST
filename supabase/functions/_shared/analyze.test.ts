@@ -58,6 +58,7 @@ function setup(over: {
   const finished: FinishPatch[] = [];
   const confirmed: { ids: string[]; discard: boolean }[] = [];
   const lookups: string[][] = [];
+  const profileLangs: string[] = [];
   const deps: AnalyzeDeps = {
     loadCapture: async () => ({
       id: CAP,
@@ -68,7 +69,10 @@ function setup(over: {
       image_path: over.image ?? null,
       status: over.status ?? "analyzing",
     }),
-    loadProfile: async () => ({ level: "B1", native_lang: "ko", auto_save: over.autoSave ?? false }),
+    loadProfile: async (_u, lang) => {
+      profileLangs.push(lang);
+      return { level: lang === "es" ? "A2" : "C1", native_lang: "ko", auto_save: over.autoSave ?? false };
+    },
     findSaved: async (_u, _l, keys) => {
       lookups.push(keys);
       return (over.saved ?? []).filter((s) => keys.includes(s.norm_key)).map((s) => ({
@@ -96,7 +100,7 @@ function setup(over: {
       confirmed.push({ ids, discard });
     },
   };
-  return { deps, calls, inserted, finished, confirmed, lookups };
+  return { deps, calls, inserted, finished, confirmed, lookups, profileLangs };
 }
 
 Deno.test("text capture → candidates + done (effort high, schema, existing senses in prompt)", async () => {
@@ -118,6 +122,13 @@ Deno.test("text capture → candidates + done (effort high, schema, existing sen
   assertEquals(t.finished[0].status, "done");
   assertEquals(t.finished[0].prompt_version, "extract-v1+match-v1");
   assertEquals(t.confirmed.length, 0);
+});
+
+Deno.test("level comes from the capture's language (user_languages, migration v2)", async () => {
+  const t = setup({ output: { source_text: "Me quedé en blanco.", candidates: [cand("quedé en blanco")] } });
+  assertEquals(await runAnalysis(t.deps, CAP), "done");
+  assertEquals(t.profileLangs, ["es"]);
+  assert(JSON.stringify(t.calls[0]).includes("CEFR A2"), "prompt uses the es level, not another language's");
 });
 
 Deno.test("hallucinated matched_sense_id is dropped; two in_context senses → only first", async () => {

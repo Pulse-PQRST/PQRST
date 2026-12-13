@@ -12,7 +12,7 @@
     "port": 54321,
     // Schemas to expose in your API. Tables, views and stored procedures in this schema will get API
     // endpoints. `public` and `graphql_public` schemas are included by default.
-    "schemas": ["public", "graphql_public"],
+    "schemas": ["public", "graphql_public", "admin"], // admin: 관리자 웹 집계 view (service_role만, 마이그레이션 v2). 클라우드는 대시보드 API 설정에서 따로 추가
     // Extra schemas to add to the search_path of every request.
     "extra_search_path": ["public", "extensions"],
     // The maximum number of rows returned from a view, table, or stored procedure. Limits payload size

@@ -61,7 +61,8 @@ export interface FinishPatch {
 
 export interface AnalyzeDeps {
   loadCapture(id: string): Promise<CaptureForAnalysis | null>;
-  loadProfile(userId: string): Promise<{ level: string; native_lang: string; auto_save: boolean }>;
+  /** 레벨은 캡처 언어의 user_languages.level, 없으면 profiles.level (마이그레이션 v2, plan.md §12-C) */
+  loadProfile(userId: string, lang: string): Promise<{ level: string; native_lang: string; auto_save: boolean }>;
   findSaved(userId: string, lang: string, normKeys: string[]): Promise<SavedExpression[]>;
   loadImage(path: string): Promise<{ data: string; mediaType: string }>;
   claude: CallClaude;
@@ -95,7 +96,7 @@ export async function runAnalysis(deps: AnalyzeDeps, captureId: string): Promise
   };
 
   try {
-    const profile = await deps.loadProfile(capture.user_id);
+    const profile = await deps.loadProfile(capture.user_id, capture.lang);
 
     // 1. 기존 뜻 (텍스트일 때만 미리 조회)
     const preSaved = capture.raw_text
@@ -251,9 +252,18 @@ export function createAnalyzeDeps(admin: SupabaseClient, claude: CallClaude = cl
           .maybeSingle(),
       );
     },
-    async loadProfile(userId) {
-      const p = must(await admin.from("profiles").select("level, native_lang, auto_save").eq("id", userId).single());
-      return p as { level: string; native_lang: string; auto_save: boolean };
+    async loadProfile(userId, lang) {
+      const p = must(
+        await admin.from("profiles").select("level, native_lang, auto_save").eq("id", userId).single(),
+      ) as {
+        level: string;
+        native_lang: string;
+        auto_save: boolean;
+      };
+      const ul = must(
+        await admin.from("user_languages").select("level").eq("user_id", userId).eq("lang", lang).maybeSingle(),
+      ) as { level: string } | null;
+      return { ...p, level: ul?.level ?? p.level };
     },
     async findSaved(userId, lang, normKeys) {
       if (!normKeys.length) return [];

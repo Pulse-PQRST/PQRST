@@ -115,6 +115,25 @@ Deno.test("buildPayload: new sense gets seed items; matched sense gets Again res
   assert((rs.card.lapses as number) >= 0 && new Date(rs.card.due as string) > new Date("2026-12-05T00:00:00Z"));
 });
 
+Deno.test("buildPayload: the other (not in-context) sense gets no sentence-based items (#23 ②)", () => {
+  const sel = {
+    candidate_id: cand.id,
+    expression: cand.expression,
+    base_form: cand.base_form,
+    context_sentence: cand.context_sentence,
+    senses: [
+      { meaning: cand.senses[0].meaning, index: 0, matched_sense_id: null },
+      { meaning: cand.senses[1].meaning, index: 1, matched_sense_id: null },
+    ],
+  };
+  const p = buildPayload(capture, [sel], new Map([[cand.id, cand]]), new Map(), { markReviewed: true });
+  const [inCtx, other] = p.items[0].senses;
+  assertEquals([inCtx.in_context, other.in_context], [true, false]);
+  assert(inCtx.quiz_items.some((q) => q.uses_context), "in-context sense keeps cloze_saved");
+  assert(!other.quiz_items.some((q) => q.uses_context), "other sense: no saved-context items");
+  assertEquals(other.quiz_items.find((q) => q.type === "flashcard")?.prompt.hint, null, "no source sentence as hint");
+});
+
 Deno.test("buildPayload rejects unknown candidate", () => {
   throws(
     () =>

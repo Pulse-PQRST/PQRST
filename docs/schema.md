@@ -191,3 +191,20 @@
   - `add_sense(expression, meaning)` — 9-4 뜻 직접 추가 (뜻 + 카드 + 플래시카드)
 - **FSRS 계산은 Edge Function**(ts-fsrs 5.4, `_shared/fsrs.ts`)이 하고 RPC는 받은 카드 상태를 그대로 쓴다. AI 문제(`cloze_ai`·`compose_ai`)는 한 번 쓰면 `used`, 나머지 유형은 다시 쓴다.
 
+
+## 7. 마이그레이션 v2 (12/13, `20261213160000_v2_settings_llm_admin.sql`)
+
+plan.md §12-C·D·I-② · §13.3 · §12-A #23 ②. 테스트 `supabase/tests/db/v2.sql`.
+
+| 바뀐 것 | 내용 |
+| --- | --- |
+| **user_languages** (새) | `(user_id, lang)` PK. `level`·`level_auto`(적응형)·`level_changed_at`·`position`(언어 칩 순서). RLS 본인 행만. 기존 사용자는 `profiles(target_lang, level)`에서 1행 |
+| profiles | `quiz_size`(5~30, 5 단위, 기본 20)·`hide_easy`(기본 true) 추가 — 기기 저장에서 옮김. `level`은 v2부터 안 씀(analyze는 `user_languages` 먼저, 없으면 이 값) |
+| 전환기 트리거 `profiles_sync_user_language` | 순서 4 화면 전까지 앱이 `profiles.level`·`target_lang`에 쓰는 걸 지금 언어의 `user_languages` 행에 반영(레벨 수동 변경 → 자동 맞추기 끔). 언어 전환은 행이 없을 때만 만듦 |
+| notification_settings (D6) | `{enabled, skipped, auto_time, times[], nudge_time, quiet: null|[시작,끝], study_time}`. 직접 고른 `study_time`은 `times`로 옮기고 자동은 끔. 예전 기본 `quiet ["23:00","08:00"]`은 null로. `study_time`은 지금 앱이 읽어서 남김(순서 4 뒤 삭제) |
+| **llm_calls·llm_prices·app_settings** (새) | LLM 호출마다 토큰·비용 1행, 가격표(Haiku 5.5 시드), 관리자 설정(`llm_daily_budget_usd` 1.0, `usd_krw`, `adaptive_level` 수치). RLS + anon·authenticated 권한 없음 → service_role만 |
+| cards·review_logs | authenticated·anon의 insert·update·delete 회수 — FSRS는 서버만. 앱은 읽기만 |
+| add_sense | security definer + `auth.uid()` 소유 확인 (위 회수 뒤에도 9-4 뜻 추가가 카드를 만들 수 있게) |
+| **admin 스키마** (새) | 관리자 웹 집계 view 자리. usage·select는 service_role만. 로컬 `config.jsonc` `api.schemas`에 추가, **클라우드는 대시보드 Exposed schemas에 따로 추가** |
+| apply_confirm (#23 ②) | `senses[].in_context`(없으면 true). false면 `contexts.sentence = null`, 그 뜻의 `uses_context` 문제는 안 만듦. 문맥 행은 남김(출처·`capture_id` → D4로 세도 1번). 기존 데이터도 같은 기준으로 정리(문장 null, 그 문맥 문제 삭제, 플래시카드 힌트 제거) |
+| **evaluate_level(user, lang)** (새) | 적응형 레벨 — `level_auto` 언어만. 최근 채점(rule·llm) 30개 정답률·현재 레벨 이상 카드 정답률·쉬운 단어 펼쳐 저장한 비율로 한 단계 올림·내림(A1~B2), 쿨다운 7일 + 새 채점 20개. 바뀌면 `level_changed` 이벤트. service_role만 — `/grade` 세션 완료에서 호출은 plan §12 순서 7 |

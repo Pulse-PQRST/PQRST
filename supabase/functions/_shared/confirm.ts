@@ -173,6 +173,8 @@ export interface ConfirmPayload {
     senses: {
       matched_sense_id: string | null;
       meaning: string;
+      /** 원문에서 쓰인 뜻인지 — false면 DB가 문맥 문장을 비우고 저장 문맥 문제를 안 만듦 (plan.md §12-A #23 ②) */
+      in_context: boolean;
       pos: string | null;
       cefr_level: string | null;
       article: string | null;
@@ -217,14 +219,24 @@ export function buildPayload(
             const r = review(card, Rating.Again, now);
             resave = { card_id: card.id, card: r.card as unknown as Record<string, unknown>, log: r.log };
           }
+          // 후보의 '다른 뜻'(in_context=false)엔 원문 문장을 붙이지 않음. 직접 입력·재저장 뜻은 문맥 뜻으로 봄
+          const inContext = cand && s.index != null ? (cand.senses[s.index]?.in_context ?? true) : true;
           return {
             matched_sense_id: s.matched_sense_id ?? null,
             meaning: s.meaning,
+            in_context: inContext,
             pos: cand?.pos ?? null,
             cefr_level: cand?.cefr_level ?? null,
             article: cand?.article ?? null,
             resave,
-            quiz_items: buildQuizItems(sel.expression, displayForm, s.meaning, cand?.article ?? null, sentence, seed),
+            quiz_items: buildQuizItems(
+              sel.expression,
+              displayForm,
+              s.meaning,
+              cand?.article ?? null,
+              inContext ? sentence : null,
+              seed,
+            ),
           };
         }),
       };

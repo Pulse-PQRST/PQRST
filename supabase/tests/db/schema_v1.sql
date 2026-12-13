@@ -64,6 +64,8 @@ insert into contexts (id, sense_id, expression_id, sentence, source, capture_id)
           'e0000000-0000-0000-0000-000000000001', '¿Me pasas la papa, papá?', 'share_text', 'c0000000-0000-0000-0000-000000000001');
 select pg_temp.expect_fail('context sense/expression mismatch',
   $q$insert into contexts (sense_id, expression_id, source) values ('50000000-0000-0000-0000-000000000001', 'e0000000-0000-0000-0000-000000000002', 'manual')$q$);
+-- cards·review_logs는 v2부터 앱이 직접 못 씀 → Edge Function처럼 service_role로 (user_id 기본값은 같은 JWT)
+set local role service_role;
 insert into cards (id, sense_id) values ('ca000000-0000-0000-0000-000000000001', '50000000-0000-0000-0000-000000000001');
 select pg_temp.expect_fail('second card for same sense', $q$insert into cards (sense_id) values ('50000000-0000-0000-0000-000000000001')$q$);
 insert into quiz_items (id, sense_id, type, context_id, accepted_answers)
@@ -76,14 +78,15 @@ insert into review_logs (card_id, quiz_item_id, session_id, rating, is_correct, 
 insert into contexts (sense_id, expression_id, sentence, source)
   values ('50000000-0000-0000-0000-000000000001', 'e0000000-0000-0000-0000-000000000001', 'Mi papá cocina.', 'in_app_text');
 insert into review_logs (card_id, rating, judged_by) values ('ca000000-0000-0000-0000-000000000001', 1, 'resave');
+select pg_temp.expect_fail('answer_text > 500',
+  $q$insert into review_logs (card_id, rating, judged_by, answer_text) values ('ca000000-0000-0000-0000-000000000001', 1, 'rule', repeat('x',501))$q$);
+select pg_temp.expect_fail('rating 5', $q$insert into review_logs (card_id, rating, judged_by) values ('ca000000-0000-0000-0000-000000000001', 5, 'rule')$q$);
+set local role authenticated;
 select pg_temp.check('N번 저장함 = 2', (select count(*) from contexts where expression_id = 'e0000000-0000-0000-0000-000000000001') = 2);
 
 select pg_temp.expect_fail('share_text > 300', $q$insert into captures (lang, source, raw_text) values ('es','share_text', repeat('a',301))$q$);
 insert into captures (lang, source, raw_text) values ('es', 'llm_import', repeat('a', 301));
 select pg_temp.expect_fail('bad source', $q$insert into captures (lang, source) values ('es','email')$q$);
-select pg_temp.expect_fail('answer_text > 500',
-  $q$insert into review_logs (card_id, rating, judged_by, answer_text) values ('ca000000-0000-0000-0000-000000000001', 1, 'rule', repeat('x',501))$q$);
-select pg_temp.expect_fail('rating 5', $q$insert into review_logs (card_id, rating, judged_by) values ('ca000000-0000-0000-0000-000000000001', 5, 'rule')$q$);
 select pg_temp.expect_fail('client cannot insert profiles', $q$insert into profiles (id) values (auth.uid())$q$);
 update profiles set level = 'B1', target_lang = 'es' where id = auth.uid();
 select pg_temp.check('profile update own', (select target_lang from profiles where id = auth.uid()) = 'es');
@@ -114,7 +117,7 @@ select pg_temp.expect_fail('B cannot attach sense to A''s expression',
   $q$insert into senses (expression_id, meaning) values ('e0000000-0000-0000-0000-000000000001', 'x')$q$);
 select pg_temp.expect_fail('B cannot attach card to A''s sense',
   $q$insert into cards (sense_id) values ('50000000-0000-0000-0000-000000000001')$q$);
-update cards set reps = 99;
+select pg_temp.expect_fail('B cannot update cards (v2: no write grant)', $q$update cards set reps = 99$q$);
 insert into expressions (lang, text) values ('es', 'papá');
 
 -- ---------------- anon ----------------
