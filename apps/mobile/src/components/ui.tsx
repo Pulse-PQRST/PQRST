@@ -95,6 +95,7 @@ const ICONS = {
   edit: 'pencil',
   plus: 'plus',
   minus: 'minus.circle',
+  grip: 'line.3.horizontal',
 } as const satisfies Record<string, SymbolViewProps['name']>;
 export type IconName = keyof typeof ICONS;
 

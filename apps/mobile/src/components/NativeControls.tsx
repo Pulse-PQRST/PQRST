@@ -1,9 +1,9 @@
 // iOS 기본 컨트롤 (SwiftUI, @expo/ui) — plan.md §12-C #5·§12-D·§12-E 추천안 ①
-//   출제량 슬라이더(5~30, 5 단위) · 시간 고르기(5분 단위) · 순서 바꾸기 목록(편집 모드 핸들 ≡ · 빼기 −)
+//   출제량 슬라이더(5~30, 5 단위) · 시간 고르기(5분 단위). 순서 바꾸기 목록은 DragList.tsx(끌기 핸들)로 옮김
 //   @expo/ui는 이미 의존성(새 네이티브 모듈 없음). 화면은 이 파일의 컴포넌트만 쓰게 해서, 안 맞으면 여기만 바꾼다
 //   (시뮬레이터 확인 전: 대안은 gesture-handler + reanimated 직접 구현 / @react-native-community/datetimepicker)
-import { DatePicker, Host, List, Slider, Text } from '@expo/ui/swift-ui';
-import { environment, labelsHidden, listStyle, scrollContentBackground, scrollDisabled } from '@expo/ui/swift-ui/modifiers';
+import { DatePicker, Host, Slider } from '@expo/ui/swift-ui';
+import { labelsHidden } from '@expo/ui/swift-ui/modifiers';
 import { useState } from 'react';
 import { View } from 'react-native';
 
@@ -67,52 +67,6 @@ export function TimePicker({ value, onChange }: { value: string; onChange: (hhmm
         modifiers={[labelsHidden()]}
         onDateChange={(d) => onChange(toHHMM(d))}
       />
-    </Host>
-  );
-}
-
-const ROW_HEIGHT = 52;
-
-/** 순서 바꾸기 목록 — 편집 모드라 왼쪽 − (빼기)·오른쪽 ≡ (끌기) 핸들이 항상 보임. 길게 누르기 없음 */
-export function ReorderList<T>({
-  items,
-  keyOf,
-  label,
-  onMove,
-  onRemove,
-}: {
-  items: T[];
-  keyOf: (item: T) => string;
-  label: (item: T) => string;
-  onMove: (from: number, to: number) => void;
-  /** 없으면 빼기 버튼 없음 (예: 1개만 남았을 때) */
-  onRemove?: (index: number) => void;
-}) {
-  return (
-    <Host style={{ height: items.length * ROW_HEIGHT + 8 }}>
-      <List
-        modifiers={[
-          environment('editMode', 'active'),
-          listStyle('plain'),
-          scrollDisabled(true),
-          scrollContentBackground('hidden'),
-        ]}
-      >
-        <List.ForEach
-          data={items}
-          keyExtractor={(item) => keyOf(item)}
-          recycling={false}
-          onMove={(sources, destination) => {
-            const from = sources[0];
-            if (from === undefined) return;
-            // SwiftUI onMove의 destination은 옮기기 전 기준 → 뒤로 옮기면 하나 줄여야 실제 자리
-            onMove(from, destination > from ? destination - 1 : destination);
-          }}
-          onDelete={onRemove ? (indices) => indices[0] !== undefined && onRemove(indices[0]) : undefined}
-        >
-          {({ item }) => <Text>{label(item)}</Text>}
-        </List.ForEach>
-      </List>
     </Host>
   );
 }

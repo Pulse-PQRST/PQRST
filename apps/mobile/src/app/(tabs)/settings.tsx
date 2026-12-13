@@ -7,9 +7,10 @@ import * as Notifications from 'expo-notifications';
 import { type ReactNode, useEffect, useState } from 'react';
 import { Alert, Linking, Pressable, ScrollView, StyleSheet, View } from 'react-native';
 
-import { moveItem, QuizSizeSlider, ReorderList } from '@/components/NativeControls';
+import { DragList } from '@/components/DragList';
+import { moveItem, QuizSizeSlider } from '@/components/NativeControls';
 import { QuietSheet, TimesSheet } from '@/components/NotificationSheets';
-import { Button, Chip, ErrorText, Icon, ListItem, Radio, Sheet, T, Toggle, TopBar, useColors } from '@/components/ui';
+import { Button, Checkbox, Chip, ErrorText, Icon, ListItem, Radio, Sheet, T, Toggle, TopBar, useColors } from '@/components/ui';
 import { logEvent, logSettingChanged } from '@/lib/events';
 import { recentStudyTime, requestPermission } from '@/lib/notifications';
 import { usePrefs } from '@/lib/prefs';
@@ -45,6 +46,7 @@ export default function Settings() {
   const [autoLabel, setAutoLabel] = useState('기록이 없으면 20:00');
   const ns = profile.notification_settings;
   const langs = learningLangs(languages, profile.target_lang);
+  const unpicked = LANGUAGES.filter((l) => !langs.includes(l.code));
   const selectedLangs = langs.map((code) => languages.find((l) => l.lang === code) ?? { lang: code, level: 'A1', level_auto: false, level_changed_at: null, position: 0 });
 
   useEffect(() => {
@@ -173,29 +175,47 @@ export default function Settings() {
         <Button title="닫기" kind="ghost" onPress={() => setSheet(null)} />
       </Sheet>
 
-      {/* 학습 언어 (#5·#27): 고른 언어는 위에 순서대로(≡로 끌어서 이동, −로 빼기), 안 고른 언어는 아래에서 추가 */}
+      {/* 학습 언어 (#5·#27): 온보딩 0-1과 같은 체크 목록. 고른 언어는 위에 순서대로, 오른쪽 ≡를 잡고 위아래로 끌어 순서 바꿈 */}
       <Sheet visible={sheet === 'langs'} onClose={() => setSheet(null)} title="학습 언어">
-        <ReorderList
-          items={langs}
-          keyOf={(code) => code}
-          label={(code) => {
-            const l = languageOf(code);
-            return l ? `${l.flag}  ${l.label} · ${l.native} · 공부 중` : code;
-          }}
-          onMove={(from, to) => setLangs(moveItem(langs, from, to))}
-          onRemove={langs.length > 1 ? (i) => setLangs(langs.filter((_, k) => k !== i)) : undefined}
-        />
-        {LANGUAGES.filter((l) => !langs.includes(l.code)).map((l, i, all) => (
-          <ListItem
-            key={l.code}
-            title={`${l.flag}  ${l.label}`}
-            sub={l.native}
-            divider={i < all.length - 1}
-            onPress={() => setLangs([...langs, l.code])}
-            right={<Icon name="plus" size={20} color={c.sub} />}
+        <View>
+          <DragList
+            items={langs}
+            keyOf={(code) => code}
+            accessibilityLabelOf={(code) => languageOf(code)?.label ?? code}
+            onMove={(from, to) => setLangs(moveItem(langs, from, to))}
+            renderItem={(code, i) => {
+              const l = languageOf(code);
+              const last = langs.length === 1; // 1개 이상 — 마지막 하나는 못 뺌
+              return (
+                <ListItem
+                  title={l ? `${l.flag}  ${l.label}` : code}
+                  sub={l?.native}
+                  selected
+                  divider={i < langs.length - 1 || unpicked.length > 0}
+                  onPress={last ? undefined : () => setLangs(langs.filter((x) => x !== code))}
+                  right={<Checkbox checked />}
+                />
+              );
+            }}
           />
-        ))}
-        <T v="caption">순서는 홈·저장 목록 언어 칩 순서예요 · 1개 이상 · 지금 공부할 언어는 홈 오른쪽 위에서 바꿔요</T>
+          {unpicked.map((l, i) => (
+            <View key={l.code} style={{ flexDirection: 'row', alignItems: 'center' }}>
+              <View style={{ flex: 1 }}>
+                <ListItem
+                  title={`${l.flag}  ${l.label}`}
+                  sub={l.native}
+                  selected={false}
+                  divider={i < unpicked.length - 1}
+                  onPress={() => setLangs([...langs, l.code])}
+                  right={<Checkbox checked={false} />}
+                />
+              </View>
+              {/* 핸들 자리 — 체크박스 줄을 맞춤 */}
+              <View style={{ width: 44 }} />
+            </View>
+          ))}
+        </View>
+        <T v="caption">≡를 끌어 순서를 바꿔요 · 홈·저장 목록 언어 칩 순서예요 · 1개 이상 · 지금 공부할 언어는 홈 오른쪽 위에서 바꿔요</T>
       </Sheet>
 
       {/* 레벨 (#6): 위에 언어 칩, 아래 레벨 목록 + 자동으로 맞추기 (§12-I ②) */}
