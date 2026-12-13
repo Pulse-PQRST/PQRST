@@ -4,7 +4,7 @@ import { useEffect } from 'react';
 import { ActivityIndicator, AppState, Button, StyleSheet, Text, useColorScheme, View } from 'react-native';
 import { GestureHandlerRootView } from 'react-native-gesture-handler';
 
-import { ToastProvider } from '@/components/ui';
+import { ToastProvider, useColors } from '@/components/ui';
 import { AppOpenedTracker } from '@/lib/app-opened';
 import { InboxProvider } from '@/lib/inbox';
 import { PrefsProvider, usePrefs } from '@/lib/prefs';
@@ -102,19 +102,22 @@ function ShareBridge({ userId }: { userId: string }) {
   return null;
 }
 
+// 이 둘은 ProfileProvider 바깥이라 Page를 못 써서 직접 색을 넣는다 (다크에서 검은 글씨가 되던 것, plan.md §12-F)
 function Loading() {
+  const c = useColors();
   return (
-    <View style={styles.center}>
+    <View style={[styles.center, { backgroundColor: c.bg }]}>
       <ActivityIndicator />
     </View>
   );
 }
 
 function ErrorView({ message, onRetry }: { message: string; onRetry: () => void }) {
+  const c = useColors();
   return (
-    <View style={styles.center}>
-      <Text style={styles.title}>서버에 연결하지 못했어요</Text>
-      <Text style={styles.sub}>{message}</Text>
+    <View style={[styles.center, { backgroundColor: c.bg }]}>
+      <Text style={[styles.title, { color: c.text }]}>서버에 연결하지 못했어요</Text>
+      <Text style={[styles.sub, { color: c.sub }]}>{message}</Text>
       <Button title="다시 시도" onPress={onRetry} />
     </View>
   );
@@ -123,5 +126,5 @@ function ErrorView({ message, onRetry }: { message: string; onRetry: () => void 
 const styles = StyleSheet.create({
   center: { flex: 1, alignItems: 'center', justifyContent: 'center', gap: 12, padding: 24 },
   title: { fontSize: 17, fontWeight: '600' },
-  sub: { color: '#888', textAlign: 'center' },
+  sub: { textAlign: 'center' },
 });

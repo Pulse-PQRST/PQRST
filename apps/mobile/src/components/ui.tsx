@@ -25,45 +25,21 @@ import {
 } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
+import { type Colors, DARK, inSheet, LIGHT } from './palette';
+
+export type { Colors };
+
 // ---------------------------------------------------------------------------
 // 색
 // ---------------------------------------------------------------------------
-const LIGHT = {
-  text: '#1a1a1a',
-  sub: '#6b6b6b',
-  hint: '#9e9e9e',
-  line: '#cccccc',
-  divider: '#e6e6e6',
-  fill: '#f5f5f5',
-  bg: '#ffffff',
-  inverse: '#1a1a1a',
-  inverseText: '#ffffff',
-  success: '#16a34a',
-  successBg: '#f0fdf4',
-  error: '#dc2626',
-  errorBg: '#fef2f2',
-  dim: 'rgba(0,0,0,0.35)',
-};
-const DARK: typeof LIGHT = {
-  text: '#f2f2f2',
-  sub: '#a3a3a3',
-  hint: '#7a7a7a',
-  line: '#3d3d3d',
-  divider: '#2a2a2a',
-  fill: '#1c1c1c',
-  bg: '#000000',
-  inverse: '#f2f2f2',
-  inverseText: '#111111',
-  success: '#22c55e',
-  successBg: '#0f2a17',
-  error: '#f87171',
-  errorBg: '#3b1212',
-  dim: 'rgba(0,0,0,0.6)',
-};
-export type Colors = typeof LIGHT;
+const SheetCtx = createContext(false);
 
+/** 시트·팝업 안에서는 바탕 = sheet, 카드 = fill2 (palette.ts inSheet) */
 export function useColors(): Colors {
-  return useColorScheme() === 'dark' ? DARK : LIGHT;
+  const dark = useColorScheme() === 'dark';
+  const sheet = useContext(SheetCtx);
+  const p = dark ? DARK : LIGHT;
+  return sheet ? inSheet(p) : p;
 }
 
 // ---------------------------------------------------------------------------
@@ -613,10 +589,12 @@ export function Sheet({
       <KeyboardAvoidingView style={{ flex: 1 }} behavior={Platform.OS === 'ios' ? 'padding' : undefined}>
         <Pressable style={[StyleSheet.absoluteFill, { backgroundColor: c.dim }]} onPress={onClose} />
         <View style={{ flex: 1 }} pointerEvents="box-none" />
-        <View style={[styles.sheet, { backgroundColor: c.bg, paddingBottom: Math.max(insets.bottom, 12) + 8 }]}>
-          <View style={[styles.grabber, { backgroundColor: c.line }]} />
-          {title ? <T v="heading">{title}</T> : null}
-          {children}
+        <View style={[styles.sheet, { backgroundColor: c.sheet, paddingBottom: Math.max(insets.bottom, 12) + 8 }]}>
+          <SheetCtx.Provider value>
+            <View style={[styles.grabber, { backgroundColor: c.line }]} />
+            {title ? <T v="heading">{title}</T> : null}
+            {children}
+          </SheetCtx.Provider>
         </View>
       </KeyboardAvoidingView>
     </Modal>
@@ -628,7 +606,9 @@ export function Dialog({ visible, children }: { visible: boolean; children: Reac
   return (
     <Modal visible={visible} transparent animationType="fade">
       <View style={[styles.dialogDim, { backgroundColor: c.dim }]}>
-        <View style={[styles.dialog, { backgroundColor: c.bg }]}>{children}</View>
+        <View style={[styles.dialog, { backgroundColor: c.sheet }]}>
+          <SheetCtx.Provider value>{children}</SheetCtx.Provider>
+        </View>
       </View>
     </Modal>
   );
@@ -694,6 +674,35 @@ function ToastView({ toast, onDone }: { toast: ToastState; onDone: () => void })
         <Text style={{ flex: 1, color: c.inverseText, fontSize: 14, fontWeight: '700' }}>{toast.message}</Text>
       </View>
     </Animated.View>
+  );
+}
+
+/** 빈 화면 — 옅은 회색 큰 아이콘 + 안내 + 캡션 (plan.md §12-B #4). 저장 목록·검색·검토 목록·홈 최근 저장 */
+export function EmptyState({
+  symbol,
+  title,
+  caption,
+  compact = false,
+}: {
+  symbol: SymbolViewProps['name'];
+  title: string;
+  caption?: string;
+  compact?: boolean;
+}) {
+  const c = useColors();
+  const size = compact ? 40 : 72;
+  return (
+    <View style={[styles.empty, compact ? { paddingVertical: 16 } : { paddingVertical: 64 }]} accessible accessibilityLabel={[title, caption].filter(Boolean).join('. ')}>
+      <SymbolView name={symbol} size={size} tintColor={c.ghost} style={{ width: size, height: size }} />
+      <T v={compact ? 'text' : 'item'} style={{ color: c.sub, textAlign: 'center' }}>
+        {title}
+      </T>
+      {caption && (
+        <T v="caption" style={{ textAlign: 'center' }}>
+          {caption}
+        </T>
+      )}
+    </View>
   );
 }
 
@@ -773,5 +782,6 @@ const styles = StyleSheet.create({
   toastWrap: { position: 'absolute', left: 20, right: 20, zIndex: 1000, elevation: 10 },
   toast: { minHeight: 49, borderRadius: 12, flexDirection: 'row', alignItems: 'center', gap: 8, paddingHorizontal: 16 },
   toastDot: { width: 8, height: 8, borderRadius: 4 },
+  empty: { alignItems: 'center', justifyContent: 'center', gap: 8, paddingHorizontal: 24 },
   center: { flex: 1, alignItems: 'center', justifyContent: 'center', gap: 12, padding: 24 },
 });

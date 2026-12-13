@@ -81,7 +81,7 @@ export default function Settings() {
         <Group title="계정">
           <Row
             title="로그인"
-            sub={session.user.is_anonymous ? '익명으로 쓰는 중 · 정식 로그인은 준비 중' : (session.user.email ?? '')}
+            sub={session.user.is_anonymous ? '익명 (기능 준비 중)' : (session.user.email ?? '')}
             onPress={() => setSheet('account')}
           />
         </Group>
@@ -144,8 +144,8 @@ export default function Settings() {
           {LANGUAGES.map((l, i) => (
             <ListItem
               key={l.code}
-              title={l.label}
-              sub={l.code === profile.target_lang ? `${l.native} · 지금 공부 중` : l.native}
+              title={`${l.flag}  ${l.label}`}
+              sub={langs.includes(l.code) ? `${l.native} · 공부 중` : l.native}
               selected={langs.includes(l.code)}
               divider={i < LANGUAGES.length - 1}
               onPress={() => toggleLang(l.code)}

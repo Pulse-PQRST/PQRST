@@ -18,6 +18,7 @@ import {
   TEXT_MAX_CHARS,
   type CaptureResult,
 } from '../../src/lib/capture-client';
+import { type Colors, DARK, LIGHT } from '../../src/components/palette';
 import { queueEvent, readToken } from '../../src/lib/share-store';
 
 type Phase =
@@ -233,10 +234,18 @@ export default function ShareSheet() {
   );
 }
 
-const palette = {
-  light: { bg: '#ffffff', text: '#1a1a1a', sub: '#6b6b6b', hint: '#9e9e9e', border: '#cccccc', fill: '#f5f5f5', inverse: '#1a1a1a', inverseText: '#ffffff' },
-  dark: { bg: '#1c1c1c', text: '#f2f2f2', sub: '#a3a3a3', hint: '#7a7a7a', border: '#3d3d3d', fill: '#2a2a2a', inverse: '#f2f2f2', inverseText: '#111111' },
-};
+// 색은 앱과 같은 팔레트 (src/components/palette.ts) — 시트 바탕은 sheet, 입력창 바탕은 fill2
+const toSheet = (p: Colors) => ({
+  bg: p.sheet,
+  text: p.text,
+  sub: p.sub,
+  hint: p.hint,
+  border: p.line,
+  fill: p.fill2,
+  inverse: p.inverse,
+  inverseText: p.inverseText,
+});
+const palette = { light: toSheet(LIGHT), dark: toSheet(DARK) };
 
 const styles = StyleSheet.create({
   backdrop: { flex: 1, justifyContent: 'flex-end' },

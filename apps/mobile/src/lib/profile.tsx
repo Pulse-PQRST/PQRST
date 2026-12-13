@@ -81,11 +81,12 @@ export function useProfile() {
 }
 
 // 0-1 학습 언어 (Figma: 영·서·일·중). short = 홈 우상단 언어 칩
-export const LANGUAGES: { code: string; label: string; native: string; short: string }[] = [
-  { code: 'en', label: '영어', native: 'English', short: 'EN' },
-  { code: 'es', label: '스페인어', native: 'Español', short: 'ES' },
-  { code: 'ja', label: '일본어', native: '日本語', short: 'JA' },
-  { code: 'zh', label: '중국어', native: '中文', short: 'ZH' },
+// flag: MVP는 언어마다 하나로 고정 (영어 🇺🇸 · 스페인어 🇪🇸, plan.md §12-B #12)
+export const LANGUAGES: { code: string; label: string; native: string; short: string; flag: string }[] = [
+  { code: 'en', label: '영어', native: 'English', short: 'EN', flag: '🇺🇸' },
+  { code: 'es', label: '스페인어', native: 'Español', short: 'ES', flag: '🇪🇸' },
+  { code: 'ja', label: '일본어', native: '日本語', short: 'JA', flag: '🇯🇵' },
+  { code: 'zh', label: '중국어', native: '中文', short: 'ZH', flag: '🇨🇳' },
 ];
 
 // 0-2 레벨 — 화면에는 4단계 + '잘 모르겠어요'(→ A1). DB는 CEFR 코드 그대로

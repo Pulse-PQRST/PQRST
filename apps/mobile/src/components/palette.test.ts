@@ -1,0 +1,33 @@
+/// <reference types="node" />
+// 팔레트 대비 검사 — `npm test` (node 내장 테스트, 타입 제거 실행). 색을 바꿔도 다시 흐려지지 않게 (plan.md §12-F)
+import assert from 'node:assert/strict';
+import { test } from 'node:test';
+
+import { contrast, DARK, inSheet, LIGHT } from './palette.ts';
+
+for (const [name, p] of [
+  ['light', LIGHT],
+  ['dark', DARK],
+] as const) {
+  const sheet = inSheet(p);
+  test(`${name}: 글자 4.5:1 (바탕·카드·시트·시트 안 카드)`, () => {
+    for (const fg of ['text', 'sub', 'hint'] as const)
+      for (const [bgName, bg] of [
+        ['bg', p.bg],
+        ['fill', p.fill],
+        ['sheet', sheet.bg],
+        ['fill2', sheet.fill],
+      ])
+        assert.ok(contrast(p[fg], bg) >= 4.5, `${fg} on ${bgName}: ${contrast(p[fg], bg).toFixed(2)}`);
+  });
+  test(`${name}: 테두리 3:1 (바탕 위)`, () => {
+    assert.ok(contrast(p.line, p.bg) >= 3, `line on bg: ${contrast(p.line, p.bg).toFixed(2)}`);
+  });
+  test(`${name}: 반전 버튼 글자 4.5:1`, () => {
+    assert.ok(contrast(p.inverseText, p.inverse) >= 4.5);
+  });
+}
+
+test('contrast 계산 확인 (흑백 21:1)', () => {
+  assert.equal(Math.round(contrast('#000000', '#ffffff')), 21);
+});

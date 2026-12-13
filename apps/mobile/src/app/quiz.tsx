@@ -3,7 +3,7 @@
 //   플래시카드: 앞(외국어 → 한국어 · n회째 학습, 예문 속 대상 표현 굵게+밑줄 D2) → 뒤 → 다시·어려움·쉬움
 //   빈칸: 앱에서 바로 채점(/grade 규칙) → 정답 초록 / 오답 빨강 · '다음 문제'
 //   작문: 제출 → Haiku(low) 채점을 기다리지 않고 '다음'. 결과는 결과 화면에 붙는다
-//   결과: 'n문제 · 정답 x · 오답 y' + 틀린 문제·작문 피드백 · 한 세트 더 풀기 / 홈으로
+//   결과: '오늘 본 표현 N개 · 만든 문장 N개' + 틀린 문제·작문 피드백 + 오늘 본 표현 · 한 세트 더 풀기 / 홈으로
 import { router } from 'expo-router';
 import { type ReactNode, useCallback, useEffect, useRef, useState } from 'react';
 import { ActivityIndicator, StyleSheet, Text, View } from 'react-native';
@@ -33,6 +33,7 @@ import {
   grade,
   type GradeResult,
   type QuizItem,
+  expressionIdsBySense,
   startSession,
 } from '@/lib/quiz';
 import { errorMessage } from '@/lib/errors';
@@ -454,7 +455,17 @@ function Compose({ item, sessionId, onNext }: QProps) {
 function Result({ outcomes, top, onAgain }: { outcomes: Outcome[]; top: ReactNode; onAgain: () => void }) {
   const c = useColors();
   const correct = (o: Outcome) => (o.rating ? o.rating >= 3 : o.result?.is_correct === true);
-  const right = outcomes.filter(correct).length;
+  const isCompose = (o: Outcome) => o.item.type === 'compose_saved' || o.item.type === 'compose_ai';
+  // 6-5 (Figma #91·#31·#56, plan.md §12-H #18): 정답·오답 수 대신 '오늘 본 표현 N개 · 만든 문장 N개'
+  const seen = outcomes.filter((o, i) => outcomes.findIndex((x) => x.item.sense_id === o.item.sense_id) === i);
+  const written = outcomes.filter((o) => isCompose(o) && (o.answer ?? '').trim()).length;
+  const [exprIds, setExprIds] = useState<Record<string, string>>({});
+  useEffect(() => {
+    expressionIdsBySense(seen.map((o) => o.item.sense_id))
+      .then(setExprIds)
+      .catch(() => setExprIds({}));
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
   const review = outcomes.filter(
     (o) => !correct(o) || ((o.item.type === 'compose_saved' || o.item.type === 'compose_ai') && o.result?.feedback?.text),
   );
@@ -482,7 +493,7 @@ function Result({ outcomes, top, onAgain }: { outcomes: Outcome[]; top: ReactNod
       <View style={{ gap: 8 }}>
         <T v="display">오늘 퀴즈 끝!</T>
         <T v="text" style={{ color: c.sub }}>
-          {outcomes.length}문제 · 정답 {right} · 오답 {outcomes.length - right}
+          오늘 본 표현 {seen.length}개 · 만든 문장 {written}개
         </T>
       </View>
       {review.length > 0 && (
@@ -497,6 +508,30 @@ function Result({ outcomes, top, onAgain }: { outcomes: Outcome[]; top: ReactNod
               divider={i < review.length - 1}
             />
           ))}
+        </View>
+      )}
+      {seen.length > 0 && (
+        <View style={{ gap: 4 }}>
+          <SectionLabel>오늘 본 표현</SectionLabel>
+          {seen.map((o, i) => {
+            const id = exprIds[o.item.sense_id];
+            return (
+              <ListItem
+                key={o.item.sense_id}
+                title={o.item.expression}
+                sub={o.item.meaning}
+                divider={i < seen.length - 1}
+                onPress={
+                  id
+                    ? () => {
+                        router.back(); // 퀴즈는 전체 화면 모달이라 닫고 상세로
+                        router.push({ pathname: '/expression/[id]', params: { id } });
+                      }
+                    : undefined
+                }
+              />
+            );
+          })}
         </View>
       )}
     </Page>

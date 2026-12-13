@@ -11,6 +11,7 @@ import {
   Button,
   Card,
   Chip,
+  EmptyState,
   ErrorText,
   Icon,
   IconButton,
@@ -90,7 +91,7 @@ export default function Home() {
             style={[styles.langButton, { borderColor: c.line }]}
           >
             <T v="meta" style={{ color: c.text, fontWeight: '700' }}>
-              {lang?.short ?? '—'}
+              {lang ? `${lang.flag} ${lang.short}` : '—'}
             </T>
             <Icon name="down" size={16} />
           </Pressable>
@@ -180,9 +181,7 @@ export default function Home() {
             )}
           </>
         ) : (
-          <T v="sub" style={{ marginTop: 4 }}>
-            다른 앱에서 문장을 공유하면 여기에 쌓여요
-          </T>
+          <EmptyState compact symbol="books.vertical" title="아직 저장한 표현이 없어요" caption="다른 앱에서 문장을 공유하면 여기에 쌓여요" />
         )}
       </View>
 
@@ -193,7 +192,7 @@ export default function Home() {
             return (
               <ListItem
                 key={code}
-                title={l?.label ?? code}
+                title={l ? `${l.flag}  ${l.label}` : code}
                 sub={l?.native}
                 divider={i < langs.length - 1}
                 selected={code === profile.target_lang}

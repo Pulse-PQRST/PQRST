@@ -1,6 +1,7 @@
 // F0 온보딩 (Figma 0-1 ~ 0-5) — 학습 언어(여러 개) · 레벨 · 자동 저장 · 알림 · 공유 방법
 //   0-1은 로고만, 0-2부터 TopBar(뒤로 + "n/5"). 각 단계 '다음'은 아래 고정 버튼
 //   0-4 '건너뛰기' / 0-5 '시작하기'로 건너뛰면 기본값(최근 학습 시간 + 21시 재촉)
+import { Image } from 'expo-image';
 import { type ReactNode, useState } from 'react';
 import { Pressable, StyleSheet, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
@@ -79,7 +80,7 @@ export default function Onboarding() {
             {LANGUAGES.map((l) => (
               <ListItem
                 key={l.code}
-                title={l.label}
+                title={`${l.flag}  ${l.label}`}
                 sub={l.native}
                 selected={langs.includes(l.code)}
                 onPress={() => toggleLang(l.code)}
@@ -97,7 +98,7 @@ export default function Onboarding() {
         <>
           <Heading
             title="지금 수준은 어느 정도인가요?"
-            sub="추출할 표현의 난이도에 반영돼요. 설정에서 바꿀 수 있어요"
+            sub="앞으로의 학습에 적용돼요. 설정에서 바꿀 수 있어요."
           />
           <View>
             {[...LEVELS, LEVEL_UNKNOWN].map((l) => (
@@ -190,6 +191,7 @@ export default function Onboarding() {
                 "처음엔 목록 끝 '더보기'에서 jupjup을 켜 주세요",
               ]}
             />
+            <GuideVideo kind="text" />
           </Guide>
           <Guide n={2} title="스크린샷: 찍고 → 공유" open={open === 2} onToggle={() => setOpen(open === 2 ? 0 : 2)}>
             <Steps
@@ -199,9 +201,11 @@ export default function Onboarding() {
                 '궁금한 부분만 보내면 더 정확해요',
               ]}
             />
+            <GuideVideo kind="screenshot" />
           </Guide>
           <Guide n={3} title="앱에서 바로 저장하기" open={open === 3} onToggle={() => setOpen(open === 3 ? 0 : 3)}>
             <Steps items={['홈 입력창에 문장을 붙여넣거나', '사진 버튼으로 스크린샷을 골라 보내요']} />
+            <GuideVideo kind="in_app" />
           </Guide>
           {error && <ErrorText>{error}</ErrorText>}
         </>
@@ -312,6 +316,27 @@ function Guide({
   );
 }
 
+// 0-5 사용법 영상 (plan.md §12-B #3) — 시뮬레이터 화면 녹화 → 애니메이션 WebP(가로 480, 12fps, 1MB 이하)
+//   파일이 생기면 assets/onboarding/{text,screenshot,in-app}.webp에 넣고 아래 null을 require(...)로 바꾼다
+//   예: text: require('@/assets/onboarding/text.webp'). 블록은 하나만 펼쳐서 영상도 한 번에 하나만 재생
+const GUIDE_VIDEOS: Record<'text' | 'screenshot' | 'in_app', number | null> = {
+  text: null,
+  screenshot: null,
+  in_app: null,
+};
+
+function GuideVideo({ kind }: { kind: keyof typeof GUIDE_VIDEOS }) {
+  const c = useColors();
+  const source = GUIDE_VIDEOS[kind];
+  if (source)
+    return <Image source={source} style={styles.video} contentFit="contain" autoplay accessibilityLabel="사용법 영상" />;
+  return (
+    <View style={[styles.video, styles.videoEmpty, { backgroundColor: c.fill }]}>
+      <T v="caption">사용법 영상 준비 중</T>
+    </View>
+  );
+}
+
 function Steps({ items }: { items: string[] }) {
   return (
     <View style={{ gap: 8 }}>
@@ -348,6 +373,8 @@ function NotificationPreview() {
 }
 
 const styles = StyleSheet.create({
+  video: { height: 280, borderRadius: 12, overflow: 'hidden' },
+  videoEmpty: { alignItems: 'center', justifyContent: 'center' },
   badge: { width: 24, height: 24, borderRadius: 12, alignItems: 'center', justifyContent: 'center' },
   timeGrid: { flexDirection: 'row', flexWrap: 'wrap', gap: 8 },
   timeCell: { width: '31%', flexGrow: 1 },

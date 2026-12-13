@@ -4,7 +4,7 @@ import { router, useFocusEffect } from 'expo-router';
 import { useCallback, useMemo, useState } from 'react';
 import { ActivityIndicator, Pressable, RefreshControl, ScrollView, StyleSheet, View } from 'react-native';
 
-import { Chip, ErrorText, Icon, Input, ListItem, T, TopBar, useColors } from '@/components/ui';
+import { Chip, EmptyState, ErrorText, Icon, Input, ListItem, T, TopBar, useColors } from '@/components/ui';
 import {
   dueLabel,
   fetchLibrary,
@@ -79,7 +79,7 @@ export default function Library() {
             {langs.map((code) => (
               <Chip
                 key={code}
-                label={`${languageOf(code)?.label ?? code}${code === lang ? ' ●' : ''}`}
+                label={`${languageOf(code)?.flag ?? ''} ${languageOf(code)?.label ?? code}`.trim()}
                 selected={code === lang}
                 onPress={() => {
                   if (code === lang) return;
@@ -146,9 +146,15 @@ export default function Library() {
           {error && <ErrorText>{error}</ErrorText>}
           {!list && !error && <ActivityIndicator style={{ marginTop: 24 }} />}
           {list && !shown.length && (
-            <T v="sub" style={{ textAlign: 'center', marginTop: 32 }}>
-              {query.trim() ? '찾는 표현이 없어요' : '아직 저장한 표현이 없어요'}
-            </T>
+            query.trim() ? (
+              <EmptyState symbol="magnifyingglass" title="찾는 표현이 없어요" />
+            ) : (
+              <EmptyState
+                symbol="books.vertical"
+                title="아직 저장한 표현이 없어요"
+                caption="다른 앱에서 공유하면 여기에 모여요"
+              />
+            )
           )}
           {shown.map((e, i) => (
             <ListItem

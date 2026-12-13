@@ -1,7 +1,7 @@
 // F5 5-2 표현 고르기 · 5-3 뜻 펼치기 · 5-4 직접 입력 시트 · F7 7-2/7-3 저장 후 중복 안내
 //   원문 카드(회색) → '후보 표현 · 난이도순' + '쉬운 단어 가리기' → 후보 행(왼쪽 체크, 오른쪽 CEFR)
 //   다의어는 행을 누르면 아래로 펼침, 추천 뜻(문맥 뜻) 기본 체크 · 그대로 저장하면 추천 뜻만
-//   저장 → /confirm → 이미 있던 표현이면 7-2 팝업('이미 저장된 내용이에요.' / '새 뜻이 추가됐어요'), 아니면 목록 + 토스트
+//   저장 → /confirm → 이미 있던 표현이면 7-2 팝업('이미 저장된 표현이에요.' / '새 뜻이 추가됐어요'), 아니면 목록 + 토스트
 import { Image } from 'expo-image';
 import { router, useLocalSearchParams } from 'expo-router';
 import { type ReactNode, useCallback, useEffect, useState } from 'react';
@@ -521,14 +521,13 @@ function DuplicateDialog({ items, onOk }: { items: ConfirmItem[]; onOk: () => vo
 
   return (
     <Dialog visible>
-      <T v="heading">{resaved ? '이미 저장된 내용이에요.' : '새 뜻이 추가됐어요'}</T>
+      <T v="heading">{resaved ? '이미 저장된 표현이에요.' : '새 뜻이 추가됐어요'}</T>
       <View style={{ gap: 4 }}>
         {dup.map((i) => (
           <T key={i.expression_id} v="text" style={{ color: c.sub, fontWeight: '500' }}>
             {i.expression} · {i.senses.map((s, n) => `${i.senses.length > 1 ? `${n + 1}. ` : ''}${s.meaning}`).join(' · ')}
           </T>
         ))}
-        {resaved && <T v="sub">복습 주기가 초기화됐어요</T>}
       </View>
       <Pressable
         onPress={() => setOpen((v) => !v)}

@@ -81,6 +81,7 @@ jobs:
       - run: npm ci
       - run: npx tsc --noEmit
       - run: npx expo lint
+      - run: npm test # 팔레트 대비 등 (node 내장 테스트)
       - name: Bundle iOS JS
         env:
           EXPO_PUBLIC_SUPABASE_URL: http://127.0.0.1:54321

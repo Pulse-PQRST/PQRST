@@ -104,3 +104,11 @@ export async function fetchReps(cardIds: string[]): Promise<Record<string, numbe
   if (error) throw error;
   return Object.fromEntries((data ?? []).map((r) => [r.id as string, r.reps as number]));
 }
+
+/** 6-5 '오늘 본 표현'에서 표현 상세로 가려고 — 뜻 id → 표현 id (quiz 항목엔 표현 id가 없음) */
+export async function expressionIdsBySense(senseIds: string[]): Promise<Record<string, string>> {
+  if (!senseIds.length) return {};
+  const { data, error } = await supabase.from('senses').select('id, expression_id').in('id', senseIds);
+  if (error) throw error;
+  return Object.fromEntries((data ?? []).map((r) => [r.id as string, r.expression_id as string]));
+}

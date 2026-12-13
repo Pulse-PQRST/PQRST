@@ -45,6 +45,7 @@
     "ios": "expo run:ios",
     "lint": "expo lint",
     "typecheck": "tsc --noEmit",
+    "test": "node --test 'src/**/*.test.ts'",
     "gen:types": "supabase gen types typescript --local > src/lib/database.types.ts"
   },
   "private": true

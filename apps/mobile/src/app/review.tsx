@@ -6,7 +6,7 @@ import { useCallback, useEffect, useState } from 'react';
 import { Pressable, RefreshControl, ScrollView, StyleSheet, Text, View } from 'react-native';
 import Swipeable from 'react-native-gesture-handler/ReanimatedSwipeable';
 
-import { Card, Center, Chip, ErrorText, T, TopBar, useColors, useToast } from '@/components/ui';
+import { Card, Chip, EmptyState, ErrorText, T, TopBar, useColors, useToast } from '@/components/ui';
 import { useInbox } from '@/lib/inbox';
 import { sourceLabel } from '@/lib/library';
 import { type Capture, dismiss, errorText, type InboxState, inboxState, relativeTime, retryAnalysis } from '@/lib/review';
@@ -68,12 +68,11 @@ export default function Review() {
       >
         {error && <ErrorText>{error}</ErrorText>}
         {!loading && !list.length && (
-          <Center>
-            <T v="heading">검토할 표현이 없어요</T>
-            <T v="sub" style={{ textAlign: 'center' }}>
-              다른 앱에서 문장이나 스크린샷을 공유하면{'\n'}분석이 끝난 뒤 여기에 모여요
-            </T>
-          </Center>
+          <EmptyState
+            symbol="tray"
+            title="검토할 표현이 없어요"
+            caption={'다른 앱에서 문장이나 스크린샷을 공유하면\n분석이 끝난 뒤 여기에 모여요'}
+          />
         )}
         {list.map((cap) => (
           <Swipeable
