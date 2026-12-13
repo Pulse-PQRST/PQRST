@@ -98,6 +98,8 @@ export interface SessionSummary {
   composed_count: number;
   correct_count: number;
   streak_days: number;
+  /** 적응형 레벨 평가 결과 (v3 complete_quiz_session → evaluate_level). 바뀌었으면 홈에서 토스트 (level-notice.ts) */
+  level?: { changed: boolean; reason?: string; from?: string; to?: string };
 }
 
 export async function completeSession(sessionId: string): Promise<SessionSummary> {

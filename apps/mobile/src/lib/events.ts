@@ -9,7 +9,19 @@ export type EventName =
   | 'share_failed'
   | 'llm_import'
   | 'notification_scheduled'
-  | 'onboarding_completed';
+  | 'onboarding_completed'
+  // §13.3 새 이벤트 (운영 지표 — 관리자 웹)
+  | 'onboarding_step' // {step: '0-1'…'0-5', action: 'next'|'back'|'skip', lang?}
+  | 'sense_edited' // {sense_id?, candidate_id?, where: 'review'|'detail'}
+  | 'setting_changed' // {key, from, to}
+  | 'level_changed' // {lang, from, to, reason: 'manual'} — 자동은 DB evaluate_level이 기록
+  | 'share_selection'; // 1-3 {sentences_total, sentences_selected, chars, edited} — 공유 시트가 큐로 보냄
+
+/** setting_changed — 값이 같으면 남기지 않음 */
+export function logSettingChanged(key: string, from: unknown, to: unknown) {
+  if (JSON.stringify(from) === JSON.stringify(to)) return;
+  logEvent('setting_changed', { key, from, to });
+}
 
 export async function logEvent(name: EventName, props: Record<string, unknown> = {}, clientTs = new Date()) {
   const { error } = await supabase.from('events').insert({ name, props, client_ts: clientTs.toISOString() });

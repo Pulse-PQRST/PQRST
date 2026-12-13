@@ -1,6 +1,8 @@
-// F0 온보딩 (Figma 0-1 ~ 0-5) — 학습 언어(여러 개) · 레벨 · 자동 저장 · 알림 · 공유 방법
+// F0 온보딩 (Figma 0-1 ~ 0-5) — 학습 언어(여러 개) · 언어별 레벨 · 자동 저장 · 알림 · 공유 방법
 //   0-1은 로고만, 0-2부터 TopBar(뒤로 + "n/5"). 각 단계 '다음'은 아래 고정 버튼
-//   0-4 '건너뛰기' / 0-5 '시작하기'로 건너뛰면 기본값(최근 학습 시간 + 21시 재촉)
+//   0-2는 0-1에서 고른 언어마다 한 화면 (plan.md §12-C #1). 상단 "2/5"는 그대로, 뒤로는 앞 언어로
+//   '잘 모르겠어요' → A1에서 시작 + 그 언어 자동으로 맞추기(적응형, §12-I ②)
+//   0-4 '건너뛰기' / 0-5 '시작하기'로 건너뛰면 기본값(최근 공부한 시간대 + 21시 재촉). 단계마다 onboarding_step 이벤트(§13.3)
 import { Image } from 'expo-image';
 import { type ReactNode, useState } from 'react';
 import { Pressable, StyleSheet, View } from 'react-native';
@@ -16,63 +18,94 @@ import {
   Logo,
   Page,
   Radio,
-  Sheet,
   T,
   TopBar,
   useColors,
 } from '@/components/ui';
+import { TimesSheet } from '@/components/NotificationSheets';
 import { logEvent } from '@/lib/events';
 import { requestPermission } from '@/lib/notifications';
-import { ROUTINE_TIMES, usePrefs } from '@/lib/prefs';
-import { LANGUAGES, LEVEL_UNKNOWN, LEVELS, type NotificationSettings, useProfile } from '@/lib/profile';
+import { LANGUAGES, LEVEL_UNKNOWN, LEVELS, languageOf, type NotificationSettings, useProfile } from '@/lib/profile';
+
+/** 화면 이름 (이벤트 step) — 레벨은 언어마다 '0-2' */
+const STEP_NAME = ['0-1', '0-2', '0-3', '0-4', '0-5'] as const;
 
 export default function Onboarding() {
-  const { profile, update } = useProfile();
-  const { setPrefs } = usePrefs();
+  const { profile, update, saveLanguages } = useProfile();
   const [step, setStep] = useState(0);
   const [langs, setLangs] = useState<string[]>(profile.target_lang ? [profile.target_lang] : []);
-  const [level, setLevel] = useState<string | null>(null);
+  const [levels, setLevels] = useState<Record<string, string>>({});
   const [autoSave, setAutoSave] = useState(true);
   const [notify, setNotify] = useState<boolean | null>(null);
-  const [routine, setRoutine] = useState<string | null>(null);
+  const [times, setTimes] = useState<string[]>([]);
   const [timeSheet, setTimeSheet] = useState(false);
   const [open, setOpen] = useState(0);
   const [saving, setSaving] = useState(false);
   const [error, setError] = useState<string | null>(null);
 
+  // 고른 순서가 아니라 목록 순서 — 첫 언어가 지금 언어 (홈 우상단에서 바꿀 수 있음, 설정에서 순서 바꿈)
+  const ordered = LANGUAGES.map((l) => l.code).filter((c) => langs.includes(c));
+  // 단계: 0-1 · (언어마다 0-2) · 0-3 · 0-4 · 0-5
+  const flow: { name: (typeof STEP_NAME)[number]; lang?: string }[] = [
+    { name: '0-1' },
+    ...ordered.map((lang) => ({ name: '0-2' as const, lang })),
+    { name: '0-3' },
+    { name: '0-4' },
+    { name: '0-5' },
+  ];
+  const cur = flow[Math.min(step, flow.length - 1)];
+
   const toggleLang = (code: string) =>
     setLangs((ls) => (ls.includes(code) ? ls.filter((x) => x !== code) : [...ls, code]));
 
+  const go = (action: 'next' | 'back' | 'skip') => {
+    logEvent('onboarding_step', { step: cur.name, action, ...(cur.lang ? { lang: cur.lang } : {}) });
+    setStep((s) => (action === 'back' ? Math.max(0, s - 1) : Math.min(flow.length - 1, s + 1)));
+  };
+
   const finish = async () => {
     setSaving(true);
-    // 고른 순서가 아니라 목록 순서로 첫 언어를 지금 언어로 (홈 우상단에서 바꿀 수 있음)
-    const ordered = LANGUAGES.map((l) => l.code).filter((c) => langs.includes(c));
-    setPrefs({ learningLangs: ordered });
+    logEvent('onboarding_step', { step: '0-5', action: 'next' });
+    // 언어별 레벨 → user_languages (먼저 — profiles.target_lang 트리거가 기본 행을 만들기 전에)
+    const langErr = await saveLanguages(
+      ordered.map((lang) => {
+        const lv = levels[lang] ?? LEVEL_UNKNOWN.code;
+        return { lang, level: lv === LEVEL_UNKNOWN.code ? 'A1' : lv, level_auto: lv === LEVEL_UNKNOWN.code };
+      }),
+    );
+    if (langErr) {
+      setSaving(false);
+      return setError(langErr);
+    }
     const settings: NotificationSettings = {
       ...profile.notification_settings,
       enabled: notify === true,
-      skipped: !routine,
-      study_time: routine,
+      skipped: !times.length,
+      auto_time: true,
+      times,
+      quiet: null,
+      study_time: null,
     };
     const err = await update({
       target_lang: ordered[0],
-      level: !level || level === LEVEL_UNKNOWN.code ? 'A1' : level,
       auto_save: autoSave,
       notification_settings: settings,
       onboarded_at: new Date().toISOString(),
     });
     setSaving(false);
     if (err) return setError(err);
-    logEvent('onboarding_completed', { langs: ordered, level, auto_save: autoSave, notifications: notify, routine });
+    logEvent('onboarding_completed', { langs: ordered, levels, auto_save: autoSave, notifications: notify, times });
     // onboarded_at이 생기면 루트 Stack.Protected가 탭으로 바꾼다
   };
 
-  const back = () => setStep((s) => Math.max(0, s - 1));
-  const top = step === 0 ? <FirstTop /> : <TopBar title={`${step + 1}/5`} onBack={back} />;
+  const shown = STEP_NAME.indexOf(cur.name) + 1;
+  const top = step === 0 ? <FirstTop /> : <TopBar title={`${shown}/5`} onBack={() => go('back')} />;
+  const curLang = cur.lang ? languageOf(cur.lang) : null;
+  const curLevel = cur.lang ? (levels[cur.lang] ?? null) : null;
 
-  const pages: { body: ReactNode; footer: ReactNode }[] = [
+  const pageFor: Record<(typeof STEP_NAME)[number], { body: ReactNode; footer: ReactNode }> = {
     // 0-1 학습 언어 선택
-    {
+    '0-1': {
       body: (
         <>
           <Heading title="어떤 언어를 공부하나요?" sub="1개 이상 골라주세요" />
@@ -90,14 +123,14 @@ export default function Onboarding() {
           </View>
         </>
       ),
-      footer: <Button title="다음" disabled={!langs.length} onPress={() => setStep(1)} />,
+      footer: <Button title="다음" disabled={!langs.length} onPress={() => go('next')} />,
     },
-    // 0-2 레벨 선택
-    {
+    // 0-2 레벨 선택 — 언어마다 한 화면
+    '0-2': {
       body: (
         <>
           <Heading
-            title="지금 수준은 어느 정도인가요?"
+            title={`${curLang?.label ?? ''} 수준은 어느 정도인가요?`}
             sub="앞으로의 학습에 적용돼요. 설정에서 바꿀 수 있어요."
           />
           <View>
@@ -106,18 +139,18 @@ export default function Onboarding() {
                 key={l.code}
                 title={l.label}
                 sub={l.sub}
-                selected={level === l.code}
-                onPress={() => setLevel(l.code)}
-                right={<Radio selected={level === l.code} />}
+                selected={curLevel === l.code}
+                onPress={() => cur.lang && setLevels((m) => ({ ...m, [cur.lang!]: l.code }))}
+                right={<Radio selected={curLevel === l.code} />}
               />
             ))}
           </View>
         </>
       ),
-      footer: <Button title="다음" disabled={!level} onPress={() => setStep(2)} />,
+      footer: <Button title="다음" disabled={!curLevel} onPress={() => go('next')} />,
     },
     // 0-3 자동 저장 설정
-    {
+    '0-3': {
       body: (
         <>
           <Heading title={'공유한 표현,\n어떻게 저장할까요?'} />
@@ -136,22 +169,19 @@ export default function Onboarding() {
           <T v="sub">설정에서 언제든 바꿀 수 있어요</T>
         </>
       ),
-      footer: <Button title="다음" onPress={() => setStep(3)} />,
+      footer: <Button title="다음" onPress={() => go('next')} />,
     },
-    // 0-4 알림 권한
-    {
+    // 0-4 알림 권한 — 밤 무음 기본 없음(§12-D), 시간은 여러 개
+    '0-4': {
       body: (
         <>
           <Heading title={'복습할 때가 되면\n알려드려요'} />
-          <View style={{ gap: 8 }}>
-            <T v="sub">기본: 최근 공부한 시간대에 1번 + 안 했으면 21시에 한 번 더</T>
-            <T v="caption">밤 23:00–08:00에는 알림을 보내지 않아요</T>
-          </View>
+          <T v="sub">기본: 최근 공부한 시간대에 1번 + 안 했으면 21시에 한 번 더</T>
           <ListItem
             title="알림 시간 추가"
-            sub={routine ? `매일 ${routine}` : '정해둔 시간에 루틴처럼'}
+            sub={times.length ? `매일 ${times.join(' · ')}` : '정해둔 시간에 루틴처럼'}
             onPress={() => setTimeSheet(true)}
-            right={<T v="meta">{routine ? '변경' : '+ 추가'}</T>}
+            right={<T v="meta">{times.length ? '변경' : '+ 추가'}</T>}
           />
           <NotificationPreview />
         </>
@@ -162,7 +192,7 @@ export default function Onboarding() {
             title="다음"
             onPress={async () => {
               setNotify(await requestPermission());
-              setStep(4);
+              go('next');
             }}
           />
           <Button
@@ -170,15 +200,15 @@ export default function Onboarding() {
             kind="ghost"
             onPress={() => {
               setNotify(false);
-              setRoutine(null);
-              setStep(4);
+              setTimes([]);
+              go('skip');
             }}
           />
         </>
       ),
     },
     // 0-5 공유 방법 안내 — 하나를 펼치면 나머지는 접힘
-    {
+    '0-5': {
       body: (
         <>
           <Heading title="이렇게 저장해요" />
@@ -212,40 +242,23 @@ export default function Onboarding() {
       ),
       footer: <Button title="시작하기" loading={saving} onPress={finish} />,
     },
-  ];
+  };
+  const page = pageFor[cur.name];
 
   return (
     <>
-      <Page top={top} footer={pages[step].footer} contentStyle={{ gap: 24 }}>
-        {pages[step].body}
+      <Page top={top} footer={page.footer} contentStyle={{ gap: 24 }}>
+        {page.body}
       </Page>
-      <Sheet visible={timeSheet} onClose={() => setTimeSheet(false)} title="알림 시간 추가">
-        <T v="sub">매일 이 시간에 복습 알림을 보내요</T>
-        <View style={styles.timeGrid}>
-          {ROUTINE_TIMES.map((t) => (
-            <View key={t} style={styles.timeCell}>
-              <Button
-                title={t}
-                kind={routine === t ? 'primary' : 'secondary'}
-                onPress={() => {
-                  setRoutine(t);
-                  setTimeSheet(false);
-                }}
-              />
-            </View>
-          ))}
-        </View>
-        {routine && (
-          <Button
-            title="시간 빼기"
-            kind="ghost"
-            onPress={() => {
-              setRoutine(null);
-              setTimeSheet(false);
-            }}
-          />
-        )}
-      </Sheet>
+      <TimesSheet
+        visible={timeSheet}
+        onClose={() => setTimeSheet(false)}
+        showAuto={false}
+        autoTime
+        autoLabel=""
+        times={times}
+        onChange={(v) => setTimes(v.times)}
+      />
     </>
   );
 }
@@ -376,8 +389,6 @@ const styles = StyleSheet.create({
   video: { height: 280, borderRadius: 12, overflow: 'hidden' },
   videoEmpty: { alignItems: 'center', justifyContent: 'center' },
   badge: { width: 24, height: 24, borderRadius: 12, alignItems: 'center', justifyContent: 'center' },
-  timeGrid: { flexDirection: 'row', flexWrap: 'wrap', gap: 8 },
-  timeCell: { width: '31%', flexGrow: 1 },
   preview: { borderRadius: 12, padding: 16, gap: 8 },
   previewCard: { borderWidth: 1, borderRadius: 18, padding: 15, flexDirection: 'row', gap: 10, alignItems: 'flex-start' },
   appIcon: { width: 32, height: 32, borderRadius: 8 },

@@ -7,7 +7,7 @@ import { GestureHandlerRootView } from 'react-native-gesture-handler';
 import { ToastProvider, useColors } from '@/components/ui';
 import { AppOpenedTracker } from '@/lib/app-opened';
 import { InboxProvider } from '@/lib/inbox';
-import { PrefsProvider, usePrefs } from '@/lib/prefs';
+import { useLegacyPrefsUpload } from '@/lib/prefs';
 import { useNotificationSync } from '@/lib/notifications';
 import { ProfileProvider, useProfileState } from '@/lib/profile';
 import { SessionProvider, useSessionState } from '@/lib/session';
@@ -22,11 +22,9 @@ export default function RootLayout() {
       <ThemeProvider value={scheme === 'dark' ? DarkTheme : DefaultTheme}>
         {/* 토스트는 루트 하나, 화면 아래쪽 (plan.md §12-G #24). 네이티브 모달(퀴즈·편집) 위에는 안 보이므로 모달 안에서는 쓰지 않는다 */}
         <ToastProvider>
-          <PrefsProvider>
-            <SessionProvider>
-              <Gate />
-            </SessionProvider>
-          </PrefsProvider>
+          <SessionProvider>
+            <Gate />
+          </SessionProvider>
         </ToastProvider>
       </ThemeProvider>
     </GestureHandlerRootView>
@@ -55,13 +53,12 @@ function Gate() {
 //   검토 목록(F5 5-1)·표현 고르기(5-2)·퀴즈(F6)·표현 상세(9-3)·편집(9-4). 화면 위 막대는 각 화면의 TopBar
 function AppStack() {
   const { state, refresh } = useProfileState();
-  const { ready: prefsReady } = usePrefs();
 
   useEffect(() => {
-    if (state.status !== 'loading' && prefsReady) SplashScreen.hideAsync();
-  }, [state.status, prefsReady]);
+    if (state.status !== 'loading') SplashScreen.hideAsync();
+  }, [state.status]);
 
-  if (state.status === 'loading' || !prefsReady) return <Loading />;
+  if (state.status === 'loading') return <Loading />;
   if (state.status === 'error') return <ErrorView message={state.message} onRetry={refresh} />;
 
   const onboarded = !!state.profile.onboarded_at && !!state.profile.target_lang;
@@ -85,10 +82,22 @@ function AppStack() {
   );
 }
 
-/** 온보딩 뒤에만: 복습 알림 예약(F8), 앱 열림 이벤트(H1) */
+/** 온보딩 뒤에만: 복습 알림 예약(F8), 앱 열림 이벤트(H1), 옛 기기 설정 → DB 한 번, 기기 시간대 → profiles.timezone */
 function OnboardedEffects() {
   useNotificationSync();
+  useLegacyPrefsUpload();
+  useTimezoneSync();
   return <AppOpenedTracker />;
+}
+
+/** 서버용(나중의 원격 푸시·통계) 시간대 — 앱 열 때 기기 값으로 (plan.md §12-D #2). 로컬 알림은 기기 시계를 따라서 이 값이 필요 없음 */
+function useTimezoneSync() {
+  const { state, update } = useProfileState();
+  const saved = state.status === 'ready' ? state.profile.timezone : null;
+  useEffect(() => {
+    const tz = Intl.DateTimeFormat().resolvedOptions().timeZone;
+    if (saved && tz && tz !== saved) update({ timezone: tz }).catch(() => {});
+  }, [saved, update]);
 }
 
 /** 앱이 열리거나 앞으로 올 때마다 공유 확장용 token·이벤트 동기화 (F1) */

@@ -1,56 +1,77 @@
-// 기기에만 저장하는 설정 (DB 칸이 없는 것) — docs/questions.md 2026-12-13 [F0·F9]
-//   learningLangs: 온보딩 0-1에서 고른 학습 언어들 (지금 공부하는 1개는 profiles.target_lang)
-//   quizSize: 출제량 적게 10 / 보통 20 / 많이 30 (9-5)
-//   hideEasy: 5-2 '쉬운 단어 가리기'
+// 학습 설정 — 마이그레이션 v2·plan.md §12-C #10부터 기기 대신 계정(DB)에 저장
+//   learningLangs: user_languages (설정에서 정한 순서) · quizSize: profiles.quiz_size(5~30, 5 단위) · hideEasy: profiles.hide_easy
+//   기기에만 있던 옛 값(AsyncStorage 'prefs.v1')은 온보딩 뒤 첫 실행 때 한 번 DB로 올린다 (useLegacyPrefsUpload)
 import AsyncStorage from '@react-native-async-storage/async-storage';
-import { createContext, type ReactNode, useCallback, useContext, useEffect, useState } from 'react';
+import { useCallback, useEffect } from 'react';
+
+import { logSettingChanged } from './events';
+import { LANGUAGES, useProfile } from './profile';
 
 export interface Prefs {
   learningLangs: string[];
-  quizSize: 10 | 20 | 30;
+  quizSize: number;
   hideEasy: boolean;
 }
 
-const DEFAULTS: Prefs = { learningLangs: [], quizSize: 20, hideEasy: true };
-const KEY = 'prefs.v1';
+export const QUIZ_MIN = 5;
+export const QUIZ_MAX = 30;
+export const QUIZ_STEP = 5;
 
-const Ctx = createContext<{ prefs: Prefs; ready: boolean; setPrefs: (patch: Partial<Prefs>) => void }>({
-  prefs: DEFAULTS,
-  ready: false,
-  setPrefs: () => {},
-});
-
-export function PrefsProvider({ children }: { children: ReactNode }) {
-  const [prefs, setState] = useState<Prefs>(DEFAULTS);
-  const [ready, setReady] = useState(false);
-
-  useEffect(() => {
-    AsyncStorage.getItem(KEY)
-      .then((raw) => raw && setState({ ...DEFAULTS, ...(JSON.parse(raw) as Partial<Prefs>) }))
-      .catch(() => {})
-      .finally(() => setReady(true));
-  }, []);
-
-  const setPrefs = useCallback((patch: Partial<Prefs>) => {
-    setState((prev) => {
-      const next = { ...prev, ...patch };
-      AsyncStorage.setItem(KEY, JSON.stringify(next)).catch(() => {});
-      return next;
-    });
-  }, []);
-
-  return <Ctx.Provider value={{ prefs, ready, setPrefs }}>{children}</Ctx.Provider>;
-}
-
+/** 프로필을 불러온 뒤에만 (useProfile과 같음) */
 export function usePrefs() {
-  return useContext(Ctx);
+  const { profile, languages, update, saveLanguages } = useProfile();
+  const prefs: Prefs = {
+    learningLangs: languages.map((l) => l.lang),
+    quizSize: profile.quiz_size,
+    hideEasy: profile.hide_easy,
+  };
+  const setPrefs = useCallback(
+    async (patch: Partial<Prefs>) => {
+      const p: Parameters<typeof update>[0] = {};
+      if (patch.quizSize !== undefined && patch.quizSize !== profile.quiz_size) {
+        p.quiz_size = patch.quizSize;
+        logSettingChanged('quiz_size', profile.quiz_size, patch.quizSize);
+      }
+      if (patch.hideEasy !== undefined && patch.hideEasy !== profile.hide_easy) {
+        p.hide_easy = patch.hideEasy;
+        logSettingChanged('hide_easy', profile.hide_easy, patch.hideEasy);
+      }
+      if (Object.keys(p).length) {
+        const err = await update(p);
+        if (err) return err;
+      }
+      if (patch.learningLangs) return saveLanguages(patch.learningLangs.map((lang) => ({ lang })));
+      return null;
+    },
+    [profile.quiz_size, profile.hide_easy, update, saveLanguages],
+  );
+  return { prefs, setPrefs };
 }
 
-export const QUIZ_SIZES: { value: Prefs['quizSize']; label: string }[] = [
-  { value: 10, label: '적게' },
-  { value: 20, label: '보통' },
-  { value: 30, label: '많이' },
-];
+const LEGACY_KEY = 'prefs.v1';
 
-/** 루틴 알림 시간 (0-4 '알림 시간 추가' · 9-5) */
-export const ROUTINE_TIMES = ['07:30', '08:00', '12:30', '18:00', '19:00', '20:00', '21:30', '22:00'];
+/** 옛 기기 설정 → DB 한 번. DB 값이 기본값일 때만 덮어씀 (다른 기기에서 바꾼 값을 지우지 않게) */
+export function useLegacyPrefsUpload() {
+  const { profile, languages, update, saveLanguages } = useProfile();
+  useEffect(() => {
+    let done = false;
+    (async () => {
+      const raw = await AsyncStorage.getItem(LEGACY_KEY).catch(() => null);
+      if (!raw || done) return;
+      const old = JSON.parse(raw) as Partial<{ learningLangs: string[]; quizSize: number; hideEasy: boolean }>;
+      const patch: Parameters<typeof update>[0] = {};
+      if (old.quizSize && profile.quiz_size === 20 && old.quizSize !== 20) patch.quiz_size = old.quizSize;
+      if (old.hideEasy === false && profile.hide_easy) patch.hide_easy = false;
+      if (Object.keys(patch).length) await update(patch);
+      const have = languages.map((l) => l.lang);
+      const extra = (old.learningLangs ?? []).filter((c) => !have.includes(c) && LANGUAGES.some((l) => l.code === c));
+      if (extra.length) await saveLanguages([...have, ...extra].map((lang) => ({ lang })));
+      await AsyncStorage.removeItem(LEGACY_KEY).catch(() => {});
+    })().catch((e) => console.warn('legacy prefs', e));
+    return () => {
+      done = true;
+    };
+    // 첫 실행 한 번만
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
+}

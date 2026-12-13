@@ -92,6 +92,9 @@ const ICONS = {
   image: 'photo',
   check: 'checkmark',
   send: 'arrow.up',
+  edit: 'pencil',
+  plus: 'plus',
+  minus: 'minus.circle',
 } as const satisfies Record<string, SymbolViewProps['name']>;
 export type IconName = keyof typeof ICONS;
 

@@ -36,6 +36,7 @@ import {
 } from '@/lib/capture-client';
 import { useInbox } from '@/lib/inbox';
 import { dueLabel, fetchRecent, type LibraryExpression, meaningsLine, RECENT_LIMIT } from '@/lib/library';
+import { useLevelNotice } from '@/lib/level-notice';
 import { usePrefs } from '@/lib/prefs';
 import { languageOf, learningLangs, useProfile } from '@/lib/profile';
 import { fetchTodayQuiz, localDate } from '@/lib/quiz';
@@ -57,6 +58,7 @@ export default function Home() {
   const [recent, setRecent] = useState<LibraryExpression[] | null>(null);
   const [langSheet, setLangSheet] = useState(false);
   const toast = useToast();
+  useLevelNotice(); // 적응형 레벨이 바뀌었으면 토스트 한 번 (§12-I ②)
   const lang = languageOf(profile.target_lang);
   const langs = learningLangs(prefs.learningLangs, profile.target_lang);
 
