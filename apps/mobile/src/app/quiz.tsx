@@ -470,16 +470,20 @@ function Result({ outcomes, top, onAgain }: { outcomes: Outcome[]; top: ReactNod
     (o) => !correct(o) || ((o.item.type === 'compose_saved' || o.item.type === 'compose_ai') && o.result?.feedback?.text),
   );
 
+  // #29: 같은 표현의 뜻이 여럿이면 어느 뜻을 틀렸는지 보이게 뜻을 앞에
   const line = (o: Outcome) => {
-    if (o.rating) return '플래시카드 · 다시';
+    const meaning = o.item.meaning ? `${o.item.meaning} · ` : '';
+    if (o.rating) return `${meaning}플래시카드 · 다시`;
     if (o.item.type === 'compose_saved' || o.item.type === 'compose_ai')
-      return `작문 · ${o.result?.feedback?.text ?? (o.result ? '' : '채점 결과를 받지 못했어요')}`;
-    return `빈칸 · 입력: ${o.answer || '(모름)'} → 정답: ${o.result?.correct_answer ?? o.item.expression}`;
+      return `${meaning}작문 · ${o.result?.feedback?.text ?? (o.result ? '' : '채점 결과를 받지 못했어요')}`;
+    return `${meaning}빈칸 · 입력: ${o.answer || '(모름)'} → 정답: ${o.result?.correct_answer ?? o.item.expression}`;
   };
 
   return (
+    // #29: 덩어리 구분은 간격 + 섹션 제목 (요약 → 섹션 32, 섹션 → 섹션 32, 제목 → 첫 행 8). 구분선·블록 안 씀
     <Page
       top={top}
+      contentStyle={{ gap: 32 }}
       footer={
         <>
           <Button title="한 세트 더 풀기" onPress={onAgain} />
@@ -487,17 +491,19 @@ function Result({ outcomes, top, onAgain }: { outcomes: Outcome[]; top: ReactNod
         </>
       }
     >
-      <View style={[styles.celebrate, { backgroundColor: c.fill }]}>
-        <Icon name="check" size={56} color={c.success} />
-      </View>
-      <View style={{ gap: 8 }}>
-        <T v="display">오늘 퀴즈 끝!</T>
-        <T v="text" style={{ color: c.sub }}>
-          오늘 본 표현 {seen.length}개 · 만든 문장 {written}개
-        </T>
+      <View style={{ gap: 16 }}>
+        <View style={[styles.celebrate, { backgroundColor: c.fill }]}>
+          <Icon name="check" size={56} color={c.success} />
+        </View>
+        <View style={{ gap: 8 }}>
+          <T v="display">오늘 퀴즈 끝!</T>
+          <T v="text" style={{ color: c.sub }}>
+            오늘 본 표현 {seen.length}개 · 만든 문장 {written}개
+          </T>
+        </View>
       </View>
       {review.length > 0 && (
-        <View style={{ gap: 4 }}>
+        <View style={{ gap: 8 }}>
           <SectionLabel>틀린 문제 · 작문 피드백</SectionLabel>
           {review.map((o, i) => (
             <ListItem
@@ -511,7 +517,7 @@ function Result({ outcomes, top, onAgain }: { outcomes: Outcome[]; top: ReactNod
         </View>
       )}
       {seen.length > 0 && (
-        <View style={{ gap: 4 }}>
+        <View style={{ gap: 8 }}>
           <SectionLabel>오늘 본 표현</SectionLabel>
           {seen.map((o, i) => {
             const id = exprIds[o.item.sense_id];
