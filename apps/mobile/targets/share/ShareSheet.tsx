@@ -1,13 +1,14 @@
 // iOS 공유 시트 (F1 텍스트 · F2 스크린샷) — plan.md §2
-//   텍스트 ≤300자 → 바로 전송 → "보냈어요" → 자동 닫힘 → 원래 앱으로 돌아감
-//   텍스트 >300자 → 시트에서 직접 줄이기(1-3b) → 보내기
+//   텍스트 1문장 ≤300자 → 바로 전송 → "보냈어요" → 자동 닫힘 → 원래 앱으로 돌아감
+//   텍스트 2문장 이상이거나 300자 초과 → 1-3 문장 고르기(블록을 눌러 선택, §12-I ①) → 보내기
+//     · 기본 선택: 300자 이하면 전체, 넘으면 없음 · '직접 고치기' → 1-3b(선택한 문장을 넣은 편집창)
 //   URL만 (선택 없이 Safari 공유 버튼) → 빈 입력창 + "공유할 문장을 붙여넣어 주세요"
 //   이미지 → 축소(JPEG) → 바로 전송 (2-4 '문질러 선택' 없음, 크롭·마크업은 OS 2-2에서)
 //   모양은 Figma 1-3b·1-4: 흑백, 가운데 로고, '취소'(회색), 아래 '보내기' 버튼, 완료는 검정 토스트 '보냈어요'
 // 확장은 메모리 한도가 있어서 supabase-js 없이 fetch만 쓴다 (src/lib/capture-client.ts).
 import { close, getSharedData, openHostApp, type SharedData } from 'expo-targets';
 import { useEffect, useRef, useState } from 'react';
-import { ActivityIndicator, Pressable, StyleSheet, Text, TextInput, useColorScheme, View } from 'react-native';
+import { ActivityIndicator, Pressable, ScrollView, StyleSheet, Text, TextInput, useColorScheme, View } from 'react-native';
 
 import {
   captureErrorMessage,
@@ -19,9 +20,11 @@ import {
   type CaptureResult,
 } from '../../src/lib/capture-client';
 import { type Colors, DARK, LIGHT } from '../../src/components/palette';
+import { joinSentences, needsSelection, splitSentences } from '../../src/lib/sentences';
 import { queueEvent, readToken } from '../../src/lib/share-store';
 
 type Phase =
+  | { kind: 'select' }
   | { kind: 'sending' }
   | { kind: 'sent' }
   | { kind: 'edit'; reason: 'over_limit' | 'no_text' }
@@ -45,16 +48,29 @@ export default function ShareSheet() {
   const [shared] = useState(() => {
     const d = getSharedData();
     const t = initialText(d);
-    return { data: d, image: d?.images?.[0], text: t, over: charCount(t) > TEXT_MAX_CHARS };
+    const over = charCount(t) > TEXT_MAX_CHARS;
+    const select = !!t && needsSelection(t, TEXT_MAX_CHARS);
+    return { data: d, image: d?.images?.[0], text: t, over, select, sentences: select ? splitSentences(t) : [] };
   });
   const clientId = useRef(newClientId());
-  const [text, setText] = useState(() => (!shared.image && shared.over ? shared.text : ''));
+  const [text, setText] = useState('');
+  // 1-3: 기본 선택은 300자 이하면 전체, 넘으면 없음
+  const [picked, setPicked] = useState<boolean[]>(() => shared.sentences.map(() => !shared.over));
+  const [fromSelect, setFromSelect] = useState(false);
   const [phase, setPhase] = useState<Phase>(() => {
     if (shared.image) return { kind: 'sending' };
     if (!shared.text) return { kind: 'edit', reason: 'no_text' };
-    if (shared.over) return { kind: 'edit', reason: 'over_limit' };
+    if (shared.select) return { kind: 'select' };
     return { kind: 'sending' };
   });
+  const pickedText = joinSentences(shared.sentences.filter((_, i) => picked[i]));
+  const selectionEvent = (chars: number, edited: boolean) =>
+    queueEvent('share_selection', {
+      sentences_total: shared.sentences.length,
+      sentences_selected: picked.filter(Boolean).length,
+      chars,
+      edited,
+    });
 
   const finish = (result: CaptureResult, kind: 'text' | 'image', resend: () => void) => {
     if (result.ok) {
@@ -70,7 +86,8 @@ export default function ShareSheet() {
     }
   };
 
-  const sendText = async (value: string) => {
+  const sendText = async (value: string, opts: { selection?: 'picked' | 'edited' } = {}) => {
+    if (opts.selection) selectionEvent(charCount(value), opts.selection === 'edited');
     const stored = readToken();
     if (!stored) return setPhase({ kind: 'needs_app', message: captureErrorMessage('missing_capture_token') });
     setPhase({ kind: 'sending' });
@@ -99,7 +116,7 @@ export default function ShareSheet() {
 
     if (image) sendImage(image);
     else if (t && over) queueEvent('share_over_limit', { chars: charCount(t) });
-    else if (t) sendText(t);
+    if (!image && t && !shared.select) sendText(t);
     // 처음 한 번만
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
@@ -111,6 +128,8 @@ export default function ShareSheet() {
 
   const count = charCount(text);
   const over = count > TEXT_MAX_CHARS;
+  const pickedCount = charCount(pickedText);
+  const pickedOver = pickedCount > TEXT_MAX_CHARS;
 
   return (
     <View style={[styles.backdrop]}>
@@ -131,6 +150,76 @@ export default function ShareSheet() {
           </View>
           <View style={{ width: 48 }} />
         </View>
+
+        {phase.kind === 'select' && (
+          <View style={styles.editor}>
+            <ScrollView style={{ maxHeight: 320 }} contentContainerStyle={{ gap: 8 }}>
+              {shared.sentences.map((sentence, i) => (
+                <Pressable
+                  key={i}
+                  onPress={() => setPicked((p) => p.map((x, k) => (k === i ? !x : x)))}
+                  accessibilityRole="checkbox"
+                  accessibilityState={{ checked: picked[i] }}
+                  style={[
+                    styles.block,
+                    { borderColor: picked[i] ? c.inverse : c.border, borderWidth: picked[i] ? 2 : 1 },
+                  ]}
+                >
+                  <Text allowFontScaling={false} style={[styles.blockText, { color: c.text }]}>
+                    {sentence}
+                  </Text>
+                  <View
+                    style={[
+                      styles.check,
+                      { borderColor: picked[i] ? c.inverse : c.hint, backgroundColor: picked[i] ? c.inverse : 'transparent' },
+                    ]}
+                  >
+                    {picked[i] && (
+                      <Text allowFontScaling={false} style={{ color: c.inverseText, fontSize: 12, fontWeight: '700' }}>
+                        ✓
+                      </Text>
+                    )}
+                  </View>
+                </Pressable>
+              ))}
+            </ScrollView>
+            <View style={styles.counterRow}>
+              <Text allowFontScaling={false} style={[styles.small, { color: c.sub, flex: 1 }]}>
+                저장할 문장을 골라 주세요
+              </Text>
+              <Text allowFontScaling={false} style={[styles.counter, { color: c.text }]} accessibilityLiveRegion="polite">
+                선택 {pickedCount}자 / {TEXT_MAX_CHARS}
+              </Text>
+            </View>
+            <Pressable
+              onPress={() => sendText(pickedText, { selection: 'picked' })}
+              disabled={pickedOver || pickedCount === 0}
+              accessibilityRole="button"
+              accessibilityState={{ disabled: pickedOver || pickedCount === 0 }}
+              style={[styles.button, { backgroundColor: pickedOver || pickedCount === 0 ? c.fill : c.inverse }]}
+            >
+              <Text
+                allowFontScaling={false}
+                style={[styles.buttonText, { color: pickedOver || pickedCount === 0 ? c.hint : c.inverseText }]}
+              >
+                보내기
+              </Text>
+            </Pressable>
+            <Pressable
+              onPress={() => {
+                setText(pickedText || shared.text);
+                setFromSelect(true);
+                setPhase({ kind: 'edit', reason: 'over_limit' });
+              }}
+              accessibilityRole="button"
+              style={styles.linkButton}
+            >
+              <Text allowFontScaling={false} style={[styles.headerButton, { color: c.sub }]}>
+                직접 고치기
+              </Text>
+            </Pressable>
+          </View>
+        )}
 
         {phase.kind === 'sending' && (
           <View style={styles.center}>
@@ -181,7 +270,7 @@ export default function ShareSheet() {
               </Text>
             </View>
             <Pressable
-              onPress={() => sendText(text)}
+              onPress={() => sendText(text, fromSelect ? { selection: 'edited' } : {})}
               disabled={over || count === 0}
               accessibilityRole="button"
               accessibilityState={{ disabled: over || count === 0 }}
@@ -280,4 +369,8 @@ const styles = StyleSheet.create({
   counter: { fontSize: 13, fontWeight: '700', fontVariant: ['tabular-nums'] },
   button: { height: 52, paddingHorizontal: 20, borderRadius: 12, alignItems: 'center', justifyContent: 'center', alignSelf: 'stretch' },
   buttonText: { fontSize: 15, fontWeight: '700' },
+  block: { flexDirection: 'row', alignItems: 'center', gap: 12, borderRadius: 12, paddingHorizontal: 14, paddingVertical: 12 },
+  blockText: { flex: 1, fontSize: 14, lineHeight: 20 },
+  check: { width: 22, height: 22, borderRadius: 11, borderWidth: 1.5, alignItems: 'center', justifyContent: 'center' },
+  linkButton: { alignSelf: 'center', minHeight: 44, justifyContent: 'center', paddingHorizontal: 12 },
 });

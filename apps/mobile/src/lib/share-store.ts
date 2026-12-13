@@ -10,7 +10,7 @@ export interface StoredToken {
 }
 
 export interface PendingEvent {
-  name: 'share_opened' | 'share_over_limit' | 'share_cancelled' | 'share_failed';
+  name: 'share_opened' | 'share_over_limit' | 'share_cancelled' | 'share_failed' | 'share_selection';
   props: Record<string, unknown>;
   client_ts: string;
 }
