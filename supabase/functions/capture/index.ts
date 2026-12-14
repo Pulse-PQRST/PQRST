@@ -2,8 +2,9 @@
 import { createSupabaseContext } from "@supabase/server";
 import { type Auth, handleCapture } from "./handler.ts";
 import { createDeps } from "./deps.ts";
+import { withCors } from "../_shared/cors.ts";
 
-export default {
+export default withCors({
   async fetch(req: Request): Promise<Response> {
     // 1) 모든 호출: apikey 헤더에 우리 publishable 키 (@supabase/server가 timing-safe로 비교)
     const { data: ctx, error } = await createSupabaseContext(req, { auth: "publishable:*" });
@@ -27,4 +28,4 @@ export default {
 
     return handleCapture(req, auth, createDeps(ctx.supabaseAdmin));
   },
-};
+});

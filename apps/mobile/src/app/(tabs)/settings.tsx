@@ -5,7 +5,7 @@
 import Constants from 'expo-constants';
 import * as Notifications from 'expo-notifications';
 import { type ReactNode, useEffect, useState } from 'react';
-import { Alert, Linking, Pressable, ScrollView, StyleSheet, View } from 'react-native';
+import { Alert, Linking, Platform, Pressable, ScrollView, StyleSheet, View } from 'react-native';
 
 import { DragList } from '@/components/DragList';
 import { moveItem, QuizSizeSlider } from '@/components/NativeControls';
@@ -146,6 +146,8 @@ export default function Settings() {
           />
         </Group>
 
+        {/* 웹은 로컬 알림 없음 (plan.md §11.1) */}
+        {Platform.OS !== 'web' && (
         <Group title="알림">
           <Row
             title="복습 알림"
@@ -159,6 +161,7 @@ export default function Settings() {
             onPress={() => setSheet('quiet')}
           />
         </Group>
+        )}
 
         <Group title="앱">
           <Row title="◍  앱 언어 (Language)" sub="한국어" onPress={() => setSheet('appLang')} last />

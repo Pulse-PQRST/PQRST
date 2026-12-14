@@ -47,3 +47,13 @@ Expo Go는 쓰지 않는다 (공유 확장 불가). `ios/`·`android/`는 생성
 4. 홈 '학습 시작' → 플래시카드(뜻 보기 → 자가 평가) · 빈칸 · 작문 → "오늘 본 표현 N개 · 만든 문장 N개", streak +1
 5. 설정에서 학습 시간을 바꾸면 알림이 다시 예약된다 (시뮬레이터: 시간을 1~2분 뒤로 바꿔서 확인하려면 `src/lib/notifications.ts`의 STUDY_TIMES에 임시로 추가)
 6. 저장 목록 → 표현 → "N번 저장함", 뜻 추가
+
+## 웹 (plan.md §11.1) — 같은 코드를 Vercel에
+- 로컬: `npx expo start --web` (함수 호출은 CORS 들어간 함수가 배포돼 있어야 함)
+- 내보내기: `APP_VARIANT=web npx expo export --platform web` → `dist/` (Vercel 설정은 `vercel.json`, Root Directory `apps/mobile`)
+- 웹에서 빠지는 것: 공유 시트·capture token, 로컬 알림(0-4 안내, 설정 알림 묶음 숨김). iOS 전용 컨트롤은 `*.ios.tsx`, 웹·Android 대체는 같은 이름의 `.tsx`
+- 템플릿·PWA: `public/index.html`(아래 탭 막대 CSS 포함), `public/manifest.json`
+
+## Android APK (plan.md §11.2)
+- `eas build -p android --profile preview` → 설치 링크 (Expo 계정 로그인 필요, 무료 대기열)
+- 공유 시트 없음, 로컬 알림 있음 (Android 13+는 0-4에서 권한 요청)

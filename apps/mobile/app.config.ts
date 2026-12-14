@@ -48,6 +48,18 @@ export default ({ config }: ConfigContext): ExpoConfig => ({
       { backgroundColor: '#208AEF', image: './assets/images/splash-icon.png', imageWidth: 76 },
     ],
   ],
+  // 웹 (plan.md §11.1): 한 페이지 앱(SPA)으로 내보내 Vercel에. 템플릿은 public/index.html(PWA manifest·아이콘)
+  web: {
+    output: 'single',
+    bundler: 'metro',
+    name: 'jupjup',
+    shortName: 'jupjup',
+    lang: 'ko',
+    description: '다른 앱에서 본 외국어 표현을 저장하고 복습해요',
+    themeColor: '#ffffff',
+    backgroundColor: '#ffffff',
+    favicon: './public/favicon.png',
+  },
   experiments: { typedRoutes: true, reactCompiler: true },
   extra: { appVariant: variant, appGroup: `group.${bundleId}` },
 });

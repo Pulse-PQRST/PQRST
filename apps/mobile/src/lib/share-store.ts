@@ -3,6 +3,7 @@
 //   pendingEvents  확장이 쌓은 H1 이벤트 — events.user_id가 필수라 확장은 직접 못 쓰고 앱이 열릴 때 보낸다
 // App Group이 없는 환경(웹, Expo Go, 테스트)에선 아무것도 하지 않는다.
 import { AppGroupStorage } from 'expo-targets';
+import { Platform } from 'react-native';
 
 export interface StoredToken {
   token: string;
@@ -20,6 +21,8 @@ let storage: AppGroupStorage | null | undefined;
 
 function store(): AppGroupStorage | null {
   if (storage !== undefined) return storage;
+  // 공유 확장은 iOS만 (plan.md §11). 웹·Android에서 AppGroupStorage가 던지지 않아 token을 만들던 것을 막음
+  if (Platform.OS !== 'ios') return (storage = null);
   try {
     const s = new AppGroupStorage();
     s.getKeys(); // App Group이 없으면 여기서 던진다

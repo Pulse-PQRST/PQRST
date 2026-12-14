@@ -1,7 +1,8 @@
 // 오늘 요약 + 7·30일 추이 (plan.md §13.4 '/')
 import { TrendChart } from '@/components/Charts';
-import { ErrorBox, Section, Stat } from '@/components/ui';
+import { ErrorBox, Section, Stat, Table } from '@/components/ui';
 import { krw, num, pct, usd } from '@/lib/format';
+import { platformUsage } from '@/lib/platform';
 import { appSettings } from '@/lib/settings';
 import { views } from '@/lib/supabase/admin';
 
@@ -18,9 +19,10 @@ type Day = {
 };
 
 export default async function Overview() {
-  const [{ data, error }, settings] = await Promise.all([
+  const [{ data, error }, settings, platforms] = await Promise.all([
     views().from('daily_overview').select('*').order('day', { ascending: true }),
     appSettings(),
+    platformUsage(7),
   ]);
   const days = ((data ?? []) as Day[]).map((d) => ({ ...d, llm_cost_usd: Number(d.llm_cost_usd) }));
   const last30 = days.slice(-30);
@@ -67,6 +69,20 @@ export default async function Overview() {
         </Section>
         <Section title="LLM 비용 USD (30일)">
           <TrendChart data={last30} x="day" kind="bar" series={[{ key: 'llm_cost_usd', label: 'USD' }]} />
+        </Section>
+        <Section title="플랫폼별 (7일, 앱 열기 기준)">
+          <ErrorBox error={platforms.error} />
+          <Table
+            rows={platforms.rows}
+            columns={[
+              { key: 'platform', label: '플랫폼' },
+              { key: 'users', label: '사용자', align: 'right', render: (r) => num(r.users) },
+              { key: 'opens', label: '앱 열기', align: 'right', render: (r) => num(r.opens) },
+            ]}
+          />
+          <p className="muted">
+            웹 배포 전 기록은 iOS로 셈{platforms.capped ? ' · 5,000건까지만 셈' : ''}
+          </p>
         </Section>
       </div>
     </>
