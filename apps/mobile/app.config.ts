@@ -9,7 +9,8 @@ const bundleId = isProd ? 'com.pqrst.app' : `com.pqrst.app.${variant}`;
 
 export default ({ config }: ConfigContext): ExpoConfig => ({
   ...config,
-  name: isProd ? 'PQRST' : `PQRST (${variant})`,
+  // 홈 화면 이름은 모두 PQRST (12/15) — 사람마다 달라야 하는 건 번들 ID·App Group뿐. 버전 줄(설정 맨 아래)에 variant가 보임
+  name: 'PQRST',
   slug: 'pqrst',
   version: '0.1.0',
   orientation: 'portrait',
@@ -18,7 +19,10 @@ export default ({ config }: ConfigContext): ExpoConfig => ({
   userInterfaceStyle: 'automatic',
   ios: {
     bundleIdentifier: bundleId,
-    icon: './assets/expo.icon',
+    // Xcode 서명 팀 (사람마다 다름) — .env.local의 APPLE_TEAM_ID. prebuild가 ios/를 새로 만들어도 남게 (expo-targets 확장도 같은 값)
+    appleTeamId: process.env.APPLE_TEAM_ID?.trim() || undefined,
+    // 흰 바탕에 검은 따옴표 (12/15) — scripts/render-icon.swift로 만듦, 바꾸면 Android·웹(public/)·시작 화면도 같이
+    icon: './assets/images/icon.png',
     supportsTablet: false,
     // 공유 확장(F1)과 capture token을 나눠 쓰는 곳
     entitlements: { 'com.apple.security.application-groups': [`group.${bundleId}`] },
@@ -26,7 +30,7 @@ export default ({ config }: ConfigContext): ExpoConfig => ({
   android: {
     package: bundleId,
     adaptiveIcon: {
-      backgroundColor: '#E6F4FE',
+      backgroundColor: '#FFFFFF',
       foregroundImage: './assets/images/android-icon-foreground.png',
       backgroundImage: './assets/images/android-icon-background.png',
       monochromeImage: './assets/images/android-icon-monochrome.png',
@@ -45,7 +49,12 @@ export default ({ config }: ConfigContext): ExpoConfig => ({
     ],
     [
       'expo-splash-screen',
-      { backgroundColor: '#208AEF', image: './assets/images/splash-icon.png', imageWidth: 76 },
+      {
+        backgroundColor: '#FFFFFF',
+        image: './assets/images/splash-icon.png',
+        imageWidth: 200,
+        dark: { backgroundColor: '#000000', image: './assets/images/splash-icon-dark.png' },
+      },
     ],
   ],
   // 웹 (plan.md §11.1): 한 페이지 앱(SPA)으로 내보내 Vercel에. 템플릿은 public/index.html(PWA manifest·아이콘)

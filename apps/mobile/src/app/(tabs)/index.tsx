@@ -97,8 +97,10 @@ export default function Home() {
   const firstTime = recent !== null && recent.length === 0 && !studiedToday;
 
   return (
+    // 덩어리(연속·오늘의 퀴즈 / 앱에서 바로 저장 / 최근 저장) 사이는 32 — 16이면 구분이 잘 안 됐음 (12/15 실기기)
     <Page
       inTab
+      contentStyle={{ gap: 32 }}
       top={
         <View style={[styles.header, { paddingTop: insets.top + 8 }]}>
           <Logo />
@@ -116,69 +118,71 @@ export default function Home() {
         </View>
       }
     >
-      {/* streak */}
-      <Card tone="fill" style={styles.streak}>
-        <View style={{ flex: 1, gap: 4 }}>
-          <T v="title">연속 {profile.streak_days}일</T>
-          <T v="sub">{studiedToday ? '오늘 학습 완료!' : '오늘도 이어가요'}</T>
-        </View>
-      </Card>
+      <View style={{ gap: 16 }}>
+        {/* streak */}
+        <Card tone="fill" style={styles.streak}>
+          <View style={{ flex: 1, gap: 4 }}>
+            <T v="title">연속 {profile.streak_days}일</T>
+            <T v="sub">{studiedToday ? '오늘 학습 완료!' : '오늘도 이어가요'}</T>
+          </View>
+        </Card>
 
-      {/* 오늘의 퀴즈 */}
-      <Card style={{ padding: 20, gap: 4 }}>
-        <T v="meta" style={{ fontSize: 13 }}>
-          오늘의 퀴즈
-        </T>
-        {/* 로딩·숫자·빈 상태가 같은 두 줄 틀 — 언어를 바꿀 때 블럭 높이가 안 바뀌어 아래가 안 움직임 (plan.md §12-A #21) */}
-        <View style={styles.quizLines}>
-          {quiz === null ? (
-            // 결과(숫자 / '오늘은 쉬어요')를 미리 단정하지 않는 회색 막대 두 줄 — 줄 높이는 그대로 (#25)
-            <View style={{ gap: 4 }} accessibilityLabel="불러오는 중">
-              <View style={styles.skeletonLine34}>
-                <Skeleton width={96} height={24} />
+        {/* 오늘의 퀴즈 */}
+        <Card style={{ padding: 20, gap: 4 }}>
+          <T v="meta" style={{ fontSize: 13 }}>
+            오늘의 퀴즈
+          </T>
+          {/* 로딩·숫자·빈 상태가 같은 두 줄 틀 — 언어를 바꿀 때 블럭 높이가 안 바뀌어 아래가 안 움직임 (plan.md §12-A #21) */}
+          <View style={styles.quizLines}>
+            {quiz === null ? (
+              // 결과(숫자 / '오늘은 쉬어요')를 미리 단정하지 않는 회색 막대 두 줄 — 줄 높이는 그대로 (#25)
+              <View style={{ gap: 4 }} accessibilityLabel="불러오는 중">
+                <View style={styles.skeletonLine34}>
+                  <Skeleton width={96} height={24} />
+                </View>
+                <View style={styles.skeletonLine19}>
+                  <Skeleton width={150} height={14} />
+                </View>
               </View>
-              <View style={styles.skeletonLine19}>
-                <Skeleton width={150} height={14} />
-              </View>
-            </View>
-          ) : quiz.total ? (
-            <>
-              <T style={styles.bigNumber}>{quiz.total}문제</T>
-              <T v="text" style={{ color: c.sub }}>
-                복습 {quiz.review} · 새 카드 {quiz.fresh}
-              </T>
-            </>
-          ) : firstTime ? (
-            <>
-              <T v="title" style={styles.quizEmptyTitle}>
-                표현을 저장하면 퀴즈가 생겨요
-              </T>
-              <Pressable onPress={() => setGuideSheet(true)} accessibilityRole="button" hitSlop={8}>
-                <T v="text" style={{ color: c.text, textDecorationLine: 'underline' }}>
-                  저장하는 법 보기
+            ) : quiz.total ? (
+              <>
+                <T style={styles.bigNumber}>{quiz.total}문제</T>
+                <T v="text" style={{ color: c.sub }}>
+                  복습 {quiz.review} · 새 카드 {quiz.fresh}
                 </T>
-              </Pressable>
-            </>
-          ) : (
-            <>
-              <T v="title" style={styles.quizEmptyTitle}>
-                {studiedToday ? '오늘 퀴즈 끝!' : '오늘은 쉬어요'}
-              </T>
-              <T v="text" style={{ color: c.sub }}>
-                복습할 표현이 생기면 여기에 보여요
-              </T>
-            </>
-          )}
-        </View>
-        <View style={{ gap: 8, marginTop: 16 }}>
-          <Button title="학습 시작" disabled={!quiz?.total} onPress={() => router.push('/quiz')} />
-          <Button
-            title={attentionCount ? `검토할 표현 ${attentionCount} ●` : '검토할 표현'}
-            kind="secondary"
-            onPress={() => router.push('/review')}
-          />
-        </View>
-      </Card>
+              </>
+            ) : firstTime ? (
+              <>
+                <T v="title" style={styles.quizEmptyTitle}>
+                  표현을 저장하면 퀴즈가 생겨요
+                </T>
+                <Pressable onPress={() => setGuideSheet(true)} accessibilityRole="button" hitSlop={8}>
+                  <T v="text" style={{ color: c.text, textDecorationLine: 'underline' }}>
+                    저장하는 법 보기
+                  </T>
+                </Pressable>
+              </>
+            ) : (
+              <>
+                <T v="title" style={styles.quizEmptyTitle}>
+                  {studiedToday ? '오늘 퀴즈 끝!' : '오늘은 쉬어요'}
+                </T>
+                <T v="text" style={{ color: c.sub }}>
+                  복습할 표현이 생기면 여기에 보여요
+                </T>
+              </>
+            )}
+          </View>
+          <View style={{ gap: 8, marginTop: 16 }}>
+            <Button title="학습 시작" disabled={!quiz?.total} onPress={() => router.push('/quiz')} />
+            <Button
+              title={attentionCount ? `검토할 표현 ${attentionCount} ●` : '검토할 표현'}
+              kind="secondary"
+              onPress={() => router.push('/review')}
+            />
+          </View>
+        </Card>
+      </View>
 
       {/* 앱에서 바로 저장 */}
       <QuickAdd
@@ -189,7 +193,7 @@ export default function Home() {
       />
 
       {/* 최근 저장 */}
-      <View style={{ gap: 4 }}>
+      <View style={{ gap: 8 }}>
         <T v="item">최근 저장</T>
         {recent === null ? (
           <ActivityIndicator style={{ alignSelf: 'flex-start', marginTop: 8 }} />

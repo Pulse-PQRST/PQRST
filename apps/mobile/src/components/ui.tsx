@@ -18,6 +18,7 @@ import {
   Switch,
   Text,
   TextInput,
+  type TextInputInstance,
   type TextInputProps,
   type TextProps,
   type TextStyle,
@@ -35,6 +36,8 @@ export type { Colors };
 // 색
 // ---------------------------------------------------------------------------
 const SheetCtx = createContext(false);
+/** 시트 안이면 시트가 다 올라왔는지(true/false), 시트 밖이면 null — Input autoFocus를 시트가 다 올라온 뒤로 미룸 */
+const SheetShownCtx = createContext<boolean | null>(null);
 
 /** 시트·팝업 안에서는 바탕 = sheet, 카드 = fill2 (palette.ts inSheet) */
 export function useColors(): Colors {
@@ -522,6 +525,14 @@ export function Input({
 }: TextInputProps & { right?: ReactNode; containerStyle?: ViewStyle }) {
   const c = useColors();
   const editable = props.editable !== false;
+  // 시트 안의 autoFocus: 시트가 올라오는 도중에 키보드가 뜨면 두 애니메이션이 매번 다르게 겹쳐 속도가 제각각이었음
+  //   (12/15 실기기, 뜻 추가) → 시트가 다 올라온 뒤(Modal onShow) 포커스 → 키보드와 시트가 같이 올라감
+  const sheetShown = useContext(SheetShownCtx);
+  const deferFocus = !!props.autoFocus && sheetShown !== null;
+  const ref = useRef<TextInputInstance>(null);
+  useEffect(() => {
+    if (deferFocus && sheetShown) ref.current?.focus();
+  }, [deferFocus, sheetShown]);
   return (
     <View
       style={[
@@ -532,8 +543,10 @@ export function Input({
       ]}
     >
       <TextInput
+        ref={ref}
         placeholderTextColor={c.hint}
         {...props}
+        autoFocus={deferFocus ? false : props.autoFocus}
         style={[
           { flex: 1, fontSize: 14, color: editable ? c.text : c.hint, paddingVertical: 12 },
           props.multiline && { textAlignVertical: 'top' },
@@ -637,8 +650,10 @@ export function Sheet({
 }) {
   const c = useColors();
   const insets = useSafeAreaInsets();
+  const [shown, setShown] = useState(false);
+  if (!visible && shown) setShown(false);
   return (
-    <Modal visible={visible} transparent animationType="slide" onRequestClose={onClose}>
+    <Modal visible={visible} transparent animationType="slide" onRequestClose={onClose} onShow={() => setShown(true)}>
       <KeyboardAvoidingView style={{ flex: 1 }} behavior={Platform.OS === 'ios' ? 'padding' : undefined}>
         <Pressable style={[StyleSheet.absoluteFill, { backgroundColor: c.dim }]} onPress={onClose} />
         <View style={{ flex: 1 }} pointerEvents="box-none" />
@@ -646,10 +661,12 @@ export function Sheet({
           {/* 시트 아래를 같은 색으로 채움 — 키보드가 올라오면 시트가 키보드 위로 밀리는데, iOS 키보드 위 모서리가 둥글어서
               그 틈으로 뒤 화면이 비쳐 보였음 (12/15 실기기, 뜻 추가). 키보드가 없을 땐 화면 밖이라 안 보임 */}
           <View pointerEvents="none" style={[styles.sheetUnder, { backgroundColor: c.sheet }]} />
+          {/* 위 손잡이(grabber)는 뺌 — 끌어서 닫히지 않는데 손잡이만 있어 헷갈렸음 (12/15). 닫기는 바깥 탭 */}
           <SheetCtx.Provider value>
-            <View style={[styles.grabber, { backgroundColor: c.line }]} />
-            {title ? <T v="heading">{title}</T> : null}
-            {children}
+            <SheetShownCtx.Provider value={shown}>
+              {title ? <T v="heading">{title}</T> : null}
+              {children}
+            </SheetShownCtx.Provider>
           </SheetCtx.Provider>
         </View>
       </KeyboardAvoidingView>
@@ -934,9 +951,8 @@ const styles = StyleSheet.create({
   accordionHeader: { minHeight: 52, flexDirection: 'row', alignItems: 'center', gap: 8 },
   progress: { height: 4, borderRadius: 999, overflow: 'hidden' },
   progressFill: { height: 4, borderRadius: 999 },
-  sheet: { borderTopLeftRadius: 16, borderTopRightRadius: 16, paddingHorizontal: 20, paddingTop: 8, gap: 16 },
+  sheet: { borderTopLeftRadius: 16, borderTopRightRadius: 16, paddingHorizontal: 20, paddingTop: 20, gap: 16 },
   sheetUnder: { position: 'absolute', left: 0, right: 0, top: '100%', height: 600 },
-  grabber: { width: 36, height: 4, borderRadius: 2, alignSelf: 'center', marginBottom: 4 },
   dialogDim: { flex: 1, alignItems: 'center', justifyContent: 'center', padding: 20 },
   dialog: { width: '100%', maxWidth: 340, borderRadius: 12, padding: 20, gap: 12 },
   toastWrap: { position: 'absolute', left: 20, right: 20, zIndex: 1000, elevation: 10 },

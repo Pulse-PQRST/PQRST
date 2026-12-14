@@ -5,7 +5,7 @@
 import Constants from 'expo-constants';
 import * as Notifications from 'expo-notifications';
 import { type ReactNode, useEffect, useState } from 'react';
-import { Alert, Linking, Platform, Pressable, ScrollView, StyleSheet, View } from 'react-native';
+import { Alert, AppState, Linking, Platform, Pressable, ScrollView, StyleSheet, View } from 'react-native';
 
 import { DragList } from '@/components/DragList';
 import { moveItem, QuizSizeSlider } from '@/components/NativeControls';
@@ -13,6 +13,7 @@ import { QuietSheet, TimesSheet } from '@/components/NotificationSheets';
 import { Button, Checkbox, Chip, ErrorText, Icon, ListItem, Radio, Sheet, T, Toggle, TopBar, useColors } from '@/components/ui';
 import { logEvent, logSettingChanged } from '@/lib/events';
 import { recentStudyTime, requestPermission } from '@/lib/notifications';
+import { DEFAULT_STUDY_TIME, dailyTimes } from '@/lib/notify-plan';
 import { usePrefs } from '@/lib/prefs';
 import {
   LANGUAGES,
@@ -49,6 +50,25 @@ export default function Settings() {
   const langs = learningLangs(languages, profile.target_lang);
   const unpicked = LANGUAGES.filter((l) => !langs.includes(l.code));
   const selectedLangs = langs.map((code) => languages.find((l) => l.lang === code) ?? { lang: code, level: 'A1', level_auto: false, level_changed_at: null, position: 0 });
+
+  // 기기(iOS) 알림 권한 — 설정 앱에서 바꾸고 돌아올 수 있어 앞으로 올 때마다 다시 봄. null = 아직 모름·웹
+  const [osNotify, setOsNotify] = useState<boolean | null>(null);
+  useEffect(() => {
+    if (Platform.OS === 'web') return;
+    const check = () =>
+      Notifications.getPermissionsAsync()
+        .then((p) => setOsNotify(p.granted || p.status === 'undetermined' ? true : false))
+        .catch(() => {});
+    check();
+    const sub = AppState.addEventListener('change', (st) => st === 'active' && check());
+    return () => sub.remove();
+  }, []);
+  // 자동 줄의 시간 — '하루 N번'이 겹친 시간을 하나로 세도록 화면을 열 때도 불러옴
+  useEffect(() => {
+    recentStudyTime()
+      .then((t) => setAutoLabel(t ?? ''))
+      .catch(() => {});
+  }, []);
 
   useEffect(() => {
     if (sheet === 'times')
@@ -97,6 +117,15 @@ export default function Settings() {
   };
 
   const timesSub = [ns.auto_time ? '최근 공부한 시간대' : null, ...ns.times].filter(Boolean).join(' · ') || '없음';
+  // '복습 알림' 아래 — 지금 상태: 꺼짐 / 기기 알림 꺼짐 / 하루 N번 (12/15: 고정 설명 대신)
+  const dailyCount = dailyTimes(ns, autoLabel || DEFAULT_STUDY_TIME).length;
+  const notifySub = !ns.enabled
+    ? '꺼짐'
+    : osNotify === false
+      ? '아이폰 설정에서 알림이 꺼져 있어요'
+      : dailyCount
+        ? `하루 ${dailyCount}번`
+        : '알림 시간이 없어요';
   const curLevel = selectedLangs.find((l) => l.lang === levelLang) ?? selectedLangs[0];
 
   return (
@@ -130,7 +159,7 @@ export default function Settings() {
             }
           />
           <View style={[styles.row, { borderBottomColor: c.divider, flexDirection: 'column', alignItems: 'stretch' }]}>
-            <T v="item">출제량</T>
+            <T v="item">하루 문제 개수</T>
             <QuizSizeSlider value={prefs.quizSize} onCommit={(v) => setPrefs({ quizSize: v }).then(setError)} />
           </View>
           <Row
@@ -153,7 +182,7 @@ export default function Settings() {
         <Group title="알림">
           <Row
             title="복습 알림"
-            sub="알림 시간 + 공부 안 한 날 21시"
+            sub={notifySub}
             right={<Toggle label="복습 알림" value={ns.enabled} onChange={toggleNotifications} />}
           />
           <Row title="알림 시간" sub={timesSub} onPress={() => setSheet('times')} />

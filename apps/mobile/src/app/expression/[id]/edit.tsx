@@ -2,11 +2,10 @@
 //   저장하면 바뀐 뜻만 고친다. '+ 뜻 추가'는 시트의 '추가'를 누를 때 바로 저장 (편집 '취소'와 상관없음 — 12/15 사용자 요청으로
 //   편집에도 다시 넣음, 시트 안내 문구로 알림. 12/13 UI 검토에선 헷갈린다고 상세에만 뒀었음)
 //   품사·성과 Figma의 '설명' 칸은 DB 칸이 없거나 뜻마다 달라서 MVP에서는 보기만 — docs/questions.md
-import { router, useLocalSearchParams } from 'expo-router';
-import { useCallback, useEffect, useState } from 'react';
+import { router, useFocusEffect, useLocalSearchParams } from 'expo-router';
+import { useCallback, useState } from 'react';
 import { View } from 'react-native';
 
-import { AddSenseSheet } from '@/components/AddSenseSheet';
 import { AccordionHeader, AddRow, Card, ErrorText, Field, Input, Loading, Page, T, TopBar } from '@/components/ui';
 import {
   type ExpressionDetail,
@@ -26,7 +25,6 @@ export default function EditExpression() {
   const [open, setOpen] = useState<string | null>(null);
   const [saving, setSaving] = useState(false);
   const [error, setError] = useState<string | null>(null);
-  const [adding, setAdding] = useState(false);
 
   const load = useCallback(
     () =>
@@ -42,9 +40,12 @@ export default function EditExpression() {
     [id],
   );
 
-  useEffect(() => {
-    load();
-  }, [load]);
+  // 뜻 추가 모달에서 돌아오면 새 뜻까지 다시 불러옴 (고치던 뜻 입력은 meanings에 남음)
+  useFocusEffect(
+    useCallback(() => {
+      load();
+    }, [load]),
+  );
 
   const changed = data ? data.senses.filter((s) => (meanings[s.id] ?? s.meaning).trim() !== s.meaning) : [];
   const invalid = data ? data.senses.some((s) => !(meanings[s.id] ?? s.meaning).trim()) : true;
@@ -129,17 +130,8 @@ export default function EditExpression() {
             </Card>
           );
         })}
-        <AddRow label="+ 뜻 추가" onPress={() => setAdding(true)} />
+        <AddRow label="+ 뜻 추가" onPress={() => router.push({ pathname: '/expression/[id]/add-sense', params: { id } })} />
       </Page>
-      <AddSenseSheet
-        expressionId={data.id}
-        visible={adding}
-        onClose={() => setAdding(false)}
-        onAdded={() => {
-          load();
-          setOpen(null); // 새 뜻은 맨 아래 — 펼친 칸을 접어 바로 보이게
-        }}
-      />
     </>
   );
 }
