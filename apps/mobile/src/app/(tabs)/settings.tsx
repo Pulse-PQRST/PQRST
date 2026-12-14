@@ -173,7 +173,11 @@ export default function Settings() {
       </ScrollView>
 
       <Sheet visible={sheet === 'account'} onClose={() => setSheet(null)} title="로그인">
-        <T v="text">지금은 익명 계정으로 저장하고 있어요. 앱을 지우면 저장한 표현도 사라져요.</T>
+        <T v="text">
+          {session.user.is_anonymous
+            ? '지금은 익명 계정으로 저장하고 있어요. 앱을 지우면 저장한 표현도 사라져요.'
+            : `${session.user.email ?? ''} 계정으로 저장하고 있어요 (개발용 고정 계정).`}
+        </T>
         <T v="caption">ID {session.user.id.slice(0, 8)}…</T>
         <Button title="닫기" kind="ghost" onPress={() => setSheet(null)} />
       </Sheet>

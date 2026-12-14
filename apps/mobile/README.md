@@ -57,3 +57,17 @@ Expo Go는 쓰지 않는다 (공유 확장 불가). `ios/`·`android/`는 생성
 ## Android APK (plan.md §11.2)
 - `eas build -p android --profile preview` → 설치 링크 (Expo 계정 로그인 필요, 무료 대기열)
 - 공유 시트 없음, 로컬 알림 있음 (Android 13+는 0-4에서 권한 요청)
+
+## 개발용 고정 계정 (12/14)
+시뮬레이터를 지우거나 다시 설치할 때마다 새 익명 사용자가 생기지 않게.
+1. 계정 만들기 (이메일 인증 없이) — 둘 중 하나. 사람마다 하나
+   - 레포 루트에서 `./supabase/scripts/create-dev-user.sh <이메일>` (비밀번호는 실행 중에 물음, secret 키는 `apps/web/.env.local`에서 읽음). 관리자 웹 계정은 뒤에 `--admin`
+   - 또는 Supabase 대시보드 → Authentication → Users → Add user → Create new user (**Auto Confirm User** 체크)
+2. `apps/mobile/.env.local` (커밋 안 됨)
+   ```
+   EXPO_PUBLIC_DEV_EMAIL=...
+   EXPO_PUBLIC_DEV_PASSWORD=...
+   ```
+3. Metro를 다시 시작(`npx expo start --clear` 또는 `npx expo run:ios`) → 앱을 열면 그 계정으로 로그인. 설정 → 로그인에 이메일이 보이면 됨
+- 예전 익명 세션이 남아 있어도 개발 계정으로 바꿔 들어감. 빼면 다시 익명
+- Vercel·EAS 빌드에는 넣지 않는다 (`.env.local`은 git·EAS 업로드에서 빠짐). 로컬에서 `expo export`로 직접 배포하면 번들에 들어가니 주의
