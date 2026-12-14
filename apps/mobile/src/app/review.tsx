@@ -2,11 +2,11 @@
 //   항목: '출처 · 시간' + 상태 칩(분석 중… / 고르기 / 실패 / 저장됨) · 원문 · '후보 N개' 또는 '다시 시도 ›'
 //   왼쪽으로 밀어 삭제 · 중복은 여기서 표시하지 않음(저장할 때 F7 안내)
 import { router, useFocusEffect, useLocalSearchParams } from 'expo-router';
-import { useCallback, useEffect, useState } from 'react';
+import { useCallback, useEffect, useRef, useState } from 'react';
 import { Pressable, RefreshControl, ScrollView, StyleSheet, Text, View } from 'react-native';
 import Swipeable from 'react-native-gesture-handler/ReanimatedSwipeable';
 
-import { Card, Chip, EmptyState, ErrorText, T, TopBar, useColors, useToast } from '@/components/ui';
+import { Card, Chip, EmptyState, ErrorText, T, TOAST_ACTION_MS, TopBar, useColors, useToast } from '@/components/ui';
 import { useInbox } from '@/lib/inbox';
 import { sourceLabel } from '@/lib/library';
 import { type Capture, dismiss, errorText, type InboxState, inboxState, relativeTime, retryAnalysis } from '@/lib/review';
@@ -36,10 +36,29 @@ export default function Review() {
 
   const list = captures.filter((x) => inboxState(x) !== 'done' && !hidden.includes(x.id));
 
-  const remove = async (id: string) => {
+  // 삭제는 바로 숨기고 3초 '되돌리기' 뒤에 서버에 반영 (UI 검토 12/13)
+  const timers = useRef<Record<string, ReturnType<typeof setTimeout>>>({});
+  const unhide = (id: string) => setHidden((h) => h.filter((x) => x !== id));
+  const remove = (id: string) => {
     setHidden((h) => [...h, id]);
-    await dismiss(id).catch(() => setHidden((h) => h.filter((x) => x !== id)));
-    refresh();
+    timers.current[id] = setTimeout(async () => {
+      delete timers.current[id];
+      try {
+        await dismiss(id);
+      } catch {
+        unhide(id);
+        toast.show('삭제하지 못했어요', 'error');
+      }
+      refresh();
+    }, TOAST_ACTION_MS + 400);
+    toast.show('삭제했어요', 'success', {
+      label: '되돌리기',
+      onPress: () => {
+        clearTimeout(timers.current[id]);
+        delete timers.current[id];
+        unhide(id);
+      },
+    });
   };
 
   return (
@@ -121,10 +140,8 @@ function Item({ capture, onChanged }: { capture: Capture; onChanged: () => void 
   const saved = capture.candidates.filter((x) => x.state === 'saved');
   const failed = state === 'failed' || state === 'stuck';
   const source = capture.source_app && capture.source !== 'share_text' ? capture.source_app : sourceLabel(capture.source);
-  const text =
-    state === 'failed'
-      ? errorText(capture.error)
-      : (capture.raw_text ?? (capture.image_path ? '스크린샷 1장' : '')).replace(/\s+/g, ' ');
+  // 실패해도 원문 한 줄은 그대로 (UI 검토 12/13), 사유는 '다시 시도' 줄에
+  const text = (capture.raw_text ?? (capture.image_path ? '스크린샷 1장' : '')).replace(/\s+/g, ' ');
 
   const retry = async () => {
     setRetrying(true);
@@ -155,7 +172,13 @@ function Item({ capture, onChanged }: { capture: Capture; onChanged: () => void 
       )}
       {failed && (
         <Pressable onPress={retry} disabled={retrying} hitSlop={12} accessibilityRole="button">
-          <T v="caption">{retrying ? '다시 시도하는 중…' : state === 'stuck' ? '오래 걸려요 · 다시 시도 ›' : '다시 시도 ›'}</T>
+          <T v="caption">
+            {retrying
+              ? '다시 시도하는 중…'
+              : state === 'stuck'
+                ? '오래 걸려요 · 다시 시도 ›'
+                : `${errorText(capture.error).replace(/\.$/, '')} · 다시 시도 ›`}
+          </T>
         </Pressable>
       )}
     </Card>

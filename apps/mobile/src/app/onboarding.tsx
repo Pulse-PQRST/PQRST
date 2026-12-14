@@ -4,13 +4,11 @@
 //   '잘 모르겠어요' → A1에서 시작 + 그 언어 자동으로 맞추기(적응형, §12-I ②)
 //   0-4 '건너뛰기' / 0-5 '시작하기'로 건너뛰면 기본값(최근 공부한 시간대 + 21시 재촉). 단계마다 onboarding_step 이벤트(§13.3)
 //   웹(§11.1): 0-1에 브라우저 데이터 안내, 0-4는 알림 없음 안내 + '다음'(건너뛰기와 같음). 웹·Android: 0-5는 '앱에서 바로 저장하기'만
-import { Image } from 'expo-image';
 import { type ReactNode, useState } from 'react';
 import { Platform, Pressable, StyleSheet, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 import {
-  AccordionHeader,
   Button,
   Card,
   Checkbox,
@@ -24,6 +22,7 @@ import {
   useColors,
 } from '@/components/ui';
 import { TimesSheet } from '@/components/NotificationSheets';
+import { SaveGuide } from '@/components/SaveGuide';
 import { logEvent } from '@/lib/events';
 import { requestPermission } from '@/lib/notifications';
 import { LANGUAGES, LEVEL_UNKNOWN, LEVELS, languageOf, type NotificationSettings, useProfile } from '@/lib/profile';
@@ -31,9 +30,8 @@ import { LANGUAGES, LEVEL_UNKNOWN, LEVELS, languageOf, type NotificationSettings
 /** 화면 이름 (이벤트 step) — 레벨은 언어마다 '0-2' */
 const STEP_NAME = ['0-1', '0-2', '0-3', '0-4', '0-5'] as const;
 
-/** 웹은 로컬 알림 없음, 공유 시트는 iOS만 (plan.md §11.1·§11.2) */
+/** 웹은 로컬 알림 없음 (plan.md §11.1) */
 const IS_WEB = Platform.OS === 'web';
-const HAS_SHARE_SHEET = Platform.OS === 'ios';
 
 export default function Onboarding() {
   const { profile, update, saveLanguages } = useProfile();
@@ -44,7 +42,6 @@ export default function Onboarding() {
   const [notify, setNotify] = useState<boolean | null>(null);
   const [times, setTimes] = useState<string[]>([]);
   const [timeSheet, setTimeSheet] = useState(false);
-  const [open, setOpen] = useState(0);
   const [saving, setSaving] = useState(false);
   const [error, setError] = useState<string | null>(null);
 
@@ -171,7 +168,7 @@ export default function Onboarding() {
           <Choice
             selected={!autoSave}
             title="직접 고르기"
-            sub="검토 탭에 모아두고, 분석이 끝나면 알림으로 골라요"
+            sub="홈 '검토할 표현'에 모아두고 직접 골라요"
             onPress={() => setAutoSave(false)}
           />
           <T v="sub">설정에서 언제든 바꿀 수 있어요</T>
@@ -239,40 +236,7 @@ export default function Onboarding() {
       body: (
         <>
           <Heading title="이렇게 저장해요" />
-          {HAS_SHARE_SHEET && (
-          <>
-          <Guide n={1} title="텍스트: 선택 → 공유 → 앱 선택" open={open === 1} onToggle={() => setOpen(open === 1 ? 0 : 1)}>
-            <T v="caption">1~2문장, 300자까지</T>
-            <Steps
-              items={[
-                '다른 앱에서 궁금한 문장을 길게 눌러 선택해요',
-                "'공유…'를 누르고 앱 목록에서 jupjup을 골라요",
-                "처음엔 목록 끝 '더보기'에서 jupjup을 켜 주세요",
-              ]}
-            />
-            <GuideVideo kind="text" />
-          </Guide>
-          <Guide n={2} title="스크린샷: 찍고 → 공유" open={open === 2} onToggle={() => setOpen(open === 2 ? 0 : 2)}>
-            <Steps
-              items={[
-                '자막이나 글이 보이는 화면을 캡처해요',
-                '썸네일을 눌러 공유 → jupjup을 골라요',
-                '궁금한 부분만 보내면 더 정확해요',
-              ]}
-            />
-            <GuideVideo kind="screenshot" />
-          </Guide>
-          </>
-          )}
-          <Guide
-            n={HAS_SHARE_SHEET ? 3 : 1}
-            title="앱에서 바로 저장하기"
-            open={open === 3 || !HAS_SHARE_SHEET}
-            onToggle={() => setOpen(open === 3 ? 0 : 3)}
-          >
-            <Steps items={['홈 입력창에 문장을 붙여넣거나', '사진 버튼으로 스크린샷을 골라 보내요']} />
-            <GuideVideo kind="in_app" />
-          </Guide>
+          <SaveGuide />
           {error && <ErrorText>{error}</ErrorText>}
         </>
       ),
@@ -332,72 +296,6 @@ function Choice({ selected, title, sub, onPress }: { selected: boolean; title: s
   );
 }
 
-function Guide({
-  n,
-  title,
-  open,
-  onToggle,
-  children,
-}: {
-  n: number;
-  title: string;
-  open: boolean;
-  onToggle: () => void;
-  children: ReactNode;
-}) {
-  const c = useColors();
-  return (
-    <Card style={{ paddingVertical: 4, gap: 0 }} tone={open ? 'strong' : 'outline'}>
-      <AccordionHeader
-        title={title}
-        open={open}
-        onToggle={onToggle}
-        leading={
-          <View style={[styles.badge, { backgroundColor: c.inverse }]}>
-            <T v="label" style={{ color: c.inverseText }}>
-              {n}
-            </T>
-          </View>
-        }
-      />
-      {open && <View style={{ gap: 12, paddingBottom: 16 }}>{children}</View>}
-    </Card>
-  );
-}
-
-// 0-5 사용법 영상 (plan.md §12-B #3) — 시뮬레이터 화면 녹화 → 애니메이션 WebP(가로 480, 12fps, 1MB 이하)
-//   파일이 생기면 assets/onboarding/{text,screenshot,in-app}.webp에 넣고 아래 null을 require(...)로 바꾼다
-//   예: text: require('@/assets/onboarding/text.webp'). 블록은 하나만 펼쳐서 영상도 한 번에 하나만 재생
-const GUIDE_VIDEOS: Record<'text' | 'screenshot' | 'in_app', number | null> = {
-  text: null,
-  screenshot: null,
-  in_app: null,
-};
-
-function GuideVideo({ kind }: { kind: keyof typeof GUIDE_VIDEOS }) {
-  const c = useColors();
-  const source = GUIDE_VIDEOS[kind];
-  if (source)
-    return <Image source={source} style={styles.video} contentFit="contain" autoplay accessibilityLabel="사용법 영상" />;
-  return (
-    <View style={[styles.video, styles.videoEmpty, { backgroundColor: c.fill }]}>
-      <T v="caption">사용법 영상 준비 중</T>
-    </View>
-  );
-}
-
-function Steps({ items }: { items: string[] }) {
-  return (
-    <View style={{ gap: 8 }}>
-      {items.map((s, i) => (
-        <T key={s} v="text">
-          {i + 1}. {s}
-        </T>
-      ))}
-    </View>
-  );
-}
-
 /** 알림 예시 (F8 8-1 모양 그대로) */
 function NotificationPreview() {
   const c = useColors();
@@ -422,9 +320,6 @@ function NotificationPreview() {
 }
 
 const styles = StyleSheet.create({
-  video: { height: 280, borderRadius: 12, overflow: 'hidden' },
-  videoEmpty: { alignItems: 'center', justifyContent: 'center' },
-  badge: { width: 24, height: 24, borderRadius: 12, alignItems: 'center', justifyContent: 'center' },
   preview: { borderRadius: 12, padding: 16, gap: 8 },
   previewCard: { borderWidth: 1, borderRadius: 18, padding: 15, flexDirection: 'row', gap: 10, alignItems: 'flex-start' },
   appIcon: { width: 32, height: 32, borderRadius: 8 },

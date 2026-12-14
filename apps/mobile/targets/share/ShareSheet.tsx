@@ -33,6 +33,36 @@ type Phase =
 
 const AUTO_CLOSE_MS = 900;
 
+/** 확장 뷰 컨트롤러(expo-targets 템플릿)가 initialProperties로 넘기는 공유 데이터 */
+type ShareProps = SharedData & { files?: string[] };
+
+const IMAGE_FILE = /\.(jpe?g|png|heic|heif|webp|gif|tiff?)$/i;
+
+/**
+ * 공유 데이터: 뷰 컨트롤러가 넘긴 props가 먼저, 없으면 getSharedData().
+ * 12/14 iOS 27 시뮬레이터에서 getSharedData()가 null(확장 안에서 extensionContext를 못 찾음) → 사진 공유가 글 입력으로 빠졌음
+ */
+function readShared(props: ShareProps): SharedData | null {
+  const images = props.images?.length ? props.images : (props.files ?? []).filter((f) => IMAGE_FILE.test(f));
+  if (props.text || props.url || images.length) return { text: props.text, url: props.url, webpageUrl: props.webpageUrl, images };
+  return getSharedData();
+}
+
+/** 공유된 이미지 경로. 보통 images[0], 사진 앱이 파일 URL로만 넘기면 url (12/14 시뮬레이터에서 사진 공유가 글 입력으로 빠짐) */
+function sharedImage(d: SharedData | null): string | undefined {
+  if (d?.images?.[0]) return d.images[0];
+  if (d?.url && d.url.startsWith('file:') && IMAGE_FILE.test(d.url)) return d.url;
+  return undefined;
+}
+
+/** 개발 빌드에서만: 받은 공유 데이터 모양(값은 앞부분만) — 확장 로그는 Metro에 안 보여서 화면에 */
+function describeShared(d: SharedData | null): string {
+  if (!d) return 'getSharedData() = null';
+  return Object.entries(d)
+    .map(([k, v]) => `${k}: ${Array.isArray(v) ? `[${v.length}] ${String(v[0] ?? '').slice(0, 60)}` : String(v).slice(0, 60)}`)
+    .join('\n');
+}
+
 /** 선택한 문장. Safari 공유 버튼처럼 URL만 오면 빈 문자열 */
 function initialText(d: SharedData | null): string {
   const t = d?.text?.trim() ?? '';
@@ -40,17 +70,18 @@ function initialText(d: SharedData | null): string {
   return t;
 }
 
-export default function ShareSheet() {
+export default function ShareSheet(props: ShareProps) {
   const dark = useColorScheme() === 'dark';
   const c = dark ? palette.dark : palette.light;
   // 공유된 내용은 처음 렌더에서 한 번 읽고, 첫 화면(보내는 중 / 직접 고치기)도 여기서 정한다
   //   — effect 안에서 setState를 바로 부르지 않게 (react-hooks/set-state-in-effect)
   const [shared] = useState(() => {
-    const d = getSharedData();
-    const t = initialText(d);
+    const d = readShared(props);
+    const image = sharedImage(d);
+    const t = image ? '' : initialText(d);
     const over = charCount(t) > TEXT_MAX_CHARS;
     const select = !!t && needsSelection(t, TEXT_MAX_CHARS);
-    return { data: d, image: d?.images?.[0], text: t, over, select, sentences: select ? splitSentences(t) : [] };
+    return { data: d, image, text: t, over, select, sentences: select ? splitSentences(t) : [] };
   });
   const clientId = useRef(newClientId());
   const [text, setText] = useState('');
@@ -136,16 +167,13 @@ export default function ShareSheet() {
       <View style={[styles.sheet, { backgroundColor: c.bg }]}>
         <View style={styles.header}>
           <Pressable onPress={cancel} hitSlop={12} accessibilityRole="button" style={{ minWidth: 48 }}>
-            <Text allowFontScaling={false} style={[styles.headerButton, { color: c.sub }]}>
+            <Text maxFontSizeMultiplier={1.3} style={[styles.headerButton, { color: c.sub }]}>
               취소
             </Text>
           </Pressable>
           <View style={styles.logo}>
-            <Text allowFontScaling={false} style={[styles.logoText, { color: c.text }]}>
+            <Text maxFontSizeMultiplier={1.3} style={[styles.logoText, { color: c.text }]}>
               jupjup
-            </Text>
-            <Text allowFontScaling={false} style={[styles.logoSub, { color: c.hint }]}>
-              가칭
             </Text>
           </View>
           <View style={{ width: 48 }} />
@@ -165,7 +193,7 @@ export default function ShareSheet() {
                     { borderColor: picked[i] ? c.inverse : c.border, borderWidth: picked[i] ? 2 : 1 },
                   ]}
                 >
-                  <Text allowFontScaling={false} style={[styles.blockText, { color: c.text }]}>
+                  <Text maxFontSizeMultiplier={1.3} style={[styles.blockText, { color: c.text }]}>
                     {sentence}
                   </Text>
                   <View
@@ -175,7 +203,7 @@ export default function ShareSheet() {
                     ]}
                   >
                     {picked[i] && (
-                      <Text allowFontScaling={false} style={{ color: c.inverseText, fontSize: 12, fontWeight: '700' }}>
+                      <Text maxFontSizeMultiplier={1.3} style={{ color: c.inverseText, fontSize: 12, fontWeight: '700' }}>
                         ✓
                       </Text>
                     )}
@@ -184,10 +212,10 @@ export default function ShareSheet() {
               ))}
             </ScrollView>
             <View style={styles.counterRow}>
-              <Text allowFontScaling={false} style={[styles.small, { color: c.sub, flex: 1 }]}>
+              <Text maxFontSizeMultiplier={1.3} style={[styles.small, { color: c.sub, flex: 1 }]}>
                 저장할 문장을 골라 주세요
               </Text>
-              <Text allowFontScaling={false} style={[styles.counter, { color: c.text }]} accessibilityLiveRegion="polite">
+              <Text maxFontSizeMultiplier={1.3} style={[styles.counter, { color: c.text }]} accessibilityLiveRegion="polite">
                 선택 {pickedCount}자 / {TEXT_MAX_CHARS}
               </Text>
             </View>
@@ -199,7 +227,7 @@ export default function ShareSheet() {
               style={[styles.button, { backgroundColor: pickedOver || pickedCount === 0 ? c.fill : c.inverse }]}
             >
               <Text
-                allowFontScaling={false}
+                maxFontSizeMultiplier={1.3}
                 style={[styles.buttonText, { color: pickedOver || pickedCount === 0 ? c.hint : c.inverseText }]}
               >
                 보내기
@@ -214,7 +242,7 @@ export default function ShareSheet() {
               accessibilityRole="button"
               style={styles.linkButton}
             >
-              <Text allowFontScaling={false} style={[styles.headerButton, { color: c.sub }]}>
+              <Text maxFontSizeMultiplier={1.3} style={[styles.headerButton, { color: c.sub }]}>
                 직접 고치기
               </Text>
             </Pressable>
@@ -224,7 +252,7 @@ export default function ShareSheet() {
         {phase.kind === 'sending' && (
           <View style={styles.center}>
             <ActivityIndicator />
-            <Text allowFontScaling={false} style={[styles.body, { color: c.sub }]}>
+            <Text maxFontSizeMultiplier={1.3} style={[styles.body, { color: c.sub }]}>
               보내는 중…
             </Text>
           </View>
@@ -233,11 +261,11 @@ export default function ShareSheet() {
         {phase.kind === 'sent' && (
           <View style={styles.center}>
             <View style={[styles.toast, { backgroundColor: c.inverse }]} accessibilityLiveRegion="polite">
-              <Text allowFontScaling={false} style={[styles.toastText, { color: c.inverseText }]}>
+              <Text maxFontSizeMultiplier={1.3} style={[styles.toastText, { color: c.inverseText }]}>
                 보냈어요
               </Text>
             </View>
-            <Text allowFontScaling={false} style={[styles.small, { color: c.sub }]}>
+            <Text maxFontSizeMultiplier={1.3} style={[styles.small, { color: c.sub }]}>
               분석이 끝나면 앱에서 볼 수 있어요
             </Text>
           </View>
@@ -246,7 +274,7 @@ export default function ShareSheet() {
         {phase.kind === 'edit' && (
           <View style={styles.editor}>
             <TextInput
-              allowFontScaling={false}
+              maxFontSizeMultiplier={1.3}
               multiline
               autoFocus
               value={text}
@@ -256,12 +284,17 @@ export default function ShareSheet() {
               style={[styles.input, { color: c.text, borderColor: c.border }]}
               textAlignVertical="top"
             />
+            {__DEV__ && phase.reason === 'no_text' && (
+              <Text style={[styles.small, { color: c.hint }]} selectable>
+                {describeShared(shared.data)}
+              </Text>
+            )}
             <View style={styles.counterRow}>
-              <Text allowFontScaling={false} style={[styles.small, { color: c.sub, flex: 1 }]}>
+              <Text maxFontSizeMultiplier={1.3} style={[styles.small, { color: c.sub, flex: 1 }]}>
                 {TEXT_MAX_CHARS}자 이하로 줄여주세요 (1~2문장)
               </Text>
               <Text
-                allowFontScaling={false}
+                maxFontSizeMultiplier={1.3}
                 style={[styles.counter, { color: c.text }]}
                 accessibilityLiveRegion="polite"
               >
@@ -277,7 +310,7 @@ export default function ShareSheet() {
               style={[styles.button, { backgroundColor: over || count === 0 ? c.fill : c.inverse }]}
             >
               <Text
-                allowFontScaling={false}
+                maxFontSizeMultiplier={1.3}
                 style={[styles.buttonText, { color: over || count === 0 ? c.hint : c.inverseText }]}
               >
                 보내기
@@ -288,10 +321,10 @@ export default function ShareSheet() {
 
         {phase.kind === 'needs_app' && (
           <View style={styles.center}>
-            <Text allowFontScaling={false} style={[styles.title, { color: c.text }]}>
+            <Text maxFontSizeMultiplier={1.3} style={[styles.title, { color: c.text }]}>
               {phase.message}
             </Text>
-            <Text allowFontScaling={false} style={[styles.body, { color: c.sub }]}>
+            <Text maxFontSizeMultiplier={1.3} style={[styles.body, { color: c.sub }]}>
               앱이 열리지 않으면 홈 화면에서 jupjup을 직접 열어 주세요.
             </Text>
             <Pressable
@@ -299,7 +332,7 @@ export default function ShareSheet() {
               // 앱이 열리면 확장은 스스로 닫힌다. 열리지 않는 iOS 버전도 있어서 안내 문구를 같이 둔다
               onPress={() => openHostApp('?from=share')}
             >
-              <Text allowFontScaling={false} style={[styles.buttonText, { color: c.inverseText }]}>
+              <Text maxFontSizeMultiplier={1.3} style={[styles.buttonText, { color: c.inverseText }]}>
                 앱 열기
               </Text>
             </Pressable>
@@ -308,11 +341,11 @@ export default function ShareSheet() {
 
         {phase.kind === 'error' && (
           <View style={styles.center}>
-            <Text allowFontScaling={false} style={[styles.title, { color: c.text }]}>
+            <Text maxFontSizeMultiplier={1.3} style={[styles.title, { color: c.text }]}>
               {phase.message}
             </Text>
             <Pressable style={[styles.button, { backgroundColor: c.inverse }]} onPress={phase.retry}>
-              <Text allowFontScaling={false} style={[styles.buttonText, { color: c.inverseText }]}>
+              <Text maxFontSizeMultiplier={1.3} style={[styles.buttonText, { color: c.inverseText }]}>
                 다시 보내기
               </Text>
             </Pressable>
@@ -349,7 +382,6 @@ const styles = StyleSheet.create({
   headerButton: { fontSize: 15 },
   logo: { flexDirection: 'row', alignItems: 'baseline', gap: 4 },
   logoText: { fontSize: 18, fontWeight: '700' },
-  logoSub: { fontSize: 10 },
   center: { alignItems: 'center', justifyContent: 'center', gap: 10, padding: 24, flex: 1 },
   toast: { minHeight: 49, borderRadius: 12, paddingHorizontal: 24, justifyContent: 'center' },
   toastText: { fontSize: 14, fontWeight: '700' },

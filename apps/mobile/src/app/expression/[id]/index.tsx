@@ -3,8 +3,9 @@
 //   문맥은 잘라서 한 줄, 누르면 전체 · '+k 이전 ›'을 누르면 지난 문맥까지
 import { router, useFocusEffect, useLocalSearchParams } from 'expo-router';
 import { useCallback, useState } from 'react';
-import { Alert, Pressable, StyleSheet, View } from 'react-native';
+import { Pressable, StyleSheet, View } from 'react-native';
 
+import { ask } from '@/lib/ask';
 import { AddSenseSheet } from '@/components/AddSenseSheet';
 import { AddRow, Button, Card, ErrorText, Loading, Page, T, TopBar, useColors } from '@/components/ui';
 import {
@@ -69,24 +70,21 @@ export default function ExpressionScreen() {
   const readings = [...new Set(data.senses.map((s) => s.reading).filter((r): r is string => !!r))];
   const dues = data.senses.map((s) => s.due).filter((d): d is string => !!d).sort();
 
-  const remove = () =>
-    Alert.alert('이 표현을 삭제할까요?', '저장한 뜻과 문맥, 퀴즈 기록이 함께 사라져요.', [
-      { text: '취소', style: 'cancel' },
-      {
-        text: '삭제',
-        style: 'destructive',
-        onPress: async () => {
-          setDeleting(true);
-          try {
-            await deleteExpression(data.id);
-            router.back();
-          } catch (e) {
-            setError(errorMessage(e));
-            setDeleting(false);
-          }
-        },
-      },
-    ]);
+  // 웹에서는 Alert가 안 떠서 삭제가 안 되던 것 → ask (네이티브는 같은 Alert)
+  const remove = async () => {
+    const ok = await ask('이 표현을 삭제할까요?', '저장한 뜻과 문맥, 퀴즈 기록이 함께 사라져요.', '삭제', {
+      destructive: true,
+    });
+    if (!ok) return;
+    setDeleting(true);
+    try {
+      await deleteExpression(data.id);
+      router.back();
+    } catch (e) {
+      setError(errorMessage(e));
+      setDeleting(false);
+    }
+  };
 
   return (
     <>
@@ -173,7 +171,7 @@ function SenseBlock({
         </View>
       ) : (
         <View style={[styles.context, { backgroundColor: c.fill }]}>
-          <T v="tiny">출처 없음 (직접 추가)</T>
+          <T v="tiny">예문 없음</T>
         </View>
       )}
     </View>

@@ -1,6 +1,6 @@
 # MVP 개발·배포 계획 (가칭 PQRST / jupjup)
 
-- 마감: **2026-12-19 (토)** · 마지막 정리: 12/13 밤 (§11 웹·Android 배포 준비 코드)
+- 마감: **2026-12-19 (토)** · 마지막 정리: 12/14 밤 (PR #8 CI 고침 · PR #9 UI 검토 22건 + 시뮬레이터 버그 3건, 둘 다 머지 전)
 - 이 파일이 계획의 정본. 데이터 구조는 `docs/schema.md`, 사람이 정할 것은 `docs/questions.md`
 - 노션 명세(데이터·기능·디자인)는 `docs/notion/`에서 만들어 올림. 내용이 다르면 이 레포 문서가 맞음
 
@@ -28,21 +28,24 @@
 ### 바로 할 일 (순서대로)
 - [x] 함수 재배포 — 12/13 17:08 클라우드 배포 확인(배포 파일 = 커밋), 18:07 캡처 분석 성공
 - [x] CORS 버전 함수 재배포 — 12/14 19:58 클라우드 반영 확인(함수 5개 v5·define v2, `withCors` 들어감), **12/14 원격 스모크 전체 PASS**(`SMOKE_EXPECT_LLM=1`). 원격 스모크는 `set -a; source apps/mobile/.env; set +a` 뒤 `SUPABASE_URL=$EXPO_PUBLIC_SUPABASE_URL SUPABASE_PUBLISHABLE_KEY=$EXPO_PUBLIC_SUPABASE_PUBLISHABLE_KEY` 를 붙여서 (안 주면 로컬 `supabase status`를 읽음) — 재배포는 Mac에서 `supabase functions deploy --project-ref ckddkgjnajlcccfidyok --use-api` → `SMOKE_EXPECT_LLM=1 ./supabase/scripts/smoke-capture.sh`
-- [ ] 앱 다시 빌드 (`npx expo run:ios`) — `@expo/ui` SwiftUI 컨트롤이 새로 들어가서 네이티브 빌드 필요
-- [ ] 시뮬레이터 한 바퀴 — 온보딩 → 공유(Safari·사진) → 검토 저장 → 퀴즈 → 결과 → 알림 예약 (`apps/mobile/README.md`)
+- [x] (12/14) 앱 다시 빌드 (`APP_VARIANT=hyeonu npx expo run:ios`, `fix/ui-review`, iPhone 18 Pro Max · iOS 27.2) — 경고 2개, 빌드 성공
+- [~] (12/14) 시뮬레이터 한 바퀴 (개발 계정, Claude가 화면 제어로) — 온보딩 0-1~0-5(새 0-3 문구·SaveGuide) → 처음 쓰는 사람 홈·저장하는 법 시트 → 앱 안 문장 저장(분석 5초) → 앱 안 사진(썸네일 → 보내기) → 검토(실패 항목 원문·스크린샷 전체 화면·삭제 확인 취소) → 3개 고르기 저장 → 퀴즈(나가기 확인 '계속 풀기', '어려움'은 틀린 문제에서 빠짐, '한 세트 더' 숨김) → 홈 연속 1일 → 저장 목록 정렬 메뉴 바깥 닫기 → 설정 → 다크 모드. **사진 앱 → 공유 → jupjup(share_image) 업로드·분석 확인**
+  - **고친 버그 3개 (PR #9)**: ① 앱·공유 확장 사진 업로드가 전부 실패 — expo/fetch가 RN식 `{uri}` FormData 파트를 못 보냄('Unsupported FormDataPart') → `name·type·bytes()` 파트 ② 공유 확장이 공유 내용을 못 읽음 — iOS 27에서 `getSharedData()`가 null → 뷰 컨트롤러 initialProperties 사용 ③ 온보딩 직후 홈 첫 불러오기 안 됨
+  - **남은 손 확인**: Safari 문장 선택 → 공유(F1 텍스트, ②로 고쳤지만 길게 누르기가 화면 제어로 안 돼서 미확인), 스크린샷 핀치 확대, 검토 목록 밀어서 삭제 → 되돌리기(웹에선 확인), 큰 글자에서 공유 시트, 알림 실제로 오는지, 설정 슬라이더·언어 순서 끌기·알림 시간 휠
 - [ ] 시뮬레이터에서 볼 화면: 설정(슬라이더·언어 순서·레벨 시트·알림 시간 휠), 0-2 언어별, 5-4 뜻 자동 채움, 검토 연필, 6-5 간격, 공유 시트 1-3, 플래시카드 예문·읽기, 토스트 위치, 홈 끝 스크롤, 라이트·다크
 - [x] (12/14) 클라우드 대시보드 → Data API → Exposed schemas에 `admin` 추가
 - [x] (12/14) 브랜치 푸시·PR (`feat/feedback-3`, `feat/web-deploy`) — Vercel은 GitHub에서 가져가므로 푸시가 먼저
 - [x] (12/14) Vercel 프로젝트(Root `apps/web`) + env 3개, 관리자 계정에 `app_metadata.role = 'admin'` (`apps/web/README.md`)
 - [ ] GitHub 변수 `SUPABASE_PROJECT_REF`·`SUPABASE_PUBLISHABLE_KEY`, 비밀 `SUPABASE_ACCESS_TOKEN`·`SUPABASE_DB_PASSWORD` → CI 첫 실행 통과
-- [ ] 추출 품질(H2) — 팀원 평가 문장 30개 + ja·zh 몇 개. effort medium으로 품질이 떨어지면 high로 되돌림. 목표: 문장 하나 5초 이하(`llm_calls.latency_ms`)
+- [ ] 추출 품질(H2) — **12/14 결정: 추출 기능은 지금 구현으로 두고, 프롬프트 개선은 추후(팀원 담당)**. 팀원 평가 문장 30개 + ja·zh 몇 개, `questions.md`의 품질 문제 4건과 같이. effort medium으로 품질이 떨어지면 high로 되돌림. 목표: 문장 하나 5초 이하(`llm_calls.latency_ms`)
 - [ ] 실기기 설치 — App Group이 무료 Personal Team 서명에서 되는지. 안 되면 capture token 공유 방식 변경
-- [ ] 팀 공지: 발표 끝날 때까지 앱 삭제 금지 (익명 계정이라 지우면 데이터 복구 불가)
+- [x] ~~팀 공지: 앱 삭제 금지~~ — 12/14 개발용 고정 계정(이메일)이 생겨서 앱을 지워도 기록이 남음. 팀원은 각자 계정만 만들면 됨(아래 '개발용 고정 계정')
 - [ ] `questions.md` 열린 항목 답 (없으면 적힌 기본값대로)
+- [x] (12/14) UI 검토 22건 반영 (`fix/ui-review`) — 퀴즈(나가기 확인·작문 채점 실패 문구·'어려움'은 정답·'한 세트 더'는 남은 문제 있을 때만·'아쉬워요'), 홈(freeze 칩 빼기·처음 쓰는 사람 안내+저장하는 법 시트·사진 썸네일 뒤 보내기), 검토(실패 항목 원문·삭제 되돌리기 3초·표현 고르기 삭제 확인·스크린샷 확대·실패 화면 저장 오류), 저장 목록(홈 언어 따라감·정렬 메뉴 바깥 닫기·'많이 저장한 순'·'예문 없음'·9-4 '+ 뜻 추가' 빼기), 문구(0-3·'가칭'·'◍'), 공유 시트 글자 최대 1.3배. **웹 버그 2개 같이**: 사진 추가가 `[object Object]`로 가던 것(브라우저 FormData에 Blob), `Alert.alert`가 웹에서 안 떠서 표현 삭제가 안 되던 것(`lib/ask.ts`). tsc·lint·test 19·iOS·웹 번들 통과, 웹 내보내기를 가짜 Supabase로 띄워 Chrome(모바일 크기)에서 확인. **시뮬레이터 확인 전**
 - [x] (12/14) Supabase Auth 익명 로그인 IP당 한도 30 → **150/h** (청중 40명 이내 + 스모크·재시도 여유). 나머지 한도는 기본값. 발표 뒤 30으로 되돌려도 됨
 - [x] (12/14) 사용자 웹 운영 주소 한 바퀴 (데스크톱 Chrome, 실제 Supabase): 온보딩(es·중급) → 홈 문장 붙여넣기 → `/capture` 202 → 분석 4.9초 `done`·자동 저장 → 퀴즈 플래시카드 → `/grade`(rating 2·self) → 결과. 콘솔 에러 0(경고: expo-notifications 웹 푸시 토큰·useNativeDriver, 무해), 앱 이벤트 `platform=web`
-- [ ] 휴대폰 브라우저(iPhone Safari·Android Chrome)·홈 화면 추가·웹 사진 추가 확인
-- [ ] Android APK (§11.2)
+- [ ] 휴대폰 브라우저(iPhone Safari·Android Chrome)·홈 화면 추가 확인 — **12/14 결정: 웹은 사진 추가를 목표에서 뺌**(텍스트 붙여넣기만 확인). 모바일(iOS 앱) 동작이 먼저
+- [ ] Android APK (§11.2) — **12/14 결정: 버그 정리 + iOS 앱 확인이 끝난 뒤에**
 - [ ] **개발용 고정 계정** (12/14 코드, `feat/dev-test-account`) — 시뮬레이터를 다시 깔거나 바꿔도 같은 사용자·기록이 남게. 사람마다 `./supabase/scripts/create-dev-user.sh <이메일>`(이메일 인증 없이, Admin API `email_confirm: true`, 관리자는 `--admin`) 또는 대시보드 Add user(Auto Confirm)로 계정을 만들고 `apps/mobile/.env.local`에 `EXPO_PUBLIC_DEV_EMAIL`·`EXPO_PUBLIC_DEV_PASSWORD` → 앱을 다시 열면 그 계정으로 들어감. 배포본(웹·APK)은 익명 그대로, 웹은 계속 누구나 쓸 수 있게 열어둠(12/14 결정, 통계에서 빼는 사용자 없음). 스모크는 매번 새 익명 사용자 + `user_metadata.smoke=true`
 - [x] (12/14) CI `supabase` 잡 고치기 — PR #8: 새 마이그레이션 `20261214130000_evaluate_level_no_temp.sql`(임시 테이블 → CTE, 옛 함수와 무작위 200건 결과 같음), CI 전 잡 통과(lint → DB 테스트 → 스모크). **머지 뒤 Mac에서 `supabase db push`로 클라우드 반영**. 원래 증상: 12/13 오후부터 main에서도 실패. `db lint`가 `evaluate_level`의 임시 테이블 `pg_temp._graded`를 없는 테이블로 봄(plpgsql_check 오탐) → 뒤의 DB 테스트·스모크가 CI에서 안 돎. 새 마이그레이션으로 함수에서 임시 테이블을 빼거나(CTE) lint pragma
 
@@ -220,6 +223,7 @@ PQRST/
 - **새 기능**: 1-3 문장 고르기(공유 시트), 5-4 직접 입력 뜻 자동 생성(`define`), 적응형 레벨('잘 모르겠어요')
 - **분석 속도**: 첫 AI 문제를 analyze에서 빼서 저장 뒤 백그라운드로, analyze effort high → medium. Vercel로 옮겨도 시간은 거의 안 줄어서(대부분 Haiku 생성) 안 옮김
 - **12/13 추가 — 설정 학습 언어 시트**: 고른 언어(편집 모드 − ≡)와 안 고른 언어(+ 행)의 모양이 너무 달라서 온보딩 0-1과 같은 체크 목록으로 통일. 고른 언어 행 오른쪽 ≡를 잡고 위아래로만 끌어 순서 바꿈(`DragList.tsx`, SwiftUI `ReorderList` 제거). tsc·lint·test 통과, 시뮬레이터 확인 전
+- **12/14 UI 검토 반영** (`fix/ui-review`): 12/13 코드 읽기로 찾은 22건을 추천대로. 고른 기본값은 `questions.md` '구현 중 추가 (12/14, UI 검토 반영)'
 
 적응형 레벨 수치 (`app_settings.adaptive_level`, 관리자가 바꿀 수 있음)
 | 항목 | 값 |
@@ -265,7 +269,7 @@ PQRST/
 | 로컬에선 백그라운드 분석이 끝까지 안 돎 | `analyzing`에 멈추면 클라우드에서 확인 |
 | 학교 Console이라 비용·한도를 못 봄 | `llm_calls` 기록 + 하루 상한. 웹 공개로 외부 사용자가 늘면 상한을 먼저 확인 |
 | 관리자 웹 secret 키 노출 | 서버 전용, `NEXT_PUBLIC_` 금지, CI가 번들 검사 |
-| 익명 계정이라 앱 삭제 시 데이터 손실 | 발표 끝까지 삭제 금지, 재설치는 Xcode 덮어 설치. 웹은 브라우저 데이터를 지우면 같은 문제 → 웹 0-1에 안내(12/13 밤 넣음) |
+| ~~익명 계정이라 앱 삭제 시 데이터 손실~~ | 12/14 개발용 고정 계정으로 팀원 기기는 해결. 배포본(웹·APK)은 여전히 익명 → 웹은 브라우저 데이터를 지우면 계정이 사라짐(웹 0-1에 안내) |
 
 ---
 
@@ -293,7 +297,7 @@ MVP 과제의 "배포까지 완료" 기준. 백엔드는 이미 클라우드에 
 | `expo-symbols` (빈 화면 아이콘 등), `expo-glass-effect` | expo-symbols가 웹·Android에서 Material Symbols 글꼴로 그림 → `ui.tsx`에 SF → Material 이름 표. glass-effect는 쓰는 곳 없음 |
 | 로컬 알림 (F8) | `notifications.web.ts`·`app-opened.web.tsx`. 0-4는 "복습 알림은 앱에서만 돼요" + '다음'(건너뛰기와 같음), 설정 알림 묶음 숨김 |
 | 공유 확장·capture token·App Group | `share-store`가 iOS 밖에선 꺼짐(웹에서 token을 만들던 것 막음). 0-5는 웹·Android에서 '앱에서 바로 저장하기'만 |
-| 사진 추가 | 웹에서 파일 선택으로 동작하는지 확인 (이미지 축소 포함) — **실제 URL에서 확인 남음** |
+| 사진 추가 | 12/14 결정: 웹은 사진 추가를 목표에서 뺌. 업로드가 `[object Object]`로 가던 버그는 PR #9에서 고쳤지만(가짜 Supabase로만 확인) 실제 확인은 안 함 |
 
 - **Edge Function CORS** ✅: `_shared/cors.ts` `withCors` — `OPTIONS` 204, `Access-Control-Allow-Origin: *`, `-Headers`(`apikey`, `authorization`, `content-type`, `x-client-info`, `x-region`, `x-capture-token`), `-Methods`. 5개 함수 적용 + deno 테스트 3개. 앱·공유 확장엔 영향 없음
 - **세션** ✅: supabase-js가 브라우저 저장소에 익명 세션을 둠 → 브라우저 데이터를 지우면 계정이 사라짐. 웹 0-1에 회색 한 줄 안내

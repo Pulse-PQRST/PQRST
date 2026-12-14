@@ -38,6 +38,7 @@ import {
 } from '@/lib/quiz';
 import { errorMessage } from '@/lib/errors';
 import { withArticle } from '@/lib/lang';
+import { ask } from '@/lib/ask';
 
 type Outcome = {
   item: QuizItem;
@@ -120,10 +121,18 @@ export default function Quiz() {
   };
 
   const running = phase.kind === 'running' && items[index] && sessionId;
+  // 퀴즈 중간에 나가면 확인 (UI 검토 12/13). 푼 문제는 이미 채점·저장됨, 세션은 완료로 치지 않음(H4 정의 그대로)
+  const leave = async () => {
+    if (running && outcomes.current.length > 0) {
+      const ok = await ask('그만할까요?', '푼 문제는 저장돼요.', '그만하기', { cancel: '계속 풀기' });
+      if (!ok) return;
+    }
+    router.back();
+  };
   const top = (
     <TopBar
       title="오늘의 퀴즈"
-      onBack={() => router.back()}
+      onBack={leave}
       right={running ? { label: '건너뛰기', onPress: () => next() } : undefined}
     />
   );
@@ -378,6 +387,7 @@ function Compose({ item, sessionId, onNext }: QProps) {
   const [answer, setAnswer] = useState('');
   const [submitted, setSubmitted] = useState(false);
   const [result, setResult] = useState<GradeResult | null>(null);
+  const [failed, setFailed] = useState(false);
   const started = useStartTime();
   // 결과 화면에서 채점이 끝난 값을 읽도록 같은 객체를 넘긴다
   const outcome = useRef<Outcome | null>(null);
@@ -391,7 +401,11 @@ function Compose({ item, sessionId, onNext }: QProps) {
         setResult(r);
         return r;
       })
-      .catch(() => null);
+      .catch(() => {
+        // 채점이 실패하면 'AI 채점 중…'이 끝나지 않던 것 (UI 검토 12/13)
+        setFailed(true);
+        return null;
+      });
     outcome.current = o;
   };
 
@@ -419,7 +433,7 @@ function Compose({ item, sessionId, onNext }: QProps) {
           value={answer}
           onChangeText={setAnswer}
           placeholder="문장을 써 주세요"
-          autoCapitalize="none"
+          autoCapitalize="sentences"
           autoCorrect={false}
           multiline
           autoFocus
@@ -432,7 +446,11 @@ function Compose({ item, sessionId, onNext }: QProps) {
           <View style={styles.gradeRow}>
             {result ? (
               <T v="item" style={{ color: result.is_correct ? c.success : c.error }}>
-                {result.is_correct ? '정답' : '다시 보기'}
+                {result.is_correct ? '정답' : '아쉬워요'}
+              </T>
+            ) : failed ? (
+              <T v="body" style={{ fontSize: 13, color: c.error }}>
+                채점하지 못했어요 · 모범 답안을 참고해 주세요
               </T>
             ) : (
               <>
@@ -444,7 +462,7 @@ function Compose({ item, sessionId, onNext }: QProps) {
             )}
           </View>
           {result?.feedback?.text ? <T v="sub">{result.feedback.text}</T> : null}
-          {!result && <T v="caption">기다리지 않고 다음 문제로 넘어갈 수 있어요. 결과는 결과 화면에 붙어요.</T>}
+          {!result && !failed && <T v="caption">기다리지 않고 다음 문제로 넘어갈 수 있어요. 결과는 결과 화면에 붙어요.</T>}
           {(item.model_answer || result?.correct_answer) && (
             <View style={{ gap: 8 }}>
               <T v="caption" style={{ fontWeight: '700' }}>
@@ -463,7 +481,16 @@ function Compose({ item, sessionId, onNext }: QProps) {
 // 6-5 퀴즈 완료 · 결과
 function Result({ outcomes, top, onAgain }: { outcomes: Outcome[]; top: ReactNode; onAgain: () => void }) {
   const c = useColors();
-  const correct = (o: Outcome) => (o.rating ? o.rating >= 3 : o.result?.is_correct === true);
+  // 남은 문제가 없으면 '한 세트 더 풀기'를 숨김 (UI 검토 12/13). 확인 전·실패면 숨긴 채
+  const [hasMore, setHasMore] = useState(false);
+  useEffect(() => {
+    fetchTodayQuiz(1)
+      .then((rest) => setHasMore(rest.length > 0))
+      .catch(() => setHasMore(false));
+  }, []);
+  // 플래시카드는 '다시'(1)만 틀린 문제. '어려움'은 기억은 한 것 (UI 검토 12/13)
+  const correct = (o: Outcome) => (o.rating ? o.rating >= 2 : o.result?.is_correct === true);
+  const rateLabel: Record<number, string> = { 1: '다시', 2: '어려움', 3: '쉬움', 4: '쉬움' };
   const isCompose = (o: Outcome) => o.item.type === 'compose_saved' || o.item.type === 'compose_ai';
   // 6-5 (Figma #91·#31·#56, plan.md §12-H #18): 정답·오답 수 대신 '오늘 본 표현 N개 · 만든 문장 N개'
   const seen = outcomes.filter((o, i) => outcomes.findIndex((x) => x.item.sense_id === o.item.sense_id) === i);
@@ -482,7 +509,7 @@ function Result({ outcomes, top, onAgain }: { outcomes: Outcome[]; top: ReactNod
   // #29: 같은 표현의 뜻이 여럿이면 어느 뜻을 틀렸는지 보이게 뜻을 앞에
   const line = (o: Outcome) => {
     const meaning = o.item.meaning ? `${o.item.meaning} · ` : '';
-    if (o.rating) return `${meaning}플래시카드 · 다시`;
+    if (o.rating) return `${meaning}플래시카드 · ${rateLabel[o.rating]}`;
     if (o.item.type === 'compose_saved' || o.item.type === 'compose_ai')
       return `${meaning}작문 · ${o.result?.feedback?.text ?? (o.result ? '' : '채점 결과를 받지 못했어요')}`;
     return `${meaning}빈칸 · 입력: ${o.answer || '(모름)'} → 정답: ${o.result?.correct_answer ?? o.item.expression}`;
@@ -495,8 +522,8 @@ function Result({ outcomes, top, onAgain }: { outcomes: Outcome[]; top: ReactNod
       contentStyle={{ gap: 32 }}
       footer={
         <>
-          <Button title="한 세트 더 풀기" onPress={onAgain} />
-          <Button title="홈으로" kind="secondary" onPress={() => router.back()} />
+          {hasMore && <Button title="한 세트 더 풀기" onPress={onAgain} />}
+          <Button title="홈으로" kind={hasMore ? 'secondary' : 'primary'} onPress={() => router.back()} />
         </>
       }
     >

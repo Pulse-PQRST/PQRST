@@ -1,8 +1,8 @@
 // F9 9-1 저장 목록 · 9-2 정렬 드롭다운
 //   언어 칩(학습 언어들) → 검색(표현·뜻·문맥, 표현 일치가 맨 위) → 'N개' + 정렬 → 표현 목록(다음 복습 '내일·3일 후')
 import { router, useFocusEffect } from 'expo-router';
-import { useCallback, useMemo, useState } from 'react';
-import { Pressable, RefreshControl, ScrollView, StyleSheet, View } from 'react-native';
+import { type ComponentRef, useCallback, useMemo, useRef, useState } from 'react';
+import { Modal, Pressable, RefreshControl, ScrollView, StyleSheet, View } from 'react-native';
 
 import { Chip, EmptyState, ErrorText, Icon, Input, ListItem, LoadingBlock, T, TopBar, useColors } from '@/components/ui';
 import {
@@ -29,8 +29,26 @@ export default function Library() {
   const [error, setError] = useState<string | null>(null);
   const [query, setQuery] = useState('');
   const [sort, setSort] = useState<SortKey>('due');
-  const [menu, setMenu] = useState(false);
+  // 정렬 메뉴 — 바깥을 누르면 닫히게 투명 Modal 위에 버튼 아래 위치로 띄움 (UI 검토 12/13)
+  const [menu, setMenu] = useState<{ top: number; right: number } | null>(null);
+  const sortRef = useRef<ComponentRef<typeof View>>(null);
   const [refreshing, setRefreshing] = useState(false);
+
+  // 홈 우상단에서 학습 언어를 바꾸면 이 탭도 그 언어로 (UI 검토 12/13). 탭 안 칩은 이 화면만 바꿈
+  //   (렌더 중에 이전 값과 비교해 맞춤 — effect 안 setState 대신, react.dev 'You Might Not Need an Effect')
+  const [followed, setFollowed] = useState(profile.target_lang);
+  if (profile.target_lang !== followed) {
+    setFollowed(profile.target_lang);
+    if (profile.target_lang && profile.target_lang !== lang) {
+      setLang(profile.target_lang);
+      setList(null);
+    }
+  }
+
+  const openMenu = () =>
+    sortRef.current?.measureInWindow((_x: number, y: number, _w: number, h: number) => {
+      setMenu({ top: y + h, right: 20 });
+    });
 
   const load = useCallback(
     () =>
@@ -107,9 +125,10 @@ export default function Library() {
           </T>
           {!query.trim() && (
             <Pressable
-              onPress={() => setMenu((v) => !v)}
+              ref={sortRef}
+              onPress={openMenu}
               accessibilityRole="button"
-              accessibilityState={{ expanded: menu }}
+              accessibilityState={{ expanded: !!menu }}
               accessibilityLabel={`정렬: ${SORTS.find((s) => s.key === sort)?.label}`}
               style={styles.sortButton}
             >
@@ -119,14 +138,17 @@ export default function Library() {
               <Icon name={menu ? 'up' : 'down'} size={20} />
             </Pressable>
           )}
+        </View>
+        <Modal visible={!!menu} transparent animationType="fade" onRequestClose={() => setMenu(null)}>
+          <Pressable style={StyleSheet.absoluteFill} onPress={() => setMenu(null)} accessibilityLabel="정렬 메뉴 닫기" />
           {menu && (
-            <View style={[styles.menu, { backgroundColor: c.bg, borderColor: c.line }]}>
+            <View style={[styles.menu, { top: menu.top, right: menu.right, backgroundColor: c.bg, borderColor: c.line }]}>
               {SORTS.map((s) => (
                 <Pressable
                   key={s.key}
                   onPress={() => {
                     setSort(s.key);
-                    setMenu(false);
+                    setMenu(null);
                   }}
                   accessibilityRole="menuitem"
                   accessibilityState={{ selected: s.key === sort }}
@@ -140,7 +162,7 @@ export default function Library() {
               ))}
             </View>
           )}
-        </View>
+        </Modal>
 
         <View style={{ zIndex: 0 }}>
           {error && <ErrorText>{error}</ErrorText>}
@@ -180,8 +202,6 @@ const styles = StyleSheet.create({
   sortButton: { minHeight: 44, flexDirection: 'row', alignItems: 'center', gap: 4 },
   menu: {
     position: 'absolute',
-    top: 44,
-    right: 0,
     width: 190,
     borderWidth: 1,
     borderRadius: 12,
