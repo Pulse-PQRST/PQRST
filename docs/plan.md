@@ -27,7 +27,7 @@
 
 ### 바로 할 일 (순서대로)
 - [x] 함수 재배포 — 12/13 17:08 클라우드 배포 확인(배포 파일 = 커밋), 18:07 캡처 분석 성공
-- [x] CORS 버전 함수 재배포 — 12/14 19:58 클라우드 반영 확인(함수 5개 v5·define v2, `withCors` 들어감). 스모크는 원격 값으로: `SUPABASE_URL=$EXPO_PUBLIC_SUPABASE_URL SUPABASE_PUBLISHABLE_KEY=… SMOKE_EXPECT_LLM=1` (아래 원래 명령) — Mac에서 `supabase functions deploy --project-ref ckddkgjnajlcccfidyok --use-api` → `SMOKE_EXPECT_LLM=1 ./supabase/scripts/smoke-capture.sh`
+- [x] CORS 버전 함수 재배포 — 12/14 19:58 클라우드 반영 확인(함수 5개 v5·define v2, `withCors` 들어감), **12/14 원격 스모크 전체 PASS**(`SMOKE_EXPECT_LLM=1`). 원격 스모크는 `set -a; source apps/mobile/.env; set +a` 뒤 `SUPABASE_URL=$EXPO_PUBLIC_SUPABASE_URL SUPABASE_PUBLISHABLE_KEY=$EXPO_PUBLIC_SUPABASE_PUBLISHABLE_KEY` 를 붙여서 (안 주면 로컬 `supabase status`를 읽음) — 재배포는 Mac에서 `supabase functions deploy --project-ref ckddkgjnajlcccfidyok --use-api` → `SMOKE_EXPECT_LLM=1 ./supabase/scripts/smoke-capture.sh`
 - [ ] 앱 다시 빌드 (`npx expo run:ios`) — `@expo/ui` SwiftUI 컨트롤이 새로 들어가서 네이티브 빌드 필요
 - [ ] 시뮬레이터 한 바퀴 — 온보딩 → 공유(Safari·사진) → 검토 저장 → 퀴즈 → 결과 → 알림 예약 (`apps/mobile/README.md`)
 - [ ] 시뮬레이터에서 볼 화면: 설정(슬라이더·언어 순서·레벨 시트·알림 시간 휠), 0-2 언어별, 5-4 뜻 자동 채움, 검토 연필, 6-5 간격, 공유 시트 1-3, 플래시카드 예문·읽기, 토스트 위치, 홈 끝 스크롤, 라이트·다크
@@ -39,7 +39,7 @@
 - [ ] 실기기 설치 — App Group이 무료 Personal Team 서명에서 되는지. 안 되면 capture token 공유 방식 변경
 - [ ] 팀 공지: 발표 끝날 때까지 앱 삭제 금지 (익명 계정이라 지우면 데이터 복구 불가)
 - [ ] `questions.md` 열린 항목 답 (없으면 적힌 기본값대로)
-- [ ] Supabase Auth 익명 로그인 IP당 한도 확인 — 발표장 같은 와이파이에서 청중이 웹을 열면 한 IP로 묶임 (Authentication → Rate Limits)
+- [x] (12/14) Supabase Auth 익명 로그인 IP당 한도 30 → **150/h** (청중 40명 이내 + 스모크·재시도 여유). 나머지 한도는 기본값. 발표 뒤 30으로 되돌려도 됨
 - [ ] (QA 뒤) 사용자 배포 — 웹(Vercel 새 프로젝트, Root `apps/mobile`) ✅ 12/14 연결 → 실제 URL 한 바퀴 남음 → Android APK (§11)
 
 ### 클라우드
@@ -248,11 +248,11 @@ PQRST/
 
 | 리스크 | 대응 |
 | --- | --- |
-| 클라우드 함수가 CORS 전 버전 | 재배포 + 스모크 (§0). 재배포 전엔 웹에서 분석·저장·채점이 CORS로 막힘 |
+| ~~클라우드 함수가 CORS 전 버전~~ | 12/14 재배포 + 원격 스모크 PASS |
 | iOS 외부 배포 불가 | 팀원 iPhone 기록으로 H1 검증, 외부 사람은 웹·Android APK (§11) |
 | 웹·Android에서 iOS 전용 부품(NativeTabs·`@expo/ui` SwiftUI·SF Symbol)이 깨짐 | 12/13 밤 처리: `*.ios.tsx` + 대체 `.tsx`, Material Symbols, CI app 잡에 웹 내보내기 (§11.1) |
 | 브라우저에서 Edge Function 호출이 CORS로 막힘 | 함수 5개 공통 CORS 처리 + preflight 테스트 — 코드 끝, 배포 남음 (§11.1) |
-| 발표장 같은 IP에서 익명 로그인 몰림 | Auth Rate Limits(익명 로그인 IP당 시간 한도) 확인·상향 |
+| 발표장 같은 IP에서 익명 로그인 몰림 | 12/14 익명 로그인 IP당 150/h로 올림 (청중 40명 이내). 청중이 몰리면 LLM 하루 상한($1)이 먼저 걸릴 수 있음 → 발표 날 `/costs`에서 확인 |
 | 시뮬레이터와 실기기 차이(확장 메모리) | 실기기 확인, 이미지는 업로드 전 축소(긴 변 1600px) |
 | 뜻 매칭 오판 | "애매하면 새 뜻". 잘못 쪼갠 건 나중에 합칠 수 있음 |
 | effort medium으로 추출 품질 하락 | 평가 세트로 비교, 떨어지면 high (상수 한 줄) |
@@ -318,7 +318,7 @@ MVP 과제의 "배포까지 완료" 기준. 백엔드는 이미 클라우드에 
 
 | 순서 | 작업 | 끝났다는 기준 | 상태 |
 | --- | --- | --- | --- |
-| 1 | Edge Function CORS | deno 테스트 + 로컬 브라우저에서 `/capture` 호출 성공 | ✅ 코드·테스트 · ✅ 클라우드 재배포(12/14) · ⏳ 스모크 |
+| 1 | Edge Function CORS | deno 테스트 + 로컬 브라우저에서 `/capture` 호출 성공 | ✅ 코드·테스트 · ✅ 클라우드 재배포·원격 스모크 PASS(12/14) · ⏳ 브라우저에서 확인 |
 | 2 | 웹 대체 부품 (11.1 표) + `platform` 이벤트 props | `npx expo start --web`에서 한 바퀴, iOS 번들·`tsc`·lint 그대로 통과 | ✅ (가짜 Supabase로 온보딩·홈·목록·설정 확인) |
 | 3 | Vercel 배포 + rewrite + CI 웹 내보내기 | 공개 URL에서 11.1 기준 통과 | ✅ 설정 파일 · ✅ Vercel 연결(12/14) · ⏳ URL 확인 |
 | 4 | PWA manifest·아이콘 | 휴대폰 홈 화면 추가 확인 | ✅ 파일 · ⏳ 휴대폰 확인 |
