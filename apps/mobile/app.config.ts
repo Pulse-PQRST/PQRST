@@ -52,8 +52,8 @@ export default ({ config }: ConfigContext): ExpoConfig => ({
   web: {
     output: 'single',
     bundler: 'metro',
-    name: 'jupjup',
-    shortName: 'jupjup',
+    name: 'PQRST',
+    shortName: 'PQRST',
     lang: 'ko',
     description: '다른 앱에서 본 외국어 표현을 저장하고 복습해요',
     themeColor: '#ffffff',

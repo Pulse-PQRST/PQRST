@@ -173,7 +173,7 @@ export default function ShareSheet(props: ShareProps) {
           </Pressable>
           <View style={styles.logo}>
             <Text maxFontSizeMultiplier={1.3} style={[styles.logoText, { color: c.text }]}>
-              jupjup
+              PQRST
             </Text>
           </View>
           <View style={{ width: 48 }} />
@@ -325,7 +325,7 @@ export default function ShareSheet(props: ShareProps) {
               {phase.message}
             </Text>
             <Text maxFontSizeMultiplier={1.3} style={[styles.body, { color: c.sub }]}>
-              앱이 열리지 않으면 홈 화면에서 jupjup을 직접 열어 주세요.
+              앱이 열리지 않으면 홈 화면에서 PQRST를 직접 열어 주세요.
             </Text>
             <Pressable
               style={[styles.button, { backgroundColor: c.inverse }]}

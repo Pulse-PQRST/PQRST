@@ -45,7 +45,7 @@ export function AddSenseSheet({
 
   return (
     <Sheet visible={visible} onClose={close} title="뜻 추가">
-      <Input value={meaning} onChangeText={setMeaning} placeholder="뜻 (예: 서류)" autoFocus returnKeyType="next" />
+      <Input value={meaning} onChangeText={setMeaning} placeholder="뜻" autoFocus returnKeyType="next" />
       <Input
         value={example}
         onChangeText={setExample}
@@ -54,7 +54,7 @@ export function AddSenseSheet({
         returnKeyType="done"
         onSubmitEditing={submit}
       />
-      <T v="caption">예문을 적으면 그 문장으로 빈칸 문제도 만들어져요</T>
+      <T v="caption">뜻만 적어도 복습 카드가 만들어져요</T>
       {error && <ErrorText>{error}</ErrorText>}
       <Button title="추가" disabled={!meaning.trim()} loading={busy} onPress={submit} />
     </Sheet>

@@ -506,15 +506,6 @@ function Result({ outcomes, top, onAgain }: { outcomes: Outcome[]; top: ReactNod
     (o) => !correct(o) || ((o.item.type === 'compose_saved' || o.item.type === 'compose_ai') && o.result?.feedback?.text),
   );
 
-  // #29: 같은 표현의 뜻이 여럿이면 어느 뜻을 틀렸는지 보이게 뜻을 앞에
-  const line = (o: Outcome) => {
-    const meaning = o.item.meaning ? `${o.item.meaning} · ` : '';
-    if (o.rating) return `${meaning}플래시카드 · ${rateLabel[o.rating]}`;
-    if (o.item.type === 'compose_saved' || o.item.type === 'compose_ai')
-      return `${meaning}작문 · ${o.result?.feedback?.text ?? (o.result ? '' : '채점 결과를 받지 못했어요')}`;
-    return `${meaning}빈칸 · 입력: ${o.answer || '(모름)'} → 정답: ${o.result?.correct_answer ?? o.item.expression}`;
-  };
-
   return (
     // #29: 덩어리 구분은 간격 + 섹션 제목 (요약 → 섹션 32, 섹션 → 섹션 32, 제목 → 첫 행 8). 구분선·블록 안 씀
     <Page
@@ -542,11 +533,11 @@ function Result({ outcomes, top, onAgain }: { outcomes: Outcome[]; top: ReactNod
         <View style={{ gap: 8 }}>
           <SectionLabel>틀린 문제 · 작문 피드백</SectionLabel>
           {review.map((o, i) => (
-            <ListItem
+            <ReviewRow
               key={o.item.quiz_item_id}
-              title={o.item.expression}
-              sub={line(o)}
-              meta={correct(o) ? '피드백' : '오답'}
+              o={o}
+              wrong={!correct(o)}
+              rateLabel={o.rating ? rateLabel[o.rating] : undefined}
               divider={i < review.length - 1}
             />
           ))}
@@ -580,7 +571,73 @@ function Result({ outcomes, top, onAgain }: { outcomes: Outcome[]; top: ReactNod
   );
 }
 
+// 틀린 문제·작문 피드백 한 줄 (12/15 실기기: 뜻·유형·입력·정답을 한 줄에 이어 써서 줄바꿈되면 구분이 안 됐음)
+//   1줄: 표현 + 유형 태그 · 오답/피드백 / 2줄: 뜻(#29 — 같은 표현의 어느 뜻인지) / 그 아래 '라벨 | 값' 줄들
+//   값은 라벨 오른쪽 칸 안에서만 줄바꿈 → 길어져도 라벨과 섞이지 않음
+function ReviewRow({ o, wrong, rateLabel, divider }: { o: Outcome; wrong: boolean; rateLabel?: string; divider: boolean }) {
+  const c = useColors();
+  const compose = o.item.type === 'compose_saved' || o.item.type === 'compose_ai';
+  const type = o.rating ? '플래시카드' : compose ? '작문' : '빈칸';
+  const rows: { label: string; value: string; tone?: 'error' | 'success' | 'sub' }[] = o.rating
+    ? [{ label: '내 선택', value: rateLabel ?? '', tone: 'error' }]
+    : compose
+      ? [
+          { label: '내 문장', value: o.answer?.trim() || '(비움)', tone: 'sub' },
+          { label: '피드백', value: o.result?.feedback?.text ?? (o.result ? '' : '채점 결과를 받지 못했어요') },
+        ]
+      : [
+          { label: '내 답', value: o.answer?.trim() || '(모름)', tone: 'error' },
+          { label: '정답', value: o.result?.correct_answer ?? o.item.expression, tone: 'success' },
+        ];
+  const toneColor = { error: c.error, success: c.success, sub: c.sub } as const;
+  return (
+    <View
+      style={[
+        styles.reviewRow,
+        divider && { borderBottomWidth: StyleSheet.hairlineWidth, borderBottomColor: c.line },
+      ]}
+      accessible
+    >
+      <View style={styles.reviewHead}>
+        <T v="item" style={{ flexShrink: 1 }}>
+          {o.item.expression}
+        </T>
+        <View style={[styles.typeTag, { backgroundColor: c.fill }]}>
+          <T v="tiny" style={{ color: c.sub }}>
+            {type}
+          </T>
+        </View>
+        <View style={{ flex: 1 }} />
+        <T v="meta" style={{ color: wrong ? c.error : c.sub }}>
+          {wrong ? '오답' : '피드백'}
+        </T>
+      </View>
+      {o.item.meaning ? <T v="sub">{o.item.meaning}</T> : null}
+      {rows
+        .filter((r) => r.value)
+        .map((r) => (
+          <View key={r.label} style={styles.reviewLine}>
+            <T v="caption" style={styles.reviewLabel}>
+              {r.label}
+            </T>
+            <T
+              v="text"
+              style={[{ flex: 1 }, r.tone && { color: toneColor[r.tone] }, r.tone === 'success' && { fontWeight: '700' }]}
+            >
+              {r.value}
+            </T>
+          </View>
+        ))}
+    </View>
+  );
+}
+
 const styles = StyleSheet.create({
+  reviewRow: { paddingVertical: 14, gap: 6 },
+  reviewHead: { flexDirection: 'row', alignItems: 'center', gap: 8 },
+  typeTag: { borderRadius: 4, paddingHorizontal: 6, paddingVertical: 2 },
+  reviewLine: { flexDirection: 'row', alignItems: 'flex-start', gap: 12 },
+  reviewLabel: { width: 44, lineHeight: 19 },
   progress: { paddingHorizontal: 20, paddingTop: 16, gap: 8 },
   quizCard: { flex: 1, alignItems: 'center', justifyContent: 'center', gap: 16, padding: 24, marginBottom: 8 },
   big: { fontSize: 36, fontWeight: '700', lineHeight: 44, textAlign: 'center' },

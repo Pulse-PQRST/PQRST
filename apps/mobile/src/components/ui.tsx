@@ -249,12 +249,14 @@ export function Page({
         ? { base: footerHeight, overKeyboard: Math.max(footerHeight - bottom, 0) }
         : { base: 0, overKeyboard: 0 },
   );
-  // 탭 화면: react-native-screens 탭이 첫 ScrollView의 contentInsetAdjustmentBehavior를 automatic으로 바꿔서
-  //   탭 막대 높이만큼 아래 inset을 이미 넣는다 → 여기서 더 주면 끝 아래 빈 공간이 생김 (plan.md §12-A #11)
+  // 탭 화면: 탭 막대 높이만큼의 아래 inset은 iOS가 넣는다(contentInsetAdjustmentBehavior automatic) → 여기서 더 주면
+  //   끝 아래 빈 공간이 생김 (plan.md §12-A #11). react-native-screens는 '첫 자식 줄'의 ScrollView만 automatic으로 바꿔서
+  //   위에 헤더(top)가 있으면 못 찾음 → 직접 켠다 (12/15 실기기: 홈 '전체 보기'가 탭 막대에 가려짐)
   const scrollBottom = inTab ? 16 : bottom + 16;
   const body = scroll ? (
     <ScrollView
       style={{ flex: 1 }}
+      contentInsetAdjustmentBehavior={inTab ? 'automatic' : undefined}
       contentContainerStyle={[styles.content, !footer && { paddingBottom: scrollBottom }, contentStyle]}
       keyboardShouldPersistTaps="handled"
       automaticallyAdjustKeyboardInsets
@@ -614,7 +616,7 @@ export function ProgressBar({ value }: { value: number }) {
 export function Logo() {
   return (
     <View style={{ flexDirection: 'row', alignItems: 'baseline', gap: 4 }}>
-      <T v="heading">jupjup</T>
+      <T v="heading">PQRST</T>
     </View>
   );
 }
@@ -641,6 +643,9 @@ export function Sheet({
         <Pressable style={[StyleSheet.absoluteFill, { backgroundColor: c.dim }]} onPress={onClose} />
         <View style={{ flex: 1 }} pointerEvents="box-none" />
         <View style={[styles.sheet, { backgroundColor: c.sheet, paddingBottom: Math.max(insets.bottom, 12) + 8 }]}>
+          {/* 시트 아래를 같은 색으로 채움 — 키보드가 올라오면 시트가 키보드 위로 밀리는데, iOS 키보드 위 모서리가 둥글어서
+              그 틈으로 뒤 화면이 비쳐 보였음 (12/15 실기기, 뜻 추가). 키보드가 없을 땐 화면 밖이라 안 보임 */}
+          <View pointerEvents="none" style={[styles.sheetUnder, { backgroundColor: c.sheet }]} />
           <SheetCtx.Provider value>
             <View style={[styles.grabber, { backgroundColor: c.line }]} />
             {title ? <T v="heading">{title}</T> : null}
@@ -930,6 +935,7 @@ const styles = StyleSheet.create({
   progress: { height: 4, borderRadius: 999, overflow: 'hidden' },
   progressFill: { height: 4, borderRadius: 999 },
   sheet: { borderTopLeftRadius: 16, borderTopRightRadius: 16, paddingHorizontal: 20, paddingTop: 8, gap: 16 },
+  sheetUnder: { position: 'absolute', left: 0, right: 0, top: '100%', height: 600 },
   grabber: { width: 36, height: 4, borderRadius: 2, alignSelf: 'center', marginBottom: 4 },
   dialogDim: { flex: 1, alignItems: 'center', justifyContent: 'center', padding: 20 },
   dialog: { width: '100%', maxWidth: 340, borderRadius: 12, padding: 20, gap: 12 },

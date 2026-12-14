@@ -33,7 +33,7 @@ export default async function AdminLayout({ children }: { children: ReactNode })
   return (
     <div className="shell">
       <nav className="nav">
-        <h1>jupjup 관리자</h1>
+        <h1>PQRST 관리자</h1>
         <Link href="/">오늘 요약</Link>
         <div className="group">지표</div>
         {METRICS.map(([k, label]) => (

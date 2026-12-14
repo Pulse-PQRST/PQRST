@@ -43,7 +43,8 @@ export default function Settings() {
   const [sheet, setSheet] = useState<SheetKind>(null);
   const [error, setError] = useState<string | null>(null);
   const [levelLang, setLevelLang] = useState<string | null>(profile.target_lang);
-  const [autoLabel, setAutoLabel] = useState('기록이 없으면 20:00');
+  // '최근 공부한 시간대 (자동)' 아래 — 계산된 시간만 ('22:00'), 퀴즈 기록이 없으면 비움
+  const [autoLabel, setAutoLabel] = useState('');
   const ns = profile.notification_settings;
   const langs = learningLangs(languages, profile.target_lang);
   const unpicked = LANGUAGES.filter((l) => !langs.includes(l.code));
@@ -52,7 +53,7 @@ export default function Settings() {
   useEffect(() => {
     if (sheet === 'times')
       recentStudyTime()
-        .then((t) => setAutoLabel(t ? `보통 ${t}쯤` : '기록이 없으면 20:00'))
+        .then((t) => setAutoLabel(t ?? ''))
         .catch(() => {});
   }, [sheet]);
 
@@ -101,7 +102,8 @@ export default function Settings() {
   return (
     <View style={{ flex: 1, backgroundColor: c.bg }}>
       <TopBar title="설정" />
-      <ScrollView contentContainerStyle={styles.content}>
+      {/* 탭 막대 아래 inset — TopBar가 첫 자식이라 react-native-screens가 못 켜줌 (ui.tsx Page 참고) */}
+      <ScrollView contentContainerStyle={styles.content} contentInsetAdjustmentBehavior="automatic">
         {error && <ErrorText>{error}</ErrorText>}
 
         <Group title="계정">
@@ -168,7 +170,7 @@ export default function Settings() {
         </Group>
 
         <T v="tiny" style={{ textAlign: 'center' }}>
-          jupjup {Constants.expoConfig?.version ?? ''} ({String(Constants.expoConfig?.extra?.appVariant ?? '')})
+          PQRST {Constants.expoConfig?.version ?? ''} ({String(Constants.expoConfig?.extra?.appVariant ?? '')})
         </T>
       </ScrollView>
 
@@ -206,23 +208,24 @@ export default function Settings() {
             }}
           />
           {unpicked.map((l, i) => (
-            <View key={l.code} style={{ flexDirection: 'row', alignItems: 'center' }}>
-              <View style={{ flex: 1 }}>
-                <ListItem
-                  title={`${l.flag}  ${l.label}`}
-                  sub={l.native}
-                  selected={false}
-                  divider={i < unpicked.length - 1}
-                  onPress={() => setLangs([...langs, l.code])}
-                  right={<Checkbox checked={false} />}
-                />
-              </View>
-              {/* 핸들 자리 — 체크박스 줄을 맞춤 */}
-              <View style={{ width: 44 }} />
-            </View>
+            <ListItem
+              key={l.code}
+              title={`${l.flag}  ${l.label}`}
+              sub={l.native}
+              selected={false}
+              divider={i < unpicked.length - 1}
+              onPress={() => setLangs([...langs, l.code])}
+              right={
+                <>
+                  <Checkbox checked={false} />
+                  {/* 핸들 자리(44 = gap 12 + 32) — 체크박스 줄을 맞추고, 오른쪽 끝까지 눌리게 행 안에 둠 */}
+                  <View style={{ width: 32 }} />
+                </>
+              }
+            />
           ))}
         </View>
-        <T v="caption">≡를 끌어 순서를 바꿔요 · 홈·저장 목록 언어 칩 순서예요 · 1개 이상 · 지금 공부할 언어는 홈 오른쪽 위에서 바꿔요</T>
+        <T v="caption">1개 이상 선택해주세요. ≡를 끌어 순서를 바꿀 수 있어요</T>
       </Sheet>
 
       {/* 레벨 (#6): 위에 언어 칩, 아래 레벨 목록 + 자동으로 맞추기 (§12-I ②) */}

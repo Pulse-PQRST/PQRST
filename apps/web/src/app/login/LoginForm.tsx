@@ -7,7 +7,7 @@ export function LoginForm() {
   const [error, action, pending] = useActionState(signIn, null);
   return (
     <form action={action} className="login">
-      <h1>jupjup 관리자</h1>
+      <h1>PQRST 관리자</h1>
       <input name="email" type="email" placeholder="이메일" autoComplete="username" required />
       <input name="password" type="password" placeholder="비밀번호" autoComplete="current-password" required />
       <button type="submit" disabled={pending}>

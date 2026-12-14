@@ -3,7 +3,7 @@ import type { ReactNode } from 'react';
 
 import './globals.css';
 
-export const metadata: Metadata = { title: 'jupjup 관리자', robots: { index: false, follow: false } };
+export const metadata: Metadata = { title: 'PQRST 관리자', robots: { index: false, follow: false } };
 
 export default function RootLayout({ children }: { children: ReactNode }) {
   return (
