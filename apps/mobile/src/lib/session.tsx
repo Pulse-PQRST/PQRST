@@ -5,12 +5,20 @@ import { supabase } from './supabase';
 
 type SessionState =
   | { status: 'loading' }
+  /** 저장된 세션 없음 — 아직 계정을 만들지 않음. 온보딩 0-1 '다음'에서 start()로 익명 계정을 만든다 */
+  | { status: 'none' }
   | { status: 'ready'; session: Session }
   | { status: 'error'; message: string };
 
-const SessionContext = createContext<{ state: SessionState; retry: () => void }>({
+const SessionContext = createContext<{
+  state: SessionState;
+  retry: () => void;
+  /** 익명 계정 만들기 (status 'none'에서). 실패하면 오류 문구, 성공하면 null — state가 'ready'로 바뀐다 */
+  start: () => Promise<string | null>;
+}>({
   state: { status: 'loading' },
   retry: () => {},
+  start: async () => null,
 });
 
 // 개발용 고정 계정 (plan.md §0, 12/14): apps/mobile/.env.local에 EXPO_PUBLIC_DEV_EMAIL·EXPO_PUBLIC_DEV_PASSWORD가 있으면
@@ -21,7 +29,12 @@ const DEV_EMAIL = process.env.EXPO_PUBLIC_DEV_EMAIL?.trim().toLowerCase() || nul
 const DEV_PASSWORD = process.env.EXPO_PUBLIC_DEV_PASSWORD || null;
 export const DEV_ACCOUNT = DEV_EMAIL && DEV_PASSWORD ? DEV_EMAIL : null;
 
-/** 저장된 세션이 없으면 익명 로그인 (MVP는 익명만, docs/questions.md). 개발 계정이 설정돼 있으면 그 계정으로 */
+/**
+ * 저장된 세션이 있으면 그대로, 개발 계정이 설정돼 있으면 그 계정으로 로그인.
+ * 그 밖에는 계정을 바로 만들지 않고 'none' — 사람이 온보딩 0-1에서 '다음'을 누를 때 start()로 익명 계정을 만든다.
+ *   (12/14) 페이지를 열자마자 익명 로그인하던 때는 Vercel 미리보기 배포를 여는 헤드리스 브라우저·바로 나간 방문자마다
+ *   빈 익명 계정이 생겼음. 웹·iOS·Android 같은 규칙: 첫 행동을 해야 계정이 생김
+ */
 export function SessionProvider({ children }: { children: ReactNode }) {
   const [state, setState] = useState<SessionState>({ status: 'loading' });
   const [attempt, setAttempt] = useState(0);
@@ -38,21 +51,25 @@ export function SessionProvider({ children }: { children: ReactNode }) {
         return setState({ status: 'ready', session: current });
       }
       if (error) console.warn('getSession', error.message);
+      if (!DEV_ACCOUNT) return setState({ status: 'none' });
 
-      const signIn = DEV_ACCOUNT
-        ? await supabase.auth.signInWithPassword({ email: DEV_ACCOUNT, password: DEV_PASSWORD! })
-        : await supabase.auth.signInAnonymously();
+      const signIn = await supabase.auth.signInWithPassword({ email: DEV_ACCOUNT, password: DEV_PASSWORD! });
       if (cancelled) return;
       if (signIn.error || !signIn.data.session) {
         const why = signIn.error?.message ?? '세션을 만들지 못했어요.';
-        setState({ status: 'error', message: DEV_ACCOUNT ? `개발 계정(${DEV_ACCOUNT}) 로그인 실패: ${why}` : why });
+        setState({ status: 'error', message: `개발 계정(${DEV_ACCOUNT}) 로그인 실패: ${why}` });
       } else {
         setState({ status: 'ready', session: signIn.data.session });
       }
     })();
 
-    const { data: sub } = supabase.auth.onAuthStateChange((_event, session) => {
+    const { data: sub } = supabase.auth.onAuthStateChange((event, session) => {
       if (session) setState({ status: 'ready', session });
+      // 갱신 실패 등으로 세션이 사라지면 처음 상태로 (개발 계정은 다시 로그인)
+      else if (event === 'SIGNED_OUT') {
+        if (DEV_ACCOUNT) setAttempt((n) => n + 1);
+        else setState({ status: 'none' });
+      }
     });
     return () => {
       cancelled = true;
@@ -65,7 +82,14 @@ export function SessionProvider({ children }: { children: ReactNode }) {
     setAttempt((n) => n + 1);
   }, []);
 
-  return <SessionContext.Provider value={{ state, retry }}>{children}</SessionContext.Provider>;
+  const start = useCallback(async () => {
+    const { data, error } = await supabase.auth.signInAnonymously();
+    if (error || !data.session) return error?.message ?? '세션을 만들지 못했어요.';
+    setState({ status: 'ready', session: data.session });
+    return null;
+  }, []);
+
+  return <SessionContext.Provider value={{ state, retry, start }}>{children}</SessionContext.Provider>;
 }
 
 export function useSessionState() {
