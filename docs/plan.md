@@ -27,20 +27,20 @@
 
 ### 바로 할 일 (순서대로)
 - [x] 함수 재배포 — 12/13 17:08 클라우드 배포 확인(배포 파일 = 커밋), 18:07 캡처 분석 성공
-- [ ] **CORS 버전 함수 재배포** (웹이 함수를 부르려면 필요) — Mac에서 `supabase functions deploy --project-ref ckddkgjnajlcccfidyok --use-api` → `SMOKE_EXPECT_LLM=1 ./supabase/scripts/smoke-capture.sh`
+- [x] CORS 버전 함수 재배포 — 12/14 19:58 클라우드 반영 확인(함수 5개 v5·define v2, `withCors` 들어감). 스모크는 원격 값으로: `SUPABASE_URL=$EXPO_PUBLIC_SUPABASE_URL SUPABASE_PUBLISHABLE_KEY=… SMOKE_EXPECT_LLM=1` (아래 원래 명령) — Mac에서 `supabase functions deploy --project-ref ckddkgjnajlcccfidyok --use-api` → `SMOKE_EXPECT_LLM=1 ./supabase/scripts/smoke-capture.sh`
 - [ ] 앱 다시 빌드 (`npx expo run:ios`) — `@expo/ui` SwiftUI 컨트롤이 새로 들어가서 네이티브 빌드 필요
 - [ ] 시뮬레이터 한 바퀴 — 온보딩 → 공유(Safari·사진) → 검토 저장 → 퀴즈 → 결과 → 알림 예약 (`apps/mobile/README.md`)
 - [ ] 시뮬레이터에서 볼 화면: 설정(슬라이더·언어 순서·레벨 시트·알림 시간 휠), 0-2 언어별, 5-4 뜻 자동 채움, 검토 연필, 6-5 간격, 공유 시트 1-3, 플래시카드 예문·읽기, 토스트 위치, 홈 끝 스크롤, 라이트·다크
-- [ ] 클라우드 대시보드 → Data API → Exposed schemas에 `admin` 추가
-- [ ] 브랜치 푸시·PR (`feat/feedback-3`, `feat/web-deploy`) — Vercel은 GitHub에서 가져가므로 푸시가 먼저
-- [ ] Vercel 프로젝트(Root `apps/web`) + env 3개, 관리자 계정에 `app_metadata.role = 'admin'` (`apps/web/README.md`)
+- [x] (12/14) 클라우드 대시보드 → Data API → Exposed schemas에 `admin` 추가
+- [x] (12/14) 브랜치 푸시·PR (`feat/feedback-3`, `feat/web-deploy`) — Vercel은 GitHub에서 가져가므로 푸시가 먼저
+- [x] (12/14) Vercel 프로젝트(Root `apps/web`) + env 3개, 관리자 계정에 `app_metadata.role = 'admin'` (`apps/web/README.md`)
 - [ ] GitHub 변수 `SUPABASE_PROJECT_REF`·`SUPABASE_PUBLISHABLE_KEY`, 비밀 `SUPABASE_ACCESS_TOKEN`·`SUPABASE_DB_PASSWORD` → CI 첫 실행 통과
 - [ ] 추출 품질(H2) — 팀원 평가 문장 30개 + ja·zh 몇 개. effort medium으로 품질이 떨어지면 high로 되돌림. 목표: 문장 하나 5초 이하(`llm_calls.latency_ms`)
 - [ ] 실기기 설치 — App Group이 무료 Personal Team 서명에서 되는지. 안 되면 capture token 공유 방식 변경
 - [ ] 팀 공지: 발표 끝날 때까지 앱 삭제 금지 (익명 계정이라 지우면 데이터 복구 불가)
 - [ ] `questions.md` 열린 항목 답 (없으면 적힌 기본값대로)
 - [ ] Supabase Auth 익명 로그인 IP당 한도 확인 — 발표장 같은 와이파이에서 청중이 웹을 열면 한 IP로 묶임 (Authentication → Rate Limits)
-- [ ] (QA 뒤) 사용자 배포 — 웹(Vercel 새 프로젝트, Root `apps/mobile`) → Android APK (§11). 코드 준비는 끝
+- [ ] (QA 뒤) 사용자 배포 — 웹(Vercel 새 프로젝트, Root `apps/mobile`) ✅ 12/14 연결 → 실제 URL 한 바퀴 남음 → Android APK (§11)
 
 ### 클라우드
 - Supabase `ckddkgjnajlcccfidyok` (서울, Postgres 17). 익명 로그인 켬. `apps/mobile/.env`가 이 프로젝트를 가리킴
@@ -318,9 +318,9 @@ MVP 과제의 "배포까지 완료" 기준. 백엔드는 이미 클라우드에 
 
 | 순서 | 작업 | 끝났다는 기준 | 상태 |
 | --- | --- | --- | --- |
-| 1 | Edge Function CORS | deno 테스트 + 로컬 브라우저에서 `/capture` 호출 성공 | ✅ 코드·테스트 · ⏳ 클라우드 재배포 |
+| 1 | Edge Function CORS | deno 테스트 + 로컬 브라우저에서 `/capture` 호출 성공 | ✅ 코드·테스트 · ✅ 클라우드 재배포(12/14) · ⏳ 스모크 |
 | 2 | 웹 대체 부품 (11.1 표) + `platform` 이벤트 props | `npx expo start --web`에서 한 바퀴, iOS 번들·`tsc`·lint 그대로 통과 | ✅ (가짜 Supabase로 온보딩·홈·목록·설정 확인) |
-| 3 | Vercel 배포 + rewrite + CI 웹 내보내기 | 공개 URL에서 11.1 기준 통과 | ✅ 설정 파일 · ⏳ Vercel 연결·URL 확인 |
+| 3 | Vercel 배포 + rewrite + CI 웹 내보내기 | 공개 URL에서 11.1 기준 통과 | ✅ 설정 파일 · ✅ Vercel 연결(12/14) · ⏳ URL 확인 |
 | 4 | PWA manifest·아이콘 | 휴대폰 홈 화면 추가 확인 | ✅ 파일 · ⏳ 휴대폰 확인 |
 | 5 | Android APK | 11.2 기준 통과 | ✅ 프로필 · ⏳ 빌드·설치 |
 | 6 | (Should) PWA 공유 대상 | Android Chrome에서 공유 → 검토 목록 | 안 함 |
