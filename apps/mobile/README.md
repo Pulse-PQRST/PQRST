@@ -60,7 +60,9 @@ Expo Go는 쓰지 않는다 (공유 확장 불가). `ios/`·`android/`는 생성
 
 ## 개발용 고정 계정 (12/14)
 시뮬레이터를 지우거나 다시 설치할 때마다 새 익명 사용자가 생기지 않게.
-1. Supabase 대시보드 → Authentication → Users → Add user → Create new user (이메일·비밀번호, **Auto Confirm User** 체크). 사람마다 하나
+1. 계정 만들기 (이메일 인증 없이) — 둘 중 하나. 사람마다 하나
+   - 레포 루트에서 `./supabase/scripts/create-dev-user.sh <이메일>` (비밀번호는 실행 중에 물음, secret 키는 `apps/web/.env.local`에서 읽음). 관리자 웹 계정은 뒤에 `--admin`
+   - 또는 Supabase 대시보드 → Authentication → Users → Add user → Create new user (**Auto Confirm User** 체크)
 2. `apps/mobile/.env.local` (커밋 안 됨)
    ```
    EXPO_PUBLIC_DEV_EMAIL=...
