@@ -13,7 +13,15 @@ const SessionContext = createContext<{ state: SessionState; retry: () => void }>
   retry: () => {},
 });
 
-/** 저장된 세션이 없으면 익명 로그인 (MVP는 익명만, docs/questions.md) */
+// 개발용 고정 계정 (plan.md §0, 12/14): apps/mobile/.env.local에 EXPO_PUBLIC_DEV_EMAIL·EXPO_PUBLIC_DEV_PASSWORD가 있으면
+//   익명 대신 그 계정으로 로그인 → 앱을 지우고 다시 깔거나 시뮬레이터·브라우저를 바꿔도 같은 사용자·같은 기록.
+//   계정은 Supabase 대시보드 Authentication → Add user(Auto Confirm)로 사람마다 하나.
+//   .env.local은 git·EAS 업로드에서 빠지고 Vercel엔 넣지 않으므로 배포본(웹·APK)은 지금처럼 익명만.
+const DEV_EMAIL = process.env.EXPO_PUBLIC_DEV_EMAIL?.trim().toLowerCase() || null;
+const DEV_PASSWORD = process.env.EXPO_PUBLIC_DEV_PASSWORD || null;
+export const DEV_ACCOUNT = DEV_EMAIL && DEV_PASSWORD ? DEV_EMAIL : null;
+
+/** 저장된 세션이 없으면 익명 로그인 (MVP는 익명만, docs/questions.md). 개발 계정이 설정돼 있으면 그 계정으로 */
 export function SessionProvider({ children }: { children: ReactNode }) {
   const [state, setState] = useState<SessionState>({ status: 'loading' });
   const [attempt, setAttempt] = useState(0);
@@ -24,13 +32,20 @@ export function SessionProvider({ children }: { children: ReactNode }) {
     (async () => {
       const { data, error } = await supabase.auth.getSession();
       if (cancelled) return;
-      if (data.session) return setState({ status: 'ready', session: data.session });
+      const current = data.session;
+      // 개발 계정이 설정돼 있는데 다른 사용자(예: 예전 익명 세션)로 들어와 있으면 개발 계정으로 바꿈
+      if (current && (!DEV_ACCOUNT || current.user.email?.toLowerCase() === DEV_ACCOUNT)) {
+        return setState({ status: 'ready', session: current });
+      }
       if (error) console.warn('getSession', error.message);
 
-      const signIn = await supabase.auth.signInAnonymously();
+      const signIn = DEV_ACCOUNT
+        ? await supabase.auth.signInWithPassword({ email: DEV_ACCOUNT, password: DEV_PASSWORD! })
+        : await supabase.auth.signInAnonymously();
       if (cancelled) return;
       if (signIn.error || !signIn.data.session) {
-        setState({ status: 'error', message: signIn.error?.message ?? '세션을 만들지 못했어요.' });
+        const why = signIn.error?.message ?? '세션을 만들지 못했어요.';
+        setState({ status: 'error', message: DEV_ACCOUNT ? `개발 계정(${DEV_ACCOUNT}) 로그인 실패: ${why}` : why });
       } else {
         setState({ status: 'ready', session: signIn.data.session });
       }

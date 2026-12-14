@@ -27,7 +27,8 @@ expect() { # expect <기대 HTTP 코드> <실제 코드> <본문>
 }
 
 step "익명 가입"
-SIGNUP=$(curl -sS -X POST "$API/auth/v1/signup" -H "apikey: $KEY" -H 'content-type: application/json' -d '{}')
+# 매번 새 익명 사용자(검사가 빈 계정을 가정함). user_metadata.smoke=true로 표시해 관리자 웹·SQL에서 구분할 수 있게
+SIGNUP=$(curl -sS -X POST "$API/auth/v1/signup" -H "apikey: $KEY" -H 'content-type: application/json' -d '{"data":{"smoke":true}}')
 JWT=$(jq -r .access_token <<<"$SIGNUP"); UID_=$(jq -r .user.id <<<"$SIGNUP")
 [[ "$JWT" != null ]] || { echo "FAIL: $SIGNUP (config의 enable_anonymous_sign_ins 확인)"; exit 1; }
 echo "user $UID_"
