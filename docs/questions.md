@@ -80,3 +80,4 @@
 - [ ] (12/13) [지표] `platform`은 앱이 남기는 이벤트에만 — 서버가 남기는 `share_sent` 등엔 없음(공유 시트는 iOS뿐이라 영향 작음). 12/13 전 이벤트는 iOS로 셈
 - [ ] (12/13) [CORS] 함수 Allow-Origin `*` — 기본값: 그대로(쿠키 없음, 인증은 헤더) / Vercel 도메인으로 좁히면 미리보기 주소마다 막힘
 - [ ] (12/13) [웹] 이름 — 기본값: 탭 제목·PWA 이름 `jupjup`(앱 안 표기와 같게), `APP_VARIANT=web`
+- [ ] (12/14) [지표] 서버 RPC가 남기는 `quiz_completed`·`review_confirmed`·`resave_detected`에도 `platform` 없음 — H4를 플랫폼별로 보려면 사용자의 `app_opened` platform으로 묶어 셈(관리자 웹 지금은 app_opened만) / RPC에 platform 인자를 넘기면 함수 시그니처 변경

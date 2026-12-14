@@ -14,7 +14,7 @@
 
 ## 0. 지금 상태 (12/13 밤)
 
-코드는 Must 범위 전부와 관리자 웹, 사용자 배포(웹·Android) 준비까지 들어가 있음. **남은 건 확인·배포·QA.** 작업 브랜치는 `feat/feedback-3` → 그 위에 `feat/web-deploy`(§11, 12/13 밤). 둘 다 로컬 커밋, 푸시 전.
+코드는 Must 범위 전부와 관리자 웹, 사용자 배포(웹·Android) 준비까지 들어가 있음. **남은 건 확인·배포·QA.** 12/14 PR #5(`feat/web-deploy`) main 머지 → Vercel 운영 배포: 사용자 웹 **https://pqrst-mobile.vercel.app** (Vercel 프로젝트 이름은 `pqrst-web`, 주소는 옛 이름 그대로), 관리자 웹 `pqrst-admin`.
 
 | 영역 | 상태 |
 | --- | --- |
@@ -40,7 +40,10 @@
 - [ ] 팀 공지: 발표 끝날 때까지 앱 삭제 금지 (익명 계정이라 지우면 데이터 복구 불가)
 - [ ] `questions.md` 열린 항목 답 (없으면 적힌 기본값대로)
 - [x] (12/14) Supabase Auth 익명 로그인 IP당 한도 30 → **150/h** (청중 40명 이내 + 스모크·재시도 여유). 나머지 한도는 기본값. 발표 뒤 30으로 되돌려도 됨
-- [ ] (QA 뒤) 사용자 배포 — 웹(Vercel 새 프로젝트, Root `apps/mobile`) ✅ 12/14 연결 → 실제 URL 한 바퀴 남음 → Android APK (§11)
+- [x] (12/14) 사용자 웹 운영 주소 한 바퀴 (데스크톱 Chrome, 실제 Supabase): 온보딩(es·중급) → 홈 문장 붙여넣기 → `/capture` 202 → 분석 4.9초 `done`·자동 저장 → 퀴즈 플래시카드 → `/grade`(rating 2·self) → 결과. 콘솔 에러 0(경고: expo-notifications 웹 푸시 토큰·useNativeDriver, 무해), 앱 이벤트 `platform=web`
+- [ ] 휴대폰 브라우저(iPhone Safari·Android Chrome)·홈 화면 추가·웹 사진 추가 확인
+- [ ] Android APK (§11.2)
+- [ ] CI `supabase` 잡 고치기 — 12/13 오후부터 main에서도 실패. `db lint`가 `evaluate_level`의 임시 테이블 `pg_temp._graded`를 없는 테이블로 봄(plpgsql_check 오탐) → 뒤의 DB 테스트·스모크가 CI에서 안 돎. 새 마이그레이션으로 함수에서 임시 테이블을 빼거나(CTE) lint pragma
 
 ### 클라우드
 - Supabase `ckddkgjnajlcccfidyok` (서울, Postgres 17). 익명 로그인 켬. `apps/mobile/.env`가 이 프로젝트를 가리킴
@@ -57,9 +60,9 @@
 | --- | --- | --- |
 | 1~5 | 뼈대·DB·공유 확장·analyze·검토·퀴즈·알림·목록·설정·온보딩 | ✅ 코드 |
 | 6 | 3차 피드백 (§8) + 분석 출력·언어별 처리 (§9) | ✅ 코드 · ✅ 클라우드 DB · ✅ 함수 배포 |
-| 7 | 관리자 웹 (§7) | ✅ 코드 · ⏳ Vercel |
+| 7 | 관리자 웹 (§7) | ✅ 코드 · ✅ Vercel(12/14, `pqrst-admin`) |
 | 8 | **기능 동결** → 시뮬레이터·실기기 QA, 버그 수정 | 지금 여기 |
-| 9 | **사용자 배포** — 웹(Vercel) → Android APK (§11) | ✅ 코드 준비 · ⏳ 함수 재배포·Vercel·APK 빌드 |
+| 9 | **사용자 배포** — 웹(Vercel) → Android APK (§11) | ✅ 웹 운영 배포(12/14) · ⏳ 휴대폰 브라우저·APK |
 | 10 | 마무리, 발표 준비, 제출 | |
 
 - 관리자 웹은 앱 사용자 기능이 아니라 기능 동결 대상 밖
@@ -318,9 +321,9 @@ MVP 과제의 "배포까지 완료" 기준. 백엔드는 이미 클라우드에 
 
 | 순서 | 작업 | 끝났다는 기준 | 상태 |
 | --- | --- | --- | --- |
-| 1 | Edge Function CORS | deno 테스트 + 로컬 브라우저에서 `/capture` 호출 성공 | ✅ 코드·테스트 · ✅ 클라우드 재배포·원격 스모크 PASS(12/14) · ⏳ 브라우저에서 확인 |
+| 1 | Edge Function CORS | deno 테스트 + 로컬 브라우저에서 `/capture` 호출 성공 | ✅ 12/14 배포·원격 스모크·운영 웹에서 `/capture`·`/grade` 호출 성공 |
 | 2 | 웹 대체 부품 (11.1 표) + `platform` 이벤트 props | `npx expo start --web`에서 한 바퀴, iOS 번들·`tsc`·lint 그대로 통과 | ✅ (가짜 Supabase로 온보딩·홈·목록·설정 확인) |
-| 3 | Vercel 배포 + rewrite + CI 웹 내보내기 | 공개 URL에서 11.1 기준 통과 | ✅ 설정 파일 · ✅ Vercel 연결(12/14) · ⏳ URL 확인 |
+| 3 | Vercel 배포 + rewrite + CI 웹 내보내기 | 공개 URL에서 11.1 기준 통과 | ✅ 12/14 운영 배포·데스크톱 Chrome 한 바퀴 · ⏳ 휴대폰 브라우저 |
 | 4 | PWA manifest·아이콘 | 휴대폰 홈 화면 추가 확인 | ✅ 파일 · ⏳ 휴대폰 확인 |
 | 5 | Android APK | 11.2 기준 통과 | ✅ 프로필 · ⏳ 빌드·설치 |
 | 6 | (Should) PWA 공유 대상 | Android Chrome에서 공유 → 검토 목록 | 안 함 |
