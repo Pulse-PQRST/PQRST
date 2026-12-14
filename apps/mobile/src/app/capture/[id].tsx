@@ -5,7 +5,8 @@
 import { Image } from 'expo-image';
 import { router, useLocalSearchParams } from 'expo-router';
 import { type ReactNode, useCallback, useEffect, useState } from 'react';
-import { ActivityIndicator, Pressable, StyleSheet, View } from 'react-native';
+import { ActivityIndicator, Modal, Pressable, ScrollView, StyleSheet, View } from 'react-native';
+import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 import {
   AddRow,
@@ -51,6 +52,7 @@ import {
 import { errorMessage } from '@/lib/errors';
 import { logEvent } from '@/lib/events';
 import { genderLabel, type Grammar } from '@/lib/lang';
+import { ask } from '@/lib/ask';
 
 interface SenseDraft {
   key: string;
@@ -204,7 +206,12 @@ export default function CaptureDetail() {
     else router.back();
   };
 
+  // 확인 없이 지워지던 것 (UI 검토 12/13)
   const remove = async () => {
+    const ok = await ask('이 항목을 삭제할까요?', '검토 목록에서 사라지고, 고르지 않은 표현은 저장되지 않아요.', '삭제', {
+      destructive: true,
+    });
+    if (!ok) return;
     if (capture) await dismiss(capture.id).catch(() => {});
     close();
   };
@@ -247,6 +254,7 @@ export default function CaptureDetail() {
 function SourceCard({ capture }: { capture: Capture }) {
   const c = useColors();
   const [uri, setUri] = useState<string | null>(null);
+  const [zoom, setZoom] = useState(false);
   // 문장 번역 (extract_v2 contexts[].translation) — 후보마다 붙어 오니 겹치지 않게 순서대로
   const translations = [
     ...new Set(capture.candidates.map((x) => x.context_translation).filter((t): t is string => !!t)),
@@ -260,7 +268,10 @@ function SourceCard({ capture }: { capture: Capture }) {
       <Card tone="fill">
         {capture.image_path ? (
           uri ? (
-            <Image source={{ uri }} style={styles.image} contentFit="contain" />
+            // 누르면 전체 화면 + 핀치 확대 (UI 검토 12/13)
+            <Pressable onPress={() => setZoom(true)} accessibilityRole="imagebutton" accessibilityLabel="스크린샷 크게 보기">
+              <Image source={{ uri }} style={styles.image} contentFit="contain" />
+            </Pressable>
           ) : (
             <ActivityIndicator />
           )
@@ -276,7 +287,35 @@ function SourceCard({ capture }: { capture: Capture }) {
       <T v="tiny">
         {source} · {relativeTime(capture.created_at)}
       </T>
+      {uri && <ImageViewer uri={uri} visible={zoom} onClose={() => setZoom(false)} />}
     </View>
+  );
+}
+
+/** 스크린샷 전체 화면 — iOS는 ScrollView 확대(핀치·두 손가락), 웹은 브라우저 확대. Android는 전체 화면만 */
+function ImageViewer({ uri, visible, onClose }: { uri: string; visible: boolean; onClose: () => void }) {
+  const insets = useSafeAreaInsets();
+  return (
+    <Modal visible={visible} animationType="fade" onRequestClose={onClose} transparent>
+      <View style={styles.viewer}>
+        <ScrollView
+          style={{ flex: 1 }}
+          contentContainerStyle={{ flexGrow: 1 }}
+          maximumZoomScale={4}
+          minimumZoomScale={1}
+          centerContent
+          showsHorizontalScrollIndicator={false}
+          showsVerticalScrollIndicator={false}
+        >
+          <Pressable style={{ flex: 1 }} onPress={onClose} accessibilityLabel="닫기">
+            <Image source={{ uri }} style={{ flex: 1 }} contentFit="contain" />
+          </Pressable>
+        </ScrollView>
+        <View style={[styles.viewerClose, { top: insets.top + 8 }]}>
+          <IconButton name="close" label="닫기" onPress={onClose} color="#ffffff" />
+        </View>
+      </View>
+    </Modal>
   );
 }
 
@@ -786,13 +825,18 @@ function Failed({
   const [sheet, setSheet] = useState(false);
   const [saving, setSaving] = useState(false);
   const [result, setResult] = useState<ConfirmItem[] | null>(null);
+  const [saveError, setSaveError] = useState<string | null>(null);
 
   const save = async () => {
     setSaving(true);
+    setSaveError(null);
     try {
       const items = await confirm(capture.id, manual.map(toSelection));
       if (items.some((i) => i.outcome !== 'new')) setResult(items);
       else onClose({ saved: items.length });
+    } catch (e) {
+      // 실패해도 아무 표시가 없던 것 (UI 검토 12/13)
+      setSaveError(errorMessage(e, '저장하지 못했어요'));
     } finally {
       setSaving(false);
     }
@@ -804,7 +848,10 @@ function Failed({
         top={top}
         footer={
           manual.length ? (
-            <Button title={`선택한 ${manual.length}개 저장`} loading={saving} onPress={save} />
+            <>
+              {saveError && <ErrorText>{saveError}</ErrorText>}
+              <Button title={`선택한 ${manual.length}개 저장`} loading={saving} onPress={save} />
+            </>
           ) : (
             <Button
               title="다시 시도"
@@ -860,6 +907,8 @@ function Failed({
 const styles = StyleSheet.create({
   subLine: { flexDirection: 'row', alignItems: 'center', gap: 8 },
   image: { width: '100%', height: 240, borderRadius: 8 },
+  viewer: { flex: 1, backgroundColor: '#000000' },
+  viewerClose: { position: 'absolute', right: 12 },
   candidate: { minHeight: 58, flexDirection: 'row', alignItems: 'center', gap: 12, paddingVertical: 6 },
   chevron: { width: 44, height: 44, alignItems: 'center', justifyContent: 'center', marginRight: -12 },
   senseRow: { minHeight: 52, flexDirection: 'row', alignItems: 'center', gap: 12, paddingVertical: 6 },

@@ -1,6 +1,7 @@
 // POST /capture 호출 — 앱(JWT)과 공유 확장(capture token)이 같이 쓴다.
 // 공유 확장 번들에 들어가므로 supabase-js·AsyncStorage를 import하지 않는다 (확장 메모리 한도).
 import { ImageManipulator, SaveFormat } from 'expo-image-manipulator';
+import { Platform } from 'react-native';
 
 export const SUPABASE_URL = process.env.EXPO_PUBLIC_SUPABASE_URL ?? '';
 export const PUBLISHABLE_KEY = process.env.EXPO_PUBLIC_SUPABASE_PUBLISHABLE_KEY ?? '';
@@ -98,8 +99,20 @@ export async function sendCaptureImage(
   form.append('source', auth.kind === 'token' ? 'share_image' : 'in_app_image');
   form.append('client_capture_id', input.clientId);
   if (input.sourceApp) form.append('source_app', input.sourceApp);
-  // React Native FormData 파일 형식
-  form.append('image', { uri: jpegUri, name: 'capture.jpg', type: 'image/jpeg' } as unknown as Blob);
+  if (Platform.OS === 'web') {
+    // 브라우저 FormData는 {uri,…} 객체를 '[object Object]' 글자로 보냄 → 파일(Blob)로 (12/14, plan §11.1 웹 사진 추가)
+    let blob: Blob;
+    try {
+      const raw = await (await fetch(jpegUri)).blob();
+      blob = new Blob([raw], { type: 'image/jpeg' });
+    } catch {
+      return { ok: false, status: 0, code: 'image_prepare_failed' };
+    }
+    form.append('image', blob, 'capture.jpg');
+  } else {
+    // React Native FormData 파일 형식
+    form.append('image', { uri: jpegUri, name: 'capture.jpg', type: 'image/jpeg' } as unknown as Blob);
+  }
   return post(auth, form);
 }
 

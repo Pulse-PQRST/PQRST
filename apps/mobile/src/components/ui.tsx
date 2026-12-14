@@ -615,9 +615,6 @@ export function Logo() {
   return (
     <View style={{ flexDirection: 'row', alignItems: 'baseline', gap: 4 }}>
       <T v="heading">jupjup</T>
-      <T v="tiny" style={{ fontSize: 10 }}>
-        가칭
-      </T>
     </View>
   );
 }
@@ -675,20 +672,30 @@ export function Dialog({ visible, children }: { visible: boolean; children: Reac
 //   아래쪽에 무엇이 있는지는 지금 포커스된 화면의 Page가 알려줌(useToastInset). 키보드는 Provider가 직접 봄
 // ---------------------------------------------------------------------------
 export type ToastKind = 'success' | 'error';
+/** 토스트 오른쪽 버튼 하나 (예: 검토 목록 삭제 '되돌리기'). 있으면 조금 더 오래 보임 */
+export interface ToastAction {
+  label: string;
+  onPress: () => void;
+}
 interface ToastState {
   id: number;
   message: string;
   kind: ToastKind;
+  action?: ToastAction;
 }
 /** 화면 아래에서 토스트를 띄울 높이. base = 키보드가 없을 때(탭 막대·footer 위), overKeyboard = 키보드 위에 더 얹을 높이(footer가 키보드 위로 올라올 때) */
 interface ToastInset {
   base: number;
   overKeyboard: number;
 }
-const ToastCtx = createContext<{ show: (message: string, kind?: ToastKind) => void }>({ show: () => {} });
+const ToastCtx = createContext<{ show: (message: string, kind?: ToastKind, action?: ToastAction) => void }>({
+  show: () => {},
+});
 const ToastInsetCtx = createContext<(owner: number, inset: ToastInset | null) => void>(() => {});
 
 export const TOAST_MS = 2200;
+/** 버튼이 있는 토스트 — 되돌리기 시간 (UI 검토 12/13: 3초) */
+export const TOAST_ACTION_MS = 3000;
 // iOS 26 떠 있는 탭 막대가 safe area 아래 경계에서 차지하는 높이(대략). NativeTabs는 높이를 주는 API가 없어서 상수 —
 // 시뮬레이터(SE·Pro Max)에서 재고 맞출 것 (plan.md §12-G #24)
 export const TAB_BAR_HEIGHT = 56;
@@ -698,9 +705,9 @@ export function ToastProvider({ children }: { children: ReactNode }) {
   const [inset, setInset] = useState<{ owner: number; inset: ToastInset } | null>(null);
   const [keyboard, setKeyboard] = useState(0);
   const seq = useRef(0);
-  const show = useCallback((message: string, kind: ToastKind = 'success') => {
+  const show = useCallback((message: string, kind: ToastKind = 'success', action?: ToastAction) => {
     seq.current += 1;
-    setToast({ id: seq.current, message, kind });
+    setToast({ id: seq.current, message, kind, action });
   }, []);
   const register = useCallback((owner: number, next: ToastInset | null) => {
     setInset((cur) => (next ? { owner, inset: next } : cur?.owner === owner ? null : cur));
@@ -727,6 +734,14 @@ export function ToastProvider({ children }: { children: ReactNode }) {
             inset={inset?.inset ?? null}
             keyboard={keyboard}
             onDone={() => setToast((t) => (t?.id === toast.id ? null : t))}
+            onAction={
+              toast.action
+                ? () => {
+                    toast.action?.onPress();
+                    setToast((t) => (t?.id === toast.id ? null : t));
+                  }
+                : undefined
+            }
           />
         )}
       </ToastInsetCtx.Provider>
@@ -757,11 +772,13 @@ function ToastView({
   inset,
   keyboard,
   onDone,
+  onAction,
 }: {
   toast: ToastState;
   inset: ToastInset | null;
   keyboard: number;
   onDone: () => void;
+  onAction?: () => void;
 }) {
   const c = useColors();
   const insets = useSafeAreaInsets();
@@ -769,7 +786,7 @@ function ToastView({
   useEffect(() => {
     const seqAnim = Animated.sequence([
       Animated.timing(anim, { toValue: 1, duration: 220, easing: Easing.out(Easing.cubic), useNativeDriver: true }),
-      Animated.delay(TOAST_MS),
+      Animated.delay(toast.action ? TOAST_ACTION_MS : TOAST_MS),
       Animated.timing(anim, { toValue: 0, duration: 180, easing: Easing.in(Easing.cubic), useNativeDriver: true }),
     ]);
     seqAnim.start(({ finished }) => finished && onDone());
@@ -781,10 +798,17 @@ function ToastView({
     (keyboard > 0 ? keyboard + (inset?.overKeyboard ?? 0) : Math.max(inset?.base ?? 0, insets.bottom)) + 8;
   const translateY = anim.interpolate({ inputRange: [0, 1], outputRange: [24, 0] });
   return (
-    <Animated.View pointerEvents="none" style={[styles.toastWrap, { bottom, opacity: anim, transform: [{ translateY }] }]}>
+    <Animated.View pointerEvents={onAction ? 'box-none' : 'none'} style={[styles.toastWrap, { bottom, opacity: anim, transform: [{ translateY }] }]}>
       <View style={[styles.toast, { backgroundColor: c.inverse }]} accessibilityLiveRegion="polite" accessibilityRole="alert">
         <View style={[styles.toastDot, { backgroundColor: toast.kind === 'error' ? c.error : c.success }]} />
         <Text style={{ flex: 1, color: c.inverseText, fontSize: 14, fontWeight: '700' }}>{toast.message}</Text>
+        {onAction && toast.action && (
+          <Pressable onPress={onAction} accessibilityRole="button" hitSlop={12} style={{ paddingHorizontal: 4 }}>
+            <Text style={{ color: c.inverseText, fontSize: 14, fontWeight: '700', textDecorationLine: 'underline' }}>
+              {toast.action.label}
+            </Text>
+          </Pressable>
+        )}
       </View>
     </Animated.View>
   );

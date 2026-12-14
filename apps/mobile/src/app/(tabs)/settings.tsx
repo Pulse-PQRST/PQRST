@@ -164,7 +164,7 @@ export default function Settings() {
         )}
 
         <Group title="앱">
-          <Row title="◍  앱 언어 (Language)" sub="한국어" onPress={() => setSheet('appLang')} last />
+          <Row title="앱 언어 (Language)" sub="한국어" onPress={() => setSheet('appLang')} last />
         </Group>
 
         <T v="tiny" style={{ textAlign: 'center' }}>

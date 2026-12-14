@@ -1,12 +1,11 @@
 // F9 9-4 편집 — TopBar('취소' · 편집 · '저장') · 기본형(수정 불가) · 품사·성 · 뜻별 아코디언(뜻 / 예문·출처 수정 불가)
-//   · '+ 뜻 추가'. 저장하면 바뀐 뜻만 고친다
+//   저장하면 바뀐 뜻만 고친다. '+ 뜻 추가'는 9-3 상세에만 (편집을 취소해도 추가한 뜻이 남아 헷갈려서, UI 검토 12/13)
 //   품사·성과 Figma의 '설명' 칸은 DB 칸이 없거나 뜻마다 달라서 MVP에서는 보기만 — docs/questions.md
 import { router, useLocalSearchParams } from 'expo-router';
 import { useCallback, useEffect, useState } from 'react';
 import { View } from 'react-native';
 
-import { AddSenseSheet } from '@/components/AddSenseSheet';
-import { AddRow, AccordionHeader, Card, ErrorText, Field, Input, Loading, Page, T, TopBar } from '@/components/ui';
+import { AccordionHeader, Card, ErrorText, Field, Input, Loading, Page, T, TopBar } from '@/components/ui';
 import {
   type ExpressionDetail,
   fetchExpression,
@@ -23,7 +22,6 @@ export default function EditExpression() {
   const [data, setData] = useState<ExpressionDetail | null | undefined>(undefined);
   const [meanings, setMeanings] = useState<Record<string, string>>({});
   const [open, setOpen] = useState<string | null>(null);
-  const [adding, setAdding] = useState(false);
   const [saving, setSaving] = useState(false);
   const [error, setError] = useState<string | null>(null);
 
@@ -117,7 +115,7 @@ export default function EditExpression() {
                           ? `${ctx.sentence ?? '(문맥 없음)'} · ${
                               ctx.source === 'llm_import' && ctx.source_app ? ctx.source_app : sourceLabel(ctx.source)
                             } ${shortDate(ctx.saved_at)}`
-                          : '출처 없음 (직접 추가)'
+                          : '예문 없음'
                       }
                       editable={false}
                       numberOfLines={1}
@@ -128,9 +126,7 @@ export default function EditExpression() {
             </Card>
           );
         })}
-        <AddRow label="+ 뜻 추가" onPress={() => setAdding(true)} />
       </Page>
-      <AddSenseSheet expressionId={data.id} visible={adding} onClose={() => setAdding(false)} onAdded={load} />
     </>
   );
 }

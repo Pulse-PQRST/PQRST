@@ -31,7 +31,7 @@ export const SORTS: { key: SortKey; label: string }[] = [
   { key: 'due', label: '복습 예정일순' },
   { key: 'recent', label: '최근 추가순' },
   { key: 'oldest', label: '오래된순' },
-  { key: 'most_saved', label: '다시 본 순' },
+  { key: 'most_saved', label: '많이 저장한 순' },
 ];
 
 function cardsOf(s: SenseRow) {
