@@ -47,7 +47,7 @@
 - [ ] 휴대폰 브라우저(iPhone Safari·Android Chrome)·홈 화면 추가 확인 — **12/14 결정: 웹은 사진 추가를 목표에서 뺌**(텍스트 붙여넣기만 확인). 모바일(iOS 앱) 동작이 먼저
 - [ ] Android APK (§11.2) — **12/14 결정: 버그 정리 + iOS 앱 확인이 끝난 뒤에**
 - [ ] **개발용 고정 계정** (12/14 코드, `feat/dev-test-account`) — 시뮬레이터를 다시 깔거나 바꿔도 같은 사용자·기록이 남게. 사람마다 `./supabase/scripts/create-dev-user.sh <이메일>`(이메일 인증 없이, Admin API `email_confirm: true`, 관리자는 `--admin`) 또는 대시보드 Add user(Auto Confirm)로 계정을 만들고 `apps/mobile/.env.local`에 `EXPO_PUBLIC_DEV_EMAIL`·`EXPO_PUBLIC_DEV_PASSWORD` → 앱을 다시 열면 그 계정으로 들어감. 배포본(웹·APK)은 익명 그대로, 웹은 계속 누구나 쓸 수 있게 열어둠(12/14 결정, 통계에서 빼는 사용자 없음). 스모크는 매번 새 익명 사용자 + `user_metadata.smoke=true`
-- [ ] CI `supabase` 잡 고치기 — 12/13 오후부터 main에서도 실패. `db lint`가 `evaluate_level`의 임시 테이블 `pg_temp._graded`를 없는 테이블로 봄(plpgsql_check 오탐) → 뒤의 DB 테스트·스모크가 CI에서 안 돎. 새 마이그레이션으로 함수에서 임시 테이블을 빼거나(CTE) lint pragma
+- [x] (12/14) CI `supabase` 잡 고치기 — PR #8: 새 마이그레이션 `20261214130000_evaluate_level_no_temp.sql`(임시 테이블 → CTE, 옛 함수와 무작위 200건 결과 같음), CI 전 잡 통과(lint → DB 테스트 → 스모크). **머지 뒤 Mac에서 `supabase db push`로 클라우드 반영**. 원래 증상: 12/13 오후부터 main에서도 실패. `db lint`가 `evaluate_level`의 임시 테이블 `pg_temp._graded`를 없는 테이블로 봄(plpgsql_check 오탐) → 뒤의 DB 테스트·스모크가 CI에서 안 돎. 새 마이그레이션으로 함수에서 임시 테이블을 빼거나(CTE) lint pragma
 
 ### 클라우드
 - Supabase `ckddkgjnajlcccfidyok` (서울, Postgres 17). 익명 로그인 켬. `apps/mobile/.env`가 이 프로젝트를 가리킴
