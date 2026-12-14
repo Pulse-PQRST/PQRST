@@ -33,6 +33,36 @@ type Phase =
 
 const AUTO_CLOSE_MS = 900;
 
+/** 확장 뷰 컨트롤러(expo-targets 템플릿)가 initialProperties로 넘기는 공유 데이터 */
+type ShareProps = SharedData & { files?: string[] };
+
+const IMAGE_FILE = /\.(jpe?g|png|heic|heif|webp|gif|tiff?)$/i;
+
+/**
+ * 공유 데이터: 뷰 컨트롤러가 넘긴 props가 먼저, 없으면 getSharedData().
+ * 12/14 iOS 27 시뮬레이터에서 getSharedData()가 null(확장 안에서 extensionContext를 못 찾음) → 사진 공유가 글 입력으로 빠졌음
+ */
+function readShared(props: ShareProps): SharedData | null {
+  const images = props.images?.length ? props.images : (props.files ?? []).filter((f) => IMAGE_FILE.test(f));
+  if (props.text || props.url || images.length) return { text: props.text, url: props.url, webpageUrl: props.webpageUrl, images };
+  return getSharedData();
+}
+
+/** 공유된 이미지 경로. 보통 images[0], 사진 앱이 파일 URL로만 넘기면 url (12/14 시뮬레이터에서 사진 공유가 글 입력으로 빠짐) */
+function sharedImage(d: SharedData | null): string | undefined {
+  if (d?.images?.[0]) return d.images[0];
+  if (d?.url && d.url.startsWith('file:') && IMAGE_FILE.test(d.url)) return d.url;
+  return undefined;
+}
+
+/** 개발 빌드에서만: 받은 공유 데이터 모양(값은 앞부분만) — 확장 로그는 Metro에 안 보여서 화면에 */
+function describeShared(d: SharedData | null): string {
+  if (!d) return 'getSharedData() = null';
+  return Object.entries(d)
+    .map(([k, v]) => `${k}: ${Array.isArray(v) ? `[${v.length}] ${String(v[0] ?? '').slice(0, 60)}` : String(v).slice(0, 60)}`)
+    .join('\n');
+}
+
 /** 선택한 문장. Safari 공유 버튼처럼 URL만 오면 빈 문자열 */
 function initialText(d: SharedData | null): string {
   const t = d?.text?.trim() ?? '';
@@ -40,17 +70,18 @@ function initialText(d: SharedData | null): string {
   return t;
 }
 
-export default function ShareSheet() {
+export default function ShareSheet(props: ShareProps) {
   const dark = useColorScheme() === 'dark';
   const c = dark ? palette.dark : palette.light;
   // 공유된 내용은 처음 렌더에서 한 번 읽고, 첫 화면(보내는 중 / 직접 고치기)도 여기서 정한다
   //   — effect 안에서 setState를 바로 부르지 않게 (react-hooks/set-state-in-effect)
   const [shared] = useState(() => {
-    const d = getSharedData();
-    const t = initialText(d);
+    const d = readShared(props);
+    const image = sharedImage(d);
+    const t = image ? '' : initialText(d);
     const over = charCount(t) > TEXT_MAX_CHARS;
     const select = !!t && needsSelection(t, TEXT_MAX_CHARS);
-    return { data: d, image: d?.images?.[0], text: t, over, select, sentences: select ? splitSentences(t) : [] };
+    return { data: d, image, text: t, over, select, sentences: select ? splitSentences(t) : [] };
   });
   const clientId = useRef(newClientId());
   const [text, setText] = useState('');
@@ -253,6 +284,11 @@ export default function ShareSheet() {
               style={[styles.input, { color: c.text, borderColor: c.border }]}
               textAlignVertical="top"
             />
+            {__DEV__ && phase.reason === 'no_text' && (
+              <Text style={[styles.small, { color: c.hint }]} selectable>
+                {describeShared(shared.data)}
+              </Text>
+            )}
             <View style={styles.counterRow}>
               <Text maxFontSizeMultiplier={1.3} style={[styles.small, { color: c.sub, flex: 1 }]}>
                 {TEXT_MAX_CHARS}자 이하로 줄여주세요 (1~2문장)
