@@ -4,7 +4,7 @@
 import { Image } from 'expo-image';
 import * as ImagePicker from 'expo-image-picker';
 import { router, useFocusEffect } from 'expo-router';
-import { useCallback, useState } from 'react';
+import { useCallback, useEffect, useRef, useState } from 'react';
 import { ActivityIndicator, Pressable, ScrollView, StyleSheet, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
@@ -79,7 +79,18 @@ export default function Home() {
         .catch(() => setRecent([]));
   }, [refreshProfile, refreshInbox, prefs.quizSize, profile.target_lang]);
 
-  useFocusEffect(load);
+  // 온보딩을 마치고 탭으로 바뀐 직후엔 홈이 포커스 이벤트를 못 받아 첫 불러오기가 안 됐음(12/14 시뮬레이터: 탭을 옮겨야 숫자가 뜸).
+  // 포커스 때 불러오고, 마운트 때 아직 한 번도 안 불렀으면 한 번 더 — 보통은 포커스 effect가 먼저 돌아서 두 번 부르지 않음
+  const loadedOnce = useRef(false);
+  const loadOnFocus = useCallback(() => {
+    loadedOnce.current = true;
+    load();
+  }, [load]);
+  useFocusEffect(loadOnFocus);
+  useEffect(() => {
+    if (!loadedOnce.current) loadOnFocus();
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
 
   const studiedToday = profile.last_study_date === localDate();
   // 저장한 표현이 하나도 없는 처음 쓰는 사람 — '오늘은 쉬어요' 대신 저장부터 안내 (UI 검토 12/13)

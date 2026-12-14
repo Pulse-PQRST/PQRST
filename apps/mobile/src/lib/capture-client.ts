@@ -3,6 +3,8 @@
 import { ImageManipulator, SaveFormat } from 'expo-image-manipulator';
 import { Platform } from 'react-native';
 
+import { base64ToBytes } from './base64';
+
 export const SUPABASE_URL = process.env.EXPO_PUBLIC_SUPABASE_URL ?? '';
 export const PUBLISHABLE_KEY = process.env.EXPO_PUBLIC_SUPABASE_PUBLISHABLE_KEY ?? '';
 
@@ -69,9 +71,9 @@ export function sendCaptureText(
 
 /**
  * 스크린샷을 긴 변 1600px JPEG로 줄인다 (HEIC는 분석 API가 못 읽어서 항상 JPEG로, docs/questions.md).
- * 확장 메모리 한도 때문에 원본을 메모리에 올리지 않고 파일 URI로만 다룬다.
+ * 확장 메모리 한도 때문에 원본은 메모리에 올리지 않고 파일 URI로만 다룬다. 줄인 JPEG(보통 수백 KB)만 base64로 받는다.
  */
-export async function prepareImage(uri: string): Promise<string> {
+export async function prepareImage(uri: string): Promise<{ uri: string; base64: string | null }> {
   const original = await ImageManipulator.manipulate(uri).renderAsync();
   const { width, height } = original;
   const scale = Math.min(1, IMAGE_MAX_SIDE / Math.max(width, height));
@@ -81,17 +83,17 @@ export async function prepareImage(uri: string): Promise<string> {
           .resize(width >= height ? { width: Math.round(width * scale) } : { height: Math.round(height * scale) })
           .renderAsync()
       : original;
-  const saved = await ref.saveAsync({ format: SaveFormat.JPEG, compress: 0.7 });
-  return saved.uri;
+  const saved = await ref.saveAsync({ format: SaveFormat.JPEG, compress: 0.7, base64: Platform.OS !== 'web' });
+  return { uri: saved.uri, base64: saved.base64 ?? null };
 }
 
 export async function sendCaptureImage(
   auth: CaptureAuth,
   input: { uri: string; sourceApp?: string | null; clientId: string },
 ): Promise<CaptureResult> {
-  let jpegUri: string;
+  let jpeg: { uri: string; base64: string | null };
   try {
-    jpegUri = await prepareImage(input.uri);
+    jpeg = await prepareImage(input.uri);
   } catch {
     return { ok: false, status: 0, code: 'image_prepare_failed' };
   }
@@ -103,15 +105,19 @@ export async function sendCaptureImage(
     // 브라우저 FormData는 {uri,…} 객체를 '[object Object]' 글자로 보냄 → 파일(Blob)로 (12/14, plan §11.1 웹 사진 추가)
     let blob: Blob;
     try {
-      const raw = await (await fetch(jpegUri)).blob();
+      const raw = await (await fetch(jpeg.uri)).blob();
       blob = new Blob([raw], { type: 'image/jpeg' });
     } catch {
       return { ok: false, status: 0, code: 'image_prepare_failed' };
     }
     form.append('image', blob, 'capture.jpg');
   } else {
-    // React Native FormData 파일 형식
-    form.append('image', { uri: jpegUri, name: 'capture.jpg', type: 'image/jpeg' } as unknown as Blob);
+    // 앱·공유 확장의 fetch는 expo/fetch라 RN식 {uri,name,type} 파트를 못 보냄('Unsupported FormDataPart', 12/14 시뮬레이터).
+    // expo/fetch가 받는 모양 — name·type + bytes() — 으로 줄인 JPEG 바이트를 넘김
+    if (!jpeg.base64) return { ok: false, status: 0, code: 'image_prepare_failed' };
+    const bytes = base64ToBytes(jpeg.base64);
+    const part = { name: 'capture.jpg', type: 'image/jpeg', size: bytes.length, bytes: async () => bytes };
+    form.append('image', part as unknown as Blob);
   }
   return post(auth, form);
 }
