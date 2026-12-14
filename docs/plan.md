@@ -35,15 +35,15 @@
 - [x] (12/14) 브랜치 푸시·PR (`feat/feedback-3`, `feat/web-deploy`) — Vercel은 GitHub에서 가져가므로 푸시가 먼저
 - [x] (12/14) Vercel 프로젝트(Root `apps/web`) + env 3개, 관리자 계정에 `app_metadata.role = 'admin'` (`apps/web/README.md`)
 - [ ] GitHub 변수 `SUPABASE_PROJECT_REF`·`SUPABASE_PUBLISHABLE_KEY`, 비밀 `SUPABASE_ACCESS_TOKEN`·`SUPABASE_DB_PASSWORD` → CI 첫 실행 통과
-- [ ] 추출 품질(H2) — 팀원 평가 문장 30개 + ja·zh 몇 개. effort medium으로 품질이 떨어지면 high로 되돌림. 목표: 문장 하나 5초 이하(`llm_calls.latency_ms`)
+- [ ] 추출 품질(H2) — **12/14 결정: 추출 기능은 지금 구현으로 두고, 프롬프트 개선은 추후(팀원 담당)**. 팀원 평가 문장 30개 + ja·zh 몇 개, `questions.md`의 품질 문제 4건과 같이. effort medium으로 품질이 떨어지면 high로 되돌림. 목표: 문장 하나 5초 이하(`llm_calls.latency_ms`)
 - [ ] 실기기 설치 — App Group이 무료 Personal Team 서명에서 되는지. 안 되면 capture token 공유 방식 변경
-- [ ] 팀 공지: 발표 끝날 때까지 앱 삭제 금지 (익명 계정이라 지우면 데이터 복구 불가)
+- [x] ~~팀 공지: 앱 삭제 금지~~ — 12/14 개발용 고정 계정(이메일)이 생겨서 앱을 지워도 기록이 남음. 팀원은 각자 계정만 만들면 됨(아래 '개발용 고정 계정')
 - [ ] `questions.md` 열린 항목 답 (없으면 적힌 기본값대로)
 - [x] (12/14) UI 검토 22건 반영 (`fix/ui-review`) — 퀴즈(나가기 확인·작문 채점 실패 문구·'어려움'은 정답·'한 세트 더'는 남은 문제 있을 때만·'아쉬워요'), 홈(freeze 칩 빼기·처음 쓰는 사람 안내+저장하는 법 시트·사진 썸네일 뒤 보내기), 검토(실패 항목 원문·삭제 되돌리기 3초·표현 고르기 삭제 확인·스크린샷 확대·실패 화면 저장 오류), 저장 목록(홈 언어 따라감·정렬 메뉴 바깥 닫기·'많이 저장한 순'·'예문 없음'·9-4 '+ 뜻 추가' 빼기), 문구(0-3·'가칭'·'◍'), 공유 시트 글자 최대 1.3배. **웹 버그 2개 같이**: 사진 추가가 `[object Object]`로 가던 것(브라우저 FormData에 Blob), `Alert.alert`가 웹에서 안 떠서 표현 삭제가 안 되던 것(`lib/ask.ts`). tsc·lint·test 19·iOS·웹 번들 통과, 웹 내보내기를 가짜 Supabase로 띄워 Chrome(모바일 크기)에서 확인. **시뮬레이터 확인 전**
 - [x] (12/14) Supabase Auth 익명 로그인 IP당 한도 30 → **150/h** (청중 40명 이내 + 스모크·재시도 여유). 나머지 한도는 기본값. 발표 뒤 30으로 되돌려도 됨
 - [x] (12/14) 사용자 웹 운영 주소 한 바퀴 (데스크톱 Chrome, 실제 Supabase): 온보딩(es·중급) → 홈 문장 붙여넣기 → `/capture` 202 → 분석 4.9초 `done`·자동 저장 → 퀴즈 플래시카드 → `/grade`(rating 2·self) → 결과. 콘솔 에러 0(경고: expo-notifications 웹 푸시 토큰·useNativeDriver, 무해), 앱 이벤트 `platform=web`
-- [ ] 휴대폰 브라우저(iPhone Safari·Android Chrome)·홈 화면 추가·웹 사진 추가 확인
-- [ ] Android APK (§11.2)
+- [ ] 휴대폰 브라우저(iPhone Safari·Android Chrome)·홈 화면 추가 확인 — **12/14 결정: 웹은 사진 추가를 목표에서 뺌**(텍스트 붙여넣기만 확인). 모바일(iOS 앱) 동작이 먼저
+- [ ] Android APK (§11.2) — **12/14 결정: 버그 정리 + iOS 앱 확인이 끝난 뒤에**
 - [ ] **개발용 고정 계정** (12/14 코드, `feat/dev-test-account`) — 시뮬레이터를 다시 깔거나 바꿔도 같은 사용자·기록이 남게. 사람마다 `./supabase/scripts/create-dev-user.sh <이메일>`(이메일 인증 없이, Admin API `email_confirm: true`, 관리자는 `--admin`) 또는 대시보드 Add user(Auto Confirm)로 계정을 만들고 `apps/mobile/.env.local`에 `EXPO_PUBLIC_DEV_EMAIL`·`EXPO_PUBLIC_DEV_PASSWORD` → 앱을 다시 열면 그 계정으로 들어감. 배포본(웹·APK)은 익명 그대로, 웹은 계속 누구나 쓸 수 있게 열어둠(12/14 결정, 통계에서 빼는 사용자 없음). 스모크는 매번 새 익명 사용자 + `user_metadata.smoke=true`
 - [ ] CI `supabase` 잡 고치기 — 12/13 오후부터 main에서도 실패. `db lint`가 `evaluate_level`의 임시 테이블 `pg_temp._graded`를 없는 테이블로 봄(plpgsql_check 오탐) → 뒤의 DB 테스트·스모크가 CI에서 안 돎. 새 마이그레이션으로 함수에서 임시 테이블을 빼거나(CTE) lint pragma
 
@@ -267,7 +267,7 @@ PQRST/
 | 로컬에선 백그라운드 분석이 끝까지 안 돎 | `analyzing`에 멈추면 클라우드에서 확인 |
 | 학교 Console이라 비용·한도를 못 봄 | `llm_calls` 기록 + 하루 상한. 웹 공개로 외부 사용자가 늘면 상한을 먼저 확인 |
 | 관리자 웹 secret 키 노출 | 서버 전용, `NEXT_PUBLIC_` 금지, CI가 번들 검사 |
-| 익명 계정이라 앱 삭제 시 데이터 손실 | 발표 끝까지 삭제 금지, 재설치는 Xcode 덮어 설치. 웹은 브라우저 데이터를 지우면 같은 문제 → 웹 0-1에 안내(12/13 밤 넣음) |
+| ~~익명 계정이라 앱 삭제 시 데이터 손실~~ | 12/14 개발용 고정 계정으로 팀원 기기는 해결. 배포본(웹·APK)은 여전히 익명 → 웹은 브라우저 데이터를 지우면 계정이 사라짐(웹 0-1에 안내) |
 
 ---
 
@@ -295,7 +295,7 @@ MVP 과제의 "배포까지 완료" 기준. 백엔드는 이미 클라우드에 
 | `expo-symbols` (빈 화면 아이콘 등), `expo-glass-effect` | expo-symbols가 웹·Android에서 Material Symbols 글꼴로 그림 → `ui.tsx`에 SF → Material 이름 표. glass-effect는 쓰는 곳 없음 |
 | 로컬 알림 (F8) | `notifications.web.ts`·`app-opened.web.tsx`. 0-4는 "복습 알림은 앱에서만 돼요" + '다음'(건너뛰기와 같음), 설정 알림 묶음 숨김 |
 | 공유 확장·capture token·App Group | `share-store`가 iOS 밖에선 꺼짐(웹에서 token을 만들던 것 막음). 0-5는 웹·Android에서 '앱에서 바로 저장하기'만 |
-| 사진 추가 | 웹에서 파일 선택으로 동작하는지 확인 (이미지 축소 포함) — **실제 URL에서 확인 남음** |
+| 사진 추가 | 12/14 결정: 웹은 사진 추가를 목표에서 뺌. 업로드가 `[object Object]`로 가던 버그는 PR #9에서 고쳤지만(가짜 Supabase로만 확인) 실제 확인은 안 함 |
 
 - **Edge Function CORS** ✅: `_shared/cors.ts` `withCors` — `OPTIONS` 204, `Access-Control-Allow-Origin: *`, `-Headers`(`apikey`, `authorization`, `content-type`, `x-client-info`, `x-region`, `x-capture-token`), `-Methods`. 5개 함수 적용 + deno 테스트 3개. 앱·공유 확장엔 영향 없음
 - **세션** ✅: supabase-js가 브라우저 저장소에 익명 세션을 둠 → 브라우저 데이터를 지우면 계정이 사라짐. 웹 0-1에 회색 한 줄 안내
