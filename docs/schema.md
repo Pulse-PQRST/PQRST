@@ -1,6 +1,6 @@
 # 데이터 스키마
 
-- 기준: 마이그레이션 6개를 모두 올린 지금 상태 (v3 + admin view, 12/13 클라우드 적용)
+- 기준: 마이그레이션 7개를 모두 올린 지금 상태 (v3 + admin view, 12/13 클라우드 적용. 7번째 `evaluate_level` 정리는 12/14, 클라우드 적용 전)
 - 실제 정의는 `supabase/migrations/`. 바꾸면 새 마이그레이션 + 이 파일을 같은 PR에서
 - 원칙: 화면·문구는 쉽게 바꾸고, **무엇을 저장할지만 신중하게**
 
@@ -12,6 +12,7 @@
 | `20261213180000_v3_lang_fk.sql` | 뜻 단위 `grammar`·`reading`·`tip`, 문맥 번역·잘림, `kind`, NFKC, FK 단순화, 쓰기 규칙 |
 | `20261213190000_admin_views.sql` | 관리자 집계 view 19개 |
 | `20261213200000_revoke_trigger_fn.sql` | 트리거 함수 RPC 실행 권한 회수 |
+| `20261214130000_evaluate_level_no_temp.sql` | `evaluate_level`에서 임시 테이블을 빼고 CTE 집계로 (동작 같음, `db lint` 오탐 해소) |
 
 테스트: `supabase/tests/db/` (162개).
 
