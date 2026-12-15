@@ -4,8 +4,18 @@
 ```bash
 cd apps/mobile
 npm install
-cp .env.example .env          # 로컬 Supabase 값 채우기 (아래)
+cp .env.example .env          # 팀 공통 값(클라우드 dev Supabase URL·publishable 키)이 이미 들어 있음
+cp .env.local.example .env.local   # (선택) 사람마다 다른 값 — 개발용 고정 계정
 ```
+
+| 파일 | 커밋 | 키 | 누가 채우나 |
+| --- | --- | --- | --- |
+| `apps/mobile/.env` | ✗ (example은 ✓) | `EXPO_PUBLIC_SUPABASE_URL`, `EXPO_PUBLIC_SUPABASE_PUBLISHABLE_KEY` — 앱이 붙을 Supabase. 공개값 | 공통. example 그대로, 로컬 Supabase면 `write-local-env.sh` |
+| `apps/mobile/.env.local` | ✗ (example은 ✓) | `EXPO_PUBLIC_DEV_EMAIL`, `EXPO_PUBLIC_DEV_PASSWORD` — 개발용 고정 계정(선택) | 사람마다 |
+| `supabase/functions/.env` | ✗ (example은 ✓) | `ANTHROPIC_API_KEY` — 로컬 함수의 분석·채점 | 공통 비밀값, 팀 안에서 전달 |
+| 실행할 때 | — | `APP_VARIANT=<이름>` — 번들 ID 접미사 | 사람마다 |
+
+- secret 키(`sb_secret_…`)는 앱 쪽 env에 두지 않는다. 쓰는 곳은 관리자 레포 `.env.local`과 `create-dev-user.sh`뿐
 
 ## 로컬 Supabase에 붙여서 실행 (iOS 시뮬레이터)
 ```bash
@@ -60,7 +70,7 @@ Expo Go는 쓰지 않는다 (공유 확장 불가). `ios/`·`android/`는 생성
 1. 계정 만들기 (이메일 인증 없이) — 둘 중 하나. 사람마다 하나
    - 레포 루트에서 `./supabase/scripts/create-dev-user.sh <이메일>` (비밀번호는 실행 중에 물음, secret 키는 환경변수 또는 관리자 레포의 `.env.local`에서 읽음 — 스크립트 주석 참고). 관리자 웹 계정은 뒤에 `--admin`
    - 또는 Supabase 대시보드 → Authentication → Users → Add user → Create new user (**Auto Confirm User** 체크)
-2. `apps/mobile/.env.local` (커밋 안 됨)
+2. `apps/mobile/.env.local` (커밋 안 됨, `cp .env.local.example .env.local`)
    ```
    EXPO_PUBLIC_DEV_EMAIL=...
    EXPO_PUBLIC_DEV_PASSWORD=...
