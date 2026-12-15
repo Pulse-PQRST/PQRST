@@ -35,6 +35,15 @@ insert into public.events (user_id, name, props) values
   ('aaaaaaaa-0000-0000-0000-000000000001', 'share_sent', '{}'),
   ('aaaaaaaa-0000-0000-0000-000000000001', 'app_opened', '{"from":"share"}'),
   ('aaaaaaaa-0000-0000-0000-000000000001', 'sense_edited', '{"where":"review"}');
+-- v2: 개발 계정(이메일) — 통계에서 빠져야 함. 공유 시트 이벤트는 앱을 열 때 늦게 올라옴(client_ts 이틀 전)
+insert into auth.users (id, email) values ('dddddddd-0000-0000-0000-000000000004', 'dev@example.com');
+insert into public.captures (user_id, lang, source, raw_text, status, analyzed_at) values
+  ('dddddddd-0000-0000-0000-000000000004', 'es', 'in_app_text', 'dev', 'done', now());
+insert into public.events (user_id, name, props, client_ts) values
+  ('aaaaaaaa-0000-0000-0000-000000000001', 'share_cancelled', '{}', now() - interval '2 days'),
+  ('aaaaaaaa-0000-0000-0000-000000000001', 'share_selection', '{"sentences_total":4,"sentences_selected":1,"edited":true}', now()),
+  ('aaaaaaaa-0000-0000-0000-000000000001', 'setting_changed', '{"key":"quiz_size","from":10,"to":15}', now()),
+  ('dddddddd-0000-0000-0000-000000000004', 'setting_changed', '{"key":"quiz_size","from":10,"to":20}', now());
 insert into public.llm_calls (user_id, fn, model, input_tokens, output_tokens, ok, latency_ms) values
   ('aaaaaaaa-0000-0000-0000-000000000001', 'analyze', 'claude-haiku-5-5', 2000, 1000, true, 4000),
   ('aaaaaaaa-0000-0000-0000-000000000001', 'analyze', 'claude-haiku-5-5', 1000, 0, false, 9000);
@@ -49,7 +58,11 @@ select pg_temp.check('capture_stats: es share_text 2 total, 1 failed, p50 3s',
   (select total = 2 and failed = 1 and p50_secs = 3.0 from admin.capture_stats where lang = 'es' and source = 'share_text'));
 select pg_temp.check('analysis_errors groups by error', (select n from admin.analysis_errors where error = 'llm_http_529') = 1);
 select pg_temp.check('onboarding_funnel', (select users from admin.onboarding_funnel where step = '0-2' and action = 'next') = 1);
-select pg_temp.check('share_funnel', (select opened = 1 and sent = 1 and app_opened_from_share = 1 from admin.share_funnel));
+select pg_temp.check('share_funnel', (select opened = 1 and sent = 1 and app_opened_from_share = 1 and cancelled = 0
+  and selection_sentences_selected = 1 and selection_sentences_total = 4 and selection_edited = 1
+  from admin.share_funnel where day = (now() at time zone 'Asia/Seoul')::date));
+select pg_temp.check('share_funnel uses client_ts (late-flushed share event lands 2 days ago)',
+  (select cancelled = 1 from admin.share_funnel where day = (now() at time zone 'Asia/Seoul')::date - 2));
 select pg_temp.check('llm_cost_daily: 2 calls, 1 failed, failed cost counted',
   (select calls = 2 and failed = 1 and failed_cost_usd > 0 and p50_latency_ms between 4000 and 9000 from admin.llm_cost_daily));
 select pg_temp.check('content_levels vs user level A2: B1 harder, A1 easier',
@@ -59,10 +72,23 @@ select pg_temp.check('users view: captures/expressions/cost per user',
   (select captures = 2 and expressions = 1 and cost_usd > 0 and languages like 'es:A2%' from admin.users
     where user_id = 'aaaaaaaa-0000-0000-0000-000000000001'));
 select pg_temp.check('user_timeline mixes events and captures',
-  (select count(*) from admin.user_timeline where user_id = 'aaaaaaaa-0000-0000-0000-000000000001') = 8);
+  (select count(*) from admin.user_timeline where user_id = 'aaaaaaaa-0000-0000-0000-000000000001') = 11);
 select pg_temp.check('sense_edits', (select n from admin.sense_edits where where_ = 'review') = 1);
 select pg_temp.check('every admin view is readable by service_role',
-  (select count(*) from pg_views where schemaname = 'admin') = 19);
+  (select count(*) from pg_views where schemaname = 'admin') = 23);
+select pg_temp.check('dev account (email) is excluded: listed in excluded_users, not in captures stats',
+  (select reason = 'dev' from admin.excluded_users where user_id = 'dddddddd-0000-0000-0000-000000000004')
+  and (select sum(total) from admin.capture_stats) = 3);
+select pg_temp.check('admin.users still lists dev account, marked excluded',
+  (select excluded = 'dev' and captures = 1 from admin.users where user_id = 'dddddddd-0000-0000-0000-000000000004'));
+select pg_temp.check('llm cost is not filtered (real spend)',
+  (select llm_cost_usd from admin.daily_overview where day = (now() at time zone 'Asia/Seoul')::date) = (select sum(cost_usd) from public.llm_calls));
+select pg_temp.check('setting_changes excludes dev', (select n = 1 and users = 1 from admin.setting_changes where key = 'quiz_size'));
+select pg_temp.check('saves_daily: 2 AI senses today',
+  (select senses_ai = 2 and senses_user = 0 from admin.saves_daily where day = (now() at time zone 'Asia/Seoul')::date));
+select pg_temp.check('capture_latency_daily p50 over all non-excluded captures',
+  (select analyzed = 3 and p50_secs = 4.0 from admin.capture_latency_daily where day = (now() at time zone 'Asia/Seoul')::date));
+select pg_temp.check('retention_cohort has quiz columns', (select q1 = 0 and q3 = 0 and q7 = 0 and users = 2 from admin.retention_cohort));
 -- 나머지 view도 에러 없이 읽히는지
 select count(*) from admin.retention_cohort;
 select count(*) from admin.review_quality;
@@ -74,10 +100,26 @@ select count(*) from admin.top_expressions;
 select count(*) from admin.level_changes;
 reset role;
 
+-- 관리자가 고른 사용자 제외 + 개발 계정 제외 끄기 (app_settings, 관리자 웹이 바꿈)
+update public.app_settings set value = '["bbbbbbbb-0000-0000-0000-000000000002", "not-a-uuid"]' where key = 'stats_excluded_user_ids';
+set local role service_role;
+select pg_temp.check('manual exclusion: user b gone (invalid id ignored)',
+  (select new_users = 1 and captures = 2 and dau = 1 from admin.daily_overview where day = (now() at time zone 'Asia/Seoul')::date)
+  and (select excluded = 'manual' from admin.users where user_id = 'bbbbbbbb-0000-0000-0000-000000000002'));
+reset role;
+update public.app_settings set value = 'false' where key = 'stats_exclude_dev';
+set local role service_role;
+select pg_temp.check('stats_exclude_dev=false: dev account counted again',
+  (select new_users = 2 and captures = 3 from admin.daily_overview where day = (now() at time zone 'Asia/Seoul')::date)
+  and (select excluded is null from admin.users where user_id = 'dddddddd-0000-0000-0000-000000000004'));
+reset role;
+
 set local role authenticated;
 select set_config('request.jwt.claim.sub', 'aaaaaaaa-0000-0000-0000-000000000001', true);
 select pg_temp.expect_fail('app cannot read admin.users', $q$select * from admin.users$q$);
 select pg_temp.expect_fail('app cannot read admin.llm_cost_daily', $q$select * from admin.llm_cost_daily$q$);
+select pg_temp.expect_fail('app cannot read admin.excluded_users', $q$select * from admin.excluded_users$q$);
+select pg_temp.expect_fail('app cannot read admin.quiz_sessions_daily (recreated)', $q$select * from admin.quiz_sessions_daily$q$);
 reset role;
 
 \echo 'admin_views: all checks passed'

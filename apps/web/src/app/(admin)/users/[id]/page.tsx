@@ -6,6 +6,8 @@ import { ErrorBox, Section, Stat, Table } from '@/components/ui';
 import { dt, num, usd } from '@/lib/format';
 import { adminDb, views } from '@/lib/supabase/admin';
 
+import { setUserExcluded } from '../../settings/actions';
+
 type Row = Record<string, unknown>;
 
 export default async function UserDetail({ params }: { params: Promise<{ id: string }> }) {
@@ -21,6 +23,21 @@ export default async function UserDetail({ params }: { params: Promise<{ id: str
   return (
     <>
       <h1>{user.email ? String(user.email) : `익명 ${id.slice(0, 8)}`}</h1>
+      <div className="inline" style={{ display: 'flex', gap: 8, alignItems: 'center', margin: '8px 0' }}>
+        {user.excluded === 'dev' ? (
+          <span className="muted">
+            <span className="pill excluded">개발 계정</span> 통계에서 빠짐 — <Link href="/settings">설정</Link>에서 개발 계정 제외를 끄면 포함
+          </span>
+        ) : (
+          <form action={setUserExcluded.bind(null, id, user.excluded !== 'manual')}>
+            {user.excluded === 'manual' && <span className="pill excluded">통계 제외</span>}{' '}
+            <button type="submit" className="secondary">
+              {user.excluded === 'manual' ? '통계에 다시 넣기' : '통계에서 빼기 (테스트 계정 등)'}
+            </button>
+          </form>
+        )}
+        <span className="muted">ID {id}</span>
+      </div>
       <p className="muted">
         가입 {dt(user.created_at)} · 온보딩 {dt(user.onboarded_at)} · 지금 언어 {String(user.target_lang ?? '—')} · {String(user.languages ?? '')}
       </p>

@@ -4,6 +4,7 @@ import type { ReactNode } from 'react';
 
 import { signOut } from '@/app/login/actions';
 import { requireAdmin } from '@/lib/auth';
+import { appSettings } from '@/lib/settings';
 
 export const dynamic = 'force-dynamic';
 
@@ -14,7 +15,7 @@ const METRICS: [string, string][] = [
   ['analysis', '분석 품질'],
   ['review', '검토 (H2)'],
   ['learning', '학습 (H4)'],
-  ['notifications', '알림'],
+  ['notifications', '알림·설정 변경'],
   ['content', '콘텐츠'],
 ];
 
@@ -30,6 +31,8 @@ export default async function AdminLayout({ children }: { children: ReactNode })
         </form>
       </main>
     );
+  const s = await appSettings();
+  const excluded = [s.excludeDev ? '개발 계정' : null, s.excludedIds.length ? `직접 뺀 ${s.excludedIds.length}명` : null].filter(Boolean);
   return (
     <div className="shell">
       <nav className="nav">
@@ -45,12 +48,18 @@ export default async function AdminLayout({ children }: { children: ReactNode })
         <Link href="/users">사용자</Link>
         <Link href="/captures">캡처 원문</Link>
         <Link href="/costs">LLM 비용</Link>
+        <Link href="/settings">설정</Link>
         <div className="who">{who.email}</div>
         <form action={signOut} style={{ margin: '8px' }}>
           <button type="submit">로그아웃</button>
         </form>
       </nav>
-      <main>{children}</main>
+      <main>
+        <div className="banner">
+          통계 제외: {excluded.length ? excluded.join(' · ') : '없음 (모든 사용자 포함)'} · <Link href="/settings">바꾸기</Link>
+        </div>
+        {children}
+      </main>
     </div>
   );
 }

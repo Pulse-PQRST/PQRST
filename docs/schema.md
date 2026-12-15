@@ -250,8 +250,25 @@ RPC는 `user_id`를 인자로 받지 않고 부모 행에서 꺼내 씀. 앱이 
 
 ## 7. 관리자 view (`admin` 스키마, 날짜는 Asia/Seoul)
 
+통계 제외(v2, `20261215120000_admin_views_v2`): 아래 view는 `excluded_users`의 사용자를 뺀다 — 개발 계정(이메일 있는 계정, `app_settings.stats_exclude_dev` 기본 true) + 관리자가 고른 사용자(`stats_excluded_user_ids`). **안 빼는 것**: `llm_cost_daily`·`daily_overview.llm_cost_usd`(실제 지출), `users`·`user_timeline`(모두 보이고 `users.excluded`에 이유).
+
 | view | 내용 |
 | --- | --- |
+| `excluded_users` | 통계에서 뺄 사용자·이유(`dev`·`manual`) |
+| `user_activity_days` | 사용자·활동한 날 (앱 열기·공유 전송·검토 확정·퀴즈 완료 또는 캡처) |
+| `daily_overview` | 최근 90일 신규·DAU·WAU·캡처·실패·확정·퀴즈 완료·비용 |
+| `retention_cohort` | 가입일 묶음별 D1·D3·D7 활동 + q1·q3·q7 퀴즈 세션 완료(H4) |
+| `onboarding_funnel` | 단계·행동별 |
+| `share_funnel` | 공유 열기·초과·선택·전송·취소·실패, 공유·알림으로 앱 열기, 1-3 고른/전체 문장 합·직접 고침. 날짜는 `client_ts`(서버 수신 7일 안일 때) — 공유 시트 이벤트가 앱을 열 때 늦게 올라와서 |
+| `capture_stats` · `capture_latency_daily` · `analysis_errors` | 경로·언어별 결과·분석 시간 · 일별 전체 p50/p95 · 실패 코드별 |
+| `review_quality` · `sense_edits` · `saves_daily` | 저장·버림·대기·고쳐서 저장·직접 입력 · 뜻 수정 · 저장 문맥·재저장·새 뜻(AI/직접) |
+| `quiz_stats` · `card_states` · `quiz_sessions_daily` | 유형별 정답률·풀이 시간·채점 방식 · FSRS 상태·밀린 복습 · 세션 시작·완료·완료한 사용자 |
+| `notification_settings` · `setting_changes` | 알림 켬·자동·직접 시간·받지 않을 시간·건너뛰기 · `setting_changed` 키별 횟수 |
+| `content_levels` · `top_expressions` · `level_changes` | 레벨 대비 난이도 · 인기 표현 · 레벨 변경 |
+| `llm_cost_daily` | 일·함수·모델·프롬프트 버전별 호출·토큰·비용·지연 |
+| `users` · `user_timeline` | 사용자 요약(+`excluded`) · 이벤트+캡처 타임라인 |
+
+--- | --- |
 | `user_activity_days` | 사용자·활동한 날 (앱 열기·공유 전송·검토 확정·퀴즈 완료 또는 캡처) |
 | `daily_overview` | 최근 90일 신규·DAU·WAU·캡처·실패·확정·퀴즈 완료·비용 |
 | `retention_cohort` | 가입일 묶음별 D1·D3·D7 |

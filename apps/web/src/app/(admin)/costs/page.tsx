@@ -1,12 +1,12 @@
 // LLM 사용량·비용 (plan.md §13.2 비용, §13.4 /costs) — 학교 Anthropic Console을 못 봐서 우리 llm_calls로 계산
 //   일별·함수별·모델별·프롬프트 버전별, 사용자당·캡처당, 실패 호출 비용, 이번 달 누계·월말 예상, 오늘 vs 하루 상한
+import Link from 'next/link';
+
 import { TrendChart } from '@/components/Charts';
 import { ErrorBox, Section, Stat, Table } from '@/components/ui';
 import { krw, num, usd } from '@/lib/format';
 import { appSettings } from '@/lib/settings';
 import { adminDb, views } from '@/lib/supabase/admin';
-
-import { SettingsForm } from './SettingsForm';
 
 type Row = Record<string, unknown>;
 const n = (v: unknown) => Number(v ?? 0);
@@ -23,11 +23,12 @@ function groupBy(rows: Row[], key: string) {
 }
 
 export default async function Costs() {
-  const [{ data, error }, settings, users, caps] = await Promise.all([
+  const [{ data, error }, settings, users, caps, prices] = await Promise.all([
     views().from('llm_cost_daily').select('*').order('day'),
     appSettings(),
     views().from('users').select('user_id, email, cost_usd').order('cost_usd', { ascending: false }).limit(20),
     adminDb().from('captures').select('id', { count: 'exact', head: true }),
+    adminDb().from('llm_prices').select('*').order('effective_from', { ascending: false }),
   ]);
   const rows = (data ?? []) as Row[];
   const rate = settings.usdKrw;
@@ -55,7 +56,9 @@ export default async function Costs() {
   return (
     <>
       <h1>LLM 비용</h1>
-      <p className="muted">llm_calls 기록 기준 · 가격표 llm_prices (호출 시점 가격으로 저장)</p>
+      <p className="muted">
+        llm_calls 기록 기준 · 통계 제외 사용자도 포함(실제 지출) · 하루 상한·환율은 <Link href="/settings">설정</Link>
+      </p>
       <ErrorBox error={error} />
       <div className="stats">
         <Stat label="오늘 / 하루 상한" value={`${usd(todayCost)} / ${usd(settings.budgetUsd)}`} sub={krw(todayCost, rate)} />
@@ -64,10 +67,6 @@ export default async function Costs() {
         <Stat label="전체" value={usd(totalCost)} sub={`호출 ${num(sum(rows, 'calls'))}`} />
         <Stat label="캡처당 (전체 비용 / 캡처)" value={usd(caps.count ? totalCost / caps.count : 0)} sub={`analyze ${num(analyzeCalls)}회`} />
       </div>
-      <Section title="설정">
-        <SettingsForm usdKrw={settings.usdKrw} budgetUsd={settings.budgetUsd} />
-        <p className="muted">오늘(서울) 합계가 상한 이상이면 함수가 LLM을 부르지 않아요 (analyze → llm_budget_exceeded, 채점 → 규칙만)</p>
-      </Section>
       <Section title="일별 비용 (USD)">
         <TrendChart data={byDay} x="day" kind="bar" series={[{ key: 'cost_usd', label: 'USD' }]} />
       </Section>
@@ -92,6 +91,22 @@ export default async function Costs() {
             { key: 'krw', label: 'KRW', align: 'right', render: (r) => krw(r.cost_usd, rate) },
           ]}
         />
+      </Section>
+      <Section title="가격표 (llm_prices, $/100만 토큰)">
+        <ErrorBox error={prices.error} />
+        <Table
+          rows={(prices.data ?? []) as Row[]}
+          columns={[
+            { key: 'model', label: '모델' },
+            { key: 'effective_from', label: '적용 시작' },
+            { key: 'input', label: '입력', align: 'right' },
+            { key: 'output', label: '출력', align: 'right' },
+            { key: 'cache_read', label: '캐시 읽기', align: 'right' },
+            { key: 'cache_write', label: '캐시 쓰기', align: 'right' },
+            { key: 'long', label: '긴 입력 (기준·입력·출력)', align: 'right', render: (r) => (r.long_threshold ? `${num(r.long_threshold)}+ · ${r.long_input} · ${r.long_output}` : '—') },
+          ]}
+        />
+        <p className="muted">호출할 때 그 시점 가격으로 cost_usd를 계산해 저장해요. 가격이 바뀌면 새 effective_from 행을 SQL로 추가</p>
       </Section>
     </>
   );

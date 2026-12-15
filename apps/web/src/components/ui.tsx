@@ -80,6 +80,32 @@ export function ErrorBox({ error }: { error: { message: string } | null | undefi
     <p className="error">
       불러오지 못했어요: {error.message}
       {error.message.includes('schema') ? ' — 대시보드 API 설정 Exposed schemas에 admin이 있는지 확인' : ''}
+      {/does not exist|Could not find/i.test(error.message) ? ' — 마이그레이션 20261215120000_admin_views_v2가 적용됐는지 확인' : ''}
     </p>
+  );
+}
+
+/** 기간 고르기 (?days=) — 링크라 서버 컴포넌트 그대로 */
+export function PeriodPicker({ base, current, options }: { base: string; current: string; options: readonly (readonly [string, string])[] }) {
+  return (
+    <nav className="period" aria-label="기간">
+      {options.map(([k, label]) => (
+        <Link key={k} href={`${base}?days=${k}`} className={k === current ? 'on' : undefined} aria-current={k === current ? 'page' : undefined}>
+          {label}
+        </Link>
+      ))}
+    </nav>
+  );
+}
+
+/** 확인할 것 — 있을 때만 */
+export function Alerts({ items }: { items: { text: ReactNode; href?: string }[] }) {
+  if (!items.length) return null;
+  return (
+    <ul className="alerts">
+      {items.map((it, i) => (
+        <li key={i}>{it.href ? <Link href={it.href}>{it.text}</Link> : it.text}</li>
+      ))}
+    </ul>
   );
 }
