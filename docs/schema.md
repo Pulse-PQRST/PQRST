@@ -271,10 +271,11 @@ RPC는 `user_id`를 인자로 받지 않고 부모 행에서 꺼내 씀. 앱이 
 
 | 종류 | 이름 | 쓰는 화면 |
 | --- | --- | --- |
-| `admin` view | `daily_overview`, `retention_cohort`, `onboarding_funnel`, `share_funnel`, `capture_stats`, `analysis_errors`, `review_quality`, `sense_edits`, `quiz_stats`, `card_states`, `quiz_sessions_daily`, `notification_settings`, `content_levels`, `top_expressions`, `level_changes`, `llm_cost_daily`, `users`, `user_timeline` | 오늘 요약·지표·사용자·비용 |
+| `admin` view | `daily_overview`, `retention_cohort`, `onboarding_funnel`, `share_funnel`, `capture_stats`, `analysis_errors`, `review_quality`, `sense_edits`, `quiz_stats`, `card_states`, `quiz_sessions_daily`, `notification_settings`, `content_levels`, `top_expressions`, `level_changes`, `llm_cost_daily`, `users`, `user_timeline` · v2(#13 마이그레이션 `20261215120000_admin_views_v2`): `excluded_users`, `saves_daily`, `capture_latency_daily`, `setting_changes` | 오늘 요약·지표·사용자·비용·설정 |
 | public 테이블 (secret 키) | `captures`, `candidates`, `contexts` → `senses`(meaning, cefr_level, grammar, reading) → `expressions`(text, base_form), `llm_calls` | 캡처 목록·상세 |
 | public 테이블 (secret 키) | `events` (`name = 'app_opened'`, `props->>platform`) | 오늘 요약 '플랫폼별' |
-| public 테이블 (secret 키) | `app_settings` (`usd_krw`, `llm_daily_budget_usd`) | 비용 설정 |
+| public 테이블 (secret 키) | `app_settings` (`usd_krw`, `llm_daily_budget_usd`, v2부터 통계 제외·`adaptive_level`) | 비용·설정 |
+| public 테이블 (secret 키) | `llm_prices` (v2, 읽기만) | 비용 가격표 |
 | Storage | `captures` 버킷 (signed URL 5분) | 캡처 상세 이미지 |
 
 - `admin` 스키마는 클라우드 대시보드 Exposed schemas에 들어 있어야 함(로컬은 `supabase/config` 설정)
