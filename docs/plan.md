@@ -15,13 +15,14 @@
 ## 0. 지금 상태 (12/13 밤)
 
 코드는 Must 범위 전부와 관리자 웹, 사용자 배포(웹·Android) 준비까지 들어가 있음. **남은 건 확인·배포·QA.** 12/14 PR #5(`feat/web-deploy`) main 머지 → Vercel 운영 배포: 사용자 웹 **https://pqrst-mobile.vercel.app** (Vercel 프로젝트 이름은 `pqrst-web`, 주소는 옛 이름 그대로), 관리자 웹 `pqrst-admin`.
+**12/15 레포 정리**: 본체는 org `Pulse-PQRST/PQRST`로 이전, 관리자 웹은 개인 레포 `HYE0NU/PQRST_admin`으로 분리(개인 Vercel Hobby가 org private 레포를 Git 연동으로 배포 못 함). 사용자 웹은 임시 버전이라 배포 중단, `HYE0NU/PQRST_web_legacy`(보관)에만 남김.
 
 | 영역 | 상태 |
 | --- | --- |
 | DB | 마이그레이션 6개(v1 · RPC v1 · v2 · v3 · admin view · 트리거 권한 회수). 로컬 DB 테스트 162개 통과. **클라우드 적용 완료**, 스키마 지문이 로컬과 같음 |
 | Edge Functions | `capture`·`analyze`·`confirm`·`grade`·`define` + 공통 CORS(`_shared/cors.ts`, 12/13 밤). deno 테스트 67개 통과. 클라우드는 12/13 17:08 배포본 = CORS 전 커밋과 같음(배포 파일 대조), 18:07 실제 캡처 분석 성공(`llm_calls` analyze ok). **CORS 들어간 버전은 재배포 필요** |
 | 앱 (Expo SDK 58) | F0·F1·F2·F5~F9 + 앱 안 추가 + 3차 피드백 29건. `tsc`·lint·`npm test` 19개·iOS JS 번들 통과. **시뮬레이터 확인 전** |
-| 관리자 웹 (`apps/web`) | Next.js 16, 로그인·지표 8묶음·사용자·캡처 열람·LLM 비용 + 오늘 요약 '플랫폼별' 표(12/13 밤). build 통과. **Vercel 연결 전** |
+| 관리자 웹 (12/15부터 `HYE0NU/PQRST_admin`) | Next.js 16, 로그인·지표 8묶음·사용자·캡처 열람·LLM 비용 + 오늘 요약 '플랫폼별' 표(12/13 밤). build 통과. **Vercel 연결 전** |
 | 사용자 배포 (웹·Android APK) | §11 코드 준비 끝(`feat/web-deploy`): CORS·웹 대체 부품·`platform` 이벤트·`vercel.json`·PWA·CI 웹 번들·EAS `preview`. 웹 번들을 가짜 Supabase로 띄워 온보딩·홈·저장 목록·설정 확인, iOS JS 번들 그대로. **남은 것: 함수 재배포 → Vercel 연결 → 실제 URL 확인 → APK 빌드** |
 | 안 함 (Should) | F3 JSON 가져오기, F4 즉석 질문, Android 분석 완료 푸시, 관리자 실패 캡처 다시 시도 |
 
@@ -64,9 +65,9 @@
 | --- | --- | --- |
 | 1~5 | 뼈대·DB·공유 확장·analyze·검토·퀴즈·알림·목록·설정·온보딩 | ✅ 코드 |
 | 6 | 3차 피드백 (§8) + 분석 출력·언어별 처리 (§9) | ✅ 코드 · ✅ 클라우드 DB · ✅ 함수 배포 |
-| 7 | 관리자 웹 (§7) | ✅ 코드 · ✅ Vercel(12/14, `pqrst-admin`) |
+| 7 | 관리자 웹 (§7) | ✅ 코드 · ✅ Vercel(12/14, `pqrst-admin`) · 12/15 별도 레포 `HYE0NU/PQRST_admin` |
 | 8 | **기능 동결** → 시뮬레이터·실기기 QA, 버그 수정 | 지금 여기 |
-| 9 | **사용자 배포** — 웹(Vercel) → Android APK (§11) | ✅ 웹 운영 배포(12/14) · ⏳ 휴대폰 브라우저·APK |
+| 9 | **사용자 배포** — 웹(Vercel) → Android APK (§11) | ~~웹 운영 배포(12/14)~~ 12/15 중단(legacy 레포) · ⏳ APK |
 | 10 | 마무리, 발표 준비, 제출 | |
 
 - 관리자 웹은 앱 사용자 기능이 아니라 기능 동결 대상 밖
@@ -163,14 +164,14 @@ F 번호는 Notion User Flow 묶음 순서라 사용 순서와 다르지만 Figm
 
 ```
 PQRST/
-├─ apps/mobile/   # Expo Router 앱 + 공유 확장 타깃(targets/share) — iOS · 웹(Vercel, §11) · Android APK
-├─ apps/web/      # Next.js 관리자 웹 — Vercel
+├─ apps/mobile/   # Expo Router 앱 + 공유 확장 타깃(targets/share) — iOS · Android APK (웹은 12/15 배포 중단)
+│                 # 관리자 웹은 별도 개인 레포 HYE0NU/PQRST_admin (Vercel)
 ├─ supabase/      # config.jsonc, migrations, functions, tests/db, scripts
 ├─ docs/          # plan.md, schema.md, questions.md, design/, notion/
 └─ .github/workflows/ci.yml
 ```
 - PR 기반, `main` 직접 수정 금지. 브랜치 `feat/…`·`fix/…`
-- env는 배포 대상별: `supabase/functions/.env`(로컬 비밀값) · `apps/mobile/.env`(`EXPO_PUBLIC_*`만, 웹 배포 때 Vercel에도 같은 공개값) · `apps/web/.env.local` + Vercel. 비밀값과 공개값을 섞지 않음
+- env는 배포 대상별: `supabase/functions/.env`(로컬 비밀값) · `apps/mobile/.env`(`EXPO_PUBLIC_*`만) · 관리자 레포 `.env.local` + Vercel. 비밀값과 공개값을 섞지 않음
 - CI: functions · supabase(로컬 스택에서 DB 테스트 + 스모크) · app(타입·린트·테스트·iOS 번들·**웹 번들**) · web · deploy(`main` → `db push` + `functions deploy`)
 - Supabase CLI 3.x는 설정 파일이 `supabase/config.jsonc`. 모든 함수 `verify_jwt=false`, 호출자는 코드에서 확인
 
@@ -199,7 +200,7 @@ PQRST/
 
 | 항목 | 결정 |
 | --- | --- |
-| 위치 | `apps/web`, Vercel Hobby (학교 프로젝트 = 비상업) |
+| 위치 | 별도 개인 레포 `HYE0NU/PQRST_admin`, 개인 Vercel Hobby (12/15 분리 — Hobby는 org private 레포를 Git 연동으로 배포 못 함). 읽는 테이블·view는 `schema.md` §7.1 |
 | 인증 | Supabase 이메일 로그인 + `app_metadata.role = 'admin'`, 아니면 403 |
 | 데이터 | 서버에서만 secret 키로 `admin` 스키마 view 19개를 읽음. secret 키는 브라우저 번들 금지 |
 | 페이지 | `/` 오늘 요약(+ 플랫폼별) · `/metrics/{growth,onboarding,capture,analysis,review,learning,notifications,content}` · `/users` · `/captures` · `/costs` |
@@ -288,6 +289,8 @@ MVP 과제의 "배포까지 완료" 기준. 백엔드는 이미 클라우드에 
 
 ### 11.1 웹 (Expo web → Vercel)
 
+> **12/15 배포 중단.** 임시로 만든 것이라 `HYE0NU/PQRST_web_legacy`(보관, 태그 `web-legacy-2026-12-15`)에만 남김. 이 레포에서는 `vercel.json`과 CI 웹 번들을 뺐고, `*.web.tsx`·`platform` 이벤트 같은 코드는 남아 있음(Android와 겹치는 부품이 있어 마감 전엔 안 지움). 아래는 당시 기록.
+
 `react-native-web`·`react-dom`은 이미 의존성에 있음. 웹에서 안 되는 부품만 `Platform.OS` 분기 또는 `*.web.tsx`로 바꿔 끼움 — **iOS 쪽 코드는 손대지 않음**.
 
 | 안 되는 것 | 웹 대체 (12/13 밤 실제로 한 것) |
@@ -347,4 +350,5 @@ MVP 과제의 "배포까지 완료" 기준. 백엔드는 이미 클라우드에 
 - 12/13 오후: 와이어프레임 v3 기준으로 화면 다시 짬(탭 3개: 홈·저장 목록·설정, 검토는 홈 버튼으로), API 키 401 문제 해결(새 키)
 - 12/13 저녁: 사용자 배포 방식 결정 — 사용자 웹은 Next.js로 따로 만들지 않고 같은 Expo 코드를 웹으로 내보내 Vercel에, Android APK 추가, iOS는 Personal Team 그대로 (§11)
 - 12/13 밤: §11 코드 준비(`feat/web-deploy`) — 탭·아이콘은 기존 부품의 웹·Android 지원을 살리고, SwiftUI 컨트롤만 `.ios.tsx`로 갈라 대체
+- 12/15: 본체 레포를 org `Pulse-PQRST/PQRST`로 이전, 관리자 웹을 개인 레포 `HYE0NU/PQRST_admin`으로 분리, 사용자 웹 배포 중단(`HYE0NU/PQRST_web_legacy`)
 - 계획과 달라진 구현: FSRS는 앱이 아니라 서버, `feedback` 함수 없이 `grade`가 작문 피드백 같이, RPC 이름 `apply_confirm`·`apply_review`, 공유 확장은 `expo-targets` 2.6(SDK 58 그대로), capture token은 App Group UserDefaults

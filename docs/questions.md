@@ -65,3 +65,10 @@
 - [ ] (12/14) [F5] 검토 목록 삭제 — 기본값: 바로 숨기고 토스트 '삭제했어요 · 되돌리기'(3초) 뒤 서버 반영. 그 사이 앱을 닫으면 삭제 안 됨 / 표현 고르기 화면 '삭제'는 확인 창
 - [ ] (12/14) [F5] 스크린샷 확대 — 기본값: 누르면 전체 화면, iOS·웹은 핀치 확대, Android는 전체 화면만(ScrollView 확대가 iOS 전용)
 - [ ] (12/14) [F1] 공유 시트 글자 크기 — 기본값: 최대 1.3배(전엔 고정). 큰 글자 설정에서 헤더(취소·로고·보내기) 겹침은 시뮬레이터 확인 필요
+
+## 구현 중 추가 (12/15, 레포 정리)
+
+- [ ] (12/15) [레포] 관리자 웹 분리 뒤 `create-dev-user.sh`가 secret 키를 어디서 읽나 — 기본값: 환경변수 → `ADMIN_ENV_FILE` → 이 레포 옆 `../PQRST_admin/.env.local` / 관리자 레포를 다른 곳에 클론했으면 `ADMIN_ENV_FILE` 지정
+- [ ] (12/15) [웹] 사용자 웹 배포 중단 뒤 웹 대체 코드(`*.web.ts(x)`, `public/index.html`·`manifest.json`, `app.config.ts`의 `web`) — 기본값: 남겨둠(배포·CI만 뺌, Android와 겹치는 `NativeControls.tsx` 등이 있어 마감 전엔 안 건드림) / 지우면 iOS·Android 확인 필요
+- [ ] (12/15) [CI] 앱 웹 번들 단계를 뺌 — 영향: 웹에서 안 되는 부품이 섞여도 CI가 못 잡음(웹을 안 쓰니 의도)
+- [ ] (12/15) [레포] org에 있던 빈 레포(팀원이 만든 `CLAUDE.md`·`.claude/settings.json`)는 `Pulse-PQRST/PQRST-old`로 이름만 바꿔 둠 — 지우는 건 사람이 (토큰에 삭제 권한 없음). 그 `.claude/settings.json`의 git 위험 명령 deny 목록을 이 레포에도 넣을지는 팀이 정함

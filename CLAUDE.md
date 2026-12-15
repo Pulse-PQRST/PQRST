@@ -14,6 +14,7 @@
 - 늦어지면 빼는 순서: F3 → F4 → 앱 안 사진 추가 → F2. F1 → F5 → F6 → F7 → F8은 지킨다.
 
 ## Git
+- 레포: `Pulse-PQRST/PQRST` (org, private. 12/15 `HYE0NU/PQRST`에서 이전 — 옛 주소는 자동 연결)
 - `main` 직접 수정 금지. 브랜치 `feat/F1-share-text`, `fix/...` → PR.
 - 비밀값(.env*, 키, 토큰)은 커밋하지 않는다. `.gitignore` 먼저 확인.
 
@@ -27,7 +28,8 @@
 - Supabase 키: 새 키(publishable `sb_publishable_...` / secret `sb_secret_...`)를 쓴다. legacy anon·service_role 키는 쓰지 않는다. 새 키는 `apikey` 헤더로 보내고, Edge Function은 `verify_jwt`에만 기대지 말고 코드에서 호출자를 확인한다.
 - AI: Anthropic API, 모델 `claude-haiku-5-5`. 추출은 effort medium 1회 호출(12/13 #28, 원래 high — 품질이 떨어지면 되돌림), 채점 보조·첫 AI 문제 생성은 low. AI 문제(c·e)는 저장 뒤 백그라운드로 만든다(analyze 출력에 없음). 프롬프트는 `supabase/functions/_shared/prompts/`에 버전과 함께.
 - 복습: `ts-fsrs`
-- 관리자 웹: Next.js 16 (App Router) on Vercel, `apps/web/` (plan.md §13). secret 키는 서버 전용(`src/lib/supabase/admin.ts`), 집계는 `admin` 스키마 view
+- 관리자 웹: **별도 개인 레포 `HYE0NU/PQRST_admin`** (Next.js 16, 개인 Vercel Hobby, 12/15 분리). 이 레포에는 코드가 없다. 읽는 테이블·view는 `docs/schema.md` §7.1 — 그 목록을 바꾸는 마이그레이션은 관리자 레포도 같이 확인
+- 사용자 웹(Expo web): 12/15 배포 중단. 임시 버전은 `HYE0NU/PQRST_web_legacy`(보관)에만. `*.web.tsx` 대체 코드는 남아 있지만 배포·CI 대상 아님
 
 ## 확인
 - 기능을 끝냈다고 하기 전에 시뮬레이터에서 해당 흐름을 실제로 돌려본다 (공유는 시뮬레이터 Safari·사진 앱에서).

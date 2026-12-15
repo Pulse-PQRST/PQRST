@@ -48,11 +48,8 @@ Expo Go는 쓰지 않는다 (공유 확장 불가). `ios/`·`android/`는 생성
 5. 설정에서 학습 시간을 바꾸면 알림이 다시 예약된다 (시뮬레이터: 시간을 1~2분 뒤로 바꿔서 확인하려면 `src/lib/notifications.ts`의 STUDY_TIMES에 임시로 추가)
 6. 저장 목록 → 표현 → "N번 저장함", 뜻 추가
 
-## 웹 (plan.md §11.1) — 같은 코드를 Vercel에
-- 로컬: `npx expo start --web` (함수 호출은 CORS 들어간 함수가 배포돼 있어야 함)
-- 내보내기: `APP_VARIANT=web npx expo export --platform web` → `dist/` (Vercel 설정은 `vercel.json`, Root Directory `apps/mobile`)
-- 웹에서 빠지는 것: 공유 시트·capture token, 로컬 알림(0-4 안내, 설정 알림 묶음 숨김). iOS 전용 컨트롤은 `*.ios.tsx`, 웹·Android 대체는 같은 이름의 `.tsx`
-- 템플릿·PWA: `public/index.html`(아래 탭 막대 CSS 포함), `public/manifest.json`
+## 웹 — 12/15 배포 중단
+- 임시 버전은 `HYE0NU/PQRST_web_legacy`(보관)에만. `*.web.tsx` 대체 코드는 남아 있지만 배포·CI 대상이 아님
 
 ## Android APK (plan.md §11.2)
 - `eas build -p android --profile preview` → 설치 링크 (Expo 계정 로그인 필요, 무료 대기열)
@@ -61,7 +58,7 @@ Expo Go는 쓰지 않는다 (공유 확장 불가). `ios/`·`android/`는 생성
 ## 개발용 고정 계정 (12/14)
 시뮬레이터를 지우거나 다시 설치할 때마다 새 익명 사용자가 생기지 않게.
 1. 계정 만들기 (이메일 인증 없이) — 둘 중 하나. 사람마다 하나
-   - 레포 루트에서 `./supabase/scripts/create-dev-user.sh <이메일>` (비밀번호는 실행 중에 물음, secret 키는 `apps/web/.env.local`에서 읽음). 관리자 웹 계정은 뒤에 `--admin`
+   - 레포 루트에서 `./supabase/scripts/create-dev-user.sh <이메일>` (비밀번호는 실행 중에 물음, secret 키는 환경변수 또는 관리자 레포의 `.env.local`에서 읽음 — 스크립트 주석 참고). 관리자 웹 계정은 뒤에 `--admin`
    - 또는 Supabase 대시보드 → Authentication → Users → Add user → Create new user (**Auto Confirm User** 체크)
 2. `apps/mobile/.env.local` (커밋 안 됨)
    ```
@@ -70,4 +67,4 @@ Expo Go는 쓰지 않는다 (공유 확장 불가). `ios/`·`android/`는 생성
    ```
 3. Metro를 다시 시작(`npx expo start --clear` 또는 `npx expo run:ios`) → 앱을 열면 그 계정으로 로그인. 설정 → 로그인에 이메일이 보이면 됨
 - 예전 익명 세션이 남아 있어도 개발 계정으로 바꿔 들어감. 빼면 다시 익명
-- Vercel·EAS 빌드에는 넣지 않는다 (`.env.local`은 git·EAS 업로드에서 빠짐). 로컬에서 `expo export`로 직접 배포하면 번들에 들어가니 주의
+- EAS 빌드에는 넣지 않는다 (`.env.local`은 git·EAS 업로드에서 빠짐). 로컬에서 `expo export`로 직접 배포하면 번들에 들어가니 주의
