@@ -164,7 +164,7 @@ const POS: Record<string, string> = {
   preposition: '전치사',
   conjunction: '접속사',
   interjection: '감탄사',
-  phrase: '구',
+  phrase: '어구',
   idiom: '숙어',
   expression: '표현',
 };

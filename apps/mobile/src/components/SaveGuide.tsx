@@ -19,8 +19,8 @@ export function SaveGuide() {
         <Steps
           items={[
             '다른 앱에서 궁금한 문장을 길게 눌러 선택해요',
-            "'공유…'를 누르고 앱 목록에서 jupjup을 골라요",
-            "처음엔 목록 끝 '더보기'에서 jupjup을 켜 주세요",
+            "'공유…'를 누르고 앱 목록에서 PQRST를 골라요",
+            "처음엔 목록 끝 '더보기'에서 PQRST를 켜 주세요",
           ]}
         />
         <GuideVideo kind="text" />
@@ -29,7 +29,7 @@ export function SaveGuide() {
         <Steps
           items={[
             '자막이나 글이 보이는 화면을 캡처해요',
-            '썸네일을 눌러 공유 → jupjup을 골라요',
+            '썸네일을 눌러 공유 → PQRST를 골라요',
             '궁금한 부분만 보내면 더 정확해요',
           ]}
         />

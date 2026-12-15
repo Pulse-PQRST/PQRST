@@ -20,16 +20,22 @@ export function TimesSheet({
   visible: boolean;
   onClose: () => void;
   autoTime: boolean;
-  /** '보통 20:30쯤' — 계산값 */
+  /** '20:30' — 최근 공부한 시간대 계산값, 기록이 없으면 '' */
   autoLabel: string;
   times: string[];
   onChange: (next: { auto_time: boolean; times: string[] }) => void;
   showAuto?: boolean;
 }) {
   const c = useColors();
+  // 시트가 열려 있는 동안은 저장된 순서 그대로 + key는 칸 번호 — 휠을 돌려 값이 바뀔 때 행이 다시 만들어지거나
+  // 자리를 옮기면 iOS 시간 휠 팝업이 닫힌다(12/15 실기기). 정렬은 시트를 닫을 때 (예약은 notify-plan이 따로 정렬)
   const sorted = [...times].sort();
-  const set = (list: string[]) => onChange({ auto_time: autoTime, times: [...new Set(list)].sort() });
-  // 새 시간: 마지막 시간 + 1시간, 없으면 20:00
+  const set = (list: string[]) => onChange({ auto_time: autoTime, times: [...new Set(list)] });
+  const close = () => {
+    if (times.some((t, i) => t !== sorted[i])) onChange({ auto_time: autoTime, times: sorted });
+    onClose();
+  };
+  // 새 시간: 가장 늦은 시간 + 1시간, 없으면 20:00
   const next = () => {
     const last = sorted[sorted.length - 1];
     if (!last) return '20:00';
@@ -39,49 +45,49 @@ export function TimesSheet({
   const off = !autoTime && !sorted.length;
 
   return (
-    <Sheet visible={visible} onClose={onClose} title="알림 시간">
+    <Sheet visible={visible} onClose={close} title="알림 시간">
       <View>
         {showAuto && (
           <ListItem
             title="최근 공부한 시간대 (자동)"
             sub={autoLabel}
-            divider={sorted.length > 0}
+            divider={times.length > 0}
             right={
               <Toggle
                 label="최근 공부한 시간대"
                 value={autoTime}
-                onChange={(v) => onChange({ auto_time: v, times: sorted })}
+                onChange={(v) => onChange({ auto_time: v, times })}
               />
             }
           />
         )}
-        {sorted.map((t, i) => (
+        {times.map((t, i) => (
           <View
-            key={`${t}-${i}`}
+            key={i}
             style={{
               minHeight: 56,
               flexDirection: 'row',
               alignItems: 'center',
               gap: 8,
-              borderBottomWidth: i < sorted.length - 1 ? 0.5 : 0,
+              borderBottomWidth: i < times.length - 1 ? 0.5 : 0,
               borderBottomColor: c.line,
             }}
           >
             <T v="item" style={{ flex: 1 }}>
               매일
             </T>
-            <TimePicker value={t} onChange={(v) => set(sorted.map((x, k) => (k === i ? v : x)))} />
-            <IconButton name="minus" label={`${t} 빼기`} color={c.error} onPress={() => set(sorted.filter((_, k) => k !== i))} />
+            <TimePicker value={t} onChange={(v) => set(times.map((x, k) => (k === i ? v : x)))} />
+            <IconButton name="minus" label={`${t} 빼기`} color={c.error} onPress={() => set(times.filter((_, k) => k !== i))} />
           </View>
         ))}
       </View>
-      {sorted.length < MAX_CUSTOM_TIMES ? (
-        <AddRow label="+ 시간 추가" onPress={() => set([...sorted, next()])} />
+      {times.length < MAX_CUSTOM_TIMES ? (
+        <AddRow label="+ 시간 추가" onPress={() => set([...times, next()])} />
       ) : (
         <T v="caption">직접 추가는 {MAX_CUSTOM_TIMES}개까지예요</T>
       )}
       {off && showAuto && <T v="caption">자동도 끄고 시간도 없으면 복습 알림이 오지 않아요 (복습 알림을 끈 것과 같아요)</T>}
-      <T v="caption">공부하지 않은 날은 21시에 한 번 더 알려드려요</T>
+      <T v="caption">공부하지 않은 날은 한 번 더 알려드려요</T>
     </Sheet>
   );
 }

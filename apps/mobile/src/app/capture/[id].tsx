@@ -89,7 +89,7 @@ const POS_KO: Record<string, string> = {
   verb: '동사',
   adjective: '형용사',
   adverb: '부사',
-  phrase: '구',
+  phrase: '어구',
   idiom: '숙어',
   preposition: '전치사',
   conjunction: '접속사',
