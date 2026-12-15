@@ -3,18 +3,16 @@
 //   0-2는 0-1에서 고른 언어마다 한 화면 (plan.md §12-C #1). 상단 "2/5"는 그대로, 뒤로는 앞 언어로
 //   '잘 모르겠어요' → A1에서 시작 + 그 언어 자동으로 맞추기(적응형, §12-I ②)
 //   0-4 '건너뛰기' / 0-5 '시작하기'로 건너뛰면 기본값(최근 공부한 시간대 + 21시 재촉). 단계마다 onboarding_step 이벤트(§13.3)
+//   계정은 0-1 '다음'에서 생김(12/14): 세션이 없으면 루트가 OnboardingStart(0-1)를 먼저 그리고, 여기는 0-2부터
 //   웹(§11.1): 0-1에 브라우저 데이터 안내, 0-4는 알림 없음 안내 + '다음'(건너뛰기와 같음). 웹·Android: 0-5는 '앱에서 바로 저장하기'만
 import { type ReactNode, useState } from 'react';
 import { Platform, Pressable, StyleSheet, View } from 'react-native';
-import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 import {
   Button,
   Card,
-  Checkbox,
   ErrorText,
   ListItem,
-  Logo,
   Page,
   Radio,
   T,
@@ -22,8 +20,10 @@ import {
   useColors,
 } from '@/components/ui';
 import { TimesSheet } from '@/components/NotificationSheets';
+import { FirstTop, Heading, LanguageStep } from '@/components/OnboardingStart';
 import { SaveGuide } from '@/components/SaveGuide';
 import { logEvent } from '@/lib/events';
+import { clearDraftLangs, getDraftLangs } from '@/lib/onboarding-draft';
 import { requestPermission } from '@/lib/notifications';
 import { LANGUAGES, LEVEL_UNKNOWN, LEVELS, languageOf, type NotificationSettings, useProfile } from '@/lib/profile';
 
@@ -35,8 +35,10 @@ const IS_WEB = Platform.OS === 'web';
 
 export default function Onboarding() {
   const { profile, update, saveLanguages } = useProfile();
-  const [step, setStep] = useState(0);
-  const [langs, setLangs] = useState<string[]>(profile.target_lang ? [profile.target_lang] : []);
+  // 계정 전 0-1(OnboardingStart)에서 언어를 골라 왔으면 0-2부터
+  const [draft] = useState(getDraftLangs);
+  const [step, setStep] = useState(draft?.length ? 1 : 0);
+  const [langs, setLangs] = useState<string[]>(draft?.length ? draft : profile.target_lang ? [profile.target_lang] : []);
   const [levels, setLevels] = useState<Record<string, string>>({});
   const [autoSave, setAutoSave] = useState(true);
   const [notify, setNotify] = useState<boolean | null>(null);
@@ -56,9 +58,6 @@ export default function Onboarding() {
     { name: '0-5' },
   ];
   const cur = flow[Math.min(step, flow.length - 1)];
-
-  const toggleLang = (code: string) =>
-    setLangs((ls) => (ls.includes(code) ? ls.filter((x) => x !== code) : [...ls, code]));
 
   const go = (action: 'next' | 'back' | 'skip') => {
     logEvent('onboarding_step', { step: cur.name, action, ...(cur.lang ? { lang: cur.lang } : {}) });
@@ -96,6 +95,7 @@ export default function Onboarding() {
     });
     setSaving(false);
     if (err) return setError(err);
+    clearDraftLangs();
     logEvent('onboarding_completed', { langs: ordered, levels, auto_save: autoSave, notifications: notify, times });
     // onboarded_at이 생기면 루트 Stack.Protected가 탭으로 바꾼다
   };
@@ -108,26 +108,7 @@ export default function Onboarding() {
   const pageFor: Record<(typeof STEP_NAME)[number], { body: ReactNode; footer: ReactNode }> = {
     // 0-1 학습 언어 선택
     '0-1': {
-      body: (
-        <>
-          <Heading title="어떤 언어를 공부하나요?" sub="1개 이상 골라주세요" />
-          <View>
-            {LANGUAGES.map((l) => (
-              <ListItem
-                key={l.code}
-                title={`${l.flag}  ${l.label}`}
-                sub={l.native}
-                selected={langs.includes(l.code)}
-                onPress={() => toggleLang(l.code)}
-                right={<Checkbox checked={langs.includes(l.code)} />}
-              />
-            ))}
-          </View>
-          {IS_WEB && (
-            <T v="caption">로그인 없이 쓰는 계정이라, 브라우저 데이터(쿠키·사이트 데이터)를 지우면 저장한 표현도 사라져요.</T>
-          )}
-        </>
-      ),
+      body: <LanguageStep langs={langs} onChange={setLangs} />,
       footer: <Button title="다음" disabled={!langs.length} onPress={() => go('next')} />,
     },
     // 0-2 레벨 선택 — 언어마다 한 화면
@@ -260,25 +241,6 @@ export default function Onboarding() {
         onChange={(v) => setTimes(v.times)}
       />
     </>
-  );
-}
-
-function FirstTop() {
-  const insets = useSafeAreaInsets();
-  return (
-    <View style={{ paddingTop: insets.top + 16, paddingHorizontal: 20 }}>
-      <Logo />
-    </View>
-  );
-}
-
-function Heading({ title, sub }: { title: string; sub?: string }) {
-  const c = useColors();
-  return (
-    <View style={{ gap: 8 }}>
-      <T v="display">{title}</T>
-      {sub ? <T v="text" style={{ color: c.sub }}>{sub}</T> : null}
-    </View>
   );
 }
 
