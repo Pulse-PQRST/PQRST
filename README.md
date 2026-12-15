@@ -4,7 +4,9 @@
 
 - 학습 언어: 영어 · 스페인어 · 일본어 · 중국어 (뜻 풀이는 한국어)
 - iOS 우선. Android는 공유 시트 없이 앱 안 추가 + 로컬 알림까지
-- 앱 `apps/mobile/` (Expo SDK 58 · React Native · TypeScript · Expo Router) / 백엔드 `supabase/` (Postgres + RLS · 익명 로그인 · Edge Functions · Storage) / AI Anthropic API (`claude-haiku-5-5`) / 복습 스케줄 `ts-fsrs`
+- 앱 `apps/mobile/` (Expo SDK 58 · React Native · TypeScript · Expo Router) /
+- 백엔드 `supabase/` (Postgres + RLS · 익명 로그인 · Edge Functions · Storage) /
+- AI Anthropic API (`claude-haiku-5-5`) / 복습 스케줄 `ts-fsrs`
 - 관리자 웹은 별도 레포 `HYE0NU/PQRST_admin`
 
 자세한 범위·결정은 [`docs/plan.md`](docs/plan.md), DB 구조는 [`docs/schema.md`](docs/schema.md), 앱 개발 메모는 [`apps/mobile/README.md`](apps/mobile/README.md)에 있습니다.
@@ -23,7 +25,6 @@
 | 복습 알림 (F8) | 로컬 알림. 최근 공부 시간대 자동 + 직접 추가 최대 5개, 21시 재촉, 알림 받지 않을 시간 | ✓ | ✓ |
 | 저장 목록 · 설정 (F9) | 목록·정렬·표현 상세·뜻 편집·뜻 추가. 학습 언어 순서, 언어별 레벨, 출제량(5~30), 알림 설정은 계정(DB)에 저장 | ✓ | ✓ |
 
-원격 푸시는 없습니다(무료 Apple 계정). 웹(Expo web) 배포는 12/15에 중단했습니다.
 
 ## 준비물
 
@@ -32,7 +33,7 @@
 - iOS: macOS + Xcode(iOS 시뮬레이터), CocoaPods
 - Android: Android Studio(SDK · 에뮬레이터) + JDK 17, 또는 Expo 계정(EAS 클라우드 빌드)
 
-> Expo Go는 쓰지 않습니다 — 공유 확장이 동작하지 않습니다. 항상 개발 빌드(`expo run:*`)로 실행합니다. `ios/`·`android/`는 생성물이라 커밋하지 않습니다.
+항상 개발 빌드(`expo run:*`)로 실행합니다. `ios/`·`android/`는 생성물이라 커밋하지 않습니다.
 
 ## 개발 환경 변수 (`.env`, `.env.local`)
 
@@ -43,7 +44,8 @@ cp .env.example .env               # 필수 — 팀 공통 값이 이미 들어 
 cp .env.local.example .env.local   # 선택 — 사람마다 다른 값
 ```
 
-두 파일 모두 git에 올라가지 않습니다(`*.example`만 커밋). `.env.local`이 `.env`보다 우선합니다. 값을 바꾼 뒤에는 Metro를 캐시 없이 다시 켭니다: `npx expo start -c`
+두 파일 모두 git에 올라가지 않습니다(`*.example`만 커밋). `.env.local`이 `.env`보다 우선합니다. 
+값을 바꾼 뒤에는 Metro를 캐시 없이 다시 켭니다: `npx expo start -c`
 
 ### `apps/mobile/.env` — 앱이 붙을 Supabase (팀 공통)
 
@@ -59,7 +61,7 @@ cp .env.local.example .env.local   # 선택 — 사람마다 다른 값
   ./apps/mobile/scripts/write-local-env.sh    # supabase status 값으로 apps/mobile/.env를 덮어씀
   supabase functions serve                    # Edge Functions (다른 터미널)
   ```
-- secret 키(`sb_secret_…`)는 절대 `EXPO_PUBLIC_*`로 넣지 않습니다. legacy anon·service_role 키도 쓰지 않습니다.
+- secret 키(`sb_secret_…`)는 절대 `EXPO_PUBLIC_*`로 넣지 않습니다.
 
 ### `apps/mobile/.env.local` — 사람마다 다른 값 (선택)
 
