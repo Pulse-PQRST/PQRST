@@ -76,6 +76,7 @@ function AppStack() {
           <Stack.Screen name="quiz" options={{ presentation: 'fullScreenModal', gestureEnabled: false }} />
           <Stack.Screen name="expression/[id]/index" />
           <Stack.Screen name="expression/[id]/edit" options={{ presentation: 'modal' }} />
+          <Stack.Screen name="expression/[id]/add-sense" options={{ presentation: 'modal' }} />
         </Stack.Protected>
         <Stack.Protected guard={!onboarded}>
           <Stack.Screen name="onboarding" />

@@ -25,11 +25,11 @@ export function QuizSizeSlider({ value, onCommit }: { value: number; onCommit: (
   };
   return (
     <View style={{ flexDirection: 'row', alignItems: 'center', gap: 8, marginTop: 8 }}>
-      <IconButton name="minus" label="출제량 줄이기" onPress={() => step(-1)} disabled={live <= QUIZ_MIN} />
+      <IconButton name="minus" label="하루 문제 개수 줄이기" onPress={() => step(-1)} disabled={live <= QUIZ_MIN} />
       <T v="item" style={{ minWidth: 64, textAlign: 'center', color: c.text }} accessibilityLiveRegion="polite">
         {live}문제
       </T>
-      <IconButton name="plus" label="출제량 늘리기" onPress={() => step(1)} disabled={live >= QUIZ_MAX} />
+      <IconButton name="plus" label="하루 문제 개수 늘리기" onPress={() => step(1)} disabled={live >= QUIZ_MAX} />
       <T v="caption" style={{ flex: 1, textAlign: 'right' }}>
         {QUIZ_MIN}~{QUIZ_MAX}
       </T>

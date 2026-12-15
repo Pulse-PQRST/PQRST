@@ -282,6 +282,21 @@ RPC는 `user_id`를 인자로 받지 않고 부모 행에서 꺼내 씀. 앱이 
 | `llm_cost_daily` | 일·함수·모델·프롬프트 버전별 호출·토큰·비용·지연 |
 | `users` · `user_timeline` | 사용자 요약 · 이벤트+캡처 타임라인 |
 
+### 7.1 관리자 웹(별도 레포 `HYE0NU/PQRST_admin`)이 읽는 것
+
+관리자 웹은 12/15에 개인 레포로 분리됨. 쿼리는 이름을 문자열로 쓰고 타입 생성이 없어서, 아래를 바꾸면 **관리자 웹 빌드는 통과하고 화면을 열 때 깨진다.** 아래 테이블·view의 컬럼을 지우거나 이름을 바꾸는 마이그레이션은 관리자 레포를 먼저 고친 뒤 반영한다. 마이그레이션 SQL은 이 레포에만 둔다.
+
+| 종류 | 이름 | 쓰는 화면 |
+| --- | --- | --- |
+| `admin` view | `daily_overview`, `retention_cohort`, `onboarding_funnel`, `share_funnel`, `capture_stats`, `analysis_errors`, `review_quality`, `sense_edits`, `quiz_stats`, `card_states`, `quiz_sessions_daily`, `notification_settings`, `content_levels`, `top_expressions`, `level_changes`, `llm_cost_daily`, `users`, `user_timeline` · v2(#13 마이그레이션 `20261215120000_admin_views_v2`): `excluded_users`, `saves_daily`, `capture_latency_daily`, `setting_changes` | 오늘 요약·지표·사용자·비용·설정 |
+| public 테이블 (secret 키) | `captures`, `candidates`, `contexts` → `senses`(meaning, cefr_level, grammar, reading) → `expressions`(text, base_form), `llm_calls` | 캡처 목록·상세 |
+| public 테이블 (secret 키) | `events` (`name = 'app_opened'`, `props->>platform`) | 오늘 요약 '플랫폼별' |
+| public 테이블 (secret 키) | `app_settings` (`usd_krw`, `llm_daily_budget_usd`, v2부터 통계 제외·`adaptive_level`) | 비용·설정 |
+| public 테이블 (secret 키) | `llm_prices` (v2, 읽기만) | 비용 가격표 |
+| Storage | `captures` 버킷 (signed URL 5분) | 캡처 상세 이미지 |
+
+- `admin` 스키마는 클라우드 대시보드 Exposed schemas에 들어 있어야 함(로컬은 `supabase/config` 설정)
+
 ---
 
 ## 8. 다음 정리 때 지울 것

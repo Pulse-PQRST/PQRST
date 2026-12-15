@@ -6,15 +6,17 @@
 #
 # 비밀번호는 실행 중에 묻는다 (화면·셸 기록에 안 남게). 이미 있는 이메일이면 비밀번호·인증·role만 맞춘다.
 # 필요한 값: SUPABASE_URL, SUPABASE_SECRET_KEY(sb_secret_…, 서버 전용 — 커밋 금지)
-#   둘 다 없으면 apps/web/.env.local(NEXT_PUBLIC_SUPABASE_URL·SUPABASE_SECRET_KEY)에서 읽는다. 필요: curl, jq
+#   둘 다 없으면 관리자 레포의 .env.local(NEXT_PUBLIC_SUPABASE_URL·SUPABASE_SECRET_KEY)에서 읽는다.
+#   위치: ADMIN_ENV_FILE, 없으면 이 레포 옆의 ../PQRST_admin/.env.local (관리자 웹은 12/15 별도 레포). 필요: curl, jq
 set -euo pipefail
 
 EMAIL="${1:-}"; FLAG="${2:-}"
 [[ "$EMAIL" == *@* ]] || { echo "사용법: $0 <이메일> [--admin]"; exit 1; }
 
 ROOT="$(cd "$(dirname "$0")/../.." && pwd)"
-if [[ -z "${SUPABASE_URL:-}" || -z "${SUPABASE_SECRET_KEY:-}" ]] && [[ -f "$ROOT/apps/web/.env.local" ]]; then
-  set -a; source "$ROOT/apps/web/.env.local"; set +a
+ADMIN_ENV_FILE="${ADMIN_ENV_FILE:-$ROOT/../PQRST_admin/.env.local}"
+if [[ -z "${SUPABASE_URL:-}" || -z "${SUPABASE_SECRET_KEY:-}" ]] && [[ -f "$ADMIN_ENV_FILE" ]]; then
+  set -a; source "$ADMIN_ENV_FILE"; set +a
   SUPABASE_URL="${SUPABASE_URL:-${NEXT_PUBLIC_SUPABASE_URL:-}}"
 fi
 : "${SUPABASE_URL:?SUPABASE_URL 필요 (https://<ref>.supabase.co)}"

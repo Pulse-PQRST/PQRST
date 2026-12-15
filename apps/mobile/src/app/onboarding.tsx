@@ -181,7 +181,7 @@ export default function Onboarding() {
       body: (
         <>
           <Heading title={'복습할 때가 되면\n알려드려요'} />
-          <T v="sub">기본: 최근 공부한 시간대에 1번 + 안 했으면 21시에 한 번 더</T>
+          <T v="sub">기본: 최근 공부한 시간대에 1번 + 안 했으면 한 번 더</T>
           <ListItem
             title="알림 시간 추가"
             sub={times.length ? `매일 ${times.join(' · ')}` : '정해둔 시간에 루틴처럼'}
