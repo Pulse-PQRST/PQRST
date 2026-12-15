@@ -209,8 +209,9 @@ PQRST/
 | --- | --- |
 | 위치 | 별도 개인 레포 `HYE0NU/PQRST_admin`, 개인 Vercel Hobby (12/15 분리 — Hobby는 org private 레포를 Git 연동으로 배포 못 함). 읽는 테이블·view는 `schema.md` §7.1 |
 | 인증 | Supabase 이메일 로그인 + `app_metadata.role = 'admin'`, 아니면 403 |
-| 데이터 | 서버에서만 secret 키로 `admin` 스키마 view 19개를 읽음. secret 키는 브라우저 번들 금지 |
-| 페이지 | `/` 오늘 요약(+ 플랫폼별) · `/metrics/{growth,onboarding,capture,analysis,review,learning,notifications,content}` · `/users` · `/captures` · `/costs` |
+| 데이터 | 서버에서만 secret 키로 `admin` 스키마 view 23개를 읽음(12/15 v2: 통계 제외·H4 퀴즈 잔존·저장·설정 변경). secret 키는 브라우저 번들 금지 |
+| 페이지 | `/` 오늘 요약(+ 확인 필요 알림·플랫폼별) · `/metrics/{growth,onboarding,capture,analysis,review,learning,notifications,content}`(`?days=7·30·90·all`) · `/users`(검색·정렬·필터) · `/captures` · `/costs`(+가격표) · `/settings` |
+| 관리자가 바꾸는 것 | `/settings`: 통계 제외(개발 계정 켬/끔, 사용자별 — 사용자 상세에서도) · 적응형 레벨 수치(`adaptive_level`) · 하루 상한·환율. 모두 `app_settings` |
 | 비용 | 학교 Anthropic Console을 못 봐서 `llm_calls`에 직접 기록, USD·KRW, 하루 상한·환율은 `/costs`에서 설정 |
 | 개인정보 | MVP 기간엔 원문 열람 검토 안 함. 정식 서비스 전 D8·D9와 같이 재검토 |
 | 시각화 | Recharts (BI 도구 안 씀) |
