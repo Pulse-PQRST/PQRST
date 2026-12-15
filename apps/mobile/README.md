@@ -12,6 +12,7 @@ cp .env.local.example .env.local   # (선택) 사람마다 다른 값 — 개발
 | --- | --- | --- | --- |
 | `apps/mobile/.env` | ✗ (example은 ✓) | `EXPO_PUBLIC_SUPABASE_URL`, `EXPO_PUBLIC_SUPABASE_PUBLISHABLE_KEY` — 앱이 붙을 Supabase. 공개값 | 공통. example 그대로, 로컬 Supabase면 `write-local-env.sh` |
 | `apps/mobile/.env.local` | ✗ (example은 ✓) | `EXPO_PUBLIC_DEV_EMAIL`, `EXPO_PUBLIC_DEV_PASSWORD` — 개발용 고정 계정(선택) | 사람마다 |
+| 〃 | 〃 | `APPLE_TEAM_ID` — iOS 서명 팀(Xcode → Settings → Accounts의 Team ID). prebuild 뒤에도 서명 팀 유지(선택) | 사람마다 |
 | `supabase/functions/.env` | ✗ (example은 ✓) | `ANTHROPIC_API_KEY` — 로컬 함수의 분석·채점 | 공통 비밀값, 팀 안에서 전달 |
 | 실행할 때 | — | `APP_VARIANT=<이름>` — 번들 ID 접미사 | 사람마다 |
 

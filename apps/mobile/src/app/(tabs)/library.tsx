@@ -79,6 +79,7 @@ export default function Library() {
       <TopBar title="저장 목록" />
       <ScrollView
         contentContainerStyle={styles.content}
+        contentInsetAdjustmentBehavior="automatic" // 탭 막대 아래 inset (ui.tsx Page 참고)
         keyboardShouldPersistTaps="handled"
         keyboardDismissMode="on-drag"
         refreshControl={

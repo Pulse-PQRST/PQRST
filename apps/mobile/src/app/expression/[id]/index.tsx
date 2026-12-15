@@ -6,7 +6,6 @@ import { useCallback, useState } from 'react';
 import { Pressable, StyleSheet, View } from 'react-native';
 
 import { ask } from '@/lib/ask';
-import { AddSenseSheet } from '@/components/AddSenseSheet';
 import { AddRow, Button, Card, ErrorText, Loading, Page, T, TopBar, useColors } from '@/components/ui';
 import {
   type DetailContext,
@@ -27,7 +26,6 @@ export default function ExpressionScreen() {
   const c = useColors();
   const [data, setData] = useState<ExpressionDetail | null | undefined>(undefined);
   const [error, setError] = useState<string | null>(null);
-  const [adding, setAdding] = useState(false);
   const [deleting, setDeleting] = useState(false);
 
   const load = useCallback(
@@ -104,7 +102,7 @@ export default function ExpressionScreen() {
               contexts={data.contexts.filter((x) => x.sense_id === s.id)}
             />
           ))}
-          <AddRow label="+ 뜻 추가" onPress={() => setAdding(true)} />
+          <AddRow label="+ 뜻 추가" onPress={() => router.push({ pathname: '/expression/[id]/add-sense', params: { id } })} />
         </Card>
 
         <Card style={styles.stats}>
@@ -114,7 +112,6 @@ export default function ExpressionScreen() {
         </Card>
         {error && <ErrorText>{error}</ErrorText>}
       </Page>
-      <AddSenseSheet expressionId={data.id} visible={adding} onClose={() => setAdding(false)} onAdded={load} />
     </>
   );
 }

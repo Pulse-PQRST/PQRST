@@ -64,8 +64,15 @@ export async function reschedule(p: {
   lastStudyDate: string | null;
 }): Promise<number> {
   await Notifications.cancelAllScheduledNotificationsAsync();
-  const perm = await Notifications.getPermissionsAsync();
-  if (!perm.granted || !p.settings.enabled) return 0;
+  if (!p.settings.enabled) return 0;
+  // 권한은 온보딩 0-4에서만 물었다 → 이미 온보딩한 계정으로 새 기기·재설치에 들어오면 한 번도 안 물어서
+  // 설정엔 '켜짐'인데 예약이 0개였음 (12/15 실기기). 이 기기에서 아직 안 물었으면 여기서 묻는다
+  let perm = await Notifications.getPermissionsAsync();
+  if (!perm.granted && perm.status === 'undetermined') {
+    await requestPermission();
+    perm = await Notifications.getPermissionsAsync();
+  }
+  if (!perm.granted) return 0;
 
   const autoTime = p.settings.auto_time ? ((await recentStudyTime()) ?? DEFAULT_STUDY_TIME) : DEFAULT_STUDY_TIME;
   const plan = planNotifications({
