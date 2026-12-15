@@ -72,6 +72,7 @@ APP_VARIANT=hyeonu npx expo run:ios --device <UDID> --configuration Release   # 
 
 ## Android APK
 - `eas build -p android --profile preview` → 설치 링크 (Expo 계정 로그인 필요, 무료 대기열)
+- `.env`는 EAS에 올라가지 않음 → 처음 한 번 `EXPO_PUBLIC_SUPABASE_*`를 EAS 환경변수로 (루트 `README.md` Android 절)
 - 공유 시트 없음, 로컬 알림 있음 (Android 13+는 0-4에서 권한 요청)
 
 ## 개발용 고정 계정
