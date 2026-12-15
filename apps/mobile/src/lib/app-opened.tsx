@@ -1,4 +1,4 @@
-// H1 `app_opened{from: notification · share · direct}` (plan.md §9) + 알림을 누르면 퀴즈로
+// H1 `app_opened{from: notification · share · direct}` + 알림을 누르면 퀴즈로
 import * as Linking from 'expo-linking';
 import * as Notifications from 'expo-notifications';
 import { router } from 'expo-router';

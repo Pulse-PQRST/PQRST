@@ -11,7 +11,7 @@ if (!url || !publishableKey) {
   );
 }
 
-// 새 키(sb_publishable_…)만 쓴다. legacy anon 키 금지 (CLAUDE.md)
+// 새 키(sb_publishable_…)만 쓴다. legacy anon 키 금지
 export const supabase = createClient(url, publishableKey, {
   auth: {
     storage: AsyncStorage,

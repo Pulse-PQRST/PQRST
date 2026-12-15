@@ -1,7 +1,7 @@
 // POST /capture — 공유 시트·앱 안 입력 1건을 받아 captures 행을 만들고 202로 바로 응답한다.
-// 분석(analyze)은 응답 뒤 백그라운드에서 돈다 (plan.md §3).
+// 분석(analyze)은 응답 뒤 백그라운드에서 돈다.
 //
-// 인증 (CLAUDE.md: 새 키는 apikey 헤더, 호출자는 코드에서 확인) — 둘 다 apikey: <publishable> 필수
+// 인증 (호출자는 코드에서 확인) — 둘 다 apikey: <publishable> 필수
 //   - 앱 안:     + Authorization: Bearer <사용자 JWT>   → source in_app_text · in_app_image
 //   - 공유 시트: + X-Capture-Token: pqc_…               → source share_text · share_image
 //
@@ -29,7 +29,7 @@ const SHARE_SOURCES: Source[] = ["share_text", "share_image"];
 const IN_APP_SOURCES: Source[] = ["in_app_text", "in_app_image"];
 const UUID_RE = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
 
-/** index.ts가 @supabase/server로 확인한 결과 */
+/** index.ts가 확인한 호출자 */
 export type Auth = { mode: "user"; userId: string } | { mode: "publishable" };
 
 export interface CaptureRow {
@@ -42,7 +42,7 @@ export interface CaptureRow {
   source_app: string | null;
 }
 
-/** DB·Storage·백그라운드 작업. 테스트에선 가짜로 바꾼다. */
+/** 테스트에선 가짜로 바꾼다 */
 export interface CaptureDeps {
   findActiveToken(tokenHash: string): Promise<{ id: string; user_id: string } | null>;
   /** undefined = profiles 행 없음, null = 온보딩 전 */
@@ -54,7 +54,6 @@ export interface CaptureDeps {
   logEvent(userId: string, name: string, props: Record<string, unknown>): Promise<void>;
   touchToken(tokenId: string): Promise<void>;
   startAnalysis(captureId: string): Promise<void>;
-  /** 응답 뒤에도 계속 돌릴 작업 (EdgeRuntime.waitUntil) */
   background(task: Promise<unknown>): void;
   newId(): string;
 }
@@ -126,7 +125,7 @@ export async function handleCapture(req: Request, auth: Auth, deps: CaptureDeps)
       throw e;
     }
 
-    // 6. 응답 뒤 작업: 분석, 토큰 사용 시각, H1 이벤트
+    // 6. 응답 뒤 작업: 분석, 토큰 사용 시각, share_sent 이벤트
     deps.background(deps.startAnalysis(id));
     if (tokenId) deps.background(deps.touchToken(tokenId));
     if (SHARE_SOURCES.includes(input.source)) {

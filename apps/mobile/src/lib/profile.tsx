@@ -1,11 +1,11 @@
 // profiles 행 + 학습 언어(user_languages) — 앱 전체에서 같이 쓴다
-//   마이그레이션 v2·plan.md §12-C: 학습 언어 목록·순서·언어별 레벨·출제량·쉬운 단어 가리기를 기기 대신 DB에 (익명 계정에
-//   정식 로그인을 연결해도 같은 user id라 이어짐). profiles.level은 v2부터 안 씀 — 레벨은 user_languages
+//   학습 언어 목록·순서·언어별 레벨·출제량·쉬운 단어 가리기는 기기 대신 DB에 (익명 계정에 정식 로그인을 연결해도
+//   같은 user id라 이어짐). profiles.level은 안 씀 — 레벨은 user_languages
 import { createContext, type ReactNode, useCallback, useContext, useEffect, useState } from 'react';
 
 import { supabase } from './supabase';
 
-/** profiles.notification_settings (schema.md §7 v2 모양, plan.md §12-D) */
+/** profiles.notification_settings (v2 모양) */
 export interface NotificationSettings {
   enabled: boolean;
   skipped: boolean;
@@ -193,7 +193,7 @@ export function useProfile() {
 }
 
 // 0-1 학습 언어 (Figma: 영·서·일·중). short = 홈 우상단 언어 칩
-// flag: MVP는 언어마다 하나로 고정 (영어 🇺🇸 · 스페인어 🇪🇸, plan.md §12-B #12)
+// flag: MVP는 언어마다 하나로 고정 (영어 🇺🇸 · 스페인어 🇪🇸)
 export const LANGUAGES: { code: string; label: string; native: string; short: string; flag: string }[] = [
   { code: 'en', label: '영어', native: 'English', short: 'EN', flag: '🇺🇸' },
   { code: 'es', label: '스페인어', native: 'Español', short: 'ES', flag: '🇪🇸' },
@@ -201,7 +201,7 @@ export const LANGUAGES: { code: string; label: string; native: string; short: st
   { code: 'zh', label: '중국어', native: '中文', short: 'ZH', flag: '🇨🇳' },
 ];
 
-// 0-2 레벨 — 화면에는 4단계 + '잘 모르겠어요'(→ A1에서 시작 + 적응형, §12-I ②). DB는 CEFR 코드 그대로
+// 0-2 레벨 — 화면에는 4단계 + '잘 모르겠어요'(→ A1에서 시작 + 적응형). DB는 CEFR 코드 그대로
 export const LEVELS: { code: string; label: string; sub: string }[] = [
   { code: 'A1', label: '입문', sub: '인사·기본 단어' },
   { code: 'A2', label: '초급', sub: '간단한 일상 회화' },

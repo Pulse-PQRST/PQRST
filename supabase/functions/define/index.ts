@@ -1,4 +1,4 @@
-// POST /define  { expression, sentence?, lang }  — 5-4 직접 입력에서 후보에 없는 표현의 뜻을 채운다 (plan.md §12-H #19)
+// POST /define  { expression, sentence?, lang }  — 직접 입력에서 후보에 없는 표현의 뜻을 채운다
 //   → 200 { expression, base_form, meaning, details: {reading, cefr, grammar, tip, pos} }
 //   앱은 결과를 고칠 수 있게 보여주고, /confirm에 senses[].details로 넘긴다. 실패(422·502)면 앱이 뜻을 직접 받는다.
 //   인증: apikey(publishable) + Authorization: Bearer <사용자 JWT>

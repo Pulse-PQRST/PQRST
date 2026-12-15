@@ -21,19 +21,17 @@ const SessionContext = createContext<{
   start: async () => null,
 });
 
-// 개발용 고정 계정 (plan.md §0, 12/14): apps/mobile/.env.local에 EXPO_PUBLIC_DEV_EMAIL·EXPO_PUBLIC_DEV_PASSWORD가 있으면
-//   익명 대신 그 계정으로 로그인 → 앱을 지우고 다시 깔거나 시뮬레이터·브라우저를 바꿔도 같은 사용자·같은 기록.
-//   계정은 Supabase 대시보드 Authentication → Add user(Auto Confirm)로 사람마다 하나.
-//   .env.local은 git·EAS 업로드에서 빠지고 Vercel엔 넣지 않으므로 배포본(웹·APK)은 지금처럼 익명만.
+// 개발용 고정 계정: apps/mobile/.env.local에 EXPO_PUBLIC_DEV_EMAIL·EXPO_PUBLIC_DEV_PASSWORD가 있으면
+//   익명 대신 그 계정으로 로그인 → 재설치·기기를 바꿔도 같은 사용자. 계정은 Supabase 대시보드에서 사람마다 하나.
+//   .env.local은 git·EAS 업로드에서 빠지므로 배포본은 익명만.
 const DEV_EMAIL = process.env.EXPO_PUBLIC_DEV_EMAIL?.trim().toLowerCase() || null;
 const DEV_PASSWORD = process.env.EXPO_PUBLIC_DEV_PASSWORD || null;
 export const DEV_ACCOUNT = DEV_EMAIL && DEV_PASSWORD ? DEV_EMAIL : null;
 
 /**
  * 저장된 세션이 있으면 그대로, 개발 계정이 설정돼 있으면 그 계정으로 로그인.
- * 그 밖에는 계정을 바로 만들지 않고 'none' — 사람이 온보딩 0-1에서 '다음'을 누를 때 start()로 익명 계정을 만든다.
- *   (12/14) 페이지를 열자마자 익명 로그인하던 때는 Vercel 미리보기 배포를 여는 헤드리스 브라우저·바로 나간 방문자마다
- *   빈 익명 계정이 생겼음. 웹·iOS·Android 같은 규칙: 첫 행동을 해야 계정이 생김
+ * 그 밖에는 계정을 바로 만들지 않고 'none' — 온보딩 0-1에서 '다음'을 누를 때 start()로 익명 계정을 만든다
+ * (열자마자 만들면 봇·바로 나간 방문자마다 빈 계정이 생김)
  */
 export function SessionProvider({ children }: { children: ReactNode }) {
   const [state, setState] = useState<SessionState>({ status: 'loading' });
@@ -46,7 +44,7 @@ export function SessionProvider({ children }: { children: ReactNode }) {
       const { data, error } = await supabase.auth.getSession();
       if (cancelled) return;
       const current = data.session;
-      // 개발 계정이 설정돼 있는데 다른 사용자(예: 예전 익명 세션)로 들어와 있으면 개발 계정으로 바꿈
+      // 개발 계정이 설정돼 있는데 다른 사용자(예: 익명 세션)로 들어와 있으면 개발 계정으로 바꿈
       if (current && (!DEV_ACCOUNT || current.user.email?.toLowerCase() === DEV_ACCOUNT)) {
         return setState({ status: 'ready', session: current });
       }

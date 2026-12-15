@@ -18,7 +18,7 @@ export interface QuizItem {
     instruction?: string;
     context?: string;
     reading?: string;
-    /** 플래시카드 앞면 예문 — 저장 뒤 백그라운드에서 붙음 (#28, questions [F6] 추천안 ②) */
+    /** 플래시카드 앞면 예문 — 저장 뒤 백그라운드에서 붙음 */
     example?: string;
     example_translation?: string;
   };
@@ -52,11 +52,7 @@ export async function fetchTodayQuiz(limit = QUIZ_LIMIT): Promise<QuizItem[]> {
   return (data ?? []) as QuizItem[];
 }
 
-export async function countDueToday(): Promise<number> {
-  return (await fetchTodayQuiz(50)).length;
-}
-
-/** 기기 기준 오늘 날짜 (streak는 사용자 날짜로, schema.md quiz_sessions.local_date) */
+/** 기기 기준 오늘 날짜 (streak는 사용자 날짜로 — quiz_sessions.local_date) */
 export function localDate(d = new Date()): string {
   const p = (n: number) => String(n).padStart(2, '0');
   return `${d.getFullYear()}-${p(d.getMonth() + 1)}-${p(d.getDate())}`;
@@ -98,7 +94,7 @@ export interface SessionSummary {
   composed_count: number;
   correct_count: number;
   streak_days: number;
-  /** 적응형 레벨 평가 결과 (v3 complete_quiz_session → evaluate_level). 바뀌었으면 홈에서 토스트 (level-notice.ts) */
+  /** 적응형 레벨 평가 결과 (complete_quiz_session → evaluate_level). 바뀌었으면 홈에서 토스트 (level-notice.ts) */
   level?: { changed: boolean; reason?: string; from?: string; to?: string };
 }
 

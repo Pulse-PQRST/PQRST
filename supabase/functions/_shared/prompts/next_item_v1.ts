@@ -1,4 +1,4 @@
-// 다음 AI 문제 생성 v1 (effort low) — AI 예문 빈칸·작문(c·e)을 풀고 나면 같은 유형 다음 문제를 미리 만든다 (plan.md §3.2 1안)
+// 다음 AI 문제 생성 v1 (effort low) — AI 예문 빈칸·작문(c·e)을 풀고 나면 같은 유형 다음 문제를 미리 만든다
 import { LANG_NAMES } from "./extract_v1.ts";
 
 export const PROMPT_VERSION = "next-item-v1";

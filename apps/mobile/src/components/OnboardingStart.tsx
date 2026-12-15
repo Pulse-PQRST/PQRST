@@ -1,6 +1,6 @@
 // 온보딩 0-1을 계정 없이 그리는 화면 (session.tsx status 'none')
 //   '다음'을 누르면 그때 익명 계정을 만들고(start), 고른 언어를 넘겨 onboarding 0-2부터 이어간다.
-//   봇·바로 나간 방문자는 '다음'을 누르지 않으니 계정이 생기지 않음 (12/14)
+//   봇·바로 나간 방문자는 '다음'을 누르지 않으니 계정이 생기지 않음
 //   0-1 화면 모양은 onboarding.tsx와 같은 LanguageStep을 쓴다
 import { useState } from 'react';
 import { Platform, View } from 'react-native';

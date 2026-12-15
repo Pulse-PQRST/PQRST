@@ -1,4 +1,4 @@
-// 웹: app_opened{from: direct} (plan.md §9·§11.1) — 알림·공유로 열리는 경우가 없어서 처음 열 때와 탭이 다시 보일 때만
+// 웹: app_opened{from: direct} — 알림·공유로 열리는 경우가 없어서 처음 열 때와 탭이 다시 보일 때만
 import { useEffect } from 'react';
 
 import { logEvent } from './events';

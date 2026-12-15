@@ -1,6 +1,5 @@
 // '+ 뜻 추가' — 9-3 상세·9-4 편집에서 여는 iOS 기본 모달(편집과 같은 presentation: 'modal')
-//   12/15 실기기: 원래 RN Modal 시트였는데 키보드와 올라오는 속도가 제각각이고 손잡이를 끌 수 없었음 →
-//   편집 화면처럼 시스템 모달로(아래로 끌어 닫기, 입력칸이 위라 키보드와 안 겹침)
+//   RN Modal 시트가 아니라 시스템 모달 — 아래로 끌어 닫을 수 있고, 입력칸이 위라 키보드와 안 겹침
 //   '추가'를 누르면 바로 저장(add_sense RPC). 닫히면 상세·편집이 다시 불러옴(useFocusEffect)
 import { router, useLocalSearchParams } from 'expo-router';
 import { useState } from 'react';

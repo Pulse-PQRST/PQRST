@@ -1,10 +1,10 @@
 // F0 온보딩 (Figma 0-1 ~ 0-5) — 학습 언어(여러 개) · 언어별 레벨 · 자동 저장 · 알림 · 공유 방법
 //   0-1은 로고만, 0-2부터 TopBar(뒤로 + "n/5"). 각 단계 '다음'은 아래 고정 버튼
-//   0-2는 0-1에서 고른 언어마다 한 화면 (plan.md §12-C #1). 상단 "2/5"는 그대로, 뒤로는 앞 언어로
-//   '잘 모르겠어요' → A1에서 시작 + 그 언어 자동으로 맞추기(적응형, §12-I ②)
-//   0-4 '건너뛰기' / 0-5 '시작하기'로 건너뛰면 기본값(최근 공부한 시간대 + 21시 재촉). 단계마다 onboarding_step 이벤트(§13.3)
-//   계정은 0-1 '다음'에서 생김(12/14): 세션이 없으면 루트가 OnboardingStart(0-1)를 먼저 그리고, 여기는 0-2부터
-//   웹(§11.1): 0-1에 브라우저 데이터 안내, 0-4는 알림 없음 안내 + '다음'(건너뛰기와 같음). 웹·Android: 0-5는 '앱에서 바로 저장하기'만
+//   0-2는 0-1에서 고른 언어마다 한 화면. 상단 "2/5"는 그대로, 뒤로는 앞 언어로
+//   '잘 모르겠어요' → A1에서 시작 + 그 언어 자동으로 맞추기(적응형)
+//   0-4 '건너뛰기' / 0-5 '시작하기'로 건너뛰면 기본값(최근 공부한 시간대 + 21시 재촉). 단계마다 onboarding_step 이벤트
+//   계정은 0-1 '다음'에서 생김: 세션이 없으면 루트가 OnboardingStart(0-1)를 먼저 그리고, 여기는 0-2부터
+//   웹: 0-1에 브라우저 데이터 안내, 0-4는 알림 없음 안내 + '다음'(건너뛰기와 같음). 웹·Android: 0-5는 '앱에서 바로 저장하기'만
 import { type ReactNode, useState } from 'react';
 import { Platform, Pressable, StyleSheet, View } from 'react-native';
 
@@ -30,7 +30,7 @@ import { LANGUAGES, LEVEL_UNKNOWN, LEVELS, languageOf, type NotificationSettings
 /** 화면 이름 (이벤트 step) — 레벨은 언어마다 '0-2' */
 const STEP_NAME = ['0-1', '0-2', '0-3', '0-4', '0-5'] as const;
 
-/** 웹은 로컬 알림 없음 (plan.md §11.1) */
+/** 웹은 로컬 알림 없음 */
 const IS_WEB = Platform.OS === 'web';
 
 export default function Onboarding() {
@@ -157,7 +157,7 @@ export default function Onboarding() {
       ),
       footer: <Button title="다음" onPress={() => go('next')} />,
     },
-    // 0-4 알림 권한 — 밤 무음 기본 없음(§12-D), 시간은 여러 개
+    // 0-4 알림 권한 — 밤 무음 기본 없음, 시간은 여러 개
     '0-4': IS_WEB
       ? {
           body: (

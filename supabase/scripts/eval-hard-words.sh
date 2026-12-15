@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# 고난도 표현 추출 확인 (H2 보조) — 익명 사용자 1명을 만들어 어려운 단어·숙어가 든 문장을 /capture로 보낸다.
+# 고난도 표현 추출 확인 — 익명 사용자 1명을 만들어 어려운 단어·숙어가 든 문장을 /capture로 보낸다.
 #   결과(후보·뜻·난이도)는 DB에서 확인: 마지막에 찍히는 user id로 captures·candidates 조회
 #   SUPABASE_URL=… SUPABASE_PUBLISHABLE_KEY=… ./supabase/scripts/eval-hard-words.sh
 #   (apps/mobile/.env를 쓰려면: set -a; . apps/mobile/.env; set +a; SUPABASE_URL=$EXPO_PUBLIC_SUPABASE_URL SUPABASE_PUBLISHABLE_KEY=$EXPO_PUBLIC_SUPABASE_PUBLISHABLE_KEY …)

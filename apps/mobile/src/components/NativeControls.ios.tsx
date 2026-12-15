@@ -1,7 +1,5 @@
-// iOS 기본 컨트롤 (SwiftUI, @expo/ui) — plan.md §12-C #5·§12-D·§12-E 추천안 ①  · 웹·Android는 NativeControls.tsx (§11.1)
-//   출제량 슬라이더(5~30, 5 단위) · 시간 고르기(5분 단위). 순서 바꾸기 목록은 DragList.tsx(끌기 핸들)로 옮김
-//   @expo/ui는 이미 의존성(새 네이티브 모듈 없음). 화면은 이 파일의 컴포넌트만 쓰게 해서, 안 맞으면 여기만 바꾼다
-//   (시뮬레이터 확인 전: 대안은 gesture-handler + reanimated 직접 구현 / @react-native-community/datetimepicker)
+// iOS 기본 컨트롤 (SwiftUI, @expo/ui) — 웹·Android는 NativeControls.tsx
+//   출제량 슬라이더(5~30, 5 단위) · 시간 고르기(5분 단위). 화면은 이 파일의 컴포넌트만 쓰게 해서, 안 맞으면 여기만 바꾼다
 import { DatePicker, Host, Slider } from '@expo/ui/swift-ui';
 import { labelsHidden } from '@expo/ui/swift-ui/modifiers';
 import { useState } from 'react';

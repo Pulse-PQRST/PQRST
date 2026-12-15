@@ -1,4 +1,4 @@
-// 퀴즈 한 문제 채점 (F6) — plan.md §2: 정답/오답 2단계, 악센트·띄어쓰기 차이는 정답 + 올바른 표기 표시
+// 퀴즈 한 문제 채점 (F6) — 정답/오답 2단계, 악센트·띄어쓰기 차이는 정답 + 올바른 표기 표시
 //   플래시카드: 사용자 자가 평가 그대로 (judged_by self)
 //   빈칸: 규칙(looseKey) → 안 맞으면 Haiku low (judged_by llm)
 //   작문: Haiku low (정답 여부 + 피드백 + 고친 문장). LLM 실패 시 표현이 들어 있으면 정답으로 (judged_by rule)
@@ -38,7 +38,6 @@ export interface GradeContext {
   lang: string;
   /** 뜻의 읽기 (ja 가나 · zh 병음) — 읽기로 맞힌 답에 원래 표기를 같이 보여줄 때 */
   reading?: string | null;
-  /** llm_calls 기록용 */
   userId?: string | null;
 }
 
@@ -76,7 +75,7 @@ export function parseGradeRequest(body: unknown): GradeRequest {
 }
 
 /**
- * 규칙 채점 — 악센트·대소문자·띄어쓰기·문장부호·전각/반각 무시 (§14.3)
+ * 규칙 채점 — 악센트·대소문자·띄어쓰기·문장부호·전각/반각 무시
  *   ja: 가타카나 = 히라가나, accepted에 읽기(reading)가 들어 있으면 가나로 쓴 답도 정답
  *   zh: 병음 답은 성조 무시 (xíng = xing2 = xing)
  */
@@ -108,6 +107,18 @@ export async function judge(ctx: GradeContext, req: GradeRequest, claude: CallCl
   }
 
   const answer = req.answer_text ?? "";
+  const ask = async (input: gradeP.GradeInput, schema: Record<string, unknown>, maxTokens: number) => {
+    const res = await claude!({
+      system: gradeP.buildSystem(input),
+      content: [{ type: "text", text: gradeP.buildUserText(input) }],
+      schema,
+      effort: "low",
+      maxTokens,
+      log: { fn: "grade", userId: ctx.userId ?? null, promptVersion: gradeP.PROMPT_VERSION },
+    });
+    // deno-lint-ignore no-explicit-any
+    return res.json as any;
+  };
   const verdict = (ok: boolean, by: Verdict["judged_by"], extra: Partial<Verdict> = {}): Verdict => ({
     is_correct: ok,
     rating: ok ? Rating.Good : Rating.Again,
@@ -133,26 +144,20 @@ export async function judge(ctx: GradeContext, req: GradeRequest, claude: CallCl
     }
     if (!claude) return verdict(false, "rule");
     try {
-      const input: gradeP.GradeInput = {
-        kind: "cloze",
-        targetLang: ctx.lang,
-        expression: ctx.expression,
-        meaning: ctx.meaning,
-        prompt: String(item.prompt.sentence ?? ""),
-        modelAnswer: item.model_answer,
-        accepted: item.accepted_answers,
-        answer,
-      };
-      const res = await claude({
-        system: gradeP.buildSystem(input),
-        content: [{ type: "text", text: gradeP.buildUserText(input) }],
-        schema: gradeP.CLOZE_SCHEMA,
-        effort: "low",
-        maxTokens: 2000,
-        log: { fn: "grade", userId: ctx.userId ?? null, promptVersion: gradeP.PROMPT_VERSION },
-      });
-      // deno-lint-ignore no-explicit-any
-      const j = res.json as any;
+      const j = await ask(
+        {
+          kind: "cloze",
+          targetLang: ctx.lang,
+          expression: ctx.expression,
+          meaning: ctx.meaning,
+          prompt: String(item.prompt.sentence ?? ""),
+          modelAnswer: item.model_answer,
+          accepted: item.accepted_answers,
+          answer,
+        },
+        gradeP.CLOZE_SCHEMA,
+        2000,
+      );
       return verdict(j?.correct === true, "llm", {
         correct_answer: typeof j?.correct_answer === "string" && j.correct_answer ? j.correct_answer : undefined,
         feedback: j?.feedback ? { text: String(j.feedback) } : null,
@@ -162,33 +167,26 @@ export async function judge(ctx: GradeContext, req: GradeRequest, claude: CallCl
     }
   }
 
-  // 작문
-  // LLM이 없거나 실패했을 때만: 표현의 단어(어간 앞부분)가 답에 들어 있으면 정답으로
-  const answerKey = looseKey(answer);
+  // 작문 — LLM이 없거나 실패했을 때만: 표현의 단어(어간 앞부분)가 답에 들어 있으면 정답으로
+  const ansKey = looseKey(answer);
   const containsExpr = ctx.expression.split(/\s+/).filter((w) => looseKey(w).length >= 3)
-    .every((w) => answerKey.includes(looseKey(w).slice(0, Math.min(4, looseKey(w).length))));
+    .every((w) => ansKey.includes(looseKey(w).slice(0, Math.min(4, looseKey(w).length))));
   if (!claude) return verdict(containsExpr, "rule");
   try {
-    const input: gradeP.GradeInput = {
-      kind: "compose",
-      targetLang: ctx.lang,
-      expression: ctx.expression,
-      meaning: ctx.meaning,
-      prompt: String(item.prompt.instruction ?? ""),
-      modelAnswer: item.model_answer,
-      accepted: [],
-      answer,
-    };
-    const res = await claude({
-      system: gradeP.buildSystem(input),
-      content: [{ type: "text", text: gradeP.buildUserText(input) }],
-      schema: gradeP.COMPOSE_SCHEMA,
-      effort: "low",
-      maxTokens: 3000,
-      log: { fn: "grade", userId: ctx.userId ?? null, promptVersion: gradeP.PROMPT_VERSION },
-    });
-    // deno-lint-ignore no-explicit-any
-    const j = res.json as any;
+    const j = await ask(
+      {
+        kind: "compose",
+        targetLang: ctx.lang,
+        expression: ctx.expression,
+        meaning: ctx.meaning,
+        prompt: String(item.prompt.instruction ?? ""),
+        modelAnswer: item.model_answer,
+        accepted: [],
+        answer,
+      },
+      gradeP.COMPOSE_SCHEMA,
+      3000,
+    );
     return verdict(j?.correct === true, "llm", {
       correct_answer: item.model_answer,
       feedback: {
@@ -201,9 +199,7 @@ export async function judge(ctx: GradeContext, req: GradeRequest, claude: CallCl
   }
 }
 
-// ---------------------------------------------------------------------------
-// DB
-// ---------------------------------------------------------------------------
+// --- DB ---
 export async function loadContext(admin: SupabaseClient, userId: string, req: GradeRequest): Promise<GradeContext> {
   const { data: item, error } = await admin.from("quiz_items")
     .select("id, type, sense_id, prompt, accepted_answers, model_answer, status")
@@ -251,7 +247,7 @@ export async function applyVerdict(
       rating: v.rating,
       is_correct: v.is_correct,
       judged_by: v.judged_by,
-      // D9: 빈칸·작문 답 원문 (MVP 기간 한정), 플래시카드는 null
+      // 빈칸·작문 답 원문 (MVP 기간 한정), 플래시카드는 null
       answer_text: ctx.item.type === "flashcard" ? null : req.answer_text,
       feedback: v.feedback,
       fsrs_log: r.log,
@@ -278,7 +274,7 @@ export async function generateNextItem(
 
   const { data: prev } = await admin.from("quiz_items").select("prompt")
     .eq("sense_id", ctx.item.sense_id).eq("type", type).order("created_at", { ascending: false }).limit(5);
-  // 레벨은 그 언어의 user_languages (적응형 레벨 반영, §12-I ②), 없으면 profiles.level
+  // 레벨은 그 언어의 user_languages (적응형 레벨), 없으면 profiles.level
   const [{ data: ul }, { data: profile }] = await Promise.all([
     admin.from("user_languages").select("level").eq("user_id", userId).eq("lang", ctx.lang).maybeSingle(),
     admin.from("profiles").select("level").eq("id", userId).single(),

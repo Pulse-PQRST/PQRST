@@ -1,4 +1,4 @@
--- 마이그레이션 v3 테스트 (plan.md §14.4·14.5) — 실패하면 psql이 0이 아닌 코드로 끝난다. 전부 rollback.
+-- 마이그레이션 v3 테스트 — 실패하면 psql이 0이 아닌 코드로 끝난다. 전부 rollback.
 --   psql "$DB_URL" -v ON_ERROR_STOP=1 -f supabase/tests/db/v3.sql
 \set ON_ERROR_STOP 1
 \o /dev/null
@@ -241,7 +241,7 @@ select pg_temp.check('user delete cascades everything',
   + (select count(*) from public.contexts where user_id = 'aaaaaaaa-0000-0000-0000-000000000001')
   + (select count(*) from public.captures where user_id = 'aaaaaaaa-0000-0000-0000-000000000001') = 0);
 
--- ---------------- LLM 비용: 가격표로 cost_usd 자동 · 하루 상한 (§13.3) ----------------
+-- ---------------- LLM 비용: 가격표로 cost_usd 자동 · 하루 상한 ----------------
 set local role service_role;
 insert into public.llm_calls (fn, model, input_tokens, output_tokens, cache_read_tokens, ok)
   values ('analyze', 'claude-haiku-5-5', 2000, 1000, 1000, true);

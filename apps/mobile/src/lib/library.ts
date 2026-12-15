@@ -1,4 +1,4 @@
-// F9 저장 목록 — 표현 → 뜻 → 문맥 (schema.md D1). "N번 저장함" = 문맥을 캡처 단위로 묶은 수 (D4, plan.md §12-A #23)
+// F9 저장 목록 — 표현 → 뜻 → 문맥. "N번 저장함" = 문맥을 캡처 단위로 묶은 수
 //   9-1 오른쪽 '내일·3일 후' = 뜻 카드 중 가장 빠른 다음 복습(cards.due)
 import { genderLabel, type Grammar } from './lang';
 import { supabase } from './supabase';
@@ -39,12 +39,12 @@ function cardsOf(s: SenseRow) {
   return Array.isArray(s.cards) ? s.cards : [s.cards];
 }
 
-// contexts는 senses 아래에서 가져온다 — v3부터 contexts에는 expression_id가 없고 뜻을 거쳐 찾음 (plan.md §14.4)
+// contexts는 senses 아래에서 가져온다 — contexts에는 expression_id가 없고 뜻을 거쳐 찾음
 //   앱에서 표현 단위로 펼침. 이 select는 supabase/scripts/smoke-capture.sh의 '앱 select' 단계가 그대로 읽어 호출한다
 export const LIST_COLUMNS =
   'id, text, base_form, created_at, updated_at, senses(id, meaning, grammar, reading, pos, deleted_at, cards(due, reps), contexts(id, capture_id, sentence, saved_at))';
 
-/** 뜻별 문맥을 표현 단위로 — 최근 저장이 먼저. 지운 뜻의 문맥도 'N번 저장함'에 들어간다(지금까지와 같음) */
+/** 뜻별 문맥을 표현 단위로 — 최근 저장이 먼저. 지운 뜻의 문맥도 'N번 저장함'에 들어간다 */
 function flattenContexts<C extends { saved_at: string }>(senses: { contexts: C[] | null }[]): C[] {
   return senses.flatMap((s) => s.contexts ?? []).sort((a, b) => b.saved_at.localeCompare(a.saved_at));
 }
@@ -76,7 +76,7 @@ export async function fetchLibrary(lang: string): Promise<LibraryExpression[]> {
 
 export const RECENT_LIMIT = 5;
 
-/** 홈 '최근 저장' 5개 + '전체 보기' (plan.md §12-A #11) */
+/** 홈 '최근 저장' 5개 + '전체 보기' */
 export async function fetchRecent(lang: string, limit = RECENT_LIMIT): Promise<LibraryExpression[]> {
   const { data, error } = await supabase
     .from('expressions')
@@ -168,7 +168,7 @@ const POS: Record<string, string> = {
   idiom: '숙어',
   expression: '표현',
 };
-/** '명사 · 여성' — 성은 grammar.gender (v3) */
+/** '명사 · 여성' — 성은 grammar.gender */
 export function posLabel(pos: string | null, grammar?: Grammar | null): string | null {
   const g = genderLabel(grammar);
   if (!pos) return g;
@@ -213,7 +213,7 @@ export interface ExpressionDetail {
   contexts: DetailContext[];
 }
 
-// 목록과 같은 이유로 contexts는 senses 아래에서 (plan.md §12-A #4, §14.4)
+// 목록과 같은 이유로 contexts는 senses 아래에서
 export const DETAIL_COLUMNS =
   'id, text, base_form, kind, lang, created_at, ' +
   'senses(id, meaning, grammar, reading, tip, pos, cefr_level, created_by, created_at, deleted_at, cards(due, reps), ' +
@@ -260,7 +260,7 @@ export async function fetchExpression(id: string): Promise<ExpressionDetail | nu
   };
 }
 
-/** 뜻 추가 — add_sense RPC 한 번에 뜻 + 카드 + 플래시카드 + (예문이 있으면) 문맥 (v3: 앱은 contexts에 직접 못 씀) */
+/** 뜻 추가 — add_sense RPC 한 번에 뜻 + 카드 + 플래시카드 + (예문이 있으면) 문맥 (앱은 contexts에 직접 못 씀) */
 export async function addSense(expressionId: string, meaning: string, example?: string): Promise<string> {
   const { data, error } = await supabase.rpc('add_sense', {
     p_expression_id: expressionId,
@@ -276,7 +276,7 @@ export async function updateSenseMeaning(id: string, meaning: string) {
   if (error) throw error;
 }
 
-/** soft delete — 퀴즈 조회에서 빠진다 (schema.md §5) */
+/** soft delete — 퀴즈 조회에서 빠진다 */
 export async function deleteExpression(id: string) {
   const { error } = await supabase.from('expressions').update({ deleted_at: new Date().toISOString() }).eq('id', id);
   if (error) throw error;

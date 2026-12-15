@@ -130,7 +130,7 @@ insert into public.llm_calls (user_id, fn, model, input_tokens, output_tokens, o
 select pg_temp.expect_fail('llm_calls: unknown fn', $q$insert into public.llm_calls (fn, model, ok) values ('chat', 'x', true)$q$);
 reset role;
 
--- ---------------- apply_confirm: 문맥에서 안 쓰인 뜻은 문장 없이 (#23 ②) ----------------
+-- ---------------- apply_confirm: 문맥에서 안 쓰인 뜻은 문장 없이 ----------------
 insert into public.captures (id, user_id, lang, source, raw_text, status) values
   ('c0000000-0000-0000-0000-000000000001', 'aaaaaaaa-0000-0000-0000-000000000001', 'en', 'share_text',
    'The report praised the transparency of the process.', 'done');
@@ -174,7 +174,7 @@ select pg_temp.check('#23: N번 저장함 (by capture) = 1',
 select pg_temp.check('#23: missing in_context counts as in context (manual·resave)',
   (select (:'r1'::jsonb -> 'items' -> 0 ->> 'outcome') = 'new'));
 
--- ---------------- evaluate_level (적응형 레벨, §12-I ②) ----------------
+-- ---------------- evaluate_level (적응형 레벨) ----------------
 insert into public.user_languages (user_id, lang, level, level_auto) values
   ('bbbbbbbb-0000-0000-0000-000000000002', 'en', 'B1', true),
   ('bbbbbbbb-0000-0000-0000-000000000002', 'es', 'B1', true),

@@ -1,7 +1,7 @@
 // 색 — 앱(components/ui.tsx)과 공유 시트(targets/share/ShareSheet.tsx)가 같이 쓴다. React Native를 import하지 않음
 //   (palette.test.ts가 node로 바로 읽어서 대비를 검사 — 색을 바꾸면 `npm test`)
-// 기준: 글자 4.5:1(bg·fill 위), 입력창·카드·칩 테두리 3:1(bg 위). divider는 장식이라 대상 아님 (plan.md §12-F)
-// 다크는 iOS 시스템 다크 색 기준 (원칙 2 "OS 기본"). 라이트 hint·line은 Figma 색(#9e9e9e·#cccccc)이 기준 미달이라 진하게
+// 기준: 글자 4.5:1(bg·fill 위), 입력창·카드·칩 테두리 3:1(bg 위). divider는 장식이라 대상 아님
+// 다크는 iOS 시스템 다크 색 기준. 라이트 hint·line은 Figma 색(#9e9e9e·#cccccc)이 기준 미달이라 진하게
 export const LIGHT = {
   text: '#1a1a1a',
   sub: '#6b6b6b',
@@ -40,7 +40,7 @@ export const DARK: Colors = {
   bg: '#000000',
   inverse: '#f2f2f2',
   inverseText: '#111111',
-  primary: '#ffffff', // 다크에서는 순백 + 검정 글자로 대비 최대 (12/13 현우)
+  primary: '#ffffff', // 다크에서는 순백 + 검정 글자로 대비 최대
   onPrimary: '#000000',
   disabledBg: '#2c2c2e',
   success: '#22c55e',

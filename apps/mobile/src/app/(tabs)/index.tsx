@@ -1,6 +1,6 @@
 // 홈 (Figma F0 '홈') — 로고 + 학습 언어 칩 · streak 카드 · 오늘의 퀴즈 카드(학습 시작 / 검토할 표현)
 //   · 앱에서 바로 저장(입력창 + 사진) · 최근 저장
-//   입력창: Figma는 F4 '궁금한 표현 바로 물어보기'지만 F4는 범위 밖이라 같은 자리에서 '앱 안에서 추가'(/capture) — docs/questions.md
+//   입력창: Figma는 F4 '궁금한 표현 바로 물어보기'지만 F4는 범위 밖이라 같은 자리에서 '앱 안에서 추가'(/capture)
 import { Image } from 'expo-image';
 import * as ImagePicker from 'expo-image-picker';
 import { router, useFocusEffect } from 'expo-router';
@@ -60,7 +60,7 @@ export default function Home() {
   const [langSheet, setLangSheet] = useState(false);
   const [guideSheet, setGuideSheet] = useState(false);
   const toast = useToast();
-  useLevelNotice(); // 적응형 레벨이 바뀌었으면 토스트 한 번 (§12-I ②)
+  useLevelNotice();
   const lang = languageOf(profile.target_lang);
   const langs = learningLangs(prefs.learningLangs, profile.target_lang);
 
@@ -79,8 +79,7 @@ export default function Home() {
         .catch(() => setRecent([]));
   }, [refreshProfile, refreshInbox, prefs.quizSize, profile.target_lang]);
 
-  // 온보딩을 마치고 탭으로 바뀐 직후엔 홈이 포커스 이벤트를 못 받아 첫 불러오기가 안 됐음(12/14 시뮬레이터: 탭을 옮겨야 숫자가 뜸).
-  // 포커스 때 불러오고, 마운트 때 아직 한 번도 안 불렀으면 한 번 더 — 보통은 포커스 effect가 먼저 돌아서 두 번 부르지 않음
+  // 온보딩을 마치고 탭으로 바뀐 직후엔 홈이 포커스 이벤트를 못 받음 → 마운트 때 아직 안 불렀으면 한 번 더
   const loadedOnce = useRef(false);
   const loadOnFocus = useCallback(() => {
     loadedOnce.current = true;
@@ -93,11 +92,11 @@ export default function Home() {
   }, []);
 
   const studiedToday = profile.last_study_date === localDate();
-  // 저장한 표현이 하나도 없는 처음 쓰는 사람 — '오늘은 쉬어요' 대신 저장부터 안내 (UI 검토 12/13)
+  // 저장한 표현이 하나도 없는 처음 쓰는 사람 — '오늘은 쉬어요' 대신 저장부터 안내
   const firstTime = recent !== null && recent.length === 0 && !studiedToday;
 
   return (
-    // 덩어리(연속·오늘의 퀴즈 / 앱에서 바로 저장 / 최근 저장) 사이는 32 — 16이면 구분이 잘 안 됐음 (12/15 실기기)
+    // 덩어리(연속·오늘의 퀴즈 / 앱에서 바로 저장 / 최근 저장) 사이는 32 — 16이면 구분이 잘 안 됨
     <Page
       inTab
       contentStyle={{ gap: 32 }}
@@ -119,7 +118,6 @@ export default function Home() {
       }
     >
       <View style={{ gap: 16 }}>
-        {/* streak */}
         <Card tone="fill" style={styles.streak}>
           <View style={{ flex: 1, gap: 4 }}>
             <T v="title">연속 {profile.streak_days}일</T>
@@ -127,15 +125,13 @@ export default function Home() {
           </View>
         </Card>
 
-        {/* 오늘의 퀴즈 */}
         <Card style={{ padding: 20, gap: 4 }}>
           <T v="meta" style={{ fontSize: 13 }}>
             오늘의 퀴즈
           </T>
-          {/* 로딩·숫자·빈 상태가 같은 두 줄 틀 — 언어를 바꿀 때 블럭 높이가 안 바뀌어 아래가 안 움직임 (plan.md §12-A #21) */}
+          {/* 로딩·숫자·빈 상태가 같은 두 줄 틀 — 언어를 바꿀 때 블럭 높이가 안 바뀌어 아래가 안 움직임 */}
           <View style={styles.quizLines}>
             {quiz === null ? (
-              // 결과(숫자 / '오늘은 쉬어요')를 미리 단정하지 않는 회색 막대 두 줄 — 줄 높이는 그대로 (#25)
               <View style={{ gap: 4 }} accessibilityLabel="불러오는 중">
                 <View style={styles.skeletonLine34}>
                   <Skeleton width={96} height={24} />
@@ -184,7 +180,6 @@ export default function Home() {
         </Card>
       </View>
 
-      {/* 앱에서 바로 저장 */}
       <QuickAdd
         onSent={() => {
           toast.show('보냈어요');
@@ -192,7 +187,6 @@ export default function Home() {
         }}
       />
 
-      {/* 최근 저장 */}
       <View style={{ gap: 8 }}>
         <T v="item">최근 저장</T>
         {recent === null ? (
@@ -209,7 +203,7 @@ export default function Home() {
                 onPress={() => router.push({ pathname: '/expression/[id]', params: { id: e.id } })}
               />
             ))}
-            {/* 5개가 꽉 차면 더 있을 수 있음 → 저장 목록 탭으로 (plan.md §12-A #11) */}
+            {/* 꽉 차면 더 있을 수 있음 → 저장 목록 탭으로 */}
             {recent.length >= RECENT_LIMIT && (
               <Pressable
                 onPress={() => router.navigate('/library')}
@@ -264,34 +258,29 @@ export default function Home() {
   );
 }
 
-/** 앱 안에서 추가 (source=in_app_*) — 같은 /capture API (plan.md §2) */
+/** 앱 안에서 추가 (source=in_app_*) — 공유 확장과 같은 /capture API */
 function QuickAdd({ onSent }: { onSent: () => void }) {
   const c = useColors();
   const [text, setText] = useState('');
-  const [image, setImage] = useState<string | null>(null); // 고른 사진 — 보내기 버튼으로 보냄 (UI 검토 12/13)
+  const [image, setImage] = useState<string | null>(null); // 고른 사진 — 보내기 버튼으로 보냄
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const count = charCount(text);
   const over = count > TEXT_MAX_CHARS;
 
-  const jwt = async () => (await supabase.auth.getSession()).data.session?.access_token ?? '';
-
-  const done = (ok: boolean, code?: string) => {
+  const send = async () => {
+    if (!image && (!count || over)) return;
+    setBusy(true);
+    setError(null);
+    const auth = { kind: 'jwt' as const, jwt: (await supabase.auth.getSession()).data.session?.access_token ?? '' };
+    const clientId = newClientId();
+    const r = image ? await sendCaptureImage(auth, { uri: image, clientId }) : await sendCaptureText(auth, { text, clientId });
     setBusy(false);
-    if (ok) {
+    if (r.ok) {
       setText('');
       setImage(null);
       onSent();
-    } else setError(captureErrorMessage(code ?? ''));
-  };
-
-  const sendText = async () => {
-    if (image) return sendImage(image);
-    if (!count || over) return;
-    setBusy(true);
-    setError(null);
-    const r = await sendCaptureText({ kind: 'jwt', jwt: await jwt() }, { text, clientId: newClientId() });
-    done(r.ok, r.ok ? undefined : r.code);
+    } else setError(captureErrorMessage(r.code));
   };
 
   const pickImage = async () => {
@@ -299,13 +288,6 @@ function QuickAdd({ onSent }: { onSent: () => void }) {
     const picked = await ImagePicker.launchImageLibraryAsync({ mediaTypes: ['images'], quality: 1 });
     if (picked.canceled || !picked.assets[0]) return;
     setImage(picked.assets[0].uri);
-  };
-
-  const sendImage = async (uri: string) => {
-    setBusy(true);
-    setError(null);
-    const r = await sendCaptureImage({ kind: 'jwt', jwt: await jwt() }, { uri, clientId: newClientId() });
-    done(r.ok, r.ok ? undefined : r.code);
   };
 
   const canSend = image ? !busy : !!count && !over && !busy;
@@ -338,12 +320,12 @@ function QuickAdd({ onSent }: { onSent: () => void }) {
           onChangeText={setText}
           placeholder="문장을 붙여넣으세요"
           returnKeyType="send"
-          onSubmitEditing={sendText}
+          onSubmitEditing={send}
           editable={!busy && !image}
           right={<IconButton name="image" label="사진 추가" onPress={pickImage} disabled={busy} />}
         />
         <Pressable
-          onPress={sendText}
+          onPress={send}
           disabled={!canSend}
           accessibilityRole="button"
           accessibilityLabel={image ? '사진 보내기' : '보내기'}

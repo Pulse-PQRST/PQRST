@@ -1,5 +1,5 @@
-// FSRS — ts-fsrs 5 (cards 테이블 칸이 ts-fsrs 5의 Card와 1:1, schema.md §2 cards)
-// ts-fsrs 6(FSRS-7)은 stabilityFast 칸이 더 필요해서 v5에 고정 (docs/questions.md)
+// cards 테이블 칸이 ts-fsrs 5의 Card와 1:1.
+// ts-fsrs 6(FSRS-7)은 stabilityFast 칸이 더 필요해서 v5에 고정
 import { type Card, createEmptyCard, fsrs, generatorParameters, Rating, type ReviewLog } from "ts-fsrs";
 
 export { Rating };
@@ -7,7 +7,6 @@ export type Grade = Rating.Again | Rating.Hard | Rating.Good | Rating.Easy;
 
 const scheduler = fsrs(generatorParameters({ enable_fuzz: false, enable_short_term: true }));
 
-/** cards 테이블 행 (DB에서 읽은 그대로) */
 export interface CardRow {
   id?: string;
   due: string;

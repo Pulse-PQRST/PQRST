@@ -1,7 +1,6 @@
 // F9 9-4 편집 — TopBar('취소' · 편집 · '저장') · 기본형(수정 불가) · 품사·성 · 뜻별 아코디언(뜻 / 예문·출처 수정 불가)
-//   저장하면 바뀐 뜻만 고친다. '+ 뜻 추가'는 시트의 '추가'를 누를 때 바로 저장 (편집 '취소'와 상관없음 — 12/15 사용자 요청으로
-//   편집에도 다시 넣음, 시트 안내 문구로 알림. 12/13 UI 검토에선 헷갈린다고 상세에만 뒀었음)
-//   품사·성과 Figma의 '설명' 칸은 DB 칸이 없거나 뜻마다 달라서 MVP에서는 보기만 — docs/questions.md
+//   저장하면 바뀐 뜻만 고친다. '+ 뜻 추가'는 시트의 '추가'를 누를 때 바로 저장 (편집 '취소'와 상관없음, 시트 안내 문구로 알림)
+//   품사·성과 Figma의 '설명' 칸은 DB 칸이 없거나 뜻마다 달라서 MVP에서는 보기만
 import { router, useFocusEffect, useLocalSearchParams } from 'expo-router';
 import { useCallback, useState } from 'react';
 import { View } from 'react-native';
@@ -56,7 +55,7 @@ export default function EditExpression() {
     try {
       for (const s of changed) {
         await updateSenseMeaning(s.id, meanings[s.id]);
-        logEvent('sense_edited', { sense_id: s.id, where: 'detail' }); // 저장 뒤 9-4에서 뜻을 고침 (H2, §13.3)
+        logEvent('sense_edited', { sense_id: s.id, where: 'detail' }); // 저장 뒤 9-4에서 뜻을 고침 (H2)
       }
       router.back();
     } catch (e) {

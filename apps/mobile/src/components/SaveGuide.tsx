@@ -1,5 +1,5 @@
-// 저장하는 법 (Figma 0-5) — 온보딩 0-5와 홈 '저장하는 법 보기' 시트가 같이 씀 (12/14 UI 검토: 처음 쓰는 사람 홈)
-//   하나를 펼치면 나머지는 접힘. 공유 시트는 iOS만이라 웹·Android는 '앱에서 바로 저장하기'만 (plan.md §11.1·§11.2)
+// 저장하는 법 (Figma 0-5) — 온보딩 0-5와 홈 '저장하는 법 보기' 시트가 같이 씀
+//   하나를 펼치면 나머지는 접힘. 공유 시트는 iOS만이라 웹·Android는 '앱에서 바로 저장하기'만
 import { Image } from 'expo-image';
 import { type ReactNode, useState } from 'react';
 import { Platform, StyleSheet, View } from 'react-native';
@@ -83,7 +83,7 @@ function Guide({
   );
 }
 
-// 0-5 사용법 영상 (plan.md §12-B #3) — 시뮬레이터 화면 녹화 → 애니메이션 WebP(가로 480, 12fps, 1MB 이하)
+// 0-5 사용법 영상 — 시뮬레이터 화면 녹화 → 애니메이션 WebP(가로 480, 12fps, 1MB 이하)
 //   파일이 생기면 assets/onboarding/{text,screenshot,in-app}.webp에 넣고 아래 null을 require(...)로 바꾼다
 //   예: text: require('@/assets/onboarding/text.webp'). 블록은 하나만 펼쳐서 영상도 한 번에 하나만 재생
 const GUIDE_VIDEOS: Record<'text' | 'screenshot' | 'in_app', number | null> = {

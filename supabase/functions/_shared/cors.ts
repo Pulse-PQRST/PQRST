@@ -1,9 +1,6 @@
-// 브라우저(웹 배포, plan.md §11.1)에서 Edge Function을 부를 때 필요한 CORS.
-//   - OPTIONS preflight → 204 + 허용 헤더 (인증 전에 답한다: preflight엔 apikey·Authorization이 없음)
-//   - 나머지 응답 → 같은 응답에 Access-Control-Allow-Origin 등을 붙인다
-//   쿠키를 쓰지 않고(인증은 apikey·Bearer 헤더) 응답에 비밀이 없어서 Origin은 '*'.
-//   앱(iOS)·공유 확장은 CORS를 보지 않으므로 영향 없음.
-//   @supabase/server를 import하지 않는 순수 함수 (테스트에서 바로 쓴다)
+// 브라우저에서 Edge Function을 부를 때 필요한 CORS. 앱(iOS)·공유 확장은 CORS를 보지 않음.
+//   - OPTIONS preflight는 인증 전에 204로 답한다 (preflight엔 apikey·Authorization이 없음)
+//   - 쿠키를 쓰지 않고(인증은 apikey·Bearer 헤더) 응답에 비밀이 없어서 Origin은 '*'
 
 export const CORS_HEADERS: Record<string, string> = {
   "Access-Control-Allow-Origin": "*",

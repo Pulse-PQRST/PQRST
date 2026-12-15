@@ -1,5 +1,5 @@
 /// <reference types="node" />
-// 알림 계획 — `npm test` (plan.md §12-D)
+// 알림 계획 — `npm test`
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
 

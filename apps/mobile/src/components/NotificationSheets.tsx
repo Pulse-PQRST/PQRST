@@ -1,4 +1,4 @@
-// '알림 시간' · '알림 받지 않을 시간' 시트 (plan.md §12-D #2·#7) — 설정(9-5)과 온보딩 0-4가 같이 쓴다
+// '알림 시간' · '알림 받지 않을 시간' 시트 — 설정(9-5)과 온보딩 0-4가 같이 쓴다
 //   알림 시간: 첫 줄 '최근 공부한 시간대 (자동)'(기본 켬) + 직접 추가한 시간(최대 5개, 행마다 시간 휠·빼기) + '+ 시간 추가'
 //   받지 않을 시간: 기본 없음, 켜면 시작·끝 시간 2개 (그 사이 알림은 끝나는 시각으로, 재촉은 그날 건너뜀)
 import { View } from 'react-native';
@@ -28,7 +28,7 @@ export function TimesSheet({
 }) {
   const c = useColors();
   // 시트가 열려 있는 동안은 저장된 순서 그대로 + key는 칸 번호 — 휠을 돌려 값이 바뀔 때 행이 다시 만들어지거나
-  // 자리를 옮기면 iOS 시간 휠 팝업이 닫힌다(12/15 실기기). 정렬은 시트를 닫을 때 (예약은 notify-plan이 따로 정렬)
+  // 자리를 옮기면 iOS 시간 휠 팝업이 닫힌다. 정렬은 시트를 닫을 때 (예약은 notify-plan이 따로 정렬)
   const sorted = [...times].sort();
   const set = (list: string[]) => onChange({ auto_time: autoTime, times: [...new Set(list)] });
   const close = () => {

@@ -29,13 +29,12 @@ export default function Library() {
   const [error, setError] = useState<string | null>(null);
   const [query, setQuery] = useState('');
   const [sort, setSort] = useState<SortKey>('due');
-  // 정렬 메뉴 — 바깥을 누르면 닫히게 투명 Modal 위에 버튼 아래 위치로 띄움 (UI 검토 12/13)
+  // 정렬 메뉴 — 바깥을 누르면 닫히게 투명 Modal 위에 버튼 아래 위치로 띄움
   const [menu, setMenu] = useState<{ top: number; right: number } | null>(null);
   const sortRef = useRef<ComponentRef<typeof View>>(null);
   const [refreshing, setRefreshing] = useState(false);
 
-  // 홈 우상단에서 학습 언어를 바꾸면 이 탭도 그 언어로 (UI 검토 12/13). 탭 안 칩은 이 화면만 바꿈
-  //   (렌더 중에 이전 값과 비교해 맞춤 — effect 안 setState 대신, react.dev 'You Might Not Need an Effect')
+  // 홈 우상단에서 학습 언어를 바꾸면 이 탭도 그 언어로. 탭 안 칩은 이 화면만 바꿈 (렌더 중에 이전 값과 비교해 맞춤)
   const [followed, setFollowed] = useState(profile.target_lang);
   if (profile.target_lang !== followed) {
     setFollowed(profile.target_lang);

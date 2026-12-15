@@ -7,7 +7,7 @@
 # 비밀번호는 실행 중에 묻는다 (화면·셸 기록에 안 남게). 이미 있는 이메일이면 비밀번호·인증·role만 맞춘다.
 # 필요한 값: SUPABASE_URL, SUPABASE_SECRET_KEY(sb_secret_…, 서버 전용 — 커밋 금지)
 #   둘 다 없으면 관리자 레포의 .env.local(NEXT_PUBLIC_SUPABASE_URL·SUPABASE_SECRET_KEY)에서 읽는다.
-#   위치: ADMIN_ENV_FILE, 없으면 이 레포 옆의 ../PQRST_admin/.env.local (관리자 웹은 12/15 별도 레포). 필요: curl, jq
+#   위치: ADMIN_ENV_FILE, 없으면 이 레포 옆의 ../PQRST_admin/.env.local. 필요: curl, jq
 set -euo pipefail
 
 EMAIL="${1:-}"; FLAG="${2:-}"

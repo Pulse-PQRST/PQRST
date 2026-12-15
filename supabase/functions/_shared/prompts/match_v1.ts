@@ -1,4 +1,4 @@
-// 뜻 매칭 보조 프롬프트 v1 (effort low) — schema.md §3 뜻 매칭 3단계
+// 뜻 매칭 보조 프롬프트 v1 (effort low)
 // 활용형 때문에 분석 전 n-gram 조회에서 못 찾았는데, 추출 후 norm_key가 기존 표현과 겹친 후보만 다시 확인한다.
 import { nullable } from "../anthropic.ts";
 

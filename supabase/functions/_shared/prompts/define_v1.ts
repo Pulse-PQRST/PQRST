@@ -1,4 +1,4 @@
-// 직접 입력 뜻 만들기 v1 (effort low) — 5-4에서 후보에 없는 표현을 넣으면 뜻 하나를 채운다 (plan.md §12-H #19)
+// 직접 입력 뜻 만들기 v1 (effort low) — 후보에 없는 표현을 넣으면 뜻 하나를 채운다
 //   extract_v2의 뜻 모양(cefr·grammar·reading·tip)을 그대로 써서 저장 경로가 같다
 import { nullable } from "../anthropic.ts";
 import { LANG_NAMES } from "./extract_v1.ts";

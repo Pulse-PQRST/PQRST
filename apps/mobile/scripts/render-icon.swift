@@ -1,5 +1,5 @@
 import AppKit
-// 앱 아이콘 — 흰 바탕에 검은 여는 큰따옴표 (12/15, 후보 4개 중 '따옴표' 선택). macOS에서:
+// 앱 아이콘 — 흰 바탕에 검은 여는 큰따옴표. macOS에서:
 //   swiftc -O scripts/render-icon.swift -o /tmp/render-icon
 //   /tmp/render-icon assets/images/icon.png 1024 quote white black                       # iOS·기본
 //   /tmp/render-icon assets/images/android-icon-background.png 512 none white black

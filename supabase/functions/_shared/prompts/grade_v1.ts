@@ -1,4 +1,4 @@
-// 채점 보조 프롬프트 v1 (effort low) — 규칙 채점으로 못 정한 빈칸, 그리고 작문 (plan.md §3.2 grade)
+// 채점 보조 프롬프트 v1 (effort low) — 규칙 채점으로 못 정한 빈칸, 그리고 작문
 // 정답/오답 2단계 ('거의 정답' 없음). 작문 피드백도 같은 호출에서 받는다 (feedback 함수 대신)
 import { LANG_NAMES } from "./extract_v1.ts";
 

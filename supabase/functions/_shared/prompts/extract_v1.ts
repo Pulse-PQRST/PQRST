@@ -1,5 +1,5 @@
-// 추출 프롬프트 v1 — analyze가 Haiku 5.5(effort high)를 1번 호출할 때 쓴다 (plan.md §3)
-// 프롬프트를 바꾸면 버전을 올리고 새 파일로 (captures.prompt_version에 남음, schema.md D8)
+// 추출 프롬프트 v1 — 지금 analyze는 v2를 쓴다 (LANG_NAMES는 다른 프롬프트가 여기서 가져감)
+// 프롬프트를 바꾸면 버전을 올리고 새 파일로 (captures.prompt_version에 남음)
 import { nullable } from "../anthropic.ts";
 
 export const PROMPT_VERSION = "extract-v1";

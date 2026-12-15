@@ -2,7 +2,7 @@
 import type { Grammar } from './lang';
 import { supabase } from './supabase';
 
-/** candidates.senses 한 칸 (extract_v2, schema.md §8) — 난이도·문법·읽기·팁은 뜻 단위 */
+/** candidates.senses 한 칸 — 난이도·문법·읽기·팁은 뜻 단위 */
 export interface CandidateSense {
   meaning: string;
   reading?: string | null;
@@ -98,17 +98,16 @@ function sortCandidates(c: Capture): Capture {
   return { ...c, candidates: [...(c.candidates ?? [])].sort((a, b) => a.position - b.position) };
 }
 
-/** 검토 끝 표시 (F7 '확인', 자동 저장 확인) */
-export async function markReviewed(id: string) {
-  const { error } = await supabase.from('captures').update({ reviewed_at: new Date().toISOString() }).eq('id', id);
+async function stamp(id: string, column: 'reviewed_at' | 'dismissed_at') {
+  const { error } = await supabase.from('captures').update({ [column]: new Date().toISOString() }).eq('id', id);
   if (error) throw error;
 }
 
+/** 검토 끝 표시 (F7 '확인', 자동 저장 확인) */
+export const markReviewed = (id: string) => stamp(id, 'reviewed_at');
+
 /** 목록에서 지우기 (실패한 것 등) */
-export async function dismiss(id: string) {
-  const { error } = await supabase.from('captures').update({ dismissed_at: new Date().toISOString() }).eq('id', id);
-  if (error) throw error;
-}
+export const dismiss = (id: string) => stamp(id, 'dismissed_at');
 
 export async function retryAnalysis(id: string): Promise<string | null> {
   const { error } = await supabase.functions.invoke('analyze', { body: { capture_id: id } });
@@ -145,7 +144,7 @@ export interface ConfirmItem {
   senses: { sense_id: string; meaning: string; outcome: 'new' | 'resaved' }[];
 }
 
-/** 5-4 직접 입력 — 후보에 없는 표현의 뜻 하나를 Haiku(low)가 채움 (/define, plan.md §12-H #19). 실패하면 null → 뜻 직접 입력 */
+/** 5-4 직접 입력 — 후보에 없는 표현의 뜻 하나를 /define이 채움. 실패하면 null → 뜻 직접 입력 */
 export interface DefineResult {
   expression: string;
   base_form: string | null;
@@ -164,7 +163,7 @@ export async function confirm(captureId: string, items: Selection[]): Promise<Co
   return (data as { items: ConfirmItem[] }).items;
 }
 
-/** 지난 문맥 보기 (7-2) — v3부터 contexts엔 expression_id가 없어서 뜻을 거쳐 거른다 (senses!inner) */
+/** 지난 문맥 보기 (7-2) — contexts엔 expression_id가 없어서 뜻을 거쳐 거른다 (senses!inner) */
 export async function fetchContexts(expressionId: string) {
   const { data, error } = await supabase
     .from('contexts')
@@ -204,7 +203,7 @@ export function relativeTime(iso: string, now = Date.now()): string {
   return `${Math.round(h / 24)}일 전`;
 }
 
-/** 실패 이유 한 줄 (plan.md §12-G #15) — 사용자에게 키·코드 이름은 보여주지 않는다 */
+/** 실패 이유 한 줄 — 사용자에게 키·코드 이름은 보여주지 않는다 */
 export function errorText(code: string | null): string {
   if (!code) return '분석하지 못했어요.';
   if (code === 'no_expressions') return '저장할 표현을 찾지 못했어요.';

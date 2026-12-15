@@ -1,4 +1,4 @@
--- 관리자 view 테스트 (plan.md §13.2) — service_role만 읽고, 숫자가 원본 테이블과 맞는지. 전부 rollback.
+-- 관리자 view 테스트 — service_role만 읽고, 숫자가 원본 테이블과 맞는지. 전부 rollback.
 \set ON_ERROR_STOP 1
 \o /dev/null
 begin;

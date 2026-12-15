@@ -1,7 +1,6 @@
-// 5-4 직접 입력 → 뜻 하나 (plan.md §12-H #19). Haiku 5.5 effort low, llm_calls fn 'define'
-//   결과는 /confirm Selection의 senses[].details로 그대로 돌아온다 (_shared/confirm.ts SenseDetails)
+// 직접 입력 → 뜻 하나 (low). 결과는 /confirm의 senses[].details로 그대로 돌아온다 (SenseDetails)
 import type { CallClaude } from "./anthropic.ts";
-import { cleanGrammar, type SenseDetails } from "./confirm.ts";
+import { cleanGrammar, LEVELS, type SenseDetails } from "./confirm.ts";
 import * as p from "./prompts/define_v1.ts";
 
 export class DefineError extends Error {
@@ -22,8 +21,6 @@ export interface DefineResult {
   meaning: string;
   details: SenseDetails;
 }
-
-const LEVELS = ["A1", "A2", "B1", "B2", "C1", "C2"];
 
 export function parseDefineRequest(body: unknown): DefineRequest {
   // deno-lint-ignore no-explicit-any

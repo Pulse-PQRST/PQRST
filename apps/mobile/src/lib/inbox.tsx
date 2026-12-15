@@ -1,5 +1,5 @@
 // 검토 탭 목록을 홈 버튼·탭 배지·검토 탭이 같이 쓴다.
-// Realtime 구독 없이: 앱이 앞으로 올 때·화면 포커스·당겨서 새로고침, 분석 중인 게 있으면 4초마다 (docs/questions.md)
+// Realtime 구독 없이: 앱이 앞으로 올 때·화면 포커스·당겨서 새로고침, 분석 중인 게 있으면 4초마다
 import { createContext, type ReactNode, useCallback, useContext, useEffect, useMemo, useRef, useState } from 'react';
 import { AppState } from 'react-native';
 

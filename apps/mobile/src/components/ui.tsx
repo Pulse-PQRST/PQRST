@@ -1,4 +1,4 @@
-// Figma 'User Flow (Wireframe) 3'의 Wireframe Kit을 옮긴 공통 컴포넌트 (docs/design/wireframe-v3.md)
+// Figma Wireframe Kit을 옮긴 공통 컴포넌트
 //   흑백 + 상태색(정답·완료 = success, 오답·실패 = error)만. 간격 단위 4, 화면 좌우 20
 //   버튼 52 · 입력창 48 · 칩 32 · 리스트 행 68 · radius 4/8/12/999 · 카드 안쪽 16
 import { useFocusEffect } from 'expo-router';
@@ -102,7 +102,7 @@ const ICONS = {
 } as const satisfies Record<string, SFSymbolName>;
 export type IconName = keyof typeof ICONS;
 
-// 웹·Android (plan.md §11.1): expo-symbols가 같은 자리에 Material Symbols 글꼴을 그린다. iOS는 그대로 SF Symbol
+// 웹·Android: expo-symbols가 같은 자리에 Material Symbols 글꼴을 그린다. iOS는 그대로 SF Symbol
 type SFSymbolName = Extract<SymbolViewProps['name'], string>;
 type MaterialName = NonNullable<Exclude<SymbolViewProps['name'], string>['android']>;
 const MATERIAL: Partial<Record<SFSymbolName, MaterialName>> = {
@@ -244,7 +244,7 @@ export function Page({
   const insets = useSafeAreaInsets();
   const bottom = inTab ? 16 : Math.max(insets.bottom, 8) + 8;
   const [footerHeight, setFooterHeight] = useState(0);
-  // 토스트가 탭 막대·하단 버튼 위에 뜨게 (plan.md §12-G #24)
+  // 토스트가 탭 막대·하단 버튼 위에 뜨게
   useToastInset(
     inTab
       ? { base: insets.bottom + TAB_BAR_HEIGHT, overKeyboard: 0 }
@@ -252,9 +252,8 @@ export function Page({
         ? { base: footerHeight, overKeyboard: Math.max(footerHeight - bottom, 0) }
         : { base: 0, overKeyboard: 0 },
   );
-  // 탭 화면: 탭 막대 높이만큼의 아래 inset은 iOS가 넣는다(contentInsetAdjustmentBehavior automatic) → 여기서 더 주면
-  //   끝 아래 빈 공간이 생김 (plan.md §12-A #11). react-native-screens는 '첫 자식 줄'의 ScrollView만 automatic으로 바꿔서
-  //   위에 헤더(top)가 있으면 못 찾음 → 직접 켠다 (12/15 실기기: 홈 '전체 보기'가 탭 막대에 가려짐)
+  // 탭 화면: 탭 막대만큼의 아래 inset은 iOS가 넣는다(automatic) → 여기서 더 주면 끝에 빈 공간이 생김.
+  //   react-native-screens는 '첫 자식 줄'의 ScrollView만 automatic으로 바꿔서 위에 top이 있으면 못 찾음 → 직접 켠다
   const scrollBottom = inTab ? 16 : bottom + 16;
   const body = scroll ? (
     <ScrollView
@@ -309,7 +308,7 @@ export function Button({
   style?: ViewStyle;
 }) {
   const c = useColors();
-  // 비활성 primary는 회색 바탕 + hint 글자 (전엔 회색 바탕 + 반전 글자라 다크에서 거의 안 보였음)
+  // 비활성 primary는 회색 바탕 + hint 글자 (반전 글자는 다크에서 거의 안 보임)
   const bg = kind === 'primary' ? (disabled ? c.disabledBg : c.primary) : kind === 'ghost' ? c.fill : 'transparent';
   const fg = kind === 'primary' ? (disabled ? c.hint : c.onPrimary) : disabled ? c.hint : c.text;
   return (
@@ -459,7 +458,7 @@ export function Card({
       <Pressable
         onPress={onPress}
         accessibilityRole="button"
-        // 눌림은 투명도 대신 바탕색으로 — 카드가 항상 불투명해서 Swipeable 뒤의 '삭제' 버튼이 비치지 않음 (plan.md §12-A #20)
+        // 눌림은 투명도 대신 바탕색으로 — 카드가 항상 불투명해야 Swipeable 뒤의 '삭제' 버튼이 비치지 않음.
         //   style의 backgroundColor보다 뒤에 둬서 눌림 색이 이김
         style={({ pressed }) => [
           styles.card,
@@ -525,8 +524,7 @@ export function Input({
 }: TextInputProps & { right?: ReactNode; containerStyle?: ViewStyle }) {
   const c = useColors();
   const editable = props.editable !== false;
-  // 시트 안의 autoFocus: 시트가 올라오는 도중에 키보드가 뜨면 두 애니메이션이 매번 다르게 겹쳐 속도가 제각각이었음
-  //   (12/15 실기기, 뜻 추가) → 시트가 다 올라온 뒤(Modal onShow) 포커스 → 키보드와 시트가 같이 올라감
+  // 시트 안의 autoFocus는 시트가 다 올라온 뒤(Modal onShow)로 미룸 — 올라오는 도중에 키보드가 뜨면 두 애니메이션이 제각각 겹침
   const sheetShown = useContext(SheetShownCtx);
   const deferFocus = !!props.autoFocus && sheetShown !== null;
   const ref = useRef<TextInputInstance>(null);
@@ -658,10 +656,9 @@ export function Sheet({
         <Pressable style={[StyleSheet.absoluteFill, { backgroundColor: c.dim }]} onPress={onClose} />
         <View style={{ flex: 1 }} pointerEvents="box-none" />
         <View style={[styles.sheet, { backgroundColor: c.sheet, paddingBottom: Math.max(insets.bottom, 12) + 8 }]}>
-          {/* 시트 아래를 같은 색으로 채움 — 키보드가 올라오면 시트가 키보드 위로 밀리는데, iOS 키보드 위 모서리가 둥글어서
-              그 틈으로 뒤 화면이 비쳐 보였음 (12/15 실기기, 뜻 추가). 키보드가 없을 땐 화면 밖이라 안 보임 */}
+          {/* 시트 아래를 같은 색으로 채움 — iOS 키보드 위 모서리가 둥글어서 그 틈으로 뒤 화면이 비침. 키보드가 없을 땐 화면 밖 */}
           <View pointerEvents="none" style={[styles.sheetUnder, { backgroundColor: c.sheet }]} />
-          {/* 위 손잡이(grabber)는 뺌 — 끌어서 닫히지 않는데 손잡이만 있어 헷갈렸음 (12/15). 닫기는 바깥 탭 */}
+          {/* 손잡이(grabber) 없음 — 끌어서 닫히지 않으므로. 닫기는 바깥 탭 */}
           <SheetCtx.Provider value>
             <SheetShownCtx.Provider value={shown}>
               {title ? <T v="heading">{title}</T> : null}
@@ -688,8 +685,7 @@ export function Dialog({ visible, children }: { visible: boolean; children: Reac
 }
 
 // ---------------------------------------------------------------------------
-// 토스트 — 화면 아래쪽, 가리는 것(탭 막대·하단 버튼·키보드) 바로 위에서 올라오고 2.2초 뒤 내려감 (plan.md §12-G #24)
-//   #14에서 위쪽으로 옮겼다가 #24에서 다시 아래로 — 방금 누른 하단 버튼 가까이에서 결과가 보이게.
+// 토스트 — 화면 아래쪽, 가리는 것(탭 막대·하단 버튼·키보드) 바로 위에서 올라오고 2.2초 뒤 내려감
 //   루트(app/_layout.tsx)의 ToastProvider 하나가 띄우고, 화면에서는 useToast().show('보냈어요') / show('…', 'error').
 //   아래쪽에 무엇이 있는지는 지금 포커스된 화면의 Page가 알려줌(useToastInset). 키보드는 Provider가 직접 봄
 // ---------------------------------------------------------------------------
@@ -716,10 +712,9 @@ const ToastCtx = createContext<{ show: (message: string, kind?: ToastKind, actio
 const ToastInsetCtx = createContext<(owner: number, inset: ToastInset | null) => void>(() => {});
 
 export const TOAST_MS = 2200;
-/** 버튼이 있는 토스트 — 되돌리기 시간 (UI 검토 12/13: 3초) */
+/** 버튼이 있는 토스트(되돌리기)가 보이는 시간 */
 export const TOAST_ACTION_MS = 3000;
-// iOS 26 떠 있는 탭 막대가 safe area 아래 경계에서 차지하는 높이(대략). NativeTabs는 높이를 주는 API가 없어서 상수 —
-// 시뮬레이터(SE·Pro Max)에서 재고 맞출 것 (plan.md §12-G #24)
+// iOS 26 떠 있는 탭 막대가 safe area 아래 경계에서 차지하는 높이(대략). NativeTabs는 높이를 주는 API가 없어서 상수
 export const TAB_BAR_HEIGHT = 56;
 
 export function ToastProvider({ children }: { children: ReactNode }) {
@@ -745,6 +740,7 @@ export function ToastProvider({ children }: { children: ReactNode }) {
     };
   }, []);
   const value = useMemo(() => ({ show }), [show]);
+  const dismiss = (id: number) => setToast((t) => (t?.id === id ? null : t));
   return (
     <ToastCtx.Provider value={value}>
       <ToastInsetCtx.Provider value={register}>
@@ -755,12 +751,12 @@ export function ToastProvider({ children }: { children: ReactNode }) {
             toast={toast}
             inset={inset?.inset ?? null}
             keyboard={keyboard}
-            onDone={() => setToast((t) => (t?.id === toast.id ? null : t))}
+            onDone={() => dismiss(toast.id)}
             onAction={
               toast.action
                 ? () => {
                     toast.action?.onPress();
-                    setToast((t) => (t?.id === toast.id ? null : t));
+                    dismiss(toast.id);
                   }
                 : undefined
             }
@@ -836,7 +832,7 @@ function ToastView({
   );
 }
 
-/** 빈 화면 — 옅은 회색 큰 아이콘 + 안내 + 캡션 (plan.md §12-B #4). 저장 목록·검색·검토 목록·홈 최근 저장 */
+/** 빈 화면 — 옅은 회색 큰 아이콘 + 안내 + 캡션 */
 export function EmptyState({
   symbol,
   title,
@@ -865,7 +861,7 @@ export function EmptyState({
   );
 }
 
-/** 목록 자리 로딩 — 스피너를 EmptyState 아이콘과 같은 자리에 (언어를 바꿀 때 스피너 → 빈 화면/목록으로 자리가 안 튀게, #26) */
+/** 목록 자리 로딩 — 스피너를 EmptyState 아이콘과 같은 자리에 (결과로 바뀔 때 자리가 안 튀게) */
 export function LoadingBlock() {
   return (
     <View style={[styles.empty, { paddingVertical: 64 }]} accessibilityLabel="불러오는 중">
@@ -876,7 +872,7 @@ export function LoadingBlock() {
   );
 }
 
-/** 글자 자리 로딩 막대 — 결과가 숫자든 빈 상태 문구든 미리 단정하지 않게 (#25) */
+/** 글자 자리 로딩 막대 — 결과가 숫자든 빈 상태 문구든 미리 단정하지 않게 */
 export function Skeleton({ width, height, style }: { width: number | `${number}%`; height: number; style?: ViewStyle }) {
   const c = useColors();
   return <View style={[{ width, height, borderRadius: 6, backgroundColor: c.fillPressed }, style]} />;

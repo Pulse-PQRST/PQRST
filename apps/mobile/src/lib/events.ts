@@ -1,4 +1,4 @@
-// 가설 지표 이벤트 (plan.md §9) — events 테이블에 직접 insert (RLS: 내 행만, 수정·삭제 불가)
+// 가설 지표 이벤트 — events 테이블에 직접 insert (RLS: 내 행만, 수정·삭제 불가)
 import { Platform } from 'react-native';
 
 import { supabase } from './supabase';
@@ -12,7 +12,7 @@ export type EventName =
   | 'llm_import'
   | 'notification_scheduled'
   | 'onboarding_completed'
-  // §13.3 새 이벤트 (운영 지표 — 관리자 웹)
+  // 운영 지표 (관리자 웹)
   | 'onboarding_step' // {step: '0-1'…'0-5', action: 'next'|'back'|'skip', lang?}
   | 'sense_edited' // {sense_id?, candidate_id?, where: 'review'|'detail'}
   | 'setting_changed' // {key, from, to}
@@ -25,7 +25,7 @@ export function logSettingChanged(key: string, from: unknown, to: unknown) {
   logEvent('setting_changed', { key, from, to });
 }
 
-/** 어느 앱에서 남긴 이벤트인지 (plan.md §11.1 지표 구분) — props.platform: ios | web | android. DB 변경 없음 */
+/** 어느 앱에서 남긴 이벤트인지 — props.platform: ios | web | android */
 export const PLATFORM = Platform.OS;
 
 export async function logEvent(name: EventName, props: Record<string, unknown> = {}, clientTs = new Date()) {

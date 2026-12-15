@@ -1,4 +1,4 @@
-// 웹: 로컬 알림 없음 (plan.md §11.1) — notifications.ts와 같은 이름을 아무것도 하지 않게 둔다.
+// 웹: 로컬 알림 없음 — notifications.ts와 같은 이름을 아무것도 하지 않게 둔다.
 //   0-4는 '건너뛰기'처럼 처리, 설정의 알림 묶음은 숨김. 복습은 홈 '오늘의 퀴즈'로
 import type { NotificationSettings } from './profile';
 import { supabase } from './supabase';

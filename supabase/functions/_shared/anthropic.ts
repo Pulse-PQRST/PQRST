@@ -1,9 +1,8 @@
-// Anthropic Messages API 호출 (SDK 없이 fetch). 모델 claude-haiku-5-5 (CLAUDE.md)
-//   - output_config.effort: 추출 high, 채점·보조 low
+// Anthropic Messages API 호출 (SDK 없이 fetch)
 //   - output_config.format: JSON 스키마 → text 블록에 스키마대로 JSON이 온다
 //   - Haiku 5.5는 thinking이 기본으로 켜져 있고 max_tokens에 포함된다 → max_tokens를 넉넉히
 
-export const DEFAULT_MODEL = "claude-haiku-5-5";
+const DEFAULT_MODEL = "claude-haiku-5-5";
 
 export type Effort = "low" | "medium" | "high";
 
@@ -11,7 +10,7 @@ export type ContentBlock =
   | { type: "text"; text: string }
   | { type: "image"; source: { type: "base64"; media_type: string; data: string } };
 
-/** llm_calls 기록용 (_shared/llm.ts) — 호출 내용에는 영향 없음 */
+/** llm_calls 기록용 — 호출 내용에는 영향 없음 */
 export type LlmFn = "analyze" | "sense_match" | "grade" | "next_item" | "define" | "ask" | "other";
 export interface LlmLogMeta {
   fn: LlmFn;
@@ -48,7 +47,6 @@ export class LlmError extends Error {
 
 export type CallClaude = (req: ClaudeRequest) => Promise<ClaudeResult>;
 
-/** 지금 쓰는 모델 이름 (실패한 호출 기록용) */
 export function modelFromEnv(): string {
   return Deno.env.get("ANTHROPIC_MODEL") || DEFAULT_MODEL;
 }
@@ -56,7 +54,7 @@ export function modelFromEnv(): string {
 /** 환경변수 ANTHROPIC_API_KEY(필수), ANTHROPIC_MODEL(선택) */
 export function claudeFromEnv(fetchImpl: typeof fetch = fetch): CallClaude {
   const key = Deno.env.get("ANTHROPIC_API_KEY");
-  const model = Deno.env.get("ANTHROPIC_MODEL") || DEFAULT_MODEL;
+  const model = modelFromEnv();
   return async (req) => {
     if (!key) throw new LlmError("missing_api_key", "ANTHROPIC_API_KEY가 없어요 (supabase secrets set)");
     return await callClaude(req, { key, model, fetchImpl });
@@ -76,6 +74,7 @@ export async function callClaude(
     output_config: { effort: req.effort, format: { type: "json_schema", schema: req.schema } },
   });
 
+  // 네트워크 오류·429·5xx만 한 번 더 시도
   let lastError: unknown = null;
   for (let attempt = 0; attempt < 2; attempt++) {
     let res: Response;
@@ -123,5 +122,4 @@ export async function callClaude(
   throw lastError instanceof Error ? lastError : new LlmError("unknown");
 }
 
-/** nullable 스키마 조각 */
 export const nullable = (schema: Record<string, unknown>) => ({ anyOf: [schema, { type: "null" }] });
