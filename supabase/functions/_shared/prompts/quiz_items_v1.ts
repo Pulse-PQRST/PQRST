@@ -1,4 +1,4 @@
-// 저장 뒤 첫 AI 문제 v1 (effort low) — plan.md §12-G #28 ①
+// 저장 뒤 첫 AI 문제 v1 (effort low)
 //   그 저장에서 새로 생긴 뜻을 모아 Haiku 1회: 뜻마다 AI 예문 빈칸(c)·작문(e) 하나씩 + 플래시카드 앞면 예문 1개
 //   (next_item_v1을 여러 뜻용으로. 다음 문제는 계속 next_item_v1이 만든다)
 import { LANG_NAMES } from "./extract_v1.ts";

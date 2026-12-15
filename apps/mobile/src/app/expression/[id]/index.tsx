@@ -64,11 +64,10 @@ export default function ExpressionScreen() {
   const first = data.senses[0];
   const pos = first ? posLabel(first.pos, first.grammar) : null;
   const extras = first ? grammarExtras(first.grammar) : [];
-  // 읽기(ja·zh)는 뜻마다 다를 수 있음 — 같으면 표현 옆에 한 번, 다르면 뜻마다 (§14.3)
+  // 읽기(ja·zh)는 뜻마다 다를 수 있음 — 같으면 표현 옆에 한 번, 다르면 뜻마다
   const readings = [...new Set(data.senses.map((s) => s.reading).filter((r): r is string => !!r))];
   const dues = data.senses.map((s) => s.due).filter((d): d is string => !!d).sort();
 
-  // 웹에서는 Alert가 안 떠서 삭제가 안 되던 것 → ask (네이티브는 같은 Alert)
   const remove = async () => {
     const ok = await ask('이 표현을 삭제할까요?', '저장한 뜻과 문맥, 퀴즈 기록이 함께 사라져요.', '삭제', {
       destructive: true,

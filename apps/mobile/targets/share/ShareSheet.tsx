@@ -1,6 +1,6 @@
-// iOS 공유 시트 (F1 텍스트 · F2 스크린샷) — plan.md §2
+// iOS 공유 시트 (F1 텍스트 · F2 스크린샷)
 //   텍스트 1문장 ≤300자 → 바로 전송 → "보냈어요" → 자동 닫힘 → 원래 앱으로 돌아감
-//   텍스트 2문장 이상이거나 300자 초과 → 1-3 문장 고르기(블록을 눌러 선택, §12-I ①) → 보내기
+//   텍스트 2문장 이상이거나 300자 초과 → 1-3 문장 고르기(블록을 눌러 선택) → 보내기
 //     · 기본 선택: 300자 이하면 전체, 넘으면 없음 · '직접 고치기' → 1-3b(선택한 문장을 넣은 편집창)
 //   URL만 (선택 없이 Safari 공유 버튼) → 빈 입력창 + "공유할 문장을 붙여넣어 주세요"
 //   이미지 → 축소(JPEG) → 바로 전송 (2-4 '문질러 선택' 없음, 크롭·마크업은 OS 2-2에서)
@@ -40,7 +40,7 @@ const IMAGE_FILE = /\.(jpe?g|png|heic|heif|webp|gif|tiff?)$/i;
 
 /**
  * 공유 데이터: 뷰 컨트롤러가 넘긴 props가 먼저, 없으면 getSharedData().
- * 12/14 iOS 27 시뮬레이터에서 getSharedData()가 null(확장 안에서 extensionContext를 못 찾음) → 사진 공유가 글 입력으로 빠졌음
+ * iOS 27에서 getSharedData()가 null일 때가 있음(확장 안에서 extensionContext를 못 찾음)
  */
 function readShared(props: ShareProps): SharedData | null {
   const images = props.images?.length ? props.images : (props.files ?? []).filter((f) => IMAGE_FILE.test(f));
@@ -48,7 +48,7 @@ function readShared(props: ShareProps): SharedData | null {
   return getSharedData();
 }
 
-/** 공유된 이미지 경로. 보통 images[0], 사진 앱이 파일 URL로만 넘기면 url (12/14 시뮬레이터에서 사진 공유가 글 입력으로 빠짐) */
+/** 공유된 이미지 경로. 보통 images[0], 사진 앱이 파일 URL로만 넘기면 url */
 function sharedImage(d: SharedData | null): string | undefined {
   if (d?.images?.[0]) return d.images[0];
   if (d?.url && d.url.startsWith('file:') && IMAGE_FILE.test(d.url)) return d.url;
@@ -117,24 +117,23 @@ export default function ShareSheet(props: ShareProps) {
     }
   };
 
-  const sendText = async (value: string, opts: { selection?: 'picked' | 'edited' } = {}) => {
-    if (opts.selection) selectionEvent(charCount(value), opts.selection === 'edited');
+  /** value = 텍스트 또는 이미지 URI */
+  const send = async (kind: 'text' | 'image', value: string) => {
     const stored = readToken();
     if (!stored) return setPhase({ kind: 'needs_app', message: captureErrorMessage('missing_capture_token') });
     setPhase({ kind: 'sending' });
-    const r = await sendCaptureText(
-      { kind: 'token', token: stored.token },
-      { text: value, clientId: clientId.current },
-    );
-    finish(r, 'text', () => sendText(value));
+    const auth = { kind: 'token' as const, token: stored.token };
+    const id = clientId.current;
+    const r =
+      kind === 'image'
+        ? await sendCaptureImage(auth, { uri: value, clientId: id })
+        : await sendCaptureText(auth, { text: value, clientId: id });
+    finish(r, kind, () => send(kind, value));
   };
 
-  const sendImage = async (uri: string) => {
-    const stored = readToken();
-    if (!stored) return setPhase({ kind: 'needs_app', message: captureErrorMessage('missing_capture_token') });
-    setPhase({ kind: 'sending' });
-    const r = await sendCaptureImage({ kind: 'token', token: stored.token }, { uri, clientId: clientId.current });
-    finish(r, 'image', () => sendImage(uri));
+  const sendText = (value: string, opts: { selection?: 'picked' | 'edited' } = {}) => {
+    if (opts.selection) selectionEvent(charCount(value), opts.selection === 'edited');
+    send('text', value);
   };
 
   useEffect(() => {
@@ -145,7 +144,7 @@ export default function ShareSheet(props: ShareProps) {
       has_url: !!(d?.url || d?.webpageUrl),
     });
 
-    if (image) sendImage(image);
+    if (image) send('image', image);
     else if (t && over) queueEvent('share_over_limit', { chars: charCount(t) });
     if (!image && t && !shared.select) sendText(t);
     // 처음 한 번만
@@ -163,7 +162,7 @@ export default function ShareSheet(props: ShareProps) {
   const pickedOver = pickedCount > TEXT_MAX_CHARS;
 
   return (
-    <View style={[styles.backdrop]}>
+    <View style={styles.backdrop}>
       <View style={[styles.sheet, { backgroundColor: c.bg }]}>
         <View style={styles.header}>
           <Pressable onPress={cancel} hitSlop={12} accessibilityRole="button" style={{ minWidth: 48 }}>
@@ -219,20 +218,11 @@ export default function ShareSheet(props: ShareProps) {
                 선택 {pickedCount}자 / {TEXT_MAX_CHARS}
               </Text>
             </View>
-            <Pressable
-              onPress={() => sendText(pickedText, { selection: 'picked' })}
+            <SendButton
+              c={c}
               disabled={pickedOver || pickedCount === 0}
-              accessibilityRole="button"
-              accessibilityState={{ disabled: pickedOver || pickedCount === 0 }}
-              style={[styles.button, { backgroundColor: pickedOver || pickedCount === 0 ? c.fill : c.inverse }]}
-            >
-              <Text
-                maxFontSizeMultiplier={1.3}
-                style={[styles.buttonText, { color: pickedOver || pickedCount === 0 ? c.hint : c.inverseText }]}
-              >
-                보내기
-              </Text>
-            </Pressable>
+              onPress={() => sendText(pickedText, { selection: 'picked' })}
+            />
             <Pressable
               onPress={() => {
                 setText(pickedText || shared.text);
@@ -302,20 +292,11 @@ export default function ShareSheet(props: ShareProps) {
                 {count}/{TEXT_MAX_CHARS}
               </Text>
             </View>
-            <Pressable
-              onPress={() => sendText(text, fromSelect ? { selection: 'edited' } : {})}
+            <SendButton
+              c={c}
               disabled={over || count === 0}
-              accessibilityRole="button"
-              accessibilityState={{ disabled: over || count === 0 }}
-              style={[styles.button, { backgroundColor: over || count === 0 ? c.fill : c.inverse }]}
-            >
-              <Text
-                maxFontSizeMultiplier={1.3}
-                style={[styles.buttonText, { color: over || count === 0 ? c.hint : c.inverseText }]}
-              >
-                보내기
-              </Text>
-            </Pressable>
+              onPress={() => sendText(text, fromSelect ? { selection: 'edited' } : {})}
+            />
           </View>
         )}
 
@@ -356,6 +337,22 @@ export default function ShareSheet(props: ShareProps) {
   );
 }
 
+function SendButton({ c, disabled, onPress }: { c: SheetColors; disabled: boolean; onPress: () => void }) {
+  return (
+    <Pressable
+      onPress={onPress}
+      disabled={disabled}
+      accessibilityRole="button"
+      accessibilityState={{ disabled }}
+      style={[styles.button, { backgroundColor: disabled ? c.fill : c.inverse }]}
+    >
+      <Text maxFontSizeMultiplier={1.3} style={[styles.buttonText, { color: disabled ? c.hint : c.inverseText }]}>
+        보내기
+      </Text>
+    </Pressable>
+  );
+}
+
 // 색은 앱과 같은 팔레트 (src/components/palette.ts) — 시트 바탕은 sheet, 입력창 바탕은 fill2
 const toSheet = (p: Colors) => ({
   bg: p.sheet,
@@ -367,6 +364,7 @@ const toSheet = (p: Colors) => ({
   inverse: p.inverse,
   inverseText: p.inverseText,
 });
+type SheetColors = ReturnType<typeof toSheet>;
 const palette = { light: toSheet(LIGHT), dark: toSheet(DARK) };
 
 const styles = StyleSheet.create({

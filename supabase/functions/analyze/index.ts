@@ -1,4 +1,4 @@
-// POST /analyze  { capture_id }  — 검토 탭 "다시 시도" (5-1)
+// POST /analyze  { capture_id }  — 검토 탭 "다시 시도"
 //   failed 이거나, analyzing에 2분 넘게 머문 capture만 다시 분석한다. 202 즉시 응답 → 백그라운드 분석.
 //   인증: apikey(publishable) + Authorization: Bearer <사용자 JWT>
 import { authenticateUser, background, json } from "../_shared/auth.ts";

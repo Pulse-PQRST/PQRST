@@ -126,7 +126,7 @@ for i in $(seq 1 60); do
 done
 echo "ok 다시 시도 후 status=$st"
 
-step "/confirm 직접 입력 (5-4) → 새 표현"
+step "/confirm 직접 입력 → 새 표현"
 code=$(curl -sS -o /tmp/smoke.out -w '%{http_code}' -X POST "$API/functions/v1/confirm" \
   -H "apikey: $KEY" -H "authorization: Bearer $JWT" -H 'content-type: application/json' \
   -d "{\"capture_id\":\"$INAPP_ID\",\"items\":[{\"expression\":\"papá\",\"context_sentence\":\"¿Me pasas la papa, papá?\",\"senses\":[{\"meaning\":\"아빠\"}]}]}")
@@ -149,7 +149,7 @@ code=$(curl -sS -o /tmp/smoke.out -w '%{http_code}' -X POST "$API/functions/v1/c
 expect 200 "$code" "$(jq -c '.items[0] | {expression, outcome}' /tmp/smoke.out)"
 
 step "앱이 쓰는 저장 목록·표현 상세 select 그대로 (apps/mobile/src/lib/library.ts) — 400이면 실패"
-# select 문자열은 library.ts에서 직접 읽는다 → 앱 select를 바꿔도 스모크가 같이 따라감 (plan.md §12-A #4)
+# select 문자열은 library.ts에서 직접 읽는다 → 앱 select를 바꿔도 스모크가 같이 따라감
 LIB="$(dirname "$0")/../../apps/mobile/src/lib/library.ts"
 cols() { perl -0ne 'if (/export const '"$1"' =\s*((?:\x27[^\x27]*\x27\s*\+?\s*)+);/) { $x=$1; $x=~s/\x27\s*\+\s*\x27//g; $x=~s/\x27//g; print $x }' "$LIB"; }
 LIST_COLS=$(cols LIST_COLUMNS); DETAIL_COLS=$(cols DETAIL_COLUMNS)

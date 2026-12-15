@@ -1,5 +1,5 @@
 /// <reference types="node" />
-// 팔레트 대비 검사 — `npm test` (node 내장 테스트, 타입 제거 실행). 색을 바꿔도 다시 흐려지지 않게 (plan.md §12-F)
+// 팔레트 대비 검사 — `npm test` (node 내장 테스트, 타입 제거 실행). 색을 바꿔도 다시 흐려지지 않게
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
 

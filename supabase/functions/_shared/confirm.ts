@@ -1,7 +1,7 @@
-// 검토에서 표현 확정 (F5), 재저장 (F7), 자동 저장 — 한 곳에서 처리한다.
-//   TS: 선택을 검사하고, 재저장할 카드의 Again을 ts-fsrs로 계산하고, AI 없이 만드는 문제(a·b·d)를 만든다
-//   SQL: public.apply_confirm(p_user_id, p_payload) 한 번에 모든 행을 쓴다 (중간에 끊기지 않게, schema.md §5)
-//   저장 뒤: 새로 생긴 뜻의 AI 문제(c·e) 첫 문제를 백그라운드로 (#28, _shared/quiz_items.ts)
+// 검토 확정(F5)·재저장(F7)·자동 저장을 한 곳에서 처리
+//   TS: 선택 검사, 재저장 카드의 Again 계산(ts-fsrs), AI 없이 만드는 문제(a·b·d)
+//   SQL: apply_confirm 한 번에 모든 행을 쓴다 (중간에 끊기지 않게)
+//   저장 뒤: 새 뜻의 첫 AI 문제(c·e)를 백그라운드로 (quiz_items.ts)
 import type { SupabaseClient } from "@supabase/supabase-js";
 import type { CallClaude } from "./anthropic.ts";
 import { type CardRow, Rating, review } from "./fsrs.ts";
@@ -9,10 +9,8 @@ import { acceptedWithReading, blankOut } from "./text.ts";
 import type { Grammar } from "./prompts/extract_v2.ts";
 import { generateFirstAiItems } from "./quiz_items.ts";
 
-// ---------------------------------------------------------------------------
-// 입력 (앱 → /confirm)
-// ---------------------------------------------------------------------------
-/** 직접 입력(5-4)에서 define 함수가 채운 뜻 정보 — 후보 뜻이 아니면 여기서만 받는다 */
+// --- 입력 (앱 → /confirm) ---
+/** 직접 입력에서 define 함수가 채운 뜻 정보 — 후보 뜻이 아니면 여기서만 받는다 */
 export interface SenseDetails {
   reading?: string | null;
   cefr?: string | null;
@@ -30,7 +28,7 @@ export interface SelectionSense {
 }
 
 export interface Selection {
-  candidate_id?: string | null; // 없으면 직접 입력(5-4)
+  candidate_id?: string | null; // 없으면 직접 입력
   expression: string;
   base_form?: string | null;
   context_sentence?: string | null;
@@ -38,7 +36,6 @@ export interface Selection {
   edited?: boolean;
 }
 
-/** candidates.senses 한 칸 (extract_v2, schema.md §8) */
 export interface CandidateSense {
   meaning: string;
   reading?: string | null;
@@ -49,7 +46,6 @@ export interface CandidateSense {
   matched_sense_id: string | null;
 }
 
-/** DB의 candidates 행 중 필요한 칸 */
 export interface CandidateRow {
   id: string;
   expression: string;
@@ -80,7 +76,6 @@ export class ConfirmError extends Error {
 const MAX_ITEMS = 20;
 const MAX_TEXT = 200;
 
-/** 앱에서 온 본문 검사 */
 export function parseSelections(body: unknown): Selection[] {
   // deno-lint-ignore no-explicit-any
   const items = (body as any)?.items;
@@ -112,7 +107,7 @@ export function parseSelections(body: unknown): Selection[] {
   });
 }
 
-const LEVELS = ["A1", "A2", "B1", "B2", "C1", "C2"];
+export const LEVELS = ["A1", "A2", "B1", "B2", "C1", "C2"];
 const GRAMMAR_KEYS = ["gender", "article", "plural", "verb_class", "adj_class", "measure_word"] as const;
 
 export function cleanGrammar(v: unknown): Grammar {
@@ -139,9 +134,7 @@ function parseDetails(v: unknown): SenseDetails | null {
   };
 }
 
-// ---------------------------------------------------------------------------
-// 문제 만들기 (schema.md quiz_items: a·b·d는 저장 데이터로 바로, c·e는 저장 뒤 백그라운드 — #28)
-// ---------------------------------------------------------------------------
+// --- 문제 만들기: a·b·d는 저장 데이터로 바로, c·e는 저장 뒤 백그라운드 ---
 export interface QuizItemDraft {
   type: "flashcard" | "cloze_saved" | "cloze_ai" | "compose_saved" | "compose_ai";
   prompt: Record<string, unknown>;
@@ -172,7 +165,7 @@ export function buildQuizItems(
     model_answer: null,
     uses_context: false,
   }];
-  // 잘린 문장(스크린샷)은 저장 문맥 문제를 만들지 않음 (§14.1 is_truncated)
+  // 잘린 문장(스크린샷)은 저장 문맥 문제를 만들지 않음
   if (!sentence || truncated) return items;
   const blank = blankOut(sentence, expression);
   if (blank) {
@@ -194,9 +187,7 @@ export function buildQuizItems(
   return items;
 }
 
-// ---------------------------------------------------------------------------
-// payload (apply_confirm에 넘기는 모양)
-// ---------------------------------------------------------------------------
+// --- apply_confirm payload ---
 export interface ConfirmPayload {
   capture_id: string;
   lang: string;
@@ -217,7 +208,7 @@ export interface ConfirmPayload {
     senses: {
       matched_sense_id: string | null;
       meaning: string;
-      /** 원문에서 쓰인 뜻인지 — false면 DB가 문맥 문장을 비우고 저장 문맥 문제를 안 만듦 (plan.md §12-A #23 ②) */
+      /** 원문에서 쓰인 뜻인지 — false면 DB가 문맥 문장을 비우고 저장 문맥 문제를 안 만듦 */
       in_context: boolean;
       pos: string | null;
       cefr_level: string | null;
@@ -275,7 +266,7 @@ export function buildPayload(
           }
           // 후보의 '다른 뜻'(in_context=false)엔 원문 문장을 붙이지 않음. 직접 입력·재저장 뜻은 문맥 뜻으로 봄
           const inContext = cs ? (cs.in_context ?? true) : true;
-          // 뜻 글자를 고쳤으면(§13.5) 후보 뜻의 tip은 버림 — 다른 뜻 설명일 수 있음
+          // 뜻 글자를 고쳤으면 후보 뜻의 tip은 버림 — 다른 뜻 설명일 수 있음
           const meaningEdited = !!cs && cs.meaning !== s.meaning;
           const grammar = cleanGrammar(cs?.grammar ?? d?.grammar);
           const reading = cs?.reading ?? d?.reading ?? null;
@@ -319,9 +310,7 @@ export function defaultSelection(c: CandidateRow): Selection {
   };
 }
 
-// ---------------------------------------------------------------------------
-// DB 연결 (service role)
-// ---------------------------------------------------------------------------
+// --- DB 연결 (service role) ---
 export interface ConfirmSummaryItem {
   expression_id: string;
   expression: string;
@@ -387,7 +376,7 @@ export async function confirmCandidates(
   if (error) throw error;
   const result = data as { items: ConfirmSummaryItem[] };
 
-  // #28: 새로 생긴 뜻의 첫 AI 문제 (c·e) — 저장 응답을 기다리게 하지 않음
+  // 새 뜻의 첫 AI 문제(c·e) — 저장 응답을 기다리게 하지 않음
   const newSenseIds = result.items.flatMap((it) => it.senses.filter((x) => x.outcome === "new").map((x) => x.sense_id));
   if (opts.claude && newSenseIds.length) {
     const task = generateFirstAiItems(admin, userId, newSenseIds, opts.claude);

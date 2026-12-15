@@ -1,4 +1,4 @@
-// 사용법은 handler.ts 맨 위 주석 참고. verify_jwt = false (config.jsonc) — 인증은 여기서 한다.
+// 사용법은 handler.ts 맨 위 주석. verify_jwt = false (config.jsonc) — 인증은 여기서 한다.
 import { createSupabaseContext } from "@supabase/server";
 import { type Auth, handleCapture } from "./handler.ts";
 import { createDeps } from "./deps.ts";

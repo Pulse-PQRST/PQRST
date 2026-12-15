@@ -1,7 +1,7 @@
 // POST /grade — 퀴즈 한 문제 결과 (F6)
 //   { quiz_item_id, card_id, session_id?, answer_text?, self_rating?(플래시카드 1~4), latency_ms? }
 //   → 200 { is_correct, rating, correct_answer, spelling_note, feedback, next_due }
-//   채점 규칙·FSRS는 _shared/grade.ts. AI 문제(c·e)를 풀면 다음 문제를 응답 뒤 백그라운드로 만든다.
+//   AI 문제(c·e)를 풀면 다음 문제를 응답 뒤 백그라운드로 만든다.
 import { authenticateUser, background, json } from "../_shared/auth.ts";
 import { meteredClaude } from "../_shared/llm.ts";
 import { applyVerdict, generateNextItem, GradeError, judge, loadContext, parseGradeRequest } from "../_shared/grade.ts";

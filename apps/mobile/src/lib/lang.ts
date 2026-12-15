@@ -1,5 +1,5 @@
-// 뜻 단위 언어 정보 (마이그레이션 v3, schema.md §8) — senses.grammar · reading · tip
-//   성 표기는 grammar.gender만 읽는다 (관사 글자로 추측하지 않음 → das가 '남성'으로 나오던 문제 해결, questions [F5])
+// 뜻 단위 언어 정보 — senses.grammar · reading · tip
+//   성 표기는 grammar.gender만 읽는다 (관사 글자로 추측하지 않음 — das처럼 틀림)
 export interface Grammar {
   gender?: string; // m · f · n
   article?: string;

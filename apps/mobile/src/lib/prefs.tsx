@@ -1,4 +1,4 @@
-// 학습 설정 — 마이그레이션 v2·plan.md §12-C #10부터 기기 대신 계정(DB)에 저장
+// 학습 설정 — 기기 대신 계정(DB)에 저장
 //   learningLangs: user_languages (설정에서 정한 순서) · quizSize: profiles.quiz_size(5~30, 5 단위) · hideEasy: profiles.hide_easy
 //   기기에만 있던 옛 값(AsyncStorage 'prefs.v1')은 온보딩 뒤 첫 실행 때 한 번 DB로 올린다 (useLegacyPrefsUpload)
 import AsyncStorage from '@react-native-async-storage/async-storage';

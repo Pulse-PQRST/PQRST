@@ -1,7 +1,6 @@
-// 저장 뒤 첫 AI 문제 (plan.md §12-G #28 ①)
-//   그 저장에서 새로 생긴 뜻을 모아 Haiku 1회(effort low, llm_calls fn 'next_item', prompts/quiz_items_v1.ts)
-//   → 뜻마다 AI 예문 빈칸(cloze_ai)·작문(compose_ai) 하나씩 quiz_items에 넣고, 플래시카드 앞면에 예문을 붙인다.
-//   실패하면 AI 문제만 없음 — a·b·d는 저장 때 이미 있고, 다음 next_item이 채운다. 저장 응답은 기다리지 않음.
+// 저장 뒤 첫 AI 문제: 새로 생긴 뜻을 모아 1회(low) 호출
+//   → 뜻마다 빈칸(cloze_ai)·작문(compose_ai) 하나씩 넣고, 플래시카드 앞면에 예문을 붙인다.
+//   실패하면 AI 문제만 없음 — a·b·d는 저장 때 이미 있고, 다음 next_item이 채운다.
 import type { SupabaseClient } from "@supabase/supabase-js";
 import type { CallClaude } from "./anthropic.ts";
 import { acceptedWithReading } from "./text.ts";
@@ -27,7 +26,7 @@ export interface AiItemRow {
   model_answer: string;
 }
 
-/** LLM 출력 → quiz_items 행·플래시카드 예문 (순수 함수, 테스트용) */
+/** LLM 출력 → quiz_items 행·플래시카드 예문 */
 export function buildAiRows(
   senses: SenseForItems[],
   out: qi.QuizItemsOut[],
@@ -130,7 +129,7 @@ export async function generateFirstAiItems(
       const { error: e2 } = await admin.from("quiz_items").insert(items.map((r) => ({ ...r, user_id: userId })));
       if (e2) throw e2;
     }
-    // 플래시카드 앞면 예문 ([F6] 플래시카드 예문 추천안 ②) — 기존 prompt에 example만 더함
+    // 플래시카드 앞면 예문 — 기존 prompt에 example만 더함
     for (const ex of examples) {
       const { data: fc } = await admin.from("quiz_items").select("id, prompt")
         .eq("sense_id", ex.sense_id).eq("type", "flashcard").limit(1).maybeSingle();

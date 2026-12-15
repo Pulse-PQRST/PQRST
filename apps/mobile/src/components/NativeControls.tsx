@@ -1,4 +1,4 @@
-// 웹·Android용 컨트롤 (plan.md §11.1·§11.2) — iOS는 NativeControls.ios.tsx(SwiftUI, @expo/ui)를 Metro가 대신 고른다.
+// 웹·Android용 컨트롤 — iOS는 NativeControls.ios.tsx(SwiftUI, @expo/ui)를 Metro가 대신 고른다.
 //   @expo/ui SwiftUI 부품은 iOS에서만 돌아서, 같은 이름·같은 props로 기본 버튼 조합을 둔다 (iOS 코드는 그대로)
 //   출제량: − 15문제 + (5 단위) · 시간: 시 −/+ · 분 −/+ (5분 단위)
 import { useState } from 'react';

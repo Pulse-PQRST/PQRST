@@ -36,7 +36,7 @@ export default function Review() {
 
   const list = captures.filter((x) => inboxState(x) !== 'done' && !hidden.includes(x.id));
 
-  // 삭제는 바로 숨기고 3초 '되돌리기' 뒤에 서버에 반영 (UI 검토 12/13)
+  // 삭제는 바로 숨기고 3초 '되돌리기' 뒤에 서버에 반영
   const timers = useRef<Record<string, ReturnType<typeof setTimeout>>>({});
   const unhide = (id: string) => setHidden((h) => h.filter((x) => x !== id));
   const remove = (id: string) => {
@@ -140,7 +140,7 @@ function Item({ capture, onChanged }: { capture: Capture; onChanged: () => void 
   const saved = capture.candidates.filter((x) => x.state === 'saved');
   const failed = state === 'failed' || state === 'stuck';
   const source = capture.source_app && capture.source !== 'share_text' ? capture.source_app : sourceLabel(capture.source);
-  // 실패해도 원문 한 줄은 그대로 (UI 검토 12/13), 사유는 '다시 시도' 줄에
+  // 실패해도 원문 한 줄은 그대로, 사유는 '다시 시도' 줄에
   const text = (capture.raw_text ?? (capture.image_path ? '스크린샷 1장' : '')).replace(/\s+/g, ' ');
 
   const retry = async () => {

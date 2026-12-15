@@ -1,10 +1,10 @@
-// 추출 프롬프트 v2 — analyze가 Haiku 5.5(effort medium, #28)를 1번 호출할 때 쓴다 (plan.md §14.2)
+// 추출 프롬프트 v2 — analyze가 1번 호출할 때 쓴다
 //   v1과 다른 점
 //     - 문맥 문장을 후보마다 복사하지 않고 최상위 contexts[] (id·text·translation·is_truncated), 후보는 context_id
 //     - 뜻 단위로 cefr·grammar(언어별 키)·reading(ja 히라가나·zh 병음)·tip
 //     - 후보 kind (word·phrase·idiom)
-//     - 문제 씨앗(cloze·compose)은 뺌 — 저장 뒤 백그라운드에서 만든다 (#28, prompts/quiz_items_v1.ts)
-// 프롬프트를 바꾸면 버전을 올리고 새 파일로 (captures.prompt_version·llm_calls.prompt_version에 남음, schema.md D8)
+//     - 문제 씨앗(cloze·compose)은 뺌 — 저장 뒤 백그라운드에서 만든다 (quiz_items_v1.ts)
+// 프롬프트를 바꾸면 버전을 올리고 새 파일로 (captures.prompt_version·llm_calls.prompt_version에 남음)
 import { nullable } from "../anthropic.ts";
 import { LANG_NAMES } from "./extract_v1.ts";
 
@@ -25,7 +25,7 @@ export interface ExtractInput {
   existing: ExistingSense[];
 }
 
-/** 언어별 grammar 키 안내 (schema.md §8) */
+/** 언어별 grammar 키 안내 */
 function grammarRule(lang: string): string {
   switch (lang) {
     case "ja":

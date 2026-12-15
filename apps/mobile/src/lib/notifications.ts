@@ -1,7 +1,7 @@
-// F8 복습 알림 — expo-notifications 로컬 예약 (iOS 무료 계정은 원격 푸시 불가, plan.md §3.1)
+// F8 복습 알림 — expo-notifications 로컬 예약 (iOS 무료 계정은 원격 푸시 불가)
 //   8-1 표현형: 알림 시간마다 "○○, 기억나시나요? 지금 복습하러 가기" (앞으로 7일, 회차마다 다른 표현)
 //   8-2 재촉형: 21시(nudge_time)에 "연속 N일째! 오늘 안에 복습을 마무리해주세요" (오늘·내일, 오늘 퀴즈를 끝냈으면 오늘 것은 없음)
-//   알림 시간 = '최근 공부한 시간대(자동)'(최근 퀴즈 완료 중앙값, 30분 단위, 없으면 20:00) + 직접 추가한 시간들 (§12-D)
+//   알림 시간 = '최근 공부한 시간대(자동)'(최근 퀴즈 완료 중앙값, 30분 단위, 없으면 20:00) + 직접 추가한 시간들
 //   '알림 받지 않을 시간'은 기본 없음. 계획은 notify-plan.ts(순수 함수)
 //   앱이 열릴 때·앞으로 올 때·프로필(streak·마지막 학습일·설정)이 바뀔 때 전부 지우고 다시 예약한다.
 //   시간은 "20:30" 같은 벽시계 시간이라 나라를 옮겨도 다음에 앱을 열 때 그 나라 시계로 다시 예약됨 (위치 권한 불필요)
@@ -14,8 +14,6 @@ import { DAYS_AHEAD, DEFAULT_STUDY_TIME, planNotifications, typicalTime } from '
 import { type NotificationSettings, useProfile } from './profile';
 import { localDate } from './quiz';
 import { supabase } from './supabase';
-
-export { typicalTime } from './notify-plan';
 
 Notifications.setNotificationHandler({
   handleNotification: async () => ({
@@ -65,8 +63,7 @@ export async function reschedule(p: {
 }): Promise<number> {
   await Notifications.cancelAllScheduledNotificationsAsync();
   if (!p.settings.enabled) return 0;
-  // 권한은 온보딩 0-4에서만 물었다 → 이미 온보딩한 계정으로 새 기기·재설치에 들어오면 한 번도 안 물어서
-  // 설정엔 '켜짐'인데 예약이 0개였음 (12/15 실기기). 이 기기에서 아직 안 물었으면 여기서 묻는다
+  // 권한은 온보딩 0-4에서 묻는데, 온보딩한 계정으로 새 기기·재설치에 들어오면 안 물은 상태 → 여기서 묻는다
   let perm = await Notifications.getPermissionsAsync();
   if (!perm.granted && perm.status === 'undetermined') {
     await requestPermission();

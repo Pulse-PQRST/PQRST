@@ -156,7 +156,7 @@ function DragRow({
       <View style={{ flex: 1 }}>{children}</View>
       <GestureDetector gesture={pan}>
         {/* 빈 onPress: 핸들을 눌러도 아래 행(체크)이 눌리지 않게 터치를 여기서 받음.
-            hitSlop은 두지 않음 — 왼쪽 체크박스의 터치를 가져가서 체크가 잘 안 눌렸음 (12/15 실기기) */}
+            hitSlop은 두지 않음 — 왼쪽 체크박스의 터치를 가져감 */}
         <Pressable
           onPress={() => {}}
           style={{ width: 44, height: 44, alignItems: 'center', justifyContent: 'center' }}

@@ -1,6 +1,6 @@
 # 데이터 스키마
 
-- 기준: 마이그레이션 7개를 모두 올린 지금 상태 (v3 + admin view, 12/13 클라우드 적용. 7번째 `evaluate_level` 정리는 12/14, 클라우드 적용 전)
+- 기준: 마이그레이션 8개를 모두 올린 상태 (클라우드 적용 여부는 `plan.md` §0)
 - 실제 정의는 `supabase/migrations/`. 바꾸면 새 마이그레이션 + 이 파일을 같은 PR에서
 - 원칙: 화면·문구는 쉽게 바꾸고, **무엇을 저장할지만 신중하게**
 
@@ -13,8 +13,9 @@
 | `20261213190000_admin_views.sql` | 관리자 집계 view 19개 |
 | `20261213200000_revoke_trigger_fn.sql` | 트리거 함수 RPC 실행 권한 회수 |
 | `20261214130000_evaluate_level_no_temp.sql` | `evaluate_level`에서 임시 테이블을 빼고 CTE 집계로 (동작 같음, `db lint` 오탐 해소) |
+| `20261215120000_admin_views_v2.sql` | 통계 제외(`excluded_users`)·H4 퀴즈 잔존·저장·분석 시간·설정 변경 view |
 
-테스트: `supabase/tests/db/` (162개).
+테스트: `supabase/tests/db/`.
 
 ---
 
@@ -209,7 +210,7 @@ CHECK 없음. 앱은 아는 키만 읽고, 성 표기는 `gender`만 봄.
 | `today_quiz(limit)` | 앱 | due 카드마다 문제 1개. New → 플래시카드, Learning → 빈칸, Review → 빈칸·작문 번갈아 |
 | `complete_quiz_session(session)` | 앱 (definer) | 완료 시각, streak(같은 날 그대로·어제 했으면 +1·아니면 1), `evaluate_level` 호출 결과를 같이 돌려줌 |
 | `add_sense(expression, meaning, example)` | 앱 (definer) | 9-4 뜻 추가 + 카드 + 플래시카드, 예문 있으면 contexts |
-| `evaluate_level(user, lang)` | service_role | 적응형 레벨 한 단계 조정 (plan §8 수치) |
+| `evaluate_level(user, lang)` | service_role | 적응형 레벨 한 단계 조정 (수치는 `plan.md` §7) |
 | `create_capture_token(label)` | 앱 | 원문 토큰을 한 번만 돌려줌 |
 | `llm_budget_status()` | service_role | 오늘(서울) 지출·상한 |
 
@@ -234,7 +235,7 @@ RPC는 `user_id`를 인자로 받지 않고 부모 행에서 꺼내 씀. 앱이 
 
 | 이름 | props | 쓰는 곳 |
 | --- | --- | --- |
-| `app_opened` | `from: notification·share·direct` | 활성·H1 |
+| `app_opened` | `from: notification·share·direct`, `platform` | 활성·H1 |
 | `onboarding_step` | `step, action(next·back·skip), lang?` | 온보딩 퍼널 |
 | `share_opened`·`share_over_limit`·`share_cancelled` | | H1 (확장이 모았다가 앱 열 때 전송) |
 | `share_selection` | `sentences_total, sentences_selected, chars, edited` | 1-3 |
@@ -250,7 +251,7 @@ RPC는 `user_id`를 인자로 받지 않고 부모 행에서 꺼내 씀. 앱이 
 
 ## 7. 관리자 view (`admin` 스키마, 날짜는 Asia/Seoul)
 
-통계 제외(v2, `20261215120000_admin_views_v2`): 아래 view는 `excluded_users`의 사용자를 뺀다 — 개발 계정(이메일 있는 계정, `app_settings.stats_exclude_dev` 기본 true) + 관리자가 고른 사용자(`stats_excluded_user_ids`). **안 빼는 것**: `llm_cost_daily`·`daily_overview.llm_cost_usd`(실제 지출), `users`·`user_timeline`(모두 보이고 `users.excluded`에 이유).
+통계 제외: 아래 view는 `excluded_users`의 사용자를 뺀다 — 개발 계정(이메일 있는 계정, `app_settings.stats_exclude_dev` 기본 true) + 관리자가 고른 사용자(`stats_excluded_user_ids`). **안 빼는 것**: `llm_cost_daily`·`daily_overview.llm_cost_usd`(실제 지출), `users`·`user_timeline`(모두 보이고 `users.excluded`에 이유).
 
 | view | 내용 |
 | --- | --- |
@@ -268,31 +269,18 @@ RPC는 `user_id`를 인자로 받지 않고 부모 행에서 꺼내 씀. 앱이 
 | `llm_cost_daily` | 일·함수·모델·프롬프트 버전별 호출·토큰·비용·지연 |
 | `users` · `user_timeline` | 사용자 요약(+`excluded`) · 이벤트+캡처 타임라인 |
 
---- | --- |
-| `user_activity_days` | 사용자·활동한 날 (앱 열기·공유 전송·검토 확정·퀴즈 완료 또는 캡처) |
-| `daily_overview` | 최근 90일 신규·DAU·WAU·캡처·실패·확정·퀴즈 완료·비용 |
-| `retention_cohort` | 가입일 묶음별 D1·D3·D7 |
-| `onboarding_funnel` | 단계·행동별 |
-| `share_funnel` | 공유 열기·초과·선택·전송·취소·실패, 공유·알림으로 앱 열기 |
-| `capture_stats` · `analysis_errors` | 경로·언어별 결과·분석 시간 p50/p95 · 실패 코드별 |
-| `review_quality` · `sense_edits` | 저장·버림·대기·고쳐서 저장·직접 입력 · 뜻 수정 |
-| `quiz_stats` · `card_states` · `quiz_sessions_daily` | 유형별 정답률·풀이 시간·채점 방식 · FSRS 상태·밀린 복습 · 세션 시작·완료 |
-| `notification_settings` | 알림 켬·자동·직접 시간·받지 않을 시간·건너뛰기 |
-| `content_levels` · `top_expressions` · `level_changes` | 레벨 대비 난이도 · 인기 표현 · 레벨 변경 |
-| `llm_cost_daily` | 일·함수·모델·프롬프트 버전별 호출·토큰·비용·지연 |
-| `users` · `user_timeline` | 사용자 요약 · 이벤트+캡처 타임라인 |
 
 ### 7.1 관리자 웹(별도 레포 `HYE0NU/PQRST_admin`)이 읽는 것
 
-관리자 웹은 12/15에 개인 레포로 분리됨. 쿼리는 이름을 문자열로 쓰고 타입 생성이 없어서, 아래를 바꾸면 **관리자 웹 빌드는 통과하고 화면을 열 때 깨진다.** 아래 테이블·view의 컬럼을 지우거나 이름을 바꾸는 마이그레이션은 관리자 레포를 먼저 고친 뒤 반영한다. 마이그레이션 SQL은 이 레포에만 둔다.
+관리자 웹 쿼리는 이름을 문자열로 쓰고 타입 생성이 없어서, 아래를 바꾸면 **관리자 웹 빌드는 통과하고 화면을 열 때 깨진다.** 아래 테이블·view의 컬럼을 지우거나 이름을 바꾸는 마이그레이션은 관리자 레포를 먼저 고친 뒤 반영한다. 마이그레이션 SQL은 이 레포에만 둔다.
 
 | 종류 | 이름 | 쓰는 화면 |
 | --- | --- | --- |
-| `admin` view | `daily_overview`, `retention_cohort`, `onboarding_funnel`, `share_funnel`, `capture_stats`, `analysis_errors`, `review_quality`, `sense_edits`, `quiz_stats`, `card_states`, `quiz_sessions_daily`, `notification_settings`, `content_levels`, `top_expressions`, `level_changes`, `llm_cost_daily`, `users`, `user_timeline` · v2(#13 마이그레이션 `20261215120000_admin_views_v2`): `excluded_users`, `saves_daily`, `capture_latency_daily`, `setting_changes` | 오늘 요약·지표·사용자·비용·설정 |
+| `admin` view | 위 표의 view 전부 (`user_activity_days` 제외) | 오늘 요약·지표·사용자·비용·설정 |
 | public 테이블 (secret 키) | `captures`, `candidates`, `contexts` → `senses`(meaning, cefr_level, grammar, reading) → `expressions`(text, base_form), `llm_calls` | 캡처 목록·상세 |
 | public 테이블 (secret 키) | `events` (`name = 'app_opened'`, `props->>platform`) | 오늘 요약 '플랫폼별' |
-| public 테이블 (secret 키) | `app_settings` (`usd_krw`, `llm_daily_budget_usd`, v2부터 통계 제외·`adaptive_level`) | 비용·설정 |
-| public 테이블 (secret 키) | `llm_prices` (v2, 읽기만) | 비용 가격표 |
+| public 테이블 (secret 키) | `app_settings` (`usd_krw`, `llm_daily_budget_usd`, 통계 제외, `adaptive_level`) | 비용·설정 |
+| public 테이블 (secret 키) | `llm_prices` (읽기만) | 비용 가격표 |
 | Storage | `captures` 버킷 (signed URL 5분) | 캡처 상세 이미지 |
 
 - `admin` 스키마는 클라우드 대시보드 Exposed schemas에 들어 있어야 함(로컬은 `supabase/config` 설정)

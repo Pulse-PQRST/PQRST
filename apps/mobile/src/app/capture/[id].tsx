@@ -1,6 +1,6 @@
 // F5 5-2 표현 고르기 · 5-3 뜻 펼치기 · 5-4 직접 입력 시트 · F7 7-2/7-3 저장 후 중복 안내
 //   원문 카드(회색) → '후보 표현 · 난이도순' + '쉬운 단어 가리기' → 후보 행(왼쪽 체크, 오른쪽 CEFR)
-//   다의어는 행을 누르면 아래로 펼침, 추천 뜻(문맥 뜻) 기본 체크 · 후보 행 sub-text는 항상 한 줄 (plan.md §12-B #22)
+//   다의어는 행을 누르면 아래로 펼침, 추천 뜻(문맥 뜻) 기본 체크 · 후보 행 sub-text는 항상 한 줄
 //   저장 → /confirm → 이미 있던 표현이면 7-2 팝업('이미 저장된 표현이에요.' / '새 뜻이 추가됐어요'), 아니면 목록 + 토스트
 import { Image } from 'expo-image';
 import { router, useLocalSearchParams } from 'expo-router';
@@ -67,7 +67,7 @@ interface SenseDraft {
   reading: string | null;
   tip: string | null;
   details?: SenseDetails | null;
-  /** 검토에서 뜻 글자를 고쳤는지 (§13.5 — 고치면 기존 뜻 매칭은 풀리고 새 뜻으로, candidates.edited) */
+  /** 검토에서 뜻 글자를 고쳤는지 — 고치면 기존 뜻 매칭은 풀리고 새 뜻으로 (candidates.edited) */
   edited?: boolean;
 }
 
@@ -173,6 +173,29 @@ function manualDraft(
   };
 }
 
+type CloseFn = (o?: { reviewed?: boolean; saved?: number }) => void;
+
+/** /confirm — 이미 있던 표현이 섞이면 result로 7-2 안내, 아니면 바로 목록으로 */
+function useConfirmSave(captureId: string, onClose: CloseFn) {
+  const [saving, setSaving] = useState(false);
+  const [saveError, setSaveError] = useState<string | null>(null);
+  const [result, setResult] = useState<ConfirmItem[] | null>(null);
+  const save = async (selections: Selection[]) => {
+    setSaving(true);
+    setSaveError(null);
+    try {
+      const items = await confirm(captureId, selections);
+      if (items.some((i) => i.outcome !== 'new')) setResult(items);
+      else onClose({ saved: items.length });
+    } catch (e) {
+      setSaveError(errorMessage(e, '저장하지 못했어요'));
+    } finally {
+      setSaving(false);
+    }
+  };
+  return { save, saving, saveError, result };
+}
+
 export default function CaptureDetail() {
   const { id } = useLocalSearchParams<{ id: string }>();
   const { refresh: refreshInbox } = useInbox();
@@ -199,14 +222,13 @@ export default function CaptureDetail() {
   }, [state, load]);
 
   /** 목록으로 — saved가 있으면 5-5 토스트 */
-  const close = async (opts: { reviewed?: boolean; saved?: number } = {}) => {
+  const close: CloseFn = async (opts = {}) => {
     if (opts.reviewed && capture) await markReviewed(capture.id).catch(() => {});
     refreshInbox();
     if (opts.saved) router.dismissTo({ pathname: '/review', params: { saved: String(opts.saved) } });
     else router.back();
   };
 
-  // 확인 없이 지워지던 것 (UI 검토 12/13)
   const remove = async () => {
     const ok = await ask('이 항목을 삭제할까요?', '검토 목록에서 사라지고, 고르지 않은 표현은 저장되지 않아요.', '삭제', {
       destructive: true,
@@ -268,7 +290,7 @@ function SourceCard({ capture }: { capture: Capture }) {
       <Card tone="fill">
         {capture.image_path ? (
           uri ? (
-            // 누르면 전체 화면 + 핀치 확대 (UI 검토 12/13)
+            // 누르면 전체 화면 + 핀치 확대
             <Pressable onPress={() => setZoom(true)} accessibilityRole="imagebutton" accessibilityLabel="스크린샷 크게 보기">
               <Image source={{ uri }} style={styles.image} contentFit="contain" />
             </Pressable>
@@ -322,15 +344,7 @@ function ImageViewer({ uri, visible, onClose }: { uri: string; visible: boolean;
 // ---------------------------------------------------------------------------
 // 5-2 · 5-3 · 5-4
 // ---------------------------------------------------------------------------
-function Picker({
-  capture,
-  top,
-  onClose,
-}: {
-  capture: Capture;
-  top: ReactNode;
-  onClose: (o?: { reviewed?: boolean; saved?: number }) => void;
-}) {
+function Picker({ capture, top, onClose }: { capture: Capture; top: ReactNode; onClose: CloseFn }) {
   const c = useColors();
   const { prefs, setPrefs } = usePrefs();
   const [drafts, setDrafts] = useState<Draft[]>(() =>
@@ -338,9 +352,7 @@ function Picker({
   );
   const [revealed, setRevealed] = useState<string[]>([]);
   const [manualOpen, setManualOpen] = useState(false);
-  const [saving, setSaving] = useState(false);
-  const [saveError, setSaveError] = useState<string | null>(null);
-  const [result, setResult] = useState<ConfirmItem[] | null>(null);
+  const { save, saving, saveError, result } = useConfirmSave(capture.id, onClose);
   const [editing, setEditing] = useState<{ draftKey: string; senseKey: string } | null>(null);
 
   const patch = (key: string, f: (d: Draft) => Draft) => setDrafts((ds) => ds.map((d) => (d.key === key ? f(d) : d)));
@@ -352,20 +364,6 @@ function Picker({
     .map(toSelection)
     .filter((s) => s.senses.length);
 
-  const save = async () => {
-    setSaving(true);
-    setSaveError(null);
-    try {
-      const items = await confirm(capture.id, selections);
-      if (items.some((i) => i.outcome !== 'new')) setResult(items);
-      else onClose({ saved: items.length });
-    } catch (e) {
-      setSaveError(errorMessage(e, '저장하지 못했어요.'));
-    } finally {
-      setSaving(false);
-    }
-  };
-
   return (
     <>
       <Page
@@ -375,7 +373,7 @@ function Picker({
             {saveError && <ErrorText>{saveError}</ErrorText>}
             <Button
               title={selections.length ? `선택한 ${selections.length}개 저장` : '저장할 표현을 골라 주세요'}
-              onPress={save}
+              onPress={() => save(selections)}
               disabled={!selections.length}
               loading={saving}
             />
@@ -469,7 +467,7 @@ function CandidateRow({
   const multi = d.senses.length > 1;
   const main = d.senses.find((s) => s.inContext) ?? d.senses[0];
   const pos = d.pos ? (POS_KO[d.pos.toLowerCase()] ?? d.pos) : null;
-  // 성은 뜻마다 다를 수 있어서(el capital / la capital) 문맥 뜻의 grammar.gender (v3)
+  // 성은 뜻마다 다를 수 있어서(el capital / la capital) 문맥 뜻의 grammar.gender
   const g = genderLabel(main?.grammar, true);
   const gender = g ? `(${g})` : '';
   const subParts = [
@@ -495,7 +493,7 @@ function CandidateRow({
         </Pressable>
         <View style={{ flex: 1, gap: 2 }}>
           <T v="item">{d.expression}</T>
-          {/* 펼침과 상관없이 한 줄: 앞은 '…'로 줄이고 '뜻 N개'는 잘리지 않게 고정 (#22) */}
+          {/* 펼침과 상관없이 한 줄: 앞은 '…'로 줄이고 '뜻 N개'는 잘리지 않게 고정 */}
           <View style={styles.subLine}>
             <T v="caption" numberOfLines={1} style={{ flex: 1 }}>
               {subParts}
@@ -508,7 +506,7 @@ function CandidateRow({
           </View>
         </View>
         {cefr && <T v="meta">{cefr}</T>}
-        {/* 뜻 글자만 고칠 수 있음 (§13.5) — 뜻이 하나면 행에서, 여럿이면 펼친 뜻마다 */}
+        {/* 뜻 글자만 고칠 수 있음 — 뜻이 하나면 행에서, 여럿이면 펼친 뜻마다 */}
         {!multi && main && <IconButton name="edit" label="뜻 고치기" onPress={() => onEditSense(main.key)} />}
         {multi && (
           <View style={styles.chevron}>
@@ -537,7 +535,7 @@ function CandidateRow({
                 <T v="text" style={{ fontWeight: '700' }}>
                   {i + 1}. {s.meaning}
                 </T>
-                {/* 다른 뜻은 상태 문구 없음 — 기본 체크는 체크 표시로 이미 보임 (#22). 팁·난이도는 뜻마다 (v3) */}
+                {/* 다른 뜻은 상태 문구 없음 — 기본 체크는 체크 표시로 이미 보임 */}
                 {(s.matched || s.inContext || s.tip) && (
                   <T v="caption">
                     {[s.matched ? '이미 저장된 뜻' : s.inContext ? '이 문장에서 쓰인 뜻' : null, s.tip]
@@ -555,7 +553,7 @@ function CandidateRow({
   );
 }
 
-/** 검토에서 뜻 글자 고치기 (§13.5) — 표현 글자는 안 고침 */
+/** 검토에서 뜻 글자 고치기 — 표현 글자는 안 고침 */
 function EditMeaningSheet({
   meaning,
   onClose,
@@ -580,10 +578,7 @@ function EditMeaningSheet({
   );
 }
 
-/**
- * 5-4 직접 입력 — 숨긴 표현에서 먼저 찾고(일치), 없으면 /define(Haiku low)이 뜻을 채워 후보에 추가 (§12-H #19).
- * 채운 뜻은 고칠 수 있고, 실패하면 뜻을 직접 적는다
- */
+/** 5-4 직접 입력 — 숨긴 표현에서 먼저 찾고, 없으면 /define이 뜻을 채움(고칠 수 있음). 실패하면 뜻을 직접 적는다 */
 function ManualSheet({
   visible,
   onClose,
@@ -747,15 +742,7 @@ function DuplicateDialog({ items, onOk }: { items: ConfirmItem[]; onOk: () => vo
 }
 
 /** 서버가 이미 저장한 것(자동 저장 켬 · 중복) — 결과만 보여주고 '확인' */
-function AlreadySaved({
-  capture,
-  top,
-  onClose,
-}: {
-  capture: Capture;
-  top: ReactNode;
-  onClose: (o?: { reviewed?: boolean; saved?: number }) => void;
-}) {
+function AlreadySaved({ capture, top, onClose }: { capture: Capture; top: ReactNode; onClose: CloseFn }) {
   const [items, setItems] = useState<ConfirmItem[] | null>(null);
   const duplicate = capture.status === 'duplicate';
 
@@ -817,30 +804,13 @@ function Failed({
   capture: Capture;
   top: ReactNode;
   stuck: boolean;
-  onClose: (o?: { reviewed?: boolean; saved?: number }) => void;
+  onClose: CloseFn;
   onRetried: () => void;
 }) {
   const [retrying, setRetrying] = useState(false);
   const [manual, setManual] = useState<Draft[]>([]);
   const [sheet, setSheet] = useState(false);
-  const [saving, setSaving] = useState(false);
-  const [result, setResult] = useState<ConfirmItem[] | null>(null);
-  const [saveError, setSaveError] = useState<string | null>(null);
-
-  const save = async () => {
-    setSaving(true);
-    setSaveError(null);
-    try {
-      const items = await confirm(capture.id, manual.map(toSelection));
-      if (items.some((i) => i.outcome !== 'new')) setResult(items);
-      else onClose({ saved: items.length });
-    } catch (e) {
-      // 실패해도 아무 표시가 없던 것 (UI 검토 12/13)
-      setSaveError(errorMessage(e, '저장하지 못했어요'));
-    } finally {
-      setSaving(false);
-    }
-  };
+  const { save, saving, saveError, result } = useConfirmSave(capture.id, onClose);
 
   return (
     <>
@@ -850,7 +820,7 @@ function Failed({
           manual.length ? (
             <>
               {saveError && <ErrorText>{saveError}</ErrorText>}
-              <Button title={`선택한 ${manual.length}개 저장`} loading={saving} onPress={save} />
+              <Button title={`선택한 ${manual.length}개 저장`} loading={saving} onPress={() => save(manual.map(toSelection))} />
             </>
           ) : (
             <Button

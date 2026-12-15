@@ -70,7 +70,7 @@ export function sendCaptureText(
 }
 
 /**
- * 스크린샷을 긴 변 1600px JPEG로 줄인다 (HEIC는 분석 API가 못 읽어서 항상 JPEG로, docs/questions.md).
+ * 스크린샷을 긴 변 1600px JPEG로 줄인다 (HEIC는 분석 API가 못 읽어서 항상 JPEG로).
  * 확장 메모리 한도 때문에 원본은 메모리에 올리지 않고 파일 URI로만 다룬다. 줄인 JPEG(보통 수백 KB)만 base64로 받는다.
  */
 export async function prepareImage(uri: string): Promise<{ uri: string; base64: string | null }> {
@@ -102,7 +102,7 @@ export async function sendCaptureImage(
   form.append('client_capture_id', input.clientId);
   if (input.sourceApp) form.append('source_app', input.sourceApp);
   if (Platform.OS === 'web') {
-    // 브라우저 FormData는 {uri,…} 객체를 '[object Object]' 글자로 보냄 → 파일(Blob)로 (12/14, plan §11.1 웹 사진 추가)
+    // 브라우저 FormData는 {uri,…} 객체를 '[object Object]' 글자로 보냄 → 파일(Blob)로
     let blob: Blob;
     try {
       const raw = await (await fetch(jpeg.uri)).blob();
@@ -112,7 +112,7 @@ export async function sendCaptureImage(
     }
     form.append('image', blob, 'capture.jpg');
   } else {
-    // 앱·공유 확장의 fetch는 expo/fetch라 RN식 {uri,name,type} 파트를 못 보냄('Unsupported FormDataPart', 12/14 시뮬레이터).
+    // 앱·공유 확장의 fetch는 expo/fetch라 RN식 {uri,name,type} 파트를 못 보냄('Unsupported FormDataPart').
     // expo/fetch가 받는 모양 — name·type + bytes() — 으로 줄인 JPEG 바이트를 넘김
     if (!jpeg.base64) return { ok: false, status: 0, code: 'image_prepare_failed' };
     const bytes = base64ToBytes(jpeg.base64);

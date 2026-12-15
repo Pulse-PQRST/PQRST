@@ -121,7 +121,7 @@ export default function Quiz() {
   };
 
   const running = phase.kind === 'running' && items[index] && sessionId;
-  // 퀴즈 중간에 나가면 확인 (UI 검토 12/13). 푼 문제는 이미 채점·저장됨, 세션은 완료로 치지 않음(H4 정의 그대로)
+  // 중간에 나가면 확인. 푼 문제는 이미 채점·저장됨, 세션은 완료로 치지 않음(H4 정의)
   const leave = async () => {
     if (running && outcomes.current.length > 0) {
       const ok = await ask('그만할까요?', '푼 문제는 저장돼요.', '그만하기', { cancel: '계속 풀기' });
@@ -175,8 +175,9 @@ export default function Quiz() {
   );
 }
 
-/** 문제가 나온 뒤 걸린 시간 (latency_ms) */
 const since = (t: number) => Date.now() - t;
+
+const isCompose = (item: QuizItem) => item.type === 'compose_saved' || item.type === 'compose_ai';
 
 /** 문제가 화면에 나온 시각 (latency_ms) */
 function useStartTime() {
@@ -191,7 +192,7 @@ type QProps = { item: QuizItem; reps: number; sessionId: string; onNext: (o: Out
 
 function QuestionView(props: QProps) {
   if (props.item.type === 'flashcard') return <Flashcard {...props} />;
-  if (props.item.type === 'compose_saved' || props.item.type === 'compose_ai') return <Compose {...props} />;
+  if (isCompose(props.item)) return <Compose {...props} />;
   return <Cloze {...props} />;
 }
 
@@ -220,8 +221,9 @@ function Flashcard({ item, reps, sessionId, onNext }: QProps) {
   const started = useStartTime();
   const front = item.prompt.front ?? withArticle(item.expression, item.grammar ?? (item.article ? { article: item.article } : null));
   const reading = item.prompt.reading ?? item.reading ?? null;
-  // 앞면 예문: 저장 문맥이 있으면 그것, 없으면 저장 뒤 만든 AI 예문 (#28)
+  // 앞면 예문: 저장 문맥이 있으면 그것, 없으면 저장 뒤 만든 AI 예문
   const frontSentence = item.context ?? item.prompt.example ?? null;
+  const sentenceTranslation = item.context ? item.context_translation : item.prompt.example_translation;
 
   const rate = async (r: 1 | 2 | 3) => {
     setBusy(true);
@@ -281,9 +283,7 @@ function Flashcard({ item, reps, sessionId, onNext }: QProps) {
             {frontSentence && (
               <Highlighted sentence={frontSentence} target={item.expression} style={[styles.example, { color: c.text }]} />
             )}
-            {(item.context ? item.context_translation : item.prompt.example_translation) && (
-              <T v="caption">{item.context ? item.context_translation : item.prompt.example_translation}</T>
-            )}
+            {sentenceTranslation && <T v="caption">{sentenceTranslation}</T>}
             {item.tip && <T v="caption">{item.tip}</T>}
           </>
         )}
@@ -402,7 +402,6 @@ function Compose({ item, sessionId, onNext }: QProps) {
         return r;
       })
       .catch(() => {
-        // 채점이 실패하면 'AI 채점 중…'이 끝나지 않던 것 (UI 검토 12/13)
         setFailed(true);
         return null;
       });
@@ -481,20 +480,19 @@ function Compose({ item, sessionId, onNext }: QProps) {
 // 6-5 퀴즈 완료 · 결과
 function Result({ outcomes, top, onAgain }: { outcomes: Outcome[]; top: ReactNode; onAgain: () => void }) {
   const c = useColors();
-  // 남은 문제가 없으면 '한 세트 더 풀기'를 숨김 (UI 검토 12/13). 확인 전·실패면 숨긴 채
+  // 남은 문제가 없으면 '한 세트 더 풀기'를 숨김. 확인 전·실패면 숨긴 채
   const [hasMore, setHasMore] = useState(false);
   useEffect(() => {
     fetchTodayQuiz(1)
       .then((rest) => setHasMore(rest.length > 0))
       .catch(() => setHasMore(false));
   }, []);
-  // 플래시카드는 '다시'(1)만 틀린 문제. '어려움'은 기억은 한 것 (UI 검토 12/13)
+  // 플래시카드는 '다시'(1)만 틀린 문제. '어려움'은 기억은 한 것
   const correct = (o: Outcome) => (o.rating ? o.rating >= 2 : o.result?.is_correct === true);
   const rateLabel: Record<number, string> = { 1: '다시', 2: '어려움', 3: '쉬움', 4: '쉬움' };
-  const isCompose = (o: Outcome) => o.item.type === 'compose_saved' || o.item.type === 'compose_ai';
-  // 6-5 (Figma #91·#31·#56, plan.md §12-H #18): 정답·오답 수 대신 '오늘 본 표현 N개 · 만든 문장 N개'
+  // 정답·오답 수 대신 '오늘 본 표현 N개 · 만든 문장 N개'
   const seen = outcomes.filter((o, i) => outcomes.findIndex((x) => x.item.sense_id === o.item.sense_id) === i);
-  const written = outcomes.filter((o) => isCompose(o) && (o.answer ?? '').trim()).length;
+  const written = outcomes.filter((o) => isCompose(o.item) && (o.answer ?? '').trim()).length;
   const [exprIds, setExprIds] = useState<Record<string, string>>({});
   useEffect(() => {
     expressionIdsBySense(seen.map((o) => o.item.sense_id))
@@ -502,12 +500,10 @@ function Result({ outcomes, top, onAgain }: { outcomes: Outcome[]; top: ReactNod
       .catch(() => setExprIds({}));
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
-  const review = outcomes.filter(
-    (o) => !correct(o) || ((o.item.type === 'compose_saved' || o.item.type === 'compose_ai') && o.result?.feedback?.text),
-  );
+  const review = outcomes.filter((o) => !correct(o) || (isCompose(o.item) && o.result?.feedback?.text));
 
   return (
-    // #29: 덩어리 구분은 간격 + 섹션 제목 (요약 → 섹션 32, 섹션 → 섹션 32, 제목 → 첫 행 8). 구분선·블록 안 씀
+    // 덩어리 구분은 간격(32) + 섹션 제목. 구분선·블록 안 씀
     <Page
       top={top}
       contentStyle={{ gap: 32 }}
@@ -571,12 +567,12 @@ function Result({ outcomes, top, onAgain }: { outcomes: Outcome[]; top: ReactNod
   );
 }
 
-// 틀린 문제·작문 피드백 한 줄 (12/15 실기기: 뜻·유형·입력·정답을 한 줄에 이어 써서 줄바꿈되면 구분이 안 됐음)
-//   1줄: 표현 + 유형 태그 · 오답/피드백 / 2줄: 뜻(#29 — 같은 표현의 어느 뜻인지) / 그 아래 '라벨 | 값' 줄들
+// 틀린 문제·작문 피드백 한 줄
+//   1줄: 표현 + 유형 태그 · 오답/피드백 / 2줄: 뜻(같은 표현의 어느 뜻인지) / 그 아래 '라벨 | 값' 줄들
 //   값은 라벨 오른쪽 칸 안에서만 줄바꿈 → 길어져도 라벨과 섞이지 않음
 function ReviewRow({ o, wrong, rateLabel, divider }: { o: Outcome; wrong: boolean; rateLabel?: string; divider: boolean }) {
   const c = useColors();
-  const compose = o.item.type === 'compose_saved' || o.item.type === 'compose_ai';
+  const compose = isCompose(o.item);
   const type = o.rating ? '플래시카드' : compose ? '작문' : '빈칸';
   const rows: { label: string; value: string; tone?: 'error' | 'success' | 'sub' }[] = o.rating
     ? [{ label: '내 선택', value: rateLabel ?? '', tone: 'error' }]

@@ -48,25 +48,33 @@ Expo Go는 쓰지 않는다 (공유 확장 불가). `ios/`·`android/`는 생성
   - 300자 이하 → "보냈어요" 후 자동 닫힘 / 300자 초과 → 시트에서 줄이고 보내기 / 선택 없이 공유 → 붙여넣기 입력창
 - 시뮬레이터 사진: Mac 이미지 파일을 시뮬레이터에 끌어다 놓기 → 사진 앱에서 (선택) 마크업 → 공유 → 표현 저장
 - 확장 JS만 번들해 보기: `npx expo export:embed --entry-file targets/share/index.tsx --platform ios --dev false --bundle-output /tmp/share.jsbundle`
-- 실기기(12/18): Xcode에서 앱 타깃과 `Share` 타깃 둘 다 Personal Team으로 서명
 
 ## 한 바퀴 확인 (시뮬레이터) — Must 흐름
 1. 처음 실행 → 온보딩(언어 → 레벨 → 알림 → 시간/건너뛰기 → 공유 방법) → 홈
-2. 홈 붙여넣기 칸에 문장 → 보내기 (또는 Safari 공유 → 표현 저장) → 검토 탭 배지
+2. 홈 붙여넣기 칸에 문장 → 보내기 (또는 Safari 공유 → 표현 저장) → 홈 탭 배지
    - `ANTHROPIC_API_KEY`가 없으면 분석은 "분석 서버 설정이 안 돼 있어요"로 실패 → 직접 입력으로 저장 가능
 3. 검토 상세: 추천 표현만 체크됨 · 행 누르면 뜻(원문 뜻만 체크) · 쉬운 단어 펼치기 · 직접 입력 → 저장 → "저장했어요 / 새 뜻이 추가됐어요 / 이미 저장된 표현이에요."
 4. 홈 '학습 시작' → 플래시카드(뜻 보기 → 자가 평가) · 빈칸 · 작문 → "오늘 본 표현 N개 · 만든 문장 N개", streak +1
-5. 설정에서 학습 시간을 바꾸면 알림이 다시 예약된다 (시뮬레이터: 시간을 1~2분 뒤로 바꿔서 확인하려면 `src/lib/notifications.ts`의 STUDY_TIMES에 임시로 추가)
+5. 설정에서 알림 시간을 바꾸면 알림이 다시 예약된다 (실제 도착은 실기기에서 확인)
 6. 저장 목록 → 표현 → "N번 저장함", 뜻 추가
 
-## 웹 — 12/15 배포 중단
+## 실기기 (iPhone, 무료 Personal Team)
+```bash
+APP_VARIANT=hyeonu npx expo run:ios --device <UDID> --configuration Release   # Release라 Mac·Metro 없이 동작
+```
+- 처음 한 번: `.env.local`에 `APPLE_TEAM_ID=<Personal Team ID>` (없으면 prebuild 뒤 서명 팀이 빠짐)
+- 빌드 중 키체인 암호 창이 프레임워크마다 뜨면: `security set-key-partition-list -S apple-tool:,apple:,codesign: -s ~/Library/Keychains/login.keychain-db` (Mac 로그인 암호)
+- 아이폰 설정 → 일반 → VPN 및 기기 관리 → 개발자 앱 신뢰
+- 프로비저닝 프로필은 7일마다 만료 → 다시 설치
+
+## 웹 — 배포 중단 (12/15)
 - 임시 버전은 `HYE0NU/PQRST_web_legacy`(보관)에만. `*.web.tsx` 대체 코드는 남아 있지만 배포·CI 대상이 아님
 
-## Android APK (plan.md §11.2)
+## Android APK
 - `eas build -p android --profile preview` → 설치 링크 (Expo 계정 로그인 필요, 무료 대기열)
 - 공유 시트 없음, 로컬 알림 있음 (Android 13+는 0-4에서 권한 요청)
 
-## 개발용 고정 계정 (12/14)
+## 개발용 고정 계정
 시뮬레이터를 지우거나 다시 설치할 때마다 새 익명 사용자가 생기지 않게.
 1. 계정 만들기 (이메일 인증 없이) — 둘 중 하나. 사람마다 하나
    - 레포 루트에서 `./supabase/scripts/create-dev-user.sh <이메일>` (비밀번호는 실행 중에 물음, secret 키는 환경변수 또는 관리자 레포의 `.env.local`에서 읽음 — 스크립트 주석 참고). 관리자 웹 계정은 뒤에 `--admin`

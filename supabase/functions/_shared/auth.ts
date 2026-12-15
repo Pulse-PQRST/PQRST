@@ -1,4 +1,4 @@
-// 앱에서 부르는 Edge Function 공통 인증 (capture/index.ts와 같은 방식, plan.md §0 "구현하면서 달라진 것")
+// 앱에서 부르는 Edge Function 공통 인증 (capture/index.ts와 같은 방식). verify_jwt에 기대지 않고 여기서 확인
 //   1) apikey: <publishable> — @supabase/server가 timing-safe로 비교
 //   2) Authorization: Bearer <사용자 JWT> — supabase-js getClaims (로컬 HS256·클라우드 비대칭 둘 다)
 import { createSupabaseContext } from "@supabase/server";

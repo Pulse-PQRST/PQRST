@@ -1,4 +1,4 @@
-// 적응형 레벨이 바뀌었으면 토스트 한 번 (plan.md §12-I ②) — "영어 레벨을 초급 → 중급으로 바꿨어요 · 설정에서 바꿀 수 있어요"
+// 적응형 레벨이 바뀌었으면 토스트 한 번 — "영어 레벨을 초급 → 중급으로 바꿨어요 · 설정에서 바꿀 수 있어요"
 //   레벨은 퀴즈 세션 완료(complete_quiz_session → evaluate_level)에서 바뀌고 level_changed 이벤트가 남는다.
 //   홈에 들어올 때·앱이 앞으로 올 때 마지막으로 본 이벤트 뒤의 자동 변경을 확인 (기기에 마지막 id만 기억)
 import AsyncStorage from '@react-native-async-storage/async-storage';

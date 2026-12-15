@@ -1,4 +1,4 @@
-// text.ts — NFKC·글자 n-gram·looseKey(일본어 탁점)·가나·병음 (plan.md §14.3, §14.7 순서 2)
+// text.ts — NFKC·글자 n-gram·looseKey(일본어 탁점)·가나·병음
 import { deepStrictEqual as assertEquals, notDeepStrictEqual as assertNotEquals, ok as assert } from "node:assert";
 import { answerKey, kataToHira, looseKey, ngrams, normalizeExpression, pinyinKey } from "./text.ts";
 import { ruleMatch } from "./grade.ts";

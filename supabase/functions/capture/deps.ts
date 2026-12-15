@@ -1,5 +1,6 @@
 import type { SupabaseClient } from "@supabase/supabase-js";
 import { startAnalysis } from "../_shared/analyze.ts";
+import { background } from "../_shared/background.ts";
 import type { CaptureDeps } from "./handler.ts";
 
 const BUCKET = "captures";
@@ -41,12 +42,7 @@ export function createDeps(admin: SupabaseClient): CaptureDeps {
       must(await admin.from("capture_tokens").update({ last_used_at: new Date().toISOString() }).eq("id", tokenId));
     },
     startAnalysis: (captureId) => startAnalysis(admin, captureId),
-    background(task) {
-      const safe = task.catch((e) => console.error(JSON.stringify({ fn: "capture", background_error: String(e) })));
-      // deno-lint-ignore no-explicit-any
-      const runtime = (globalThis as any).EdgeRuntime;
-      if (runtime?.waitUntil) runtime.waitUntil(safe);
-    },
+    background: (task) => background(task, "capture"),
     newId: () => crypto.randomUUID(),
   };
 }

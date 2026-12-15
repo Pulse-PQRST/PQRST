@@ -1,5 +1,5 @@
 /// <reference types="node" />
-// 1-3 문장 나누기 — `npm test` (plan.md §12-I ①)
+// 1-3 문장 나누기 — `npm test`
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
 

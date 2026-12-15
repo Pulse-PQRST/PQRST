@@ -1,7 +1,7 @@
-// LLM 호출 기록 + 하루 예산 상한 (plan.md §13.3, §13.6 순서 2)
-//   - 호출 전: 오늘(Asia/Seoul) llm_calls 합계 ≥ app_settings.llm_daily_budget_usd 이면 부르지 않고 LlmError("budget_exceeded")
-//     → analyze는 failed·llm_budget_exceeded, grade는 규칙 채점으로 (지금 LLM 실패 처리와 같음)
-//   - 호출 뒤: 응답 usage(토큰)·지연·성공 여부를 llm_calls에 1행. cost_usd는 DB 트리거가 llm_prices로 계산 (v3)
+// LLM 호출 기록 + 하루 예산 상한
+//   - 호출 전: 오늘(Asia/Seoul) llm_calls 합계 ≥ app_settings.llm_daily_budget_usd 이면 LlmError("budget_exceeded")
+//     → 호출부의 기존 LLM 실패 처리를 탄다 (analyze는 failed, grade는 규칙 채점)
+//   - 호출 뒤: usage·지연·성공 여부를 llm_calls에 1행. cost_usd는 DB 트리거가 llm_prices로 계산
 //   - 기록·예산 확인이 실패해도 LLM 호출 자체는 막지 않음 (기록 때문에 사용자 기능이 멈추면 안 됨)
 import type { SupabaseClient } from "@supabase/supabase-js";
 import { type CallClaude, claudeFromEnv, type ClaudeRequest, LlmError, modelFromEnv } from "./anthropic.ts";
@@ -50,7 +50,6 @@ export function metered(base: CallClaude, ledger: LlmLedger, opts: { now?: () =>
   let cache: { at: number; spent: number; budget: number | null } | null = null;
 
   return async (req: ClaudeRequest) => {
-    // 1) 예산
     try {
       if (!cache || now() - cache.at > BUDGET_CACHE_MS) {
         const s = await ledger.budgetStatus();
@@ -63,7 +62,6 @@ export function metered(base: CallClaude, ledger: LlmLedger, opts: { now?: () =>
       throw new LlmError("budget_exceeded", `오늘 LLM 지출 ${cache.spent} ≥ 상한 ${cache.budget} USD`);
     }
 
-    // 2) 호출 + 기록
     const started = now();
     const meta = req.log ?? { fn: "other" as const };
     const row = (ok: boolean, model: string, usage: unknown, error: string | null): LlmCallRow => ({

@@ -9,7 +9,7 @@ const CAP = "c0000000-0000-0000-0000-000000000001";
 const USER = "aaaaaaaa-0000-0000-0000-000000000001";
 const SAVED_SENSE = "50000000-0000-0000-0000-000000000001";
 
-// extract_v2 출력 모양 (plan.md §14.2)
+// extract_v2 출력 모양
 const NULL_GRAMMAR = {
   gender: null,
   article: null,

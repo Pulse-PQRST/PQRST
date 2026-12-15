@@ -21,7 +21,7 @@ export default function RootLayout() {
   return (
     <GestureHandlerRootView style={{ flex: 1 }}>
       <ThemeProvider value={scheme === 'dark' ? DarkTheme : DefaultTheme}>
-        {/* 토스트는 루트 하나, 화면 아래쪽 (plan.md §12-G #24). 네이티브 모달(퀴즈·편집) 위에는 안 보이므로 모달 안에서는 쓰지 않는다 */}
+        {/* 토스트는 루트 하나, 화면 아래쪽. 네이티브 모달(퀴즈·편집) 위에는 안 보이므로 모달 안에서는 쓰지 않는다 */}
         <ToastProvider>
           <SessionProvider>
             <Gate />
@@ -94,7 +94,7 @@ function OnboardedEffects() {
   return <AppOpenedTracker />;
 }
 
-/** 서버용(나중의 원격 푸시·통계) 시간대 — 앱 열 때 기기 값으로 (plan.md §12-D #2). 로컬 알림은 기기 시계를 따라서 이 값이 필요 없음 */
+/** 서버용(나중의 원격 푸시·통계) 시간대 — 앱 열 때 기기 값으로. 로컬 알림은 기기 시계를 따라서 이 값이 필요 없음 */
 function useTimezoneSync() {
   const { state, update } = useProfileState();
   const saved = state.status === 'ready' ? state.profile.timezone : null;
@@ -115,7 +115,7 @@ function ShareBridge({ userId }: { userId: string }) {
   return null;
 }
 
-// 이 둘은 ProfileProvider 바깥이라 Page를 못 써서 직접 색을 넣는다 (다크에서 검은 글씨가 되던 것, plan.md §12-F)
+// 이 둘은 ProfileProvider 바깥이라 Page를 못 써서 직접 색을 넣는다 (안 넣으면 다크에서 검은 글씨)
 function Loading() {
   const c = useColors();
   return (

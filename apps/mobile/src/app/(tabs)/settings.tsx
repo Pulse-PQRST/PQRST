@@ -1,7 +1,7 @@
 // F9 9-5 설정 — 바로 적용(저장 버튼 없음). 계정 · 학습 · 알림 · 앱
-//   학습 설정은 계정(DB)에 저장 (plan.md §12-C #10): 출제량·쉬운 단어 가리기 → profiles, 학습 언어·순서·레벨 → user_languages
-//   토글: 자동 저장 · 복습 알림 / 슬라이더: 출제량 5~30(5 단위, §12-E) / 세부 메뉴는 바텀시트
-//   알림: '알림 시간'(자동 + 직접 추가) · '알림 받지 않을 시간'(기본 없음) — §12-D
+//   학습 설정은 계정(DB)에 저장: 출제량·쉬운 단어 가리기 → profiles, 학습 언어·순서·레벨 → user_languages
+//   토글: 자동 저장 · 복습 알림 / 슬라이더: 출제량 5~30(5 단위) / 세부 메뉴는 바텀시트
+//   알림: '알림 시간'(자동 + 직접 추가) · '알림 받지 않을 시간'(기본 없음)
 import Constants from 'expo-constants';
 import * as Notifications from 'expo-notifications';
 import { type ReactNode, useEffect, useState } from 'react';
@@ -57,13 +57,13 @@ export default function Settings() {
     if (Platform.OS === 'web') return;
     const check = () =>
       Notifications.getPermissionsAsync()
-        .then((p) => setOsNotify(p.granted || p.status === 'undetermined' ? true : false))
+        .then((p) => setOsNotify(p.granted || p.status === 'undetermined'))
         .catch(() => {});
     check();
     const sub = AppState.addEventListener('change', (st) => st === 'active' && check());
     return () => sub.remove();
   }, []);
-  // 자동 줄의 시간 — '하루 N번'이 겹친 시간을 하나로 세도록 화면을 열 때도 불러옴
+  // 자동 줄의 시간 — '하루 N번'이 겹친 시간을 하나로 세도록 화면을 열 때와 '알림 시간' 시트를 열 때
   useEffect(() => {
     recentStudyTime()
       .then((t) => setAutoLabel(t ?? ''))
@@ -117,7 +117,7 @@ export default function Settings() {
   };
 
   const timesSub = [ns.auto_time ? '최근 공부한 시간대' : null, ...ns.times].filter(Boolean).join(' · ') || '없음';
-  // '복습 알림' 아래 — 지금 상태: 꺼짐 / 기기 알림 꺼짐 / 하루 N번 (12/15: 고정 설명 대신)
+  // '복습 알림' 아래 — 지금 상태: 꺼짐 / 기기 알림 꺼짐 / 하루 N번
   const dailyCount = dailyTimes(ns, autoLabel || DEFAULT_STUDY_TIME).length;
   const notifySub = !ns.enabled
     ? '꺼짐'
@@ -177,7 +177,7 @@ export default function Settings() {
           />
         </Group>
 
-        {/* 웹은 로컬 알림 없음 (plan.md §11.1) */}
+        {/* 웹은 로컬 알림 없음 */}
         {Platform.OS !== 'web' && (
         <Group title="알림">
           <Row
@@ -213,7 +213,7 @@ export default function Settings() {
         <Button title="닫기" kind="ghost" onPress={() => setSheet(null)} />
       </Sheet>
 
-      {/* 학습 언어 (#5·#27): 온보딩 0-1과 같은 체크 목록. 고른 언어는 위에 순서대로, 오른쪽 ≡를 잡고 위아래로 끌어 순서 바꿈 */}
+      {/* 학습 언어: 온보딩 0-1과 같은 체크 목록. 고른 언어는 위에 순서대로, 오른쪽 ≡를 끌어 순서 바꿈 */}
       <Sheet visible={sheet === 'langs'} onClose={() => setSheet(null)} title="학습 언어">
         <View>
           <DragList
@@ -257,7 +257,7 @@ export default function Settings() {
         <T v="caption">1개 이상 선택해주세요. ≡를 끌어 순서를 바꿀 수 있어요</T>
       </Sheet>
 
-      {/* 레벨 (#6): 위에 언어 칩, 아래 레벨 목록 + 자동으로 맞추기 (§12-I ②) */}
+      {/* 레벨: 위에 언어 칩, 아래 레벨 목록 + 자동으로 맞추기 */}
       <Sheet visible={sheet === 'level'} onClose={() => setSheet(null)} title="레벨">
         {selectedLangs.length > 1 && (
           <View style={styles.chips}>
