@@ -1,0 +1,5 @@
+# 여러 PR이 같은 자리(파일 끝)에 질문 항목을 덧붙여 충돌이 반복됨 → 양쪽 줄을 다 남기는 union 머지.
+# 로컬 git merge/rebase에 적용된다. GitHub 웹의 충돌 판정에 쓰이는지는 확인 안 됨.
+# 덧붙이기만 하는 파일에만 쓴다 (기존 줄을 고친 충돌이면 두 버전이 모두 남으니 머지 뒤 훑어볼 것).
+docs/questions.md merge=union
+docs/questions/*.md merge=union
