@@ -4,6 +4,7 @@ import { useEffect } from 'react';
 import { ActivityIndicator, AppState, Button, StyleSheet, Text, useColorScheme, View } from 'react-native';
 import { GestureHandlerRootView } from 'react-native-gesture-handler';
 
+import { OnboardingStart } from '@/components/OnboardingStart';
 import { ToastProvider, useColors } from '@/components/ui';
 import { AppOpenedTracker } from '@/lib/app-opened';
 import { InboxProvider } from '@/lib/inbox';
@@ -35,11 +36,13 @@ function Gate() {
   const { state, retry } = useSessionState();
 
   useEffect(() => {
-    if (state.status === 'error') SplashScreen.hideAsync();
+    if (state.status === 'error' || state.status === 'none') SplashScreen.hideAsync();
   }, [state.status]);
 
   if (state.status === 'loading') return <Loading />;
   if (state.status === 'error') return <ErrorView message={state.message} onRetry={retry} />;
+  // 아직 계정 없음 → 온보딩 0-1. '다음'을 누를 때 익명 계정을 만든다 (session.tsx)
+  if (state.status === 'none') return <OnboardingStart />;
 
   return (
     <ProfileProvider userId={state.session.user.id}>
