@@ -4,6 +4,7 @@
 --   2. 앱 쓰기 칸 추가: senses(tip, deleted_at) — 9-4 편집에서 팁 고치기·뜻 삭제
 --   3. extra_quiz — '추가 학습하기' (기한 전 카드도 풀기, Anki 맞춤 공부 세션)
 --   4. complete_quiz_session — 오늘 목표(하루 문제 개수)를 채워야 streak 연장
+--   5. captures.analysis_started_at — '분석이 오래 걸려요' 판단을 만든 때가 아니라 마지막 분석 시작 기준으로 (재시도·재인식)
 -- 문서: docs/schema.md
 -- =============================================================================
 
@@ -33,6 +34,14 @@ where not (notification_settings ? 'daily_count');
 -- 2. 앱 쓰기 칸 — 9-4 편집: 뜻·팁 고치기, 뜻 삭제(soft delete). RLS(user_id = auth.uid())는 그대로
 -- -----------------------------------------------------------------------------
 grant update (meaning, tip, deleted_at) on public.senses to authenticated;
+
+
+-- -----------------------------------------------------------------------------
+-- 5. captures.analysis_started_at — 마지막으로 분석을 시작한 때 (처음 = 만든 때, 다시 시도·영역 다시 지정 때 /analyze가 now())
+--    앱·/analyze의 '2분 넘게 분석 중 → 멈춤' 판단이 이 값을 본다 (만든 지 오래된 캡처를 다시 분석해도 바로 멈춤으로 보지 않게)
+-- -----------------------------------------------------------------------------
+alter table public.captures add column analysis_started_at timestamptz not null default now();
+update public.captures set analysis_started_at = created_at;
 
 
 -- -----------------------------------------------------------------------------
@@ -121,11 +130,16 @@ begin
     join public.quiz_sessions qs on qs.id = rl.session_id
    where qs.user_id = v_uid and qs.local_date = v_s.local_date;
 
+  -- 오늘 이미 푼 카드(틀려서 몇 분 뒤 다시 기한이 된 학습 단계 카드 등)는 '남은 복습'으로 치지 않음
   select exists (
     select 1 from public.cards c
       join public.senses s on s.id = c.sense_id and s.deleted_at is null
       join public.expressions e on e.id = s.expression_id and e.deleted_at is null
      where c.user_id = v_uid and e.lang = v_p.target_lang and c.due <= now()
+       and not exists (
+         select 1 from public.review_logs rl
+           join public.quiz_sessions qs on qs.id = rl.session_id
+          where rl.card_id = c.id and qs.local_date = v_s.local_date)
   ) into v_due_left;
 
   v_goal_met := v_solved >= coalesce(v_p.quiz_size, 20) or not v_due_left;

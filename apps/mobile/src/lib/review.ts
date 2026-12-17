@@ -39,6 +39,8 @@ export interface Capture {
   status: 'analyzing' | 'done' | 'failed' | 'duplicate';
   error: string | null;
   created_at: string;
+  /** 마지막 분석 시작 (처음 = 만든 때, 다시 시도·영역 다시 지정 때 새로) — v4 */
+  analysis_started_at?: string | null;
   analyzed_at: string | null;
   reviewed_at: string | null;
   dismissed_at: string | null;
@@ -59,7 +61,8 @@ const STUCK_MS = 2 * 60 * 1000;
 
 export function inboxState(c: Capture, now = Date.now()): InboxState {
   if (c.reviewed_at || c.dismissed_at) return 'done';
-  if (c.status === 'analyzing') return now - new Date(c.created_at).getTime() > STUCK_MS ? 'stuck' : 'analyzing';
+  if (c.status === 'analyzing')
+    return now - new Date(c.analysis_started_at ?? c.created_at).getTime() > STUCK_MS ? 'stuck' : 'analyzing';
   if (c.status === 'failed') return 'failed';
   if (c.status === 'duplicate') return 'duplicate';
   if (c.candidates.some((x) => x.state === 'pending')) return 'pending';
@@ -73,7 +76,7 @@ export function needsAttention(s: InboxState): boolean {
 }
 
 const CAPTURE_COLUMNS =
-  'id, lang, source, raw_text, image_path, source_app, status, error, created_at, analyzed_at, reviewed_at, dismissed_at, ' +
+  'id, lang, source, raw_text, image_path, source_app, status, error, created_at, analysis_started_at, analyzed_at, reviewed_at, dismissed_at, ' +
   'candidates(id, position, expression, base_form, kind, pos, recommended, is_easy, senses, context_sentence, context_translation, context_truncated, state)';
 
 export async function fetchInbox(): Promise<Capture[]> {

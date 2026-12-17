@@ -260,7 +260,9 @@ export default function CaptureDetail() {
     if (!r.ok) {
       setCropUri(null);
       return setCropError(
-        r.code === 'already_reviewed' || r.code === 'not_retryable' ? '지금은 다시 인식할 수 없어요.' : captureErrorMessage(r.code),
+        r.code === 'already_reviewed' || r.code === 'not_retryable' || r.code === 'already_saved'
+          ? '지금은 다시 인식할 수 없어요.'
+          : captureErrorMessage(r.code),
       );
     }
     setCropError(null);
@@ -268,7 +270,14 @@ export default function CaptureDetail() {
     refreshInbox();
     load();
   };
-  const canRecrop = !!capture?.image_path && state !== 'analyzing' && !capture?.reviewed_at && !capture?.dismissed_at;
+  // 이미 저장한 표현이 있으면(자동 저장·중복 재저장) 다시 분석하면 같은 뜻이 또 재저장(Again)돼서 막음 (서버도 409)
+  const canRecrop =
+    !!capture?.image_path &&
+    state !== 'analyzing' &&
+    !capture?.reviewed_at &&
+    !capture?.dismissed_at &&
+    capture?.status !== 'duplicate' &&
+    !capture?.candidates.some((x) => x.state === 'saved');
 
   if (error)
     return (

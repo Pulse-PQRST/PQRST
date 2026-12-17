@@ -14,7 +14,7 @@
 | `20261213200000_revoke_trigger_fn.sql` | 트리거 함수 RPC 실행 권한 회수 |
 | `20261214130000_evaluate_level_no_temp.sql` | `evaluate_level`에서 임시 테이블을 빼고 CTE 집계로 (동작 같음, `db lint` 오탐 해소) |
 | `20261215120000_admin_views_v2.sql` | 통계 제외(`excluded_users`)·H4 퀴즈 잔존·저장·분석 시간·설정 변경 view |
-| `20261217120000_v4_feedback.sql` | 4차 피드백: `profiles.review_reminder`, 알림 설정 v3 모양, 앱 쓰기 칸 `senses(tip, deleted_at)`, `extra_quiz`, 오늘 목표를 채워야 streak(`complete_quiz_session`) |
+| `20261217120000_v4_feedback.sql` | 4차 피드백: `profiles.review_reminder`, 알림 설정 v3 모양, 앱 쓰기 칸 `senses(tip, deleted_at)`, `extra_quiz`, 오늘 목표를 채워야 streak(`complete_quiz_session`), `captures.analysis_started_at` |
 
 테스트: `supabase/tests/db/`.
 
@@ -92,6 +92,7 @@ v3 모양(v4, 12/17 알림 개편): `daily_count` = 하루 최대 일반 알림 
 | error | 실패 코드 (`llm_http_401`·`no_expressions`·`unsupported_language`·`llm_budget_exceeded` 등) |
 | model · prompt_version · llm_output | D8 |
 | created_at · analyzed_at · reviewed_at · dismissed_at | 검토 목록 상태 |
+| analysis_started_at | 마지막 분석 시작 (기본 now(), 다시 시도·영역 다시 지정 때 /analyze가 갱신). '2분 넘게 분석 중 → 멈춤' 판단 기준 (v4) |
 
 **candidates** — AI가 제안한 표현
 | 칸 | 비고 |
@@ -210,7 +211,7 @@ CHECK 없음. 앱은 아는 키만 읽고, 성 표기는 `gender`만 봄.
 | `apply_review(user, payload)` | service_role (`/grade`) | 카드 갱신·review_logs·문제 사용·세션 집계 |
 | `today_quiz(limit)` | 앱 | due 카드마다 문제 1개. New → 플래시카드, Learning → 빈칸, Review → 빈칸·작문 번갈아 |
 | `extra_quiz(limit)` | 앱 | '추가 학습하기' — 아직 기한이 안 된 카드를 기한이 가까운 순으로, 모양·문제 고르기는 today_quiz와 같음. 채점은 같은 /grade(FSRS 갱신) (v4) |
-| `complete_quiz_session(session)` | 앱 (definer) | 완료 시각, **오늘 목표 달성 시에만** streak(같은 날 그대로·어제 했으면 +1·아니면 1). 목표 = 오늘(세션 local_date) 모든 세션에서 푼 문제 ≥ `quiz_size` 또는 지금 언어에 기한 지난 카드가 없음. `solved_today`·`goal`·`goal_met`·`evaluate_level` 결과를 같이 돌려줌 (v4) |
+| `complete_quiz_session(session)` | 앱 (definer) | 완료 시각, **오늘 목표 달성 시에만** streak(같은 날 그대로·어제 했으면 +1·아니면 1). 목표 = 오늘(세션 local_date) 모든 세션에서 푼 문제 ≥ `quiz_size` 또는 지금 언어에 (오늘 아직 안 푼) 기한 지난 카드가 없음. `solved_today`·`goal`·`goal_met`·`evaluate_level` 결과를 같이 돌려줌 (v4) |
 | `add_sense(expression, meaning, example)` | 앱 (definer) | 9-4 뜻 추가 + 카드 + 플래시카드, 예문 있으면 contexts. 앱이 이어서 `/sense-items`를 불러 예문 문제(b·d)·AI 문제(c·e)를 만듦 |
 | `evaluate_level(user, lang)` | service_role | 적응형 레벨 한 단계 조정 (수치는 `plan.md` §7) |
 | `create_capture_token(label)` | 앱 | 원문 토큰을 한 번만 돌려줌 |

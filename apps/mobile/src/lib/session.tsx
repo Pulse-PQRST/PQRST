@@ -68,7 +68,9 @@ export function SessionProvider({ children }: { children: ReactNode }) {
     const { data: sub } = supabase.auth.onAuthStateChange((event, session) => {
       // 온보딩 결과를 저장하는 동안(start)은 세션을 넘기지 않음 — 다 저장한 뒤 start가 넘김
       if (session && creating.current) return;
-      if (session) setState({ status: 'ready', session });
+      // 계정은 만들었는데 온보딩 저장이 실패한 채('none') 토큰 갱신 등이 오면 그대로 둠 — 고르던 온보딩 화면이 사라지지 않게.
+      //   로그인(이메일로 불러오기·다시 시작하기)만 넘김
+      if (session) setState((s) => (s.status === 'none' && event !== 'SIGNED_IN' ? s : { status: 'ready', session }));
       // 갱신 실패 등으로 세션이 사라지면 처음 상태로 (개발 계정은 다시 로그인)
       else if (event === 'SIGNED_OUT') {
         if (DEV_ACCOUNT) setAttempt((n) => n + 1);

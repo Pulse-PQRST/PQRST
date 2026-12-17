@@ -3,7 +3,8 @@
 //   CropScreen: 인식할 영역 다시 지정 (피드백 4번) — 네 모서리를 끌어 영역을 정하고, 가운데를 끌면 영역이 옮겨짐
 //   제스처는 gesture-handler v3 hooks + reanimated (DragList·StepSlider와 같은 방식). Modal 안이라 RootView로 감쌈
 import { Image } from 'expo-image';
-import { useState } from 'react';
+import { ImageManipulator } from 'expo-image-manipulator';
+import { useEffect, useState } from 'react';
 import { Modal, StyleSheet, Text, View } from 'react-native';
 import {
   GestureDetector,
@@ -121,7 +122,18 @@ export function CropScreen({
 }) {
   const insets = useSafeAreaInsets();
   const [box, setBox] = useState<{ w: number; h: number } | null>(null);
+  // 원본 픽셀 크기 — 자르기(ImageManipulator.crop)와 같은 기준. expo-image onLoad 크기는 Android에서 줄인 크기일 수 있어서 안 씀
   const [img, setImg] = useState<{ w: number; h: number } | null>(null);
+  useEffect(() => {
+    let alive = true;
+    ImageManipulator.manipulate(uri)
+      .renderAsync()
+      .then((r) => alive && setImg({ w: r.width, h: r.height }))
+      .catch(() => {});
+    return () => {
+      alive = false;
+    };
+  }, [uri]);
   // 화면에 그린 이미지 자리 (contain)
   const fit = box && img ? Math.min(box.w / img.w, box.h / img.h) : 0;
   const shown = box && img ? { x: (box.w - img.w * fit) / 2, y: (box.h - img.h * fit) / 2, w: img.w * fit, h: img.h * fit } : null;
@@ -171,7 +183,6 @@ export function CropScreen({
             source={{ uri }}
             style={StyleSheet.absoluteFill}
             contentFit="contain"
-            onLoad={(e) => setImg({ w: e.source.width, h: e.source.height })}
           />
           {shown && (
             <>

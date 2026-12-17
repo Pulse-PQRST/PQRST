@@ -29,7 +29,11 @@ export default function EditExpression() {
   const [meanings, setMeanings] = useState<Record<string, string>>({});
   const [tips, setTips] = useState<Record<string, string>>({});
   const [deleted, setDeleted] = useState<string[]>([]);
-  const [added, setAdded] = useState<DraftSense[]>([]);
+  // 지난번에 밀어서 닫은 편집의 초안은 버리고 시작 (초안은 이 편집 화면이 떠 있는 동안만)
+  const [added, setAdded] = useState<DraftSense[]>(() => {
+    clearDraftSenses(id);
+    return [];
+  });
   const [open, setOpen] = useState<string | null>(null);
   const [saving, setSaving] = useState(false);
   const [error, setError] = useState<string | null>(null);
@@ -78,6 +82,9 @@ export default function EditExpression() {
       }
       for (const n of added) {
         const senseId = await addSense(id, n.meaning, n.example);
+        // 하나씩 초안에서 뺌 — 중간에 실패해 다시 저장해도 이미 들어간 뜻을 또 넣지 않게
+        removeDraftSense(id, n.key);
+        setAdded(getDraftSenses(id));
         requestSenseItems(senseId); // 예문·AI 문제 (기다리지 않음)
       }
       for (const sid of deleted) {

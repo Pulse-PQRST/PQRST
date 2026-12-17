@@ -567,7 +567,9 @@ function Result({
             </T>
           )}
           {summary?.goal_met === false && goal !== null && (
-            <T v="text">오늘 목표({goal}문제)까지 {Math.max(0, goal - solved)}문제 남았어요 · 다 풀면 연속 학습이 이어져요</T>
+            <T v="text">
+              오늘 목표({goal}문제)까지 {Math.max(0, goal - solved)}문제 남았어요 · 남은 복습이나 추가 학습으로 채우면 연속 학습이 이어져요
+            </T>
           )}
         </View>
       </View>

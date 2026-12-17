@@ -124,6 +124,25 @@ select pg_temp.check('quiz_completed event has goal fields',
   (select props ? 'goal_met' and props ? 'solved_today' from public.events
     where name = 'quiz_completed' order by id desc limit 1));
 
+-- 오늘 푼 카드가 다시 기한이 돼도(틀린 카드) '남은 복습'으로 안 침
+update public.profiles set quiz_size = 30 where id = 'aaaaaaaa-0000-0000-0000-000000000001';
+update public.cards set due = now() + interval '1 day' where user_id = 'aaaaaaaa-0000-0000-0000-000000000001';
+update public.cards set due = now() - interval '1 minute' where id = 'ca000000-0000-0000-0000-000000000001';
+insert into public.quiz_sessions (id, user_id, local_date) values
+  ('5e000000-0000-0000-0000-000000000004', 'aaaaaaaa-0000-0000-0000-000000000001', current_date);
+set local role authenticated;
+select pg_temp.act_as('aaaaaaaa-0000-0000-0000-000000000001');
+select public.complete_quiz_session('5e000000-0000-0000-0000-000000000004') as r4 \gset
+reset role;
+select pg_temp.check('card already solved today and due again does not block the goal',
+  (:'r4'::jsonb ->> 'goal_met')::boolean);
+
+-- captures.analysis_started_at: 기본값 now()
+insert into public.captures (id, user_id, lang, source, raw_text, status) values
+  ('c4000000-0000-0000-0000-000000000001', 'aaaaaaaa-0000-0000-0000-000000000001', 'es', 'in_app_text', 'hola', 'analyzing');
+select pg_temp.check('captures.analysis_started_at defaults to now()',
+  (select analysis_started_at is not null from public.captures where id = 'c4000000-0000-0000-0000-000000000001'));
+
 -- 기한 지난 카드가 더 없으면 목표 미만이어도 달성 (복습할 게 다 끝남)
 update public.profiles set quiz_size = 30, streak_days = 1, last_study_date = current_date - 1
  where id = 'aaaaaaaa-0000-0000-0000-000000000001';

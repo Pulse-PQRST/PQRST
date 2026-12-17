@@ -66,14 +66,20 @@ export async function recentStudyStarts(): Promise<number[]> {
   return [...first.values()];
 }
 
-/** 지금 기한이 지난 카드 수 (밀린 복습 30장 이상이면 학습한 날에도 한 번) */
+/** 지금 기한이 지난 카드 수 (밀린 복습 30장 이상이면 학습한 날에도 한 번) — 지운 뜻·표현은 빼고 */
 async function dueCount(): Promise<number> {
   const { count } = await supabase
     .from('cards')
-    .select('id', { count: 'exact', head: true })
-    .lte('due', new Date().toISOString());
+    .select('id, senses!inner(deleted_at, expressions!inner(deleted_at))', { count: 'exact', head: true })
+    .lte('due', new Date().toISOString())
+    .is('senses.deleted_at', null)
+    .is('senses.expressions.deleted_at', null);
   return count ?? 0;
 }
+
+// 다시 예약이 겹치지 않게 (권한 창이 떴다 닫히며 앱이 다시 active가 되거나, 설정을 연달아 바꿀 때)
+//   새 예약이 시작되면 앞선 예약은 다음 await 뒤에 멈춘다. 예약 직전에 한 번 더 비움
+let generation = 0;
 
 function yesterday(): string {
   const d = new Date();
@@ -86,6 +92,8 @@ export async function reschedule(p: {
   streak: number;
   lastStudyDate: string | null;
 }): Promise<number> {
+  const mine = ++generation;
+  const stale = () => mine !== generation;
   await Notifications.cancelAllScheduledNotificationsAsync();
   if (!p.settings.enabled) return 0;
   // 권한은 온보딩에서 묻는데, 온보딩한 계정으로 새 기기·재설치에 들어오면 안 물은 상태 → 여기서 묻는다
@@ -94,7 +102,7 @@ export async function reschedule(p: {
     await requestPermission();
     perm = await Notifications.getPermissionsAsync();
   }
-  if (!perm.granted) return 0;
+  if (!perm.granted || stale()) return 0;
 
   const studiedToday = p.lastStudyDate === localDate();
   const [dailyStarts, due, expressions] = await Promise.all([
@@ -112,7 +120,10 @@ export async function reschedule(p: {
     dueCount: due,
     expressions,
   });
+  if (stale()) return 0;
+  await Notifications.cancelAllScheduledNotificationsAsync();
   for (const n of plan) {
+    if (stale()) return 0;
     await Notifications.scheduleNotificationAsync({
       content: { title: n.title, body: n.body, data: { url: '/quiz', kind: n.kind } },
       trigger: { type: Notifications.SchedulableTriggerInputTypes.DATE, date: n.date },

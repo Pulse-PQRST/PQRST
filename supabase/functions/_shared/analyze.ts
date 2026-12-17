@@ -299,14 +299,15 @@ export function createAnalyzeDeps(admin: SupabaseClient, claude: CallClaude = me
       ) as { lang: string; position: number }[];
       if (have.some((x) => x.lang === lang)) return;
       // 처음 보는 언어: 목록 끝에, 레벨은 A1에서 자동으로 맞추기 (온보딩 '잘 모르겠어요'와 같음)
+      //   두 캡처가 동시에 같은 새 언어를 넣어도 실패하지 않게 (PK user_id·lang)
       must(
-        await admin.from("user_languages").insert({
+        await admin.from("user_languages").upsert({
           user_id: userId,
           lang,
           level: "A1",
           level_auto: true,
           position: have.reduce((m, x) => Math.max(m, x.position + 1), 0),
-        }),
+        }, { onConflict: "user_id,lang", ignoreDuplicates: true }),
       );
     },
     async loadImage(path) {

@@ -36,19 +36,35 @@ export default withCors({
     if (typeof captureId !== "string" || !UUID_RE.test(captureId)) return json(400, { error: "invalid_capture_id" });
 
     const { data: cap, error } = await admin.from("captures")
-      .select("id, status, created_at, analyzed_at, image_path, reviewed_at, dismissed_at")
+      .select("id, status, created_at, analysis_started_at, image_path, reviewed_at, dismissed_at")
       .eq("id", captureId).eq("user_id", userId).maybeSingle();
     if (error) return json(500, { error: "internal" });
     if (!cap) return json(404, { error: "capture_not_found" });
 
-    const stuck = cap.status === "analyzing" && Date.now() - new Date(cap.created_at).getTime() > STUCK_MS;
-    const patch: Record<string, unknown> = { status: "analyzing", error: null, analyzed_at: null, llm_output: null };
+    // 멈춤 = 마지막 분석 시작(analysis_started_at)에서 2분 넘게 analyzing
+    const startedAt = new Date(cap.analysis_started_at ?? cap.created_at).getTime();
+    const stuck = cap.status === "analyzing" && Date.now() - startedAt > STUCK_MS;
+    const patch: Record<string, unknown> = {
+      status: "analyzing",
+      error: null,
+      analyzed_at: null,
+      llm_output: null,
+      analysis_started_at: new Date().toISOString(),
+    };
     let oldImage: string | null = null;
     if (image) {
       // 재인식: 스크린샷이고, 검토가 끝나지 않았고, 분석 중이 아님(멈춘 것은 됨)
       if (!cap.image_path) return json(409, { error: "not_an_image_capture" });
       if (cap.reviewed_at || cap.dismissed_at) return json(409, { error: "already_reviewed" });
       if (cap.status === "analyzing" && !stuck) return json(409, { error: "not_retryable", status: cap.status });
+      // 이미 저장한 표현이 있으면(자동 저장·중복 재저장) 다시 분석하면 같은 뜻이 또 재저장(Again)돼서 막음
+      const { count: savedCount, error: e2 } = await admin.from("candidates").select("id", {
+        count: "exact",
+        head: true,
+      })
+        .eq("capture_id", captureId).eq("state", "saved");
+      if (e2) return json(500, { error: "internal" });
+      if (cap.status === "duplicate" || (savedCount ?? 0) > 0) return json(409, { error: "already_saved" });
       const path = `${userId}/${captureId}-r${Date.now()}.${IMAGE_TYPES[image.type]}`;
       const up = await admin.storage.from("captures").upload(path, new Uint8Array(await image.arrayBuffer()), {
         contentType: image.type,
@@ -64,10 +80,12 @@ export default withCors({
     // 지난 시도의 후보(검토 전)는 지우고 처음부터
     const del = await admin.from("candidates").delete().eq("capture_id", captureId).eq("state", "pending");
     if (del.error) return json(500, { error: "internal" });
-    const upd = await admin.from("captures").update(patch).eq("id", captureId).eq("user_id", userId);
-    if (upd.error) {
+    // 같은 캡처를 두 번 동시에 다시 분석하지 않게 — 읽은 상태 그대로일 때만 바꿈
+    const upd = await admin.from("captures").update(patch).eq("id", captureId).eq("user_id", userId)
+      .eq("status", cap.status).select("id");
+    if (upd.error || !upd.data?.length) {
       if (patch.image_path) await admin.storage.from("captures").remove([patch.image_path as string]).catch(() => {});
-      return json(500, { error: "internal" });
+      return upd.error ? json(500, { error: "internal" }) : json(409, { error: "not_retryable" });
     }
     // 원래 이미지는 지움 (관리자 웹은 지금 image_path만 봄)
     if (oldImage) background(admin.storage.from("captures").remove([oldImage]), "analyze_old_image");
