@@ -1,71 +1,132 @@
 /// <reference types="node" />
-// 알림 계획 — `npm test`
+// 알림 계획 (12/17 개편, 피드백 9·10번) — `npm test`
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
 
-import { dailyTimes, inQuiet, outOfQuiet, planNotifications, type PlanSettings } from './notify-plan.ts';
+import {
+  baseTime,
+  dailySlots,
+  inQuiet,
+  notifyWindow,
+  planNotifications,
+  type PlanSettings,
+  streakSlots,
+  toHHMM,
+  toMin,
+} from './notify-plan.ts';
 
-const base: PlanSettings = { enabled: true, auto_time: true, times: [], nudge_time: '21:00', quiet: null };
-const now = new Date(2026, 11, 13, 9, 0); // 12/13 09:00 (기기 시간대)
+const base: PlanSettings = { enabled: true, daily_count: 2, quiet: ['23:00', '08:00'], streak_nudge: true };
+const now = new Date(2026, 11, 13, 7, 0); // 12/13 07:00 (기기 시간대)
+const win = notifyWindow(base.quiet);
+const slots = (n: number, studyAt: string | null) =>
+  dailySlots(n, baseTime(studyAt ? [toMin(studyAt), toMin(studyAt), toMin(studyAt)] : [], win), win).map(toHHMM);
 
-test('no quiet hours by default — 23:30 stays 23:30', () => {
-  assert.deepEqual(dailyTimes({ ...base, times: ['23:30'] }, '20:00'), ['20:00', '23:30']);
+test('window: quiet end ~ 21:00; quiet starting earlier cuts it', () => {
+  assert.deepEqual(win, { start: toMin('08:00'), end: toMin('21:00') });
+  assert.deepEqual(notifyWindow(['19:00', '08:00']), { start: toMin('08:00'), end: toMin('19:00') });
 });
 
-test('quiet hours (overnight) move times to the end, nudge skipped', () => {
-  const q: [string, string] = ['23:00', '08:00'];
-  assert.equal(inQuiet('23:30', q), true);
-  assert.equal(inQuiet('07:59', q), true);
-  assert.equal(inQuiet('08:00', q), false);
-  assert.equal(outOfQuiet('02:00', q), '08:00');
-  const plan = planNotifications({
-    now,
-    settings: { ...base, quiet: ['20:00', '22:00'], times: ['20:30'] },
-    autoTime: '07:00',
-    studiedToday: false,
-    streak: 3,
-    expressions: ['papel'],
-  });
-  assert.equal(plan.filter((p) => p.kind === 'nudge').length, 0, '21:00 nudge falls in quiet → skipped');
-  assert.ok(plan.some((p) => p.date.getHours() === 22 && p.date.getMinutes() === 0), '20:30 moved to 22:00');
+test('feedback table (window 08:00–21:00)', () => {
+  // 기록 없음 → 19:30
+  assert.deepEqual(slots(1, null), ['19:30']);
+  assert.deepEqual(slots(2, null), ['13:45', '19:30']);
+  assert.deepEqual(slots(3, null), ['11:50', '15:40', '19:30']);
+  // 평소 12:00
+  assert.deepEqual(slots(1, '12:00'), ['12:00']);
+  assert.deepEqual(slots(2, '12:00'), ['12:00', '16:30']);
+  assert.deepEqual(slots(3, '12:00'), ['12:00', '15:00', '18:00']);
+  // 평소 23:00 → 20:00
+  assert.deepEqual(slots(1, '23:00'), ['20:00']);
+  assert.deepEqual(slots(2, '23:00'), ['14:00', '20:00']);
+  assert.deepEqual(slots(3, '23:00'), ['12:00', '16:00', '20:00']);
 });
 
-test('auto off + custom times: one per time per day, different expression each time', () => {
+test('base: <3 study days → 19:30; before window → window start; median of days', () => {
+  assert.equal(toHHMM(baseTime([toMin('10:00'), toMin('11:00')], win)), '19:30');
+  assert.equal(toHHMM(baseTime([toMin('07:00'), toMin('07:00'), toMin('07:10')], win)), '08:00');
+  assert.equal(toHHMM(baseTime([toMin('09:00'), toMin('13:00'), toMin('22:00')], win)), '13:00');
+  // 방해 금지가 19:00부터면 구간이 19:00까지 → 평소 19:30은 18:00
+  const w = notifyWindow(['19:00', '08:00']);
+  assert.equal(toHHMM(baseTime([], w)), '18:00');
+});
+
+test('5 a day keeps at least 2h between notifications', () => {
+  for (const at of [null, '12:00', '14:30', '23:00']) {
+    const s = slots(5, at).map(toMin);
+    assert.ok(s.length >= 1 && s.length <= 5);
+    for (let i = 1; i < s.length; i++) assert.ok(s[i] - s[i - 1] >= 120, `${at}: ${s.map(toHHMM)}`);
+  }
+  // 구간이 짧으면 횟수는 상한일 뿐 — 줄어듦
+  const short = notifyWindow(['12:00', '08:00']);
+  assert.ok(dailySlots(5, baseTime([], short), short).length <= 2);
+});
+
+test('studied today → no more regular notifications today; backlog ≥ 30 → just one', () => {
+  const p = (studiedToday: boolean, dueCount: number) =>
+    planNotifications({
+      now,
+      settings: base,
+      dailyStarts: [],
+      studiedToday,
+      streakAtRisk: false,
+      streak: 0,
+      dueCount,
+      expressions: ['papel'],
+    }).filter((x) => x.kind === 'expression' && x.date.getDate() === 13);
+  assert.equal(p(false, 0).length, 2);
+  assert.equal(p(true, 0).length, 0);
+  assert.equal(p(true, 30).length, 1);
+});
+
+test('regular: 7 days × count, expressions rotate, disabled → none', () => {
   const plan = planNotifications({
     now,
-    settings: { ...base, auto_time: false, times: ['12:00', '18:30'] },
-    autoTime: '20:00',
+    settings: { ...base, daily_count: 3 },
+    dailyStarts: [],
     studiedToday: false,
+    streakAtRisk: false,
     streak: 0,
-    expressions: ['a', 'b', 'c'],
+    dueCount: 0,
+    expressions: ['papel', 'banco'],
   });
-  const expr = plan.filter((p) => p.kind === 'expression');
-  assert.equal(expr.length, 14);
-  assert.deepEqual(expr.slice(0, 3).map((p) => p.title), ['a, 기억나시나요?', 'b, 기억나시나요?', 'c, 기억나시나요?']);
-  assert.ok(plan.length <= 64);
+  assert.equal(plan.length, 21);
+  assert.equal(plan[0].title, 'papel, 기억나시나요?');
+  assert.equal(plan[1].title, 'banco, 기억나시나요?');
+  assert.equal(
+    planNotifications({ now, settings: { ...base, enabled: false }, dailyStarts: [], studiedToday: false, streakAtRisk: true, streak: 5, dueCount: 0, expressions: ['x'] }).length,
+    0,
+  );
 });
 
-test('studied today → nothing left today; disabled → nothing', () => {
-  const plan = planNotifications({
-    now,
-    settings: { ...base, times: ['12:00'] },
-    autoTime: '20:00',
-    studiedToday: true,
-    streak: 2,
-    expressions: ['a'],
-  });
-  assert.ok(plan.every((p) => p.date.getDate() !== 13));
-  assert.equal(planNotifications({ now, settings: { ...base, enabled: false }, autoTime: '20:00', studiedToday: false, streak: 0, expressions: ['a'] }).length, 0);
+test('streak: 21:00 · 22:30 · 23:30, quiet always wins (pulled 30 min before, once)', () => {
+  assert.deepEqual(streakSlots(['00:00', '08:00'], 5).map((s) => s.time), ['21:00', '22:30', '23:30']);
+  // 기본 방해 금지 23:00 → 23:30은 22:30으로 당겨져 하나로
+  assert.deepEqual(streakSlots(['23:00', '08:00'], 5).map((s) => s.time), ['21:00', '22:30']);
+  // 방해 금지 22:00 → 21:00 + 당긴 21:30 하나
+  assert.deepEqual(streakSlots(['22:00', '08:00'], 5).map((s) => s.time), ['21:00', '21:30']);
+  assert.equal(inQuiet('21:30', ['22:00', '08:00']), false);
+  assert.match(streakSlots(['00:00', '08:00'], 7)[1].title, /7일 Streak/);
 });
 
-test('max load stays under the iOS 64 pending limit', () => {
-  const plan = planNotifications({
-    now: new Date(2026, 11, 13, 0, 1),
-    settings: { ...base, times: ['07:00', '09:00', '12:00', '15:00', '18:00'] },
-    autoTime: '20:00',
-    studiedToday: false,
-    streak: 1,
-    expressions: ['a', 'b'],
-  });
-  assert.equal(plan.length, 44);
+test('streak: only ≥3 days, today only if not studied and at risk; tomorrow if studied; toggle off → none', () => {
+  const p = (over: Partial<Parameters<typeof planNotifications>[0]>) =>
+    planNotifications({
+      now,
+      settings: base,
+      dailyStarts: [],
+      studiedToday: false,
+      streakAtRisk: true,
+      streak: 3,
+      dueCount: 0,
+      expressions: [],
+      ...over,
+    }).filter((x) => x.kind === 'streak');
+  assert.deepEqual(p({}).map((x) => [x.date.getDate(), x.date.getHours(), x.date.getMinutes()]), [
+    [13, 21, 0],
+    [13, 22, 30],
+  ]);
+  assert.equal(p({ streak: 2 }).length, 0);
+  assert.equal(p({ streakAtRisk: false }).length, 0);
+  assert.ok(p({ studiedToday: true }).every((x) => x.date.getDate() === 14));
+  assert.equal(p({ settings: { ...base, streak_nudge: false } }).length, 0);
 });

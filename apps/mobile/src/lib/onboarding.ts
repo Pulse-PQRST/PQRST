@@ -1,0 +1,57 @@
+// 온보딩 결과 저장 — 계정이 생긴 직후(익명 계정은 온보딩 끝 '시작하기'에서 만듦, 12/17) 한 번에 DB로
+//   user_languages(언어·순서·레벨) → profiles(지금 언어·자동 저장·알림·onboarded_at) 순서
+//   (profiles.target_lang 트리거가 기본 user_languages 행을 만들기 전에 언어별 레벨을 먼저 넣는다)
+import { logEvent } from './events';
+import { DEFAULT_QUIET } from './notify-plan';
+import type { NotificationSettings } from './profile';
+import { supabase } from './supabase';
+
+export interface OnboardingResult {
+  /** 목록 순서 — 첫 언어가 지금 언어 */
+  langs: string[];
+  /** 언어 → CEFR 코드 또는 'unknown'(잘 모르겠어요 → A1 + 자동) */
+  levels: Record<string, string>;
+  autoSave: boolean;
+  notify: boolean;
+  dailyCount: number;
+}
+
+export async function applyOnboarding(userId: string, r: OnboardingResult): Promise<string | null> {
+  const rows = r.langs.map((lang, i) => {
+    const lv = r.levels[lang] ?? 'unknown';
+    return {
+      user_id: userId,
+      lang,
+      position: i,
+      level: lv === 'unknown' ? 'A1' : lv,
+      level_auto: lv === 'unknown',
+    };
+  });
+  const up = await supabase.from('user_languages').upsert(rows, { onConflict: 'user_id,lang' });
+  if (up.error) return up.error.message;
+  const settings: NotificationSettings = {
+    enabled: r.notify,
+    skipped: !r.notify,
+    daily_count: r.dailyCount,
+    quiet: DEFAULT_QUIET,
+    streak_nudge: true,
+  };
+  const { error } = await supabase
+    .from('profiles')
+    .update({
+      target_lang: r.langs[0],
+      auto_save: r.autoSave,
+      notification_settings: settings,
+      onboarded_at: new Date().toISOString(),
+    })
+    .eq('id', userId);
+  if (error) return error.message;
+  logEvent('onboarding_completed', {
+    langs: r.langs,
+    levels: r.levels,
+    auto_save: r.autoSave,
+    notifications: r.notify,
+    daily_count: r.dailyCount,
+  });
+  return null;
+}

@@ -1,16 +1,17 @@
 // F8 복습 알림 — expo-notifications 로컬 예약 (iOS 무료 계정은 원격 푸시 불가)
-//   8-1 표현형: 알림 시간마다 "○○, 기억나시나요? 지금 복습하러 가기" (앞으로 7일, 회차마다 다른 표현)
-//   8-2 재촉형: 21시(nudge_time)에 "연속 N일째! 오늘 안에 복습을 마무리해주세요" (오늘·내일, 오늘 퀴즈를 끝냈으면 오늘 것은 없음)
-//   알림 시간 = '최근 공부한 시간대(자동)'(최근 퀴즈 완료 중앙값, 30분 단위, 없으면 20:00) + 직접 추가한 시간들
-//   '알림 받지 않을 시간'은 기본 없음. 계획은 notify-plan.ts(순수 함수)
+//   12/17 개편 (피드백 9·10번): 사용자는 '하루 알림 횟수'(2~5)·'방해 금지 시간'·'Streak 지키기 알림'만 정하고
+//   시각은 최근 14일 학습 시작 시각으로 앱이 계산한다 (notify-plan.ts, 순수 함수)
+//   8-1 일반: "○○, 기억나시나요? 지금 복습하러 가기" (앞으로 7일, 회차마다 다른 표현)
+//   Streak: 21:00 · 22:30 · 23:30 (Streak 3일 이상, 오늘 목표를 아직 못 채웠을 때)
 //   앱이 열릴 때·앞으로 올 때·프로필(streak·마지막 학습일·설정)이 바뀔 때 전부 지우고 다시 예약한다.
-//   시간은 "20:30" 같은 벽시계 시간이라 나라를 옮겨도 다음에 앱을 열 때 그 나라 시계로 다시 예약됨 (위치 권한 불필요)
+//   → 오늘 목표를 채우면(퀴즈 완료 → 프로필 새로고침) 남은 오늘 알림은 바로 사라짐
+//   시간은 벽시계 시간이라 나라를 옮겨도 다음에 앱을 열 때 그 나라 시계로 다시 예약됨 (위치 권한 불필요)
 import * as Notifications from 'expo-notifications';
 import { useEffect } from 'react';
 import { AppState } from 'react-native';
 
 import { logEvent } from './events';
-import { DAYS_AHEAD, DEFAULT_STUDY_TIME, planNotifications, typicalTime } from './notify-plan';
+import { DAYS_AHEAD, planNotifications } from './notify-plan';
 import { type NotificationSettings, useProfile } from './profile';
 import { localDate } from './quiz';
 import { supabase } from './supabase';
@@ -23,6 +24,8 @@ Notifications.setNotificationHandler({
     shouldSetBadge: false,
   }),
 });
+
+const STUDY_LOOKBACK_DAYS = 14;
 
 async function upcomingExpressions(): Promise<string[]> {
   const { data } = await supabase
@@ -45,15 +48,37 @@ async function upcomingExpressions(): Promise<string[]> {
   return [...seen];
 }
 
-/** 설정 '알림 시간' 시트의 '보통 20:30쯤' — 최근 퀴즈 완료 7번 중앙값 */
-export async function recentStudyTime(): Promise<string | null> {
+/** 최근 14일, 날마다 첫 퀴즈 시작 시각 (분, 기기 시계) — 기준 알림 계산용 */
+export async function recentStudyStarts(): Promise<number[]> {
+  const since = new Date(Date.now() - STUDY_LOOKBACK_DAYS * 86400000).toISOString();
   const { data } = await supabase
     .from('quiz_sessions')
-    .select('completed_at')
-    .not('completed_at', 'is', null)
-    .order('completed_at', { ascending: false })
-    .limit(7);
-  return typicalTime((data ?? []).map((r) => r.completed_at as string));
+    .select('started_at')
+    .gte('started_at', since)
+    .order('started_at')
+    .limit(500);
+  const first = new Map<string, number>();
+  for (const r of data ?? []) {
+    const d = new Date(r.started_at as string);
+    const key = localDate(d);
+    if (!first.has(key)) first.set(key, d.getHours() * 60 + d.getMinutes());
+  }
+  return [...first.values()];
+}
+
+/** 지금 기한이 지난 카드 수 (밀린 복습 30장 이상이면 학습한 날에도 한 번) */
+async function dueCount(): Promise<number> {
+  const { count } = await supabase
+    .from('cards')
+    .select('id', { count: 'exact', head: true })
+    .lte('due', new Date().toISOString());
+  return count ?? 0;
+}
+
+function yesterday(): string {
+  const d = new Date();
+  d.setDate(d.getDate() - 1);
+  return localDate(d);
 }
 
 export async function reschedule(p: {
@@ -63,7 +88,7 @@ export async function reschedule(p: {
 }): Promise<number> {
   await Notifications.cancelAllScheduledNotificationsAsync();
   if (!p.settings.enabled) return 0;
-  // 권한은 온보딩 0-4에서 묻는데, 온보딩한 계정으로 새 기기·재설치에 들어오면 안 물은 상태 → 여기서 묻는다
+  // 권한은 온보딩에서 묻는데, 온보딩한 계정으로 새 기기·재설치에 들어오면 안 물은 상태 → 여기서 묻는다
   let perm = await Notifications.getPermissionsAsync();
   if (!perm.granted && perm.status === 'undetermined') {
     await requestPermission();
@@ -71,14 +96,21 @@ export async function reschedule(p: {
   }
   if (!perm.granted) return 0;
 
-  const autoTime = p.settings.auto_time ? ((await recentStudyTime()) ?? DEFAULT_STUDY_TIME) : DEFAULT_STUDY_TIME;
+  const studiedToday = p.lastStudyDate === localDate();
+  const [dailyStarts, due, expressions] = await Promise.all([
+    recentStudyStarts(),
+    studiedToday ? dueCount() : Promise.resolve(0),
+    upcomingExpressions(),
+  ]);
   const plan = planNotifications({
     now: new Date(),
     settings: p.settings,
-    autoTime,
-    studiedToday: p.lastStudyDate === localDate(),
+    dailyStarts,
+    studiedToday,
+    streakAtRisk: p.lastStudyDate === yesterday(),
     streak: p.streak,
-    expressions: await upcomingExpressions(),
+    dueCount: due,
+    expressions,
   });
   for (const n of plan) {
     await Notifications.scheduleNotificationAsync({
@@ -89,7 +121,7 @@ export async function reschedule(p: {
   return plan.length;
 }
 
-/** 온보딩 0-4에서 */
+/** 온보딩 알림 단계·설정에서 */
 export async function requestPermission(): Promise<boolean> {
   const r = await Notifications.requestPermissionsAsync({
     ios: { allowAlert: true, allowSound: true, allowBadge: false },

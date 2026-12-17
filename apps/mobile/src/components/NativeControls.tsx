@@ -1,39 +1,25 @@
-// 웹·Android용 컨트롤 — iOS는 NativeControls.ios.tsx(SwiftUI, @expo/ui)를 Metro가 대신 고른다.
-//   @expo/ui SwiftUI 부품은 iOS에서만 돌아서, 같은 이름·같은 props로 기본 버튼 조합을 둔다 (iOS 코드는 그대로)
-//   출제량: − 15문제 + (5 단위) · 시간: 시 −/+ · 분 −/+ (5분 단위)
-import { useState } from 'react';
-import { View } from 'react-native';
+// Android(·웹)용 컨트롤 — iOS는 NativeControls.ios.tsx를 Metro가 대신 고른다. 같은 이름·같은 props
+//   12/17: iOS와 같은 UI로 — 하루 문제 개수는 같은 납작한 슬라이더(StepSlider), 시간은 누르면 펼쳐지는 시·분 휠(5분 단위)
+import { useRef, useState } from 'react';
+import { type NativeScrollEvent, type NativeSyntheticEvent, Pressable, ScrollView, type ScrollViewInstance, StyleSheet, View } from 'react-native';
 
 import { QUIZ_MAX, QUIZ_MIN, QUIZ_STEP } from '@/lib/prefs';
 
-import { IconButton, T, useColors } from './ui';
+import { StepSlider } from './StepSlider';
+import { T, useColors } from './ui';
 
-/** 출제량 — 누를 때마다 5씩. 값은 누를 때 바로 저장 (iOS 슬라이더의 손 뗄 때 저장과 같은 횟수) */
+/** 하루 문제 개수 — 5~30, 5 단위 */
 export function QuizSizeSlider({ value, onCommit }: { value: number; onCommit: (v: number) => void }) {
-  const c = useColors();
-  const [live, setLive] = useState(value);
-  const [synced, setSynced] = useState(value);
-  if (synced !== value) {
-    setSynced(value);
-    setLive(value);
-  }
-  const step = (d: number) => {
-    const v = Math.min(QUIZ_MAX, Math.max(QUIZ_MIN, live + d * QUIZ_STEP));
-    if (v === live) return;
-    setLive(v);
-    onCommit(v);
-  };
   return (
-    <View style={{ flexDirection: 'row', alignItems: 'center', gap: 8, marginTop: 8 }}>
-      <IconButton name="minus" label="하루 문제 개수 줄이기" onPress={() => step(-1)} disabled={live <= QUIZ_MIN} />
-      <T v="item" style={{ minWidth: 64, textAlign: 'center', color: c.text }} accessibilityLiveRegion="polite">
-        {live}문제
-      </T>
-      <IconButton name="plus" label="하루 문제 개수 늘리기" onPress={() => step(1)} disabled={live >= QUIZ_MAX} />
-      <T v="caption" style={{ flex: 1, textAlign: 'right' }}>
-        {QUIZ_MIN}~{QUIZ_MAX}
-      </T>
-    </View>
+    <StepSlider
+      value={value}
+      min={QUIZ_MIN}
+      max={QUIZ_MAX}
+      step={QUIZ_STEP}
+      onCommit={onCommit}
+      label="하루 문제 개수"
+      valueText={(v) => `${v}문제`}
+    />
   );
 }
 
@@ -44,24 +30,86 @@ export function toHHMM(d: Date): string {
   return `${String(h).padStart(2, '0')}:${String(total % 60).padStart(2, '0')}`;
 }
 
-/** 분 단위 더하기, 하루를 넘으면 돌아감 */
-export function addMinutes(hhmm: string, delta: number): string {
-  const [h, m] = hhmm.split(':').map(Number);
-  const total = ((((h || 0) * 60 + (m || 0) + delta) % 1440) + 1440) % 1440;
-  return `${String(Math.floor(total / 60)).padStart(2, '0')}:${String(total % 60).padStart(2, '0')}`;
+const ROW = 36;
+const HOURS = Array.from({ length: 24 }, (_, i) => i);
+const MINUTES = Array.from({ length: 12 }, (_, i) => i * 5);
+const pad = (n: number) => String(n).padStart(2, '0');
+
+/** 세로 휠 한 줄 — 가운데 칸이 고른 값 */
+function Wheel({ values, value, onChange, label }: { values: number[]; value: number; onChange: (v: number) => void; label: string }) {
+  const c = useColors();
+  const ref = useRef<ScrollViewInstance>(null);
+  const index = Math.max(0, values.indexOf(value));
+  const settle = (e: NativeSyntheticEvent<NativeScrollEvent>) => {
+    const i = Math.min(values.length - 1, Math.max(0, Math.round(e.nativeEvent.contentOffset.y / ROW)));
+    if (values[i] !== value) onChange(values[i]);
+  };
+  return (
+    <View style={[styles.wheel, { borderColor: c.line }]} accessibilityLabel={label}>
+      <View pointerEvents="none" style={[styles.wheelBand, { backgroundColor: c.fill }]} />
+      <ScrollView
+        ref={ref}
+        showsVerticalScrollIndicator={false}
+        snapToInterval={ROW}
+        decelerationRate="fast"
+        contentOffset={{ x: 0, y: index * ROW }}
+        contentContainerStyle={{ paddingVertical: ROW }}
+        onMomentumScrollEnd={settle}
+        onScrollEndDrag={(e) => {
+          // 손을 떼며 멈춘 경우 (관성 없음)
+          if (!e.nativeEvent.velocity || Math.abs(e.nativeEvent.velocity.y) < 0.05) settle(e);
+        }}
+        nestedScrollEnabled
+      >
+        {values.map((v) => (
+          <Pressable
+            key={v}
+            style={styles.wheelRow}
+            onPress={() => {
+              onChange(v);
+              ref.current?.scrollTo({ y: values.indexOf(v) * ROW, animated: true });
+            }}
+          >
+            <T v="item" style={{ color: v === value ? c.text : c.hint, fontVariant: ['tabular-nums'] }}>
+              {pad(v)}
+            </T>
+          </Pressable>
+        ))}
+      </ScrollView>
+    </View>
+  );
 }
 
-/** 시간 하나 — 시 −/+ · 분 −/+ (5분) */
+/** 시간 하나 — 시간 칩을 누르면 아래로 시·분 휠이 펼쳐짐 (iOS 시간 휠과 같은 동작) */
 export function TimePicker({ value, onChange }: { value: string; onChange: (hhmm: string) => void }) {
+  const c = useColors();
+  const [open, setOpen] = useState(false);
+  const [h, m] = value.split(':').map(Number);
   return (
-    <View style={{ flexDirection: 'row', alignItems: 'center' }}>
-      <IconButton name="down" label={`${value}에서 1시간 빼기`} onPress={() => onChange(addMinutes(value, -60))} />
-      <IconButton name="back" label={`${value}에서 5분 빼기`} onPress={() => onChange(addMinutes(value, -5))} />
-      <T v="item" style={{ minWidth: 52, textAlign: 'center' }}>
-        {value}
-      </T>
-      <IconButton name="right" label={`${value}에 5분 더하기`} onPress={() => onChange(addMinutes(value, 5))} />
-      <IconButton name="up" label={`${value}에 1시간 더하기`} onPress={() => onChange(addMinutes(value, 60))} />
+    <View style={{ alignItems: 'flex-end', gap: 8 }}>
+      <Pressable
+        onPress={() => setOpen((v) => !v)}
+        accessibilityRole="button"
+        accessibilityLabel={`${value} 바꾸기`}
+        accessibilityState={{ expanded: open }}
+        style={[styles.chip, { backgroundColor: c.fill }]}
+      >
+        <T v="item" style={{ fontVariant: ['tabular-nums'] }}>
+          {value}
+        </T>
+      </Pressable>
+      {open && (
+        <View style={styles.wheels}>
+          <Wheel label="시" values={HOURS} value={h || 0} onChange={(x) => onChange(`${pad(x)}:${pad(m || 0)}`)} />
+          <T v="item">:</T>
+          <Wheel
+            label="분"
+            values={MINUTES}
+            value={Math.round((m || 0) / 5) * 5 % 60}
+            onChange={(x) => onChange(`${pad(h || 0)}:${pad(x)}`)}
+          />
+        </View>
+      )}
     </View>
   );
 }
@@ -73,3 +121,11 @@ export function moveItem<T>(list: T[], from: number, to: number): T[] {
   copy.splice(Math.max(0, Math.min(copy.length, to)), 0, x);
   return copy;
 }
+
+const styles = StyleSheet.create({
+  chip: { minHeight: 36, borderRadius: 8, paddingHorizontal: 12, justifyContent: 'center' },
+  wheels: { flexDirection: 'row', alignItems: 'center', gap: 8 },
+  wheel: { width: 64, height: ROW * 3, borderWidth: 1, borderRadius: 8, overflow: 'hidden' },
+  wheelBand: { position: 'absolute', left: 0, right: 0, top: ROW, height: ROW },
+  wheelRow: { height: ROW, alignItems: 'center', justifyContent: 'center' },
+});

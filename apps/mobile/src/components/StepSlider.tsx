@@ -1,0 +1,168 @@
+// 칸 단위 슬라이더 — iOS·Android 같은 모양 (12/17: 납작한 스타일로 통일, Liquid Glass 안 씀)
+//   막대 + 칸마다 눈금 + 동그란 손잡이. 끌거나 막대를 누르면 가장 가까운 칸으로, 칸이 바뀔 때마다 가벼운 햅틱
+//   값은 손을 뗄 때 한 번 onCommit (드래그 중 DB 쓰기 없음)
+//   제스처는 gesture-handler v3(usePanGesture) — DragList와 같은 방식. 시트(Modal) 안에서도 잡히게 RootView로 감쌈
+import * as Haptics from 'expo-haptics';
+import { useEffect, useState } from 'react';
+import { Platform, StyleSheet, View } from 'react-native';
+import { GestureDetector, GestureHandlerRootView, usePanGesture } from 'react-native-gesture-handler';
+import { useSharedValue } from 'react-native-reanimated';
+import { scheduleOnRN } from 'react-native-worklets';
+
+import { T, useColors } from './ui';
+
+const THUMB = 24;
+const HIT = 44;
+
+export function StepSlider({
+  value,
+  min,
+  max,
+  step,
+  onCommit,
+  label,
+  valueText,
+  minLabel,
+  maxLabel,
+}: {
+  value: number;
+  min: number;
+  max: number;
+  step: number;
+  onCommit: (v: number) => void;
+  /** 접근성 이름 (예: '하루 문제 개수') */
+  label: string;
+  /** 오른쪽에 보일 값 글자 (예: v => `${v}문제`) */
+  valueText: (v: number) => string;
+  minLabel?: string;
+  maxLabel?: string;
+}) {
+  const c = useColors();
+  const [live, setLive] = useState(value);
+  // 저장된 값이 바뀌면(다른 화면·기기) 따라감 — effect 대신 렌더 중 맞춤
+  const [synced, setSynced] = useState(value);
+  if (synced !== value) {
+    setSynced(value);
+    setLive(value);
+  }
+  const [w, setW] = useState(0);
+  const width = useSharedValue(0);
+  const current = useSharedValue(value);
+  useEffect(() => {
+    current.set(value);
+  }, [value, current]);
+
+  const steps = Math.round((max - min) / step);
+
+  const onLive = (v: number) => {
+    setLive(v);
+    if (Platform.OS !== 'web') Haptics.selectionAsync().catch(() => {});
+  };
+  const onRelease = (v: number) => {
+    if (v !== value) onCommit(v);
+  };
+
+  const toValue = (x: number) => {
+    'worklet';
+    const usable = Math.max(1, width.get() - THUMB);
+    const raw = min + ((x - THUMB / 2) / usable) * (max - min);
+    return Math.min(max, Math.max(min, min + Math.round((raw - min) / step) * step));
+  };
+  const follow = (x: number) => {
+    'worklet';
+    const v = toValue(x);
+    if (v !== current.get()) {
+      current.set(v);
+      scheduleOnRN(onLive, v);
+    }
+  };
+  // 손잡이·막대 어디를 잡아도: 누른 곳으로 옮기고, 끄는 동안 따라감
+  const pan = usePanGesture({
+    minDistance: 0,
+    onActivate: (e) => {
+      'worklet';
+      follow(e.x);
+    },
+    onUpdate: (e) => {
+      'worklet';
+      follow(e.x);
+    },
+    onDeactivate: () => {
+      'worklet';
+      scheduleOnRN(onRelease, current.get());
+    },
+  });
+
+  const stepBy = (d: number) => {
+    const v = Math.min(max, Math.max(min, live + d * step));
+    if (v === live) return;
+    current.set(v);
+    onLive(v);
+    onRelease(v);
+  };
+
+  const ratio = (live - min) / (max - min || 1);
+  const inner = Math.max(0, w - THUMB);
+
+  return (
+    <GestureHandlerRootView style={{ flex: 0, gap: 4, marginTop: 8 }}>
+      <View style={styles.row}>
+        <GestureDetector gesture={pan}>
+          <View
+            style={styles.track}
+            onLayout={(e) => {
+              width.set(e.nativeEvent.layout.width);
+              setW(e.nativeEvent.layout.width);
+            }}
+            accessible
+            accessibilityRole="adjustable"
+            accessibilityLabel={label}
+            accessibilityValue={{ min, max, now: live, text: valueText(live) }}
+            accessibilityActions={[{ name: 'increment' }, { name: 'decrement' }]}
+            onAccessibilityAction={(e) => stepBy(e.nativeEvent.actionName === 'increment' ? 1 : -1)}
+          >
+            <View pointerEvents="none" style={[styles.line, { backgroundColor: c.line, width: inner }]} />
+            <View pointerEvents="none" style={[styles.line, { backgroundColor: c.inverse, width: ratio * inner }]} />
+            {/* 칸 눈금 */}
+            <View pointerEvents="none" style={[styles.ticks, { width: inner + 2 }]}>
+              {Array.from({ length: steps + 1 }, (_, i) => (
+                <View key={i} style={[styles.tick, { backgroundColor: min + i * step <= live ? c.inverse : c.line }]} />
+              ))}
+            </View>
+            <View
+              pointerEvents="none"
+              style={[styles.thumb, { backgroundColor: c.bg, borderColor: c.inverse, left: ratio * inner }]}
+            />
+          </View>
+        </GestureDetector>
+        <T v="meta" style={{ minWidth: 52, textAlign: 'right', color: c.text }} accessibilityLiveRegion="polite">
+          {valueText(live)}
+        </T>
+      </View>
+      {(minLabel || maxLabel) && (
+        <View style={[styles.row, { paddingRight: 64 }]}>
+          <T v="caption" style={{ flex: 1 }}>
+            {minLabel}
+          </T>
+          <T v="caption">{maxLabel}</T>
+        </View>
+      )}
+    </GestureHandlerRootView>
+  );
+}
+
+const styles = StyleSheet.create({
+  row: { flexDirection: 'row', alignItems: 'center', gap: 12 },
+  track: { flex: 1, height: HIT, justifyContent: 'center' },
+  line: { position: 'absolute', left: THUMB / 2, height: 4, borderRadius: 2 },
+  ticks: {
+    position: 'absolute',
+    left: THUMB / 2 - 1,
+    flexDirection: 'row',
+    justifyContent: 'space-between',
+    alignItems: 'center',
+    height: 12,
+  },
+  tick: { width: 2, height: 12, borderRadius: 1 },
+  thumb: { position: 'absolute', width: THUMB, height: THUMB, borderRadius: THUMB / 2, borderWidth: 2 },
+});

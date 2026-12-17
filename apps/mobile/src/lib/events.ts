@@ -11,9 +11,8 @@ export type EventName =
   | 'share_failed'
   | 'llm_import'
   | 'notification_scheduled'
-  | 'onboarding_completed'
+  | 'onboarding_completed' // 온보딩 끝에 한 번 (12/17부터 단계별 onboarding_step은 안 남김 — 계정이 끝에 생김)
   // 운영 지표 (관리자 웹)
-  | 'onboarding_step' // {step: '0-1'…'0-5', action: 'next'|'back'|'skip', lang?}
   | 'sense_edited' // {sense_id?, candidate_id?, where: 'review'|'detail'}
   | 'setting_changed' // {key, from, to}
   | 'level_changed' // {lang, from, to, reason: 'manual'} — 자동은 DB evaluate_level이 기록
