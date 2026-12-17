@@ -3,8 +3,10 @@
 //   플래시카드: 앞(외국어 → 한국어 · n회째 학습, 예문 속 대상 표현 굵게+밑줄 D2) → 뒤 → 다시·어려움·쉬움
 //   빈칸: 앱에서 바로 채점(/grade 규칙) → 정답 초록 / 오답 빨강 · '다음 문제'
 //   작문: 제출 → Haiku(low) 채점을 기다리지 않고 '다음'. 결과는 결과 화면에 붙는다
-//   결과: '오늘 본 표현 N개 · 만든 문장 N개' + 틀린 문제·작문 피드백 + 오늘 본 표현 · 한 세트 더 풀기 / 홈으로
-import { router } from 'expo-router';
+//   결과: '오늘 푼 문제 N개 · 만든 문장 N개' + 오늘 목표(하루 문제 개수) 달성 여부 + 틀린 문제·작문 피드백 + 오늘 본 표현
+//         남은 문제가 있으면 '한 세트 더 풀기', 없으면 '추가 학습하기'(기한 전 카드도, ?mode=extra) / 홈으로
+//   streak은 오늘 목표를 채워야 이어짐 (complete_quiz_session, v4)
+import { router, useLocalSearchParams } from 'expo-router';
 import { type ReactNode, useCallback, useEffect, useRef, useState } from 'react';
 import { ActivityIndicator, StyleSheet, Text, View } from 'react-native';
 
@@ -27,13 +29,16 @@ import {
 import { usePrefs } from '@/lib/prefs';
 import { useProfile } from '@/lib/profile';
 import {
+  clozeTranslation,
   completeSession,
+  fetchExtraQuiz,
   fetchReps,
   fetchTodayQuiz,
   grade,
   type GradeResult,
   type QuizItem,
   expressionIdsBySense,
+  type SessionSummary,
   startSession,
 } from '@/lib/quiz';
 import { errorMessage } from '@/lib/errors';
@@ -54,16 +59,18 @@ type Phase =
   | { kind: 'error'; message: string }
   | { kind: 'running' }
   | { kind: 'finishing' }
-  | { kind: 'done'; outcomes: Outcome[] };
+  | { kind: 'done'; outcomes: Outcome[]; summary: SessionSummary | null };
+
+type Mode = 'today' | 'extra';
 
 type Prepared =
   | { kind: 'ready'; items: QuizItem[]; reps: Record<string, number>; sessionId: string }
   | { kind: 'empty' }
   | { kind: 'error'; message: string };
 
-async function prepare(size: number): Promise<Prepared> {
+async function prepare(size: number, mode: Mode): Promise<Prepared> {
   try {
-    const items = await fetchTodayQuiz(size);
+    const items = await (mode === 'extra' ? fetchExtraQuiz(size) : fetchTodayQuiz(size));
     if (!items.length) return { kind: 'empty' };
     const [sessionId, reps] = await Promise.all([
       startSession(),
@@ -79,6 +86,8 @@ export default function Quiz() {
   const c = useColors();
   const { prefs } = usePrefs();
   const { refresh: refreshProfile } = useProfile();
+  const params = useLocalSearchParams<{ mode?: string }>();
+  const [mode, setMode] = useState<Mode>(params.mode === 'extra' ? 'extra' : 'today');
   const [phase, setPhase] = useState<Phase>({ kind: 'loading' });
   const [items, setItems] = useState<QuizItem[]>([]);
   const [reps, setReps] = useState<Record<string, number>>({});
@@ -94,15 +103,18 @@ export default function Quiz() {
     setPhase({ kind: 'running' });
   }, []);
 
+  // 처음 한 번 (mode·출제량이 바뀌어도 진행 중인 세트를 다시 받지 않음 — 다음 세트는 again)
+  const [initial] = useState(() => ({ size: prefs.quizSize, mode }));
   useEffect(() => {
-    prepare(prefs.quizSize).then(apply);
-  }, [prefs.quizSize, apply]);
+    prepare(initial.size, initial.mode).then(apply);
+  }, [initial, apply]);
 
-  const again = () => {
+  const again = (next: Mode) => {
     outcomes.current = [];
     setIndex(0);
+    setMode(next);
     setPhase({ kind: 'loading' });
-    prepare(prefs.quizSize).then(apply);
+    prepare(prefs.quizSize, next).then(apply);
   };
 
   const next = async (outcome?: Outcome) => {
@@ -112,9 +124,9 @@ export default function Quiz() {
     try {
       // 작문 채점이 다 끝난 뒤 세션을 닫는다 (review_logs가 있어야 집계됨)
       await Promise.allSettled(outcomes.current.map((o) => o.pending));
-      if (sessionId) await completeSession(sessionId);
-      refreshProfile(); // streak·마지막 학습일 → 알림 다시 예약 (오늘 재촉 알림 취소)
-      setPhase({ kind: 'done', outcomes: [...outcomes.current] });
+      const summary = sessionId ? await completeSession(sessionId) : null;
+      refreshProfile(); // streak·마지막 학습일 → 알림 다시 예약 (오늘 목표를 채웠으면 남은 알림 취소)
+      setPhase({ kind: 'done', outcomes: [...outcomes.current], summary });
     } catch (e) {
       setPhase({ kind: 'error', message: errorMessage(e) });
     }
@@ -131,13 +143,14 @@ export default function Quiz() {
   };
   const top = (
     <TopBar
-      title="오늘의 퀴즈"
+      title={mode === 'extra' ? '추가 학습' : '오늘의 퀴즈'}
       onBack={leave}
       right={running ? { label: '건너뛰기', onPress: () => next() } : undefined}
     />
   );
 
-  if (phase.kind === 'done') return <Result outcomes={phase.outcomes} top={top} onAgain={again} />;
+  if (phase.kind === 'done')
+    return <Result outcomes={phase.outcomes} summary={phase.summary} mode={mode} top={top} onAgain={again} />;
 
   return (
     <View style={{ flex: 1, backgroundColor: c.bg }}>
@@ -163,12 +176,18 @@ export default function Quiz() {
           {(phase.kind === 'loading' || phase.kind === 'finishing') && <ActivityIndicator />}
           {phase.kind === 'finishing' && <T v="sub">결과를 모으고 있어요</T>}
           {phase.kind === 'error' && <ErrorText>{phase.message}</ErrorText>}
-          {phase.kind === 'empty' && (
-            <>
-              <T v="heading">오늘 복습할 표현이 없어요</T>
-              <T v="sub">다른 앱에서 문장을 공유해 표현을 저장해 보세요.</T>
-            </>
-          )}
+          {phase.kind === 'empty' &&
+            (mode === 'extra' ? (
+              <>
+                <T v="heading">더 학습할 표현이 없어요</T>
+                <T v="sub">표현을 더 저장하면 추가로 학습할 수 있어요.</T>
+              </>
+            ) : (
+              <>
+                <T v="heading">오늘 복습할 표현이 없어요</T>
+                <T v="sub">다른 앱에서 문장을 공유해 표현을 저장해 보세요.</T>
+              </>
+            ))}
         </Center>
       )}
     </View>
@@ -314,6 +333,7 @@ function Cloze({ item, sessionId, onNext }: QProps) {
   };
 
   const ok = result?.is_correct === true;
+  const translation = clozeTranslation(item);
   return (
     <Page
       footer={
@@ -340,8 +360,9 @@ function Cloze({ item, sessionId, onNext }: QProps) {
         <T v="meta" style={{ fontSize: 13 }}>
           빈칸을 채워보세요
         </T>
-        {item.prompt.translation ? <T v="text" style={{ color: c.sub }}>{item.prompt.translation}</T> : null}
         <T style={[styles.clozeSentence, { color: c.text }]}>{item.prompt.sentence}</T>
+        {/* 문장 한국어 번역 — 빈칸 아래 보조 글 (12/17) */}
+        {translation ? <T v="sub">{translation}</T> : null}
         {/* 어느 뜻을 묻는지 (D2) */}
         <T v="caption">힌트: {item.prompt.hint ?? item.meaning}</T>
       </View>
@@ -478,21 +499,38 @@ function Compose({ item, sessionId, onNext }: QProps) {
 }
 
 // 6-5 퀴즈 완료 · 결과
-function Result({ outcomes, top, onAgain }: { outcomes: Outcome[]; top: ReactNode; onAgain: () => void }) {
+function Result({
+  outcomes,
+  summary,
+  mode,
+  top,
+  onAgain,
+}: {
+  outcomes: Outcome[];
+  summary: SessionSummary | null;
+  mode: Mode;
+  top: ReactNode;
+  onAgain: (mode: Mode) => void;
+}) {
   const c = useColors();
-  // 남은 문제가 없으면 '한 세트 더 풀기'를 숨김. 확인 전·실패면 숨긴 채
-  const [hasMore, setHasMore] = useState(false);
+  // 다음 세트: 오늘 남은 문제가 있으면 '한 세트 더 풀기', 없으면 기한 전 카드라도 있을 때 '추가 학습하기'. 확인 전·실패면 숨김
+  const [next, setNext] = useState<Mode | null>(null);
   useEffect(() => {
-    fetchTodayQuiz(1)
-      .then((rest) => setHasMore(rest.length > 0))
-      .catch(() => setHasMore(false));
+    (async () => {
+      if ((await fetchTodayQuiz(1)).length) return setNext('today');
+      if ((await fetchExtraQuiz(1)).length) return setNext('extra');
+      setNext(null);
+    })().catch(() => setNext(null));
   }, []);
   // 플래시카드는 '다시'(1)만 틀린 문제. '어려움'은 기억은 한 것
   const correct = (o: Outcome) => (o.rating ? o.rating >= 2 : o.result?.is_correct === true);
   const rateLabel: Record<number, string> = { 1: '다시', 2: '어려움', 3: '쉬움', 4: '쉬움' };
-  // 정답·오답 수 대신 '오늘 본 표현 N개 · 만든 문장 N개'
+  // 정답·오답 수 대신 '오늘 푼 문제 N개 · 만든 문장 N개' (12/17: 뜻 개수 대신 푼 문제 수, 오늘 모든 세션 합)
   const seen = outcomes.filter((o, i) => outcomes.findIndex((x) => x.item.sense_id === o.item.sense_id) === i);
   const written = outcomes.filter((o) => isCompose(o.item) && (o.answer ?? '').trim()).length;
+  const solvedHere = outcomes.filter((o) => o.rating || o.result || o.pending).length;
+  const solved = summary?.solved_today ?? solvedHere;
+  const goal = summary?.goal ?? null;
   const [exprIds, setExprIds] = useState<Record<string, string>>({});
   useEffect(() => {
     expressionIdsBySense(seen.map((o) => o.item.sense_id))
@@ -509,8 +547,8 @@ function Result({ outcomes, top, onAgain }: { outcomes: Outcome[]; top: ReactNod
       contentStyle={{ gap: 32 }}
       footer={
         <>
-          {hasMore && <Button title="한 세트 더 풀기" onPress={onAgain} />}
-          <Button title="홈으로" kind={hasMore ? 'secondary' : 'primary'} onPress={() => router.back()} />
+          {next && <Button title={next === 'today' ? '한 세트 더 풀기' : '추가 학습하기'} onPress={() => onAgain(next)} />}
+          <Button title="홈으로" kind={next ? 'secondary' : 'primary'} onPress={() => router.back()} />
         </>
       }
     >
@@ -519,10 +557,18 @@ function Result({ outcomes, top, onAgain }: { outcomes: Outcome[]; top: ReactNod
           <Icon name="check" size={56} color={c.success} />
         </View>
         <View style={{ gap: 8 }}>
-          <T v="display">오늘 퀴즈 끝!</T>
+          <T v="display">{mode === 'extra' ? '추가 학습 끝!' : '오늘 퀴즈 끝!'}</T>
           <T v="text" style={{ color: c.sub }}>
-            오늘 본 표현 {seen.length}개 · 만든 문장 {written}개
+            오늘 푼 문제 {solved}개 · 만든 문장 {written}개
           </T>
+          {summary?.goal_met === true && (
+            <T v="text" style={{ color: c.success, fontWeight: '700' }}>
+              오늘 목표 달성 · 연속 {summary.streak_days}일
+            </T>
+          )}
+          {summary?.goal_met === false && goal !== null && (
+            <T v="text">오늘 목표({goal}문제)까지 {Math.max(0, goal - solved)}문제 남았어요 · 다 풀면 연속 학습이 이어져요</T>
+          )}
         </View>
       </View>
       {review.length > 0 && (

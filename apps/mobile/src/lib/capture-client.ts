@@ -55,12 +55,13 @@ async function post(auth: CaptureAuth, body: BodyInit, extra: Record<string, str
 
 export function sendCaptureText(
   auth: CaptureAuth,
-  input: { text: string; sourceApp?: string | null; clientId: string },
+  input: { text: string; sourceApp?: string | null; clientId: string; share?: boolean },
 ): Promise<CaptureResult> {
   return post(
     auth,
     JSON.stringify({
-      source: auth.kind === 'token' ? 'share_text' : 'in_app_text',
+      // share: Android 공유 받기 — 앱 세션(JWT)이지만 공유로 센다 (H1)
+      source: auth.kind === 'token' || input.share ? 'share_text' : 'in_app_text',
       text: input.text.trim(),
       source_app: input.sourceApp ?? null,
       client_capture_id: input.clientId,
@@ -89,7 +90,7 @@ export async function prepareImage(uri: string): Promise<{ uri: string; base64: 
 
 export async function sendCaptureImage(
   auth: CaptureAuth,
-  input: { uri: string; sourceApp?: string | null; clientId: string },
+  input: { uri: string; sourceApp?: string | null; clientId: string; share?: boolean },
 ): Promise<CaptureResult> {
   let jpeg: { uri: string; base64: string | null };
   try {
@@ -98,7 +99,7 @@ export async function sendCaptureImage(
     return { ok: false, status: 0, code: 'image_prepare_failed' };
   }
   const form = new FormData();
-  form.append('source', auth.kind === 'token' ? 'share_image' : 'in_app_image');
+  form.append('source', auth.kind === 'token' || input.share ? 'share_image' : 'in_app_image');
   form.append('client_capture_id', input.clientId);
   if (input.sourceApp) form.append('source_app', input.sourceApp);
   if (Platform.OS === 'web') {
@@ -122,16 +123,70 @@ export async function sendCaptureImage(
   return post(auth, form);
 }
 
+/** 잘라낼 영역 — 원본 이미지 픽셀 기준 */
+export interface CropRect {
+  originX: number;
+  originY: number;
+  width: number;
+  height: number;
+}
+
+/**
+ * 영역 다시 지정 → 다시 인식 (피드백 4번): 스크린샷을 crop만큼 잘라 긴 변 1600px JPEG로 /analyze(멀티파트)에 보냄.
+ * uri는 원본(서명 URL 가능). 서버가 capture의 이미지를 바꾸고 검토 전 후보를 지운 뒤 다시 분석한다
+ */
+export async function reanalyzeWithCrop(
+  jwt: string,
+  input: { captureId: string; uri: string; crop: CropRect },
+): Promise<CaptureResult> {
+  let base64: string | null;
+  try {
+    const cropped = await ImageManipulator.manipulate(input.uri).crop(input.crop).renderAsync();
+    const scale = Math.min(1, IMAGE_MAX_SIDE / Math.max(cropped.width, cropped.height));
+    const ref =
+      scale < 1
+        ? await ImageManipulator.manipulate(input.uri)
+            .crop(input.crop)
+            .resize(
+              cropped.width >= cropped.height
+                ? { width: Math.round(cropped.width * scale) }
+                : { height: Math.round(cropped.height * scale) },
+            )
+            .renderAsync()
+        : cropped;
+    base64 = (await ref.saveAsync({ format: SaveFormat.JPEG, compress: 0.7, base64: true })).base64 ?? null;
+  } catch {
+    return { ok: false, status: 0, code: 'image_prepare_failed' };
+  }
+  if (!base64) return { ok: false, status: 0, code: 'image_prepare_failed' };
+  const bytes = base64ToBytes(base64);
+  const form = new FormData();
+  form.append('capture_id', input.captureId);
+  form.append('image', { name: 'crop.jpg', type: 'image/jpeg', size: bytes.length, bytes: async () => bytes } as unknown as Blob);
+  try {
+    const res = await fetch(`${SUPABASE_URL}/functions/v1/analyze`, {
+      method: 'POST',
+      headers: headers({ kind: 'jwt', jwt }),
+      body: form,
+    });
+    const data = await res.json().catch(() => ({}));
+    if (res.status === 202) return { ok: true, captureId: data.capture_id, status: data.status };
+    return { ok: false, status: res.status, code: data.error ?? `http_${res.status}` };
+  } catch {
+    return { ok: false, status: 0, code: 'network' };
+  }
+}
+
 /** 서버 오류 코드 → 사용자 문구 */
 export function captureErrorMessage(code: string): string {
   switch (code) {
     case 'network':
       return '인터넷 연결을 확인하고 다시 보내 주세요.';
+    // 공유 확장을 온보딩 전에 쓰면 (계정·capture token이 아직 없음) — 12/17 문구
     case 'onboarding_required':
-      return '앱에서 학습 언어를 먼저 정해 주세요.';
     case 'invalid_capture_token':
     case 'missing_capture_token':
-      return '앱을 한 번 열어 주세요. 연결을 다시 만들어요.';
+      return '초기 설정 필요. 앱을 한 번 열어 주세요.';
     case 'text_too_long':
       return `${TEXT_MAX_CHARS}자 이하로 줄여 주세요.`;
     case 'image_too_large':

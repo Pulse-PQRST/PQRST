@@ -52,6 +52,21 @@ export async function fetchTodayQuiz(limit = QUIZ_LIMIT): Promise<QuizItem[]> {
   return (data ?? []) as QuizItem[];
 }
 
+/** 추가 학습하기 — 기한이 안 된 카드도 (기한이 가까운 순). 오늘 복습할 게 없을 때 (피드백 3번, Anki 맞춤 공부) */
+export async function fetchExtraQuiz(limit = QUIZ_LIMIT): Promise<QuizItem[]> {
+  const { data, error } = await supabase.rpc('extra_quiz', { p_limit: limit });
+  if (error) throw error;
+  return (data ?? []) as QuizItem[];
+}
+
+/** 빈칸 문제 아래 보조 글 — 문장 번역. 새 문제는 prompt.translation, 옛 저장 문맥 문제는 그 문맥의 번역 */
+export function clozeTranslation(item: QuizItem): string | null {
+  if (item.prompt.translation) return item.prompt.translation;
+  if (item.type !== 'cloze_saved' || !item.context || !item.context_translation || !item.prompt.sentence) return null;
+  const filled = item.model_answer ? item.prompt.sentence.replace('___', item.model_answer) : null;
+  return filled && filled === item.context ? item.context_translation : null;
+}
+
 /** 기기 기준 오늘 날짜 (streak는 사용자 날짜로 — quiz_sessions.local_date) */
 export function localDate(d = new Date()): string {
   const p = (n: number) => String(n).padStart(2, '0');
@@ -94,6 +109,10 @@ export interface SessionSummary {
   composed_count: number;
   correct_count: number;
   streak_days: number;
+  /** 오늘(모든 세션) 푼 문제 수 · 오늘 목표(하루 문제 개수) · 달성했는지 — 달성해야 streak 연장 (v4) */
+  solved_today?: number;
+  goal?: number;
+  goal_met?: boolean;
   /** 적응형 레벨 평가 결과 (complete_quiz_session → evaluate_level). 바뀌었으면 홈에서 토스트 (level-notice.ts) */
   level?: { changed: boolean; reason?: string; from?: string; to?: string };
 }

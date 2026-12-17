@@ -1,0 +1,273 @@
+// 스크린샷 보기·자르기 — 검토 상세(5-2)에서 씀. iOS·Android 같은 동작 (12/17)
+//   ZoomViewer: 전체 화면, 두 손가락 확대(1~4배)·확대한 채 끌기·두 번 탭 확대/원래대로 (전엔 iOS만 ScrollView 확대)
+//   CropScreen: 인식할 영역 다시 지정 (피드백 4번) — 네 모서리를 끌어 영역을 정하고, 가운데를 끌면 영역이 옮겨짐
+//   제스처는 gesture-handler v3 hooks + reanimated (DragList·StepSlider와 같은 방식). Modal 안이라 RootView로 감쌈
+import { Image } from 'expo-image';
+import { useState } from 'react';
+import { Modal, StyleSheet, Text, View } from 'react-native';
+import {
+  GestureDetector,
+  GestureHandlerRootView,
+  usePanGesture,
+  usePinchGesture,
+  useSimultaneousGestures,
+  useTapGesture,
+} from 'react-native-gesture-handler';
+import Animated, { type SharedValue, useAnimatedStyle, useSharedValue, withTiming } from 'react-native-reanimated';
+import { useSafeAreaInsets } from 'react-native-safe-area-context';
+
+import type { CropRect } from '@/lib/capture-client';
+
+import { Button, IconButton } from './ui';
+
+const MAX_ZOOM = 4;
+
+export function ZoomViewer({ uri, visible, onClose }: { uri: string; visible: boolean; onClose: () => void }) {
+  const insets = useSafeAreaInsets();
+  const scale = useSharedValue(1);
+  const savedScale = useSharedValue(1);
+  const tx = useSharedValue(0);
+  const ty = useSharedValue(0);
+  const savedTx = useSharedValue(0);
+  const savedTy = useSharedValue(0);
+
+  const reset = () => {
+    'worklet';
+    scale.set(withTiming(1));
+    savedScale.set(1);
+    tx.set(withTiming(0));
+    ty.set(withTiming(0));
+    savedTx.set(0);
+    savedTy.set(0);
+  };
+
+  const pinch = usePinchGesture({
+    onUpdate: (e) => {
+      'worklet';
+      scale.set(Math.min(MAX_ZOOM, Math.max(1, savedScale.get() * e.scale)));
+    },
+    onDeactivate: () => {
+      'worklet';
+      if (scale.get() <= 1.01) reset();
+      else savedScale.set(scale.get());
+    },
+  });
+  const pan = usePanGesture({
+    onUpdate: (e) => {
+      'worklet';
+      if (scale.get() <= 1) return;
+      tx.set(savedTx.get() + e.translationX);
+      ty.set(savedTy.get() + e.translationY);
+    },
+    onDeactivate: () => {
+      'worklet';
+      savedTx.set(tx.get());
+      savedTy.set(ty.get());
+    },
+  });
+  const doubleTap = useTapGesture({
+    numberOfTaps: 2,
+    onDeactivate: () => {
+      'worklet';
+      if (savedScale.get() > 1) reset();
+      else {
+        scale.set(withTiming(2.5));
+        savedScale.set(2.5);
+      }
+    },
+  });
+  const gesture = useSimultaneousGestures(pinch, pan, doubleTap);
+  const style = useAnimatedStyle(() => ({
+    transform: [{ translateX: tx.get() }, { translateY: ty.get() }, { scale: scale.get() }],
+  }));
+
+  return (
+    <Modal visible={visible} animationType="fade" onRequestClose={onClose} transparent>
+      <GestureHandlerRootView style={styles.viewer}>
+        <GestureDetector gesture={gesture}>
+          <Animated.View style={[{ flex: 1 }, style]} accessibilityLabel="스크린샷 (두 손가락으로 확대)">
+            <Image source={{ uri }} style={{ flex: 1 }} contentFit="contain" />
+          </Animated.View>
+        </GestureDetector>
+        <View style={[styles.viewerClose, { top: insets.top + 8 }]}>
+          <IconButton name="close" label="닫기" onPress={onClose} color="#ffffff" />
+        </View>
+      </GestureHandlerRootView>
+    </Modal>
+  );
+}
+
+// ---------------------------------------------------------------------------
+// 영역 다시 지정
+// ---------------------------------------------------------------------------
+const MIN_SIDE = 48;
+const HANDLE = 32;
+
+type Corner = 'tl' | 'tr' | 'bl' | 'br';
+
+export function CropScreen({
+  uri,
+  visible,
+  onClose,
+  onConfirm,
+  busy,
+}: {
+  uri: string;
+  visible: boolean;
+  onClose: () => void;
+  /** 원본 이미지 픽셀 기준 영역 */
+  onConfirm: (crop: CropRect) => void;
+  busy?: boolean;
+}) {
+  const insets = useSafeAreaInsets();
+  const [box, setBox] = useState<{ w: number; h: number } | null>(null);
+  const [img, setImg] = useState<{ w: number; h: number } | null>(null);
+  // 화면에 그린 이미지 자리 (contain)
+  const fit = box && img ? Math.min(box.w / img.w, box.h / img.h) : 0;
+  const shown = box && img ? { x: (box.w - img.w * fit) / 2, y: (box.h - img.h * fit) / 2, w: img.w * fit, h: img.h * fit } : null;
+
+  // 영역 (화면 좌표) — 처음엔 이미지 전체
+  const x1 = useSharedValue(0);
+  const y1 = useSharedValue(0);
+  const x2 = useSharedValue(0);
+  const y2 = useSharedValue(0);
+  const bounds = useSharedValue({ x: 0, y: 0, w: 0, h: 0 });
+  const [placedFor, setPlacedFor] = useState<string | null>(null);
+  const key = shown ? `${uri}:${shown.w}x${shown.h}` : null;
+  if (shown && key !== placedFor) {
+    setPlacedFor(key);
+    bounds.set(shown);
+    x1.set(shown.x);
+    y1.set(shown.y);
+    x2.set(shown.x + shown.w);
+    y2.set(shown.y + shown.h);
+  }
+
+  const rectStyle = useAnimatedStyle(() => ({
+    left: x1.get(),
+    top: y1.get(),
+    width: x2.get() - x1.get(),
+    height: y2.get() - y1.get(),
+  }));
+
+  const confirm = () => {
+    if (!img || !shown || !fit) return;
+    const left = Math.max(0, Math.round((x1.get() - shown.x) / fit));
+    const top = Math.max(0, Math.round((y1.get() - shown.y) / fit));
+    const width = Math.min(img.w - left, Math.round((x2.get() - x1.get()) / fit));
+    const height = Math.min(img.h - top, Math.round((y2.get() - y1.get()) / fit));
+    onConfirm({ originX: left, originY: top, width, height });
+  };
+
+  return (
+    <Modal visible={visible} animationType="slide" onRequestClose={onClose}>
+      <GestureHandlerRootView style={[styles.crop, { paddingTop: insets.top, paddingBottom: Math.max(insets.bottom, 12) }]}>
+        <View style={styles.cropBar}>
+          <Text style={styles.cropTitle}>인식할 영역을 골라 주세요</Text>
+          <Text style={styles.cropHint}>모서리를 끌어 영역을 바꾸고, 가운데를 끌어 옮겨요</Text>
+        </View>
+        <View style={{ flex: 1 }} onLayout={(e) => setBox({ w: e.nativeEvent.layout.width, h: e.nativeEvent.layout.height })}>
+          <Image
+            source={{ uri }}
+            style={StyleSheet.absoluteFill}
+            contentFit="contain"
+            onLoad={(e) => setImg({ w: e.source.width, h: e.source.height })}
+          />
+          {shown && (
+            <>
+              <MoveArea x1={x1} y1={y1} x2={x2} y2={y2} bounds={bounds} style={rectStyle} />
+              {(['tl', 'tr', 'bl', 'br'] as Corner[]).map((c) => (
+                <CornerHandle key={c} corner={c} x1={x1} y1={y1} x2={x2} y2={y2} bounds={bounds} />
+              ))}
+            </>
+          )}
+        </View>
+        <View style={styles.cropFooter}>
+          <Button title="취소" kind="secondary" style={{ flex: 1, borderColor: '#666' }} onPress={onClose} disabled={busy} />
+          <Button title="다시 인식" style={{ flex: 1 }} onPress={confirm} loading={busy} disabled={!shown} />
+        </View>
+      </GestureHandlerRootView>
+    </Modal>
+  );
+}
+
+type Edges = {
+  x1: SharedValue<number>;
+  y1: SharedValue<number>;
+  x2: SharedValue<number>;
+  y2: SharedValue<number>;
+  bounds: SharedValue<{ x: number; y: number; w: number; h: number }>;
+};
+
+/** 영역 안쪽 — 끌면 크기 그대로 옮김 */
+function MoveArea({ x1, y1, x2, y2, bounds, style }: Edges & { style: ReturnType<typeof useAnimatedStyle> }) {
+  const start = useSharedValue({ x1: 0, y1: 0, w: 0, h: 0 });
+  const pan = usePanGesture({
+    onActivate: () => {
+      'worklet';
+      start.set({ x1: x1.get(), y1: y1.get(), w: x2.get() - x1.get(), h: y2.get() - y1.get() });
+    },
+    onUpdate: (e) => {
+      'worklet';
+      const b = bounds.get();
+      const s = start.get();
+      const nx = Math.min(b.x + b.w - s.w, Math.max(b.x, s.x1 + e.translationX));
+      const ny = Math.min(b.y + b.h - s.h, Math.max(b.y, s.y1 + e.translationY));
+      x1.set(nx);
+      y1.set(ny);
+      x2.set(nx + s.w);
+      y2.set(ny + s.h);
+    },
+  });
+  return (
+    <GestureDetector gesture={pan}>
+      <Animated.View style={[styles.rect, style]} accessibilityLabel="인식할 영역" />
+    </GestureDetector>
+  );
+}
+
+function CornerHandle({ corner, x1, y1, x2, y2, bounds }: Edges & { corner: Corner }) {
+  const left = corner === 'tl' || corner === 'bl';
+  const topSide = corner === 'tl' || corner === 'tr';
+  const start = useSharedValue({ x: 0, y: 0 });
+  const pan = usePanGesture({
+    minDistance: 0,
+    onActivate: () => {
+      'worklet';
+      start.set({ x: left ? x1.get() : x2.get(), y: topSide ? y1.get() : y2.get() });
+    },
+    onUpdate: (e) => {
+      'worklet';
+      const b = bounds.get();
+      const s = start.get();
+      if (left) x1.set(Math.min(x2.get() - MIN_SIDE, Math.max(b.x, s.x + e.translationX)));
+      else x2.set(Math.max(x1.get() + MIN_SIDE, Math.min(b.x + b.w, s.x + e.translationX)));
+      if (topSide) y1.set(Math.min(y2.get() - MIN_SIDE, Math.max(b.y, s.y + e.translationY)));
+      else y2.set(Math.max(y1.get() + MIN_SIDE, Math.min(b.y + b.h, s.y + e.translationY)));
+    },
+  });
+  const style = useAnimatedStyle(() => ({
+    left: (left ? x1.get() : x2.get()) - HANDLE / 2,
+    top: (topSide ? y1.get() : y2.get()) - HANDLE / 2,
+  }));
+  return (
+    <GestureDetector gesture={pan}>
+      <Animated.View style={[styles.handle, style]} hitSlop={12}>
+        <View style={styles.handleDot} />
+      </Animated.View>
+    </GestureDetector>
+  );
+}
+
+const styles = StyleSheet.create({
+  viewer: { flex: 1, backgroundColor: '#000000' },
+  viewerClose: { position: 'absolute', right: 12 },
+  crop: { flex: 1, backgroundColor: '#000000' },
+  cropBar: { paddingHorizontal: 20, paddingVertical: 12, gap: 4 },
+  cropTitle: { color: '#ffffff', fontSize: 17, fontWeight: '700' },
+  cropHint: { color: '#bbbbbb', fontSize: 13 },
+  cropFooter: { flexDirection: 'row', gap: 8, paddingHorizontal: 20, paddingTop: 12 },
+  rect: { position: 'absolute', borderWidth: 2, borderColor: '#ffffff', backgroundColor: 'rgba(255,255,255,0.12)' },
+  handle: { position: 'absolute', width: HANDLE, height: HANDLE, alignItems: 'center', justifyContent: 'center' },
+  handleDot: { width: 18, height: 18, borderRadius: 9, backgroundColor: '#ffffff', borderWidth: 2, borderColor: '#000000' },
+});

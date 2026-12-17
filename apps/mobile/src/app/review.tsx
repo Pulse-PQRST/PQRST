@@ -1,6 +1,8 @@
 // F5 5-1 검토 탭 목록 · 5-5 저장 후 목록(토스트)
 //   항목: '출처 · 시간' + 상태 칩(분석 중… / 고르기 / 실패 / 저장됨) · 원문 · '후보 N개' 또는 '다시 시도 ›'
 //   왼쪽으로 밀어 삭제 · 중복은 여기서 표시하지 않음(저장할 때 F7 안내)
+//   언어 칩(12/17): '전체' + 목록에 있는 언어들 — 언어별로 볼 수 있음. 홈 숫자·탭 배지는 전체 그대로
+//   분석 실패는 빨간 테두리 + 빨간 사유 글씨 (피드백 6번)
 import { router, useFocusEffect, useLocalSearchParams } from 'expo-router';
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { Pressable, RefreshControl, ScrollView, StyleSheet, Text, View } from 'react-native';
@@ -9,6 +11,7 @@ import Swipeable from 'react-native-gesture-handler/ReanimatedSwipeable';
 import { Card, Chip, EmptyState, ErrorText, T, TOAST_ACTION_MS, TopBar, useColors, useToast } from '@/components/ui';
 import { useInbox } from '@/lib/inbox';
 import { sourceLabel } from '@/lib/library';
+import { LANGUAGES, languageOf } from '@/lib/profile';
 import { type Capture, dismiss, errorText, type InboxState, inboxState, relativeTime, retryAnalysis } from '@/lib/review';
 
 export default function Review() {
@@ -17,6 +20,7 @@ export default function Review() {
   const { captures, loading, error, refresh } = useInbox();
   const [refreshing, setRefreshing] = useState(false);
   const [hidden, setHidden] = useState<string[]>([]);
+  const [lang, setLang] = useState<string | null>(null);
   const toast = useToast();
 
   useFocusEffect(
@@ -34,7 +38,11 @@ export default function Review() {
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [params.saved]);
 
-  const list = captures.filter((x) => inboxState(x) !== 'done' && !hidden.includes(x.id));
+  const all = captures.filter((x) => inboxState(x) !== 'done' && !hidden.includes(x.id));
+  // 목록에 있는 언어만 칩으로 (학습 언어 순서가 아니라 지원 언어 순서)
+  const langs = LANGUAGES.map((l) => l.code).filter((code) => all.some((x) => x.lang === code));
+  const filter = lang && langs.includes(lang) ? lang : null;
+  const list = filter ? all.filter((x) => x.lang === filter) : all;
 
   // 삭제는 바로 숨기고 3초 '되돌리기' 뒤에 서버에 반영
   const timers = useRef<Record<string, ReturnType<typeof setTimeout>>>({});
@@ -86,6 +94,23 @@ export default function Review() {
         }
       >
         {error && <ErrorText>{error}</ErrorText>}
+        {langs.length > 1 && (
+          <ScrollView horizontal showsHorizontalScrollIndicator={false} contentContainerStyle={styles.chips}>
+            <Chip label={`전체 ${all.length}`} selected={!filter} onPress={() => setLang(null)} />
+            {langs.map((code) => {
+              const l = languageOf(code);
+              const n = all.filter((x) => x.lang === code).length;
+              return (
+                <Chip
+                  key={code}
+                  label={`${l?.flag ?? ''} ${l?.label ?? code} ${n}`}
+                  selected={filter === code}
+                  onPress={() => setLang(code)}
+                />
+              );
+            })}
+          </ScrollView>
+        )}
         {!loading && !list.length && (
           <EmptyState
             symbol="tray"
@@ -153,7 +178,10 @@ function Item({ capture, onChanged }: { capture: Capture; onChanged: () => void 
   const open = () => router.push({ pathname: '/capture/[id]', params: { id: capture.id } });
 
   return (
-    <Card onPress={state === 'analyzing' ? undefined : open} style={{ backgroundColor: c.bg }}>
+    <Card
+      onPress={state === 'analyzing' ? undefined : open}
+      style={state === 'failed' ? { backgroundColor: c.bg, borderColor: c.error } : { backgroundColor: c.bg }}
+    >
       <View style={styles.itemTop}>
         <T v="meta" style={{ flex: 1 }}>
           {source} · {relativeTime(capture.created_at)}
@@ -172,7 +200,7 @@ function Item({ capture, onChanged }: { capture: Capture; onChanged: () => void 
       )}
       {failed && (
         <Pressable onPress={retry} disabled={retrying} hitSlop={12} accessibilityRole="button">
-          <T v="caption">
+          <T v="caption" style={state === 'failed' ? { color: c.error, fontWeight: '700' } : undefined}>
             {retrying
               ? '다시 시도하는 중…'
               : state === 'stuck'
@@ -188,6 +216,7 @@ function Item({ capture, onChanged }: { capture: Capture; onChanged: () => void 
 const styles = StyleSheet.create({
   content: { padding: 20, paddingTop: 16, gap: 12, flexGrow: 1 },
   itemTop: { flexDirection: 'row', alignItems: 'center', gap: 8 },
+  chips: { flexDirection: 'row', gap: 8, paddingBottom: 4 },
   delete: { width: 88, marginLeft: 8, borderRadius: 12, alignItems: 'center', justifyContent: 'center' },
   deleteText: { fontSize: 14, fontWeight: '700' },
 });

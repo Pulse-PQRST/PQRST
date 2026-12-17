@@ -2,11 +2,15 @@
 //   원문 카드(회색) → '후보 표현 · 난이도순' + '쉬운 단어 가리기' → 후보 행(왼쪽 체크, 오른쪽 CEFR)
 //   다의어는 행을 누르면 아래로 펼침, 추천 뜻(문맥 뜻) 기본 체크 · 후보 행 sub-text는 항상 한 줄
 //   저장 → /confirm → 이미 있던 표현이면 7-2 팝업('이미 저장된 표현이에요.' / '새 뜻이 추가됐어요'), 아니면 목록 + 토스트
+//   스크린샷: 누르면 전체 화면 확대(두 플랫폼 같음), '인식 영역 다시 지정'으로 잘라서 다시 분석 (피드백 4번)
 import { Image } from 'expo-image';
 import { router, useLocalSearchParams } from 'expo-router';
-import { type ReactNode, useCallback, useEffect, useState } from 'react';
-import { ActivityIndicator, Modal, Pressable, ScrollView, StyleSheet, View } from 'react-native';
-import { useSafeAreaInsets } from 'react-native-safe-area-context';
+import { createContext, type ReactNode, useCallback, useContext, useEffect, useState } from 'react';
+import { ActivityIndicator, Pressable, StyleSheet, View } from 'react-native';
+
+import { CropScreen, ZoomViewer } from '@/components/ImageTools';
+import { captureErrorMessage, type CropRect, reanalyzeWithCrop } from '@/lib/capture-client';
+import { supabase } from '@/lib/supabase';
 
 import {
   AddRow,
@@ -175,6 +179,9 @@ function manualDraft(
 
 type CloseFn = (o?: { reviewed?: boolean; saved?: number }) => void;
 
+/** 원문 카드의 '인식 영역 다시 지정' — 상세 화면이 정한 동작 (검토가 끝나지 않은 스크린샷일 때만) */
+const RecropCtx = createContext<((uri: string) => void) | null>(null);
+
 /** /confirm — 이미 있던 표현이 섞이면 result로 7-2 안내, 아니면 바로 목록으로 */
 function useConfirmSave(captureId: string, onClose: CloseFn) {
   const [saving, setSaving] = useState(false);
@@ -240,6 +247,29 @@ export default function CaptureDetail() {
 
   const top = <TopBar title="표현 고르기" onBack={() => router.back()} right={{ label: '삭제', onPress: remove }} />;
 
+  // 영역 다시 지정 → 다시 인식
+  const [cropUri, setCropUri] = useState<string | null>(null);
+  const [cropBusy, setCropBusy] = useState(false);
+  const [cropError, setCropError] = useState<string | null>(null);
+  const recrop = async (crop: CropRect) => {
+    if (!capture || !cropUri) return;
+    setCropBusy(true);
+    const jwt = (await supabase.auth.getSession()).data.session?.access_token ?? '';
+    const r = await reanalyzeWithCrop(jwt, { captureId: capture.id, uri: cropUri, crop });
+    setCropBusy(false);
+    if (!r.ok) {
+      setCropUri(null);
+      return setCropError(
+        r.code === 'already_reviewed' || r.code === 'not_retryable' ? '지금은 다시 인식할 수 없어요.' : captureErrorMessage(r.code),
+      );
+    }
+    setCropError(null);
+    setCropUri(null);
+    refreshInbox();
+    load();
+  };
+  const canRecrop = !!capture?.image_path && state !== 'analyzing' && !capture?.reviewed_at && !capture?.dismissed_at;
+
   if (error)
     return (
       <Page top={top}>
@@ -256,11 +286,12 @@ export default function CaptureDetail() {
       </Page>
     );
 
-  if (state === 'pending') return <Picker capture={capture} top={top} onClose={close} />;
-  if (state === 'failed' || state === 'stuck')
-    return <Failed capture={capture} top={top} stuck={state === 'stuck'} onClose={close} onRetried={() => close()} />;
-  if (state === 'analyzing')
-    return (
+  const body =
+    state === 'pending' ? (
+      <Picker capture={capture} top={top} onClose={close} />
+    ) : state === 'failed' || state === 'stuck' ? (
+      <Failed capture={capture} top={top} stuck={state === 'stuck'} onClose={close} onRetried={() => close()} />
+    ) : state === 'analyzing' ? (
       <Page top={top}>
         <SourceCard capture={capture} />
         <Card tone="fill" style={{ alignItems: 'center', paddingVertical: 24 }}>
@@ -268,8 +299,27 @@ export default function CaptureDetail() {
           <T v="sub">분석 중이에요 · 보통 12초쯤 걸려요</T>
         </Card>
       </Page>
+    ) : (
+      <AlreadySaved capture={capture} top={top} onClose={close} />
     );
-  return <AlreadySaved capture={capture} top={top} onClose={close} />;
+
+  return (
+    <RecropCtx.Provider value={canRecrop ? setCropUri : null}>
+      {cropError ? (
+        <View style={{ flex: 1 }}>
+          {body}
+          <View style={styles.cropError}>
+            <ErrorText>{cropError}</ErrorText>
+          </View>
+        </View>
+      ) : (
+        body
+      )}
+      {cropUri && (
+        <CropScreen uri={cropUri} visible onClose={() => setCropUri(null)} onConfirm={recrop} busy={cropBusy} />
+      )}
+    </RecropCtx.Provider>
+  );
 }
 
 /** 원문 카드 (회색) + 문장 번역 + '출처 · 시간' */
@@ -277,6 +327,7 @@ function SourceCard({ capture }: { capture: Capture }) {
   const c = useColors();
   const [uri, setUri] = useState<string | null>(null);
   const [zoom, setZoom] = useState(false);
+  const openCrop = useContext(RecropCtx);
   // 문장 번역 (extract_v2 contexts[].translation) — 후보마다 붙어 오니 겹치지 않게 순서대로
   const translations = [
     ...new Set(capture.candidates.map((x) => x.context_translation).filter((t): t is string => !!t)),
@@ -290,7 +341,7 @@ function SourceCard({ capture }: { capture: Capture }) {
       <Card tone="fill">
         {capture.image_path ? (
           uri ? (
-            // 누르면 전체 화면 + 핀치 확대
+            // 누르면 전체 화면 + 두 손가락 확대
             <Pressable onPress={() => setZoom(true)} accessibilityRole="imagebutton" accessibilityLabel="스크린샷 크게 보기">
               <Image source={{ uri }} style={styles.image} contentFit="contain" />
             </Pressable>
@@ -306,38 +357,20 @@ function SourceCard({ capture }: { capture: Capture }) {
           </T>
         )}
       </Card>
-      <T v="tiny">
-        {source} · {relativeTime(capture.created_at)}
-      </T>
-      {uri && <ImageViewer uri={uri} visible={zoom} onClose={() => setZoom(false)} />}
-    </View>
-  );
-}
-
-/** 스크린샷 전체 화면 — iOS는 ScrollView 확대(핀치·두 손가락), 웹은 브라우저 확대. Android는 전체 화면만 */
-function ImageViewer({ uri, visible, onClose }: { uri: string; visible: boolean; onClose: () => void }) {
-  const insets = useSafeAreaInsets();
-  return (
-    <Modal visible={visible} animationType="fade" onRequestClose={onClose} transparent>
-      <View style={styles.viewer}>
-        <ScrollView
-          style={{ flex: 1 }}
-          contentContainerStyle={{ flexGrow: 1 }}
-          maximumZoomScale={4}
-          minimumZoomScale={1}
-          centerContent
-          showsHorizontalScrollIndicator={false}
-          showsVerticalScrollIndicator={false}
-        >
-          <Pressable style={{ flex: 1 }} onPress={onClose} accessibilityLabel="닫기">
-            <Image source={{ uri }} style={{ flex: 1 }} contentFit="contain" />
+      <View style={{ flexDirection: 'row', alignItems: 'center' }}>
+        <T v="tiny" style={{ flex: 1 }}>
+          {source} · {relativeTime(capture.created_at)}
+        </T>
+        {uri && openCrop && (
+          <Pressable onPress={() => openCrop(uri)} accessibilityRole="button" hitSlop={10}>
+            <T v="meta" style={{ color: c.text, textDecorationLine: 'underline' }}>
+              인식 영역 다시 지정
+            </T>
           </Pressable>
-        </ScrollView>
-        <View style={[styles.viewerClose, { top: insets.top + 8 }]}>
-          <IconButton name="close" label="닫기" onPress={onClose} color="#ffffff" />
-        </View>
+        )}
       </View>
-    </Modal>
+      {uri && <ZoomViewer uri={uri} visible={zoom} onClose={() => setZoom(false)} />}
+    </View>
   );
 }
 
@@ -807,6 +840,7 @@ function Failed({
   onClose: CloseFn;
   onRetried: () => void;
 }) {
+  const c = useColors();
   const [retrying, setRetrying] = useState(false);
   const [manual, setManual] = useState<Draft[]>([]);
   const [sheet, setSheet] = useState(false);
@@ -837,9 +871,16 @@ function Failed({
         }
       >
         <SourceCard capture={capture} />
-        <Card>
-          <T v="item">{stuck ? '분석이 오래 걸리고 있어요' : errorText(capture.error)}</T>
-          <T v="sub">다시 시도하거나, 저장할 표현을 직접 입력할 수 있어요</T>
+        {/* 실패는 빨간 테두리 + 빨간 글씨 (피드백 6번) */}
+        <Card style={stuck ? undefined : { borderColor: c.error }}>
+          <T v="item" style={stuck ? undefined : { color: c.error }}>
+            {stuck ? '분석이 오래 걸리고 있어요' : errorText(capture.error)}
+          </T>
+          <T v="sub">
+            {capture.image_path
+              ? '다시 시도하거나, 인식 영역을 다시 지정하거나, 저장할 표현을 직접 입력할 수 있어요'
+              : '다시 시도하거나, 저장할 표현을 직접 입력할 수 있어요'}
+          </T>
         </Card>
         {manual.map((d) => (
           <View key={d.key} style={styles.candidate}>
@@ -877,8 +918,7 @@ function Failed({
 const styles = StyleSheet.create({
   subLine: { flexDirection: 'row', alignItems: 'center', gap: 8 },
   image: { width: '100%', height: 240, borderRadius: 8 },
-  viewer: { flex: 1, backgroundColor: '#000000' },
-  viewerClose: { position: 'absolute', right: 12 },
+  cropError: { position: 'absolute', left: 20, right: 20, bottom: 96 },
   candidate: { minHeight: 58, flexDirection: 'row', alignItems: 'center', gap: 12, paddingVertical: 6 },
   chevron: { width: 44, height: 44, alignItems: 'center', justifyContent: 'center', marginRight: -12 },
   senseRow: { minHeight: 52, flexDirection: 'row', alignItems: 'center', gap: 12, paddingVertical: 6 },

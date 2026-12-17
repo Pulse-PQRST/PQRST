@@ -207,6 +207,7 @@ export function relativeTime(iso: string, now = Date.now()): string {
 export function errorText(code: string | null): string {
   if (!code) return '분석하지 못했어요.';
   if (code === 'no_expressions') return '저장할 표현을 찾지 못했어요.';
+  if (code === 'unsupported_language') return '영어·스페인어·일본어·중국어 문장만 분석할 수 있어요.';
   if (code === 'unsupported_image_type') return '이 이미지는 읽을 수 없어요.';
   // 키가 없거나 거절됨(401·403) → 사용자가 할 수 있는 게 없음
   if (code === 'llm_missing_api_key' || code === 'llm_http_401' || code === 'llm_http_403')

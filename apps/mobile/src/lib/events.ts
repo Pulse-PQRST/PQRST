@@ -13,7 +13,8 @@ export type EventName =
   | 'notification_scheduled'
   | 'onboarding_completed' // 온보딩 끝에 한 번 (12/17부터 단계별 onboarding_step은 안 남김 — 계정이 끝에 생김)
   // 운영 지표 (관리자 웹)
-  | 'sense_edited' // {sense_id?, candidate_id?, where: 'review'|'detail'}
+  | 'sense_edited' // {sense_id?, candidate_id?, where: 'review'|'detail', fields?}
+  | 'sense_deleted' // {sense_id} — 9-4 편집에서 뜻 삭제 (12/17)
   | 'setting_changed' // {key, from, to}
   | 'level_changed' // {lang, from, to, reason: 'manual'} — 자동은 DB evaluate_level이 기록
   | 'share_selection'; // 1-3 {sentences_total, sentences_selected, chars, edited} — 공유 시트가 큐로 보냄

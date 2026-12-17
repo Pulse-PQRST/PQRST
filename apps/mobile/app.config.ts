@@ -21,7 +21,7 @@ export default ({ config }: ConfigContext): ExpoConfig => ({
     bundleIdentifier: bundleId,
     // Xcode 서명 팀 (사람마다 다름) — .env.local의 APPLE_TEAM_ID. prebuild가 ios/를 새로 만들어도 남게 (expo-targets 확장도 같은 값)
     appleTeamId: process.env.APPLE_TEAM_ID?.trim() || undefined,
-    // 흰 바탕에 검은 따옴표 — scripts/render-icon.swift로 만듦, 바꾸면 Android·웹(public/)·시작 화면도 같이
+    // 흰 바탕에 검은 따옴표 — scripts/render-icon.swift로 만듦, 바꾸면 Android·시작 화면도 같이 (옛 웹 아이콘은 legacy/web/public)
     icon: './assets/images/icon.png',
     supportsTablet: false,
     // 공유 확장(F1)과 capture token을 나눠 쓰는 곳
@@ -41,6 +41,7 @@ export default ({ config }: ConfigContext): ExpoConfig => ({
     'expo-router',
     // 공유 확장 (targets/share) — App Group은 아래 entitlements와 같은 값
     'expo-targets',
+    './plugins/withShareIntent', // Android 공유·텍스트 선택 메뉴 받기 (modules/share-intent)
     // 무료 Personal Team은 푸시(aps-environment) 권한이 없어서 끔 — 로컬 알림(F8)만
     ['expo-notifications', { enableRemoteNotifications: false }],
     [
@@ -57,18 +58,7 @@ export default ({ config }: ConfigContext): ExpoConfig => ({
       },
     ],
   ],
-  // 웹: 한 페이지 앱(SPA)으로 내보내 Vercel에. 템플릿은 public/index.html(PWA manifest·아이콘)
-  web: {
-    output: 'single',
-    bundler: 'metro',
-    name: 'PQRST',
-    shortName: 'PQRST',
-    lang: 'ko',
-    description: '다른 앱에서 본 외국어 표현을 저장하고 복습해요',
-    themeColor: '#ffffff',
-    backgroundColor: '#ffffff',
-    favicon: './public/favicon.png',
-  },
+  // 웹(Expo web)은 12/15 배포 중단, 12/17 대체 코드·public/은 legacy/web으로 (README 참고)
   experiments: { typedRoutes: true, reactCompiler: true },
   extra: { appVariant: variant, appGroup: `group.${bundleId}` },
 });

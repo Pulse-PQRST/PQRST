@@ -1,6 +1,7 @@
 // 홈 (Figma F0 '홈') — 로고 + 학습 언어 칩 · streak 카드 · 오늘의 퀴즈 카드(학습 시작 / 검토할 표현)
 //   · 앱에서 바로 저장(입력창 + 사진) · 최근 저장
 //   입력창: Figma는 F4 '궁금한 표현 바로 물어보기'지만 F4는 범위 밖이라 같은 자리에서 '앱 안에서 추가'(/capture)
+//   학습 시작: 검토할 표현이 남았으면 먼저 안내(설정 '학습 전 검토 안내', 기본 켬). 오늘 문제가 없으면 '추가 학습하기'(기한 전 카드)
 import { Image } from 'expo-image';
 import * as ImagePicker from 'expo-image-picker';
 import { router, useFocusEffect } from 'expo-router';
@@ -41,6 +42,8 @@ import { usePrefs } from '@/lib/prefs';
 import { languageOf, learningLangs, useProfile } from '@/lib/profile';
 import { fetchTodayQuiz, localDate } from '@/lib/quiz';
 import { SaveGuide } from '@/components/SaveGuide';
+import { ask } from '@/lib/ask';
+import { inboxState } from '@/lib/review';
 import { supabase } from '@/lib/supabase';
 
 interface QuizCount {
@@ -54,7 +57,7 @@ export default function Home() {
   const insets = useSafeAreaInsets();
   const { profile, refresh: refreshProfile, update } = useProfile();
   const { prefs } = usePrefs();
-  const { attentionCount, refresh: refreshInbox } = useInbox();
+  const { attentionCount, captures, refresh: refreshInbox } = useInbox();
   const [quiz, setQuiz] = useState<QuizCount | null>(null);
   const [recent, setRecent] = useState<LibraryExpression[] | null>(null);
   const [langSheet, setLangSheet] = useState(false);
@@ -94,6 +97,21 @@ export default function Home() {
   const studiedToday = profile.last_study_date === localDate();
   // 저장한 표현이 하나도 없는 처음 쓰는 사람 — '오늘은 쉬어요' 대신 저장부터 안내
   const firstTime = recent !== null && recent.length === 0 && !studiedToday;
+  // 고를 표현이 남은 캡처 (분석 실패·자동 저장 확인은 빼고 '고르기'만)
+  const toPick = captures.filter((x) => inboxState(x) === 'pending').length;
+
+  const startQuiz = async () => {
+    if (profile.review_reminder && toPick > 0) {
+      const review = await ask(
+        `검토할 표현이 ${toPick}개 남았어요`,
+        '먼저 골라 저장하면 오늘 퀴즈에 같이 나와요.',
+        '검토하러 가기',
+        { cancel: '바로 학습하기' },
+      );
+      if (review) return router.push('/review');
+    }
+    router.push('/quiz');
+  };
 
   return (
     // 덩어리(연속·오늘의 퀴즈 / 앱에서 바로 저장 / 최근 저장) 사이는 32 — 16이면 구분이 잘 안 됨
@@ -170,7 +188,12 @@ export default function Home() {
             )}
           </View>
           <View style={{ gap: 8, marginTop: 16 }}>
-            <Button title="학습 시작" disabled={!quiz?.total} onPress={() => router.push('/quiz')} />
+            {quiz && !quiz.total && recent !== null && recent.length > 0 ? (
+              // 오늘 복습할 카드가 없어도 더 풀 수 있게 (피드백 3번, Anki 맞춤 공부)
+              <Button title="추가 학습하기" onPress={() => router.push({ pathname: '/quiz', params: { mode: 'extra' } })} />
+            ) : (
+              <Button title="학습 시작" disabled={!quiz?.total} onPress={startQuiz} />
+            )}
             <Button
               title={attentionCount ? `검토할 표현 ${attentionCount} ●` : '검토할 표현'}
               kind="secondary"
