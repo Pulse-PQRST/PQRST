@@ -1,6 +1,7 @@
 // capture 1건 분석: 추출 1회(medium) + 필요할 때만 뜻 매칭 보조 1회(low)
-//   1. 원문의 1~4단어(ja·zh는 글자) 묶음 ↔ 기존 norm_key → 이미 저장한 뜻 목록
-//   2. 추출(prompts/extract_v2.ts) → 문맥·후보·뜻. 첫 AI 문제는 저장 뒤 백그라운드(quiz_items.ts)
+//   1. 원문의 1~4단어(한자·가나는 글자) 묶음 ↔ 기존 norm_key(모든 학습 언어) → 이미 저장한 뜻 목록
+//   2. 추출(prompts/extract_v3.ts) → 언어 자동 인식 + 문맥·후보·뜻. 첫 AI 문제는 저장 뒤 백그라운드(quiz_items.ts)
+//      인식한 언어가 보낼 때 고른 학습 언어와 다르면 captures.lang을 바꾸고, 학습 언어에 없으면 추가(A1·자동 레벨)
 //   3. norm_key가 기존 표현과 겹치는데 1에서 못 찾았던 후보만 match_v1로 다시 매칭
 //   4. candidates 저장 → status
 //        - 후보 없음                     → failed (no_expressions)
@@ -10,7 +11,7 @@
 import type { SupabaseClient } from "@supabase/supabase-js";
 import { type CallClaude, type ContentBlock, type Effort, LlmError } from "./anthropic.ts";
 import { meteredClaude } from "./llm.ts";
-import * as extract from "./prompts/extract_v2.ts";
+import * as extract from "./prompts/extract_v3.ts";
 import * as match from "./prompts/match_v1.ts";
 import { ngrams, normalizeExpression } from "./text.ts";
 import { confirmCandidates } from "./confirm.ts";
@@ -28,6 +29,7 @@ export interface CaptureForAnalysis {
 
 export interface SavedExpression {
   expression_id: string;
+  lang: string;
   text: string;
   norm_key: string;
   senses: { id: string; meaning: string }[];
@@ -61,9 +63,14 @@ export interface FinishPatch {
 
 export interface AnalyzeDeps {
   loadCapture(id: string): Promise<CaptureForAnalysis | null>;
-  /** 레벨은 캡처 언어의 user_languages.level, 없으면 profiles.level */
-  loadProfile(userId: string, lang: string): Promise<{ level: string; native_lang: string; auto_save: boolean }>;
-  findSaved(userId: string, lang: string, normKeys: string[]): Promise<SavedExpression[]>;
+  /** levels: 학습 언어별 user_languages.level, level: profiles.level(옛 값 — 학습 언어가 없을 때) */
+  loadProfile(
+    userId: string,
+  ): Promise<{ level: string; levels: Record<string, string>; native_lang: string; auto_save: boolean }>;
+  /** lang이 null이면 모든 언어 (언어를 알기 전 조회) */
+  findSaved(userId: string, lang: string | null, normKeys: string[]): Promise<SavedExpression[]>;
+  /** 인식한 언어로 captures.lang을 바꾸고, 학습 언어에 없으면 user_languages에 추가 */
+  setLanguage(userId: string, captureId: string, lang: string): Promise<void>;
   loadImage(path: string): Promise<{ data: string; mediaType: string }>;
   claude: CallClaude;
   insertCandidates(rows: CandidateInsert[]): Promise<string[]>;
@@ -100,14 +107,15 @@ export async function runAnalysis(deps: AnalyzeDeps, captureId: string): Promise
   };
 
   try {
-    const profile = await deps.loadProfile(capture.user_id, capture.lang);
+    const profile = await deps.loadProfile(capture.user_id);
+    const levels = Object.keys(profile.levels).length ? profile.levels : { [capture.lang]: profile.level };
 
-    // 1. 기존 뜻 (텍스트일 때만)
+    // 1. 기존 뜻 (텍스트일 때만) — 언어를 아직 모르니 모든 언어에서
     const preSaved = capture.raw_text
-      ? await deps.findSaved(capture.user_id, capture.lang, ngrams(capture.raw_text, 4, 400, capture.lang))
+      ? await deps.findSaved(capture.user_id, null, ngrams(capture.raw_text, 4, 400))
       : [];
     const existing = preSaved.flatMap((e) =>
-      e.senses.map((s) => ({ sense_id: s.id, expression: e.text, meaning: s.meaning }))
+      e.senses.map((s) => ({ sense_id: s.id, lang: e.lang, expression: e.text, meaning: s.meaning }))
     );
 
     const content: ContentBlock[] = [];
@@ -119,7 +127,7 @@ export async function runAnalysis(deps: AnalyzeDeps, captureId: string): Promise
     const input: extract.ExtractInput = {
       targetLang: capture.lang,
       nativeLang: profile.native_lang,
-      level: profile.level,
+      levels,
       text: capture.raw_text,
       hasImage: !!capture.image_path,
       existing,
@@ -136,15 +144,21 @@ export async function runAnalysis(deps: AnalyzeDeps, captureId: string): Promise
     });
     model = res.model;
     llmOutput.extract = res.json;
-    const out = extract.cleanOutput(res.json, new Set(existing.map((e) => e.sense_id)), capture.lang);
+    const out = extract.cleanOutput(res.json, new Map(existing.map((e) => [e.sense_id, e.lang])), capture.lang);
     if (out.warnings.length) llmOutput.warnings = out.warnings;
+    if (out.language === "other") return await fail("unsupported_language");
     if (!out.candidates.length) return await fail("no_expressions");
+    const lang = out.language;
+    if (lang !== capture.lang) {
+      llmOutput.detected_language = { from: capture.lang, to: lang };
+      await deps.setLanguage(capture.user_id, capture.id, lang);
+    }
 
     // 3. 활용형 때문에 놓친 기존 표현 → 보조 매칭 (low)
-    const preKeys = new Set(preSaved.map((e) => e.norm_key));
+    const preKeys = new Set(preSaved.filter((e) => e.lang === lang).map((e) => e.norm_key));
     const keys = out.candidates.map((c) => normalizeExpression(c.base_form ?? c.expression));
     const missedKeys = [...new Set(keys.filter((k) => !preKeys.has(k)))];
-    const postSaved = missedKeys.length ? await deps.findSaved(capture.user_id, capture.lang, missedKeys) : [];
+    const postSaved = missedKeys.length ? await deps.findSaved(capture.user_id, lang, missedKeys) : [];
     if (postSaved.length) {
       const byKey = new Map(postSaved.map((e) => [e.norm_key, e]));
       const items: match.MatchItem[] = [];
@@ -243,7 +257,7 @@ export function createAnalyzeDeps(admin: SupabaseClient, claude: CallClaude = me
           .maybeSingle(),
       );
     },
-    async loadProfile(userId, lang) {
+    async loadProfile(userId) {
       const p = must(
         await admin.from("profiles").select("level, native_lang, auto_save").eq("id", userId).single(),
       ) as {
@@ -252,28 +266,47 @@ export function createAnalyzeDeps(admin: SupabaseClient, claude: CallClaude = me
         auto_save: boolean;
       };
       const ul = must(
-        await admin.from("user_languages").select("level").eq("user_id", userId).eq("lang", lang).maybeSingle(),
-      ) as { level: string } | null;
-      return { ...p, level: ul?.level ?? p.level };
+        await admin.from("user_languages").select("lang, level").eq("user_id", userId),
+      ) as { lang: string; level: string }[];
+      return { ...p, levels: Object.fromEntries(ul.map((x) => [x.lang, x.level])) };
     },
     async findSaved(userId, lang, normKeys) {
       if (!normKeys.length) return [];
-      const rows = must(
-        await admin.from("expressions")
-          .select("id, text, norm_key, senses(id, meaning, deleted_at)")
-          .eq("user_id", userId).eq("lang", lang).is("deleted_at", null).in("norm_key", normKeys),
-      ) as {
+      let q = admin.from("expressions")
+        .select("id, lang, text, norm_key, senses(id, meaning, deleted_at)")
+        .eq("user_id", userId).is("deleted_at", null).in("norm_key", normKeys);
+      if (lang) q = q.eq("lang", lang);
+      const rows = must(await q) as {
         id: string;
+        lang: string;
         text: string;
         norm_key: string;
         senses: { id: string; meaning: string; deleted_at: string | null }[];
       }[];
       return rows.map((r) => ({
         expression_id: r.id,
+        lang: r.lang,
         text: r.text,
         norm_key: r.norm_key,
         senses: r.senses.filter((s) => !s.deleted_at).map((s) => ({ id: s.id, meaning: s.meaning })),
       })).filter((r) => r.senses.length);
+    },
+    async setLanguage(userId, captureId, lang) {
+      must(await admin.from("captures").update({ lang }).eq("id", captureId).eq("user_id", userId));
+      const have = must(
+        await admin.from("user_languages").select("lang, position").eq("user_id", userId),
+      ) as { lang: string; position: number }[];
+      if (have.some((x) => x.lang === lang)) return;
+      // 처음 보는 언어: 목록 끝에, 레벨은 A1에서 자동으로 맞추기 (온보딩 '잘 모르겠어요'와 같음)
+      must(
+        await admin.from("user_languages").insert({
+          user_id: userId,
+          lang,
+          level: "A1",
+          level_auto: true,
+          position: have.reduce((m, x) => Math.max(m, x.position + 1), 0),
+        }),
+      );
     },
     async loadImage(path) {
       const blob = must(await admin.storage.from("captures").download(path)) as Blob;

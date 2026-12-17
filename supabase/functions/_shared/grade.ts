@@ -6,7 +6,7 @@
 import type { SupabaseClient } from "@supabase/supabase-js";
 import type { CallClaude } from "./anthropic.ts";
 import { type CardRow, type Grade, Rating, review } from "./fsrs.ts";
-import { acceptedWithReading, answerKey, looseKey, pinyinKey } from "./text.ts";
+import { acceptedWithReading, answerKey, hasHan, looseKey } from "./text.ts";
 import * as gradeP from "./prompts/grade_v1.ts";
 import * as nextP from "./prompts/next_item_v1.ts";
 
@@ -77,7 +77,7 @@ export function parseGradeRequest(body: unknown): GradeRequest {
 /**
  * 규칙 채점 — 악센트·대소문자·띄어쓰기·문장부호·전각/반각 무시
  *   ja: 가타카나 = 히라가나, accepted에 읽기(reading)가 들어 있으면 가나로 쓴 답도 정답
- *   zh: 병음 답은 성조 무시 (xíng = xing2 = xing)
+ *   zh: 한자로 쓴 답만 정답. 병음 답·accepted 안의 병음(옛 문제에 남은 읽기)은 보지 않음
  */
 export function ruleMatch(
   answer: string,
@@ -86,8 +86,9 @@ export function ruleMatch(
 ): { ok: boolean; exact: boolean; match: string | null } {
   const a = answerKey(answer, lang);
   if (!a) return { ok: false, exact: false, match: null };
-  const keys = (x: string) => lang === "zh" ? [looseKey(x), pinyinKey(x)] : [looseKey(x)];
-  const hit = accepted.find((x) => keys(x).includes(a)) ?? null;
+  if (lang === "zh" && !hasHan(answer)) return { ok: false, exact: false, match: null };
+  const pool = lang === "zh" ? accepted.filter(hasHan) : accepted;
+  const hit = pool.find((x) => looseKey(x) === a) ?? null;
   return { ok: !!hit, exact: !!hit && hit.normalize("NFC").trim() === answer.normalize("NFC").trim(), match: hit };
 }
 
@@ -132,6 +133,10 @@ export async function judge(ctx: GradeContext, req: GradeRequest, claude: CallCl
   if (!answer) return verdict(false, "rule"); // '모르겠어요'
 
   if (item.type === "cloze_saved" || item.type === "cloze_ai") {
+    // zh: 병음으로 쓴 답은 LLM에 묻지 않고 오답 + 한자 정답
+    if (ctx.lang === "zh" && !hasHan(answer)) {
+      return verdict(false, "rule", { feedback: { text: "한자로 입력해 주세요." } });
+    }
     const m = ruleMatch(answer, item.accepted_answers, ctx.lang);
     if (m.ok) {
       // 읽기(가나·병음)로 맞혔으면 원래 표기(漢字)를 같이 보여줌: "食べる (たべる)"

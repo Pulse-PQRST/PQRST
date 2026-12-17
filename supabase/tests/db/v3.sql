@@ -194,6 +194,10 @@ select pg_temp.check('today_quiz: grammar · article(from grammar) · tip · con
              and x ->> 'tip' like 'jugar%' and x ->> 'context_translation' = '그녀는 중요한 역할을 했다.'));
 
 -- complete_quiz_session: definer (quiz_sessions update 회수 뒤에도 동작)
+-- v4: 기한 카드가 남지 않게 해서 오늘 목표 달성으로 (목표 규칙은 v4.sql)
+reset role;
+update public.cards set due = now() + interval '1 day';
+set local role authenticated;
 insert into public.quiz_sessions (id, local_date) values ('5e550000-0000-0000-0000-000000000001', date '2026-12-13');
 select public.complete_quiz_session('5e550000-0000-0000-0000-000000000001') as done1 \gset
 select pg_temp.check('complete_quiz_session works for the owner + returns level evaluation',

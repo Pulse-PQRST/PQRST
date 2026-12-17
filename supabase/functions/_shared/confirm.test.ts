@@ -91,6 +91,10 @@ Deno.test("quiz items at save: flashcard + cloze_saved + compose_saved only (AI 
   assertEquals(items[1].prompt.sentence, "Ayer me ___ en el examen.");
   assertEquals(items[1].accepted_answers, ["quedé en blanco"]);
   assert(items[1].uses_context && !items[0].uses_context);
+  assert(!("translation" in items[1].prompt), "no translation given → none stored");
+  // 문장 번역이 있으면 빈칸 문제 prompt에 같이 (퀴즈 빈칸 아래 보조 글, 12/17)
+  const withTr = buildQuizItems("papel", "papel", "역할", {}, null, "Jugó un papel.", false, "역할을 했다.");
+  assertEquals(withTr[1].prompt.translation, "역할을 했다.");
   // 문맥 없는 직접 입력: 플래시카드만. 관사는 grammar.article
   assertEquals(buildQuizItems("x", "x", "뜻", { article: "el" }, null, null).map((i) => i.type), ["flashcard"]);
   assertEquals(buildQuizItems("x", "x", "뜻", { article: "el" }, null, null)[0].prompt.front, "el x");

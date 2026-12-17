@@ -248,6 +248,12 @@
       "verify_jwt": false,
       "import_map": "./functions/define/deno.json",
       "entrypoint": "./functions/define/index.ts"
+    },
+    "sense-items": {
+      "enabled": true,
+      "verify_jwt": false,
+      "import_map": "./functions/sense-items/deno.json",
+      "entrypoint": "./functions/sense-items/index.ts"
     }
   }
 }
