@@ -146,7 +146,8 @@ export async function runAnalysis(deps: AnalyzeDeps, captureId: string): Promise
     llmOutput.extract = res.json;
     const out = extract.cleanOutput(res.json, new Map(existing.map((e) => [e.sense_id, e.lang])), capture.lang);
     if (out.warnings.length) llmOutput.warnings = out.warnings;
-    if (out.language === "other") return await fail("unsupported_language");
+    // 글은 읽었는데 지원 언어가 아님 → unsupported_language. 글자가 없으면(빈 화면) 그냥 no_expressions
+    if (out.language === "other") return await fail(out.source_text ? "unsupported_language" : "no_expressions");
     if (!out.candidates.length) return await fail("no_expressions");
     const lang = out.language;
     if (lang !== capture.lang) {

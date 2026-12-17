@@ -183,9 +183,15 @@ Deno.test("v3: detected language differs from the chosen one → capture.lang ch
 });
 
 Deno.test("v3: unsupported language → failed unsupported_language", async () => {
-  const t = setup({ output: { language: "other", source_text: "", contexts: [], candidates: [cand("bonjour")] } });
+  const t = setup({
+    output: { language: "other", source_text: "Bonjour !", contexts: [], candidates: [cand("bonjour")] },
+  });
   assertEquals(await runAnalysis(t.deps, CAP), "failed");
   assertEquals(t.finished[0].error, "unsupported_language");
+  // 글자가 없는 화면은 언어 문제가 아님
+  const blank = setup({ output: { language: "other", source_text: "", contexts: [], candidates: [] } });
+  await runAnalysis(blank.deps, CAP);
+  assertEquals(blank.finished[0].error, "no_expressions");
 });
 
 Deno.test("v3: a saved sense from another language cannot be matched", async () => {
