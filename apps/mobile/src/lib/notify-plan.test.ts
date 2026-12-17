@@ -98,12 +98,12 @@ test('regular: 7 days × count, expressions rotate, disabled → none', () => {
   );
 });
 
-test('streak: 21:00 · 22:30 · 23:30, quiet always wins (pulled 30 min before, once)', () => {
+test('streak: 21:00 · 22:30 · 23:30; if quiet hits any, only one 30 min before quiet starts', () => {
   assert.deepEqual(streakSlots(['00:00', '08:00'], 5).map((s) => s.time), ['21:00', '22:30', '23:30']);
-  // 기본 방해 금지 23:00 → 23:30은 22:30으로 당겨져 하나로
-  assert.deepEqual(streakSlots(['23:00', '08:00'], 5).map((s) => s.time), ['21:00', '22:30']);
-  // 방해 금지 22:00 → 21:00 + 당긴 21:30 하나
-  assert.deepEqual(streakSlots(['22:00', '08:00'], 5).map((s) => s.time), ['21:00', '21:30']);
+  // 기본 방해 금지 23:00 → 22:30 한 번만
+  assert.deepEqual(streakSlots(['23:00', '08:00'], 5).map((s) => s.time), ['22:30']);
+  // 방해 금지 22:00 → 21:30 한 번만 (피드백 문서 예시)
+  assert.deepEqual(streakSlots(['22:00', '08:00'], 5).map((s) => s.time), ['21:30']);
   assert.equal(inQuiet('21:30', ['22:00', '08:00']), false);
   assert.match(streakSlots(['00:00', '08:00'], 7)[1].title, /7일 Streak/);
 });
@@ -121,10 +121,9 @@ test('streak: only ≥3 days, today only if not studied and at risk; tomorrow if
       expressions: [],
       ...over,
     }).filter((x) => x.kind === 'streak');
-  assert.deepEqual(p({}).map((x) => [x.date.getDate(), x.date.getHours(), x.date.getMinutes()]), [
-    [13, 21, 0],
-    [13, 22, 30],
-  ]);
+  // 기본 방해 금지(23:00~)라 22:30 한 번
+  assert.deepEqual(p({}).map((x) => [x.date.getDate(), x.date.getHours(), x.date.getMinutes()]), [[13, 22, 30]]);
+  assert.equal(p({ settings: { ...base, quiet: ['00:30', '08:00'] } }).length, 3);
   assert.equal(p({ streak: 2 }).length, 0);
   assert.equal(p({ streakAtRisk: false }).length, 0);
   assert.ok(p({ studiedToday: true }).every((x) => x.date.getDate() === 14));

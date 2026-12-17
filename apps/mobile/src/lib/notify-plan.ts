@@ -9,7 +9,7 @@
 //        알림 사이는 2시간 이상 (모자라면 그 알림은 뺌 → 횟수는 상한)
 //     3) 그날 학습(오늘 목표 달성)했으면 남은 알림은 없음. 다만 복습할 카드가 30장 이상 밀려 있으면 한 번만
 //   10. Streak 지키기 — 일반 알림과 따로, 하루 최대 3회(21:00 · 22:30 · 23:30), Streak 3일 이상일 때만
-//     방해 금지가 항상 우선: 걸리는 알림은 방해 금지 30분 전으로 당기고, 당긴 것끼리는 하나로
+//     방해 금지가 항상 우선: 세 시각 중 하나라도 방해 금지에 걸리면 Streak 알림은 방해 금지 시작 30분 전에 한 번만 (12/18 확정)
 //   같은 날 여러 번 울리면 회차마다 다른 표현. iOS 로컬 알림 대기 64개 한도: 7일 × 5 + Streak 6 = 41개
 export interface PlanSettings {
   enabled: boolean;
@@ -126,25 +126,18 @@ const STREAK_SLOTS = [
   { time: '23:30', title: () => '30분 남았어요, 카드 5장만!', body: (n: number) => `${n}일 연속 기록을 지켜요` },
 ];
 
-/** Streak 알림 시각·문구. 방해 금지에 걸리면 방해 금지 30분 전으로 당기고, 당긴 것은 하나로 ('곧 끊겨요' 문구) */
+/**
+ * Streak 알림 시각·문구.
+ *   방해 금지에 하나도 안 걸리면 21:00 · 22:30 · 23:30 세 번.
+ *   하나라도 걸리면 방해 금지 시작 30분 전에 한 번만 ('곧 끊겨요' 문구) — 기본 방해 금지 23:00이면 22:30 한 번
+ */
 export function streakSlots(quiet: [string, string], streak: number): { time: string; title: string; body: string }[] {
-  const out: { time: string; title: string; body: string }[] = [];
-  let pulled = false;
-  for (const s of STREAK_SLOTS) {
-    if (!inQuiet(s.time, quiet)) {
-      out.push({ time: s.time, title: s.title(streak), body: s.body(streak) });
-      continue;
-    }
-    if (pulled) continue;
-    pulled = true;
-    const t = toHHMM(toMin(quiet[0]) - 30);
-    if (inQuiet(t, quiet)) continue;
-    out.push({ time: t, title: STREAK_SLOTS[1].title(streak), body: STREAK_SLOTS[1].body(streak) });
+  if (!STREAK_SLOTS.some((s) => inQuiet(s.time, quiet))) {
+    return STREAK_SLOTS.map((s) => ({ time: s.time, title: s.title(streak), body: s.body(streak) }));
   }
-  const seen = new Set<string>();
-  return out
-    .filter((x) => (seen.has(x.time) ? false : (seen.add(x.time), true)))
-    .sort((a, b) => toMin(a.time) - toMin(b.time));
+  const t = toHHMM(toMin(quiet[0]) - 30);
+  if (inQuiet(t, quiet)) return [];
+  return [{ time: t, title: STREAK_SLOTS[1].title(streak), body: STREAK_SLOTS[1].body(streak) }];
 }
 
 export function planNotifications(input: {
