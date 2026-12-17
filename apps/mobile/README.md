@@ -44,14 +44,14 @@ Expo Go는 쓰지 않는다 (공유 확장 불가). `ios/`·`android/`는 생성
 ## 공유 확장 (F1 텍스트 · F2 스크린샷) — `targets/share/`
 `expo-targets`로 만든 iOS 공유 확장(React Native 화면). `npx expo run:ios`가 앱과 확장을 같이 빌드한다.
 - 앱을 한 번 열어야 확장이 쓸 capture token이 App Group(`group.com.pqrst.app.<APP_VARIANT>`)에 생긴다.
-- 시뮬레이터 Safari: 문장 선택 → 공유 → **표현 저장** (처음엔 공유 시트 맨 끝 "더 보기"에서 켜기)
+- 시뮬레이터 Safari: 문장 선택 → 공유 → **PQRST** (처음엔 공유 시트 맨 끝 "더 보기"에서 켜기)
   - 300자 이하 → "보냈어요" 후 자동 닫힘 / 300자 초과 → 시트에서 줄이고 보내기 / 선택 없이 공유 → 붙여넣기 입력창
-- 시뮬레이터 사진: Mac 이미지 파일을 시뮬레이터에 끌어다 놓기 → 사진 앱에서 (선택) 마크업 → 공유 → 표현 저장
+- 시뮬레이터 사진: Mac 이미지 파일을 시뮬레이터에 끌어다 놓기 → 사진 앱에서 (선택) 마크업 → 공유 → PQRST
 - 확장 JS만 번들해 보기: `npx expo export:embed --entry-file targets/share/index.tsx --platform ios --dev false --bundle-output /tmp/share.jsbundle`
 
 ## 한 바퀴 확인 (시뮬레이터) — Must 흐름
 1. 처음 실행 → 온보딩(언어 → 레벨 → 알림 → 시간/건너뛰기 → 공유 방법) → 홈
-2. 홈 붙여넣기 칸에 문장 → 보내기 (또는 Safari 공유 → 표현 저장) → 홈 탭 배지
+2. 홈 붙여넣기 칸에 문장 → 보내기 (또는 Safari 공유 → PQRST) → 홈 탭 배지
    - `ANTHROPIC_API_KEY`가 없으면 분석은 "분석 서버 설정이 안 돼 있어요"로 실패 → 직접 입력으로 저장 가능
 3. 검토 상세: 추천 표현만 체크됨 · 행 누르면 뜻(원문 뜻만 체크) · 쉬운 단어 펼치기 · 직접 입력 → 저장 → "저장했어요 / 새 뜻이 추가됐어요 / 이미 저장된 표현이에요."
 4. 홈 '학습 시작' → 플래시카드(뜻 보기 → 자가 평가) · 빈칸 · 작문 → "오늘 본 표현 N개 · 만든 문장 N개", streak +1
@@ -73,7 +73,9 @@ APP_VARIANT=hyeonu npx expo run:ios --device <UDID> --configuration Release   # 
 ## Android APK
 - `eas build -p android --profile preview` → 설치 링크 (Expo 계정 로그인 필요, 무료 대기열)
 - `.env`는 EAS에 올라가지 않음 → 처음 한 번 `EXPO_PUBLIC_SUPABASE_*`를 EAS 환경변수로 (루트 `README.md` Android 절)
-- 공유 시트 없음, 로컬 알림 있음 (Android 13+는 0-4에서 권한 요청)
+- 공유 받기: 다른 앱 공유 시트(텍스트·사진 한 장)와 텍스트 선택 메뉴 'PQRST에 저장' → 앱의 /share 화면 → 보낸 뒤 원래 앱으로 (`modules/share-intent`, `plugins/withShareIntent.js`)
+- 로컬 알림 있음 (Android 13+는 온보딩 알림 단계에서 권한 요청)
+- 로컬 빌드: JDK 17 + Android SDK(compileSdk 37) → `npx expo prebuild -p android` → `cd android && ./gradlew :app:assembleDebug`
 
 ## 개발용 고정 계정
 시뮬레이터를 지우거나 다시 설치할 때마다 새 익명 사용자가 생기지 않게.

@@ -6,6 +6,7 @@ import { GestureHandlerRootView } from 'react-native-gesture-handler';
 
 import { OnboardingStart } from '@/components/OnboardingStart';
 import { ToastProvider, useColors } from '@/components/ui';
+import { useAndroidShare } from '@/lib/android-share';
 import { AppOpenedTracker } from '@/lib/app-opened';
 import { InboxProvider } from '@/lib/inbox';
 import { useLegacyPrefsUpload } from '@/lib/prefs';
@@ -77,6 +78,8 @@ function AppStack() {
           <Stack.Screen name="expression/[id]/index" />
           <Stack.Screen name="expression/[id]/edit" options={{ presentation: 'modal' }} />
           <Stack.Screen name="expression/[id]/add-sense" options={{ presentation: 'modal' }} />
+          {/* Android 공유 받기 (피드백 1·7번) — iOS는 공유 확장 */}
+          <Stack.Screen name="share" options={{ presentation: 'modal', gestureEnabled: false }} />
         </Stack.Protected>
         <Stack.Protected guard={!onboarded}>
           <Stack.Screen name="onboarding" />
@@ -86,9 +89,11 @@ function AppStack() {
   );
 }
 
-/** 온보딩 뒤에만: 복습 알림 예약(F8), 앱 열림 이벤트(H1), 옛 기기 설정 → DB 한 번, 기기 시간대 → profiles.timezone */
+/** 온보딩 뒤에만: 복습 알림 예약(F8), 앱 열림 이벤트(H1), 옛 기기 설정 → DB 한 번, 기기 시간대 → profiles.timezone,
+ *  Android 공유 받기 → /share */
 function OnboardedEffects() {
   useNotificationSync();
+  useAndroidShare();
   useLegacyPrefsUpload();
   useTimezoneSync();
   return <AppOpenedTracker />;

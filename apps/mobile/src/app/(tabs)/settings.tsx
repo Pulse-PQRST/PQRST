@@ -1,7 +1,8 @@
 // F9 9-5 설정 — 바로 적용(저장 버튼 없음). 계정 · 학습 · 알림 · 앱
-//   학습 설정은 계정(DB)에 저장: 출제량·쉬운 단어 가리기 → profiles, 학습 언어·순서·레벨 → user_languages
-//   토글: 자동 저장 · 복습 알림 / 슬라이더: 출제량 5~30(5 단위) / 세부 메뉴는 바텀시트
-//   알림: '알림 시간'(자동 + 직접 추가) · '알림 받지 않을 시간'(기본 없음)
+//   학습 설정은 계정(DB)에 저장: 출제량·쉬운 단어 가리기·학습 전 검토 안내 → profiles, 학습 언어·순서·레벨 → user_languages
+//   토글: 자동 저장 · 학습 전 검토 안내 · 복습 알림 · Streak 지키기 / 슬라이더: 출제량 5~30 · 하루 알림 2~5 / 세부 메뉴는 바텀시트
+//   알림(12/17 개편): '하루 알림 횟수'(상한) · '방해 금지 시간'(기본 23:00~08:00) · 'Streak 지키기 알림' — 시각은 앱이 계산
+//   계정(피드백 8번): 익명 계정에 이메일을 연결하면 같은 기록이 이메일 계정으로 백업됨
 import Constants from 'expo-constants';
 import * as Notifications from 'expo-notifications';
 import { type ReactNode, useEffect, useState } from 'react';
@@ -9,11 +10,11 @@ import { Alert, AppState, Linking, Platform, Pressable, ScrollView, StyleSheet, 
 
 import { DragList } from '@/components/DragList';
 import { moveItem, QuizSizeSlider } from '@/components/NativeControls';
-import { QuietSheet, TimesSheet } from '@/components/NotificationSheets';
+import { EmailCodeForm } from '@/components/EmailLink';
+import { DailyCountSlider, QuietSheet } from '@/components/NotificationSheets';
 import { Button, Checkbox, Chip, ErrorText, Icon, ListItem, Radio, Sheet, T, Toggle, TopBar, useColors } from '@/components/ui';
 import { logEvent, logSettingChanged } from '@/lib/events';
-import { recentStudyTime, requestPermission } from '@/lib/notifications';
-import { DEFAULT_STUDY_TIME, dailyTimes } from '@/lib/notify-plan';
+import { requestPermission } from '@/lib/notifications';
 import { usePrefs } from '@/lib/prefs';
 import {
   LANGUAGES,
@@ -28,7 +29,10 @@ import {
 } from '@/lib/profile';
 import { useSession } from '@/lib/session';
 
-type SheetKind = 'account' | 'langs' | 'level' | 'times' | 'quiet' | 'appLang' | null;
+type SheetKind = 'account' | 'langs' | 'level' | 'quiet' | 'appLang' | null;
+
+/** 기기 알림이 꺼져 있을 때 — 플랫폼마다 설정 앱 이름 */
+const OS_OFF = Platform.OS === 'android' ? '휴대폰 설정에서 알림이 꺼져 있어요' : '아이폰 설정에서 알림이 꺼져 있어요';
 
 /** '영어 중급' · 자동이면 '영어 자동(입문)' */
 function levelText(l: UserLanguage): string {
@@ -44,8 +48,6 @@ export default function Settings() {
   const [sheet, setSheet] = useState<SheetKind>(null);
   const [error, setError] = useState<string | null>(null);
   const [levelLang, setLevelLang] = useState<string | null>(profile.target_lang);
-  // '최근 공부한 시간대 (자동)' 아래 — 계산된 시간만 ('22:00'), 퀴즈 기록이 없으면 비움
-  const [autoLabel, setAutoLabel] = useState('');
   const ns = profile.notification_settings;
   const langs = learningLangs(languages, profile.target_lang);
   const unpicked = LANGUAGES.filter((l) => !langs.includes(l.code));
@@ -63,25 +65,10 @@ export default function Settings() {
     const sub = AppState.addEventListener('change', (st) => st === 'active' && check());
     return () => sub.remove();
   }, []);
-  // 자동 줄의 시간 — '하루 N번'이 겹친 시간을 하나로 세도록 화면을 열 때와 '알림 시간' 시트를 열 때
-  useEffect(() => {
-    recentStudyTime()
-      .then((t) => setAutoLabel(t ?? ''))
-      .catch(() => {});
-  }, []);
-
-  useEffect(() => {
-    if (sheet === 'times')
-      recentStudyTime()
-        .then((t) => setAutoLabel(t ?? ''))
-        .catch(() => {});
-  }, [sheet]);
-
   const save = async (patch: Parameters<typeof update>[0]) => setError(await update(patch));
   const saveNs = (p: Partial<NotificationSettings>) => {
     for (const [k, v] of Object.entries(p)) logSettingChanged(`notification.${k}`, ns[k as keyof NotificationSettings], v);
-    // study_time(v1 키)은 더 쓰지 않음 — times로 대신
-    return save({ notification_settings: { ...ns, ...p, study_time: null } });
+    return save({ notification_settings: { ...ns, ...p } });
   };
 
   const toggleNotifications = async (on: boolean) => {
@@ -116,16 +103,9 @@ export default function Settings() {
     }
   };
 
-  const timesSub = [ns.auto_time ? '최근 공부한 시간대' : null, ...ns.times].filter(Boolean).join(' · ') || '없음';
-  // '복습 알림' 아래 — 지금 상태: 꺼짐 / 기기 알림 꺼짐 / 하루 N번
-  const dailyCount = dailyTimes(ns, autoLabel || DEFAULT_STUDY_TIME).length;
-  const notifySub = !ns.enabled
-    ? '꺼짐'
-    : osNotify === false
-      ? '아이폰 설정에서 알림이 꺼져 있어요'
-      : dailyCount
-        ? `하루 ${dailyCount}번`
-        : '알림 시간이 없어요';
+  // '복습 알림' 아래 — 지금 상태: 꺼짐 / 기기 알림 꺼짐 / 하루 최대 N번
+  const osOff = ns.enabled && osNotify === false;
+  const notifySub = !ns.enabled ? '꺼짐' : osOff ? OS_OFF : `하루 최대 ${ns.daily_count}번 · 평소 공부하는 시간에 맞춰요`;
   const curLevel = selectedLangs.find((l) => l.lang === levelLang) ?? selectedLangs[0];
 
   return (
@@ -137,9 +117,14 @@ export default function Settings() {
 
         <Group title="계정">
           <Row
-            title="로그인"
-            sub={session.user.is_anonymous ? '익명 (기능 준비 중)' : (session.user.email ?? '')}
+            title="이메일 연결"
+            sub={
+              session.user.is_anonymous
+                ? '연결 안 됨 · 연결하면 학습 기록이 백업돼요'
+                : `${session.user.email ?? ''} · 백업 중`
+            }
             onPress={() => setSheet('account')}
+            last
           />
         </Group>
 
@@ -158,8 +143,23 @@ export default function Settings() {
               />
             }
           />
+          <Row
+            title="학습 전 검토 안내"
+            sub="검토할 표현이 남아 있으면 학습 시작 전에 알려드려요"
+            right={
+              <Toggle
+                label="학습 전 검토 안내"
+                value={profile.review_reminder}
+                onChange={(v) => {
+                  logSettingChanged('review_reminder', profile.review_reminder, v);
+                  save({ review_reminder: v });
+                }}
+              />
+            }
+          />
           <View style={[styles.row, { borderBottomColor: c.divider, flexDirection: 'column', alignItems: 'stretch' }]}>
             <T v="item">하루 문제 개수</T>
+            <T v="caption">오늘 이만큼 풀면 연속 학습(Streak)이 이어져요</T>
             <QuizSizeSlider value={prefs.quizSize} onCommit={(v) => setPrefs({ quizSize: v }).then(setError)} />
           </View>
           <Row
@@ -185,11 +185,24 @@ export default function Settings() {
             sub={notifySub}
             right={<Toggle label="복습 알림" value={ns.enabled} onChange={toggleNotifications} />}
           />
-          <Row title="알림 시간" sub={timesSub} onPress={() => setSheet('times')} />
+          {osOff && (
+            <View style={[styles.row, { borderBottomColor: c.divider }]}>
+              <Button title="설정 열기" kind="secondary" style={{ flex: 1 }} onPress={() => Linking.openSettings()} />
+            </View>
+          )}
+          <View style={[styles.row, { borderBottomColor: c.divider, flexDirection: 'column', alignItems: 'stretch' }]}>
+            <T v="item">하루 알림 횟수</T>
+            <T v="caption">하루 최대 횟수예요. 학습한 날은 더 적게 가요</T>
+            <DailyCountSlider value={ns.daily_count} onCommit={(v) => saveNs({ daily_count: v, skipped: false })} />
+          </View>
+          <Row title="방해 금지 시간" sub={`${ns.quiet[0]}–${ns.quiet[1]}`} onPress={() => setSheet('quiet')} />
           <Row
-            title="알림 받지 않을 시간"
-            sub={ns.quiet ? `${ns.quiet[0]}–${ns.quiet[1]}` : '없음'}
-            onPress={() => setSheet('quiet')}
+            title="Streak 지키기 알림"
+            sub="3일 이상 이어 온 날, 아직 학습 전이면 밤에 알려드려요"
+            right={
+              <Toggle label="Streak 지키기 알림" value={ns.streak_nudge} onChange={(v) => saveNs({ streak_nudge: v })} />
+            }
+            last
           />
         </Group>
         )}
@@ -203,14 +216,31 @@ export default function Settings() {
         </T>
       </ScrollView>
 
-      <Sheet visible={sheet === 'account'} onClose={() => setSheet(null)} title="로그인">
-        <T v="text">
-          {session.user.is_anonymous
-            ? '지금은 익명 계정으로 저장하고 있어요. 앱을 지우면 저장한 표현도 사라져요.'
-            : `${session.user.email ?? ''} 계정으로 저장하고 있어요 (개발용 고정 계정).`}
-        </T>
+      <Sheet visible={sheet === 'account'} onClose={() => setSheet(null)} title="이메일 연결">
+        {session.user.is_anonymous ? (
+          <>
+            <T v="text">
+              지금은 이메일 없이 쓰고 있어서 앱을 지우면 기록이 사라져요. 이메일을 연결하면 학습 기록이 백업되고, 앱을 다시
+              깔거나 기기를 바꿔도 같은 이메일로 불러올 수 있어요.
+            </T>
+            <EmailCodeForm
+              mode="link"
+              onDone={(email) => {
+                logEvent('setting_changed', { key: 'email_linked', from: null, to: 'linked' });
+                setSheet(null);
+                setError(null);
+                Alert.alert('이메일을 연결했어요', `${email}로 학습 기록이 백업돼요.`);
+              }}
+            />
+          </>
+        ) : (
+          <>
+            <T v="text">{session.user.email ?? ''} 계정에 학습 기록이 백업되고 있어요.</T>
+            <T v="caption">앱을 다시 깔거나 기기를 바꾸면 처음 화면의 “이메일로 불러오기”로 들어오세요.</T>
+            <Button title="닫기" kind="ghost" onPress={() => setSheet(null)} />
+          </>
+        )}
         <T v="caption">ID {session.user.id.slice(0, 8)}…</T>
-        <Button title="닫기" kind="ghost" onPress={() => setSheet(null)} />
       </Sheet>
 
       {/* 학습 언어: 온보딩 0-1과 같은 체크 목록. 고른 언어는 위에 순서대로, 오른쪽 ≡를 끌어 순서 바꿈 */}
@@ -305,14 +335,6 @@ export default function Settings() {
         )}
       </Sheet>
 
-      <TimesSheet
-        visible={sheet === 'times'}
-        onClose={() => setSheet(null)}
-        autoTime={ns.auto_time}
-        autoLabel={autoLabel}
-        times={ns.times}
-        onChange={(v) => saveNs({ ...v, skipped: false })}
-      />
       <QuietSheet visible={sheet === 'quiet'} onClose={() => setSheet(null)} quiet={ns.quiet} onChange={(q) => saveNs({ quiet: q })} />
 
       <Sheet visible={sheet === 'appLang'} onClose={() => setSheet(null)} title="앱 언어 (Language)">

@@ -1,6 +1,6 @@
 // text.ts — NFKC·글자 n-gram·looseKey(일본어 탁점)·가나·병음
 import { deepStrictEqual as assertEquals, notDeepStrictEqual as assertNotEquals, ok as assert } from "node:assert";
-import { answerKey, kataToHira, looseKey, ngrams, normalizeExpression, pinyinKey } from "./text.ts";
+import { answerKey, kataToHira, looseKey, ngrams, normalizeExpression } from "./text.ts";
 import { ruleMatch } from "./grade.ts";
 
 Deno.test("normalizeExpression: NFKC — full/half width same, accents kept", () => {
@@ -32,18 +32,13 @@ Deno.test("ja: kana answer matches when reading is accepted (たべる = 食べ�
   assert(!ruleMatch("たへる", accepted, "ja").ok);
 });
 
-Deno.test("zh: pinyin tones ignored — xíng = xing2 = xing; ü as v/u", () => {
-  assertEquals(pinyinKey("xíng"), "xing");
-  assertEquals(pinyinKey("xing2"), "xing");
-  assertEquals(pinyinKey("Zhōng guó"), "zhongguo");
-  assertEquals(pinyinKey("zhong1guo2"), "zhongguo");
-  assertEquals(pinyinKey("lǜ"), pinyinKey("lv4"));
-  assertEquals(answerKey("xing2", "zh"), "xing");
+Deno.test("zh: only hanzi answers are correct — pinyin (with or without tones) is wrong", () => {
   assertEquals(answerKey("行", "zh"), "行");
   const accepted = ["行", "xíng"];
-  assert(ruleMatch("xing2", accepted, "zh").ok);
-  assert(ruleMatch("xing", accepted, "zh").ok);
   assert(ruleMatch("行", accepted, "zh").ok);
+  assert(!ruleMatch("xíng", accepted, "zh").ok);
+  assert(!ruleMatch("xing2", accepted, "zh").ok);
+  assert(!ruleMatch("xing", accepted, "zh").ok);
   assert(!ruleMatch("hang", accepted, "zh").ok);
 });
 

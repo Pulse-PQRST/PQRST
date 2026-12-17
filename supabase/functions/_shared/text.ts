@@ -67,16 +67,13 @@ export function looseKey(s: string): string {
     .replace(/[^\p{L}\p{N}]+/gu, "");
 }
 
-/**
- * 병음 채점 키 (zh): 성조는 무시 — xíng · xing2 · xing 모두 같게. ü는 v·u로 써도 같게.
- *   looseKey가 성조 부호(결합 문자)를 지우고, 여기서 음절 끝 숫자 성조(1~5)를 지운다.
- */
-export function pinyinKey(s: string): string {
-  return looseKey(s.replace(/v/gi, "u")).replace(/([a-z])[1-5]/g, "$1");
+/** 한자가 하나라도 있는지 — zh 채점은 한자로 쓴 답만 받는다 (병음 답은 오답, 12/17 결정) */
+export function hasHan(s: string): boolean {
+  return /\p{Script=Han}/u.test(s);
 }
 
-export function answerKey(s: string, lang?: string): string {
-  if (lang === "zh" && /^[\p{Script=Latin}\p{M}\s\d'’-]+$/u.test(s.normalize("NFD"))) return pinyinKey(s);
+/** 채점 키 — zh도 looseKey (병음은 정답으로 받지 않음) */
+export function answerKey(s: string, _lang?: string): string {
   return looseKey(s);
 }
 

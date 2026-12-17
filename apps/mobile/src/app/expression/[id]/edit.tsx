@@ -1,26 +1,39 @@
-// F9 9-4 편집 — TopBar('취소' · 편집 · '저장') · 기본형(수정 불가) · 품사·성 · 뜻별 아코디언(뜻 / 예문·출처 수정 불가)
-//   저장하면 바뀐 뜻만 고친다. '+ 뜻 추가'는 시트의 '추가'를 누를 때 바로 저장 (편집 '취소'와 상관없음, 시트 안내 문구로 알림)
-//   품사·성과 Figma의 '설명' 칸은 DB 칸이 없거나 뜻마다 달라서 MVP에서는 보기만
+// F9 9-4 편집 — TopBar('취소' · 편집 · '저장') · 기본형(수정 불가) · 품사·성 · 뜻별 아코디언(뜻 · 팁 / 예문·출처 수정 불가)
+//   12/17: 바꾼 것은 모두 '저장'을 눌러야 반영 — 뜻·팁 고치기, 뜻 삭제, '+ 뜻 추가'(적은 뜻은 아래에 '새 뜻'으로 쌓임).
+//          '취소'하면 전부 버림, 반영 전 확인 창은 없음. 뜻은 1개 이상 남아야 함 (다 지우려면 표현 삭제)
+//   팁(AI가 단 쓰임 팁)도 여기서 고침. 품사·성은 DB 칸이 없거나 뜻마다 달라서 보기만
 import { router, useFocusEffect, useLocalSearchParams } from 'expo-router';
 import { useCallback, useState } from 'react';
-import { View } from 'react-native';
+import { Pressable, View } from 'react-native';
 
-import { AccordionHeader, AddRow, Card, ErrorText, Field, Input, Loading, Page, T, TopBar } from '@/components/ui';
+import { AccordionHeader, AddRow, Card, ErrorText, Field, IconButton, Input, Loading, Page, T, TopBar, useColors } from '@/components/ui';
 import {
+  addSense,
+  deleteSense,
   type ExpressionDetail,
   fetchExpression,
   posLabel,
+  requestSenseItems,
   shortDate,
   sourceLabel,
-  updateSenseMeaning,
+  updateSense,
 } from '@/lib/library';
 import { errorMessage } from '@/lib/errors';
 import { logEvent } from '@/lib/events';
+import { clearDraftSenses, type DraftSense, getDraftSenses, removeDraftSense } from '@/lib/sense-draft';
 
 export default function EditExpression() {
   const { id } = useLocalSearchParams<{ id: string }>();
+  const c = useColors();
   const [data, setData] = useState<ExpressionDetail | null | undefined>(undefined);
   const [meanings, setMeanings] = useState<Record<string, string>>({});
+  const [tips, setTips] = useState<Record<string, string>>({});
+  const [deleted, setDeleted] = useState<string[]>([]);
+  // 지난번에 밀어서 닫은 편집의 초안은 버리고 시작 (초안은 이 편집 화면이 떠 있는 동안만)
+  const [added, setAdded] = useState<DraftSense[]>(() => {
+    clearDraftSenses(id);
+    return [];
+  });
   const [open, setOpen] = useState<string | null>(null);
   const [saving, setSaving] = useState(false);
   const [error, setError] = useState<string | null>(null);
@@ -30,45 +43,68 @@ export default function EditExpression() {
       fetchExpression(id)
         .then((d) => {
           setData(d);
-          if (d) {
-            setMeanings((m) => ({ ...Object.fromEntries(d.senses.map((s) => [s.id, s.meaning])), ...m }));
-            setOpen((o) => o ?? d.senses[0]?.id ?? null);
-          }
+          if (d) setOpen((o) => o ?? d.senses[0]?.id ?? null);
         })
         .catch((e) => setError(errorMessage(e))),
     [id],
   );
 
-  // 뜻 추가 모달에서 돌아오면 새 뜻까지 다시 불러옴 (고치던 뜻 입력은 meanings에 남음)
+  // 뜻 추가 모달에서 돌아오면 새로 적은 뜻을 다시 읽음 (DB는 '저장' 때)
   useFocusEffect(
     useCallback(() => {
-      load();
-    }, [load]),
+      if (data === undefined) load();
+      setAdded(getDraftSenses(id));
+    }, [id, data, load]),
   );
 
-  const changed = data ? data.senses.filter((s) => (meanings[s.id] ?? s.meaning).trim() !== s.meaning) : [];
-  const invalid = data ? data.senses.some((s) => !(meanings[s.id] ?? s.meaning).trim()) : true;
+  const cancel = () => {
+    clearDraftSenses(id);
+    router.back();
+  };
+
+  const meaningOf = (s: { id: string; meaning: string }) => meanings[s.id] ?? s.meaning;
+  const tipOf = (s: { id: string; tip: string | null }) => tips[s.id] ?? s.tip ?? '';
+  const kept = data ? data.senses.filter((s) => !deleted.includes(s.id)) : [];
+  const changed = kept.filter((s) => meaningOf(s).trim() !== s.meaning || tipOf(s).trim() !== (s.tip ?? ''));
+  const dirty = changed.length > 0 || deleted.length > 0 || added.length > 0;
+  const invalid = kept.some((s) => !meaningOf(s).trim()) || kept.length + added.length === 0;
 
   const save = async () => {
     setSaving(true);
     setError(null);
     try {
       for (const s of changed) {
-        await updateSenseMeaning(s.id, meanings[s.id]);
-        logEvent('sense_edited', { sense_id: s.id, where: 'detail' }); // 저장 뒤 9-4에서 뜻을 고침 (H2)
+        const patch: { meaning?: string; tip?: string | null } = {};
+        if (meaningOf(s).trim() !== s.meaning) patch.meaning = meaningOf(s).trim();
+        if (tipOf(s).trim() !== (s.tip ?? '')) patch.tip = tipOf(s).trim() || null;
+        await updateSense(s.id, patch);
+        logEvent('sense_edited', { sense_id: s.id, where: 'detail', fields: Object.keys(patch) }); // H2
       }
+      for (const n of added) {
+        const senseId = await addSense(id, n.meaning, n.example);
+        // 하나씩 초안에서 뺌 — 중간에 실패해 다시 저장해도 이미 들어간 뜻을 또 넣지 않게
+        removeDraftSense(id, n.key);
+        setAdded(getDraftSenses(id));
+        requestSenseItems(senseId); // 예문·AI 문제 (기다리지 않음)
+      }
+      for (const sid of deleted) {
+        await deleteSense(sid);
+        logEvent('sense_deleted', { sense_id: sid });
+      }
+      clearDraftSenses(id);
       router.back();
     } catch (e) {
       setError(errorMessage(e, '저장하지 못했어요'));
       setSaving(false);
+      load();
     }
   };
 
   const top = (
     <TopBar
       title="편집"
-      left={{ label: '취소', onPress: () => router.back() }}
-      right={{ label: saving ? '저장 중…' : '저장', bold: true, onPress: save, disabled: saving || invalid || !changed.length }}
+      left={{ label: '취소', onPress: cancel }}
+      right={{ label: saving ? '저장 중…' : '저장', bold: true, onPress: save, disabled: saving || invalid || !dirty }}
     />
   );
 
@@ -81,56 +117,102 @@ export default function EditExpression() {
     );
 
   const first = data.senses[0];
+  const lastOne = kept.length + added.length <= 1;
   return (
-    <>
-      <Page top={top}>
-        {error && <ErrorText>{error}</ErrorText>}
-        <Field label="기본형" locked>
-          <Input value={data.base_form ?? data.text} editable={false} />
-        </Field>
-        <Field label="품사 · 성" locked>
-          <Input value={(first && posLabel(first.pos, first.grammar)) || '—'} editable={false} />
-        </Field>
+    <Page top={top}>
+      {error && <ErrorText>{error}</ErrorText>}
+      <Field label="기본형" locked>
+        <Input value={data.base_form ?? data.text} editable={false} />
+      </Field>
+      <Field label="품사 · 성" locked>
+        <Input value={(first && posLabel(first.pos, first.grammar)) || '—'} editable={false} />
+      </Field>
 
-        {data.senses.map((s, i) => {
-          const ctx = data.contexts.find((x) => x.sense_id === s.id);
-          const isOpen = open === s.id;
+      {data.senses.map((s, i) => {
+        const ctx = data.contexts.find((x) => x.sense_id === s.id);
+        const isOpen = open === s.id;
+        if (deleted.includes(s.id))
           return (
-            <Card key={s.id} tone={isOpen ? 'strong' : 'outline'} style={{ paddingVertical: 4, gap: 0 }}>
-              <AccordionHeader
-                title={`뜻 ${i + 1} · ${meanings[s.id] ?? s.meaning}`}
-                open={isOpen}
-                onToggle={() => setOpen(isOpen ? null : s.id)}
-              />
-              {isOpen && (
-                <View style={{ gap: 16, paddingBottom: 16 }}>
-                  <Field label="뜻">
-                    <Input
-                      value={meanings[s.id] ?? s.meaning}
-                      onChangeText={(t) => setMeanings((m) => ({ ...m, [s.id]: t }))}
-                      maxLength={200}
-                    />
-                  </Field>
-                  <Field label="예문 · 출처" locked>
-                    <Input
-                      value={
-                        ctx
-                          ? `${ctx.sentence ?? '(문맥 없음)'} · ${
-                              ctx.source === 'llm_import' && ctx.source_app ? ctx.source_app : sourceLabel(ctx.source)
-                            } ${shortDate(ctx.saved_at)}`
-                          : '예문 없음'
-                      }
-                      editable={false}
-                      numberOfLines={1}
-                    />
-                  </Field>
-                </View>
-              )}
+            <Card key={s.id} tone="fill" style={{ flexDirection: 'row', alignItems: 'center', paddingVertical: 8 }}>
+              <T v="sub" style={{ flex: 1, textDecorationLine: 'line-through' }}>
+                뜻 {i + 1} · {s.meaning}
+              </T>
+              <Pressable onPress={() => setDeleted((d) => d.filter((x) => x !== s.id))} hitSlop={8} accessibilityRole="button">
+                <T v="meta" style={{ color: c.text, textDecorationLine: 'underline' }}>
+                  되돌리기
+                </T>
+              </Pressable>
             </Card>
           );
-        })}
-        <AddRow label="+ 뜻 추가" onPress={() => router.push({ pathname: '/expression/[id]/add-sense', params: { id } })} />
-      </Page>
-    </>
+        return (
+          <Card key={s.id} tone={isOpen ? 'strong' : 'outline'} style={{ paddingVertical: 4, gap: 0 }}>
+            <AccordionHeader title={`뜻 ${i + 1} · ${meaningOf(s)}`} open={isOpen} onToggle={() => setOpen(isOpen ? null : s.id)} />
+            {isOpen && (
+              <View style={{ gap: 16, paddingBottom: 16 }}>
+                <Field label="뜻">
+                  <Input value={meaningOf(s)} onChangeText={(t) => setMeanings((m) => ({ ...m, [s.id]: t }))} maxLength={200} />
+                </Field>
+                <Field label="팁 (선택)">
+                  <Input
+                    value={tipOf(s)}
+                    onChangeText={(t) => setTips((m) => ({ ...m, [s.id]: t }))}
+                    placeholder="외우는 요령, 자주 같이 쓰는 말 등"
+                    maxLength={200}
+                    multiline
+                    containerStyle={{ minHeight: 64 }}
+                  />
+                </Field>
+                <Field label="예문 · 출처" locked>
+                  <Input
+                    value={
+                      ctx
+                        ? `${ctx.sentence ?? '(문맥 없음)'} · ${
+                            ctx.source === 'llm_import' && ctx.source_app ? ctx.source_app : sourceLabel(ctx.source)
+                          } ${shortDate(ctx.saved_at)}`
+                        : '예문 없음'
+                    }
+                    editable={false}
+                    numberOfLines={1}
+                  />
+                </Field>
+                <Pressable
+                  onPress={() => setDeleted((d) => [...d, s.id])}
+                  disabled={lastOne}
+                  accessibilityRole="button"
+                  accessibilityState={{ disabled: lastOne }}
+                  hitSlop={8}
+                  style={{ alignSelf: 'flex-start', minHeight: 32, justifyContent: 'center' }}
+                >
+                  <T v="meta" style={{ color: lastOne ? c.hint : c.error, fontSize: 14 }}>
+                    {lastOne ? '뜻은 1개 이상 남아야 해요 (표현을 지우려면 상세 화면에서 삭제)' : '이 뜻 삭제'}
+                  </T>
+                </Pressable>
+              </View>
+            )}
+          </Card>
+        );
+      })}
+
+      {added.map((n) => (
+        <Card key={n.key} style={{ flexDirection: 'row', alignItems: 'center', paddingVertical: 8 }}>
+          <View style={{ flex: 1, gap: 2 }}>
+            <T v="item">새 뜻 · {n.meaning}</T>
+            <T v="caption">{n.example ? `예문: ${n.example}` : '저장하면 추가돼요'}</T>
+          </View>
+          <IconButton
+            name="close"
+            label={`새 뜻 ${n.meaning} 빼기`}
+            onPress={() => {
+              removeDraftSense(id, n.key);
+              setAdded(getDraftSenses(id));
+            }}
+          />
+        </Card>
+      ))}
+      <AddRow
+        label="+ 뜻 추가"
+        onPress={() => router.push({ pathname: '/expression/[id]/add-sense', params: { id, draft: '1' } })}
+      />
+    </Page>
   );
 }

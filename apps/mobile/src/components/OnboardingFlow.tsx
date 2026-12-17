@@ -1,0 +1,288 @@
+// F0 온보딩 화면 흐름 (12/17 순서 변경) — 학습 언어 → 언어별 레벨 → 저장하는 법 → 자동 저장 → 알림
+//   계정 없이 그린다: 고른 값은 화면 상태에만 두고 마지막 '시작하기'/'건너뛰기'에서 onFinish (익명 계정은 그때 만듦)
+//   onboarding_step 지표는 없앰 (계정 전이라 남길 곳이 없음). 끝나면 onboarding_completed 하나 (lib/onboarding.ts)
+//   첫 화면 아래 '이메일로 불러오기' — 이메일을 연결해 둔 기록으로 들어오기 (피드백 8번)
+//   웹: 알림 단계는 알림 없음 안내. 웹·Android 공유 안내는 SaveGuide가 플랫폼별로
+import { type ReactNode, useState } from 'react';
+import { Platform, Pressable, StyleSheet, View } from 'react-native';
+import { useSafeAreaInsets } from 'react-native-safe-area-context';
+
+import { EmailCodeForm } from '@/components/EmailLink';
+import { DailyCountSlider } from '@/components/NotificationSheets';
+import { SaveGuide } from '@/components/SaveGuide';
+import {
+  Button,
+  Card,
+  Checkbox,
+  ErrorText,
+  ListItem,
+  Logo,
+  Page,
+  Radio,
+  Sheet,
+  T,
+  TopBar,
+  useColors,
+} from '@/components/ui';
+import { requestPermission } from '@/lib/notifications';
+import { DAILY_MIN } from '@/lib/notify-plan';
+import type { OnboardingResult } from '@/lib/onboarding';
+import { LANGUAGES, LEVEL_UNKNOWN, LEVELS, languageOf } from '@/lib/profile';
+
+type StepName = 'lang' | 'level' | 'guide' | 'autosave' | 'notify';
+const STEP_NO: Record<StepName, number> = { lang: 1, level: 2, guide: 3, autosave: 4, notify: 5 };
+const IS_WEB = Platform.OS === 'web';
+
+export function OnboardingFlow({
+  initialLangs = [],
+  allowRestore = false,
+  onFinish,
+}: {
+  initialLangs?: string[];
+  /** 첫 화면에 '이메일로 불러오기' (계정이 없을 때만) */
+  allowRestore?: boolean;
+  /** 저장 실패면 오류 문구 */
+  onFinish: (r: OnboardingResult) => Promise<string | null>;
+}) {
+  const [step, setStep] = useState(0);
+  const [langs, setLangs] = useState<string[]>(initialLangs);
+  const [levels, setLevels] = useState<Record<string, string>>({});
+  const [autoSave, setAutoSave] = useState(true);
+  const [dailyCount, setDailyCount] = useState(DAILY_MIN);
+  const [saving, setSaving] = useState(false);
+  const [error, setError] = useState<string | null>(null);
+  const [restore, setRestore] = useState(false);
+
+  // 고른 순서가 아니라 목록 순서 — 첫 언어가 지금 언어 (홈 우상단에서 바꿀 수 있음, 설정에서 순서 바꿈)
+  const ordered = LANGUAGES.map((l) => l.code).filter((c) => langs.includes(c));
+  const flow: { name: StepName; lang?: string }[] = [
+    { name: 'lang' },
+    ...ordered.map((lang) => ({ name: 'level' as const, lang })),
+    { name: 'guide' },
+    { name: 'autosave' },
+    { name: 'notify' },
+  ];
+  const cur = flow[Math.min(step, flow.length - 1)];
+  const next = () => setStep((s) => Math.min(flow.length - 1, s + 1));
+  const back = () => setStep((s) => Math.max(0, s - 1));
+
+  const finish = async (notify: boolean) => {
+    setSaving(true);
+    setError(null);
+    const err = await onFinish({ langs: ordered, levels, autoSave, notify, dailyCount });
+    if (err) {
+      setSaving(false);
+      setError(`시작하지 못했어요. 잠시 뒤 다시 눌러 주세요. (${err})`);
+    }
+    // 성공하면 루트가 탭으로 바꾼다
+  };
+
+  const top = step === 0 ? <FirstTop /> : <TopBar title={`${STEP_NO[cur.name]}/5`} onBack={back} />;
+  const curLang = cur.lang ? languageOf(cur.lang) : null;
+  const curLevel = cur.lang ? (levels[cur.lang] ?? null) : null;
+
+  const pages: Record<StepName, { body: ReactNode; footer: ReactNode }> = {
+    lang: {
+      body: (
+        <>
+          <LanguageStep langs={langs} onChange={setLangs} />
+          {allowRestore && (
+            <Pressable onPress={() => setRestore(true)} accessibilityRole="button" hitSlop={8} style={{ alignSelf: 'center' }}>
+              <T v="sub" style={{ textDecorationLine: 'underline' }}>
+                이미 이메일을 연결했나요? 이메일로 불러오기
+              </T>
+            </Pressable>
+          )}
+        </>
+      ),
+      footer: <Button title="다음" disabled={!langs.length} onPress={next} />,
+    },
+    level: {
+      body: (
+        <>
+          <Heading title={`${curLang?.label ?? ''} 수준은 어느 정도인가요?`} sub="앞으로의 학습에 적용돼요. 설정에서 바꿀 수 있어요." />
+          <View>
+            {[...LEVELS, LEVEL_UNKNOWN].map((l) => (
+              <ListItem
+                key={l.code}
+                title={l.label}
+                sub={l.sub}
+                selected={curLevel === l.code}
+                onPress={() => cur.lang && setLevels((m) => ({ ...m, [cur.lang!]: l.code }))}
+                right={<Radio selected={curLevel === l.code} />}
+              />
+            ))}
+          </View>
+        </>
+      ),
+      footer: <Button title="다음" disabled={!curLevel} onPress={next} />,
+    },
+    // 저장하는 법 — 자동 저장을 고르기 전에 먼저 (12/17)
+    guide: {
+      body: (
+        <>
+          <Heading title="이렇게 저장해요" />
+          <SaveGuide />
+        </>
+      ),
+      footer: <Button title="다음" onPress={next} />,
+    },
+    autosave: {
+      body: (
+        <>
+          <Heading title={'공유한 표현,\n어떻게 저장할까요?'} />
+          <Choice selected={autoSave} title="자동 저장" sub="추천 표현·뜻으로 바로 저장. 공유만 하면 끝" onPress={() => setAutoSave(true)} />
+          <Choice
+            selected={!autoSave}
+            title="직접 고르기"
+            sub="홈 '검토할 표현'에 모아두고 직접 골라요"
+            onPress={() => setAutoSave(false)}
+          />
+          <T v="sub">설정에서 언제든 바꿀 수 있어요</T>
+        </>
+      ),
+      footer: <Button title="다음" onPress={next} />,
+    },
+    notify: IS_WEB
+      ? {
+          body: (
+            <>
+              <Heading title={'복습 알림은\n앱에서만 돼요'} />
+              <T v="sub">웹에서는 홈의 오늘의 퀴즈로 복습해요</T>
+              {error && <ErrorText>{error}</ErrorText>}
+            </>
+          ),
+          footer: <Button title="시작하기" loading={saving} onPress={() => finish(false)} />,
+        }
+      : {
+          body: (
+            <>
+              <Heading title={'복습할 때가 되면\n알려드려요'} sub="평소 공부하는 시간에 맞춰 보내고, 학습한 날은 보내지 않아요" />
+              <View>
+                <T v="item">하루 알림 횟수</T>
+                <DailyCountSlider value={dailyCount} onCommit={setDailyCount} />
+              </View>
+              <NotificationPreview />
+              <T v="caption">23:00~08:00에는 보내지 않아요. 설정에서 바꿀 수 있어요</T>
+              {error && <ErrorText>{error}</ErrorText>}
+            </>
+          ),
+          footer: (
+            <>
+              <Button
+                title="시작하기"
+                loading={saving}
+                onPress={async () => {
+                  const granted = await requestPermission().catch(() => false);
+                  finish(granted);
+                }}
+              />
+              <Button title="알림 없이 시작하기" kind="ghost" disabled={saving} onPress={() => finish(false)} />
+            </>
+          ),
+        },
+  };
+  const page = pages[cur.name];
+
+  return (
+    <>
+      <Page top={top} footer={page.footer} contentStyle={{ gap: 24 }}>
+        {page.body}
+      </Page>
+      {allowRestore && (
+        <Sheet visible={restore} onClose={() => setRestore(false)} title="이메일로 불러오기">
+          <T v="text">이메일을 연결해 둔 기록으로 들어와요. 메일로 받은 6자리 코드를 입력해 주세요.</T>
+          {/* 성공하면 세션이 바뀌어 루트가 그 계정의 화면으로 바꾼다 */}
+          <EmailCodeForm mode="login" onDone={() => setRestore(false)} />
+        </Sheet>
+      )}
+    </>
+  );
+}
+
+/** 학습 언어 선택 본문 — 온보딩 첫 단계 */
+export function LanguageStep({ langs, onChange }: { langs: string[]; onChange: (langs: string[]) => void }) {
+  const toggle = (code: string) => onChange(langs.includes(code) ? langs.filter((x) => x !== code) : [...langs, code]);
+  return (
+    <>
+      <Heading title="어떤 언어를 공부하나요?" sub="1개 이상 골라주세요" />
+      <View>
+        {LANGUAGES.map((l) => (
+          <ListItem
+            key={l.code}
+            title={`${l.flag}  ${l.label}`}
+            sub={l.native}
+            selected={langs.includes(l.code)}
+            onPress={() => toggle(l.code)}
+            right={<Checkbox checked={langs.includes(l.code)} />}
+          />
+        ))}
+      </View>
+    </>
+  );
+}
+
+export function FirstTop() {
+  const insets = useSafeAreaInsets();
+  return (
+    <View style={{ paddingTop: insets.top + 16, paddingHorizontal: 20 }}>
+      <Logo />
+    </View>
+  );
+}
+
+export function Heading({ title, sub }: { title: string; sub?: string }) {
+  const c = useColors();
+  return (
+    <View style={{ gap: 8 }}>
+      <T v="display">{title}</T>
+      {sub ? (
+        <T v="text" style={{ color: c.sub }}>
+          {sub}
+        </T>
+      ) : null}
+    </View>
+  );
+}
+
+function Choice({ selected, title, sub, onPress }: { selected: boolean; title: string; sub: string; onPress: () => void }) {
+  return (
+    <Card tone={selected ? 'strong' : 'outline'} onPress={onPress} style={{ flexDirection: 'row', gap: 12, padding: 20 }}>
+      <Radio selected={selected} />
+      <View style={{ flex: 1, gap: 4 }}>
+        <T v="heading" style={{ fontSize: 16 }}>
+          {title}
+        </T>
+        <T v="sub">{sub}</T>
+      </View>
+    </Card>
+  );
+}
+
+/** 알림 예시 (F8 8-1 모양 그대로) */
+function NotificationPreview() {
+  const c = useColors();
+  return (
+    <View style={[styles.preview, { backgroundColor: c.fill }]}>
+      <View style={[styles.previewCard, { backgroundColor: c.bg, borderColor: c.line }]}>
+        <View style={[styles.appIcon, { backgroundColor: c.inverse }]} />
+        <View style={{ flex: 1, gap: 2 }}>
+          <T v="text" style={{ fontWeight: '700' }}>
+            papel, 기억나시나요?
+          </T>
+          <T v="sub">지금 복습하러 가기</T>
+        </View>
+        <T v="tiny">지금</T>
+      </View>
+      <T v="tiny" style={{ textAlign: 'center' }}>
+        알림 예시
+      </T>
+    </View>
+  );
+}
+
+const styles = StyleSheet.create({
+  preview: { borderRadius: 12, padding: 16, gap: 8 },
+  previewCard: { borderWidth: 1, borderRadius: 18, padding: 15, flexDirection: 'row', gap: 10, alignItems: 'flex-start' },
+  appIcon: { width: 32, height: 32, borderRadius: 8 },
+});

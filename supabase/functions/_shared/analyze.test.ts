@@ -9,7 +9,7 @@ const CAP = "c0000000-0000-0000-0000-000000000001";
 const USER = "aaaaaaaa-0000-0000-0000-000000000001";
 const SAVED_SENSE = "50000000-0000-0000-0000-000000000001";
 
-// extract_v2 출력 모양
+// extract_v3 출력 모양 (v2 + language·proper_noun)
 const NULL_GRAMMAR = {
   gender: null,
   article: null,
@@ -40,6 +40,7 @@ function cand(expression: string, opts: Partial<Record<string, unknown>> = {}) {
   return {
     context_id: "c1",
     expression,
+    proper_noun: false,
     base_form: null,
     kind: "phrase",
     pos: "phrase",
@@ -61,13 +62,16 @@ function setup(over: {
   saved?: { norm_key: string; senseId: string; meaning: string }[];
   autoSave?: boolean;
   throwLlm?: Error;
+  /** 학습 언어별 레벨 (기본 es A2) */
+  levels?: Record<string, string>;
 } = {}) {
   const calls: ClaudeRequest[] = [];
   const inserted: CandidateInsert[] = [];
   const finished: FinishPatch[] = [];
   const confirmed: { ids: string[]; discard: boolean }[] = [];
   const lookups: string[][] = [];
-  const profileLangs: string[] = [];
+  const languageSet: string[] = [];
+  const lookupLangs: (string | null)[] = [];
   const deps: AnalyzeDeps = {
     loadCapture: async () => ({
       id: CAP,
@@ -78,14 +82,18 @@ function setup(over: {
       image_path: over.image ?? null,
       status: over.status ?? "analyzing",
     }),
-    loadProfile: async (_u, lang) => {
-      profileLangs.push(lang);
-      return { level: lang === "es" ? "A2" : "C1", native_lang: "ko", auto_save: over.autoSave ?? false };
-    },
-    findSaved: async (_u, _l, keys) => {
+    loadProfile: async () => ({
+      level: "C1",
+      levels: over.levels ?? { es: "A2" },
+      native_lang: "ko",
+      auto_save: over.autoSave ?? false,
+    }),
+    findSaved: async (_u, l, keys) => {
       lookups.push(keys);
+      lookupLangs.push(l);
       return (over.saved ?? []).filter((s) => keys.includes(s.norm_key)).map((s) => ({
         expression_id: "e1",
+        lang: "es",
         text: s.norm_key,
         norm_key: s.norm_key,
         senses: [{ id: s.senseId, meaning: s.meaning }],
@@ -96,9 +104,9 @@ function setup(over: {
       calls.push(req);
       if (over.throwLlm) throw over.throwLlm;
       const raw = req.effort === "low" ? over.matchOutput : over.output;
-      // deno-lint-ignore no-explicit-any
-      const json = req.effort !== "low" && raw && !(raw as any).contexts
-        ? { contexts: CONTEXTS, ...(raw as object) }
+      const json = req.effort !== "low" && raw
+        // deno-lint-ignore no-explicit-any
+        ? { language: "es", ...(!(raw as any).contexts ? { contexts: CONTEXTS } : {}), ...(raw as object) }
         : raw;
       return { json, model: "claude-haiku-5-5", stopReason: "end_turn", usage: null };
     },
@@ -112,8 +120,11 @@ function setup(over: {
     autoConfirm: async (_u, _c, ids, discard) => {
       confirmed.push({ ids, discard });
     },
+    setLanguage: async (_u, _c, lang) => {
+      languageSet.push(lang);
+    },
   };
-  return { deps, calls, inserted, finished, confirmed, lookups, profileLangs };
+  return { deps, calls, inserted, finished, confirmed, lookups, lookupLangs, languageSet };
 }
 
 Deno.test("text capture → candidates + done (effort medium, schema, existing senses in prompt)", async () => {
@@ -138,15 +149,88 @@ Deno.test("text capture → candidates + done (effort medium, schema, existing s
   assertEquals(t.inserted[0].context_translation, "머리가 하얘졌어.");
   assert(!("quiz_seed" in t.inserted[0]), "#28: no quiz seeds from analyze");
   assertEquals(t.finished[0].status, "done");
-  assertEquals(t.finished[0].prompt_version, "extract-v2+match-v1");
+  assertEquals(t.finished[0].prompt_version, "extract-v3+match-v1");
+  assertEquals(t.lookupLangs[0], null, "pre-lookup across all languages (language not known yet)");
+  assertEquals(t.languageSet, [], "same language → capture.lang unchanged");
   assertEquals(t.confirmed.length, 0);
 });
 
-Deno.test("level comes from the capture's language (user_languages, migration v2)", async () => {
-  const t = setup({ output: { source_text: "Me quedé en blanco.", candidates: [cand("quedé en blanco")] } });
+Deno.test("levels of every learning language go into the prompt (user_languages)", async () => {
+  const t = setup({
+    levels: { es: "A2", en: "B2" },
+    output: { source_text: "Me quedé en blanco.", candidates: [cand("quedé en blanco")] },
+  });
   assertEquals(await runAnalysis(t.deps, CAP), "done");
-  assertEquals(t.profileLangs, ["es"]);
-  assert(JSON.stringify(t.calls[0]).includes("CEFR A2"), "prompt uses the es level, not another language's");
+  assert(t.calls[0].system.includes("Spanish (es) at CEFR A2"));
+  assert(t.calls[0].system.includes("English (en) at CEFR B2"));
+});
+
+Deno.test("v3: detected language differs from the chosen one → capture.lang changes, post-lookup in that language", async () => {
+  const t = setup({
+    text: "It was ostensibly fine.",
+    output: {
+      language: "en",
+      source_text: "It was ostensibly fine.",
+      contexts: [{ id: "c1", text: "It was ostensibly fine.", translation: "겉으로는 괜찮았다.", is_truncated: false }],
+      candidates: [cand("ostensibly", { kind: "word", pos: "adverb" })],
+    },
+  });
+  assertEquals(await runAnalysis(t.deps, CAP), "done");
+  assertEquals(t.languageSet, ["en"]);
+  assertEquals(t.lookupLangs, [null, "en"]);
+  // deno-lint-ignore no-explicit-any
+  assertEquals((t.finished[0].llm_output as any).detected_language, { from: "es", to: "en" });
+});
+
+Deno.test("v3: unsupported language → failed unsupported_language", async () => {
+  const t = setup({
+    output: { language: "other", source_text: "Bonjour !", contexts: [], candidates: [cand("bonjour")] },
+  });
+  assertEquals(await runAnalysis(t.deps, CAP), "failed");
+  assertEquals(t.finished[0].error, "unsupported_language");
+  // 글자가 없는 화면은 언어 문제가 아님
+  const blank = setup({ output: { language: "other", source_text: "", contexts: [], candidates: [] } });
+  await runAnalysis(blank.deps, CAP);
+  assertEquals(blank.finished[0].error, "no_expressions");
+});
+
+Deno.test("v3: a saved sense from another language cannot be matched", async () => {
+  const t = setup({
+    output: {
+      language: "en",
+      source_text: "x",
+      candidates: [cand("blanco", { senses: [sense("하얀", true, SAVED_SENSE)] })],
+    },
+    saved: [{ norm_key: "blanco", senseId: SAVED_SENSE, meaning: "하얀" }], // es
+  });
+  await runAnalysis(t.deps, CAP);
+  assertEquals(t.inserted[0].senses[0].matched_sense_id, null);
+});
+
+Deno.test("v3: sentence-initial capital lowered; proper nouns, acronyms and I kept", async () => {
+  const t = setup({
+    levels: { en: "B1" },
+    text: "Ostensibly, NASA and Paris agree. I'm in.",
+    output: {
+      language: "en",
+      source_text: "x",
+      candidates: [
+        cand("Ostensibly", { base_form: "Ostensibly" }),
+        cand("Paris", { proper_noun: true }),
+        cand("NASA"),
+        cand("I'm in"),
+        cand("Pull Over", { base_form: "Pull over" }),
+      ],
+    },
+  });
+  await runAnalysis(t.deps, CAP);
+  assertEquals(t.inserted.map((c) => [c.expression, c.base_form]), [
+    ["ostensibly", null],
+    ["Paris", null],
+    ["NASA", null],
+    ["I'm in", null],
+    ["pull Over", "pull over"],
+  ]);
 });
 
 Deno.test("hallucinated matched_sense_id is dropped; two in_context senses → only first", async () => {
@@ -241,7 +325,7 @@ Deno.test("not analyzing (already done / retried twice) → skipped", async () =
   assertEquals(t.calls.length, 0);
 });
 
-Deno.test("extract_v2: per-sense grammar/reading/tip kept, truncated context, unknown context_id falls back", async () => {
+Deno.test("extract_v3: per-sense grammar/reading/tip kept, truncated context, unknown context_id falls back", async () => {
   const t = setup({
     output: {
       source_text: "…la capital del",

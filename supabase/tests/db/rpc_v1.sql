@@ -182,6 +182,8 @@ select pg_temp.check('apply_review: session counters',
   (select seen_count = 1 and correct_count = 1 and composed_count = 0 from quiz_sessions));
 
 -- ---------------- complete_quiz_session · streak ----------------
+-- v4: streak은 오늘 목표를 채워야 — 기한 지난 카드가 남지 않게 해서 '목표 달성'으로 (목표 규칙 자체는 v4.sql)
+update public.cards set due = now() + interval '1 day';
 set local role authenticated;
 select pg_temp.act_as('aaaaaaaa-0000-0000-0000-000000000001');
 select public.complete_quiz_session('5e550000-0000-0000-0000-000000000001') as done1 \gset

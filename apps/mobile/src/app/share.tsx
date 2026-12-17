@@ -1,0 +1,202 @@
+// Android 공유 받기 화면 (F1·F2, 피드백 1·7번) — iOS 공유 시트(targets/share/ShareSheet.tsx)와 같은 규칙
+//   텍스트 1문장·300자 이하 → 바로 보냄 → "보냈어요" → 원래 앱으로
+//   2문장 이상이거나 300자 초과 → 문장 고르기(눌러서 선택, 300자 이하면 전체 선택) · '직접 고치기' → 편집창
+//   사진 한 장 → 줄여서 바로 보냄 (2-4 '문질러 선택' 없음)
+//   앱 세션(JWT)으로 보내지만 source는 share_* (H1 공유 지표). 보낸 뒤 returnToSourceApp
+import { router } from 'expo-router';
+import { useEffect, useRef, useState } from 'react';
+import { ActivityIndicator, Pressable, StyleSheet, View } from 'react-native';
+
+import { Button, Center, ErrorText, Icon, Input, Page, T, TopBar, useColors } from '@/components/ui';
+import { returnToSourceApp, type SharePayload, takePendingShare } from '@/lib/android-share';
+import {
+  captureErrorMessage,
+  type CaptureResult,
+  charCount,
+  newClientId,
+  sendCaptureImage,
+  sendCaptureText,
+  TEXT_MAX_CHARS,
+} from '@/lib/capture-client';
+import { logEvent } from '@/lib/events';
+import { joinSentences, needsSelection, splitSentences } from '@/lib/sentences';
+import { supabase } from '@/lib/supabase';
+
+const AUTO_CLOSE_MS = 900;
+
+type Phase =
+  | { kind: 'select' }
+  | { kind: 'edit' }
+  | { kind: 'sending' }
+  | { kind: 'sent' }
+  | { kind: 'error'; message: string; retry: () => void };
+
+export default function ShareScreen() {
+  const c = useColors();
+  // 처음 렌더에서 한 번 꺼냄 (effect에서 setState 하지 않게)
+  const [shared] = useState(() => {
+    const p: SharePayload | null = takePendingShare();
+    const text = p?.kind === 'text' ? p.text.trim() : '';
+    const select = !!text && needsSelection(text, TEXT_MAX_CHARS);
+    return { payload: p, text, select, over: charCount(text) > TEXT_MAX_CHARS, sentences: select ? splitSentences(text) : [] };
+  });
+  const clientId = useRef(newClientId());
+  const [picked, setPicked] = useState<boolean[]>(() => shared.sentences.map(() => !shared.over));
+  const [draft, setDraft] = useState('');
+  const [phase, setPhase] = useState<Phase>(() =>
+    !shared.payload ? { kind: 'edit' } : shared.select ? { kind: 'select' } : { kind: 'sending' },
+  );
+  const pickedText = joinSentences(shared.sentences.filter((_, i) => picked[i]));
+
+  const done = (r: CaptureResult, resend: () => void) => {
+    if (r.ok) {
+      setPhase({ kind: 'sent' });
+      setTimeout(() => {
+        router.back();
+        returnToSourceApp();
+      }, AUTO_CLOSE_MS);
+      return;
+    }
+    logEvent('share_failed', { code: r.code, status: r.status, platform_share: 'android' });
+    setPhase({ kind: 'error', message: captureErrorMessage(r.code), retry: resend });
+  };
+
+  const sendText = async (text: string) => {
+    setPhase({ kind: 'sending' });
+    const jwt = (await supabase.auth.getSession()).data.session?.access_token ?? '';
+    done(await sendCaptureText({ kind: 'jwt', jwt }, { text, clientId: clientId.current, share: true }), () => sendText(text));
+  };
+  const sendImage = async (uri: string) => {
+    setPhase({ kind: 'sending' });
+    const jwt = (await supabase.auth.getSession()).data.session?.access_token ?? '';
+    done(await sendCaptureImage({ kind: 'jwt', jwt }, { uri, clientId: clientId.current, share: true }), () => sendImage(uri));
+  };
+
+  // 바로 보내는 경우 (1문장 텍스트·사진) — 한 번만
+  const started = useRef(false);
+  useEffect(() => {
+    if (started.current || phase.kind !== 'sending') return;
+    started.current = true;
+    const p = shared.payload;
+    logEvent('share_opened', { kind: p?.kind ?? 'none', via: p?.via ?? null });
+    if (p?.kind === 'image') sendImage(p.uri);
+    else if (shared.text) sendText(shared.text);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
+
+  const cancel = () => {
+    logEvent('share_cancelled', { phase: phase.kind });
+    router.back();
+    returnToSourceApp();
+  };
+
+  const top = <TopBar title="PQRST" left={{ label: '취소', onPress: cancel }} />;
+
+  if (phase.kind === 'sending' || phase.kind === 'sent')
+    return (
+      <Page top={top} scroll={false}>
+        <Center>
+          {phase.kind === 'sending' ? (
+            <ActivityIndicator />
+          ) : (
+            <>
+              <Icon name="check" size={40} color={c.success} />
+              <T v="heading">보냈어요</T>
+              <T v="sub">분석이 끝나면 홈에서 볼 수 있어요</T>
+            </>
+          )}
+        </Center>
+      </Page>
+    );
+
+  if (phase.kind === 'error')
+    return (
+      <Page top={top} footer={<Button title="다시 보내기" onPress={phase.retry} />}>
+        <ErrorText>{phase.message}</ErrorText>
+      </Page>
+    );
+
+  if (phase.kind === 'select') {
+    const count = charCount(pickedText);
+    const over = count > TEXT_MAX_CHARS;
+    return (
+      <Page
+        top={top}
+        footer={
+          <>
+            <T v="caption" style={over ? { color: c.error, fontWeight: '700' } : undefined}>
+              {count}/{TEXT_MAX_CHARS}
+              {over ? ' · 줄여 주세요' : ''}
+            </T>
+            <View style={styles.row}>
+              <Button
+                title="직접 고치기"
+                kind="secondary"
+                style={{ flex: 1 }}
+                onPress={() => {
+                  setDraft(pickedText || shared.text.slice(0, TEXT_MAX_CHARS));
+                  setPhase({ kind: 'edit' });
+                }}
+              />
+              <Button
+                title="보내기"
+                style={{ flex: 1 }}
+                disabled={!count || over}
+                onPress={() => {
+                  logEvent('share_selection', {
+                    sentences_total: shared.sentences.length,
+                    sentences_selected: picked.filter(Boolean).length,
+                    chars: count,
+                    edited: false,
+                  });
+                  sendText(pickedText);
+                }}
+              />
+            </View>
+          </>
+        }
+      >
+        <T v="heading">저장할 문장을 골라 주세요</T>
+        <T v="sub">{TEXT_MAX_CHARS}자까지 보낼 수 있어요. 눌러서 고르거나 빼요</T>
+        <View style={{ gap: 8 }}>
+          {shared.sentences.map((s, i) => (
+            <Pressable
+              key={i}
+              onPress={() => setPicked((p) => p.map((x, k) => (k === i ? !x : x)))}
+              accessibilityRole="checkbox"
+              accessibilityState={{ checked: picked[i] }}
+              style={[
+                styles.sentence,
+                picked[i] ? { backgroundColor: c.inverse, borderColor: c.inverse } : { borderColor: c.line },
+              ]}
+            >
+              <T v="text" style={{ color: picked[i] ? c.inverseText : c.text }}>
+                {s}
+              </T>
+            </Pressable>
+          ))}
+        </View>
+      </Page>
+    );
+  }
+
+  // edit — 직접 고치기 · 공유된 글이 없을 때
+  const count = charCount(draft);
+  return (
+    <Page
+      top={top}
+      footer={<Button title="보내기" disabled={!count || count > TEXT_MAX_CHARS} onPress={() => sendText(draft)} />}
+    >
+      <T v="heading">{shared.payload ? '보낼 문장을 고쳐 주세요' : '공유할 문장을 붙여넣어 주세요'}</T>
+      <Input value={draft} onChangeText={setDraft} multiline autoFocus placeholder="문장" />
+      <T v="caption" style={count > TEXT_MAX_CHARS ? { color: c.error, fontWeight: '700' } : undefined}>
+        {count}/{TEXT_MAX_CHARS}
+      </T>
+    </Page>
+  );
+}
+
+const styles = StyleSheet.create({
+  row: { flexDirection: 'row', gap: 8 },
+  sentence: { borderWidth: 1, borderRadius: 12, padding: 12 },
+});

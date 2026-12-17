@@ -15,7 +15,6 @@ import {
   Pressable,
   ScrollView,
   StyleSheet,
-  Switch,
   Text,
   TextInput,
   type TextInputInstance,
@@ -374,18 +373,29 @@ export function Radio({ selected }: { selected: boolean }) {
   );
 }
 
+/** 켜고 끄기 — 납작한 모양으로 직접 그림 (12/17: 체크박스·칩과 같은 스타일, iOS 26 Liquid Glass 스위치 대신). 두 플랫폼 같음 */
 export function Toggle({ value, onChange, label }: { value: boolean; onChange: (v: boolean) => void; label?: string }) {
   const c = useColors();
+  const [anim] = useState(() => new Animated.Value(value ? 1 : 0));
+  useEffect(() => {
+    Animated.timing(anim, { toValue: value ? 1 : 0, duration: 160, easing: Easing.out(Easing.cubic), useNativeDriver: true }).start();
+  }, [value, anim]);
+  const x = anim.interpolate({ inputRange: [0, 1], outputRange: [0, TOGGLE_W - TOGGLE_KNOB - 6] });
   return (
-    <Switch
-      value={value}
-      onValueChange={onChange}
-      trackColor={{ true: c.inverse, false: c.line }}
-      ios_backgroundColor={c.line}
+    <Pressable
+      onPress={() => onChange(!value)}
+      hitSlop={8}
+      accessibilityRole="switch"
       accessibilityLabel={label}
-    />
+      accessibilityState={{ checked: value }}
+      style={[styles.toggle, { backgroundColor: value ? c.inverse : c.line }]}
+    >
+      <Animated.View style={[styles.toggleKnob, { backgroundColor: c.bg, transform: [{ translateX: x }] }]} />
+    </Pressable>
   );
 }
+const TOGGLE_W = 48;
+const TOGGLE_KNOB = 22;
 
 // ---------------------------------------------------------------------------
 // 목록 · 카드 · 칩
@@ -922,6 +932,8 @@ const styles = StyleSheet.create({
   checkbox: { width: 20, height: 20, borderRadius: 4, borderWidth: 2, alignItems: 'center', justifyContent: 'center' },
   radio: { width: 20, height: 20, borderRadius: 10, borderWidth: 2, alignItems: 'center', justifyContent: 'center' },
   radioDot: { width: 10, height: 10, borderRadius: 5 },
+  toggle: { width: TOGGLE_W, height: 28, borderRadius: 999, padding: 3, justifyContent: 'center' },
+  toggleKnob: { width: TOGGLE_KNOB, height: TOGGLE_KNOB, borderRadius: TOGGLE_KNOB / 2 },
   listItem: { minHeight: 68, flexDirection: 'row', alignItems: 'center', gap: 12, paddingVertical: 12 },
   card: { borderRadius: 12, padding: 16, gap: 8 },
   chip: {

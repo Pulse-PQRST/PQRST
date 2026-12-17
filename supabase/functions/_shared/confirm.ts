@@ -151,6 +151,8 @@ export function buildQuizItems(
   reading: string | null | undefined,
   sentence: string | null,
   truncated = false,
+  /** 문장 번역 — 빈칸 문제 아래 보조 글로 (12/17) */
+  translation: string | null = null,
 ): QuizItemDraft[] {
   const article = grammar?.article ?? null;
   const items: QuizItemDraft[] = [{
@@ -171,7 +173,7 @@ export function buildQuizItems(
   if (blank) {
     items.push({
       type: "cloze_saved",
-      prompt: { sentence: blank.text, hint: meaning },
+      prompt: { sentence: blank.text, hint: meaning, ...(translation ? { translation } : {}) },
       accepted_answers: acceptedWithReading(blank.answer, [displayForm], reading), // 읽기는 기본형의 것
       model_answer: blank.answer,
       uses_context: true,
@@ -288,6 +290,7 @@ export function buildPayload(
               reading,
               inContext ? sentence : null,
               truncated,
+              inContext ? translation : null,
             ),
           };
         }),

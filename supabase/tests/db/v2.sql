@@ -50,9 +50,9 @@ insert into auth.users (id) values
 update public.profiles set target_lang = 'en', level = 'B1';
 
 -- ---------------- 기본값 ----------------
-select pg_temp.check('notification_settings: new shape default',
-  (select notification_settings ? 'times' and notification_settings -> 'quiet' = 'null'::jsonb
-          and (notification_settings ->> 'auto_time')::boolean
+-- v4에서 기본값이 다시 바뀜 (daily_count·quiet 23–08·streak_nudge) — 자세한 검사는 v4.sql
+select pg_temp.check('notification_settings: default is an object with enabled',
+  (select jsonb_typeof(notification_settings) = 'object' and (notification_settings ->> 'enabled')::boolean
      from public.profiles where id = 'aaaaaaaa-0000-0000-0000-000000000001'));
 select pg_temp.check('profiles: quiz_size 20 · hide_easy true by default',
   (select quiz_size = 20 and hide_easy from public.profiles where id = 'aaaaaaaa-0000-0000-0000-000000000001'));

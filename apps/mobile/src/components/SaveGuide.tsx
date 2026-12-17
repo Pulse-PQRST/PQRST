@@ -1,12 +1,13 @@
 // 저장하는 법 (Figma 0-5) — 온보딩 0-5와 홈 '저장하는 법 보기' 시트가 같이 씀
-//   하나를 펼치면 나머지는 접힘. 공유 시트는 iOS만이라 웹·Android는 '앱에서 바로 저장하기'만
+//   하나를 펼치면 나머지는 접힘. 공유: iOS 공유 확장 · Android 공유 받기·텍스트 선택 메뉴(12/17). 웹은 '앱에서 바로 저장하기'만
 import { Image } from 'expo-image';
 import { type ReactNode, useState } from 'react';
 import { Platform, StyleSheet, View } from 'react-native';
 
 import { AccordionHeader, Card, T, useColors } from '@/components/ui';
 
-export const HAS_SHARE_SHEET = Platform.OS === 'ios';
+export const HAS_SHARE_SHEET = Platform.OS === 'ios' || Platform.OS === 'android';
+const ANDROID = Platform.OS === 'android';
 
 export function SaveGuide() {
   const [open, setOpen] = useState(0);
@@ -17,11 +18,19 @@ export function SaveGuide() {
       <Guide n={1} title="텍스트: 선택 → 공유 → 앱 선택" open={open === 1} onToggle={() => setOpen(open === 1 ? 0 : 1)}>
         <T v="caption">1~2문장, 300자까지</T>
         <Steps
-          items={[
-            '다른 앱에서 궁금한 문장을 길게 눌러 선택해요',
-            "'공유…'를 누르고 앱 목록에서 PQRST를 골라요",
-            "처음엔 목록 끝 '더보기'에서 PQRST를 켜 주세요",
-          ]}
+          items={
+            ANDROID
+              ? [
+                  '다른 앱에서 궁금한 문장을 길게 눌러 선택해요',
+                  "뜨는 메뉴에서 'PQRST에 저장'을 눌러요 (안 보이면 ⋮ 더보기)",
+                  "또는 '공유'를 누르고 앱 목록에서 PQRST를 골라요",
+                ]
+              : [
+                  '다른 앱에서 궁금한 문장을 길게 눌러 선택해요',
+                  "'공유…'를 누르고 앱 목록에서 PQRST를 골라요",
+                  "처음엔 목록 끝 '더보기'에서 PQRST를 켜 주세요",
+                ]
+          }
         />
         <GuideVideo kind="text" />
       </Guide>
@@ -29,7 +38,7 @@ export function SaveGuide() {
         <Steps
           items={[
             '자막이나 글이 보이는 화면을 캡처해요',
-            '썸네일을 눌러 공유 → PQRST를 골라요',
+            ANDROID ? "캡처 미리보기에서 '공유' → PQRST를 골라요" : '썸네일을 눌러 공유 → PQRST를 골라요',
             '궁금한 부분만 보내면 더 정확해요',
           ]}
         />

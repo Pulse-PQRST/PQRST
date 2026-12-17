@@ -3,24 +3,20 @@
 //   같은 user id라 이어짐). profiles.level은 안 씀 — 레벨은 user_languages
 import { createContext, type ReactNode, useCallback, useContext, useEffect, useState } from 'react';
 
+import { DAILY_MAX, DAILY_MIN, DEFAULT_QUIET } from './notify-plan';
 import { supabase } from './supabase';
 
-/** profiles.notification_settings (v2 모양) */
+/** profiles.notification_settings (v3 모양, 마이그레이션 v4) — 발송 시각은 앱이 계산 (notify-plan.ts) */
 export interface NotificationSettings {
   enabled: boolean;
   skipped: boolean;
-  /** '최근 공부한 시간대 (자동)' 줄 */
-  auto_time: boolean;
-  /** 직접 추가한 시간들 "HH:MM" (최대 5개) */
-  times: string[];
-  nudge_time: string; // 재촉 알림 "21:00"
-  /** '알림 받지 않을 시간' — 기본 없음(null), 켜면 [시작, 끝] */
-  quiet: [string, string] | null;
-  /** v1 키 — v2 백필이 times로 옮김. 새로 쓰지 않음 */
-  study_time?: string | null;
+  /** 하루 최대 일반 알림 수 2~5 (기본 2) */
+  daily_count: number;
+  /** 방해 금지 [시작, 끝] (기본 23:00~08:00) */
+  quiet: [string, string];
+  /** Streak 지키기 알림 (기본 켬) */
+  streak_nudge: boolean;
 }
-
-export const MAX_CUSTOM_TIMES = 5;
 
 export interface Profile {
   id: string;
@@ -36,6 +32,8 @@ export interface Profile {
   freeze_available: number;
   last_study_date: string | null;
   onboarded_at: string | null;
+  /** 검토할 표현이 남았는데 '학습 시작'을 누르면 먼저 안내 */
+  review_reminder: boolean;
 }
 
 export interface UserLanguage {
@@ -69,20 +67,20 @@ const Ctx = createContext<{
 });
 
 const COLUMNS =
-  'id, native_lang, target_lang, level, auto_save, quiz_size, hide_easy, notification_settings, timezone, streak_days, freeze_available, last_study_date, onboarded_at';
+  'id, native_lang, target_lang, level, auto_save, quiz_size, hide_easy, notification_settings, timezone, streak_days, freeze_available, last_study_date, onboarded_at, review_reminder';
 const LANG_COLUMNS = 'lang, level, level_auto, level_changed_at, position';
 
-/** v1 모양(study_time·quiet 고정)이 남아 있어도 v2 모양으로 읽는다 */
-export function normalizeSettings(raw: Partial<NotificationSettings> | null | undefined): NotificationSettings {
-  const r = raw ?? {};
-  const times = Array.isArray(r.times) ? r.times : r.study_time ? [r.study_time] : [];
+/** 옛 모양(v1·v2: auto_time·times·nudge_time, quiet null)이 남아 있어도 v3 모양으로 읽는다 */
+export function normalizeSettings(raw: Partial<Record<string, unknown>> | null | undefined): NotificationSettings {
+  const r = (raw ?? {}) as Record<string, unknown>;
+  const n = Number(r.daily_count);
+  const q = r.quiet;
   return {
-    enabled: r.enabled ?? true,
-    skipped: r.skipped ?? false,
-    auto_time: r.auto_time ?? !r.study_time,
-    times: [...new Set(times)].sort().slice(0, MAX_CUSTOM_TIMES),
-    nudge_time: r.nudge_time || '21:00',
-    quiet: Array.isArray(r.quiet) && r.quiet.length === 2 ? [r.quiet[0], r.quiet[1]] : null,
+    enabled: r.enabled !== false,
+    skipped: r.skipped === true,
+    daily_count: Number.isFinite(n) ? Math.min(DAILY_MAX, Math.max(DAILY_MIN, Math.round(n))) : DAILY_MIN,
+    quiet: Array.isArray(q) && q.length === 2 && q.every((x) => typeof x === 'string') ? [q[0], q[1]] : DEFAULT_QUIET,
+    streak_nudge: r.streak_nudge !== false,
   };
 }
 
@@ -100,7 +98,7 @@ export function ProfileProvider({ userId, children }: { userId: string; children
         const profile = p.data as Profile;
         setState({
           status: 'ready',
-          profile: { ...profile, notification_settings: normalizeSettings(profile.notification_settings) },
+          profile: { ...profile, notification_settings: normalizeSettings(profile.notification_settings as unknown as Record<string, unknown>) },
           languages: (l.data ?? []) as UserLanguage[],
         });
       }),
@@ -121,7 +119,7 @@ export function ProfileProvider({ userId, children }: { userId: string; children
       const profile = data as Profile;
       setState((s) => ({
         status: 'ready',
-        profile: { ...profile, notification_settings: normalizeSettings(profile.notification_settings) },
+        profile: { ...profile, notification_settings: normalizeSettings(profile.notification_settings as unknown as Record<string, unknown>) },
         languages: s.status === 'ready' ? s.languages : [],
       }));
       return null;

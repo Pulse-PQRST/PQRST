@@ -1,30 +1,54 @@
 // F8 복습 알림 계획 (순수 함수 — 테스트: notify-plan.test.ts). 예약은 notifications.ts
-//   '최근 공부한 시간대(자동)' 1줄 + 직접 추가한 시간들(최대 5개), 밤 무음 기본 없음,
-//   '알림 받지 않을 시간'은 따로 켜는 설정(그 사이 알림은 끝나는 시각으로 미루고, 재촉은 그날 건너뜀)
-//   같은 날 여러 번 울리면 회차마다 다른 표현. 그날 퀴즈를 끝냈으면 그날 남은 알림은 없음
-//   iOS 로컬 알림 대기 64개 한도: 7일 × 하루 최대 6개 + 재촉 2개 = 44개
+//   12/17 알림 개편 (피드백 9·10번). 숫자는 출발점 — 사용 데이터를 보고 조정
+//
+//   9. 일반 알림 — 사용자는 '하루 알림 횟수'(2~5, 기본 2, 상한)와 '방해 금지 시간'(기본 23:00~08:00)만 정한다
+//     알림 가능 구간 = 방해 금지가 끝난 시각 ~ 21:00 (방해 금지가 그 전에 시작하면 그 시각까지)
+//     1) 기준 알림 = 최근 14일 학습 시작 시각(날마다 첫 세션)의 중앙값, 기록이 3일 미만이면 19:30
+//        구간 끝 이후면 구간 끝 1시간 전(21:00 → 20:00), 구간 시작 전이면 구간 시작
+//     2) 나머지는 기준을 경계로 앞·뒤 구간에 길이 비례로 — 긴 쪽이 올림으로 먼저 가져감 — 각 쪽 안은 같은 간격(L/(k+1))
+//        알림 사이는 2시간 이상 (모자라면 그 알림은 뺌 → 횟수는 상한)
+//     3) 그날 학습(오늘 목표 달성)했으면 남은 알림은 없음. 다만 복습할 카드가 30장 이상 밀려 있으면 한 번만
+//   10. Streak 지키기 — 일반 알림과 따로, 하루 최대 3회(21:00 · 22:30 · 23:30), Streak 3일 이상일 때만
+//     방해 금지가 항상 우선: 세 시각 중 하나라도 방해 금지에 걸리면 Streak 알림은 방해 금지 시작 30분 전에 한 번만 (12/18 확정)
+//   같은 날 여러 번 울리면 회차마다 다른 표현. iOS 로컬 알림 대기 64개 한도: 7일 × 5 + Streak 6 = 41개
 export interface PlanSettings {
   enabled: boolean;
-  auto_time: boolean;
-  times: string[];
-  nudge_time: string;
-  quiet: [string, string] | null;
+  /** 하루 최대 일반 알림 수 2~5 */
+  daily_count: number;
+  /** 방해 금지 [시작, 끝] */
+  quiet: [string, string];
+  streak_nudge: boolean;
 }
 
 export interface PlannedNotification {
-  kind: 'expression' | 'nudge';
+  kind: 'expression' | 'streak';
   date: Date;
   title: string;
   body: string;
 }
 
 export const DAYS_AHEAD = 7;
-export const DEFAULT_STUDY_TIME = '20:00';
+export const DEFAULT_BASE_TIME = '19:30';
+export const WINDOW_END = '21:00';
+export const MIN_GAP_MIN = 120;
+export const MIN_STUDY_DAYS = 3;
+export const BACKLOG_CARDS = 30;
+export const STREAK_MIN_DAYS = 3;
+export const DAILY_MIN = 2;
+export const DAILY_MAX = 5;
+export const DEFAULT_QUIET: [string, string] = ['23:00', '08:00'];
 
-const toMin = (hhmm: string) => {
+export const toMin = (hhmm: string) => {
   const [h, m] = hhmm.split(':').map(Number);
   return (h || 0) * 60 + (m || 0);
 };
+
+export const toHHMM = (min: number) => {
+  const t = ((Math.round(min) % 1440) + 1440) % 1440;
+  return `${String(Math.floor(t / 60)).padStart(2, '0')}:${String(t % 60).padStart(2, '0')}`;
+};
+
+const round5 = (min: number) => Math.round(min / 5) * 5;
 
 function at(day: Date, hhmm: string): Date {
   const [h, m] = hhmm.split(':').map(Number);
@@ -33,7 +57,7 @@ function at(day: Date, hhmm: string): Date {
   return d;
 }
 
-/** 무음 구간 안인지 (자정을 넘는 구간 23:00–08:00도) */
+/** 방해 금지 안인지 (자정을 넘는 구간 23:00–08:00도) */
 export function inQuiet(hhmm: string, quiet: [string, string] | null): boolean {
   if (!quiet) return false;
   const t = toMin(hhmm);
@@ -42,70 +66,129 @@ export function inQuiet(hhmm: string, quiet: [string, string] | null): boolean {
   return s < e ? t >= s && t < e : t >= s || t < e;
 }
 
-/** 무음 구간에 걸리면 끝나는 시각으로 미룸 */
-export function outOfQuiet(hhmm: string, quiet: [string, string] | null): string {
-  return quiet && inQuiet(hhmm, quiet) ? quiet[1] : hhmm;
+/** 알림 가능 구간 (분) — 방해 금지 끝 ~ 21:00, 방해 금지가 그 사이에 시작하면 그 시각까지 */
+export function notifyWindow(quiet: [string, string]): { start: number; end: number } {
+  const start = toMin(quiet[1]);
+  let end = toMin(WINDOW_END);
+  const qs = toMin(quiet[0]);
+  if (qs > start && qs < end) end = qs;
+  // 방해 금지가 21시 넘어서 끝나는 이상한 설정이면 최소 1시간은 남김
+  if (end - start < 60) end = Math.min(start + 60, 1439);
+  return { start, end };
 }
 
-/** 최근 퀴즈 완료 시각들 → 중앙값, 30분 단위 */
-export function typicalTime(completedAt: string[]): string | null {
-  if (!completedAt.length) return null;
-  const mins = completedAt
-    .map((iso) => {
-      const d = new Date(iso);
-      return d.getHours() * 60 + d.getMinutes();
-    })
-    .sort((a, b) => a - b);
-  const mid = mins[Math.floor(mins.length / 2)];
-  const rounded = Math.round(mid / 30) * 30;
-  const h = Math.floor(rounded / 60) % 24;
-  return `${String(h).padStart(2, '0')}:${String(rounded % 60).padStart(2, '0')}`;
+/** 학습 시작 시각들(분, 날마다 첫 세션) → 기준 알림 시각. 3일 미만이면 19:30, 구간 안으로 맞춤 */
+export function baseTime(dailyStarts: number[], win: { start: number; end: number }): number {
+  let base: number;
+  if (dailyStarts.length < MIN_STUDY_DAYS) base = toMin(DEFAULT_BASE_TIME);
+  else {
+    const s = [...dailyStarts].sort((a, b) => a - b);
+    const mid = s.length % 2 ? s[(s.length - 1) / 2] : (s[s.length / 2 - 1] + s[s.length / 2]) / 2;
+    base = round5(mid);
+  }
+  if (base >= win.end) base = Math.max(win.start, win.end - 60);
+  if (base < win.start) base = win.start;
+  return base;
 }
 
-/** 그날 울릴 시간들 (자동 + 직접, 무음 반영, 겹치면 하나) */
-export function dailyTimes(settings: PlanSettings, autoTime: string): string[] {
-  const raw = [...(settings.auto_time ? [autoTime] : []), ...settings.times.slice(0, 5)];
-  return [...new Set(raw.map((t) => outOfQuiet(t, settings.quiet)))].sort((a, b) => toMin(a) - toMin(b));
+/** 그날 일반 알림 시각들 (분, 오름차순) */
+export function dailySlots(count: number, base: number, win: { start: number; end: number }): number[] {
+  const n = Math.min(DAILY_MAX, Math.max(1, Math.round(count)));
+  const k = n - 1;
+  const front = Math.max(0, base - win.start);
+  const back = Math.max(0, win.end - base);
+  const total = front + back;
+  let kFront = 0;
+  let kBack = 0;
+  if (k > 0 && total > 0) {
+    if (front >= back) {
+      kFront = Math.min(k, Math.ceil((k * front) / total));
+      kBack = k - kFront;
+    } else {
+      kBack = Math.min(k, Math.ceil((k * back) / total));
+      kFront = k - kBack;
+    }
+  }
+  const spread = (from: number, len: number, m: number) =>
+    Array.from({ length: m }, (_, i) => round5(from + (len * (i + 1)) / (m + 1)));
+  const others = [...spread(win.start, front, kFront), ...spread(base, back, kBack)];
+  // 2시간 간격: 기준을 먼저 두고, 나머지는 기준에 가까운 것부터 넣을 수 있으면 넣음
+  const kept = [base];
+  for (const t of others.sort((a, b) => Math.abs(a - base) - Math.abs(b - base))) {
+    if (kept.every((x) => Math.abs(x - t) >= MIN_GAP_MIN)) kept.push(t);
+  }
+  return kept.sort((a, b) => a - b);
+}
+
+const STREAK_SLOTS = [
+  { time: '21:00', title: () => '오늘 학습 아직이에요', body: (n: number) => `연속 ${n}일째 — 오늘도 이어가요` },
+  { time: '22:30', title: (n: number) => `${n}일 Streak이 곧 끊겨요`, body: (_n: number) => '지금 몇 문제만 풀어도 이어져요' },
+  { time: '23:30', title: () => '30분 남았어요, 카드 5장만!', body: (n: number) => `${n}일 연속 기록을 지켜요` },
+];
+
+/**
+ * Streak 알림 시각·문구.
+ *   방해 금지에 하나도 안 걸리면 21:00 · 22:30 · 23:30 세 번.
+ *   하나라도 걸리면 방해 금지 시작 30분 전에 한 번만 ('곧 끊겨요' 문구) — 기본 방해 금지 23:00이면 22:30 한 번
+ */
+export function streakSlots(quiet: [string, string], streak: number): { time: string; title: string; body: string }[] {
+  if (!STREAK_SLOTS.some((s) => inQuiet(s.time, quiet))) {
+    return STREAK_SLOTS.map((s) => ({ time: s.time, title: s.title(streak), body: s.body(streak) }));
+  }
+  const t = toHHMM(toMin(quiet[0]) - 30);
+  if (inQuiet(t, quiet)) return [];
+  return [{ time: t, title: STREAK_SLOTS[1].title(streak), body: STREAK_SLOTS[1].body(streak) }];
 }
 
 export function planNotifications(input: {
   now: Date;
   settings: PlanSettings;
-  /** 자동 줄의 시간 (최근 공부한 시간대, 없으면 20:00) */
-  autoTime: string;
+  /** 최근 14일 날마다 첫 학습 시작 시각 (분) */
+  dailyStarts: number[];
+  /** 오늘 목표를 채웠는지 (last_study_date = 오늘) */
   studiedToday: boolean;
+  /** 어제까지 이어 온 Streak이 오늘 끊길 수 있는지 (last_study_date = 어제) */
+  streakAtRisk: boolean;
   streak: number;
+  /** 지금 기한이 지난 카드 수 */
+  dueCount: number;
   expressions: string[];
 }): PlannedNotification[] {
   const { now, settings } = input;
   if (!settings.enabled) return [];
-  const times = dailyTimes(settings, input.autoTime);
-  const nudge = settings.nudge_time || '21:00';
+  const quiet = settings.quiet ?? DEFAULT_QUIET;
+  const win = notifyWindow(quiet);
+  const slots = dailySlots(settings.daily_count, baseTime(input.dailyStarts, win), win).map(toHHMM);
   const out: PlannedNotification[] = [];
   let n = 0;
 
   for (let i = 0; i < DAYS_AHEAD; i++) {
     const day = new Date(now);
     day.setDate(now.getDate() + i);
-    const skipToday = i === 0 && input.studiedToday;
-    for (const t of times) {
-      const d = at(day, t);
+    let today = slots.map((t) => at(day, t)).filter((d) => d > now);
+    if (i === 0 && input.studiedToday) today = input.dueCount >= BACKLOG_CARDS ? today.slice(0, 1) : [];
+    for (const d of today) {
       const expr = input.expressions.length ? input.expressions[n % input.expressions.length] : null;
       n++;
-      if (d <= now || skipToday || !expr) continue;
+      if (!expr) continue;
       out.push({ kind: 'expression', date: d, title: `${expr}, 기억나시나요?`, body: '지금 복습하러 가기' });
     }
-    if (i <= 1 && !skipToday && !inQuiet(nudge, settings.quiet)) {
-      const d = at(day, nudge);
-      if (d > now) {
-        out.push({
-          kind: 'nudge',
-          date: d,
-          title: input.streak > 0 ? `연속 ${input.streak}일째!` : '오늘의 복습',
-          body: input.streak > 0 ? '오늘 안에 복습을 마무리해주세요' : '오늘 복습할 표현이 기다리고 있어요',
-        });
+  }
+
+  if (settings.streak_nudge && input.streak >= STREAK_MIN_DAYS) {
+    // 오늘: 아직 안 했고 어제까지 이어 왔으면 / 내일: 오늘 했으면 (그 뒤는 앱을 열 때 다시 계산)
+    const days = [
+      ...(!input.studiedToday && input.streakAtRisk ? [0] : []),
+      ...(input.studiedToday ? [1] : []),
+    ];
+    for (const i of days) {
+      const day = new Date(now);
+      day.setDate(now.getDate() + i);
+      for (const s of streakSlots(quiet, input.streak)) {
+        const d = at(day, s.time);
+        if (d > now) out.push({ kind: 'streak', date: d, title: s.title, body: s.body });
       }
     }
   }
-  return out;
+  return out.sort((a, b) => a.date.getTime() - b.date.getTime());
 }

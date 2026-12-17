@@ -202,6 +202,12 @@ expect 200 "$code" "$(jq -c '{is_correct, rating, judged_by, next_due}' /tmp/smo
 DONE=$(curl -sS -X POST "$API/rest/v1/rpc/complete_quiz_session" -H "apikey: $KEY" -H "authorization: Bearer $JWT" \
   -H 'content-type: application/json' -d "{\"p_session_id\":\"$SID\"}")
 echo "$DONE" | jq -c .
-[[ "$(jq -r .seen_count <<<"$DONE")" == 1 && "$(jq -r .streak_days <<<"$DONE")" == 1 ]] || { echo "FAIL: session $DONE"; exit 1; }
+# v4: 오늘 목표(하루 문제 개수)를 채워야 streak — 1문제만 풀고 복습할 카드가 남았으면 목표 미달·streak 그대로
+[[ "$(jq -r .seen_count <<<"$DONE")" == 1 && "$(jq -r .solved_today <<<"$DONE")" == 1 ]] || { echo "FAIL: session $DONE"; exit 1; }
+if [[ "$(jq -r .goal_met <<<"$DONE")" == true ]]; then
+  [[ "$(jq -r .streak_days <<<"$DONE")" == 1 ]] || { echo "FAIL: goal met but streak $DONE"; exit 1; }
+else
+  [[ "$(jq -r .streak_days <<<"$DONE")" == 0 ]] || { echo "FAIL: goal not met but streak $DONE"; exit 1; }
+fi
 
 echo; echo "PASS"

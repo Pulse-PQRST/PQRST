@@ -2,8 +2,11 @@
 node_modules/
 dist/
 .expo/
-ios/
-android/
+# 생성물 (expo prebuild) — 앱 루트만. 로컬 모듈(apps/mobile/modules/*/android)의 소스는 커밋해야 함
+/apps/mobile/ios/
+/apps/mobile/android/
+**/modules/*/android/build/
+**/modules/*/android/.gradle/
 
 # secrets
 .env

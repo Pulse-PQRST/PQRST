@@ -271,9 +271,21 @@ export async function addSense(expressionId: string, meaning: string, example?: 
   return data as string;
 }
 
-export async function updateSenseMeaning(id: string, meaning: string) {
-  const { error } = await supabase.from('senses').update({ meaning: meaning.trim() }).eq('id', id);
+/** 9-4 편집: 뜻·팁 고치기 (앱이 쓸 수 있는 칸은 senses(meaning, tip, deleted_at)뿐 — v4) */
+export async function updateSense(id: string, patch: { meaning?: string; tip?: string | null }) {
+  const { error } = await supabase.from('senses').update(patch).eq('id', id);
   if (error) throw error;
+}
+
+/** 9-4 편집: 뜻 하나 지우기 (soft delete — 카드·문제는 퀴즈 조회에서 빠짐) */
+export async function deleteSense(id: string) {
+  const { error } = await supabase.from('senses').update({ deleted_at: new Date().toISOString() }).eq('id', id);
+  if (error) throw error;
+}
+
+/** 직접 추가한 뜻의 문제 만들기 (/sense-items) — 예문 문제 + AI 문제. 기다리지 않음, 실패해도 플래시카드는 있음 */
+export function requestSenseItems(senseId: string) {
+  supabase.functions.invoke('sense-items', { body: { sense_id: senseId } }).catch(() => {});
 }
 
 /** soft delete — 퀴즈 조회에서 빠진다 */
