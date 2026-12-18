@@ -17,7 +17,7 @@
 
 | 영역 | 상태 |
 | --- | --- |
-| DB | 마이그레이션 9개(`schema.md` 표). 클라우드에는 v3와 admin view까지 있다. `evaluate_level_no_temp`, `admin_views_v2`는 `supabase db push` 확인이 필요하고, v4는 아직 없다. |
+| DB | 마이그레이션 10개(`schema.md` 표). 클라우드에는 v3와 admin view까지 있다. `evaluate_level_no_temp`, `admin_views_v2`는 `supabase db push` 확인이 필요하고, v4와 `capture_stats_stuck`은 아직 없다. |
 | Edge Functions | `capture`, `analyze`, `confirm`, `grade`, `define`은 12/14 클라우드 배포. 새 함수 `sense-items`와 analyze(extract_v3, 재인식), grade(zh 한자), capture(JWT share_*) 변경은 아직 클라우드에 없다. |
 | 앱 (Expo SDK 58) | F0, F1, F2, F5~F9, 앱 안 추가. 시뮬레이터와 실기기에서 확인. 실기기 QA 수정(`fix/device-qa`) 머지 |
 | 관리자 웹 | 별도 개인 레포 `HYE0NU/PQRST_admin` (Next.js 16, 개인 Vercel Hobby) |

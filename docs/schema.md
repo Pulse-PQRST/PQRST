@@ -1,6 +1,6 @@
 # 데이터 스키마
 
-- 마이그레이션 9개를 모두 올린 상태를 기준으로 쓴다. 클라우드에 어디까지 들어갔는지는 `plan.md` §0에 있다.
+- 마이그레이션 10개를 모두 올린 상태를 기준으로 쓴다. 클라우드에 어디까지 들어갔는지는 `plan.md` §0에 있다.
 - 실제 정의는 `supabase/migrations/`에 있다. 바꿀 때는 새 마이그레이션과 이 파일을 같은 PR에서 고친다.
 - 원칙: 화면과 문구는 쉽게 바꾸고, 무엇을 저장할지만 신중하게 정한다.
 
@@ -14,7 +14,8 @@
 | `20261213200000_revoke_trigger_fn.sql` | 트리거 함수의 RPC 실행 권한 회수 |
 | `20261214130000_evaluate_level_no_temp.sql` | `evaluate_level`에서 임시 테이블을 빼고 CTE로 집계. 동작은 같고 `db lint` 오탐을 없앴다. |
 | `20261215120000_admin_views_v2.sql` | 통계 제외(`excluded_users`), H4 퀴즈 잔존, 저장·분석 시간, 설정 변경 view |
-| `20261217120000_v4_feedback.sql` | 4차 피드백. `profiles.review_reminder`, 알림 설정 v3 모양, 앱이 쓰는 칸 `senses(tip, deleted_at)`, `extra_quiz`, 오늘 목표를 채워야 streak(`complete_quiz_session`), `captures.analysis_started_at`과 이를 쓰는 `admin.capture_stats` stuck 기준(컬럼은 그대로) |
+| `20261217120000_v4_feedback.sql` | 4차 피드백. `profiles.review_reminder`, 알림 설정 v3 모양, 앱이 쓰는 칸 `senses(tip, deleted_at)`, `extra_quiz`, 오늘 목표를 채워야 streak(`complete_quiz_session`), `captures.analysis_started_at` |
+| `20261218120000_capture_stats_stuck.sql` | `admin.capture_stats`의 stuck을 `analysis_started_at` 기준으로 센다. 컬럼은 그대로다. |
 
 테스트는 `supabase/tests/db/`에 있다.
 
