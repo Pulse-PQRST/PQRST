@@ -14,7 +14,7 @@
 | `20261213200000_revoke_trigger_fn.sql` | 트리거 함수 RPC 실행 권한 회수 |
 | `20261214130000_evaluate_level_no_temp.sql` | `evaluate_level`에서 임시 테이블을 빼고 CTE 집계로 (동작 같음, `db lint` 오탐 해소) |
 | `20261215120000_admin_views_v2.sql` | 통계 제외(`excluded_users`)·H4 퀴즈 잔존·저장·분석 시간·설정 변경 view |
-| `20261217120000_v4_feedback.sql` | 4차 피드백: `profiles.review_reminder`, 알림 설정 v3 모양, 앱 쓰기 칸 `senses(tip, deleted_at)`, `extra_quiz`, 오늘 목표를 채워야 streak(`complete_quiz_session`), `captures.analysis_started_at` |
+| `20261217120000_v4_feedback.sql` | 4차 피드백: `profiles.review_reminder`, 알림 설정 v3 모양, 앱 쓰기 칸 `senses(tip, deleted_at)`, `extra_quiz`, 오늘 목표를 채워야 streak(`complete_quiz_session`), `captures.analysis_started_at`(+ `admin.capture_stats` stuck 기준, 컬럼 그대로) |
 
 테스트: `supabase/tests/db/`.
 
@@ -266,7 +266,7 @@ RPC는 `user_id`를 인자로 받지 않고 부모 행에서 꺼내 씀. 앱이 
 | `retention_cohort` | 가입일 묶음별 D1·D3·D7 활동 + q1·q3·q7 퀴즈 세션 완료(H4) |
 | `onboarding_funnel` | 단계·행동별 — 12/17부터 새 데이터 없음(onboarding_step 안 남김). 관리자 웹이 읽어서 view는 남김 |
 | `share_funnel` | 공유 열기·초과·선택·전송·취소·실패, 공유·알림으로 앱 열기, 1-3 고른/전체 문장 합·직접 고침. 날짜는 `client_ts`(서버 수신 7일 안일 때) — 공유 시트 이벤트가 앱을 열 때 늦게 올라와서 |
-| `capture_stats` · `capture_latency_daily` · `analysis_errors` | 경로·언어별 결과·분석 시간 · 일별 전체 p50/p95 · 실패 코드별 |
+| `capture_stats` · `capture_latency_daily` · `analysis_errors` | 경로·언어별 결과·분석 시간(stuck = 마지막 분석 시작에서 2분 넘게 analyzing, v4) · 일별 전체 p50/p95 · 실패 코드별 |
 | `review_quality` · `sense_edits` · `saves_daily` | 저장·버림·대기·고쳐서 저장·직접 입력 · 뜻 수정 · 저장 문맥·재저장·새 뜻(AI/직접) |
 | `quiz_stats` · `card_states` · `quiz_sessions_daily` | 유형별 정답률·풀이 시간·채점 방식 · FSRS 상태·밀린 복습 · 세션 시작·완료·완료한 사용자 |
 | `notification_settings` · `setting_changes` | 알림 켬·자동·직접 시간·받지 않을 시간·건너뛰기 · `setting_changed` 키별 횟수 |
