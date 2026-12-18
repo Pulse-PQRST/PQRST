@@ -111,7 +111,7 @@ Deno.test("auth failures", async () => {
 Deno.test("source must match caller type", async () => {
   const { deps } = fakeDeps();
   assertEquals((await call(jsonReq({ source: "in_app_text", text: "a" }, tokenHeader), share, deps)).status, 403);
-  // Android 공유 받기: 앱 세션(JWT)으로 share_text (12/17)
+  // Android 공유 받기는 앱 세션(JWT)으로 share_text를 보낸다
   assertEquals((await call(jsonReq({ source: "share_text", text: "a" }), user, deps)).status, 202);
   assertEquals((await call(jsonReq({ source: "ask", text: "a" }), user, deps)).body.error, "invalid_source");
 });

@@ -189,7 +189,7 @@ export default function Home() {
           </View>
           <View style={{ gap: 8, marginTop: 16 }}>
             {quiz && !quiz.total && recent !== null && recent.length > 0 ? (
-              // 오늘 복습할 카드가 없어도 더 풀 수 있게 (피드백 3번, Anki 맞춤 공부)
+              // 오늘 복습할 카드가 없어도 기한 전 카드로 더 풀 수 있게 (Anki 맞춤 공부처럼)
               <Button title="추가 학습하기" onPress={() => router.push({ pathname: '/quiz', params: { mode: 'extra' } })} />
             ) : (
               <Button title="학습 시작" disabled={!quiz?.total} onPress={startQuiz} />

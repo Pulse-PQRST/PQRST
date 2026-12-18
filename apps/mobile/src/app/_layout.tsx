@@ -4,7 +4,7 @@ import { useEffect } from 'react';
 import { ActivityIndicator, AppState, Button, StyleSheet, Text, useColorScheme, View } from 'react-native';
 import { GestureHandlerRootView } from 'react-native-gesture-handler';
 
-import { OnboardingStart } from '@/components/OnboardingStart';
+import { OnboardingStart } from '@/components/OnboardingFlow';
 import { ToastProvider, useColors } from '@/components/ui';
 import { useAndroidShare } from '@/lib/android-share';
 import { AppOpenedTracker } from '@/lib/app-opened';
@@ -78,7 +78,7 @@ function AppStack() {
           <Stack.Screen name="expression/[id]/index" />
           <Stack.Screen name="expression/[id]/edit" options={{ presentation: 'modal' }} />
           <Stack.Screen name="expression/[id]/add-sense" options={{ presentation: 'modal' }} />
-          {/* Android 공유 받기 (피드백 1·7번) — iOS는 공유 확장 */}
+          {/* Android 공유 받기. iOS는 공유 확장(targets/share)이 따로 있다 */}
           <Stack.Screen name="share" options={{ presentation: 'modal', gestureEnabled: false }} />
         </Stack.Protected>
         <Stack.Protected guard={!onboarded}>

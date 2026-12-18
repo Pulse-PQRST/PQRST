@@ -1,5 +1,5 @@
 // 다음 AI 문제 생성 v1 (effort low) — AI 예문 빈칸·작문(c·e)을 풀고 나면 같은 유형 다음 문제를 미리 만든다
-import { LANG_NAMES } from "./extract_v1.ts";
+import { LANG_NAMES } from "./common.ts";
 
 export const PROMPT_VERSION = "next-item-v1";
 

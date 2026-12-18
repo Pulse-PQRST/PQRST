@@ -3,7 +3,7 @@
 //
 // 인증 (호출자는 코드에서 확인) — 둘 다 apikey: <publishable> 필수
 //   - 앱 안:     + Authorization: Bearer <사용자 JWT>   → source in_app_text · in_app_image
-//                (Android 공유 받기는 확장 없이 앱 세션으로 보냄 → JWT로 share_text · share_image도 받음, 12/17)
+//                Android 공유 받기는 확장 없이 앱 세션으로 보내서, JWT로 share_text·share_image도 받는다
 //   - 공유 시트: + X-Capture-Token: pqc_…               → source share_text · share_image
 //
 // 요청 본문

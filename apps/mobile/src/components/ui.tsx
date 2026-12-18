@@ -373,7 +373,7 @@ export function Radio({ selected }: { selected: boolean }) {
   );
 }
 
-/** 켜고 끄기 — 납작한 모양으로 직접 그림 (12/17: 체크박스·칩과 같은 스타일, iOS 26 Liquid Glass 스위치 대신). 두 플랫폼 같음 */
+/** 켜고 끄기. 체크박스·칩과 같은 납작한 모양으로 직접 그린다 (iOS 기본 스위치의 Liquid Glass 대신). 두 플랫폼 같음 */
 export function Toggle({ value, onChange, label }: { value: boolean; onChange: (v: boolean) => void; label?: string }) {
   const c = useColors();
   const [anim] = useState(() => new Animated.Value(value ? 1 : 0));

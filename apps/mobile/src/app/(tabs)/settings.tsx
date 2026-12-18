@@ -1,17 +1,17 @@
 // F9 9-5 설정 — 바로 적용(저장 버튼 없음). 계정 · 학습 · 알림 · 앱
 //   학습 설정은 계정(DB)에 저장: 출제량·쉬운 단어 가리기·학습 전 검토 안내 → profiles, 학습 언어·순서·레벨 → user_languages
 //   토글: 자동 저장 · 학습 전 검토 안내 · 복습 알림 · Streak 지키기 / 슬라이더: 출제량 5~30 · 하루 알림 2~5 / 세부 메뉴는 바텀시트
-//   알림(12/17 개편): '하루 알림 횟수'(상한) · '방해 금지 시간'(기본 23:00~08:00) · 'Streak 지키기 알림' — 시각은 앱이 계산
-//   계정(피드백 8번): 익명 계정에 이메일을 연결하면 같은 기록이 이메일 계정으로 백업됨
+//   알림: 하루 알림 횟수(상한), 방해 금지 시간(기본 23:00~08:00), Streak 지키기 알림. 보내는 시각은 앱이 계산한다
+//   계정: 익명 계정에 이메일을 연결하면 같은 기록이 이메일 계정으로 백업된다
 import Constants from 'expo-constants';
 import * as Notifications from 'expo-notifications';
 import { type ReactNode, useEffect, useState } from 'react';
 import { Alert, AppState, Linking, Platform, Pressable, ScrollView, StyleSheet, View } from 'react-native';
 
-import { DragList } from '@/components/DragList';
-import { moveItem, QuizSizeSlider } from '@/components/NativeControls';
+import { DragList, moveItem } from '@/components/DragList';
 import { EmailCodeForm } from '@/components/EmailLink';
 import { DailyCountSlider, QuietSheet } from '@/components/NotificationSheets';
+import { QuizSizeSlider } from '@/components/StepSlider';
 import { Button, Checkbox, Chip, ErrorText, Icon, ListItem, Radio, Sheet, T, Toggle, TopBar, useColors } from '@/components/ui';
 import { logEvent, logSettingChanged } from '@/lib/events';
 import { requestPermission } from '@/lib/notifications';

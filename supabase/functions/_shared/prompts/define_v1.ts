@@ -1,7 +1,7 @@
 // 직접 입력 뜻 만들기 v1 (effort low) — 후보에 없는 표현을 넣으면 뜻 하나를 채운다
-//   extract_v2의 뜻 모양(cefr·grammar·reading·tip)을 그대로 써서 저장 경로가 같다
+//   추출 프롬프트의 뜻 모양(cefr·grammar·reading·tip)을 그대로 써서 저장 경로가 같다
 import { nullable } from "../anthropic.ts";
-import { LANG_NAMES } from "./extract_v1.ts";
+import { LANG_NAMES } from "./common.ts";
 
 export const PROMPT_VERSION = "define-v1";
 

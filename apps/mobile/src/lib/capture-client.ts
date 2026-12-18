@@ -132,7 +132,7 @@ export interface CropRect {
 }
 
 /**
- * 영역 다시 지정 → 다시 인식 (피드백 4번): 스크린샷을 crop만큼 잘라 긴 변 1600px JPEG로 /analyze(멀티파트)에 보냄.
+ * 인식 영역 다시 지정: 스크린샷을 crop만큼 잘라 긴 변 1600px JPEG로 /analyze(멀티파트)에 보낸다.
  * uri는 원본(서명 URL 가능). 서버가 capture의 이미지를 바꾸고 검토 전 후보를 지운 뒤 다시 분석한다
  */
 export async function reanalyzeWithCrop(
@@ -182,7 +182,7 @@ export function captureErrorMessage(code: string): string {
   switch (code) {
     case 'network':
       return '인터넷 연결을 확인하고 다시 보내 주세요.';
-    // 공유 확장을 온보딩 전에 쓰면 (계정·capture token이 아직 없음) — 12/17 문구
+    // 공유 확장을 온보딩 전에 쓴 경우 (계정·capture token이 아직 없음)
     case 'onboarding_required':
     case 'invalid_capture_token':
     case 'missing_capture_token':

@@ -1,4 +1,4 @@
-// 온보딩 결과 저장 — 계정이 생긴 직후(익명 계정은 온보딩 끝 '시작하기'에서 만듦, 12/17) 한 번에 DB로
+// 온보딩 결과 저장. 계정이 생긴 직후(익명 계정은 온보딩 마지막 '시작하기'에서 만든다) 한 번에 DB로
 //   user_languages(언어·순서·레벨) → profiles(지금 언어·자동 저장·알림·onboarded_at) 순서
 //   (profiles.target_lang 트리거가 기본 user_languages 행을 만들기 전에 언어별 레벨을 먼저 넣는다)
 import { logEvent } from './events';

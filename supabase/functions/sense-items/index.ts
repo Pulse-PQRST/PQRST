@@ -1,4 +1,4 @@
-// POST /sense-items  { sense_id }  — 9-3·9-4 '뜻 추가'(add_sense RPC) 뒤 문제 만들기 (12/17 결정: 예문을 AI 문제로)
+// POST /sense-items  { sense_id }  — 9-3·9-4 '뜻 추가'(add_sense RPC) 뒤에 그 뜻의 문제를 만든다
 //   1. 예문을 적었으면 그 예문으로 저장 문맥 문제(빈칸 b·작문 d) — 저장(confirm)과 같은 buildQuizItems
 //   2. 첫 AI 문제(빈칸 c·작문 e) + 플래시카드 앞면 예문 — Haiku low 1회, 응답 뒤 백그라운드 (quiz_items.ts)
 //   → 202. 실패해도 플래시카드(add_sense가 만든 것)는 있음

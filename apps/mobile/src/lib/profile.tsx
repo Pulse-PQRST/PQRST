@@ -6,7 +6,7 @@ import { createContext, type ReactNode, useCallback, useContext, useEffect, useS
 import { DAILY_MAX, DAILY_MIN, DEFAULT_QUIET } from './notify-plan';
 import { supabase } from './supabase';
 
-/** profiles.notification_settings (v3 모양, 마이그레이션 v4) — 발송 시각은 앱이 계산 (notify-plan.ts) */
+/** profiles.notification_settings. 보내는 시각은 앱이 계산한다 (notify-plan.ts) */
 export interface NotificationSettings {
   enabled: boolean;
   skipped: boolean;
@@ -70,7 +70,7 @@ const COLUMNS =
   'id, native_lang, target_lang, level, auto_save, quiz_size, hide_easy, notification_settings, timezone, streak_days, freeze_available, last_study_date, onboarded_at, review_reminder';
 const LANG_COLUMNS = 'lang, level, level_auto, level_changed_at, position';
 
-/** 옛 모양(v1·v2: auto_time·times·nudge_time, quiet null)이 남아 있어도 v3 모양으로 읽는다 */
+/** DB에 예전 모양(auto_time·times·nudge_time, quiet null)이 남아 있어도 지금 모양으로 읽는다 */
 export function normalizeSettings(raw: Partial<Record<string, unknown>> | null | undefined): NotificationSettings {
   const r = (raw ?? {}) as Record<string, unknown>;
   const n = Number(r.daily_count);

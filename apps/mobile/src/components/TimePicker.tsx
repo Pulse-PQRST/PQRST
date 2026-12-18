@@ -1,34 +1,9 @@
-// Android(·웹)용 컨트롤 — iOS는 NativeControls.ios.tsx를 Metro가 대신 고른다. 같은 이름·같은 props
-//   12/17: iOS와 같은 UI로 — 하루 문제 개수는 같은 납작한 슬라이더(StepSlider), 시간은 누르면 펼쳐지는 시·분 휠(5분 단위)
+// 시간 고르기 (Android) — 시간 칩을 누르면 아래로 시·분 휠이 펼쳐진다 (5분 단위). iOS 시간 휠과 같은 동작
+//   iOS는 TimePicker.ios.tsx (SwiftUI DatePicker). 두 파일은 같은 이름·같은 props
 import { useRef, useState } from 'react';
 import { type NativeScrollEvent, type NativeSyntheticEvent, Pressable, ScrollView, type ScrollViewInstance, StyleSheet, View } from 'react-native';
 
-import { QUIZ_MAX, QUIZ_MIN, QUIZ_STEP } from '@/lib/prefs';
-
-import { StepSlider } from './StepSlider';
 import { T, useColors } from './ui';
-
-/** 하루 문제 개수 — 5~30, 5 단위 */
-export function QuizSizeSlider({ value, onCommit }: { value: number; onCommit: (v: number) => void }) {
-  return (
-    <StepSlider
-      value={value}
-      min={QUIZ_MIN}
-      max={QUIZ_MAX}
-      step={QUIZ_STEP}
-      onCommit={onCommit}
-      label="하루 문제 개수"
-      valueText={(v) => `${v}문제`}
-    />
-  );
-}
-
-/** "HH:MM" — 5분 단위로 맞춤 */
-export function toHHMM(d: Date): string {
-  const total = Math.round((d.getHours() * 60 + d.getMinutes()) / 5) * 5;
-  const h = Math.floor(total / 60) % 24;
-  return `${String(h).padStart(2, '0')}:${String(total % 60).padStart(2, '0')}`;
-}
 
 const ROW = 36;
 const HOURS = Array.from({ length: 24 }, (_, i) => i);
@@ -112,14 +87,6 @@ export function TimePicker({ value, onChange }: { value: string; onChange: (hhmm
       )}
     </View>
   );
-}
-
-/** 배열에서 하나를 옮긴 새 배열 */
-export function moveItem<T>(list: T[], from: number, to: number): T[] {
-  const copy = [...list];
-  const [x] = copy.splice(from, 1);
-  copy.splice(Math.max(0, Math.min(copy.length, to)), 0, x);
-  return copy;
 }
 
 const styles = StyleSheet.create({

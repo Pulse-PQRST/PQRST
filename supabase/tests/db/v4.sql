@@ -1,4 +1,4 @@
--- 마이그레이션 v4 테스트 (4차 피드백) — 실패하면 psql이 0이 아닌 코드로 끝난다. 전부 rollback.
+-- 마이그레이션 v4 테스트. 실패하면 psql이 0이 아닌 코드로 끝나고, 전부 rollback한다.
 --   psql "$DB_URL" -v ON_ERROR_STOP=1 -f supabase/tests/db/v4.sql
 \set ON_ERROR_STOP 1
 \o /dev/null

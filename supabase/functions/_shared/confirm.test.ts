@@ -10,7 +10,7 @@ import {
 import { acceptedWithReading, blankOut, looseKey, ngrams, normalizeExpression } from "./text.ts";
 import { emptyCardRow, Rating, review } from "./fsrs.ts";
 import { callClaude } from "./anthropic.ts";
-import { cleanOutput, SCHEMA } from "./prompts/extract_v2.ts";
+import { SCHEMA } from "./prompts/extract_v3.ts";
 import { buildAiRows } from "./quiz_items.ts";
 import * as qi from "./prompts/quiz_items_v1.ts";
 
@@ -92,7 +92,7 @@ Deno.test("quiz items at save: flashcard + cloze_saved + compose_saved only (AI 
   assertEquals(items[1].accepted_answers, ["quedé en blanco"]);
   assert(items[1].uses_context && !items[0].uses_context);
   assert(!("translation" in items[1].prompt), "no translation given → none stored");
-  // 문장 번역이 있으면 빈칸 문제 prompt에 같이 (퀴즈 빈칸 아래 보조 글, 12/17)
+  // 문장 번역이 있으면 빈칸 문제 prompt에 같이 넣는다
   const withTr = buildQuizItems("papel", "papel", "역할", {}, null, "Jugó un papel.", false, "역할을 했다.");
   assertEquals(withTr[1].prompt.translation, "역할을 했다.");
   // 문맥 없는 직접 입력: 플래시카드만. 관사는 grammar.article
@@ -286,100 +286,4 @@ Deno.test("callClaude retries once on 529, then gives up", async () => {
     code = (e as { code: string }).code;
   }
   assertEquals([n, code], [2, "http_529"]);
-});
-
-Deno.test("cleanOutput caps to 8, dedupes by base form, never recommended+easy", () => {
-  const many = Array.from({ length: 12 }, (_, i) => ({
-    context_id: "c1",
-    expression: `w${i % 10}`,
-    base_form: null,
-    kind: "word",
-    pos: "noun",
-    recommended: true,
-    is_easy: true,
-    senses: [{
-      meaning: "m",
-      reading: null,
-      cefr: "B1",
-      grammar: { article: "el" },
-      tip: null,
-      in_context: false,
-      matched_sense_id: null,
-    }],
-  }));
-  const out = cleanOutput({
-    source_text: "",
-    contexts: [{ id: "c1", text: "s", translation: "t", is_truncated: false }],
-    candidates: many,
-  }, new Set());
-  assertEquals(out.candidates.length, 8);
-  assert(out.candidates.every((c) => c.recommended && !c.is_easy && c.senses[0].in_context));
-  assertEquals(out.candidates[0].senses[0].grammar, { article: "el" });
-});
-
-Deno.test("cleanOutput ja/zh: reading required — kana word filled, missing kanji reading warned; other langs reading null", () => {
-  const ctx = [{ id: "c1", text: "s", translation: "t", is_truncated: false }];
-  const sns = (
-    reading: string | null,
-  ) => [{ meaning: "m", reading, cefr: "A1", grammar: {}, tip: "x", in_context: true, matched_sense_id: null }];
-  const ja = cleanOutput(
-    {
-      contexts: ctx,
-      candidates: [
-        {
-          context_id: "c1",
-          expression: "ゆっくり",
-          base_form: null,
-          kind: "word",
-          pos: "adverb",
-          recommended: true,
-          is_easy: false,
-          senses: sns(null),
-        },
-        {
-          context_id: "c1",
-          expression: "行く",
-          base_form: null,
-          kind: "word",
-          pos: "verb",
-          recommended: true,
-          is_easy: false,
-          senses: sns(null),
-        },
-        {
-          context_id: "c1",
-          expression: "上手",
-          base_form: null,
-          kind: "word",
-          pos: "adjective",
-          recommended: false,
-          is_easy: true,
-          senses: sns("じょうず"),
-        },
-      ],
-    },
-    new Set(),
-    "ja",
-  );
-  assertEquals(ja.candidates.map((c) => c.senses[0].reading), ["ゆっくり", null, "じょうず"]);
-  assertEquals(ja.warnings, ["missing_reading:行く"]);
-  assertEquals(ja.candidates[2].senses[0].tip, null, "easy word: no tip");
-  const es = cleanOutput(
-    {
-      contexts: ctx,
-      candidates: [{
-        context_id: "c1",
-        expression: "papel",
-        base_form: null,
-        kind: "word",
-        pos: "noun",
-        recommended: true,
-        is_easy: false,
-        senses: sns("pa-pel"),
-      }],
-    },
-    new Set(),
-    "es",
-  );
-  assertEquals(es.candidates[0].senses[0].reading, null);
 });

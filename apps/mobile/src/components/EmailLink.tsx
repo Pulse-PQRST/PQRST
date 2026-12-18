@@ -1,4 +1,4 @@
-// 계정 — 이메일 연결(백업)·다른 기기에서 불러오기 (피드백 8번, 12/17)
+// 계정: 이메일 연결(백업)과 다른 기기에서 불러오기
 //   익명 계정에 이메일을 붙이면 같은 user id 그대로 정식 계정이 됨(updateUser → 메일 6자리 코드 → verifyOtp email_change)
 //   → 앱을 지우거나 기기를 바꿔도 '이메일로 불러오기'(signInWithOtp → 코드 → verifyOtp email)로 같은 기록에 들어옴
 //   메일 템플릿에 {{ .Token }}이 있어야 함 (supabase/templates, 클라우드는 대시보드)

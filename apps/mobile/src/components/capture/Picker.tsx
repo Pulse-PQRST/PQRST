@@ -1,0 +1,256 @@
+// 5-2 표현 고르기 · 5-3 뜻 펼치기 · 뜻 고치기 시트
+//   후보 행(왼쪽 체크, 오른쪽 CEFR) · 다의어는 눌러서 펼침, 문맥 뜻만 기본 체크 · '쉬운 단어 가리기' · '+ 직접 입력'(ManualSheet)
+import { type ReactNode, useState } from 'react';
+import { Pressable, StyleSheet, View } from 'react-native';
+
+import { AddRow, Button, Card, Checkbox, ErrorText, Icon, IconButton, Input, Page, SectionLabel, Sheet, T, useColors } from '@/components/ui';
+import { logEvent } from '@/lib/events';
+import { genderLabel } from '@/lib/lang';
+import { usePrefs } from '@/lib/prefs';
+import type { Capture } from '@/lib/review';
+
+import { DuplicateDialog } from './DuplicateDialog';
+import { ManualSheet } from './ManualSheet';
+import { SourceCard } from './SourceCard';
+import { type Draft, POS_KO, toDraft, toSelection, manualDraft, type CloseFn, useConfirmSave } from './model';
+
+export function Picker({ capture, top, onClose }: { capture: Capture; top: ReactNode; onClose: CloseFn }) {
+  const c = useColors();
+  const { prefs, setPrefs } = usePrefs();
+  const [drafts, setDrafts] = useState<Draft[]>(() =>
+    capture.candidates.filter((x) => x.state === 'pending').map(toDraft),
+  );
+  const [revealed, setRevealed] = useState<string[]>([]);
+  const [manualOpen, setManualOpen] = useState(false);
+  const { save, saving, saveError, result } = useConfirmSave(capture.id, onClose);
+  const [editing, setEditing] = useState<{ draftKey: string; senseKey: string } | null>(null);
+
+  const patch = (key: string, f: (d: Draft) => Draft) => setDrafts((ds) => ds.map((d) => (d.key === key ? f(d) : d)));
+  const editingDraft = editing ? drafts.find((d) => d.key === editing.draftKey) : undefined;
+  const editingSense = editingDraft?.senses.find((x) => x.key === editing?.senseKey);
+  const visible = drafts.filter((d) => !(prefs.hideEasy && d.isEasy && !revealed.includes(d.key) && !d.checked));
+  const selections = drafts
+    .filter((d) => d.checked)
+    .map(toSelection)
+    .filter((s) => s.senses.length);
+
+  return (
+    <>
+      <Page
+        top={top}
+        footer={
+          <>
+            {saveError && <ErrorText>{saveError}</ErrorText>}
+            <Button
+              title={selections.length ? `선택한 ${selections.length}개 저장` : '저장할 표현을 골라 주세요'}
+              onPress={() => save(selections)}
+              disabled={!selections.length}
+              loading={saving}
+            />
+          </>
+        }
+        contentStyle={{ gap: 32 }}
+      >
+        <SourceCard capture={capture} />
+        <View style={{ gap: 12 }}>
+          <SectionLabel
+            right={
+              <Pressable
+                onPress={() => setPrefs({ hideEasy: !prefs.hideEasy })}
+                hitSlop={12}
+                accessibilityRole="switch"
+                accessibilityState={{ checked: prefs.hideEasy }}
+              >
+                <T v="meta" style={{ color: c.text }}>
+                  쉬운 단어 가리기 {prefs.hideEasy ? '●' : '○'}
+                </T>
+              </Pressable>
+            }
+          >
+            후보 표현 · 난이도순
+          </SectionLabel>
+          <View>
+            {visible.map((d) => (
+              <CandidateRow
+                key={d.key}
+                draft={d}
+                onChange={(f) => patch(d.key, f)}
+                onEditSense={(senseKey) => setEditing({ draftKey: d.key, senseKey })}
+              />
+            ))}
+            {!visible.length && <T v="sub">쉬운 단어만 있어요. ‘쉬운 단어 가리기’를 꺼 보세요.</T>}
+          </View>
+          <AddRow label="+ 후보에 없으면 직접 입력" onPress={() => setManualOpen(true)} />
+        </View>
+      </Page>
+
+      <ManualSheet
+        visible={manualOpen}
+        onClose={() => setManualOpen(false)}
+        hidden={drafts.filter((d) => !visible.includes(d))}
+        sentence={capture.raw_text}
+        lang={capture.lang}
+        onReveal={(key) => {
+          setRevealed((r) => [...r, key]);
+          patch(key, (d) => ({ ...d, checked: true }));
+          setManualOpen(false);
+        }}
+        onAdd={(expr, meaning, details, baseForm) => {
+          setDrafts((ds) => [...ds, manualDraft(expr, meaning, capture.raw_text, details, baseForm)]);
+          setManualOpen(false);
+        }}
+      />
+
+      <EditMeaningSheet
+        meaning={editingSense?.meaning ?? null}
+        onClose={() => setEditing(null)}
+        onSave={(meaning) => {
+          if (!editing || !editingSense) return;
+          if (meaning !== editingSense.meaning) {
+            patch(editing.draftKey, (d) => ({
+              ...d,
+              checked: true,
+              senses: d.senses.map((x) =>
+                x.key === editing.senseKey ? { ...x, meaning, edited: true, matched: null, tip: null, checked: true } : x,
+              ),
+            }));
+            logEvent('sense_edited', { candidate_id: editingDraft?.candidateId ?? null, where: 'review' });
+          }
+          setEditing(null);
+        }}
+      />
+
+      {result && <DuplicateDialog items={result} onOk={() => onClose({ saved: result.length })} />}
+    </>
+  );
+}
+
+function CandidateRow({
+  draft: d,
+  onChange,
+  onEditSense,
+}: {
+  draft: Draft;
+  onChange: (f: (d: Draft) => Draft) => void;
+  onEditSense: (senseKey: string) => void;
+}) {
+  const multi = d.senses.length > 1;
+  const main = d.senses.find((s) => s.inContext) ?? d.senses[0];
+  const pos = d.pos ? (POS_KO[d.pos.toLowerCase()] ?? d.pos) : null;
+  // 성은 뜻마다 다를 수 있어서(el capital / la capital) 문맥 뜻의 grammar.gender
+  const g = genderLabel(main?.grammar, true);
+  const gender = g ? `(${g})` : '';
+  const subParts = [
+    main?.reading ?? null,
+    pos ? `${pos}${gender}` : null,
+    main ? `${multi ? `${(main.index ?? 0) + 1}. ` : ''}${main.meaning}` : null,
+  ]
+    .filter(Boolean)
+    .join(' · ');
+  const cefr = main?.cefr ?? null;
+  const toggle = () => onChange((x) => ({ ...x, checked: !x.checked }));
+
+  return (
+    <View>
+      <Pressable
+        onPress={multi ? () => onChange((x) => ({ ...x, expanded: !x.expanded })) : toggle}
+        accessibilityRole={multi ? 'button' : 'checkbox'}
+        accessibilityState={multi ? { expanded: d.expanded } : { checked: d.checked }}
+        style={styles.candidate}
+      >
+        <Pressable onPress={toggle} hitSlop={12} accessibilityRole="checkbox" accessibilityState={{ checked: d.checked }}>
+          <Checkbox checked={d.checked} />
+        </Pressable>
+        <View style={{ flex: 1, gap: 2 }}>
+          <T v="item">{d.expression}</T>
+          {/* 펼침과 상관없이 한 줄: 앞은 '…'로 줄이고 '뜻 N개'는 잘리지 않게 고정 */}
+          <View style={styles.subLine}>
+            <T v="caption" numberOfLines={1} style={{ flex: 1 }}>
+              {subParts}
+            </T>
+            {multi && (
+              <T v="caption" style={{ flexShrink: 0 }}>
+                뜻 {d.senses.length}개
+              </T>
+            )}
+          </View>
+        </View>
+        {cefr && <T v="meta">{cefr}</T>}
+        {/* 뜻 글자만 고칠 수 있음 — 뜻이 하나면 행에서, 여럿이면 펼친 뜻마다 */}
+        {!multi && main && <IconButton name="edit" label="뜻 고치기" onPress={() => onEditSense(main.key)} />}
+        {multi && (
+          <View style={styles.chevron}>
+            <Icon name={d.expanded ? 'up' : 'down'} />
+          </View>
+        )}
+      </Pressable>
+
+      {d.expanded && (
+        <Card tone="fill" style={{ gap: 0, paddingVertical: 8, marginBottom: 8 }}>
+          {d.senses.map((s, i) => (
+            <Pressable
+              key={s.key}
+              accessibilityRole="checkbox"
+              accessibilityState={{ checked: s.checked }}
+              onPress={() =>
+                onChange((x) => {
+                  const senses = x.senses.map((y) => (y.key === s.key ? { ...y, checked: !y.checked } : y));
+                  return { ...x, senses, checked: senses.some((y) => y.checked) };
+                })
+              }
+              style={styles.senseRow}
+            >
+              <Checkbox checked={s.checked} />
+              <View style={{ flex: 1, gap: 2 }}>
+                <T v="text" style={{ fontWeight: '700' }}>
+                  {i + 1}. {s.meaning}
+                </T>
+                {/* 다른 뜻은 상태 문구 없음 — 기본 체크는 체크 표시로 이미 보임 */}
+                {(s.matched || s.inContext || s.tip) && (
+                  <T v="caption">
+                    {[s.matched ? '이미 저장된 뜻' : s.inContext ? '이 문장에서 쓰인 뜻' : null, s.tip]
+                      .filter(Boolean)
+                      .join(' · ')}
+                  </T>
+                )}
+              </View>
+              <IconButton name="edit" label={`${i + 1}번 뜻 고치기`} onPress={() => onEditSense(s.key)} />
+            </Pressable>
+          ))}
+        </Card>
+      )}
+    </View>
+  );
+}
+
+/** 검토에서 뜻 글자 고치기 — 표현 글자는 안 고침 */
+function EditMeaningSheet({
+  meaning,
+  onClose,
+  onSave,
+}: {
+  meaning: string | null;
+  onClose: () => void;
+  onSave: (meaning: string) => void;
+}) {
+  const [text, setText] = useState(meaning ?? '');
+  const [shownFor, setShownFor] = useState(meaning);
+  if (shownFor !== meaning) {
+    setShownFor(meaning);
+    setText(meaning ?? '');
+  }
+  return (
+    <Sheet visible={meaning !== null} onClose={onClose} title="뜻 고치기">
+      <Input value={text} onChangeText={setText} placeholder="뜻" autoFocus onSubmitEditing={() => text.trim() && onSave(text.trim())} />
+      <T v="caption">고친 뜻은 새 뜻으로 저장돼요</T>
+      <Button title="저장" disabled={!text.trim()} onPress={() => onSave(text.trim())} />
+    </Sheet>
+  );
+}
+
+const styles = StyleSheet.create({
+  candidate: { minHeight: 58, flexDirection: 'row', alignItems: 'center', gap: 12, paddingVertical: 6 },
+  chevron: { width: 44, height: 44, alignItems: 'center', justifyContent: 'center', marginRight: -12 },
+  senseRow: { minHeight: 52, flexDirection: 'row', alignItems: 'center', gap: 12, paddingVertical: 6 },
+  subLine: { flexDirection: 'row', alignItems: 'center', gap: 8 },
+});

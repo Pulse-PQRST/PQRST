@@ -1,5 +1,5 @@
 // 저장하는 법 (Figma 0-5) — 온보딩 0-5와 홈 '저장하는 법 보기' 시트가 같이 씀
-//   하나를 펼치면 나머지는 접힘. 공유: iOS 공유 확장 · Android 공유 받기·텍스트 선택 메뉴(12/17). 웹은 '앱에서 바로 저장하기'만
+//   하나를 펼치면 나머지는 접힌다. 공유 안내는 iOS 공유 확장, Android 공유·텍스트 선택 메뉴. 웹은 '앱에서 바로 저장하기'만
 import { Image } from 'expo-image';
 import { type ReactNode, useState } from 'react';
 import { Platform, StyleSheet, View } from 'react-native';

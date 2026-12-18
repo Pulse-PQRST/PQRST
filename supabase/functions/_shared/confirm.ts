@@ -6,7 +6,7 @@ import type { SupabaseClient } from "@supabase/supabase-js";
 import type { CallClaude } from "./anthropic.ts";
 import { type CardRow, Rating, review } from "./fsrs.ts";
 import { acceptedWithReading, blankOut } from "./text.ts";
-import type { Grammar } from "./prompts/extract_v2.ts";
+import { cleanGrammar, type Grammar, LEVELS } from "./prompts/common.ts";
 import { generateFirstAiItems } from "./quiz_items.ts";
 
 // --- 입력 (앱 → /confirm) ---
@@ -107,18 +107,7 @@ export function parseSelections(body: unknown): Selection[] {
   });
 }
 
-export const LEVELS = ["A1", "A2", "B1", "B2", "C1", "C2"];
-const GRAMMAR_KEYS = ["gender", "article", "plural", "verb_class", "adj_class", "measure_word"] as const;
-
-export function cleanGrammar(v: unknown): Grammar {
-  const out: Grammar = {};
-  if (!v || typeof v !== "object" || Array.isArray(v)) return out;
-  for (const k of GRAMMAR_KEYS) {
-    const x = (v as Record<string, unknown>)[k];
-    if (typeof x === "string" && x.trim()) out[k] = x.trim().slice(0, 40);
-  }
-  return out;
-}
+export { cleanGrammar, LEVELS };
 
 function parseDetails(v: unknown): SenseDetails | null {
   if (!v || typeof v !== "object") return null;
@@ -151,7 +140,7 @@ export function buildQuizItems(
   reading: string | null | undefined,
   sentence: string | null,
   truncated = false,
-  /** 문장 번역 — 빈칸 문제 아래 보조 글로 (12/17) */
+  /** 문장 번역. 퀴즈에서 빈칸 문장 아래에 보인다 */
   translation: string | null = null,
 ): QuizItemDraft[] {
   const article = grammar?.article ?? null;

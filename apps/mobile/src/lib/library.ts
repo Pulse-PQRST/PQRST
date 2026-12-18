@@ -271,7 +271,7 @@ export async function addSense(expressionId: string, meaning: string, example?: 
   return data as string;
 }
 
-/** 9-4 편집: 뜻·팁 고치기 (앱이 쓸 수 있는 칸은 senses(meaning, tip, deleted_at)뿐 — v4) */
+/** 9-4 편집: 뜻·팁 고치기. 앱이 쓸 수 있는 칸은 senses(meaning, tip, deleted_at)뿐 */
 export async function updateSense(id: string, patch: { meaning?: string; tip?: string | null }) {
   const { error } = await supabase.from('senses').update(patch).eq('id', id);
   if (error) throw error;
