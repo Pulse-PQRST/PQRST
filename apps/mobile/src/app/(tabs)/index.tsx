@@ -97,8 +97,8 @@ export default function Home() {
   const studiedToday = profile.last_study_date === localDate();
   // 저장한 표현이 하나도 없는 처음 쓰는 사람 — '오늘은 쉬어요' 대신 저장부터 안내
   const firstTime = recent !== null && recent.length === 0 && !studiedToday;
-  // 고를 표현이 남은 캡처 (분석 실패·자동 저장 확인은 빼고 '고르기'만)
-  const toPick = captures.filter((x) => inboxState(x) === 'pending').length;
+  // 고를 표현이 남은 지금 언어 캡처 (분석 실패·자동 저장 확인은 빼고 '고르기'만) — 오늘 퀴즈도 지금 언어만이라
+  const toPick = captures.filter((x) => x.lang === profile.target_lang && inboxState(x) === 'pending').length;
 
   const startQuiz = async () => {
     if (profile.review_reminder && toPick > 0) {

@@ -78,6 +78,17 @@ export function ZoomViewer({ uri, visible, onClose }: { uri: string; visible: bo
     },
   });
   const gesture = useSimultaneousGestures(pinch, pan, doubleTap);
+  // 닫으면 확대·이동을 처음으로 — 다시 열 때 전체가 보이게
+  useEffect(() => {
+    if (!visible) {
+      scale.set(1);
+      savedScale.set(1);
+      tx.set(0);
+      ty.set(0);
+      savedTx.set(0);
+      savedTy.set(0);
+    }
+  }, [visible, scale, savedScale, tx, ty, savedTx, savedTy]);
   const style = useAnimatedStyle(() => ({
     transform: [{ translateX: tx.get() }, { translateY: ty.get() }, { scale: scale.get() }],
   }));

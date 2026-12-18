@@ -232,11 +232,14 @@ function cleanGrammar(v: unknown): Grammar {
  */
 export function lowerInitial(s: string, lang: string, properNoun: boolean): string {
   if (properNoun || !s) return s;
-  const [first, second = ""] = [...s];
-  if (first === first.toLowerCase()) return s;
+  // 앞의 문장부호(¿ ¡ " ' ( 등)는 건너뛰고 첫 글자를 봄 — ¿Qué tal → ¿qué tal
+  const lead = s.match(/^[^\p{L}\p{N}]*/u)?.[0] ?? "";
+  const rest = s.slice(lead.length);
+  const [first = "", second = ""] = [...rest];
+  if (!first || first === first.toLowerCase()) return s;
   if (second && second !== second.toLowerCase() && second === second.toUpperCase()) return s; // 약어 (NASA, TV)
-  if (lang === "en" && /^I(?=$|[\s'’])/u.test(s)) return s;
-  return first.toLowerCase() + s.slice(first.length);
+  if (lang === "en" && /^I(?=$|[\s'’])/u.test(rest)) return s;
+  return lead + first.toLowerCase() + rest.slice(first.length);
 }
 
 /**

@@ -219,7 +219,8 @@ Deno.test("v3: sentence-initial capital lowered; proper nouns, acronyms and I ke
         cand("Paris", { proper_noun: true }),
         cand("NASA"),
         cand("I'm in"),
-        cand("Pull Over", { base_form: "Pull over" }),
+        cand("Pull over", { base_form: "Pull over" }),
+        cand("¿Qué tal"),
       ],
     },
   });
@@ -229,7 +230,8 @@ Deno.test("v3: sentence-initial capital lowered; proper nouns, acronyms and I ke
     ["Paris", null],
     ["NASA", null],
     ["I'm in", null],
-    ["pull Over", "pull over"],
+    ["pull over", null],
+    ["¿qué tal", null],
   ]);
 });
 

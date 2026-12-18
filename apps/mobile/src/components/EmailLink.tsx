@@ -11,11 +11,16 @@ import { Button, ErrorText, Input, T } from './ui';
 
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
-function message(e: { message?: string; code?: string } | null | undefined, fallback: string): string {
+function message(
+  e: { message?: string; code?: string } | null | undefined,
+  fallback: string,
+  step: 'send' | 'verify',
+): string {
   const m = e?.message ?? '';
   if (/rate limit|too many/i.test(m)) return '잠시 뒤 다시 시도해 주세요. (메일을 너무 자주 보냈어요)';
   if (/already.*(registered|exists)|email_exists/i.test(m + (e?.code ?? ''))) return '이미 다른 계정에 연결된 이메일이에요. 그 계정으로 불러오려면 앱 처음 화면의 "이메일로 불러오기"를 써 주세요.';
-  if (/expired|invalid/i.test(m)) return '코드가 맞지 않거나 만료됐어요. 다시 보내 주세요.';
+  if (step === 'verify' && /expired|invalid/i.test(m)) return '코드가 맞지 않거나 만료됐어요. 다시 보내 주세요.';
+  if (step === 'send' && /invalid/i.test(m)) return '이메일 주소를 확인해 주세요.';
   if (/signups not allowed|user not found/i.test(m)) return '이 이메일로 연결된 기록이 없어요.';
   return m ? `${fallback} (${m})` : fallback;
 }
@@ -42,7 +47,7 @@ export function EmailCodeForm({ mode, onDone }: { mode: 'link' | 'login'; onDone
         ? await supabase.auth.updateUser({ email: e })
         : await supabase.auth.signInWithOtp({ email: e, options: { shouldCreateUser: false } });
     setBusy(false);
-    if (r.error) return setError(message(r.error, '메일을 보내지 못했어요'));
+    if (r.error) return setError(message(r.error, '메일을 보내지 못했어요', 'send'));
     setSentTo(e);
     setCode('');
   };
@@ -57,7 +62,7 @@ export function EmailCodeForm({ mode, onDone }: { mode: 'link' | 'login'; onDone
       type: mode === 'link' ? 'email_change' : 'email',
     });
     setBusy(false);
-    if (r.error) return setError(message(r.error, '확인하지 못했어요'));
+    if (r.error) return setError(message(r.error, '확인하지 못했어요', 'verify'));
     onDone(sentTo);
   };
 

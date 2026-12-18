@@ -47,11 +47,23 @@ export default function ShareScreen() {
     !shared.payload ? { kind: 'edit' } : shared.select ? { kind: 'select' } : { kind: 'sending' },
   );
   const pickedText = joinSentences(shared.sentences.filter((_, i) => picked[i]));
+  // 보내는 중에 취소·뒤로 가기로 화면이 닫히면 결과가 와도 아무것도 안 함
+  //   (안 그러면 900ms 뒤 router.back()·returnToSourceApp()이 그때 맨 위 화면을 닫고 앱을 뒤로 보냄)
+  const gone = useRef(false);
+  useEffect(
+    () => () => {
+      gone.current = true;
+    },
+    [],
+  );
 
   const done = (r: CaptureResult, resend: () => void) => {
+    if (gone.current) return;
     if (r.ok) {
       setPhase({ kind: 'sent' });
       setTimeout(() => {
+        if (gone.current) return;
+        gone.current = true;
         router.back();
         returnToSourceApp();
       }, AUTO_CLOSE_MS);
@@ -85,6 +97,7 @@ export default function ShareScreen() {
   }, []);
 
   const cancel = () => {
+    gone.current = true;
     logEvent('share_cancelled', { phase: phase.kind });
     router.back();
     returnToSourceApp();

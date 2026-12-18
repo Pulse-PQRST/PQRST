@@ -79,7 +79,10 @@ export default withCors({
 
     // 지난 시도의 후보(검토 전)는 지우고 처음부터
     const del = await admin.from("candidates").delete().eq("capture_id", captureId).eq("state", "pending");
-    if (del.error) return json(500, { error: "internal" });
+    if (del.error) {
+      if (patch.image_path) await admin.storage.from("captures").remove([patch.image_path as string]).catch(() => {});
+      return json(500, { error: "internal" });
+    }
     // 같은 캡처를 두 번 동시에 다시 분석하지 않게 — 읽은 상태 그대로일 때만 바꿈
     const upd = await admin.from("captures").update(patch).eq("id", captureId).eq("user_id", userId)
       .eq("status", cap.status).select("id");
