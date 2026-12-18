@@ -1,8 +1,8 @@
 // F5 5-1 검토 탭 목록 · 5-5 저장 후 목록(토스트)
 //   항목: '출처 · 시간' + 상태 칩(분석 중… / 고르기 / 실패 / 저장됨) · 원문 · '후보 N개' 또는 '다시 시도 ›'
 //   왼쪽으로 밀어 삭제 · 중복은 여기서 표시하지 않음(저장할 때 F7 안내)
-//   언어 칩(12/17): '전체' + 목록에 있는 언어들 — 언어별로 볼 수 있음. 홈 숫자·탭 배지는 전체 그대로
-//   분석 실패는 빨간 테두리 + 빨간 사유 글씨 (피드백 6번)
+//   위쪽 언어 칩으로 언어별로 볼 수 있다('전체' 포함). 홈 숫자와 탭 배지는 언어와 상관없이 전체 수
+//   분석 실패는 빨간 테두리와 빨간 사유 글씨
 import { router, useFocusEffect, useLocalSearchParams } from 'expo-router';
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { Pressable, RefreshControl, ScrollView, StyleSheet, Text, View } from 'react-native';

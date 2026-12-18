@@ -1,4 +1,4 @@
-// 온보딩 결과 저장 — 계정이 생긴 직후(익명 계정은 온보딩 끝 '시작하기'에서 만듦, 12/17) 한 번에 DB로
+// 온보딩 결과 저장. 계정이 생긴 직후(익명 계정은 온보딩 마지막 '시작하기'에서 만든다) 한 번에 DB로
 //   user_languages(언어·순서·레벨) → profiles(지금 언어·자동 저장·알림·onboarded_at) 순서
 //   (profiles.target_lang 트리거가 기본 user_languages 행을 만들기 전에 언어별 레벨을 먼저 넣는다)
 import { logEvent } from './events';
@@ -29,6 +29,13 @@ export async function applyOnboarding(userId: string, r: OnboardingResult): Prom
   });
   const up = await supabase.from('user_languages').upsert(rows, { onConflict: 'user_id,lang' });
   if (up.error) return up.error.message;
+  // 이번에 고르지 않은 언어는 지움 — 저장 실패 뒤 언어를 바꿔 다시 누르거나, 이미 행이 있던 계정(개발 계정 등)
+  const del = await supabase
+    .from('user_languages')
+    .delete()
+    .eq('user_id', userId)
+    .not('lang', 'in', `(${r.langs.join(',')})`);
+  if (del.error) return del.error.message;
   const settings: NotificationSettings = {
     enabled: r.notify,
     skipped: !r.notify,

@@ -1,0 +1,68 @@
+// F7 7-2 · 7-3 저장 뒤 중복 안내 — '이미 저장된 표현이에요.' / '새 뜻이 추가됐어요' + 지난 문맥 보기
+import { useEffect, useState } from 'react';
+import { ActivityIndicator, Pressable, StyleSheet, View } from 'react-native';
+
+import { Button, Card, Dialog, Icon, T, useColors } from '@/components/ui';
+import { shortDate, sourceLabel } from '@/lib/library';
+import { type ConfirmItem, fetchContexts } from '@/lib/review';
+
+export function DuplicateDialog({ items, onOk }: { items: ConfirmItem[]; onOk: () => void }) {
+  const c = useColors();
+  const dup = items.filter((i) => i.outcome !== 'new');
+  const resaved = dup.some((i) => i.outcome === 'resaved');
+  const [open, setOpen] = useState(false);
+  const [rows, setRows] = useState<Awaited<ReturnType<typeof fetchContexts>> | null>(null);
+
+  const firstId = dup[0]?.expression_id;
+  useEffect(() => {
+    if (open && firstId)
+      fetchContexts(firstId)
+        .then((r) => setRows(r.slice(1, 4))) // 방금 저장한 문맥은 빼고 지난 것만
+        .catch(() => setRows([]));
+  }, [open, firstId]);
+
+  return (
+    <Dialog visible>
+      <T v="heading">{resaved ? '이미 저장된 표현이에요.' : '새 뜻이 추가됐어요'}</T>
+      <View style={{ gap: 4 }}>
+        {dup.map((i) => (
+          <T key={i.expression_id} v="text" style={{ color: c.sub, fontWeight: '500' }}>
+            {i.expression} · {i.senses.map((s, n) => `${i.senses.length > 1 ? `${n + 1}. ` : ''}${s.meaning}`).join(' · ')}
+          </T>
+        ))}
+      </View>
+      <Pressable
+        onPress={() => setOpen((v) => !v)}
+        accessibilityRole="button"
+        accessibilityState={{ expanded: open }}
+        style={styles.pastToggle}
+      >
+        <T v="sub" style={{ flex: 1, fontWeight: '500' }}>
+          {open ? '지난 문맥 접기' : '지난 문맥 보기'}
+        </T>
+        <View style={styles.chevron}>
+          <Icon name={open ? 'up' : 'down'} />
+        </View>
+      </Pressable>
+      {open && !rows && <ActivityIndicator />}
+      {open &&
+        rows?.map((r) => (
+          <Card key={r.id} tone="fill" style={{ padding: 12, gap: 2, borderRadius: 8 }}>
+            <T v="tiny" style={{ fontWeight: '500' }}>
+              {shortDate(r.saved_at)} · {r.source_app && r.source === 'llm_import' ? r.source_app : sourceLabel(r.source)}
+            </T>
+            <T v="sub" style={{ color: c.text }} numberOfLines={1}>
+              {r.sentence ?? '(문맥 없음)'}
+            </T>
+          </Card>
+        ))}
+      {open && rows?.length === 0 && <T v="caption">지난 문맥이 없어요</T>}
+      <Button title="확인" onPress={onOk} />
+    </Dialog>
+  );
+}
+
+const styles = StyleSheet.create({
+  chevron: { width: 44, height: 44, alignItems: 'center', justifyContent: 'center', marginRight: -12 },
+  pastToggle: { minHeight: 44, flexDirection: 'row', alignItems: 'center' },
+});

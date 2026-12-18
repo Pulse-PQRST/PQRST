@@ -1,7 +1,7 @@
-// F0 온보딩 화면 흐름 (12/17 순서 변경) — 학습 언어 → 언어별 레벨 → 저장하는 법 → 자동 저장 → 알림
+// F0 온보딩 화면 흐름: 학습 언어, 언어별 레벨, 저장하는 법, 자동 저장, 알림 순서
 //   계정 없이 그린다: 고른 값은 화면 상태에만 두고 마지막 '시작하기'/'건너뛰기'에서 onFinish (익명 계정은 그때 만듦)
 //   onboarding_step 지표는 없앰 (계정 전이라 남길 곳이 없음). 끝나면 onboarding_completed 하나 (lib/onboarding.ts)
-//   첫 화면 아래 '이메일로 불러오기' — 이메일을 연결해 둔 기록으로 들어오기 (피드백 8번)
+//   첫 화면 아래 '이메일로 불러오기'로 이메일을 연결해 둔 기록에 들어올 수 있다
 //   웹: 알림 단계는 알림 없음 안내. 웹·Android 공유 안내는 SaveGuide가 플랫폼별로
 import { type ReactNode, useState } from 'react';
 import { Platform, Pressable, StyleSheet, View } from 'react-native';
@@ -26,8 +26,9 @@ import {
 } from '@/components/ui';
 import { requestPermission } from '@/lib/notifications';
 import { DAILY_MIN } from '@/lib/notify-plan';
-import type { OnboardingResult } from '@/lib/onboarding';
+import { applyOnboarding, type OnboardingResult } from '@/lib/onboarding';
 import { LANGUAGES, LEVEL_UNKNOWN, LEVELS, languageOf } from '@/lib/profile';
+import { useSessionState } from '@/lib/session';
 
 type StepName = 'lang' | 'level' | 'guide' | 'autosave' | 'notify';
 const STEP_NO: Record<StepName, number> = { lang: 1, level: 2, guide: 3, autosave: 4, notify: 5 };
@@ -117,7 +118,7 @@ export function OnboardingFlow({
       ),
       footer: <Button title="다음" disabled={!curLevel} onPress={next} />,
     },
-    // 저장하는 법 — 자동 저장을 고르기 전에 먼저 (12/17)
+    // 저장하는 법을 자동 저장 고르기보다 먼저 보여 준다
     guide: {
       body: (
         <>
@@ -198,6 +199,15 @@ export function OnboardingFlow({
       )}
     </>
   );
+}
+
+/**
+ * 계정 없이 시작하는 처음 실행 (session 'none'). 마지막 '시작하기'에서 익명 계정을 만들고, 고른 값을 저장한 뒤 세션을 넘긴다.
+ * 봇이나 중간에 나간 방문자는 계정이 생기지 않는다
+ */
+export function OnboardingStart() {
+  const { start } = useSessionState();
+  return <OnboardingFlow allowRestore onFinish={(r) => start((userId) => applyOnboarding(userId, r))} />;
 }
 
 /** 학습 언어 선택 본문 — 온보딩 첫 단계 */

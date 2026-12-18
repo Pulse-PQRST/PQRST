@@ -11,6 +11,14 @@ import { Icon, useColors } from './ui';
 
 const SHIFT_MS = 150;
 
+/** 배열에서 하나를 옮긴 새 배열 (onMove의 from·to로 새 순서 만들 때) */
+export function moveItem<T>(list: T[], from: number, to: number): T[] {
+  const copy = [...list];
+  const [x] = copy.splice(from, 1);
+  copy.splice(Math.max(0, Math.min(copy.length, to)), 0, x);
+  return copy;
+}
+
 export function DragList<T>({
   items,
   keyOf,

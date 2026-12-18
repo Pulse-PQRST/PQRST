@@ -58,7 +58,7 @@ export default ({ config }: ConfigContext): ExpoConfig => ({
       },
     ],
   ],
-  // 웹(Expo web)은 12/15 배포 중단, 12/17 대체 코드·public/은 legacy/web으로 (README 참고)
+  // 웹(Expo web)은 배포하지 않는다. 웹 대체 코드와 public/은 legacy/web에 있다
   experiments: { typedRoutes: true, reactCompiler: true },
   extra: { appVariant: variant, appGroup: `group.${bundleId}` },
 });

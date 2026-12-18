@@ -1,4 +1,4 @@
-// 칸 단위 슬라이더 — iOS·Android 같은 모양 (12/17: 납작한 스타일로 통일, Liquid Glass 안 씀)
+// 칸 단위 슬라이더. iOS와 Android가 같은 납작한 모양을 쓴다
 //   막대 + 칸마다 눈금 + 동그란 손잡이. 끌거나 막대를 누르면 가장 가까운 칸으로, 칸이 바뀔 때마다 가벼운 햅틱
 //   값은 손을 뗄 때 한 번 onCommit (드래그 중 DB 쓰기 없음)
 //   제스처는 gesture-handler v3(usePanGesture) — DragList와 같은 방식. 시트(Modal) 안에서도 잡히게 RootView로 감쌈
@@ -8,6 +8,8 @@ import { Platform, StyleSheet, View } from 'react-native';
 import { GestureDetector, GestureHandlerRootView, usePanGesture } from 'react-native-gesture-handler';
 import { useSharedValue } from 'react-native-reanimated';
 import { scheduleOnRN } from 'react-native-worklets';
+
+import { QUIZ_MAX, QUIZ_MIN, QUIZ_STEP } from '@/lib/prefs';
 
 import { T, useColors } from './ui';
 
@@ -148,6 +150,21 @@ export function StepSlider({
         </View>
       )}
     </GestureHandlerRootView>
+  );
+}
+
+/** 하루 문제 개수 — 5~30, 5 단위 */
+export function QuizSizeSlider({ value, onCommit }: { value: number; onCommit: (v: number) => void }) {
+  return (
+    <StepSlider
+      value={value}
+      min={QUIZ_MIN}
+      max={QUIZ_MAX}
+      step={QUIZ_STEP}
+      onCommit={onCommit}
+      label="하루 문제 개수"
+      valueText={(v) => `${v}문제`}
+    />
   );
 }
 

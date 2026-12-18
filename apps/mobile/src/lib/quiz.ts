@@ -52,7 +52,7 @@ export async function fetchTodayQuiz(limit = QUIZ_LIMIT): Promise<QuizItem[]> {
   return (data ?? []) as QuizItem[];
 }
 
-/** 추가 학습하기 — 기한이 안 된 카드도 (기한이 가까운 순). 오늘 복습할 게 없을 때 (피드백 3번, Anki 맞춤 공부) */
+/** 추가 학습하기: 기한이 안 된 카드를 기한이 가까운 순으로. 오늘 복습할 게 없을 때 쓴다 (Anki 맞춤 공부처럼) */
 export async function fetchExtraQuiz(limit = QUIZ_LIMIT): Promise<QuizItem[]> {
   const { data, error } = await supabase.rpc('extra_quiz', { p_limit: limit });
   if (error) throw error;
@@ -109,7 +109,7 @@ export interface SessionSummary {
   composed_count: number;
   correct_count: number;
   streak_days: number;
-  /** 오늘(모든 세션) 푼 문제 수 · 오늘 목표(하루 문제 개수) · 달성했는지 — 달성해야 streak 연장 (v4) */
+  /** 오늘 모든 세션에서 푼 문제 수, 오늘 목표(하루 문제 개수), 달성 여부. 달성해야 streak이 이어진다 */
   solved_today?: number;
   goal?: number;
   goal_met?: boolean;

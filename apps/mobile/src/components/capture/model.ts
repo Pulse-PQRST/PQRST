@@ -1,0 +1,149 @@
+// 검토 상세(5-2·5-3·5-4) 화면 상태 — 후보를 고르는 초안(Draft)과 /confirm 저장
+//   후보 행 → Draft → Selection(/confirm 본문). 직접 입력은 manualDraft
+import { useState } from 'react';
+
+import { errorMessage } from '@/lib/errors';
+import type { Grammar } from '@/lib/lang';
+import { type Candidate, type ConfirmItem, confirm, type Selection, type SenseDetails } from '@/lib/review';
+
+export interface SenseDraft {
+  key: string;
+  meaning: string;
+  index: number | null;
+  matched: string | null;
+  inContext: boolean;
+  checked: boolean;
+  // 뜻 단위 정보(난이도·문법·읽기·팁). 직접 입력이면 /define 결과
+  cefr: string | null;
+  grammar: Grammar | null;
+  reading: string | null;
+  tip: string | null;
+  details?: SenseDetails | null;
+  /** 검토에서 뜻 글자를 고쳤는지 — 고치면 기존 뜻 매칭은 풀리고 새 뜻으로 (candidates.edited) */
+  edited?: boolean;
+}
+
+export interface Draft {
+  key: string;
+  candidateId: string | null;
+  checked: boolean;
+  expanded: boolean;
+  expression: string;
+  baseForm: string | null;
+  pos: string | null;
+  isEasy: boolean;
+  contextSentence: string | null;
+  senses: SenseDraft[];
+}
+
+export const POS_KO: Record<string, string> = {
+  noun: '명사',
+  verb: '동사',
+  adjective: '형용사',
+  adverb: '부사',
+  phrase: '어구',
+  idiom: '숙어',
+  preposition: '전치사',
+  conjunction: '접속사',
+  pronoun: '대명사',
+};
+
+export function toDraft(c: Candidate): Draft {
+  return {
+    key: c.id,
+    candidateId: c.id,
+    checked: c.recommended,
+    expanded: false,
+    expression: c.expression,
+    baseForm: c.base_form,
+    pos: c.pos,
+    isEasy: c.is_easy,
+    contextSentence: c.context_sentence,
+    senses: c.senses.map((s, i) => ({
+      key: `${c.id}:${i}`,
+      meaning: s.meaning,
+      index: i,
+      matched: s.matched_sense_id,
+      inContext: s.in_context,
+      // 추천 뜻(문맥 뜻)만 기본 체크. 문맥 뜻이 없으면 첫 뜻
+      checked: c.senses.some((x) => x.in_context) ? s.in_context : i === 0,
+      cefr: s.cefr ?? null,
+      grammar: s.grammar ?? null,
+      reading: s.reading ?? null,
+      tip: s.tip ?? null,
+    })),
+  };
+}
+
+export function toSelection(d: Draft): Selection {
+  return {
+    candidate_id: d.candidateId,
+    expression: d.expression,
+    base_form: d.baseForm,
+    context_sentence: d.contextSentence,
+    edited: d.senses.some((s) => s.checked && s.edited),
+    senses: d.senses
+      .filter((s) => s.checked)
+      .map((s) => ({ meaning: s.meaning, index: s.index, matched_sense_id: s.matched, details: s.details ?? null })),
+  };
+}
+
+export function manualDraft(
+  expression: string,
+  meaning: string,
+  sentence: string | null,
+  details: SenseDetails | null = null,
+  baseForm: string | null = null,
+): Draft {
+  const key = `manual:${Date.now()}`;
+  return {
+    key,
+    candidateId: null,
+    checked: true,
+    expanded: false,
+    expression,
+    baseForm,
+    pos: details?.pos ?? null,
+    isEasy: false,
+    // 원문에 그 표현이 있을 때만 문맥으로 (빈칸 문제가 생김)
+    contextSentence: sentence && sentence.toLowerCase().includes(expression.toLowerCase()) ? sentence : null,
+    senses: [
+      {
+        key: `${key}:0`,
+        meaning,
+        index: null,
+        matched: null,
+        inContext: true,
+        checked: true,
+        cefr: details?.cefr ?? null,
+        grammar: details?.grammar ?? null,
+        reading: details?.reading ?? null,
+        tip: details?.tip ?? null,
+        details,
+      },
+    ],
+  };
+}
+
+export type CloseFn = (o?: { reviewed?: boolean; saved?: number }) => void;
+
+/** /confirm — 이미 있던 표현이 섞이면 result로 7-2 안내, 아니면 바로 목록으로 */
+export function useConfirmSave(captureId: string, onClose: CloseFn) {
+  const [saving, setSaving] = useState(false);
+  const [saveError, setSaveError] = useState<string | null>(null);
+  const [result, setResult] = useState<ConfirmItem[] | null>(null);
+  const save = async (selections: Selection[]) => {
+    setSaving(true);
+    setSaveError(null);
+    try {
+      const items = await confirm(captureId, selections);
+      if (items.some((i) => i.outcome !== 'new')) setResult(items);
+      else onClose({ saved: items.length });
+    } catch (e) {
+      setSaveError(errorMessage(e, '저장하지 못했어요'));
+    } finally {
+      setSaving(false);
+    }
+  };
+  return { save, saving, saveError, result };
+}

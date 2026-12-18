@@ -67,7 +67,7 @@ export function looseKey(s: string): string {
     .replace(/[^\p{L}\p{N}]+/gu, "");
 }
 
-/** 한자가 하나라도 있는지 — zh 채점은 한자로 쓴 답만 받는다 (병음 답은 오답, 12/17 결정) */
+/** 한자가 하나라도 있는지. zh 채점은 한자로 쓴 답만 정답으로 받는다 (병음 답은 오답) */
 export function hasHan(s: string): boolean {
   return /\p{Script=Han}/u.test(s);
 }

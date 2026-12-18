@@ -4,7 +4,7 @@
 module.exports = (config) => ({
   type: 'share',
   name: 'Share',
-  // 공유 목록에 보이는 이름 — 안내 문구('PQRST를 골라요')와 같게 (12/17). 바꾸면 expo prebuild 다시
+  // 공유 목록에 보이는 이름. 안내 문구('PQRST를 골라요')와 같게 둔다. 바꾸면 expo prebuild를 다시 해야 한다
   displayName: 'PQRST',
   platforms: ['ios'],
   appGroup: config.extra?.appGroup,

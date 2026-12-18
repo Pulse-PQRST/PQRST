@@ -1,5 +1,5 @@
 /// <reference types="node" />
-// 알림 계획 (12/17 개편, 피드백 9·10번) — `npm test`
+// 알림 계획 테스트 — `npm test`
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
 

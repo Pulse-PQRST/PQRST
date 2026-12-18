@@ -1,87 +1,88 @@
 # PQRST (가칭, Prototype)
 
-다른 앱에서 본 외국어 표현을 **공유 시트 한 번으로 저장**하면, AI가 저장할 만한 표현과 뜻을 뽑아 주고 **FSRS 간격 반복**으로 복습시켜 주는 앱입니다.
+다른 앱에서 본 외국어 표현을 공유 시트로 한 번에 저장하는 앱이다. AI가 저장할 만한 표현과 뜻을 뽑아 주고, FSRS 간격 반복으로 복습시킨다.
 
-- 학습 언어: 영어 · 스페인어 · 일본어 · 중국어 (뜻 풀이는 한국어)
-- iOS 우선. Android는 공유 시트 없이 앱 안 추가 + 로컬 알림까지
-- 앱 `apps/mobile/` (Expo SDK 58 · React Native · TypeScript · Expo Router) /
-- 백엔드 `supabase/` (Postgres + RLS · 익명 로그인 · Edge Functions · Storage) /
-- AI Anthropic API (`claude-haiku-5-5`) / 복습 스케줄 `ts-fsrs`
-- 관리자 웹은 별도 레포 `HYE0NU/PQRST_admin`
+- 학습 언어는 영어·스페인어·일본어·중국어다. 뜻 풀이는 한국어로 한다.
+- iOS가 우선이다. Android는 공유 받기, 앱 안 추가, 로컬 알림을 지원한다.
+- 앱: `apps/mobile/` (Expo SDK 58, React Native, TypeScript, Expo Router)
+- 백엔드: `supabase/` (Postgres + RLS, 익명 로그인, Edge Functions, Storage)
+- AI: Anthropic API (`claude-haiku-5-5`)
+- 복습 스케줄: `ts-fsrs`
+- 관리자 웹은 별도 레포 `HYE0NU/PQRST_admin`에 있다.
 
-자세한 범위·결정은 [`docs/plan.md`](docs/plan.md), DB 구조는 [`docs/schema.md`](docs/schema.md), 앱 개발 메모는 [`apps/mobile/README.md`](apps/mobile/README.md)에 있습니다.
+범위와 결정은 [`docs/plan.md`](docs/plan.md), DB 구조는 [`docs/schema.md`](docs/schema.md), 앱 개발 메모는 [`apps/mobile/README.md`](apps/mobile/README.md)에 있다.
 
 ## 기능
 
 | 기능 | 설명 | iOS | Android |
 | --- | --- | :-: | :-: |
-| 온보딩 (F0) | 학습 언어(여러 개) → 언어별 레벨('잘 모르겠어요'는 A1 + 자동 조정) → 알림 → 공유 방법 안내 | ✓ | ✓ |
-| 텍스트 공유 (F1) | Safari 등에서 문장 선택 → 공유 → **표현 저장**. 300자 이하 1문장은 바로 전송 후 "보냈어요"로 닫힘, 길면 시트 안에서 문장 고르기·직접 고치기 | ✓ | — |
-| 스크린샷 공유 (F2) | 사진 앱에서 (선택) 크롭·마크업 → 공유 → 이미지 통째로 분석 | ✓ | — |
-| 앱 안 추가 | 홈 입력칸에 문장 붙여넣기, 사진 추가 | ✓ | ✓ |
-| AI 분석 · 검토 (F5) | 분석 중·완료·실패·중복 상태, 실패는 다시 시도. 추천 표현·원문 뜻만 기본 체크, 쉬운 단어 접기, 뜻 수정, 직접 입력(AI가 뜻 채움). 분석이 끝나면 홈 탭 배지 | ✓ | ✓ |
-| 재저장 (F7) | 이미 있는 표현이면 "이미 저장된 표현이에요." / 새 뜻이면 "새 뜻이 추가됐어요" — 문맥 추가·복습 일정 조정은 서버가 처리 | ✓ | ✓ |
-| 오늘의 퀴즈 (F6) | 플래시카드(자가 평가) · 빈칸 · 작문. 악센트·띄어쓰기·가나·병음 성조 차이는 정답 + 올바른 표기. 결과 "오늘 본 표현 N개 · 만든 문장 N개", 연속 학습일 | ✓ | ✓ |
-| 복습 알림 (F8) | 로컬 알림. 최근 공부 시간대 자동 + 직접 추가 최대 5개, 21시 재촉, 알림 받지 않을 시간 | ✓ | ✓ |
-| 저장 목록 · 설정 (F9) | 목록·정렬·표현 상세·뜻 편집·뜻 추가. 학습 언어 순서, 언어별 레벨, 출제량(5~30), 알림 설정은 계정(DB)에 저장 | ✓ | ✓ |
-
+| 온보딩 (F0) | 학습 언어를 여러 개 고르고 언어마다 레벨을 정한다. '잘 모르겠어요'는 A1에서 시작해 자동으로 맞춘다. 이어서 저장하는 법을 보고, 자동 저장 여부와 하루 알림 횟수를 고른다. 계정은 마지막 '시작하기'에서 만든다. | ✓ | ✓ |
+| 텍스트 공유 (F1) | Safari 등에서 문장을 골라 공유하고 PQRST를 누른다. 300자 이하 한 문장은 바로 보내고 "보냈어요"를 띄운 뒤 닫힌다. 더 길면 시트 안에서 문장을 고르거나 직접 고친다. | ✓ | ✓ |
+| 스크린샷 공유 (F2) | 사진 앱에서 원하면 크롭이나 마크업을 하고 공유한다. 이미지를 통째로 분석한다. | ✓ | ✓ |
+| 앱 안 추가 | 홈 입력칸에 문장을 붙여넣거나 사진을 추가한다. | ✓ | ✓ |
+| AI 분석·검토 (F5) | 분석 중, 완료, 실패, 중복 상태를 보여 준다. 실패하면 다시 시도할 수 있다. 추천 표현과 원문 뜻만 기본으로 체크된다. 쉬운 단어는 접혀 있다. 뜻을 고치거나 표현을 직접 입력할 수 있고, 직접 입력하면 AI가 뜻을 채운다. 분석이 끝나면 홈 탭에 배지가 붙는다. | ✓ | ✓ |
+| 재저장 (F7) | 이미 있는 표현이면 "이미 저장된 표현이에요.", 새 뜻이면 "새 뜻이 추가됐어요"를 띄운다. 문맥 추가와 복습 일정 조정은 서버가 한다. | ✓ | ✓ |
+| 오늘의 퀴즈 (F6) | 플래시카드(자가 평가), 빈칸, 작문. 악센트, 띄어쓰기, 가나, 병음 성조만 다르면 정답으로 보고 올바른 표기를 보여 준다. 결과 화면은 "오늘 푼 문제 N개 · 만든 문장 N개"와 연속 학습일이다. | ✓ | ✓ |
+| 복습 알림 (F8) | 로컬 알림. 하루 횟수, 방해 금지 시간, Streak 알림만 정하면 시각은 최근 학습 시간대로 정해진다. | ✓ | ✓ |
+| 저장 목록·설정 (F9) | 목록, 정렬, 표현 상세, 뜻 편집·추가·삭제. 학습 언어 순서, 언어별 레벨, 하루 문제 개수(5~30), 알림 설정은 계정(DB)에 저장한다. | ✓ | ✓ |
 
 ## 준비물
 
 - Node.js 22, npm
-- [Supabase CLI](https://supabase.com/docs/guides/local-development) (로컬 백엔드를 띄울 때만), Docker
-- iOS: macOS + Xcode(iOS 시뮬레이터), CocoaPods
-- Android: Android Studio(SDK · 에뮬레이터) + JDK 17, 또는 Expo 계정(EAS 클라우드 빌드)
+- [Supabase CLI](https://supabase.com/docs/guides/local-development)와 Docker. 로컬 백엔드를 띄울 때만 필요하다.
+- iOS: macOS, Xcode(iOS 시뮬레이터), CocoaPods
+- Android: Android Studio(SDK, 에뮬레이터)와 JDK 17. 또는 EAS 클라우드 빌드용 Expo 계정
 
-항상 개발 빌드(`expo run:*`)로 실행합니다. `ios/`·`android/`는 생성물이라 커밋하지 않습니다.
+항상 개발 빌드(`expo run:*`)로 실행한다. `ios/`, `android/`는 생성물이라 커밋하지 않는다.
 
 ## 개발 환경 변수 (`.env`, `.env.local`)
 
 ```bash
 cd apps/mobile
 npm install
-cp .env.example .env               # 필수 — 팀 공통 값이 이미 들어 있음
-cp .env.local.example .env.local   # 선택 — 사람마다 다른 값
+cp .env.example .env               # 필수. 팀 공통 값이 이미 들어 있음
+cp .env.local.example .env.local   # 선택. 사람마다 다른 값
 ```
 
-두 파일 모두 git에 올라가지 않습니다(`*.example`만 커밋). `.env.local`이 `.env`보다 우선합니다. 
-값을 바꾼 뒤에는 Metro를 캐시 없이 다시 켭니다: `npx expo start -c`
+두 파일 모두 git에 올라가지 않는다. `*.example`만 커밋한다. `.env.local`이 `.env`보다 우선한다.
+값을 바꾼 뒤에는 Metro를 캐시 없이 다시 켠다: `npx expo start -c`
 
-### `apps/mobile/.env` — 앱이 붙을 Supabase (팀 공통)
+### `apps/mobile/.env`: 앱이 붙을 Supabase (팀 공통)
 
 | 키 | 값 |
 | --- | --- |
 | `EXPO_PUBLIC_SUPABASE_URL` | Supabase 프로젝트 URL |
 | `EXPO_PUBLIC_SUPABASE_PUBLISHABLE_KEY` | publishable 키 (`sb_publishable_…`) |
 
-- `.env.example`에 클라우드 dev 프로젝트 값이 그대로 들어 있어서 복사만 하면 됩니다. 둘 다 앱 번들에 들어가는 공개값입니다.
-- **로컬 Supabase**에 붙이려면 레포 루트에서:
+- `.env.example`에 클라우드 dev 프로젝트 값이 들어 있어서 복사만 하면 된다. 둘 다 앱 번들에 들어가는 공개값이다.
+- 로컬 Supabase에 붙이려면 레포 루트에서 아래를 실행한다.
   ```bash
   supabase start                              # 마이그레이션 자동 적용
   ./apps/mobile/scripts/write-local-env.sh    # supabase status 값으로 apps/mobile/.env를 덮어씀
   supabase functions serve                    # Edge Functions (다른 터미널)
   ```
-- secret 키(`sb_secret_…`)는 절대 `EXPO_PUBLIC_*`로 넣지 않습니다.
+- secret 키(`sb_secret_…`)는 절대 `EXPO_PUBLIC_*`로 넣지 않는다.
 
-### `apps/mobile/.env.local` — 사람마다 다른 값 (선택)
+### `apps/mobile/.env.local`: 사람마다 다른 값 (선택)
 
 | 키 | 용도 |
 | --- | --- |
-| `EXPO_PUBLIC_DEV_EMAIL`, `EXPO_PUBLIC_DEV_PASSWORD` | 개발용 고정 계정. 있으면 익명 대신 이 계정으로 로그인 → 시뮬레이터를 지우거나 다시 설치해도 같은 사용자·기록 |
-| `APPLE_TEAM_ID` | iOS 서명 팀(Xcode → Settings → Accounts → Personal Team의 10자리 Team ID). 없으면 prebuild 뒤 Xcode에서 매번 Team을 다시 골라야 함 |
+| `EXPO_PUBLIC_DEV_EMAIL`, `EXPO_PUBLIC_DEV_PASSWORD` | 개발용 고정 계정. 있으면 익명 대신 이 계정으로 로그인한다. 시뮬레이터를 지우거나 다시 설치해도 같은 사용자와 기록이 남는다. |
+| `APPLE_TEAM_ID` | iOS 서명 팀. Xcode → Settings → Accounts → Personal Team에서 10자리 Team ID를 본다. 없으면 prebuild 뒤 Xcode에서 매번 Team을 다시 골라야 한다. |
 
-개발용 계정 만들기(사람마다 하나, 이메일 인증 없이):
+개발용 계정은 사람마다 하나씩, 이메일 인증 없이 만든다.
 
 ```bash
-# 레포 루트에서 — 비밀번호는 실행 중에 물음. secret 키는 환경변수 SUPABASE_URL·SUPABASE_SECRET_KEY 또는 ../PQRST_admin/.env.local에서 읽음
+# 레포 루트에서. 비밀번호는 실행 중에 묻는다.
+# secret 키는 환경변수 SUPABASE_URL, SUPABASE_SECRET_KEY 또는 ../PQRST_admin/.env.local에서 읽는다.
 ./supabase/scripts/create-dev-user.sh <이메일>
 ```
 
-또는 Supabase 대시보드 → Authentication → Users → Add user (**Auto Confirm User** 체크).
+Supabase 대시보드 → Authentication → Users → Add user에서 만들어도 된다. 이때 Auto Confirm User를 체크한다.
 
-> `EXPO_PUBLIC_DEV_*`는 번들에 들어갑니다. `.env.local`은 EAS 빌드에 올라가지 않지만, 이 파일이 있는 채로 `expo export` 배포는 하지 마세요.
+> `EXPO_PUBLIC_DEV_*`는 번들에 들어간다. `.env.local`은 EAS 빌드에 올라가지 않지만, 이 파일이 있는 채로 `expo export` 배포는 하지 않는다.
 
-### `supabase/functions/.env` — 로컬 Edge Functions (팀 공통 비밀값)
+### `supabase/functions/.env`: 로컬 Edge Functions (팀 공통 비밀값)
 
 ```bash
 cp supabase/functions/.env.example supabase/functions/.env
@@ -89,21 +90,21 @@ cp supabase/functions/.env.example supabase/functions/.env
 
 | 키 | 용도 |
 | --- | --- |
-| `ANTHROPIC_API_KEY` | 로컬 `supabase functions serve`의 분석·채점. 팀 안에서만 전달. 없으면 분석이 "분석 서버 설정이 안 돼 있어요"로 실패(직접 입력 저장은 가능) |
+| `ANTHROPIC_API_KEY` | 로컬 `supabase functions serve`에서 분석과 채점에 쓴다. 팀 안에서만 전달한다. 없으면 분석이 "분석 서버 설정이 안 돼 있어요"로 실패한다. 직접 입력 저장은 된다. |
 
-클라우드 dev 프로젝트를 쓸 때는 필요 없습니다(클라우드 함수는 `supabase secrets`에 이미 설정됨).
+클라우드 dev 프로젝트를 쓸 때는 필요 없다. 클라우드 함수에는 `supabase secrets`로 이미 설정돼 있다.
 
-### 실행할 때 붙이는 값 — `APP_VARIANT`
+### 실행할 때 붙이는 값: `APP_VARIANT`
 
-무료 Apple Personal Team은 사람마다 번들 ID를 따로 써야 해서, env 파일이 아니라 실행 명령에 붙입니다.
+무료 Apple Personal Team은 사람마다 번들 ID를 따로 써야 한다. 그래서 env 파일이 아니라 실행 명령에 붙인다.
 
 ```
 APP_VARIANT=<이름>  →  번들 ID com.pqrst.app.<이름>, App Group group.com.pqrst.app.<이름>
 ```
 
-빼면 `dev`, `production`이면 접미사 없는 `com.pqrst.app`입니다(`app.config.ts`).
+빼면 `dev`가 된다. `production`이면 접미사 없는 `com.pqrst.app`이다(`app.config.ts`).
 
-## iOS 설치 · 빌드
+## iOS 설치·빌드
 
 ### 시뮬레이터
 
@@ -112,32 +113,32 @@ cd apps/mobile
 APP_VARIANT=<이름> npx expo run:ios
 ```
 
-앱과 공유 확장(`targets/share/`)이 같이 빌드됩니다. 온보딩 첫 화면("어떤 언어를 배우고 있나요?")이 뜨면 서버 연결까지 된 것입니다.
+앱과 공유 확장(`targets/share/`)이 같이 빌드된다. 온보딩 첫 화면("어떤 언어를 배우고 있나요?")이 뜨면 서버 연결까지 된 것이다.
 
-공유 확장 쓰기:
-1. 앱을 한 번 열어야 확장이 쓸 토큰이 App Group에 생깁니다.
-2. Safari에서 문장 선택 → 공유 → **표현 저장** (처음엔 공유 시트 맨 끝 "더 보기"에서 켜기)
-3. 스크린샷: Mac 이미지 파일을 시뮬레이터에 끌어다 놓기 → 사진 앱 → 공유 → 표현 저장
+공유 확장 쓰기
+1. 앱을 한 번 열어야 확장이 쓸 토큰이 App Group에 생긴다.
+2. Safari에서 문장을 골라 공유하고 PQRST를 누른다. 처음에는 공유 시트 맨 끝 "더 보기"에서 켜야 한다.
+3. 스크린샷은 Mac 이미지 파일을 시뮬레이터에 끌어다 놓은 뒤 사진 앱에서 공유한다.
 
 ### 실기기 (iPhone, 무료 Personal Team)
 
 ```bash
 cd apps/mobile
-# .env.local에 APPLE_TEAM_ID를 먼저 넣어 둠
+# .env.local에 APPLE_TEAM_ID를 먼저 넣어 둔다
 APP_VARIANT=<이름> npx expo run:ios --device <UDID> --configuration Release   # Release라 Mac·Metro 없이 동작
 ```
 
-- 아이폰 설정 → 일반 → VPN 및 기기 관리 → 개발자 앱 신뢰
-- 무료 계정 프로비저닝 프로필은 **7일마다 만료** → 다시 설치
-- 빌드 중 키체인 암호 창이 계속 뜨면: `security set-key-partition-list -S apple-tool:,apple:,codesign: -s ~/Library/Keychains/login.keychain-db` (Mac 로그인 암호 입력)
+- 아이폰 설정 → 일반 → VPN 및 기기 관리에서 개발자 앱을 신뢰한다.
+- 무료 계정 프로비저닝 프로필은 7일마다 만료된다. 그때 다시 설치한다.
+- 빌드 중 키체인 암호 창이 계속 뜨면 `security set-key-partition-list -S apple-tool:,apple:,codesign: -s ~/Library/Keychains/login.keychain-db`를 실행하고 Mac 로그인 암호를 넣는다.
 
-TestFlight·App Store 배포는 유료 계정이 필요해서 하지 않습니다(`eas.json`의 `production` 프로필만 남겨 둠).
+TestFlight와 App Store 배포는 유료 계정이 필요해서 하지 않는다. `eas.json`에 `production` 프로필만 남겨 두었다.
 
-## Android 설치 · 빌드
+## Android 설치·빌드
 
-Android에는 공유 시트가 없습니다. 홈 화면에서 앱 안 추가로 저장하고, 로컬 알림은 동작합니다(Android 13+는 온보딩 알림 단계에서 권한 요청).
+Android는 다른 앱의 공유 시트와 텍스트 선택 메뉴 'PQRST에 저장'으로 받는다. 홈 화면의 앱 안 추가도 된다. 로컬 알림도 동작하고, Android 13 이상은 온보딩 알림 단계에서 권한을 요청한다.
 
-### APK 받기 (EAS 클라우드 빌드) — 배포용
+### APK 받기 (EAS 클라우드 빌드, 배포용)
 
 ```bash
 npm install -g eas-cli
@@ -146,23 +147,23 @@ cd apps/mobile
 eas build -p android --profile preview           # APK, APP_VARIANT=preview
 ```
 
-빌드가 끝나면 나오는 링크(또는 QR)를 Android 기기에서 열어 APK를 설치합니다(출처를 알 수 없는 앱 설치 허용 필요). 무료 플랜이라 대기열이 있을 수 있습니다.
+빌드가 끝나면 나오는 링크나 QR을 Android 기기에서 열어 APK를 설치한다. 출처를 알 수 없는 앱 설치를 허용해야 한다. 무료 플랜이라 대기열이 있을 수 있다.
 
-> **EAS 빌드에는 `.env`가 올라가지 않습니다**(`.gitignore` 대상). 처음 한 번, `.env.example`의 공개값 두 개를 EAS 환경변수(preview 환경)에 넣어 두세요. 안 넣으면 앱이 "서버에 연결하지 못했어요"로 멈춥니다.
+> EAS 빌드에는 `.env`가 올라가지 않는다(`.gitignore` 대상). 처음 한 번 `.env.example`의 공개값 두 개를 EAS 환경변수(preview 환경)에 넣어 둔다. 안 넣으면 앱이 "서버에 연결하지 못했어요"에서 멈춘다.
 > ```bash
 > eas env:create --environment preview --visibility plaintext --name EXPO_PUBLIC_SUPABASE_URL --value <.env.example의 값>
 > eas env:create --environment preview --visibility plaintext --name EXPO_PUBLIC_SUPABASE_PUBLISHABLE_KEY --value <.env.example의 값>
 > ```
-> secret 키는 넣지 않습니다. `internal` 배포 프로필은 기본으로 preview 환경을 씁니다.
+> secret 키는 넣지 않는다. `internal` 배포 프로필은 기본으로 preview 환경을 쓴다.
 
-### 로컬 개발 빌드 (에뮬레이터 · USB 기기)
+### 로컬 개발 빌드 (에뮬레이터, USB 기기)
 
 ```bash
 cd apps/mobile
 APP_VARIANT=<이름> npx expo run:android          # Android Studio 에뮬레이터를 켜 두거나 USB 디버깅 기기 연결
 ```
 
-에뮬레이터에서 로컬 Supabase(`127.0.0.1`)에 붙으려면 `.env`의 URL을 `http://10.0.2.2:54321`로 바꾸거나 클라우드 dev 값을 쓰세요.
+에뮬레이터에서 로컬 Supabase(`127.0.0.1`)에 붙으려면 `.env`의 URL을 `http://10.0.2.2:54321`로 바꾼다. 아니면 클라우드 dev 값을 쓴다.
 
 ## 확인 명령
 
@@ -179,9 +180,9 @@ npm run gen:types     # supabase start 상태에서 DB 타입 → src/lib/databa
 ```
 apps/mobile/          Expo 앱 (src/app 화면, targets/share iOS 공유 확장)
 supabase/migrations/  DB 마이그레이션 (docs/schema.md를 따름)
-supabase/functions/   Edge Functions: capture · analyze · confirm · define · grade (+ _shared/prompts)
+supabase/functions/   Edge Functions: capture, analyze, confirm, define, grade, sense-items (+ _shared/prompts)
 supabase/scripts/     개발용 계정 만들기, 스모크 테스트
-docs/                 plan · schema · questions
+docs/                 plan, schema, questions
 ```
 
-비밀값(`.env*`, 키, 토큰)은 커밋하지 않습니다. `main`에 직접 푸시하지 않고 브랜치 → PR로 작업합니다.
+비밀값(`.env*`, 키, 토큰)은 커밋하지 않는다. `main`에 직접 푸시하지 않고 브랜치를 만들어 PR로 작업한다.

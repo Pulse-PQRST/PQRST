@@ -1,0 +1,69 @@
+// 검토 상세의 원문 카드 — 텍스트 또는 스크린샷 + 문장 번역 + '출처 · 시간'
+//   스크린샷은 누르면 전체 화면 확대, 상세 화면이 허락하면(RecropCtx) '인식 영역 다시 지정' 링크
+import { Image } from 'expo-image';
+import { createContext, useContext, useEffect, useState } from 'react';
+import { ActivityIndicator, Pressable, StyleSheet, View } from 'react-native';
+
+import { ZoomViewer } from '@/components/ImageTools';
+import { Card, T, useColors } from '@/components/ui';
+import { sourceLabel } from '@/lib/library';
+import { type Capture, imageUrl, relativeTime } from '@/lib/review';
+
+/** 원문 카드의 '인식 영역 다시 지정' — 상세 화면이 정한 동작 (검토가 끝나지 않은 스크린샷일 때만) */
+export const RecropCtx = createContext<((uri: string) => void) | null>(null);
+
+/** 원문 카드 (회색) + 문장 번역 + '출처 · 시간' */
+export function SourceCard({ capture }: { capture: Capture }) {
+  const c = useColors();
+  const [uri, setUri] = useState<string | null>(null);
+  const [zoom, setZoom] = useState(false);
+  const openCrop = useContext(RecropCtx);
+  // 문장 번역 (extract_v2 contexts[].translation) — 후보마다 붙어 오니 겹치지 않게 순서대로
+  const translations = [
+    ...new Set(capture.candidates.map((x) => x.context_translation).filter((t): t is string => !!t)),
+  ];
+  useEffect(() => {
+    if (capture.image_path) imageUrl(capture.image_path).then(setUri);
+  }, [capture.image_path]);
+  const source = capture.source_app && capture.source !== 'share_text' ? capture.source_app : sourceLabel(capture.source);
+  return (
+    <View style={{ gap: 8 }}>
+      <Card tone="fill">
+        {capture.image_path ? (
+          uri ? (
+            // 누르면 전체 화면 + 두 손가락 확대
+            <Pressable onPress={() => setZoom(true)} accessibilityRole="imagebutton" accessibilityLabel="스크린샷 크게 보기">
+              <Image source={{ uri }} style={styles.image} contentFit="contain" />
+            </Pressable>
+          ) : (
+            <ActivityIndicator />
+          )
+        ) : (
+          <T v="body">{capture.raw_text}</T>
+        )}
+        {translations.length > 0 && (
+          <T v="sub" style={{ color: c.sub }}>
+            {translations.join(' ')}
+          </T>
+        )}
+      </Card>
+      <View style={{ flexDirection: 'row', alignItems: 'center' }}>
+        <T v="tiny" style={{ flex: 1 }}>
+          {source} · {relativeTime(capture.created_at)}
+        </T>
+        {uri && openCrop && (
+          <Pressable onPress={() => openCrop(uri)} accessibilityRole="button" hitSlop={10}>
+            <T v="meta" style={{ color: c.text, textDecorationLine: 'underline' }}>
+              인식 영역 다시 지정
+            </T>
+          </Pressable>
+        )}
+      </View>
+      {uri && <ZoomViewer uri={uri} visible={zoom} onClose={() => setZoom(false)} />}
+    </View>
+  );
+}
+
+const styles = StyleSheet.create({
+  image: { width: '100%', height: 240, borderRadius: 8 },
+});

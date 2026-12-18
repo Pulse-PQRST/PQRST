@@ -97,8 +97,8 @@ export default function Home() {
   const studiedToday = profile.last_study_date === localDate();
   // 저장한 표현이 하나도 없는 처음 쓰는 사람 — '오늘은 쉬어요' 대신 저장부터 안내
   const firstTime = recent !== null && recent.length === 0 && !studiedToday;
-  // 고를 표현이 남은 캡처 (분석 실패·자동 저장 확인은 빼고 '고르기'만)
-  const toPick = captures.filter((x) => inboxState(x) === 'pending').length;
+  // 고를 표현이 남은 지금 언어 캡처 (분석 실패·자동 저장 확인은 빼고 '고르기'만) — 오늘 퀴즈도 지금 언어만이라
+  const toPick = captures.filter((x) => x.lang === profile.target_lang && inboxState(x) === 'pending').length;
 
   const startQuiz = async () => {
     if (profile.review_reminder && toPick > 0) {
@@ -189,7 +189,7 @@ export default function Home() {
           </View>
           <View style={{ gap: 8, marginTop: 16 }}>
             {quiz && !quiz.total && recent !== null && recent.length > 0 ? (
-              // 오늘 복습할 카드가 없어도 더 풀 수 있게 (피드백 3번, Anki 맞춤 공부)
+              // 오늘 복습할 카드가 없어도 기한 전 카드로 더 풀 수 있게 (Anki 맞춤 공부처럼)
               <Button title="추가 학습하기" onPress={() => router.push({ pathname: '/quiz', params: { mode: 'extra' } })} />
             ) : (
               <Button title="학습 시작" disabled={!quiz?.total} onPress={startQuiz} />

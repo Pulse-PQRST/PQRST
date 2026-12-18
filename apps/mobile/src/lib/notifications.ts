@@ -1,5 +1,5 @@
 // F8 복습 알림 — expo-notifications 로컬 예약 (iOS 무료 계정은 원격 푸시 불가)
-//   12/17 개편 (피드백 9·10번): 사용자는 '하루 알림 횟수'(2~5)·'방해 금지 시간'·'Streak 지키기 알림'만 정하고
+//   사용자는 하루 알림 횟수(2~5), 방해 금지 시간, Streak 지키기 알림만 정하고
 //   시각은 최근 14일 학습 시작 시각으로 앱이 계산한다 (notify-plan.ts, 순수 함수)
 //   8-1 일반: "○○, 기억나시나요? 지금 복습하러 가기" (앞으로 7일, 회차마다 다른 표현)
 //   Streak: 21:00 · 22:30 · 23:30 (Streak 3일 이상, 오늘 목표를 아직 못 채웠을 때)
@@ -66,14 +66,16 @@ export async function recentStudyStarts(): Promise<number[]> {
   return [...first.values()];
 }
 
-/** 지금 기한이 지난 카드 수 (밀린 복습 30장 이상이면 학습한 날에도 한 번) — 지운 뜻·표현은 빼고 */
-async function dueCount(): Promise<number> {
+/** 지금 언어에서 기한이 지난 카드 수 (밀린 복습 30장 이상이면 학습한 날에도 한 번) — today_quiz와 같은 범위, 지운 뜻·표현은 빼고 */
+async function dueCount(lang: string | null): Promise<number> {
+  if (!lang) return 0;
   const { count } = await supabase
     .from('cards')
-    .select('id, senses!inner(deleted_at, expressions!inner(deleted_at))', { count: 'exact', head: true })
+    .select('id, senses!inner(deleted_at, expressions!inner(deleted_at, lang))', { count: 'exact', head: true })
     .lte('due', new Date().toISOString())
     .is('senses.deleted_at', null)
-    .is('senses.expressions.deleted_at', null);
+    .is('senses.expressions.deleted_at', null)
+    .eq('senses.expressions.lang', lang);
   return count ?? 0;
 }
 
@@ -91,6 +93,7 @@ export async function reschedule(p: {
   settings: NotificationSettings;
   streak: number;
   lastStudyDate: string | null;
+  targetLang: string | null;
 }): Promise<number> {
   const mine = ++generation;
   const stale = () => mine !== generation;
@@ -107,7 +110,7 @@ export async function reschedule(p: {
   const studiedToday = p.lastStudyDate === localDate();
   const [dailyStarts, due, expressions] = await Promise.all([
     recentStudyStarts(),
-    studiedToday ? dueCount() : Promise.resolve(0),
+    studiedToday ? dueCount(p.targetLang) : Promise.resolve(0),
     upcomingExpressions(),
   ]);
   const plan = planNotifications({
@@ -148,10 +151,16 @@ export function useNotificationSync() {
     settings: profile.notification_settings,
     streak: profile.streak_days,
     lastStudyDate: profile.last_study_date,
+    targetLang: profile.target_lang,
   });
 
   useEffect(() => {
-    const p = JSON.parse(key) as { settings: NotificationSettings; streak: number; lastStudyDate: string | null };
+    const p = JSON.parse(key) as {
+      settings: NotificationSettings;
+      streak: number;
+      lastStudyDate: string | null;
+      targetLang: string | null;
+    };
     const run = () => {
       reschedule(p)
         .then((n) => {

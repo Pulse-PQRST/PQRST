@@ -1,6 +1,6 @@
-// 스크린샷 보기·자르기 — 검토 상세(5-2)에서 씀. iOS·Android 같은 동작 (12/17)
-//   ZoomViewer: 전체 화면, 두 손가락 확대(1~4배)·확대한 채 끌기·두 번 탭 확대/원래대로 (전엔 iOS만 ScrollView 확대)
-//   CropScreen: 인식할 영역 다시 지정 (피드백 4번) — 네 모서리를 끌어 영역을 정하고, 가운데를 끌면 영역이 옮겨짐
+// 스크린샷 보기·자르기. 검토 상세(5-2)에서 쓰고, iOS와 Android가 같게 동작한다
+//   ZoomViewer: 전체 화면. 두 손가락으로 1~4배 확대, 확대한 채 끌기, 두 번 탭하면 확대/원래대로
+//   CropScreen: 인식할 영역 다시 지정. 네 모서리를 끌어 영역을 정하고, 가운데를 끌면 영역이 옮겨진다
 //   제스처는 gesture-handler v3 hooks + reanimated (DragList·StepSlider와 같은 방식). Modal 안이라 RootView로 감쌈
 import { Image } from 'expo-image';
 import { ImageManipulator } from 'expo-image-manipulator';
@@ -78,6 +78,17 @@ export function ZoomViewer({ uri, visible, onClose }: { uri: string; visible: bo
     },
   });
   const gesture = useSimultaneousGestures(pinch, pan, doubleTap);
+  // 닫으면 확대·이동을 처음으로 — 다시 열 때 전체가 보이게
+  useEffect(() => {
+    if (!visible) {
+      scale.set(1);
+      savedScale.set(1);
+      tx.set(0);
+      ty.set(0);
+      savedTx.set(0);
+      savedTy.set(0);
+    }
+  }, [visible, scale, savedScale, tx, ty, savedTx, savedTy]);
   const style = useAnimatedStyle(() => ({
     transform: [{ translateX: tx.get() }, { translateY: ty.get() }, { scale: scale.get() }],
   }));

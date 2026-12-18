@@ -1,12 +1,14 @@
-// 추출 프롬프트 v3 — analyze가 1번 호출할 때 쓴다 (12/17, 4차 피드백)
-//   v2와 다른 점 (이 두 가지만 — 추출 품질 개선(questions.md '추출 품질')은 팀원 담당으로 따로)
+// 추출 프롬프트 v3. analyze가 캡처마다 한 번 호출한다
+//   v2에서 바뀐 점은 아래 두 가지뿐이다. 추출 품질 개선(questions.md '추출 품질')은 다음 버전에서 따로 한다
 //     - 언어 자동 인식: 지금 고른 학습 언어와 관계없이 입력의 언어(en·es·ja·zh)를 알아내서 그 언어로 추출.
 //       학습자 레벨은 언어마다 줌. 지원하지 않는 언어면 language = "other" + 빈 목록
 //     - 첫 글자 소문자: 문장 첫머리라서 대문자인 표현은 소문자로 (고유명사·I·약어처럼 꼭 대문자인 것은 그대로).
 //       후보마다 proper_noun을 받아 코드(lowerInitial)가 한 번 더 맞춘다
 // 프롬프트를 바꾸면 버전을 올리고 새 파일로 (captures.prompt_version·llm_calls.prompt_version에 남음)
 import { nullable } from "../anthropic.ts";
-import { LANG_NAMES } from "./extract_v1.ts";
+import { cleanGrammar, type Grammar, LANG_NAMES, LEVELS } from "./common.ts";
+
+export type { Grammar };
 
 export const PROMPT_VERSION = "extract-v3";
 
@@ -172,10 +174,6 @@ export const SCHEMA = {
 // ---------------------------------------------------------------------------
 // 출력 검사 — 스키마를 지켜도 내용 규칙(개수, in_context 1개, 아는 sense_id만, context_id, ja·zh 읽기)은 코드로 한 번 더
 // ---------------------------------------------------------------------------
-export type Grammar = Partial<
-  Record<"gender" | "article" | "plural" | "verb_class" | "adj_class" | "measure_word", string>
->;
-
 export interface SenseOut {
   meaning: string;
   reading: string | null;
@@ -207,24 +205,11 @@ export interface ExtractOutput {
   warnings: string[];
 }
 
-const LEVELS = ["A1", "A2", "B1", "B2", "C1", "C2"];
 const KINDS = ["word", "phrase", "idiom"] as const;
-const GRAMMAR_KEYS = ["gender", "article", "plural", "verb_class", "adj_class", "measure_word"] as const;
 const str = (v: unknown): string => (typeof v === "string" ? v.trim() : "");
 const optStr = (v: unknown): string | null => (typeof v === "string" && v.trim() ? v.trim() : null);
 const KANA_ONLY = /^[\p{Script=Hiragana}\p{Script=Katakana}ー]+$/u;
 const toHira = (s: string) => s.replace(/[ァ-ヶ]/g, (ch) => String.fromCharCode(ch.charCodeAt(0) - 0x60));
-
-function cleanGrammar(v: unknown): Grammar {
-  const out: Grammar = {};
-  if (!v || typeof v !== "object") return out;
-  for (const k of GRAMMAR_KEYS) {
-    const x = optStr((v as Record<string, unknown>)[k]);
-    if (x) out[k] = x;
-  }
-  if (out.gender && !["m", "f", "n"].includes(out.gender)) delete out.gender;
-  return out;
-}
 
 /**
  * 문장 첫머리라서 대문자인 첫 글자를 소문자로 (Ostensibly → ostensibly).
@@ -232,11 +217,14 @@ function cleanGrammar(v: unknown): Grammar {
  */
 export function lowerInitial(s: string, lang: string, properNoun: boolean): string {
   if (properNoun || !s) return s;
-  const [first, second = ""] = [...s];
-  if (first === first.toLowerCase()) return s;
+  // 앞의 문장부호(¿ ¡ " ' ( 등)는 건너뛰고 첫 글자를 봄 — ¿Qué tal → ¿qué tal
+  const lead = s.match(/^[^\p{L}\p{N}]*/u)?.[0] ?? "";
+  const rest = s.slice(lead.length);
+  const [first = "", second = ""] = [...rest];
+  if (!first || first === first.toLowerCase()) return s;
   if (second && second !== second.toLowerCase() && second === second.toUpperCase()) return s; // 약어 (NASA, TV)
-  if (lang === "en" && /^I(?=$|[\s'’])/u.test(s)) return s;
-  return first.toLowerCase() + s.slice(first.length);
+  if (lang === "en" && /^I(?=$|[\s'’])/u.test(rest)) return s;
+  return lead + first.toLowerCase() + rest.slice(first.length);
 }
 
 /**

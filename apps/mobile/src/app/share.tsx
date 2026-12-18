@@ -1,4 +1,4 @@
-// Android 공유 받기 화면 (F1·F2, 피드백 1·7번) — iOS 공유 시트(targets/share/ShareSheet.tsx)와 같은 규칙
+// Android 공유 받기 화면 (F1·F2). 규칙은 iOS 공유 시트(targets/share/ShareSheet.tsx)와 같다
 //   텍스트 1문장·300자 이하 → 바로 보냄 → "보냈어요" → 원래 앱으로
 //   2문장 이상이거나 300자 초과 → 문장 고르기(눌러서 선택, 300자 이하면 전체 선택) · '직접 고치기' → 편집창
 //   사진 한 장 → 줄여서 바로 보냄 (2-4 '문질러 선택' 없음)
@@ -47,11 +47,23 @@ export default function ShareScreen() {
     !shared.payload ? { kind: 'edit' } : shared.select ? { kind: 'select' } : { kind: 'sending' },
   );
   const pickedText = joinSentences(shared.sentences.filter((_, i) => picked[i]));
+  // 보내는 중에 취소·뒤로 가기로 화면이 닫히면 결과가 와도 아무것도 안 함
+  //   (안 그러면 900ms 뒤 router.back()·returnToSourceApp()이 그때 맨 위 화면을 닫고 앱을 뒤로 보냄)
+  const gone = useRef(false);
+  useEffect(
+    () => () => {
+      gone.current = true;
+    },
+    [],
+  );
 
   const done = (r: CaptureResult, resend: () => void) => {
+    if (gone.current) return;
     if (r.ok) {
       setPhase({ kind: 'sent' });
       setTimeout(() => {
+        if (gone.current) return;
+        gone.current = true;
         router.back();
         returnToSourceApp();
       }, AUTO_CLOSE_MS);
@@ -85,6 +97,7 @@ export default function ShareScreen() {
   }, []);
 
   const cancel = () => {
+    gone.current = true;
     logEvent('share_cancelled', { phase: phase.kind });
     router.back();
     returnToSourceApp();
