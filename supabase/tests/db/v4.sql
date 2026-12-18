@@ -156,7 +156,7 @@ reset role;
 select pg_temp.check('no due cards left → goal met even under quiz_size',
   (:'r3'::jsonb ->> 'goal_met')::boolean and (:'r3'::jsonb ->> 'streak_days')::int = 2);
 
--- 20261218130000_streak_needs_solve: 기한 카드가 없어도 그날 한 문제도 안 풀었으면(건너뛰기만) 미달
+-- 20261218140000_streak_needs_solve: 기한 카드가 없어도 그날 한 문제도 안 풀었으면(건너뛰기만) 미달
 insert into public.quiz_sessions (id, user_id, local_date) values
   ('5e000000-0000-0000-0000-000000000005', 'aaaaaaaa-0000-0000-0000-000000000001', current_date + 1);
 set local role authenticated;

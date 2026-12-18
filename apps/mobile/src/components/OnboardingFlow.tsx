@@ -7,7 +7,7 @@ import { type ReactNode, useState } from 'react';
 import { Platform, Pressable, StyleSheet, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
-import { EmailCodeForm } from '@/components/EmailLink';
+import { EmailPasswordForm } from '@/components/EmailLink';
 import { DailyCountSlider } from '@/components/NotificationSheets';
 import { SaveGuide } from '@/components/SaveGuide';
 import {
@@ -199,9 +199,9 @@ export function OnboardingFlow({
       </Page>
       {allowRestore && (
         <Sheet visible={restore} onClose={() => setRestore(false)} title="이메일로 불러오기">
-          <T v="text">이메일을 연결해 둔 기록으로 들어와요. 메일로 받은 6자리 코드를 입력해 주세요.</T>
+          <T v="text">이메일을 연결해 둔 기록으로 들어와요. 연결할 때 정한 이메일과 비밀번호를 입력해 주세요.</T>
           {/* 성공하면 세션이 바뀌어 루트가 그 계정의 화면으로 바꾼다 */}
-          <EmailCodeForm mode="login" onDone={() => setRestore(false)} />
+          <EmailPasswordForm mode="login" onDone={() => setRestore(false)} />
         </Sheet>
       )}
     </>

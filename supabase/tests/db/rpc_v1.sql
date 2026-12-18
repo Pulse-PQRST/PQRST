@@ -193,7 +193,7 @@ insert into quiz_sessions (id, local_date) values ('5e550000-0000-0000-0000-0000
 select (public.complete_quiz_session('5e550000-0000-0000-0000-000000000002') ->> 'streak_days')::int as s_same \gset
 insert into quiz_sessions (id, local_date) values ('5e550000-0000-0000-0000-000000000003', date '2026-12-14');
 insert into quiz_sessions (id, local_date) values ('5e550000-0000-0000-0000-000000000004', date '2026-12-17');
--- 그날 한 문제는 풀어야 달성 (20261218130000_streak_needs_solve) — 12/14 · 12/17 세션에 하나씩
+-- 그날 한 문제는 풀어야 달성 (20261218140000_streak_needs_solve) — 12/14 · 12/17 세션에 하나씩
 reset role;
 insert into public.review_logs (card_id, user_id, session_id, rating, judged_by)
 select :'card1', 'aaaaaaaa-0000-0000-0000-000000000001', s, 3, 'self'

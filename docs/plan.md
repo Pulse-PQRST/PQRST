@@ -17,19 +17,16 @@
 
 | 영역 | 상태 |
 | --- | --- |
-| DB | 마이그레이션 10개(`schema.md` 표). 클라우드에는 v3와 admin view까지 있다. `evaluate_level_no_temp`, `admin_views_v2`는 `supabase db push` 확인이 필요하고, v4와 `capture_stats_stuck`은 아직 없다. |
-| Edge Functions | `capture`, `analyze`, `confirm`, `grade`, `define`은 12/14 클라우드 배포. 새 함수 `sense-items`와 analyze(extract_v3, 재인식), grade(zh 한자), capture(JWT share_*) 변경은 아직 클라우드에 없다. |
+| DB | 마이그레이션 11개(`schema.md` 표). 클라우드에는 `capture_stats_stuck`까지 있다(12/18 push). `email_linked_users`는 아직 없다. |
+| Edge Functions | `capture`, `analyze`, `confirm`, `grade`, `define`, `sense-items`는 12/18 클라우드 배포, 원격 스모크 통과. 새 함수 `link-email`은 아직 없다. |
 | 앱 (Expo SDK 58) | F0, F1, F2, F5~F9, 앱 안 추가. 시뮬레이터와 실기기에서 확인. 실기기 QA 수정(`fix/device-qa`) 머지 |
 | 관리자 웹 | 별도 개인 레포 `HYE0NU/PQRST_admin` (Next.js 16, 개인 Vercel Hobby) |
 | 사용자 웹 | 배포 안 함. 임시 버전은 보관 레포 `HYE0NU/PQRST_web_legacy`에만 |
 | 안 함 (Should) | F3 JSON 가져오기, F4 즉석 질문, Android 분석 완료 푸시, 관리자 '다시 분석' |
 
 ### 남은 일
-- [ ] 4차 피드백(`feat/feedback-round4`) 클라우드 반영
-  - `supabase db push`(v4)
-  - `supabase functions deploy`(sense-items 포함)
-  - 대시보드 이메일 템플릿 'Magic Link', 'Change Email Address'에 `{{ .Token }}` 넣기. 내용은 `supabase/templates/`
-  - 앱 다시 빌드(expo-haptics, Android share-intent)
+- [ ] 이메일 연결(`fix/email-link-no-verify`) 클라우드 반영: `supabase db push`(`email_linked_users`), `supabase functions deploy`(`link-email`)
+- [ ] 앱 다시 빌드(expo-haptics, Android share-intent)
 - [ ] 4차 피드백 손으로 확인
   - 시뮬레이터: 온보딩, 설정 알림, 편집, 영역 다시 지정, 추가 학습
   - Android 실기기: 공유, 텍스트 선택 메뉴
@@ -122,13 +119,14 @@ F 번호는 Notion User Flow를 묶은 순서라 사용 순서와 다르다. Fig
 | `grade` | 규칙으로 채점하고, 안 되면 Haiku low로 채점한다(작문 피드백도 같이). FSRS를 계산하고 다음 AI 문제를 백그라운드로 만든다. |
 | `define` | 5-4에서 직접 입력한 표현의 뜻 1개를 만든다 (Haiku low). |
 | `sense-items` | 9-3·9-4에서 직접 추가한 뜻의 예문 문제(b·d)와 첫 AI 문제(c·e)를 만든다. |
+| `link-email` | 익명 계정에 이메일·비밀번호를 붙인다(백업). 확인 메일 없이 바로 붙인다. |
 
 - 모든 LLM 호출은 `_shared/llm.ts` 한 곳을 거친다. `llm_calls`에 토큰과 비용을 기록하고, 하루 예산 상한(`app_settings.llm_daily_budget_usd`, 기본 $1)을 넘으면 호출하지 않는다.
 - FSRS는 서버가 계산한다(ts-fsrs 5.4 고정). 앱은 카드와 채점 기록을 직접 쓸 수 없다.
 - 쓰기 규칙: 읽기는 RLS로 막는다. 쓰기는 Edge Function(service_role)과 security definer RPC가 한다. 앱이 직접 쓰는 것은 칸 단위로만 허용한다(`schema.md` §5).
 - 인증
   - 앱은 Supabase 익명 로그인을 쓴다. 계정은 온보딩 마지막 '시작하기'에서 만든다.
-  - 이메일을 연결하면 같은 user id 그대로 정식 계정이 된다. 연결은 메일로 받은 6자리 코드로 한다.
+  - 이메일과 비밀번호를 연결하면 같은 user id 그대로 정식 계정이 된다(`/link-email`). 본인 확인 메일은 보내지 않는다. 다른 기기에서는 이메일·비밀번호로 로그인한다.
   - 공유 확장은 기기마다 capture token을 쓴다. DB에는 해시만 저장한다.
   - 모든 호출에 `apikey: <publishable>` 헤더를 붙인다.
   - 모든 함수는 `verify_jwt=false`이고, 호출자는 코드에서 확인한다.
@@ -301,5 +299,6 @@ PQRST/
   - 퀴즈 빈칸 아래 번역
   - 뜻 삭제, 인식 영역 다시 지정, 실패 표시 강조, 이메일 연결(백업)
 - 12/18: Streak 알림이 방해 금지에 걸리면 방해 금지 시작 30분 전에 한 번만. 기본 방해 금지 23:00이면 22:30에 한 번
+- 12/18: 이메일 연결은 본인 확인 메일 없이 이메일·비밀번호로 한다. MVP이고 제한된 사람만 쓴다.
 - 계획과 달라진 구현: FSRS는 앱이 아니라 서버가 계산, `grade`가 작문 피드백도 같이, 공유 확장은 `expo-targets`, capture token은 App Group UserDefaults
 - 지난 상세(피드백별 원인, 작업 기록)는 git 기록의 이전 `docs/plan.md`에 있다.
