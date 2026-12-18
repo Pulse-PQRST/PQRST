@@ -3,7 +3,7 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
 
-import { joinSentences, needsSelection, splitSentences } from './sentences.ts';
+import { joinSentences, needsSelection, splitSentences, stripSharedUrls } from './sentences.ts';
 
 test('splits on . ! ? … followed by space and on newlines', () => {
   assert.deepEqual(splitSentences('I froze. Then I laughed! Why? Well…  ok'), [
@@ -36,4 +36,18 @@ test('needsSelection: 2+ sentences or over the limit', () => {
 
 test('caps at 300 sentences', () => {
   assert.equal(splitSentences('Hi. '.repeat(400)).length, 300);
+});
+
+test('stripSharedUrls: drops the source link Android apps append', () => {
+  // Chrome: 고른 문장 + 다음 줄에 출처 링크
+  const chrome = '"I froze when he said it."\n https://example.com/a#:~:text=I%20froze';
+  assert.equal(stripSharedUrls(chrome), '"I froze when he said it."');
+  assert.equal(needsSelection(stripSharedUrls(chrome), 300), false);
+  // 같은 줄 끝에 붙은 링크
+  assert.equal(stripSharedUrls('Me quedé en blanco. https://x.es/p'), 'Me quedé en blanco.');
+  // 링크뿐이면 빈 문자열 (직접 붙여넣기 화면)
+  assert.equal(stripSharedUrls('https://example.com/a'), '');
+  // 문장 중간 링크와 링크 없는 글은 그대로
+  assert.equal(stripSharedUrls('Open https://x.com now.'), 'Open https://x.com now.');
+  assert.equal(stripSharedUrls('line one\nline two'), 'line one\nline two');
 });

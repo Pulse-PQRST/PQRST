@@ -35,6 +35,23 @@ export function splitSentences(text: string): string[] {
   return out;
 }
 
+const URL_LINE = /^\s*https?:\/\/\S+\s*$/i;
+const TRAILING_URL = /\s+https?:\/\/\S+\s*$/i;
+
+/**
+ * Android 공유 글에 붙어 오는 출처 링크 떼기 (Chrome 등은 고른 문장 뒤 줄에 페이지 URL을 붙임)
+ *   링크만 있는 줄과 글 맨 끝에 붙은 링크만 뗀다. 문장 중간 링크는 둔다. 링크뿐이면 빈 문자열
+ */
+export function stripSharedUrls(text: string): string {
+  let t = text
+    .split(/\r?\n/)
+    .filter((line) => !URL_LINE.test(line))
+    .join('\n')
+    .trim();
+  while (TRAILING_URL.test(t)) t = t.replace(TRAILING_URL, '').trim();
+  return t;
+}
+
 /** 고른 문장들을 원래 순서로 잇기 — 。！？로 끝나면 띄어쓰기 없이 */
 export function joinSentences(list: string[]): string {
   return list.reduce((acc, s, i) => (i === 0 ? s : /[。！？]$/.test(acc) ? acc + s : `${acc} ${s}`), '');
