@@ -43,8 +43,8 @@ class ShareIntentModule : Module() {
     Function("getInitialShare") { takeInitialShare() }
 
     Function("returnToSourceApp") {
-      // 공유는 singleTask라서 우리 task에서 열린다 → task째 뒤로 보내면 바로 아래에 있던 원래 앱이 보인다.
-      // 텍스트 선택 메뉴도 ProcessTextActivity가 새 task로 다시 열어 주므로 같다 (부른 앱 task 안에 열리지 않게).
+      // 공유는 ShareReceiverActivity가 MainActivity(singleTask)를 새 task로 열어 준다
+      // → task째 뒤로 보내면 바로 아래에 있던 원래 앱이 보인다.
       // finish()와 달리 RN 화면·JS를 살려 둬서 다음 공유가 빠르다.
       val activity = appContext.currentActivity
       activity?.runOnUiThread { activity.moveTaskToBack(true) }
