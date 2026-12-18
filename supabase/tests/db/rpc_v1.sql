@@ -192,8 +192,14 @@ select pg_temp.check('complete: counts + streak 1', (:'done1'::jsonb ->> 'seen_c
 insert into quiz_sessions (id, local_date) values ('5e550000-0000-0000-0000-000000000002', date '2026-12-13');
 select (public.complete_quiz_session('5e550000-0000-0000-0000-000000000002') ->> 'streak_days')::int as s_same \gset
 insert into quiz_sessions (id, local_date) values ('5e550000-0000-0000-0000-000000000003', date '2026-12-14');
-select (public.complete_quiz_session('5e550000-0000-0000-0000-000000000003') ->> 'streak_days')::int as s_next \gset
 insert into quiz_sessions (id, local_date) values ('5e550000-0000-0000-0000-000000000004', date '2026-12-17');
+-- 그날 한 문제는 풀어야 달성 (20261218130000_streak_needs_solve) — 12/14 · 12/17 세션에 하나씩
+reset role;
+insert into public.review_logs (card_id, user_id, session_id, rating, judged_by)
+select :'card1', 'aaaaaaaa-0000-0000-0000-000000000001', s, 3, 'self'
+  from unnest(array['5e550000-0000-0000-0000-000000000003', '5e550000-0000-0000-0000-000000000004']::uuid[]) s;
+set local role authenticated;
+select (public.complete_quiz_session('5e550000-0000-0000-0000-000000000003') ->> 'streak_days')::int as s_next \gset
 select (public.complete_quiz_session('5e550000-0000-0000-0000-000000000004') ->> 'streak_days')::int as s_gap \gset
 select pg_temp.check('streak: same day stays 1, next day 2, after a gap back to 1',
   :s_same = 1 and :s_next = 2 and :s_gap = 1);
