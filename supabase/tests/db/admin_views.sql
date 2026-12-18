@@ -122,5 +122,22 @@ select pg_temp.expect_fail('app cannot read admin.excluded_users', $q$select * f
 select pg_temp.expect_fail('app cannot read admin.quiz_sessions_daily (recreated)', $q$select * from admin.quiz_sessions_daily$q$);
 reset role;
 
+-- 설정에서 이메일을 연결한 실제 사용자(app_metadata.email_linked)는 개발 계정으로 치지 않음 — 위 집계에 섞이지 않게 맨 끝에서
+insert into auth.users (id, email, raw_app_meta_data) values
+  ('eeeeeeee-0000-0000-0000-000000000005', 'linked@example.com', '{"provider":"email","email_linked":true}');
+update public.app_settings set value = 'true' where key = 'stats_exclude_dev';
+select pg_temp.check('email-linked real user is not excluded, dev account still is',
+  not exists (select 1 from admin.excluded_users where user_id = 'eeeeeeee-0000-0000-0000-000000000005')
+  and exists (select 1 from admin.excluded_users where user_id = 'dddddddd-0000-0000-0000-000000000004'));
+
+-- auth_email_taken: 서버(service_role)만 부른다. 앱은 다른 사람 이메일이 있는지 알아볼 수 없다
+set local role service_role;
+select pg_temp.check('auth_email_taken finds an existing email (case-insensitive)', public.auth_email_taken(' Linked@Example.com '));
+select pg_temp.check('auth_email_taken: unknown email', not public.auth_email_taken('nobody@example.com'));
+reset role;
+set local role authenticated;
+select pg_temp.expect_fail('app cannot call auth_email_taken', $q$select public.auth_email_taken('linked@example.com')$q$);
+reset role;
+
 \echo 'admin_views: all checks passed'
 rollback;

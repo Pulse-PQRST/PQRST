@@ -1,6 +1,6 @@
 # 데이터 스키마
 
-- 마이그레이션 10개를 모두 올린 상태를 기준으로 쓴다. 클라우드에 어디까지 들어갔는지는 `plan.md` §0에 있다.
+- 마이그레이션 11개를 모두 올린 상태를 기준으로 쓴다. 클라우드에 어디까지 들어갔는지는 `plan.md` §0에 있다.
 - 실제 정의는 `supabase/migrations/`에 있다. 바꿀 때는 새 마이그레이션과 이 파일을 같은 PR에서 고친다.
 - 원칙: 화면과 문구는 쉽게 바꾸고, 무엇을 저장할지만 신중하게 정한다.
 
@@ -16,6 +16,7 @@
 | `20261215120000_admin_views_v2.sql` | 통계 제외(`excluded_users`), H4 퀴즈 잔존, 저장·분석 시간, 설정 변경 view |
 | `20261217120000_v4_feedback.sql` | 4차 피드백. `profiles.review_reminder`, 알림 설정 v3 모양, 앱이 쓰는 칸 `senses(tip, deleted_at)`, `extra_quiz`, 오늘 목표를 채워야 streak(`complete_quiz_session`), `captures.analysis_started_at` |
 | `20261218120000_capture_stats_stuck.sql` | `admin.capture_stats`의 stuck을 `analysis_started_at` 기준으로 센다. 컬럼은 그대로다. |
+| `20261218130000_email_linked_users.sql` | 이메일을 연결한 사용자(`app_metadata.email_linked`)는 개발 계정으로 치지 않는다(`admin.excluded_users`). `/link-email`이 쓰는 `auth_email_taken` |
 
 테스트는 `supabase/tests/db/`에 있다.
 
@@ -222,6 +223,7 @@ CHECK는 없다. 앱은 아는 키만 읽고, 성 표기는 `gender`만 본다.
 | `evaluate_level(user, lang)` | service_role | 적응형 레벨을 한 단계 조정한다. 수치는 `plan.md` §7에 있다. |
 | `create_capture_token(label)` | 앱 | 원문 토큰을 한 번만 돌려준다. |
 | `llm_budget_status()` | service_role | 오늘(서울 기준) 지출과 상한 |
+| `auth_email_taken(email)` | service_role (`/link-email`) | 그 이메일을 쓰는 계정이 이미 있는지 |
 
 RPC는 `user_id`를 인자로 받지 않고 부모 행에서 꺼내 쓴다. 앱이 부르는 RPC는 소유자가 `auth.uid()`인지 확인한다.
 
@@ -265,7 +267,7 @@ RPC는 `user_id`를 인자로 받지 않고 부모 행에서 꺼내 쓴다. 앱�
 
 ## 7. 관리자 view (`admin` 스키마, 날짜는 Asia/Seoul)
 
-아래 view는 `excluded_users`에 든 사용자를 통계에서 뺀다. 개발 계정(이메일이 있는 계정, `app_settings.stats_exclude_dev` 기본 true)과 관리자가 고른 사용자(`stats_excluded_user_ids`)가 여기에 든다.
+아래 view는 `excluded_users`에 든 사용자를 통계에서 뺀다. 개발 계정(이메일이 있는 계정 중 설정에서 이메일을 연결한 사용자는 뺀다, `app_settings.stats_exclude_dev` 기본 true)과 관리자가 고른 사용자(`stats_excluded_user_ids`)가 여기에 든다.
 
 빼지 않는 것도 있다. `llm_cost_daily`와 `daily_overview.llm_cost_usd`는 실제 지출이라 모두 센다. `users`, `user_timeline`은 모두 보여 주고 `users.excluded`에 이유를 적는다.
 

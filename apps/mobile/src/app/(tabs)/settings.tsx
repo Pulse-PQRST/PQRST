@@ -9,7 +9,7 @@ import { type ReactNode, useEffect, useState } from 'react';
 import { Alert, AppState, Linking, Platform, Pressable, ScrollView, StyleSheet, View } from 'react-native';
 
 import { DragList, moveItem } from '@/components/DragList';
-import { EmailCodeForm } from '@/components/EmailLink';
+import { EmailPasswordForm } from '@/components/EmailLink';
 import { DailyCountSlider, QuietSheet } from '@/components/NotificationSheets';
 import { QuizSizeSlider } from '@/components/StepSlider';
 import { Button, Checkbox, Chip, ErrorText, Icon, ListItem, Radio, Sheet, T, Toggle, TopBar, useColors } from '@/components/ui';
@@ -220,10 +220,10 @@ export default function Settings() {
         {session.user.is_anonymous ? (
           <>
             <T v="text">
-              지금은 이메일 없이 쓰고 있어서 앱을 지우면 기록이 사라져요. 이메일을 연결하면 학습 기록이 백업되고, 앱을 다시
-              깔거나 기기를 바꿔도 같은 이메일로 불러올 수 있어요.
+              지금은 이메일 없이 쓰고 있어서 앱을 지우면 기록이 사라져요. 이메일과 비밀번호를 정해 두면 학습 기록이 백업되고,
+              앱을 다시 깔거나 기기를 바꿔도 같은 이메일로 불러올 수 있어요.
             </T>
-            <EmailCodeForm
+            <EmailPasswordForm
               mode="link"
               onDone={(email) => {
                 logEvent('setting_changed', { key: 'email_linked', from: null, to: 'linked' });
