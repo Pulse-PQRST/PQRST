@@ -19,7 +19,7 @@ import {
   TEXT_MAX_CHARS,
 } from '@/lib/capture-client';
 import { logEvent } from '@/lib/events';
-import { joinSentences, needsSelection, splitSentences } from '@/lib/sentences';
+import { joinSentences, needsSelection, splitSentences, stripSharedUrls } from '@/lib/sentences';
 import { supabase } from '@/lib/supabase';
 
 const AUTO_CLOSE_MS = 900;
@@ -36,7 +36,8 @@ export default function ShareScreen() {
   // 처음 렌더에서 한 번 꺼냄 (effect에서 setState 하지 않게)
   const [shared] = useState(() => {
     const p: SharePayload | null = takePendingShare();
-    const text = p?.kind === 'text' ? p.text.trim() : '';
+    // 공유 시트로 온 글에는 출처 링크가 붙어 와서 뗀다 (링크뿐이면 빈 문자열 → 직접 붙여넣기)
+    const text = p?.kind === 'text' ? stripSharedUrls(p.text) : '';
     const select = !!text && needsSelection(text, TEXT_MAX_CHARS);
     return { payload: p, text, select, over: charCount(text) > TEXT_MAX_CHARS, sentences: select ? splitSentences(text) : [] };
   });
@@ -44,7 +45,12 @@ export default function ShareScreen() {
   const [picked, setPicked] = useState<boolean[]>(() => shared.sentences.map(() => !shared.over));
   const [draft, setDraft] = useState('');
   const [phase, setPhase] = useState<Phase>(() =>
-    !shared.payload ? { kind: 'edit' } : shared.select ? { kind: 'select' } : { kind: 'sending' },
+    // 공유된 게 없거나 링크뿐이었으면 직접 붙여넣기
+    !shared.payload || (shared.payload.kind === 'text' && !shared.text)
+      ? { kind: 'edit' }
+      : shared.select
+        ? { kind: 'select' }
+        : { kind: 'sending' },
   );
   const pickedText = joinSentences(shared.sentences.filter((_, i) => picked[i]));
   // 보내는 중에 취소·뒤로 가기로 화면이 닫히면 결과가 와도 아무것도 안 함
@@ -200,7 +206,7 @@ export default function ShareScreen() {
       top={top}
       footer={<Button title="보내기" disabled={!count || count > TEXT_MAX_CHARS} onPress={() => sendText(draft)} />}
     >
-      <T v="heading">{shared.payload ? '보낼 문장을 고쳐 주세요' : '공유할 문장을 붙여넣어 주세요'}</T>
+      <T v="heading">{shared.text ? '보낼 문장을 고쳐 주세요' : '공유할 문장을 붙여넣어 주세요'}</T>
       <Input value={draft} onChangeText={setDraft} multiline autoFocus placeholder="문장" />
       <T v="caption" style={count > TEXT_MAX_CHARS ? { color: c.error, fontWeight: '700' } : undefined}>
         {count}/{TEXT_MAX_CHARS}

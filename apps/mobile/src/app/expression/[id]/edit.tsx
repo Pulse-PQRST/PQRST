@@ -1,6 +1,6 @@
 // F9 9-4 편집 — TopBar('취소' · 편집 · '저장') · 기본형(수정 불가) · 품사·성 · 뜻별 아코디언(뜻 · 팁 / 예문·출처 수정 불가)
 //   바꾼 것은 모두 '저장'을 눌러야 반영된다: 뜻·팁 고치기, 뜻 삭제, '+ 뜻 추가'(적은 뜻은 아래에 '새 뜻'으로 쌓임).
-//          '취소'하면 전부 버림, 반영 전 확인 창은 없음. 뜻은 1개 이상 남아야 함 (다 지우려면 표현 삭제)
+//          '취소'하면 전부 버림. 바꾼 게 있으면 버리기 전에 한 번 묻는다('저장'은 묻지 않음). 뜻은 1개 이상 남아야 함 (다 지우려면 표현 삭제)
 //   팁(AI가 단 쓰임 팁)도 여기서 고침. 품사·성은 DB 칸이 없거나 뜻마다 달라서 보기만
 import { router, useFocusEffect, useLocalSearchParams } from 'expo-router';
 import { useCallback, useState } from 'react';
@@ -18,6 +18,7 @@ import {
   sourceLabel,
   updateSense,
 } from '@/lib/library';
+import { ask } from '@/lib/ask';
 import { errorMessage } from '@/lib/errors';
 import { logEvent } from '@/lib/events';
 import { clearDraftSenses, type DraftSense, getDraftSenses, removeDraftSense } from '@/lib/sense-draft';
@@ -57,17 +58,24 @@ export default function EditExpression() {
     }, [id, data, load]),
   );
 
-  const cancel = () => {
-    clearDraftSenses(id);
-    router.back();
-  };
-
   const meaningOf = (s: { id: string; meaning: string }) => meanings[s.id] ?? s.meaning;
   const tipOf = (s: { id: string; tip: string | null }) => tips[s.id] ?? s.tip ?? '';
   const kept = data ? data.senses.filter((s) => !deleted.includes(s.id)) : [];
   const changed = kept.filter((s) => meaningOf(s).trim() !== s.meaning || tipOf(s).trim() !== (s.tip ?? ''));
   const dirty = changed.length > 0 || deleted.length > 0 || added.length > 0;
   const invalid = kept.some((s) => !meaningOf(s).trim()) || kept.length + added.length === 0;
+
+  const cancel = async () => {
+    if (dirty) {
+      const discard = await ask('저장하지 않고 나갈까요?', '고친 뜻·팁, 삭제, 새로 추가한 뜻이 모두 반영되지 않아요.', '나가기', {
+        destructive: true,
+        cancel: '계속 편집',
+      });
+      if (!discard) return;
+    }
+    clearDraftSenses(id);
+    router.back();
+  };
 
   const save = async () => {
     setSaving(true);
