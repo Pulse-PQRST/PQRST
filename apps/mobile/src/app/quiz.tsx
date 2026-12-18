@@ -8,6 +8,7 @@ import { ActivityIndicator, StyleSheet, View } from 'react-native';
 
 import { Center, ErrorText, ProgressBar, T, TopBar, useColors } from '@/components/ui';
 import { ask } from '@/lib/ask';
+import { useScreenBack } from '@/lib/back';
 import { errorMessage } from '@/lib/errors';
 import { usePrefs } from '@/lib/prefs';
 import { useProfile } from '@/lib/profile';
@@ -103,6 +104,11 @@ export default function Quiz() {
     }
     router.back();
   };
+  // Android 뒤로 버튼도 같은 확인 (안 그러면 "그만할까요?" 없이 나감)
+  useScreenBack(() => {
+    leave();
+    return true;
+  });
   const top = (
     <TopBar
       title={mode === 'extra' ? '추가 학습' : '오늘의 퀴즈'}

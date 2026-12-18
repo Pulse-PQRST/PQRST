@@ -24,6 +24,7 @@ import {
   TopBar,
   useColors,
 } from '@/components/ui';
+import { useBack } from '@/lib/back';
 import { requestPermission } from '@/lib/notifications';
 import { DAILY_MIN } from '@/lib/notify-plan';
 import { applyOnboarding, type OnboardingResult } from '@/lib/onboarding';
@@ -66,6 +67,12 @@ export function OnboardingFlow({
   const cur = flow[Math.min(step, flow.length - 1)];
   const next = () => setStep((s) => Math.min(flow.length - 1, s + 1));
   const back = () => setStep((s) => Math.max(0, s - 1));
+  // Android 뒤로 버튼은 이전 단계로 (첫 단계에서만 앱을 나간다). 계정 전이라 내비게이터 밖일 수 있어 useBack
+  useBack(() => {
+    if (step === 0) return false;
+    back();
+    return true;
+  });
 
   const finish = async (notify: boolean) => {
     setSaving(true);

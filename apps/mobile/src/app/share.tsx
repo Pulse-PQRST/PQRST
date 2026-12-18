@@ -18,6 +18,7 @@ import {
   sendCaptureText,
   TEXT_MAX_CHARS,
 } from '@/lib/capture-client';
+import { useScreenBack } from '@/lib/back';
 import { logEvent } from '@/lib/events';
 import { joinSentences, needsSelection, splitSentences, stripSharedUrls } from '@/lib/sentences';
 import { supabase } from '@/lib/supabase';
@@ -104,10 +105,15 @@ export default function ShareScreen() {
 
   const cancel = () => {
     gone.current = true;
-    logEvent('share_cancelled', { phase: phase.kind });
+    if (phase.kind !== 'sent') logEvent('share_cancelled', { phase: phase.kind });
     router.back();
     returnToSourceApp();
   };
+  // Android 뒤로 버튼도 '취소'처럼 원래 앱으로 (안 그러면 PQRST 홈이 남음)
+  useScreenBack(() => {
+    cancel();
+    return true;
+  });
 
   const top = <TopBar title="PQRST" left={{ label: '취소', onPress: cancel }} />;
 
