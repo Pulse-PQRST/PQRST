@@ -1,4 +1,6 @@
 // 검토 탭 (F5) 데이터 — captures + candidates를 읽고 화면 상태를 계산한다
+import { t } from '@/i18n';
+
 import type { Grammar } from './lang';
 import { supabase } from './supabase';
 
@@ -199,22 +201,22 @@ export async function imageUrl(path: string): Promise<string | null> {
 
 export function relativeTime(iso: string, now = Date.now()): string {
   const m = Math.round((now - new Date(iso).getTime()) / 60000);
-  if (m < 1) return '방금';
-  if (m < 60) return `${m}분 전`;
+  if (m < 1) return t.time.justNow;
+  if (m < 60) return t.time.minutesAgo(m);
   const h = Math.round(m / 60);
-  if (h < 24) return `${h}시간 전`;
-  return `${Math.round(h / 24)}일 전`;
+  if (h < 24) return t.time.hoursAgo(h);
+  return t.time.daysAgo(Math.round(h / 24));
 }
 
 /** 실패 이유 한 줄 — 사용자에게 키·코드 이름은 보여주지 않는다 */
 export function errorText(code: string | null): string {
-  if (!code) return '분석하지 못했어요.';
-  if (code === 'no_expressions') return '저장할 표현을 찾지 못했어요.';
-  if (code === 'unsupported_language') return '영어·스페인어·일본어·중국어 문장만 분석할 수 있어요.';
-  if (code === 'unsupported_image_type') return '이 이미지는 읽을 수 없어요.';
+  if (!code) return t.errors.analysis.other;
+  if (code === 'no_expressions') return t.errors.analysis.noExpressions;
+  if (code === 'unsupported_language') return t.errors.analysis.unsupportedLanguage;
+  if (code === 'unsupported_image_type') return t.errors.analysis.imageUnreadable;
   // 키가 없거나 거절됨(401·403) → 사용자가 할 수 있는 게 없음
   if (code === 'llm_missing_api_key' || code === 'llm_http_401' || code === 'llm_http_403')
-    return '서버 설정 문제로 분석하지 못했어요.';
+    return t.errors.analysis.serverConfig;
   // 시간 초과·네트워크·과부하·하루 예산 상한 → 다시 시도하면 될 수 있음
   if (
     code === 'llm_network' ||
@@ -224,6 +226,6 @@ export function errorText(code: string | null): string {
     /^llm_http_5\d\d$/.test(code) ||
     code.includes('timeout')
   )
-    return '잠시 뒤 다시 시도해 주세요.';
-  return '분석하지 못했어요.';
+    return t.errors.analysis.tryLater;
+  return t.errors.analysis.other;
 }

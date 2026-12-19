@@ -2,6 +2,7 @@
 //   후보 행 → Draft → Selection(/confirm 본문). 직접 입력은 manualDraft
 import { useState } from 'react';
 
+import { t } from '@/i18n';
 import { errorMessage } from '@/lib/errors';
 import type { Grammar } from '@/lib/lang';
 import { type Candidate, type ConfirmItem, confirm, type Selection, type SenseDetails } from '@/lib/review';
@@ -36,17 +37,9 @@ export interface Draft {
   senses: SenseDraft[];
 }
 
-export const POS_KO: Record<string, string> = {
-  noun: '명사',
-  verb: '동사',
-  adjective: '형용사',
-  adverb: '부사',
-  phrase: '어구',
-  idiom: '숙어',
-  preposition: '전치사',
-  conjunction: '접속사',
-  pronoun: '대명사',
-};
+/** 후보 편집에서 고를 수 있는 품사 — 이름은 t.lang.pos */
+const POS_OPTIONS = ['noun', 'verb', 'adjective', 'adverb', 'phrase', 'idiom', 'preposition', 'conjunction', 'pronoun'];
+export const POS_KO: Record<string, string> = Object.fromEntries(POS_OPTIONS.map((k) => [k, t.lang.pos[k]]));
 
 export function toDraft(c: Candidate): Draft {
   return {
@@ -140,7 +133,7 @@ export function useConfirmSave(captureId: string, onClose: CloseFn) {
       if (items.some((i) => i.outcome !== 'new')) setResult(items);
       else onClose({ saved: items.length });
     } catch (e) {
-      setSaveError(errorMessage(e, '저장하지 못했어요'));
+      setSaveError(errorMessage(e, t.errors.saveFailed));
     } finally {
       setSaving(false);
     }

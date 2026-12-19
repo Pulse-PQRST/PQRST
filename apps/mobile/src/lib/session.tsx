@@ -1,6 +1,8 @@
 import type { Session } from '@supabase/supabase-js';
 import { createContext, type ReactNode, useCallback, useContext, useEffect, useRef, useState } from 'react';
 
+import { t } from '@/i18n';
+
 import { supabase } from './supabase';
 
 type SessionState =
@@ -58,8 +60,8 @@ export function SessionProvider({ children }: { children: ReactNode }) {
       const signIn = await supabase.auth.signInWithPassword({ email: DEV_ACCOUNT, password: DEV_PASSWORD! });
       if (cancelled) return;
       if (signIn.error || !signIn.data.session) {
-        const why = signIn.error?.message ?? '세션을 만들지 못했어요.';
-        setState({ status: 'error', message: `개발 계정(${DEV_ACCOUNT}) 로그인 실패: ${why}` });
+        const why = signIn.error?.message ?? t.errors.sessionFailed;
+        setState({ status: 'error', message: `개발 계정(${DEV_ACCOUNT}) 로그인 실패: ${why}` }); // i18n-ignore 개발 계정 전용
       } else {
         setState({ status: 'ready', session: signIn.data.session });
       }
@@ -96,7 +98,7 @@ export function SessionProvider({ children }: { children: ReactNode }) {
       let session = existing;
       if (!session) {
         const { data, error } = await supabase.auth.signInAnonymously();
-        if (error || !data.session) return error?.message ?? '세션을 만들지 못했어요.';
+        if (error || !data.session) return error?.message ?? t.errors.sessionFailed;
         session = data.session;
       }
       const err = afterCreate ? await afterCreate(session.user.id) : null;
@@ -118,6 +120,6 @@ export function useSessionState() {
 /** ready 상태 아래(탭 화면)에서만 쓴다 */
 export function useSession(): Session {
   const { state } = useContext(SessionContext);
-  if (state.status !== 'ready') throw new Error('useSession은 세션 준비 후에만 쓸 수 있어요.');
+  if (state.status !== 'ready') throw new Error('useSession은 세션 준비 후에만 쓸 수 있어요.'); // i18n-ignore 개발자용
   return state.session;
 }

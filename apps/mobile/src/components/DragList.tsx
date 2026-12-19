@@ -7,6 +7,8 @@ import { GestureDetector, GestureHandlerRootView, usePanGesture } from 'react-na
 import Animated, { type SharedValue, useAnimatedStyle, useSharedValue, withTiming } from 'react-native-reanimated';
 import { scheduleOnRN } from 'react-native-worklets';
 
+import { t } from '@/i18n';
+
 import { Icon, useColors } from './ui';
 
 const SHIFT_MS = 150;
@@ -169,8 +171,8 @@ function DragRow({
           onPress={() => {}}
           style={{ width: 44, height: 44, alignItems: 'center', justifyContent: 'center' }}
           accessibilityRole="adjustable"
-          accessibilityLabel={`${label} 순서`}
-          accessibilityValue={{ text: `${count}개 중 ${index + 1}번째` }}
+          accessibilityLabel={t.common.reorder(label)}
+          accessibilityValue={{ text: t.common.position(index + 1, count) }}
           accessibilityActions={[{ name: 'increment' }, { name: 'decrement' }]}
           onAccessibilityAction={onA11y}
         >

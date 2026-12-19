@@ -14,6 +14,7 @@ import { useNotificationSync } from '@/lib/notifications';
 import { ProfileProvider, useProfileState } from '@/lib/profile';
 import { SessionProvider, useSessionState } from '@/lib/session';
 import { syncShareBridge } from '@/lib/share-bridge';
+import { t } from '@/i18n';
 
 SplashScreen.preventAutoHideAsync();
 
@@ -134,9 +135,9 @@ function ErrorView({ message, onRetry }: { message: string; onRetry: () => void 
   const c = useColors();
   return (
     <View style={[styles.center, { backgroundColor: c.bg }]}>
-      <Text style={[styles.title, { color: c.text }]}>서버에 연결하지 못했어요</Text>
+      <Text style={[styles.title, { color: c.text }]}>{t.errors.serverUnreachable}</Text>
       <Text style={[styles.sub, { color: c.sub }]}>{message}</Text>
-      <Button title="다시 시도" onPress={onRetry} />
+      <Button title={t.common.retry} onPress={onRetry} />
     </View>
   );
 }

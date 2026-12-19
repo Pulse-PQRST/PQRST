@@ -7,6 +7,7 @@ const publishableKey = process.env.EXPO_PUBLIC_SUPABASE_PUBLISHABLE_KEY;
 
 if (!url || !publishableKey) {
   throw new Error(
+    // i18n-ignore 개발자용
     'EXPO_PUBLIC_SUPABASE_URL / EXPO_PUBLIC_SUPABASE_PUBLISHABLE_KEY가 없어요. apps/mobile/.env.example을 .env로 복사하세요.',
   );
 }

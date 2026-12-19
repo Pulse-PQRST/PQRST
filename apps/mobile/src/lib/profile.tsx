@@ -3,6 +3,8 @@
 //   같은 user id라 이어짐). profiles.level은 안 씀 — 레벨은 user_languages
 import { createContext, type ReactNode, useCallback, useContext, useEffect, useState } from 'react';
 
+import { t } from '@/i18n';
+
 import { DAILY_MAX, DAILY_MIN, DEFAULT_QUIET } from './notify-plan';
 import { supabase } from './supabase';
 
@@ -94,7 +96,7 @@ export function ProfileProvider({ userId, children }: { userId: string; children
         supabase.from('user_languages').select(LANG_COLUMNS).order('position').order('created_at'),
       ]).then(([p, l]) => {
         if (p.error) return setState({ status: 'error', message: p.error.message });
-        if (!p.data) return setState({ status: 'error', message: 'profiles 행이 없어요 (가입 트리거 확인).' });
+        if (!p.data) return setState({ status: 'error', message: 'profiles 행이 없어요 (가입 트리거 확인).' }); // i18n-ignore 개발자용
         const profile = p.data as Profile;
         setState({
           status: 'ready',
@@ -129,7 +131,7 @@ export function ProfileProvider({ userId, children }: { userId: string; children
 
   const saveLanguages = useCallback(
     async (list: LangInput[]) => {
-      if (!list.length) return '학습 언어는 1개 이상이어야 해요.';
+      if (!list.length) return t.errors.needOneLanguage;
       const current = state.status === 'ready' ? state.languages : [];
       const rows = list.map((x, i) => {
         const old = current.find((c) => c.lang === x.lang);
@@ -186,30 +188,30 @@ export function useProfileState() {
 /** ready 상태 아래에서만 */
 export function useProfile() {
   const { state, refresh, update, saveLanguages, setLevel } = useContext(Ctx);
-  if (state.status !== 'ready') throw new Error('useProfile은 프로필을 불러온 뒤에만 쓸 수 있어요.');
+  if (state.status !== 'ready') throw new Error('useProfile은 프로필을 불러온 뒤에만 쓸 수 있어요.'); // i18n-ignore 개발자용
   return { profile: state.profile, languages: state.languages, refresh, update, saveLanguages, setLevel };
 }
 
 // 0-1 학습 언어 (Figma: 영·서·일·중). short = 홈 우상단 언어 칩
 // flag: MVP는 언어마다 하나로 고정 (영어 🇺🇸 · 스페인어 🇪🇸)
 export const LANGUAGES: { code: string; label: string; native: string; short: string; flag: string }[] = [
-  { code: 'en', label: '영어', native: 'English', short: 'EN', flag: '🇺🇸' },
-  { code: 'es', label: '스페인어', native: 'Español', short: 'ES', flag: '🇪🇸' },
-  { code: 'ja', label: '일본어', native: '日本語', short: 'JA', flag: '🇯🇵' },
-  { code: 'zh', label: '중국어', native: '中文', short: 'ZH', flag: '🇨🇳' },
+  { code: 'en', label: t.lang.names.en, native: 'English', short: 'EN', flag: '🇺🇸' },
+  { code: 'es', label: t.lang.names.es, native: 'Español', short: 'ES', flag: '🇪🇸' },
+  { code: 'ja', label: t.lang.names.ja, native: '日本語', short: 'JA', flag: '🇯🇵' },
+  { code: 'zh', label: t.lang.names.zh, native: '中文', short: 'ZH', flag: '🇨🇳' },
 ];
 
 // 0-2 레벨 — 화면에는 4단계 + '잘 모르겠어요'(→ A1에서 시작 + 적응형). DB는 CEFR 코드 그대로
 export const LEVELS: { code: string; label: string; sub: string }[] = [
-  { code: 'A1', label: '입문', sub: '인사·기본 단어' },
-  { code: 'A2', label: '초급', sub: '간단한 일상 회화' },
-  { code: 'B1', label: '중급', sub: '일상 대화, 기사 일부' },
-  { code: 'B2', label: '고급', sub: '기사·영상 대부분 이해' },
+  { code: 'A1', ...t.lang.levels.A1 },
+  { code: 'A2', ...t.lang.levels.A2 },
+  { code: 'B1', ...t.lang.levels.B1 },
+  { code: 'B2', ...t.lang.levels.B2 },
 ];
-export const LEVEL_UNKNOWN = { code: 'unknown', label: '잘 모르겠어요', sub: '초급(A1)에서 시작해 공부하면서 맞춰가요' };
+export const LEVEL_UNKNOWN = { code: 'unknown', ...t.lang.levelUnknown };
 
 export function levelLabel(code: string): string {
-  if (code === 'C1' || code === 'C2') return '고급';
+  if (code === 'C1' || code === 'C2') return t.lang.levelAdvanced;
   return LEVELS.find((l) => l.code === code)?.label ?? code;
 }
 

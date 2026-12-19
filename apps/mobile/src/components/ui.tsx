@@ -27,6 +27,8 @@ import {
 } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
+import { t } from '@/i18n';
+
 import { type Colors, DARK, inSheet, LIGHT } from './palette';
 
 export type { Colors };
@@ -187,7 +189,7 @@ export function TopBar({
     <View style={{ paddingTop: insets.top, backgroundColor: c.bg }}>
       <View style={[styles.topBar, { borderBottomColor: c.divider }]}>
         <View style={styles.topSide}>
-          {onBack ? <IconButton name="back" label="뒤로" onPress={onBack} /> : left ? <BarText action={left} /> : null}
+          {onBack ? <IconButton name="back" label={t.common.back} onPress={onBack} /> : left ? <BarText action={left} /> : null}
         </View>
         <T v="item" style={styles.topTitle} numberOfLines={1}>
           {title}
@@ -595,7 +597,7 @@ export function Field({
         </T>
         {locked && (
           <T v="tiny" style={{ fontWeight: '500' }}>
-            수정 불가
+            {t.common.readOnly}
           </T>
         )}
       </View>
@@ -886,7 +888,7 @@ export function EmptyState({
 /** 목록 자리 로딩 — 스피너를 EmptyState 아이콘과 같은 자리에 (결과로 바뀔 때 자리가 안 튀게) */
 export function LoadingBlock() {
   return (
-    <View style={[styles.empty, { paddingVertical: 64 }]} accessibilityLabel="불러오는 중">
+    <View style={[styles.empty, { paddingVertical: 64 }]} accessibilityLabel={t.common.loading}>
       <View style={{ height: 72, justifyContent: 'center' }}>
         <ActivityIndicator />
       </View>
