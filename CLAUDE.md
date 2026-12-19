@@ -43,6 +43,7 @@
 - 복습: `ts-fsrs`
 - 관리자 웹은 별도 개인 레포 `HYE0NU/PQRST_admin`에 있다(Next.js 16, 개인 Vercel Hobby). 이 레포에는 코드가 없다. 관리자 웹이 읽는 테이블과 view는 `docs/schema.md` §7.1에 있다. 그 목록을 바꾸는 마이그레이션은 관리자 레포도 같이 확인한다.
 - UI 문구는 `apps/mobile/src/i18n/ko/<영역>.ts`에 모은다. 화면 코드에는 문구를 직접 쓰지 않고 `t.<영역>.<키>`로 꺼낸다. 여러 화면이 같이 쓰는 말은 `common.ts`에 둔다. CI의 `npm run i18n:check`가 남은 한국어 문구를 잡는다. 개발자만 보는 문구에는 `i18n-ignore`를 단다.
+- Claude용 원격 MCP 서버는 `supabase/functions/mcp`에 있다. 로그인은 Supabase OAuth 2.1 서버가 하고, 동의 페이지는 `apps/oauth-consent`(정적, 따로 배포)다. 설계는 `docs/mcp.md`에 있다.
 - 사용자 웹(Expo web)은 배포하지 않는다. 임시 버전은 보관 레포 `HYE0NU/PQRST_web_legacy`에만 있다. 웹 대체 코드는 `apps/mobile/legacy/web`에 남아 있지만 배포·CI 대상이 아니다.
 
 ## 확인
