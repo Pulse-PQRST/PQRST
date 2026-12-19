@@ -10,7 +10,7 @@ import {
 import { acceptedWithReading, blankOut, looseKey, ngrams, normalizeExpression } from "./text.ts";
 import { emptyCardRow, Rating, review } from "./fsrs.ts";
 import { callClaude } from "./anthropic.ts";
-import { SCHEMA } from "./prompts/extract_v3.ts";
+import { SCHEMA } from "./prompts/extract_v4.ts";
 import { buildAiRows } from "./quiz_items.ts";
 import * as qi from "./prompts/quiz_items_v1.ts";
 

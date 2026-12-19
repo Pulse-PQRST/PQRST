@@ -9,7 +9,7 @@ const CAP = "c0000000-0000-0000-0000-000000000001";
 const USER = "aaaaaaaa-0000-0000-0000-000000000001";
 const SAVED_SENSE = "50000000-0000-0000-0000-000000000001";
 
-// extract_v3 출력 모양 (v2 + language·proper_noun)
+// extract_v4 출력 모양 (v3와 같음: v2 + language·proper_noun)
 const NULL_GRAMMAR = {
   gender: null,
   article: null,
@@ -149,7 +149,7 @@ Deno.test("text capture → candidates + done (effort high, schema, existing sen
   assertEquals(t.inserted[0].context_translation, "머리가 하얘졌어.");
   assert(!("quiz_seed" in t.inserted[0]), "#28: no quiz seeds from analyze");
   assertEquals(t.finished[0].status, "done");
-  assertEquals(t.finished[0].prompt_version, "extract-v3+match-v1");
+  assertEquals(t.finished[0].prompt_version, "extract-v4+match-v1");
   assertEquals(t.lookupLangs[0], null, "pre-lookup across all languages (language not known yet)");
   assertEquals(t.languageSet, [], "same language → capture.lang unchanged");
   assertEquals(t.confirmed.length, 0);
@@ -327,7 +327,7 @@ Deno.test("not analyzing (already done / retried twice) → skipped", async () =
   assertEquals(t.calls.length, 0);
 });
 
-Deno.test("extract_v3: per-sense grammar/reading/tip kept, truncated context, unknown context_id falls back", async () => {
+Deno.test("extract_v4: per-sense grammar/reading/tip kept, truncated context, unknown context_id falls back", async () => {
   const t = setup({
     output: {
       source_text: "…la capital del",
