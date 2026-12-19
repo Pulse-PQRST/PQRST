@@ -36,7 +36,7 @@ export const settings = {
     reviewReminder: '학습 전 검토 안내',
     reviewReminderSub: '검토할 표현이 남아 있으면 학습 시작 전에 알려드려요',
     /** '하루 문제 개수' 아래 */
-    quizSizeSub: '오늘 이만큼 풀면 연속학습(Streak)이 이어져요',
+    quizSizeSub: '오늘 이만큼 풀면 연속학습이 이어져요',
     langs: '학습 언어',
     langsHint: '1개 이상 선택해 주세요. ≡를 끌어 순서를 바꿀 수 있어요',
     level: '레벨',
