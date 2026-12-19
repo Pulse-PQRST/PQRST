@@ -186,10 +186,12 @@
       }
     },
 
+    // MCP(functions/mcp) 로그인용 OAuth 2.1 서버. 동의 페이지는 site_url + authorization_url_path (apps/oauth-consent)
+    //   Claude가 클라이언트를 스스로 등록하므로 dynamic registration 허용 (docs/mcp.md)
     "oauth_server": {
-      "enabled": false,
+      "enabled": true,
       "authorization_url_path": "/oauth/consent",
-      "allow_dynamic_registration": false
+      "allow_dynamic_registration": true
     }
   },
 
@@ -260,6 +262,13 @@
       "verify_jwt": false,
       "import_map": "./functions/link-email/deno.json",
       "entrypoint": "./functions/link-email/index.ts"
+    },
+    // 로그인 전 OAuth 메타데이터 요청도 받아야 해서 false (토큰은 함수 코드가 확인)
+    "mcp": {
+      "enabled": true,
+      "verify_jwt": false,
+      "import_map": "./functions/mcp/deno.json",
+      "entrypoint": "./functions/mcp/index.ts"
     }
   }
 }

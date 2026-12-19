@@ -1,6 +1,6 @@
 # 데이터 스키마
 
-- 마이그레이션 11개를 모두 올린 상태를 기준으로 쓴다. 클라우드에 어디까지 들어갔는지는 `plan.md` §0에 있다.
+- 마이그레이션 13개를 모두 올린 상태를 기준으로 쓴다. 클라우드에 어디까지 들어갔는지는 `plan.md` §0에 있다.
 - 실제 정의는 `supabase/migrations/`에 있다. 바꿀 때는 새 마이그레이션과 이 파일을 같은 PR에서 고친다.
 - 원칙: 화면과 문구는 쉽게 바꾸고, 무엇을 저장할지만 신중하게 정한다.
 
@@ -18,6 +18,7 @@
 | `20261218120000_capture_stats_stuck.sql` | `admin.capture_stats`의 stuck을 `analysis_started_at` 기준으로 센다. 컬럼은 그대로다. |
 | `20261218130000_email_linked_users.sql` | 이메일을 연결한 사용자(`app_metadata.email_linked`)는 개발 계정으로 치지 않는다(`admin.excluded_users`). `/link-email`이 쓰는 `auth_email_taken` |
 | `20261218140000_streak_needs_solve.sql` | `complete_quiz_session`: 기한 카드가 없어도 그날 한 문제 이상 풀어야 오늘 목표 달성. 건너뛰기만 한 세션으로 streak이 늘지 않게 |
+| `20261219120000_mcp_review_due.sql` | MCP(`get_today_review`)용 `review_due(lang, limit)`. 읽기만 한다. |
 
 테스트는 `supabase/tests/db/`에 있다.
 
@@ -225,6 +226,7 @@ CHECK는 없다. 앱은 아는 키만 읽고, 성 표기는 `gender`만 본다.
 | `create_capture_token(label)` | 앱 | 원문 토큰을 한 번만 돌려준다. |
 | `llm_budget_status()` | service_role | 오늘(서울 기준) 지출과 상한 |
 | `auth_email_taken(email)` | service_role (`/link-email`) | 그 이메일을 쓰는 계정이 이미 있는지 |
+| `review_due(lang, limit)` | MCP (사용자 토큰) | 기한이 된 카드를 언어별로 준다. lang이 null이면 지금 언어다. 문제가 없는 카드도 주고, 언어별 기한 카드 수(`due_by_lang`)를 같이 준다. 채점이나 FSRS는 건드리지 않는다. `docs/mcp.md` |
 
 RPC는 `user_id`를 인자로 받지 않고 부모 행에서 꺼내 쓴다. 앱이 부르는 RPC는 소유자가 `auth.uid()`인지 확인한다.
 

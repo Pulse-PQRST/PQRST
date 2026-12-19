@@ -34,7 +34,7 @@ export interface ExtractInput {
 }
 
 /** 언어별 grammar 키 안내 — 언어를 모델이 정하므로 모두 적는다 */
-const GRAMMAR_RULE = `"grammar" (other keys null):
+export const GRAMMAR_RULE = `"grammar" (other keys null):
       - Spanish nouns: "gender" ("m", "f" or "n"), "article" (the definite article, el/la) and "plural". A noun can have a different gender per meaning (el capital / la capital) — give it per sense.
       - Japanese: verbs "verb_class" ("godan", "ichidan" or "irregular"); adjectives "adj_class" ("i" or "na").
       - Chinese nouns: "measure_word" (the usual classifier, e.g. 个, 本).
