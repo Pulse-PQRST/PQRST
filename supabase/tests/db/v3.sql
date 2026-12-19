@@ -199,6 +199,12 @@ reset role;
 update public.cards set due = now() + interval '1 day';
 set local role authenticated;
 insert into public.quiz_sessions (id, local_date) values ('5e550000-0000-0000-0000-000000000001', date '2026-12-13');
+-- 그날 한 문제는 풀어야 달성 (20261218140000_streak_needs_solve)
+reset role;
+insert into public.review_logs (card_id, user_id, session_id, rating, judged_by)
+select id, 'aaaaaaaa-0000-0000-0000-000000000001', '5e550000-0000-0000-0000-000000000001', 3, 'self'
+  from public.cards where user_id = 'aaaaaaaa-0000-0000-0000-000000000001' limit 1;
+set local role authenticated;
 select public.complete_quiz_session('5e550000-0000-0000-0000-000000000001') as done1 \gset
 select pg_temp.check('complete_quiz_session works for the owner + returns level evaluation',
   (:'done1'::jsonb ->> 'streak_days')::int = 1 and :'done1'::jsonb -> 'level' ->> 'reason' = 'not_auto');

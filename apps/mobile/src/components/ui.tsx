@@ -267,21 +267,32 @@ export function Page({
   ) : (
     <View style={[styles.content, { flex: 1 }, contentStyle]}>{children}</View>
   );
+  // 키보드: iOS는 footer가 있을 때만 KeyboardAvoidingView (본문만 있으면 ScrollView automaticallyAdjustKeyboardInsets, iOS 전용)
+  //   Android는 edge-to-edge(Android 15부터 강제)라 adjustResize로 창이 줄지 않아서 늘 KeyboardAvoidingView로 줄인다.
+  //   padding은 키보드에 실제로 가려진 만큼만 넣으므로 창이 이미 줄었으면 0 (두 번 밀리지 않음)
+  const avoidKeyboard = !!footer || Platform.OS === 'android';
+  const inner = (
+    <>
+      {body}
+      {footer ? (
+        <View
+          style={[styles.footer, { paddingBottom: bottom }]}
+          onLayout={(e) => setFooterHeight(Math.round(e.nativeEvent.layout.height))}
+        >
+          {footer}
+        </View>
+      ) : null}
+    </>
+  );
   return (
     <View style={{ flex: 1, backgroundColor: c.bg }}>
       {top}
-      {footer ? (
-        <KeyboardAvoidingView style={{ flex: 1 }} behavior={Platform.OS === 'ios' ? 'padding' : undefined}>
-          {body}
-          <View
-            style={[styles.footer, { paddingBottom: bottom }]}
-            onLayout={(e) => setFooterHeight(Math.round(e.nativeEvent.layout.height))}
-          >
-            {footer}
-          </View>
+      {avoidKeyboard ? (
+        <KeyboardAvoidingView style={{ flex: 1 }} behavior="padding">
+          {inner}
         </KeyboardAvoidingView>
       ) : (
-        body
+        inner
       )}
       {overlay}
     </View>
@@ -662,7 +673,8 @@ export function Sheet({
   if (!visible && shown) setShown(false);
   return (
     <Modal visible={visible} transparent animationType="slide" onRequestClose={onClose} onShow={() => setShown(true)}>
-      <KeyboardAvoidingView style={{ flex: 1 }} behavior={Platform.OS === 'ios' ? 'padding' : undefined}>
+      {/* Android도 padding — edge-to-edge라 Modal 창이 키보드만큼 줄지 않는다 (Page 주석) */}
+      <KeyboardAvoidingView style={{ flex: 1 }} behavior="padding">
         <Pressable style={[StyleSheet.absoluteFill, { backgroundColor: c.dim }]} onPress={onClose} />
         <View style={{ flex: 1 }} pointerEvents="box-none" />
         <View style={[styles.sheet, { backgroundColor: c.sheet, paddingBottom: Math.max(insets.bottom, 12) + 8 }]}>

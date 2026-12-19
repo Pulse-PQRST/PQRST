@@ -19,6 +19,7 @@ import {
   updateSense,
 } from '@/lib/library';
 import { ask } from '@/lib/ask';
+import { useScreenBack } from '@/lib/back';
 import { errorMessage } from '@/lib/errors';
 import { logEvent } from '@/lib/events';
 import { clearDraftSenses, type DraftSense, getDraftSenses, removeDraftSense } from '@/lib/sense-draft';
@@ -76,6 +77,11 @@ export default function EditExpression() {
     clearDraftSenses(id);
     router.back();
   };
+  // Android 뒤로 버튼도 '취소'와 같게 (바꾼 게 있으면 확인)
+  useScreenBack(() => {
+    cancel();
+    return true;
+  });
 
   const save = async () => {
     setSaving(true);

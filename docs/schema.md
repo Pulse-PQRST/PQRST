@@ -17,6 +17,7 @@
 | `20261217120000_v4_feedback.sql` | 4차 피드백. `profiles.review_reminder`, 알림 설정 v3 모양, 앱이 쓰는 칸 `senses(tip, deleted_at)`, `extra_quiz`, 오늘 목표를 채워야 streak(`complete_quiz_session`), `captures.analysis_started_at` |
 | `20261218120000_capture_stats_stuck.sql` | `admin.capture_stats`의 stuck을 `analysis_started_at` 기준으로 센다. 컬럼은 그대로다. |
 | `20261218130000_email_linked_users.sql` | 이메일을 연결한 사용자(`app_metadata.email_linked`)는 개발 계정으로 치지 않는다(`admin.excluded_users`). `/link-email`이 쓰는 `auth_email_taken` |
+| `20261218140000_streak_needs_solve.sql` | `complete_quiz_session`: 기한 카드가 없어도 그날 한 문제 이상 풀어야 오늘 목표 달성. 건너뛰기만 한 세션으로 streak이 늘지 않게 |
 
 테스트는 `supabase/tests/db/`에 있다.
 
@@ -218,7 +219,7 @@ CHECK는 없다. 앱은 아는 키만 읽고, 성 표기는 `gender`만 본다.
 | `apply_review(user, payload)` | service_role (`/grade`) | 카드 갱신, review_logs, 문제 사용 처리, 세션 집계 |
 | `today_quiz(limit)` | 앱 | 기한이 된 카드마다 문제 1개. New는 플래시카드, Learning은 빈칸, Review는 빈칸과 작문을 번갈아 낸다. |
 | `extra_quiz(limit)` | 앱 | '추가 학습하기'. 아직 기한이 안 된 카드를 기한이 가까운 순으로 낸다. 문제 모양과 고르는 방식은 today_quiz와 같다. 채점도 같은 /grade로 하고 FSRS를 갱신한다. |
-| `complete_quiz_session(session)` | 앱 (definer) | 완료 시각을 남긴다. 오늘 목표를 채웠을 때만 streak을 갱신한다. 같은 날이면 그대로, 어제 했으면 +1, 아니면 1이다. 목표는 오늘(세션 local_date) 모든 세션에서 푼 문제가 `quiz_size` 이상이거나, 지금 언어에 오늘 아직 안 푼 기한 지난 카드가 없는 것이다. `solved_today`, `goal`, `goal_met`, `evaluate_level` 결과를 같이 돌려준다. |
+| `complete_quiz_session(session)` | 앱 (definer) | 완료 시각을 남긴다. 오늘 목표를 채웠을 때만 streak을 갱신한다. 같은 날이면 그대로, 어제 했으면 +1, 아니면 1이다. 목표는 오늘(세션 local_date) 모든 세션에서 푼 문제가 `quiz_size` 이상이거나, 지금 언어에 오늘 아직 안 푼 기한 지난 카드가 없고 오늘 한 문제 이상 푼 것이다. `solved_today`, `goal`, `goal_met`, `evaluate_level` 결과를 같이 돌려준다. |
 | `add_sense(expression, meaning, example)` | 앱 (definer) | 9-4 뜻 추가. 카드와 플래시카드를 만들고, 예문이 있으면 contexts도 만든다. 이어서 앱이 `/sense-items`를 불러 예문 문제(b·d)와 AI 문제(c·e)를 만든다. |
 | `evaluate_level(user, lang)` | service_role | 적응형 레벨을 한 단계 조정한다. 수치는 `plan.md` §7에 있다. |
 | `create_capture_token(label)` | 앱 | 원문 토큰을 한 번만 돌려준다. |

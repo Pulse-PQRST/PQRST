@@ -156,6 +156,17 @@ reset role;
 select pg_temp.check('no due cards left → goal met even under quiz_size',
   (:'r3'::jsonb ->> 'goal_met')::boolean and (:'r3'::jsonb ->> 'streak_days')::int = 2);
 
+-- 20261218140000_streak_needs_solve: 기한 카드가 없어도 그날 한 문제도 안 풀었으면(건너뛰기만) 미달
+insert into public.quiz_sessions (id, user_id, local_date) values
+  ('5e000000-0000-0000-0000-000000000005', 'aaaaaaaa-0000-0000-0000-000000000001', current_date + 1);
+set local role authenticated;
+select pg_temp.act_as('aaaaaaaa-0000-0000-0000-000000000001');
+select public.complete_quiz_session('5e000000-0000-0000-0000-000000000005') as r5 \gset
+reset role;
+select pg_temp.check('no due cards but nothing solved that day → goal not met, streak unchanged',
+  (:'r5'::jsonb ->> 'goal_met')::boolean = false and (:'r5'::jsonb ->> 'solved_today')::int = 0
+  and (select streak_days = 2 and last_study_date = current_date from public.profiles where id = 'aaaaaaaa-0000-0000-0000-000000000001'));
+
 \o
 \echo 'v4 ok'
 rollback;
