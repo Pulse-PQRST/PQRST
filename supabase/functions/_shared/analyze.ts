@@ -155,81 +155,16 @@ export async function runAnalysis(deps: AnalyzeDeps, captureId: string): Promise
       await deps.setLanguage(capture.user_id, capture.id, lang);
     }
 
-    // 3. 활용형 때문에 놓친 기존 표현 → 보조 매칭 (low)
-    const preKeys = new Set(preSaved.filter((e) => e.lang === lang).map((e) => e.norm_key));
-    const keys = out.candidates.map((c) => normalizeExpression(c.base_form ?? c.expression));
-    const missedKeys = [...new Set(keys.filter((k) => !preKeys.has(k)))];
-    const postSaved = missedKeys.length ? await deps.findSaved(capture.user_id, lang, missedKeys) : [];
-    if (postSaved.length) {
-      const byKey = new Map(postSaved.map((e) => [e.norm_key, e]));
-      const items: match.MatchItem[] = [];
-      out.candidates.forEach((c, ci) => {
-        const saved = byKey.get(keys[ci]);
-        if (!saved) return;
-        c.senses.forEach((s, si) => {
-          if (!s.matched_sense_id) {
-            items.push({
-              key: `${ci}:${si}`,
-              expression: c.base_form ?? c.expression,
-              meaning: s.meaning,
-              context: c.context_sentence ?? "",
-              saved: saved.senses.map((x) => ({ sense_id: x.id, meaning: x.meaning })),
-            });
-          }
-        });
-      });
-      if (items.length) {
-        const m = await deps.claude({
-          system: match.SYSTEM,
-          content: [{ type: "text", text: match.buildUserText(items) }],
-          schema: match.SCHEMA,
-          effort: "low",
-          maxTokens: 4000,
-          log: { fn: "sense_match", promptVersion: match.PROMPT_VERSION, ...log },
-        });
-        llmOutput.match = m.json;
-        // deno-lint-ignore no-explicit-any
-        for (const r of ((m.json as any)?.matches ?? []) as { key: string; sense_id: string | null }[]) {
-          const item = items.find((i) => i.key === r.key);
-          if (!item || !r.sense_id || !item.saved.some((s) => s.sense_id === r.sense_id)) continue;
-          const [ci, si] = r.key.split(":").map(Number);
-          const c = out.candidates[ci];
-          if (c.senses.some((s) => s.matched_sense_id === r.sense_id)) continue;
-          c.senses[si].matched_sense_id = r.sense_id;
-        }
-      }
-    }
-
-    const rows: CandidateInsert[] = out.candidates.map((c, i) => ({
-      capture_id: capture.id,
-      user_id: capture.user_id,
-      position: i,
-      expression: c.expression,
-      base_form: c.base_form,
-      kind: c.kind,
-      pos: c.pos,
-      recommended: c.recommended,
-      is_easy: c.is_easy,
-      senses: c.senses,
-      context_sentence: c.context_sentence || null,
-      context_translation: c.context_translation,
-      context_truncated: c.context_truncated,
-      origin: "ai",
-    }));
-    const ids = await deps.insertCandidates(rows);
-
-    const recommended = ids.filter((_, i) => rows[i].recommended);
-    const target = recommended.length ? recommended : ids;
-    const inContextMatched = (i: number) => rows[i].senses.some((s) => s.in_context && s.matched_sense_id);
-    const allDuplicate = target.every((id) => inContextMatched(ids.indexOf(id)));
-
-    let status: FinishPatch["status"] = "done";
-    if (allDuplicate) {
-      await deps.autoConfirm(capture.user_id, capture.id, target, true);
-      status = "duplicate";
-    } else if (profile.auto_save && recommended.length) {
-      await deps.autoConfirm(capture.user_id, capture.id, recommended, false);
-    }
+    const status = await storeCandidates(deps, {
+      captureId: capture.id,
+      userId: capture.user_id,
+      candidates: out.candidates,
+      lang,
+      knownKeys: new Set(preSaved.filter((e) => e.lang === lang).map((e) => e.norm_key)),
+      autoSave: profile.auto_save,
+      llmOutput,
+      log,
+    });
 
     await finish(status, null, llmOutput);
     return status;
@@ -237,6 +172,101 @@ export async function runAnalysis(deps: AnalyzeDeps, captureId: string): Promise
     console.error(JSON.stringify({ fn: "analyze", capture_id: captureId, error: String(e) }));
     return await fail(e instanceof LlmError ? `llm_${e.code}` : "internal");
   }
+}
+
+export interface StoreInput {
+  captureId: string;
+  userId: string;
+  candidates: extract.CandidateOut[];
+  lang: string;
+  /** 이미 기존 뜻을 찾아 본 norm_key (analyze는 원문 n-gram으로 미리 찾음) — 여기 없는 것만 다시 찾음 */
+  knownKeys: Set<string>;
+  autoSave: boolean;
+  /** match 결과를 여기에 남긴다 (captures.llm_output) */
+  llmOutput: Record<string, unknown>;
+  log: { userId: string; captureId: string };
+}
+
+/**
+ * 추출 결과(후보) 저장 — 3·4단계. analyze와 MCP save_expressions가 같이 쓴다
+ *   기존 표현과 norm_key가 겹치는데 아직 매칭 안 된 뜻은 match_v1(low)로 다시 매칭 → candidates 저장 → 재저장·자동 저장
+ */
+export async function storeCandidates(deps: AnalyzeDeps, input: StoreInput): Promise<FinishPatch["status"]> {
+  // 3. 활용형 때문에 놓친 기존 표현 → 보조 매칭 (low)
+  const keys = input.candidates.map((c) => normalizeExpression(c.base_form ?? c.expression));
+  const missedKeys = [...new Set(keys.filter((k) => !input.knownKeys.has(k)))];
+  const postSaved = missedKeys.length ? await deps.findSaved(input.userId, input.lang, missedKeys) : [];
+  if (postSaved.length) {
+    const byKey = new Map(postSaved.map((e) => [e.norm_key, e]));
+    const items: match.MatchItem[] = [];
+    input.candidates.forEach((c, ci) => {
+      const saved = byKey.get(keys[ci]);
+      if (!saved) return;
+      c.senses.forEach((s, si) => {
+        if (!s.matched_sense_id) {
+          items.push({
+            key: `${ci}:${si}`,
+            expression: c.base_form ?? c.expression,
+            meaning: s.meaning,
+            context: c.context_sentence ?? "",
+            saved: saved.senses.map((x) => ({ sense_id: x.id, meaning: x.meaning })),
+          });
+        }
+      });
+    });
+    if (items.length) {
+      const m = await deps.claude({
+        system: match.SYSTEM,
+        content: [{ type: "text", text: match.buildUserText(items) }],
+        schema: match.SCHEMA,
+        effort: "low",
+        maxTokens: 4000,
+        log: { fn: "sense_match", promptVersion: match.PROMPT_VERSION, ...input.log },
+      });
+      input.llmOutput.match = m.json;
+      // deno-lint-ignore no-explicit-any
+      for (const r of ((m.json as any)?.matches ?? []) as { key: string; sense_id: string | null }[]) {
+        const item = items.find((i) => i.key === r.key);
+        if (!item || !r.sense_id || !item.saved.some((s) => s.sense_id === r.sense_id)) continue;
+        const [ci, si] = r.key.split(":").map(Number);
+        const c = input.candidates[ci];
+        if (c.senses.some((s) => s.matched_sense_id === r.sense_id)) continue;
+        c.senses[si].matched_sense_id = r.sense_id;
+      }
+    }
+  }
+
+  const rows: CandidateInsert[] = input.candidates.map((c, i) => ({
+    capture_id: input.captureId,
+    user_id: input.userId,
+    position: i,
+    expression: c.expression,
+    base_form: c.base_form,
+    kind: c.kind,
+    pos: c.pos,
+    recommended: c.recommended,
+    is_easy: c.is_easy,
+    senses: c.senses,
+    context_sentence: c.context_sentence || null,
+    context_translation: c.context_translation,
+    context_truncated: c.context_truncated,
+    origin: "ai",
+  }));
+  const ids = await deps.insertCandidates(rows);
+
+  const recommended = ids.filter((_, i) => rows[i].recommended);
+  const target = recommended.length ? recommended : ids;
+  const inContextMatched = (i: number) => rows[i].senses.some((s) => s.in_context && s.matched_sense_id);
+  const allDuplicate = target.every((id) => inContextMatched(ids.indexOf(id)));
+
+  let status: FinishPatch["status"] = "done";
+  if (allDuplicate) {
+    await deps.autoConfirm(input.userId, input.captureId, target, true);
+    status = "duplicate";
+  } else if (input.autoSave && recommended.length) {
+    await deps.autoConfirm(input.userId, input.captureId, recommended, false);
+  }
+  return status;
 }
 
 // --- 실제 의존성 (service role) ---

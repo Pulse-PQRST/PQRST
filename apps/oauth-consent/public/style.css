@@ -1,0 +1,15 @@
+/* 꾸미지 않은 기본 스타일 — 그림자·그라데이션 없음 */
+:root { color-scheme: light dark; font-family: system-ui, -apple-system, sans-serif; }
+body { margin: 0; }
+main { max-width: 420px; margin: 0 auto; padding: 32px 20px; }
+h1 { font-size: 22px; margin: 0 0 16px; }
+label { display: block; margin: 12px 0; font-size: 14px; }
+input { display: block; width: 100%; box-sizing: border-box; margin-top: 4px; padding: 10px; font-size: 16px;
+  border: 1px solid #8888; border-radius: 6px; background: transparent; color: inherit; }
+button { padding: 10px 16px; font-size: 16px; border-radius: 6px; border: 1px solid #2563eb; background: #2563eb;
+  color: #fff; cursor: pointer; }
+button.secondary { background: transparent; color: inherit; border-color: #8888; }
+button:disabled { opacity: 0.5; cursor: default; }
+.row { display: flex; gap: 8px; justify-content: flex-end; margin-top: 16px; }
+.hint { font-size: 13px; opacity: 0.7; }
+.error { color: #dc2626; }
