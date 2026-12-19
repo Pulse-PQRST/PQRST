@@ -9,6 +9,7 @@ import { t } from '@/i18n';
 import { fetchExtraQuiz, fetchTodayQuiz, expressionIdsBySense, type SessionSummary } from '@/lib/quiz';
 
 import { type Outcome, type Mode, isCompose } from './model';
+import { firstAttempts } from './queue';
 
 // 6-5 퀴즈 완료 · 결과
 export function Result({
@@ -55,7 +56,8 @@ export function Result({
       .catch(() => setExprIds({}));
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
-  const review = outcomes.filter((o) => !correct(o) || (isCompose(o.item) && o.result?.feedback?.text));
+  // 플래시카드 '다시'는 세트 뒤에 다시 나와 결과가 여러 개 생긴다 → 문제마다 첫 결과만 (첫 결과가 '다시'라 틀린 문제에 남음)
+  const review = firstAttempts(outcomes).filter((o) => !correct(o) || (isCompose(o.item) && o.result?.feedback?.text));
 
   return (
     // 덩어리 구분은 간격(32) + 섹션 제목. 구분선·블록 안 씀

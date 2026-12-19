@@ -1,6 +1,8 @@
 // F6 퀴즈 (Figma 6-1 ~ 6-5) — 세트를 받아 문제를 차례로 보여 주고, 끝나면 세션을 닫고 결과를 보여 준다
 //   today: 오늘 복습할 카드(today_quiz) · extra: 추가 학습, 기한 전 카드(extra_quiz, ?mode=extra)
 //   streak은 오늘 목표(하루 문제 개수)를 채워야 이어진다 (complete_quiz_session)
+//   플래시카드에서 '다시'(1)를 누르면 FSRS Again으로 기록하고, 같은 카드를 이번 세트 맨 뒤에 다시 붙여 오늘 한 번 더 본다
+//   (횟수 제한 없음, 진행 막대 분모도 같이 늘어남). '어려움'·'쉬움'은 FSRS가 정한 날에 다시 나온다
 //   문제·결과 화면은 src/components/quiz/
 import { router, useLocalSearchParams } from 'expo-router';
 import { useCallback, useEffect, useRef, useState } from 'react';
@@ -17,6 +19,7 @@ import { completeSession, fetchExtraQuiz, fetchReps, fetchTodayQuiz, type QuizIt
 
 import { QuestionView } from '@/components/quiz/Questions';
 import { Result } from '@/components/quiz/Result';
+import { requeue, type Slot, toSlots } from '@/components/quiz/queue';
 import type { Outcome, Mode } from '@/components/quiz/model';
 
 type Phase =
@@ -53,7 +56,7 @@ export default function Quiz() {
   const params = useLocalSearchParams<{ mode?: string }>();
   const [mode, setMode] = useState<Mode>(params.mode === 'extra' ? 'extra' : 'today');
   const [phase, setPhase] = useState<Phase>({ kind: 'loading' });
-  const [items, setItems] = useState<QuizItem[]>([]);
+  const [queue, setQueue] = useState<Slot[]>([]);
   const [reps, setReps] = useState<Record<string, number>>({});
   const [index, setIndex] = useState(0);
   const [sessionId, setSessionId] = useState<string | null>(null);
@@ -63,7 +66,7 @@ export default function Quiz() {
     if (p.kind !== 'ready') return setPhase(p);
     setSessionId(p.sessionId);
     setReps(p.reps);
-    setItems(p.items);
+    setQueue(toSlots(p.items));
     setPhase({ kind: 'running' });
   }, []);
 
@@ -83,7 +86,15 @@ export default function Quiz() {
 
   const next = async (outcome?: Outcome) => {
     if (outcome) outcomes.current.push(outcome);
-    if (index + 1 < items.length) return setIndex(index + 1);
+    // 플래시카드 '다시'(1) → 같은 카드를 세트 맨 뒤에 한 번 더. 빈칸·작문은 그대로
+    const q = requeue(queue, outcome);
+    if (q !== queue && outcome) {
+      setQueue(q);
+      // 방금 채점으로 cards.reps가 1 늘었으니 다시 볼 때 'n회째 학습'도 맞춘다
+      const id = outcome.item.card_id;
+      setReps((r) => ({ ...r, [id]: (r[id] ?? 0) + 1 }));
+    }
+    if (index + 1 < q.length) return setIndex(index + 1);
     setPhase({ kind: 'finishing' });
     try {
       // 작문 채점이 다 끝난 뒤 세션을 닫는다 (review_logs가 있어야 집계됨)
@@ -96,7 +107,7 @@ export default function Quiz() {
     }
   };
 
-  const running = phase.kind === 'running' && items[index] && sessionId;
+  const running = phase.kind === 'running' && queue[index] && sessionId;
   // 중간에 나가면 확인. 푼 문제는 이미 채점·저장됨, 세션은 완료로 치지 않음(H4 정의)
   const leave = async () => {
     if (running && outcomes.current.length > 0) {
@@ -127,15 +138,15 @@ export default function Quiz() {
       {running ? (
         <>
           <View style={styles.progress}>
-            <ProgressBar value={(index + 1) / items.length} />
+            <ProgressBar value={(index + 1) / queue.length} />
             <T v="meta" style={{ fontVariant: ['tabular-nums'] }}>
-              {index + 1} / {items.length}
+              {index + 1} / {queue.length}
             </T>
           </View>
           <QuestionView
-            key={items[index].quiz_item_id}
-            item={items[index]}
-            reps={reps[items[index].card_id] ?? 0}
+            key={queue[index].key}
+            item={queue[index].item}
+            reps={reps[queue[index].item.card_id] ?? 0}
             sessionId={sessionId!}
             onNext={next}
           />

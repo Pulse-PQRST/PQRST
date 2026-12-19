@@ -1,5 +1,7 @@
 // 문제 한 개 화면 (Figma 6-1 ~ 6-4)
 //   플래시카드: 앞(외국어 → 한국어 · n회째 학습, 예문 속 표현 굵게+밑줄) → 뒤집기 → 다시·어려움·쉬움
+//     다시(1)=FSRS Again: 기록하고 이번 세트 맨 뒤에 같은 카드를 다시 붙인다 (quiz.tsx) → 오늘 한 번 더 봄
+//     어려움(2)=Hard · 쉬움(3)=Good: 다음 날짜는 FSRS가 정함
 //   빈칸: 바로 채점(/grade) → 정답 초록·오답 빨강. 문장 아래에 한국어 번역
 //   작문: 제출하면 AI 채점을 기다리지 않고 '다음'. 채점 결과는 결과 화면에 붙는다
 import { useRef, useState } from 'react';
@@ -48,6 +50,7 @@ function Flashcard({ item, reps, sessionId, onNext }: QProps) {
   const frontSentence = item.context ?? item.prompt.example ?? null;
   const sentenceTranslation = item.context ? item.context_translation : item.prompt.example_translation;
 
+  // 어느 버튼이든 채점(review_logs)은 보낸다. '다시'를 세트 뒤에 붙이는 건 onNext를 받은 quiz.tsx
   const rate = async (r: 1 | 2 | 3) => {
     setBusy(true);
     try {
