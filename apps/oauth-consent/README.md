@@ -8,10 +8,19 @@ Claude가 PQRST MCP 서버(`supabase/functions/mcp`)에 연결할 때 사용자�
   - `SUPABASE_PUBLISHABLE_KEY`: `sb_publishable_…` (공개 키. secret 키를 넣으면 빌드가 멈춘다)
 - 로그인은 이메일·비밀번호만 된다. 익명 계정은 앱 설정에서 이메일을 먼저 연결해야 한다.
 
-## 배포 (Vercel)
-1. Vercel에서 이 레포를 Import하고 Root Directory를 `apps/oauth-consent`로 둔다. 빌드 설정은 `vercel.json`이 정한다.
-2. Environment Variables에 위 두 값을 넣는다.
-3. 배포된 주소(예: `https://pqrst-consent.vercel.app`)를 Supabase 대시보드 Authentication → URL Configuration의 Site URL로 넣는다.
+## 배포 (Vercel CLI)
+레포가 조직 비공개 레포라 Vercel Hobby에서는 GitHub Import가 막힐 수 있다. 그래서 CLI로 이 폴더만 올린다. 빌드 설정은 `vercel.json`이 정한다.
+
+```sh
+cd apps/oauth-consent
+npx vercel login
+npx vercel                                   # 새 프로젝트 만들기 (질문은 기본값으로)
+npx vercel env add SUPABASE_URL production   # https://<ref>.supabase.co
+npx vercel env add SUPABASE_PUBLISHABLE_KEY production   # sb_publishable_…
+npx vercel --prod                            # 환경변수를 넣은 뒤 production 배포
+```
+
+배포 주소(예: `https://pqrst-consent.vercel.app`)를 열면 "잘못된 주소예요"가 보여야 정상이다(`authorization_id`가 없어서). 이 주소를 Supabase 대시보드 Authentication → URL Configuration의 Site URL로 넣는다. 페이지를 고치면 `npx vercel --prod`로 다시 올린다.
 
 ## 로컬에서 보기
 ```sh
