@@ -10,6 +10,7 @@ import { useSharedValue } from 'react-native-reanimated';
 import { scheduleOnRN } from 'react-native-worklets';
 
 import { QUIZ_MAX, QUIZ_MIN, QUIZ_STEP } from '@/lib/prefs';
+import { t } from '@/i18n';
 
 import { T, useColors } from './ui';
 
@@ -162,8 +163,8 @@ export function QuizSizeSlider({ value, onCommit }: { value: number; onCommit: (
       max={QUIZ_MAX}
       step={QUIZ_STEP}
       onCommit={onCommit}
-      label="하루 문제 개수"
-      valueText={(v) => `${v}문제`}
+      label={t.common.quizSize}
+      valueText={(v) => t.common.questions(v)}
     />
   );
 }

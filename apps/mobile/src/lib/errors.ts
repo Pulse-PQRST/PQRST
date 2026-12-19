@@ -1,7 +1,9 @@
 // 에러를 사람이 읽을 문장으로
 //   supabase-js의 PostgrestError·FunctionsError는 Error 인스턴스가 아닌 경우가 있어서
 //   `e instanceof Error ? e.message : String(e)`가 '[object Object]'를 만든다 → .message를 직접 꺼낸다
-export function errorMessage(e: unknown, fallback = '문제가 생겼어요. 잠시 뒤 다시 시도해 주세요.'): string {
+import { t } from '@/i18n';
+
+export function errorMessage(e: unknown, fallback: string = t.errors.generic): string {
   if (typeof e === 'string') return e || fallback;
   if (e && typeof e === 'object') {
     const m = (e as { message?: unknown }).message;

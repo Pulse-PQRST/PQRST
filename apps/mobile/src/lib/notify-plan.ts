@@ -11,6 +11,9 @@
 //   10. Streak 지키기 — 일반 알림과 따로, 하루 최대 3회(21:00 · 22:30 · 23:30), Streak 3일 이상일 때만
 //     방해 금지가 항상 우선: 세 시각 중 하나라도 방해 금지에 걸리면 방해 금지 시작 30분 전에 한 번만 보낸다
 //   같은 날 여러 번 울리면 회차마다 다른 표현. iOS 로컬 알림 대기 64개 한도: 7일 × 5 + Streak 6 = 41개
+
+import { t } from '../i18n/index.ts';
+
 export interface PlanSettings {
   enabled: boolean;
   /** 하루 최대 일반 알림 수 2~5 */
@@ -121,9 +124,9 @@ export function dailySlots(count: number, base: number, win: { start: number; en
 }
 
 const STREAK_SLOTS = [
-  { time: '21:00', title: () => '오늘 학습 아직이에요', body: (n: number) => `연속 ${n}일째 — 오늘도 이어가요` },
-  { time: '22:30', title: (n: number) => `${n}일 Streak이 곧 끊겨요`, body: (_n: number) => '지금 몇 문제만 풀어도 이어져요' },
-  { time: '23:30', title: () => '30분 남았어요, 카드 5장만!', body: (n: number) => `${n}일 연속 기록을 지켜요` },
+  { time: '21:00', title: (_n: number) => t.notify.streak1Title, body: t.notify.streak1Body },
+  { time: '22:30', title: t.notify.streak2Title, body: (_n: number) => t.notify.streak2Body },
+  { time: '23:30', title: (_n: number) => t.notify.streak3Title, body: t.notify.streak3Body },
 ];
 
 /**
@@ -171,7 +174,7 @@ export function planNotifications(input: {
       const expr = input.expressions.length ? input.expressions[n % input.expressions.length] : null;
       n++;
       if (!expr) continue;
-      out.push({ kind: 'expression', date: d, title: `${expr}, 기억나시나요?`, body: '지금 복습하러 가기' });
+      out.push({ kind: 'expression', date: d, title: t.notify.expressionTitle(expr), body: t.notify.expressionBody });
     }
   }
 

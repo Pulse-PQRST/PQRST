@@ -27,6 +27,7 @@ import {
   useColors,
   useToast,
 } from '@/components/ui';
+import { t } from '@/i18n';
 import {
   captureErrorMessage,
   charCount,
@@ -102,12 +103,9 @@ export default function Home() {
 
   const startQuiz = async () => {
     if (profile.review_reminder && toPick > 0) {
-      const review = await ask(
-        `검토할 표현이 ${toPick}개 남았어요`,
-        '먼저 골라 저장하면 오늘 퀴즈에 같이 나와요.',
-        '검토하러 가기',
-        { cancel: '바로 학습하기' },
-      );
+      const review = await ask(t.home.reviewFirst.title(toPick), t.home.reviewFirst.body, t.home.reviewFirst.go, {
+        cancel: t.home.reviewFirst.skip,
+      });
       if (review) return router.push('/review');
     }
     router.push('/quiz');
@@ -124,7 +122,7 @@ export default function Home() {
           <Pressable
             onPress={() => setLangSheet(true)}
             accessibilityRole="button"
-            accessibilityLabel={`학습 언어 ${lang?.label ?? ''} 바꾸기`}
+            accessibilityLabel={t.home.changeLang(lang?.label ?? '')}
             style={[styles.langButton, { borderColor: c.line }]}
           >
             <T v="meta" style={{ color: c.text, fontWeight: '700' }}>
@@ -138,19 +136,19 @@ export default function Home() {
       <View style={{ gap: 16 }}>
         <Card tone="fill" style={styles.streak}>
           <View style={{ flex: 1, gap: 4 }}>
-            <T v="title">연속 {profile.streak_days}일</T>
-            <T v="sub">{studiedToday ? '오늘 학습 완료!' : '오늘도 이어가요'}</T>
+            <T v="title">{t.home.streakDays(profile.streak_days)}</T>
+            <T v="sub">{studiedToday ? t.home.studiedToday : t.home.keepGoing}</T>
           </View>
         </Card>
 
         <Card style={{ padding: 20, gap: 4 }}>
           <T v="meta" style={{ fontSize: 13 }}>
-            오늘의 퀴즈
+            {t.home.quiz.title}
           </T>
           {/* 로딩·숫자·빈 상태가 같은 두 줄 틀 — 언어를 바꿀 때 블럭 높이가 안 바뀌어 아래가 안 움직임 */}
           <View style={styles.quizLines}>
             {quiz === null ? (
-              <View style={{ gap: 4 }} accessibilityLabel="불러오는 중">
+              <View style={{ gap: 4 }} accessibilityLabel={t.common.loading}>
                 <View style={styles.skeletonLine34}>
                   <Skeleton width={96} height={24} />
                 </View>
@@ -160,29 +158,29 @@ export default function Home() {
               </View>
             ) : quiz.total ? (
               <>
-                <T style={styles.bigNumber}>{quiz.total}문제</T>
+                <T style={styles.bigNumber}>{t.common.questions(quiz.total)}</T>
                 <T v="text" style={{ color: c.sub }}>
-                  복습 {quiz.review} · 새 카드 {quiz.fresh}
+                  {t.home.quiz.breakdown(quiz.review, quiz.fresh)}
                 </T>
               </>
             ) : firstTime ? (
               <>
                 <T v="title" style={styles.quizEmptyTitle}>
-                  표현을 저장하면 퀴즈가 생겨요
+                  {t.home.quiz.firstTitle}
                 </T>
                 <Pressable onPress={() => setGuideSheet(true)} accessibilityRole="button" hitSlop={8}>
                   <T v="text" style={{ color: c.text, textDecorationLine: 'underline' }}>
-                    저장하는 법 보기
+                    {t.home.quiz.howToSave}
                   </T>
                 </Pressable>
               </>
             ) : (
               <>
                 <T v="title" style={styles.quizEmptyTitle}>
-                  {studiedToday ? '오늘 퀴즈 끝!' : '오늘은 쉬어요'}
+                  {studiedToday ? t.home.quiz.doneTitle : t.home.quiz.restTitle}
                 </T>
                 <T v="text" style={{ color: c.sub }}>
-                  복습할 표현이 생기면 여기에 보여요
+                  {t.home.quiz.emptyCaption}
                 </T>
               </>
             )}
@@ -190,12 +188,15 @@ export default function Home() {
           <View style={{ gap: 8, marginTop: 16 }}>
             {quiz && !quiz.total && recent !== null && recent.length > 0 ? (
               // 오늘 복습할 카드가 없어도 기한 전 카드로 더 풀 수 있게 (Anki 맞춤 공부처럼)
-              <Button title="추가 학습하기" onPress={() => router.push({ pathname: '/quiz', params: { mode: 'extra' } })} />
+              <Button
+                title={t.home.quiz.extra}
+                onPress={() => router.push({ pathname: '/quiz', params: { mode: 'extra' } })}
+              />
             ) : (
-              <Button title="학습 시작" disabled={!quiz?.total} onPress={startQuiz} />
+              <Button title={t.home.quiz.start} disabled={!quiz?.total} onPress={startQuiz} />
             )}
             <Button
-              title={attentionCount ? `검토할 표현 ${attentionCount} ●` : '검토할 표현'}
+              title={attentionCount ? t.home.quiz.reviewWithCount(attentionCount) : t.home.quiz.review}
               kind="secondary"
               onPress={() => router.push('/review')}
             />
@@ -205,13 +206,13 @@ export default function Home() {
 
       <QuickAdd
         onSent={() => {
-          toast.show('보냈어요');
+          toast.show(t.common.sent);
           refreshInbox();
         }}
       />
 
       <View style={{ gap: 8 }}>
-        <T v="item">최근 저장</T>
+        <T v="item">{t.home.recent.title}</T>
         {recent === null ? (
           <ActivityIndicator style={{ alignSelf: 'flex-start', marginTop: 8 }} />
         ) : recent.length ? (
@@ -235,17 +236,22 @@ export default function Home() {
                 style={styles.seeAll}
               >
                 <T v="meta" style={{ color: c.sub, fontSize: 14 }}>
-                  전체 보기 →
+                  {t.home.recent.seeAll}
                 </T>
               </Pressable>
             )}
           </>
         ) : (
-          <EmptyState compact symbol="books.vertical" title="아직 저장한 표현이 없어요" caption="다른 앱에서 문장을 공유하면 여기에 쌓여요" />
+          <EmptyState
+            compact
+            symbol="books.vertical"
+            title={t.home.recent.emptyTitle}
+            caption={t.home.recent.emptyCaption}
+          />
         )}
       </View>
 
-      <Sheet visible={langSheet} onClose={() => setLangSheet(false)} title="학습 언어">
+      <Sheet visible={langSheet} onClose={() => setLangSheet(false)} title={t.home.langSheetTitle}>
         <View>
           {langs.map((code, i) => {
             const l = languageOf(code);
@@ -269,10 +275,10 @@ export default function Home() {
             );
           })}
         </View>
-        <T v="caption">학습 언어 추가·삭제는 설정에서 할 수 있어요</T>
+        <T v="caption">{t.home.langSheetCaption}</T>
       </Sheet>
 
-      <Sheet visible={guideSheet} onClose={() => setGuideSheet(false)} title="이렇게 저장해요">
+      <Sheet visible={guideSheet} onClose={() => setGuideSheet(false)} title={t.guide.title}>
         <ScrollView style={{ maxHeight: 560 }} contentContainerStyle={{ gap: 12 }}>
           <SaveGuide />
         </ScrollView>
@@ -317,23 +323,23 @@ function QuickAdd({ onSent }: { onSent: () => void }) {
 
   return (
     <View style={{ gap: 12 }}>
-      <T v="item">앱에서 바로 저장</T>
+      <T v="item">{t.home.quickAdd.title}</T>
       {image && (
         <View style={styles.thumbRow}>
           <View>
-            <Image source={{ uri: image }} style={[styles.thumb, { backgroundColor: c.fill }]} contentFit="cover" accessibilityLabel="고른 사진" />
+            <Image source={{ uri: image }} style={[styles.thumb, { backgroundColor: c.fill }]} contentFit="cover" accessibilityLabel={t.home.quickAdd.pickedImage} />
             <Pressable
               onPress={() => setImage(null)}
               disabled={busy}
               accessibilityRole="button"
-              accessibilityLabel="사진 빼기"
+              accessibilityLabel={t.home.quickAdd.removeImage}
               hitSlop={8}
               style={[styles.thumbClose, { backgroundColor: c.inverse }]}
             >
               <Icon name="close" size={14} color={c.inverseText} />
             </Pressable>
           </View>
-          <T v="caption">사진은 통째로 분석해요. 보내기를 눌러 주세요</T>
+          <T v="caption">{t.home.quickAdd.imageHint}</T>
         </View>
       )}
       <View style={styles.inputRow}>
@@ -341,17 +347,17 @@ function QuickAdd({ onSent }: { onSent: () => void }) {
           containerStyle={{ flex: 1 }}
           value={text}
           onChangeText={setText}
-          placeholder="문장을 붙여넣으세요"
+          placeholder={t.home.quickAdd.placeholder}
           returnKeyType="send"
           onSubmitEditing={send}
           editable={!busy && !image}
-          right={<IconButton name="image" label="사진 추가" onPress={pickImage} disabled={busy} />}
+          right={<IconButton name="image" label={t.home.quickAdd.addImage} onPress={pickImage} disabled={busy} />}
         />
         <Pressable
           onPress={send}
           disabled={!canSend}
           accessibilityRole="button"
-          accessibilityLabel={image ? '사진 보내기' : '보내기'}
+          accessibilityLabel={image ? t.home.quickAdd.sendImage : t.common.send}
           style={[styles.send, { backgroundColor: canSend || busy ? c.primary : c.disabledBg }]}
         >
           {busy ? (
@@ -363,7 +369,7 @@ function QuickAdd({ onSent }: { onSent: () => void }) {
       </View>
       {count > 0 && !image && (
         <T v="caption" style={over ? { color: c.error, fontWeight: '700' } : undefined}>
-          {over ? `+${count - TEXT_MAX_CHARS} 초과 · ` : ''}
+          {over ? t.common.over(count - TEXT_MAX_CHARS) : ''}
           {count}/{TEXT_MAX_CHARS}
         </T>
       )}

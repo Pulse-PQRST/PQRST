@@ -4,6 +4,7 @@ import { type ReactNode, useState } from 'react';
 import { Pressable, StyleSheet, View } from 'react-native';
 
 import { AddRow, Button, Card, Checkbox, ErrorText, Icon, IconButton, Input, Page, SectionLabel, Sheet, T, useColors } from '@/components/ui';
+import { t } from '@/i18n';
 import { logEvent } from '@/lib/events';
 import { genderLabel } from '@/lib/lang';
 import { usePrefs } from '@/lib/prefs';
@@ -42,7 +43,7 @@ export function Picker({ capture, top, onClose }: { capture: Capture; top: React
           <>
             {saveError && <ErrorText>{saveError}</ErrorText>}
             <Button
-              title={selections.length ? `선택한 ${selections.length}개 저장` : '저장할 표현을 골라 주세요'}
+              title={selections.length ? t.capture.saveSelected(selections.length) : t.capture.picker.pickPrompt}
               onPress={() => save(selections)}
               disabled={!selections.length}
               loading={saving}
@@ -62,12 +63,12 @@ export function Picker({ capture, top, onClose }: { capture: Capture; top: React
                 accessibilityState={{ checked: prefs.hideEasy }}
               >
                 <T v="meta" style={{ color: c.text }}>
-                  쉬운 단어 가리기 {prefs.hideEasy ? '●' : '○'}
+                  {t.capture.picker.hideEasy(prefs.hideEasy)}
                 </T>
               </Pressable>
             }
           >
-            후보 표현 · 난이도순
+            {t.capture.picker.candidatesLabel}
           </SectionLabel>
           <View>
             {visible.map((d) => (
@@ -78,9 +79,9 @@ export function Picker({ capture, top, onClose }: { capture: Capture; top: React
                 onEditSense={(senseKey) => setEditing({ draftKey: d.key, senseKey })}
               />
             ))}
-            {!visible.length && <T v="sub">쉬운 단어만 있어요. ‘쉬운 단어 가리기’를 꺼 보세요.</T>}
+            {!visible.length && <T v="sub">{t.capture.picker.onlyEasy}</T>}
           </View>
-          <AddRow label="+ 후보에 없으면 직접 입력" onPress={() => setManualOpen(true)} />
+          <AddRow label={t.capture.picker.addManual} onPress={() => setManualOpen(true)} />
         </View>
       </Page>
 
@@ -170,14 +171,14 @@ function CandidateRow({
             </T>
             {multi && (
               <T v="caption" style={{ flexShrink: 0 }}>
-                뜻 {d.senses.length}개
+                {t.capture.picker.senseCount(d.senses.length)}
               </T>
             )}
           </View>
         </View>
         {cefr && <T v="meta">{cefr}</T>}
         {/* 뜻 글자만 고칠 수 있음 — 뜻이 하나면 행에서, 여럿이면 펼친 뜻마다 */}
-        {!multi && main && <IconButton name="edit" label="뜻 고치기" onPress={() => onEditSense(main.key)} />}
+        {!multi && main && <IconButton name="edit" label={t.capture.editMeaning.title} onPress={() => onEditSense(main.key)} />}
         {multi && (
           <View style={styles.chevron}>
             <Icon name={d.expanded ? 'up' : 'down'} />
@@ -208,13 +209,13 @@ function CandidateRow({
                 {/* 다른 뜻은 상태 문구 없음 — 기본 체크는 체크 표시로 이미 보임 */}
                 {(s.matched || s.inContext || s.tip) && (
                   <T v="caption">
-                    {[s.matched ? '이미 저장된 뜻' : s.inContext ? '이 문장에서 쓰인 뜻' : null, s.tip]
+                    {[s.matched ? t.capture.picker.senseSaved : s.inContext ? t.capture.picker.senseInContext : null, s.tip]
                       .filter(Boolean)
                       .join(' · ')}
                   </T>
                 )}
               </View>
-              <IconButton name="edit" label={`${i + 1}번 뜻 고치기`} onPress={() => onEditSense(s.key)} />
+              <IconButton name="edit" label={t.capture.editMeaning.nth(i + 1)} onPress={() => onEditSense(s.key)} />
             </Pressable>
           ))}
         </Card>
@@ -240,10 +241,10 @@ function EditMeaningSheet({
     setText(meaning ?? '');
   }
   return (
-    <Sheet visible={meaning !== null} onClose={onClose} title="뜻 고치기">
-      <Input value={text} onChangeText={setText} placeholder="뜻" autoFocus onSubmitEditing={() => text.trim() && onSave(text.trim())} />
-      <T v="caption">고친 뜻은 새 뜻으로 저장돼요</T>
-      <Button title="저장" disabled={!text.trim()} onPress={() => onSave(text.trim())} />
+    <Sheet visible={meaning !== null} onClose={onClose} title={t.capture.editMeaning.title}>
+      <Input value={text} onChangeText={setText} placeholder={t.capture.editMeaning.placeholder} autoFocus onSubmitEditing={() => text.trim() && onSave(text.trim())} />
+      <T v="caption">{t.capture.editMeaning.note}</T>
+      <Button title={t.common.save} disabled={!text.trim()} onPress={() => onSave(text.trim())} />
     </Sheet>
   );
 }

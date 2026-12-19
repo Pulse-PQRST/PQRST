@@ -4,6 +4,7 @@
 import { useState } from 'react';
 import { View } from 'react-native';
 
+import { t } from '@/i18n';
 import { supabase } from '@/lib/supabase';
 
 import { Button, ErrorText, Input } from './ui';
@@ -12,10 +13,10 @@ const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 const PASSWORD_MIN = 6;
 
 const LINK_ERRORS: Record<string, string> = {
-  email_taken: '이미 다른 계정에 연결된 이메일이에요. 그 기록으로 들어가려면 처음 화면의 "이메일로 불러오기"를 써 주세요.',
-  already_linked: '이미 이메일이 연결된 계정이에요.',
-  invalid_email: '이메일 주소를 확인해 주세요.',
-  invalid_password: `비밀번호는 ${PASSWORD_MIN}자 이상으로 정해 주세요.`,
+  email_taken: t.settings.email.emailTaken,
+  already_linked: t.settings.email.alreadyLinked,
+  invalid_email: t.settings.email.invalidEmail,
+  invalid_password: t.settings.email.invalidPassword(PASSWORD_MIN),
 };
 
 /**
@@ -40,18 +41,18 @@ export function EmailPasswordForm({ mode, onDone }: { mode: 'link' | 'login'; on
         // 서버가 준 오류 코드 (FunctionsHttpError.context는 응답)
         const body = await (err as { context?: Response }).context?.json?.().catch(() => null);
         setBusy(false);
-        return setError(LINK_ERRORS[body?.error] ?? '연결하지 못했어요. 잠시 뒤 다시 시도해 주세요.');
+        return setError(LINK_ERRORS[body?.error] ?? t.settings.email.linkFailed);
       }
       // 비밀번호를 붙이면 서버가 기존 세션(refresh token)을 끊는다 → 방금 정한 이메일·비밀번호로 바로 다시 로그인.
       //   같은 user id라 기록은 그대로이고, 새 세션은 이메일이 있는 계정(is_anonymous false)
       const { error: signInErr } = await supabase.auth.signInWithPassword({ email: e, password });
       setBusy(false);
-      if (signInErr) return setError('연결은 됐어요. 이메일과 비밀번호로 다시 로그인해 주세요.');
+      if (signInErr) return setError(t.settings.email.relogin);
       return onDone(data?.email ?? e);
     }
     const { error: err } = await supabase.auth.signInWithPassword({ email: e, password });
     setBusy(false);
-    if (err) return setError('이메일이나 비밀번호가 맞지 않아요.');
+    if (err) return setError(t.settings.email.loginFailed);
     onDone(e);
   };
 
@@ -60,7 +61,7 @@ export function EmailPasswordForm({ mode, onDone }: { mode: 'link' | 'login'; on
       <Input
         value={email}
         onChangeText={setEmail}
-        placeholder="이메일"
+        placeholder={t.settings.email.email}
         autoCapitalize="none"
         autoCorrect={false}
         keyboardType="email-address"
@@ -71,7 +72,7 @@ export function EmailPasswordForm({ mode, onDone }: { mode: 'link' | 'login'; on
       <Input
         value={password}
         onChangeText={setPassword}
-        placeholder={mode === 'link' ? `비밀번호 (${PASSWORD_MIN}자 이상)` : '비밀번호'}
+        placeholder={mode === 'link' ? t.settings.email.newPassword(PASSWORD_MIN) : t.settings.email.password}
         secureTextEntry
         textContentType={mode === 'link' ? 'newPassword' : 'password'}
         editable={!busy}
@@ -79,7 +80,7 @@ export function EmailPasswordForm({ mode, onDone }: { mode: 'link' | 'login'; on
         onSubmitEditing={submit}
       />
       {error && <ErrorText>{error}</ErrorText>}
-      <Button title={mode === 'link' ? '연결하기' : '불러오기'} loading={busy} disabled={!valid} onPress={submit} />
+      <Button title={mode === 'link' ? t.settings.email.link : t.settings.email.login} loading={busy} disabled={!valid} onPress={submit} />
     </View>
   );
 }

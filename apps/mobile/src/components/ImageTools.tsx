@@ -17,6 +17,7 @@ import {
 import Animated, { type SharedValue, useAnimatedStyle, useSharedValue, withTiming } from 'react-native-reanimated';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
+import { t } from '@/i18n';
 import type { CropRect } from '@/lib/capture-client';
 
 import { Button, IconButton } from './ui';
@@ -97,12 +98,12 @@ export function ZoomViewer({ uri, visible, onClose }: { uri: string; visible: bo
     <Modal visible={visible} animationType="fade" onRequestClose={onClose} transparent>
       <GestureHandlerRootView style={styles.viewer}>
         <GestureDetector gesture={gesture}>
-          <Animated.View style={[{ flex: 1 }, style]} accessibilityLabel="스크린샷 (두 손가락으로 확대)">
+          <Animated.View style={[{ flex: 1 }, style]} accessibilityLabel={t.capture.image.zoomLabel}>
             <Image source={{ uri }} style={{ flex: 1 }} contentFit="contain" />
           </Animated.View>
         </GestureDetector>
         <View style={[styles.viewerClose, { top: insets.top + 8 }]}>
-          <IconButton name="close" label="닫기" onPress={onClose} color="#ffffff" />
+          <IconButton name="close" label={t.common.close} onPress={onClose} color="#ffffff" />
         </View>
       </GestureHandlerRootView>
     </Modal>
@@ -186,8 +187,8 @@ export function CropScreen({
     <Modal visible={visible} animationType="slide" onRequestClose={onClose}>
       <GestureHandlerRootView style={[styles.crop, { paddingTop: insets.top, paddingBottom: Math.max(insets.bottom, 12) }]}>
         <View style={styles.cropBar}>
-          <Text style={styles.cropTitle}>인식할 영역을 골라 주세요</Text>
-          <Text style={styles.cropHint}>모서리를 끌어 영역을 바꾸고, 가운데를 끌어 옮겨요</Text>
+          <Text style={styles.cropTitle}>{t.capture.image.cropTitle}</Text>
+          <Text style={styles.cropHint}>{t.capture.image.cropHint}</Text>
         </View>
         <View style={{ flex: 1 }} onLayout={(e) => setBox({ w: e.nativeEvent.layout.width, h: e.nativeEvent.layout.height })}>
           <Image
@@ -205,8 +206,8 @@ export function CropScreen({
           )}
         </View>
         <View style={styles.cropFooter}>
-          <Button title="취소" kind="secondary" style={{ flex: 1, borderColor: '#666' }} onPress={onClose} disabled={busy} />
-          <Button title="다시 인식" style={{ flex: 1 }} onPress={confirm} loading={busy} disabled={!shown} />
+          <Button title={t.common.cancel} kind="secondary" style={{ flex: 1, borderColor: '#666' }} onPress={onClose} disabled={busy} />
+          <Button title={t.capture.image.recognize} style={{ flex: 1 }} onPress={confirm} loading={busy} disabled={!shown} />
         </View>
       </GestureHandlerRootView>
     </Modal>
@@ -243,7 +244,7 @@ function MoveArea({ x1, y1, x2, y2, bounds, style }: Edges & { style: ReturnType
   });
   return (
     <GestureDetector gesture={pan}>
-      <Animated.View style={[styles.rect, style]} accessibilityLabel="인식할 영역" />
+      <Animated.View style={[styles.rect, style]} accessibilityLabel={t.capture.image.cropArea} />
     </GestureDetector>
   );
 }

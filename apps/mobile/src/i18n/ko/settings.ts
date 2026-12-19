@@ -1,0 +1,114 @@
+// 설정 탭 (app/(tabs)/settings.tsx) · 알림 설정 부품 (NotificationSheets) · 이메일 연결·불러오기 (EmailLink)
+export const settings = {
+  title: '설정',
+
+  /** 묶음 제목 */
+  groups: {
+    account: '계정',
+    learning: '학습',
+    notifications: '알림',
+    app: '앱',
+  },
+
+  /** 계정 — 이메일 연결 줄과 시트 */
+  account: {
+    emailLink: '이메일 연결',
+    /** 줄 아래 — 익명일 때 */
+    notLinked: '연결 안 됨 · 연결하면 학습 기록이 백업돼요',
+    /** 줄 아래 — 연결됐을 때 */
+    backingUp: (email: string) => `${email} · 백업 중`,
+    /** 시트 — 익명일 때 설명 */
+    anonymousInfo:
+      '지금은 이메일 없이 쓰고 있어서 앱을 지우면 기록이 사라져요. 이메일과 비밀번호를 정해 두면 학습 기록이 백업되고, 앱을 다시 깔거나 기기를 바꿔도 같은 이메일로 불러올 수 있어요.',
+    linkedTitle: '이메일을 연결했어요',
+    linkedBody: (email: string) => `${email}로 학습 기록이 백업돼요.`,
+    /** 시트 — 연결됐을 때 */
+    backedUp: (email: string) => `${email} 계정에 학습 기록이 백업되고 있어요.`,
+    restoreHint: '앱을 다시 깔거나 기기를 바꾸면 처음 화면의 “이메일로 불러오기”로 들어오세요.',
+    /** 계정 ID 앞 8자리 */
+    userId: (id: string) => `ID ${id}…`,
+  },
+
+  /** 학습 */
+  learning: {
+    autoSave: '자동 저장',
+    autoSaveSub: '공유하면 추천 표현·뜻으로 바로 저장',
+    reviewReminder: '학습 전 검토 안내',
+    reviewReminderSub: '검토할 표현이 남아 있으면 학습 시작 전에 알려드려요',
+    /** '하루 문제 개수' 아래 */
+    quizSizeSub: '오늘 이만큼 풀면 연속 학습(Streak)이 이어져요',
+    langs: '학습 언어',
+    langsHint: '1개 이상 선택해주세요. ≡를 끌어 순서를 바꿀 수 있어요',
+    level: '레벨',
+    /** '영어 중급' */
+    langLevel: (name: string, level: string) => `${name} ${level}`,
+    /** '영어 자동(입문)' */
+    langLevelAuto: (name: string, level: string) => `${name} 자동(${level})`,
+    levelAuto: '자동으로 맞추기',
+    levelAutoSub: '퀴즈 결과를 보고 한 단계씩 맞춰요',
+    /** 자동일 때 지금 레벨 줄 — '인사·기본 단어 · 지금 (자동)' */
+    levelCurrentAuto: (sub: string) => `${sub} · 지금 (자동)`,
+    levelManualHint: '레벨을 직접 고르면 자동으로 맞추기는 꺼져요',
+  },
+
+  /** 알림 — 설정 탭의 알림 묶음과 NotificationSheets(온보딩 알림 단계도 씀) */
+  notifications: {
+    review: '복습 알림',
+    off: '꺼짐',
+    /** '복습 알림' 아래 — 켜져 있을 때 */
+    dailyMax: (n: number) => `하루 최대 ${n}번 · 평소 공부하는 시간에 맞춰요`,
+    /** 기기 알림이 꺼져 있을 때 — 플랫폼마다 설정 앱 이름 */
+    osOffAndroid: '휴대폰 설정에서 알림이 꺼져 있어요',
+    osOffIos: '아이폰 설정에서 알림이 꺼져 있어요',
+    /** 알림을 켜려는데 권한이 없을 때 (Alert) */
+    permissionTitle: '알림이 꺼져 있어요',
+    permissionBody: '설정 앱에서 알림을 허용해 주세요.',
+    openSettings: '설정 열기',
+
+    dailyCount: '하루 알림 횟수',
+    dailyCountSub: '하루 최대 횟수예요. 학습한 날은 더 적게 가요',
+    /** 슬라이더 값 — '하루 3번' */
+    dailyCountValue: (n: number) => `하루 ${n}번`,
+    /** 슬라이더 양 끝 */
+    fewer: '적게',
+    more: '많이',
+
+    quiet: '방해 금지 시간',
+    quietStart: '시작',
+    quietEnd: '끝',
+    quietHint: '이 시간에는 알림을 보내지 않아요. 복습 알림은 방해 금지가 끝난 뒤부터 21시 사이에 가요',
+
+    streakNudge: 'Streak 지키기 알림',
+    streakNudgeSub: '3일 이상 이어 온 날, 아직 학습 전이면 밤에 알려드려요',
+  },
+
+  /** 앱 언어 */
+  appLang: {
+    title: '앱 언어 (Language)',
+    /** 줄 아래 — 지금 앱 언어 */
+    current: '한국어',
+    /** 시트의 언어 항목 — 제목은 그 언어로, 아래는 영어로 */
+    korean: '한국어',
+    koreanSub: 'Korean',
+    comingSoon: '다른 언어는 준비 중이에요',
+  },
+
+  /** 이메일·비밀번호 입력 (EmailLink) — 설정의 이메일 연결, 온보딩의 이메일로 불러오기 */
+  email: {
+    email: '이메일',
+    password: '비밀번호',
+    /** 연결할 때 비밀번호 칸 */
+    newPassword: (min: number) => `비밀번호 (${min}자 이상)`,
+    link: '연결하기',
+    login: '불러오기',
+    /** 서버 오류 코드별 (link-email) */
+    emailTaken: '이미 다른 계정에 연결된 이메일이에요. 그 기록으로 들어가려면 처음 화면의 "이메일로 불러오기"를 써 주세요.',
+    alreadyLinked: '이미 이메일이 연결된 계정이에요.',
+    invalidEmail: '이메일 주소를 확인해 주세요.',
+    invalidPassword: (min: number) => `비밀번호는 ${min}자 이상으로 정해 주세요.`,
+    linkFailed: '연결하지 못했어요. 잠시 뒤 다시 시도해 주세요.',
+    /** 연결은 됐는데 다시 로그인이 안 됐을 때 */
+    relogin: '연결은 됐어요. 이메일과 비밀번호로 다시 로그인해 주세요.',
+    loginFailed: '이메일이나 비밀번호가 맞지 않아요.',
+  },
+};

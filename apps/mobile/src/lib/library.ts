@@ -1,5 +1,7 @@
 // F9 저장 목록 — 표현 → 뜻 → 문맥. "N번 저장함" = 문맥을 캡처 단위로 묶은 수
 //   9-1 오른쪽 '내일·3일 후' = 뜻 카드 중 가장 빠른 다음 복습(cards.due)
+import { t } from '@/i18n';
+
 import { genderLabel, type Grammar } from './lang';
 import { supabase } from './supabase';
 
@@ -27,11 +29,11 @@ export interface LibraryExpression {
 
 export type SortKey = 'category' | 'due' | 'recent' | 'oldest' | 'most_saved';
 export const SORTS: { key: SortKey; label: string }[] = [
-  { key: 'category', label: '카테고리' },
-  { key: 'due', label: '복습 예정일순' },
-  { key: 'recent', label: '최근 추가순' },
-  { key: 'oldest', label: '오래된순' },
-  { key: 'most_saved', label: '많이 저장한 순' },
+  { key: 'category', label: t.library.sorts.category },
+  { key: 'due', label: t.library.sorts.due },
+  { key: 'recent', label: t.library.sorts.recent },
+  { key: 'oldest', label: t.library.sorts.oldest },
+  { key: 'most_saved', label: t.library.sorts.most_saved },
 ];
 
 function cardsOf(s: SenseRow) {
@@ -144,9 +146,9 @@ export function dueLabel(iso: string | null, now = new Date()): string | null {
   if (!iso) return null;
   const day = (d: Date) => new Date(d.getFullYear(), d.getMonth(), d.getDate()).getTime();
   const diff = Math.round((day(new Date(iso)) - day(now)) / 86400000);
-  if (diff <= 0) return '오늘';
-  if (diff === 1) return '내일';
-  return `${diff}일 후`;
+  if (diff <= 0) return t.time.today;
+  if (diff === 1) return t.time.tomorrow;
+  return t.time.daysLater(diff);
 }
 
 export function shortDate(iso: string): string {
@@ -155,19 +157,7 @@ export function shortDate(iso: string): string {
 }
 
 // 품사·성 표기 (analyze가 영어 품사 코드를 줌)
-const POS: Record<string, string> = {
-  noun: '명사',
-  verb: '동사',
-  adjective: '형용사',
-  adverb: '부사',
-  pronoun: '대명사',
-  preposition: '전치사',
-  conjunction: '접속사',
-  interjection: '감탄사',
-  phrase: '어구',
-  idiom: '숙어',
-  expression: '표현',
-};
+const POS = t.lang.pos;
 /** '명사 · 여성' — 성은 grammar.gender */
 export function posLabel(pos: string | null, grammar?: Grammar | null): string | null {
   const g = genderLabel(grammar);
@@ -296,21 +286,9 @@ export async function deleteExpression(id: string) {
 
 export function sourceLabel(source: string, app?: string | null): string {
   switch (source) {
-    case 'share_text':
-      return '텍스트 공유';
-    case 'share_image':
-      return '스크린샷';
-    case 'in_app_text':
-      return '앱에서 입력';
-    case 'in_app_image':
-      return '앱에서 사진';
-    case 'ask':
-      return '물어보기';
     case 'llm_import':
-      return app ?? 'AI 대화';
-    case 'manual':
-      return '직접 추가';
+      return app ?? t.library.sources.llm_import;
     default:
-      return source;
+      return t.library.sources[source] ?? source;
   }
 }

@@ -5,6 +5,7 @@ import { type ReactNode, useEffect, useState } from 'react';
 import { StyleSheet, View } from 'react-native';
 
 import { AddRow, Button, Card, Checkbox, ErrorText, IconButton, Loading, Page, SectionLabel, T, useColors } from '@/components/ui';
+import { t } from '@/i18n';
 import { type Capture, type ConfirmItem, errorText, expressionIdOfSense, retryAnalysis } from '@/lib/review';
 
 import { DuplicateDialog } from './DuplicateDialog';
@@ -47,15 +48,15 @@ export function AlreadySaved({ capture, top, onClose }: { capture: Capture; top:
       </Page>
     );
   return (
-    <Page top={top} footer={<Button title="확인" onPress={() => onClose({ reviewed: true })} />}>
+    <Page top={top} footer={<Button title={t.common.confirm} onPress={() => onClose({ reviewed: true })} />}>
       <SourceCard capture={capture} />
-      <SectionLabel>자동 저장한 표현</SectionLabel>
+      <SectionLabel>{t.capture.autoSaved.title}</SectionLabel>
       <View>
         {items.map((it) => (
           <View key={it.expression_id} style={styles.candidate}>
             <View style={{ flex: 1, gap: 2 }}>
               <T v="item">{it.expression}</T>
-              <T v="caption">{it.senses.map((s) => s.meaning).join(' · ') || '저장됨'}</T>
+              <T v="caption">{it.senses.map((s) => s.meaning).join(' · ') || t.common.saved}</T>
             </View>
             <T v="meta">✓</T>
           </View>
@@ -92,11 +93,11 @@ export function Failed({
           manual.length ? (
             <>
               {saveError && <ErrorText>{saveError}</ErrorText>}
-              <Button title={`선택한 ${manual.length}개 저장`} loading={saving} onPress={() => save(manual.map(toSelection))} />
+              <Button title={t.capture.saveSelected(manual.length)} loading={saving} onPress={() => save(manual.map(toSelection))} />
             </>
           ) : (
             <Button
-              title="다시 시도"
+              title={t.common.retry}
               loading={retrying}
               onPress={async () => {
                 setRetrying(true);
@@ -112,12 +113,12 @@ export function Failed({
         {/* 실패는 빨간 테두리와 빨간 글씨로 */}
         <Card style={stuck ? undefined : { borderColor: c.error }}>
           <T v="item" style={stuck ? undefined : { color: c.error }}>
-            {stuck ? '분석이 오래 걸리고 있어요' : errorText(capture.error)}
+            {stuck ? t.capture.failed.stuck : errorText(capture.error)}
           </T>
           <T v="sub">
             {capture.image_path
-              ? '다시 시도하거나, 인식 영역을 다시 지정하거나, 저장할 표현을 직접 입력할 수 있어요'
-              : '다시 시도하거나, 저장할 표현을 직접 입력할 수 있어요'}
+              ? t.capture.failed.hintImage
+              : t.capture.failed.hint}
           </T>
         </Card>
         {manual.map((d) => (
@@ -129,12 +130,12 @@ export function Failed({
             </View>
             <IconButton
               name="close"
-              label="빼기"
+              label={t.capture.failed.remove}
               onPress={() => setManual((ms) => ms.filter((m) => m.key !== d.key))}
             />
           </View>
         ))}
-        <AddRow label="+ 직접 입력" onPress={() => setSheet(true)} />
+        <AddRow label={t.capture.failed.addManual} onPress={() => setSheet(true)} />
       </Page>
       <ManualSheet
         visible={sheet}

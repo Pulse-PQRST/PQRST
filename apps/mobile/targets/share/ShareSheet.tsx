@@ -19,7 +19,9 @@ import {
   TEXT_MAX_CHARS,
   type CaptureResult,
 } from '../../src/lib/capture-client';
+
 import { type Colors, DARK, LIGHT } from '../../src/components/palette';
+import { t } from '../../src/i18n';
 import { joinSentences, needsSelection, splitSentences } from '../../src/lib/sentences';
 import { queueEvent, readToken } from '../../src/lib/share-store';
 
@@ -65,9 +67,9 @@ function describeShared(d: SharedData | null): string {
 
 /** 선택한 문장. Safari 공유 버튼처럼 URL만 오면 빈 문자열 */
 function initialText(d: SharedData | null): string {
-  const t = d?.text?.trim() ?? '';
-  if (!t || /^https?:\/\/\S+$/i.test(t) || t === d?.url) return '';
-  return t;
+  const raw = d?.text?.trim() ?? '';
+  if (!raw || /^https?:\/\/\S+$/i.test(raw) || raw === d?.url) return '';
+  return raw;
 }
 
 export default function ShareSheet(props: ShareProps) {
@@ -78,10 +80,10 @@ export default function ShareSheet(props: ShareProps) {
   const [shared] = useState(() => {
     const d = readShared(props);
     const image = sharedImage(d);
-    const t = image ? '' : initialText(d);
-    const over = charCount(t) > TEXT_MAX_CHARS;
-    const select = !!t && needsSelection(t, TEXT_MAX_CHARS);
-    return { data: d, image, text: t, over, select, sentences: select ? splitSentences(t) : [] };
+    const initial = image ? '' : initialText(d);
+    const over = charCount(initial) > TEXT_MAX_CHARS;
+    const select = !!initial && needsSelection(initial, TEXT_MAX_CHARS);
+    return { data: d, image, text: initial, over, select, sentences: select ? splitSentences(initial) : [] };
   });
   const clientId = useRef(newClientId());
   const [text, setText] = useState('');
@@ -137,16 +139,16 @@ export default function ShareSheet(props: ShareProps) {
   };
 
   useEffect(() => {
-    const { data: d, image, text: t, over } = shared;
+    const { data: d, image, text: initial, over } = shared;
     queueEvent('share_opened', {
       kind: image ? 'image' : 'text',
-      chars: image ? null : charCount(t),
+      chars: image ? null : charCount(initial),
       has_url: !!(d?.url || d?.webpageUrl),
     });
 
     if (image) send('image', image);
-    else if (t && over) queueEvent('share_over_limit', { chars: charCount(t) });
-    if (!image && t && !shared.select) sendText(t);
+    else if (initial && over) queueEvent('share_over_limit', { chars: charCount(initial) });
+    if (!image && initial && !shared.select) sendText(initial);
     // 처음 한 번만
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
@@ -167,7 +169,7 @@ export default function ShareSheet(props: ShareProps) {
         <View style={styles.header}>
           <Pressable onPress={cancel} hitSlop={12} accessibilityRole="button" style={{ minWidth: 48 }}>
             <Text maxFontSizeMultiplier={1.3} style={[styles.headerButton, { color: c.sub }]}>
-              취소
+              {t.common.cancel}
             </Text>
           </Pressable>
           <View style={styles.logo}>
@@ -212,10 +214,10 @@ export default function ShareSheet(props: ShareProps) {
             </ScrollView>
             <View style={styles.counterRow}>
               <Text maxFontSizeMultiplier={1.3} style={[styles.small, { color: c.sub, flex: 1 }]}>
-                저장할 문장을 골라 주세요
+                {t.share.pickTitle}
               </Text>
               <Text maxFontSizeMultiplier={1.3} style={[styles.counter, { color: c.text }]} accessibilityLiveRegion="polite">
-                선택 {pickedCount}자 / {TEXT_MAX_CHARS}
+                {t.share.ios.picked(pickedCount, TEXT_MAX_CHARS)}
               </Text>
             </View>
             <SendButton
@@ -233,7 +235,7 @@ export default function ShareSheet(props: ShareProps) {
               style={styles.linkButton}
             >
               <Text maxFontSizeMultiplier={1.3} style={[styles.headerButton, { color: c.sub }]}>
-                직접 고치기
+                {t.common.editYourself}
               </Text>
             </Pressable>
           </View>
@@ -243,7 +245,7 @@ export default function ShareSheet(props: ShareProps) {
           <View style={styles.center}>
             <ActivityIndicator />
             <Text maxFontSizeMultiplier={1.3} style={[styles.body, { color: c.sub }]}>
-              보내는 중…
+              {t.share.ios.sending}
             </Text>
           </View>
         )}
@@ -252,11 +254,11 @@ export default function ShareSheet(props: ShareProps) {
           <View style={styles.center}>
             <View style={[styles.toast, { backgroundColor: c.inverse }]} accessibilityLiveRegion="polite">
               <Text maxFontSizeMultiplier={1.3} style={[styles.toastText, { color: c.inverseText }]}>
-                보냈어요
+                {t.common.sent}
               </Text>
             </View>
             <Text maxFontSizeMultiplier={1.3} style={[styles.small, { color: c.sub }]}>
-              분석이 끝나면 앱에서 볼 수 있어요
+              {t.share.ios.sentSub}
             </Text>
           </View>
         )}
@@ -269,7 +271,7 @@ export default function ShareSheet(props: ShareProps) {
               autoFocus
               value={text}
               onChangeText={setText}
-              placeholder="공유할 문장을 붙여넣거나 입력해 주세요"
+              placeholder={t.share.ios.pasteTitle}
               placeholderTextColor={c.hint}
               style={[styles.input, { color: c.text, borderColor: c.border }]}
               textAlignVertical="top"
@@ -281,14 +283,14 @@ export default function ShareSheet(props: ShareProps) {
             )}
             <View style={styles.counterRow}>
               <Text maxFontSizeMultiplier={1.3} style={[styles.small, { color: c.sub, flex: 1 }]}>
-                {TEXT_MAX_CHARS}자 이하로 줄여주세요 (1~2문장)
+                {t.share.ios.maxHint(TEXT_MAX_CHARS)}
               </Text>
               <Text
                 maxFontSizeMultiplier={1.3}
                 style={[styles.counter, { color: c.text }]}
                 accessibilityLiveRegion="polite"
               >
-                {over ? `+${count - TEXT_MAX_CHARS} 초과 · ` : ''}
+                {over ? t.common.over(count - TEXT_MAX_CHARS) : ''}
                 {count}/{TEXT_MAX_CHARS}
               </Text>
             </View>
@@ -306,7 +308,7 @@ export default function ShareSheet(props: ShareProps) {
               {phase.message}
             </Text>
             <Text maxFontSizeMultiplier={1.3} style={[styles.body, { color: c.sub }]}>
-              앱이 열리지 않으면 홈 화면에서 PQRST를 직접 열어 주세요.
+              {t.share.ios.openAppHint}
             </Text>
             <Pressable
               style={[styles.button, { backgroundColor: c.inverse }]}
@@ -314,7 +316,7 @@ export default function ShareSheet(props: ShareProps) {
               onPress={() => openHostApp('?from=share')}
             >
               <Text maxFontSizeMultiplier={1.3} style={[styles.buttonText, { color: c.inverseText }]}>
-                앱 열기
+                {t.share.ios.openApp}
               </Text>
             </Pressable>
           </View>
@@ -327,7 +329,7 @@ export default function ShareSheet(props: ShareProps) {
             </Text>
             <Pressable style={[styles.button, { backgroundColor: c.inverse }]} onPress={phase.retry}>
               <Text maxFontSizeMultiplier={1.3} style={[styles.buttonText, { color: c.inverseText }]}>
-                다시 보내기
+                {t.common.resend}
               </Text>
             </Pressable>
           </View>
@@ -347,7 +349,7 @@ function SendButton({ c, disabled, onPress }: { c: SheetColors; disabled: boolea
       style={[styles.button, { backgroundColor: disabled ? c.fill : c.inverse }]}
     >
       <Text maxFontSizeMultiplier={1.3} style={[styles.buttonText, { color: disabled ? c.hint : c.inverseText }]}>
-        보내기
+        {t.common.send}
       </Text>
     </Pressable>
   );

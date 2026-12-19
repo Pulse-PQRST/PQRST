@@ -2,6 +2,7 @@
 import { useState } from 'react';
 
 import { Button, Input, Sheet, T } from '@/components/ui';
+import { t } from '@/i18n';
 import { defineExpression, type SenseDetails } from '@/lib/review';
 
 import type { Draft } from './model';
@@ -72,16 +73,16 @@ export function ManualSheet({
         reset();
         onClose();
       }}
-      title="직접 입력"
+      title={t.capture.manual.title}
     >
       <Input
         value={expr}
-        onChangeText={(t) => {
-          setExpr(t);
+        onChangeText={(v) => {
+          setExpr(v);
           setPhase('input');
           setDefined(null);
         }}
-        placeholder="저장할 표현"
+        placeholder={t.capture.manual.expressionPlaceholder}
         autoCapitalize="none"
         autoCorrect={false}
         autoFocus
@@ -89,19 +90,19 @@ export function ManualSheet({
         onSubmitEditing={submit}
       />
       {needMeaning && (
-        <Input value={meaning} onChangeText={setMeaning} placeholder="뜻 (예: 역할)" autoFocus={phase === 'manual'} onSubmitEditing={submit} />
+        <Input value={meaning} onChangeText={setMeaning} placeholder={t.capture.manual.meaningPlaceholder} autoFocus={phase === 'manual'} onSubmitEditing={submit} />
       )}
       <T v="caption">
         {phase === 'defining'
-          ? '뜻을 찾고 있어요…'
+          ? t.capture.manual.defining
           : phase === 'defined'
-            ? `뜻을 채웠어요 · 고칠 수 있어요${sentence ? ' (원문이 문맥으로 저장돼요)' : ''}`
+            ? t.capture.manual.defined(!!sentence)
             : phase === 'manual'
-              ? `뜻을 찾지 못했어요. 뜻을 적어 주세요${sentence ? ' (원문이 문맥으로 저장돼요)' : ''}`
-              : '후보에 없는 표현을 적어 주세요'}
+              ? t.capture.manual.notDefined(!!sentence)
+              : t.capture.manual.prompt}
       </T>
       <Button
-        title="추가"
+        title={t.common.add}
         loading={phase === 'defining'}
         disabled={!expr.trim() || (needMeaning && !meaning.trim())}
         onPress={submit}

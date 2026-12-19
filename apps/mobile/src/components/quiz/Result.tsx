@@ -5,6 +5,7 @@ import { type ReactNode, useEffect, useState } from 'react';
 import { StyleSheet, View } from 'react-native';
 
 import { Button, Icon, ListItem, Page, SectionLabel, T, useColors } from '@/components/ui';
+import { t } from '@/i18n';
 import { fetchExtraQuiz, fetchTodayQuiz, expressionIdsBySense, type SessionSummary } from '@/lib/quiz';
 
 import { type Outcome, type Mode, isCompose } from './model';
@@ -35,7 +36,12 @@ export function Result({
   }, []);
   // 플래시카드는 '다시'(1)만 틀린 문제. '어려움'은 기억은 한 것
   const correct = (o: Outcome) => (o.rating ? o.rating >= 2 : o.result?.is_correct === true);
-  const rateLabel: Record<number, string> = { 1: '다시', 2: '어려움', 3: '쉬움', 4: '쉬움' };
+  const rateLabel: Record<number, string> = {
+    1: t.quiz.rating.again,
+    2: t.quiz.rating.hard,
+    3: t.quiz.rating.easy,
+    4: t.quiz.rating.easy,
+  };
   // 정답·오답 수 대신 '오늘 푼 문제 N개 · 만든 문장 N개'. 푼 문제는 오늘 모든 세션의 합(서버 값), 없으면 이번 세트
   const seen = outcomes.filter((o, i) => outcomes.findIndex((x) => x.item.sense_id === o.item.sense_id) === i);
   const written = outcomes.filter((o) => isCompose(o.item) && (o.answer ?? '').trim()).length;
@@ -58,8 +64,8 @@ export function Result({
       contentStyle={{ gap: 32 }}
       footer={
         <>
-          {next && <Button title={next === 'today' ? '한 세트 더 풀기' : '추가 학습하기'} onPress={() => onAgain(next)} />}
-          <Button title="홈으로" kind={next ? 'secondary' : 'primary'} onPress={() => router.back()} />
+          {next && <Button title={next === 'today' ? t.quiz.result.again : t.quiz.result.extra} onPress={() => onAgain(next)} />}
+          <Button title={t.quiz.result.home} kind={next ? 'secondary' : 'primary'} onPress={() => router.back()} />
         </>
       }
     >
@@ -68,25 +74,25 @@ export function Result({
           <Icon name="check" size={56} color={c.success} />
         </View>
         <View style={{ gap: 8 }}>
-          <T v="display">{mode === 'extra' ? '추가 학습 끝!' : '오늘 퀴즈 끝!'}</T>
+          <T v="display">{mode === 'extra' ? t.quiz.result.extraTitle : t.quiz.result.title}</T>
           <T v="text" style={{ color: c.sub }}>
-            오늘 푼 문제 {solved}개 · 만든 문장 {written}개
+            {t.quiz.result.stats(solved, written)}
           </T>
           {summary?.goal_met === true && (
             <T v="text" style={{ color: c.success, fontWeight: '700' }}>
-              오늘 목표 달성 · 연속 {summary.streak_days}일
+              {t.quiz.result.goalMet(summary.streak_days)}
             </T>
           )}
           {summary?.goal_met === false && goal !== null && (
             <T v="text">
-              오늘 목표({goal}문제)까지 {Math.max(0, goal - solved)}문제 남았어요 · 남은 복습이나 추가 학습으로 채우면 연속 학습이 이어져요
+              {t.quiz.result.goalLeft(goal, Math.max(0, goal - solved))}
             </T>
           )}
         </View>
       </View>
       {review.length > 0 && (
         <View style={{ gap: 8 }}>
-          <SectionLabel>틀린 문제 · 작문 피드백</SectionLabel>
+          <SectionLabel>{t.quiz.result.reviewSection}</SectionLabel>
           {review.map((o, i) => (
             <ReviewRow
               key={o.item.quiz_item_id}
@@ -100,7 +106,7 @@ export function Result({
       )}
       {seen.length > 0 && (
         <View style={{ gap: 8 }}>
-          <SectionLabel>오늘 본 표현</SectionLabel>
+          <SectionLabel>{t.quiz.result.seenSection}</SectionLabel>
           {seen.map((o, i) => {
             const id = exprIds[o.item.sense_id];
             return (
@@ -132,17 +138,17 @@ export function Result({
 function ReviewRow({ o, wrong, rateLabel, divider }: { o: Outcome; wrong: boolean; rateLabel?: string; divider: boolean }) {
   const c = useColors();
   const compose = isCompose(o.item);
-  const type = o.rating ? '플래시카드' : compose ? '작문' : '빈칸';
+  const type = o.rating ? t.quiz.result.types.flashcard : compose ? t.quiz.result.types.compose : t.quiz.result.types.cloze;
   const rows: { label: string; value: string; tone?: 'error' | 'success' | 'sub' }[] = o.rating
-    ? [{ label: '내 선택', value: rateLabel ?? '', tone: 'error' }]
+    ? [{ label: t.quiz.result.myChoice, value: rateLabel ?? '', tone: 'error' }]
     : compose
       ? [
-          { label: '내 문장', value: o.answer?.trim() || '(비움)', tone: 'sub' },
-          { label: '피드백', value: o.result?.feedback?.text ?? (o.result ? '' : '채점 결과를 받지 못했어요') },
+          { label: t.quiz.result.mySentence, value: o.answer?.trim() || t.quiz.result.blank, tone: 'sub' },
+          { label: t.quiz.feedback, value: o.result?.feedback?.text ?? (o.result ? '' : t.quiz.result.noGrade) },
         ]
       : [
-          { label: '내 답', value: o.answer?.trim() || '(모름)', tone: 'error' },
-          { label: '정답', value: o.result?.correct_answer ?? o.item.expression, tone: 'success' },
+          { label: t.quiz.result.myAnswer, value: o.answer?.trim() || t.quiz.result.unknown, tone: 'error' },
+          { label: t.quiz.correct, value: o.result?.correct_answer ?? o.item.expression, tone: 'success' },
         ];
   const toneColor = { error: c.error, success: c.success, sub: c.sub } as const;
   return (
@@ -164,7 +170,7 @@ function ReviewRow({ o, wrong, rateLabel, divider }: { o: Outcome; wrong: boolea
         </View>
         <View style={{ flex: 1 }} />
         <T v="meta" style={{ color: wrong ? c.error : c.sub }}>
-          {wrong ? '오답' : '피드백'}
+          {wrong ? t.quiz.wrong : t.quiz.feedback}
         </T>
       </View>
       {o.item.meaning ? <T v="sub">{o.item.meaning}</T> : null}

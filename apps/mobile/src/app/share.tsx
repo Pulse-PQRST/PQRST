@@ -22,6 +22,7 @@ import { useScreenBack } from '@/lib/back';
 import { logEvent } from '@/lib/events';
 import { joinSentences, needsSelection, splitSentences, stripSharedUrls } from '@/lib/sentences';
 import { supabase } from '@/lib/supabase';
+import { t } from '@/i18n';
 
 const AUTO_CLOSE_MS = 900;
 
@@ -115,7 +116,7 @@ export default function ShareScreen() {
     return true;
   });
 
-  const top = <TopBar title="PQRST" left={{ label: '취소', onPress: cancel }} />;
+  const top = <TopBar title="PQRST" left={{ label: t.common.cancel, onPress: cancel }} />;
 
   if (phase.kind === 'sending' || phase.kind === 'sent')
     return (
@@ -126,8 +127,8 @@ export default function ShareScreen() {
           ) : (
             <>
               <Icon name="check" size={40} color={c.success} />
-              <T v="heading">보냈어요</T>
-              <T v="sub">분석이 끝나면 홈에서 볼 수 있어요</T>
+              <T v="heading">{t.common.sent}</T>
+              <T v="sub">{t.share.sentSub}</T>
             </>
           )}
         </Center>
@@ -136,7 +137,7 @@ export default function ShareScreen() {
 
   if (phase.kind === 'error')
     return (
-      <Page top={top} footer={<Button title="다시 보내기" onPress={phase.retry} />}>
+      <Page top={top} footer={<Button title={t.common.resend} onPress={phase.retry} />}>
         <ErrorText>{phase.message}</ErrorText>
       </Page>
     );
@@ -151,11 +152,11 @@ export default function ShareScreen() {
           <>
             <T v="caption" style={over ? { color: c.error, fontWeight: '700' } : undefined}>
               {count}/{TEXT_MAX_CHARS}
-              {over ? ' · 줄여 주세요' : ''}
+              {over ? t.share.shorten : ''}
             </T>
             <View style={styles.row}>
               <Button
-                title="직접 고치기"
+                title={t.common.editYourself}
                 kind="secondary"
                 style={{ flex: 1 }}
                 onPress={() => {
@@ -164,7 +165,7 @@ export default function ShareScreen() {
                 }}
               />
               <Button
-                title="보내기"
+                title={t.common.send}
                 style={{ flex: 1 }}
                 disabled={!count || over}
                 onPress={() => {
@@ -181,8 +182,8 @@ export default function ShareScreen() {
           </>
         }
       >
-        <T v="heading">저장할 문장을 골라 주세요</T>
-        <T v="sub">{TEXT_MAX_CHARS}자까지 보낼 수 있어요. 눌러서 고르거나 빼요</T>
+        <T v="heading">{t.share.pickTitle}</T>
+        <T v="sub">{t.share.pickSub(TEXT_MAX_CHARS)}</T>
         <View style={{ gap: 8 }}>
           {shared.sentences.map((s, i) => (
             <Pressable
@@ -210,10 +211,10 @@ export default function ShareScreen() {
   return (
     <Page
       top={top}
-      footer={<Button title="보내기" disabled={!count || count > TEXT_MAX_CHARS} onPress={() => sendText(draft)} />}
+      footer={<Button title={t.common.send} disabled={!count || count > TEXT_MAX_CHARS} onPress={() => sendText(draft)} />}
     >
-      <T v="heading">{shared.text ? '보낼 문장을 고쳐 주세요' : '공유할 문장을 붙여넣어 주세요'}</T>
-      <Input value={draft} onChangeText={setDraft} multiline autoFocus placeholder="문장" />
+      <T v="heading">{shared.text ? t.share.editTitle : t.share.pasteTitle}</T>
+      <Input value={draft} onChangeText={setDraft} multiline autoFocus placeholder={t.share.inputPlaceholder} />
       <T v="caption" style={count > TEXT_MAX_CHARS ? { color: c.error, fontWeight: '700' } : undefined}>
         {count}/{TEXT_MAX_CHARS}
       </T>

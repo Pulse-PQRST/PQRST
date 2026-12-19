@@ -7,6 +7,7 @@ import { Pressable, StyleSheet, View } from 'react-native';
 
 import { ask } from '@/lib/ask';
 import { AddRow, Button, Card, ErrorText, Loading, Page, T, TopBar, useColors } from '@/components/ui';
+import { t } from '@/i18n';
 import {
   type DetailContext,
   deleteExpression,
@@ -47,7 +48,7 @@ export default function ExpressionScreen() {
       onBack={() => router.back()}
       right={
         data
-          ? { label: '편집', onPress: () => router.push({ pathname: '/expression/[id]/edit', params: { id } }) }
+          ? { label: t.common.edit, onPress: () => router.push({ pathname: '/expression/[id]/edit', params: { id } }) }
           : undefined
       }
     />
@@ -57,7 +58,7 @@ export default function ExpressionScreen() {
   if (!data)
     return (
       <Page top={top}>
-        {error ? <ErrorText>{error}</ErrorText> : <T v="sub">찾을 수 없어요.</T>}
+        {error ? <ErrorText>{error}</ErrorText> : <T v="sub">{t.errors.notFound}</T>}
       </Page>
     );
 
@@ -69,7 +70,7 @@ export default function ExpressionScreen() {
   const dues = data.senses.map((s) => s.due).filter((d): d is string => !!d).sort();
 
   const remove = async () => {
-    const ok = await ask('이 표현을 삭제할까요?', '저장한 뜻과 문맥, 퀴즈 기록이 함께 사라져요.', '삭제', {
+    const ok = await ask(t.expression.detail.deleteTitle, t.expression.detail.deleteMessage, t.common.delete, {
       destructive: true,
     });
     if (!ok) return;
@@ -85,7 +86,7 @@ export default function ExpressionScreen() {
 
   return (
     <>
-      <Page top={top} footer={<Button title="삭제" kind="ghost" loading={deleting} onPress={remove} />}>
+      <Page top={top} footer={<Button title={t.common.delete} kind="ghost" loading={deleting} onPress={remove} />}>
         <Card tone="strong" style={{ gap: 12 }}>
           <View style={{ gap: 4 }}>
             <T style={[styles.word, { color: c.text }]}>{data.base_form ?? data.text}</T>
@@ -101,13 +102,13 @@ export default function ExpressionScreen() {
               contexts={data.contexts.filter((x) => x.sense_id === s.id)}
             />
           ))}
-          <AddRow label="+ 뜻 추가" onPress={() => router.push({ pathname: '/expression/[id]/add-sense', params: { id } })} />
+          <AddRow label={t.expression.addSenseRow} onPress={() => router.push({ pathname: '/expression/[id]/add-sense', params: { id } })} />
         </Card>
 
         <Card style={styles.stats}>
-          <Stat value={`${savedCount(data)}번`} label="저장함" />
-          <Stat value={dueLabel(dues[0] ?? null) ?? '—'} label="다음 복습" />
-          <Stat value={shortDate(data.created_at)} label="저장일" />
+          <Stat value={t.expression.detail.savedTimes(savedCount(data))} label={t.expression.detail.savedLabel} />
+          <Stat value={dueLabel(dues[0] ?? null) ?? '—'} label={t.expression.detail.nextReview} />
+          <Stat value={shortDate(data.created_at)} label={t.expression.detail.savedDate} />
         </Card>
         {error && <ErrorText>{error}</ErrorText>}
       </Page>
@@ -144,11 +145,11 @@ function SenseBlock({
               key={x.id}
               onPress={() => setFull((v) => !v)}
               accessibilityRole="button"
-              accessibilityHint="문맥 전체 보기"
+              accessibilityHint={t.expression.detail.showFullContext}
               style={{ gap: 2, paddingTop: i ? 8 : 0 }}
             >
               <T v="sub" style={{ color: c.text }} numberOfLines={full ? undefined : 1}>
-                {x.sentence ?? '(문맥 없음)'}
+                {x.sentence ?? t.common.noContext}
                 {full ? '' : ' ›'}
               </T>
               {full && x.translation && <T v="caption">{x.translation}</T>}
@@ -160,14 +161,14 @@ function SenseBlock({
           {older.length > 0 && (
             <Pressable onPress={() => setPast((v) => !v)} hitSlop={8} accessibilityRole="button">
               <T v="tiny" style={{ paddingTop: 6 }}>
-                {past ? '지난 문맥 접기' : `+${older.length} 이전 ›`}
+                {past ? t.expression.detail.collapseOlder : t.expression.detail.showOlder(older.length)}
               </T>
             </Pressable>
           )}
         </View>
       ) : (
         <View style={[styles.context, { backgroundColor: c.fill }]}>
-          <T v="tiny">예문 없음</T>
+          <T v="tiny">{t.expression.noExample}</T>
         </View>
       )}
     </View>

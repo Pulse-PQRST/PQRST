@@ -1,0 +1,43 @@
+// 학습 언어·레벨·품사·문법 이름
+export const lang = {
+  /** 학습 언어 이름 (profile.LANGUAGES) */
+  names: { en: '영어', es: '스페인어', ja: '일본어', zh: '중국어' } as Record<string, string>,
+
+  /** 레벨 (profile.LEVELS) — DB는 CEFR 코드 그대로, 화면은 4단계 */
+  levels: {
+    A1: { label: '입문', sub: '인사·기본 단어' },
+    A2: { label: '초급', sub: '간단한 일상 회화' },
+    B1: { label: '중급', sub: '일상 대화, 기사 일부' },
+    B2: { label: '고급', sub: '기사·영상 대부분 이해' },
+  } as Record<string, { label: string; sub: string }>,
+  levelUnknown: { label: '잘 모르겠어요', sub: '초급(A1)에서 시작해 공부하면서 맞춰가요' },
+  /** C1·C2도 화면에는 '고급' */
+  levelAdvanced: '고급',
+
+  /** 품사 (analyze가 영어 코드를 줌) */
+  pos: {
+    noun: '명사',
+    verb: '동사',
+    adjective: '형용사',
+    adverb: '부사',
+    pronoun: '대명사',
+    preposition: '전치사',
+    conjunction: '접속사',
+    interjection: '감탄사',
+    phrase: '어구',
+    idiom: '숙어',
+    expression: '표현',
+  } as Record<string, string>,
+
+  /** 문법 (lang.ts) */
+  gender: { m: '남성', f: '여성', n: '중성' } as Record<string, string>,
+  genderShort: { m: '남', f: '여', n: '중' } as Record<string, string>,
+  verbClass: { godan: '5단', ichidan: '1단', irregular: '불규칙' } as Record<string, string>,
+  adjClass: { i: 'い형용사', na: 'な형용사' } as Record<string, string>,
+  plural: (w: string) => `복수 ${w}`,
+  measureWord: (w: string) => `양사 ${w}`,
+
+  /** 레벨을 앱이 자동으로 바꿨을 때 (level-notice) */
+  levelChanged: (name: string, from: string, to: string) =>
+    `${name} 레벨을 ${from} → ${to}으로 바꿨어요 · 설정에서 바꿀 수 있어요`,
+};

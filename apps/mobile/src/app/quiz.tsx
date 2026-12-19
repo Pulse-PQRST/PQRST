@@ -7,6 +7,7 @@ import { useCallback, useEffect, useRef, useState } from 'react';
 import { ActivityIndicator, StyleSheet, View } from 'react-native';
 
 import { Center, ErrorText, ProgressBar, T, TopBar, useColors } from '@/components/ui';
+import { t } from '@/i18n';
 import { ask } from '@/lib/ask';
 import { useScreenBack } from '@/lib/back';
 import { errorMessage } from '@/lib/errors';
@@ -99,7 +100,7 @@ export default function Quiz() {
   // 중간에 나가면 확인. 푼 문제는 이미 채점·저장됨, 세션은 완료로 치지 않음(H4 정의)
   const leave = async () => {
     if (running && outcomes.current.length > 0) {
-      const ok = await ask('그만할까요?', '푼 문제는 저장돼요.', '그만하기', { cancel: '계속 풀기' });
+      const ok = await ask(t.quiz.leave.title, t.quiz.leave.message, t.quiz.leave.confirm, { cancel: t.quiz.leave.cancel });
       if (!ok) return;
     }
     router.back();
@@ -111,9 +112,9 @@ export default function Quiz() {
   });
   const top = (
     <TopBar
-      title={mode === 'extra' ? '추가 학습' : '오늘의 퀴즈'}
+      title={mode === 'extra' ? t.quiz.extraTitle : t.quiz.title}
       onBack={leave}
-      right={running ? { label: '건너뛰기', onPress: () => next() } : undefined}
+      right={running ? { label: t.quiz.skip, onPress: () => next() } : undefined}
     />
   );
 
@@ -142,18 +143,18 @@ export default function Quiz() {
       ) : (
         <Center>
           {(phase.kind === 'loading' || phase.kind === 'finishing') && <ActivityIndicator />}
-          {phase.kind === 'finishing' && <T v="sub">결과를 모으고 있어요</T>}
+          {phase.kind === 'finishing' && <T v="sub">{t.quiz.finishing}</T>}
           {phase.kind === 'error' && <ErrorText>{phase.message}</ErrorText>}
           {phase.kind === 'empty' &&
             (mode === 'extra' ? (
               <>
-                <T v="heading">더 학습할 표현이 없어요</T>
-                <T v="sub">표현을 더 저장하면 추가로 학습할 수 있어요.</T>
+                <T v="heading">{t.quiz.empty.extraTitle}</T>
+                <T v="sub">{t.quiz.empty.extraSub}</T>
               </>
             ) : (
               <>
-                <T v="heading">오늘 복습할 표현이 없어요</T>
-                <T v="sub">다른 앱에서 문장을 공유해 표현을 저장해 보세요.</T>
+                <T v="heading">{t.quiz.empty.title}</T>
+                <T v="sub">{t.quiz.empty.sub}</T>
               </>
             ))}
         </Center>

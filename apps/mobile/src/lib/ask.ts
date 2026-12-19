@@ -2,6 +2,8 @@
 //   react-native-web의 Alert.alert는 아무것도 띄우지 않음(버튼 콜백도 안 불림)
 import { Alert, Platform } from 'react-native';
 
+import { t } from '@/i18n';
+
 type AskOptions = { destructive?: boolean; cancel?: string };
 
 /** 확인을 누르면 true, 취소·바깥 누름이면 false */
@@ -14,7 +16,7 @@ export function ask(title: string, message: string, ok: string, opts: AskOptions
       title,
       message,
       [
-        { text: opts.cancel ?? '취소', style: 'cancel', onPress: () => resolve(false) },
+        { text: opts.cancel ?? t.common.cancel, style: 'cancel', onPress: () => resolve(false) },
         { text: ok, style: opts.destructive ? 'destructive' : 'default', onPress: () => resolve(true) },
       ],
       { cancelable: true, onDismiss: () => resolve(false) },

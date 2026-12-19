@@ -5,6 +5,7 @@ import { NativeTabs } from 'expo-router/native-tabs';
 
 import { useColors } from '@/components/ui';
 import { useInbox } from '@/lib/inbox';
+import { t } from '@/i18n';
 
 export default function TabsLayout() {
   const c = useColors();
@@ -12,17 +13,17 @@ export default function TabsLayout() {
   return (
     <NativeTabs tintColor={c.text}>
       <NativeTabs.Trigger name="index">
-        <NativeTabs.Trigger.Label>홈</NativeTabs.Trigger.Label>
+        <NativeTabs.Trigger.Label>{t.tabs.home}</NativeTabs.Trigger.Label>
         <NativeTabs.Trigger.Icon sf="house" md="home" />
         {/* hidden={count === 0}이 시뮬레이터에서 '0'을 그대로 그려서 0이면 아예 안 넣는다 */}
         {attentionCount > 0 && <NativeTabs.Trigger.Badge>{String(attentionCount)}</NativeTabs.Trigger.Badge>}
       </NativeTabs.Trigger>
       <NativeTabs.Trigger name="library">
-        <NativeTabs.Trigger.Label>저장 목록</NativeTabs.Trigger.Label>
+        <NativeTabs.Trigger.Label>{t.tabs.library}</NativeTabs.Trigger.Label>
         <NativeTabs.Trigger.Icon sf="books.vertical" md="menu_book" />
       </NativeTabs.Trigger>
       <NativeTabs.Trigger name="settings">
-        <NativeTabs.Trigger.Label>설정</NativeTabs.Trigger.Label>
+        <NativeTabs.Trigger.Label>{t.tabs.settings}</NativeTabs.Trigger.Label>
         <NativeTabs.Trigger.Icon sf="gearshape" md="settings" />
       </NativeTabs.Trigger>
     </NativeTabs>

@@ -3,6 +3,8 @@
 import { ImageManipulator, SaveFormat } from 'expo-image-manipulator';
 import { Platform } from 'react-native';
 
+import { t } from '@/i18n';
+
 import { base64ToBytes } from './base64';
 
 export const SUPABASE_URL = process.env.EXPO_PUBLIC_SUPABASE_URL ?? '';
@@ -181,20 +183,20 @@ export async function reanalyzeWithCrop(
 export function captureErrorMessage(code: string): string {
   switch (code) {
     case 'network':
-      return '인터넷 연결을 확인하고 다시 보내 주세요.';
+      return t.errors.capture.network;
     // 공유 확장을 온보딩 전에 쓴 경우 (계정·capture token이 아직 없음)
     case 'onboarding_required':
     case 'invalid_capture_token':
     case 'missing_capture_token':
-      return '초기 설정 필요. 앱을 한 번 열어 주세요.';
+      return t.errors.capture.setupRequired;
     case 'text_too_long':
-      return `${TEXT_MAX_CHARS}자 이하로 줄여 주세요.`;
+      return t.errors.capture.textTooLong(TEXT_MAX_CHARS);
     case 'image_too_large':
-      return '이미지가 너무 커요.';
+      return t.errors.capture.imageTooLarge;
     case 'unsupported_image_type':
     case 'image_prepare_failed':
-      return '이 이미지는 보낼 수 없어요.';
+      return t.errors.capture.imageUnsupported;
     default:
-      return '보내지 못했어요. 잠시 뒤 다시 시도해 주세요.';
+      return t.errors.capture.other;
   }
 }

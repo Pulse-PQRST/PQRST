@@ -1,0 +1,36 @@
+// 한국어 문구 — 영역마다 파일 하나. 영역 이름이 곧 t.<영역>
+import { capture } from './capture.ts';
+import { common } from './common.ts';
+import { errors } from './errors.ts';
+import { expression } from './expression.ts';
+import { guide } from './guide.ts';
+import { home } from './home.ts';
+import { lang } from './lang.ts';
+import { library } from './library.ts';
+import { notify } from './notify.ts';
+import { onboarding } from './onboarding.ts';
+import { quiz } from './quiz.ts';
+import { review } from './review.ts';
+import { settings } from './settings.ts';
+import { share } from './share.ts';
+import { tabs } from './tabs.ts';
+import { time } from './time.ts';
+
+export const ko = {
+  common,
+  errors,
+  lang,
+  time,
+  tabs,
+  notify,
+  share,
+  library,
+  home,
+  guide,
+  onboarding,
+  settings,
+  quiz,
+  review,
+  capture,
+  expression,
+};

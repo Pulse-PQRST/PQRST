@@ -9,6 +9,7 @@ import { Pressable, RefreshControl, ScrollView, StyleSheet, Text, View } from 'r
 import Swipeable from 'react-native-gesture-handler/ReanimatedSwipeable';
 
 import { Card, Chip, EmptyState, ErrorText, T, TOAST_ACTION_MS, TopBar, useColors, useToast } from '@/components/ui';
+import { t } from '@/i18n';
 import { useInbox } from '@/lib/inbox';
 import { sourceLabel } from '@/lib/library';
 import { LANGUAGES, languageOf } from '@/lib/profile';
@@ -32,7 +33,7 @@ export default function Review() {
   // 5-2에서 저장하고 돌아오면 '저장했어요 · N개' (5-5)
   useEffect(() => {
     if (params.saved) {
-      toast.show(`저장했어요 · ${params.saved}개`);
+      toast.show(t.review.savedToast(params.saved));
       router.setParams({ saved: undefined });
     }
     // eslint-disable-next-line react-hooks/exhaustive-deps
@@ -55,12 +56,12 @@ export default function Review() {
         await dismiss(id);
       } catch {
         unhide(id);
-        toast.show('삭제하지 못했어요', 'error');
+        toast.show(t.errors.deleteFailed, 'error');
       }
       refresh();
     }, TOAST_ACTION_MS + 400);
-    toast.show('삭제했어요', 'success', {
-      label: '되돌리기',
+    toast.show(t.review.deleted, 'success', {
+      label: t.common.undo,
       onPress: () => {
         clearTimeout(timers.current[id]);
         delete timers.current[id];
@@ -72,7 +73,7 @@ export default function Review() {
   return (
     <View style={{ flex: 1, backgroundColor: c.bg }}>
       <TopBar
-        title="검토할 표현"
+        title={t.review.title}
         onBack={() => router.back()}
         right={
           <T v="meta" style={{ paddingHorizontal: 12, fontSize: 14 }}>
@@ -96,7 +97,7 @@ export default function Review() {
         {error && <ErrorText>{error}</ErrorText>}
         {langs.length > 1 && (
           <ScrollView horizontal showsHorizontalScrollIndicator={false} contentContainerStyle={styles.chips}>
-            <Chip label={`전체 ${all.length}`} selected={!filter} onPress={() => setLang(null)} />
+            <Chip label={t.review.allChip(all.length)} selected={!filter} onPress={() => setLang(null)} />
             {langs.map((code) => {
               const l = languageOf(code);
               const n = all.filter((x) => x.lang === code).length;
@@ -114,8 +115,8 @@ export default function Review() {
         {!loading && !list.length && (
           <EmptyState
             symbol="tray"
-            title="검토할 표현이 없어요"
-            caption={'다른 앱에서 문장이나 스크린샷을 공유하면\n분석이 끝난 뒤 여기에 모여요'}
+            title={t.review.emptyTitle}
+            caption={t.review.emptyCaption}
           />
         )}
         {list.map((cap) => (
@@ -128,10 +129,10 @@ export default function Review() {
               <Pressable
                 onPress={() => remove(cap.id)}
                 accessibilityRole="button"
-                accessibilityLabel="삭제"
+                accessibilityLabel={t.common.delete}
                 style={[styles.delete, { backgroundColor: c.inverse }]}
               >
-                <Text style={[styles.deleteText, { color: c.inverseText }]}>삭제</Text>
+                <Text style={[styles.deleteText, { color: c.inverseText }]}>{t.common.delete}</Text>
               </Pressable>
             )}
           >
@@ -140,7 +141,7 @@ export default function Review() {
         ))}
         {list.length > 0 && (
           <T v="tiny" style={{ textAlign: 'center', marginTop: 4 }}>
-            왼쪽으로 밀면 삭제할 수 있어요
+            {t.review.swipeHint}
           </T>
         )}
       </ScrollView>
@@ -149,12 +150,12 @@ export default function Review() {
 }
 
 const CHIP: Record<Exclude<InboxState, 'done'>, string> = {
-  analyzing: '분석 중…',
-  stuck: '분석 중…',
-  failed: '실패',
-  pending: '고르기',
-  duplicate: '저장됨',
-  auto_saved: '저장됨',
+  analyzing: t.review.status.analyzing,
+  stuck: t.review.status.analyzing,
+  failed: t.review.status.failed,
+  pending: t.review.status.pending,
+  duplicate: t.common.saved,
+  auto_saved: t.common.saved,
 };
 
 function Item({ capture, onChanged }: { capture: Capture; onChanged: () => void }) {
@@ -166,7 +167,7 @@ function Item({ capture, onChanged }: { capture: Capture; onChanged: () => void 
   const failed = state === 'failed' || state === 'stuck';
   const source = capture.source_app && capture.source !== 'share_text' ? capture.source_app : sourceLabel(capture.source);
   // 실패해도 원문 한 줄은 그대로, 사유는 '다시 시도' 줄에
-  const text = (capture.raw_text ?? (capture.image_path ? '스크린샷 1장' : '')).replace(/\s+/g, ' ');
+  const text = (capture.raw_text ?? (capture.image_path ? t.review.screenshotOne : '')).replace(/\s+/g, ' ');
 
   const retry = async () => {
     setRetrying(true);
@@ -191,21 +192,18 @@ function Item({ capture, onChanged }: { capture: Capture; onChanged: () => void 
       <T v="text" numberOfLines={1} style={state === 'analyzing' ? { color: c.hint } : undefined}>
         {text}
       </T>
-      {state === 'pending' && <T v="caption">후보 {pending}개</T>}
+      {state === 'pending' && <T v="caption">{t.review.candidates(pending)}</T>}
       {(state === 'duplicate' || state === 'auto_saved') && (
-        <T v="caption">
-          {saved[0]?.base_form ?? saved[0]?.expression}
-          {saved.length > 1 ? ` 외 ${saved.length - 1}개` : ''} 저장됨
-        </T>
+        <T v="caption">{t.review.savedSummary(saved[0]?.base_form ?? saved[0]?.expression ?? '', saved.length - 1)}</T>
       )}
       {failed && (
         <Pressable onPress={retry} disabled={retrying} hitSlop={12} accessibilityRole="button">
           <T v="caption" style={state === 'failed' ? { color: c.error, fontWeight: '700' } : undefined}>
             {retrying
-              ? '다시 시도하는 중…'
+              ? t.review.retrying
               : state === 'stuck'
-                ? '오래 걸려요 · 다시 시도 ›'
-                : `${errorText(capture.error).replace(/\.$/, '')} · 다시 시도 ›`}
+                ? t.review.stuckRetry
+                : t.review.failedRetry(errorText(capture.error).replace(/\.$/, ''))}
           </T>
         </Pressable>
       )}

@@ -18,6 +18,7 @@ import {
 import { usePrefs } from '@/lib/prefs';
 import { languageOf, learningLangs, useProfile } from '@/lib/profile';
 import { errorMessage } from '@/lib/errors';
+import { t } from '@/i18n';
 
 export default function Library() {
   const c = useColors();
@@ -75,7 +76,7 @@ export default function Library() {
 
   return (
     <View style={{ flex: 1, backgroundColor: c.bg }}>
-      <TopBar title="저장 목록" />
+      <TopBar title={t.library.title} />
       <ScrollView
         contentContainerStyle={styles.content}
         contentInsetAdjustmentBehavior="automatic" // 탭 막대 아래 inset (ui.tsx Page 참고)
@@ -112,7 +113,7 @@ export default function Library() {
         <Input
           value={query}
           onChangeText={setQuery}
-          placeholder="표현 · 뜻 · 문맥 검색"
+          placeholder={t.library.searchPlaceholder}
           autoCapitalize="none"
           autoCorrect={false}
           clearButtonMode="while-editing"
@@ -121,7 +122,7 @@ export default function Library() {
 
         <View style={styles.bar}>
           <T v="meta" style={{ fontSize: 13, flex: 1 }}>
-            {list ? `${shown.length}개` : ''}
+            {list ? t.common.count(shown.length) : ''}
           </T>
           {!query.trim() && (
             <Pressable
@@ -129,7 +130,7 @@ export default function Library() {
               onPress={openMenu}
               accessibilityRole="button"
               accessibilityState={{ expanded: !!menu }}
-              accessibilityLabel={`정렬: ${SORTS.find((s) => s.key === sort)?.label}`}
+              accessibilityLabel={t.library.sortLabel(SORTS.find((s) => s.key === sort)?.label ?? '')}
               style={styles.sortButton}
             >
               <T v="label" style={{ color: c.text }}>
@@ -140,7 +141,7 @@ export default function Library() {
           )}
         </View>
         <Modal visible={!!menu} transparent animationType="fade" onRequestClose={() => setMenu(null)}>
-          <Pressable style={StyleSheet.absoluteFill} onPress={() => setMenu(null)} accessibilityLabel="정렬 메뉴 닫기" />
+          <Pressable style={StyleSheet.absoluteFill} onPress={() => setMenu(null)} accessibilityLabel={t.library.closeSortMenu} />
           {menu && (
             <View style={[styles.menu, { top: menu.top, right: menu.right, backgroundColor: c.bg, borderColor: c.line }]}>
               {SORTS.map((s) => (
@@ -169,12 +170,12 @@ export default function Library() {
           {!list && !error && <LoadingBlock />}
           {list && !shown.length && (
             query.trim() ? (
-              <EmptyState symbol="magnifyingglass" title="찾는 표현이 없어요" />
+              <EmptyState symbol="magnifyingglass" title={t.library.noMatch} />
             ) : (
               <EmptyState
                 symbol="books.vertical"
-                title="아직 저장한 표현이 없어요"
-                caption="다른 앱에서 공유하면 여기에 모여요"
+                title={t.library.emptyTitle}
+                caption={t.library.emptyCaption}
               />
             )
           )}

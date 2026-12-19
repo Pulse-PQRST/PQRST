@@ -3,6 +3,8 @@
 import { useRef, useState } from 'react';
 import { type NativeScrollEvent, type NativeSyntheticEvent, Pressable, ScrollView, type ScrollViewInstance, StyleSheet, View } from 'react-native';
 
+import { t } from '@/i18n';
+
 import { T, useColors } from './ui';
 
 const ROW = 36;
@@ -65,7 +67,7 @@ export function TimePicker({ value, onChange }: { value: string; onChange: (hhmm
       <Pressable
         onPress={() => setOpen((v) => !v)}
         accessibilityRole="button"
-        accessibilityLabel={`${value} 바꾸기`}
+        accessibilityLabel={t.time.change(value)}
         accessibilityState={{ expanded: open }}
         style={[styles.chip, { backgroundColor: c.fill }]}
       >
@@ -75,10 +77,10 @@ export function TimePicker({ value, onChange }: { value: string; onChange: (hhmm
       </Pressable>
       {open && (
         <View style={styles.wheels}>
-          <Wheel label="시" values={HOURS} value={h || 0} onChange={(x) => onChange(`${pad(x)}:${pad(m || 0)}`)} />
+          <Wheel label={t.time.hour} values={HOURS} value={h || 0} onChange={(x) => onChange(`${pad(x)}:${pad(m || 0)}`)} />
           <T v="item">:</T>
           <Wheel
-            label="분"
+            label={t.time.minute}
             values={MINUTES}
             value={Math.round((m || 0) / 5) * 5 % 60}
             onChange={(x) => onChange(`${pad(h || 0)}:${pad(x)}`)}

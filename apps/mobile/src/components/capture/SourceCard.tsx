@@ -6,6 +6,7 @@ import { ActivityIndicator, Pressable, StyleSheet, View } from 'react-native';
 
 import { ZoomViewer } from '@/components/ImageTools';
 import { Card, T, useColors } from '@/components/ui';
+import { t } from '@/i18n';
 import { sourceLabel } from '@/lib/library';
 import { type Capture, imageUrl, relativeTime } from '@/lib/review';
 
@@ -20,7 +21,7 @@ export function SourceCard({ capture }: { capture: Capture }) {
   const openCrop = useContext(RecropCtx);
   // 문장 번역 (extract_v2 contexts[].translation) — 후보마다 붙어 오니 겹치지 않게 순서대로
   const translations = [
-    ...new Set(capture.candidates.map((x) => x.context_translation).filter((t): t is string => !!t)),
+    ...new Set(capture.candidates.map((x) => x.context_translation).filter((x): x is string => !!x)),
   ];
   useEffect(() => {
     if (capture.image_path) imageUrl(capture.image_path).then(setUri);
@@ -32,7 +33,7 @@ export function SourceCard({ capture }: { capture: Capture }) {
         {capture.image_path ? (
           uri ? (
             // 누르면 전체 화면 + 두 손가락 확대
-            <Pressable onPress={() => setZoom(true)} accessibilityRole="imagebutton" accessibilityLabel="스크린샷 크게 보기">
+            <Pressable onPress={() => setZoom(true)} accessibilityRole="imagebutton" accessibilityLabel={t.capture.source.zoom}>
               <Image source={{ uri }} style={styles.image} contentFit="contain" />
             </Pressable>
           ) : (
@@ -54,7 +55,7 @@ export function SourceCard({ capture }: { capture: Capture }) {
         {uri && openCrop && (
           <Pressable onPress={() => openCrop(uri)} accessibilityRole="button" hitSlop={10}>
             <T v="meta" style={{ color: c.text, textDecorationLine: 'underline' }}>
-              인식 영역 다시 지정
+              {t.capture.source.recrop}
             </T>
           </Pressable>
         )}
