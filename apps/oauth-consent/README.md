@@ -14,7 +14,7 @@ Claude가 PQRST MCP 서버(`supabase/functions/mcp`)에 연결할 때 사용자�
 ```sh
 cd apps/oauth-consent
 npx vercel login
-npx vercel                                   # 새 프로젝트 만들기 (질문은 기본값으로)
+npx vercel link                              # 새 프로젝트 만들기만 (아직 배포 안 함)
 npx vercel env add SUPABASE_URL production   # https://<ref>.supabase.co
 npx vercel env add SUPABASE_PUBLISHABLE_KEY production   # sb_publishable_…
 npx vercel --prod                            # 환경변수를 넣은 뒤 production 배포
