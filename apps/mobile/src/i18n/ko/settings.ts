@@ -36,9 +36,9 @@ export const settings = {
     reviewReminder: '학습 전 검토 안내',
     reviewReminderSub: '검토할 표현이 남아 있으면 학습 시작 전에 알려드려요',
     /** '하루 문제 개수' 아래 */
-    quizSizeSub: '오늘 이만큼 풀면 연속 학습(Streak)이 이어져요',
+    quizSizeSub: '오늘 이만큼 풀면 연속학습(Streak)이 이어져요',
     langs: '학습 언어',
-    langsHint: '1개 이상 선택해주세요. ≡를 끌어 순서를 바꿀 수 있어요',
+    langsHint: '1개 이상 선택해 주세요. ≡를 끌어 순서를 바꿀 수 있어요',
     level: '레벨',
     /** '영어 중급' */
     langLevel: (name: string, level: string) => `${name} ${level}`,
@@ -78,7 +78,7 @@ export const settings = {
     quietEnd: '끝',
     quietHint: '이 시간에는 알림을 보내지 않아요. 복습 알림은 방해 금지가 끝난 뒤부터 21시 사이에 가요',
 
-    streakNudge: 'Streak 지키기 알림',
+    streakNudge: '연속학습 지키기 알림',
     streakNudgeSub: '3일 이상 이어 온 날, 아직 학습 전이면 밤에 알려드려요',
   },
 
