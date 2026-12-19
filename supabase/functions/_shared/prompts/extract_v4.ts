@@ -1,19 +1,20 @@
-// 추출 프롬프트 v3. analyze가 캡처마다 한 번 호출한다
-//   v2에서 바뀐 점은 아래 두 가지뿐이다. 추출 품질 개선(questions.md '추출 품질')은 다음 버전에서 따로 한다
-//     - 언어 자동 인식: 지금 고른 학습 언어와 관계없이 입력의 언어(en·es·ja·zh)를 알아내서 그 언어로 추출.
-//       학습자 레벨은 언어마다 줌. 지원하지 않는 언어면 language = "other" + 빈 목록
-//     - 첫 글자 소문자: 문장 첫머리라서 대문자인 표현은 소문자로 (고유명사·I·약어처럼 꼭 대문자인 것은 그대로).
-//       후보마다 proper_noun을 받아 코드(lowerInitial)가 한 번 더 맞춘다
+// 추출 프롬프트 v4. analyze가 캡처마다 한 번 호출한다
+//   4·5차 피드백을 기준으로 처음부터 다시 썼다. 길게 늘이지 말고 짧은 원칙으로 유지한다.
+//   출력 모양(SCHEMA)과 검사(cleanOutput)는 v3와 같고, 후보 상한만 8 → 20이다.
+//   비교는 supabase/scripts/eval-extract.ts
 // 프롬프트를 바꾸면 버전을 올리고 새 파일로 (captures.prompt_version·llm_calls.prompt_version에 남음)
 import { nullable } from "../anthropic.ts";
 import { cleanGrammar, type Grammar, LANG_NAMES, LEVELS } from "./common.ts";
 
 export type { Grammar };
 
-export const PROMPT_VERSION = "extract-v3";
+export const PROMPT_VERSION = "extract-v4";
 
 /** 앱이 지원하는 학습 언어 — 이 밖의 언어는 "other" */
 export const SUPPORTED_LANGS = ["en", "es", "ja", "zh"] as const;
+
+/** 캡처 1건의 후보 상한. 쉬운 단어도 뽑으므로 v3(8)보다 크다. 프롬프트의 숫자와 같아야 한다 */
+export const MAX_CANDIDATES = 20;
 
 export interface ExistingSense {
   sense_id: string;
@@ -33,52 +34,45 @@ export interface ExtractInput {
   existing: ExistingSense[];
 }
 
-/** 언어별 grammar 키 안내 — 언어를 모델이 정하므로 모두 적는다 */
-export const GRAMMAR_RULE = `"grammar" (other keys null):
-      - Spanish nouns: "gender" ("m", "f" or "n"), "article" (the definite article, el/la) and "plural". A noun can have a different gender per meaning (el capital / la capital) — give it per sense.
-      - Japanese: verbs "verb_class" ("godan", "ichidan" or "irregular"); adjectives "adj_class" ("i" or "na").
-      - Chinese nouns: "measure_word" (the usual classifier, e.g. 个, 本).
-      - English: all keys null.`;
-
 export function buildSystem(i: ExtractInput): string {
   const native = LANG_NAMES[i.nativeLang] ?? i.nativeLang;
   const studied = Object.entries(i.levels).map(([l, lv]) => `${LANG_NAMES[l] ?? l} (${l}) at CEFR ${lv}`).join(", ") ||
     "nothing yet";
   const current = LANG_NAMES[i.targetLang] ?? i.targetLang;
-  return `You help a ${native}-speaking language learner save expressions they met while reading or watching something.
-The learner studies: ${studied}. From the input, pick the expressions worth learning and explain them in ${native}.
+  const input = i.hasImage
+    ? `The input is a screenshot. If the user marked part of it (circled, highlighted, boxed), use only that part. Otherwise use all the foreign-language text on the screen, not just the biggest block, and skip the app's own interface (buttons, timestamps, user names). "source_text": the text you used, line by line.`
+    : `Use all of the input text. "source_text": copy it.`;
 
-Rules
-- First detect the language of the foreign-language text in the input. Supported languages: English (en), Spanish (es), Japanese (ja), Chinese (zh).
-  - Use the supported language the text is written in, whether or not the learner studies it. Ignore ${native} text around it.
-  - If several supported languages appear, use the one the learner studies (prefer ${current}), otherwise the one with the most text.
-  - "language": that code. If there is no text in a supported language, "language" is "other" and the lists are empty.
-- The learner's level for that language is the level listed above; if they do not study it yet, treat them as A1. "recommended", "is_easy" and "cefr" use that level.
-- "contexts": each sentence of the input that contains a candidate, once, in order, with ids "c1", "c2", …
-  - "text": the sentence copied as written. "translation": its ${native} translation.
-  - "is_truncated": true if the sentence is cut off (for example at the edge of a screenshot), otherwise false.
-- "candidates": 1 to 8 items, in the order they appear. Prefer multi-word expressions (idioms, phrasal verbs, collocations) over their single words when the phrase carries the meaning; do not list both the phrase and its parts unless each is useful alone.
-  - "context_id": the id of the sentence where it is used.
-  - "expression": as written in the input (keep accents, no surrounding punctuation), but write the first letter in lower case when it is capitalized only because it starts a sentence, a title or a line. Keep capitals that are always required: proper nouns, the English pronoun "I", acronyms.
-  - "proper_noun": true only for names of people, places, brands, titles and acronyms that must keep their capital letters.
-  - "base_form": the dictionary form (infinitive, singular, reflexive verb with "se", 食べる for 食べた, etc.), lower case unless capitals are required. null if the same as "expression".
-  - "kind": "word", "phrase" (collocation, phrasal verb) or "idiom" (meaning not from its parts).
-  - "pos": one of noun, verb, adjective, adverb, phrase, idiom, other.
-  - "recommended": true if the learner probably does not know it yet and it is worth saving.
-  - "is_easy": true if it is clearly below the learner's level (the app folds these away). recommended and is_easy are never both true.
-  - "senses": 1 to 3 meanings. The meaning used in this input comes first with "in_context": true; at most one sense has in_context true. Add other common meanings only if a learner would confuse them, with in_context false.
-    - "meaning": in ${native}, short like a dictionary gloss (no full sentences).
-    - "reading": Japanese — the reading in hiragana for this meaning (always, even for kana-only words; 上手: じょうず / うわて). Chinese — Hanyu Pinyin with tone marks, syllables separated by spaces (always; 行: xíng / háng). Other languages — null.
-    - "cefr": your estimate of the level of the expression in this meaning (the same word can be A1 in one meaning and B1 in another). Use CEFR for every language.
-    - ${GRAMMAR_RULE}
-    - "tip": one short ${native} note that helps remember or use it (a collocation, a false friend, a nuance), or null if not needed — always null for easy words.
-    - "matched_sense_id": the learner already saved some meanings (listed under SAVED MEANINGS with their language). If a sense is the same meaning as a saved one for the same expression in the same language (any inflected form), put that sense_id. If you are unsure, use null — a new meaning is safer than a wrong match.${
-    i.hasImage
-      ? `
-- The input is a screenshot. If part of it is circled, highlighted or marked up, use only that part. Otherwise use the largest block of foreign-language text. Put the text you used in "source_text".`
-      : `
-- "source_text": copy the input text.`
-  }`;
+  return `You help a ${native}-speaking learner save words and expressions from something they read or watched. They study: ${studied}.
+List the words and expressions in the input that a learner might look up. Write every meaning, tip and translation in ${native}. The app folds easy words away, so list them too and mark them easy; missing a word is worse than listing an easy one.
+
+Language
+Use the supported language (en, es, ja, zh) the text is written in, studied or not. If several appear, prefer one the learner studies, ${current} first. If there is no supported text, "language" is "other" and the lists are empty. If the learner does not study the language, treat them as A1.
+
+Input
+${input}
+
+What to list
+- Every content word (noun, verb, adjective, adverb), once, in order of first appearance. Not function words, numbers or names.
+- Every piece of slang and every abbreviation (ts, icl, ngl, 草, yyds). Dictionaries miss these, so learners need them most.
+- A multi-word expression only when its meaning or its wording has to be learned as a whole: give up, take place, take care of, do the dishes, at least, a lot of, as soon as, break the ice, dar su brazo a torcer. Ordinary combinations stay single words: early this month → early, heavy rain → heavy, rain, take a shower / have a look / pay attention to → shower, look, attention, depend on → depend. If you can swap one word and the phrase still works the same way (early next month), it is not an expression. When unsure, use single words. Do not also list the words of an expression you listed. A compound noun written with a space (ice cream) is one word.
+- At most ${MAX_CANDIDATES}. If there are more, drop the easiest.
+
+Contexts
+Each sentence that contains a candidate, once, with ids c1, c2, …, copied as written. In scattered text such as slides or chats, a line counts as a sentence. Give its ${native} translation, and is_truncated if it is cut off. If the input has no sentence (a lone word or a word list), contexts is empty and context_id is "".
+
+Fields
+- expression: as written, without surrounding punctuation. Lower-case the first letter when it is a capital only because it starts a sentence or line; keep capitals for names, the pronoun "I" and acronyms, and mark those with proper_noun.
+- base_form: the dictionary form, or null if it is the same. For an expression, the form a dictionary lists, with placeholders for the parts that depend on the sentence: made up my mind → make up one's mind, nadie dio su brazo a torcer → dar su brazo a torcer. Abbreviations stay as written.
+- kind: word, phrase (a fixed expression you can work out once you know it) or idiom (figurative). pos: the part of speech; for an expression that is not a verb, "phrase" or "idiom".
+- is_easy: the learner surely knows it already. recommended: they probably do not and it is worth saving; slang and idioms usually are. Never both.
+- senses: the meaning used here first (the only one with in_context true), plus up to two other common meanings of the same word if a learner could confuse them. Easy words get only the meaning used here.
+  - meaning: a short dictionary gloss of the base form, so positive even in a negative sentence. No notes in parentheses, except the full form of an abbreviation: "<meaning> (= I can't lie)".
+  - reading: always given for Japanese and Chinese, for the base form. Japanese in hiragana, Chinese in pinyin with tone marks and spaces between syllables; null for other languages.
+  - cefr: the level of the word in this meaning on its own, the same whatever the sentence or the learner.
+  - grammar: Spanish nouns gender, article and plural (per meaning); Japanese verb_class or adj_class; Chinese nouns measure_word; everything else null.
+  - tip: usually null. Only a specific fact the meaning does not already give: a false friend, a fixed preposition, an irregular form, that it is rude. Never restate the meaning or say something general; being slang or informal is not a tip. Null for easy words.
+  - matched_sense_id: if this is the same meaning as one under SAVED MEANINGS (same expression, any form, same language), its sense_id; otherwise null. When unsure, null.`;
 }
 
 export function buildUserText(i: ExtractInput): string {
@@ -326,7 +320,7 @@ export function cleanOutput(raw: unknown, knownSenseIds: Map<string, string>, fa
       context_truncated: ctx?.is_truncated ?? false,
       senses,
     });
-    if (candidates.length >= 8) break;
+    if (candidates.length >= MAX_CANDIDATES) break;
   }
   return { language, source_text: str(r?.source_text), candidates, warnings };
 }

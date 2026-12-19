@@ -92,7 +92,7 @@
 **captures**: 입력 1건
 | 칸 | 비고 |
 | --- | --- |
-| lang | 처음에는 보낸 순간의 지금 언어다. 분석(extract_v3)이 입력 언어를 알아내면 그 언어로 바뀐다. 학습 언어에 없으면 `user_languages`에 A1, 자동으로 추가한다. |
+| lang | 처음에는 보낸 순간의 지금 언어다. 분석(extract_v3부터)이 입력 언어를 알아내면 그 언어로 바뀐다. 학습 언어에 없으면 `user_languages`에 A1, 자동으로 추가한다. |
 | source | `share_text`, `share_image`, `in_app_text`, `in_app_image`, `ask`, `llm_import` |
 | raw_text | 텍스트 입력은 300자 이하 |
 | image_path | Storage `captures/{user_id}/{id}.jpg` (비공개, 10MB, jpeg·png·heic·webp). '인식 영역 다시 지정'을 하면 `{id}-r{시각}.jpg`로 바뀌고 원본은 지운다. |

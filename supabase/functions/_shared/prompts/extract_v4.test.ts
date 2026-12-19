@@ -1,12 +1,12 @@
-// 추출 출력 검사(extract_v3 cleanOutput): 개수 제한, 중복, 추천·쉬운 단어, ja·zh 읽기
+// 추출 출력 검사(extract_v4 cleanOutput): 개수 제한, 중복, 추천·쉬운 단어, ja·zh 읽기
 //   deno test --config capture/deno.json _shared/
 import { deepStrictEqual as assertEquals, ok as assert } from "node:assert";
-import { cleanOutput } from "./extract_v3.ts";
+import { cleanOutput, MAX_CANDIDATES } from "./extract_v4.ts";
 
-Deno.test("cleanOutput caps to 8, dedupes by base form, never recommended+easy", () => {
-  const many = Array.from({ length: 12 }, (_, i) => ({
+Deno.test("cleanOutput caps to MAX_CANDIDATES (20), dedupes by base form, never recommended+easy", () => {
+  const many = Array.from({ length: 30 }, (_, i) => ({
     context_id: "c1",
-    expression: `w${i % 10}`,
+    expression: `w${i % 25}`,
     base_form: null,
     kind: "word",
     pos: "noun",
@@ -32,7 +32,8 @@ Deno.test("cleanOutput caps to 8, dedupes by base form, never recommended+easy",
     new Map(),
     "es",
   );
-  assertEquals(out.candidates.length, 8);
+  assertEquals(MAX_CANDIDATES, 20);
+  assertEquals(out.candidates.length, MAX_CANDIDATES);
   assert(out.candidates.every((c) => c.recommended && !c.is_easy && c.senses[0].in_context));
   assertEquals(out.candidates[0].senses[0].grammar, { article: "el" });
 });
@@ -104,4 +105,38 @@ Deno.test("cleanOutput ja/zh: reading required — kana word filled, missing kan
     "es",
   );
   assertEquals(es.candidates[0].senses[0].reading, null);
+});
+
+Deno.test("cleanOutput: lone word input — no contexts, context_id '' → no sentence, no warning", () => {
+  const out = cleanOutput(
+    {
+      language: "en",
+      source_text: "sycophantic",
+      contexts: [],
+      candidates: [{
+        context_id: "",
+        expression: "Sycophantic",
+        proper_noun: false,
+        base_form: null,
+        kind: "word",
+        pos: "adjective",
+        recommended: true,
+        is_easy: false,
+        senses: [{
+          meaning: "아첨하는",
+          reading: null,
+          cefr: "C2",
+          grammar: {},
+          tip: null,
+          in_context: true,
+          matched_sense_id: null,
+        }],
+      }],
+    },
+    new Map(),
+    "en",
+  );
+  assertEquals(out.candidates[0].expression, "sycophantic");
+  assertEquals(out.candidates[0].context_sentence, null);
+  assertEquals(out.warnings, []);
 });

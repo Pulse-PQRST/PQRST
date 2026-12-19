@@ -1,11 +1,11 @@
 // MCP 도구의 동작 (SDK·zod 없이 — 테스트는 이 파일만 부른다). 도구 등록·입력 스키마는 server.ts
 //   get_learner         학습자 정보 (모국어 = 뜻을 쓸 언어, 학습 언어·레벨)
 //   save_expressions    Claude가 정리한 표현을 저장 — 서버는 LLM으로 다시 분석하지 않는다.
-//                       extract_v3의 출력 모양으로 바꿔 같은 검사(cleanOutput)·저장(storeCandidates)을 탄다
+//                       extract_v4의 출력 모양으로 바꿔 같은 검사(cleanOutput)·저장(storeCandidates)을 탄다
 //                       → captures(source llm_import) 1행 + candidates → 검토 목록 (자동 저장 켬이면 바로 저장)
 //   get_today_review    복습할 카드 (review_due RPC, 언어 선택). 채점·FSRS 기록은 하지 않는다
 import { type AnalyzeDeps, type FinishPatch, storeCandidates } from "../_shared/analyze.ts";
-import { cleanOutput, SUPPORTED_LANGS } from "../_shared/prompts/extract_v3.ts";
+import { cleanOutput, SUPPORTED_LANGS } from "../_shared/prompts/extract_v4.ts";
 import * as match from "../_shared/prompts/match_v1.ts";
 
 export const SAVE_PROMPT_VERSION = "mcp-save-v1";
@@ -94,7 +94,7 @@ export async function getLearner(deps: ToolDeps, userId: string) {
   };
 }
 
-/** SaveInput → extract_v3 SCHEMA 모양 (문맥은 표현마다 하나, 같은 문장은 합침) */
+/** SaveInput → extract_v4 SCHEMA 모양 (문맥은 표현마다 하나, 같은 문장은 합침) */
 export function toExtractShape(input: SaveInput) {
   const contexts: { id: string; text: string; translation: string | null; is_truncated: boolean }[] = [];
   const idOf = new Map<string, string>();

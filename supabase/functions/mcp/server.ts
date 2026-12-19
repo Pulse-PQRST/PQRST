@@ -1,8 +1,8 @@
 // MCP 서버 정의 — 도구 이름·설명(=Claude에게 주는 규칙)·입력 스키마. 동작은 tools.ts
-//   규칙은 extract_v3 프롬프트와 같은 기준으로 적는다 (앱 공유로 저장한 것과 품질을 맞추려고)
+//   규칙은 추출 프롬프트(extract_v4)와 같은 기준으로 적는다 (앱 공유로 저장한 것과 품질을 맞추려고)
 import { McpServer } from "@modelcontextprotocol/server";
 import { z } from "zod";
-import { GRAMMAR_RULE, SUPPORTED_LANGS } from "../_shared/prompts/extract_v3.ts";
+import { SUPPORTED_LANGS } from "../_shared/prompts/extract_v4.ts";
 import { getLearner, getTodayReview, MAX_EXPRESSIONS, saveExpressions, type ToolDeps, ToolError } from "./tools.ts";
 
 const INSTRUCTIONS =
@@ -25,7 +25,7 @@ Rules (same as the app's own extraction)
   - "meaning": in the user's native language, short like a dictionary gloss (no full sentences).
   - "reading": Japanese — hiragana reading (always, even for kana-only words). Chinese — Hanyu Pinyin with tone marks, syllables separated by spaces. Other languages — null.
   - "cefr": your estimate of the level of this meaning (CEFR for every language).
-  - ${GRAMMAR_RULE.replace(/\n\s+/g, "\n    ")}
+  - "grammar" (other keys null): Spanish nouns — "gender" (m, f or n), "article" (el/la) and "plural", per meaning; Japanese — verbs "verb_class" (godan, ichidan, irregular), adjectives "adj_class" (i, na); Chinese nouns — "measure_word" (个, 本 …); English — all null.
   - "tip": one short note in the native language that helps remember or use it (collocation, false friend, nuance), or null.
 - "recommended": false only for items the user probably knows already; "is_easy": true if clearly below their level. Defaults: recommended true, is_easy false.
 - "source_text": optional short excerpt of the conversation the expressions came from (shown in the review list).`;

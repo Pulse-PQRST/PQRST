@@ -164,9 +164,10 @@ function CandidateRow({
         </Pressable>
         <View style={{ flex: 1, gap: 2 }}>
           <T v="item">{d.expression}</T>
-          {/* 펼침과 상관없이 한 줄: 앞은 '…'로 줄이고 '뜻 N개'는 잘리지 않게 고정 */}
+          {/* 뜻이 여럿이면 한 줄: 앞은 '…'로 줄이고 '뜻 N개'는 잘리지 않게 고정 (전체는 펼쳐서 봄).
+              뜻이 하나면 펼칠 곳이 없으므로 뜻을 자르지 않고, 팁도 아래에 같이 보임 */}
           <View style={styles.subLine}>
-            <T v="caption" numberOfLines={1} style={{ flex: 1 }}>
+            <T v="caption" numberOfLines={multi ? 1 : undefined} style={{ flex: 1 }}>
               {subParts}
             </T>
             {multi && (
@@ -175,6 +176,7 @@ function CandidateRow({
               </T>
             )}
           </View>
+          {!multi && main?.tip ? <T v="caption">{main.tip}</T> : null}
         </View>
         {cefr && <T v="meta">{cefr}</T>}
         {/* 뜻 글자만 고칠 수 있음 — 뜻이 하나면 행에서, 여럿이면 펼친 뜻마다 */}
