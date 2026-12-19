@@ -36,7 +36,7 @@
 - 백엔드: Supabase(Postgres + RLS, Auth 익명 로그인, Edge Functions, Storage). 위치는 `supabase/`.
 - Supabase 키는 새 키(publishable `sb_publishable_...`, secret `sb_secret_...`)를 쓴다. legacy anon, service_role 키는 쓰지 않는다. 새 키는 `apikey` 헤더로 보낸다. Edge Function은 `verify_jwt`에만 기대지 말고 코드에서 호출자를 확인한다.
 - AI: Anthropic API, 모델 `claude-haiku-5-5`.
-  - 추출은 effort medium으로 한 번 호출한다. 원래 high였는데 12/13 #28에서 내렸다. 품질이 떨어지면 되돌린다.
+  - 추출은 effort high로 한 번 호출한다. 12/13 #28에서 medium으로 내렸다가 12/19 high로 되돌렸다. medium이 1건에 약 1초 빠를 뿐이었다.
   - 채점 보조와 첫 AI 문제 생성은 low.
   - AI 문제(c·e)는 저장 뒤 백그라운드로 만든다. analyze 출력에는 없다.
   - 프롬프트는 `supabase/functions/_shared/prompts/`에 버전을 붙여 둔다. 여러 프롬프트가 같이 쓰는 부분(`LANG_NAMES`, `Grammar`)은 `prompts/common.ts`에 있다. 지난 버전 파일은 지웠고, 기록은 git과 `captures.prompt_version`에 남는다.

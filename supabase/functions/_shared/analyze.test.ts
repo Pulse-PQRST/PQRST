@@ -127,7 +127,7 @@ function setup(over: {
   return { deps, calls, inserted, finished, confirmed, lookups, lookupLangs, languageSet };
 }
 
-Deno.test("text capture → candidates + done (effort medium, schema, existing senses in prompt)", async () => {
+Deno.test("text capture → candidates + done (effort high, schema, existing senses in prompt)", async () => {
   const t = setup({
     output: {
       source_text: "Me quedé en blanco.",
@@ -137,7 +137,7 @@ Deno.test("text capture → candidates + done (effort medium, schema, existing s
   });
   assertEquals(await runAnalysis(t.deps, CAP), "done");
   assertEquals(t.calls.length, 1);
-  assertEquals(t.calls[0].effort, "medium");
+  assertEquals(t.calls[0].effort, "high");
   assertEquals(t.calls[0].log?.fn, "analyze");
   assertEquals(t.calls[0].log?.captureId, CAP);
   assert(JSON.stringify(t.calls[0].content).includes(`sense_id=${SAVED_SENSE}`), "existing sense listed");
@@ -281,7 +281,7 @@ Deno.test("inflected form missed by n-gram → second low-effort match call", as
     matchOutput: { matches: [{ key: "0:0", sense_id: SAVED_SENSE }] },
   });
   assertEquals(await runAnalysis(t.deps, CAP), "duplicate");
-  assertEquals(t.calls.map((c) => c.effort), ["medium", "low"]);
+  assertEquals(t.calls.map((c) => c.effort), ["high", "low"]);
   assertEquals(t.calls.map((c) => c.log?.fn), ["analyze", "sense_match"]);
   assertEquals(t.inserted[0].senses[0].matched_sense_id, SAVED_SENSE);
 });

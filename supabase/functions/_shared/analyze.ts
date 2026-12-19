@@ -81,8 +81,8 @@ export interface AnalyzeDeps {
 
 const ANALYSIS_IMAGE_TYPES = ["image/jpeg", "image/png", "image/webp", "image/gif"];
 const PROMPT_VERSION = `${extract.PROMPT_VERSION}+${match.PROMPT_VERSION}`;
-/** 놓친 단어·틀린 뜻이 늘면 high로 (scripts/eval-hard-words.sh로 비교) */
-const EXTRACT_EFFORT: Effort = "medium";
+/** 12/13 #28에서 medium으로 내렸다가 12/19 high로 되돌림 (medium이 1건에 약 1초 빠를 뿐이라). 비교는 scripts/eval-hard-words.sh */
+const EXTRACT_EFFORT: Effort = "high";
 
 export type AnalyzeOutcome = FinishPatch["status"] | "skipped";
 
