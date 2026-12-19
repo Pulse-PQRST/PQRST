@@ -3,6 +3,7 @@
 //   방해 금지 시간: 기본 23:00~08:00, 항상 켜짐. 일반 알림은 방해 금지가 끝난 뒤 ~ 21:00, Streak 알림도 방해 금지를 피함
 import { View } from 'react-native';
 
+import { t } from '@/i18n';
 import { DAILY_MAX, DAILY_MIN } from '@/lib/notify-plan';
 
 import { TimePicker } from './TimePicker';
@@ -17,10 +18,10 @@ export function DailyCountSlider({ value, onCommit }: { value: number; onCommit:
       max={DAILY_MAX}
       step={1}
       onCommit={onCommit}
-      label="하루 알림 횟수"
-      valueText={(v) => `하루 ${v}번`}
-      minLabel="적게"
-      maxLabel="많이"
+      label={t.settings.notifications.dailyCount}
+      valueText={t.settings.notifications.dailyCountValue}
+      minLabel={t.settings.notifications.fewer}
+      maxLabel={t.settings.notifications.more}
     />
   );
 }
@@ -38,22 +39,22 @@ export function QuietSheet({
 }) {
   const c = useColors();
   return (
-    <Sheet visible={visible} onClose={onClose} title="방해 금지 시간">
+    <Sheet visible={visible} onClose={onClose} title={t.settings.notifications.quiet}>
       <View style={{ gap: 4 }}>
         <View style={{ flexDirection: 'row', alignItems: 'center', minHeight: 52 }}>
           <T v="item" style={{ flex: 1 }}>
-            시작
+            {t.settings.notifications.quietStart}
           </T>
           <TimePicker value={quiet[0]} onChange={(v) => onChange([v, quiet[1]])} />
         </View>
         <View style={{ flexDirection: 'row', alignItems: 'center', minHeight: 52, borderTopWidth: 0.5, borderTopColor: c.line }}>
           <T v="item" style={{ flex: 1 }}>
-            끝
+            {t.settings.notifications.quietEnd}
           </T>
           <TimePicker value={quiet[1]} onChange={(v) => onChange([quiet[0], v])} />
         </View>
       </View>
-      <T v="caption">이 시간에는 알림을 보내지 않아요. 복습 알림은 방해 금지가 끝난 뒤부터 21시 사이에 가요</T>
+      <T v="caption">{t.settings.notifications.quietHint}</T>
     </Sheet>
   );
 }

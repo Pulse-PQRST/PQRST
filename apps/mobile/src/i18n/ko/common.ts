@@ -7,6 +7,7 @@ export const common = {
   close: '닫기',
   back: '뒤로',
   edit: '편집',
+  save: '저장',
   add: '추가',
   undo: '되돌리기',
   send: '보내기',
@@ -20,6 +21,8 @@ export const common = {
   editYourself: '직접 고치기',
   /** 3개 */
   count: (n: number) => `${n}개`,
+  /** 글자 수 넘침 — 뒤에 'N/300'이 붙음 */
+  over: (n: number) => `+${n} 초과 · `,
   /** 10문제 */
   questions: (n: number) => `${n}문제`,
   quizSize: '하루 문제 개수',

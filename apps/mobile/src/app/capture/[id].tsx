@@ -7,6 +7,7 @@ import { ActivityIndicator, StyleSheet, View } from 'react-native';
 
 import { CropScreen } from '@/components/ImageTools';
 import { Card, Center, ErrorText, Loading, Page, T, TopBar } from '@/components/ui';
+import { t } from '@/i18n';
 import { ask } from '@/lib/ask';
 import { captureErrorMessage, type CropRect, reanalyzeWithCrop } from '@/lib/capture-client';
 import { errorMessage } from '@/lib/errors';
@@ -40,8 +41,8 @@ export default function CaptureDetail() {
   const state = capture ? inboxState(capture) : null;
   useEffect(() => {
     if (state !== 'analyzing') return;
-    const t = setInterval(load, 3000);
-    return () => clearInterval(t);
+    const timer = setInterval(load, 3000);
+    return () => clearInterval(timer);
   }, [state, load]);
 
   /** 목록으로 — saved가 있으면 5-5 토스트 */
@@ -53,7 +54,7 @@ export default function CaptureDetail() {
   };
 
   const remove = async () => {
-    const ok = await ask('이 항목을 삭제할까요?', '검토 목록에서 사라지고, 고르지 않은 표현은 저장되지 않아요.', '삭제', {
+    const ok = await ask(t.capture.detail.deleteTitle, t.capture.detail.deleteBody, t.common.delete, {
       destructive: true,
     });
     if (!ok) return;
@@ -61,7 +62,7 @@ export default function CaptureDetail() {
     close();
   };
 
-  const top = <TopBar title="표현 고르기" onBack={() => router.back()} right={{ label: '삭제', onPress: remove }} />;
+  const top = <TopBar title={t.capture.detail.title} onBack={() => router.back()} right={{ label: t.common.delete, onPress: remove }} />;
 
   // 영역 다시 지정 → 다시 인식
   const [cropUri, setCropUri] = useState<string | null>(null);
@@ -77,7 +78,7 @@ export default function CaptureDetail() {
       setCropUri(null);
       return setCropError(
         r.code === 'already_reviewed' || r.code === 'not_retryable' || r.code === 'already_saved'
-          ? '지금은 다시 인식할 수 없어요.'
+          ? t.capture.detail.recropUnavailable
           : captureErrorMessage(r.code),
       );
     }
@@ -106,7 +107,7 @@ export default function CaptureDetail() {
     return (
       <Page top={top}>
         <Center>
-          <T v="sub">찾을 수 없어요.</T>
+          <T v="sub">{t.errors.notFound}</T>
         </Center>
       </Page>
     );
@@ -121,7 +122,7 @@ export default function CaptureDetail() {
         <SourceCard capture={capture} />
         <Card tone="fill" style={{ alignItems: 'center', paddingVertical: 24 }}>
           <ActivityIndicator />
-          <T v="sub">분석 중이에요 · 보통 12초쯤 걸려요</T>
+          <T v="sub">{t.capture.detail.analyzing}</T>
         </Card>
       </Page>
     ) : (

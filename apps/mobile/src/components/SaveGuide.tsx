@@ -5,6 +5,7 @@ import { type ReactNode, useState } from 'react';
 import { Platform, StyleSheet, View } from 'react-native';
 
 import { AccordionHeader, Card, T, useColors } from '@/components/ui';
+import { t } from '@/i18n';
 
 export const HAS_SHARE_SHEET = Platform.OS === 'ios' || Platform.OS === 'android';
 const ANDROID = Platform.OS === 'android';
@@ -15,31 +16,23 @@ export function SaveGuide() {
     <>
       {HAS_SHARE_SHEET && (
       <>
-      <Guide n={1} title="텍스트: 선택 → 공유 → 앱 선택" open={open === 1} onToggle={() => setOpen(open === 1 ? 0 : 1)}>
-        <T v="caption">1~2문장, 300자까지</T>
+      <Guide n={1} title={t.guide.text.title} open={open === 1} onToggle={() => setOpen(open === 1 ? 0 : 1)}>
+        <T v="caption">{t.guide.text.limit}</T>
         <Steps
           items={
             ANDROID
-              ? [
-                  '다른 앱에서 궁금한 문장을 길게 눌러 선택해요',
-                  "뜨는 메뉴에서 'PQRST에 저장'을 눌러요 (안 보이면 ⋮ 더보기)",
-                  "또는 '공유'를 누르고 앱 목록에서 PQRST를 골라요",
-                ]
-              : [
-                  '다른 앱에서 궁금한 문장을 길게 눌러 선택해요',
-                  "'공유…'를 누르고 앱 목록에서 PQRST를 골라요",
-                  "처음엔 목록 끝 '더보기'에서 PQRST를 켜 주세요",
-                ]
+              ? [t.guide.text.select, t.guide.text.androidMenu, t.guide.text.androidShare]
+              : [t.guide.text.select, t.guide.text.iosShare, t.guide.text.iosEnable]
           }
         />
         <GuideVideo kind="text" />
       </Guide>
-      <Guide n={2} title="스크린샷: 찍고 → 공유" open={open === 2} onToggle={() => setOpen(open === 2 ? 0 : 2)}>
+      <Guide n={2} title={t.guide.screenshot.title} open={open === 2} onToggle={() => setOpen(open === 2 ? 0 : 2)}>
         <Steps
           items={[
-            '자막이나 글이 보이는 화면을 캡처해요',
-            ANDROID ? "캡처 미리보기에서 '공유' → PQRST를 골라요" : '썸네일을 눌러 공유 → PQRST를 골라요',
-            '궁금한 부분만 보내면 더 정확해요',
+            t.guide.screenshot.capture,
+            ANDROID ? t.guide.screenshot.androidShare : t.guide.screenshot.iosShare,
+            t.guide.screenshot.cropTip,
           ]}
         />
         <GuideVideo kind="screenshot" />
@@ -48,11 +41,11 @@ export function SaveGuide() {
       )}
       <Guide
         n={HAS_SHARE_SHEET ? 3 : 1}
-        title="앱에서 바로 저장하기"
+        title={t.guide.inApp.title}
         open={open === 3 || !HAS_SHARE_SHEET}
         onToggle={() => setOpen(open === 3 ? 0 : 3)}
       >
-        <Steps items={['홈 입력창에 문장을 붙여넣거나', '사진 버튼으로 스크린샷을 골라 보내요']} />
+        <Steps items={[t.guide.inApp.paste, t.guide.inApp.photo]} />
         <GuideVideo kind="in_app" />
       </Guide>
     </>
@@ -105,10 +98,10 @@ function GuideVideo({ kind }: { kind: keyof typeof GUIDE_VIDEOS }) {
   const c = useColors();
   const source = GUIDE_VIDEOS[kind];
   if (source)
-    return <Image source={source} style={styles.video} contentFit="contain" autoplay accessibilityLabel="사용법 영상" />;
+    return <Image source={source} style={styles.video} contentFit="contain" autoplay accessibilityLabel={t.guide.video} />;
   return (
     <View style={[styles.video, styles.videoEmpty, { backgroundColor: c.fill }]}>
-      <T v="caption">사용법 영상 준비 중</T>
+      <T v="caption">{t.guide.videoPending}</T>
     </View>
   );
 }

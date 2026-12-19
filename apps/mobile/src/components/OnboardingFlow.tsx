@@ -24,6 +24,7 @@ import {
   TopBar,
   useColors,
 } from '@/components/ui';
+import { t } from '@/i18n';
 import { useBack } from '@/lib/back';
 import { requestPermission } from '@/lib/notifications';
 import { DAILY_MIN } from '@/lib/notify-plan';
@@ -80,7 +81,7 @@ export function OnboardingFlow({
     const err = await onFinish({ langs: ordered, levels, autoSave, notify, dailyCount });
     if (err) {
       setSaving(false);
-      setError(`시작하지 못했어요. 잠시 뒤 다시 눌러 주세요. (${err})`);
+      setError(t.onboarding.startFailed(err));
     }
     // 성공하면 루트가 탭으로 바꾼다
   };
@@ -97,18 +98,18 @@ export function OnboardingFlow({
           {allowRestore && (
             <Pressable onPress={() => setRestore(true)} accessibilityRole="button" hitSlop={8} style={{ alignSelf: 'center' }}>
               <T v="sub" style={{ textDecorationLine: 'underline' }}>
-                이미 이메일을 연결했나요? 이메일로 불러오기
+                {t.onboarding.restore.link}
               </T>
             </Pressable>
           )}
         </>
       ),
-      footer: <Button title="다음" disabled={!langs.length} onPress={next} />,
+      footer: <Button title={t.common.next} disabled={!langs.length} onPress={next} />,
     },
     level: {
       body: (
         <>
-          <Heading title={`${curLang?.label ?? ''} 수준은 어느 정도인가요?`} sub="앞으로의 학습에 적용돼요. 설정에서 바꿀 수 있어요." />
+          <Heading title={t.onboarding.level.title(curLang?.label ?? '')} sub={t.onboarding.level.sub} />
           <View>
             {[...LEVELS, LEVEL_UNKNOWN].map((l) => (
               <ListItem
@@ -123,69 +124,74 @@ export function OnboardingFlow({
           </View>
         </>
       ),
-      footer: <Button title="다음" disabled={!curLevel} onPress={next} />,
+      footer: <Button title={t.common.next} disabled={!curLevel} onPress={next} />,
     },
     // 저장하는 법을 자동 저장 고르기보다 먼저 보여 준다
     guide: {
       body: (
         <>
-          <Heading title="이렇게 저장해요" />
+          <Heading title={t.guide.title} />
           <SaveGuide />
         </>
       ),
-      footer: <Button title="다음" onPress={next} />,
+      footer: <Button title={t.common.next} onPress={next} />,
     },
     autosave: {
       body: (
         <>
-          <Heading title={'공유한 표현,\n어떻게 저장할까요?'} />
-          <Choice selected={autoSave} title="자동 저장" sub="추천 표현·뜻으로 바로 저장. 공유만 하면 끝" onPress={() => setAutoSave(true)} />
+          <Heading title={t.onboarding.autosave.title} />
+          <Choice
+            selected={autoSave}
+            title={t.onboarding.autosave.autoTitle}
+            sub={t.onboarding.autosave.autoSub}
+            onPress={() => setAutoSave(true)}
+          />
           <Choice
             selected={!autoSave}
-            title="직접 고르기"
-            sub="홈 '검토할 표현'에 모아두고 직접 골라요"
+            title={t.onboarding.autosave.manualTitle}
+            sub={t.onboarding.autosave.manualSub}
             onPress={() => setAutoSave(false)}
           />
-          <T v="sub">설정에서 언제든 바꿀 수 있어요</T>
+          <T v="sub">{t.onboarding.autosave.changeLater}</T>
         </>
       ),
-      footer: <Button title="다음" onPress={next} />,
+      footer: <Button title={t.common.next} onPress={next} />,
     },
     notify: IS_WEB
       ? {
           body: (
             <>
-              <Heading title={'복습 알림은\n앱에서만 돼요'} />
-              <T v="sub">웹에서는 홈의 오늘의 퀴즈로 복습해요</T>
+              <Heading title={t.onboarding.notify.webTitle} />
+              <T v="sub">{t.onboarding.notify.webSub}</T>
               {error && <ErrorText>{error}</ErrorText>}
             </>
           ),
-          footer: <Button title="시작하기" loading={saving} onPress={() => finish(false)} />,
+          footer: <Button title={t.onboarding.notify.start} loading={saving} onPress={() => finish(false)} />,
         }
       : {
           body: (
             <>
-              <Heading title={'복습할 때가 되면\n알려드려요'} sub="평소 공부하는 시간에 맞춰 보내고, 학습한 날은 보내지 않아요" />
+              <Heading title={t.onboarding.notify.title} sub={t.onboarding.notify.sub} />
               <View>
-                <T v="item">하루 알림 횟수</T>
+                <T v="item">{t.onboarding.notify.dailyCount}</T>
                 <DailyCountSlider value={dailyCount} onCommit={setDailyCount} />
               </View>
               <NotificationPreview />
-              <T v="caption">23:00~08:00에는 보내지 않아요. 설정에서 바꿀 수 있어요</T>
+              <T v="caption">{t.onboarding.notify.quietHours}</T>
               {error && <ErrorText>{error}</ErrorText>}
             </>
           ),
           footer: (
             <>
               <Button
-                title="시작하기"
+                title={t.onboarding.notify.start}
                 loading={saving}
                 onPress={async () => {
                   const granted = await requestPermission().catch(() => false);
                   finish(granted);
                 }}
               />
-              <Button title="알림 없이 시작하기" kind="ghost" disabled={saving} onPress={() => finish(false)} />
+              <Button title={t.onboarding.notify.startWithout} kind="ghost" disabled={saving} onPress={() => finish(false)} />
             </>
           ),
         },
@@ -198,8 +204,8 @@ export function OnboardingFlow({
         {page.body}
       </Page>
       {allowRestore && (
-        <Sheet visible={restore} onClose={() => setRestore(false)} title="이메일로 불러오기">
-          <T v="text">이메일을 연결해 둔 기록으로 들어와요. 연결할 때 정한 이메일과 비밀번호를 입력해 주세요.</T>
+        <Sheet visible={restore} onClose={() => setRestore(false)} title={t.onboarding.restore.title}>
+          <T v="text">{t.onboarding.restore.body}</T>
           {/* 성공하면 세션이 바뀌어 루트가 그 계정의 화면으로 바꾼다 */}
           <EmailPasswordForm mode="login" onDone={() => setRestore(false)} />
         </Sheet>
@@ -222,7 +228,7 @@ export function LanguageStep({ langs, onChange }: { langs: string[]; onChange: (
   const toggle = (code: string) => onChange(langs.includes(code) ? langs.filter((x) => x !== code) : [...langs, code]);
   return (
     <>
-      <Heading title="어떤 언어를 공부하나요?" sub="1개 이상 골라주세요" />
+      <Heading title={t.onboarding.lang.title} sub={t.onboarding.lang.sub} />
       <View>
         {LANGUAGES.map((l) => (
           <ListItem
@@ -285,14 +291,14 @@ function NotificationPreview() {
         <View style={[styles.appIcon, { backgroundColor: c.inverse }]} />
         <View style={{ flex: 1, gap: 2 }}>
           <T v="text" style={{ fontWeight: '700' }}>
-            papel, 기억나시나요?
+            {t.notify.expressionTitle('papel')}
           </T>
-          <T v="sub">지금 복습하러 가기</T>
+          <T v="sub">{t.notify.expressionBody}</T>
         </View>
-        <T v="tiny">지금</T>
+        <T v="tiny">{t.onboarding.preview.time}</T>
       </View>
       <T v="tiny" style={{ textAlign: 'center' }}>
-        알림 예시
+        {t.onboarding.preview.caption}
       </T>
     </View>
   );

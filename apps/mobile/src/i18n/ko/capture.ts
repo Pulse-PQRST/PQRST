@@ -1,2 +1,96 @@
-// TODO(i18n): 옮기는 중
-export const capture = {};
+// 검토 상세 — 캡처 하나에서 저장할 표현 고르기 (app/capture/[id].tsx · components/capture/ · ImageTools)
+export const capture = {
+  /** 상세 화면 틀 (app/capture/[id].tsx) */
+  detail: {
+    title: '표현 고르기',
+    deleteTitle: '이 항목을 삭제할까요?',
+    deleteBody: '검토 목록에서 사라지고, 고르지 않은 표현은 저장되지 않아요.',
+    /** 영역 다시 지정 → 서버가 거절 (이미 검토·저장함) */
+    recropUnavailable: '지금은 다시 인식할 수 없어요.',
+    analyzing: '분석 중이에요 · 보통 12초쯤 걸려요',
+  },
+
+  /** 저장 버튼 — 고르기·실패 화면 공통 */
+  saveSelected: (n: number) => `선택한 ${n}개 저장`,
+
+  /** 5-2 표현 고르기 (Picker) */
+  picker: {
+    /** 아무것도 안 골랐을 때 저장 버튼 */
+    pickPrompt: '저장할 표현을 골라 주세요',
+    /** 쉬운 단어 가리기 켜기/끄기 — '쉬운 단어 가리기 ●' */
+    hideEasy: (on: boolean) => `쉬운 단어 가리기 ${on ? '●' : '○'}`,
+    candidatesLabel: '후보 표현 · 난이도순',
+    onlyEasy: '쉬운 단어만 있어요. ‘쉬운 단어 가리기’를 꺼 보세요.',
+    addManual: '+ 후보에 없으면 직접 입력',
+    /** 다의어 행 오른쪽 '뜻 3개' */
+    senseCount: (n: number) => `뜻 ${n}개`,
+    /** 펼친 뜻 아래 상태 */
+    senseSaved: '이미 저장된 뜻',
+    senseInContext: '이 문장에서 쓰인 뜻',
+  },
+
+  /** 뜻 고치기 (Picker의 연필 버튼·시트) */
+  editMeaning: {
+    title: '뜻 고치기',
+    /** 펼친 뜻마다 연필 버튼 — 화면 읽기 */
+    nth: (n: number) => `${n}번 뜻 고치기`,
+    placeholder: '뜻',
+    note: '고친 뜻은 새 뜻으로 저장돼요',
+  },
+
+  /** 자동 저장됨 (Outcomes.AlreadySaved) */
+  autoSaved: {
+    title: '자동 저장한 표현',
+  },
+
+  /** 분석 실패·멈춤 (Outcomes.Failed) */
+  failed: {
+    stuck: '분석이 오래 걸리고 있어요',
+    hintImage: '다시 시도하거나, 인식 영역을 다시 지정하거나, 저장할 표현을 직접 입력할 수 있어요',
+    hint: '다시 시도하거나, 저장할 표현을 직접 입력할 수 있어요',
+    /** 직접 입력한 표현 빼기 — 화면 읽기 */
+    remove: '빼기',
+    addManual: '+ 직접 입력',
+  },
+
+  /** 5-4 직접 입력 시트 (ManualSheet) */
+  manual: {
+    title: '직접 입력',
+    expressionPlaceholder: '저장할 표현',
+    meaningPlaceholder: '뜻 (예: 역할)',
+    defining: '뜻을 찾고 있어요…',
+    /** hasSentence: 원문 문장이 있으면 문맥으로 저장된다는 말을 붙임 */
+    defined: (hasSentence: boolean) => `뜻을 채웠어요 · 고칠 수 있어요${hasSentence ? ' (원문이 문맥으로 저장돼요)' : ''}`,
+    notDefined: (hasSentence: boolean) =>
+      `뜻을 찾지 못했어요. 뜻을 적어 주세요${hasSentence ? ' (원문이 문맥으로 저장돼요)' : ''}`,
+    prompt: '후보에 없는 표현을 적어 주세요',
+  },
+
+  /** F7 저장 뒤 중복 안내 (DuplicateDialog) */
+  duplicate: {
+    resaved: '이미 저장된 표현이에요.',
+    newSense: '새 뜻이 추가됐어요',
+    showPast: '지난 문맥 보기',
+    hidePast: '지난 문맥 접기',
+    noPast: '지난 문맥이 없어요',
+  },
+
+  /** 원문 카드 (SourceCard) */
+  source: {
+    /** 스크린샷 누르면 확대 — 화면 읽기 */
+    zoom: '스크린샷 크게 보기',
+    recrop: '인식 영역 다시 지정',
+  },
+
+  /** 스크린샷 확대·자르기 (ImageTools) */
+  image: {
+    /** 확대 화면 — 화면 읽기 */
+    zoomLabel: '스크린샷 (두 손가락으로 확대)',
+    cropTitle: '인식할 영역을 골라 주세요',
+    cropHint: '모서리를 끌어 영역을 바꾸고, 가운데를 끌어 옮겨요',
+    /** 자른 영역으로 다시 분석 */
+    recognize: '다시 인식',
+    /** 자르기 영역 — 화면 읽기 */
+    cropArea: '인식할 영역',
+  },
+};

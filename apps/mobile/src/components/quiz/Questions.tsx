@@ -6,6 +6,7 @@ import { useRef, useState } from 'react';
 import { StyleSheet, Text, View } from 'react-native';
 
 import { Button, Card, Chip, ErrorText, Icon, Input, Page, T, useColors } from '@/components/ui';
+import { t } from '@/i18n';
 import { errorMessage } from '@/lib/errors';
 import { withArticle } from '@/lib/lang';
 import { clozeTranslation, grade, type GradeResult } from '@/lib/quiz';
@@ -53,7 +54,7 @@ function Flashcard({ item, reps, sessionId, onNext }: QProps) {
       const result = await grade({ item, sessionId, selfRating: r, latencyMs: since(started.current) });
       onNext({ item, answer: null, rating: r, result });
     } catch (e) {
-      setError(errorMessage(e, '저장하지 못했어요'));
+      setError(errorMessage(e, t.errors.saveFailed));
       setBusy(false);
     }
   };
@@ -68,16 +69,16 @@ function Flashcard({ item, reps, sessionId, onNext }: QProps) {
             <View style={styles.rateRow}>
               {(
                 [
-                  [1, '다시'],
-                  [2, '어려움'],
-                  [3, '쉬움'],
+                  [1, t.quiz.rating.again],
+                  [2, t.quiz.rating.hard],
+                  [3, t.quiz.rating.easy],
                 ] as const
               ).map(([r, label]) => (
                 <Button key={r} title={label} kind="secondary" style={{ flex: 1 }} disabled={busy} onPress={() => rate(r)} />
               ))}
             </View>
           ) : (
-            <Button title="뒤집기" onPress={() => setFlipped(true)} />
+            <Button title={t.quiz.flashcard.flip} onPress={() => setFlipped(true)} />
           )}
         </>
       }
@@ -85,7 +86,7 @@ function Flashcard({ item, reps, sessionId, onNext }: QProps) {
       <Card style={styles.quizCard}>
         {!flipped ? (
           <>
-            <T v="meta">외국어 → 한국어 · {reps + 1}회째 학습</T>
+            <T v="meta">{t.quiz.flashcard.direction(reps + 1)}</T>
             <T style={[styles.big, { color: c.text }]}>{front}</T>
             {frontSentence && (
               <Highlighted
@@ -129,7 +130,7 @@ function Cloze({ item, sessionId, onNext }: QProps) {
     try {
       setResult(await grade({ item, sessionId, answer: value, latencyMs: since(started.current) }));
     } catch (e) {
-      setError(errorMessage(e, '채점하지 못했어요'));
+      setError(errorMessage(e, t.quiz.gradeFailed));
     } finally {
       setChecking(false);
     }
@@ -143,12 +144,12 @@ function Cloze({ item, sessionId, onNext }: QProps) {
         <>
           {error && <ErrorText>{error}</ErrorText>}
           {result ? (
-            <Button title="다음 문제" onPress={() => onNext({ item, answer, result })} />
+            <Button title={t.quiz.cloze.nextQuestion} onPress={() => onNext({ item, answer, result })} />
           ) : (
             <View style={styles.rateRow}>
-              <Button title="모르겠어요" kind="ghost" style={{ flex: 1 }} disabled={checking} onPress={() => submit('')} />
+              <Button title={t.quiz.cloze.dontKnow} kind="ghost" style={{ flex: 1 }} disabled={checking} onPress={() => submit('')} />
               <Button
-                title="확인"
+                title={t.common.confirm}
                 style={{ flex: 1 }}
                 disabled={!answer.trim()}
                 loading={checking}
@@ -161,19 +162,19 @@ function Cloze({ item, sessionId, onNext }: QProps) {
     >
       <View style={{ gap: 8 }}>
         <T v="meta" style={{ fontSize: 13 }}>
-          빈칸을 채워보세요
+          {t.quiz.cloze.instruction}
         </T>
         <T style={[styles.clozeSentence, { color: c.text }]}>{item.prompt.sentence}</T>
         {/* 문장의 한국어 번역을 빈칸 아래에 작게 */}
         {translation ? <T v="sub">{translation}</T> : null}
         {/* 어느 뜻을 묻는지 (D2) */}
-        <T v="caption">힌트: {item.prompt.hint ?? item.meaning}</T>
+        <T v="caption">{t.quiz.cloze.hint(item.prompt.hint ?? item.meaning)}</T>
       </View>
       <Input
         value={answer}
         onChangeText={setAnswer}
         editable={!result && !checking}
-        placeholder="빈칸에 들어갈 말"
+        placeholder={t.quiz.cloze.placeholder}
         autoCapitalize="none"
         autoCorrect={false}
         autoFocus
@@ -195,10 +196,10 @@ function Cloze({ item, sessionId, onNext }: QProps) {
           ]}
         >
           <T v="item" style={{ color: ok ? c.success : c.error }}>
-            {ok ? '정답' : '오답'}
+            {ok ? t.quiz.correct : t.quiz.wrong}
           </T>
-          {!ok && result.correct_answer && <T v="sub" style={{ color: c.text }}>정답: {result.correct_answer}</T>}
-          {result.spelling_note && <T v="sub" style={{ color: c.text }}>올바른 표기: {result.spelling_note}</T>}
+          {!ok && result.correct_answer && <T v="sub" style={{ color: c.text }}>{t.quiz.cloze.correctAnswer(result.correct_answer)}</T>}
+          {result.spelling_note && <T v="sub" style={{ color: c.text }}>{t.quiz.cloze.spelling(result.spelling_note)}</T>}
         </View>
       )}
     </Page>
@@ -236,26 +237,26 @@ function Compose({ item, sessionId, onNext }: QProps) {
     <Page
       footer={
         submitted ? (
-          <Button title="다음" onPress={() => outcome.current && onNext(outcome.current)} />
+          <Button title={t.common.next} onPress={() => outcome.current && onNext(outcome.current)} />
         ) : (
-          <Button title="제출" disabled={!answer.trim()} onPress={submit} />
+          <Button title={t.quiz.compose.submit} disabled={!answer.trim()} onPress={submit} />
         )
       }
     >
       <View style={{ gap: 8 }}>
         <T v="meta" style={{ fontSize: 13 }}>
-          이 뜻이 되도록 써보세요
+          {t.quiz.compose.instruction}
         </T>
         <T v="heading" style={{ fontSize: 16 }}>
           {item.prompt.instruction}
         </T>
-        {item.prompt.context ? <T v="caption">참고: “{item.prompt.context}”</T> : null}
+        {item.prompt.context ? <T v="caption">{t.quiz.compose.context(item.prompt.context)}</T> : null}
       </View>
       {!submitted ? (
         <Input
           value={answer}
           onChangeText={setAnswer}
-          placeholder="문장을 써 주세요"
+          placeholder={t.quiz.compose.placeholder}
           autoCapitalize="sentences"
           autoCorrect={false}
           multiline
@@ -269,32 +270,32 @@ function Compose({ item, sessionId, onNext }: QProps) {
           <View style={styles.gradeRow}>
             {result ? (
               <T v="item" style={{ color: result.is_correct ? c.success : c.error }}>
-                {result.is_correct ? '정답' : '아쉬워요'}
+                {result.is_correct ? t.quiz.correct : t.quiz.compose.notQuite}
               </T>
             ) : failed ? (
               <T v="body" style={{ fontSize: 13, color: c.error }}>
-                채점하지 못했어요 · 모범 답안을 참고해 주세요
+                {t.quiz.compose.gradeFailed}
               </T>
             ) : (
               <>
                 <T v="body" style={{ fontSize: 13 }}>
-                  AI 채점 중…
+                  {t.quiz.compose.grading}
                 </T>
-                <Chip label="확인 중" />
+                <Chip label={t.quiz.compose.checking} />
               </>
             )}
           </View>
           {result?.feedback?.text ? <T v="sub">{result.feedback.text}</T> : null}
-          {!result && !failed && <T v="caption">기다리지 않고 다음 문제로 넘어갈 수 있어요. 결과는 결과 화면에 붙어요.</T>}
+          {!result && !failed && <T v="caption">{t.quiz.compose.canSkip}</T>}
           {(item.model_answer || result?.correct_answer) && (
             <View style={{ gap: 8 }}>
               <T v="caption" style={{ fontWeight: '700' }}>
-                모범 답안
+                {t.quiz.compose.modelAnswer}
               </T>
               <T v="body">{result?.feedback?.corrected ?? item.model_answer ?? result?.correct_answer}</T>
             </View>
           )}
-          <T v="sub">출제 의도: {item.expression}</T>
+          <T v="sub">{t.quiz.compose.target(item.expression)}</T>
         </>
       )}
     </Page>

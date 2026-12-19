@@ -67,9 +67,9 @@ function describeShared(d: SharedData | null): string {
 
 /** 선택한 문장. Safari 공유 버튼처럼 URL만 오면 빈 문자열 */
 function initialText(d: SharedData | null): string {
-  const t = d?.text?.trim() ?? '';
-  if (!t || /^https?:\/\/\S+$/i.test(t) || t === d?.url) return '';
-  return t;
+  const raw = d?.text?.trim() ?? '';
+  if (!raw || /^https?:\/\/\S+$/i.test(raw) || raw === d?.url) return '';
+  return raw;
 }
 
 export default function ShareSheet(props: ShareProps) {
@@ -80,10 +80,10 @@ export default function ShareSheet(props: ShareProps) {
   const [shared] = useState(() => {
     const d = readShared(props);
     const image = sharedImage(d);
-    const t = image ? '' : initialText(d);
-    const over = charCount(t) > TEXT_MAX_CHARS;
-    const select = !!t && needsSelection(t, TEXT_MAX_CHARS);
-    return { data: d, image, text: t, over, select, sentences: select ? splitSentences(t) : [] };
+    const initial = image ? '' : initialText(d);
+    const over = charCount(initial) > TEXT_MAX_CHARS;
+    const select = !!initial && needsSelection(initial, TEXT_MAX_CHARS);
+    return { data: d, image, text: initial, over, select, sentences: select ? splitSentences(initial) : [] };
   });
   const clientId = useRef(newClientId());
   const [text, setText] = useState('');
@@ -139,16 +139,16 @@ export default function ShareSheet(props: ShareProps) {
   };
 
   useEffect(() => {
-    const { data: d, image, text: t, over } = shared;
+    const { data: d, image, text: initial, over } = shared;
     queueEvent('share_opened', {
       kind: image ? 'image' : 'text',
-      chars: image ? null : charCount(t),
+      chars: image ? null : charCount(initial),
       has_url: !!(d?.url || d?.webpageUrl),
     });
 
     if (image) send('image', image);
-    else if (t && over) queueEvent('share_over_limit', { chars: charCount(t) });
-    if (!image && t && !shared.select) sendText(t);
+    else if (initial && over) queueEvent('share_over_limit', { chars: charCount(initial) });
+    if (!image && initial && !shared.select) sendText(initial);
     // 처음 한 번만
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
@@ -290,7 +290,7 @@ export default function ShareSheet(props: ShareProps) {
                 style={[styles.counter, { color: c.text }]}
                 accessibilityLiveRegion="polite"
               >
-                {over ? t.share.ios.over(count - TEXT_MAX_CHARS) : ''}
+                {over ? t.common.over(count - TEXT_MAX_CHARS) : ''}
                 {count}/{TEXT_MAX_CHARS}
               </Text>
             </View>

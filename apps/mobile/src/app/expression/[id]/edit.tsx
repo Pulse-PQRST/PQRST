@@ -7,6 +7,7 @@ import { useCallback, useState } from 'react';
 import { Pressable, View } from 'react-native';
 
 import { AccordionHeader, AddRow, Card, ErrorText, Field, IconButton, Input, Loading, Page, T, TopBar, useColors } from '@/components/ui';
+import { t } from '@/i18n';
 import {
   addSense,
   deleteSense,
@@ -68,9 +69,9 @@ export default function EditExpression() {
 
   const cancel = async () => {
     if (dirty) {
-      const discard = await ask('저장하지 않고 나갈까요?', '고친 뜻·팁, 삭제, 새로 추가한 뜻이 모두 반영되지 않아요.', '나가기', {
+      const discard = await ask(t.expression.edit.discardTitle, t.expression.edit.discardMessage, t.expression.edit.discard, {
         destructive: true,
-        cancel: '계속 편집',
+        cancel: t.expression.edit.keepEditing,
       });
       if (!discard) return;
     }
@@ -108,7 +109,7 @@ export default function EditExpression() {
       clearDraftSenses(id);
       router.back();
     } catch (e) {
-      setError(errorMessage(e, '저장하지 못했어요'));
+      setError(errorMessage(e, t.errors.saveFailed));
       setSaving(false);
       load();
     }
@@ -116,9 +117,9 @@ export default function EditExpression() {
 
   const top = (
     <TopBar
-      title="편집"
-      left={{ label: '취소', onPress: cancel }}
-      right={{ label: saving ? '저장 중…' : '저장', bold: true, onPress: save, disabled: saving || invalid || !dirty }}
+      title={t.common.edit}
+      left={{ label: t.common.cancel, onPress: cancel }}
+      right={{ label: saving ? t.expression.edit.saving : t.common.save, bold: true, onPress: save, disabled: saving || invalid || !dirty }}
     />
   );
 
@@ -126,7 +127,7 @@ export default function EditExpression() {
   if (!data)
     return (
       <Page top={top}>
-        {error ? <ErrorText>{error}</ErrorText> : <T v="sub">찾을 수 없어요.</T>}
+        {error ? <ErrorText>{error}</ErrorText> : <T v="sub">{t.errors.notFound}</T>}
       </Page>
     );
 
@@ -135,10 +136,10 @@ export default function EditExpression() {
   return (
     <Page top={top}>
       {error && <ErrorText>{error}</ErrorText>}
-      <Field label="기본형" locked>
+      <Field label={t.expression.edit.baseForm} locked>
         <Input value={data.base_form ?? data.text} editable={false} />
       </Field>
-      <Field label="품사 · 성" locked>
+      <Field label={t.expression.edit.posGender} locked>
         <Input value={(first && posLabel(first.pos, first.grammar)) || '—'} editable={false} />
       </Field>
 
@@ -149,41 +150,41 @@ export default function EditExpression() {
           return (
             <Card key={s.id} tone="fill" style={{ flexDirection: 'row', alignItems: 'center', paddingVertical: 8 }}>
               <T v="sub" style={{ flex: 1, textDecorationLine: 'line-through' }}>
-                뜻 {i + 1} · {s.meaning}
+                {t.expression.edit.senseTitle(i + 1, s.meaning)}
               </T>
               <Pressable onPress={() => setDeleted((d) => d.filter((x) => x !== s.id))} hitSlop={8} accessibilityRole="button">
                 <T v="meta" style={{ color: c.text, textDecorationLine: 'underline' }}>
-                  되돌리기
+                  {t.common.undo}
                 </T>
               </Pressable>
             </Card>
           );
         return (
           <Card key={s.id} tone={isOpen ? 'strong' : 'outline'} style={{ paddingVertical: 4, gap: 0 }}>
-            <AccordionHeader title={`뜻 ${i + 1} · ${meaningOf(s)}`} open={isOpen} onToggle={() => setOpen(isOpen ? null : s.id)} />
+            <AccordionHeader title={t.expression.edit.senseTitle(i + 1, meaningOf(s))} open={isOpen} onToggle={() => setOpen(isOpen ? null : s.id)} />
             {isOpen && (
               <View style={{ gap: 16, paddingBottom: 16 }}>
-                <Field label="뜻">
-                  <Input value={meaningOf(s)} onChangeText={(t) => setMeanings((m) => ({ ...m, [s.id]: t }))} maxLength={200} />
+                <Field label={t.expression.meaning}>
+                  <Input value={meaningOf(s)} onChangeText={(text) => setMeanings((m) => ({ ...m, [s.id]: text }))} maxLength={200} />
                 </Field>
-                <Field label="팁 (선택)">
+                <Field label={t.expression.edit.tipLabel}>
                   <Input
                     value={tipOf(s)}
-                    onChangeText={(t) => setTips((m) => ({ ...m, [s.id]: t }))}
-                    placeholder="외우는 요령, 자주 같이 쓰는 말 등"
+                    onChangeText={(text) => setTips((m) => ({ ...m, [s.id]: text }))}
+                    placeholder={t.expression.edit.tipPlaceholder}
                     maxLength={200}
                     multiline
                     containerStyle={{ minHeight: 64 }}
                   />
                 </Field>
-                <Field label="예문 · 출처" locked>
+                <Field label={t.expression.edit.exampleSource} locked>
                   <Input
                     value={
                       ctx
-                        ? `${ctx.sentence ?? '(문맥 없음)'} · ${
+                        ? `${ctx.sentence ?? t.common.noContext} · ${
                             ctx.source === 'llm_import' && ctx.source_app ? ctx.source_app : sourceLabel(ctx.source)
                           } ${shortDate(ctx.saved_at)}`
-                        : '예문 없음'
+                        : t.expression.noExample
                     }
                     editable={false}
                     numberOfLines={1}
@@ -198,7 +199,7 @@ export default function EditExpression() {
                   style={{ alignSelf: 'flex-start', minHeight: 32, justifyContent: 'center' }}
                 >
                   <T v="meta" style={{ color: lastOne ? c.hint : c.error, fontSize: 14 }}>
-                    {lastOne ? '뜻은 1개 이상 남아야 해요 (표현을 지우려면 상세 화면에서 삭제)' : '이 뜻 삭제'}
+                    {lastOne ? t.expression.edit.keepOneSense : t.expression.edit.deleteSense}
                   </T>
                 </Pressable>
               </View>
@@ -210,12 +211,12 @@ export default function EditExpression() {
       {added.map((n) => (
         <Card key={n.key} style={{ flexDirection: 'row', alignItems: 'center', paddingVertical: 8 }}>
           <View style={{ flex: 1, gap: 2 }}>
-            <T v="item">새 뜻 · {n.meaning}</T>
-            <T v="caption">{n.example ? `예문: ${n.example}` : '저장하면 추가돼요'}</T>
+            <T v="item">{t.expression.edit.newSense(n.meaning)}</T>
+            <T v="caption">{n.example ? t.expression.edit.newSenseExample(n.example) : t.expression.edit.addedOnSave}</T>
           </View>
           <IconButton
             name="close"
-            label={`새 뜻 ${n.meaning} 빼기`}
+            label={t.expression.edit.removeNewSense(n.meaning)}
             onPress={() => {
               removeDraftSense(id, n.key);
               setAdded(getDraftSenses(id));
@@ -224,7 +225,7 @@ export default function EditExpression() {
         </Card>
       ))}
       <AddRow
-        label="+ 뜻 추가"
+        label={t.expression.addSenseRow}
         onPress={() => router.push({ pathname: '/expression/[id]/add-sense', params: { id, draft: '1' } })}
       />
     </Page>

@@ -82,6 +82,7 @@ jobs:
       - run: npx tsc --noEmit
       - run: npx expo lint
       - run: npm test # 팔레트 대비 등 (node 내장 테스트)
+      - run: npm run i18n:check # 화면 코드에 한국어 문구가 남았는지 (문구는 src/i18n)
       - name: Bundle iOS JS
         env:
           EXPO_PUBLIC_SUPABASE_URL: http://127.0.0.1:54321

@@ -13,6 +13,7 @@ import { EmailPasswordForm } from '@/components/EmailLink';
 import { DailyCountSlider, QuietSheet } from '@/components/NotificationSheets';
 import { QuizSizeSlider } from '@/components/StepSlider';
 import { Button, Checkbox, Chip, ErrorText, Icon, ListItem, Radio, Sheet, T, Toggle, TopBar, useColors } from '@/components/ui';
+import { t } from '@/i18n';
 import { logEvent, logSettingChanged } from '@/lib/events';
 import { requestPermission } from '@/lib/notifications';
 import { usePrefs } from '@/lib/prefs';
@@ -32,12 +33,12 @@ import { useSession } from '@/lib/session';
 type SheetKind = 'account' | 'langs' | 'level' | 'quiet' | 'appLang' | null;
 
 /** 기기 알림이 꺼져 있을 때 — 플랫폼마다 설정 앱 이름 */
-const OS_OFF = Platform.OS === 'android' ? '휴대폰 설정에서 알림이 꺼져 있어요' : '아이폰 설정에서 알림이 꺼져 있어요';
+const OS_OFF = Platform.OS === 'android' ? t.settings.notifications.osOffAndroid : t.settings.notifications.osOffIos;
 
 /** '영어 중급' · 자동이면 '영어 자동(입문)' */
 function levelText(l: UserLanguage): string {
   const name = languageOf(l.lang)?.label ?? l.lang;
-  return l.level_auto ? `${name} 자동(${levelLabel(l.level)})` : `${name} ${levelLabel(l.level)}`;
+  return l.level_auto ? t.settings.learning.langLevelAuto(name, levelLabel(l.level)) : t.settings.learning.langLevel(name, levelLabel(l.level));
 }
 
 export default function Settings() {
@@ -76,9 +77,9 @@ export default function Settings() {
       const perm = await Notifications.getPermissionsAsync();
       const granted = perm.granted || (perm.canAskAgain && (await requestPermission()));
       if (!granted) {
-        Alert.alert('알림이 꺼져 있어요', '설정 앱에서 알림을 허용해 주세요.', [
-          { text: '닫기', style: 'cancel' },
-          { text: '설정 열기', onPress: () => Linking.openSettings() },
+        Alert.alert(t.settings.notifications.permissionTitle, t.settings.notifications.permissionBody, [
+          { text: t.common.close, style: 'cancel' },
+          { text: t.settings.notifications.openSettings, onPress: () => Linking.openSettings() },
         ]);
         return;
       }
@@ -105,36 +106,36 @@ export default function Settings() {
 
   // '복습 알림' 아래 — 지금 상태: 꺼짐 / 기기 알림 꺼짐 / 하루 최대 N번
   const osOff = ns.enabled && osNotify === false;
-  const notifySub = !ns.enabled ? '꺼짐' : osOff ? OS_OFF : `하루 최대 ${ns.daily_count}번 · 평소 공부하는 시간에 맞춰요`;
+  const notifySub = !ns.enabled ? t.settings.notifications.off : osOff ? OS_OFF : t.settings.notifications.dailyMax(ns.daily_count);
   const curLevel = selectedLangs.find((l) => l.lang === levelLang) ?? selectedLangs[0];
 
   return (
     <View style={{ flex: 1, backgroundColor: c.bg }}>
-      <TopBar title="설정" />
+      <TopBar title={t.settings.title} />
       {/* 탭 막대 아래 inset — TopBar가 첫 자식이라 react-native-screens가 못 켜줌 (ui.tsx Page 참고) */}
       <ScrollView contentContainerStyle={styles.content} contentInsetAdjustmentBehavior="automatic">
         {error && <ErrorText>{error}</ErrorText>}
 
-        <Group title="계정">
+        <Group title={t.settings.groups.account}>
           <Row
-            title="이메일 연결"
+            title={t.settings.account.emailLink}
             sub={
               session.user.is_anonymous
-                ? '연결 안 됨 · 연결하면 학습 기록이 백업돼요'
-                : `${session.user.email ?? ''} · 백업 중`
+                ? t.settings.account.notLinked
+                : t.settings.account.backingUp(session.user.email ?? '')
             }
             onPress={() => setSheet('account')}
             last
           />
         </Group>
 
-        <Group title="학습">
+        <Group title={t.settings.groups.learning}>
           <Row
-            title="자동 저장"
-            sub="공유하면 추천 표현·뜻으로 바로 저장"
+            title={t.settings.learning.autoSave}
+            sub={t.settings.learning.autoSaveSub}
             right={
               <Toggle
-                label="자동 저장"
+                label={t.settings.learning.autoSave}
                 value={profile.auto_save}
                 onChange={(v) => {
                   logSettingChanged('auto_save', profile.auto_save, v);
@@ -144,11 +145,11 @@ export default function Settings() {
             }
           />
           <Row
-            title="학습 전 검토 안내"
-            sub="검토할 표현이 남아 있으면 학습 시작 전에 알려드려요"
+            title={t.settings.learning.reviewReminder}
+            sub={t.settings.learning.reviewReminderSub}
             right={
               <Toggle
-                label="학습 전 검토 안내"
+                label={t.settings.learning.reviewReminder}
                 value={profile.review_reminder}
                 onChange={(v) => {
                   logSettingChanged('review_reminder', profile.review_reminder, v);
@@ -158,17 +159,17 @@ export default function Settings() {
             }
           />
           <View style={[styles.row, { borderBottomColor: c.divider, flexDirection: 'column', alignItems: 'stretch' }]}>
-            <T v="item">하루 문제 개수</T>
-            <T v="caption">오늘 이만큼 풀면 연속 학습(Streak)이 이어져요</T>
+            <T v="item">{t.common.quizSize}</T>
+            <T v="caption">{t.settings.learning.quizSizeSub}</T>
             <QuizSizeSlider value={prefs.quizSize} onCommit={(v) => setPrefs({ quizSize: v }).then(setError)} />
           </View>
           <Row
-            title="학습 언어"
+            title={t.settings.learning.langs}
             sub={langs.map((x) => languageOf(x)?.label ?? x).join(' · ')}
             onPress={() => setSheet('langs')}
           />
           <Row
-            title="레벨"
+            title={t.settings.learning.level}
             sub={selectedLangs.map(levelText).join(' · ')}
             onPress={() => {
               setLevelLang(profile.target_lang ?? langs[0]);
@@ -179,36 +180,36 @@ export default function Settings() {
 
         {/* 웹은 로컬 알림 없음 */}
         {Platform.OS !== 'web' && (
-        <Group title="알림">
+        <Group title={t.settings.groups.notifications}>
           <Row
-            title="복습 알림"
+            title={t.settings.notifications.review}
             sub={notifySub}
-            right={<Toggle label="복습 알림" value={ns.enabled} onChange={toggleNotifications} />}
+            right={<Toggle label={t.settings.notifications.review} value={ns.enabled} onChange={toggleNotifications} />}
           />
           {osOff && (
             <View style={[styles.row, { borderBottomColor: c.divider }]}>
-              <Button title="설정 열기" kind="secondary" style={{ flex: 1 }} onPress={() => Linking.openSettings()} />
+              <Button title={t.settings.notifications.openSettings} kind="secondary" style={{ flex: 1 }} onPress={() => Linking.openSettings()} />
             </View>
           )}
           <View style={[styles.row, { borderBottomColor: c.divider, flexDirection: 'column', alignItems: 'stretch' }]}>
-            <T v="item">하루 알림 횟수</T>
-            <T v="caption">하루 최대 횟수예요. 학습한 날은 더 적게 가요</T>
+            <T v="item">{t.settings.notifications.dailyCount}</T>
+            <T v="caption">{t.settings.notifications.dailyCountSub}</T>
             <DailyCountSlider value={ns.daily_count} onCommit={(v) => saveNs({ daily_count: v, skipped: false })} />
           </View>
-          <Row title="방해 금지 시간" sub={`${ns.quiet[0]}–${ns.quiet[1]}`} onPress={() => setSheet('quiet')} />
+          <Row title={t.settings.notifications.quiet} sub={`${ns.quiet[0]}–${ns.quiet[1]}`} onPress={() => setSheet('quiet')} />
           <Row
-            title="Streak 지키기 알림"
-            sub="3일 이상 이어 온 날, 아직 학습 전이면 밤에 알려드려요"
+            title={t.settings.notifications.streakNudge}
+            sub={t.settings.notifications.streakNudgeSub}
             right={
-              <Toggle label="Streak 지키기 알림" value={ns.streak_nudge} onChange={(v) => saveNs({ streak_nudge: v })} />
+              <Toggle label={t.settings.notifications.streakNudge} value={ns.streak_nudge} onChange={(v) => saveNs({ streak_nudge: v })} />
             }
             last
           />
         </Group>
         )}
 
-        <Group title="앱">
-          <Row title="앱 언어 (Language)" sub="한국어" onPress={() => setSheet('appLang')} last />
+        <Group title={t.settings.groups.app}>
+          <Row title={t.settings.appLang.title} sub={t.settings.appLang.current} onPress={() => setSheet('appLang')} last />
         </Group>
 
         <T v="tiny" style={{ textAlign: 'center' }}>
@@ -216,35 +217,32 @@ export default function Settings() {
         </T>
       </ScrollView>
 
-      <Sheet visible={sheet === 'account'} onClose={() => setSheet(null)} title="이메일 연결">
+      <Sheet visible={sheet === 'account'} onClose={() => setSheet(null)} title={t.settings.account.emailLink}>
         {session.user.is_anonymous ? (
           <>
-            <T v="text">
-              지금은 이메일 없이 쓰고 있어서 앱을 지우면 기록이 사라져요. 이메일과 비밀번호를 정해 두면 학습 기록이 백업되고,
-              앱을 다시 깔거나 기기를 바꿔도 같은 이메일로 불러올 수 있어요.
-            </T>
+            <T v="text">{t.settings.account.anonymousInfo}</T>
             <EmailPasswordForm
               mode="link"
               onDone={(email) => {
                 logEvent('setting_changed', { key: 'email_linked', from: null, to: 'linked' });
                 setSheet(null);
                 setError(null);
-                Alert.alert('이메일을 연결했어요', `${email}로 학습 기록이 백업돼요.`);
+                Alert.alert(t.settings.account.linkedTitle, t.settings.account.linkedBody(email));
               }}
             />
           </>
         ) : (
           <>
-            <T v="text">{session.user.email ?? ''} 계정에 학습 기록이 백업되고 있어요.</T>
-            <T v="caption">앱을 다시 깔거나 기기를 바꾸면 처음 화면의 “이메일로 불러오기”로 들어오세요.</T>
-            <Button title="닫기" kind="ghost" onPress={() => setSheet(null)} />
+            <T v="text">{t.settings.account.backedUp(session.user.email ?? '')}</T>
+            <T v="caption">{t.settings.account.restoreHint}</T>
+            <Button title={t.common.close} kind="ghost" onPress={() => setSheet(null)} />
           </>
         )}
-        <T v="caption">ID {session.user.id.slice(0, 8)}…</T>
+        <T v="caption">{t.settings.account.userId(session.user.id.slice(0, 8))}</T>
       </Sheet>
 
       {/* 학습 언어: 온보딩 0-1과 같은 체크 목록. 고른 언어는 위에 순서대로, 오른쪽 ≡를 끌어 순서 바꿈 */}
-      <Sheet visible={sheet === 'langs'} onClose={() => setSheet(null)} title="학습 언어">
+      <Sheet visible={sheet === 'langs'} onClose={() => setSheet(null)} title={t.settings.learning.langs}>
         <View>
           <DragList
             items={langs}
@@ -284,11 +282,11 @@ export default function Settings() {
             />
           ))}
         </View>
-        <T v="caption">1개 이상 선택해주세요. ≡를 끌어 순서를 바꿀 수 있어요</T>
+        <T v="caption">{t.settings.learning.langsHint}</T>
       </Sheet>
 
       {/* 레벨: 위에 언어 칩, 아래 레벨 목록 + 자동으로 맞추기 */}
-      <Sheet visible={sheet === 'level'} onClose={() => setSheet(null)} title="레벨">
+      <Sheet visible={sheet === 'level'} onClose={() => setSheet(null)} title={t.settings.learning.level}>
         {selectedLangs.length > 1 && (
           <View style={styles.chips}>
             {selectedLangs.map((l) => (
@@ -304,11 +302,11 @@ export default function Settings() {
         {curLevel && (
           <>
             <ListItem
-              title="자동으로 맞추기"
-              sub="퀴즈 결과를 보고 한 단계씩 맞춰요"
+              title={t.settings.learning.levelAuto}
+              sub={t.settings.learning.levelAutoSub}
               right={
                 <Toggle
-                  label="자동으로 맞추기"
+                  label={t.settings.learning.levelAuto}
                   value={curLevel.level_auto}
                   onChange={(v) => pickLevel(curLevel.lang, v ? LEVEL_UNKNOWN.code : curLevel.level)}
                 />
@@ -321,7 +319,7 @@ export default function Settings() {
                   <ListItem
                     key={l.code}
                     title={l.label}
-                    sub={curLevel.level_auto && l.code === curLevel.level ? `${l.sub} · 지금 (자동)` : l.sub}
+                    sub={curLevel.level_auto && l.code === curLevel.level ? t.settings.learning.levelCurrentAuto(l.sub) : l.sub}
                     selected={selected}
                     divider={i < LEVELS.length - 1}
                     right={<Radio selected={selected} />}
@@ -330,16 +328,16 @@ export default function Settings() {
                 );
               })}
             </View>
-            <T v="caption">레벨을 직접 고르면 자동으로 맞추기는 꺼져요</T>
+            <T v="caption">{t.settings.learning.levelManualHint}</T>
           </>
         )}
       </Sheet>
 
       <QuietSheet visible={sheet === 'quiet'} onClose={() => setSheet(null)} quiet={ns.quiet} onChange={(q) => saveNs({ quiet: q })} />
 
-      <Sheet visible={sheet === 'appLang'} onClose={() => setSheet(null)} title="앱 언어 (Language)">
-        <ListItem title="한국어" sub="Korean" divider={false} selected right={<Radio selected />} />
-        <T v="caption">다른 언어는 준비 중이에요</T>
+      <Sheet visible={sheet === 'appLang'} onClose={() => setSheet(null)} title={t.settings.appLang.title}>
+        <ListItem title={t.settings.appLang.korean} sub={t.settings.appLang.koreanSub} divider={false} selected right={<Radio selected />} />
+        <T v="caption">{t.settings.appLang.comingSoon}</T>
       </Sheet>
     </View>
   );

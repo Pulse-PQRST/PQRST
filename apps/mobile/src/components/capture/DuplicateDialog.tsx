@@ -3,6 +3,7 @@ import { useEffect, useState } from 'react';
 import { ActivityIndicator, Pressable, StyleSheet, View } from 'react-native';
 
 import { Button, Card, Dialog, Icon, T, useColors } from '@/components/ui';
+import { t } from '@/i18n';
 import { shortDate, sourceLabel } from '@/lib/library';
 import { type ConfirmItem, fetchContexts } from '@/lib/review';
 
@@ -23,7 +24,7 @@ export function DuplicateDialog({ items, onOk }: { items: ConfirmItem[]; onOk: (
 
   return (
     <Dialog visible>
-      <T v="heading">{resaved ? '이미 저장된 표현이에요.' : '새 뜻이 추가됐어요'}</T>
+      <T v="heading">{resaved ? t.capture.duplicate.resaved : t.capture.duplicate.newSense}</T>
       <View style={{ gap: 4 }}>
         {dup.map((i) => (
           <T key={i.expression_id} v="text" style={{ color: c.sub, fontWeight: '500' }}>
@@ -38,7 +39,7 @@ export function DuplicateDialog({ items, onOk }: { items: ConfirmItem[]; onOk: (
         style={styles.pastToggle}
       >
         <T v="sub" style={{ flex: 1, fontWeight: '500' }}>
-          {open ? '지난 문맥 접기' : '지난 문맥 보기'}
+          {open ? t.capture.duplicate.hidePast : t.capture.duplicate.showPast}
         </T>
         <View style={styles.chevron}>
           <Icon name={open ? 'up' : 'down'} />
@@ -52,12 +53,12 @@ export function DuplicateDialog({ items, onOk }: { items: ConfirmItem[]; onOk: (
               {shortDate(r.saved_at)} · {r.source_app && r.source === 'llm_import' ? r.source_app : sourceLabel(r.source)}
             </T>
             <T v="sub" style={{ color: c.text }} numberOfLines={1}>
-              {r.sentence ?? '(문맥 없음)'}
+              {r.sentence ?? t.common.noContext}
             </T>
           </Card>
         ))}
-      {open && rows?.length === 0 && <T v="caption">지난 문맥이 없어요</T>}
-      <Button title="확인" onPress={onOk} />
+      {open && rows?.length === 0 && <T v="caption">{t.capture.duplicate.noPast}</T>}
+      <Button title={t.common.confirm} onPress={onOk} />
     </Dialog>
   );
 }

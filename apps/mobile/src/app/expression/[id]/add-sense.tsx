@@ -6,6 +6,7 @@ import { router, useLocalSearchParams } from 'expo-router';
 import { useState } from 'react';
 
 import { ErrorText, Field, Input, Page, T, TopBar } from '@/components/ui';
+import { t } from '@/i18n';
 import { addSense, requestSenseItems } from '@/lib/library';
 import { addDraftSense } from '@/lib/sense-draft';
 import { errorMessage } from '@/lib/errors';
@@ -30,7 +31,7 @@ export default function AddSense() {
       requestSenseItems(senseId);
       router.back();
     } catch (e) {
-      setError(errorMessage(e, '추가하지 못했어요'));
+      setError(errorMessage(e, t.expression.addSense.addFailed));
       setBusy(false);
     }
   };
@@ -39,28 +40,28 @@ export default function AddSense() {
     <Page
       top={
         <TopBar
-          title="뜻 추가"
-          left={{ label: '취소', onPress: () => router.back() }}
-          right={{ label: busy ? '추가 중…' : '추가', bold: true, onPress: submit, disabled: busy || !meaning.trim() }}
+          title={t.expression.addSense.title}
+          left={{ label: t.common.cancel, onPress: () => router.back() }}
+          right={{ label: busy ? t.expression.addSense.adding : t.common.add, bold: true, onPress: submit, disabled: busy || !meaning.trim() }}
         />
       }
     >
       {error && <ErrorText>{error}</ErrorText>}
-      <Field label="뜻">
-        <Input value={meaning} onChangeText={setMeaning} placeholder="뜻" autoFocus returnKeyType="next" maxLength={200} />
+      <Field label={t.expression.meaning}>
+        <Input value={meaning} onChangeText={setMeaning} placeholder={t.expression.addSense.meaningPlaceholder} autoFocus returnKeyType="next" maxLength={200} />
       </Field>
-      <Field label="예문 (선택)">
+      <Field label={t.expression.addSense.exampleLabel}>
         <Input
           value={example}
           onChangeText={setExample}
-          placeholder="예문"
+          placeholder={t.expression.addSense.examplePlaceholder}
           autoCapitalize="none"
           returnKeyType="done"
           onSubmitEditing={submit}
           maxLength={500}
         />
       </Field>
-      <T v="caption">예문을 지정하지 않으면 자동으로 문제가 생성돼요</T>
+      <T v="caption">{t.expression.addSense.autoQuestionsHint}</T>
     </Page>
   );
 }
