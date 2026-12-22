@@ -135,6 +135,12 @@ export async function reschedule(p: {
   return plan.length;
 }
 
+/** 예약한 알림을 모두 취소하고, 진행 중인 예약도 멈춘다 (계정 삭제) */
+export async function clearNotifications(): Promise<void> {
+  generation++;
+  await Notifications.cancelAllScheduledNotificationsAsync();
+}
+
 /** 온보딩 알림 단계·설정에서 */
 export async function requestPermission(): Promise<boolean> {
   const r = await Notifications.requestPermissionsAsync({
