@@ -7,8 +7,8 @@ export const review = {
   /** 언어 칩 '전체 3' */
   allChip: (n: number) => `전체 ${n}`,
   emptyTitle: '검토할 표현이 없어요',
-  emptyCaption: '다른 앱에서 문장이나 스크린샷을 공유하면\n분석이 끝난 뒤 여기에 모여요',
-  swipeHint: '왼쪽으로 밀면 삭제할 수 있어요',
+  emptyCaption: '문장이나 스크린샷을 공유하면\n여기에서 확인할 수 있어요.',
+  swipeHint: '왼쪽으로 밀어서 삭제',
 
   /** 항목 오른쪽 상태 칩 — 저장됨은 t.common.saved */
   status: {

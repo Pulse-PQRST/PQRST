@@ -4,10 +4,10 @@ export const capture = {
   detail: {
     title: '표현 고르기',
     deleteTitle: '이 항목을 삭제할까요?',
-    deleteBody: '검토 목록에서 사라지고, 고르지 않은 표현은 저장되지 않아요.',
+    deleteBody: '아직 저장하지 않은 표현은 사라져요.',
     /** 영역 다시 지정 → 서버가 거절 (이미 검토·저장함) */
     recropUnavailable: '지금은 다시 인식할 수 없어요.',
-    analyzing: '분석 중이에요 · 보통 12초쯤 걸려요',
+    analyzing: '분석 중이에요 · 길면 30초정도 걸릴 수 있어요',
   },
 
   /** 저장 버튼 — 고르기·실패 화면 공통 */
@@ -20,7 +20,7 @@ export const capture = {
     /** 쉬운 단어 가리기 켜기/끄기 — '쉬운 단어 가리기 ●' */
     hideEasy: (on: boolean) => `쉬운 단어 가리기 ${on ? '●' : '○'}`,
     candidatesLabel: '후보 표현 · 난이도순',
-    onlyEasy: '쉬운 단어만 있어요. ‘쉬운 단어 가리기’를 꺼 보세요.',
+    onlyEasy: '쉬운 단어라서 모두 가려졌어요. ‘쉬운 단어 가리기’를 꺼 보세요.',
     addManual: '+ 후보에 없으면 직접 입력',
     /** 다의어 행 오른쪽 '뜻 3개' */
     senseCount: (n: number) => `뜻 ${n}개`,
@@ -40,7 +40,7 @@ export const capture = {
 
   /** 자동 저장됨 (Outcomes.AlreadySaved) */
   autoSaved: {
-    title: '자동 저장한 표현',
+    title: '자동 저장된 표현',
   },
 
   /** 분석 실패·멈춤 (Outcomes.Failed) */
@@ -87,7 +87,7 @@ export const capture = {
     /** 확대 화면 — 화면 읽기 */
     zoomLabel: '스크린샷 (두 손가락으로 확대)',
     cropTitle: '인식할 영역을 골라 주세요',
-    cropHint: '모서리를 끌어 영역을 바꾸고, 가운데를 끌어 옮겨요',
+    cropHint: '모서리로 크기 조절, 가운데로 이동',
     /** 자른 영역으로 다시 분석 */
     recognize: '다시 인식',
     /** 자르기 영역 — 화면 읽기 */
