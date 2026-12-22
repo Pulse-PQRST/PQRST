@@ -6,18 +6,18 @@ export const guide = {
   text: {
     title: '텍스트: 선택 → 공유 → 앱 선택',
     limit: '1~2문장, 300자까지',
-    select: '다른 앱에서 궁금한 문장을 길게 눌러 선택해요',
-    androidMenu: "뜨는 메뉴에서 'PQRST에 저장'을 눌러요 (안 보이면 ⋮ 더보기)",
-    androidShare: "또는 '공유'를 누르고 앱 목록에서 PQRST를 골라요",
-    iosShare: "'공유…'를 누르고 앱 목록에서 PQRST를 골라요",
+    select: '다른 앱에서 궁금한 문장을 길게 눌러 선택',
+    androidMenu: "뜨는 메뉴에서 'PQRST에 저장' 선택 (안 보이면 ⋮ 더보기)",
+    androidShare: "또는 '공유'를 누르고 앱 목록에서 PQRST 선택",
+    iosShare: "'공유…'를 누르고 앱 목록에서 PQRST 선택",
     iosEnable: "처음엔 목록 끝 '더보기'에서 PQRST를 켜 주세요",
   },
   /** 2. 스크린샷 공유 */
   screenshot: {
-    title: '스크린샷: 찍고 → 공유',
-    capture: '자막이나 글이 보이는 화면을 캡처해요',
-    androidShare: "캡처 미리보기에서 '공유' → PQRST를 골라요",
-    iosShare: '썸네일을 눌러 공유 → PQRST를 골라요',
+    title: '스크린샷: 캡처 → 공유 → 앱 선택',
+    capture: '자막이나 글이 보이는 화면을 캡처',
+    androidShare: "캡처 미리보기에서 '공유' → PQRST 선택",
+    iosShare: '썸네일을 눌러 공유 → PQRST 선택',
     cropTip: '궁금한 부분만 보내면 더 정확해요',
   },
   /** 3. 앱에서 바로 저장 */

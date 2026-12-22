@@ -2,7 +2,7 @@
 export const share = {
   sentSub: '분석이 끝나면 홈에서 볼 수 있어요',
   pickTitle: '저장할 문장을 골라 주세요',
-  pickSub: (max: number) => `${max}자까지 보낼 수 있어요. 눌러서 고르거나 빼요`,
+  pickSub: (max: number) => `${max}자까지 보낼 수 있어요. 눌러서 선택·해제`,
   shorten: ' · 줄여 주세요',
   editTitle: '보낼 문장을 고쳐 주세요',
   pasteTitle: '공유할 문장을 붙여넣어 주세요',
