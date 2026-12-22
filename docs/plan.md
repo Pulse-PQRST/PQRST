@@ -25,7 +25,7 @@ Must 범위 코드는 모두 들어갔고, 시뮬레이터와 실기기(iPhone 1
 | 영역 | 상태 |
 | --- | --- |
 | DB | 마이그레이션 13개(`schema.md` 표). 클라우드에도 모두 반영됐다(12/22 확인). |
-| Edge Functions | `capture`, `analyze`, `confirm`, `grade`, `define`, `sense-items`는 12/18 클라우드 배포, 원격 스모크 통과. 새 함수 `link-email`은 아직 없다. |
+| Edge Functions | `capture`, `analyze`, `confirm`, `grade`, `define`, `sense-items`, `link-email`, `mcp` 모두 클라우드에 배포됨(12/22 확인) |
 | 앱 (Expo SDK 58) | F0, F1, F2, F5~F9, 앱 안 추가. 시뮬레이터와 실기기에서 확인. 실기기 QA 수정(`fix/device-qa`) 머지 |
 | 관리자 웹 | 별도 개인 레포 `HYE0NU/PQRST_admin` (Next.js 16, 개인 Vercel Hobby) |
 | 사용자 웹 | 배포 안 함. 임시 버전은 보관 레포 `HYE0NU/PQRST_web_legacy`에만 |
