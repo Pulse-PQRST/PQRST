@@ -1,0 +1,125 @@
+# 중국어(간체) 기본 덱. 형식: 품사|표현|뜻|병음
+## A1
+n|朋友|친구|péngyou
+n|天气|날씨|tiānqì
+n|早饭|아침밥|zǎofàn
+n|地铁|지하철|dìtiě
+n|周末|주말|zhōumò
+n|钱|돈|qián
+n|手机|휴대전화|shǒujī
+v|喜欢|좋아하다|xǐhuan
+v|吃|먹다|chī
+v|买|사다|mǎi
+v|学习|공부하다|xuéxí
+v|等|기다리다|děng
+v|工作|일하다|gōngzuò
+v|认识|알다|rènshi
+a|便宜|값이 싸다|piányi
+a|忙|바쁘다|máng
+a|累|피곤하다|lèi
+a|漂亮|예쁘다|piàoliang
+r|一起|함께|yìqǐ
+r|现在|지금|xiànzài
+r|非常|매우|fēicháng
+p|没关系|괜찮다|méi guānxi
+p|不客气|천만에요|bú kèqi
+p|多少钱|얼마예요|duōshao qián
+p|打电话|전화하다|dǎ diànhuà
+p|看书|책을 읽다|kàn shū
+p|有点儿|조금|yǒudiǎnr
+v|起床|일어나다|qǐ chuáng
+p|怎么样|어떠하다|zěnmeyàng
+p|坐车|차를 타다|zuò chē
+## A2
+n|行李|짐|xíngli
+n|邻居|이웃|línjū
+n|办法|방법|bànfǎ
+n|机会|기회|jīhuì
+n|习惯|습관|xíguàn
+v|忘记|잊다|wàngjì
+v|决定|결정하다|juédìng
+v|帮助|돕다|bāngzhù
+v|参加|참가하다|cānjiā
+v|打算|~할 계획이다|dǎsuàn
+v|借|빌리다|jiè
+v|解决|해결하다|jiějué
+v|迟到|지각하다|chídào
+a|方便|편리하다|fāngbiàn
+a|安静|조용하다|ānjìng
+a|热情|친절하다, 열정적이다|rèqíng
+a|简单|간단하다|jiǎndān
+r|经常|자주|jīngcháng
+r|终于|드디어|zhōngyú
+r|突然|갑자기|tūrán
+r|可能|아마|kěnéng
+p|感兴趣|관심이 있다|gǎn xìngqù
+p|来得及|시간에 맞출 수 있다|láidejí
+p|生病|병이 나다|shēng bìng
+p|请假|휴가를 내다|qǐng jià
+p|没想到|생각지 못하다|méi xiǎngdào
+p|越来越|점점 더|yuè lái yuè
+p|除了|~을 제외하고|chúle
+i|马马虎虎|그저 그렇다|mǎmǎhūhū
+i|一路平安|가시는 길 평안하세요|yílù píng'ān
+## B1
+n|经验|경험|jīngyàn
+n|责任|책임|zérèn
+n|压力|스트레스|yālì
+n|优点|장점|yōudiǎn
+n|态度|태도|tàidu
+v|避免|피하다|bìmiǎn
+v|放弃|포기하다|fàngqì
+v|拒绝|거절하다|jùjué
+v|坚持|꾸준히 하다|jiānchí
+v|适应|적응하다|shìyìng
+v|后悔|후회하다|hòuhuǐ
+v|提高|높이다|tígāo
+a|骄傲|자랑스럽다|jiāo'ào
+a|失望|실망하다|shīwàng
+a|详细|상세하다|xiángxì
+a|可靠|믿을 만하다|kěkào
+r|到底|도대체|dàodǐ
+r|至少|적어도|zhìshǎo
+r|尤其|특히|yóuqí
+c|尽管|비록 ~이지만|jǐnguǎn
+p|受不了|견딜 수 없다|shòubuliǎo
+p|开玩笑|농담하다|kāi wánxiào
+v|引起|불러일으키다|yǐnqǐ
+v|舍不得|아쉬워하다|shěbude
+p|打交道|상대하다, 교제하다|dǎ jiāodao
+p|无所谓|상관없다|wúsuǒwèi
+i|半途而废|중도에 포기하다|bàn tú ér fèi
+i|吃醋|질투하다|chī cù
+i|拍马屁|아첨하다|pāi mǎpì
+i|炒鱿鱼|해고하다|chǎo yóuyú
+## B2
+n|趋势|추세|qūshì
+n|矛盾|갈등, 모순|máodùn
+n|角度|각도, 관점|jiǎodù
+n|后果|(나쁜) 결과|hòuguǒ
+n|规律|규칙, 법칙|guīlǜ
+v|忽视|소홀히 하다|hūshì
+v|承担|맡다, 책임지다|chéngdān
+v|强调|강조하다|qiángdiào
+v|妥协|타협하다|tuǒxié
+v|促进|촉진하다|cùjìn
+v|面临|직면하다|miànlín
+v|体现|구현하다, 드러내다|tǐxiàn
+a|谨慎|신중하다|jǐnshèn
+a|明显|뚜렷하다|míngxiǎn
+a|模糊|모호하다|móhu
+a|合理|합리적이다|hélǐ
+r|逐渐|점차|zhújiàn
+r|毕竟|어쨌든, 결국|bìjìng
+r|反而|오히려|fǎn'ér
+c|既然|기왕 ~했으니|jìrán
+p|不得不|어쩔 수 없이|bùdébù
+p|总而言之|요컨대|zǒng ér yán zhī
+v|在乎|신경 쓰다|zàihu
+v|说服|설득하다|shuōfú
+c|与其|~하기보다는|yǔqí
+i|走后门|뒷거래를 하다|zǒu hòumén
+i|画蛇添足|쓸데없는 일을 하다|huà shé tiān zú
+i|一举两得|일석이조|yì jǔ liǎng dé
+i|对牛弹琴|소귀에 경 읽기|duì niú tán qín
+i|入乡随俗|그 고장에 가면 그 고장 풍속을 따르다|rù xiāng suí sú

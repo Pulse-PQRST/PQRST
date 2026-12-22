@@ -124,7 +124,7 @@ export function repeatsAtBlank(c: { sentence: string; answer: string }): boolean
   const words = (s: string) => s.match(/[\p{L}\p{N}']+|[^\s\p{L}\p{N}']/gu) ?? [];
   const [b, a, x] = [words(before), words(after), words(answer)];
   if (a[0] === x.at(-1) || (b.length > 0 && b.at(-1) === x[0])) return true;
-  if (a[0] === "el" && (x.at(-1) === "del" || x.at(-1) === "al")) return true;
+  if (a[0] === "el" && ["del", "al", "de", "a"].includes(x.at(-1) ?? "")) return true;
   // "take our phones for granted" + "our phones"
   return a.length > 1 && x.some((w, i) => w === a[0] && x[i + 1] === a[1]);
 }

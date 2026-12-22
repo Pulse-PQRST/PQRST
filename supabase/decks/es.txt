@@ -1,0 +1,125 @@
+# 스페인어 기본 덱. 형식: 품사|표현|뜻|성(명사만 m·f)
+## A1
+n|casa|집|f
+n|agua|물|f
+n|amigo|친구|m
+n|comida|음식|f
+n|tienda|가게|f
+n|calle|거리|f
+n|desayuno|아침 식사|m
+v|comer|먹다
+v|hablar|말하다
+v|comprar|사다
+v|vivir|살다
+v|querer|원하다
+v|abrir|열다
+v|trabajar|일하다
+a|cansado|피곤한
+a|barato|값이 싼
+a|grande|큰
+a|feliz|행복한
+r|siempre|항상
+r|ahora|지금
+r|cerca|가까이
+p|por favor|부탁합니다
+p|tener hambre|배고프다
+p|hace calor|날씨가 덥다
+p|me gusta|~을 좋아하다
+p|de nada|천만에요
+p|a la derecha|오른쪽에
+p|ir de compras|쇼핑하러 가다
+p|todos los días|매일
+p|tener que|~해야 하다
+## A2
+n|cita|약속, 예약|f
+n|equipaje|짐, 수하물|m
+n|vecino|이웃|m
+n|consejo|조언|m
+n|viaje|여행|m
+v|olvidar|잊다
+v|ayudar|돕다
+v|empezar|시작하다
+v|devolver|돌려주다
+v|alquilar|빌리다, 세내다
+v|llegar|도착하다
+v|explicar|설명하다
+v|perder|잃다, 놓치다
+a|amable|친절한
+a|ocupado|바쁜
+a|enfermo|아픈
+a|tranquilo|조용한, 차분한
+r|todavía|아직
+r|quizás|아마
+r|a menudo|자주
+r|despacio|천천히
+p|echar de menos|그리워하다
+p|darse cuenta de|~을 깨닫다
+p|acabar de|방금 ~하다
+p|tener ganas de|~하고 싶다
+p|dar un paseo|산책하다
+p|de repente|갑자기
+p|estar de acuerdo|동의하다
+i|ser pan comido|식은 죽 먹기다
+i|de vez en cuando|가끔
+## B1
+n|desarrollo|발전|m
+n|ventaja|장점|f
+n|esfuerzo|노력|m
+n|plazo|기한|m
+n|riesgo|위험|m
+v|conseguir|얻다, 해내다
+v|evitar|피하다
+v|quejarse|불평하다
+v|aprovechar|이용하다, 활용하다
+v|mejorar|나아지다, 개선하다
+v|rechazar|거절하다
+v|lograr|이루다
+a|dispuesto|~할 의향이 있는
+a|fiable|믿을 만한
+a|orgulloso|자랑스러운
+a|imprescindible|꼭 필요한
+r|sin embargo|그러나
+r|además|게다가
+r|apenas|거의 ~않다
+c|aunque|비록 ~이지만
+p|llevar a cabo|실행하다
+p|tener en cuenta|고려하다
+p|a pesar de|~에도 불구하고
+p|dejar de|~을 그만두다
+p|volver a|다시 ~하다
+p|en cuanto a|~에 관해서는
+i|meter la pata|실수하다
+i|costar un ojo de la cara|아주 비싸다
+i|estar en las nubes|딴생각을 하다
+i|tomar el pelo|놀리다
+## B2
+n|desafío|도전|m
+n|ámbito|분야|m
+n|medida|조치|f
+n|huella|흔적|f
+n|acuerdo|합의|m
+v|fomentar|장려하다
+v|abordar|(문제를) 다루다
+v|destacar|강조하다, 두드러지다
+v|desempeñar|(역할을) 맡다
+v|prescindir|~없이 지내다
+v|asumir|떠맡다, 받아들이다
+v|plantear|제기하다
+a|escaso|부족한
+a|imprevisto|예상치 못한
+a|contundente|단호한, 확실한
+a|reacio|내키지 않는
+r|asimismo|마찬가지로
+r|paulatinamente|점차
+r|no obstante|그럼에도 불구하고
+c|puesto que|~이므로
+p|poner en marcha|시작하다, 가동하다
+p|dar por hecho|당연하게 여기다
+p|a raíz de|~을 계기로
+p|hacer hincapié en|~을 강조하다
+p|estar a punto de|막 ~하려 하다
+i|no tener pelos en la lengua|거침없이 말하다
+i|tirar la toalla|포기하다
+i|ir al grano|본론으로 들어가다
+i|dar en el clavo|정곡을 찌르다
+i|la gota que colma el vaso|더는 참을 수 없게 만드는 마지막 일
