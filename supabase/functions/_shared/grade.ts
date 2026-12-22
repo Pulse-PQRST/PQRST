@@ -2,11 +2,12 @@
 //   플래시카드: 사용자 자가 평가 그대로 (judged_by self)
 //   빈칸: 규칙(looseKey) → 안 맞으면 Haiku low (judged_by llm)
 //   작문: Haiku low (정답 여부 + 피드백 + 고친 문장). LLM 실패 시 표현이 들어 있으면 정답으로 (judged_by rule)
-//   정답 → Good, 오답 → Again → ts-fsrs → apply_review. AI 문제를 풀면 다음 AI 문제를 백그라운드로 만든다.
+//   정답 → Good, 오답 → Again → ts-fsrs → apply_review. 풀고 나면 모자란 새 문장·다음 작문을 백그라운드로 만든다.
 import type { SupabaseClient } from "@supabase/supabase-js";
 import type { CallClaude } from "./anthropic.ts";
 import { type CardRow, type Grade, Rating, review } from "./fsrs.ts";
-import { acceptedWithReading, answerKey, hasHan, looseKey } from "./text.ts";
+import { answerKey, hasHan, looseKey } from "./text.ts";
+import { generateSentences } from "./quiz_items.ts";
 import * as gradeP from "./prompts/grade_v1.ts";
 import * as nextP from "./prompts/next_item_v1.ts";
 
@@ -264,69 +265,62 @@ export async function applyVerdict(
   return { due: r.card.due };
 }
 
-/** AI 문제를 하나 쓰면 같은 유형의 다음 문제를 만든다 (low) */
-export async function generateNextItem(
+/** 문제를 하나 풀면 백그라운드로: 새 문장이 5개가 안 되는 뜻은 채우고, AI 작문을 썼으면 다음 작문을 만든다 */
+export async function refillItems(
   admin: SupabaseClient,
   userId: string,
   ctx: GradeContext,
   claude: CallClaude,
 ): Promise<void> {
-  const type = ctx.item.type;
-  if (type !== "cloze_ai" && type !== "compose_ai") return;
-  const { count } = await admin.from("quiz_items").select("id", { count: "exact", head: true })
-    .eq("sense_id", ctx.item.sense_id).eq("type", type).eq("status", "ready");
-  if ((count ?? 0) > 0) return;
+  const failed = (await Promise.allSettled([
+    generateSentences(admin, userId, [ctx.item.sense_id], claude),
+    generateNextCompose(admin, userId, ctx, claude),
+  ])).find((r) => r.status === "rejected");
+  if (failed) throw (failed as PromiseRejectedResult).reason;
+}
 
-  const { data: prev } = await admin.from("quiz_items").select("prompt")
-    .eq("sense_id", ctx.item.sense_id).eq("type", type).order("created_at", { ascending: false }).limit(5);
+async function generateNextCompose(
+  admin: SupabaseClient,
+  userId: string,
+  ctx: GradeContext,
+  claude: CallClaude,
+): Promise<void> {
+  if (ctx.item.type !== "compose_ai") return;
+  const { data: items } = await admin.from("quiz_items").select("prompt, status")
+    .eq("sense_id", ctx.item.sense_id).eq("type", "compose_ai").order("created_at", { ascending: false });
+  if ((items ?? []).some((q) => q.status === "ready")) return;
+
   // 레벨은 그 언어의 user_languages (적응형 레벨), 없으면 profiles.level
   const [{ data: ul }, { data: profile }] = await Promise.all([
     admin.from("user_languages").select("level").eq("user_id", userId).eq("lang", ctx.lang).maybeSingle(),
     admin.from("profiles").select("level").eq("id", userId).single(),
   ]);
   const input: nextP.NextItemInput = {
-    type,
     targetLang: ctx.lang,
     level: ul?.level ?? profile?.level ?? "A1",
     expression: ctx.expression,
     meaning: ctx.meaning,
     // deno-lint-ignore no-explicit-any
-    previous: (prev ?? []).map((p: any) => String(p.prompt?.sentence ?? p.prompt?.instruction ?? "")).filter(Boolean),
+    previous: (items ?? []).slice(0, 5).map((p: any) => String(p.prompt?.instruction ?? "")).filter(Boolean),
   };
   const res = await claude({
     system: nextP.buildSystem(input),
     content: [{ type: "text", text: nextP.buildUserText(input) }],
-    schema: type === "cloze_ai" ? nextP.CLOZE_SCHEMA : nextP.COMPOSE_SCHEMA,
+    schema: nextP.SCHEMA,
     effort: "low",
     maxTokens: 2000,
     log: { fn: "next_item", userId, promptVersion: nextP.PROMPT_VERSION },
   });
   // deno-lint-ignore no-explicit-any
   const j = res.json as any;
-  const row = type === "cloze_ai"
-    ? (typeof j?.sentence === "string" && j.sentence.includes("___") && j.answer
-      ? {
-        prompt: { sentence: j.sentence, translation: j.translation ?? "", hint: ctx.meaning },
-        accepted_answers: [
-          ...acceptedWithReading(j.answer, [ctx.expression], ctx.reading),
-          ...(Array.isArray(j.accepted_answers) ? j.accepted_answers : []),
-        ],
-        model_answer: j.answer,
-      }
-      : null)
-    : (j?.prompt && j?.model_answer
-      ? {
-        prompt: { instruction: j.prompt, hint: `${ctx.expression} — ${ctx.meaning}` },
-        accepted_answers: [],
-        model_answer: j.model_answer,
-      }
-      : null);
-  if (!row) return;
+  if (!j?.prompt || !j?.model_answer) return;
   const { error } = await admin.from("quiz_items").insert({
     sense_id: ctx.item.sense_id,
     user_id: userId,
-    type,
-    ...row,
+    type: "compose_ai",
+    prompt: { instruction: j.prompt, hint: `${ctx.expression} — ${ctx.meaning}` },
+    accepted_answers: [],
+    model_answer: j.model_answer,
   });
   if (error) throw error;
 }

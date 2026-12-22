@@ -7,7 +7,7 @@ import type { CallClaude } from "./anthropic.ts";
 import { type CardRow, Rating, review } from "./fsrs.ts";
 import { acceptedWithReading, blankOut } from "./text.ts";
 import { cleanGrammar, type Grammar, LEVELS } from "./prompts/common.ts";
-import { generateFirstAiItems } from "./quiz_items.ts";
+import { generateSentences } from "./quiz_items.ts";
 
 // --- 입력 (앱 → /confirm) ---
 /** 직접 입력에서 define 함수가 채운 뜻 정보 — 후보 뜻이 아니면 여기서만 받는다 */
@@ -371,7 +371,7 @@ export async function confirmCandidates(
   // 새 뜻의 첫 AI 문제(c·e) — 저장 응답을 기다리게 하지 않음
   const newSenseIds = result.items.flatMap((it) => it.senses.filter((x) => x.outcome === "new").map((x) => x.sense_id));
   if (opts.claude && newSenseIds.length) {
-    const task = generateFirstAiItems(admin, userId, newSenseIds, opts.claude);
+    const task = generateSentences(admin, userId, newSenseIds, opts.claude);
     if (opts.schedule) opts.schedule(task);
     else await task.catch((e) => console.error(JSON.stringify({ fn: "quiz_items", error: String(e) })));
   }

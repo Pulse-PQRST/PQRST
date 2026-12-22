@@ -21,6 +21,7 @@
 | `20261219120000_mcp_review_due.sql` | MCP(`get_today_review`)용 `review_due(lang, limit)`. 읽기만 한다. |
 | `20261222100000_install_events.sql` | 계정이 생기기 전 로그 `install_events`, `log_install_events` RPC, `admin.installs`, `admin.install_funnel` |
 | `20261222110000_retention_weekly.sql` | 주 단위 리텐션 `admin.retention_weekly` |
+| `20261222120000_quiz_five_sentences.sql` | 뜻마다 새 문장 5개를 돌려 쓰고, 익숙해지면 새 문장으로 출제. `pick_quiz_item`, `card_is_familiar` |
 
 테스트는 `supabase/tests/db/`에 있다.
 
@@ -150,10 +151,16 @@
 | --- | --- |
 | type | `flashcard`(a), `cloze_saved`(b), `cloze_ai`(c), `compose_saved`(d), `compose_ai`(e) |
 | context_id | b·d일 때 |
-| prompt jsonb | 문장, 빈칸 위치, 힌트, 플래시카드 예문(`example`). 빈칸 문제에는 문장 번역 `translation`이 있어 퀴즈 빈칸 아래에 보조로 보여 준다. cloze_ai는 처음부터 있었고, cloze_saved는 12/17 이후 만든 문제에만 있다. |
+| prompt jsonb | 문장, 빈칸 위치, 힌트, 플래시카드 예문(`example`), cloze_ai의 순서(`n`). 빈칸 문제에는 문장 번역 `translation`이 있어 퀴즈 빈칸 아래에 보조로 보여 준다. cloze_ai는 처음부터 있었고, cloze_saved는 12/17 이후 만든 문제에만 있다. |
 | accepted_answers | 규칙 채점 정답 후보. ja·zh는 읽기도 넣는다. |
 | model_answer | 작문 모범 답안 |
-| status | `ready`, `used`, `retired`. AI 문제는 한 번 쓰면 `used` |
+| status | `ready`, `used`, `retired`. AI 작문(e)은 한 번 쓰면 `used`. AI 빈칸(c)은 뜻마다 5개를 돌려 쓰므로 계속 `ready`다. |
+
+출제 순서(`pick_quiz_item`)
+- New는 플래시카드, Learning·Relearning은 저장한 문장 빈칸이다.
+- Review에서 `stability`가 7일보다 작으면 저장한 문장으로 빈칸과 작문을 번갈아 낸다. 7일 이상이면(`card_is_familiar`) AI가 만든 새 문장을 덜 최근에 낸 것부터 돌아가며 낸다. 새 문장 빈칸 두 번에 새 작문 한 번이다.
+- 틀리면 `stability`가 떨어져서 저장한 문장으로 돌아간다.
+- 저장한 문장이 없는 뜻은 처음에 새 문장 중 첫 번째만 쓴다.
 
 **quiz_sessions**
 `id, user_id, local_date, started_at, completed_at, seen_count, composed_count, correct_count`

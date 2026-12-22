@@ -1,10 +1,10 @@
 // POST /grade — 퀴즈 한 문제 결과 (F6)
 //   { quiz_item_id, card_id, session_id?, answer_text?, self_rating?(플래시카드 1~4), latency_ms? }
 //   → 200 { is_correct, rating, correct_answer, spelling_note, feedback, next_due }
-//   AI 문제(c·e)를 풀면 다음 문제를 응답 뒤 백그라운드로 만든다.
+//   모자란 새 문장(c)과 다음 작문(e)을 응답 뒤 백그라운드로 만든다.
 import { authenticateUser, background, json } from "../_shared/auth.ts";
 import { meteredClaude } from "../_shared/llm.ts";
-import { applyVerdict, generateNextItem, GradeError, judge, loadContext, parseGradeRequest } from "../_shared/grade.ts";
+import { applyVerdict, GradeError, judge, loadContext, parseGradeRequest, refillItems } from "../_shared/grade.ts";
 import { withCors } from "../_shared/cors.ts";
 
 export default withCors({
@@ -20,7 +20,7 @@ export default withCors({
       const claude = Deno.env.get("ANTHROPIC_API_KEY") ? meteredClaude(admin) : null;
       const v = await judge(ctx, body, claude);
       const { due } = await applyVerdict(admin, userId, ctx, body, v);
-      if (claude) background(generateNextItem(admin, userId, ctx, claude), "grade");
+      if (claude) background(refillItems(admin, userId, ctx, claude), "grade");
       return json(200, {
         is_correct: v.is_correct,
         rating: v.rating,

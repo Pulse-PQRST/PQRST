@@ -1,0 +1,169 @@
+// 뜻마다 새 문장 문제 v2 (effort low)
+//   Haiku 1회에 뜻 여러 개: 뜻마다 새 문장 빈칸(c) count개 + (필요하면) 작문(e) 1개
+//   v1은 빈칸을 1개만 만들어 같은 문장이 계속 나왔다. 플래시카드 앞면 예문은 첫 문장을 그대로 쓴다
+import { LANG_NAMES } from "./common.ts";
+
+export const PROMPT_VERSION = "quiz-items-v2";
+
+export interface QuizItemsSense {
+  key: string; // "s0", "s1", …
+  expression: string;
+  meaning: string;
+  reading: string | null;
+  /** 만들 새 문장 수 */
+  count: number;
+  /** 이미 있는 문장 (저장한 문장, 전에 만든 문장) — 겹치지 않게 */
+  previous: string[];
+}
+
+export interface QuizItemsInput {
+  targetLang: string;
+  nativeLang: string;
+  level: string;
+  /** 작문 문제도 만들지 */
+  compose: boolean;
+  senses: QuizItemsSense[];
+}
+
+export function buildSystem(i: QuizItemsInput): string {
+  const lang = LANG_NAMES[i.targetLang] ?? i.targetLang;
+  const native = LANG_NAMES[i.nativeLang] ?? i.nativeLang;
+  return `You write practice items for a ${native}-speaking learner of ${lang} (CEFR ${i.level}).
+For every listed expression meaning (by "key"), write:
+- "clozes": exactly the requested number of NEW natural ${lang} sentences, each using the expression in that meaning. Give every sentence a different everyday situation and subject, and make none of them similar to the existing sentences. In each, replace the expression with "___" exactly once. "answer" is the exact text for the blank, so that putting it back gives a correct sentence: never repeat any part of the answer next to the blank. "accepted_answers" lists other fillings that are also correct there (no need for accent-less spellings; grading ignores accents). "translation" is the ${native} translation of the full sentence.
+  The rest of the sentence must give enough context to guess the expression. Order them from easiest to hardest.${
+    i.compose
+      ? `
+- "compose": "prompt" is a short ${native} instruction describing an everyday situation where the learner should write one ${lang} sentence using the expression; "model_answer" is a good ${lang} answer, different from the cloze sentences.`
+      : ""
+  }
+Keep sentences short and at about the learner's level.`;
+}
+
+export function buildUserText(i: QuizItemsInput): string {
+  return `MEANINGS\n${
+    i.senses.map((s) =>
+      `- key=${s.key} | ${s.expression}${s.reading ? ` (${s.reading})` : ""} | ${s.meaning} | ${s.count} sentences${
+        s.previous.length ? ` | existing sentences: ${s.previous.join(" / ")}` : ""
+      }`
+    ).join("\n")
+  }`;
+}
+
+const CLOZE = {
+  type: "object",
+  properties: {
+    sentence: { type: "string" },
+    answer: { type: "string" },
+    accepted_answers: { type: "array", items: { type: "string" } },
+    translation: { type: "string" },
+  },
+  required: ["sentence", "answer", "accepted_answers", "translation"],
+  additionalProperties: false,
+};
+const COMPOSE = {
+  type: "object",
+  properties: { prompt: { type: "string" }, model_answer: { type: "string" } },
+  required: ["prompt", "model_answer"],
+  additionalProperties: false,
+};
+
+export function buildSchema(compose: boolean) {
+  return {
+    type: "object",
+    properties: {
+      items: {
+        type: "array",
+        items: {
+          type: "object",
+          properties: {
+            key: { type: "string" },
+            clozes: { type: "array", items: CLOZE },
+            ...(compose ? { compose: COMPOSE } : {}),
+          },
+          required: ["key", "clozes", ...(compose ? ["compose"] : [])],
+          additionalProperties: false,
+        },
+      },
+    },
+    required: ["items"],
+    additionalProperties: false,
+  };
+}
+
+export interface Cloze {
+  sentence: string;
+  answer: string;
+  accepted_answers: string[];
+  translation: string;
+}
+export interface QuizItemsOut {
+  key: string;
+  clozes: Cloze[];
+  compose: { prompt: string; model_answer: string } | null;
+}
+
+const str = (v: unknown): string => (typeof v === "string" ? v.trim() : "");
+const same = (s: string) => s.normalize("NFKC").toLowerCase().replace(/[^\p{L}\p{N}]+/gu, "");
+
+/** 빈칸을 채운 문장 */
+export function filled(c: { sentence: string; answer: string }): string {
+  return c.sentence.replace("___", () => c.answer);
+}
+
+/** 정답 끝(앞)이 빈칸 바로 옆에 한 번 더 있는지 — "慎重に"+"に決めた", "a pesar del"+"el frío", "instead of"+"of a pencil" */
+export function repeatsAtBlank(c: { sentence: string; answer: string }): boolean {
+  const [before, after] = c.sentence.normalize("NFKC").toLowerCase().split("___");
+  const answer = c.answer.normalize("NFKC").toLowerCase();
+  if (/[\p{Script=Han}\p{Script=Hiragana}\p{Script=Katakana}]/u.test(answer)) {
+    for (let k = 1; k <= answer.length; k++) {
+      if (after.startsWith(answer.slice(-k)) || before.endsWith(answer.slice(0, k))) return true;
+    }
+    return false;
+  }
+  const words = (s: string) => s.match(/[\p{L}\p{N}']+|[^\s\p{L}\p{N}']/gu) ?? [];
+  const [b, a, x] = [words(before), words(after), words(answer)];
+  if (a[0] === x.at(-1) || (b.length > 0 && b.at(-1) === x[0])) return true;
+  if (a[0] === "el" && (x.at(-1) === "del" || x.at(-1) === "al")) return true;
+  // "take our phones for granted" + "our phones"
+  return a.length > 1 && x.some((w, i) => w === a[0] && x[i + 1] === a[1]);
+}
+
+/** 아는 key만. 빈칸이 정확히 하나가 아니거나, 정답이 빈칸 옆에 겹치거나, 이미 있는 문장과 같거나, 달라고 한 수를 넘는 문장은 버림 */
+export function cleanOutput(
+  raw: unknown,
+  senses: Pick<QuizItemsSense, "key" | "count" | "previous">[],
+): QuizItemsOut[] {
+  // deno-lint-ignore no-explicit-any
+  const items = (raw as any)?.items;
+  const byKey = new Map(senses.map((s) => [s.key, s]));
+  const out: QuizItemsOut[] = [];
+  for (const it of Array.isArray(items) ? items : []) {
+    const s = byKey.get(str(it?.key));
+    if (!s) continue;
+    byKey.delete(s.key);
+    const seen = new Set(s.previous.map(same));
+    const clozes: Cloze[] = [];
+    for (const c of Array.isArray(it?.clozes) ? it.clozes : []) {
+      const x: Cloze = {
+        sentence: str(c?.sentence),
+        answer: str(c?.answer),
+        accepted_answers: Array.isArray(c?.accepted_answers) ? c.accepted_answers.map(str).filter(Boolean) : [],
+        translation: str(c?.translation),
+      };
+      if (clozes.length >= s.count || !x.answer || x.answer.includes("___")) continue;
+      if (x.sentence.split("___").length !== 2 || repeatsAtBlank(x) || seen.has(same(filled(x)))) continue;
+      seen.add(same(filled(x)));
+      clozes.push(x);
+    }
+    const p = it?.compose;
+    out.push({
+      key: s.key,
+      clozes,
+      compose: str(p?.prompt) && str(p?.model_answer)
+        ? { prompt: str(p.prompt), model_answer: str(p.model_answer) }
+        : null,
+    });
+  }
+  return out;
+}

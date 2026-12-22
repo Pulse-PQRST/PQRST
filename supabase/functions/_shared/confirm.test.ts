@@ -12,7 +12,7 @@ import { emptyCardRow, Rating, review } from "./fsrs.ts";
 import { callClaude } from "./anthropic.ts";
 import { SCHEMA } from "./prompts/extract_v4.ts";
 import { buildAiRows } from "./quiz_items.ts";
-import * as qi from "./prompts/quiz_items_v1.ts";
+import * as qi from "./prompts/quiz_items_v2.ts";
 
 const capture = { id: "cap", user_id: "u", lang: "es", source: "share_text", source_app: "Safari" };
 const cand: CandidateRow = {
@@ -198,35 +198,56 @@ Deno.test("manual item uses define details (reading, cefr, grammar)", () => {
   assertEquals(s.quiz_items[1].accepted_answers, ["走", "zǒu"]);
 });
 
-Deno.test("first AI items (#28): rows per sense, reading accepted, unknown keys ignored", () => {
+Deno.test("AI items v2: up to 5 new sentences per sense, bad or repeated sentences dropped", () => {
+  const base = { reading: null, made: 0, need: 5, needCompose: true, previous: [] as string[] };
   const senses = [
-    { sense_id: "s-a", expression: "食べる", surface: "食べた", meaning: "먹다", reading: "たべる", context: null },
-    { sense_id: "s-b", expression: "papel", surface: "papel", meaning: "역할", reading: null, context: "x" },
+    { ...base, sense_id: "s-a", expression: "食べる", meaning: "먹다", reading: "たべる" },
+    {
+      ...base,
+      sense_id: "s-b",
+      expression: "papel",
+      meaning: "역할",
+      previous: ["Tiene un papel clave."],
+      made: 3,
+      need: 2,
+      needCompose: false,
+    },
   ];
+  const cz = (sentence: string, answer: string) => ({ sentence, answer, accepted_answers: [], translation: "…" });
+  const input = senses.map((s, k) => ({ key: `s${k}`, count: s.need, previous: s.previous }));
   const out = qi.cleanOutput({
     items: [
       {
         key: "s0",
-        example: { sentence: "パンを食べる。", translation: "빵을 먹는다." },
-        cloze: { sentence: "毎朝パンを___。", answer: "食べる", accepted_answers: [], translation: "…" },
+        clozes: [cz("毎朝パンを___。", "食べる"), cz("昨日寿司を___。", "食べた"), cz("毎朝パンを___", "食べる")],
         compose: { prompt: "아침 식사", model_answer: "朝ご飯を食べる。" },
       },
       {
         key: "s1",
-        example: { sentence: "", translation: "" },
-        cloze: { sentence: "no blank", answer: "papel", accepted_answers: [], translation: "" },
-        compose: { prompt: "역할", model_answer: "Tiene un papel clave." },
+        clozes: [
+          cz("Tiene un ___ clave.", "papel"), // 이미 있는 문장
+          cz("no blank", "papel"),
+          cz("El ___ del ___ es difícil.", "papel"),
+          cz("Su ___ es importante.", "papel"),
+          cz("Juega un ___ central.", "papel"),
+          cz("Acepta su ___.", "papel"), // 달라고 한 2개를 넘음
+        ],
+        compose: { prompt: "역할", model_answer: "…" },
       },
-      { key: "s7", example: null, cloze: null, compose: null },
+      { key: "s7", clozes: [] },
     ],
-  }, new Set(["s0", "s1"]));
-  const { rows, examples } = buildAiRows(senses, out);
-  assertEquals(rows.map((r) => [r.sense_id, r.type]), [["s-a", "cloze_ai"], ["s-a", "compose_ai"], [
-    "s-b",
-    "compose_ai",
-  ]]);
+  }, input);
+  const rows = buildAiRows(senses, out);
+  assertEquals(rows.map((r) => [r.sense_id, r.type, r.prompt.n]), [
+    ["s-a", "cloze_ai", 0],
+    ["s-a", "cloze_ai", 1],
+    ["s-a", "compose_ai", undefined],
+    ["s-b", "cloze_ai", 3],
+    ["s-b", "cloze_ai", 4],
+  ]);
   assertEquals(rows[0].accepted_answers, ["食べる", "たべる"]);
-  assertEquals(examples, [{ sense_id: "s-a", example: { sentence: "パンを食べる。", translation: "빵을 먹는다." } }]);
+  assertEquals(rows[1].accepted_answers, ["食べた"], "활용형에는 읽기를 넣지 않음");
+  assertEquals(qi.filled({ sentence: "Cuesta ___.", answer: "$1" }), "Cuesta $1.");
 });
 
 Deno.test("buildPayload rejects unknown candidate", () => {
@@ -286,4 +307,17 @@ Deno.test("callClaude retries once on 529, then gives up", async () => {
     code = (e as { code: string }).code;
   }
   assertEquals([n, code], [2, "http_529"]);
+});
+
+Deno.test("정답이 빈칸 옆에 한 번 더 나오면 버린다", () => {
+  const rep = (sentence: string, answer: string) => qi.repeatsAtBlank({ sentence, answer });
+  assertEquals(rep("医者は薬の量を___に決めた。", "慎重に"), true);
+  assertEquals(rep("最後まで___でください。", "諦めないで"), true);
+  assertEquals(rep("Use a pen ___ of a pencil.", "instead of"), true);
+  assertEquals(rep("___ el frío, sale a correr.", "A pesar del"), true);
+  assertEquals(rep("We often ___ our phones until we lose them.", "take our phones for granted"), true);
+  assertEquals(rep("医者は薬の量を___決めた。", "慎重に"), false);
+  assertEquals(rep("Use a pen ___ a pencil.", "instead of"), false);
+  assertEquals(rep("___ frío, sale a correr.", "A pesar del"), false);
+  assertEquals(rep("I ___.", "give up"), false);
 });
