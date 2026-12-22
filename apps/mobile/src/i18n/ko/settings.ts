@@ -63,7 +63,7 @@ export const settings = {
     review: '복습 알림',
     off: '꺼짐',
     /** '복습 알림' 아래 — 켜져 있을 때 */
-    dailyMax: (n: number) => `하루 최대 ${n}번 · 평소 공부하는 시간에 맞춰 알려드려요`,
+    dailyMax: (n: number) => `하루 최대 ${n}번 · 원하는 시간에, 잊지 않게 알려드려요`,
     /** 기기 알림이 꺼져 있을 때 — 플랫폼마다 설정 앱 이름 */
     osOffAndroid: '휴대폰 설정에서 알림이 꺼져 있어요',
     osOffIos: '아이폰 설정에서 알림이 꺼져 있어요',
@@ -116,7 +116,7 @@ export const settings = {
     password: 'PW',
     /** 새로 정하는 PW 칸 (연결·회원가입) */
     newPassword: (min: number) => `PW (${min}자 이상)`,
-    link: '연동하기',
+    link: '연결하기',
     login: '로그인',
     signUp: '가입하기',
     /** ID 칸을 벗어났을 때·제출할 때 — 입력 검사는 이메일 형식만 */
@@ -125,10 +125,10 @@ export const settings = {
     emailTaken: '이미 사용 중인 ID예요. 기존 계정을 사용하려면 처음 화면에서 로그인해 주세요.',
     alreadyLinked: '이미 이메일이 연동된 계정이에요.',
     invalidPassword: (min: number) => `PW는 ${min}자 이상으로 정해 주세요.`,
-    linkFailed: '연동하지 못했어요. 잠시 뒤 다시 시도해 주세요.',
+    linkFailed: '연결하지 못했어요. 잠시 뒤 다시 시도해 주세요.',
     signUpFailed: '가입하지 못했어요. 잠시 뒤 다시 시도해 주세요.',
     /** 연결·가입은 됐는데 다시 로그인이 안 됐을 때 */
-    relogin: '연동은 됐지만 로그인에는 실패했어요. ID와 PW로 다시 로그인해 주세요.',
+    relogin: '연결은 됐지만 로그인에는 실패했어요. ID와 PW로 다시 로그인해 주세요.',
     signUpRelogin: '가입은 됐지만 로그인에는 실패했어요. 다시 로그인 화면에서 시도해 주세요.',
     loginFailed: 'ID 또는 PW가 맞지 않아요.',
   },
