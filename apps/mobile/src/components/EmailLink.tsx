@@ -1,5 +1,5 @@
 // 계정: ID(이메일)·PW 입력 — 회원가입, 로그인, 이메일 연결(백업)
-//   회원가입: 온보딩 첫 화면. 익명 계정을 만들고 ID·PW를 바로 붙인다 (session.signUp → /link-email, 확인 메일 없음)
+//   회원가입: 온보딩 마지막 단계. 익명 계정을 만들고 ID·PW를 바로 붙인다 (session.signUp → /link-email, 확인 메일 없음)
 //   로그인: 온보딩 첫 화면. ID·PW로 그 기록에 들어온다 (앱을 지웠거나 기기를 바꿨을 때)
 //   연결: 설정 → 이메일 연결. 지금 익명 계정에 ID·PW를 붙인다 (/link-email). 같은 user id 그대로라 기록이 이어진다
 //   입력 검사는 ID가 이메일 형식인지만 본다. PW 최소 길이는 Supabase Auth 규칙이라 서버와 같은 값으로 제출할 때 알려 준다
@@ -7,6 +7,7 @@ import { useState } from 'react';
 import { View } from 'react-native';
 
 import { t } from '@/i18n';
+import { logInstall } from '@/lib/install-log';
 import { useSessionState } from '@/lib/session';
 import { supabase } from '@/lib/supabase';
 
@@ -27,15 +28,31 @@ const LINK_ERRORS: Record<string, string> = {
 type Mode = 'signup' | 'login' | 'link';
 
 /**
- * mode 'signup' — 새 계정 만들기 (온보딩 첫 화면)
+ * mode 'signup' — 새 계정 만들기 (온보딩 마지막 단계). afterCreate로 온보딩 결과까지 저장한 뒤 넘어간다
  * mode 'login'  — ID·PW로 들어옴 (온보딩 첫 화면)
  * mode 'link'   — 지금 익명 계정에 ID·PW를 붙임 (설정 → 이메일 연결)
  */
-export function EmailPasswordForm({ mode, onDone }: { mode: Mode; onDone: (email: string) => void }) {
+export function EmailPasswordForm({
+  mode,
+  onDone,
+  afterCreate,
+  onBusy,
+}: {
+  mode: Mode;
+  onDone: (email: string) => void;
+  /** signup에서만: 계정이 생긴 뒤 같이 저장할 것 (온보딩 결과) */
+  afterCreate?: (userId: string) => Promise<string | null>;
+  /** 처리 중에 화면의 다른 버튼을 막을 때 */
+  onBusy?: (busy: boolean) => void;
+}) {
   const { signUp } = useSessionState();
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
-  const [busy, setBusy] = useState(false);
+  const [busy, setBusyState] = useState(false);
+  const setBusy = (b: boolean) => {
+    setBusyState(b);
+    onBusy?.(b);
+  };
   const [error, setError] = useState<string | null>(null);
   // ID 형식 안내는 칸을 벗어난 뒤부터 — 치는 도중에 빨간 글씨가 뜨지 않게
   const [idTouched, setIdTouched] = useState(false);
@@ -52,11 +69,13 @@ export function EmailPasswordForm({ mode, onDone }: { mode: Mode; onDone: (email
     setBusy(true);
     setError(null);
     if (mode === 'signup') {
-      const code = await signUp(e, password);
+      const err = await signUp(e, password, afterCreate);
+      logInstall({ name: 'account_submit', mode, result: err?.code ?? 'ok' });
       setBusy(false);
-      if (code === 'relogin') return setError(t.settings.email.signUpRelogin);
-      if (code) return setError(LINK_ERRORS[code] ?? t.settings.email.signUpFailed);
-      // 성공하면 세션이 'ready'가 되어 루트가 온보딩(/onboarding)으로 바꾼다
+      if (err?.code === 'relogin') return setError(t.settings.email.signUpRelogin);
+      if (err?.code === 'save_failed') return setError(t.onboarding.startFailed(err.detail ?? ''));
+      if (err) return setError(LINK_ERRORS[err.code] ?? t.settings.email.signUpFailed);
+      // 성공하면 세션이 'ready'가 되어 루트가 탭으로 바꾼다
       return onDone(e);
     }
     if (mode === 'link') {
@@ -75,6 +94,7 @@ export function EmailPasswordForm({ mode, onDone }: { mode: Mode; onDone: (email
       return onDone(data?.email ?? e);
     }
     const { error: err } = await supabase.auth.signInWithPassword({ email: e, password });
+    logInstall({ name: 'account_submit', mode, result: err ? (err.code ?? 'failed') : 'ok' });
     setBusy(false);
     if (err) return setError(t.settings.email.loginFailed);
     onDone(e);

@@ -43,7 +43,7 @@ function Gate() {
 
   if (state.status === 'loading') return <Loading />;
   if (state.status === 'error') return <ErrorView message={state.message} onRetry={retry} />;
-  // 아직 계정 없음 → 온보딩 0-1. '다음'을 누를 때 익명 계정을 만든다 (session.tsx)
+  // 아직 계정 없음 → 온보딩. 마지막 회원가입 단계에서 계정을 만든다 (session.tsx)
   if (state.status === 'none') return <OnboardingStart />;
 
   return (
