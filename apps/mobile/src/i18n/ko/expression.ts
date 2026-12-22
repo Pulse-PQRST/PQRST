@@ -10,52 +10,56 @@ export const expression = {
   /** 9-3 상세 */
   detail: {
     deleteTitle: '이 표현을 삭제할까요?',
-    deleteMessage: '저장한 뜻과 문맥, 퀴즈 기록이 함께 사라져요.',
-    /** 학습 기록 칸 — 값 `3번` + 이름 '저장함' */
-    savedTimes: (n: number) => `${n}번`,
-    savedLabel: '저장함',
+    deleteMessage: '저장한 뜻과 문맥, 퀴즈 기록이 함께 사라지고 되돌릴 수 없어요.',
+    /** 학습 기록 칸 — 값 `3회` + 이름 '저장 횟수' */
+    savedTimes: (n: number) => `${n}회`,
+    savedLabel: '저장 횟수',
     nextReview: '다음 복습',
-    savedDate: '저장일',
-    /** 문맥 줄을 누르면 — 화면 읽기 힌트 */
-    showFullContext: '문맥 전체 보기',
-    collapseOlder: '지난 문맥 접기',
-    /** 지난 문맥 n개 펼치기 */
-    showOlder: (n: number) => `+${n} 이전 ›`,
+    /** 표현을 처음 만든 날 (created_at) */
+    savedDate: '처음 저장',
+    /** 문맥 줄을 누르면 한 줄 ↔ 전체 — 화면 읽기 힌트, 지금 상태에 따라 */
+    showContext: '문맥 표시',
+    hideContext: '문맥 숨김',
+    collapseOlder: '이전 문맥 숨김',
+    /** 이전 문맥 n개 펼치기 */
+    showOlder: (n: number) => `이전 문맥 +${n}`,
   },
 
   /** 9-4 편집 */
   edit: {
     discardTitle: '저장하지 않고 나갈까요?',
-    discardMessage: '고친 뜻·팁, 삭제, 새로 추가한 뜻이 모두 반영되지 않아요.',
+    discardMessage: '변경사항이 모두 사라져요.',
     discard: '나가기',
-    keepEditing: '계속 편집',
+    keepEditing: '계속',
     saving: '저장 중…',
     baseForm: '기본형',
+    /** 잠긴 칸 이름 — 성(grammar.gender)이 있으면 posGender, 없으면 pos */
     posGender: '품사 · 성',
+    pos: '품사',
     /** 뜻 아코디언 제목 — 뜻 1 · meaning */
     senseTitle: (n: number, meaning: string) => `뜻 ${n} · ${meaning}`,
     tipLabel: '팁 (선택)',
-    tipPlaceholder: '외우는 요령, 자주 같이 쓰는 말 등',
+    tipPlaceholder: '자주 쓰이는 형태 등',
     exampleSource: '예문 · 출처',
     /** 마지막 남은 뜻은 지울 수 없을 때 */
-    keepOneSense: '뜻은 1개 이상 남아야 해요 (표현을 지우려면 상세 화면에서 삭제)',
+    keepOneSense: '뜻은 1개 이상 선택해 주세요.',
     deleteSense: '이 뜻 삭제',
     /** 아직 저장 안 한 새 뜻 */
     newSense: (meaning: string) => `새 뜻 · ${meaning}`,
     newSenseExample: (example: string) => `예문: ${example}`,
     addedOnSave: '저장하면 추가돼요',
     /** 새 뜻 빼기 버튼 — 화면 읽기 */
-    removeNewSense: (meaning: string) => `새 뜻 ${meaning} 빼기`,
+    removeNewSense: (meaning: string) => `새 뜻 ${meaning} 삭제`,
   },
 
   /** 뜻 추가 모달 */
   addSense: {
     title: '뜻 추가',
     adding: '추가 중…',
-    addFailed: '추가하지 못했어요',
-    meaningPlaceholder: '뜻',
+    addFailed: '뜻을 추가하지 못했어요. 다시 시도해 주세요.',
+    meaningPlaceholder: '이 표현의 다른 뜻',
     exampleLabel: '예문 (선택)',
-    examplePlaceholder: '예문',
-    autoQuestionsHint: '예문을 지정하지 않으면 자동으로 문제가 생성돼요',
+    examplePlaceholder: '이 뜻으로 쓰인 문장',
+    autoQuestionsHint: '지정하지 않으면 AI가 예문과 문제를 만들어요.',
   },
 };

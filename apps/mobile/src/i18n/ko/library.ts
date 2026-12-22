@@ -4,14 +4,15 @@ export const library = {
   searchPlaceholder: '표현 · 뜻 · 문맥 검색',
   sortLabel: (label: string) => `정렬: ${label}`,
   closeSortMenu: '정렬 메뉴 닫기',
-  noMatch: '찾는 표현이 없어요',
-  emptyTitle: '아직 저장한 표현이 없어요',
-  emptyCaption: '다른 앱에서 공유하면 여기에 모여요',
+  noMatch: '검색된 표현이 없어요',
+  emptyTitle: '저장한 표현이 없어요',
+  emptyCaption: '다른 앱에서 공유하면 여기에 모여요.',
 
   sorts: {
-    category: '카테고리',
+    /** 단어 먼저, 그다음 숙어·구 */
+    category: '단어/숙어',
     due: '복습 예정일순',
-    recent: '최근 추가순',
+    recent: '최근 저장순',
     oldest: '오래된순',
     most_saved: '많이 저장한 순',
   },
@@ -19,10 +20,12 @@ export const library = {
   /** 표현을 어디서 저장했는지 (sourceLabel) */
   sources: {
     share_text: '텍스트 공유',
-    share_image: '스크린샷',
-    in_app_text: '앱에서 입력',
-    in_app_image: '앱에서 사진',
+    share_image: '이미지 공유',
+    in_app_text: '텍스트 입력',
+    in_app_image: '이미지 입력',
+    /** DB 값만 있고 이 출처로 저장하는 기능은 아직 없음 */
     ask: '물어보기',
+    /** Claude 연결(MCP) — source_app이 있으면 그 이름이 대신 나옴 */
     llm_import: 'AI 대화',
     manual: '직접 추가',
   } as Record<string, string>,

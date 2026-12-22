@@ -23,6 +23,7 @@ import { ask } from '@/lib/ask';
 import { useScreenBack } from '@/lib/back';
 import { errorMessage } from '@/lib/errors';
 import { logEvent } from '@/lib/events';
+import { genderLabel } from '@/lib/lang';
 import { clearDraftSenses, type DraftSense, getDraftSenses, removeDraftSense } from '@/lib/sense-draft';
 
 export default function EditExpression() {
@@ -139,7 +140,7 @@ export default function EditExpression() {
       <Field label={t.expression.edit.baseForm} locked>
         <Input value={data.base_form ?? data.text} editable={false} />
       </Field>
-      <Field label={t.expression.edit.posGender} locked>
+      <Field label={genderLabel(first?.grammar) ? t.expression.edit.posGender : t.expression.edit.pos} locked>
         <Input value={(first && posLabel(first.pos, first.grammar)) || '—'} editable={false} />
       </Field>
 

@@ -1,7 +1,7 @@
 // 날짜·시간 표기
 export const time = {
   /** 지난 시각 (review.relativeTime) */
-  justNow: '방금',
+  justNow: '방금 전',
   minutesAgo: (n: number) => `${n}분 전`,
   hoursAgo: (n: number) => `${n}시간 전`,
   daysAgo: (n: number) => `${n}일 전`,
