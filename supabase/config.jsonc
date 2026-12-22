@@ -263,6 +263,12 @@
       "import_map": "./functions/link-email/deno.json",
       "entrypoint": "./functions/link-email/index.ts"
     },
+    "delete-account": {
+      "enabled": true,
+      "verify_jwt": false,
+      "import_map": "./functions/delete-account/deno.json",
+      "entrypoint": "./functions/delete-account/index.ts"
+    },
     // 로그인 전 OAuth 메타데이터 요청도 받아야 해서 false (토큰은 함수 코드가 확인)
     "mcp": {
       "enabled": true,

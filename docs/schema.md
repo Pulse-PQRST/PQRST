@@ -192,6 +192,8 @@
 
 **install_events**: `id(bigint), install_id, user_id, name, props jsonb, client_ts, created_at`. 계정이 생기기 전(온보딩) 로그다. `install_id`는 앱이 설치마다 만든 임의의 값이고, 계정이 생기면 `user_id`가 채워진다. service_role만 읽고, 쓰기는 `log_install_events` RPC로만 한다.
 
+**계정 삭제**: `/delete-account`가 `captures` 버킷의 이미지를 먼저 지우고 `auth.users`를 지운다. 나머지 표는 `on delete cascade`로 같이 지워지고, `llm_calls`만 `user_id`가 비워진 채 남는다. 사용자 데이터를 담는 표를 새로 만들면 `auth.users`에 cascade로 잇는다.
+
 **llm_calls**: LLM 호출 1번에 1행. service_role만 접근한다.
 `created_at, user_id(사용자가 삭제돼도 남김), fn(analyze·sense_match·grade·next_item·define·ask·other), model, effort, prompt_version, capture_id, review_log_id, input/output/cache_read/cache_write_tokens, latency_ms, ok, error_code, cost_usd`
 - `cost_usd`는 트리거(`llm_calls_set_cost`)가 호출한 날의 가격표로 계산한다. 가격표에 없는 모델은 0이다.

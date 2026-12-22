@@ -314,7 +314,8 @@ export function Button({
 }: {
   title: string;
   onPress: () => void;
-  kind?: 'primary' | 'secondary' | 'ghost';
+  /** danger — 되돌릴 수 없는 일 (계정 삭제). 바탕 없이 빨간 글자 */
+  kind?: 'primary' | 'secondary' | 'ghost' | 'danger';
   disabled?: boolean;
   loading?: boolean;
   style?: ViewStyle;
@@ -322,7 +323,7 @@ export function Button({
   const c = useColors();
   // 비활성 primary는 회색 바탕 + hint 글자 (반전 글자는 다크에서 거의 안 보임)
   const bg = kind === 'primary' ? (disabled ? c.disabledBg : c.primary) : kind === 'ghost' ? c.fill : 'transparent';
-  const fg = kind === 'primary' ? (disabled ? c.hint : c.onPrimary) : disabled ? c.hint : c.text;
+  const fg = kind === 'primary' ? (disabled ? c.hint : c.onPrimary) : disabled ? c.hint : kind === 'danger' ? c.error : c.text;
   return (
     <Pressable
       accessibilityRole="button"
