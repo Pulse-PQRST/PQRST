@@ -1,0 +1,7828 @@
+[
+ {
+  "lang": "zh",
+  "level": "A1",
+  "position": 0,
+  "expression": "朋友",
+  "meaning": "친구",
+  "pos": "noun",
+  "kind": "word",
+  "reading": "péngyou",
+  "grammar": {},
+  "sentences": [
+   {
+    "sentence": "我有一个___。",
+    "answer": "朋友",
+    "accepted_answers": [
+     "朋友"
+    ],
+    "translation": "나는 친구가 한 명 있어요."
+   },
+   {
+    "sentence": "他是我的___，我们是同学。",
+    "answer": "朋友",
+    "accepted_answers": [
+     "朋友"
+    ],
+    "translation": "그는 제 친구이고, 우리는 같은 반 친구예요."
+   },
+   {
+    "sentence": "我和___一起去看电影。",
+    "answer": "朋友",
+    "accepted_answers": [
+     "朋友"
+    ],
+    "translation": "나는 친구와 함께 영화를 보러 가요."
+   },
+   {
+    "sentence": "我的___很喜欢喝咖啡。",
+    "answer": "朋友",
+    "accepted_answers": [
+     "朋友"
+    ],
+    "translation": "제 친구는 커피 마시는 것을 아주 좋아해요."
+   },
+   {
+    "sentence": "今天我的___来我家吃饭。",
+    "answer": "朋友",
+    "accepted_answers": [
+     "朋友"
+    ],
+    "translation": "오늘 제 친구가 우리 집에 밥을 먹으러 와요."
+   },
+   {
+    "sentence": "我们是好___，已经认识十年了。",
+    "answer": "朋友",
+    "accepted_answers": [
+     "朋友"
+    ],
+    "translation": "우리는 좋은 친구이고, 벌써 10년을 알고 지냈어요."
+   }
+  ],
+  "compose": {
+   "prompt": "중국에 사는 친구가 있다고 한 문장으로 말해 보세요.",
+   "model_answer": "我的朋友住在北京。"
+  }
+ },
+ {
+  "lang": "zh",
+  "level": "A1",
+  "position": 1,
+  "expression": "天气",
+  "meaning": "날씨",
+  "pos": "noun",
+  "kind": "word",
+  "reading": "tiānqì",
+  "grammar": {},
+  "sentences": [
+   {
+    "sentence": "明天的___很冷，要多穿衣服。",
+    "answer": "天气",
+    "accepted_answers": [
+     "天气"
+    ],
+    "translation": "내일 날씨가 추우니 옷을 많이 입으세요."
+   },
+   {
+    "sentence": "我喜欢春天的___，不冷也不热。",
+    "answer": "天气",
+    "accepted_answers": [
+     "天气"
+    ],
+    "translation": "저는 봄 날씨가 좋아요. 춥지도 덥지도 않아요."
+   },
+   {
+    "sentence": "外面下雨了，___不太好。",
+    "answer": "天气",
+    "accepted_answers": [
+     "天气"
+    ],
+    "translation": "밖에 비가 와서 날씨가 별로 안 좋아요."
+   },
+   {
+    "sentence": "北京的___，冬天很冷。",
+    "answer": "天气",
+    "accepted_answers": [
+     "天气"
+    ],
+    "translation": "베이징의 날씨는 겨울에 아주 추워요."
+   },
+   {
+    "sentence": "你看___预报了吗？",
+    "answer": "天气",
+    "accepted_answers": [
+     "天气"
+    ],
+    "translation": "날씨 예보 보셨어요?"
+   },
+   {
+    "sentence": "今天的___很好，我们去公园散步吧。",
+    "answer": "天气",
+    "accepted_answers": [],
+    "translation": "오늘 날씨가 좋으니 공원에 산책하러 가자."
+   }
+  ],
+  "compose": {
+   "prompt": "오늘 날씨가 좋아서 공원에 갔다고 한 문장으로 말해 보세요.",
+   "model_answer": "因为天气好，我们去公园散步了。"
+  }
+ },
+ {
+  "lang": "zh",
+  "level": "A1",
+  "position": 2,
+  "expression": "早饭",
+  "meaning": "아침밥",
+  "pos": "noun",
+  "kind": "word",
+  "reading": "zǎofàn",
+  "grammar": {},
+  "sentences": [
+   {
+    "sentence": "我每天七点吃___。",
+    "answer": "早饭",
+    "accepted_answers": [
+     "早饭",
+     "早餐"
+    ],
+    "translation": "저는 매일 7시에 아침밥을 먹어요."
+   },
+   {
+    "sentence": "你吃___了吗？",
+    "answer": "早饭",
+    "accepted_answers": [
+     "早饭",
+     "早餐"
+    ],
+    "translation": "아침밥 먹었어요?"
+   },
+   {
+    "sentence": "我不喜欢吃___，我只喝牛奶。",
+    "answer": "早饭",
+    "accepted_answers": [
+     "早饭",
+     "早餐"
+    ],
+    "translation": "저는 아침밥을 먹는 것을 좋아하지 않아요. 우유만 마셔요."
+   },
+   {
+    "sentence": "妈妈每天早上做___。",
+    "answer": "早饭",
+    "accepted_answers": [
+     "早饭",
+     "早餐"
+    ],
+    "translation": "엄마는 매일 아침 아침밥을 만드세요."
+   },
+   {
+    "sentence": "今天的___很好吃，有面包和鸡蛋。",
+    "answer": "早饭",
+    "accepted_answers": [
+     "早饭",
+     "早餐"
+    ],
+    "translation": "오늘 아침밥이 맛있어요. 빵과 달걀이 있어요."
+   },
+   {
+    "sentence": "我们一起吃___，然后去上学。",
+    "answer": "早饭",
+    "accepted_answers": [
+     "早饭",
+     "早餐"
+    ],
+    "translation": "우리는 함께 아침밥을 먹고 학교에 가요."
+   }
+  ],
+  "compose": {
+   "prompt": "오늘 아침에 무엇을 먹었는지 한 문장으로 말해 보세요.",
+   "model_answer": "我今天的早饭是面包和牛奶。"
+  }
+ },
+ {
+  "lang": "zh",
+  "level": "A1",
+  "position": 3,
+  "expression": "地铁",
+  "meaning": "지하철",
+  "pos": "noun",
+  "kind": "word",
+  "reading": "dìtiě",
+  "grammar": {},
+  "sentences": [
+   {
+    "sentence": "我每天坐___上班。",
+    "answer": "地铁",
+    "accepted_answers": [
+     "地铁"
+    ],
+    "translation": "나는 매일 지하철을 타고 출근해요."
+   },
+   {
+    "sentence": "我们坐___去学校。",
+    "answer": "地铁",
+    "accepted_answers": [
+     "地铁"
+    ],
+    "translation": "우리는 지하철을 타고 학교에 가요."
+   },
+   {
+    "sentence": "这个___站离我家很近。",
+    "answer": "地铁",
+    "accepted_answers": [
+     "地铁"
+    ],
+    "translation": "이 지하철역은 우리 집에서 아주 가까워요."
+   },
+   {
+    "sentence": "他在___里看书。",
+    "answer": "地铁",
+    "accepted_answers": [
+     "地铁"
+    ],
+    "translation": "그는 지하철 안에서 책을 읽어요."
+   },
+   {
+    "sentence": "北京的___很方便。",
+    "answer": "地铁",
+    "accepted_answers": [
+     "地铁"
+    ],
+    "translation": "베이징의 지하철은 아주 편리해요."
+   },
+   {
+    "sentence": "请问，___站在哪里？",
+    "answer": "地铁",
+    "accepted_answers": [
+     "地铁"
+    ],
+    "translation": "실례합니다, 지하철역은 어디에 있어요?"
+   }
+  ],
+  "compose": {
+   "prompt": "지하철을 타고 친구 집에 간다고 말하는 문장을 중국어로 써 보세요.",
+   "model_answer": "我坐地铁去朋友家。"
+  }
+ },
+ {
+  "lang": "zh",
+  "level": "A1",
+  "position": 4,
+  "expression": "周末",
+  "meaning": "주말",
+  "pos": "noun",
+  "kind": "word",
+  "reading": "zhōumò",
+  "grammar": {},
+  "sentences": [
+   {
+    "sentence": "今天是___，我不上班。",
+    "answer": "周末",
+    "accepted_answers": [
+     "周末"
+    ],
+    "translation": "오늘은 주말이라서 나는 출근하지 않아요."
+   },
+   {
+    "sentence": "我___喜欢去公园。",
+    "answer": "周末",
+    "accepted_answers": [
+     "周末"
+    ],
+    "translation": "나는 주말에 공원에 가는 것을 좋아해요."
+   },
+   {
+    "sentence": "他___踢足球。",
+    "answer": "周末",
+    "accepted_answers": [
+     "周末"
+    ],
+    "translation": "그는 주말에 축구를 해요."
+   },
+   {
+    "sentence": "妹妹___去美术班学画画。",
+    "answer": "周末",
+    "accepted_answers": [
+     "周末"
+    ],
+    "translation": "여동생은 주말마다 미술 학원에 가서 그림을 배워요."
+   },
+   {
+    "sentence": "你___做什么？",
+    "answer": "周末",
+    "accepted_answers": [
+     "周末"
+    ],
+    "translation": "너는 주말에 뭐 해?"
+   },
+   {
+    "sentence": "我们___一起吃饭吧。",
+    "answer": "周末",
+    "accepted_answers": [
+     "周末"
+    ],
+    "translation": "우리 주말에 같이 밥 먹어요."
+   }
+  ],
+  "compose": {
+   "prompt": "이번 주말에 무엇을 하고 싶은지 말하는 문장을 중국어로 써 보세요.",
+   "model_answer": "我这个周末想在家休息。"
+  }
+ },
+ {
+  "lang": "zh",
+  "level": "A1",
+  "position": 5,
+  "expression": "钱",
+  "meaning": "돈",
+  "pos": "noun",
+  "kind": "word",
+  "reading": "qián",
+  "grammar": {},
+  "sentences": [
+   {
+    "sentence": "我没有___，所以不买。",
+    "answer": "钱",
+    "accepted_answers": [
+     "钱"
+    ],
+    "translation": "나는 돈이 없어서 사지 않아요."
+   },
+   {
+    "sentence": "这个苹果多少___？",
+    "answer": "钱",
+    "accepted_answers": [
+     "钱"
+    ],
+    "translation": "이 사과는 얼마예요?"
+   },
+   {
+    "sentence": "我的___在包里。",
+    "answer": "钱",
+    "accepted_answers": [
+     "钱"
+    ],
+    "translation": "내 돈은 가방 안에 있어요."
+   },
+   {
+    "sentence": "他给我一百块___。",
+    "answer": "钱",
+    "accepted_answers": [
+     "钱"
+    ],
+    "translation": "그는 나에게 100위안을 줬어요."
+   },
+   {
+    "sentence": "妈妈给我___，我买了书。",
+    "answer": "钱",
+    "accepted_answers": [
+     "钱"
+    ],
+    "translation": "엄마가 나에게 돈을 주셔서 나는 책을 샀어요."
+   },
+   {
+    "sentence": "我的___不多。",
+    "answer": "钱",
+    "accepted_answers": [
+     "钱"
+    ],
+    "translation": "내 돈은 많지 않아요."
+   }
+  ],
+  "compose": {
+   "prompt": "가게에서 물건 값이 얼마인지 묻는 문장을 중국어로 써 보세요.",
+   "model_answer": "这个多少钱？"
+  }
+ },
+ {
+  "lang": "zh",
+  "level": "A1",
+  "position": 6,
+  "expression": "手机",
+  "meaning": "휴대전화",
+  "pos": "noun",
+  "kind": "word",
+  "reading": "shǒujī",
+  "grammar": {},
+  "sentences": [
+   {
+    "sentence": "这是我的___。",
+    "answer": "手机",
+    "accepted_answers": [
+     "手机"
+    ],
+    "translation": "이것은 제 휴대전화입니다."
+   },
+   {
+    "sentence": "妈妈用___给我打电话。",
+    "answer": "手机",
+    "accepted_answers": [
+     "手机"
+    ],
+    "translation": "엄마가 휴대전화로 저에게 전화하셨어요."
+   },
+   {
+    "sentence": "我的___没电了，我要充电。",
+    "answer": "手机",
+    "accepted_answers": [
+     "手机"
+    ],
+    "translation": "제 휴대전화 배터리가 다 됐어요. 충전해야 해요."
+   },
+   {
+    "sentence": "我的___在书包里。",
+    "answer": "手机",
+    "accepted_answers": [
+     "手机"
+    ],
+    "translation": "제 휴대전화는 가방 안에 있어요."
+   },
+   {
+    "sentence": "请把___关机。",
+    "answer": "手机",
+    "accepted_answers": [
+     "手机"
+    ],
+    "translation": "휴대전화를 꺼 주세요."
+   },
+   {
+    "sentence": "他每天看___看很久。",
+    "answer": "手机",
+    "accepted_answers": [
+     "手机"
+    ],
+    "translation": "그는 매일 휴대전화를 오래 봐요."
+   }
+  ],
+  "compose": {
+   "prompt": "친구에게 내 휴대전화가 고장 나서 지금 쓸 수 없다고 말하는 문장을 중국어로 써 보세요. ('휴대전화' 사용)",
+   "model_answer": "我的手机坏了，不能用。"
+  }
+ },
+ {
+  "lang": "zh",
+  "level": "A1",
+  "position": 7,
+  "expression": "喜欢",
+  "meaning": "좋아하다",
+  "pos": "verb",
+  "kind": "word",
+  "reading": "xǐhuan",
+  "grammar": {},
+  "sentences": [
+   {
+    "sentence": "我___狗。",
+    "answer": "喜欢",
+    "accepted_answers": [
+     "喜欢"
+    ],
+    "translation": "나는 개를 좋아해요."
+   },
+   {
+    "sentence": "我弟弟很___踢足球。",
+    "answer": "喜欢",
+    "accepted_answers": [
+     "喜欢"
+    ],
+    "translation": "제 남동생은 축구하는 것을 아주 좋아해요."
+   },
+   {
+    "sentence": "我妹妹很___画画。",
+    "answer": "喜欢",
+    "accepted_answers": [
+     "喜欢"
+    ],
+    "translation": "제 여동생은 그림 그리는 것을 아주 좋아해요."
+   },
+   {
+    "sentence": "他___吃苹果。",
+    "answer": "喜欢",
+    "accepted_answers": [
+     "喜欢"
+    ],
+    "translation": "그는 사과 먹는 것을 좋아해요."
+   },
+   {
+    "sentence": "你___这个颜色吗？",
+    "answer": "喜欢",
+    "accepted_answers": [
+     "喜欢"
+    ],
+    "translation": "당신은 이 색깔을 좋아하세요?"
+   },
+   {
+    "sentence": "我不___下雨。",
+    "answer": "喜欢",
+    "accepted_answers": [
+     "喜欢"
+    ],
+    "translation": "저는 비 오는 것을 좋아하지 않아요."
+   }
+  ],
+  "compose": {
+   "prompt": "좋아하는 음식이나 취미를 친구에게 말하는 문장을 중국어로 써 보세요. ('좋아하다' 사용)",
+   "model_answer": "我很喜欢看书。"
+  }
+ },
+ {
+  "lang": "zh",
+  "level": "A1",
+  "position": 8,
+  "expression": "吃",
+  "meaning": "먹다",
+  "pos": "verb",
+  "kind": "word",
+  "reading": "chī",
+  "grammar": {},
+  "sentences": [
+   {
+    "sentence": "我___米饭。",
+    "answer": "吃",
+    "accepted_answers": [
+     "吃"
+    ],
+    "translation": "저는 밥을 먹어요."
+   },
+   {
+    "sentence": "猫___鱼。",
+    "answer": "吃",
+    "accepted_answers": [
+     "吃"
+    ],
+    "translation": "고양이는 생선을 먹어요."
+   },
+   {
+    "sentence": "我们晚上___饺子。",
+    "answer": "吃",
+    "accepted_answers": [
+     "吃"
+    ],
+    "translation": "우리는 저녁에 만두를 먹어요."
+   },
+   {
+    "sentence": "我们在饭馆里___午饭。",
+    "answer": "吃",
+    "accepted_answers": [
+     "吃"
+    ],
+    "translation": "우리는 식당에서 점심을 먹어요."
+   },
+   {
+    "sentence": "他早上不___早饭。",
+    "answer": "吃",
+    "accepted_answers": [
+     "吃"
+    ],
+    "translation": "그는 아침에 아침밥을 먹지 않아요."
+   },
+   {
+    "sentence": "你今天___什么？",
+    "answer": "吃",
+    "accepted_answers": [
+     "吃"
+    ],
+    "translation": "오늘 무엇을 드실 거예요?"
+   }
+  ],
+  "compose": {
+   "prompt": "오늘 점심에 무엇을 먹을지 친구에게 묻는 문장을 중국어로 써 보세요. ('먹다' 사용)",
+   "model_answer": "你中午吃什么？"
+  }
+ },
+ {
+  "lang": "zh",
+  "level": "A1",
+  "position": 9,
+  "expression": "买",
+  "meaning": "사다",
+  "pos": "verb",
+  "kind": "word",
+  "reading": "mǎi",
+  "grammar": {},
+  "sentences": [
+   {
+    "sentence": "我想___一个苹果。",
+    "answer": "买",
+    "accepted_answers": [
+     "买"
+    ],
+    "translation": "나는 사과 한 개를 사고 싶어요."
+   },
+   {
+    "sentence": "妈妈去超市___牛奶。",
+    "answer": "买",
+    "accepted_answers": [
+     "买"
+    ],
+    "translation": "엄마는 슈퍼에 우유를 사러 가요."
+   },
+   {
+    "sentence": "他昨天___了一本书。",
+    "answer": "买",
+    "accepted_answers": [
+     "买"
+    ],
+    "translation": "그는 어제 책 한 권을 샀어요."
+   },
+   {
+    "sentence": "这件衣服很漂亮，我要___。",
+    "answer": "买",
+    "accepted_answers": [
+     "买"
+    ],
+    "translation": "이 옷 정말 예쁘다. 나 살래."
+   },
+   {
+    "sentence": "我们在网上___衣服。",
+    "answer": "买",
+    "accepted_answers": [
+     "买"
+    ],
+    "translation": "우리는 인터넷에서 옷을 사요."
+   },
+   {
+    "sentence": "你在哪儿___的这个包？",
+    "answer": "买",
+    "accepted_answers": [
+     "买"
+    ],
+    "translation": "이 가방은 어디에서 샀어요?"
+   }
+  ],
+  "compose": {
+   "prompt": "가게에서 사고 싶은 물건이 있다고 말하는 문장을 중국어로 써 보세요. '买'를 사용하세요.",
+   "model_answer": "我想买两瓶水。"
+  }
+ },
+ {
+  "lang": "zh",
+  "level": "A1",
+  "position": 10,
+  "expression": "学习",
+  "meaning": "공부하다",
+  "pos": "verb",
+  "kind": "word",
+  "reading": "xuéxí",
+  "grammar": {},
+  "sentences": [
+   {
+    "sentence": "我每天___中文。",
+    "answer": "学习",
+    "accepted_answers": [
+     "学习"
+    ],
+    "translation": "나는 매일 중국어를 공부해요."
+   },
+   {
+    "sentence": "他在图书馆___。",
+    "answer": "学习",
+    "accepted_answers": [
+     "学习"
+    ],
+    "translation": "그는 도서관에서 공부해요."
+   },
+   {
+    "sentence": "我们下午___英语。",
+    "answer": "学习",
+    "accepted_answers": [
+     "学习"
+    ],
+    "translation": "우리는 오후에 영어를 공부해요."
+   },
+   {
+    "sentence": "妹妹在房间里___，不要打电话给她。",
+    "answer": "学习",
+    "accepted_answers": [
+     "学习"
+    ],
+    "translation": "여동생은 방에서 공부하고 있으니 전화하지 마세요."
+   },
+   {
+    "sentence": "老师让我们认真___。",
+    "answer": "学习",
+    "accepted_answers": [
+     "学习"
+    ],
+    "translation": "선생님은 우리에게 열심히 공부하라고 하셨어요."
+   },
+   {
+    "sentence": "我周末不___，我去看电影。",
+    "answer": "学习",
+    "accepted_answers": [
+     "学习"
+    ],
+    "translation": "나는 주말에는 공부하지 않고 영화를 보러 가요."
+   }
+  ],
+  "compose": {
+   "prompt": "나는 보통 어디에서 공부하는지 중국어로 써 보세요. '学习'를 사용하세요.",
+   "model_answer": "我常常在家学习。"
+  }
+ },
+ {
+  "lang": "zh",
+  "level": "A1",
+  "position": 11,
+  "expression": "等",
+  "meaning": "기다리다",
+  "pos": "verb",
+  "kind": "word",
+  "reading": "děng",
+  "grammar": {},
+  "sentences": [
+   {
+    "sentence": "我在门口___你。",
+    "answer": "等",
+    "accepted_answers": [
+     "等"
+    ],
+    "translation": "나는 문 앞에서 너를 기다리고 있어."
+   },
+   {
+    "sentence": "请你___一下，我马上来。",
+    "answer": "等",
+    "accepted_answers": [
+     "等"
+    ],
+    "translation": "잠시만 기다려 주세요, 금방 갈게요."
+   },
+   {
+    "sentence": "我___了半个小时，他还没来。",
+    "answer": "等",
+    "accepted_answers": [
+     "等"
+    ],
+    "translation": "나는 30분이나 기다렸는데 그는 아직 안 왔어요."
+   },
+   {
+    "sentence": "公交车来了，我们不用再___了。",
+    "answer": "等",
+    "accepted_answers": [
+     "等"
+    ],
+    "translation": "버스가 왔으니 우리는 더 기다릴 필요가 없어요."
+   },
+   {
+    "sentence": "她在车站___朋友。",
+    "answer": "等",
+    "accepted_answers": [
+     "等"
+    ],
+    "translation": "그녀는 정류장에서 친구를 기다려요."
+   },
+   {
+    "sentence": "妈妈在家___我们回来吃饭。",
+    "answer": "等",
+    "accepted_answers": [
+     "等"
+    ],
+    "translation": "엄마는 집에서 우리가 돌아와 밥 먹기를 기다리세요."
+   }
+  ],
+  "compose": {
+   "prompt": "친구에게 잠깐만 기다려 달라고 말하는 문장을 중국어로 써 보세요. '等'을 사용해 주세요.",
+   "model_answer": "你等我一下，我马上就好。"
+  }
+ },
+ {
+  "lang": "zh",
+  "level": "A1",
+  "position": 12,
+  "expression": "工作",
+  "meaning": "일하다",
+  "pos": "verb",
+  "kind": "word",
+  "reading": "gōngzuò",
+  "grammar": {},
+  "sentences": [
+   {
+    "sentence": "我每天___。",
+    "answer": "工作",
+    "accepted_answers": [
+     "工作"
+    ],
+    "translation": "나는 매일 일합니다."
+   },
+   {
+    "sentence": "他在公司___。",
+    "answer": "工作",
+    "accepted_answers": [
+     "工作"
+    ],
+    "translation": "그는 회사에서 일합니다."
+   },
+   {
+    "sentence": "妈妈在医院___。",
+    "answer": "工作",
+    "accepted_answers": [
+     "工作"
+    ],
+    "translation": "엄마는 병원에서 일하십니다."
+   },
+   {
+    "sentence": "我们周末不___。",
+    "answer": "工作",
+    "accepted_answers": [
+     "工作"
+    ],
+    "translation": "우리는 주말에 일하지 않습니다."
+   },
+   {
+    "sentence": "老师在学校___。",
+    "answer": "工作",
+    "accepted_answers": [
+     "工作"
+    ],
+    "translation": "선생님은 학교에서 일하십니다."
+   },
+   {
+    "sentence": "你今天___吗？",
+    "answer": "工作",
+    "accepted_answers": [
+     "工作"
+    ],
+    "translation": "너는 오늘 일해?"
+   }
+  ],
+  "compose": {
+   "prompt": "한국어 뜻: '나는 식당에서 일합니다'처럼 자신이 어디에서 일하는지 '일하다'를 써서 중국어 한 문장을 써 보세요.",
+   "model_answer": "我在餐厅工作。"
+  }
+ },
+ {
+  "lang": "zh",
+  "level": "A1",
+  "position": 13,
+  "expression": "认识",
+  "meaning": "알다",
+  "pos": "verb",
+  "kind": "word",
+  "reading": "rènshi",
+  "grammar": {},
+  "sentences": [
+   {
+    "sentence": "我___他。",
+    "answer": "认识",
+    "accepted_answers": [
+     "认识"
+    ],
+    "translation": "나는 그를 알아요."
+   },
+   {
+    "sentence": "你___她吗？",
+    "answer": "认识",
+    "accepted_answers": [
+     "认识"
+    ],
+    "translation": "당신은 그녀를 아세요?"
+   },
+   {
+    "sentence": "我不___这个人。",
+    "answer": "认识",
+    "accepted_answers": [
+     "认识"
+    ],
+    "translation": "나는 이 사람을 몰라요."
+   },
+   {
+    "sentence": "我们___很久了。",
+    "answer": "认识",
+    "accepted_answers": [
+     "认识"
+    ],
+    "translation": "우리는 알고 지낸 지 오래됐어요."
+   },
+   {
+    "sentence": "他___我的妈妈。",
+    "answer": "认识",
+    "accepted_answers": [
+     "认识"
+    ],
+    "translation": "그는 우리 엄마를 알아요."
+   },
+   {
+    "sentence": "我在学校___一个朋友。",
+    "answer": "认识",
+    "accepted_answers": [
+     "认识"
+    ],
+    "translation": "나는 학교에서 친구 한 명을 알게 됐어요."
+   }
+  ],
+  "compose": {
+   "prompt": "한국어 뜻: '나는 우리 선생님을 알아요'처럼 자신이 아는 사람을 '알다'를 써서 중국어 한 문장을 써 보세요.",
+   "model_answer": "我认识我的老师。"
+  }
+ },
+ {
+  "lang": "zh",
+  "level": "A1",
+  "position": 14,
+  "expression": "便宜",
+  "meaning": "값이 싸다",
+  "pos": "adjective",
+  "kind": "word",
+  "reading": "piányi",
+  "grammar": {},
+  "sentences": [
+   {
+    "sentence": "这个苹果很___。",
+    "answer": "便宜",
+    "accepted_answers": [
+     "便宜"
+    ],
+    "translation": "이 사과는 아주 싸요."
+   },
+   {
+    "sentence": "这件衣服很___。",
+    "answer": "便宜",
+    "accepted_answers": [
+     "便宜"
+    ],
+    "translation": "이 옷은 아주 싸요."
+   },
+   {
+    "sentence": "这里的菜很___。",
+    "answer": "便宜",
+    "accepted_answers": [
+     "便宜"
+    ],
+    "translation": "여기 음식은 아주 싸요."
+   },
+   {
+    "sentence": "那个包不贵，很___。",
+    "answer": "便宜",
+    "accepted_answers": [
+     "便宜"
+    ],
+    "translation": "그 가방은 비싸지 않고 싸요."
+   },
+   {
+    "sentence": "超市的水果比较___。",
+    "answer": "便宜",
+    "accepted_answers": [
+     "便宜"
+    ],
+    "translation": "마트 과일이 비교적 싸요."
+   },
+   {
+    "sentence": "这双鞋太贵了，那双___。",
+    "answer": "便宜",
+    "accepted_answers": [
+     "便宜"
+    ],
+    "translation": "이 신발은 너무 비싸고, 저 신발은 싸요."
+   }
+  ],
+  "compose": {
+   "prompt": "한국어 뜻: '이 책은 값이 싸요'처럼 물건 값이 싸다고 말하는 문장을 '便宜'를 써서 중국어 한 문장으로 써 보세요.",
+   "model_answer": "这本书很便宜。"
+  }
+ },
+ {
+  "lang": "zh",
+  "level": "A1",
+  "position": 15,
+  "expression": "忙",
+  "meaning": "바쁘다",
+  "pos": "adjective",
+  "kind": "word",
+  "reading": "máng",
+  "grammar": {},
+  "sentences": [
+   {
+    "sentence": "我很___。",
+    "answer": "忙",
+    "accepted_answers": [
+     "忙"
+    ],
+    "translation": "나는 바빠요."
+   },
+   {
+    "sentence": "妈妈今天很___。",
+    "answer": "忙",
+    "accepted_answers": [
+     "忙"
+    ],
+    "translation": "엄마는 오늘 바빠요."
+   },
+   {
+    "sentence": "他的工作很___。",
+    "answer": "忙",
+    "accepted_answers": [
+     "忙"
+    ],
+    "translation": "그의 일은 바빠요."
+   },
+   {
+    "sentence": "老师每天都很___。",
+    "answer": "忙",
+    "accepted_answers": [
+     "忙"
+    ],
+    "translation": "선생님은 매일 바빠요."
+   },
+   {
+    "sentence": "我现在不___，你来吧。",
+    "answer": "忙",
+    "accepted_answers": [
+     "忙"
+    ],
+    "translation": "나 지금 안 바빠, 와."
+   },
+   {
+    "sentence": "周末我们都很___，没有时间。",
+    "answer": "忙",
+    "accepted_answers": [
+     "忙"
+    ],
+    "translation": "주말에 우리는 모두 바빠서 시간이 없어요."
+   }
+  ],
+  "compose": {
+   "prompt": "친구에게 오늘 너무 바쁘다고 말하는 문장을 중국어로 써 보세요.",
+   "model_answer": "今天我太忙了，没有时间吃饭。"
+  }
+ },
+ {
+  "lang": "zh",
+  "level": "A1",
+  "position": 16,
+  "expression": "累",
+  "meaning": "피곤하다",
+  "pos": "adjective",
+  "kind": "word",
+  "reading": "lèi",
+  "grammar": {},
+  "sentences": [
+   {
+    "sentence": "我很___。",
+    "answer": "累",
+    "accepted_answers": [
+     "累"
+    ],
+    "translation": "나는 피곤해요."
+   },
+   {
+    "sentence": "今天走了很多路，我很___。",
+    "answer": "累",
+    "accepted_answers": [
+     "累"
+    ],
+    "translation": "오늘 많이 걸어서 피곤해요."
+   },
+   {
+    "sentence": "他跑步以后很___。",
+    "answer": "累",
+    "accepted_answers": [
+     "累"
+    ],
+    "translation": "그는 달리기를 한 후에 피곤해요."
+   },
+   {
+    "sentence": "孩子玩了一天，现在很___。",
+    "answer": "累",
+    "accepted_answers": [
+     "累"
+    ],
+    "translation": "아이가 하루 종일 놀아서 지금 피곤해요."
+   },
+   {
+    "sentence": "你今天很___吗？",
+    "answer": "累",
+    "accepted_answers": [
+     "累"
+    ],
+    "translation": "너 오늘 피곤해?"
+   },
+   {
+    "sentence": "工作太多了，我觉得很___。",
+    "answer": "累",
+    "accepted_answers": [
+     "累"
+    ],
+    "translation": "일이 너무 많아서 나는 피곤하다고 느껴요."
+   }
+  ],
+  "compose": {
+   "prompt": "어제 밤늦게까지 일한 친구에게 오늘 피곤하겠다고 말하는 문장을 중국어로 써 보세요.",
+   "model_answer": "你昨天工作到很晚，今天一定很累吧？"
+  }
+ },
+ {
+  "lang": "zh",
+  "level": "A1",
+  "position": 17,
+  "expression": "漂亮",
+  "meaning": "예쁘다",
+  "pos": "adjective",
+  "kind": "word",
+  "reading": "piàoliang",
+  "grammar": {},
+  "sentences": [
+   {
+    "sentence": "这朵花很___。",
+    "answer": "漂亮",
+    "accepted_answers": [
+     "漂亮"
+    ],
+    "translation": "이 꽃은 예뻐요."
+   },
+   {
+    "sentence": "她的衣服很___。",
+    "answer": "漂亮",
+    "accepted_answers": [
+     "漂亮"
+    ],
+    "translation": "그녀의 옷은 예뻐요."
+   },
+   {
+    "sentence": "那个房子很___。",
+    "answer": "漂亮",
+    "accepted_answers": [
+     "漂亮"
+    ],
+    "translation": "그 집은 예뻐요."
+   },
+   {
+    "sentence": "我妈妈今天穿得很___。",
+    "answer": "漂亮",
+    "accepted_answers": [
+     "漂亮"
+    ],
+    "translation": "우리 엄마는 오늘 예쁘게 입으셨어요."
+   },
+   {
+    "sentence": "公园里的花很___，你看。",
+    "answer": "漂亮",
+    "accepted_answers": [
+     "漂亮"
+    ],
+    "translation": "공원의 꽃이 예쁘네요, 보세요."
+   },
+   {
+    "sentence": "这个女孩笑起来很___。",
+    "answer": "漂亮",
+    "accepted_answers": [
+     "漂亮"
+    ],
+    "translation": "이 여자아이는 웃을 때 예뻐요."
+   }
+  ],
+  "compose": {
+   "prompt": "친구의 새 신발을 보고 예쁘다고 칭찬하는 문장을 중국어로 써 보세요.",
+   "model_answer": "你的新鞋很漂亮！"
+  }
+ },
+ {
+  "lang": "zh",
+  "level": "A1",
+  "position": 18,
+  "expression": "一起",
+  "meaning": "함께",
+  "pos": "adverb",
+  "kind": "word",
+  "reading": "yìqǐ",
+  "grammar": {},
+  "sentences": [
+   {
+    "sentence": "我和妈妈___去超市。",
+    "answer": "一起",
+    "accepted_answers": [],
+    "translation": "나는 엄마와 함께 슈퍼에 갑니다."
+   },
+   {
+    "sentence": "小猫和小狗___玩。",
+    "answer": "一起",
+    "accepted_answers": [],
+    "translation": "고양이와 강아지가 함께 놉니다."
+   },
+   {
+    "sentence": "他们___学习汉语。",
+    "answer": "一起",
+    "accepted_answers": [],
+    "translation": "그들은 함께 중국어를 공부합니다."
+   },
+   {
+    "sentence": "我们___看电影吧。",
+    "answer": "一起",
+    "accepted_answers": [],
+    "translation": "우리 같이 영화 보자."
+   },
+   {
+    "sentence": "老师和学生们___唱歌。",
+    "answer": "一起",
+    "accepted_answers": [],
+    "translation": "선생님과 학생들이 함께 노래를 부릅니다."
+   },
+   {
+    "sentence": "周末我想和朋友___去公园散步。",
+    "answer": "一起",
+    "accepted_answers": [],
+    "translation": "주말에 나는 친구와 함께 공원에 산책 가고 싶어요."
+   }
+  ],
+  "compose": {
+   "prompt": "친구에게 주말에 같이 밥을 먹자고 제안하는 상황입니다. '함께'를 사용해 중국어 문장을 한 개 써 보세요.",
+   "model_answer": "周六我们一起吃午饭吧。"
+  }
+ },
+ {
+  "lang": "zh",
+  "level": "A1",
+  "position": 19,
+  "expression": "现在",
+  "meaning": "지금",
+  "pos": "adverb",
+  "kind": "word",
+  "reading": "xiànzài",
+  "grammar": {},
+  "sentences": [
+   {
+    "sentence": "___是早上八点。",
+    "answer": "现在",
+    "accepted_answers": [],
+    "translation": "지금은 아침 8시입니다."
+   },
+   {
+    "sentence": "我___很饿。",
+    "answer": "现在",
+    "accepted_answers": [],
+    "translation": "나는 지금 배가 고파요."
+   },
+   {
+    "sentence": "你___有空吗？",
+    "answer": "现在",
+    "accepted_answers": [],
+    "translation": "지금 시간 있어요?"
+   },
+   {
+    "sentence": "天气很冷，___不要出去。",
+    "answer": "现在",
+    "accepted_answers": [],
+    "translation": "날씨가 추워서 지금은 나가지 마세요."
+   },
+   {
+    "sentence": "___十二点了，我们去吃午饭吧。",
+    "answer": "现在",
+    "accepted_answers": [],
+    "translation": "지금 12시니까 점심 먹으러 가자."
+   },
+   {
+    "sentence": "从___开始，我每天早上跑步。",
+    "answer": "现在",
+    "accepted_answers": [],
+    "translation": "지금부터 나는 매일 아침 달리기를 한다."
+   }
+  ],
+  "compose": {
+   "prompt": "배고픈 친구에게 지금 식당에 가자고 말하는 상황입니다. '지금'을 사용해 중국어 문장을 한 개 써 보세요.",
+   "model_answer": "我们现在去吃饭吧。"
+  }
+ },
+ {
+  "lang": "zh",
+  "level": "A1",
+  "position": 20,
+  "expression": "非常",
+  "meaning": "매우",
+  "pos": "adverb",
+  "kind": "word",
+  "reading": "fēicháng",
+  "grammar": {},
+  "sentences": [
+   {
+    "sentence": "今天___热。",
+    "answer": "非常",
+    "accepted_answers": [
+     "很",
+     "太"
+    ],
+    "translation": "오늘은 매우 덥습니다."
+   },
+   {
+    "sentence": "这个苹果___好吃。",
+    "answer": "非常",
+    "accepted_answers": [
+     "很"
+    ],
+    "translation": "이 사과는 매우 맛있어요."
+   },
+   {
+    "sentence": "我___喜欢这本书。",
+    "answer": "非常",
+    "accepted_answers": [
+     "很"
+    ],
+    "translation": "나는 이 책을 매우 좋아해요."
+   },
+   {
+    "sentence": "她的房间___干净。",
+    "answer": "非常",
+    "accepted_answers": [
+     "很"
+    ],
+    "translation": "그녀의 방은 매우 깨끗해요."
+   },
+   {
+    "sentence": "我今天___累。",
+    "answer": "非常",
+    "accepted_answers": [
+     "很",
+     "太"
+    ],
+    "translation": "나는 오늘 매우 피곤해요."
+   },
+   {
+    "sentence": "他跑得___快。",
+    "answer": "非常",
+    "accepted_answers": [
+     "很"
+    ],
+    "translation": "그는 매우 빨리 달려요."
+   }
+  ],
+  "compose": {
+   "prompt": "처음 간 식당의 음식이 아주 맛있었다고 친구에게 말하는 상황입니다. '매우'를 사용해 중국어 문장을 한 개 써 보세요.",
+   "model_answer": "这家饭馆的菜非常好吃。"
+  }
+ },
+ {
+  "lang": "zh",
+  "level": "A1",
+  "position": 21,
+  "expression": "没关系",
+  "meaning": "괜찮다",
+  "pos": "phrase",
+  "kind": "phrase",
+  "reading": "méi guānxi",
+  "grammar": {},
+  "sentences": [
+   {
+    "sentence": "A：对不起！B：___。",
+    "answer": "没关系",
+    "accepted_answers": [
+     "没关系",
+     "没事"
+    ],
+    "translation": "A: 미안해요! B: 괜찮아요."
+   },
+   {
+    "sentence": "我打碎了杯子，对不起。他说：___，别担心。",
+    "answer": "没关系",
+    "accepted_answers": [
+     "没关系",
+     "没事"
+    ],
+    "translation": "제가 컵을 깼어요, 죄송해요. 그가 말했어요: 괜찮아요, 걱정하지 마세요."
+   },
+   {
+    "sentence": "我走错了路，___，我们再找一找。",
+    "answer": "没关系",
+    "accepted_answers": [
+     "没关系",
+     "没事"
+    ],
+    "translation": "제가 길을 잘못 들었어요. 괜찮아요, 우리 다시 찾아봐요."
+   },
+   {
+    "sentence": "这个题很难，你不会做也___。",
+    "answer": "没关系",
+    "accepted_answers": [
+     "没关系",
+     "没事"
+    ],
+    "translation": "이 문제는 어려워요. 못 풀어도 괜찮아요."
+   },
+   {
+    "sentence": "我忘了带钱，朋友说：___，我请你。",
+    "answer": "没关系",
+    "accepted_answers": [
+     "没关系",
+     "没事"
+    ],
+    "translation": "제가 돈을 깜빡했어요. 친구가 말했어요: 괜찮아요, 내가 살게요."
+   },
+   {
+    "sentence": "我来晚了，老师说：___，你坐吧。",
+    "answer": "没关系",
+    "accepted_answers": [
+     "没关系",
+     "没事"
+    ],
+    "translation": "제가 늦었어요. 선생님이 말씀하셨어요: 괜찮아요, 앉으세요."
+   }
+  ],
+  "compose": {
+   "prompt": "친구가 약속에 조금 늦었을 때 괜찮다고 말하는 상황을 떠올려, 중국어 문장을 하나 써 보세요.",
+   "model_answer": "没关系，我也刚到。"
+  }
+ },
+ {
+  "lang": "zh",
+  "level": "A1",
+  "position": 22,
+  "expression": "不客气",
+  "meaning": "천만에요",
+  "pos": "phrase",
+  "kind": "phrase",
+  "reading": "bú kèqi",
+  "grammar": {},
+  "sentences": [
+   {
+    "sentence": "A：谢谢你！B：___。",
+    "answer": "不客气",
+    "accepted_answers": [
+     "不客气",
+     "不谢"
+    ],
+    "translation": "A: 고마워요! B: 천만에요."
+   },
+   {
+    "sentence": "A：谢谢你的帮助。B：___。",
+    "answer": "不客气",
+    "accepted_answers": [
+     "不客气",
+     "不谢"
+    ],
+    "translation": "A: 도와줘서 고마워요. B: 천만에요."
+   },
+   {
+    "sentence": "店员：这是你的咖啡。顾客：谢谢。店员：___。",
+    "answer": "不客气",
+    "accepted_answers": [
+     "不客气",
+     "不谢"
+    ],
+    "translation": "점원: 여기 커피 나왔습니다. 손님: 감사합니다. 점원: 천만에요."
+   },
+   {
+    "sentence": "妈妈给我做了饭，我说：谢谢妈妈。妈妈说：___。",
+    "answer": "不客气",
+    "accepted_answers": [
+     "不客气",
+     "不谢"
+    ],
+    "translation": "엄마가 밥을 해 주셨어요. 제가 말했어요: 고마워요, 엄마. 엄마가 말씀하셨어요: 천만에."
+   },
+   {
+    "sentence": "他帮我拿了箱子，我说谢谢，他说：___。",
+    "answer": "不客气",
+    "accepted_answers": [
+     "不客气",
+     "不谢"
+    ],
+    "translation": "그가 제 상자를 들어 줬어요. 제가 고맙다고 하자 그가 말했어요: 천만에요."
+   },
+   {
+    "sentence": "我送你的书，你说：谢谢。我说：___。",
+    "answer": "不客气",
+    "accepted_answers": [
+     "不客气",
+     "不谢"
+    ],
+    "translation": "내가 준 책에 네가 고맙다고 했지. 나는 말했어: 천만에."
+   }
+  ],
+  "compose": {
+   "prompt": "친구가 \"고마워\"라고 말할 때, 천만에요라고 대답하는 중국어 문장을 하나 써 보세요.",
+   "model_answer": "不客气，你喜欢就好。"
+  }
+ },
+ {
+  "lang": "zh",
+  "level": "A1",
+  "position": 23,
+  "expression": "多少钱",
+  "meaning": "얼마예요",
+  "pos": "phrase",
+  "kind": "phrase",
+  "reading": "duōshao qián",
+  "grammar": {},
+  "sentences": [
+   {
+    "sentence": "这个苹果___？",
+    "answer": "多少钱",
+    "accepted_answers": [
+     "多少钱",
+     "几块钱"
+    ],
+    "translation": "이 사과 얼마예요?"
+   },
+   {
+    "sentence": "这件衣服___？",
+    "answer": "多少钱",
+    "accepted_answers": [
+     "多少钱",
+     "几块钱"
+    ],
+    "translation": "이 옷 얼마예요?"
+   },
+   {
+    "sentence": "A：我要这本书。B：好的，___？",
+    "answer": "多少钱",
+    "accepted_answers": [
+     "多少钱",
+     "几块钱"
+    ],
+    "translation": "A: 이 책 살게요. B: 네, 얼마예요?"
+   },
+   {
+    "sentence": "这个包很漂亮，___？",
+    "answer": "多少钱",
+    "accepted_answers": [
+     "多少钱",
+     "几块钱"
+    ],
+    "translation": "이 가방 정말 예쁘네요. 얼마예요?"
+   },
+   {
+    "sentence": "我买两瓶水，一共___？",
+    "answer": "多少钱",
+    "accepted_answers": [
+     "多少钱",
+     "几块钱"
+    ],
+    "translation": "물 두 병 살게요. 모두 얼마예요?"
+   },
+   {
+    "sentence": "出租车到机场，___？",
+    "answer": "多少钱",
+    "accepted_answers": [
+     "多少钱",
+     "几块钱"
+    ],
+    "translation": "공항까지 택시 요금은 얼마예요?"
+   }
+  ],
+  "compose": {
+   "prompt": "마트에서 과일 가격을 물어보는 상황을 떠올려, 얼마예요를 사용한 중국어 질문을 하나 써 보세요.",
+   "model_answer": "这个西瓜多少钱？"
+  }
+ },
+ {
+  "lang": "zh",
+  "level": "A1",
+  "position": 24,
+  "expression": "打电话",
+  "meaning": "전화하다",
+  "pos": "phrase",
+  "kind": "phrase",
+  "reading": "dǎ diànhuà",
+  "grammar": {},
+  "sentences": [
+   {
+    "sentence": "我现在很忙，晚上再___吧。",
+    "answer": "打电话",
+    "accepted_answers": [
+     "打电话"
+    ],
+    "translation": "나는 지금 바빠서, 저녁에 다시 전화할게."
+   },
+   {
+    "sentence": "教室里不能___，要安静。",
+    "answer": "打电话",
+    "accepted_answers": [
+     "打电话"
+    ],
+    "translation": "교실에서는 전화하면 안 돼요. 조용히 해야 해요."
+   },
+   {
+    "sentence": "我妈妈每天晚上都给我___。",
+    "answer": "打电话",
+    "accepted_answers": [
+     "打电话"
+    ],
+    "translation": "우리 엄마는 매일 저녁 나에게 전화하세요."
+   },
+   {
+    "sentence": "你什么时候可以给我___？",
+    "answer": "打电话",
+    "accepted_answers": [
+     "打电话"
+    ],
+    "translation": "언제 나에게 전화할 수 있어?"
+   },
+   {
+    "sentence": "我的手机没电了，不能___。",
+    "answer": "打电话",
+    "accepted_answers": [
+     "打电话"
+    ],
+    "translation": "내 휴대폰 배터리가 없어서 전화를 할 수 없어."
+   },
+   {
+    "sentence": "下课以后，老师在办公室___。",
+    "answer": "打电话",
+    "accepted_answers": [
+     "打电话"
+    ],
+    "translation": "수업이 끝난 후, 선생님은 사무실에서 전화하고 계세요."
+   }
+  ],
+  "compose": {
+   "prompt": "친구에게 나중에 전화하겠다고 말하는 상황을 떠올려 '전화하다'를 넣어 한 문장을 써 보세요.",
+   "model_answer": "我等一下给你打电话。"
+  }
+ },
+ {
+  "lang": "zh",
+  "level": "A1",
+  "position": 25,
+  "expression": "看书",
+  "meaning": "책을 읽다",
+  "pos": "phrase",
+  "kind": "phrase",
+  "reading": "kàn shū",
+  "grammar": {},
+  "sentences": [
+   {
+    "sentence": "我每天晚上十点以前___。",
+    "answer": "看书",
+    "accepted_answers": [
+     "看书"
+    ],
+    "translation": "나는 매일 밤 10시 전에 책을 읽어요."
+   },
+   {
+    "sentence": "图书馆里很安静，很多学生在___。",
+    "answer": "看书",
+    "accepted_answers": [
+     "看书"
+    ],
+    "translation": "도서관은 매우 조용하고, 많은 학생들이 책을 읽고 있어요."
+   },
+   {
+    "sentence": "我妹妹喜欢在床上___。",
+    "answer": "看书",
+    "accepted_answers": [
+     "看书"
+    ],
+    "translation": "내 여동생은 침대에서 책 읽는 것을 좋아해요."
+   },
+   {
+    "sentence": "周末我不出去，想在家___。",
+    "answer": "看书",
+    "accepted_answers": [
+     "看书"
+    ],
+    "translation": "주말에 나는 밖에 나가지 않고 집에서 책을 읽고 싶어요."
+   },
+   {
+    "sentence": "我每天都___一个小时，很喜欢。",
+    "answer": "看书",
+    "accepted_answers": [
+     "看书"
+    ],
+    "translation": "나는 매일 한 시간씩 책을 읽는데, 아주 좋아해요."
+   },
+   {
+    "sentence": "妈妈说：“先吃饭，吃完饭再___。”",
+    "answer": "看书",
+    "accepted_answers": [
+     "看书"
+    ],
+    "translation": "엄마가 말했어요. “먼저 밥 먹고, 밥 다 먹은 다음에 책 읽어.”"
+   }
+  ],
+  "compose": {
+   "prompt": "주말에 집에서 조용히 책을 읽고 싶은 상황을 떠올려 '책을 읽다'를 넣어 한 문장을 써 보세요.",
+   "model_answer": "我今天不出去，在家看书。"
+  }
+ },
+ {
+  "lang": "zh",
+  "level": "A1",
+  "position": 26,
+  "expression": "有点儿",
+  "meaning": "조금",
+  "pos": "phrase",
+  "kind": "phrase",
+  "reading": "yǒudiǎnr",
+  "grammar": {},
+  "sentences": [
+   {
+    "sentence": "今天___冷，你要穿衣服。",
+    "answer": "有点儿",
+    "accepted_answers": [
+     "有点儿",
+     "有点"
+    ],
+    "translation": "오늘 좀 추워요. 옷을 입어야 해요."
+   },
+   {
+    "sentence": "这个菜___辣，我不吃。",
+    "answer": "有点儿",
+    "accepted_answers": [
+     "有点儿",
+     "有点"
+    ],
+    "translation": "이 음식은 좀 매워서 나는 안 먹어요."
+   },
+   {
+    "sentence": "我___累，想休息一下。",
+    "answer": "有点儿",
+    "accepted_answers": [
+     "有点儿",
+     "有点"
+    ],
+    "translation": "나는 좀 피곤해서 잠깐 쉬고 싶어요."
+   },
+   {
+    "sentence": "我的电脑___慢，你帮我看看吧。",
+    "answer": "有点儿",
+    "accepted_answers": [
+     "有点儿",
+     "有点"
+    ],
+    "translation": "내 컴퓨터가 좀 느려요. 나 좀 봐 줄래요?"
+   },
+   {
+    "sentence": "这个面包___贵，我不买。",
+    "answer": "有点儿",
+    "accepted_answers": [
+     "有点儿",
+     "有点"
+    ],
+    "translation": "이 빵은 좀 비싸서 나는 안 살래요."
+   },
+   {
+    "sentence": "他说话___快，我听不懂。",
+    "answer": "有点儿",
+    "accepted_answers": [
+     "有点儿",
+     "有点"
+    ],
+    "translation": "그는 말을 좀 빨리 해서 나는 못 알아들어요."
+   }
+  ],
+  "compose": {
+   "prompt": "날씨가 조금 더워서 에어컨을 켜자고 말하는 상황을 떠올려 '조금'을 뜻하는 표현을 넣어 한 문장을 써 보세요.",
+   "model_answer": "今天有点儿热，我们开空调吧。"
+  }
+ },
+ {
+  "lang": "zh",
+  "level": "A1",
+  "position": 27,
+  "expression": "起床",
+  "meaning": "일어나다",
+  "pos": "verb",
+  "kind": "word",
+  "reading": "qǐ chuáng",
+  "grammar": {},
+  "sentences": [
+   {
+    "sentence": "我每天七点___。",
+    "answer": "起床",
+    "accepted_answers": [
+     "起床"
+    ],
+    "translation": "나는 매일 7시에 일어난다."
+   },
+   {
+    "sentence": "我早上六点___。",
+    "answer": "起床",
+    "accepted_answers": [
+     "起床"
+    ],
+    "translation": "나는 아침 6시에 일어난다."
+   },
+   {
+    "sentence": "他每天很早___。",
+    "answer": "起床",
+    "accepted_answers": [
+     "起床"
+    ],
+    "translation": "그는 매일 아주 일찍 일어난다."
+   },
+   {
+    "sentence": "周末我想晚一点___。",
+    "answer": "起床",
+    "accepted_answers": [
+     "起床"
+    ],
+    "translation": "주말에는 나는 조금 늦게 일어나고 싶다."
+   },
+   {
+    "sentence": "妈妈已经___了，正在做饭。",
+    "answer": "起床",
+    "accepted_answers": [
+     "起床"
+    ],
+    "translation": "엄마는 이미 일어나서 지금 밥을 하고 계신다."
+   },
+   {
+    "sentence": "昨天我七点半才___。",
+    "answer": "起床",
+    "accepted_answers": [
+     "起床"
+    ],
+    "translation": "어제 나는 7시 반에야 일어났다."
+   }
+  ],
+  "compose": {
+   "prompt": "주말에 몇 시에 일어나는지 말하는 문장을 중국어로 써 보세요.",
+   "model_answer": "我周六八点起床。"
+  }
+ },
+ {
+  "lang": "zh",
+  "level": "A1",
+  "position": 28,
+  "expression": "怎么样",
+  "meaning": "어떠하다",
+  "pos": "phrase",
+  "kind": "phrase",
+  "reading": "zěnmeyàng",
+  "grammar": {},
+  "sentences": [
+   {
+    "sentence": "今天天气___？",
+    "answer": "怎么样",
+    "accepted_answers": [
+     "怎么样",
+     "怎样"
+    ],
+    "translation": "오늘 날씨 어때?"
+   },
+   {
+    "sentence": "这个菜___？好吃吗？",
+    "answer": "怎么样",
+    "accepted_answers": [
+     "怎么样",
+     "怎样"
+    ],
+    "translation": "이 요리 어때? 맛있어?"
+   },
+   {
+    "sentence": "你的工作___？",
+    "answer": "怎么样",
+    "accepted_answers": [
+     "怎么样",
+     "怎样"
+    ],
+    "translation": "너의 일은 어때?"
+   },
+   {
+    "sentence": "这个电影___？",
+    "answer": "怎么样",
+    "accepted_answers": [
+     "怎么样",
+     "怎样"
+    ],
+    "translation": "이 영화 어땠어?"
+   },
+   {
+    "sentence": "你觉得这家饭店___？",
+    "answer": "怎么样",
+    "accepted_answers": [
+     "怎么样",
+     "怎样"
+    ],
+    "translation": "너는 이 식당이 어떻다고 생각해?"
+   },
+   {
+    "sentence": "他身体___？好一点了吗？",
+    "answer": "怎么样",
+    "accepted_answers": [
+     "怎么样",
+     "怎样"
+    ],
+    "translation": "그는 몸 상태가 어때? 조금 나아졌어?"
+   }
+  ],
+  "compose": {
+   "prompt": "친구에게 오늘 기분이 어떤지 묻는 문장을 중국어로 써 보세요.",
+   "model_answer": "你今天心情怎么样？"
+  }
+ },
+ {
+  "lang": "zh",
+  "level": "A1",
+  "position": 29,
+  "expression": "坐车",
+  "meaning": "차를 타다",
+  "pos": "phrase",
+  "kind": "phrase",
+  "reading": "zuò chē",
+  "grammar": {},
+  "sentences": [
+   {
+    "sentence": "我每天___上班。",
+    "answer": "坐车",
+    "accepted_answers": [
+     "坐车"
+    ],
+    "translation": "나는 매일 차를 타고 출근한다."
+   },
+   {
+    "sentence": "下雨天，我不想走路，我想___。",
+    "answer": "坐车",
+    "accepted_answers": [
+     "坐车"
+    ],
+    "translation": "비 오는 날에는 걷기 싫어서 나는 차를 타고 싶다."
+   },
+   {
+    "sentence": "我们___去机场。",
+    "answer": "坐车",
+    "accepted_answers": [
+     "坐车"
+    ],
+    "translation": "우리는 차를 타고 공항에 간다."
+   },
+   {
+    "sentence": "他不会开车，所以常常___。",
+    "answer": "坐车",
+    "accepted_answers": [
+     "坐车"
+    ],
+    "translation": "그는 운전을 못해서 자주 차를 탄다."
+   },
+   {
+    "sentence": "你是怎么来的？我___来的。",
+    "answer": "坐车",
+    "accepted_answers": [
+     "坐车"
+    ],
+    "translation": "너는 어떻게 왔어? 나는 차를 타고 왔어."
+   },
+   {
+    "sentence": "我妈妈每个星期六___去医院。",
+    "answer": "坐车",
+    "accepted_answers": [
+     "坐车"
+    ],
+    "translation": "우리 엄마는 매주 토요일에 차를 타고 병원에 가신다."
+   }
+  ],
+  "compose": {
+   "prompt": "오늘 회사에 차를 타고 간다고 말하는 문장을 중국어로 써 보세요.",
+   "model_answer": "我今天坐车去公司。"
+  }
+ },
+ {
+  "lang": "zh",
+  "level": "A2",
+  "position": 0,
+  "expression": "行李",
+  "meaning": "짐",
+  "pos": "noun",
+  "kind": "word",
+  "reading": "xíngli",
+  "grammar": {},
+  "sentences": [
+   {
+    "sentence": "我的___很少。",
+    "answer": "行李",
+    "accepted_answers": [
+     "行李"
+    ],
+    "translation": "내 짐은 적다."
+   },
+   {
+    "sentence": "这是我的___，很重。",
+    "answer": "行李",
+    "accepted_answers": [
+     "行李"
+    ],
+    "translation": "이것은 내 짐이다. 아주 무겁다."
+   },
+   {
+    "sentence": "我在机场找我的___。",
+    "answer": "行李",
+    "accepted_answers": [
+     "行李"
+    ],
+    "translation": "나는 공항에서 내 짐을 찾고 있다."
+   },
+   {
+    "sentence": "请问，你的___在哪儿？",
+    "answer": "行李",
+    "accepted_answers": [
+     "行李"
+    ],
+    "translation": "실례합니다, 당신의 짐은 어디에 있습니까?"
+   },
+   {
+    "sentence": "火车站的人很多，___也很多。",
+    "answer": "行李",
+    "accepted_answers": [
+     "行李"
+    ],
+    "translation": "기차역에는 사람도 많고 짐도 많다."
+   },
+   {
+    "sentence": "出门以前，我把___收拾好了。",
+    "answer": "行李",
+    "accepted_answers": [
+     "行李"
+    ],
+    "translation": "외출하기 전에 나는 짐을 다 챙겼다."
+   }
+  ],
+  "compose": {
+   "prompt": "여행을 떠나려고 짐을 가방에 넣고 있는 상황에서, '짐'을 사용해 중국어 문장을 한 개 써 보세요.",
+   "model_answer": "我的行李包括衣服和书。"
+  }
+ },
+ {
+  "lang": "zh",
+  "level": "A2",
+  "position": 1,
+  "expression": "邻居",
+  "meaning": "이웃",
+  "pos": "noun",
+  "kind": "word",
+  "reading": "línjū",
+  "grammar": {},
+  "sentences": [
+   {
+    "sentence": "我的___很友好，常常帮我。",
+    "answer": "邻居",
+    "accepted_answers": [
+     "邻居"
+    ],
+    "translation": "내 이웃은 친절해서 자주 나를 도와준다."
+   },
+   {
+    "sentence": "我住在楼上，我的___住在楼下。",
+    "answer": "邻居",
+    "accepted_answers": [
+     "邻居"
+    ],
+    "translation": "나는 위층에 살고, 내 이웃은 아래층에 산다."
+   },
+   {
+    "sentence": "这是我的___，他是老师。",
+    "answer": "邻居",
+    "accepted_answers": [
+     "邻居"
+    ],
+    "translation": "이 사람은 내 이웃이고, 그는 선생님이다."
+   },
+   {
+    "sentence": "我和___一起去超市买东西。",
+    "answer": "邻居",
+    "accepted_answers": [
+     "邻居"
+    ],
+    "translation": "나는 이웃과 함께 마트에 가서 물건을 산다."
+   },
+   {
+    "sentence": "你的___是哪国人？",
+    "answer": "邻居",
+    "accepted_answers": [
+     "邻居"
+    ],
+    "translation": "당신의 이웃은 어느 나라 사람입니까?"
+   },
+   {
+    "sentence": "晚上太吵了，我去敲___的门，问他们为什么这么吵。",
+    "answer": "邻居",
+    "accepted_answers": [
+     "邻居"
+    ],
+    "translation": "밤에 너무 시끄러워서 나는 이웃집 문을 두드리고 왜 이렇게 시끄러운지 물어봤다."
+   }
+  ],
+  "compose": {
+   "prompt": "이웃에게 도움을 받은 일이 있는 상황에서, '이웃'을 사용해 중국어 문장을 한 개 써 보세요.",
+   "model_answer": "我的邻居昨天帮我拿了包裹。"
+  }
+ },
+ {
+  "lang": "zh",
+  "level": "A2",
+  "position": 2,
+  "expression": "办法",
+  "meaning": "방법",
+  "pos": "noun",
+  "kind": "word",
+  "reading": "bànfǎ",
+  "grammar": {},
+  "sentences": [
+   {
+    "sentence": "这个问题有___吗？",
+    "answer": "办法",
+    "accepted_answers": [
+     "办法"
+    ],
+    "translation": "이 문제는 해결 방법이 있습니까?"
+   },
+   {
+    "sentence": "我想不出___了。",
+    "answer": "办法",
+    "accepted_answers": [
+     "办法"
+    ],
+    "translation": "나는 방법이 떠오르지 않는다."
+   },
+   {
+    "sentence": "你有什么好___吗？",
+    "answer": "办法",
+    "accepted_answers": [
+     "办法"
+    ],
+    "translation": "너는 무슨 좋은 방법이 있어?"
+   },
+   {
+    "sentence": "他没有___，只能等。",
+    "answer": "办法",
+    "accepted_answers": [
+     "办法"
+    ],
+    "translation": "그는 방법이 없어서 기다릴 수밖에 없다."
+   },
+   {
+    "sentence": "我们要想一个___，让大家都满意。",
+    "answer": "办法",
+    "accepted_answers": [
+     "办法"
+    ],
+    "translation": "우리는 모두가 만족할 수 있는 방법을 생각해야 한다."
+   },
+   {
+    "sentence": "学汉语的好___是每天练习。",
+    "answer": "办法",
+    "accepted_answers": [
+     "办法"
+    ],
+    "translation": "중국어를 배우는 좋은 방법은 매일 연습하는 것이다."
+   }
+  ],
+  "compose": {
+   "prompt": "돈을 아끼려고 좋은 방법을 생각해 낸 상황에서, '방법'을 사용해 중국어 문장을 한 개 써 보세요.",
+   "model_answer": "为了省钱，我找到了一个好办法。"
+  }
+ },
+ {
+  "lang": "zh",
+  "level": "A2",
+  "position": 3,
+  "expression": "机会",
+  "meaning": "기회",
+  "pos": "noun",
+  "kind": "word",
+  "reading": "jīhuì",
+  "grammar": {},
+  "sentences": [
+   {
+    "sentence": "我今天没有___休息。",
+    "answer": "机会",
+    "accepted_answers": [
+     "机会"
+    ],
+    "translation": "나는 오늘 쉴 기회가 없다."
+   },
+   {
+    "sentence": "这是一个好___，我们要试一试。",
+    "answer": "机会",
+    "accepted_answers": [
+     "机会"
+    ],
+    "translation": "이것은 좋은 기회이니 우리 한번 해 보자."
+   },
+   {
+    "sentence": "我想去中国留学，希望有___。",
+    "answer": "机会",
+    "accepted_answers": [
+     "机会"
+    ],
+    "translation": "나는 중국에 유학 가고 싶고, 기회가 있기를 바란다."
+   },
+   {
+    "sentence": "老师给了我们每个人练习说汉语的___。",
+    "answer": "机会",
+    "accepted_answers": [
+     "机会"
+    ],
+    "translation": "선생님은 우리 각자에게 중국어로 말할 연습 기회를 주셨다."
+   },
+   {
+    "sentence": "他在工作中有很多___认识新朋友。",
+    "answer": "机会",
+    "accepted_answers": [
+     "机会"
+    ],
+    "translation": "그는 일하면서 새 친구를 사귈 기회가 많다."
+   },
+   {
+    "sentence": "很可惜，我没有___见到那位明星。",
+    "answer": "机会",
+    "accepted_answers": [
+     "机会"
+    ],
+    "translation": "아쉽게도 나는 그 스타를 만날 기회가 없었다."
+   }
+  ],
+  "compose": {
+   "prompt": "친구에게 해외 근무 기회가 생겼다는 이야기를 하는 상황을 떠올리며, '기회'를 사용해 중국어 문장을 한 개 써 보세요.",
+   "model_answer": "我有一个去北京工作的机会，我很想去。"
+  }
+ },
+ {
+  "lang": "zh",
+  "level": "A2",
+  "position": 4,
+  "expression": "习惯",
+  "meaning": "습관",
+  "pos": "noun",
+  "kind": "word",
+  "reading": "xíguàn",
+  "grammar": {},
+  "sentences": [
+   {
+    "sentence": "我每天早上喝一杯水，这是我的___。",
+    "answer": "习惯",
+    "accepted_answers": [
+     "习惯"
+    ],
+    "translation": "나는 매일 아침 물을 한 잔 마시는데, 이것이 나의 습관이다."
+   },
+   {
+    "sentence": "他___早起，每天六点就起床。",
+    "answer": "习惯",
+    "accepted_answers": [
+     "习惯"
+    ],
+    "translation": "그는 일찍 일어나는 데 익숙해서 매일 여섯 시에 일어난다."
+   },
+   {
+    "sentence": "我还不___这里的冷天气。",
+    "answer": "习惯",
+    "accepted_answers": [
+     "习惯"
+    ],
+    "translation": "나는 아직 이곳의 추운 날씨에 익숙하지 않다."
+   },
+   {
+    "sentence": "妈妈有一个好___，每天都去公园散步。",
+    "answer": "习惯",
+    "accepted_answers": [
+     "习惯"
+    ],
+    "translation": "엄마는 좋은 습관이 있어서 매일 공원에 산책을 가신다."
+   },
+   {
+    "sentence": "我们要养成早睡早起的好___。",
+    "answer": "习惯",
+    "accepted_answers": [
+     "习惯"
+    ],
+    "translation": "우리는 일찍 자고 일찍 일어나는 좋은 습관을 길러야 한다."
+   },
+   {
+    "sentence": "刚来中国的时候，我不___这里的饮食。",
+    "answer": "习惯",
+    "accepted_answers": [
+     "习惯"
+    ],
+    "translation": "중국에 막 왔을 때 나는 이곳 음식에 익숙하지 않았다."
+   }
+  ],
+  "compose": {
+   "prompt": "한국에서 중국으로 이사 가서 새로운 생활에 적응하는 친구 이야기를 하는 상황을 떠올리며, '습관' 또는 '익숙하다'의 뜻으로 중국어 문장을 한 개 써 보세요.",
+   "model_answer": "我已经习惯了这里的生活。"
+  }
+ },
+ {
+  "lang": "zh",
+  "level": "A2",
+  "position": 5,
+  "expression": "忘记",
+  "meaning": "잊다",
+  "pos": "verb",
+  "kind": "word",
+  "reading": "wàngjì",
+  "grammar": {},
+  "sentences": [
+   {
+    "sentence": "我___带钥匙了，只好在门口等。",
+    "answer": "忘记",
+    "accepted_answers": [
+     "忘记",
+     "忘"
+    ],
+    "translation": "나는 열쇠 가져오는 것을 잊어서 어쩔 수 없이 문 앞에서 기다렸다."
+   },
+   {
+    "sentence": "他___了我的生日，我很难过。",
+    "answer": "忘记",
+    "accepted_answers": [
+     "忘记",
+     "忘"
+    ],
+    "translation": "그가 내 생일을 잊어버려서 나는 속상했다."
+   },
+   {
+    "sentence": "请不要___关门，晚上很冷。",
+    "answer": "忘记",
+    "accepted_answers": [
+     "忘记",
+     "忘"
+    ],
+    "translation": "문 닫는 것을 잊지 마세요. 밤에는 추워요."
+   },
+   {
+    "sentence": "妈妈___买牛奶了，我们今天没有牛奶喝。",
+    "answer": "忘记",
+    "accepted_answers": [
+     "忘记",
+     "忘"
+    ],
+    "translation": "엄마가 우유 사는 것을 잊어버려서 우리는 오늘 우유가 없다."
+   },
+   {
+    "sentence": "这件事我永远不会___。",
+    "answer": "忘记",
+    "accepted_answers": [
+     "忘记",
+     "忘"
+    ],
+    "translation": "나는 이 일을 영원히 잊지 않을 것이다."
+   },
+   {
+    "sentence": "出国前别___带护照，去机场要用。",
+    "answer": "忘记",
+    "accepted_answers": [
+     "忘记",
+     "忘"
+    ],
+    "translation": "출국 전에 여권 챙기는 것을 잊지 마. 공항에서 필요해."
+   }
+  ],
+  "compose": {
+   "prompt": "친구에게 내일 약속 장소에 지갑을 챙기는 것을 잊지 말라고 당부하는 상황을 떠올리며, '잊다'를 사용해 중국어 문장을 한 개 써 보세요.",
+   "model_answer": "明天见面别忘记带钱包。"
+  }
+ },
+ {
+  "lang": "zh",
+  "level": "A2",
+  "position": 6,
+  "expression": "决定",
+  "meaning": "결정하다",
+  "pos": "verb",
+  "kind": "word",
+  "reading": "juédìng",
+  "grammar": {},
+  "sentences": [
+   {
+    "sentence": "我___明天去学校。",
+    "answer": "决定",
+    "accepted_answers": [
+     "决定"
+    ],
+    "translation": "나는 내일 학교에 가기로 결정했다."
+   },
+   {
+    "sentence": "她___学习中文。",
+    "answer": "决定",
+    "accepted_answers": [
+     "决定"
+    ],
+    "translation": "그녀는 중국어를 공부하기로 결정했다."
+   },
+   {
+    "sentence": "我们___周末去爬山。",
+    "answer": "决定",
+    "accepted_answers": [
+     "决定"
+    ],
+    "translation": "우리는 주말에 등산 가기로 결정했다."
+   },
+   {
+    "sentence": "妈妈___不做饭了，我们去饭馆吧。",
+    "answer": "决定",
+    "accepted_answers": [
+     "决定"
+    ],
+    "translation": "엄마가 오늘은 밥을 안 하기로 결정했으니, 우리 식당에 가자."
+   },
+   {
+    "sentence": "老师___下个星期考试。",
+    "answer": "决定",
+    "accepted_answers": [
+     "决定"
+    ],
+    "translation": "선생님은 다음 주에 시험을 보기로 결정하셨다."
+   },
+   {
+    "sentence": "他已经___买一台新电脑。",
+    "answer": "决定",
+    "accepted_answers": [
+     "决定"
+    ],
+    "translation": "그는 이미 새 컴퓨터를 한 대 사기로 결정했다."
+   }
+  ],
+  "compose": {
+   "prompt": "친구가 주말에 무엇을 할지 묻습니다. 여러분은 '주말에 영화 보기로 결정했어'라고 중국어로 말해 보세요.",
+   "model_answer": "我决定这个周末去看电影。"
+  }
+ },
+ {
+  "lang": "zh",
+  "level": "A2",
+  "position": 7,
+  "expression": "帮助",
+  "meaning": "돕다",
+  "pos": "verb",
+  "kind": "word",
+  "reading": "bāngzhù",
+  "grammar": {},
+  "sentences": [
+   {
+    "sentence": "谢谢你的___。",
+    "answer": "帮助",
+    "accepted_answers": [
+     "帮助"
+    ],
+    "translation": "도와줘서 고마워."
+   },
+   {
+    "sentence": "我的朋友经常___我学汉语。",
+    "answer": "帮助",
+    "accepted_answers": [
+     "帮助",
+     "帮"
+    ],
+    "translation": "내 친구는 내가 중국어 배우는 것을 자주 도와준다."
+   },
+   {
+    "sentence": "妈妈___我做作业。",
+    "answer": "帮助",
+    "accepted_answers": [
+     "帮助",
+     "帮"
+    ],
+    "translation": "엄마는 내가 숙제하는 것을 도와주신다."
+   },
+   {
+    "sentence": "这个App可以___我们学习中文。",
+    "answer": "帮助",
+    "accepted_answers": [
+     "帮助",
+     "帮"
+    ],
+    "translation": "이 앱은 우리가 중국어를 공부하는 것을 도와줄 수 있다."
+   },
+   {
+    "sentence": "他很热心，常常___邻居搬家。",
+    "answer": "帮助",
+    "accepted_answers": [
+     "帮助",
+     "帮"
+    ],
+    "translation": "그는 친절해서 자주 이웃이 이사하는 것을 돕는다."
+   },
+   {
+    "sentence": "医生___病人恢复健康。",
+    "answer": "帮助",
+    "accepted_answers": [
+     "帮助",
+     "帮"
+    ],
+    "translation": "의사는 환자가 건강을 회복하도록 돕는다."
+   }
+  ],
+  "compose": {
+   "prompt": "친구가 이사를 해서 짐이 많다고 합니다. 여러분은 '내가 너를 도와줄게'라는 뜻으로 중국어 문장을 하나 만들어 보세요.",
+   "model_answer": "我可以帮助你搬东西。"
+  }
+ },
+ {
+  "lang": "zh",
+  "level": "A2",
+  "position": 8,
+  "expression": "参加",
+  "meaning": "참가하다",
+  "pos": "verb",
+  "kind": "word",
+  "reading": "cānjiā",
+  "grammar": {},
+  "sentences": [
+   {
+    "sentence": "我___了这次比赛。",
+    "answer": "参加",
+    "accepted_answers": [
+     "参加"
+    ],
+    "translation": "나는 이번 대회에 참가했다."
+   },
+   {
+    "sentence": "周末你想___聚会吗？",
+    "answer": "参加",
+    "accepted_answers": [
+     "参加"
+    ],
+    "translation": "주말에 파티에 참가하고 싶어?"
+   },
+   {
+    "sentence": "她每个星期六都___跑步的活动。",
+    "answer": "参加",
+    "accepted_answers": [
+     "参加"
+    ],
+    "translation": "그녀는 매주 토요일마다 달리기 활동에 참가한다."
+   },
+   {
+    "sentence": "学校组织了一场唱歌比赛，我想___。",
+    "answer": "参加",
+    "accepted_answers": [
+     "参加"
+    ],
+    "translation": "학교에서 노래 대회를 열었는데, 나는 참가하고 싶다."
+   },
+   {
+    "sentence": "他们昨天___了一个会议。",
+    "answer": "参加",
+    "accepted_answers": [
+     "参加"
+    ],
+    "translation": "그들은 어제 회의에 참석했다."
+   },
+   {
+    "sentence": "我弟弟还没报名，不能___这次考试。",
+    "answer": "参加",
+    "accepted_answers": [
+     "参加"
+    ],
+    "translation": "내 남동생은 아직 신청을 안 해서 이번 시험에 참가할 수 없다."
+   }
+  ],
+  "compose": {
+   "prompt": "친구가 이번 주말에 마라톤 대회에 나가냐고 묻습니다. 여러분은 '나는 마라톤 대회에 참가할 거야'라고 중국어로 말해 보세요.",
+   "model_answer": "我打算参加这个星期天的马拉松比赛。"
+  }
+ },
+ {
+  "lang": "zh",
+  "level": "A2",
+  "position": 9,
+  "expression": "打算",
+  "meaning": "~할 계획이다",
+  "pos": "verb",
+  "kind": "word",
+  "reading": "dǎsuàn",
+  "grammar": {},
+  "sentences": [
+   {
+    "sentence": "我___明天去北京。",
+    "answer": "打算",
+    "accepted_answers": [
+     "打算"
+    ],
+    "translation": "나는 내일 베이징에 갈 계획이다."
+   },
+   {
+    "sentence": "她___下个月结婚。",
+    "answer": "打算",
+    "accepted_answers": [
+     "打算"
+    ],
+    "translation": "그녀는 다음 달에 결혼할 계획이다."
+   },
+   {
+    "sentence": "你周末___做什么？",
+    "answer": "打算",
+    "accepted_answers": [
+     "打算"
+    ],
+    "translation": "너는 주말에 무엇을 할 계획이야?"
+   },
+   {
+    "sentence": "我们___在家吃晚饭。",
+    "answer": "打算",
+    "accepted_answers": [
+     "打算"
+    ],
+    "translation": "우리는 집에서 저녁을 먹을 계획이다."
+   },
+   {
+    "sentence": "他___学习汉语两年。",
+    "answer": "打算",
+    "accepted_answers": [
+     "打算"
+    ],
+    "translation": "그는 중국어를 2년 동안 공부할 계획이다."
+   },
+   {
+    "sentence": "妈妈___给我买一台新电脑。",
+    "answer": "打算",
+    "accepted_answers": [
+     "打算"
+    ],
+    "translation": "엄마는 나에게 새 컴퓨터를 한 대 사 줄 계획이다."
+   }
+  ],
+  "compose": {
+   "prompt": "주말에 무엇을 할 계획인지 친구에게 물어보는 문장을 중국어로 써 주시겠어요?",
+   "model_answer": "你这个周末打算做什么？"
+  }
+ },
+ {
+  "lang": "zh",
+  "level": "A2",
+  "position": 10,
+  "expression": "借",
+  "meaning": "빌리다",
+  "pos": "verb",
+  "kind": "word",
+  "reading": "jiè",
+  "grammar": {},
+  "sentences": [
+   {
+    "sentence": "我想从图书馆___一本书。",
+    "answer": "借",
+    "accepted_answers": [
+     "借"
+    ],
+    "translation": "나는 도서관에서 책 한 권을 빌리고 싶다."
+   },
+   {
+    "sentence": "我可以___你的词典吗？",
+    "answer": "借",
+    "accepted_answers": [
+     "借"
+    ],
+    "translation": "당신의 사전을 빌려도 될까요?"
+   },
+   {
+    "sentence": "他向朋友___了两百块钱。",
+    "answer": "借",
+    "accepted_answers": [
+     "借"
+    ],
+    "translation": "그는 친구에게 200위안을 빌렸다."
+   },
+   {
+    "sentence": "教室里椅子不够，我去隔壁班___几把椅子。",
+    "answer": "借",
+    "accepted_answers": [
+     "借"
+    ],
+    "translation": "교실에 의자가 부족해서, 나는 옆 반에 가서 의자 몇 개를 빌린다."
+   },
+   {
+    "sentence": "这本书是我从姐姐那里___来的。",
+    "answer": "借",
+    "accepted_answers": [
+     "借"
+    ],
+    "translation": "이 책은 내가 누나에게서 빌려 온 것이다."
+   },
+   {
+    "sentence": "图书馆的书可以___三个星期。",
+    "answer": "借",
+    "accepted_answers": [
+     "借"
+    ],
+    "translation": "도서관 책은 3주 동안 빌릴 수 있다."
+   }
+  ],
+  "compose": {
+   "prompt": "친구에게 펜을 빌려 달라고 부탁하는 문장을 중국어로 써 보세요.",
+   "model_answer": "你的笔能借我用一下吗？"
+  }
+ },
+ {
+  "lang": "zh",
+  "level": "A2",
+  "position": 11,
+  "expression": "解决",
+  "meaning": "해결하다",
+  "pos": "verb",
+  "kind": "word",
+  "reading": "jiějué",
+  "grammar": {},
+  "sentences": [
+   {
+    "sentence": "我们一起___这个问题吧。",
+    "answer": "解决",
+    "accepted_answers": [
+     "解决"
+    ],
+    "translation": "우리 함께 이 문제를 해결하자."
+   },
+   {
+    "sentence": "老师帮我___了数学题。",
+    "answer": "解决",
+    "accepted_answers": [
+     "解决"
+    ],
+    "translation": "선생님이 내 수학 문제를 해결해 주셨다."
+   },
+   {
+    "sentence": "水电的问题已经___了。",
+    "answer": "解决",
+    "accepted_answers": [
+     "解决"
+    ],
+    "translation": "수도와 전기 문제는 이미 해결되었다."
+   },
+   {
+    "sentence": "他用一个好办法___了这件事。",
+    "answer": "解决",
+    "accepted_answers": [
+     "解决"
+    ],
+    "translation": "그는 좋은 방법으로 이 일을 해결했다."
+   },
+   {
+    "sentence": "这个小问题很快就能___。",
+    "answer": "解决",
+    "accepted_answers": [
+     "解决"
+    ],
+    "translation": "이 작은 문제는 금방 해결될 수 있다."
+   },
+   {
+    "sentence": "我们需要尽快___交通问题。",
+    "answer": "解决",
+    "accepted_answers": [
+     "解决"
+    ],
+    "translation": "우리는 교통 문제를 최대한 빨리 해결해야 한다."
+   }
+  ],
+  "compose": {
+   "prompt": "친구가 숙제 문제를 고민하고 있을 때, 같이 해결해 보자고 제안하는 문장을 중국어로 써 보세요.",
+   "model_answer": "别着急，我们一起想办法解决吧。"
+  }
+ },
+ {
+  "lang": "zh",
+  "level": "A2",
+  "position": 12,
+  "expression": "迟到",
+  "meaning": "지각하다",
+  "pos": "verb",
+  "kind": "word",
+  "reading": "chídào",
+  "grammar": {},
+  "sentences": [
+   {
+    "sentence": "我每天七点起床，不会___。",
+    "answer": "迟到",
+    "accepted_answers": [
+     "迟到"
+    ],
+    "translation": "나는 매일 7시에 일어나서 지각하지 않는다."
+   },
+   {
+    "sentence": "今天我们八点上课，你别___。",
+    "answer": "迟到",
+    "accepted_answers": [
+     "迟到"
+    ],
+    "translation": "오늘 우리는 8시에 수업하니까 지각하지 마."
+   },
+   {
+    "sentence": "他昨天坐公交车，路上堵车，所以___了十分钟。",
+    "answer": "迟到",
+    "accepted_answers": [
+     "迟到"
+    ],
+    "translation": "그는 어제 버스를 탔는데 길이 막혀서 10분 지각했다."
+   },
+   {
+    "sentence": "老师说，学生不能经常___。",
+    "answer": "迟到",
+    "accepted_answers": [
+     "迟到"
+    ],
+    "translation": "선생님은 학생들이 자주 지각하면 안 된다고 말씀하셨다."
+   },
+   {
+    "sentence": "我的闹钟坏了，早上醒来时已经八点，我___了。",
+    "answer": "迟到",
+    "accepted_answers": [
+     "迟到"
+    ],
+    "translation": "자명종이 고장 나서 아침에 깨어 보니 이미 8시였고, 나는 지각했다."
+   },
+   {
+    "sentence": "会议九点开始，王经理九点零五分才进来，他又___了。",
+    "answer": "迟到",
+    "accepted_answers": [
+     "迟到"
+    ],
+    "translation": "회의는 9시에 시작했는데 왕 팀장은 9시 5분에야 들어왔다. 그는 또 지각했다."
+   }
+  ],
+  "compose": {
+   "prompt": "어제 친구와 약속한 시간에 늦게 도착했던 상황을 설명하는 문장을 '迟到'를 사용해 중국어로 써 보세요.",
+   "model_answer": "昨天我和朋友约好三点见面，我坐车时堵车，所以迟到了。"
+  }
+ },
+ {
+  "lang": "zh",
+  "level": "A2",
+  "position": 13,
+  "expression": "方便",
+  "meaning": "편리하다",
+  "pos": "adjective",
+  "kind": "word",
+  "reading": "fāngbiàn",
+  "grammar": {},
+  "sentences": [
+   {
+    "sentence": "这家超市离我家很近，买东西很___。",
+    "answer": "方便",
+    "accepted_answers": [
+     "方便",
+     "便利"
+    ],
+    "translation": "이 슈퍼는 우리 집에서 가까워서 물건 사기가 아주 편리하다."
+   },
+   {
+    "sentence": "用手机付钱很___，我不用带现金。",
+    "answer": "方便",
+    "accepted_answers": [
+     "方便",
+     "便利"
+    ],
+    "translation": "휴대폰으로 결제하면 편리해서 현금을 가지고 다닐 필요가 없다."
+   },
+   {
+    "sentence": "地铁站就在楼下，出门坐车很___。",
+    "answer": "方便",
+    "accepted_answers": [
+     "方便",
+     "便利"
+    ],
+    "translation": "지하철역이 아래층에 있어서 나가서 차를 타기가 아주 편리하다."
+   },
+   {
+    "sentence": "你明天有空吗？如果不___，我们改时间。",
+    "answer": "方便",
+    "accepted_answers": [
+     "方便"
+    ],
+    "translation": "너 내일 시간 있어? 불편하면 시간을 바꾸자."
+   },
+   {
+    "sentence": "这台电脑很旧，用起来不太___。",
+    "answer": "方便",
+    "accepted_answers": [
+     "方便"
+    ],
+    "translation": "이 컴퓨터는 너무 낡아서 사용하기가 별로 편리하지 않다."
+   },
+   {
+    "sentence": "饭店有送外卖的服务，对忙的人来说很___。",
+    "answer": "方便",
+    "accepted_answers": [
+     "方便",
+     "便利"
+    ],
+    "translation": "식당에 배달 서비스가 있어서 바쁜 사람에게는 매우 편리하다."
+   }
+  ],
+  "compose": {
+   "prompt": "집 근처에 가게가 있어서 물건을 사기 편하다고 말하는 상황을 '方便'을 사용해 중국어로 써 보세요.",
+   "model_answer": "这家便利店离我家很近，买东西非常方便。"
+  }
+ },
+ {
+  "lang": "zh",
+  "level": "A2",
+  "position": 14,
+  "expression": "安静",
+  "meaning": "조용하다",
+  "pos": "adjective",
+  "kind": "word",
+  "reading": "ānjìng",
+  "grammar": {},
+  "sentences": [
+   {
+    "sentence": "图书馆里很___，大家都在认真看书。",
+    "answer": "安静",
+    "accepted_answers": [
+     "安静"
+    ],
+    "translation": "도서관은 매우 조용해서 모두 열심히 책을 보고 있다."
+   },
+   {
+    "sentence": "请你___一点，孩子正在睡觉。",
+    "answer": "安静",
+    "accepted_answers": [
+     "安静"
+    ],
+    "translation": "조금 조용히 해 주세요, 아이가 자고 있어요."
+   },
+   {
+    "sentence": "晚上的公园很___，我喜欢在那里散步。",
+    "answer": "安静",
+    "accepted_answers": [
+     "安静"
+    ],
+    "translation": "밤의 공원은 아주 조용해서 나는 그곳에서 산책하는 것을 좋아한다."
+   },
+   {
+    "sentence": "教室里不___，老师很生气。",
+    "answer": "安静",
+    "accepted_answers": [
+     "安静"
+    ],
+    "translation": "교실이 조용하지 않아서 선생님이 화가 나셨다."
+   },
+   {
+    "sentence": "这家宾馆离马路很远，所以房间里很___。",
+    "answer": "安静",
+    "accepted_answers": [
+     "安静"
+    ],
+    "translation": "이 호텔은 큰길에서 멀리 떨어져 있어서 방 안이 아주 조용하다."
+   },
+   {
+    "sentence": "考试的时候，大家都很___，没有人说话。",
+    "answer": "安静",
+    "accepted_answers": [
+     "安静"
+    ],
+    "translation": "시험을 볼 때 모두 아주 조용해서 아무도 말을 하지 않는다."
+   }
+  ],
+  "compose": {
+   "prompt": "집에서 아이가 자고 있을 때 옆 사람에게 조용히 해 달라고 부탁하는 상황을 '安静'을 사용해 중국어로 써 주시겠어요?",
+   "model_answer": "孩子在睡觉，能请你小声一点，保持安静吗？"
+  }
+ },
+ {
+  "lang": "zh",
+  "level": "A2",
+  "position": 15,
+  "expression": "热情",
+  "meaning": "친절하다, 열정적이다",
+  "pos": "adjective",
+  "kind": "word",
+  "reading": "rèqíng",
+  "grammar": {},
+  "sentences": [
+   {
+    "sentence": "她很___，见面就笑。",
+    "answer": "热情",
+    "accepted_answers": [
+     "热情"
+    ],
+    "translation": "그녀는 친절해서 만나자마자 웃어요."
+   },
+   {
+    "sentence": "服务员非常___，欢迎我们。",
+    "answer": "热情",
+    "accepted_answers": [
+     "热情"
+    ],
+    "translation": "직원이 매우 친절하게 우리를 환영해요."
+   },
+   {
+    "sentence": "老师的___让我很感动。",
+    "answer": "热情",
+    "accepted_answers": [
+     "热情"
+    ],
+    "translation": "선생님의 친절함이 저를 감동시켰어요."
+   },
+   {
+    "sentence": "他对足球很___，每天都踢。",
+    "answer": "热情",
+    "accepted_answers": [
+     "热情"
+    ],
+    "translation": "그는 축구에 열정적이어서 매일 축구를 해요."
+   },
+   {
+    "sentence": "大家___地唱歌跳舞，气氛很好。",
+    "answer": "热情",
+    "accepted_answers": [
+     "热情"
+    ],
+    "translation": "모두가 열정적으로 노래하고 춤춰서 분위기가 좋아요."
+   },
+   {
+    "sentence": "这个城市的人很___，喜欢帮助别人。",
+    "answer": "热情",
+    "accepted_answers": [
+     "热情"
+    ],
+    "translation": "이 도시 사람들은 친절해서 남을 돕는 것을 좋아해요."
+   }
+  ],
+  "compose": {
+   "prompt": "친구가 여러분을 집에 초대해서 반갑게 맞아 주었던 상황을 친절하다는 표현을 써서 중국어로 설명해 보세요.",
+   "model_answer": "我的朋友很热情，他一见到我就请我进屋喝茶。"
+  }
+ },
+ {
+  "lang": "zh",
+  "level": "A2",
+  "position": 16,
+  "expression": "简单",
+  "meaning": "간단하다",
+  "pos": "adjective",
+  "kind": "word",
+  "reading": "jiǎndān",
+  "grammar": {},
+  "sentences": [
+   {
+    "sentence": "这个问题很___，我会回答。",
+    "answer": "简单",
+    "accepted_answers": [
+     "简单"
+    ],
+    "translation": "이 문제는 간단해서 대답할 수 있어요."
+   },
+   {
+    "sentence": "今天的作业很___，半个小时就写完了。",
+    "answer": "简单",
+    "accepted_answers": [
+     "简单"
+    ],
+    "translation": "오늘 숙제는 간단해서 30분 만에 다 썼어요."
+   },
+   {
+    "sentence": "这道菜的做法很___，十分钟就好。",
+    "answer": "简单",
+    "accepted_answers": [
+     "简单"
+    ],
+    "translation": "이 요리는 만드는 방법이 간단해서 10분이면 돼요."
+   },
+   {
+    "sentence": "我的房间很___，只有一张床和一张桌子。",
+    "answer": "简单",
+    "accepted_answers": [
+     "简单"
+    ],
+    "translation": "내 방은 간단해요. 침대 하나와 책상 하나만 있어요."
+   },
+   {
+    "sentence": "这个软件用起来很___，老人也会用。",
+    "answer": "简单",
+    "accepted_answers": [
+     "简单"
+    ],
+    "translation": "이 소프트웨어는 사용하기 간단해서 노인도 쓸 수 있어요."
+   },
+   {
+    "sentence": "他的衣服颜色很___，只有白色和黑色。",
+    "answer": "简单",
+    "accepted_answers": [
+     "简单"
+    ],
+    "translation": "그의 옷 색깔은 단순해요. 흰색과 검은색뿐이에요."
+   }
+  ],
+  "compose": {
+   "prompt": "친구에게 그곳에 가는 방법이 쉽다고 알려 주는 상황을 간단하다는 표현을 써서 중국어로 써 보세요.",
+   "model_answer": "坐地铁去那里很简单，只要坐两站就到了。"
+  }
+ },
+ {
+  "lang": "zh",
+  "level": "A2",
+  "position": 17,
+  "expression": "经常",
+  "meaning": "자주",
+  "pos": "adverb",
+  "kind": "word",
+  "reading": "jīngcháng",
+  "grammar": {},
+  "sentences": [
+   {
+    "sentence": "我___喝咖啡。",
+    "answer": "经常",
+    "accepted_answers": [
+     "经常",
+     "常常"
+    ],
+    "translation": "나는 자주 커피를 마셔요."
+   },
+   {
+    "sentence": "周末我们___去公园散步。",
+    "answer": "经常",
+    "accepted_answers": [
+     "经常",
+     "常常"
+    ],
+    "translation": "주말에 우리는 자주 공원에 산책하러 가요."
+   },
+   {
+    "sentence": "妹妹___看书，成绩很好。",
+    "answer": "经常",
+    "accepted_answers": [
+     "经常",
+     "常常"
+    ],
+    "translation": "여동생은 자주 책을 읽어서 성적이 좋아요."
+   },
+   {
+    "sentence": "这家超市我___来买东西。",
+    "answer": "经常",
+    "accepted_answers": [
+     "经常",
+     "常常"
+    ],
+    "translation": "이 슈퍼에는 자주 와서 물건을 사요."
+   },
+   {
+    "sentence": "他___迟到，老板不太高兴。",
+    "answer": "经常",
+    "accepted_answers": [
+     "经常",
+     "常常"
+    ],
+    "translation": "그는 자주 지각해서 사장님이 그다지 기뻐하지 않아요."
+   },
+   {
+    "sentence": "你___用手机看视频吗？",
+    "answer": "经常",
+    "accepted_answers": [
+     "经常",
+     "常常"
+    ],
+    "translation": "너는 휴대폰으로 동영상을 자주 봐?"
+   }
+  ],
+  "compose": {
+   "prompt": "여러분이 자주 하는 일이나 자주 가는 장소를 말하는 상황을 자주라는 표현을 써서 중국어로 써 보세요.",
+   "model_answer": "我经常在周末和朋友一起打篮球。"
+  }
+ },
+ {
+  "lang": "zh",
+  "level": "A2",
+  "position": 18,
+  "expression": "终于",
+  "meaning": "드디어",
+  "pos": "adverb",
+  "kind": "word",
+  "reading": "zhōngyú",
+  "grammar": {},
+  "sentences": [
+   {
+    "sentence": "我___考完试了。",
+    "answer": "终于",
+    "accepted_answers": [
+     "终于",
+     "终於"
+    ],
+    "translation": "나는 드디어 시험을 다 봤다."
+   },
+   {
+    "sentence": "天气冷了很久，今天___暖和了。",
+    "answer": "终于",
+    "accepted_answers": [
+     "终于",
+     "终於"
+    ],
+    "translation": "날씨가 오랫동안 추웠는데, 오늘 드디어 따뜻해졌다."
+   },
+   {
+    "sentence": "火车等了两个小时，___来了。",
+    "answer": "终于",
+    "accepted_answers": [
+     "终于",
+     "终於"
+    ],
+    "translation": "두 시간을 기다렸는데, 기차가 드디어 왔다."
+   },
+   {
+    "sentence": "下雨了很久，雨___停了。",
+    "answer": "终于",
+    "accepted_answers": [
+     "终于",
+     "终於"
+    ],
+    "translation": "오랫동안 비가 왔는데, 비가 드디어 그쳤다."
+   },
+   {
+    "sentence": "我们找了很久，___找到了那家饭馆。",
+    "answer": "终于",
+    "accepted_answers": [
+     "终于",
+     "终於"
+    ],
+    "translation": "우리는 오랫동안 찾다가 드디어 그 식당을 찾았다."
+   },
+   {
+    "sentence": "作业很多，我写了一晚上，___写完了。",
+    "answer": "终于",
+    "accepted_answers": [
+     "终于",
+     "终於"
+    ],
+    "translation": "숙제가 많아서 밤새 썼는데, 드디어 다 썼다."
+   }
+  ],
+  "compose": {
+   "prompt": "오랫동안 기다리던 택배가 드디어 도착했다고 친구에게 말하는 문장을 중국어로 써 보세요.",
+   "model_answer": "我等了很久的快递终于到了。"
+  }
+ },
+ {
+  "lang": "zh",
+  "level": "A2",
+  "position": 19,
+  "expression": "突然",
+  "meaning": "갑자기",
+  "pos": "adverb",
+  "kind": "word",
+  "reading": "tūrán",
+  "grammar": {},
+  "sentences": [
+   {
+    "sentence": "我正在看书，电话___响了。",
+    "answer": "突然",
+    "accepted_answers": [
+     "突然",
+     "忽然"
+    ],
+    "translation": "내가 책을 읽고 있는데 전화가 갑자기 울렸다."
+   },
+   {
+    "sentence": "外面___下雨了。",
+    "answer": "突然",
+    "accepted_answers": [
+     "突然",
+     "忽然"
+    ],
+    "translation": "밖에 갑자기 비가 내렸다."
+   },
+   {
+    "sentence": "他___不说话了。",
+    "answer": "突然",
+    "accepted_answers": [
+     "突然",
+     "忽然"
+    ],
+    "translation": "그는 갑자기 말을 하지 않았다."
+   },
+   {
+    "sentence": "灯___灭了。",
+    "answer": "突然",
+    "accepted_answers": [
+     "突然",
+     "忽然"
+    ],
+    "translation": "불이 갑자기 꺼졌다."
+   },
+   {
+    "sentence": "走着走着，我___想起了钥匙。",
+    "answer": "突然",
+    "accepted_answers": [
+     "突然",
+     "忽然"
+    ],
+    "translation": "걷다가 나는 갑자기 열쇠가 생각났다."
+   },
+   {
+    "sentence": "小猫___跑进了厨房。",
+    "answer": "突然",
+    "accepted_answers": [
+     "突然",
+     "忽然"
+    ],
+    "translation": "고양이가 갑자기 부엌으로 뛰어 들어갔다."
+   }
+  ],
+  "compose": {
+   "prompt": "길을 걷고 있는데 갑자기 비가 쏟아졌다는 상황을 중국어로 써 보세요.",
+   "model_answer": "我走着走着，雨突然下大了。"
+  }
+ },
+ {
+  "lang": "zh",
+  "level": "A2",
+  "position": 20,
+  "expression": "可能",
+  "meaning": "아마",
+  "pos": "adverb",
+  "kind": "word",
+  "reading": "kěnéng",
+  "grammar": {},
+  "sentences": [
+   {
+    "sentence": "他___会来。",
+    "answer": "可能",
+    "accepted_answers": [
+     "可能",
+     "也许"
+    ],
+    "translation": "그는 아마 올 것이다."
+   },
+   {
+    "sentence": "今天___下雨，你带伞吧。",
+    "answer": "可能",
+    "accepted_answers": [
+     "可能",
+     "也许"
+    ],
+    "translation": "오늘 아마 비가 올 테니 우산 가져가."
+   },
+   {
+    "sentence": "她现在___在家。",
+    "answer": "可能",
+    "accepted_answers": [
+     "可能",
+     "也许"
+    ],
+    "translation": "그녀는 지금 아마 집에 있을 것이다."
+   },
+   {
+    "sentence": "这个问题___很难。",
+    "answer": "可能",
+    "accepted_answers": [
+     "可能",
+     "也许"
+    ],
+    "translation": "이 문제는 아마 어려울 것이다."
+   },
+   {
+    "sentence": "明天___不冷。",
+    "answer": "可能",
+    "accepted_answers": [
+     "可能",
+     "也许"
+    ],
+    "translation": "내일은 아마 춥지 않을 것이다."
+   },
+   {
+    "sentence": "他没听见，___太忙了。",
+    "answer": "可能",
+    "accepted_answers": [
+     "可能",
+     "也许"
+    ],
+    "translation": "그는 못 들었는데, 아마 너무 바빠서 그럴 것이다."
+   }
+  ],
+  "compose": {
+   "prompt": "내일 친구가 학교에 올지 확실하지 않은데, 아마 올 것 같다고 말하는 문장을 중국어로 써 보세요.",
+   "model_answer": "他明天可能会来学校。"
+  }
+ },
+ {
+  "lang": "zh",
+  "level": "A2",
+  "position": 21,
+  "expression": "感兴趣",
+  "meaning": "관심이 있다",
+  "pos": "phrase",
+  "kind": "phrase",
+  "reading": "gǎn xìngqù",
+  "grammar": {},
+  "sentences": [
+   {
+    "sentence": "我对音乐很___。",
+    "answer": "感兴趣",
+    "accepted_answers": [
+     "感兴趣"
+    ],
+    "translation": "나는 음악에 관심이 아주 많다."
+   },
+   {
+    "sentence": "她对中国历史很___。",
+    "answer": "感兴趣",
+    "accepted_answers": [
+     "感兴趣"
+    ],
+    "translation": "그녀는 중국 역사에 관심이 아주 많다."
+   },
+   {
+    "sentence": "我弟弟对足球很___。",
+    "answer": "感兴趣",
+    "accepted_answers": [
+     "感兴趣"
+    ],
+    "translation": "내 남동생은 축구에 관심이 아주 많다."
+   },
+   {
+    "sentence": "你对什么___？",
+    "answer": "感兴趣",
+    "accepted_answers": [
+     "感兴趣"
+    ],
+    "translation": "너는 무엇에 관심이 있니?"
+   },
+   {
+    "sentence": "我们都对这个计划很___。",
+    "answer": "感兴趣",
+    "accepted_answers": [
+     "感兴趣"
+    ],
+    "translation": "우리는 모두 이 계획에 관심이 아주 많다."
+   },
+   {
+    "sentence": "爸爸对做饭不太___。",
+    "answer": "感兴趣",
+    "accepted_answers": [
+     "感兴趣",
+     "有兴趣"
+    ],
+    "translation": "아빠는 요리에 별로 관심이 없다."
+   }
+  ],
+  "compose": {
+   "prompt": "친구에게 그림 그리기에 관심이 있는지 묻는 상황을 떠올리며, '관심이 있다'를 사용해 중국어 문장을 한 문장 써 보세요.",
+   "model_answer": "你对画画感兴趣吗？"
+  }
+ },
+ {
+  "lang": "zh",
+  "level": "A2",
+  "position": 22,
+  "expression": "来得及",
+  "meaning": "시간에 맞출 수 있다",
+  "pos": "phrase",
+  "kind": "phrase",
+  "reading": "láidejí",
+  "grammar": {},
+  "sentences": [
+   {
+    "sentence": "别担心，我们还___。",
+    "answer": "来得及",
+    "accepted_answers": [
+     "来得及"
+    ],
+    "translation": "걱정 마, 우리 아직 시간에 맞출 수 있어."
+   },
+   {
+    "sentence": "你慢慢吃，时间还多，___。",
+    "answer": "来得及",
+    "accepted_answers": [
+     "来得及"
+    ],
+    "translation": "천천히 먹어, 시간 아직 많아, 충분히 맞출 수 있어."
+   },
+   {
+    "sentence": "现在走，还___赶上末班车吗？",
+    "answer": "来得及",
+    "accepted_answers": [
+     "来得及"
+    ],
+    "translation": "지금 출발하면 막차에 아직 맞출 수 있을까?"
+   },
+   {
+    "sentence": "作业虽然很多，但是明天交还___。",
+    "answer": "来得及",
+    "accepted_answers": [
+     "来得及"
+    ],
+    "translation": "숙제가 많지만 내일 내도 아직 시간에 맞출 수 있다."
+   },
+   {
+    "sentence": "会议九点开始，他八点半出门，还___。",
+    "answer": "来得及",
+    "accepted_answers": [
+     "来得及"
+    ],
+    "translation": "회의는 9시에 시작하는데 그는 8시 반에 출발해서 아직 시간에 맞출 수 있다."
+   },
+   {
+    "sentence": "飞机十二点起飞，现在十一点，我们还___去机场吗？",
+    "answer": "来得及",
+    "accepted_answers": [
+     "来得及"
+    ],
+    "translation": "비행기는 12시에 이륙하고 지금은 11시인데, 우리가 아직 공항에 갈 시간이 되나?"
+   }
+  ],
+  "compose": {
+   "prompt": "기차 출발 시간이 얼마 안 남았지만 아직 역에 갈 수 있다고 친구를 안심시키는 상황을 떠올리며, '시간에 맞출 수 있다'를 사용해 중국어 문장을 한 문장 써 보세요.",
+   "model_answer": "火车十点开，现在出发还来得及。"
+  }
+ },
+ {
+  "lang": "zh",
+  "level": "A2",
+  "position": 23,
+  "expression": "生病",
+  "meaning": "병이 나다",
+  "pos": "phrase",
+  "kind": "phrase",
+  "reading": "shēng bìng",
+  "grammar": {},
+  "sentences": [
+   {
+    "sentence": "他昨天___了，没来上课。",
+    "answer": "生病",
+    "accepted_answers": [
+     "生病",
+     "病"
+    ],
+    "translation": "그는 어제 병이 나서 수업에 오지 않았다."
+   },
+   {
+    "sentence": "天气变冷了，妈妈很容易___。",
+    "answer": "生病",
+    "accepted_answers": [
+     "生病"
+    ],
+    "translation": "날씨가 추워져서 엄마는 쉽게 병이 난다."
+   },
+   {
+    "sentence": "小狗___了，我们带它去看医生。",
+    "answer": "生病",
+    "accepted_answers": [
+     "生病"
+    ],
+    "translation": "강아지가 병이 나서 우리는 강아지를 데리고 병원에 간다."
+   },
+   {
+    "sentence": "你最近常常___，要多锻炼身体。",
+    "answer": "生病",
+    "accepted_answers": [
+     "生病"
+    ],
+    "translation": "너는 요즘 자주 병이 나니까 운동을 많이 해야 해."
+   },
+   {
+    "sentence": "奶奶___住院了，我们都很担心。",
+    "answer": "生病",
+    "accepted_answers": [
+     "生病"
+    ],
+    "translation": "할머니가 병이 나서 입원하셨는데 우리는 모두 걱정이 된다."
+   },
+   {
+    "sentence": "他工作太累，结果___了。",
+    "answer": "生病",
+    "accepted_answers": [
+     "生病",
+     "病"
+    ],
+    "translation": "그는 일을 너무 힘들게 해서 결국 병이 났다."
+   }
+  ],
+  "compose": {
+   "prompt": "감기에 걸려 학교에 못 간 친구에게 무슨 일이 있었는지 묻는 상황을 떠올리며, '병이 나다'를 사용해 중국어 문장을 한 문장 써 보세요.",
+   "model_answer": "你怎么了？是不是生病了？"
+  }
+ },
+ {
+  "lang": "zh",
+  "level": "A2",
+  "position": 24,
+  "expression": "请假",
+  "meaning": "휴가를 내다",
+  "pos": "phrase",
+  "kind": "phrase",
+  "reading": "qǐng jià",
+  "grammar": {},
+  "sentences": [
+   {
+    "sentence": "我今天不舒服，想___。",
+    "answer": "请假",
+    "accepted_answers": [
+     "请假"
+    ],
+    "translation": "저는 오늘 몸이 안 좋아서 휴가를 내고 싶어요."
+   },
+   {
+    "sentence": "我感冒了，发烧很厉害，所以我要去跟老板___。",
+    "answer": "请假",
+    "accepted_answers": [
+     "请假"
+    ],
+    "translation": "저는 감기에 걸리고 열이 심해서 사장님께 휴가를 내야 해요."
+   },
+   {
+    "sentence": "他妈妈生病了，他向经理___去医院照顾她。",
+    "answer": "请假",
+    "accepted_answers": [
+     "请假"
+    ],
+    "translation": "그의 어머니가 아파서, 그는 매니저에게 휴가를 내고 병원에 가서 간호하려고 해요."
+   },
+   {
+    "sentence": "公司规定，要提前一天___。",
+    "answer": "请假",
+    "accepted_answers": [
+     "请假"
+    ],
+    "translation": "회사 규정상 하루 전에 휴가를 내야 합니다."
+   },
+   {
+    "sentence": "明天是妹妹的婚礼，我得___去参加。",
+    "answer": "请假",
+    "accepted_answers": [
+     "请假"
+    ],
+    "translation": "내일은 여동생의 결혼식이라서 저는 휴가를 내고 참석해야 해요."
+   },
+   {
+    "sentence": "老板很忙，他不太愿意让员工___。",
+    "answer": "请假",
+    "accepted_answers": [
+     "请假"
+    ],
+    "translation": "사장님은 너무 바빠서 직원이 휴가를 내는 것을 별로 원하지 않아요."
+   }
+  ],
+  "compose": {
+   "prompt": "회사에서 내일 몸이 아파서 쉬어야 할 때, 중국어로 사장님께 휴가를 내고 싶다는 문장을 한 문장 써 보세요.",
+   "model_answer": "经理，我明天身体不舒服，想请假休息一天。"
+  }
+ },
+ {
+  "lang": "zh",
+  "level": "A2",
+  "position": 25,
+  "expression": "没想到",
+  "meaning": "생각지 못하다",
+  "pos": "phrase",
+  "kind": "phrase",
+  "reading": "méi xiǎngdào",
+  "grammar": {},
+  "sentences": [
+   {
+    "sentence": "___这家小店的菜这么好吃。",
+    "answer": "没想到",
+    "accepted_answers": [
+     "没想到"
+    ],
+    "translation": "이 작은 가게 음식이 이렇게 맛있을 줄은 생각도 못했어요."
+   },
+   {
+    "sentence": "我带了伞，___今天真的下雨了。",
+    "answer": "没想到",
+    "accepted_answers": [
+     "没想到"
+    ],
+    "translation": "우산을 가져왔는데, 오늘 정말 비가 올 줄은 생각도 못했어요."
+   },
+   {
+    "sentence": "我以为这次考试很简单，___这么难。",
+    "answer": "没想到",
+    "accepted_answers": [
+     "没想到"
+    ],
+    "translation": "이번 시험이 쉬울 줄 알았는데, 이렇게 어려울 줄은 생각도 못했어요."
+   },
+   {
+    "sentence": "___在这里遇到了老同学。",
+    "answer": "没想到",
+    "accepted_answers": [
+     "没想到"
+    ],
+    "translation": "여기서 옛 동창을 만날 줄은 생각도 못했어요."
+   },
+   {
+    "sentence": "天气预报说今天是晴天，___突然下起了大雨。",
+    "answer": "没想到",
+    "accepted_answers": [
+     "没想到"
+    ],
+    "translation": "일기예보에서는 오늘 맑다고 했는데, 갑자기 큰비가 올 줄은 생각도 못했어요."
+   },
+   {
+    "sentence": "他平时不爱说话，___唱歌唱得这么好。",
+    "answer": "没想到",
+    "accepted_answers": [
+     "没想到"
+    ],
+    "translation": "그는 평소에 말을 잘 안 하는데, 노래를 이렇게 잘 부를 줄은 생각도 못했어요."
+   }
+  ],
+  "compose": {
+   "prompt": "친구가 요리를 잘 못한다고 했는데 맛있는 음식을 만들어 줘서 놀랐던 상황을 떠올리며, '생각지 못했다'는 뜻으로 중국어 문장을 한 문장 써 보세요.",
+   "model_answer": "没想到你做的菜这么好吃！"
+  }
+ },
+ {
+  "lang": "zh",
+  "level": "A2",
+  "position": 26,
+  "expression": "越来越",
+  "meaning": "점점 더",
+  "pos": "phrase",
+  "kind": "phrase",
+  "reading": "yuè lái yuè",
+  "grammar": {},
+  "sentences": [
+   {
+    "sentence": "天气___热了，我们都不想出门。",
+    "answer": "越来越",
+    "accepted_answers": [
+     "越来越"
+    ],
+    "translation": "날씨가 점점 더 더워져서 우리는 모두 외출하고 싶지 않아요."
+   },
+   {
+    "sentence": "他每天练习汉字，中文___好了。",
+    "answer": "越来越",
+    "accepted_answers": [
+     "越来越"
+    ],
+    "translation": "그는 매일 한자를 연습해서, 중국어가 점점 더 좋아졌어요."
+   },
+   {
+    "sentence": "我___喜欢这个城市了，这里的人很友好。",
+    "answer": "越来越",
+    "accepted_answers": [
+     "越来越"
+    ],
+    "translation": "이 도시가 점점 더 좋아져요. 여기 사람들이 친절하거든요."
+   },
+   {
+    "sentence": "最近手机上的广告___多，我有点烦。",
+    "answer": "越来越",
+    "accepted_answers": [
+     "越来越"
+    ],
+    "translation": "요즘 휴대폰 광고가 점점 더 많아져서 저는 좀 짜증이 나요."
+   },
+   {
+    "sentence": "这份工作___忙，我每天都要加班。",
+    "answer": "越来越",
+    "accepted_answers": [
+     "越来越"
+    ],
+    "translation": "이 일은 점점 더 바빠져서 저는 매일 야근을 해야 해요."
+   },
+   {
+    "sentence": "我的小弟弟___高了，去年还比我矮。",
+    "answer": "越来越",
+    "accepted_answers": [
+     "越来越"
+    ],
+    "translation": "제 남동생은 점점 더 키가 커져서, 작년에는 저보다 작았어요."
+   }
+  ],
+  "compose": {
+   "prompt": "요즘 중국어 실력이 계속 좋아지고 있다는 것을 중국인 친구에게 말하는 상황입니다. '점점 더'를 뜻하는 표현을 써서 중국어 문장을 한 문장 써 보세요.",
+   "model_answer": "我的中文越来越好了。"
+  }
+ },
+ {
+  "lang": "zh",
+  "level": "A2",
+  "position": 27,
+  "expression": "除了",
+  "meaning": "~을 제외하고",
+  "pos": "phrase",
+  "kind": "phrase",
+  "reading": "chúle",
+  "grammar": {},
+  "sentences": [
+   {
+    "sentence": "___星期天，我每天都上班。",
+    "answer": "除了",
+    "accepted_answers": [
+     "除了"
+    ],
+    "translation": "일요일을 제외하고 나는 매일 출근한다."
+   },
+   {
+    "sentence": "___我以外，大家都会说英语。",
+    "answer": "除了",
+    "accepted_answers": [
+     "除了"
+    ],
+    "translation": "나를 제외하고 모두 영어를 할 줄 안다."
+   },
+   {
+    "sentence": "___苹果，我还喜欢香蕉。",
+    "answer": "除了",
+    "accepted_answers": [
+     "除了"
+    ],
+    "translation": "사과 말고도 나는 바나나를 좋아한다."
+   },
+   {
+    "sentence": "___米饭，妈妈还做了一个汤。",
+    "answer": "除了",
+    "accepted_answers": [
+     "除了"
+    ],
+    "translation": "밥 말고도 엄마는 국도 한 가지 만드셨다."
+   },
+   {
+    "sentence": "___他，没有人知道这件事。",
+    "answer": "除了",
+    "accepted_answers": [
+     "除了"
+    ],
+    "translation": "그를 제외하고는 아무도 이 일을 모른다."
+   },
+   {
+    "sentence": "教室里___小王，大家都到了。",
+    "answer": "除了",
+    "accepted_answers": [
+     "除了"
+    ],
+    "translation": "교실에는 샤오왕을 제외하고 모두 도착했다."
+   }
+  ],
+  "compose": {
+   "prompt": "친구들과 주말 계획을 이야기하는데, 너만 빼고 모두 영화를 보러 간다고 말하는 상황을 중국어로 한 문장 써 보세요. '除了'를 사용하세요.",
+   "model_answer": "除了你，我们都去看电影。"
+  }
+ },
+ {
+  "lang": "zh",
+  "level": "A2",
+  "position": 28,
+  "expression": "马马虎虎",
+  "meaning": "그저 그렇다",
+  "pos": "idiom",
+  "kind": "idiom",
+  "reading": "mǎmǎhūhū",
+  "grammar": {},
+  "sentences": [
+   {
+    "sentence": "A：你身体好吗？B：___，还可以。",
+    "answer": "马马虎虎",
+    "accepted_answers": [
+     "马马虎虎"
+    ],
+    "translation": "A: 몸은 잘 지내? B: 그저 그래, 그럭저럭 괜찮아."
+   },
+   {
+    "sentence": "这家饭馆的菜___，不太好吃，也不难吃。",
+    "answer": "马马虎虎",
+    "accepted_answers": [
+     "马马虎虎"
+    ],
+    "translation": "이 식당의 음식은 그저 그래서, 별로 맛있지도 않고 맛없지도 않다."
+   },
+   {
+    "sentence": "我的汉语___，能简单地聊天。",
+    "answer": "马马虎虎",
+    "accepted_answers": [
+     "马马虎虎"
+    ],
+    "translation": "내 중국어는 그저 그래서, 간단한 대화는 할 수 있다."
+   },
+   {
+    "sentence": "这次考试的成绩___，不好也不坏。",
+    "answer": "马马虎虎",
+    "accepted_answers": [
+     "马马虎虎"
+    ],
+    "translation": "이번 시험 성적은 그저 그래서, 좋지도 나쁘지도 않다."
+   },
+   {
+    "sentence": "今天天气___，不冷也不热。",
+    "answer": "马马虎虎",
+    "accepted_answers": [
+     "马马虎虎"
+    ],
+    "translation": "오늘 날씨는 그저 그래서, 춥지도 덥지도 않다."
+   },
+   {
+    "sentence": "他做的蛋糕___，我觉得一般。",
+    "answer": "马马虎虎",
+    "accepted_answers": [
+     "马马虎虎"
+    ],
+    "translation": "그가 만든 케이크는 그저 그래서, 나는 평범하다고 생각한다."
+   }
+  ],
+  "compose": {
+   "prompt": "친구가 요즘 어떻게 지내냐고 물었을 때, 그저 그렇다고 대답하는 상황을 중국어로 한 문장 써 보세요.",
+   "model_answer": "最近过得马马虎虎。"
+  }
+ },
+ {
+  "lang": "zh",
+  "level": "A2",
+  "position": 29,
+  "expression": "一路平安",
+  "meaning": "가시는 길 평안하세요",
+  "pos": "idiom",
+  "kind": "idiom",
+  "reading": "yílù píng'ān",
+  "grammar": {},
+  "sentences": [
+   {
+    "sentence": "明天你回国，我祝你___！",
+    "answer": "一路平安",
+    "accepted_answers": [
+     "一路平安",
+     "一路顺风"
+    ],
+    "translation": "내일 네가 귀국하면, 가시는 길 평안하기를 빌어!"
+   },
+   {
+    "sentence": "爸爸要出差了，妈妈对他说：“___！”",
+    "answer": "一路平安",
+    "accepted_answers": [
+     "一路平安",
+     "一路顺风"
+    ],
+    "translation": "아빠가 출장을 가시자 엄마가 말했다. \"가시는 길 평안하세요!\""
+   },
+   {
+    "sentence": "朋友坐飞机去北京，我在机场对他说：“___。”",
+    "answer": "一路平安",
+    "accepted_answers": [
+     "一路平安",
+     "一路顺风"
+    ],
+    "translation": "친구가 비행기를 타고 베이징에 가서, 나는 공항에서 그에게 \"가시는 길 평안하길\"이라고 말했다."
+   },
+   {
+    "sentence": "老师要回老家了，学生们都说：“老师，___！”",
+    "answer": "一路平安",
+    "accepted_answers": [
+     "一路平安",
+     "一路顺风"
+    ],
+    "translation": "선생님이 고향에 내려가시게 되자 학생들이 모두 \"선생님, 가시는 길 평안하세요!\"라고 말했다."
+   },
+   {
+    "sentence": "我们在车站送别朋友，大家都说：“___！”",
+    "answer": "一路平安",
+    "accepted_answers": [
+     "一路平安",
+     "一路顺风"
+    ],
+    "translation": "우리는 역에서 친구를 배웅하며 모두 \"가는 길 평안하길!\"이라고 말했다."
+   },
+   {
+    "sentence": "他要去海外工作，临走前，我对他说：“___。”",
+    "answer": "一路平安",
+    "accepted_answers": [
+     "一路平安",
+     "一路顺风"
+    ],
+    "translation": "그가 해외로 일하러 떠나기 전에 나는 그에게 \"가는 길 평안하길\"이라고 말했다."
+   }
+  ],
+  "compose": {
+   "prompt": "친구가 기차를 타고 먼 곳으로 떠나는데, 가는 길이 평안하기를 바란다고 인사하는 상황을 중국어로 한 문장 써 보세요.",
+   "model_answer": "祝你坐火车一路平安！"
+  }
+ },
+ {
+  "lang": "zh",
+  "level": "B1",
+  "position": 0,
+  "expression": "经验",
+  "meaning": "경험",
+  "pos": "noun",
+  "kind": "word",
+  "reading": "jīngyàn",
+  "grammar": {},
+  "sentences": [
+   {
+    "sentence": "他很有工作___，大家都信任他。",
+    "answer": "经验",
+    "accepted_answers": [
+     "经验"
+    ],
+    "translation": "그는 업무 경험이 많아서 모두가 그를 신뢰한다."
+   },
+   {
+    "sentence": "这次留学的___很特别，我学到了很多。",
+    "answer": "经验",
+    "accepted_answers": [
+     "经验",
+     "经历"
+    ],
+    "translation": "이번 유학 경험은 특별했고, 나는 많은 것을 배웠다."
+   },
+   {
+    "sentence": "我想听听你的学习___，可以告诉我吗？",
+    "answer": "经验",
+    "accepted_answers": [
+     "经验"
+    ],
+    "translation": "너의 학습 경험을 듣고 싶은데, 말해 줄 수 있어?"
+   },
+   {
+    "sentence": "她在国外生活的___让她变得更加独立。",
+    "answer": "经验",
+    "accepted_answers": [
+     "经验",
+     "经历"
+    ],
+    "translation": "그녀가 외국에서 생활한 경험은 그녀를 더욱 독립적으로 만들었다."
+   },
+   {
+    "sentence": "我没有做饭的___，所以今天很紧张。",
+    "answer": "经验",
+    "accepted_answers": [
+     "经验"
+    ],
+    "translation": "나는 요리 경험이 없어서 오늘 많이 긴장했다."
+   },
+   {
+    "sentence": "这些失败的___对我们以后的工作很有帮助。",
+    "answer": "经验",
+    "accepted_answers": [
+     "经验"
+    ],
+    "translation": "이런 실패 경험은 우리의 앞으로의 업무에 매우 도움이 된다."
+   }
+  ],
+  "compose": {
+   "prompt": "외국에서 살아 본 경험이 있는 친구에게 그 경험이 어땠는지 묻고 싶을 때, '경험'을 사용해 중국어 문장 하나를 써 주세요.",
+   "model_answer": "你在国外生活的经验怎么样？"
+  }
+ },
+ {
+  "lang": "zh",
+  "level": "B1",
+  "position": 1,
+  "expression": "责任",
+  "meaning": "책임",
+  "pos": "noun",
+  "kind": "word",
+  "reading": "zérèn",
+  "grammar": {},
+  "sentences": [
+   {
+    "sentence": "照顾孩子是父母的___。",
+    "answer": "责任",
+    "accepted_answers": [
+     "责任"
+    ],
+    "translation": "아이를 돌보는 것은 부모의 책임이다."
+   },
+   {
+    "sentence": "我们都有保护环境的___。",
+    "answer": "责任",
+    "accepted_answers": [
+     "责任"
+    ],
+    "translation": "우리 모두에게는 환경을 보호할 책임이 있다."
+   },
+   {
+    "sentence": "他做错了事，就应该承担___。",
+    "answer": "责任",
+    "accepted_answers": [
+     "责任"
+    ],
+    "translation": "그는 잘못을 했으니 책임을 져야 한다."
+   },
+   {
+    "sentence": "老板把这个项目交给了我，我觉得压力和___都很大。",
+    "answer": "责任",
+    "accepted_answers": [
+     "责任"
+    ],
+    "translation": "사장님이 이 프로젝트를 나에게 맡겨서, 나는 부담과 책임이 모두 크다고 느낀다."
+   },
+   {
+    "sentence": "司机的___是保证乘客的安全。",
+    "answer": "责任",
+    "accepted_answers": [
+     "责任"
+    ],
+    "translation": "운전사의 책임은 승객의 안전을 지키는 것이다."
+   },
+   {
+    "sentence": "出了问题，大家都不想负___。",
+    "answer": "责任",
+    "accepted_answers": [
+     "责任"
+    ],
+    "translation": "문제가 생기자 모두 책임지려 하지 않는다."
+   }
+  ],
+  "compose": {
+   "prompt": "팀 프로젝트에서 실수가 생겼을 때 누가 책임을 져야 하는지 말하는 상황을 떠올리며, '책임'을 사용해 중국어 문장 하나를 쓰세요.",
+   "model_answer": "这次失误是我的责任，我会负责改正。"
+  }
+ },
+ {
+  "lang": "zh",
+  "level": "B1",
+  "position": 2,
+  "expression": "压力",
+  "meaning": "스트레스",
+  "pos": "noun",
+  "kind": "word",
+  "reading": "yālì",
+  "grammar": {},
+  "sentences": [
+   {
+    "sentence": "考试前，我感到很大的___。",
+    "answer": "压力",
+    "accepted_answers": [
+     "压力"
+    ],
+    "translation": "시험 전에 나는 스트레스를 많이 느꼈다."
+   },
+   {
+    "sentence": "工作太多，我觉得很有___。",
+    "answer": "压力",
+    "accepted_answers": [
+     "压力"
+    ],
+    "translation": "일이 너무 많아서 나는 스트레스를 받는다."
+   },
+   {
+    "sentence": "运动可以帮助减轻___。",
+    "answer": "压力",
+    "accepted_answers": [
+     "压力"
+    ],
+    "translation": "운동은 스트레스를 줄이는 데 도움이 된다."
+   },
+   {
+    "sentence": "他每天都面对很大的工作___。",
+    "answer": "压力",
+    "accepted_answers": [
+     "压力"
+    ],
+    "translation": "그는 매일 큰 업무 스트레스를 마주한다."
+   },
+   {
+    "sentence": "父母对我的期望太高，我有点儿受不了这种___。",
+    "answer": "压力",
+    "accepted_answers": [
+     "压力"
+    ],
+    "translation": "부모님의 기대가 너무 높아서 나는 이런 스트레스를 견디기 힘들다."
+   },
+   {
+    "sentence": "这个城市的生活___很大，大家都很累。",
+    "answer": "压力",
+    "accepted_answers": [
+     "压力"
+    ],
+    "translation": "이 도시의 생활 스트레스는 커서 모두들 지쳐 있다."
+   }
+  ],
+  "compose": {
+   "prompt": "요즘 일이 많아 지친 친구에게 스트레스를 줄이는 방법을 제안하는 상황을 떠올리며, '스트레스(压力)'를 사용해 중국어 문장 하나를 쓰세요.",
+   "model_answer": "你压力太大了，要不要先休息一下？"
+  }
+ },
+ {
+  "lang": "zh",
+  "level": "B1",
+  "position": 3,
+  "expression": "优点",
+  "meaning": "장점",
+  "pos": "noun",
+  "kind": "word",
+  "reading": "yōudiǎn",
+  "grammar": {},
+  "sentences": [
+   {
+    "sentence": "他的___是很认真。",
+    "answer": "优点",
+    "accepted_answers": [
+     "优点",
+     "长处"
+    ],
+    "translation": "그의 장점은 아주 성실하다는 것이다."
+   },
+   {
+    "sentence": "这个手机的___是电池很长。",
+    "answer": "优点",
+    "accepted_answers": [
+     "优点"
+    ],
+    "translation": "이 휴대폰의 장점은 배터리가 오래간다는 것이다."
+   },
+   {
+    "sentence": "你觉得自己有什么___？",
+    "answer": "优点",
+    "accepted_answers": [
+     "优点",
+     "长处"
+    ],
+    "translation": "너는 자신에게 어떤 장점이 있다고 생각하니?"
+   },
+   {
+    "sentence": "这家饭馆的___是便宜又好吃。",
+    "answer": "优点",
+    "accepted_answers": [
+     "优点"
+    ],
+    "translation": "이 식당의 장점은 싸고 맛있다는 것이다."
+   },
+   {
+    "sentence": "虽然她有点内向，但是她的___是很有耐心。",
+    "answer": "优点",
+    "accepted_answers": [
+     "优点",
+     "长处"
+    ],
+    "translation": "그녀는 조금 내성적이지만, 그녀의 장점은 참을성이 많다는 것이다."
+   },
+   {
+    "sentence": "坐地铁有很多___，比如不堵车。",
+    "answer": "优点",
+    "accepted_answers": [
+     "优点"
+    ],
+    "translation": "지하철을 타면 장점이 많다. 예를 들어 차가 막히지 않는다."
+   }
+  ],
+  "compose": {
+   "prompt": "친구가 새로 산 노트북의 장점을 물어볼 때, 노트북의 장점을 설명하는 중국어 문장을 한 개 써 보세요.",
+   "model_answer": "这台电脑的优点是轻，而且速度很快。"
+  }
+ },
+ {
+  "lang": "zh",
+  "level": "B1",
+  "position": 4,
+  "expression": "态度",
+  "meaning": "태도",
+  "pos": "noun",
+  "kind": "word",
+  "reading": "tàidu",
+  "grammar": {},
+  "sentences": [
+   {
+    "sentence": "老师的___很好，我们都很喜欢他。",
+    "answer": "态度",
+    "accepted_answers": [
+     "态度"
+    ],
+    "translation": "선생님의 태도가 좋아서 우리는 모두 그를 좋아한다."
+   },
+   {
+    "sentence": "他对工作的___很认真。",
+    "answer": "态度",
+    "accepted_answers": [
+     "态度"
+    ],
+    "translation": "그는 일에 대한 태도가 아주 성실하다."
+   },
+   {
+    "sentence": "请你用好一点的___跟客人说话。",
+    "answer": "态度",
+    "accepted_answers": [
+     "态度"
+    ],
+    "translation": "손님에게 조금 더 좋은 태도로 말해 주세요."
+   },
+   {
+    "sentence": "遇到问题的时候，我们应该有积极的___。",
+    "answer": "态度",
+    "accepted_answers": [
+     "态度"
+    ],
+    "translation": "문제에 부딪혔을 때 우리는 적극적인 태도를 가져야 한다."
+   },
+   {
+    "sentence": "妈妈耐心的___让我很感动。",
+    "answer": "态度",
+    "accepted_answers": [
+     "态度"
+    ],
+    "translation": "엄마의 참을성 있는 태도가 나를 많이 감동시켰다."
+   },
+   {
+    "sentence": "对不起，我刚才的___不好，请你原谅。",
+    "answer": "态度",
+    "accepted_answers": [
+     "态度"
+    ],
+    "translation": "미안해요, 제가 아까 태도가 좋지 않았어요. 용서해 주세요."
+   }
+  ],
+  "compose": {
+   "prompt": "선생님이 숙제를 자주 잊는 학생에게 말하는 상황입니다. 학생의 태도가 중요하다고 말하는 중국어 문장을 한 개 써 보세요.",
+   "model_answer": "学习的时候，认真的态度很重要。"
+  }
+ },
+ {
+  "lang": "zh",
+  "level": "B1",
+  "position": 5,
+  "expression": "避免",
+  "meaning": "피하다",
+  "pos": "verb",
+  "kind": "word",
+  "reading": "bìmiǎn",
+  "grammar": {},
+  "sentences": [
+   {
+    "sentence": "为了___堵车，我们早点出发吧。",
+    "answer": "避免",
+    "accepted_answers": [
+     "避免"
+    ],
+    "translation": "차가 막히는 것을 피하기 위해 우리 일찍 출발하자."
+   },
+   {
+    "sentence": "我们要___浪费水。",
+    "answer": "避免",
+    "accepted_answers": [
+     "避免"
+    ],
+    "translation": "우리는 물을 낭비하는 것을 피해야 한다."
+   },
+   {
+    "sentence": "开车的时候要小心，以___发生事故。",
+    "answer": "避免",
+    "accepted_answers": [
+     "避免"
+    ],
+    "translation": "운전할 때는 조심해서 사고가 나는 것을 피해야 한다."
+   },
+   {
+    "sentence": "他一直在___和前女友见面。",
+    "answer": "避免",
+    "accepted_answers": [
+     "避免"
+    ],
+    "translation": "그는 전 여자친구와 만나는 것을 계속 피하고 있다."
+   },
+   {
+    "sentence": "为了___感冒，冬天要多穿衣服。",
+    "answer": "避免",
+    "accepted_answers": [
+     "避免"
+    ],
+    "translation": "감기에 걸리지 않도록 겨울에는 옷을 많이 입어야 한다."
+   },
+   {
+    "sentence": "吃饭的时候，我们尽量___谈工作。",
+    "answer": "避免",
+    "accepted_answers": [
+     "避免"
+    ],
+    "translation": "밥을 먹을 때 우리는 가능한 한 일 이야기를 피하자."
+   }
+  ],
+  "compose": {
+   "prompt": "친구가 늦잠을 자서 지각할까 봐 걱정하는 상황입니다. 지각을 피하려고 일찍 일어나겠다고 말하는 중국어 문장을 한 개 써 보세요.",
+   "model_answer": "为了避免迟到，我明天要早点起床。"
+  }
+ },
+ {
+  "lang": "zh",
+  "level": "B1",
+  "position": 6,
+  "expression": "放弃",
+  "meaning": "포기하다",
+  "pos": "verb",
+  "kind": "word",
+  "reading": "fàngqì",
+  "grammar": {},
+  "sentences": [
+   {
+    "sentence": "这道题太难了，我们不要___。",
+    "answer": "放弃",
+    "accepted_answers": [
+     "放弃"
+    ],
+    "translation": "이 문제는 너무 어려워, 우리 포기하지 말자."
+   },
+   {
+    "sentence": "他跑了一半就___了。",
+    "answer": "放弃",
+    "accepted_answers": [
+     "放弃"
+    ],
+    "translation": "그는 반쯤 달리다가 포기해 버렸다."
+   },
+   {
+    "sentence": "比赛虽然输了，但他没有___。",
+    "answer": "放弃",
+    "accepted_answers": [
+     "放弃"
+    ],
+    "translation": "시합에서 졌지만 그는 포기하지 않았다."
+   },
+   {
+    "sentence": "妈妈说，遇到困难不能轻易___。",
+    "answer": "放弃",
+    "accepted_answers": [
+     "放弃"
+    ],
+    "translation": "엄마는 어려움을 만나도 쉽게 포기하면 안 된다고 말씀하셨다."
+   },
+   {
+    "sentence": "我从来没有___过学习汉语。",
+    "answer": "放弃",
+    "accepted_answers": [
+     "放弃"
+    ],
+    "translation": "나는 중국어 공부를 한 번도 포기한 적이 없다."
+   },
+   {
+    "sentence": "这个工作很有意思，我不想___。",
+    "answer": "放弃",
+    "accepted_answers": [
+     "放弃"
+    ],
+    "translation": "이 일은 정말 재미있어서, 나는 포기하고 싶지 않다."
+   }
+  ],
+  "compose": {
+   "prompt": "친구가 어려운 일 때문에 그만두려 할 때, '포기하다'를 사용해 포기하지 말라고 격려하는 문장을 써 보세요.",
+   "model_answer": "你再努力一下，不要放弃！"
+  }
+ },
+ {
+  "lang": "zh",
+  "level": "B1",
+  "position": 7,
+  "expression": "拒绝",
+  "meaning": "거절하다",
+  "pos": "verb",
+  "kind": "word",
+  "reading": "jùjué",
+  "grammar": {},
+  "sentences": [
+   {
+    "sentence": "那天我有事，所以___了他的邀请。",
+    "answer": "拒绝",
+    "accepted_answers": [
+     "拒绝"
+    ],
+    "translation": "그날 나는 일이 있어서 그의 초대를 거절했다."
+   },
+   {
+    "sentence": "他不想参加，直接就___了。",
+    "answer": "拒绝",
+    "accepted_answers": [
+     "拒绝"
+    ],
+    "translation": "그는 참가하고 싶지 않아서 바로 거절했다."
+   },
+   {
+    "sentence": "她礼貌地___了我的帮助。",
+    "answer": "拒绝",
+    "accepted_answers": [
+     "拒绝"
+    ],
+    "translation": "그녀는 예의 바르게 내 도움을 거절했다."
+   },
+   {
+    "sentence": "老师___了学生的请假申请。",
+    "answer": "拒绝",
+    "accepted_answers": [
+     "拒绝"
+    ],
+    "translation": "선생님은 학생의 휴가 신청을 거절하셨다."
+   },
+   {
+    "sentence": "东西已经用过了，商店___了退款。",
+    "answer": "拒绝",
+    "accepted_answers": [
+     "拒绝"
+    ],
+    "translation": "물건을 이미 써서 가게는 환불을 거절했다."
+   },
+   {
+    "sentence": "对不起，我不能答应你，只能___你的请求。",
+    "answer": "拒绝",
+    "accepted_answers": [
+     "拒绝"
+    ],
+    "translation": "미안하지만 당신의 부탁을 들어줄 수 없어서 거절할 수밖에 없어요."
+   }
+  ],
+  "compose": {
+   "prompt": "친구가 돈을 빌려 달라고 부탁했는데 거절해야 할 때, '거절하다'를 사용해 정중하게 거절하는 문장을 써 보세요.",
+   "model_answer": "很抱歉，我不得不拒绝你的请求。"
+  }
+ },
+ {
+  "lang": "zh",
+  "level": "B1",
+  "position": 8,
+  "expression": "坚持",
+  "meaning": "꾸준히 하다",
+  "pos": "verb",
+  "kind": "word",
+  "reading": "jiānchí",
+  "grammar": {},
+  "sentences": [
+   {
+    "sentence": "他每天早上都___跑步，已经一年了。",
+    "answer": "坚持",
+    "accepted_answers": [
+     "坚持"
+    ],
+    "translation": "그는 매일 아침 꾸준히 달리기를 하고 있고, 벌써 1년이 되었다."
+   },
+   {
+    "sentence": "我们班___每天读中文半小时，已经三个月了。",
+    "answer": "坚持",
+    "accepted_answers": [
+     "坚持"
+    ],
+    "translation": "우리 반은 매일 중국어를 30분씩 꾸준히 읽고 있고, 벌써 3개월이 되었다."
+   },
+   {
+    "sentence": "她每天___练琴，手指都变得很有力。",
+    "answer": "坚持",
+    "accepted_answers": [
+     "坚持"
+    ],
+    "translation": "그녀는 매일 꾸준히 피아노를 연습해서 손가락에 힘이 많이 생겼다."
+   },
+   {
+    "sentence": "虽然很累，但我们还要___下去。",
+    "answer": "坚持",
+    "accepted_answers": [
+     "坚持"
+    ],
+    "translation": "많이 피곤하지만 우리는 그래도 계속 꾸준히 해 나가야 한다."
+   },
+   {
+    "sentence": "学习外语需要长时间___。",
+    "answer": "坚持",
+    "accepted_answers": [
+     "坚持"
+    ],
+    "translation": "외국어를 배우려면 오랜 시간 꾸준히 하는 것이 필요하다."
+   },
+   {
+    "sentence": "减肥很难，但是只要___运动，身体就会变好。",
+    "answer": "坚持",
+    "accepted_answers": [
+     "坚持"
+    ],
+    "translation": "다이어트는 어렵지만 운동을 꾸준히 하기만 하면 몸이 좋아진다."
+   }
+  ],
+  "compose": {
+   "prompt": "매일 운동을 꾸준히 하는 친구를 칭찬하고 싶을 때, '꾸준히 하다'를 사용해 칭찬하는 문장을 써 보세요.",
+   "model_answer": "你每天都坚持运动，真了不起！"
+  }
+ },
+ {
+  "lang": "zh",
+  "level": "B1",
+  "position": 9,
+  "expression": "适应",
+  "meaning": "적응하다",
+  "pos": "verb",
+  "kind": "word",
+  "reading": "shìyìng",
+  "grammar": {},
+  "sentences": [
+   {
+    "sentence": "他刚到北京，还不太___这里的生活。",
+    "answer": "适应",
+    "accepted_answers": [
+     "适应"
+    ],
+    "translation": "그는 막 베이징에 도착해서 아직 이곳 생활에 잘 적응하지 못했다."
+   },
+   {
+    "sentence": "孩子上了幼儿园以后，很快就___了新环境。",
+    "answer": "适应",
+    "accepted_answers": [
+     "适应"
+    ],
+    "translation": "아이는 유치원에 다닌 후 금방 새 환경에 적응했다."
+   },
+   {
+    "sentence": "夏天到了，他很快就___了南方的湿热天气。",
+    "answer": "适应",
+    "accepted_answers": [
+     "适应"
+    ],
+    "translation": "여름이 되자 그는 남방의 습하고 더운 날씨에 금방 적응했다."
+   },
+   {
+    "sentence": "公司要求员工尽快___新的工作流程。",
+    "answer": "适应",
+    "accepted_answers": [
+     "适应"
+    ],
+    "translation": "회사는 직원들이 새로운 업무 절차에 빨리 적응하기를 요구한다."
+   },
+   {
+    "sentence": "新老师很严格，学生们一时还不能___他的教学方法。",
+    "answer": "适应",
+    "accepted_answers": [
+     "适应"
+    ],
+    "translation": "새 선생님은 매우 엄격해서 학생들은 한동안 그의 교수법에 적응하지 못한다."
+   },
+   {
+    "sentence": "她在国外生活了五年，早已___了那里的饮食习惯。",
+    "answer": "适应",
+    "accepted_answers": [
+     "适应"
+    ],
+    "translation": "그녀는 외국에서 5년을 살아서 그곳의 식습관에 이미 적응했다."
+   }
+  ],
+  "compose": {
+   "prompt": "새로운 도시로 이사 간 친구가 아직 생활에 익숙하지 않다는 상황을 떠올리며, '적응하다'를 사용해 중국어 문장을 한 개 써 보세요.",
+   "model_answer": "我朋友搬到上海以后，还在慢慢适应这里的生活。"
+  }
+ },
+ {
+  "lang": "zh",
+  "level": "B1",
+  "position": 10,
+  "expression": "后悔",
+  "meaning": "후회하다",
+  "pos": "verb",
+  "kind": "word",
+  "reading": "hòuhuǐ",
+  "grammar": {},
+  "sentences": [
+   {
+    "sentence": "我昨天没听妈妈的话，现在很___。",
+    "answer": "后悔",
+    "accepted_answers": [
+     "后悔"
+    ],
+    "translation": "나는 어제 엄마 말을 듣지 않아서 지금 매우 후회한다."
+   },
+   {
+    "sentence": "他___没有好好学习英语，现在找工作很难。",
+    "answer": "后悔",
+    "accepted_answers": [
+     "后悔"
+    ],
+    "translation": "그는 영어를 열심히 공부하지 않은 것을 후회하는데, 지금 일자리 찾기가 어렵다."
+   },
+   {
+    "sentence": "我___买了那件太贵的衣服，现在钱不够用了。",
+    "answer": "后悔",
+    "accepted_answers": [
+     "后悔"
+    ],
+    "translation": "나는 그 너무 비싼 옷을 산 것이 후회된다. 지금 돈이 모자라다."
+   },
+   {
+    "sentence": "我昨天没有去参加朋友的生日聚会，现在很___。",
+    "answer": "后悔",
+    "accepted_answers": [
+     "后悔"
+    ],
+    "translation": "나는 어제 친구의 생일 모임에 가지 않아서 지금 후회된다."
+   },
+   {
+    "sentence": "你不要做了错事以后才___，应该早点想清楚。",
+    "answer": "后悔",
+    "accepted_answers": [
+     "后悔"
+    ],
+    "translation": "잘못을 저지른 뒤에야 후회하지 말고, 미리 잘 생각해야 한다."
+   },
+   {
+    "sentence": "我那天忘了带伞，淋成了落汤鸡，真___。",
+    "answer": "后悔",
+    "accepted_answers": [
+     "懊悔"
+    ],
+    "translation": "나는 그날 우산을 깜빡하고 안 가져가서 비에 홀딱 젖었고, 정말 후회했다."
+   }
+  ],
+  "compose": {
+   "prompt": "어제 늦잠을 자서 중요한 약속에 늦었다는 상황을 떠올리며, '후회하다'를 사용해 중국어 문장을 한 개 써 보세요.",
+   "model_answer": "我昨天睡过头了，错过了重要的约会，很后悔。"
+  }
+ },
+ {
+  "lang": "zh",
+  "level": "B1",
+  "position": 11,
+  "expression": "提高",
+  "meaning": "높이다",
+  "pos": "verb",
+  "kind": "word",
+  "reading": "tígāo",
+  "grammar": {},
+  "sentences": [
+   {
+    "sentence": "多听多说，可以___你的汉语水平。",
+    "answer": "提高",
+    "accepted_answers": [
+     "提高"
+    ],
+    "translation": "많이 듣고 많이 말하면 너의 중국어 실력을 높일 수 있다."
+   },
+   {
+    "sentence": "为了___成绩，他每天都学习两个小时。",
+    "answer": "提高",
+    "accepted_answers": [
+     "提高"
+    ],
+    "translation": "성적을 올리기 위해 그는 매일 두 시간씩 공부한다."
+   },
+   {
+    "sentence": "每天运动，可以___身体的抵抗力。",
+    "answer": "提高",
+    "accepted_answers": [
+     "提高"
+    ],
+    "translation": "매일 운동하면 몸의 저항력을 높일 수 있다."
+   },
+   {
+    "sentence": "老师说，多读书可以___我们的阅读能力。",
+    "answer": "提高",
+    "accepted_answers": [
+     "提高"
+    ],
+    "translation": "선생님은 책을 많이 읽으면 우리의 독해 능력을 높일 수 있다고 말씀하셨다."
+   },
+   {
+    "sentence": "这家超市最近___了一些商品的价格，大家都觉得贵了。",
+    "answer": "提高",
+    "accepted_answers": [
+     "提高"
+    ],
+    "translation": "이 마트는 최근 일부 상품의 가격을 올려서 모두 비싸졌다고 느낀다."
+   },
+   {
+    "sentence": "公司想办法___员工的工作效率，让大家更轻松。",
+    "answer": "提高",
+    "accepted_answers": [
+     "提高"
+    ],
+    "translation": "회사는 직원들의 업무 효율을 높일 방법을 찾고 있어서 모두가 더 편해지도록 한다."
+   }
+  ],
+  "compose": {
+   "prompt": "중국어 발음 실력을 더 좋게 만들고 싶은 자신의 목표를 떠올리며, '높이다(향상시키다)'를 사용해 중국어 문장을 한 개 써 보세요.",
+   "model_answer": "我想通过每天练习发音，提高我的汉语口语水平。"
+  }
+ },
+ {
+  "lang": "zh",
+  "level": "B1",
+  "position": 12,
+  "expression": "骄傲",
+  "meaning": "자랑스럽다",
+  "pos": "adjective",
+  "kind": "word",
+  "reading": "jiāo'ào",
+  "grammar": {},
+  "sentences": [
+   {
+    "sentence": "我的女儿考上了大学，我很___。",
+    "answer": "骄傲",
+    "accepted_answers": [
+     "自豪"
+    ],
+    "translation": "우리 딸이 대학에 합격해서 나는 정말 자랑스럽다."
+   },
+   {
+    "sentence": "他是我的好朋友，我为他感到___。",
+    "answer": "骄傲",
+    "accepted_answers": [
+     "自豪"
+    ],
+    "translation": "그는 나의 좋은 친구라서, 나는 그가 자랑스럽다."
+   },
+   {
+    "sentence": "老师看着毕业的学生，非常___。",
+    "answer": "骄傲",
+    "accepted_answers": [
+     "自豪"
+    ],
+    "translation": "선생님은 졸업하는 학생들을 보며 매우 자랑스러워하신다."
+   },
+   {
+    "sentence": "她用中文演讲，大家都为她感到___。",
+    "answer": "骄傲",
+    "accepted_answers": [
+     "自豪"
+    ],
+    "translation": "그녀가 중국어로 연설해서 모두가 그녀를 자랑스러워한다."
+   },
+   {
+    "sentence": "这次比赛我们队拿了第一名，爸爸对我们很___。",
+    "answer": "骄傲",
+    "accepted_answers": [
+     "自豪"
+    ],
+    "translation": "이번 시합에서 우리 팀이 1등을 해서, 아빠는 우리가 매우 자랑스러우시다."
+   },
+   {
+    "sentence": "妈妈为儿子能帮助别人而感到___。",
+    "answer": "骄傲",
+    "accepted_answers": [
+     "自豪"
+    ],
+    "translation": "엄마는 아들이 다른 사람을 도울 수 있어서 자랑스러워하신다."
+   }
+  ],
+  "compose": {
+   "prompt": "자신이나 가까운 사람이 무언가를 잘해서 자랑스러웠던 상황을 떠올리고, '자랑스럽다'의 뜻을 가진 표현을 써서 중국어 문장을 하나 써 보세요.",
+   "model_answer": "我为我的朋友感到骄傲，她终于实现了自己的梦想。"
+  }
+ },
+ {
+  "lang": "zh",
+  "level": "B1",
+  "position": 13,
+  "expression": "失望",
+  "meaning": "실망하다",
+  "pos": "adjective",
+  "kind": "word",
+  "reading": "shīwàng",
+  "grammar": {},
+  "sentences": [
+   {
+    "sentence": "考试没考好，他很___。",
+    "answer": "失望",
+    "accepted_answers": [],
+    "translation": "시험을 잘 보지 못해서 그는 실망했다."
+   },
+   {
+    "sentence": "电影太无聊了，我有点___。",
+    "answer": "失望",
+    "accepted_answers": [],
+    "translation": "영화가 너무 지루해서 나는 조금 실망했다."
+   },
+   {
+    "sentence": "我对这家餐厅很___，菜又冷又贵。",
+    "answer": "失望",
+    "accepted_answers": [],
+    "translation": "음식은 차갑고 비싸서, 나는 이 식당에 매우 실망했다."
+   },
+   {
+    "sentence": "她等了很久，朋友却没来，她非常___。",
+    "answer": "失望",
+    "accepted_answers": [],
+    "translation": "그녀는 오랫동안 기다렸지만 친구가 오지 않아서 매우 실망했다."
+   },
+   {
+    "sentence": "我本来以为能买到票，结果票都卖完了，大家都很___。",
+    "answer": "失望",
+    "accepted_answers": [],
+    "translation": "표를 살 수 있다고 생각했는데 표가 모두 매진되어서 모두 실망했다."
+   },
+   {
+    "sentence": "老师___地看着那个没有完成作业的学生。",
+    "answer": "失望",
+    "accepted_answers": [],
+    "translation": "선생님은 숙제를 끝내지 못한 그 학생을 실망스럽게 바라보셨다."
+   }
+  ],
+  "compose": {
+   "prompt": "기대했던 일이 잘 되지 않아서 마음이 상했던 상황을 떠올리고, '실망하다'의 뜻을 가진 표현을 써서 중국어 문장을 하나 써 보세요.",
+   "model_answer": "我等了他一个小时，他却没有来，我很失望。"
+  }
+ },
+ {
+  "lang": "zh",
+  "level": "B1",
+  "position": 14,
+  "expression": "详细",
+  "meaning": "상세하다",
+  "pos": "adjective",
+  "kind": "word",
+  "reading": "xiángxì",
+  "grammar": {},
+  "sentences": [
+   {
+    "sentence": "这份说明书写得很___，连怎么安装都有图。",
+    "answer": "详细",
+    "accepted_answers": [],
+    "translation": "이 설명서는 아주 상세하게 쓰여 있어서 설치 방법까지 그림이 있다."
+   },
+   {
+    "sentence": "请你把路线___地告诉我。",
+    "answer": "详细",
+    "accepted_answers": [
+     "详细的"
+    ],
+    "translation": "나에게 길을 상세하게 알려 주세요."
+   },
+   {
+    "sentence": "医生___地解释了病情。",
+    "answer": "详细",
+    "accepted_answers": [],
+    "translation": "의사는 병의 상태를 상세하게 설명해 주었다."
+   },
+   {
+    "sentence": "我们需要一份___的报告，包括所有数据。",
+    "answer": "详细",
+    "accepted_answers": [],
+    "translation": "우리는 모든 데이터를 포함한 상세한 보고서가 필요하다."
+   },
+   {
+    "sentence": "导游___地介绍了这座城市的历史。",
+    "answer": "详细",
+    "accepted_answers": [],
+    "translation": "가이드는 이 도시의 역사를 상세하게 소개했다."
+   },
+   {
+    "sentence": "这个菜谱写得很___，一步一步都有照片。",
+    "answer": "详细",
+    "accepted_answers": [],
+    "translation": "이 요리법은 아주 상세하게 적혀 있어서, 단계마다 사진이 있습니다."
+   }
+  ],
+  "compose": {
+   "prompt": "누군가에게 어떤 일의 순서나 내용을 자세히 설명해야 했던 상황을 떠올리고, '상세하다'의 뜻을 가진 표현을 써서 중국어 문장을 하나 써 보세요.",
+   "model_answer": "这份报告写得很详细，每个步骤都有说明。"
+  }
+ },
+ {
+  "lang": "zh",
+  "level": "B1",
+  "position": 15,
+  "expression": "可靠",
+  "meaning": "믿을 만하다",
+  "pos": "adjective",
+  "kind": "word",
+  "reading": "kěkào",
+  "grammar": {},
+  "sentences": [
+   {
+    "sentence": "他是一个很___的朋友，有事总会帮我。",
+    "answer": "可靠",
+    "accepted_answers": [
+     "可靠"
+    ],
+    "translation": "그는 믿을 만한 친구라서 일이 생기면 늘 나를 도와준다."
+   },
+   {
+    "sentence": "这家超市的水果很新鲜，我一直在这里买，因为它很___。",
+    "answer": "可靠",
+    "accepted_answers": [
+     "可靠"
+    ],
+    "translation": "이 슈퍼마켓은 과일이 신선하고 믿을 만해서 나는 계속 여기서 산다."
+   },
+   {
+    "sentence": "这个软件很___，用了一年都没有出过问题。",
+    "answer": "可靠",
+    "accepted_answers": [
+     "可靠"
+    ],
+    "translation": "이 소프트웨어는 믿을 만해서 1년을 써도 문제가 한 번도 없었다."
+   },
+   {
+    "sentence": "我觉得他的话不太___，你最好再确认一下。",
+    "answer": "可靠",
+    "accepted_answers": [
+     "可靠"
+    ],
+    "translation": "나는 그의 말이 별로 믿을 만하지 않은 것 같으니 다시 확인해 보는 게 좋겠다."
+   },
+   {
+    "sentence": "这个消息的来源不太___，我们先不要相信。",
+    "answer": "可靠",
+    "accepted_answers": [
+     "可靠"
+    ],
+    "translation": "이 소식의 출처가 그다지 믿을 만하지 않으니 일단 믿지 말자."
+   },
+   {
+    "sentence": "这位医生经验丰富，治疗方法也很___。",
+    "answer": "可靠",
+    "accepted_answers": [
+     "可靠"
+    ],
+    "translation": "이 의사는 경험이 풍부하고 치료 방법도 믿을 만하다."
+   }
+  ],
+  "compose": {
+   "prompt": "친구가 어떤 사람을 믿을 만하다고 소개하고 싶은 상황입니다. '可靠'를 사용해서 중국어 문장 하나를 써 보세요.",
+   "model_answer": "我的同事小李工作认真，很可靠。"
+  }
+ },
+ {
+  "lang": "zh",
+  "level": "B1",
+  "position": 16,
+  "expression": "到底",
+  "meaning": "도대체",
+  "pos": "adverb",
+  "kind": "word",
+  "reading": "dàodǐ",
+  "grammar": {},
+  "sentences": [
+   {
+    "sentence": "你___想要什么？请说清楚一点。",
+    "answer": "到底",
+    "accepted_answers": [
+     "到底"
+    ],
+    "translation": "너는 도대체 무엇을 원하는 거야? 좀 분명하게 말해 줘."
+   },
+   {
+    "sentence": "我等了你半个小时，你___还来不来？",
+    "answer": "到底",
+    "accepted_answers": [
+     "到底"
+    ],
+    "translation": "30분이나 기다렸는데 너 도대체 올 거야 안 올 거야?"
+   },
+   {
+    "sentence": "这件事___是谁做的？我们必须查清楚。",
+    "answer": "到底",
+    "accepted_answers": [
+     "到底"
+    ],
+    "translation": "이 일은 도대체 누가 한 거지? 우리는 반드시 확실히 조사해야 한다."
+   },
+   {
+    "sentence": "他一会儿说去，一会儿说不去，___是什么意思？",
+    "answer": "到底",
+    "accepted_answers": [
+     "到底"
+    ],
+    "translation": "그는 갔다가 안 갔다가 하는데, 도대체 무슨 뜻이야?"
+   },
+   {
+    "sentence": "你___同不同意？给我一个明确的答复。",
+    "answer": "到底",
+    "accepted_answers": [
+     "到底"
+    ],
+    "translation": "너 도대체 동의하는 거야 안 하는 거야? 나에게 분명한 답을 줘."
+   },
+   {
+    "sentence": "这个问题太复杂了，我___该怎么解决呢？",
+    "answer": "到底",
+    "accepted_answers": [
+     "到底"
+    ],
+    "translation": "이 문제는 너무 복잡해. 도대체 어떻게 해결해야 하지?"
+   }
+  ],
+  "compose": {
+   "prompt": "친구가 계속 약속을 바꿔서 답답한 상황입니다. '到底'를 사용해서 도대체 어떻게 할 거냐고 묻는 중국어 문장 하나를 써 보세요.",
+   "model_answer": "你到底什么时候决定？我们都在等你。"
+  }
+ },
+ {
+  "lang": "zh",
+  "level": "B1",
+  "position": 17,
+  "expression": "至少",
+  "meaning": "적어도",
+  "pos": "adverb",
+  "kind": "word",
+  "reading": "zhìshǎo",
+  "grammar": {},
+  "sentences": [
+   {
+    "sentence": "每天___要喝八杯水，对身体很好。",
+    "answer": "至少",
+    "accepted_answers": [
+     "至少",
+     "起码"
+    ],
+    "translation": "매일 적어도 물 여덟 잔은 마셔야 몸에 좋다."
+   },
+   {
+    "sentence": "这次旅行___要三天，所以你要请三天假。",
+    "answer": "至少",
+    "accepted_answers": [
+     "至少"
+    ],
+    "translation": "이번 여행은 적어도 3일은 걸리니까 3일 휴가를 신청해야 한다."
+   },
+   {
+    "sentence": "这个房间___有二十平方米，住两个人很宽敞。",
+    "answer": "至少",
+    "accepted_answers": [
+     "至少"
+    ],
+    "translation": "이 방은 적어도 20제곱미터는 되어서 두 명이 살기에 넓다."
+   },
+   {
+    "sentence": "报名这个比赛，___需要三个人一起参加。",
+    "answer": "至少",
+    "accepted_answers": [
+     "至少"
+    ],
+    "translation": "이 대회에 신청하려면 적어도 세 명이 함께 참가해야 한다."
+   },
+   {
+    "sentence": "他___会说三种语言，所以工作的时候很方便。",
+    "answer": "至少",
+    "accepted_answers": [
+     "至少"
+    ],
+    "translation": "그는 적어도 세 가지 언어를 할 줄 알아서 일할 때 편리하다."
+   },
+   {
+    "sentence": "我们___要提前半个小时到车站，不然可能赶不上车。",
+    "answer": "至少",
+    "accepted_answers": [
+     "至少",
+     "起码"
+    ],
+    "translation": "우리는 적어도 30분 전에는 역에 도착해야 한다. 그렇지 않으면 기차를 놓칠 수도 있다."
+   }
+  ],
+  "compose": {
+   "prompt": "친구에게 다음 주 모임에 최소한 몇 분 일찍 와야 하는지 알려 주는 상황입니다. '至少'를 사용해서 중국어 문장 하나를 써 주세요.",
+   "model_answer": "下周的聚会你至少要提前十分钟到。"
+  }
+ },
+ {
+  "lang": "zh",
+  "level": "B1",
+  "position": 18,
+  "expression": "尤其",
+  "meaning": "특히",
+  "pos": "adverb",
+  "kind": "word",
+  "reading": "yóuqí",
+  "grammar": {},
+  "sentences": [
+   {
+    "sentence": "我喜欢水果，___是西瓜。",
+    "answer": "尤其",
+    "accepted_answers": [
+     "尤其"
+    ],
+    "translation": "나는 과일을 좋아해, 특히 수박을."
+   },
+   {
+    "sentence": "冬天天气很冷，___是晚上，风特别大。",
+    "answer": "尤其",
+    "accepted_answers": [
+     "尤其"
+    ],
+    "translation": "겨울에는 날씨가 많이 추워, 특히 밤에는 바람이 아주 세다."
+   },
+   {
+    "sentence": "这家饭馆的菜都很好吃，___是红烧肉。",
+    "answer": "尤其",
+    "accepted_answers": [
+     "尤其"
+    ],
+    "translation": "이 식당의 음식은 다 맛있어, 특히 홍샤오러우가."
+   },
+   {
+    "sentence": "我妈妈很爱看书，___喜欢看历史书。",
+    "answer": "尤其",
+    "accepted_answers": [
+     "尤其"
+    ],
+    "translation": "우리 엄마는 책 읽기를 좋아하셔, 특히 역사책을 좋아하셔."
+   },
+   {
+    "sentence": "上班以后，我觉得周一___累。",
+    "answer": "尤其",
+    "accepted_answers": [
+     "尤其",
+     "特别"
+    ],
+    "translation": "출근한 뒤로 나는 월요일이 특히 피곤하다고 느껴."
+   },
+   {
+    "sentence": "他的汉语进步很快，___是口语，说得越来越流利。",
+    "answer": "尤其",
+    "accepted_answers": [
+     "尤其"
+    ],
+    "translation": "그의 중국어는 빨리 늘었어, 특히 회화가 점점 유창해졌어."
+   }
+  ],
+  "compose": {
+   "prompt": "좋아하는 활동이 많지만 그중 특히 좋아하는 것이 있다고 말하는 문장을 중국어로 써 보세요.",
+   "model_answer": "我喜欢运动，尤其喜欢打篮球。"
+  }
+ },
+ {
+  "lang": "zh",
+  "level": "B1",
+  "position": 19,
+  "expression": "尽管",
+  "meaning": "비록 ~이지만",
+  "pos": "conjunction",
+  "kind": "word",
+  "reading": "jǐnguǎn",
+  "grammar": {},
+  "sentences": [
+   {
+    "sentence": "___下雨，我们还是去爬山了。",
+    "answer": "尽管",
+    "accepted_answers": [
+     "尽管",
+     "虽然"
+    ],
+    "translation": "비록 비가 왔지만 우리는 그래도 등산을 갔다."
+   },
+   {
+    "sentence": "___他很累，但是还在努力工作。",
+    "answer": "尽管",
+    "accepted_answers": [
+     "尽管",
+     "虽然"
+    ],
+    "translation": "비록 그는 피곤하지만 여전히 열심히 일하고 있다."
+   },
+   {
+    "sentence": "___价格有点贵，这个包我还是买了。",
+    "answer": "尽管",
+    "accepted_answers": [
+     "尽管",
+     "虽然"
+    ],
+    "translation": "비록 가격이 좀 비싸지만 이 가방을 그래도 샀다."
+   },
+   {
+    "sentence": "___时间很紧，我们还是按时完成了任务。",
+    "answer": "尽管",
+    "accepted_answers": [
+     "尽管",
+     "虽然"
+    ],
+    "translation": "비록 시간이 촉박했지만 우리는 제때 임무를 끝냈다."
+   },
+   {
+    "sentence": "___他没有经验，但是老板还是录用了他。",
+    "answer": "尽管",
+    "accepted_answers": [
+     "尽管",
+     "虽然"
+    ],
+    "translation": "비록 그는 경험은 없지만 사장님은 그래도 그를 채용했다."
+   },
+   {
+    "sentence": "___天气不好，孩子们还是很高兴地去公园玩。",
+    "answer": "尽管",
+    "accepted_answers": [
+     "尽管",
+     "虽然"
+    ],
+    "translation": "날씨가 나빴지만 아이들은 그래도 즐겁게 공원에 놀러 갔다."
+   }
+  ],
+  "compose": {
+   "prompt": "날씨가 나빴지만 친구가 약속 장소에 제시간에 왔다는 상황을 비록 ~이지만의 뜻으로 중국어 한 문장으로 써 보세요.",
+   "model_answer": "尽管今天下大雨，朋友还是准时来了。"
+  }
+ },
+ {
+  "lang": "zh",
+  "level": "B1",
+  "position": 20,
+  "expression": "受不了",
+  "meaning": "견딜 수 없다",
+  "pos": "phrase",
+  "kind": "phrase",
+  "reading": "shòubuliǎo",
+  "grammar": {},
+  "sentences": [
+   {
+    "sentence": "这里夏天太热了，我真的___。",
+    "answer": "受不了",
+    "accepted_answers": [
+     "受不了",
+     "受不了了"
+    ],
+    "translation": "여기 여름은 너무 더워서 나는 정말 견딜 수 없어."
+   },
+   {
+    "sentence": "他每天都玩手机，妈妈___他这样。",
+    "answer": "受不了",
+    "accepted_answers": [
+     "受不了",
+     "受不了了"
+    ],
+    "translation": "그가 매일 휴대폰만 하니 엄마는 그런 그를 견딜 수 없어 하신다."
+   },
+   {
+    "sentence": "这么吵的音乐，我真的___。",
+    "answer": "受不了",
+    "accepted_answers": [
+     "受不了",
+     "受不了了"
+    ],
+    "translation": "이렇게 시끄러운 음악은 정말 견딜 수 없어."
+   },
+   {
+    "sentence": "饿了一整天，我肚子疼得___。",
+    "answer": "受不了",
+    "accepted_answers": [
+     "受不了",
+     "受不了了"
+    ],
+    "translation": "하루 종일 굶었더니 배가 아파서 견딜 수가 없다."
+   },
+   {
+    "sentence": "这个牌子的咖啡太苦了，我___。",
+    "answer": "受不了",
+    "accepted_answers": [
+     "受不了",
+     "受不了了"
+    ],
+    "translation": "이 브랜드의 커피는 너무 써서 나는 도저히 마실 수가 없어."
+   },
+   {
+    "sentence": "这个房间里有烟味，我闻了一下就___。",
+    "answer": "受不了",
+    "accepted_answers": [],
+    "translation": "이 방에 담배 냄새가 나서, 한 번 맡자마자 견딜 수 없었어요."
+   }
+  ],
+  "compose": {
+   "prompt": "이웃집이 매일 너무 시끄러워서 힘들다는 상황을 견딜 수 없다는 뜻으로 중국어 한 문장으로 써 보세요.",
+   "model_answer": "隔壁每天都很吵，我真的受不了。"
+  }
+ },
+ {
+  "lang": "zh",
+  "level": "B1",
+  "position": 21,
+  "expression": "开玩笑",
+  "meaning": "농담하다",
+  "pos": "phrase",
+  "kind": "phrase",
+  "reading": "kāi wánxiào",
+  "grammar": {},
+  "sentences": [
+   {
+    "sentence": "他是在___，你别生气。",
+    "answer": "开玩笑",
+    "accepted_answers": [
+     "开玩笑"
+    ],
+    "translation": "그는 농담하는 거야, 화내지 마."
+   },
+   {
+    "sentence": "这件事不是___，请你认真听我说。",
+    "answer": "开玩笑",
+    "accepted_answers": [
+     "开玩笑"
+    ],
+    "translation": "이 일은 농담이 아니야, 내 말 진지하게 들어 줘."
+   },
+   {
+    "sentence": "小明很爱跟同学___，大家都觉得他很有意思。",
+    "answer": "开玩笑",
+    "accepted_answers": [
+     "开玩笑"
+    ],
+    "translation": "샤오밍은 반 친구들과 농담하는 것을 좋아해서 다들 그를 재미있다고 생각한다."
+   },
+   {
+    "sentence": "妈妈说：“别跟我___了，快去写作业。”",
+    "answer": "开玩笑",
+    "accepted_answers": [
+     "开玩笑"
+    ],
+    "translation": "엄마가 말했다. “농담 그만하고 빨리 숙제해라.”"
+   },
+   {
+    "sentence": "我以为他在___，结果他真的买了两张电影票。",
+    "answer": "开玩笑",
+    "accepted_answers": [
+     "开玩笑"
+    ],
+    "translation": "나는 그가 농담하는 줄 알았는데, 결국 정말로 영화표 두 장을 샀다."
+   },
+   {
+    "sentence": "朋友们坐在一起，一边吃饭一边___，气氛很轻松。",
+    "answer": "开玩笑",
+    "accepted_answers": [
+     "开玩笑"
+    ],
+    "translation": "친구들이 함께 앉아 밥을 먹으며 농담을 주고받아서 분위기가 아주 편안했다."
+   }
+  ],
+  "compose": {
+   "prompt": "친구가 내 실수를 놀리며 웃고 있을 때, 장난으로 말하는 상황에서 “농담하는 거지?”라는 뜻으로 중국어 문장을 하나 써 보세요.",
+   "model_answer": "你是在跟我开玩笑吧？"
+  }
+ },
+ {
+  "lang": "zh",
+  "level": "B1",
+  "position": 22,
+  "expression": "引起",
+  "meaning": "불러일으키다",
+  "pos": "verb",
+  "kind": "word",
+  "reading": "yǐnqǐ",
+  "grammar": {},
+  "sentences": [
+   {
+    "sentence": "这件事___了大家的关注。",
+    "answer": "引起",
+    "accepted_answers": [
+     "引起"
+    ],
+    "translation": "이 일은 모두의 관심을 불러일으켰다."
+   },
+   {
+    "sentence": "他的一句话___了大家的笑声。",
+    "answer": "引起",
+    "accepted_answers": [
+     "引起"
+    ],
+    "translation": "그의 한마디가 모두의 웃음소리를 불러일으켰다."
+   },
+   {
+    "sentence": "这个新闻很快就___了很多人的讨论。",
+    "answer": "引起",
+    "accepted_answers": [
+     "引起"
+    ],
+    "translation": "이 뉴스는 금방 많은 사람들의 토론을 불러일으켰다."
+   },
+   {
+    "sentence": "他没有说清楚，结果___了一些误会。",
+    "answer": "引起",
+    "accepted_answers": [
+     "引起"
+    ],
+    "translation": "그는 분명하게 말하지 않아서 몇 가지 오해를 불러일으켰다."
+   },
+   {
+    "sentence": "晚上很大的噪音会___邻居的不满。",
+    "answer": "引起",
+    "accepted_answers": [
+     "引起"
+    ],
+    "translation": "밤에 큰 소음은 이웃의 불만을 불러일으킬 수 있다."
+   },
+   {
+    "sentence": "下大雪的时候，很容易___交通堵塞。",
+    "answer": "引起",
+    "accepted_answers": [
+     "引起"
+    ],
+    "translation": "큰 눈이 올 때는 교통 체증을 일으키기 쉽다."
+   }
+  ],
+  "compose": {
+   "prompt": "회사에서 어떤 공지가 직원들 사이에 많은 질문과 걱정을 불러일으킨 상황을 중국어로 한 문장 써 주세요.",
+   "model_answer": "这个通知引起了员工们的很多疑问和担心。"
+  }
+ },
+ {
+  "lang": "zh",
+  "level": "B1",
+  "position": 23,
+  "expression": "舍不得",
+  "meaning": "아쉬워하다",
+  "pos": "verb",
+  "kind": "word",
+  "reading": "shěbude",
+  "grammar": {},
+  "sentences": [
+   {
+    "sentence": "这件旧衣服虽然不穿了，但我还是___扔掉。",
+    "answer": "舍不得",
+    "accepted_answers": [
+     "舍不得"
+    ],
+    "translation": "이 낡은 옷은 이제 입지 않지만 나는 여전히 버리기가 아쉽다."
+   },
+   {
+    "sentence": "孩子___离开游乐场，哭着不肯走。",
+    "answer": "舍不得",
+    "accepted_answers": [
+     "舍不得"
+    ],
+    "translation": "아이는 놀이공원을 떠나기 아쉬워서 울면서 가지 않으려 했다."
+   },
+   {
+    "sentence": "她___吃这块蛋糕，想留到明天再吃。",
+    "answer": "舍不得",
+    "accepted_answers": [
+     "舍不得"
+    ],
+    "translation": "그녀는 이 케이크를 먹기 아까워서 내일까지 남겨 두려고 한다."
+   },
+   {
+    "sentence": "毕业的时候，大家都很___身边的同学。",
+    "answer": "舍不得",
+    "accepted_answers": [
+     "舍不得"
+    ],
+    "translation": "졸업할 때 모두들 곁의 친구들과 헤어지기를 아쉬워했다."
+   },
+   {
+    "sentence": "他很节省，___花钱买好茶叶。",
+    "answer": "舍不得",
+    "accepted_answers": [
+     "舍不得"
+    ],
+    "translation": "그는 아주 검소해서 좋은 차를 사는 데 돈 쓰기를 아까워한다."
+   },
+   {
+    "sentence": "我真___离开这个住了十年的城市。",
+    "answer": "舍不得",
+    "accepted_answers": [
+     "舍不得"
+    ],
+    "translation": "나는 십 년을 살았던 이 도시를 떠나는 것이 정말 아쉽다."
+   }
+  ],
+  "compose": {
+   "prompt": "좋아하는 책을 다 읽었는데 친구에게 빌려주기 아까워하는 상황을 떠올리며, “아까워서 못 주겠다”는 뜻으로 중국어 문장을 한 개 써 보세요.",
+   "model_answer": "这本书我很喜欢，舍不得借给别人。"
+  }
+ },
+ {
+  "lang": "zh",
+  "level": "B1",
+  "position": 24,
+  "expression": "打交道",
+  "meaning": "상대하다, 교제하다",
+  "pos": "phrase",
+  "kind": "phrase",
+  "reading": "dǎ jiāodao",
+  "grammar": {},
+  "sentences": [
+   {
+    "sentence": "我在银行工作，每天都要和很多客人___。",
+    "answer": "打交道",
+    "accepted_answers": [
+     "打交道"
+    ],
+    "translation": "저는 은행에서 일해서 매일 많은 손님을 상대합니다."
+   },
+   {
+    "sentence": "他性格很好，大家都愿意跟他___。",
+    "answer": "打交道",
+    "accepted_answers": [
+     "打交道"
+    ],
+    "translation": "그는 성격이 좋아서 모두가 그와 교제하고 싶어 합니다."
+   },
+   {
+    "sentence": "我不太会跟陌生人___，所以一开始总是很紧张。",
+    "answer": "打交道",
+    "accepted_answers": [
+     "打交道"
+    ],
+    "translation": "저는 낯선 사람을 잘 상대하지 못해서 처음에는 늘 긴장합니다."
+   },
+   {
+    "sentence": "做生意的时候，我们每个月都要和很多供应商___。",
+    "answer": "打交道",
+    "accepted_answers": [
+     "打交道"
+    ],
+    "translation": "장사를 할 때 우리는 매달 많은 공급업체와 거래합니다."
+   },
+   {
+    "sentence": "他在医院工作十年了，早就习惯和病人___。",
+    "answer": "打交道",
+    "accepted_answers": [
+     "打交道"
+    ],
+    "translation": "그는 병원에서 십 년 일해서 환자를 상대하는 데 이미 익숙합니다."
+   },
+   {
+    "sentence": "这家公司的经理很难___，大家都有点怕他。",
+    "answer": "打交道",
+    "accepted_answers": [
+     "打交道"
+    ],
+    "translation": "이 회사의 사장은 상대하기 어려워서 모두 그를 조금 무서워합니다."
+   }
+  ],
+  "compose": {
+   "prompt": "직장에서 고객이나 외부 사람들과 자주 연락하고 상대해야 하는 상황을 떠올려 보세요. 이 표현을 사용해 중국어 문장 하나를 써 보세요.",
+   "model_answer": "我的工作需要经常和客户打交道。"
+  }
+ },
+ {
+  "lang": "zh",
+  "level": "B1",
+  "position": 25,
+  "expression": "无所谓",
+  "meaning": "상관없다",
+  "pos": "phrase",
+  "kind": "phrase",
+  "reading": "wúsuǒwèi",
+  "grammar": {},
+  "sentences": [
+   {
+    "sentence": "吃什么都可以，你决定吧，我___。",
+    "answer": "无所谓",
+    "accepted_answers": [
+     "无所谓"
+    ],
+    "translation": "무엇을 먹든 괜찮으니 네가 정해, 나는 상관없어."
+   },
+   {
+    "sentence": "你要喝茶还是喝咖啡？——___，随便都行。",
+    "answer": "无所谓",
+    "accepted_answers": [
+     "无所谓"
+    ],
+    "translation": "차 마실래 커피 마실래? ——상관없어, 아무거나 괜찮아."
+   },
+   {
+    "sentence": "对于买什么颜色的衣服，她一向___。",
+    "answer": "无所谓",
+    "accepted_answers": [
+     "无所谓"
+    ],
+    "translation": "어떤 색 옷을 살지에 대해 그녀는 늘 상관하지 않습니다."
+   },
+   {
+    "sentence": "明天几点出发都___，只要不迟到就行。",
+    "answer": "无所谓",
+    "accepted_answers": [
+     "无所谓"
+    ],
+    "translation": "내일 몇 시에 출발하든 상관없어요, 지각만 하지 않으면 됩니다."
+   },
+   {
+    "sentence": "输赢对我来说___，重要的是大家玩得开心。",
+    "answer": "无所谓",
+    "accepted_answers": [
+     "无所谓"
+    ],
+    "translation": "나에게 이기고 지는 것은 상관없고, 중요한 것은 모두가 즐겁게 노는 것입니다."
+   },
+   {
+    "sentence": "工资高低我___，只要工作有意思就行。",
+    "answer": "无所谓",
+    "accepted_answers": [
+     "无所谓"
+    ],
+    "translation": "월급이 많든 적든 저는 상관없고, 일이 재미있기만 하면 됩니다."
+   }
+  ],
+  "compose": {
+   "prompt": "친구가 저녁 메뉴를 물었는데 나는 어떤 음식이든 괜찮은 상황입니다. 이 표현을 사용해 중국어 문장 하나를 써 보세요.",
+   "model_answer": "你点什么菜都行，我无所谓。"
+  }
+ },
+ {
+  "lang": "zh",
+  "level": "B1",
+  "position": 26,
+  "expression": "半途而废",
+  "meaning": "중도에 포기하다",
+  "pos": "idiom",
+  "kind": "idiom",
+  "reading": "bàn tú ér fèi",
+  "grammar": {},
+  "sentences": [
+   {
+    "sentence": "学习外语不能三天打鱼两天晒网，要坚持下去，不能___。",
+    "answer": "半途而废",
+    "accepted_answers": [
+     "半途而废"
+    ],
+    "translation": "외국어 공부는 들쭉날쭉하면 안 되고 꾸준히 해야 하며, 중도에 포기해서는 안 됩니다."
+   },
+   {
+    "sentence": "他每次锻炼没几天就停了，总是___。",
+    "answer": "半途而废",
+    "accepted_answers": [
+     "半途而废"
+    ],
+    "translation": "그는 운동을 할 때마다 며칠 못 가서 멈추고, 늘 중도에 포기합니다."
+   },
+   {
+    "sentence": "虽然很难，她还是坚持下来了，从来没有___。",
+    "answer": "半途而废",
+    "accepted_answers": [
+     "半途而废"
+    ],
+    "translation": "힘들었지만 그녀는 그래도 버텨 냈고, 한 번도 중도에 포기한 적이 없습니다."
+   },
+   {
+    "sentence": "我们已经开始做这个项目了，现在不能___。",
+    "answer": "半途而废",
+    "accepted_answers": [
+     "半途而废"
+    ],
+    "translation": "우리는 이미 이 프로젝트를 시작했으니 지금 중도에 포기할 수 없습니다."
+   },
+   {
+    "sentence": "读书要有毅力，不能遇到困难就___。",
+    "answer": "半途而废",
+    "accepted_answers": [
+     "半途而废"
+    ],
+    "translation": "공부에는 끈기가 있어야 하며, 어려움을 만나자마자 포기해서는 안 됩니다."
+   },
+   {
+    "sentence": "他学了两个月钢琴就放弃了，真是___。",
+    "answer": "半途而废",
+    "accepted_answers": [
+     "半途而废"
+    ],
+    "translation": "그는 피아노를 두 달 배우고 그만뒀으니, 정말 중도에 포기했네요."
+   }
+  ],
+  "compose": {
+   "prompt": "다이어트나 운동, 공부를 시작했지만 끝까지 하기 어려운 상황을 떠올려 보세요. 이 표현을 사용해 중국어 문장 하나를 써 보세요.",
+   "model_answer": "我想学好汉语，所以不能半途而废。"
+  }
+ },
+ {
+  "lang": "zh",
+  "level": "B1",
+  "position": 27,
+  "expression": "吃醋",
+  "meaning": "질투하다",
+  "pos": "idiom",
+  "kind": "idiom",
+  "reading": "chī cù",
+  "grammar": {},
+  "sentences": [
+   {
+    "sentence": "他看到女朋友和别的男生聊得很开心，就开始___了。",
+    "answer": "吃醋",
+    "accepted_answers": [
+     "吃醋了"
+    ],
+    "translation": "그는 여자친구가 다른 남자와 즐겁게 이야기하는 것을 보고 질투하기 시작했다."
+   },
+   {
+    "sentence": "妹妹看到姐姐得到了新裙子，也有点儿___。",
+    "answer": "吃醋",
+    "accepted_answers": [
+     "吃醋了"
+    ],
+    "translation": "동생은 언니가 새 치마를 받은 것을 보고 조금 질투가 났다."
+   },
+   {
+    "sentence": "我的好朋友总是和别人玩，我心里有点儿___。",
+    "answer": "吃醋",
+    "accepted_answers": [
+     "吃醋了"
+    ],
+    "translation": "내 절친한 친구가 늘 다른 사람과 어울려 놀아서 나는 마음이 조금 질투가 난다."
+   },
+   {
+    "sentence": "小李看到同事被老板表扬，心里很___。",
+    "answer": "吃醋",
+    "accepted_answers": [
+     "不高兴，有点吃醋"
+    ],
+    "translation": "샤오리는 동료가 사장에게 칭찬받는 것을 보고 마음이 많이 질투가 났다."
+   },
+   {
+    "sentence": "你别为这点小事___，我只是请她吃了顿饭。",
+    "answer": "吃醋",
+    "accepted_answers": [
+     "吃醋了"
+    ],
+    "translation": "이런 작은 일로 질투하지 마, 나는 그냥 그녀에게 밥 한 끼 샀을 뿐이야."
+   },
+   {
+    "sentence": "丈夫看到妻子常常给同事发消息，就开始___。",
+    "answer": "吃醋",
+    "accepted_answers": [
+     "吃醋了"
+    ],
+    "translation": "남편은 아내가 동료에게 자주 메시지를 보내는 것을 보고 질투하기 시작했다."
+   }
+  ],
+  "compose": {
+   "prompt": "친구가 다른 사람과 친하게 지내는 것을 보고 질투가 난 상황을 떠올려, '吃醋'를 사용해 중국어 문장을 써 보세요.",
+   "model_answer": "我看到男朋友跟别的女生聊天，心里有点吃醋。"
+  }
+ },
+ {
+  "lang": "zh",
+  "level": "B1",
+  "position": 28,
+  "expression": "拍马屁",
+  "meaning": "아첨하다",
+  "pos": "idiom",
+  "kind": "idiom",
+  "reading": "pāi mǎpì",
+  "grammar": {},
+  "sentences": [
+   {
+    "sentence": "他每天都对老板说好话，大家都说他很会___。",
+    "answer": "拍马屁",
+    "accepted_answers": [
+     "拍老板马屁"
+    ],
+    "translation": "그는 매일 사장에게 좋은 말만 해서 모두들 그가 아첨을 잘한다고 말한다."
+   },
+   {
+    "sentence": "我不喜欢___的人，我们说实话就好。",
+    "answer": "拍马屁",
+    "accepted_answers": [
+     "爱拍马屁"
+    ],
+    "translation": "나는 아첨하는 사람을 좋아하지 않아, 우리는 솔직하게 말하면 돼."
+   },
+   {
+    "sentence": "同事为了升职，经常给经理___。",
+    "answer": "拍马屁",
+    "accepted_answers": [
+     "拍马屁"
+    ],
+    "translation": "동료는 승진하려고 자주 팀장에게 아첨을 한다."
+   },
+   {
+    "sentence": "他一见到校长就夸校长的衣服好看，这种___很明显。",
+    "answer": "拍马屁",
+    "accepted_answers": [
+     "拍马屁的行为"
+    ],
+    "translation": "그는 교장을 보자마자 옷이 예쁘다고 칭찬했는데, 이런 아첨은 너무 뻔하다."
+   },
+   {
+    "sentence": "你不用___，直接说出你的看法就行。",
+    "answer": "拍马屁",
+    "accepted_answers": [
+     "拍马屁了"
+    ],
+    "translation": "아첨할 필요 없이 그냥 네 생각을 바로 말하면 돼."
+   },
+   {
+    "sentence": "小孩子不会___，他说的话都是真心的。",
+    "answer": "拍马屁",
+    "accepted_answers": [
+     "拍马屁"
+    ],
+    "translation": "어린아이는 아첨할 줄 몰라서 그가 하는 말은 모두 진심이다."
+   }
+  ],
+  "compose": {
+   "prompt": "직장에서 상사에게 지나치게 아첨하는 동료를 보고 느낀 점을 '拍马屁'를 사용해 중국어 문장으로 써 보세요.",
+   "model_answer": "我不喜欢那个同事，他每天都给经理拍马屁。"
+  }
+ },
+ {
+  "lang": "zh",
+  "level": "B1",
+  "position": 29,
+  "expression": "炒鱿鱼",
+  "meaning": "해고하다",
+  "pos": "idiom",
+  "kind": "idiom",
+  "reading": "chǎo yóuyú",
+  "grammar": {},
+  "sentences": [
+   {
+    "sentence": "他经常迟到，上周被老板___了。",
+    "answer": "炒鱿鱼",
+    "accepted_answers": [
+     "炒了鱿鱼"
+    ],
+    "translation": "그는 자주 지각해서 지난주에 사장에게 해고당했다."
+   },
+   {
+    "sentence": "他上班总是玩手机，最后被公司___了。",
+    "answer": "炒鱿鱼",
+    "accepted_answers": [
+     "炒了鱿鱼"
+    ],
+    "translation": "그는 출근해서 늘 휴대폰만 하다가 결국 회사에서 해고당했다."
+   },
+   {
+    "sentence": "我的朋友昨天被老板___，现在正在找新工作。",
+    "answer": "炒鱿鱼",
+    "accepted_answers": [
+     "炒了鱿鱼"
+    ],
+    "translation": "내 친구는 어제 사장에게 해고당해서 지금 새 직장을 찾고 있다."
+   },
+   {
+    "sentence": "因为经常不交报告，小张差点儿被___。",
+    "answer": "炒鱿鱼",
+    "accepted_answers": [
+     "炒了鱿鱼"
+    ],
+    "translation": "보고서를 자주 내지 않아서 샤오장은 하마터면 해고당할 뻔했다."
+   },
+   {
+    "sentence": "公司经营不好，很多员工都担心会被___。",
+    "answer": "炒鱿鱼",
+    "accepted_answers": [
+     "炒了鱿鱼"
+    ],
+    "translation": "회사 경영이 안 좋아서 많은 직원들이 해고될까 봐 걱정하고 있다."
+   },
+   {
+    "sentence": "他顶撞了经理，结果被当场___。",
+    "answer": "炒鱿鱼",
+    "accepted_answers": [
+     "炒了鱿鱼"
+    ],
+    "translation": "그는 팀장에게 대들었고, 결국 그 자리에서 해고당했다."
+   }
+  ],
+  "compose": {
+   "prompt": "회사에서 지각을 자주 해서 해고당한 동료 이야기를 '炒鱿鱼'를 사용해 중국어 문장으로 써 보세요.",
+   "model_answer": "他常常迟到不守时，上个月终于被老板炒鱿鱼了。"
+  }
+ },
+ {
+  "lang": "zh",
+  "level": "B2",
+  "position": 0,
+  "expression": "趋势",
+  "meaning": "추세",
+  "pos": "noun",
+  "kind": "word",
+  "reading": "qūshì",
+  "grammar": {},
+  "sentences": [
+   {
+    "sentence": "近几年，越来越多的人开始骑自行车上班，这是一种明显的___。",
+    "answer": "趋势",
+    "accepted_answers": [
+     "趋势"
+    ],
+    "translation": "최근 몇 년간 자전거로 출근하는 사람이 점점 늘고 있는데, 이것은 뚜렷한 추세이다."
+   },
+   {
+    "sentence": "从这几年的数据看，网上购物的___还在继续上升。",
+    "answer": "趋势",
+    "accepted_answers": [
+     "趋势"
+    ],
+    "translation": "최근 몇 년의 데이터를 보면 온라인 쇼핑의 추세는 여전히 계속 상승하고 있다."
+   },
+   {
+    "sentence": "今年夏天的流行___是浅色的衣服。",
+    "answer": "趋势",
+    "accepted_answers": [
+     "趋势"
+    ],
+    "translation": "올여름의 유행 추세는 밝은 색 옷이다."
+   },
+   {
+    "sentence": "专家认为，远程办公的___以后可能会更加普遍。",
+    "answer": "趋势",
+    "accepted_answers": [
+     "趋势"
+    ],
+    "translation": "전문가들은 재택근무의 추세가 앞으로 더 보편화될 것이라고 본다."
+   },
+   {
+    "sentence": "从销售数据看，下降的___很明显，我们得想办法。",
+    "answer": "趋势",
+    "accepted_answers": [
+     "趋势"
+    ],
+    "translation": "판매 데이터를 보면 하락 추세가 뚜렷하니 우리는 방법을 찾아야 한다."
+   },
+   {
+    "sentence": "我们要注意观察市场的发展___，才能做出正确的决定。",
+    "answer": "趋势",
+    "accepted_answers": [
+     "趋势"
+    ],
+    "translation": "시장의 발전 추세를 주의 깊게 관찰해야 올바른 결정을 내릴 수 있다."
+   }
+  ],
+  "compose": {
+   "prompt": "최근 친구들 사이에서 유행하는 것이 무엇인지 이야기하며, '추세'를 사용해 중국어 문장 하나를 써 보세요.",
+   "model_answer": "最近大家都喜欢用电子书，这个趋势越来越明显。"
+  }
+ },
+ {
+  "lang": "zh",
+  "level": "B2",
+  "position": 1,
+  "expression": "矛盾",
+  "meaning": "갈등, 모순",
+  "pos": "noun",
+  "kind": "word",
+  "reading": "máodùn",
+  "grammar": {},
+  "sentences": [
+   {
+    "sentence": "他心里很___，不知道该去还是不该去。",
+    "answer": "矛盾",
+    "accepted_answers": [
+     "矛盾"
+    ],
+    "translation": "그는 마음이 많이 갈등해서 갈지 말지 모르겠다."
+   },
+   {
+    "sentence": "这两个说法互相___，不可能都是对的。",
+    "answer": "矛盾",
+    "accepted_answers": [
+     "矛盾"
+    ],
+    "translation": "이 두 주장은 서로 모순되어서 둘 다 맞을 수는 없다."
+   },
+   {
+    "sentence": "他说要减肥，却每天吃很多甜点，这样的行为很___。",
+    "answer": "矛盾",
+    "accepted_answers": [
+     "矛盾"
+    ],
+    "translation": "그는 다이어트를 한다고 하면서 매일 디저트를 많이 먹으니, 그런 행동은 모순적이다."
+   },
+   {
+    "sentence": "两个人因为钱的问题发生了___，关系变得很紧张。",
+    "answer": "矛盾",
+    "accepted_answers": [
+     "矛盾"
+    ],
+    "translation": "두 사람은 돈 문제로 갈등이 생겨 관계가 매우 긴장되었다."
+   },
+   {
+    "sentence": "他们之间的___已经存在很久了，需要好好谈一谈。",
+    "answer": "矛盾",
+    "accepted_answers": [
+     "矛盾"
+    ],
+    "translation": "그들 사이의 갈등은 이미 오래전부터 있었으니 잘 이야기해 볼 필요가 있다."
+   },
+   {
+    "sentence": "老板想快速赚钱，员工却希望工作轻松，双方的利益有很大的___。",
+    "answer": "矛盾",
+    "accepted_answers": [
+     "矛盾"
+    ],
+    "translation": "사장은 빨리 돈을 벌고 싶어 하고 직원은 편하게 일하고 싶어 해서 양측의 이익에 큰 갈등이 있다."
+   }
+  ],
+  "compose": {
+   "prompt": "친구와 의견이 달라서 갈등이 생긴 상황을 떠올리며, '갈등/모순'을 사용해 중국어 문장 하나를 써 보세요.",
+   "model_answer": "我的想法和朋友的想法有很大矛盾，我们需要好好沟通。"
+  }
+ },
+ {
+  "lang": "zh",
+  "level": "B2",
+  "position": 2,
+  "expression": "角度",
+  "meaning": "각도, 관점",
+  "pos": "noun",
+  "kind": "word",
+  "reading": "jiǎodù",
+  "grammar": {},
+  "sentences": [
+   {
+    "sentence": "拍照的时候，换一个___，照片会更好看。",
+    "answer": "角度",
+    "accepted_answers": [
+     "角度"
+    ],
+    "translation": "사진을 찍을 때 각도를 바꾸면 사진이 더 예쁘게 나온다."
+   },
+   {
+    "sentence": "黑板上的字，从这个___看不清楚。",
+    "answer": "角度",
+    "accepted_answers": [
+     "角度"
+    ],
+    "translation": "칠판의 글씨가 이 각도에서는 잘 안 보인다."
+   },
+   {
+    "sentence": "这个问题我们可以从经济的___来分析。",
+    "answer": "角度",
+    "accepted_answers": [
+     "角度"
+    ],
+    "translation": "이 문제는 경제적 관점에서 분석해 볼 수 있다."
+   },
+   {
+    "sentence": "这个设计从用户的___来看很方便。",
+    "answer": "角度",
+    "accepted_answers": [
+     "角度"
+    ],
+    "translation": "이 디자인은 사용자의 관점에서 보면 매우 편리하다."
+   },
+   {
+    "sentence": "从孩子的___想一想，他为什么会这样做？",
+    "answer": "角度",
+    "accepted_answers": [
+     "角度"
+    ],
+    "translation": "아이의 입장에서 생각해 보면 그는 왜 이렇게 했을까?"
+   },
+   {
+    "sentence": "站在老师的___看问题，你就会理解他的想法。",
+    "answer": "角度",
+    "accepted_answers": [
+     "角度"
+    ],
+    "translation": "선생님의 관점에서 문제를 보면 그의 생각을 이해하게 될 것이다."
+   }
+  ],
+  "compose": {
+   "prompt": "같은 일을 다른 사람의 입장에서 생각해 본 경험을 떠올리며, '관점/각도'를 사용해 중국어 문장 하나를 써 보세요.",
+   "model_answer": "从父母的角度看，他们只是担心我的安全。"
+  }
+ },
+ {
+  "lang": "zh",
+  "level": "B2",
+  "position": 3,
+  "expression": "后果",
+  "meaning": "(나쁜) 결과",
+  "pos": "noun",
+  "kind": "word",
+  "reading": "hòuguǒ",
+  "grammar": {},
+  "sentences": [
+   {
+    "sentence": "他总是乱花钱，从来不考虑___。",
+    "answer": "后果",
+    "accepted_answers": [
+     "后果"
+    ],
+    "translation": "그는 늘 돈을 함부로 쓰고, 그 결과가 어떨지 전혀 생각하지 않는다."
+   },
+   {
+    "sentence": "开车的时候玩手机，可能会造成严重的___。",
+    "answer": "后果",
+    "accepted_answers": [
+     "后果"
+    ],
+    "translation": "운전할 때 휴대폰을 하면 심각한 결과를 초래할 수 있다."
+   },
+   {
+    "sentence": "他没有按时交作业，最后的___是期末考试不及格。",
+    "answer": "后果",
+    "accepted_answers": [
+     "后果"
+    ],
+    "translation": "그는 숙제를 제때 내지 않았고, 그 결과 기말고사에서 낙제했다."
+   },
+   {
+    "sentence": "长期不运动，身体会出现很多不好的___。",
+    "answer": "后果",
+    "accepted_answers": [
+     "后果"
+    ],
+    "translation": "오랫동안 운동을 하지 않으면 몸에 나쁜 결과가 많이 나타날 수 있다."
+   },
+   {
+    "sentence": "孩子在家里玩火，结果引起了火灾，___非常严重。",
+    "answer": "后果",
+    "accepted_answers": [
+     "后果"
+    ],
+    "translation": "아이가 집에서 불장난을 해서 화재가 났고, 그 결과는 매우 심각했다."
+   },
+   {
+    "sentence": "做错事的人应该为自己的行为承担___。",
+    "answer": "后果",
+    "accepted_answers": [
+     "后果"
+    ],
+    "translation": "잘못을 한 사람은 자신의 행동에 대한 결과를 책임져야 한다."
+   }
+  ],
+  "compose": {
+   "prompt": "친구가 밤새 게임을 해서 다음 날 시험을 망쳤다는 상황을 떠올리고, '결과'의 의미로 '后果'를 사용해 중국어 문장을 한 개 써 보세요.",
+   "model_answer": "熬夜玩游戏的后果就是第二天没考好。"
+  }
+ },
+ {
+  "lang": "zh",
+  "level": "B2",
+  "position": 4,
+  "expression": "规律",
+  "meaning": "규칙, 법칙",
+  "pos": "noun",
+  "kind": "word",
+  "reading": "guīlǜ",
+  "grammar": {},
+  "sentences": [
+   {
+    "sentence": "春天过去，夏天来了，这是自然界的___。",
+    "answer": "规律",
+    "accepted_answers": [
+     "规律"
+    ],
+    "translation": "봄이 지나고 여름이 오는 것은 자연의 법칙이다."
+   },
+   {
+    "sentence": "苹果总是往下掉，这是重力的___。",
+    "answer": "规律",
+    "accepted_answers": [
+     "规律"
+    ],
+    "translation": "사과는 늘 아래로 떨어지는데, 이것은 중력의 법칙이다."
+   },
+   {
+    "sentence": "他每天早上七点起床，生活很有___。",
+    "answer": "规律",
+    "accepted_answers": [
+     "规律"
+    ],
+    "translation": "그는 매일 아침 7시에 일어나는 등 생활이 매우 규칙적이다."
+   },
+   {
+    "sentence": "我发现这些数字之间有一定的___。",
+    "answer": "规律",
+    "accepted_answers": [
+     "规律"
+    ],
+    "translation": "나는 이 숫자들 사이에 일정한 규칙이 있다는 것을 발견했다."
+   },
+   {
+    "sentence": "市场上的价格有涨有跌，这也有一定的___。",
+    "answer": "规律",
+    "accepted_answers": [
+     "规律"
+    ],
+    "translation": "시장 가격은 오르기도 하고 내리기도 하는데, 이것에도 일정한 법칙이 있다."
+   },
+   {
+    "sentence": "学习汉语时，要多找出发音和语法的___。",
+    "answer": "规律",
+    "accepted_answers": [
+     "规律"
+    ],
+    "translation": "중국어를 공부할 때는 발음과 문법의 규칙을 많이 찾아야 한다."
+   }
+  ],
+  "compose": {
+   "prompt": "매일 같은 시간에 운동을 하는 친구의 생활 습관을 이야기하면서, '규칙'의 의미로 '规律'를 사용해 중국어 문장을 한 개 써 보세요.",
+   "model_answer": "我的朋友每天都在同一个时间运动，他的生活很有规律。"
+  }
+ },
+ {
+  "lang": "zh",
+  "level": "B2",
+  "position": 5,
+  "expression": "忽视",
+  "meaning": "소홀히 하다",
+  "pos": "verb",
+  "kind": "word",
+  "reading": "hūshì",
+  "grammar": {},
+  "sentences": [
+   {
+    "sentence": "不要___安全问题，安全是最重要的。",
+    "answer": "忽视",
+    "accepted_answers": [
+     "忽视",
+     "忽略"
+    ],
+    "translation": "안전 문제를 소홀히 하지 마라. 안전이 가장 중요하다."
+   },
+   {
+    "sentence": "老师提醒他要复习，他却完全___了老师的话。",
+    "answer": "忽视",
+    "accepted_answers": [
+     "忽视",
+     "忽略"
+    ],
+    "translation": "선생님이 그에게 복습하라고 일러 주셨는데, 그는 선생님의 말씀을 완전히 무시했다."
+   },
+   {
+    "sentence": "他经常___身体，结果一直生病。",
+    "answer": "忽视",
+    "accepted_answers": [
+     "忽视",
+     "忽略"
+    ],
+    "translation": "그는 자주 자신의 건강을 소홀히 해서 결국 계속 아팠다."
+   },
+   {
+    "sentence": "很多人___了环境保护的重要性。",
+    "answer": "忽视",
+    "accepted_answers": [
+     "忽视",
+     "忽略"
+    ],
+    "translation": "많은 사람들이 환경 보호의 중요성을 소홀히 한다."
+   },
+   {
+    "sentence": "我们不能___小问题，否则它会变成大问题。",
+    "answer": "忽视",
+    "accepted_answers": [
+     "忽视",
+     "忽略"
+    ],
+    "translation": "작은 문제를 소홀히 하면 큰 문제로 변할 수 있으니 그러면 안 된다."
+   },
+   {
+    "sentence": "这份报告里有一个很重要的数据被___了。",
+    "answer": "忽视",
+    "accepted_answers": [
+     "忽视",
+     "忽略"
+    ],
+    "translation": "이 보고서에 있는 아주 중요한 데이터 하나가 간과되었다."
+   }
+  ],
+  "compose": {
+   "prompt": "바쁜 직장인이 건강검진 결과를 자꾸 미루는 상황을 떠올리고, '소홀히 하다'의 의미로 '忽视'를 사용해 중국어 문장을 한 개 써 보세요.",
+   "model_answer": "他工作太忙，总是忽视自己的身体健康。"
+  }
+ },
+ {
+  "lang": "zh",
+  "level": "B2",
+  "position": 6,
+  "expression": "承担",
+  "meaning": "맡다, 책임지다",
+  "pos": "verb",
+  "kind": "word",
+  "reading": "chéngdān",
+  "grammar": {},
+  "sentences": [
+   {
+    "sentence": "这次活动的费用由公司___。",
+    "answer": "承担",
+    "accepted_answers": [
+     "承担"
+    ],
+    "translation": "이번 행사 비용은 회사가 부담합니다."
+   },
+   {
+    "sentence": "错误是我犯的，我愿意___责任。",
+    "answer": "承担",
+    "accepted_answers": [
+     "承担"
+    ],
+    "translation": "잘못은 제가 저질렀으니 책임을 지겠습니다."
+   },
+   {
+    "sentence": "医院的治疗费用，保险公司会___一部分。",
+    "answer": "承担",
+    "accepted_answers": [
+     "承担"
+    ],
+    "translation": "병원 치료비는 보험회사가 일부를 부담할 것입니다."
+   },
+   {
+    "sentence": "这个大项目很重要，经理决定亲自___。",
+    "answer": "承担",
+    "accepted_answers": [
+     "承担"
+    ],
+    "translation": "이 큰 프로젝트는 중요해서 매니저가 직접 맡기로 했습니다."
+   },
+   {
+    "sentence": "作为家里的老大，他总是___很多家务。",
+    "answer": "承担",
+    "accepted_answers": [
+     "承担"
+    ],
+    "translation": "집안의 맏이로서 그는 늘 많은 집안일을 떠맡습니다."
+   },
+   {
+    "sentence": "如果出了问题，我们不能让别人为我们的失误___后果。",
+    "answer": "承担",
+    "accepted_answers": [
+     "承担"
+    ],
+    "translation": "문제가 생기면 우리 실수의 결과를 다른 사람에게 떠넘길 수는 없습니다."
+   }
+  ],
+  "compose": {
+   "prompt": "회사에서 어떤 일의 비용이나 책임을 누가 맡을지 이야기하는 상황을 떠올리고, '承担'을 사용하여 중국어 문장 하나를 써 보세요.",
+   "model_answer": "这笔房租我们两个人一起承担。"
+  }
+ },
+ {
+  "lang": "zh",
+  "level": "B2",
+  "position": 7,
+  "expression": "强调",
+  "meaning": "강조하다",
+  "pos": "verb",
+  "kind": "word",
+  "reading": "qiángdiào",
+  "grammar": {},
+  "sentences": [
+   {
+    "sentence": "老师上课时一直___要认真听讲。",
+    "answer": "强调",
+    "accepted_answers": [
+     "强调"
+    ],
+    "translation": "선생님은 수업 중에 계속 열심히 들어야 한다고 강조하셨습니다."
+   },
+   {
+    "sentence": "我想再___一次，明天必须准时到。",
+    "answer": "强调",
+    "accepted_answers": [
+     "强调"
+    ],
+    "translation": "다시 한번 강조하고 싶은데, 내일은 반드시 제시간에 와야 합니다."
+   },
+   {
+    "sentence": "医生___了按时吃药的重要性。",
+    "answer": "强调",
+    "accepted_answers": [
+     "强调"
+    ],
+    "translation": "의사는 제때 약을 먹는 것의 중요성을 강조했습니다."
+   },
+   {
+    "sentence": "这份报告特别___了安全问题。",
+    "answer": "强调",
+    "accepted_answers": [
+     "强调"
+    ],
+    "translation": "이 보고서는 안전 문제를 특히 강조했습니다."
+   },
+   {
+    "sentence": "妈妈总是___早睡早起对身体好。",
+    "answer": "强调",
+    "accepted_answers": [
+     "强调"
+    ],
+    "translation": "엄마는 늘 일찍 자고 일찍 일어나는 것이 몸에 좋다고 강조하십니다."
+   },
+   {
+    "sentence": "广告里___了这款手机的电池很耐用。",
+    "answer": "强调",
+    "accepted_answers": [
+     "强调"
+    ],
+    "translation": "광고에서는 이 휴대폰의 배터리가 오래 간다는 점을 강조했습니다."
+   }
+  ],
+  "compose": {
+   "prompt": "선생님이 중요한 점을 다시 말해 주는 상황을 떠올리고, '强调'를 사용하여 중국어 문장 하나를 써 보세요.",
+   "model_answer": "老师反复强调，期末考试前一定要把重点复习好。"
+  }
+ },
+ {
+  "lang": "zh",
+  "level": "B2",
+  "position": 8,
+  "expression": "妥协",
+  "meaning": "타협하다",
+  "pos": "verb",
+  "kind": "word",
+  "reading": "tuǒxié",
+  "grammar": {},
+  "sentences": [
+   {
+    "sentence": "两家公司争了很久，最后各退一步，互相___了。",
+    "answer": "妥协",
+    "accepted_answers": [
+     "妥协"
+    ],
+    "translation": "두 회사는 오랫동안 다투다가 결국 각자 한 걸음씩 물러나 타협했습니다."
+   },
+   {
+    "sentence": "我不想___，这件事我必须坚持自己的意见。",
+    "answer": "妥协",
+    "accepted_answers": [
+     "妥协"
+    ],
+    "translation": "저는 타협하고 싶지 않습니다. 이 일은 제 의견을 꼭 고수해야 합니다."
+   },
+   {
+    "sentence": "他们在价格上没有达成一致，谁也不愿意___。",
+    "answer": "妥协",
+    "accepted_answers": [
+     "妥协"
+    ],
+    "translation": "그들은 가격에서 합의하지 못했고, 누구도 양보하려 하지 않습니다."
+   },
+   {
+    "sentence": "经过讨论，双方终于___，决定各让一半。",
+    "answer": "妥协",
+    "accepted_answers": [
+     "妥协"
+    ],
+    "translation": "토론을 거쳐 양측은 마침내 타협하여 각자 절반씩 양보하기로 했습니다."
+   },
+   {
+    "sentence": "面对父母的反对，他最终还是向他们___了。",
+    "answer": "妥协",
+    "accepted_answers": [
+     "妥协"
+    ],
+    "translation": "부모님의 반대에 직면해 그는 결국 부모님께 굽히고 말았습니다."
+   },
+   {
+    "sentence": "室友们为谁来打扫卫生吵了很久，最后大家都做了一点让步，互相___了。",
+    "answer": "妥协",
+    "accepted_answers": [
+     "妥协",
+     "让步"
+    ],
+    "translation": "룸메이트들이 누가 청소를 할지를 두고 한참 다투다가, 결국 모두 조금씩 양보하며 서로 타협했다."
+   }
+  ],
+  "compose": {
+   "prompt": "친구와 의견이 달라 서로 조금씩 양보해서 합의한 상황을 떠올리고, '妥协'를 사용하여 중국어 문장 하나를 써 보세요.",
+   "model_answer": "我们俩意见不同，最后各让一点，达成了妥协。"
+  }
+ },
+ {
+  "lang": "zh",
+  "level": "B2",
+  "position": 9,
+  "expression": "促进",
+  "meaning": "촉진하다",
+  "pos": "verb",
+  "kind": "word",
+  "reading": "cùjìn",
+  "grammar": {},
+  "sentences": [
+   {
+    "sentence": "经常散步可以___身体健康。",
+    "answer": "促进",
+    "accepted_answers": [],
+    "translation": "자주 산책하면 몸 건강을 촉진할 수 있다."
+   },
+   {
+    "sentence": "这次会议___了两国之间的合作。",
+    "answer": "促进",
+    "accepted_answers": [
+     "推动"
+    ],
+    "translation": "이번 회의는 두 나라 사이의 협력을 촉진했다."
+   },
+   {
+    "sentence": "充足的睡眠能___记忆力的提高。",
+    "answer": "促进",
+    "accepted_answers": [],
+    "translation": "충분한 수면은 기억력 향상을 촉진할 수 있다."
+   },
+   {
+    "sentence": "政府出台了新政策，___中小企业的发展。",
+    "answer": "促进",
+    "accepted_answers": [
+     "推动"
+    ],
+    "translation": "정부는 새 정책을 내놓아 중소기업의 발전을 촉진했다."
+   },
+   {
+    "sentence": "这次社区活动___了居民之间的交流。",
+    "answer": "促进",
+    "accepted_answers": [],
+    "translation": "이번 지역 사회 활동은 주민들 사이의 교류를 촉진했다."
+   },
+   {
+    "sentence": "语言交换活动___了学生之间的友谊。",
+    "answer": "促进",
+    "accepted_answers": [],
+    "translation": "언어 교환 활동은 학생들 사이의 우정을 촉진했다."
+   }
+  ],
+  "compose": {
+   "prompt": "친구들과 함께 하는 독서 모임이 우리의 독서 습관을 기르는 데 도움이 되었다는 내용을 중국어 한 문장으로 쓰세요. (促进 사용)",
+   "model_answer": "读书会促进了我们养成阅读的好习惯。"
+  }
+ },
+ {
+  "lang": "zh",
+  "level": "B2",
+  "position": 10,
+  "expression": "面临",
+  "meaning": "직면하다",
+  "pos": "verb",
+  "kind": "word",
+  "reading": "miànlín",
+  "grammar": {},
+  "sentences": [
+   {
+    "sentence": "公司目前___很大的资金压力。",
+    "answer": "面临",
+    "accepted_answers": [],
+    "translation": "회사는 현재 큰 자금 압박에 직면해 있다."
+   },
+   {
+    "sentence": "这个城市___严重的交通拥堵问题。",
+    "answer": "面临",
+    "accepted_answers": [],
+    "translation": "이 도시는 심각한 교통 체증 문제에 직면해 있다."
+   },
+   {
+    "sentence": "大学毕业以后，年轻人___就业的挑战。",
+    "answer": "面临",
+    "accepted_answers": [],
+    "translation": "대학을 졸업한 뒤 젊은이들은 취업의 도전에 직면한다."
+   },
+   {
+    "sentence": "这个小村庄的学校___学生越来越少的问题。",
+    "answer": "面临",
+    "accepted_answers": [],
+    "translation": "이 작은 마을의 학교는 학생이 점점 줄어드는 문제에 직면해 있다."
+   },
+   {
+    "sentence": "我们这次旅行___时间不够的困难。",
+    "answer": "面临",
+    "accepted_answers": [],
+    "translation": "우리는 이번 여행에서 시간이 부족한 어려움에 직면했다."
+   },
+   {
+    "sentence": "这家小餐厅因为客人太少，___关门的危险。",
+    "answer": "面临",
+    "accepted_answers": [],
+    "translation": "이 작은 식당은 손님이 너무 적어서 문을 닫을 위험에 직면해 있다."
+   }
+  ],
+  "compose": {
+   "prompt": "회사에 경쟁자가 많아져 어려움을 겪고 있다는 상황을 중국어 한 문장으로 쓰세요. (面临 사용)",
+   "model_answer": "我们公司面临着激烈的市场竞争。"
+  }
+ },
+ {
+  "lang": "zh",
+  "level": "B2",
+  "position": 11,
+  "expression": "体现",
+  "meaning": "구현하다, 드러내다",
+  "pos": "verb",
+  "kind": "word",
+  "reading": "tǐxiàn",
+  "grammar": {},
+  "sentences": [
+   {
+    "sentence": "这件衣服的设计___了简约的风格。",
+    "answer": "体现",
+    "accepted_answers": [],
+    "translation": "이 옷의 디자인은 심플한 스타일을 드러낸다."
+   },
+   {
+    "sentence": "他的笑容___了他的自信。",
+    "answer": "体现",
+    "accepted_answers": [],
+    "translation": "그의 미소는 그의 자신감을 드러낸다."
+   },
+   {
+    "sentence": "这条规定___了公平的原则。",
+    "answer": "体现",
+    "accepted_answers": [
+     "反映"
+    ],
+    "translation": "이 규정은 공정의 원칙을 구현하고 있다."
+   },
+   {
+    "sentence": "中华文化的精神___在传统节日的习俗中。",
+    "answer": "体现",
+    "accepted_answers": [],
+    "translation": "중화 문화의 정신은 전통 명절의 풍습에 구현되어 있다."
+   },
+   {
+    "sentence": "这部电影___了导演对生活的思考。",
+    "answer": "体现",
+    "accepted_answers": [],
+    "translation": "이 영화는 감독의 삶에 대한 고민을 드러낸다."
+   },
+   {
+    "sentence": "学校的校训___了教育的理念。",
+    "answer": "体现",
+    "accepted_answers": [],
+    "translation": "학교의 교훈은 교육 이념을 구현하고 있다."
+   }
+  ],
+  "compose": {
+   "prompt": "가게 직원이 친절하게 손님을 응대해서 좋은 서비스 정신이 드러났다는 내용을 중국어 한 문장으로 쓰세요. (体现 사용)",
+   "model_answer": "这家店员工的热情服务体现了良好的职业精神。"
+  }
+ },
+ {
+  "lang": "zh",
+  "level": "B2",
+  "position": 12,
+  "expression": "谨慎",
+  "meaning": "신중하다",
+  "pos": "adjective",
+  "kind": "word",
+  "reading": "jǐnshèn",
+  "grammar": {},
+  "sentences": [
+   {
+    "sentence": "他做事很___，从来不马虎。",
+    "answer": "谨慎",
+    "accepted_answers": [
+     "谨慎"
+    ],
+    "translation": "그는 일을 아주 신중하게 해서 절대 대충 하지 않는다."
+   },
+   {
+    "sentence": "医生在用药方面非常___，不会随便开药。",
+    "answer": "谨慎",
+    "accepted_answers": [
+     "谨慎"
+    ],
+    "translation": "의사는 약을 처방하는 데 매우 신중해서 함부로 약을 주지 않는다."
+   },
+   {
+    "sentence": "投资的时候要___，不能听到消息就冲动买入。",
+    "answer": "谨慎",
+    "accepted_answers": [
+     "谨慎"
+    ],
+    "translation": "투자할 때는 신중해야 하며, 소식을 듣자마자 충동적으로 사면 안 된다."
+   },
+   {
+    "sentence": "她说话很___，每句话都要先想一想。",
+    "answer": "谨慎",
+    "accepted_answers": [
+     "谨慎"
+    ],
+    "translation": "그녀는 말을 아주 신중하게 해서, 매 마디를 먼저 생각해 본다."
+   },
+   {
+    "sentence": "对于陌生人发来的链接，我们应该保持___。",
+    "answer": "谨慎",
+    "accepted_answers": [
+     "谨慎"
+    ],
+    "translation": "낯선 사람이 보낸 링크에 대해서는 우리가 신중한 태도를 유지해야 한다."
+   },
+   {
+    "sentence": "这份合同很复杂，大家要___地看清每一条内容。",
+    "answer": "谨慎",
+    "accepted_answers": [
+     "谨慎"
+    ],
+    "translation": "이 계약서는 매우 복잡하니 모두 신중하게 모든 조항을 확인해야 한다."
+   }
+  ],
+  "compose": {
+   "prompt": "친구가 큰돈이 드는 물건을 사기 전에 충동적으로 결정하려 하는 상황에서, '신중하게 생각해 보라'고 조언하는 중국어 문장을 하나 써 보세요. (谨慎 사용)",
+   "model_answer": "买这么贵的东西，你还是谨慎一点，先多比较几家再决定吧。"
+  }
+ },
+ {
+  "lang": "zh",
+  "level": "B2",
+  "position": 13,
+  "expression": "明显",
+  "meaning": "뚜렷하다",
+  "pos": "adjective",
+  "kind": "word",
+  "reading": "míngxiǎn",
+  "grammar": {},
+  "sentences": [
+   {
+    "sentence": "他今天很高兴，脸上的笑容非常___。",
+    "answer": "明显",
+    "accepted_answers": [
+     "明显"
+    ],
+    "translation": "그는 오늘 기분이 좋아서 얼굴의 미소가 아주 뚜렷하다."
+   },
+   {
+    "sentence": "天气突然变冷了，大家都穿上了厚外套，变化很___。",
+    "answer": "明显",
+    "accepted_answers": [
+     "明显"
+    ],
+    "translation": "날씨가 갑자기 추워져서 모두 두꺼운 외투를 입었고, 변화가 매우 뚜렷하다."
+   },
+   {
+    "sentence": "这张照片里，他的左手上有一道很___的伤疤。",
+    "answer": "明显",
+    "accepted_answers": [
+     "明显"
+    ],
+    "translation": "이 사진에서 그의 왼손에는 아주 뚜렷한 흉터가 한 줄 있다."
+   },
+   {
+    "sentence": "这个句子的语法错误很___，一眼就能看出来。",
+    "answer": "明显",
+    "accepted_answers": [
+     "明显"
+    ],
+    "translation": "이 문장의 문법 오류는 매우 뚜렷해서 한눈에 알아볼 수 있다."
+   },
+   {
+    "sentence": "经过一个月的练习，她的发音进步非常___。",
+    "answer": "明显",
+    "accepted_answers": [
+     "明显"
+    ],
+    "translation": "한 달 동안 연습한 뒤 그녀의 발음은 눈에 띄게 많이 좋아졌다."
+   },
+   {
+    "sentence": "房间里有一股很___的烟味，我一进门就闻到了。",
+    "answer": "明显",
+    "accepted_answers": [
+     "明显"
+    ],
+    "translation": "방 안에 뚜렷한 담배 냄새가 나서 나는 문에 들어서자마자 알아챘다."
+   }
+  ],
+  "compose": {
+   "prompt": "친구가 요즘 살이 많이 빠져서 눈에 띄게 달라 보인다고 칭찬해 주는 상황을 떠올려 보세요. '뚜렷하다'를 사용한 중국어 문장을 하나 써 보세요. (明显 사용)",
+   "model_answer": "你最近瘦了很多，变化非常明显，看起来精神很好。"
+  }
+ },
+ {
+  "lang": "zh",
+  "level": "B2",
+  "position": 14,
+  "expression": "模糊",
+  "meaning": "모호하다",
+  "pos": "adjective",
+  "kind": "word",
+  "reading": "móhu",
+  "grammar": {},
+  "sentences": [
+   {
+    "sentence": "这张老照片已经很___了，我看不清照片里的人脸。",
+    "answer": "模糊",
+    "accepted_answers": [
+     "模糊"
+    ],
+    "translation": "이 오래된 사진은 이미 많이 흐릿해서 사진 속 사람 얼굴이 잘 안 보인다."
+   },
+   {
+    "sentence": "雨太大了，车窗上的水让外面的景色变得很___。",
+    "answer": "模糊",
+    "accepted_answers": [
+     "模糊"
+    ],
+    "translation": "비가 너무 많이 와서 차창에 맺힌 물 때문에 바깥 풍경이 아주 흐릿해졌다."
+   },
+   {
+    "sentence": "他对这个计划的细节说得很___，大家都不太明白。",
+    "answer": "模糊",
+    "accepted_answers": [
+     "模糊"
+    ],
+    "translation": "그는 이 계획의 세부 사항을 아주 모호하게 말해서 다들 잘 이해하지 못했다."
+   },
+   {
+    "sentence": "我昨晚睡得不好，现在对梦的内容记得很___。",
+    "answer": "模糊",
+    "accepted_answers": [
+     "模糊"
+    ],
+    "translation": "나는 어젯밤 잠을 잘 못 자서 지금 꿈의 내용이 많이 흐릿하게 기억난다."
+   },
+   {
+    "sentence": "这个问题的答案还很___，我们需要再调查一下。",
+    "answer": "模糊",
+    "accepted_answers": [
+     "模糊"
+    ],
+    "translation": "이 문제의 답은 아직 매우 불분명해서 다시 조사해 볼 필요가 있다."
+   },
+   {
+    "sentence": "合同里关于付款时间的规定写得很___，容易引起纠纷。",
+    "answer": "模糊",
+    "accepted_answers": [
+     "模糊"
+    ],
+    "translation": "계약서에서 결제 시기에 관한 규정이 매우 모호하게 쓰여 있어 분쟁이 생기기 쉽다."
+   }
+  ],
+  "compose": {
+   "prompt": "친구에게 어제 회의에서 들은 내용이 잘 기억나지 않는다고 말하는 상황입니다. '흐릿하다/모호하다'를 사용한 중국어 문장을 하나 써 보세요. (模糊 사용)",
+   "model_answer": "我对昨天会议的内容印象很模糊，你能再告诉我一次吗？"
+  }
+ },
+ {
+  "lang": "zh",
+  "level": "B2",
+  "position": 15,
+  "expression": "合理",
+  "meaning": "합리적이다",
+  "pos": "adjective",
+  "kind": "word",
+  "reading": "hélǐ",
+  "grammar": {},
+  "sentences": [
+   {
+    "sentence": "这个价格很___，大家都能接受。",
+    "answer": "合理",
+    "accepted_answers": [
+     "合理"
+    ],
+    "translation": "이 가격은 매우 합리적이라서 모두가 받아들일 수 있다."
+   },
+   {
+    "sentence": "他的建议很___，我们都同意了。",
+    "answer": "合理",
+    "accepted_answers": [
+     "合理"
+    ],
+    "translation": "그의 제안은 매우 합리적이어서 우리 모두 동의했다."
+   },
+   {
+    "sentence": "老板觉得加班费的计算方法不太___。",
+    "answer": "合理",
+    "accepted_answers": [
+     "合理"
+    ],
+    "translation": "사장은 야근 수당 계산 방법이 그다지 합리적이지 않다고 생각한다."
+   },
+   {
+    "sentence": "房租定得很___，学生也能负担得起。",
+    "answer": "合理",
+    "accepted_answers": [
+     "合理"
+    ],
+    "translation": "집세가 매우 합리적으로 정해져서 학생도 부담할 수 있다."
+   },
+   {
+    "sentence": "你的要求不太___吧？我们已经做了很多了。",
+    "answer": "合理",
+    "accepted_answers": [
+     "合理"
+    ],
+    "translation": "당신의 요구는 별로 합리적이지 않은 것 같은데요? 우리는 이미 많이 했어요."
+   },
+   {
+    "sentence": "这个安排既省时间，又很___，大家都没有意见。",
+    "answer": "合理",
+    "accepted_answers": [
+     "合理"
+    ],
+    "translation": "이 배치는 시간도 아끼고 매우 합리적이어서 다들 이견이 없다."
+   }
+  ],
+  "compose": {
+   "prompt": "친구가 약속 시간을 너무 이르게 정했다고 느껴서, 시간이 합리적이지 않다고 말하며 다른 시간을 제안하는 상황을 떠올려 보세요.",
+   "model_answer": "你定的时间太早了，我觉得不太合理，能不能改到十点？"
+  }
+ },
+ {
+  "lang": "zh",
+  "level": "B2",
+  "position": 16,
+  "expression": "逐渐",
+  "meaning": "점차",
+  "pos": "adverb",
+  "kind": "word",
+  "reading": "zhújiàn",
+  "grammar": {},
+  "sentences": [
+   {
+    "sentence": "天气___变冷了，我们该多穿点衣服了。",
+    "answer": "逐渐",
+    "accepted_answers": [
+     "逐渐",
+     "渐渐"
+    ],
+    "translation": "날씨가 점차 추워져서 옷을 더 입어야겠다."
+   },
+   {
+    "sentence": "他的中文水平___提高，现在能看懂新闻了。",
+    "answer": "逐渐",
+    "accepted_answers": [
+     "逐渐",
+     "渐渐"
+    ],
+    "translation": "그의 중국어 실력은 점차 향상되어 이제 뉴스를 이해할 수 있다."
+   },
+   {
+    "sentence": "孩子们___适应了新学校的生活，不再哭了。",
+    "answer": "逐渐",
+    "accepted_answers": [
+     "逐渐",
+     "渐渐"
+    ],
+    "translation": "아이들은 새 학교생활에 점차 적응해서 더 이상 울지 않는다."
+   },
+   {
+    "sentence": "雨势___变小，我们才敢出门。",
+    "answer": "逐渐",
+    "accepted_answers": [
+     "逐渐",
+     "渐渐"
+    ],
+    "translation": "빗줄기가 점차 약해지고 나서야 우리는 감히 밖으로 나갔다."
+   },
+   {
+    "sentence": "这个城市的交通___变得方便了，地铁线也多了。",
+    "answer": "逐渐",
+    "accepted_answers": [
+     "逐渐",
+     "渐渐"
+    ],
+    "translation": "이 도시의 교통은 점차 편리해졌고 지하철 노선도 늘었다."
+   },
+   {
+    "sentence": "刚开始她很紧张，后来___放松下来，说话也自然了。",
+    "answer": "逐渐",
+    "accepted_answers": [
+     "逐渐",
+     "渐渐"
+    ],
+    "translation": "처음에는 그녀가 매우 긴장했지만, 나중에는 점차 긴장이 풀려 말도 자연스러워졌다."
+   }
+  ],
+  "compose": {
+   "prompt": "한 달 동안 매일 운동한 결과 몸무게가 점차 줄어든 상황을 중국어로 한 문장 써 보세요.",
+   "model_answer": "我最近每天运动，体重逐渐减轻了。"
+  }
+ },
+ {
+  "lang": "zh",
+  "level": "B2",
+  "position": 17,
+  "expression": "毕竟",
+  "meaning": "어쨌든, 결국",
+  "pos": "adverb",
+  "kind": "word",
+  "reading": "bìjìng",
+  "grammar": {},
+  "sentences": [
+   {
+    "sentence": "他___是老师，懂得比我们多，你可以问问他。",
+    "answer": "毕竟",
+    "accepted_answers": [
+     "毕竟"
+    ],
+    "translation": "그는 어쨌든 선생님이라 우리보다 아는 것이 많으니 물어봐도 된다."
+   },
+   {
+    "sentence": "虽然很难，但我们___完成了任务。",
+    "answer": "毕竟",
+    "accepted_answers": [
+     "毕竟"
+    ],
+    "translation": "비록 어려웠지만 결국 우리는 임무를 완수했다."
+   },
+   {
+    "sentence": "你已经练了这么久，成绩___不会太差。",
+    "answer": "毕竟",
+    "accepted_answers": [
+     "毕竟"
+    ],
+    "translation": "이렇게 오래 연습했으니 결국 성적이 그렇게 나쁘지는 않을 것이다."
+   },
+   {
+    "sentence": "别生气了，他___是你的朋友，应该原谅他。",
+    "answer": "毕竟",
+    "accepted_answers": [
+     "毕竟"
+    ],
+    "translation": "화내지 마, 그래도 어쨌든 그는 네 친구니까 용서해 줘야 해."
+   },
+   {
+    "sentence": "这件事虽然麻烦，___值得试一试。",
+    "answer": "毕竟",
+    "accepted_answers": [
+     "毕竟"
+    ],
+    "translation": "이 일은 번거롭긴 하지만 어쨌든 한번 해 볼 만한 가치가 있다."
+   },
+   {
+    "sentence": "大家都累了，你___要休息一下吧。",
+    "answer": "毕竟",
+    "accepted_answers": [
+     "毕竟"
+    ],
+    "translation": "다들 지쳤으니 너도 어쨌든 좀 쉬어야 하지 않겠어?"
+   }
+  ],
+  "compose": {
+   "prompt": "친구가 힘든 일을 그만두려 할 때, 이미 시작했으니 어쨌든 조금 더 해 보자고 설득하는 상황을 떠올려 보세요.",
+   "model_answer": "你已经坚持这么久了，毕竟是自己选的路，再试一试吧。"
+  }
+ },
+ {
+  "lang": "zh",
+  "level": "B2",
+  "position": 18,
+  "expression": "反而",
+  "meaning": "오히려",
+  "pos": "adverb",
+  "kind": "word",
+  "reading": "fǎn'ér",
+  "grammar": {},
+  "sentences": [
+   {
+    "sentence": "他没有生气，___笑了。",
+    "answer": "反而",
+    "accepted_answers": [
+     "反而"
+    ],
+    "translation": "그는 화를 내지 않고 오히려 웃었다."
+   },
+   {
+    "sentence": "我以为吃了药会好一点，结果___更难受了。",
+    "answer": "反而",
+    "accepted_answers": [
+     "反而"
+    ],
+    "translation": "약을 먹으면 좀 나아질 줄 알았는데, 오히려 더 힘들어졌다."
+   },
+   {
+    "sentence": "他没有批评孩子，___夸了他一句。",
+    "answer": "反而",
+    "accepted_answers": [
+     "反而"
+    ],
+    "translation": "그는 아이를 혼내지 않고 오히려 칭찬했다."
+   },
+   {
+    "sentence": "这家店离地铁很近，价格___比别的地方便宜。",
+    "answer": "反而",
+    "accepted_answers": [
+     "反而"
+    ],
+    "translation": "이 가게는 지하철과 가까운데도 오히려 다른 곳보다 싸다."
+   },
+   {
+    "sentence": "我们以为周末会堵车，没想到路上___很空。",
+    "answer": "反而",
+    "accepted_answers": [
+     "反而"
+    ],
+    "translation": "우리는 주말에 차가 막힐 줄 알았는데, 뜻밖에도 길이 오히려 한산했다."
+   },
+   {
+    "sentence": "他说自己不累，___看起来比谁都累。",
+    "answer": "反而",
+    "accepted_answers": [
+     "反而"
+    ],
+    "translation": "그는 자신은 피곤하지 않다고 했지만, 오히려 누구보다 지쳐 보였다."
+   }
+  ],
+  "compose": {
+   "prompt": "친구가 걱정하며 위로하려고 했지만, 오히려 너를 더 화나게 만든 상황을 떠올려 보세요. '反而'을 사용해 중국어 문장을 한 개 써 보세요.",
+   "model_answer": "他想安慰我，结果反而让我更生气了。"
+  }
+ },
+ {
+  "lang": "zh",
+  "level": "B2",
+  "position": 19,
+  "expression": "既然",
+  "meaning": "기왕 ~했으니",
+  "pos": "conjunction",
+  "kind": "word",
+  "reading": "jìrán",
+  "grammar": {},
+  "sentences": [
+   {
+    "sentence": "___你已经来了，就一起吃个饭吧。",
+    "answer": "既然",
+    "accepted_answers": [
+     "既然"
+    ],
+    "translation": "기왕 왔으니, 같이 밥이나 먹자."
+   },
+   {
+    "sentence": "___下雨了，我们就别去爬山了。",
+    "answer": "既然",
+    "accepted_answers": [
+     "既然"
+    ],
+    "translation": "기왕 비가 오니, 우리 등산은 가지 말자."
+   },
+   {
+    "sentence": "___你不喜欢这件衣服，那我们换一件吧。",
+    "answer": "既然",
+    "accepted_answers": [
+     "既然"
+    ],
+    "translation": "네가 이 옷을 싫어하니, 그럼 다른 걸로 바꾸자."
+   },
+   {
+    "sentence": "___大家都同意了，那就这么决定吧。",
+    "answer": "既然",
+    "accepted_answers": [
+     "既然"
+    ],
+    "translation": "기왕 다들 동의했으니, 그렇게 결정하자."
+   },
+   {
+    "sentence": "___你已经学了两年汉语，就应该多说多练。",
+    "answer": "既然",
+    "accepted_answers": [
+     "既然"
+    ],
+    "translation": "기왕 중국어를 2년이나 배웠으니, 많이 말하고 연습해야 한다."
+   },
+   {
+    "sentence": "___票已经买了，我们就一定要去看。",
+    "answer": "既然",
+    "accepted_answers": [
+     "既然"
+    ],
+    "translation": "기왕 표를 샀으니, 우리는 꼭 보러 가야 한다."
+   }
+  ],
+  "compose": {
+   "prompt": "친구와 이미 영화 표를 예매했는데, 친구가 오늘 가기 싫다고 할 때 '기왕 ~했으니'라는 뜻으로 '既然'을 사용해 중국어 문장을 한 개 써 보세요.",
+   "model_answer": "既然我们已经买了票，就去看吧。"
+  }
+ },
+ {
+  "lang": "zh",
+  "level": "B2",
+  "position": 20,
+  "expression": "不得不",
+  "meaning": "어쩔 수 없이",
+  "pos": "phrase",
+  "kind": "phrase",
+  "reading": "bùdébù",
+  "grammar": {},
+  "sentences": [
+   {
+    "sentence": "公交车坏了，我们___走路回家。",
+    "answer": "不得不",
+    "accepted_answers": [
+     "不得不"
+    ],
+    "translation": "버스가 고장 나서 우리는 어쩔 수 없이 걸어서 집에 갔다."
+   },
+   {
+    "sentence": "明天要开会，我今晚___早点睡。",
+    "answer": "不得不",
+    "accepted_answers": [
+     "不得不"
+    ],
+    "translation": "내일 회의가 있어서 나는 오늘 밤 어쩔 수 없이 일찍 자야 한다."
+   },
+   {
+    "sentence": "他的钱包丢了，___向朋友借钱。",
+    "answer": "不得不",
+    "accepted_answers": [
+     "不得不"
+    ],
+    "translation": "그는 지갑을 잃어버려서 어쩔 수 없이 친구에게 돈을 빌렸다."
+   },
+   {
+    "sentence": "因为天气太冷，运动会___取消了。",
+    "answer": "不得不",
+    "accepted_answers": [
+     "不得不"
+    ],
+    "translation": "날씨가 너무 추워서 운동회는 어쩔 수 없이 취소되었다."
+   },
+   {
+    "sentence": "老板临时出差，秘书___加班处理这些文件。",
+    "answer": "不得不",
+    "accepted_answers": [
+     "不得不"
+    ],
+    "translation": "사장님이 갑자기 출장을 가서 비서는 어쩔 수 없이 야근하며 이 서류들을 처리했다."
+   },
+   {
+    "sentence": "没有别的选择，我们___接受这个条件。",
+    "answer": "不得不",
+    "accepted_answers": [
+     "不得不"
+    ],
+    "translation": "다른 선택지가 없어서 우리는 어쩔 수 없이 이 조건을 받아들였다."
+   }
+  ],
+  "compose": {
+   "prompt": "비가 너무 많이 와서 원래 계획했던 외출을 어쩔 수 없이 취소해야 했던 상황을 떠올려 보세요. '不得不'를 사용해 중국어 문장을 한 개 써 보세요.",
+   "model_answer": "雨下得太大了，我们不得不取消出门的计划。"
+  }
+ },
+ {
+  "lang": "zh",
+  "level": "B2",
+  "position": 21,
+  "expression": "总而言之",
+  "meaning": "요컨대",
+  "pos": "phrase",
+  "kind": "phrase",
+  "reading": "zǒng ér yán zhī",
+  "grammar": {},
+  "sentences": [
+   {
+    "sentence": "这家店的菜便宜，服务也好，___，我很喜欢。",
+    "answer": "总而言之",
+    "accepted_answers": [
+     "总之"
+    ],
+    "translation": "이 가게는 음식도 싸고 서비스도 좋아서, 요컨대 나는 아주 마음에 들어."
+   },
+   {
+    "sentence": "他工作很忙，钱不多，___，他的生活不太轻松。",
+    "answer": "总而言之",
+    "accepted_answers": [
+     "总之"
+    ],
+    "translation": "그는 일이 바쁘고 돈도 많지 않아서, 요컨대 그의 생활은 그리 여유롭지 않아."
+   },
+   {
+    "sentence": "早上堵车，下午下雨，___，今天的交通很糟糕。",
+    "answer": "总而言之",
+    "accepted_answers": [
+     "总之"
+    ],
+    "translation": "아침에는 차가 막히고 오후에는 비가 와서, 요컨대 오늘 교통 상황이 아주 나빴어."
+   },
+   {
+    "sentence": "这个计划有优点，也有问题，___，我们还要再考虑一下。",
+    "answer": "总而言之",
+    "accepted_answers": [
+     "总之"
+    ],
+    "translation": "이 계획은 장점도 있고 문제도 있어서, 요컨대 우리는 한 번 더 고려해야 해."
+   },
+   {
+    "sentence": "他学了三年汉语，会说，会写，也会看书，___，他的汉语很好。",
+    "answer": "总而言之",
+    "accepted_answers": [
+     "总之"
+    ],
+    "translation": "그는 중국어를 3년 배워서 말하기, 쓰기, 독해도 할 수 있으니, 요컨대 그의 중국어는 아주 훌륭해."
+   },
+   {
+    "sentence": "房间很小，价格很高，离地铁又远，___，这个房子不太适合我们。",
+    "answer": "总而言之",
+    "accepted_answers": [
+     "总之"
+    ],
+    "translation": "방은 작고 가격은 비싸며 지하철에서도 멀어서, 요컨대 이 집은 우리에게 잘 맞지 않아."
+   }
+  ],
+  "compose": {
+   "prompt": "여행에서 좋았던 점과 아쉬웠던 점을 말한 뒤 '요컨대'로 전체 평가를 정리하는 문장을 중국어로 써 보세요.",
+   "model_answer": "这次旅行风景很美，但是天气有点冷，总而言之，我很满意。"
+  }
+ },
+ {
+  "lang": "zh",
+  "level": "B2",
+  "position": 22,
+  "expression": "在乎",
+  "meaning": "신경 쓰다",
+  "pos": "verb",
+  "kind": "word",
+  "reading": "zàihu",
+  "grammar": {},
+  "sentences": [
+   {
+    "sentence": "他很大方，不___钱，只要朋友开心就好。",
+    "answer": "在乎",
+    "accepted_answers": [
+     "在意"
+    ],
+    "translation": "그는 씀씀이가 시원해서 돈을 신경 쓰지 않고, 친구가 즐겁기만 하면 된다고 생각해."
+   },
+   {
+    "sentence": "你别___别人怎么说，做自己喜欢的事就好。",
+    "answer": "在乎",
+    "accepted_answers": [
+     "在意"
+    ],
+    "translation": "남들이 뭐라고 하든 신경 쓰지 마, 네가 좋아하는 일을 하면 돼."
+   },
+   {
+    "sentence": "比赛输了也没关系，他一点儿都不___结果。",
+    "answer": "在乎",
+    "accepted_answers": [
+     "在意"
+    ],
+    "translation": "시합에서 져도 괜찮아, 그는 결과를 전혀 신경 쓰지 않아."
+   },
+   {
+    "sentence": "我不太___穿什么衣服，只要舒服就行。",
+    "answer": "在乎",
+    "accepted_answers": [
+     "在意"
+    ],
+    "translation": "나는 무슨 옷을 입는지 별로 신경 쓰지 않아, 편하기만 하면 돼."
+   },
+   {
+    "sentence": "她每天很努力，但是她不___别人的评价。",
+    "answer": "在乎",
+    "accepted_answers": [
+     "在意"
+    ],
+    "translation": "그녀는 매일 열심히 노력하지만 다른 사람의 평가는 신경 쓰지 않아."
+   },
+   {
+    "sentence": "你真的___他的感受吗？",
+    "answer": "在乎",
+    "accepted_answers": [
+     "在意"
+    ],
+    "translation": "너는 정말 그의 기분을 신경 써?"
+   }
+  ],
+  "compose": {
+   "prompt": "친구가 사소한 실수를 걱정할 때, 그런 것은 신경 쓰지 말라고 위로하는 문장을 중국어로 써 보세요.",
+   "model_answer": "这只是小事，你别在乎，下次注意就好了。"
+  }
+ },
+ {
+  "lang": "zh",
+  "level": "B2",
+  "position": 23,
+  "expression": "说服",
+  "meaning": "설득하다",
+  "pos": "verb",
+  "kind": "word",
+  "reading": "shuōfú",
+  "grammar": {},
+  "sentences": [
+   {
+    "sentence": "我用了一个小时，终于___他同意了我的建议。",
+    "answer": "说服",
+    "accepted_answers": [],
+    "translation": "나는 한 시간 동안 노력해서 마침내 그를 설득해 내 제안에 동의하게 했어."
+   },
+   {
+    "sentence": "妈妈终于___爸爸，一起去海边旅游了。",
+    "answer": "说服",
+    "accepted_answers": [],
+    "translation": "엄마는 마침내 아빠를 설득해서 함께 바닷가로 여행을 갔어."
+   },
+   {
+    "sentence": "他的理由很充分，很能___别人。",
+    "answer": "说服",
+    "accepted_answers": [],
+    "translation": "그의 이유는 아주 충분해서 다른 사람을 잘 설득할 수 있어."
+   },
+   {
+    "sentence": "老师用例子___学生，让他们相信这个方法有用。",
+    "answer": "说服",
+    "accepted_answers": [],
+    "translation": "선생님은 예시를 들어 학생들을 설득해서, 이 방법이 쓸모 있다고 믿게 했어."
+   },
+   {
+    "sentence": "我试着___朋友换个工作，但是他不想听。",
+    "answer": "说服",
+    "accepted_answers": [],
+    "translation": "나는 친구에게 직장을 바꾸라고 설득해 보려 했지만, 그는 듣고 싶어 하지 않았어."
+   },
+   {
+    "sentence": "这个广告没有___我，我还是不打算买。",
+    "answer": "说服",
+    "accepted_answers": [],
+    "translation": "이 광고는 나를 설득하지 못해서, 나는 여전히 살 생각이 없어."
+   }
+  ],
+  "compose": {
+   "prompt": "친구에게 주말에 같이 영화를 보러 가자고 설득하는 상황을 떠올리고, '설득하다'를 사용해 중국어 문장을 한 개 써 보세요.",
+   "model_answer": "我想说服你周末跟我一起去看电影。"
+  }
+ },
+ {
+  "lang": "zh",
+  "level": "B2",
+  "position": 24,
+  "expression": "与其",
+  "meaning": "~하기보다는",
+  "pos": "conjunction",
+  "kind": "word",
+  "reading": "yǔqí",
+  "grammar": {},
+  "sentences": [
+   {
+    "sentence": "___ 在家里闲着，不如出去走走。",
+    "answer": "与其",
+    "accepted_answers": [
+     "与其"
+    ],
+    "translation": "집에서 놀고 있기보다는 나가서 좀 걷는 게 낫다."
+   },
+   {
+    "sentence": "天气这么热，___ 在外面排队，不如在家点外卖。",
+    "answer": "与其",
+    "accepted_answers": [
+     "与其"
+    ],
+    "translation": "날씨가 이렇게 더우니 밖에서 줄 서기보다는 집에서 배달 음식을 시키는 게 낫다."
+   },
+   {
+    "sentence": "这件衣服太贵了，___ 买新的，不如把旧的修一修。",
+    "answer": "与其",
+    "accepted_answers": [
+     "与其"
+    ],
+    "translation": "이 옷은 너무 비싸서, 새로 사기보다는 낡은 것을 고치는 게 낫다."
+   },
+   {
+    "sentence": "___ 每天熬夜加班，不如早点睡觉，效率更高。",
+    "answer": "与其",
+    "accepted_answers": [
+     "与其"
+    ],
+    "translation": "매일 밤늦게까지 야근하기보다는 일찍 자는 게 낫다. 효율이 더 높다."
+   },
+   {
+    "sentence": "___ 考前才着急，不如平时多花点时间复习。",
+    "answer": "与其",
+    "accepted_answers": [
+     "与其"
+    ],
+    "translation": "시험 직전에 조급해하기보다는 평소에 복습을 좀 더 하는 게 낫다."
+   },
+   {
+    "sentence": "他___ 一直抱怨，不如想想怎么解决问题。",
+    "answer": "与其",
+    "accepted_answers": [
+     "与其"
+    ],
+    "translation": "그가 계속 불평하기보다는 어떻게 문제를 해결할지 생각하는 게 낫다."
+   }
+  ],
+  "compose": {
+   "prompt": "친구가 주말에 집에서 게임만 하려고 할 때, '게임하기보다는 밖에 나가자'는 뜻으로 '~하기보다는 ~하는 게 낫다'를 사용해 중국어 문장을 쓰세요.",
+   "model_answer": "与其在家玩游戏，不如我们去公园散散步吧。"
+  }
+ },
+ {
+  "lang": "zh",
+  "level": "B2",
+  "position": 25,
+  "expression": "走后门",
+  "meaning": "뒷거래를 하다",
+  "pos": "idiom",
+  "kind": "idiom",
+  "reading": "zǒu hòumén",
+  "grammar": {},
+  "sentences": [
+   {
+    "sentence": "他想进那家公司，所以找朋友___。",
+    "answer": "走后门",
+    "accepted_answers": [
+     "走后门"
+    ],
+    "translation": "그는 그 회사에 들어가고 싶어서 친구를 통해 뒷거래를 했다."
+   },
+   {
+    "sentence": "这件事不能___，要按规定办。",
+    "answer": "走后门",
+    "accepted_answers": [
+     "走后门"
+    ],
+    "translation": "이 일은 뒷거래를 해서는 안 되고 규정대로 처리해야 한다."
+   },
+   {
+    "sentence": "父亲说，我们家从来不___ 的。",
+    "answer": "走后门",
+    "accepted_answers": [
+     "走后门"
+    ],
+    "translation": "아버지는 우리 집은 원래 뒷거래를 하지 않는다고 말씀하셨다."
+   },
+   {
+    "sentence": "他靠___ 才拿到那个工作，大家都不服气。",
+    "answer": "走后门",
+    "accepted_answers": [
+     "走后门"
+    ],
+    "translation": "그는 뒷거래로 그 일자리를 얻었기 때문에 다들 승복하지 않는다."
+   },
+   {
+    "sentence": "为了让孩子上好学校，他想办法___。",
+    "answer": "走后门",
+    "accepted_answers": [
+     "走后门"
+    ],
+    "translation": "아이가 좋은 학교에 가도록 그는 온갖 방법으로 뒷거래를 하려고 했다."
+   },
+   {
+    "sentence": "这次招标有人私下___，结果被举报了。",
+    "answer": "走后门",
+    "accepted_answers": [
+     "走后门"
+    ],
+    "translation": "이번 입찰에서 누군가 몰래 뒷거래를 했다가 결국 신고당했다."
+   }
+  ],
+  "compose": {
+   "prompt": "친구가 아는 사람을 통해 회사 면접을 특별히 잘 보게 해 달라고 부탁하는 상황을 떠올리며, '뒷거래를 하다'는 뜻으로 중국어 문장을 쓰세요.",
+   "model_answer": "我不想靠走后门找工作，我想凭自己的能力去面试。"
+  }
+ },
+ {
+  "lang": "zh",
+  "level": "B2",
+  "position": 26,
+  "expression": "画蛇添足",
+  "meaning": "쓸데없는 일을 하다",
+  "pos": "idiom",
+  "kind": "idiom",
+  "reading": "huà shé tiān zú",
+  "grammar": {},
+  "sentences": [
+   {
+    "sentence": "这篇文章已经很好了，你不用再___。",
+    "answer": "画蛇添足",
+    "accepted_answers": [
+     "画蛇添足"
+    ],
+    "translation": "이 글은 이미 충분히 좋으니, 쓸데없이 더 손댈 필요 없어."
+   },
+   {
+    "sentence": "饭菜已经够好了，再加一道甜点就是___。",
+    "answer": "画蛇添足",
+    "accepted_answers": [
+     "画蛇添足"
+    ],
+    "translation": "음식이 이미 충분한데 디저트까지 더하면 쓸데없는 일이 된다."
+   },
+   {
+    "sentence": "他的画已经很完美了，又硬加了一个多余的背景，真是___。",
+    "answer": "画蛇添足",
+    "accepted_answers": [
+     "画蛇添足"
+    ],
+    "translation": "그의 그림은 이미 완벽했는데 굳이 쓸데없는 배경을 더해서, 정말 쓸데없는 짓이다."
+   },
+   {
+    "sentence": "我们已经把话说清楚了，你何必再解释那么多，那就是___。",
+    "answer": "画蛇添足",
+    "accepted_answers": [
+     "画蛇添足"
+    ],
+    "translation": "우리는 이미 분명히 얘기했는데 왜 그렇게 또 설명하나, 그건 쓸데없는 짓이야."
+   },
+   {
+    "sentence": "报告已经通过了，你又改了一遍，结果把重点弄乱了，真是___。",
+    "answer": "画蛇添足",
+    "accepted_answers": [
+     "画蛇添足"
+    ],
+    "translation": "보고서는 이미 통과됐는데 또 고쳐서 핵심을 흐트러뜨렸으니, 정말 쓸데없는 짓이다."
+   },
+   {
+    "sentence": "这个设计简洁又漂亮，非要加一堆装饰，那就是___。",
+    "answer": "画蛇添足",
+    "accepted_answers": [
+     "画蛇添足"
+    ],
+    "translation": "이 디자인은 간결하고 예쁜데 굳이 장식을 잔뜩 더하면 쓸데없는 짓이다."
+   }
+  ],
+  "compose": {
+   "prompt": "이미 잘 끝난 일에 불필요한 것을 더해서 오히려 망쳐버린 상황을 떠올리며, '쓸데없는 일을 하다'는 뜻으로 중국어 문장을 쓰세요.",
+   "model_answer": "菜已经很好吃了，你再加辣椒就是画蛇添足。"
+  }
+ },
+ {
+  "lang": "zh",
+  "level": "B2",
+  "position": 27,
+  "expression": "一举两得",
+  "meaning": "일석이조",
+  "pos": "idiom",
+  "kind": "idiom",
+  "reading": "yì jǔ liǎng dé",
+  "grammar": {},
+  "sentences": [
+   {
+    "sentence": "我每天骑自行车上班，既能锻炼身体，又省了地铁钱，真是___。",
+    "answer": "一举两得",
+    "accepted_answers": [
+     "一举两得"
+    ],
+    "translation": "나는 매일 자전거로 출근해서 운동도 되고 지하철비도 아끼니 정말 일석이조다."
+   },
+   {
+    "sentence": "周末我去超市买菜，顺便取了快递，___。",
+    "answer": "一举两得",
+    "accepted_answers": [
+     "一举两得"
+    ],
+    "translation": "주말에 마트에 장을 보러 가서 택배도 찾았으니 일석이조다."
+   },
+   {
+    "sentence": "多喝温水既能补充水分，又能帮助消化，真是___啊。",
+    "answer": "一举两得",
+    "accepted_answers": [
+     "一举两得"
+    ],
+    "translation": "따뜻한 물을 많이 마시면 수분도 보충되고 소화에도 도움이 되니 정말 일석이조다."
+   },
+   {
+    "sentence": "他把出差和旅游安排在一起，既完成了工作，又玩了一趟，___。",
+    "answer": "一举两得",
+    "accepted_answers": [
+     "一举两得"
+    ],
+    "translation": "그는 출장과 여행을 함께 계획해서 일도 하고 여행도 했으니 일석이조였다."
+   },
+   {
+    "sentence": "这个学习App既能学汉语，又能练听力，用起来___，我很喜欢。",
+    "answer": "一举两得",
+    "accepted_answers": [
+     "一举两得"
+    ],
+    "translation": "이 학습 앱은 중국어도 배우고 듣기도 연습할 수 있어서 일석이조라 나는 아주 좋아한다."
+   },
+   {
+    "sentence": "我们把奶奶的生日和家庭聚会合在一起办，___。",
+    "answer": "一举两得",
+    "accepted_answers": [
+     "一举两得"
+    ],
+    "translation": "할머니 생신과 가족 모임을 한데 묶어서 치르니 일석이조다."
+   }
+  ],
+  "compose": {
+   "prompt": "주말에 친구와 함께 공원에서 운동도 하고 맛있는 것도 먹는 상황을 떠올리며, 이 표현을 써서 중국어 문장 하나를 쓰세요.",
+   "model_answer": "我周末骑车去公园锻炼，顺便买了早饭，真是一举两得。"
+  }
+ },
+ {
+  "lang": "zh",
+  "level": "B2",
+  "position": 28,
+  "expression": "对牛弹琴",
+  "meaning": "소귀에 경 읽기",
+  "pos": "idiom",
+  "kind": "idiom",
+  "reading": "duì niú tán qín",
+  "grammar": {},
+  "sentences": [
+   {
+    "sentence": "我跟他解释了半天，他一点儿也听不懂，真是___。",
+    "answer": "对牛弹琴",
+    "accepted_answers": [
+     "对牛弹琴"
+    ],
+    "translation": "나는 그에게 한참 설명했는데 그는 전혀 알아듣지 못하니 정말 소귀에 경 읽기다."
+   },
+   {
+    "sentence": "跟不懂音乐的人讲贝多芬，就像___。",
+    "answer": "对牛弹琴",
+    "accepted_answers": [
+     "对牛弹琴"
+    ],
+    "translation": "음악을 모르는 사람에게 베토벤 이야기를 하는 것은 소귀에 경 읽기와 같다."
+   },
+   {
+    "sentence": "他根本不关心环保，你再怎么劝他也是___。",
+    "answer": "对牛弹琴",
+    "accepted_answers": [
+     "对牛弹琴"
+    ],
+    "translation": "그는 환경보호에 전혀 관심이 없어서 아무리 설득해도 소귀에 경 읽기다."
+   },
+   {
+    "sentence": "我想向爷爷介绍电脑游戏，他完全没兴趣，我这是在___。",
+    "answer": "对牛弹琴",
+    "accepted_answers": [
+     "对牛弹琴"
+    ],
+    "translation": "나는 할아버지께 컴퓨터 게임을 소개하려 했지만 전혀 관심이 없으시니 소귀에 경 읽기였다."
+   },
+   {
+    "sentence": "这些道理讲给小孩子听还行，讲给他这样的老板听，简直是___。",
+    "answer": "对牛弹琴",
+    "accepted_answers": [
+     "对牛弹琴"
+    ],
+    "translation": "이런 이치는 아이들에게 설명하면 괜찮지만 그런 사장님께 말하면 그야말로 소귀에 경 읽기다."
+   },
+   {
+    "sentence": "我跟那个只会玩手机的同事谈古典文学，结果就是___。",
+    "answer": "对牛弹琴",
+    "accepted_answers": [
+     "对牛弹琴"
+    ],
+    "translation": "휴대폰만 보는 동료와 고전문학을 이야기했더니 결국 소귀에 경 읽기가 되었다."
+   }
+  ],
+  "compose": {
+   "prompt": "아무리 설명해도 계속 게임만 하는 친구에게 공부 이야기를 해 주었지만 소용없었던 상황을 떠올리며, 이 표현을 써서 중국어 문장 하나를 쓰세요.",
+   "model_answer": "我跟他讲了半天经济学，他却一直在玩游戏，真是对牛弹琴。"
+  }
+ },
+ {
+  "lang": "zh",
+  "level": "B2",
+  "position": 29,
+  "expression": "入乡随俗",
+  "meaning": "그 고장에 가면 그 고장 풍속을 따르다",
+  "pos": "idiom",
+  "kind": "idiom",
+  "reading": "rù xiāng suí sú",
+  "grammar": {},
+  "sentences": [
+   {
+    "sentence": "到了日本，我们要遵守当地的礼仪和习惯，真是___。",
+    "answer": "入乡随俗",
+    "accepted_answers": [
+     "入乡随俗"
+    ],
+    "translation": "일본에 가면 현지의 예의와 관습을 지켜야 하니 정말 그 고장에 가면 그 고장 풍속을 따라야 한다."
+   },
+   {
+    "sentence": "在泰国的寺庙里要脱鞋，我们来到这里就___吧。",
+    "answer": "入乡随俗",
+    "accepted_answers": [
+     "入乡随俗"
+    ],
+    "translation": "태국 절에서는 신발을 벗어야 하니 우리도 여기에 왔으면 그 고장 풍속을 따르자."
+   },
+   {
+    "sentence": "他搬到北京以后，很快学会了吃饺子和说北京话，真是___。",
+    "answer": "入乡随俗",
+    "accepted_answers": [
+     "入乡随俗"
+    ],
+    "translation": "그는 베이징으로 이사한 뒤 금방 만두를 먹고 베이징 말을 배웠으니 정말 그 고장 풍속을 따랐다."
+   },
+   {
+    "sentence": "去中东旅行时，女士们要穿长袖长裙，我们应该___。",
+    "answer": "入乡随俗",
+    "accepted_answers": [
+     "入乡随俗"
+    ],
+    "translation": "중동 여행을 갈 때 여성들은 긴팔 긴치마를 입어야 하니 우리도 그 고장 풍속을 따라야 한다."
+   },
+   {
+    "sentence": "在这个村子里大家都习惯早睡，我也___，每天九点就睡了。",
+    "answer": "入乡随俗",
+    "accepted_answers": [
+     "入乡随俗"
+    ],
+    "translation": "이 마을 사람들은 모두 일찍 자는 습관이 있어서 나도 그 고장 풍속을 따라 매일 9시면 잔다."
+   },
+   {
+    "sentence": "到了广东，我开始喝早茶，这就是___。",
+    "answer": "入乡随俗",
+    "accepted_answers": [
+     "入乡随俗"
+    ],
+    "translation": "광둥에 와서 나는 아침에 차를 마시기 시작했는데, 이것이 바로 그 고장 풍속을 따르는 것이다."
+   }
+  ],
+  "compose": {
+   "prompt": "한국에 처음 온 외국인 친구가 한국의 식사 예절을 따라 하는 상황을 떠올려 보세요. 이 표현을 사용해 중국어 문장 하나를 써 주시면 감사하겠습니다.",
+   "model_answer": "他来韩国以后，吃饭时学会了用勺子和筷子，还会等长辈先动筷子再吃，真是入乡随俗。"
+  }
+ }
+]

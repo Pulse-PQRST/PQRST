@@ -1,6 +1,13 @@
 # MVP 계획 (가칭 PQRST)
 
-- 마감: 2026-12-19 (토)
+- MVP 마감: 2026-12-19 (토). 지금은 Cycle 3(배포·지표 측정)이다.
+
+| 기한 | 할 일 |
+| --- | --- |
+| Wave 5: 12/26(토) 자정 | North Star Metric·KPI 정하기, 로그 셋업, 홍보 시작 |
+| Wave 6: 1/2(토) 자정 | 전환율이 가장 낮은 단계를 고치고 다시 측정 |
+| 성과교류회: 1/9(토) 14시 | 발표 6분, 피드백 4분 |
+
 - 계획의 정본은 이 파일이다. 데이터 구조는 `docs/schema.md`, 사람이 정할 것은 `docs/questions.md`와 `docs/questions/`에 있다.
 
 ### 판단 원칙
@@ -11,40 +18,46 @@
 
 ---
 
-## 0. 지금 상태 (12/17 기준)
+## 0. 지금 상태 (12/22 기준)
 
-기능을 동결하고 QA 단계에 있다. Must 범위 코드는 모두 들어갔고, 시뮬레이터와 실기기(iPhone 16 Pro)에서 주요 흐름을 확인했다.
+Must 범위 코드는 모두 들어갔고, 시뮬레이터와 실기기(iPhone 16 Pro)에서 주요 흐름을 확인했다.
 
 | 영역 | 상태 |
 | --- | --- |
-| DB | 마이그레이션 11개(`schema.md` 표). 클라우드에는 `capture_stats_stuck`까지 있다(12/18 push). `email_linked_users`는 아직 없다. |
-| Edge Functions | `capture`, `analyze`, `confirm`, `grade`, `define`, `sense-items`는 12/18 클라우드 배포, 원격 스모크 통과. 새 함수 `link-email`은 아직 없다. |
+| DB | 마이그레이션 19개(`schema.md` 표). 클라우드에도 모두 반영됐다(12/22 확인). |
+| Edge Functions | `capture`, `analyze`, `confirm`, `grade`, `define`, `sense-items`, `link-email`, `delete-account`, `mcp` 모두 클라우드에 배포됨(12/22 확인) |
 | 앱 (Expo SDK 58) | F0, F1, F2, F5~F9, 앱 안 추가. 시뮬레이터와 실기기에서 확인. 실기기 QA 수정(`fix/device-qa`) 머지 |
 | 관리자 웹 | 별도 개인 레포 `HYE0NU/PQRST_admin` (Next.js 16, 개인 Vercel Hobby) |
 | 사용자 웹 | 배포 안 함. 임시 버전은 보관 레포 `HYE0NU/PQRST_web_legacy`에만 |
-| 안 함 (Should) | F3 JSON 가져오기, F4 즉석 질문, Android 분석 완료 푸시, 관리자 '다시 분석' |
+| Claude 연동 (F3) | JSON 가져오기 대신 MCP 서버로 구현, 배포함. 연결 테스트 남음(`mcp.md`) |
+| 안 함 (Should) | F4 즉석 질문, Android 분석 완료 푸시, 관리자 '다시 분석' |
 
 ### 남은 일
-- [ ] 이메일 연결(`fix/email-link-no-verify`) 클라우드 반영: `supabase db push`(`email_linked_users`), `supabase functions deploy`(`link-email`)
+- [ ] iOS TestFlight 배포(§9). 외부 테스터는 베타 심사가 있어서 먼저 올린다
+- [ ] Android APK 빌드와 설치 확인(§9)
+- [x] 온보딩 중간 이탈 기록(`install_events`), 리텐션 주 단위 집계(`admin.retention_weekly`), 온보딩 끝에서 회원가입
+- [ ] 관리자 웹에 온보딩 퍼널, 주 단위 리텐션, 받은 의견(`feedback`) 화면 추가
+- [ ] 팀원 계정 통계 제외
+- [ ] MCP 연결 테스트
 - [ ] 앱 다시 빌드(expo-haptics, Android share-intent)
 - [ ] 4차 피드백 손으로 확인
   - 시뮬레이터: 온보딩, 설정 알림, 편집, 영역 다시 지정, 추가 학습
   - Android 실기기: 공유, 텍스트 선택 메뉴
-- [ ] 클라우드 DB에 `supabase db push`(마이그레이션 7·8번). 사람이 실행
 - [ ] 실기기에서 남은 확인: 알림 실제 도착, 스크린샷 핀치 확대, 큰 글자에서 공유 시트, 큰 사진일 때 공유 확장 메모리, 알림 시간 휠로 시간 바꾸기
 - [ ] 시뮬레이터에서 더 볼 화면: 0-2 언어별, 5-4 뜻 자동 채움, 검토 연필, 6-5 간격, 공유 시트 1-3, 플래시카드 예문·읽기, 라이트·다크
 - [ ] GitHub 변수 `SUPABASE_PROJECT_REF`, `SUPABASE_PUBLISHABLE_KEY`와 비밀 `SUPABASE_ACCESS_TOKEN`, `SUPABASE_DB_PASSWORD`를 넣고 CI deploy 잡 첫 실행
 - [ ] 추출 품질(H2). 12/14 결정대로 지금 구현을 두고, 프롬프트 개선은 팀원 담당
   - 평가 문장 30개, ja·zh 몇 개, `questions.md`의 품질 문제를 같이 본다.
   - 목표: 문장 하나에 5초 이하(`llm_calls.latency_ms`)
-- [ ] Android APK. 버그 정리와 iOS 확인이 끝난 뒤(§9)
 - [ ] `questions.md`, `questions/*.md` 열린 항목 답. 답이 없으면 적힌 기본값대로
 - [ ] 발표 뒤: Supabase Auth 익명 로그인 IP당 한도를 150/h에서 30으로 되돌려도 됨
 
 ### 클라우드
 - Supabase 프로젝트는 `ckddkgjnajlcccfidyok`(서울, Postgres 17)이다. 익명 로그인을 켰다(IP당 150/h). `apps/mobile/.env`가 이 프로젝트를 가리킨다.
 - `ANTHROPIC_API_KEY`는 프로젝트 Secrets에만 있다. 로컬 `supabase/functions/.env`는 로컬 serve 전용이다.
-- 함수 재배포: `supabase functions deploy --project-ref ckddkgjnajlcccfidyok --use-api`
+- 배포는 지금 손으로 한다. CI deploy 잡은 GitHub 변수를 넣기 전까지 건너뛴다.
+  - DB: `supabase db push --remote=ckddkgjnajlcccfidyok` (먼저 `--dry-run`). CLI 3부터 `--remote`를 빼면 로컬 DB에 적용된다.
+  - 함수: `supabase functions deploy --remote=ckddkgjnajlcccfidyok`
 - 원격 스모크: `set -a; source apps/mobile/.env; set +a` 뒤 `SUPABASE_URL=$EXPO_PUBLIC_SUPABASE_URL SUPABASE_PUBLISHABLE_KEY=$EXPO_PUBLIC_SUPABASE_PUBLISHABLE_KEY SMOKE_EXPECT_LLM=1 ./supabase/scripts/smoke-capture.sh`. URL을 주지 않으면 로컬 `supabase status`를 읽는다.
 - 개발용 고정 계정과 실기기 설치 방법은 `apps/mobile/README.md`에 있다.
 
@@ -69,7 +82,7 @@
 
 | 우선 | 흐름 | MVP 버전 |
 | --- | --- | --- |
-| Must | F0 온보딩 | 학습 언어(여러 개), 언어마다 레벨, 저장하는 법, 자동 저장, 알림(하루 횟수) 순서. '잘 모르겠어요'는 A1에서 시작해 레벨을 자동으로 맞춘다. 익명 계정은 마지막 '시작하기'에서 만든다. |
+| Must | F0 온보딩 | 학습 언어(여러 개), 언어마다 레벨, 저장하는 법, 자동 저장, 알림(하루 횟수), 회원가입 순서. '잘 모르겠어요'는 A1에서 시작해 레벨을 자동으로 맞춘다. 계정은 마지막 회원가입 단계에서 만든다. |
 | Must | F1 텍스트 공유 | iOS는 공유 확장, Android는 공유 받기와 텍스트 선택 메뉴 'PQRST에 저장'. 1문장이고 300자 이하면 바로 보낸다. 2문장 이상이거나 300자를 넘으면 1-3에서 문장을 고르고, '직접 고치기'를 누르면 1-3b로 간다. 보낸 뒤 "보냈어요"를 띄우고 저절로 닫힌다. |
 | Must | F2 스크린샷 공유 | OS 크롭·마크업(선택) 뒤 공유하면 바로 보낸다. 이미지를 통째로 분석한다. |
 | Must | 앱 안 추가 | 홈 입력칸에 문장을 붙여넣거나 사진을 추가한다. 같은 `/capture`로 보낸다. |
@@ -77,11 +90,12 @@
 | Must | F6 오늘의 퀴즈 | 플래시카드, 빈칸(아래에 문장 번역), 작문. 채점은 정답·오답 2단계. 악센트, 띄어쓰기, 가나만 다르면 정답으로 보고 올바른 표기를 보여 준다. zh는 한자로만 채점한다. 결과는 "오늘 푼 문제 N개 · 만든 문장 N개"와 오늘 목표. streak은 오늘 목표(하루 문제 개수)를 채워야 늘어난다. 남은 문제가 없으면 '추가 학습하기'(기한 전 카드) |
 | Must | F7 재저장 | 7-2 팝업 하나. "이미 저장된 표현이에요." 또는 "새 뜻이 추가됐어요", 버튼 '확인'. 문맥 추가와 Again은 서버가 처리한다. |
 | Must | F8 복습 알림 | 로컬 알림. 사용자는 하루 횟수(2~5), 방해 금지(기본 23~08시), Streak 알림만 정한다. 기준 시각은 최근 14일 학습 시작 시각의 중앙값이고, 기록이 3일 미만이면 19:30이다. 나머지는 08~21시 사이에 고르게 나누고 2시간 간격을 둔다. 학습한 날은 보내지 않는다. Streak이 3일 이상이면 21:00, 22:30, 23:30에 보낸다. 이 중 하나라도 방해 금지에 걸리면 방해 금지 시작 30분 전에 한 번만 보낸다. |
-| Must | F9 저장 목록·설정 | 목록, 정렬, 표현 상세, 뜻·팁 편집, 뜻 삭제, 뜻 추가. 편집의 뜻 추가는 저장 때 반영되고, 추가한 뜻도 AI 문제를 만든다. 설정은 계정(DB)에 저장한다: 학습 언어 순서, 언어별 레벨, 하루 문제 개수 5~30, 학습 전 검토 안내, 알림. 계정: 이메일 연결(백업), 이메일로 불러오기 |
+| Must | F9 저장 목록·설정 | 목록, 정렬, 표현 상세, 뜻·팁 편집, 뜻 삭제, 뜻 추가. 편집의 뜻 추가는 저장 때 반영되고, 추가한 뜻도 AI 문제를 만든다. 설정은 계정(DB)에 저장한다: 학습 언어 순서, 언어별 레벨, 하루 문제 개수 5~30, 학습 전 검토 안내, 알림. 계정: 이메일 연결(백업), 계정 삭제(프로필 시트 맨 아래, 확인 창 한 번). 의견 보내기(맨 아래, `feedback` 표에 쌓임). 온보딩 첫 화면: 로그인. 기본 덱: 언어·레벨별 단어와 숙어 30개씩, 홈과 저장 목록에서 추가 |
 | Must (내부) | 관리자 웹 | 지표 대시보드, 사용자, 캡처 원문, LLM 비용 (§7) |
-| Must (배포) | Android APK | 같은 Expo 코드, iOS와 같은 UI. 공유 받기 있음 (§9) |
-| Should | F4 즉석 질문, F3 JSON 가져오기, Android 분석 완료 푸시 | 안 함 |
-| 제외 | 오늘의 추천 탭, 홈 위젯, Voice to text, 새 콘텐츠 추천, MCP 연동, 햄버거 메뉴, 6-5 플래시카드 평가 고치기, TestFlight, 사용자 웹(대체 코드는 `apps/mobile/legacy/web`) | |
+| Must (배포) | iOS TestFlight, Android APK | 같은 Expo 코드, 같은 UI. Android도 공유 받기 있음 (§9) |
+| Should | F3 Claude 연동(MCP) | JSON 가져오기 대신 구현. 저장, 오늘 복습할 카드 조회 (`mcp.md`) |
+| Should | F4 즉석 질문, Android 분석 완료 푸시 | 안 함 |
+| 제외 | 오늘의 추천 탭, 홈 위젯, Voice to text, 새 콘텐츠 추천, 햄버거 메뉴, 6-5 플래시카드 평가 고치기, 사용자 웹(대체 코드는 `apps/mobile/legacy/web`) | |
 
 F 번호는 Notion User Flow를 묶은 순서라 사용 순서와 다르다. Figma, 브랜치, 코드가 모두 이 번호를 써서 그대로 둔다. 사용 순서는 F0 → F1·F2·앱 안 추가 → F5 → F7 → F6 → F8 → F9다.
 
@@ -120,13 +134,16 @@ F 번호는 Notion User Flow를 묶은 순서라 사용 순서와 다르다. Fig
 | `define` | 5-4에서 직접 입력한 표현의 뜻 1개를 만든다 (Haiku low). |
 | `sense-items` | 9-3·9-4에서 직접 추가한 뜻의 예문 문제(b·d)와 첫 AI 문제(c·e)를 만든다. |
 | `link-email` | 익명 계정에 이메일·비밀번호를 붙인다(백업). 확인 메일 없이 바로 붙인다. |
+| `delete-account` | 로그인한 사람의 계정, 기록, 이미지를 모두 지운다. 비용 기록(`llm_calls`)만 `user_id`를 비운 채 남는다. |
 
 - 모든 LLM 호출은 `_shared/llm.ts` 한 곳을 거친다. `llm_calls`에 토큰과 비용을 기록하고, 하루 예산 상한(`app_settings.llm_daily_budget_usd`, 기본 $1)을 넘으면 호출하지 않는다.
 - FSRS는 서버가 계산한다(ts-fsrs 5.4 고정). 앱은 카드와 채점 기록을 직접 쓸 수 없다.
 - 쓰기 규칙: 읽기는 RLS로 막는다. 쓰기는 Edge Function(service_role)과 security definer RPC가 한다. 앱이 직접 쓰는 것은 칸 단위로만 허용한다(`schema.md` §5).
 - 인증
-  - 앱은 Supabase 익명 로그인을 쓴다. 계정은 온보딩 마지막 '시작하기'에서 만든다.
+  - 앱은 Supabase 익명 로그인을 쓴다. 계정은 온보딩 마지막 단계에서 만든다.
   - 이메일과 비밀번호를 연결하면 같은 user id 그대로 정식 계정이 된다(`/link-email`). 본인 확인 메일은 보내지 않는다. 다른 기기에서는 이메일·비밀번호로 로그인한다.
+  - 온보딩 마지막(6번째) 단계가 회원가입이다. 익명 계정을 만들고 바로 `/link-email`로 ID(이메일)·PW를 붙인 뒤 다시 로그인하고, 온보딩에서 고른 값을 저장한다. '가입 없이 시작하기'(익명)는 기본으로 숨긴다. 빌드 환경변수 `EXPO_PUBLIC_ALLOW_GUEST=1`로 켠다. 첫 화면에는 '로그인' 링크만 둔다.
+  - 화면 문구는 'ID'(이메일 주소), 'PW'로 쓴다. 입력 검사는 ID가 이메일 형식인지만 본다. PW 6자 이상은 Supabase Auth 규칙이라 제출할 때 알려 준다.
   - 공유 확장은 기기마다 capture token을 쓴다. DB에는 해시만 저장한다.
   - 모든 호출에 `apikey: <publishable>` 헤더를 붙인다.
   - 모든 함수는 `verify_jwt=false`이고, 호출자는 코드에서 확인한다.
@@ -167,15 +184,15 @@ PQRST/
   - deploy: `main`에 머지되면 `db push`와 `functions deploy`
 - Supabase CLI 3.x는 설정 파일이 `supabase/config.jsonc`다.
 
-### iPhone 우선 (유료 Apple 계정 없음)
+### iPhone 우선
 - 개발은 iOS 시뮬레이터(`npx expo run:ios`)에서 한다. Expo Go는 공유 확장이 안 돼서 쓰지 않는다.
-- 무료 Personal Team이라 생기는 제약
+- 개발 빌드는 각자 무료 Personal Team으로 한다. 그래서 생기는 제약
   - 번들 ID와 App Group에 `APP_VARIANT` 접미사를 붙인다(`com.pqrst.app.<이름>`).
   - 7일마다 다시 설치해야 한다.
-  - 원격 푸시를 못 쓴다. 분석 완료는 홈 탭 배지로 알린다.
+  - 원격 푸시를 못 쓴다. 배포본에도 넣지 않는다. 분석 완료는 홈 탭 배지로 알린다.
   - App Group은 Personal Team 서명에서도 동작하는 것을 확인했다.
 - 홈 화면 이름은 접미사 없이 `PQRST`다. 번들 ID만 사람마다 다르다.
-- 외부 사람 iPhone에는 설치할 수 없다. 그래서 H1(공유) 검증은 팀원 iPhone 기록을 중심으로 하고, 외부 사람은 Android APK를 쓴다.
+- 팀 밖 사람에게는 TestFlight(iOS)와 APK(Android)로 배포한다(§9). H1(공유)은 두 플랫폼 사용자 기록으로 검증한다.
 
 ---
 
@@ -185,7 +202,7 @@ PQRST/
 | --- | --- | --- |
 | H1 공유가 편한가 | 공유 뒤 전송 완료율, 1-3 취소율과 고른 문장 수, 300자 초과 뒤 이탈, 전송 뒤 앱을 연 비율 | `share_opened`, `share_selection`, `share_over_limit`, `share_sent`, `share_cancelled`, `app_opened` |
 | H2 추출이 맞는가 | 고치지 않고 확정한 비율, 뜻 수정·직접 입력·뜻 추가 비율 | `review_confirmed`, `sense_edited`, `candidates.edited`, `candidates.origin` |
-| H3 LLM 연동 | 사용자당 JSON 가져오기 수 | F3를 안 해서 없음 |
+| H3 LLM 연동 | MCP로 저장한 표현이 있는 사용자 수 | `captures.source = 'llm_import'` |
 | H4 복습이 이어지나 | D1·D3·D7 퀴즈 완료율, 재저장 비율 | `quiz_completed`, `resave_detected`, `review_logs` |
 
 앱 이벤트에는 `props.platform`(ios, android, web)이 붙는다. 서버가 남기는 이벤트에는 없다.
@@ -229,8 +246,19 @@ PQRST/
 
 ---
 
-## 9. Android APK (EAS Build)
+## 9. 배포 (EAS Build)
 
+### iOS TestFlight
+- 유료 Apple 계정을 가진 사람의 팀으로 올린다. 번들 ID는 접미사 없는 `com.pqrst.app`이다(`production` 프로필).
+- 처음 한 번 준비할 것
+  - `eas init`으로 EAS 프로젝트를 연결한다. `app.config.ts`에 아직 `projectId`가 없다.
+  - EAS 환경변수 `EXPO_PUBLIC_SUPABASE_URL`, `EXPO_PUBLIC_SUPABASE_PUBLISHABLE_KEY`를 production 환경에도 넣는다.
+  - 앱과 공유 확장의 번들 ID, App Group을 그 Apple 팀에 등록한다.
+- `eas build -p ios --profile production` 뒤 `eas submit -p ios`로 올린다. 다시 올릴 때는 빌드 번호가 달라야 한다.
+- 팀 밖 사람(외부 테스터)에게 주려면 첫 빌드가 Apple 베타 심사를 통과해야 한다. 빌드는 90일 동안 쓸 수 있다.
+- 끝났다는 기준: TestFlight로 설치한 앱에서 온보딩, Safari 공유, 복습, 알림까지 한 바퀴 돌린다.
+
+### Android APK
 - `eas.json`의 `preview` 프로필(`distribution: internal`, apk, `APP_VARIANT=preview`)로 `eas build -p android --profile preview`를 돌리면 설치 링크가 나온다. Expo 계정이 필요하고, 무료라 대기열이 있다.
 - 플랫폼별로 나눈 부품은 시간 고르기(`TimePicker.ios.tsx`, `TimePicker.tsx`) 하나다. iOS는 `@expo/ui` SwiftUI 휠, Android는 직접 만든 휠이다. 슬라이더(`StepSlider.tsx`)와 토글은 두 플랫폼이 같은 납작한 컴포넌트를 쓴다. 스크린샷 확대도 같다.
 - 공유 받기는 `modules/share-intent`(로컬 Expo 모듈)와 `plugins/withShareIntent.js`로 한다.
@@ -238,9 +266,8 @@ PQRST/
   - 로컬 APK 빌드는 확인했다. 실기기 확인이 남았다.
 - 로컬 알림이 있다. Android 13 이상은 권한을 요청한다.
 - 끝났다는 기준: 에뮬레이터나 Android 폰에 설치해서 한 바퀴 돌리고 알림 예약까지 확인한다.
-- iOS는 지금처럼 팀원 iPhone의 Personal Team으로 하고, 발표 직전에 다시 설치한다. `eas.json`의 `production` 프로필은 유료 계정이 생기면 TestFlight용으로 쓴다.
 
-발표 때는 팀원 iPhone으로 공유 데모를 보여 준다. 여유가 있으면 APK 링크도 보여 준다.
+발표 때는 iPhone(TestFlight 설치본)으로 공유 데모를 보여 준다.
 
 ---
 
@@ -248,7 +275,7 @@ PQRST/
 
 | 리스크 | 대응 |
 | --- | --- |
-| iOS 외부 배포 불가 | 팀원 iPhone 기록으로 H1 검증, 외부 사람은 Android APK |
+| TestFlight 베타 심사가 늦어짐 | 빌드를 먼저 올린다. 심사 전에는 팀원(내부 테스터)과 Android APK로 시작 |
 | 발표장 같은 IP에서 익명 로그인이 몰림 | 익명 로그인은 IP당 150/h다. 청중이 몰리면 LLM 하루 상한($1)이 먼저 걸릴 수 있으니, 발표 날 관리자 웹 비용 화면을 본다. |
 | 시뮬레이터와 실기기 차이(확장 메모리) | 실기기에서 확인. 이미지는 업로드 전에 긴 변 1600px로 줄인다. |
 | 뜻 매칭 오판 | 애매하면 새 뜻. 잘못 쪼갠 것은 나중에 합칠 수 있다. |
@@ -256,7 +283,7 @@ PQRST/
 | Edge Function 한계 | 지금은 LLM 대기가 대부분이라 여유가 있다. 546이나 CPU 초과가 보이면 그 함수만 분리한다. |
 | 무료 Supabase 프로젝트 일시정지 | 테스트를 한동안 쉰 뒤와 발표 전에 대시보드 확인 |
 | 로컬에서는 백그라운드 분석이 끝까지 안 돎 | `analyzing`에서 멈추면 클라우드에서 확인 |
-| 실기기 프로비저닝 프로필 만료(7일) | 발표 직전에 다시 설치 |
+| 개발 빌드 프로비저닝 프로필 만료(7일) | 발표와 시연은 TestFlight 설치본으로 |
 | 익명 계정이라 배포본 앱을 지우면 기록이 사라짐 | 팀원은 개발용 고정 계정을 쓴다. 배포본은 그대로 |
 
 ---
@@ -300,5 +327,9 @@ PQRST/
   - 뜻 삭제, 인식 영역 다시 지정, 실패 표시 강조, 이메일 연결(백업)
 - 12/18: Streak 알림이 방해 금지에 걸리면 방해 금지 시작 30분 전에 한 번만. 기본 방해 금지 23:00이면 22:30에 한 번
 - 12/18: 이메일 연결은 본인 확인 메일 없이 이메일·비밀번호로 한다. MVP이고 제한된 사람만 쓴다.
+- 12/19: 온보딩 첫 화면에 '회원가입'을 넣는다(확인 메일 없음). 'ID', 'PW'라고 쓰고, 입력 검사는 이메일 형식만 본다.
+- 12/22: 익명으로 시작해 나중에 가입하는 방식 대신, 온보딩 마지막에 회원가입을 한다. 테스트 배포에서는 '가입 없이 시작하기'를 끈다. 계정이 생기기 전의 온보딩 기록은 설치 id로 남긴다.
+- 12/22: 뜻마다 새 문장을 5개 만들어 둔다. 외우는 동안에는 저장한 문장으로, 익숙해지면 새 문장으로 문제를 낸다.
+- 12/22: 기본 덱을 넣는다. 언어 4개 × 레벨 4개 × 30개다. 온보딩의 언어별 레벨 화면에 '기본 덱 추가하기' 체크박스를 두고 기본으로 선택해 둔다. 뺀 사람은 홈과 저장 목록에서 추가할 수 있다.
 - 계획과 달라진 구현: FSRS는 앱이 아니라 서버가 계산, `grade`가 작문 피드백도 같이, 공유 확장은 `expo-targets`, capture token은 App Group UserDefaults
 - 지난 상세(피드백별 원인, 작업 기록)는 git 기록의 이전 `docs/plan.md`에 있다.

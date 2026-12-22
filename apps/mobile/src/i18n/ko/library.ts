@@ -6,7 +6,7 @@ export const library = {
   closeSortMenu: '정렬 메뉴 닫기',
   noMatch: '검색된 표현이 없어요',
   emptyTitle: '저장한 표현이 없어요',
-  emptyCaption: '다른 앱에서 공유하면 여기에 모여요.',
+  emptyCaption: '다른 앱에서 공유하거나 기본 덱을 추가하면 여기에 모여요.',
 
   sorts: {
     /** 단어 먼저, 그다음 숙어·구 */
@@ -28,5 +28,6 @@ export const library = {
     /** Claude 연결(MCP) — source_app이 있으면 그 이름이 대신 나옴 */
     llm_import: 'AI 대화',
     manual: '직접 추가',
+    deck: '기본 덱',
   } as Record<string, string>,
 };

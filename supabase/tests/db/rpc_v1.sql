@@ -155,8 +155,10 @@ select pg_temp.act_as('aaaaaaaa-0000-0000-0000-000000000001');
 select public.today_quiz(20) as q2 \gset
 select pg_temp.check('today_quiz: Learning card → cloze_saved first',
   (select bool_or(x ->> 'type' = 'cloze_saved') from jsonb_array_elements(:'q2'::jsonb) x));
-select pg_temp.check('quiz_type_rank: Review card alternates to compose_ai / cloze_ai',
-  public.quiz_type_rank(2::smallint, 3, 'compose_ai') = 0 and public.quiz_type_rank(2::smallint, 4, 'cloze_ai') = 0);
+select pg_temp.check('quiz_type_rank: familiar Review card alternates to compose_ai / cloze_ai',
+  public.quiz_type_rank(2::smallint, 3, 'compose_ai', true) = 0 and public.quiz_type_rank(2::smallint, 4, 'cloze_ai', true) = 0);
+select pg_temp.check('quiz_type_rank: Review card not familiar yet stays on saved sentences',
+  public.quiz_type_rank(2::smallint, 3, 'cloze_saved', false) = 0 and public.quiz_type_rank(2::smallint, 4, 'compose_saved', false) = 0);
 
 -- 세션 시작 (앱이 직접 insert)
 insert into quiz_sessions (id, local_date) values ('5e550000-0000-0000-0000-000000000001', date '2026-12-13');
@@ -174,9 +176,9 @@ select public.apply_review('aaaaaaaa-0000-0000-0000-000000000001', jsonb_build_o
 select pg_temp.expect_fail('apply_review: quiz item of another card refused',
   format($q$select public.apply_review('bbbbbbbb-0000-0000-0000-000000000002', jsonb_build_object('card_id', %L, 'quiz_item_id', %L, 'rating', 3, 'judged_by', 'rule', 'card', '{}'::jsonb))$q$, :'card1', :'qi_ai'));
 reset role;
-select pg_temp.check('apply_review: card Review, AI item used, log with answer',
+select pg_temp.check('apply_review: card Review, AI cloze stays ready, log with answer',
   (select state = 2 and reps = 2 from cards where id = :'card1')
-  and (select status = 'used' and used_at is not null from quiz_items where id = :'qi_ai')
+  and (select status = 'ready' and used_at is not null from quiz_items where id = :'qi_ai')
   and (select answer_text = 'quede en blanco' and is_correct and latency_ms = 4200 from review_logs where id = :'log1'));
 select pg_temp.check('apply_review: session counters',
   (select seen_count = 1 and correct_count = 1 and composed_count = 0 from quiz_sessions));

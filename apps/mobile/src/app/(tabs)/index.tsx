@@ -192,6 +192,8 @@ export default function Home() {
                 title={t.home.quiz.extra}
                 onPress={() => router.push({ pathname: '/quiz', params: { mode: 'extra' } })}
               />
+            ) : firstTime && quiz && !quiz.total ? (
+              <Button title={t.decks.open} onPress={() => router.push('/decks')} />
             ) : (
               <Button title={t.home.quiz.start} disabled={!quiz?.total} onPress={startQuiz} />
             )}

@@ -12,6 +12,11 @@ type SessionState =
   | { status: 'ready'; session: Session }
   | { status: 'error'; message: string };
 
+export interface SignUpError {
+  code: string;
+  detail?: string;
+}
+
 const SessionContext = createContext<{
   state: SessionState;
   retry: () => void;
@@ -20,10 +25,22 @@ const SessionContext = createContext<{
    * 실패하면 오류 문구, 성공하면 null
    */
   start: (afterCreate?: (userId: string) => Promise<string | null>) => Promise<string | null>;
+  /**
+   * 회원가입 (status 'none'에서, 온보딩 마지막 단계). 익명 계정을 만들고 /link-email로 ID(이메일)·PW를 바로 붙인 뒤
+   * 그 ID·PW로 다시 로그인한다 — 확인 메일 없음. afterCreate(온보딩 결과 저장)까지 끝나면 'ready'가 된다.
+   * 실패하면 code: link-email 오류 코드(email_taken 등), 'relogin'(붙이기는 됐는데 다시 로그인 실패),
+   * 'save_failed'(가입은 됐는데 afterCreate 실패, detail에 이유). 다시 누르면 남은 것만 한다. 성공하면 null
+   */
+  signUp: (
+    email: string,
+    password: string,
+    afterCreate?: (userId: string) => Promise<string | null>,
+  ) => Promise<SignUpError | null>;
 }>({
   state: { status: 'loading' },
   retry: () => {},
   start: async () => null,
+  signUp: async () => null,
 });
 
 // 개발용 고정 계정: apps/mobile/.env.local에 EXPO_PUBLIC_DEV_EMAIL·EXPO_PUBLIC_DEV_PASSWORD가 있으면
@@ -71,7 +88,7 @@ export function SessionProvider({ children }: { children: ReactNode }) {
       // 온보딩 결과를 저장하는 동안(start)은 세션을 넘기지 않음 — 다 저장한 뒤 start가 넘김
       if (session && creating.current) return;
       // 계정은 만들었는데 온보딩 저장이 실패한 채('none') 토큰 갱신 등이 오면 그대로 둠 — 고르던 온보딩 화면이 사라지지 않게.
-      //   로그인(이메일로 불러오기·다시 시작하기)만 넘김
+      //   로그인(첫 화면의 로그인·다시 시작하기)만 넘김
       if (session) setState((s) => (s.status === 'none' && event !== 'SIGNED_IN' ? s : { status: 'ready', session }));
       // 갱신 실패 등으로 세션이 사라지면 처음 상태로 (개발 계정은 다시 로그인)
       else if (event === 'SIGNED_OUT') {
@@ -110,7 +127,47 @@ export function SessionProvider({ children }: { children: ReactNode }) {
     }
   }, []);
 
-  return <SessionContext.Provider value={{ state, retry, start }}>{children}</SessionContext.Provider>;
+  const signUp = useCallback(
+    async (
+      email: string,
+      password: string,
+      afterCreate?: (userId: string) => Promise<string | null>,
+    ): Promise<SignUpError | null> => {
+      // 끝날 때까지 세션을 넘기지 않음 — 익명 계정이 생기는 순간 화면이 바뀌어 가입 화면이 사라지지 않게
+      creating.current = true;
+      try {
+        // 저장 실패 뒤나 가입 실패 뒤(중복 ID 등) 다시 누르면 이미 만든 계정을 그대로 씀 — 빈 계정이 쌓이지 않게
+        let session = (await supabase.auth.getSession()).data.session;
+        if (!session) {
+          const { data, error } = await supabase.auth.signInAnonymously();
+          if (error || !data.session) return { code: 'internal' };
+          session = data.session;
+        }
+        // 가입은 끝났고 온보딩 저장만 실패했던 경우에는 다시 붙이지 않음
+        if (session.user.email?.toLowerCase() !== email) {
+          const { error: err } = await supabase.functions.invoke('link-email', { body: { email, password } });
+          if (err) {
+            // 서버가 준 오류 코드 (FunctionsHttpError.context는 응답)
+            const body = await (err as { context?: Response }).context?.json?.().catch(() => null);
+            return { code: typeof body?.error === 'string' ? body.error : 'internal' };
+          }
+          // PW를 붙이면 서버가 익명 세션(refresh token)을 끊는다 → 방금 정한 ID·PW로 다시 로그인. 같은 user id
+          const signIn = await supabase.auth.signInWithPassword({ email, password });
+          if (signIn.error || !signIn.data.session) return { code: 'relogin' };
+          session = signIn.data.session;
+        }
+        const err = afterCreate ? await afterCreate(session.user.id) : null;
+        if (err) return { code: 'save_failed', detail: err };
+        setState({ status: 'ready', session });
+        return null;
+      } finally {
+        creating.current = false;
+      }
+    },
+    [],
+  );
+
+  return <SessionContext.Provider value={{ state, retry, start, signUp }}>{children}</SessionContext.Provider>;
 }
 
 export function useSessionState() {

@@ -2,7 +2,7 @@
 //   학습 설정은 계정(DB)에 저장: 출제량·쉬운 단어 가리기·학습 전 검토 안내 → profiles, 학습 언어·순서·레벨 → user_languages
 //   토글: 자동 저장 · 학습 전 검토 안내 · 복습 알림 · Streak 지키기 / 슬라이더: 출제량 5~30 · 하루 알림 2~5 / 세부 메뉴는 바텀시트
 //   알림: 하루 알림 횟수(상한), 방해 금지 시간(기본 23:00~08:00), Streak 지키기 알림. 보내는 시각은 앱이 계산한다
-//   계정: 익명 계정에 이메일을 연결하면 같은 기록이 이메일 계정으로 백업된다
+//   계정: 익명 계정에 이메일을 연결하면 같은 기록이 이메일 계정으로 백업된다. 시트 맨 아래에 계정 삭제(확인 창 한 번)
 import Constants from 'expo-constants';
 import * as Notifications from 'expo-notifications';
 import { type ReactNode, useEffect, useState } from 'react';
@@ -10,10 +10,13 @@ import { Alert, AppState, Linking, Platform, Pressable, ScrollView, StyleSheet, 
 
 import { DragList, moveItem } from '@/components/DragList';
 import { EmailPasswordForm } from '@/components/EmailLink';
+import { FeedbackSheet } from '@/components/FeedbackSheet';
 import { DailyCountSlider, QuietSheet } from '@/components/NotificationSheets';
 import { QuizSizeSlider } from '@/components/StepSlider';
 import { Button, Checkbox, Chip, ErrorText, Icon, ListItem, Radio, Sheet, T, Toggle, TopBar, useColors } from '@/components/ui';
 import { t } from '@/i18n';
+import { deleteAccount } from '@/lib/account';
+import { ask } from '@/lib/ask';
 import { logEvent, logSettingChanged } from '@/lib/events';
 import { requestPermission } from '@/lib/notifications';
 import { usePrefs } from '@/lib/prefs';
@@ -30,7 +33,7 @@ import {
 } from '@/lib/profile';
 import { useSession } from '@/lib/session';
 
-type SheetKind = 'account' | 'langs' | 'level' | 'quiet' | 'appLang' | null;
+type SheetKind = 'account' | 'langs' | 'level' | 'quiet' | 'appLang' | 'feedback' | null;
 
 /** 기기 알림이 꺼져 있을 때 — 플랫폼마다 설정 앱 이름 */
 const OS_OFF = Platform.OS === 'android' ? t.settings.notifications.osOffAndroid : t.settings.notifications.osOffIos;
@@ -48,6 +51,9 @@ export default function Settings() {
   const { prefs, setPrefs } = usePrefs();
   const [sheet, setSheet] = useState<SheetKind>(null);
   const [error, setError] = useState<string | null>(null);
+  const [removing, setRemoving] = useState(false);
+  const [linking, setLinking] = useState(false);
+  const [removeError, setRemoveError] = useState(false);
   const [levelLang, setLevelLang] = useState<string | null>(profile.target_lang);
   const ns = profile.notification_settings;
   const langs = learningLangs(languages, profile.target_lang);
@@ -104,6 +110,24 @@ export default function Settings() {
     }
   };
 
+  const accountTitle = session.user.is_anonymous ? t.settings.account.emailLink : t.settings.account.profile;
+  const openAccount = () => {
+    setRemoveError(false);
+    setSheet('account');
+  };
+
+  const removeAccount = async () => {
+    if (removing) return;
+    const ok = await ask(t.settings.account.removeTitle, t.settings.account.removeBody, t.common.delete, { destructive: true });
+    if (!ok) return;
+    setRemoving(true);
+    setRemoveError(false);
+    // 성공하면 세션이 사라져 루트가 첫 화면(온보딩)으로 바꾼다
+    if (await deleteAccount()) return;
+    setRemoving(false);
+    setRemoveError(true);
+  };
+
   // '복습 알림' 아래 — 지금 상태: 꺼짐 / 기기 알림 꺼짐 / 하루 최대 N번
   const osOff = ns.enabled && osNotify === false;
   const notifySub = !ns.enabled ? t.settings.notifications.off : osOff ? OS_OFF : t.settings.notifications.dailyMax(ns.daily_count);
@@ -118,13 +142,13 @@ export default function Settings() {
 
         <Group title={t.settings.groups.account}>
           <Row
-            title={t.settings.account.emailLink}
+            title={accountTitle}
             sub={
               session.user.is_anonymous
                 ? t.settings.account.notLinked
                 : t.settings.account.backingUp(session.user.email ?? '')
             }
-            onPress={() => setSheet('account')}
+            onPress={openAccount}
             last
           />
         </Group>
@@ -209,7 +233,8 @@ export default function Settings() {
         )}
 
         <Group title={t.settings.groups.app}>
-          <Row title={t.settings.appLang.title} sub={t.settings.appLang.current} onPress={() => setSheet('appLang')} last />
+          <Row title={t.settings.appLang.title} sub={t.settings.appLang.current} onPress={() => setSheet('appLang')} />
+          <Row title={t.settings.feedback.title} sub={t.settings.feedback.sub} onPress={() => setSheet('feedback')} last />
         </Group>
 
         <T v="tiny" style={{ textAlign: 'center' }}>
@@ -217,12 +242,13 @@ export default function Settings() {
         </T>
       </ScrollView>
 
-      <Sheet visible={sheet === 'account'} onClose={() => setSheet(null)} title={t.settings.account.emailLink}>
+      <Sheet visible={sheet === 'account'} onClose={() => !removing && setSheet(null)} title={accountTitle}>
         {session.user.is_anonymous ? (
           <>
             <T v="text">{t.settings.account.anonymousInfo}</T>
             <EmailPasswordForm
               mode="link"
+              onBusy={setLinking}
               onDone={(email) => {
                 logEvent('setting_changed', { key: 'email_linked', from: null, to: 'linked' });
                 setSheet(null);
@@ -235,11 +261,15 @@ export default function Settings() {
           <>
             <T v="text">{t.settings.account.backedUp(session.user.email ?? '')}</T>
             <T v="caption">{t.settings.account.restoreHint}</T>
-            <Button title={t.common.close} kind="ghost" onPress={() => setSheet(null)} />
+            <Button title={t.common.close} kind="ghost" disabled={removing} onPress={() => setSheet(null)} />
           </>
         )}
         <T v="caption">{t.settings.account.userId(session.user.id.slice(0, 8))}</T>
+        {removeError && <ErrorText>{t.settings.account.removeFailed}</ErrorText>}
+        <Button title={t.settings.account.remove} kind="danger" loading={removing} disabled={linking} onPress={removeAccount} />
       </Sheet>
+
+      <FeedbackSheet visible={sheet === 'feedback'} onClose={() => setSheet(null)} />
 
       {/* 학습 언어: 온보딩 0-1과 같은 체크 목록. 고른 언어는 위에 순서대로, 오른쪽 ≡를 끌어 순서 바꿈 */}
       <Sheet visible={sheet === 'langs'} onClose={() => setSheet(null)} title={t.settings.learning.langs}>

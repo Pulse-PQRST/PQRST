@@ -1,12 +1,12 @@
 // POST /sense-items  { sense_id }  — 9-3·9-4 '뜻 추가'(add_sense RPC) 뒤에 그 뜻의 문제를 만든다
 //   1. 예문을 적었으면 그 예문으로 저장 문맥 문제(빈칸 b·작문 d) — 저장(confirm)과 같은 buildQuizItems
-//   2. 첫 AI 문제(빈칸 c·작문 e) + 플래시카드 앞면 예문 — Haiku low 1회, 응답 뒤 백그라운드 (quiz_items.ts)
+//   2. 새 문장 빈칸(c) 5개·작문(e) + 플래시카드 앞면 예문 — Haiku low 1회, 응답 뒤 백그라운드 (quiz_items.ts)
 //   → 202. 실패해도 플래시카드(add_sense가 만든 것)는 있음
 //   인증: apikey(publishable) + Authorization: Bearer <사용자 JWT>
 import { authenticateUser, background, json } from "../_shared/auth.ts";
 import { buildQuizItems } from "../_shared/confirm.ts";
 import { meteredClaude } from "../_shared/llm.ts";
-import { generateFirstAiItems } from "../_shared/quiz_items.ts";
+import { generateSentences } from "../_shared/quiz_items.ts";
 import { withCors } from "../_shared/cors.ts";
 
 const UUID_RE = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
@@ -64,9 +64,7 @@ export default withCors({
       }
     }
 
-    if (!have.has("cloze_ai") && !have.has("compose_ai")) {
-      background(generateFirstAiItems(admin, userId, [senseId], meteredClaude(admin)), "quiz_items");
-    }
+    background(generateSentences(admin, userId, [senseId], meteredClaude(admin)), "quiz_items");
     return json(202, { sense_id: senseId });
   },
 });
