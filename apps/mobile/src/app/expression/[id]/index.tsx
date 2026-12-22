@@ -145,7 +145,7 @@ function SenseBlock({
               key={x.id}
               onPress={() => setFull((v) => !v)}
               accessibilityRole="button"
-              accessibilityHint={t.expression.detail.showFullContext}
+              accessibilityHint={full ? t.expression.detail.hideContext : t.expression.detail.showContext}
               style={{ gap: 2, paddingTop: i ? 8 : 0 }}
             >
               <T v="sub" style={{ color: c.text }} numberOfLines={full ? undefined : 1}>

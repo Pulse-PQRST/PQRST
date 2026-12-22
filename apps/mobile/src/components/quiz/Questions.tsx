@@ -7,7 +7,7 @@
 import { useRef, useState } from 'react';
 import { StyleSheet, Text, View } from 'react-native';
 
-import { Button, Card, Chip, ErrorText, Icon, Input, Page, T, useColors } from '@/components/ui';
+import { Button, Card, ErrorText, Icon, Input, Page, T, useColors } from '@/components/ui';
 import { t } from '@/i18n';
 import { errorMessage } from '@/lib/errors';
 import { withArticle } from '@/lib/lang';
@@ -280,12 +280,9 @@ function Compose({ item, sessionId, onNext }: QProps) {
                 {t.quiz.compose.gradeFailed}
               </T>
             ) : (
-              <>
-                <T v="body" style={{ fontSize: 13 }}>
-                  {t.quiz.compose.grading}
-                </T>
-                <Chip label={t.quiz.compose.checking} />
-              </>
+              <T v="body" style={{ fontSize: 13 }}>
+                {t.quiz.compose.grading}
+              </T>
             )}
           </View>
           {result?.feedback?.text ? <T v="sub">{result.feedback.text}</T> : null}
