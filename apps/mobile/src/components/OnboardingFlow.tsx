@@ -56,6 +56,8 @@ export function OnboardingFlow({
   const [step, setStep] = useState(0);
   const [langs, setLangs] = useState<string[]>(initialLangs);
   const [levels, setLevels] = useState<Record<string, string>>({});
+  /** 기본 덱을 뺀 언어. 기본은 모두 추가 */
+  const [noDeck, setNoDeck] = useState<string[]>([]);
   const [autoSave, setAutoSave] = useState(true);
   const [dailyCount, setDailyCount] = useState(DAILY_MIN);
   const [saving, setSaving] = useState(false);
@@ -89,7 +91,14 @@ export function OnboardingFlow({
     return true;
   });
 
-  const result = (allowed: boolean): OnboardingResult => ({ langs: ordered, levels, autoSave, notify: allowed, dailyCount });
+  const result = (allowed: boolean): OnboardingResult => ({
+    langs: ordered,
+    levels,
+    deckLangs: ordered.filter((x) => !noDeck.includes(x)),
+    autoSave,
+    notify: allowed,
+    dailyCount,
+  });
   const finish = async (allowed: boolean) => {
     setSaving(true);
     setError(null);
@@ -110,6 +119,7 @@ export function OnboardingFlow({
   const top = step === 0 ? <FirstTop /> : <TopBar title={`${STEP_NO[cur.name]}/${stepCount}`} onBack={() => !saving && back()} />;
   const curLang = cur.lang ? languageOf(cur.lang) : null;
   const curLevel = cur.lang ? (levels[cur.lang] ?? null) : null;
+  const curDeck = !!cur.lang && !noDeck.includes(cur.lang);
 
   const notifyNext = newAccount ? t.common.next : t.onboarding.notify.start;
   const pages: Record<StepName, { body: ReactNode; footer: ReactNode }> = {
@@ -138,6 +148,14 @@ export function OnboardingFlow({
               />
             ))}
           </View>
+          <ListItem
+            title={t.onboarding.level.deck}
+            sub={t.onboarding.level.deckSub}
+            divider={false}
+            selected={curDeck}
+            onPress={() => cur.lang && setNoDeck((x) => (curDeck ? [...x, cur.lang!] : x.filter((y) => y !== cur.lang)))}
+            right={<Checkbox checked={curDeck} />}
+          />
         </>
       ),
       footer: <Button title={t.common.next} disabled={!curLevel} onPress={next} />,

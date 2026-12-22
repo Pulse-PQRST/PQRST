@@ -22,6 +22,8 @@
 | `20261222100000_install_events.sql` | 계정이 생기기 전 로그 `install_events`, `log_install_events` RPC, `admin.installs`, `admin.install_funnel` |
 | `20261222110000_retention_weekly.sql` | 주 단위 리텐션 `admin.retention_weekly` |
 | `20261222120000_quiz_five_sentences.sql` | 뜻마다 새 문장 5개를 돌려 쓰고, 익숙해지면 새 문장으로 출제. `pick_quiz_item`, `card_is_familiar` |
+| `20261222130000_starter_decks.sql` | 기본 덱 `deck_cards`, `list_decks`, `add_deck`. 덱에서 넣은 것은 저장 통계에서 뺀다. |
+| `20261222130100_starter_deck_content.sql` | 기본 덱 내용 480개. `supabase/scripts/build-decks.ts`가 만든 파일이다. |
 
 테스트는 `supabase/tests/db/`에 있다.
 
@@ -96,7 +98,7 @@
 | 칸 | 비고 |
 | --- | --- |
 | lang | 처음에는 보낸 순간의 지금 언어다. 분석(extract_v3부터)이 입력 언어를 알아내면 그 언어로 바뀐다. 학습 언어에 없으면 `user_languages`에 A1, 자동으로 추가한다. |
-| source | `share_text`, `share_image`, `in_app_text`, `in_app_image`, `ask`, `llm_import` |
+| source | `share_text`, `share_image`, `in_app_text`, `in_app_image`, `ask`, `llm_import`, `manual`(뜻 직접 추가), `deck`(기본 덱) |
 | raw_text | 텍스트 입력은 300자 이하 |
 | image_path | Storage `captures/{user_id}/{id}.jpg` (비공개, 10MB, jpeg·png·heic·webp). '인식 영역 다시 지정'을 하면 `{id}-r{시각}.jpg`로 바뀌고 원본은 지운다. |
 | source_app | 공유한 앱. 알 때만 채운다. |
@@ -135,7 +137,7 @@
 | grammar jsonb | 언어별 키, 아래 표 참고 |
 | reading | ja는 히라가나, zh는 성조 병음. 그 밖에는 null |
 | tip | 쓰임 팁. 없으면 null. 9-4 편집에서 사용자가 고칠 수 있다. |
-| created_by | `ai`, `user` |
+| created_by | `ai`, `user`, `deck`(기본 덱) |
 | deleted_at | soft delete. 9-4 편집의 '이 뜻 삭제' |
 
 **contexts**: 저장할 때마다 1행
@@ -161,6 +163,12 @@
 - Review에서 `stability`가 7일보다 작으면 저장한 문장으로 빈칸과 작문을 번갈아 낸다. 7일 이상이면(`card_is_familiar`) AI가 만든 새 문장을 덜 최근에 낸 것부터 돌아가며 낸다. 새 문장 빈칸 두 번에 새 작문 한 번이다.
 - 틀리면 `stability`가 떨어져서 저장한 문장으로 돌아간다.
 - 저장한 문장이 없는 뜻은 처음에 새 문장 중 첫 번째만 쓴다.
+
+**deck_cards**: 기본 덱 내용. 언어 4개, 레벨 A1~B2, 30개씩
+`lang, level, position`(PK), `expression, meaning, pos, kind, reading, grammar, sentences(6개), compose`
+- 첫 문장은 저장한 문장 자리에, 나머지 5개는 새 문장 문제로 들어간다.
+- 앱은 직접 읽지 못하고 `list_decks`, `add_deck`으로만 쓴다.
+- 단어를 고칠 때는 `supabase/decks/*.txt`를 고치고 `build-decks.ts`로 새 마이그레이션을 만든다. 이미 추가한 사용자의 표현은 바뀌지 않는다.
 
 **quiz_sessions**
 `id, user_id, local_date, started_at, completed_at, seen_count, composed_count, correct_count`
@@ -236,6 +244,7 @@ CHECK는 없다. 앱은 아는 키만 읽고, 성 표기는 `gender`만 본다.
 | `evaluate_level(user, lang)` | service_role | 적응형 레벨을 한 단계 조정한다. 수치는 `plan.md` §7에 있다. |
 | `create_capture_token(label)` | 앱 | 원문 토큰을 한 번만 돌려준다. |
 | `llm_budget_status()` | service_role | 오늘(서울 기준) 지출과 상한 |
+| `list_decks(lang)`, `add_deck(lang, level)` | 앱 | 기본 덱 목록과 추가. 이미 있는 표현은 건너뛴다. 카드는 하루 10개씩 나오게 `due`를 나눈다. |
 | `log_install_events(install_id, events)` | 앱 (로그인 전에도) | 계정 전 로그를 `install_events`에 남긴다. 한 번에 20개, 설치마다 300행까지. 정해진 이름과 props 칸만 받는다. 로그인한 상태로 부르면 그 설치의 주인 없는 행에 user_id를 채운다. |
 | `auth_email_taken(email)` | service_role (`/link-email`) | 그 이메일을 쓰는 계정이 이미 있는지 |
 | `review_due(lang, limit)` | MCP (사용자 토큰) | 기한이 된 카드를 언어별로 준다. lang이 null이면 지금 언어다. 문제가 없는 카드도 주고, 언어별 기한 카드 수(`due_by_lang`)를 같이 준다. 채점이나 FSRS는 건드리지 않는다. `docs/mcp.md` |
@@ -266,7 +275,7 @@ RPC는 `user_id`를 인자로 받지 않고 부모 행에서 꺼내 쓴다. 앱�
 | --- | --- | --- |
 | `app_opened` | `from: notification·share·direct`, `platform` | 활성 사용자, H1 |
 | `onboarding_step` | `step, action(next·back·skip), lang?` | 온보딩 퍼널. 익명 계정을 온보딩 끝에 만들게 되면서 지금은 남기지 않는다. 12/17 이전 데이터만 있다. |
-| `onboarding_completed` | `langs, levels, auto_save, notifications, daily_count` | 온보딩 끝에 한 번 |
+| `onboarding_completed` | `langs, levels, decks, auto_save, notifications, daily_count` | 온보딩 끝에 한 번 |
 | `share_opened`, `share_over_limit`, `share_cancelled` | | H1. 확장이 모아 두었다가 앱을 열 때 보낸다. |
 | `share_selection` | `sentences_total, sentences_selected, chars, edited` | 1-3 |
 | `share_sent` | | H1. `/capture`가 서버에서 기록한다. |
@@ -275,6 +284,7 @@ RPC는 `user_id`를 인자로 받지 않고 부모 행에서 꺼내 쓴다. 앱�
 | `sense_deleted` | `sense_id` | 9-4 뜻 삭제 |
 | `resave_detected` | | H4 |
 | `quiz_completed` | `seen, composed, correct, first_today, solved_today, goal, goal_met` | H4 |
+| `deck_added` | `lang, level, added` | 기본 덱 추가 |
 | `setting_changed` | `key, from, to` | 알림, 설정 |
 | `level_changed` | `lang, from, to, reason(auto·manual)` | 적응형 레벨 |
 

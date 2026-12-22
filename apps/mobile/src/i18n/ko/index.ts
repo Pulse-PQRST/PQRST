@@ -1,6 +1,7 @@
 // 한국어 문구 — 영역마다 파일 하나. 영역 이름이 곧 t.<영역>
 import { capture } from './capture.ts';
 import { common } from './common.ts';
+import { decks } from './decks.ts';
 import { errors } from './errors.ts';
 import { expression } from './expression.ts';
 import { guide } from './guide.ts';
@@ -33,4 +34,5 @@ export const ko = {
   review,
   capture,
   expression,
+  decks,
 };

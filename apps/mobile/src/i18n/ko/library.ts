@@ -6,7 +6,7 @@ export const library = {
   closeSortMenu: '정렬 메뉴 닫기',
   noMatch: '찾는 표현이 없어요',
   emptyTitle: '아직 저장한 표현이 없어요',
-  emptyCaption: '다른 앱에서 공유하면 여기에 모여요',
+  emptyCaption: '다른 앱에서 공유하거나 기본 덱을 추가하면 여기에 모여요',
 
   sorts: {
     category: '카테고리',
@@ -25,5 +25,6 @@ export const library = {
     ask: '물어보기',
     llm_import: 'AI 대화',
     manual: '직접 추가',
+    deck: '기본 덱',
   } as Record<string, string>,
 };

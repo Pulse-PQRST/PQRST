@@ -75,6 +75,7 @@ function AppStack() {
           <Stack.Screen name="(tabs)" />
           <Stack.Screen name="review" />
           <Stack.Screen name="capture/[id]" />
+          <Stack.Screen name="decks" />
           <Stack.Screen name="quiz" options={{ presentation: 'fullScreenModal', gestureEnabled: false }} />
           <Stack.Screen name="expression/[id]/index" />
           <Stack.Screen name="expression/[id]/edit" options={{ presentation: 'modal' }} />
