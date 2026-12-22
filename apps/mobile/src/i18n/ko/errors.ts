@@ -6,15 +6,15 @@ export const errors = {
   notFound: '찾을 수 없어요.',
   sessionFailed: '세션을 만들지 못했어요.',
   serverUnreachable: '서버에 연결하지 못했어요',
-  needOneLanguage: '학습 언어는 1개 이상이어야 해요.',
+  needOneLanguage: '1개 이상의 학습 언어를 설정해야 해요.',
 
   /** 보내기(capture) 실패 — capture-client.captureErrorMessage */
   capture: {
     network: '인터넷 연결을 확인하고 다시 보내 주세요.',
-    setupRequired: '초기 설정 필요. 앱을 한 번 열어 주세요.',
+    setupRequired: '초기 설정 필요. 앱을 열어 초기 설정을 완료해 주세요.',
     textTooLong: (max: number) => `${max}자 이하로 줄여 주세요.`,
-    imageTooLarge: '이미지가 너무 커요.',
-    imageUnsupported: '이 이미지는 보낼 수 없어요.',
+    imageTooLarge: '사진이 너무 커요.',
+    imageUnsupported: '이 사진은 보낼 수 없어요.',
     other: '보내지 못했어요. 잠시 뒤 다시 시도해 주세요.',
   },
 
@@ -23,7 +23,7 @@ export const errors = {
     other: '분석하지 못했어요.',
     noExpressions: '저장할 표현을 찾지 못했어요.',
     unsupportedLanguage: '영어·스페인어·일본어·중국어 문장만 분석할 수 있어요.',
-    imageUnreadable: '이 이미지는 읽을 수 없어요.',
+    imageUnreadable: '이 사진은 읽을 수 없어요.',
     serverConfig: '서버 설정 문제로 분석하지 못했어요.',
     tryLater: '잠시 뒤 다시 시도해 주세요.',
   },
