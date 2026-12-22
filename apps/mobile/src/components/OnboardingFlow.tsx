@@ -1,7 +1,7 @@
 // F0 온보딩 화면 흐름: 학습 언어, 언어별 레벨, 저장하는 법, 자동 저장, 알림 순서
 //   계정 없이 그린다: 고른 값은 화면 상태에만 두고 마지막 '시작하기'/'건너뛰기'에서 onFinish (익명 계정은 그때 만듦)
 //   onboarding_step 지표는 없앰 (계정 전이라 남길 곳이 없음). 끝나면 onboarding_completed 하나 (lib/onboarding.ts)
-//   첫 화면 아래 '이메일로 불러오기'로 이메일을 연결해 둔 기록에 들어올 수 있다
+//   첫 화면 아래 '회원가입'(ID·PW로 새 계정, 확인 메일 없음)·'로그인'(ID·PW를 정해 둔 기록으로). 둘 다 안 하고 시작해도 된다
 //   웹: 알림 단계는 알림 없음 안내. 웹·Android 공유 안내는 SaveGuide가 플랫폼별로
 import { type ReactNode, useState } from 'react';
 import { Platform, Pressable, StyleSheet, View } from 'react-native';
@@ -42,7 +42,7 @@ export function OnboardingFlow({
   onFinish,
 }: {
   initialLangs?: string[];
-  /** 첫 화면에 '이메일로 불러오기' (계정이 없을 때만) */
+  /** 첫 화면에 '회원가입'·'로그인' (계정이 없을 때만) */
   allowRestore?: boolean;
   /** 저장 실패면 오류 문구 */
   onFinish: (r: OnboardingResult) => Promise<string | null>;
@@ -54,7 +54,7 @@ export function OnboardingFlow({
   const [dailyCount, setDailyCount] = useState(DAILY_MIN);
   const [saving, setSaving] = useState(false);
   const [error, setError] = useState<string | null>(null);
-  const [restore, setRestore] = useState(false);
+  const [account, setAccount] = useState<'signup' | 'login' | null>(null);
 
   // 고른 순서가 아니라 목록 순서 — 첫 언어가 지금 언어 (홈 우상단에서 바꿀 수 있음, 설정에서 순서 바꿈)
   const ordered = LANGUAGES.map((l) => l.code).filter((c) => langs.includes(c));
@@ -96,11 +96,10 @@ export function OnboardingFlow({
         <>
           <LanguageStep langs={langs} onChange={setLangs} />
           {allowRestore && (
-            <Pressable onPress={() => setRestore(true)} accessibilityRole="button" hitSlop={8} style={{ alignSelf: 'center' }}>
-              <T v="sub" style={{ textDecorationLine: 'underline' }}>
-                {t.onboarding.restore.link}
-              </T>
-            </Pressable>
+            <View style={{ flexDirection: 'row', justifyContent: 'center', gap: 24 }}>
+              <TextLink label={t.onboarding.account.signUp} onPress={() => setAccount('signup')} />
+              <TextLink label={t.onboarding.account.login} onPress={() => setAccount('login')} />
+            </View>
           )}
         </>
       ),
@@ -204,10 +203,14 @@ export function OnboardingFlow({
         {page.body}
       </Page>
       {allowRestore && (
-        <Sheet visible={restore} onClose={() => setRestore(false)} title={t.onboarding.restore.title}>
-          <T v="text">{t.onboarding.restore.body}</T>
-          {/* 성공하면 세션이 바뀌어 루트가 그 계정의 화면으로 바꾼다 */}
-          <EmailPasswordForm mode="login" onDone={() => setRestore(false)} />
+        <Sheet
+          visible={account !== null}
+          onClose={() => setAccount(null)}
+          title={account === 'signup' ? t.onboarding.account.signUpTitle : t.onboarding.account.loginTitle}
+        >
+          <T v="text">{account === 'signup' ? t.onboarding.account.signUpBody : t.onboarding.account.loginBody}</T>
+          {/* 성공하면 세션이 바뀌어 루트가 그 계정의 화면으로 바꾼다 (가입은 온보딩 언어 선택부터). key: 시트를 바꾸면 입력을 비움 */}
+          {account && <EmailPasswordForm key={account} mode={account} onDone={() => setAccount(null)} />}
         </Sheet>
       )}
     </>
@@ -242,6 +245,16 @@ export function LanguageStep({ langs, onChange }: { langs: string[]; onChange: (
         ))}
       </View>
     </>
+  );
+}
+
+function TextLink({ label, onPress }: { label: string; onPress: () => void }) {
+  return (
+    <Pressable onPress={onPress} accessibilityRole="button" hitSlop={8}>
+      <T v="sub" style={{ textDecorationLine: 'underline' }}>
+        {label}
+      </T>
+    </Pressable>
   );
 }
 

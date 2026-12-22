@@ -19,14 +19,14 @@ export const settings = {
     backingUp: (email: string) => `${email} · 백업 중`,
     /** 시트 — 익명일 때 설명 */
     anonymousInfo:
-      '지금은 이메일 없이 쓰고 있어서 앱을 지우면 기록이 사라져요. 이메일과 비밀번호를 정해 두면 학습 기록이 백업되고, 앱을 다시 깔거나 기기를 바꿔도 같은 이메일로 불러올 수 있어요.',
+      '지금은 계정 없이 쓰고 있어서 앱을 지우면 기록이 사라져요. ID(이메일 주소)와 PW를 정해 두면 학습 기록이 백업되고, 앱을 다시 깔거나 기기를 바꿔도 그 ID로 로그인해 불러올 수 있어요.',
     linkedTitle: '이메일을 연결했어요',
     linkedBody: (email: string) => `${email}로 학습 기록이 백업돼요.`,
     /** 시트 — 연결됐을 때 */
     backedUp: (email: string) => `${email} 계정에 학습 기록이 백업되고 있어요.`,
-    restoreHint: '앱을 다시 깔거나 기기를 바꾸면 처음 화면의 “이메일로 불러오기”로 들어오세요.',
-    /** 계정 ID 앞 8자리 */
-    userId: (id: string) => `ID ${id}…`,
+    restoreHint: '앱을 다시 깔거나 기기를 바꾸면 처음 화면의 “로그인”으로 들어오세요.',
+    /** 내부 계정 번호(user id) 앞 8자리 — 로그인 ID(이메일)와 헷갈리지 않게 'ID'라고 쓰지 않는다 */
+    userId: (id: string) => `계정 번호 ${id}…`,
   },
 
   /** 학습 */
@@ -93,22 +93,26 @@ export const settings = {
     comingSoon: '다른 언어는 준비 중이에요',
   },
 
-  /** 이메일·비밀번호 입력 (EmailLink) — 설정의 이메일 연결, 온보딩의 이메일로 불러오기 */
+  /** ID(이메일)·PW 입력 (EmailLink) — 설정의 이메일 연결, 온보딩의 회원가입·로그인 */
   email: {
-    email: '이메일',
-    password: '비밀번호',
-    /** 연결할 때 비밀번호 칸 */
-    newPassword: (min: number) => `비밀번호 (${min}자 이상)`,
+    id: 'ID (이메일)',
+    password: 'PW',
+    /** 새로 정하는 PW 칸 (연결·회원가입) */
+    newPassword: (min: number) => `PW (${min}자 이상)`,
     link: '연결하기',
-    login: '불러오기',
+    login: '로그인',
+    signUp: '가입하기',
+    /** ID 칸을 벗어났을 때·제출할 때 — 입력 검사는 이메일 형식만 */
+    invalidId: 'ID는 이메일 주소 형식으로 입력해 주세요.',
     /** 서버 오류 코드별 (link-email) */
-    emailTaken: '이미 다른 계정에 연결된 이메일이에요. 그 기록으로 들어가려면 처음 화면의 "이메일로 불러오기"를 써 주세요.',
+    emailTaken: '이미 사용 중인 ID예요. 그 계정으로 들어가려면 처음 화면의 "로그인"을 써 주세요.',
     alreadyLinked: '이미 이메일이 연결된 계정이에요.',
-    invalidEmail: '이메일 주소를 확인해 주세요.',
-    invalidPassword: (min: number) => `비밀번호는 ${min}자 이상으로 정해 주세요.`,
+    invalidPassword: (min: number) => `PW는 ${min}자 이상으로 정해 주세요.`,
     linkFailed: '연결하지 못했어요. 잠시 뒤 다시 시도해 주세요.',
-    /** 연결은 됐는데 다시 로그인이 안 됐을 때 */
-    relogin: '연결은 됐어요. 이메일과 비밀번호로 다시 로그인해 주세요.',
-    loginFailed: '이메일이나 비밀번호가 맞지 않아요.',
+    signUpFailed: '가입하지 못했어요. 잠시 뒤 다시 시도해 주세요.',
+    /** 연결·가입은 됐는데 다시 로그인이 안 됐을 때 */
+    relogin: '연결은 됐어요. ID와 PW로 다시 로그인해 주세요.',
+    signUpRelogin: '가입은 됐어요. 처음 화면의 "로그인"으로 들어와 주세요.',
+    loginFailed: 'ID나 PW가 맞지 않아요.',
   },
 };

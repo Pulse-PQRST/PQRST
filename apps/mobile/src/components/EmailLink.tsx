@@ -1,40 +1,64 @@
-// 계정: 이메일 연결(백업)과 다른 기기에서 불러오기
-//   연결: 지금 익명 계정에 이메일·비밀번호를 붙인다 (/link-email, 확인 메일 없음). 같은 user id 그대로라 기록이 이어진다
-//   불러오기: 이메일·비밀번호로 로그인해 그 기록으로 들어온다 (앱을 지웠거나 기기를 바꿨을 때)
+// 계정: ID(이메일)·PW 입력 — 회원가입, 로그인, 이메일 연결(백업)
+//   회원가입: 온보딩 첫 화면. 익명 계정을 만들고 ID·PW를 바로 붙인다 (session.signUp → /link-email, 확인 메일 없음)
+//   로그인: 온보딩 첫 화면. ID·PW로 그 기록에 들어온다 (앱을 지웠거나 기기를 바꿨을 때)
+//   연결: 설정 → 이메일 연결. 지금 익명 계정에 ID·PW를 붙인다 (/link-email). 같은 user id 그대로라 기록이 이어진다
+//   입력 검사는 ID가 이메일 형식인지만 본다. PW 최소 길이는 Supabase Auth 규칙이라 서버와 같은 값으로 제출할 때 알려 준다
 import { useState } from 'react';
 import { View } from 'react-native';
 
 import { t } from '@/i18n';
+import { useSessionState } from '@/lib/session';
 import { supabase } from '@/lib/supabase';
 
 import { Button, ErrorText, Input } from './ui';
 
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+/** Supabase Auth 최소 길이 (supabase/functions/_shared/link_email.ts와 같다) */
 const PASSWORD_MIN = 6;
 
+/** link-email 오류 코드 → 문구 (모르는 코드는 mode별 기본 문구) */
 const LINK_ERRORS: Record<string, string> = {
   email_taken: t.settings.email.emailTaken,
   already_linked: t.settings.email.alreadyLinked,
-  invalid_email: t.settings.email.invalidEmail,
+  invalid_email: t.settings.email.invalidId,
   invalid_password: t.settings.email.invalidPassword(PASSWORD_MIN),
 };
 
+type Mode = 'signup' | 'login' | 'link';
+
 /**
- * mode 'link'  — 지금 익명 계정에 이메일을 붙임 (설정 → 계정)
- * mode 'login' — 이메일에 연결된 계정으로 들어옴 (온보딩 첫 화면)
+ * mode 'signup' — 새 계정 만들기 (온보딩 첫 화면)
+ * mode 'login'  — ID·PW로 들어옴 (온보딩 첫 화면)
+ * mode 'link'   — 지금 익명 계정에 ID·PW를 붙임 (설정 → 이메일 연결)
  */
-export function EmailPasswordForm({ mode, onDone }: { mode: 'link' | 'login'; onDone: (email: string) => void }) {
+export function EmailPasswordForm({ mode, onDone }: { mode: Mode; onDone: (email: string) => void }) {
+  const { signUp } = useSessionState();
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState<string | null>(null);
+  // ID 형식 안내는 칸을 벗어난 뒤부터 — 치는 도중에 빨간 글씨가 뜨지 않게
+  const [idTouched, setIdTouched] = useState(false);
   const e = email.trim().toLowerCase();
-  const valid = EMAIL_RE.test(e) && password.length >= PASSWORD_MIN;
+  const idOk = EMAIL_RE.test(e);
+  const idError = idTouched && e.length > 0 && !idOk ? t.settings.email.invalidId : null;
+  const valid = idOk && password.length > 0;
+  const isNew = mode !== 'login';
 
   const submit = async () => {
+    setIdTouched(true);
     if (!valid || busy) return;
+    if (isNew && password.length < PASSWORD_MIN) return setError(t.settings.email.invalidPassword(PASSWORD_MIN));
     setBusy(true);
     setError(null);
+    if (mode === 'signup') {
+      const code = await signUp(e, password);
+      setBusy(false);
+      if (code === 'relogin') return setError(t.settings.email.signUpRelogin);
+      if (code) return setError(LINK_ERRORS[code] ?? t.settings.email.signUpFailed);
+      // 성공하면 세션이 'ready'가 되어 루트가 온보딩(/onboarding)으로 바꾼다
+      return onDone(e);
+    }
     if (mode === 'link') {
       const { data, error: err } = await supabase.functions.invoke('link-email', { body: { email: e, password } });
       if (err) {
@@ -43,7 +67,7 @@ export function EmailPasswordForm({ mode, onDone }: { mode: 'link' | 'login'; on
         setBusy(false);
         return setError(LINK_ERRORS[body?.error] ?? t.settings.email.linkFailed);
       }
-      // 비밀번호를 붙이면 서버가 기존 세션(refresh token)을 끊는다 → 방금 정한 이메일·비밀번호로 바로 다시 로그인.
+      // PW를 붙이면 서버가 기존 세션(refresh token)을 끊는다 → 방금 정한 ID·PW로 바로 다시 로그인.
       //   같은 user id라 기록은 그대로이고, 새 세션은 이메일이 있는 계정(is_anonymous false)
       const { error: signInErr } = await supabase.auth.signInWithPassword({ email: e, password });
       setBusy(false);
@@ -56,31 +80,37 @@ export function EmailPasswordForm({ mode, onDone }: { mode: 'link' | 'login'; on
     onDone(e);
   };
 
+  const title = mode === 'signup' ? t.settings.email.signUp : mode === 'link' ? t.settings.email.link : t.settings.email.login;
+
   return (
     <View style={{ gap: 12 }}>
       <Input
         value={email}
         onChangeText={setEmail}
-        placeholder={t.settings.email.email}
+        onBlur={() => setIdTouched(true)}
+        placeholder={t.settings.email.id}
+        accessibilityLabel={t.settings.email.id}
         autoCapitalize="none"
         autoCorrect={false}
         keyboardType="email-address"
-        textContentType={mode === 'link' ? 'emailAddress' : 'username'}
+        textContentType={isNew ? 'emailAddress' : 'username'}
         editable={!busy}
         returnKeyType="next"
       />
+      {idError && <ErrorText>{idError}</ErrorText>}
       <Input
         value={password}
         onChangeText={setPassword}
-        placeholder={mode === 'link' ? t.settings.email.newPassword(PASSWORD_MIN) : t.settings.email.password}
+        placeholder={isNew ? t.settings.email.newPassword(PASSWORD_MIN) : t.settings.email.password}
+        accessibilityLabel={t.settings.email.password}
         secureTextEntry
-        textContentType={mode === 'link' ? 'newPassword' : 'password'}
+        textContentType={isNew ? 'newPassword' : 'password'}
         editable={!busy}
         returnKeyType="done"
         onSubmitEditing={submit}
       />
       {error && <ErrorText>{error}</ErrorText>}
-      <Button title={mode === 'link' ? t.settings.email.link : t.settings.email.login} loading={busy} disabled={!valid} onPress={submit} />
+      <Button title={title} loading={busy} disabled={!valid} onPress={submit} />
     </View>
   );
 }
