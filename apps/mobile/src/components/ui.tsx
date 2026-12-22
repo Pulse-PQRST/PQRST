@@ -696,16 +696,24 @@ export function Sheet({
   );
 }
 
-export function Dialog({ visible, children }: { visible: boolean; children: ReactNode }) {
+/** onClose — Android 뒤로 버튼 */
+export function Dialog({ visible, onClose, children }: { visible: boolean; onClose?: () => void; children: ReactNode }) {
+  return (
+    <Modal visible={visible} transparent animationType="fade" onRequestClose={onClose}>
+      <DialogBox>{children}</DialogBox>
+    </Modal>
+  );
+}
+
+/** 팝업의 어두운 바탕 + 가운데 상자 */
+export function DialogBox({ children }: { children: ReactNode }) {
   const c = useColors();
   return (
-    <Modal visible={visible} transparent animationType="fade">
-      <View style={[styles.dialogDim, { backgroundColor: c.dim }]}>
-        <View style={[styles.dialog, { backgroundColor: c.sheet }]}>
-          <SheetCtx.Provider value>{children}</SheetCtx.Provider>
-        </View>
+    <View style={[styles.dialogDim, { backgroundColor: c.dim }]}>
+      <View style={[styles.dialog, { backgroundColor: c.sheet }]}>
+        <SheetCtx.Provider value>{children}</SheetCtx.Provider>
       </View>
-    </Modal>
+    </View>
   );
 }
 
