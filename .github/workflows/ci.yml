@@ -104,8 +104,8 @@ jobs:
         with:
           version: ${{ env.SUPABASE_CLI_VERSION }}
       - run: supabase link --project-ref "$PROJECT_REF" --yes
-      - run: supabase db push --yes
-      - run: supabase functions deploy --yes
+      - run: supabase db push --remote="$PROJECT_REF" --yes
+      - run: supabase functions deploy --remote="$PROJECT_REF" --yes
       - name: Smoke test (cloud)
         if: vars.SUPABASE_PUBLISHABLE_KEY != ''
         env:
