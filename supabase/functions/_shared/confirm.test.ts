@@ -308,3 +308,16 @@ Deno.test("callClaude retries once on 529, then gives up", async () => {
   }
   assertEquals([n, code], [2, "http_529"]);
 });
+
+Deno.test("정답이 빈칸 옆에 한 번 더 나오면 버린다", () => {
+  const rep = (sentence: string, answer: string) => qi.repeatsAtBlank({ sentence, answer });
+  assertEquals(rep("医者は薬の量を___に決めた。", "慎重に"), true);
+  assertEquals(rep("最後まで___でください。", "諦めないで"), true);
+  assertEquals(rep("Use a pen ___ of a pencil.", "instead of"), true);
+  assertEquals(rep("___ el frío, sale a correr.", "A pesar del"), true);
+  assertEquals(rep("We often ___ our phones until we lose them.", "take our phones for granted"), true);
+  assertEquals(rep("医者は薬の量を___決めた。", "慎重に"), false);
+  assertEquals(rep("Use a pen ___ a pencil.", "instead of"), false);
+  assertEquals(rep("___ frío, sale a correr.", "A pesar del"), false);
+  assertEquals(rep("I ___.", "give up"), false);
+});

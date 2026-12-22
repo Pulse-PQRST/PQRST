@@ -30,7 +30,7 @@ export function buildSystem(i: QuizItemsInput): string {
   const native = LANG_NAMES[i.nativeLang] ?? i.nativeLang;
   return `You write practice items for a ${native}-speaking learner of ${lang} (CEFR ${i.level}).
 For every listed expression meaning (by "key"), write:
-- "clozes": exactly the requested number of NEW natural ${lang} sentences, each using the expression in that meaning. Give every sentence a different everyday situation and subject, and make none of them similar to the existing sentences. In each, replace the expression with "___" exactly once. "answer" is the exact text for the blank, so that putting it back gives a correct sentence. "accepted_answers" lists other fillings that are also correct there (no need for accent-less spellings; grading ignores accents). "translation" is the ${native} translation of the full sentence.
+- "clozes": exactly the requested number of NEW natural ${lang} sentences, each using the expression in that meaning. Give every sentence a different everyday situation and subject, and make none of them similar to the existing sentences. In each, replace the expression with "___" exactly once. "answer" is the exact text for the blank, so that putting it back gives a correct sentence: never repeat any part of the answer next to the blank. "accepted_answers" lists other fillings that are also correct there (no need for accent-less spellings; grading ignores accents). "translation" is the ${native} translation of the full sentence.
   The rest of the sentence must give enough context to guess the expression. Order them from easiest to hardest.${
     i.compose
       ? `
@@ -111,7 +111,25 @@ export function filled(c: { sentence: string; answer: string }): string {
   return c.sentence.replace("___", () => c.answer);
 }
 
-/** 아는 key만. 빈칸이 정확히 하나가 아니거나, 이미 있는 문장과 같거나, 달라고 한 수를 넘는 문장은 버림 */
+/** 정답 끝(앞)이 빈칸 바로 옆에 한 번 더 있는지 — "慎重に"+"に決めた", "a pesar del"+"el frío", "instead of"+"of a pencil" */
+export function repeatsAtBlank(c: { sentence: string; answer: string }): boolean {
+  const [before, after] = c.sentence.normalize("NFKC").toLowerCase().split("___");
+  const answer = c.answer.normalize("NFKC").toLowerCase();
+  if (/[\p{Script=Han}\p{Script=Hiragana}\p{Script=Katakana}]/u.test(answer)) {
+    for (let k = 1; k <= answer.length; k++) {
+      if (after.startsWith(answer.slice(-k)) || before.endsWith(answer.slice(0, k))) return true;
+    }
+    return false;
+  }
+  const words = (s: string) => s.match(/[\p{L}\p{N}']+|[^\s\p{L}\p{N}']/gu) ?? [];
+  const [b, a, x] = [words(before), words(after), words(answer)];
+  if (a[0] === x.at(-1) || (b.length > 0 && b.at(-1) === x[0])) return true;
+  if (a[0] === "el" && (x.at(-1) === "del" || x.at(-1) === "al")) return true;
+  // "take our phones for granted" + "our phones"
+  return a.length > 1 && x.some((w, i) => w === a[0] && x[i + 1] === a[1]);
+}
+
+/** 아는 key만. 빈칸이 정확히 하나가 아니거나, 정답이 빈칸 옆에 겹치거나, 이미 있는 문장과 같거나, 달라고 한 수를 넘는 문장은 버림 */
 export function cleanOutput(
   raw: unknown,
   senses: Pick<QuizItemsSense, "key" | "count" | "previous">[],
@@ -134,7 +152,7 @@ export function cleanOutput(
         translation: str(c?.translation),
       };
       if (clozes.length >= s.count || !x.answer || x.answer.includes("___")) continue;
-      if (x.sentence.split("___").length !== 2 || seen.has(same(filled(x)))) continue;
+      if (x.sentence.split("___").length !== 2 || repeatsAtBlank(x) || seen.has(same(filled(x)))) continue;
       seen.add(same(filled(x)));
       clozes.push(x);
     }
