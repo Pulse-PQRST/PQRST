@@ -1,9 +1,10 @@
-// F0 온보딩 화면 흐름: 학습 언어, 언어별 레벨, 저장하는 법, 자동 저장, 알림 순서
-//   계정 없이 그린다: 고른 값은 화면 상태에만 두고 마지막 '시작하기'/'건너뛰기'에서 onFinish (익명 계정은 그때 만듦)
-//   onboarding_step 지표는 없앰 (계정 전이라 남길 곳이 없음). 끝나면 onboarding_completed 하나 (lib/onboarding.ts)
-//   첫 화면 아래 '이메일로 불러오기'로 이메일을 연결해 둔 기록에 들어올 수 있다
+// F0 온보딩 화면 흐름: 학습 언어, 언어별 레벨, 저장하는 법, 자동 저장, 알림, 회원가입 순서
+//   계정 없이 그린다: 고른 값은 화면 상태에만 두고 마지막 회원가입(ID·PW, 확인 메일 없음)에서 계정을 만들고 저장한다
+//   '가입 없이 시작하기'(익명 계정)는 기본으로 꺼 둔다 (lib/guest.ts). 켜면 나중에 설정에서 이메일을 연결할 수 있다
+//   첫 화면 아래 '로그인'은 ID·PW를 정해 둔 기록으로 들어간다
+//   단계마다 본 것을 install_events에 남긴다 (계정 전 로그, lib/install-log.ts). 끝나면 onboarding_completed (lib/onboarding.ts)
 //   웹: 알림 단계는 알림 없음 안내. 웹·Android 공유 안내는 SaveGuide가 플랫폼별로
-import { type ReactNode, useState } from 'react';
+import { type ReactNode, useEffect, useState } from 'react';
 import { Platform, Pressable, StyleSheet, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
@@ -26,24 +27,29 @@ import {
 } from '@/components/ui';
 import { t } from '@/i18n';
 import { useBack } from '@/lib/back';
+import { ALLOW_GUEST } from '@/lib/guest';
+import { logInstall } from '@/lib/install-log';
 import { requestPermission } from '@/lib/notifications';
 import { DAILY_MIN } from '@/lib/notify-plan';
 import { applyOnboarding, type OnboardingResult } from '@/lib/onboarding';
 import { LANGUAGES, LEVEL_UNKNOWN, LEVELS, languageOf } from '@/lib/profile';
 import { useSessionState } from '@/lib/session';
 
-type StepName = 'lang' | 'level' | 'guide' | 'autosave' | 'notify';
-const STEP_NO: Record<StepName, number> = { lang: 1, level: 2, guide: 3, autosave: 4, notify: 5 };
+type StepName = 'lang' | 'level' | 'guide' | 'autosave' | 'notify' | 'account';
+const STEP_NO: Record<StepName, number> = { lang: 1, level: 2, guide: 3, autosave: 4, notify: 5, account: 6 };
 const IS_WEB = Platform.OS === 'web';
 
 export function OnboardingFlow({
   initialLangs = [],
-  allowRestore = false,
+  newAccount = false,
+  onSignedUp,
   onFinish,
 }: {
   initialLangs?: string[];
-  /** 첫 화면에 '이메일로 불러오기' (계정이 없을 때만) */
-  allowRestore?: boolean;
+  /** 아직 가입하지 않음(계정이 없거나 익명): 첫 화면에 '로그인', 마지막에 회원가입 단계 */
+  newAccount?: boolean;
+  /** 회원가입과 저장이 끝난 뒤 (이미 계정 화면 안이면 프로필을 다시 읽어야 탭으로 넘어감) */
+  onSignedUp?: () => Promise<void>;
   /** 저장 실패면 오류 문구 */
   onFinish: (r: OnboardingResult) => Promise<string | null>;
 }) {
@@ -54,7 +60,9 @@ export function OnboardingFlow({
   const [dailyCount, setDailyCount] = useState(DAILY_MIN);
   const [saving, setSaving] = useState(false);
   const [error, setError] = useState<string | null>(null);
-  const [restore, setRestore] = useState(false);
+  const [login, setLogin] = useState(false);
+  /** 알림 단계에서 고른 것 — 회원가입 단계가 뒤에 있어서 기억해 둔다 */
+  const [notify, setNotify] = useState(false);
 
   // 고른 순서가 아니라 목록 순서 — 첫 언어가 지금 언어 (홈 우상단에서 바꿀 수 있음, 설정에서 순서 바꿈)
   const ordered = LANGUAGES.map((l) => l.code).filter((c) => langs.includes(c));
@@ -64,44 +72,52 @@ export function OnboardingFlow({
     { name: 'guide' },
     { name: 'autosave' },
     { name: 'notify' },
+    ...(newAccount ? [{ name: 'account' as const }] : []),
   ];
   const cur = flow[Math.min(step, flow.length - 1)];
+  const stepCount = newAccount ? 6 : 5;
+  useEffect(() => {
+    logInstall({ name: 'onboarding_view', step: cur.name, index: STEP_NO[cur.name], lang: cur.lang });
+  }, [cur.name, cur.lang]);
   const next = () => setStep((s) => Math.min(flow.length - 1, s + 1));
   const back = () => setStep((s) => Math.max(0, s - 1));
   // Android 뒤로 버튼은 이전 단계로 (첫 단계에서만 앱을 나간다). 계정 전이라 내비게이터 밖일 수 있어 useBack
   useBack(() => {
+    if (saving) return true;
     if (step === 0) return false;
     back();
     return true;
   });
 
-  const finish = async (notify: boolean) => {
+  const result = (allowed: boolean): OnboardingResult => ({ langs: ordered, levels, autoSave, notify: allowed, dailyCount });
+  const finish = async (allowed: boolean) => {
     setSaving(true);
     setError(null);
-    const err = await onFinish({ langs: ordered, levels, autoSave, notify, dailyCount });
+    const err = await onFinish(result(allowed));
     if (err) {
       setSaving(false);
       setError(t.onboarding.startFailed(err));
     }
     // 성공하면 루트가 탭으로 바꾼다
   };
+  // 알림을 정한 뒤: 계정이 없으면 회원가입으로, 있으면 바로 끝
+  const afterNotify = (allowed: boolean) => {
+    if (!newAccount) return finish(allowed);
+    setNotify(allowed);
+    next();
+  };
 
-  const top = step === 0 ? <FirstTop /> : <TopBar title={`${STEP_NO[cur.name]}/5`} onBack={back} />;
+  const top = step === 0 ? <FirstTop /> : <TopBar title={`${STEP_NO[cur.name]}/${stepCount}`} onBack={() => !saving && back()} />;
   const curLang = cur.lang ? languageOf(cur.lang) : null;
   const curLevel = cur.lang ? (levels[cur.lang] ?? null) : null;
 
+  const notifyNext = newAccount ? t.common.next : t.onboarding.notify.start;
   const pages: Record<StepName, { body: ReactNode; footer: ReactNode }> = {
     lang: {
       body: (
         <>
           <LanguageStep langs={langs} onChange={setLangs} />
-          {allowRestore && (
-            <Pressable onPress={() => setRestore(true)} accessibilityRole="button" hitSlop={8} style={{ alignSelf: 'center' }}>
-              <T v="sub" style={{ textDecorationLine: 'underline' }}>
-                {t.onboarding.restore.link}
-              </T>
-            </Pressable>
-          )}
+          {newAccount && <TextLink label={t.onboarding.account.loginLink} onPress={() => setLogin(true)} />}
         </>
       ),
       footer: <Button title={t.common.next} disabled={!langs.length} onPress={next} />,
@@ -166,7 +182,7 @@ export function OnboardingFlow({
               {error && <ErrorText>{error}</ErrorText>}
             </>
           ),
-          footer: <Button title={t.onboarding.notify.start} loading={saving} onPress={() => finish(false)} />,
+          footer: <Button title={notifyNext} loading={saving} onPress={() => afterNotify(false)} />,
         }
       : {
           body: (
@@ -184,17 +200,35 @@ export function OnboardingFlow({
           footer: (
             <>
               <Button
-                title={t.onboarding.notify.start}
+                title={t.onboarding.notify.allow}
                 loading={saving}
-                onPress={async () => {
-                  const granted = await requestPermission().catch(() => false);
-                  finish(granted);
-                }}
+                onPress={async () => afterNotify(await requestPermission().catch(() => false))}
               />
-              <Button title={t.onboarding.notify.startWithout} kind="ghost" disabled={saving} onPress={() => finish(false)} />
+              <Button title={t.onboarding.notify.skip} kind="ghost" disabled={saving} onPress={() => afterNotify(false)} />
             </>
           ),
         },
+    account: {
+      body: (
+        <>
+          <Heading title={t.onboarding.account.title} sub={t.onboarding.account.sub} />
+          <EmailPasswordForm
+            mode="signup"
+            afterCreate={async (userId) => {
+              const err = await applyOnboarding(userId, result(notify));
+              if (!err) await onSignedUp?.();
+              return err;
+            }}
+            onBusy={setSaving}
+            onDone={() => {}}
+          />
+          {error && <ErrorText>{error}</ErrorText>}
+        </>
+      ),
+      footer: ALLOW_GUEST ? (
+        <Button title={t.onboarding.account.skip} kind="ghost" disabled={saving} onPress={() => finish(notify)} />
+      ) : undefined,
+    },
   };
   const page = pages[cur.name];
 
@@ -203,11 +237,11 @@ export function OnboardingFlow({
       <Page top={top} footer={page.footer} contentStyle={{ gap: 24 }}>
         {page.body}
       </Page>
-      {allowRestore && (
-        <Sheet visible={restore} onClose={() => setRestore(false)} title={t.onboarding.restore.title}>
-          <T v="text">{t.onboarding.restore.body}</T>
+      {newAccount && (
+        <Sheet visible={login} onClose={() => setLogin(false)} title={t.onboarding.account.loginTitle}>
+          <T v="text">{t.onboarding.account.loginBody}</T>
           {/* 성공하면 세션이 바뀌어 루트가 그 계정의 화면으로 바꾼다 */}
-          <EmailPasswordForm mode="login" onDone={() => setRestore(false)} />
+          <EmailPasswordForm mode="login" onDone={() => setLogin(false)} />
         </Sheet>
       )}
     </>
@@ -215,12 +249,15 @@ export function OnboardingFlow({
 }
 
 /**
- * 계정 없이 시작하는 처음 실행 (session 'none'). 마지막 '시작하기'에서 익명 계정을 만들고, 고른 값을 저장한 뒤 세션을 넘긴다.
- * 봇이나 중간에 나간 방문자는 계정이 생기지 않는다
+ * 계정 없이 시작하는 처음 실행 (session 'none'). 마지막 단계에서 계정을 만들고(회원가입 또는 익명), 고른 값을 저장한 뒤 세션을 넘긴다.
+ * 봇이나 중간에 나간 방문자는 계정이 생기지 않는다. 어디서 나갔는지는 install_events로 본다
  */
 export function OnboardingStart() {
   const { start } = useSessionState();
-  return <OnboardingFlow allowRestore onFinish={(r) => start((userId) => applyOnboarding(userId, r))} />;
+  useEffect(() => {
+    logInstall({ name: 'install_opened' });
+  }, []);
+  return <OnboardingFlow newAccount onFinish={(r) => start((userId) => applyOnboarding(userId, r))} />;
 }
 
 /** 학습 언어 선택 본문 — 온보딩 첫 단계 */
@@ -242,6 +279,16 @@ export function LanguageStep({ langs, onChange }: { langs: string[]; onChange: (
         ))}
       </View>
     </>
+  );
+}
+
+function TextLink({ label, onPress }: { label: string; onPress: () => void }) {
+  return (
+    <Pressable onPress={onPress} accessibilityRole="button" hitSlop={8} style={{ alignSelf: 'center' }}>
+      <T v="sub" style={{ textDecorationLine: 'underline' }}>
+        {label}
+      </T>
+    </Pressable>
   );
 }
 

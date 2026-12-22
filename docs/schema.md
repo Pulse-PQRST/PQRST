@@ -19,6 +19,8 @@
 | `20261218130000_email_linked_users.sql` | 이메일을 연결한 사용자(`app_metadata.email_linked`)는 개발 계정으로 치지 않는다(`admin.excluded_users`). `/link-email`이 쓰는 `auth_email_taken` |
 | `20261218140000_streak_needs_solve.sql` | `complete_quiz_session`: 기한 카드가 없어도 그날 한 문제 이상 풀어야 오늘 목표 달성. 건너뛰기만 한 세션으로 streak이 늘지 않게 |
 | `20261219120000_mcp_review_due.sql` | MCP(`get_today_review`)용 `review_due(lang, limit)`. 읽기만 한다. |
+| `20261222100000_install_events.sql` | 계정이 생기기 전 로그 `install_events`, `log_install_events` RPC, `admin.installs`, `admin.install_funnel` |
+| `20261222110000_retention_weekly.sql` | 주 단위 리텐션 `admin.retention_weekly` |
 
 테스트는 `supabase/tests/db/`에 있다.
 
@@ -173,6 +175,8 @@
 
 **events**: `id(bigint), user_id, name, props jsonb, client_ts, created_at`. 이벤트 목록은 §6에 있다.
 
+**install_events**: `id(bigint), install_id, user_id, name, props jsonb, client_ts, created_at`. 계정이 생기기 전(온보딩) 로그다. `install_id`는 앱이 설치마다 만든 임의의 값이고, 계정이 생기면 `user_id`가 채워진다. service_role만 읽고, 쓰기는 `log_install_events` RPC로만 한다.
+
 **llm_calls**: LLM 호출 1번에 1행. service_role만 접근한다.
 `created_at, user_id(사용자가 삭제돼도 남김), fn(analyze·sense_match·grade·next_item·define·ask·other), model, effort, prompt_version, capture_id, review_log_id, input/output/cache_read/cache_write_tokens, latency_ms, ok, error_code, cost_usd`
 - `cost_usd`는 트리거(`llm_calls_set_cost`)가 호출한 날의 가격표로 계산한다. 가격표에 없는 모델은 0이다.
@@ -225,6 +229,7 @@ CHECK는 없다. 앱은 아는 키만 읽고, 성 표기는 `gender`만 본다.
 | `evaluate_level(user, lang)` | service_role | 적응형 레벨을 한 단계 조정한다. 수치는 `plan.md` §7에 있다. |
 | `create_capture_token(label)` | 앱 | 원문 토큰을 한 번만 돌려준다. |
 | `llm_budget_status()` | service_role | 오늘(서울 기준) 지출과 상한 |
+| `log_install_events(install_id, events)` | 앱 (로그인 전에도) | 계정 전 로그를 `install_events`에 남긴다. 한 번에 20개, 설치마다 300행까지. 정해진 이름과 props 칸만 받는다. 로그인한 상태로 부르면 그 설치의 주인 없는 행에 user_id를 채운다. |
 | `auth_email_taken(email)` | service_role (`/link-email`) | 그 이메일을 쓰는 계정이 이미 있는지 |
 | `review_due(lang, limit)` | MCP (사용자 토큰) | 기한이 된 카드를 언어별로 준다. lang이 null이면 지금 언어다. 문제가 없는 카드도 주고, 언어별 기한 카드 수(`due_by_lang`)를 같이 준다. 채점이나 FSRS는 건드리지 않는다. `docs/mcp.md` |
 
@@ -234,7 +239,7 @@ RPC는 `user_id`를 인자로 받지 않고 부모 행에서 꺼내 쓴다. 앱�
 
 ## 5. 보안·권한
 
-- anon은 아무것도 못 한다. service_role(Edge Function)은 RLS를 우회한다.
+- anon은 `log_install_events` RPC 하나만 부를 수 있다(계정 전 로그 쓰기). 표는 읽지도 쓰지도 못한다. service_role(Edge Function)은 RLS를 우회한다.
 - authenticated(앱)
   - 읽기: 자기 행 전부. llm 테이블과 app_settings는 제외한다.
   - 쓰기: `profiles` update, `user_languages` 전부, `events` insert, `quiz_sessions` insert, 그리고 칸 단위 update인 `expressions(deleted_at)`, `senses(meaning, tip, deleted_at)`, `captures(reviewed_at, dismissed_at)`
@@ -266,6 +271,8 @@ RPC는 `user_id`를 인자로 받지 않고 부모 행에서 꺼내 쓴다. 앱�
 | `setting_changed` | `key, from, to` | 알림, 설정 |
 | `level_changed` | `lang, from, to, reason(auto·manual)` | 적응형 레벨 |
 
+계정이 생기기 전에는 `events`에 쓸 수 없어서 `install_events`에 남긴다(§2). 이름은 `install_opened`, `onboarding_view`(`step, index, lang?`), `account_submit`(`mode, result`), `onboarding_done`(`account`)이고, 모두 `platform`이 붙는다. 개발 빌드는 `dev: true`가 붙는다.
+
 ---
 
 ## 7. 관리자 view (`admin` 스키마, 날짜는 Asia/Seoul)
@@ -280,6 +287,8 @@ RPC는 `user_id`를 인자로 받지 않고 부모 행에서 꺼내 쓴다. 앱�
 | `user_activity_days` | 사용자별로 활동한 날. 앱 열기, 공유 전송, 검토 확정, 퀴즈 완료, 캡처 중 하나가 있으면 활동으로 본다. |
 | `daily_overview` | 최근 90일의 신규, DAU, WAU, 캡처, 실패, 확정, 퀴즈 완료, 비용. 신규는 계정 생성 수다. 12/17부터 계정은 온보딩을 끝낼 때 만들어서 '온보딩을 끝낸 사람'과 같다. |
 | `retention_cohort` | 가입일 묶음별 D1·D3·D7 활동, q1·q3·q7 퀴즈 세션 완료(H4) |
+| `installs`, `install_funnel` | 설치마다 처음 연 날, 마지막으로 본 온보딩 단계, 끝냈는지, 가입 방식(`email`·`anonymous`). 퍼널은 처음 연 날·단계별 설치 수(step_no 0 앱 열기, 1~6 온보딩 단계, 9 완료). 개발 빌드는 뺀다. |
+| `retention_weekly` | 가입한 주(월요일 시작) 묶음별 0주차부터의 활동 사용자(`active_users`), 퀴즈 완료 사용자(`quiz_users`)와 비율. 진행 중인 주는 `is_complete = false`다. |
 | `onboarding_funnel` | 단계·행동별 수. onboarding_step을 남기지 않아서 12/17부터 새 데이터가 없다. 관리자 웹이 읽고 있어서 view는 남겨 둔다. |
 | `share_funnel` | 공유 열기, 초과, 선택, 전송, 취소, 실패. 공유·알림으로 앱 열기. 1-3에서 고른 문장 수와 전체 문장 수 합, 직접 고침. 날짜는 `client_ts` 기준이다(서버가 7일 안에 받았을 때). 공유 시트 이벤트는 앱을 열 때 늦게 올라오기 때문이다. |
 | `capture_stats`, `capture_latency_daily`, `analysis_errors` | 경로·언어별 결과와 분석 시간, 일별 전체 p50/p95, 실패 코드별 수. stuck은 마지막 분석 시작에서 2분 넘게 analyzing인 것이다. |
@@ -296,7 +305,7 @@ RPC는 `user_id`를 인자로 받지 않고 부모 행에서 꺼내 쓴다. 앱�
 
 | 종류 | 이름 | 쓰는 화면 |
 | --- | --- | --- |
-| `admin` view | 위 표의 view 전부 (`user_activity_days` 제외) | 오늘 요약, 지표, 사용자, 비용, 설정 |
+| `admin` view | 위 표의 view 전부 (`user_activity_days`, 아직 화면이 없는 `installs`, `install_funnel`, `retention_weekly` 제외) | 오늘 요약, 지표, 사용자, 비용, 설정 |
 | public 테이블 (secret 키) | `captures`, `candidates`, `contexts` → `senses`(meaning, cefr_level, grammar, reading) → `expressions`(text, base_form), `llm_calls` | 캡처 목록, 상세 |
 | public 테이블 (secret 키) | `events` (`name = 'app_opened'`, `props->>platform`) | 오늘 요약 '플랫폼별' |
 | public 테이블 (secret 키) | `app_settings` (`usd_krw`, `llm_daily_budget_usd`, 통계 제외, `adaptive_level`) | 비용, 설정 |

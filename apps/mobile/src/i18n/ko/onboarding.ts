@@ -1,4 +1,4 @@
-// 첫 실행 온보딩 (components/OnboardingFlow.tsx) — 학습 언어 · 레벨 · 저장하는 법 · 자동 저장 · 알림
+// 첫 실행 온보딩 (components/OnboardingFlow.tsx) — 학습 언어 · 레벨 · 저장하는 법 · 자동 저장 · 알림 · 회원가입
 export const onboarding = {
   startFailed: (err: string) => `시작하지 못했어요. 잠시 뒤 다시 눌러 주세요. (${err})`,
 
@@ -8,11 +8,14 @@ export const onboarding = {
     sub: '1개 이상 골라주세요',
   },
 
-  /** 첫 화면 아래 이메일로 불러오기 */
-  restore: {
-    link: '이미 이메일을 연결했나요? 이메일로 불러오기',
-    title: '이메일로 불러오기',
-    body: '이메일을 연결해 둔 기록으로 들어와요. 연결할 때 정한 이메일과 비밀번호를 입력해 주세요.',
+  /** 첫 화면 아래 로그인 · 6. 회원가입. skip은 가입 없이 시작하기를 켠 빌드에서만 보인다 (lib/guest.ts) */
+  account: {
+    loginLink: '이미 가입했나요? 로그인',
+    title: '계정 만들기',
+    sub: '앱을 다시 깔거나 기기를 바꿔도 학습 기록이 남아요',
+    skip: '가입 없이 시작하기',
+    loginTitle: '로그인',
+    loginBody: '회원가입하거나 이메일을 연결할 때 정한 ID와 PW로 들어와요.',
   },
 
   /** 2. 언어별 레벨 */
@@ -40,7 +43,9 @@ export const onboarding = {
     dailyCount: '하루 알림 횟수',
     quietHours: '23:00~08:00에는 보내지 않아요. 설정에서 바꿀 수 있어요',
     start: '시작하기',
-    startWithout: '알림 없이 시작하기',
+    /** 알림 단계 버튼. 누르면 OS 권한 창이 뜬다 */
+    allow: '알림 받기',
+    skip: '알림 안 받기',
   },
 
   /** 알림 예시 (F8 8-1 모양) — 제목·본문은 실제 알림 문구(notify.expressionTitle·expressionBody)를 쓴다 */

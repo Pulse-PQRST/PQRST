@@ -75,7 +75,7 @@ select pg_temp.check('user_timeline mixes events and captures',
   (select count(*) from admin.user_timeline where user_id = 'aaaaaaaa-0000-0000-0000-000000000001') = 11);
 select pg_temp.check('sense_edits', (select n from admin.sense_edits where where_ = 'review') = 1);
 select pg_temp.check('every admin view is readable by service_role',
-  (select count(*) from pg_views where schemaname = 'admin') = 23);
+  (select count(*) from pg_views where schemaname = 'admin') = 26);
 select pg_temp.check('dev account (email) is excluded: listed in excluded_users, not in captures stats',
   (select reason = 'dev' from admin.excluded_users where user_id = 'dddddddd-0000-0000-0000-000000000004')
   and (select sum(total) from admin.capture_stats) = 3);
