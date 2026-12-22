@@ -24,8 +24,8 @@ Must 범위 코드는 모두 들어갔고, 시뮬레이터와 실기기(iPhone 1
 
 | 영역 | 상태 |
 | --- | --- |
-| DB | 마이그레이션 13개(`schema.md` 표). 클라우드에도 모두 반영됐다(12/22 확인). |
-| Edge Functions | `capture`, `analyze`, `confirm`, `grade`, `define`, `sense-items`, `link-email`, `mcp` 모두 클라우드에 배포됨(12/22 확인). `delete-account`는 아직 배포 전 |
+| DB | 마이그레이션 19개(`schema.md` 표). 클라우드에도 모두 반영됐다(12/22 확인). |
+| Edge Functions | `capture`, `analyze`, `confirm`, `grade`, `define`, `sense-items`, `link-email`, `delete-account`, `mcp` 모두 클라우드에 배포됨(12/22 확인) |
 | 앱 (Expo SDK 58) | F0, F1, F2, F5~F9, 앱 안 추가. 시뮬레이터와 실기기에서 확인. 실기기 QA 수정(`fix/device-qa`) 머지 |
 | 관리자 웹 | 별도 개인 레포 `HYE0NU/PQRST_admin` (Next.js 16, 개인 Vercel Hobby) |
 | 사용자 웹 | 배포 안 함. 임시 버전은 보관 레포 `HYE0NU/PQRST_web_legacy`에만 |
@@ -36,7 +36,7 @@ Must 범위 코드는 모두 들어갔고, 시뮬레이터와 실기기(iPhone 1
 - [ ] iOS TestFlight 배포(§9). 외부 테스터는 베타 심사가 있어서 먼저 올린다
 - [ ] Android APK 빌드와 설치 확인(§9)
 - [x] 온보딩 중간 이탈 기록(`install_events`), 리텐션 주 단위 집계(`admin.retention_weekly`), 온보딩 끝에서 회원가입
-- [ ] 위 마이그레이션 2개를 클라우드에 적용하고, 관리자 웹에 온보딩 퍼널과 주 단위 리텐션 화면 추가
+- [ ] 관리자 웹에 온보딩 퍼널, 주 단위 리텐션, 받은 의견(`feedback`) 화면 추가
 - [ ] 팀원 계정 통계 제외
 - [ ] MCP 연결 테스트
 - [ ] 앱 다시 빌드(expo-haptics, Android share-intent)
@@ -55,7 +55,9 @@ Must 범위 코드는 모두 들어갔고, 시뮬레이터와 실기기(iPhone 1
 ### 클라우드
 - Supabase 프로젝트는 `ckddkgjnajlcccfidyok`(서울, Postgres 17)이다. 익명 로그인을 켰다(IP당 150/h). `apps/mobile/.env`가 이 프로젝트를 가리킨다.
 - `ANTHROPIC_API_KEY`는 프로젝트 Secrets에만 있다. 로컬 `supabase/functions/.env`는 로컬 serve 전용이다.
-- 함수 재배포: `supabase functions deploy --project-ref ckddkgjnajlcccfidyok --use-api`
+- 배포는 지금 손으로 한다. CI deploy 잡은 GitHub 변수를 넣기 전까지 건너뛴다.
+  - DB: `supabase db push --remote=ckddkgjnajlcccfidyok` (먼저 `--dry-run`). CLI 3부터 `--remote`를 빼면 로컬 DB에 적용된다.
+  - 함수: `supabase functions deploy --remote=ckddkgjnajlcccfidyok`
 - 원격 스모크: `set -a; source apps/mobile/.env; set +a` 뒤 `SUPABASE_URL=$EXPO_PUBLIC_SUPABASE_URL SUPABASE_PUBLISHABLE_KEY=$EXPO_PUBLIC_SUPABASE_PUBLISHABLE_KEY SMOKE_EXPECT_LLM=1 ./supabase/scripts/smoke-capture.sh`. URL을 주지 않으면 로컬 `supabase status`를 읽는다.
 - 개발용 고정 계정과 실기기 설치 방법은 `apps/mobile/README.md`에 있다.
 
