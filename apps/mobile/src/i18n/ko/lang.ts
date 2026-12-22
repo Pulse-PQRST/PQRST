@@ -10,7 +10,7 @@ export const lang = {
     B1: { label: '중급', sub: '일상 대화, 기사 일부' },
     B2: { label: '고급', sub: '기사·영상 대부분 이해' },
   } as Record<string, { label: string; sub: string }>,
-  levelUnknown: { label: '잘 모르겠어요', sub: '입문에서 시작해 공부하면서 맞춰가요' },
+  levelUnknown: { label: '잘 모르겠어요', sub: '입문부터 시작하고, 퀴즈 결과에 따라 레벨이 바뀌어요' },
   /** C1·C2도 화면에는 '고급' */
   levelAdvanced: '고급',
 
