@@ -10,22 +10,22 @@ export const settings = {
     app: '앱',
   },
 
-  /** 계정 — 이메일 연결 줄과 시트 */
+  /** 계정 — 이메일 연동 줄과 시트 */
   account: {
-    emailLink: '이메일 연결',
-    /** 이메일이 있는 계정이면 '이메일 연결' 대신 */
+    emailLink: '이메일 연동',
+    /** 이메일이 있는 계정이면 '이메일 연동' 대신 */
     profile: '프로필',
     /** 줄 아래 — 익명일 때 */
-    notLinked: '연결 안 됨 · 연결하면 학습 기록이 백업돼요',
-    /** 줄 아래 — 연결됐을 때 */
+    notLinked: '이메일 연동 안 됨 · 연동하면 학습 기록이 백업돼요',
+    /** 줄 아래 — 연동됐을 때 */
     backingUp: (email: string) => `${email} · 백업 중`,
     /** 시트 — 익명일 때 설명 */
     anonymousInfo:
-      '지금은 계정 없이 쓰고 있어서 앱을 지우면 기록이 사라져요. ID(이메일 주소)와 PW를 정해 두면 학습 기록이 백업되고, 앱을 다시 깔거나 기기를 바꿔도 그 ID로 로그인해 불러올 수 있어요.',
-    linkedTitle: '이메일을 연결했어요',
-    linkedBody: (email: string) => `${email}로 학습 기록이 백업돼요.`,
+      '지금은 이메일 연동 없이 쓰고 있어서 앱을 지우면 기록이 사라져요. 이메일과 PW를 정해두면 학습 기록이 백업되고, 앱을 지우거나 기기를 바꿔도 다시 불러올 수 있어요.',
+    linkedTitle: '이메일을 연동했어요',
+    linkedBody: (email: string) => `${email}로 학습 기록을 백업해요.`,
     /** 시트 — 연결됐을 때 */
-    backedUp: (email: string) => `${email} 계정에 학습 기록이 백업되고 있어요.`,
+    backedUp: (email: string) => `${email} 계정에 학습 기록을 백업하고 있어요.`,
     restoreHint: '앱을 다시 깔거나 기기를 바꾸면 처음 화면의 “로그인”으로 들어오세요.',
     /** 내부 계정 번호(user id) 앞 8자리 — 로그인 ID(이메일)와 헷갈리지 않게 'ID'라고 쓰지 않는다 */
     userId: (id: string) => `계정 번호 ${id}…`,
@@ -43,7 +43,7 @@ export const settings = {
     reviewReminder: '학습 전 검토 안내',
     reviewReminderSub: '검토할 표현이 남아 있으면 학습 시작 전에 알려드려요',
     /** '하루 문제 개수' 아래 */
-    quizSizeSub: '오늘 이만큼 풀면 연속 학습(Streak)이 이어져요',
+    quizSizeSub: '오늘 이만큼 풀면 연속학습이 이어져요',
     langs: '학습 언어',
     langsHint: '1개 이상 선택해주세요. ≡를 끌어 순서를 바꿀 수 있어요',
     level: '레벨',
@@ -51,11 +51,11 @@ export const settings = {
     langLevel: (name: string, level: string) => `${name} ${level}`,
     /** '영어 자동(입문)' */
     langLevelAuto: (name: string, level: string) => `${name} 자동(${level})`,
-    levelAuto: '자동으로 맞추기',
+    levelAuto: '자동으로 맞춰가기',
     levelAutoSub: '퀴즈 결과를 보고 한 단계씩 맞춰요',
     /** 자동일 때 지금 레벨 줄 — '인사·기본 단어 · 지금 (자동)' */
     levelCurrentAuto: (sub: string) => `${sub} · 지금 (자동)`,
-    levelManualHint: '레벨을 직접 고르면 자동으로 맞추기는 꺼져요',
+    levelManualHint: '레벨을 직접 고르면 자동으로 맞춰가기 기능은 꺼져요',
   },
 
   /** 알림 — 설정 탭의 알림 묶음과 NotificationSheets(온보딩 알림 단계도 씀) */
@@ -63,7 +63,7 @@ export const settings = {
     review: '복습 알림',
     off: '꺼짐',
     /** '복습 알림' 아래 — 켜져 있을 때 */
-    dailyMax: (n: number) => `하루 최대 ${n}번 · 평소 공부하는 시간에 맞춰요`,
+    dailyMax: (n: number) => `하루 최대 ${n}번 · 원하는 시간에, 잊지 않게 알려드려요`,
     /** 기기 알림이 꺼져 있을 때 — 플랫폼마다 설정 앱 이름 */
     osOffAndroid: '휴대폰 설정에서 알림이 꺼져 있어요',
     osOffIos: '아이폰 설정에서 알림이 꺼져 있어요',
@@ -73,7 +73,7 @@ export const settings = {
     openSettings: '설정 열기',
 
     dailyCount: '하루 알림 횟수',
-    dailyCountSub: '하루 최대 횟수예요. 학습한 날은 더 적게 가요',
+    dailyCountSub: '하루 최대 횟수예요. 학습한 날은 더 적게 알림을 보내요',
     /** 슬라이더 값 — '하루 3번' */
     dailyCountValue: (n: number) => `하루 ${n}번`,
     /** 슬라이더 양 끝 */
@@ -83,9 +83,9 @@ export const settings = {
     quiet: '방해 금지 시간',
     quietStart: '시작',
     quietEnd: '끝',
-    quietHint: '이 시간에는 알림을 보내지 않아요. 복습 알림은 방해 금지가 끝난 뒤부터 21시 사이에 가요',
+    quietHint: '이 시간에는 알림을 보내지 않아요. 복습 알림은 방해 금지 시간을 제외하고 21시 이전에 보내요',
 
-    streakNudge: 'Streak 지키기 알림',
+    streakNudge: '연속학습 지키기 알림',
     streakNudgeSub: '3일 이상 이어 온 날, 아직 학습 전이면 밤에 알려드려요',
   },
 
@@ -106,7 +106,7 @@ export const settings = {
     sub: '불편한 점이나 바라는 점을 알려 주세요',
     placeholder: '어떤 점이 불편했나요? 있었으면 하는 기능도 좋아요.',
     send: '보내기',
-    sent: '의견을 보냈어요. 고마워요!',
+    sent: '의견이 전송됐어요. 감사해요!',
     failed: '보내지 못했어요. 잠시 뒤 다시 시도해 주세요.',
   },
 
@@ -120,16 +120,16 @@ export const settings = {
     login: '로그인',
     signUp: '가입하기',
     /** ID 칸을 벗어났을 때·제출할 때 — 입력 검사는 이메일 형식만 */
-    invalidId: 'ID는 이메일 주소 형식으로 입력해 주세요.',
+    invalidId: 'ID는 이메일 주소 형식(예: example@domain.com)으로 입력해 주세요.',
     /** 서버 오류 코드별 (link-email) */
-    emailTaken: '이미 사용 중인 ID예요. 그 계정으로 들어가려면 처음 화면의 "로그인"을 써 주세요.',
-    alreadyLinked: '이미 이메일이 연결된 계정이에요.',
+    emailTaken: '이미 사용 중인 ID예요. 기존 계정을 사용하려면 처음 화면에서 로그인해 주세요.',
+    alreadyLinked: '이미 이메일이 연동된 계정이에요.',
     invalidPassword: (min: number) => `PW는 ${min}자 이상으로 정해 주세요.`,
     linkFailed: '연결하지 못했어요. 잠시 뒤 다시 시도해 주세요.',
     signUpFailed: '가입하지 못했어요. 잠시 뒤 다시 시도해 주세요.',
     /** 연결·가입은 됐는데 다시 로그인이 안 됐을 때 */
-    relogin: '연결은 됐어요. ID와 PW로 다시 로그인해 주세요.',
-    signUpRelogin: '가입은 됐어요. 처음 화면의 "로그인"으로 들어와 주세요.',
-    loginFailed: 'ID나 PW가 맞지 않아요.',
+    relogin: '연결은 됐지만 로그인에는 실패했어요. ID와 PW로 다시 로그인해 주세요.',
+    signUpRelogin: '가입은 됐지만 로그인에는 실패했어요. 다시 로그인 화면에서 시도해 주세요.',
+    loginFailed: 'ID 또는 PW가 맞지 않아요.',
   },
 };

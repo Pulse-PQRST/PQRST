@@ -14,7 +14,7 @@ export const common = {
   resend: '다시 보내기',
   retry: '다시 시도',
   sent: '보냈어요',
-  saved: '저장됨',
+  saved: '저장했어요',
   loading: '불러오는 중',
   readOnly: '수정 불가',
   noContext: '(문맥 없음)',

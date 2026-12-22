@@ -5,10 +5,10 @@ export const lang = {
 
   /** 레벨 (profile.LEVELS) — DB는 CEFR 코드 그대로, 화면은 4단계 */
   levels: {
-    A1: { label: '입문', sub: '인사·기본 단어' },
-    A2: { label: '초급', sub: '간단한 일상 회화' },
+    A1: { label: '입문', sub: '인사·기본 단어 정도를 할 수 있어요' },
+    A2: { label: '초급', sub: '간단한 일상 회화를 할 수 있어요' },
     B1: { label: '중급', sub: '일상 대화, 기사 일부' },
-    B2: { label: '고급', sub: '기사·영상 대부분 이해' },
+    B2: { label: '고급', sub: '기사·영상을 대부분 이해할 수 있어요' },
   } as Record<string, { label: string; sub: string }>,
   levelUnknown: { label: '잘 모르겠어요', sub: '입문부터 시작하고, 퀴즈 결과에 따라 레벨이 바뀌어요' },
   /** C1·C2도 화면에는 '고급' */
@@ -39,5 +39,5 @@ export const lang = {
 
   /** 레벨을 앱이 자동으로 바꿨을 때 (level-notice) */
   levelChanged: (name: string, from: string, to: string) =>
-    `${name} 레벨을 ${from} → ${to}으로 바꿨어요 · 설정에서 바꿀 수 있어요`,
+    `${name} 레벨을 ${from} → ${to}으로 변경했어요 · 설정에서 바꿀 수 있어요`,
 };
