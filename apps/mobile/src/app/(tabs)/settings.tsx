@@ -10,6 +10,7 @@ import { Alert, AppState, Linking, Platform, Pressable, ScrollView, StyleSheet, 
 
 import { DragList, moveItem } from '@/components/DragList';
 import { EmailPasswordForm } from '@/components/EmailLink';
+import { FeedbackSheet } from '@/components/FeedbackSheet';
 import { DailyCountSlider, QuietSheet } from '@/components/NotificationSheets';
 import { QuizSizeSlider } from '@/components/StepSlider';
 import { Button, Checkbox, Chip, ErrorText, Icon, ListItem, Radio, Sheet, T, Toggle, TopBar, useColors } from '@/components/ui';
@@ -32,7 +33,7 @@ import {
 } from '@/lib/profile';
 import { useSession } from '@/lib/session';
 
-type SheetKind = 'account' | 'langs' | 'level' | 'quiet' | 'appLang' | null;
+type SheetKind = 'account' | 'langs' | 'level' | 'quiet' | 'appLang' | 'feedback' | null;
 
 /** 기기 알림이 꺼져 있을 때 — 플랫폼마다 설정 앱 이름 */
 const OS_OFF = Platform.OS === 'android' ? t.settings.notifications.osOffAndroid : t.settings.notifications.osOffIos;
@@ -232,7 +233,8 @@ export default function Settings() {
         )}
 
         <Group title={t.settings.groups.app}>
-          <Row title={t.settings.appLang.title} sub={t.settings.appLang.current} onPress={() => setSheet('appLang')} last />
+          <Row title={t.settings.appLang.title} sub={t.settings.appLang.current} onPress={() => setSheet('appLang')} />
+          <Row title={t.settings.feedback.title} sub={t.settings.feedback.sub} onPress={() => setSheet('feedback')} last />
         </Group>
 
         <T v="tiny" style={{ textAlign: 'center' }}>
@@ -266,6 +268,8 @@ export default function Settings() {
         {removeError && <ErrorText>{t.settings.account.removeFailed}</ErrorText>}
         <Button title={t.settings.account.remove} kind="danger" loading={removing} disabled={linking} onPress={removeAccount} />
       </Sheet>
+
+      <FeedbackSheet visible={sheet === 'feedback'} onClose={() => setSheet(null)} />
 
       {/* 학습 언어: 온보딩 0-1과 같은 체크 목록. 고른 언어는 위에 순서대로, 오른쪽 ≡를 끌어 순서 바꿈 */}
       <Sheet visible={sheet === 'langs'} onClose={() => setSheet(null)} title={t.settings.learning.langs}>

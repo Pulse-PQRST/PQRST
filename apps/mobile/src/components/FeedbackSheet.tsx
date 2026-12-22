@@ -1,0 +1,56 @@
+// 설정 → 의견 보내기. feedback 표에 쓴다 (앱은 쓰기만 하고 읽지 못함)
+//   보내지 않고 닫으면 쓰던 글은 앱을 끌 때까지 남아 있다
+import Constants from 'expo-constants';
+import { useState } from 'react';
+import { Platform } from 'react-native';
+
+import { t } from '@/i18n';
+import { supabase } from '@/lib/supabase';
+
+import { Button, ErrorText, Input, Sheet, useToast } from './ui';
+
+/** 서버 제한과 같다 (feedback.body) */
+const MAX = 1000;
+
+export function FeedbackSheet({ visible, onClose }: { visible: boolean; onClose: () => void }) {
+  const { show } = useToast();
+  const [body, setBody] = useState('');
+  const [sending, setSending] = useState(false);
+  const [failed, setFailed] = useState(false);
+  const text = body.trim();
+
+  const send = async () => {
+    if (!text || sending) return;
+    setSending(true);
+    setFailed(false);
+    const { error } = await supabase
+      .from('feedback')
+      .insert({ body: text, platform: Platform.OS, app_version: Constants.expoConfig?.version ?? null });
+    setSending(false);
+    if (error) {
+      console.warn('feedback', error.message);
+      return setFailed(true);
+    }
+    setBody('');
+    onClose();
+    show(t.settings.feedback.sent);
+  };
+
+  return (
+    <Sheet visible={visible} onClose={() => !sending && onClose()} title={t.settings.feedback.title}>
+      <Input
+        value={body}
+        onChangeText={setBody}
+        placeholder={t.settings.feedback.placeholder}
+        accessibilityLabel={t.settings.feedback.title}
+        maxLength={MAX}
+        multiline
+        autoFocus
+        editable={!sending}
+        style={{ maxHeight: 200 }}
+      />
+      {failed && <ErrorText>{t.settings.feedback.failed}</ErrorText>}
+      <Button title={t.settings.feedback.send} loading={sending} disabled={!text} onPress={send} />
+    </Sheet>
+  );
+}
