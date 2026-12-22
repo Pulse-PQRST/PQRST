@@ -6,7 +6,7 @@
 import Constants from 'expo-constants';
 import * as Notifications from 'expo-notifications';
 import { type ReactNode, useEffect, useState } from 'react';
-import { Alert, AppState, Linking, Platform, Pressable, ScrollView, StyleSheet, View } from 'react-native';
+import { AppState, Linking, Platform, Pressable, ScrollView, StyleSheet, View } from 'react-native';
 
 import { DragList, moveItem } from '@/components/DragList';
 import { EmailPasswordForm } from '@/components/EmailLink';
@@ -16,7 +16,7 @@ import { QuizSizeSlider } from '@/components/StepSlider';
 import { Button, Checkbox, Chip, ErrorText, Icon, ListItem, Radio, Sheet, T, Toggle, TopBar, useColors } from '@/components/ui';
 import { t } from '@/i18n';
 import { deleteAccount } from '@/lib/account';
-import { ask } from '@/lib/ask';
+import { ask, tell } from '@/lib/ask';
 import { logEvent, logSettingChanged } from '@/lib/events';
 import { requestPermission } from '@/lib/notifications';
 import { usePrefs } from '@/lib/prefs';
@@ -83,10 +83,8 @@ export default function Settings() {
       const perm = await Notifications.getPermissionsAsync();
       const granted = perm.granted || (perm.canAskAgain && (await requestPermission()));
       if (!granted) {
-        Alert.alert(t.settings.notifications.permissionTitle, t.settings.notifications.permissionBody, [
-          { text: t.common.close, style: 'cancel' },
-          { text: t.settings.notifications.openSettings, onPress: () => Linking.openSettings() },
-        ]);
+        const n = t.settings.notifications;
+        if (await ask(n.permissionTitle, n.permissionBody, n.openSettings, { cancel: t.common.close })) Linking.openSettings();
         return;
       }
     }
@@ -253,7 +251,7 @@ export default function Settings() {
                 logEvent('setting_changed', { key: 'email_linked', from: null, to: 'linked' });
                 setSheet(null);
                 setError(null);
-                Alert.alert(t.settings.account.linkedTitle, t.settings.account.linkedBody(email));
+                tell(t.settings.account.linkedTitle, t.settings.account.linkedBody(email), t.common.confirm);
               }}
             />
           </>

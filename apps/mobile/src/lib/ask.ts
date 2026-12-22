@@ -1,25 +1,58 @@
-// 확인 창 하나 — 네이티브는 Alert, 웹은 window.confirm
-//   react-native-web의 Alert.alert는 아무것도 띄우지 않음(버튼 콜백도 안 불림)
-import { Alert, Platform } from 'react-native';
+// 확인 창 하나 — 앱 디자인의 팝업(components/AskHost.tsx)으로 띄운다. iOS·Android·웹이 같은 모양
+//   어디서든 await ask(...)로 부르고, 루트의 AskHost가 그린다. 겹쳐 부르면 차례대로 하나씩
+//   React Native를 import하지 않음 (ask.test.ts가 node로 바로 읽음)
 
-import { t } from '@/i18n';
+export interface AskRequest {
+  id: number;
+  title: string;
+  message: string;
+  ok: string;
+  /** 되돌릴 수 없는 일 — 확인 버튼을 빨갛게 */
+  destructive: boolean;
+  /** 취소 버튼 글자. undefined면 '취소', null이면 버튼 하나짜리 안내 */
+  cancel: string | null | undefined;
+  answer: (yes: boolean) => void;
+}
 
-type AskOptions = { destructive?: boolean; cancel?: string };
+let queue: AskRequest[] = [];
+let seq = 0;
+const listeners = new Set<() => void>();
+const emit = () => listeners.forEach((l) => l());
 
-/** 확인을 누르면 true, 취소·바깥 누름이면 false */
-export function ask(title: string, message: string, ok: string, opts: AskOptions = {}): Promise<boolean> {
-  if (Platform.OS === 'web') {
-    return Promise.resolve(typeof window !== 'undefined' && window.confirm(message ? `${title}\n\n${message}` : title));
-  }
-  return new Promise((resolve) =>
-    Alert.alert(
-      title,
-      message,
-      [
-        { text: opts.cancel ?? t.common.cancel, style: 'cancel', onPress: () => resolve(false) },
-        { text: ok, style: opts.destructive ? 'destructive' : 'default', onPress: () => resolve(true) },
-      ],
-      { cancelable: true, onDismiss: () => resolve(false) },
-    ),
-  );
+function push(req: Omit<AskRequest, 'id' | 'answer'>): Promise<boolean> {
+  return new Promise((resolve) => {
+    const id = ++seq;
+    const answer = (yes: boolean) => {
+      if (!queue.some((r) => r.id === id)) return; // 버튼을 두 번 눌러도 한 번만
+      queue = queue.filter((r) => r.id !== id);
+      emit();
+      resolve(yes);
+    };
+    queue = [...queue, { ...req, id, answer }];
+    emit();
+  });
+}
+
+/** 확인을 누르면 true, 취소·Android 뒤로 버튼이면 false */
+export function ask(
+  title: string,
+  message: string,
+  ok: string,
+  opts: { destructive?: boolean; cancel?: string } = {},
+): Promise<boolean> {
+  return push({ title, message, ok, destructive: !!opts.destructive, cancel: opts.cancel });
+}
+
+/** 버튼 하나짜리 안내 */
+export async function tell(title: string, message: string, ok: string): Promise<void> {
+  await push({ title, message, ok, destructive: false, cancel: null });
+}
+
+// AskHost용
+export const currentAsk = (): AskRequest | null => queue[0] ?? null;
+export function subscribeAsk(listener: () => void): () => void {
+  listeners.add(listener);
+  return () => {
+    listeners.delete(listener);
+  };
 }

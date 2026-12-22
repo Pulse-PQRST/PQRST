@@ -4,6 +4,7 @@ import { useEffect } from 'react';
 import { ActivityIndicator, AppState, Button, StyleSheet, Text, useColorScheme, View } from 'react-native';
 import { GestureHandlerRootView } from 'react-native-gesture-handler';
 
+import { AskHost } from '@/components/AskHost';
 import { OnboardingStart } from '@/components/OnboardingFlow';
 import { ToastProvider, useColors } from '@/components/ui';
 import { useAndroidShare } from '@/lib/android-share';
@@ -29,6 +30,8 @@ export default function RootLayout() {
             <Gate />
           </SessionProvider>
         </ToastProvider>
+        {/* 확인 창(lib/ask)도 루트 하나. 토스트와 달리 네이티브 모달 위에도 보인다 */}
+        <AskHost />
       </ThemeProvider>
     </GestureHandlerRootView>
   );
