@@ -24,6 +24,7 @@
 | `20261222120000_quiz_five_sentences.sql` | 뜻마다 새 문장 5개를 돌려 쓰고, 익숙해지면 새 문장으로 출제. `pick_quiz_item`, `card_is_familiar` |
 | `20261222130000_starter_decks.sql` | 기본 덱 `deck_cards`, `list_decks`, `add_deck`. 덱에서 넣은 것은 저장 통계에서 뺀다. |
 | `20261222130100_starter_deck_content.sql` | 기본 덱 내용 480개. `supabase/scripts/build-decks.ts`가 만든 파일이다. |
+| `20261222150000_feedback.sql` | 의견 보내기 `feedback` |
 
 테스트는 `supabase/tests/db/`에 있다.
 
@@ -192,6 +193,8 @@
 
 **install_events**: `id(bigint), install_id, user_id, name, props jsonb, client_ts, created_at`. 계정이 생기기 전(온보딩) 로그다. `install_id`는 앱이 설치마다 만든 임의의 값이고, 계정이 생기면 `user_id`가 채워진다. service_role만 읽고, 쓰기는 `log_install_events` RPC로만 한다.
 
+**feedback**: `id(bigint), user_id, body, platform, app_version, created_at`. 설정의 '의견 보내기'다. 1000자까지. 앱은 쓰기만 하고 읽지 못한다. 관리자 웹 화면은 아직 없어서 Supabase 대시보드에서 본다. 계정을 지우면 같이 지워진다.
+
 **계정 삭제**: `/delete-account`가 `captures` 버킷의 이미지를 먼저 지우고 `auth.users`를 지운다. 나머지 표는 `on delete cascade`로 같이 지워지고, `llm_calls`만 `user_id`가 비워진 채 남는다. 사용자 데이터를 담는 표를 새로 만들면 `auth.users`에 cascade로 잇는다.
 
 **llm_calls**: LLM 호출 1번에 1행. service_role만 접근한다.
@@ -259,8 +262,8 @@ RPC는 `user_id`를 인자로 받지 않고 부모 행에서 꺼내 쓴다. 앱�
 
 - anon은 `log_install_events` RPC 하나만 부를 수 있다(계정 전 로그 쓰기). 표는 읽지도 쓰지도 못한다. service_role(Edge Function)은 RLS를 우회한다.
 - authenticated(앱)
-  - 읽기: 자기 행 전부. llm 테이블과 app_settings는 제외한다.
-  - 쓰기: `profiles` update, `user_languages` 전부, `events` insert, `quiz_sessions` insert, 그리고 칸 단위 update인 `expressions(deleted_at)`, `senses(meaning, tip, deleted_at)`, `captures(reviewed_at, dismissed_at)`
+  - 읽기: 자기 행 전부. llm 테이블, app_settings, feedback은 제외한다.
+  - 쓰기: `profiles` update, `user_languages` 전부, `events` insert, `quiz_sessions` insert, `feedback(body, platform, app_version)` insert, 그리고 칸 단위 update인 `expressions(deleted_at)`, `senses(meaning, tip, deleted_at)`, `captures(reviewed_at, dismissed_at)`
   - 나머지(카드, 채점, 뜻, 문맥, 문제, 후보 insert 등)는 Edge Function과 RPC로만 쓴다.
 - `admin` 스키마 view는 service_role만 읽는다. 클라우드는 대시보드 Exposed schemas에 `admin`을 추가해야 한다.
 - Storage `captures` 버킷은 비공개다. 경로의 첫 폴더가 user_id다.
