@@ -2,7 +2,7 @@
 //   플래시카드: 앞(외국어 → 한국어 · n회째 학습, 예문 속 표현 굵게+밑줄) → 뒤집기 → 다시·어려움·쉬움
 //     다시(1)=FSRS Again: 기록하고 이번 세트 맨 뒤에 같은 카드를 다시 붙인다 (quiz.tsx) → 오늘 한 번 더 봄
 //     어려움(2)=Hard · 쉬움(3)=Good: 다음 날짜는 FSRS가 정함
-//   빈칸: 바로 채점(/grade) → 정답 초록·오답 빨강. 문장 아래에 한국어 번역
+//   빈칸: 바로 채점(/grade) → 정답 초록·오답 빨강. 문장 아래에 한국어 번역(정답에 해당하는 말은 굵게)과 뜻
 //   작문: 저장한 문장의 번역(d)이나 상황(e)과 뜻을 보고 쓴다. 써야 할 표현은 힌트를 열어야 나온다
 //     제출하면 AI 채점을 기다리지 않고 '다음'. 채점 결과는 결과 화면에 붙는다
 import { useRef, useState } from 'react';
@@ -15,6 +15,7 @@ import { composeSituation } from '@/lib/compose';
 import { errorMessage } from '@/lib/errors';
 import { flashcardSentence, useFurigana } from '@/lib/furigana';
 import { withArticle } from '@/lib/lang';
+import { markedParts } from '@/lib/marks';
 import { clozeTranslation, composeTranslation, grade, type GradeResult } from '@/lib/quiz';
 import { findExpression } from '@/lib/sentences';
 
@@ -208,9 +209,21 @@ function Cloze({ item, sessionId, top, onNext }: QProps) {
           <T style={[styles.clozeSentence, { color: c.text }]}>{sizedSentence(sentence, item.model_answer)}</T>
         )}
         {/* 문장의 한국어 번역을 빈칸 아래에 작게 */}
-        {translation ? <T v="sub">{translation}</T> : null}
+        {translation ? (
+          <T v="sub">
+            {markedParts(translation, item.prompt.translation_marks).map((p, i) =>
+              p.mark ? (
+                <Text key={i} style={{ fontWeight: '700', color: c.text }}>
+                  {p.text}
+                </Text>
+              ) : (
+                p.text
+              ),
+            )}
+          </T>
+        ) : null}
         {/* 어느 뜻을 묻는지 (D2) */}
-        <T v="caption">{t.quiz.cloze.hint(item.prompt.hint ?? item.meaning)}</T>
+        <T v="caption">{t.quiz.cloze.meaning(item.prompt.hint ?? item.meaning)}</T>
       </View>
       <Input
         value={answer}

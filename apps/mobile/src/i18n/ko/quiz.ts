@@ -47,7 +47,7 @@ export const quiz = {
 
   cloze: {
     instruction: '빈칸을 채워 보세요',
-    hint: (hint: string) => `힌트: ${hint}`,
+    meaning: (meaning: string) => `뜻: ${meaning}`,
     placeholder: '빈칸에 들어갈 표현',
     dontKnow: '모르겠어요',
     nextQuestion: '다음',

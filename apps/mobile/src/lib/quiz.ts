@@ -16,6 +16,8 @@ export interface QuizItem {
     hint?: string | null;
     sentence?: string;
     translation?: string;
+    /** 번역에서 정답에 해당하는 자리 [시작, 끝) — 굵게 보여 준다. 문장을 만들 때 서버가 붙임 (lib/marks.ts) */
+    translation_marks?: [number, number][];
     /** 일본어 빈칸 문장·플래시카드 예문의 요미가나 — 문장을 만들 때 서버가 붙임 (lib/furigana.ts) */
     furigana?: FuriganaPart[];
     instruction?: string;
