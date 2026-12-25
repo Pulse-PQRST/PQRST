@@ -45,7 +45,7 @@ Must 범위 코드는 모두 들어갔고, 시뮬레이터와 실기기(iPhone 1
   - Android 실기기: 공유, 텍스트 선택 메뉴
 - [ ] 실기기에서 남은 확인: 알림 실제 도착, 스크린샷 핀치 확대, 큰 글자에서 공유 시트, 큰 사진일 때 공유 확장 메모리, 알림 시간 휠로 시간 바꾸기
 - [ ] 시뮬레이터에서 더 볼 화면: 0-2 언어별, 5-4 뜻 자동 채움, 검토 연필, 6-5 간격, 공유 시트 1-3, 플래시카드 예문·읽기, 라이트·다크
-- [ ] GitHub 변수 `SUPABASE_PROJECT_REF`, `SUPABASE_PUBLISHABLE_KEY`와 비밀 `SUPABASE_ACCESS_TOKEN`, `SUPABASE_DB_PASSWORD`를 넣고 CI deploy 잡 첫 실행
+- [ ] GitHub 비밀 `SUPABASE_ACCESS_TOKEN`을 넣고, 변수 `SUPABASE_PROJECT_REF`, `SUPABASE_PUBLISHABLE_KEY`를 넣은 뒤 CI deploy 잡 첫 실행. DB 비밀번호는 필요 없다(CLI가 토큰으로 임시 로그인한다)
 - [ ] 추출 품질(H2). 12/14 결정대로 지금 구현을 두고, 프롬프트 개선은 팀원 담당
   - 평가 문장 30개, ja·zh 몇 개, `questions.md`의 품질 문제를 같이 본다.
   - 목표: 문장 하나에 5초 이하(`llm_calls.latency_ms`)
@@ -55,7 +55,7 @@ Must 범위 코드는 모두 들어갔고, 시뮬레이터와 실기기(iPhone 1
 ### 클라우드
 - Supabase 프로젝트는 `ckddkgjnajlcccfidyok`(서울, Postgres 17)이다. 익명 로그인을 켰다(IP당 150/h). `apps/mobile/.env`가 이 프로젝트를 가리킨다.
 - `ANTHROPIC_API_KEY`는 프로젝트 Secrets에만 있다. 로컬 `supabase/functions/.env`는 로컬 serve 전용이다.
-- 배포는 지금 손으로 한다. CI deploy 잡은 GitHub 변수를 넣기 전까지 건너뛴다.
+- `main`에 머지하면 CI deploy 잡이 DB와 함수를 올리고 클라우드 스모크를 돌린다. GitHub 변수 `SUPABASE_PROJECT_REF`를 넣기 전까지는 건너뛰므로 손으로 한다.
   - DB: `supabase db push --remote=ckddkgjnajlcccfidyok` (먼저 `--dry-run`). CLI 3부터 `--remote`를 빼면 로컬 DB에 적용된다.
   - 함수: `supabase functions deploy --remote=ckddkgjnajlcccfidyok`
 - 원격 스모크: `set -a; source apps/mobile/.env; set +a` 뒤 `SUPABASE_URL=$EXPO_PUBLIC_SUPABASE_URL SUPABASE_PUBLISHABLE_KEY=$EXPO_PUBLIC_SUPABASE_PUBLISHABLE_KEY SMOKE_EXPECT_LLM=1 ./supabase/scripts/smoke-capture.sh`. URL을 주지 않으면 로컬 `supabase status`를 읽는다.
