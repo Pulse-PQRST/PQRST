@@ -1,0 +1,125 @@
+# 프랑스어 업무·학업 덱. 형식: 품사|표현|뜻|성(명사만 m·f)|관사(자동 규칙과 다를 때만)
+## A1
+n|cours|수업, 강의|m
+v|travailler|일하다
+p|poser une question|질문하다
+n|bureau|사무실, 책상|m
+a|difficile|어려운
+v|étudier|공부하다
+p|faire ses devoirs|숙제하다
+n|école|학교|f
+v|lire|읽다
+n|collègue|직장 동료|m
+p|par exemple|예를 들어
+a|facile|쉬운
+v|écrire|쓰다
+n|livre|책|m
+p|vouloir dire|뜻하다, 의미하다
+n|professeur|선생님, 교수|m
+r|tard|늦게
+v|apprendre|배우다
+p|encore une fois|한 번 더
+n|mot|단어, 말|m
+v|finir|끝내다, 끝나다
+a|prêt|준비된
+n|semaine|주, 일주일|f
+p|pas de problème|문제없어요
+v|commencer|시작하다
+n|pause|쉬는 시간|f
+p|à midi|정오에
+a|absent|결석한, 자리에 없는
+v|répondre|대답하다, 답장하다
+n|stylo|펜|m
+## A2
+n|réunion|회의|f
+p|passer un examen|시험을 보다
+v|envoyer|보내다
+a|disponible|시간이 되는, 이용할 수 있는
+n|équipe|팀|f
+p|prendre des notes|필기하다, 메모하다
+v|réussir|성공하다, (시험에) 붙다
+n|emploi du temps|시간표, 일정표|m
+p|avoir lieu|열리다, 개최되다
+a|sérieux|성실한, 진지한
+v|expliquer|설명하다
+n|dossier|서류, 파일|m
+p|laisser un message|메시지를 남기다
+n|stage|인턴, 실습|m
+v|s'inscrire|등록하다, 신청하다
+n|salaire|급여, 월급|m
+r|d'abord|먼저, 우선
+v|vérifier|확인하다
+p|par cœur|외워서
+n|erreur|실수, 오류|f
+v|remplir|(서류를) 작성하다, 채우다
+n|entreprise|회사, 기업|f
+v|rappeler|다시 전화하다
+p|en congé|(직장에) 휴가를 낸
+v|imprimer|인쇄하다
+n|rentrée|개학, 새 학기|f
+p|à mi-temps|파트타임으로, 반일제로
+n|pièce jointe|첨부 파일|f
+v|corriger|고치다, 바로잡다
+p|faire des progrès|실력이 늘다
+## B1
+n|compétence|능력, 역량|f
+p|poser sa candidature|지원하다
+v|gérer|관리하다
+n|délai|기한, 소요 기간|m
+a|efficace|효율적인, 효과적인
+p|être au courant de|~을 알고 있다
+v|rédiger|(글을) 작성하다
+n|entretien d'embauche|채용 면접|m
+p|mettre à jour|업데이트하다, 최신으로 고치다
+a|exigeant|요구가 많은, 까다로운
+v|reporter|미루다, 연기하다
+n|rapport|보고서|m
+p|prendre la parole|발언하다
+n|formation|교육, 연수|f
+v|embaucher|채용하다
+i|passer une nuit blanche|밤을 꼬박 새우다
+n|exposé|(수업) 발표|m
+a|surchargé|일이 너무 많은, 꽉 찬
+v|convenir|알맞다, (일정이) 맞다
+n|poste|일자리, 직책|m
+p|à distance|원격으로
+n|bourse|장학금|f
+v|échouer|실패하다, (시험에) 떨어지다
+p|en tant que|~로서
+i|avoir du pain sur la planche|할 일이 산더미다
+n|retraite|은퇴, 퇴직 생활|f
+v|démissionner|사직하다
+a|autonome|스스로 알아서 하는
+p|faire le point|상황을 점검하다, 정리하다
+n|objectif|목표|m
+## B2
+n|échéance|마감일, 만기|f
+v|relancer|(답을 받으려고) 다시 연락하다
+p|dans les plus brefs délais|최대한 빨리
+a|rentable|수익성이 있는
+i|être sous l'eau|일에 파묻혀 있다
+n|bilan|결산, 종합 평가|m
+v|déléguer|(일을) 위임하다
+p|faire part de|~을 알리다
+n|préavis|(퇴사, 해지) 사전 통보 기간|m
+a|rigoureux|엄밀한, 꼼꼼한
+v|peaufiner|세심하게 다듬다
+i|mettre les bouchées doubles|박차를 가하다
+n|effectif|인원, 직원 수|m
+v|trancher|결단을 내리다
+p|à titre indicatif|참고용으로
+a|polyvalent|여러 일을 두루 할 수 있는
+n|surmenage|과로|m
+p|sur le tas|실제로 일하면서 (배우다)
+v|concilier|양립시키다, 병행하다
+n|main-d'œuvre|노동력, 인력|f
+i|mettre la main à la pâte|직접 나서서 거들다
+r|d'arrache-pied|쉬지 않고 악착같이
+p|en amont|사전에, 앞 단계에서
+v|licencier|해고하다
+n|soutenance|논문 심사 발표|f
+a|chevronné|노련한, 경험 많은
+p|à l'issue de|~이 끝난 뒤에
+v|valider|승인하다, (학점을) 인정받다
+n|sous-traitant|하청업체|m
+i|faire le pont|징검다리 휴일을 이어서 쉬다

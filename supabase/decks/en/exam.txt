@@ -1,0 +1,125 @@
+# 영어 시험 덱. 형식: 품사|표현|뜻  (품사 n 명사 v 동사 a 형용사 r 부사 c 접속사 p 어구 i 숙어)
+## A1
+n|customer|손님, 고객
+v|sell|팔다
+p|wait in line|줄을 서서 기다리다
+a|ready|준비된
+n|price|가격
+p|look at|~을 보다
+v|bring|가져오다
+n|store|가게
+p|talk on the phone|전화 통화를 하다
+a|full|가득 찬
+v|use|사용하다
+n|building|건물
+r|soon|곧
+p|in front of|~ 앞에
+v|carry|나르다, 들고 가다
+n|address|주소
+a|large|큰, 넓은
+p|put on|~을 입다, 쓰다
+v|choose|고르다
+n|letter|편지
+p|sit down|앉다
+v|drive|운전하다
+a|empty|비어 있는
+n|manager|관리자, 매니저
+p|thank you for|~에 대해 감사합니다
+v|move|옮기다, 이사하다
+n|paper|종이
+p|each other|서로
+r|inside|안에, 안으로
+v|hold|들고 있다, 잡다
+## A2
+n|discount|할인
+p|fill out|(서류를) 작성하다
+v|deliver|배달하다
+n|employee|직원
+a|convenient|편리한
+p|apply for|~에 지원하다, ~을 신청하다
+v|submit|제출하다
+n|refund|환불
+p|in stock|재고가 있는
+v|hire|고용하다
+a|damaged|손상된, 파손된
+n|department|부서
+p|be located in|~에 위치해 있다
+v|contact|연락하다
+r|clearly|분명하게
+n|interview|면접
+i|out of order|고장 난
+v|repair|수리하다
+n|equipment|장비
+p|on sale|할인 중인, 판매 중인
+v|offer|제공하다, 제안하다
+n|package|소포, 꾸러미
+a|monthly|매달의
+p|up to|(최대) ~까지
+v|increase|늘다, 늘리다
+n|form|(서류) 양식
+p|point at|~을 가리키다
+v|replace|교체하다, 대신하다
+n|office supplies|사무용품
+p|due to|~ 때문에
+## B1
+p|be eligible for|~을 받을 자격이 있다
+n|invoice|청구서, 송장
+v|notify|알리다, 통지하다
+a|temporary|임시의, 일시적인
+p|in advance|미리, 사전에
+n|inventory|재고, 재고 목록
+r|promptly|신속히, 정각에
+v|renew|갱신하다
+a|complimentary|무료로 제공되는
+p|prior to|~ 전에
+n|shipment|배송, 배송품
+p|adapt to|~에 적응하다
+v|exceed|초과하다
+a|defective|결함이 있는
+p|on behalf of|~을 대표하여, 대신하여
+n|renovation|보수 공사, 개조
+c|unless|~하지 않는 한
+v|relocate|이전하다
+p|regardless of|~에 상관없이
+n|expense|비용, 경비
+n|species|(생물의) 종
+r|approximately|대략
+p|in addition to|~에 더하여, ~ 외에도
+v|enclose|동봉하다
+a|adjacent|인접한
+n|candidate|지원자, 후보자
+i|slip one's mind|(할 일 등이) 깜빡 생각나지 않다
+v|conduct|(조사 등을) 실시하다
+p|be familiar with|~을 잘 알다, ~에 익숙하다
+r|accordingly|그에 맞게, 따라서
+## B2
+p|be subject to|~의 대상이다, (변경 등이) 있을 수 있다
+v|expedite|신속히 처리하다
+n|discrepancy|불일치, 차이
+a|outstanding|(대금이) 미지급된, 뛰어난
+p|be contingent on|~에 달려 있다
+r|exclusively|오로지, 독점적으로
+v|waive|(요금을) 면제하다, (권리를) 포기하다
+n|reimbursement|(비용) 환급
+p|in compliance with|~을 준수하여
+a|tentative|잠정적인
+v|deplete|고갈시키다
+n|turnover|이직률
+v|streamline|간소화하다, 효율화하다
+p|refrain from|~을 삼가다
+a|stringent|(규정이) 엄격한
+n|premises|(건물이 있는) 구내, 부지
+r|adversely|불리하게, 나쁘게
+p|at one's earliest convenience|되도록 빨리, 형편이 닿는 대로
+v|consolidate|통합하다
+a|indigenous|토착의, 원산의
+c|provided that|~라는 조건으로, ~한다면
+n|liability|법적 책임, 부채
+p|be committed to|~에 전념하다, ~에 헌신하다
+a|lucrative|수익성이 좋은
+v|solicit|(의견·기부를) 요청하다, 구하다
+p|in lieu of|~ 대신에
+i|up in the air|아직 정해지지 않은
+n|proximity|가까움, 근접
+v|endorse|(공개적으로) 지지하다, 추천하다
+p|take effect|시행되다, 효력이 생기다

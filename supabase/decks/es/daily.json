@@ -1,0 +1,7713 @@
+[
+ {
+  "level": "A1",
+  "expression": "mucho gusto",
+  "sentences": [
+   {
+    "sentence": "—Soy Laura. —___, Laura.",
+    "answer": "Mucho gusto",
+    "accepted_answers": [
+     "Mucho gusto",
+     "Encantado",
+     "Encantada",
+     "Un placer",
+     "Un gusto"
+    ],
+    "translation": "\"저는 라우라예요.\" \"만나서 반갑습니다, 라우라 씨.\""
+   },
+   {
+    "sentence": "___ en conocerlos a todos.",
+    "answer": "Mucho gusto",
+    "accepted_answers": [
+     "Mucho gusto",
+     "Un gusto"
+    ],
+    "translation": "여러분 모두 만나서 반갑습니다."
+   },
+   {
+    "sentence": "___, soy su nuevo vecino.",
+    "answer": "Mucho gusto",
+    "accepted_answers": [
+     "Mucho gusto",
+     "Encantado",
+     "Un placer",
+     "Un gusto"
+    ],
+    "translation": "만나서 반갑습니다. 새로 이사 온 이웃이에요."
+   },
+   {
+    "sentence": "—Es mi madre. —___ en conocerla, señora.",
+    "answer": "Mucho gusto",
+    "accepted_answers": [
+     "Mucho gusto",
+     "Un gusto"
+    ],
+    "translation": "\"저희 어머니세요.\" \"만나서 반갑습니다, 어머님.\""
+   },
+   {
+    "sentence": "¿Usted es el profesor? ___ en conocerlo.",
+    "answer": "Mucho gusto",
+    "accepted_answers": [
+     "Mucho gusto",
+     "Un gusto"
+    ],
+    "translation": "선생님이세요? 만나서 반갑습니다."
+   },
+   {
+    "sentence": "¿Ana? ¡___ en conocerte por fin!",
+    "answer": "Mucho gusto",
+    "accepted_answers": [
+     "Mucho gusto",
+     "Un gusto"
+    ],
+    "translation": "아나? 드디어 만나서 반가워!"
+   }
+  ],
+  "compose": {
+   "prompt": "친구가 자기 언니를 소개해 줘서 첫인사를 하는 상황입니다. 'mucho gusto'를 넣어 한 문장을 써 보세요.",
+   "model_answer": "Hola, mucho gusto. Yo soy Jimin."
+  }
+ },
+ {
+  "level": "A1",
+  "expression": "llamarse",
+  "sentences": [
+   {
+    "sentence": "Hola, ___ Minji.",
+    "answer": "me llamo",
+    "accepted_answers": [
+     "me llamo",
+     "mi nombre es",
+     "soy"
+    ],
+    "translation": "안녕하세요, 제 이름은 민지예요."
+   },
+   {
+    "sentence": "¿Y tú? ¿Cómo ___?",
+    "answer": "te llamas",
+    "accepted_answers": [
+     "te llamas"
+    ],
+    "translation": "너는? 이름이 뭐야?"
+   },
+   {
+    "sentence": "Mi gato ___ Coco.",
+    "answer": "se llama",
+    "accepted_answers": [
+     "se llama"
+    ],
+    "translation": "제 고양이는 이름이 코코예요."
+   },
+   {
+    "sentence": "¿Cómo ___ tus hijos?",
+    "answer": "se llaman",
+    "accepted_answers": [
+     "se llaman"
+    ],
+    "translation": "네 아이들은 이름이 뭐야?"
+   },
+   {
+    "sentence": "Perdón, ¿cómo ___ usted?",
+    "answer": "se llama",
+    "accepted_answers": [
+     "se llama"
+    ],
+    "translation": "실례지만, 성함이 어떻게 되세요?"
+   },
+   {
+    "sentence": "Los dos ___ Daniel.",
+    "answer": "nos llamamos",
+    "accepted_answers": [
+     "nos llamamos"
+    ],
+    "translation": "우리는 둘 다 이름이 다니엘이에요."
+   }
+  ],
+  "compose": {
+   "prompt": "처음 만난 사람에게 여동생의 이름을 알려 주는 상황입니다. 'llamarse'를 넣어 한 문장을 써 보세요.",
+   "model_answer": "Mi hermana se llama Yuna."
+  }
+ },
+ {
+  "level": "A1",
+  "expression": "familia",
+  "sentences": [
+   {
+    "sentence": "Mi ___ es muy grande.",
+    "answer": "familia",
+    "accepted_answers": [
+     "familia"
+    ],
+    "translation": "우리 가족은 식구가 아주 많아요."
+   },
+   {
+    "sentence": "¿Dónde vive tu ___?",
+    "answer": "familia",
+    "accepted_answers": [
+     "familia"
+    ],
+    "translation": "네 가족은 어디에 살아?"
+   },
+   {
+    "sentence": "Los domingos como con mi ___.",
+    "answer": "familia",
+    "accepted_answers": [
+     "familia"
+    ],
+    "translation": "일요일에는 가족과 점심을 먹어요."
+   },
+   {
+    "sentence": "Esta es una foto de mi ___.",
+    "answer": "familia",
+    "accepted_answers": [
+     "familia"
+    ],
+    "translation": "이건 우리 가족 사진이에요."
+   },
+   {
+    "sentence": "Somos cinco en la ___.",
+    "answer": "familia",
+    "accepted_answers": [
+     "familia"
+    ],
+    "translation": "우리 가족은 다섯 명이에요."
+   },
+   {
+    "sentence": "¡Saludos a toda la ___!",
+    "answer": "familia",
+    "accepted_answers": [
+     "familia"
+    ],
+    "translation": "가족 모두에게 안부 전해 주세요!"
+   }
+  ],
+  "compose": {
+   "prompt": "새로 사귄 친구에게 가족이 어디 사는지 말하는 상황입니다. 'familia'를 넣어 한 문장을 써 보세요.",
+   "model_answer": "Mi familia vive en Busan."
+  }
+ },
+ {
+  "level": "A1",
+  "expression": "contento",
+  "sentences": [
+   {
+    "sentence": "Mi madre está ___ con su regalo.",
+    "answer": "contenta",
+    "accepted_answers": [
+     "contenta",
+     "feliz"
+    ],
+    "translation": "엄마는 선물을 받고 기뻐하세요."
+   },
+   {
+    "sentence": "Papá, ¿estás ___ con tu trabajo?",
+    "answer": "contento",
+    "accepted_answers": [
+     "contento",
+     "feliz",
+     "satisfecho"
+    ],
+    "translation": "아빠, 지금 하시는 일에 만족하세요?"
+   },
+   {
+    "sentence": "Luis no está ___ con su teléfono.",
+    "answer": "contento",
+    "accepted_answers": [
+     "contento",
+     "feliz",
+     "satisfecho"
+    ],
+    "translation": "루이스는 자기 전화기에 만족하지 않아요."
+   },
+   {
+    "sentence": "Nieva y los niños están ___.",
+    "answer": "contentos",
+    "accepted_answers": [
+     "contentos",
+     "felices",
+     "alegres"
+    ],
+    "translation": "눈이 와서 아이들이 기뻐해요."
+   },
+   {
+    "sentence": "¡Qué ___ está Ana hoy!",
+    "answer": "contenta",
+    "accepted_answers": [
+     "contenta",
+     "feliz",
+     "alegre"
+    ],
+    "translation": "오늘 아나가 정말 기뻐하네요!"
+   },
+   {
+    "sentence": "Tu abuela está ___ de verte.",
+    "answer": "contenta",
+    "accepted_answers": [
+     "contenta",
+     "feliz"
+    ],
+    "translation": "할머니가 너를 보고 기뻐하셔."
+   }
+  ],
+  "compose": {
+   "prompt": "새집이 마음에 드는 부모님에 대해 말하는 상황입니다. 'contento'를 넣어 한 문장을 써 보세요.",
+   "model_answer": "Mis padres están contentos con la nueva casa."
+  }
+ },
+ {
+  "level": "A1",
+  "expression": "hasta luego",
+  "sentences": [
+   {
+    "sentence": "Ya me voy. ¡___!",
+    "answer": "Hasta luego",
+    "accepted_answers": [
+     "Hasta luego",
+     "Nos vemos",
+     "Nos vemos luego",
+     "Hasta pronto"
+    ],
+    "translation": "저 이제 가요. 나중에 봐요!"
+   },
+   {
+    "sentence": "___, Marta. ¡Buen fin de semana!",
+    "answer": "Hasta luego",
+    "accepted_answers": [
+     "Hasta luego",
+     "Nos vemos",
+     "Nos vemos luego",
+     "Hasta pronto"
+    ],
+    "translation": "나중에 봐요, 마르타. 주말 잘 보내요!"
+   },
+   {
+    "sentence": "No es un adiós, es un ___.",
+    "answer": "hasta luego",
+    "accepted_answers": [
+     "hasta luego",
+     "hasta pronto"
+    ],
+    "translation": "영영 헤어지는 인사가 아니라 \"나중에 봐요\"예요."
+   },
+   {
+    "sentence": "Gracias por el café. ¡___!",
+    "answer": "Hasta luego",
+    "accepted_answers": [
+     "Hasta luego",
+     "Nos vemos",
+     "Nos vemos luego",
+     "Hasta pronto"
+    ],
+    "translation": "커피 고마워요. 나중에 봐요!"
+   },
+   {
+    "sentence": "Mi vecino siempre me dice \"___\".",
+    "answer": "hasta luego",
+    "accepted_answers": [
+     "hasta luego",
+     "nos vemos",
+     "hasta pronto"
+    ],
+    "translation": "이웃은 늘 저에게 \"나중에 봐요\"라고 해요."
+   },
+   {
+    "sentence": "Se fue sin decir ni \"___\".",
+    "answer": "hasta luego",
+    "accepted_answers": [
+     "hasta luego",
+     "nos vemos",
+     "hasta pronto"
+    ],
+    "translation": "그 사람은 \"나중에 봐요\"라는 말도 없이 갔어요."
+   }
+  ],
+  "compose": {
+   "prompt": "동네 가게에서 물건을 사고 나오며 주인에게 인사하는 상황입니다. 'hasta luego'를 넣어 한 문장을 써 보세요.",
+   "model_answer": "Muchas gracias, hasta luego."
+  }
+ },
+ {
+  "level": "A1",
+  "expression": "hermano",
+  "sentences": [
+   {
+    "sentence": "Mi ___ es más alto que yo.",
+    "answer": "hermano",
+    "accepted_answers": [
+     "hermano"
+    ],
+    "translation": "제 남동생은 저보다 키가 커요."
+   },
+   {
+    "sentence": "¿Tienes ___ o hermanas?",
+    "answer": "hermanos",
+    "accepted_answers": [
+     "hermanos"
+    ],
+    "translation": "너는 형제나 자매가 있어?"
+   },
+   {
+    "sentence": "Juego al fútbol con mi ___.",
+    "answer": "hermano",
+    "accepted_answers": [
+     "hermano"
+    ],
+    "translation": "저는 형이랑 축구를 해요."
+   },
+   {
+    "sentence": "Este es Pablo, mi ___ pequeño.",
+    "answer": "hermano",
+    "accepted_answers": [
+     "hermano"
+    ],
+    "translation": "얘는 제 남동생 파블로예요."
+   },
+   {
+    "sentence": "Su ___ mayor vive en México.",
+    "answer": "hermano",
+    "accepted_answers": [
+     "hermano"
+    ],
+    "translation": "그녀의 큰오빠는 멕시코에 살아요."
+   },
+   {
+    "sentence": "Somos tres ___: Ana, Luis y yo.",
+    "answer": "hermanos",
+    "accepted_answers": [
+     "hermanos"
+    ],
+    "translation": "우리는 삼 남매예요. 아나, 루이스, 그리고 저요."
+   }
+  ],
+  "compose": {
+   "prompt": "오빠나 형이 무슨 일을 하는지 말하는 상황입니다. 'hermano'를 넣어 한 문장을 써 보세요.",
+   "model_answer": "Mi hermano trabaja en un hospital."
+  }
+ },
+ {
+  "level": "A1",
+  "expression": "beber",
+  "sentences": [
+   {
+    "sentence": "¿Quieres ___ agua fría?",
+    "answer": "beber",
+    "accepted_answers": [
+     "beber",
+     "tomar"
+    ],
+    "translation": "찬물 마실래?"
+   },
+   {
+    "sentence": "Por la mañana ___ un café.",
+    "answer": "bebo",
+    "accepted_answers": [
+     "bebo",
+     "tomo"
+    ],
+    "translation": "저는 아침에 커피를 한 잔 마셔요."
+   },
+   {
+    "sentence": "Mi hijo ___ mucha leche.",
+    "answer": "bebe",
+    "accepted_answers": [
+     "bebe",
+     "toma"
+    ],
+    "translation": "제 아들은 우유를 많이 마셔요."
+   },
+   {
+    "sentence": "¿Qué ___ con la comida?",
+    "answer": "bebes",
+    "accepted_answers": [
+     "bebes",
+     "tomas"
+    ],
+    "translation": "너는 식사할 때 뭘 마셔?"
+   },
+   {
+    "sentence": "___ un poco de té, Ana.",
+    "answer": "Bebe",
+    "accepted_answers": [
+     "Bebe",
+     "Toma",
+     "Bébete",
+     "Tómate"
+    ],
+    "translation": "아나, 차 좀 마셔."
+   },
+   {
+    "sentence": "Ayer ___ vino con los vecinos.",
+    "answer": "bebimos",
+    "accepted_answers": [
+     "bebimos",
+     "tomamos"
+    ],
+    "translation": "어제 우리는 이웃들과 와인을 마셨어요."
+   }
+  ],
+  "compose": {
+   "prompt": "집에 온 손님에게 무엇을 마시고 싶은지 묻는 상황입니다. 'beber'를 넣어 한 문장을 써 보세요.",
+   "model_answer": "¿Qué quiere beber usted?"
+  }
+ },
+ {
+  "level": "A1",
+  "expression": "pan",
+  "sentences": [
+   {
+    "sentence": "Compro ___ todas las mañanas.",
+    "answer": "pan",
+    "accepted_answers": [
+     "pan",
+     "el pan"
+    ],
+    "translation": "저는 매일 아침 빵을 사요."
+   },
+   {
+    "sentence": "¿Hay ___ para el desayuno?",
+    "answer": "pan",
+    "accepted_answers": [
+     "pan"
+    ],
+    "translation": "아침으로 먹을 빵 있어요?"
+   },
+   {
+    "sentence": "Quiero un poco de ___ con queso.",
+    "answer": "pan",
+    "accepted_answers": [
+     "pan"
+    ],
+    "translation": "치즈 곁들인 빵을 조금 먹고 싶어요."
+   },
+   {
+    "sentence": "¿Me pasas el ___, por favor?",
+    "answer": "pan",
+    "accepted_answers": [
+     "pan"
+    ],
+    "translation": "빵 좀 건네줄래?"
+   },
+   {
+    "sentence": "Este ___ todavía está caliente.",
+    "answer": "pan",
+    "accepted_answers": [
+     "pan"
+    ],
+    "translation": "이 빵은 아직 따뜻해요."
+   },
+   {
+    "sentence": "Mi abuela hace ___ en casa.",
+    "answer": "pan",
+    "accepted_answers": [
+     "pan",
+     "el pan"
+    ],
+    "translation": "할머니는 집에서 빵을 만드세요."
+   }
+  ],
+  "compose": {
+   "prompt": "장을 보러 가는 가족에게 빵을 사 달라고 하는 상황입니다. 'pan'을 넣어 한 문장을 써 보세요.",
+   "model_answer": "Compra pan y leche, por favor."
+  }
+ },
+ {
+  "level": "A1",
+  "expression": "tener sed",
+  "sentences": [
+   {
+    "sentence": "___. ¿Hay agua?",
+    "answer": "Tengo sed",
+    "accepted_answers": [
+     "Tengo sed"
+    ],
+    "translation": "목말라요. 물 있어요?"
+   },
+   {
+    "sentence": "¿___? Hay té frío.",
+    "answer": "Tienes sed",
+    "accepted_answers": [
+     "Tienes sed",
+     "Tenés sed"
+    ],
+    "translation": "너 목말라? 차가운 차 있어."
+   },
+   {
+    "sentence": "El perro ___.",
+    "answer": "tiene sed",
+    "accepted_answers": [
+     "tiene sed"
+    ],
+    "translation": "개가 목말라 해요."
+   },
+   {
+    "sentence": "Los niños ___ después de correr.",
+    "answer": "tienen sed",
+    "accepted_answers": [
+     "tienen sed"
+    ],
+    "translation": "아이들은 달리고 나면 목말라 해요."
+   },
+   {
+    "sentence": "Bebe algo si ___.",
+    "answer": "tienes sed",
+    "accepted_answers": [
+     "tienes sed",
+     "tenés sed"
+    ],
+    "translation": "목마르면 뭐 좀 마셔."
+   },
+   {
+    "sentence": "Hace calor y todos ___.",
+    "answer": "tenemos sed",
+    "accepted_answers": [
+     "tenemos sed"
+    ],
+    "translation": "날이 더워서 우리 모두 목이 말라요."
+   }
+  ],
+  "compose": {
+   "prompt": "산책하다가 목이 말라 카페에 가자고 하는 상황입니다. 'tener sed'를 넣어 한 문장을 써 보세요.",
+   "model_answer": "Tengo sed, ¿vamos a un café?"
+  }
+ },
+ {
+  "level": "A1",
+  "expression": "rico",
+  "sentences": [
+   {
+    "sentence": "¡Qué ___ está este pan!",
+    "answer": "rico",
+    "accepted_answers": [
+     "rico",
+     "bueno",
+     "delicioso",
+     "sabroso"
+    ],
+    "translation": "이 빵 정말 맛있어요!"
+   },
+   {
+    "sentence": "La sopa está muy ___.",
+    "answer": "rica",
+    "accepted_answers": [
+     "rica",
+     "buena",
+     "sabrosa",
+     "deliciosa"
+    ],
+    "translation": "수프가 아주 맛있어요."
+   },
+   {
+    "sentence": "¡Qué ___ huele! ¿Qué cocinas?",
+    "answer": "rico",
+    "accepted_answers": [
+     "rico",
+     "bien",
+     "delicioso"
+    ],
+    "translation": "맛있는 냄새가 나네! 뭐 만들어?"
+   },
+   {
+    "sentence": "Aquí hacen un café muy ___.",
+    "answer": "rico",
+    "accepted_answers": [
+     "rico",
+     "bueno",
+     "delicioso",
+     "sabroso"
+    ],
+    "translation": "여기는 커피가 아주 맛있어요."
+   },
+   {
+    "sentence": "Estas naranjas no están muy ___.",
+    "answer": "ricas",
+    "accepted_answers": [
+     "ricas",
+     "buenas",
+     "sabrosas",
+     "deliciosas"
+    ],
+    "translation": "이 오렌지는 별로 맛이 없어요."
+   },
+   {
+    "sentence": "Mi padre hace unos tacos muy ___.",
+    "answer": "ricos",
+    "accepted_answers": [
+     "ricos",
+     "buenos",
+     "sabrosos",
+     "deliciosos"
+    ],
+    "translation": "아빠는 타코를 아주 맛있게 만드세요."
+   }
+  ],
+  "compose": {
+   "prompt": "친구가 해 준 파스타를 먹고 칭찬하는 상황입니다. 'rico'를 넣어 한 문장을 써 보세요.",
+   "model_answer": "Tu pasta está muy rica."
+  }
+ },
+ {
+  "level": "A1",
+  "expression": "cocina",
+  "sentences": [
+   {
+    "sentence": "Mamá está en la ___.",
+    "answer": "cocina",
+    "accepted_answers": [
+     "cocina"
+    ],
+    "translation": "엄마는 부엌에 계세요."
+   },
+   {
+    "sentence": "¿Hay una mesa en tu ___?",
+    "answer": "cocina",
+    "accepted_answers": [
+     "cocina"
+    ],
+    "translation": "너희 집 부엌에는 식탁이 있어?"
+   },
+   {
+    "sentence": "La ___ de Ana es pequeña.",
+    "answer": "cocina",
+    "accepted_answers": [
+     "cocina"
+    ],
+    "translation": "아나네 부엌은 작아요."
+   },
+   {
+    "sentence": "Los niños desayunan en la ___.",
+    "answer": "cocina",
+    "accepted_answers": [
+     "cocina"
+    ],
+    "translation": "아이들은 부엌에서 아침을 먹어요."
+   },
+   {
+    "sentence": "Pon los platos en la ___, por favor.",
+    "answer": "cocina",
+    "accepted_answers": [
+     "cocina"
+    ],
+    "translation": "접시들을 부엌에 놓아 줘."
+   },
+   {
+    "sentence": "Toda la ___ huele a café.",
+    "answer": "cocina",
+    "accepted_answers": [
+     "cocina"
+    ],
+    "translation": "온 부엌에서 커피 냄새가 나요."
+   }
+  ],
+  "compose": {
+   "prompt": "엄마에게 물이 부엌에 있다고 알려 주는 상황입니다. 'cocina'를 넣어 한 문장을 써 보세요.",
+   "model_answer": "El agua está en la cocina, mamá."
+  }
+ },
+ {
+  "level": "A1",
+  "expression": "hoy",
+  "sentences": [
+   {
+    "sentence": "___ es lunes, no domingo.",
+    "answer": "Hoy",
+    "accepted_answers": [
+     "Hoy"
+    ],
+    "translation": "오늘은 일요일이 아니라 월요일이에요."
+   },
+   {
+    "sentence": "Y tú, ¿qué haces ___?",
+    "answer": "hoy",
+    "accepted_answers": [
+     "hoy"
+    ],
+    "translation": "그런데 너는 오늘 뭐 해?"
+   },
+   {
+    "sentence": "___ no tengo clase.",
+    "answer": "Hoy",
+    "accepted_answers": [
+     "Hoy"
+    ],
+    "translation": "저는 오늘 수업이 없어요."
+   },
+   {
+    "sentence": "Mi hermana llega ___, no mañana.",
+    "answer": "hoy",
+    "accepted_answers": [
+     "hoy"
+    ],
+    "translation": "언니는 내일이 아니라 오늘 와요."
+   },
+   {
+    "sentence": "¿Cenamos juntos ___, papá?",
+    "answer": "hoy",
+    "accepted_answers": [
+     "hoy",
+     "esta noche"
+    ],
+    "translation": "아빠, 오늘 같이 저녁 먹을까요?"
+   },
+   {
+    "sentence": "___ hace mucho frío, ¿verdad?",
+    "answer": "Hoy",
+    "accepted_answers": [
+     "Hoy"
+    ],
+    "translation": "오늘 정말 춥죠?"
+   }
+  ],
+  "compose": {
+   "prompt": "친구에게 오늘은 일을 안 한다고 말하는 상황입니다. 'hoy'를 넣어 한 문장을 써 보세요.",
+   "model_answer": "Hoy no trabajo, estoy en casa."
+  }
+ },
+ {
+  "level": "A1",
+  "expression": "cuánto cuesta",
+  "sentences": [
+   {
+    "sentence": "¿___ este bolso?",
+    "answer": "Cuánto cuesta",
+    "accepted_answers": [
+     "Cuánto cuesta",
+     "Cuánto vale",
+     "Qué precio tiene",
+     "A cuánto está"
+    ],
+    "translation": "이 가방 얼마예요?"
+   },
+   {
+    "sentence": "Perdón, ¿___ la camisa azul?",
+    "answer": "cuánto cuesta",
+    "accepted_answers": [
+     "cuánto cuesta",
+     "cuánto vale",
+     "qué precio tiene",
+     "a cuánto está"
+    ],
+    "translation": "실례합니다, 파란 셔츠는 얼마예요?"
+   },
+   {
+    "sentence": "¿Sabes ___ ese libro?",
+    "answer": "cuánto cuesta",
+    "accepted_answers": [
+     "cuánto cuesta",
+     "cuánto vale",
+     "qué precio tiene"
+    ],
+    "translation": "그 책 얼마인지 알아?"
+   },
+   {
+    "sentence": "¿___ una hora de clase?",
+    "answer": "Cuánto cuesta",
+    "accepted_answers": [
+     "Cuánto cuesta",
+     "Cuánto vale",
+     "Cuánto es"
+    ],
+    "translation": "수업 한 시간에 얼마예요?"
+   },
+   {
+    "sentence": "Es una lámpara bonita. ¿___?",
+    "answer": "Cuánto cuesta",
+    "accepted_answers": [
+     "Cuánto cuesta",
+     "Cuánto vale",
+     "Cuánto es",
+     "Qué precio tiene"
+    ],
+    "translation": "예쁜 램프네요. 얼마예요?"
+   },
+   {
+    "sentence": "No sé ___ el autobús.",
+    "answer": "cuánto cuesta",
+    "accepted_answers": [
+     "cuánto cuesta",
+     "cuánto vale"
+    ],
+    "translation": "저는 버스 요금이 얼마인지 몰라요."
+   }
+  ],
+  "compose": {
+   "prompt": "시장에서 마음에 드는 모자의 가격을 묻는 상황입니다. 'cuánto cuesta'를 넣어 한 문장을 써 보세요.",
+   "model_answer": "¿Cuánto cuesta ese sombrero negro?"
+  }
+ },
+ {
+  "level": "A1",
+  "expression": "ropa",
+  "sentences": [
+   {
+    "sentence": "Necesito ___ de invierno.",
+    "answer": "ropa",
+    "accepted_answers": [
+     "ropa"
+    ],
+    "translation": "저는 겨울옷이 필요해요."
+   },
+   {
+    "sentence": "¿Dónde está mi ___ limpia?",
+    "answer": "ropa",
+    "accepted_answers": [
+     "ropa"
+    ],
+    "translation": "제 깨끗한 옷 어디 있어요?"
+   },
+   {
+    "sentence": "Mi hija compra mucha ___.",
+    "answer": "ropa",
+    "accepted_answers": [
+     "ropa"
+    ],
+    "translation": "제 딸은 옷을 많이 사요."
+   },
+   {
+    "sentence": "Esta ___ es de mi hermana.",
+    "answer": "ropa",
+    "accepted_answers": [
+     "ropa"
+    ],
+    "translation": "이 옷은 언니 거예요."
+   },
+   {
+    "sentence": "Vamos a lavar la ___.",
+    "answer": "ropa",
+    "accepted_answers": [
+     "ropa"
+    ],
+    "translation": "우리 옷을 빨자."
+   },
+   {
+    "sentence": "Es una tienda de ___ para niños.",
+    "answer": "ropa",
+    "accepted_answers": [
+     "ropa"
+    ],
+    "translation": "거기는 아동복 가게예요."
+   }
+  ],
+  "compose": {
+   "prompt": "친구에게 새 옷을 사러 가자고 하는 상황입니다. 'ropa'를 넣어 한 문장을 써 보세요.",
+   "model_answer": "¿Vamos a comprar ropa nueva mañana?"
+  }
+ },
+ {
+  "level": "A1",
+  "expression": "caro",
+  "sentences": [
+   {
+    "sentence": "Estos zapatos son muy ___.",
+    "answer": "caros",
+    "accepted_answers": [
+     "caros",
+     "costosos"
+    ],
+    "translation": "이 신발은 아주 비싸요."
+   },
+   {
+    "sentence": "¿Es ___ esa casa?",
+    "answer": "cara",
+    "accepted_answers": [
+     "cara",
+     "costosa"
+    ],
+    "translation": "그 집은 비싸요?"
+   },
+   {
+    "sentence": "El café de aquí es ___.",
+    "answer": "caro",
+    "accepted_answers": [
+     "caro",
+     "costoso"
+    ],
+    "translation": "여기 커피는 비싸요."
+   },
+   {
+    "sentence": "No compro la camisa, es muy ___.",
+    "answer": "cara",
+    "accepted_answers": [
+     "cara",
+     "costosa"
+    ],
+    "translation": "셔츠는 안 살래요. 너무 비싸요."
+   },
+   {
+    "sentence": "Es un restaurante ___, pero muy bueno.",
+    "answer": "caro",
+    "accepted_answers": [
+     "caro",
+     "costoso"
+    ],
+    "translation": "비싸지만 아주 좋은 식당이에요."
+   },
+   {
+    "sentence": "¿El rojo es más ___ que el azul?",
+    "answer": "caro",
+    "accepted_answers": [
+     "caro",
+     "costoso"
+    ],
+    "translation": "빨간 게 파란 것보다 더 비싸요?"
+   }
+  ],
+  "compose": {
+   "prompt": "가게에서 가방 가격을 보고 친구에게 말하는 상황입니다. 'caro'를 넣어 한 문장을 써 보세요.",
+   "model_answer": "Este bolso es demasiado caro para mí."
+  }
+ },
+ {
+  "level": "A1",
+  "expression": "levantarse",
+  "sentences": [
+   {
+    "sentence": "___ a las siete.",
+    "answer": "Me levanto",
+    "accepted_answers": [
+     "Me levanto",
+     "Me despierto"
+    ],
+    "translation": "저는 일곱 시에 일어나요."
+   },
+   {
+    "sentence": "¿A qué hora ___ usted?",
+    "answer": "se levanta",
+    "accepted_answers": [
+     "se levanta",
+     "se despierta"
+    ],
+    "translation": "몇 시에 일어나세요?"
+   },
+   {
+    "sentence": "Mi abuelo ___ muy temprano.",
+    "answer": "se levanta",
+    "accepted_answers": [
+     "se levanta",
+     "se despierta"
+    ],
+    "translation": "할아버지는 아주 일찍 일어나세요."
+   },
+   {
+    "sentence": "Hijo, ___ ya, son las ocho.",
+    "answer": "levántate",
+    "accepted_answers": [
+     "levántate",
+     "despiértate",
+     "despertate"
+    ],
+    "translation": "얘야, 이제 일어나. 여덟 시야."
+   },
+   {
+    "sentence": "Los domingos ___ tarde.",
+    "answer": "nos levantamos",
+    "accepted_answers": [
+     "nos levantamos",
+     "nos despertamos"
+    ],
+    "translation": "일요일에는 우리가 늦게 일어나요."
+   },
+   {
+    "sentence": "No quiero ___ de la cama.",
+    "answer": "levantarme",
+    "accepted_answers": [
+     "levantarme",
+     "salir"
+    ],
+    "translation": "침대에서 일어나기 싫어요."
+   }
+  ],
+  "compose": {
+   "prompt": "주말에는 몇 시에 일어나는지 말하는 상황입니다. 'levantarse'를 넣어 한 문장을 써 보세요.",
+   "model_answer": "El sábado me levanto a las diez."
+  }
+ },
+ {
+  "level": "A1",
+  "expression": "lo siento",
+  "sentences": [
+   {
+    "sentence": "___ mucho, señora.",
+    "answer": "Lo siento",
+    "accepted_answers": [
+     "Lo siento",
+     "Lo lamento"
+    ],
+    "translation": "정말 미안합니다, 부인."
+   },
+   {
+    "sentence": "___, Ana, no puedo ir.",
+    "answer": "Lo siento",
+    "accepted_answers": [
+     "Lo siento",
+     "Perdón",
+     "Perdona",
+     "Disculpa"
+    ],
+    "translation": "미안해, 아나. 나는 못 가."
+   },
+   {
+    "sentence": "—¿Hay mesa para dos? —___, no.",
+    "answer": "Lo siento",
+    "accepted_answers": [
+     "Lo siento",
+     "Perdón",
+     "Disculpe"
+    ],
+    "translation": "\"두 명 자리 있나요?\" \"미안합니다, 없어요.\""
+   },
+   {
+    "sentence": "Es mi culpa. De verdad ___.",
+    "answer": "lo siento",
+    "accepted_answers": [
+     "lo siento",
+     "lo lamento"
+    ],
+    "translation": "제 잘못이에요. 정말 미안합니다."
+   },
+   {
+    "sentence": "___ mucho, hoy no tengo tiempo.",
+    "answer": "Lo siento",
+    "accepted_answers": [
+     "Lo siento",
+     "Lo lamento"
+    ],
+    "translation": "정말 미안해요. 오늘은 시간이 없어요."
+   },
+   {
+    "sentence": "Siempre dice \"___\" y llega tarde.",
+    "answer": "lo siento",
+    "accepted_answers": [
+     "lo siento",
+     "perdón"
+    ],
+    "translation": "그 사람은 늘 \"미안합니다\"라고 하면서 늦게 와요."
+   }
+  ],
+  "compose": {
+   "prompt": "친구의 컵을 깨서 사과하는 상황입니다. 'lo siento'를 넣어 한 문장을 써 보세요.",
+   "model_answer": "Lo siento, es tu vaso favorito."
+  }
+ },
+ {
+  "level": "A1",
+  "expression": "mañana",
+  "sentences": [
+   {
+    "sentence": "___ voy al médico.",
+    "answer": "Mañana",
+    "accepted_answers": [
+     "Mañana"
+    ],
+    "translation": "저는 내일 병원에 가요."
+   },
+   {
+    "sentence": "¿Qué vas a hacer ___?",
+    "answer": "mañana",
+    "accepted_answers": [
+     "mañana"
+    ],
+    "translation": "너는 내일 뭐 할 거야?"
+   },
+   {
+    "sentence": "Buenas noches, papá. ¡Hasta ___!",
+    "answer": "mañana",
+    "accepted_answers": [
+     "mañana"
+    ],
+    "translation": "안녕히 주무세요, 아빠. 내일 봬요!"
+   },
+   {
+    "sentence": "Te llamo ___, hoy estoy cansado.",
+    "answer": "mañana",
+    "accepted_answers": [
+     "mañana"
+    ],
+    "translation": "내일 전화할게. 오늘은 피곤해."
+   },
+   {
+    "sentence": "¿Nos vemos aquí ___ a las dos?",
+    "answer": "mañana",
+    "accepted_answers": [
+     "mañana"
+    ],
+    "translation": "내일 두 시에 여기서 만날까?"
+   },
+   {
+    "sentence": "___ comemos en casa de Ana.",
+    "answer": "Mañana",
+    "accepted_answers": [
+     "Mañana"
+    ],
+    "translation": "내일 우리는 아나네 집에서 점심을 먹어요."
+   }
+  ],
+  "compose": {
+   "prompt": "친구에게 내일 함께 영화를 보자고 하는 상황입니다. 'mañana'를 넣어 한 문장을 써 보세요.",
+   "model_answer": "¿Vamos al cine mañana por la tarde?"
+  }
+ },
+ {
+  "level": "A1",
+  "expression": "cumpleaños",
+  "sentences": [
+   {
+    "sentence": "¡Feliz ___, Marta!",
+    "answer": "cumpleaños",
+    "accepted_answers": [
+     "cumpleaños",
+     "cumple"
+    ],
+    "translation": "생일 축하해, 마르타!"
+   },
+   {
+    "sentence": "¿Cuándo es tu ___?",
+    "answer": "cumpleaños",
+    "accepted_answers": [
+     "cumpleaños",
+     "cumple"
+    ],
+    "translation": "네 생일은 언제야?"
+   },
+   {
+    "sentence": "Hoy es el ___ de mi madre.",
+    "answer": "cumpleaños",
+    "accepted_answers": [
+     "cumpleaños",
+     "cumple"
+    ],
+    "translation": "오늘은 엄마 생신이에요."
+   },
+   {
+    "sentence": "Quiero una bicicleta para mi ___.",
+    "answer": "cumpleaños",
+    "accepted_answers": [
+     "cumpleaños",
+     "cumple"
+    ],
+    "translation": "생일 선물로 자전거를 받고 싶어요."
+   },
+   {
+    "sentence": "Siempre olvidas mi ___.",
+    "answer": "cumpleaños",
+    "accepted_answers": [
+     "cumpleaños",
+     "cumple"
+    ],
+    "translation": "너는 늘 내 생일을 잊어버려."
+   },
+   {
+    "sentence": "Compramos una tarta de ___ para Luis.",
+    "answer": "cumpleaños",
+    "accepted_answers": [
+     "cumpleaños",
+     "cumple"
+    ],
+    "translation": "우리는 루이스에게 줄 생일 케이크를 사요."
+   }
+  ],
+  "compose": {
+   "prompt": "친구에게 자기 생일이 언제인지 알려 주는 상황입니다. 'cumpleaños'를 넣어 한 문장을 써 보세요.",
+   "model_answer": "Mi cumpleaños es el tres de mayo."
+  }
+ },
+ {
+  "level": "A1",
+  "expression": "dormir",
+  "sentences": [
+   {
+    "sentence": "Normalmente ___ ocho horas.",
+    "answer": "duermo",
+    "accepted_answers": [
+     "duermo"
+    ],
+    "translation": "저는 보통 여덟 시간 자요."
+   },
+   {
+    "sentence": "¿___ bien, hijo?",
+    "answer": "Dormiste",
+    "accepted_answers": [
+     "Dormiste",
+     "Has dormido"
+    ],
+    "translation": "얘야, 잘 잤니?"
+   },
+   {
+    "sentence": "No puedo ___ con esta música.",
+    "answer": "dormir",
+    "accepted_answers": [
+     "dormir",
+     "dormirme"
+    ],
+    "translation": "이 음악 때문에 잠을 못 자겠어요."
+   },
+   {
+    "sentence": "Mi gato ___ todo el día.",
+    "answer": "duerme",
+    "accepted_answers": [
+     "duerme"
+    ],
+    "translation": "제 고양이는 하루 종일 자요."
+   },
+   {
+    "sentence": "¡Silencio! El bebé está ___.",
+    "answer": "durmiendo",
+    "accepted_answers": [
+     "durmiendo",
+     "dormido"
+    ],
+    "translation": "조용히 해! 아기가 자고 있어."
+   },
+   {
+    "sentence": "Los niños ___ en el cuarto grande.",
+    "answer": "duermen",
+    "accepted_answers": [
+     "duermen"
+    ],
+    "translation": "아이들은 큰방에서 자요."
+   }
+  ],
+  "compose": {
+   "prompt": "어젯밤에 잠을 잘 못 잤다고 말하는 상황입니다. 'dormir'를 넣어 한 문장을 써 보세요.",
+   "model_answer": "Anoche dormí muy mal."
+  }
+ },
+ {
+  "level": "A1",
+  "expression": "tener sueño",
+  "sentences": [
+   {
+    "sentence": "___, me voy a la cama.",
+    "answer": "Tengo sueño",
+    "accepted_answers": [
+     "Tengo sueño"
+    ],
+    "translation": "졸려요. 자러 갈래요."
+   },
+   {
+    "sentence": "¿Ya ___? Son las nueve.",
+    "answer": "tienes sueño",
+    "accepted_answers": [
+     "tienes sueño",
+     "tenés sueño"
+    ],
+    "translation": "너 벌써 졸려? 아홉 시야."
+   },
+   {
+    "sentence": "El niño llora porque ___.",
+    "answer": "tiene sueño",
+    "accepted_answers": [
+     "tiene sueño"
+    ],
+    "translation": "아이가 졸려서 울어요."
+   },
+   {
+    "sentence": "Los lunes todos ___.",
+    "answer": "tenemos sueño",
+    "accepted_answers": [
+     "tenemos sueño"
+    ],
+    "translation": "월요일에는 우리 모두 졸려요."
+   },
+   {
+    "sentence": "Si ___, duerme un poco.",
+    "answer": "tienes sueño",
+    "accepted_answers": [
+     "tienes sueño",
+     "tenés sueño"
+    ],
+    "translation": "졸리면 좀 자."
+   },
+   {
+    "sentence": "Mis hijos no ___ todavía.",
+    "answer": "tienen sueño",
+    "accepted_answers": [
+     "tienen sueño"
+    ],
+    "translation": "우리 아이들은 아직 안 졸려 해요."
+   }
+  ],
+  "compose": {
+   "prompt": "밤늦게 영화를 보다가 졸려서 그만 보자고 하는 상황입니다. 'tener sueño'를 넣어 한 문장을 써 보세요.",
+   "model_answer": "Tengo mucho sueño, ¿vemos el final mañana?"
+  }
+ },
+ {
+  "level": "A1",
+  "expression": "triste",
+  "sentences": [
+   {
+    "sentence": "¿Por qué estás ___?",
+    "answer": "triste",
+    "accepted_answers": [
+     "triste"
+    ],
+    "translation": "너 왜 슬퍼?"
+   },
+   {
+    "sentence": "Ana llora porque está ___.",
+    "answer": "triste",
+    "accepted_answers": [
+     "triste"
+    ],
+    "translation": "아나는 슬퍼서 울어요."
+   },
+   {
+    "sentence": "Es una película muy ___.",
+    "answer": "triste",
+    "accepted_answers": [
+     "triste"
+    ],
+    "translation": "아주 슬픈 영화예요."
+   },
+   {
+    "sentence": "Los niños están ___ sin su perro.",
+    "answer": "tristes",
+    "accepted_answers": [
+     "tristes"
+    ],
+    "translation": "아이들은 개가 없어서 슬퍼해요."
+   },
+   {
+    "sentence": "No me gustan las canciones ___.",
+    "answer": "tristes",
+    "accepted_answers": [
+     "tristes"
+    ],
+    "translation": "저는 슬픈 노래를 안 좋아해요."
+   },
+   {
+    "sentence": "El abuelo está ___ y no come.",
+    "answer": "triste",
+    "accepted_answers": [
+     "triste"
+    ],
+    "translation": "할아버지가 슬퍼서 식사를 안 하세요."
+   }
+  ],
+  "compose": {
+   "prompt": "친구가 멀리 떠나서 자기 기분이 어떤지 말하는 상황입니다. 'triste'를 넣어 한 문장을 써 보세요.",
+   "model_answer": "Estoy triste porque te vas."
+  }
+ },
+ {
+  "level": "A1",
+  "expression": "fruta",
+  "sentences": [
+   {
+    "sentence": "La manzana es mi ___ favorita.",
+    "answer": "fruta",
+    "accepted_answers": [
+     "fruta"
+    ],
+    "translation": "사과는 제가 가장 좋아하는 과일이에요."
+   },
+   {
+    "sentence": "¿Quieres ___ de postre?",
+    "answer": "fruta",
+    "accepted_answers": [
+     "fruta"
+    ],
+    "translation": "후식으로 과일 먹을래?"
+   },
+   {
+    "sentence": "Compro la ___ en el mercado.",
+    "answer": "fruta",
+    "accepted_answers": [
+     "fruta"
+    ],
+    "translation": "저는 시장에서 과일을 사요."
+   },
+   {
+    "sentence": "Mi hijo no come ___ ni verdura.",
+    "answer": "fruta",
+    "accepted_answers": [
+     "fruta",
+     "frutas"
+    ],
+    "translation": "제 아들은 과일도 채소도 안 먹어요."
+   },
+   {
+    "sentence": "Esta ___ está muy dulce.",
+    "answer": "fruta",
+    "accepted_answers": [
+     "fruta"
+    ],
+    "translation": "이 과일은 아주 달아요."
+   },
+   {
+    "sentence": "Lava la ___ antes de comer.",
+    "answer": "fruta",
+    "accepted_answers": [
+     "fruta"
+    ],
+    "translation": "먹기 전에 과일을 씻어."
+   }
+  ],
+  "compose": {
+   "prompt": "아침에 무엇을 먹는지 말하는 상황입니다. 'fruta'를 넣어 한 문장을 써 보세요.",
+   "model_answer": "Por la mañana como fruta y pan."
+  }
+ },
+ {
+  "level": "A1",
+  "expression": "perro",
+  "sentences": [
+   {
+    "sentence": "Mi ___ come mucha carne.",
+    "answer": "perro",
+    "accepted_answers": [
+     "perro"
+    ],
+    "translation": "우리 개는 고기를 많이 먹어요."
+   },
+   {
+    "sentence": "¿De quién es ese ___?",
+    "answer": "perro",
+    "accepted_answers": [
+     "perro"
+    ],
+    "translation": "저 개는 누구네 개예요?"
+   },
+   {
+    "sentence": "Paseo al ___ por la tarde.",
+    "answer": "perro",
+    "accepted_answers": [
+     "perro"
+    ],
+    "translation": "저는 오후에 개를 산책시켜요."
+   },
+   {
+    "sentence": "A mi hija le gustan los ___.",
+    "answer": "perros",
+    "accepted_answers": [
+     "perros"
+    ],
+    "translation": "제 딸은 개를 좋아해요."
+   },
+   {
+    "sentence": "No toques a ese ___, por favor.",
+    "answer": "perro",
+    "accepted_answers": [
+     "perro"
+    ],
+    "translation": "그 개를 만지지 말아 주세요."
+   },
+   {
+    "sentence": "El ___ de mi vecino es muy viejo.",
+    "answer": "perro",
+    "accepted_answers": [
+     "perro"
+    ],
+    "translation": "이웃집 개는 아주 늙었어요."
+   }
+  ],
+  "compose": {
+   "prompt": "집에서 키우는 개를 친구에게 소개하는 상황입니다. 'perro'를 넣어 한 문장을 써 보세요.",
+   "model_answer": "Este es Toby, mi perro."
+  }
+ },
+ {
+  "level": "A1",
+  "expression": "ducharse",
+  "sentences": [
+   {
+    "sentence": "___ por la mañana.",
+    "answer": "Me ducho",
+    "accepted_answers": [
+     "Me ducho",
+     "Me baño",
+     "Me doy una ducha"
+    ],
+    "translation": "저는 아침에 샤워해요."
+   },
+   {
+    "sentence": "¿___ con agua fría?",
+    "answer": "Te duchas",
+    "accepted_answers": [
+     "Te duchas",
+     "Te bañas",
+     "Te das una ducha"
+    ],
+    "translation": "너는 찬물로 샤워해?"
+   },
+   {
+    "sentence": "Ana ___ después de correr.",
+    "answer": "se ducha",
+    "accepted_answers": [
+     "se ducha",
+     "se baña",
+     "se da una ducha"
+    ],
+    "translation": "아나는 달리기를 하고 나서 샤워해요."
+   },
+   {
+    "sentence": "Necesito ___ antes de salir.",
+    "answer": "ducharme",
+    "accepted_answers": [
+     "ducharme",
+     "bañarme",
+     "darme una ducha"
+    ],
+    "translation": "나가기 전에 샤워해야 해요."
+   },
+   {
+    "sentence": "Mis hijos ___ antes de cenar.",
+    "answer": "se duchan",
+    "accepted_answers": [
+     "se duchan",
+     "se bañan",
+     "se dan una ducha"
+    ],
+    "translation": "우리 아이들은 저녁 먹기 전에 샤워해요."
+   },
+   {
+    "sentence": "___ ya, hijo, es tarde.",
+    "answer": "Dúchate",
+    "accepted_answers": [
+     "Dúchate",
+     "Báñate",
+     "Date una ducha"
+    ],
+    "translation": "얘야, 어서 샤워해. 늦었어."
+   }
+  ],
+  "compose": {
+   "prompt": "운동하고 집에 돌아와서 먼저 샤워하겠다고 하는 상황입니다. 'ducharse'를 넣어 한 문장을 써 보세요.",
+   "model_answer": "Primero me ducho y después cenamos."
+  }
+ },
+ {
+  "level": "A1",
+  "expression": "por la noche",
+  "sentences": [
+   {
+    "sentence": "___ hace frío aquí.",
+    "answer": "Por la noche",
+    "accepted_answers": [
+     "Por la noche",
+     "En la noche",
+     "De noche",
+     "Por las noches"
+    ],
+    "translation": "여기는 밤에 추워요."
+   },
+   {
+    "sentence": "¿Qué haces ___?",
+    "answer": "por la noche",
+    "accepted_answers": [
+     "por la noche",
+     "por las noches",
+     "en la noche",
+     "en las noches"
+    ],
+    "translation": "너는 저녁에 뭐 해?"
+   },
+   {
+    "sentence": "Nunca tomo café ___.",
+    "answer": "por la noche",
+    "accepted_answers": [
+     "por la noche",
+     "en la noche",
+     "de noche",
+     "por las noches"
+    ],
+    "translation": "저는 밤에는 절대 커피를 안 마셔요."
+   },
+   {
+    "sentence": "Mañana ___ cenamos fuera.",
+    "answer": "por la noche",
+    "accepted_answers": [
+     "por la noche",
+     "en la noche",
+     "a la noche"
+    ],
+    "translation": "내일 저녁에 우리는 외식해요."
+   },
+   {
+    "sentence": "Trabaja ___ y duerme de día.",
+    "answer": "por la noche",
+    "accepted_answers": [
+     "por la noche",
+     "en la noche",
+     "de noche",
+     "por las noches"
+    ],
+    "translation": "그는 밤에 일하고 낮에 자요."
+   },
+   {
+    "sentence": "Te llamo el sábado ___.",
+    "answer": "por la noche",
+    "accepted_answers": [
+     "por la noche",
+     "en la noche",
+     "a la noche"
+    ],
+    "translation": "토요일 저녁에 전화할게."
+   }
+  ],
+  "compose": {
+   "prompt": "저녁에 집에서 주로 무엇을 하는지 말하는 상황입니다. 'por la noche'를 넣어 한 문장을 써 보세요.",
+   "model_answer": "Por la noche leo un libro en la cama."
+  }
+ },
+ {
+  "level": "A1",
+  "expression": "bonito",
+  "sentences": [
+   {
+    "sentence": "Tu casa es muy ___.",
+    "answer": "bonita",
+    "accepted_answers": [
+     "bonita",
+     "linda",
+     "hermosa",
+     "bella"
+    ],
+    "translation": "네 집은 아주 예뻐."
+   },
+   {
+    "sentence": "¡Qué vestido tan ___!",
+    "answer": "bonito",
+    "accepted_answers": [
+     "bonito",
+     "lindo",
+     "hermoso",
+     "bello"
+    ],
+    "translation": "원피스가 정말 예쁘네요!"
+   },
+   {
+    "sentence": "¿Cuál es más ___, este o ese?",
+    "answer": "bonito",
+    "accepted_answers": [
+     "bonito",
+     "lindo"
+    ],
+    "translation": "어느 게 더 예뻐, 이거 아니면 그거?"
+   },
+   {
+    "sentence": "Tu hija tiene unos ojos muy ___.",
+    "answer": "bonitos",
+    "accepted_answers": [
+     "bonitos",
+     "lindos",
+     "hermosos",
+     "bellos"
+    ],
+    "translation": "네 딸은 눈이 아주 예뻐."
+   },
+   {
+    "sentence": "No es una casa ___, pero es barata.",
+    "answer": "bonita",
+    "accepted_answers": [
+     "bonita",
+     "linda",
+     "hermosa"
+    ],
+    "translation": "예쁜 집은 아니지만 싸요."
+   },
+   {
+    "sentence": "Escribe tu nombre con letra ___.",
+    "answer": "bonita",
+    "accepted_answers": [
+     "bonita",
+     "linda"
+    ],
+    "translation": "예쁜 글씨로 네 이름을 써."
+   }
+  ],
+  "compose": {
+   "prompt": "친구의 새 신발을 칭찬하는 상황입니다. 'bonito'를 넣어 한 문장을 써 보세요.",
+   "model_answer": "Tus zapatos nuevos son muy bonitos."
+  }
+ },
+ {
+  "level": "A1",
+  "expression": "carne",
+  "sentences": [
+   {
+    "sentence": "No como ___, solo pescado.",
+    "answer": "carne",
+    "accepted_answers": [
+     "carne"
+    ],
+    "translation": "저는 고기는 안 먹고 생선만 먹어요."
+   },
+   {
+    "sentence": "Un kilo de ___, por favor.",
+    "answer": "carne",
+    "accepted_answers": [
+     "carne"
+    ],
+    "translation": "고기 1킬로 주세요."
+   },
+   {
+    "sentence": "Esta ___ está un poco dura.",
+    "answer": "carne",
+    "accepted_answers": [
+     "carne"
+    ],
+    "translation": "이 고기는 좀 질겨요."
+   },
+   {
+    "sentence": "¿Quieres ___ o solo verduras?",
+    "answer": "carne",
+    "accepted_answers": [
+     "carne"
+    ],
+    "translation": "고기 먹을래, 아니면 채소만 먹을래?"
+   },
+   {
+    "sentence": "Mi tía hace una sopa de ___.",
+    "answer": "carne",
+    "accepted_answers": [
+     "carne"
+    ],
+    "translation": "이모는 고기 수프를 만들어요."
+   },
+   {
+    "sentence": "Los niños comen demasiada ___.",
+    "answer": "carne",
+    "accepted_answers": [
+     "carne"
+    ],
+    "translation": "아이들이 고기를 너무 많이 먹어요."
+   }
+  ],
+  "compose": {
+   "prompt": "저녁 식사로 고기를 먹자고 하는 상황입니다. 'carne'를 넣어 한 문장을 써 보세요.",
+   "model_answer": "¿Comemos carne con verduras esta noche?"
+  }
+ },
+ {
+  "level": "A1",
+  "expression": "también",
+  "sentences": [
+   {
+    "sentence": "Yo ___ quiero un café.",
+    "answer": "también",
+    "accepted_answers": [
+     "también"
+    ],
+    "translation": "저도 커피 마시고 싶어요."
+   },
+   {
+    "sentence": "¿Tú ___ vives aquí?",
+    "answer": "también",
+    "accepted_answers": [
+     "también"
+    ],
+    "translation": "너도 여기 살아?"
+   },
+   {
+    "sentence": "—Te quiero, mamá. —Yo ___ te quiero.",
+    "answer": "también",
+    "accepted_answers": [
+     "también"
+    ],
+    "translation": "\"사랑해요, 엄마.\" \"나도 사랑해.\""
+   },
+   {
+    "sentence": "A mi hermano ___ le gusta el chocolate.",
+    "answer": "también",
+    "accepted_answers": [
+     "también"
+    ],
+    "translation": "제 동생도 초콜릿을 좋아해요."
+   },
+   {
+    "sentence": "Mañana viene Ana, y Luis ___.",
+    "answer": "también",
+    "accepted_answers": [
+     "también"
+    ],
+    "translation": "내일 아나가 와요. 루이스도요."
+   },
+   {
+    "sentence": "Mi madre canta y ___ baila.",
+    "answer": "también",
+    "accepted_answers": [
+     "también",
+     "además"
+    ],
+    "translation": "엄마는 노래도 하고 춤도 추세요."
+   }
+  ],
+  "compose": {
+   "prompt": "친구가 피곤하다고 해서 자기도 그렇다고 답하는 상황입니다. 'también'을 넣어 한 문장을 써 보세요.",
+   "model_answer": "Yo también estoy cansado."
+  }
+ },
+ {
+  "level": "A1",
+  "expression": "hijo",
+  "sentences": [
+   {
+    "sentence": "Mi ___ tiene cinco años.",
+    "answer": "hijo",
+    "accepted_answers": [
+     "hijo"
+    ],
+    "translation": "제 아들은 다섯 살이에요."
+   },
+   {
+    "sentence": "¿Este es tu ___ mayor?",
+    "answer": "hijo",
+    "accepted_answers": [
+     "hijo"
+    ],
+    "translation": "얘가 네 큰아들이야?"
+   },
+   {
+    "sentence": "El ___ de Carmen es médico.",
+    "answer": "hijo",
+    "accepted_answers": [
+     "hijo"
+    ],
+    "translation": "카르멘의 아들은 의사예요."
+   },
+   {
+    "sentence": "Tienen un ___ y dos hijas.",
+    "answer": "hijo",
+    "accepted_answers": [
+     "hijo"
+    ],
+    "translation": "그 부부는 아들 하나와 딸 둘이 있어요."
+   },
+   {
+    "sentence": "Buenos días, ___. ¿Quieres desayunar?",
+    "answer": "hijo",
+    "accepted_answers": [
+     "hijo"
+    ],
+    "translation": "잘 잤니, 아들? 아침 먹을래?"
+   },
+   {
+    "sentence": "Juan juega con su ___ en el parque.",
+    "answer": "hijo",
+    "accepted_answers": [
+     "hijo"
+    ],
+    "translation": "후안은 공원에서 아들과 놀아요."
+   }
+  ],
+  "compose": {
+   "prompt": "아들이 어느 학교에 다니는지 이웃에게 말하는 상황입니다. 'hijo'를 넣어 한 문장을 써 보세요.",
+   "model_answer": "Mi hijo estudia en esta escuela."
+  }
+ },
+ {
+  "level": "A2",
+  "expression": "invitar",
+  "sentences": [
+   {
+    "sentence": "Ana me ___ a su fiesta de cumpleaños.",
+    "answer": "invitó",
+    "accepted_answers": [
+     "invitó",
+     "ha invitado"
+    ],
+    "translation": "아나가 저를 생일 파티에 초대했어요."
+   },
+   {
+    "sentence": "¿Puedo ___ a mi novia a la cena del sábado?",
+    "answer": "invitar",
+    "accepted_answers": [
+     "invitar"
+    ],
+    "translation": "토요일 저녁 식사에 제 여자 친구를 초대해도 돼요?"
+   },
+   {
+    "sentence": "Guarda tu dinero, hoy ___ yo.",
+    "answer": "invito",
+    "accepted_answers": [
+     "invito",
+     "pago"
+    ],
+    "translation": "돈 넣어 둬. 오늘은 내가 살게."
+   },
+   {
+    "sentence": "Mis suegros nos ___ a comer todos los domingos.",
+    "answer": "invitan",
+    "accepted_answers": [
+     "invitan"
+    ],
+    "translation": "시부모님은 일요일마다 우리를 점심에 초대하세요."
+   },
+   {
+    "sentence": "No ___ a tanta gente, la casa es pequeña.",
+    "answer": "invites",
+    "accepted_answers": [
+     "invites"
+    ],
+    "translation": "사람을 그렇게 많이 초대하지 마. 집이 작아."
+   },
+   {
+    "sentence": "Te ___ a un café si me ayudas con esto.",
+    "answer": "invito",
+    "accepted_answers": [
+     "invito"
+    ],
+    "translation": "이거 도와주면 내가 커피 한잔 살게."
+   }
+  ],
+  "compose": {
+   "prompt": "새집으로 이사한 뒤 이웃에게 저녁을 먹으러 오라고 하는 상황입니다. 'invitar'를 넣어 한 문장을 써 보세요.",
+   "model_answer": "Queremos invitarlos a cenar en nuestra casa nueva."
+  }
+ },
+ {
+  "level": "A2",
+  "expression": "regalo",
+  "sentences": [
+   {
+    "sentence": "Gracias por el ___, me gusta mucho.",
+    "answer": "regalo",
+    "accepted_answers": [
+     "regalo",
+     "obsequio"
+    ],
+    "translation": "선물 고마워요. 정말 마음에 들어요."
+   },
+   {
+    "sentence": "¿Qué ___ le compramos a mamá por su cumpleaños?",
+    "answer": "regalo",
+    "accepted_answers": [
+     "regalo"
+    ],
+    "translation": "엄마 생신 선물로 뭘 살까?"
+   },
+   {
+    "sentence": "Abre tu ___, es de parte de todos.",
+    "answer": "regalo",
+    "accepted_answers": [
+     "regalo"
+    ],
+    "translation": "네 선물 열어 봐. 우리 모두가 주는 거야."
+   },
+   {
+    "sentence": "Este reloj fue un ___ de mi abuelo.",
+    "answer": "regalo",
+    "accepted_answers": [
+     "regalo",
+     "obsequio"
+    ],
+    "translation": "이 시계는 할아버지가 주신 선물이에요."
+   },
+   {
+    "sentence": "Los niños encontraron los ___ debajo de la cama.",
+    "answer": "regalos",
+    "accepted_answers": [
+     "regalos"
+    ],
+    "translation": "아이들이 침대 밑에서 선물을 찾아냈어요."
+   },
+   {
+    "sentence": "Todavía no tengo ___ para la boda de mi primo.",
+    "answer": "regalo",
+    "accepted_answers": [
+     "regalo"
+    ],
+    "translation": "저는 아직 사촌 결혼식 선물을 준비하지 못했어요."
+   }
+  ],
+  "compose": {
+   "prompt": "친구에게 선물을 건네며 말하는 상황입니다. 'regalo'를 넣어 한 문장을 써 보세요.",
+   "model_answer": "Toma, tengo un pequeño regalo para ti."
+  }
+ },
+ {
+  "level": "A2",
+  "expression": "llevarse bien",
+  "sentences": [
+   {
+    "sentence": "___ con todos mis vecinos.",
+    "answer": "Me llevo bien",
+    "accepted_answers": [
+     "Me llevo bien",
+     "Me entiendo bien"
+    ],
+    "translation": "저는 모든 이웃과 사이가 좋아요."
+   },
+   {
+    "sentence": "¿___ con tu hermana?",
+    "answer": "Te llevas bien",
+    "accepted_answers": [
+     "Te llevas bien",
+     "Te entiendes bien"
+    ],
+    "translation": "너는 네 언니와 사이가 좋아?"
+   },
+   {
+    "sentence": "Mis dos perros ___, siempre juegan juntos.",
+    "answer": "se llevan bien",
+    "accepted_answers": [
+     "se llevan bien"
+    ],
+    "translation": "제 개 두 마리는 사이가 좋아서 늘 같이 놀아요."
+   },
+   {
+    "sentence": "De niños no ___, pero ahora somos amigos.",
+    "answer": "nos llevábamos bien",
+    "accepted_answers": [
+     "nos llevábamos bien",
+     "nos entendíamos bien"
+    ],
+    "translation": "어릴 때 우리는 사이가 안 좋았지만 지금은 친구예요."
+   },
+   {
+    "sentence": "Quiero ___ con los padres de mi novio.",
+    "answer": "llevarme bien",
+    "accepted_answers": [
+     "llevarme bien",
+     "entenderme bien"
+    ],
+    "translation": "저는 남자 친구 부모님과 잘 지내고 싶어요."
+   },
+   {
+    "sentence": "No es fácil ___ con todo el mundo.",
+    "answer": "llevarse bien",
+    "accepted_answers": [
+     "llevarse bien",
+     "entenderse bien"
+    ],
+    "translation": "모든 사람과 사이좋게 지내기는 쉽지 않아요."
+   }
+  ],
+  "compose": {
+   "prompt": "같이 사는 친구와의 사이가 어떤지 말하는 상황입니다. 'llevarse bien'을 넣어 한 문장을 써 보세요.",
+   "model_answer": "Vivo con dos amigas y nos llevamos muy bien."
+  }
+ },
+ {
+  "level": "A2",
+  "expression": "preocupado",
+  "sentences": [
+   {
+    "sentence": "Mi madre está ___ por la salud de mi abuelo.",
+    "answer": "preocupada",
+    "accepted_answers": [
+     "preocupada"
+    ],
+    "translation": "엄마는 할아버지 건강을 걱정하고 계세요."
+   },
+   {
+    "sentence": "¿Estás ___ por el examen de mañana?",
+    "answer": "preocupado",
+    "accepted_answers": [
+     "preocupado",
+     "preocupada"
+    ],
+    "translation": "내일 시험이 걱정돼?"
+   },
+   {
+    "sentence": "No contestas al teléfono y estamos ___.",
+    "answer": "preocupados",
+    "accepted_answers": [
+     "preocupados",
+     "preocupadas"
+    ],
+    "translation": "네가 전화를 안 받아서 우리가 걱정하고 있어."
+   },
+   {
+    "sentence": "Luis parece ___, casi no habla desde ayer.",
+    "answer": "preocupado",
+    "accepted_answers": [
+     "preocupado"
+    ],
+    "translation": "루이스는 걱정이 있어 보여요. 어제부터 말을 거의 안 해요."
+   },
+   {
+    "sentence": "La abuela llamó muy ___ porque no llegábamos.",
+    "answer": "preocupada",
+    "accepted_answers": [
+     "preocupada"
+    ],
+    "translation": "우리가 안 와서 할머니가 몹시 걱정하며 전화하셨어요."
+   },
+   {
+    "sentence": "Vi la cara ___ de Eva y la abracé.",
+    "answer": "preocupada",
+    "accepted_answers": [
+     "preocupada"
+    ],
+    "translation": "저는 에바의 걱정스러운 얼굴을 보고 안아 주었어요."
+   }
+  ],
+  "compose": {
+   "prompt": "아이가 늦게까지 집에 오지 않아 걱정하는 상황입니다. 'preocupado'를 넣어 한 문장을 써 보세요.",
+   "model_answer": "Estoy preocupada porque mi hijo no ha llegado."
+  }
+ },
+ {
+  "level": "A2",
+  "expression": "sentirse",
+  "sentences": [
+   {
+    "sentence": "Hoy ___ mucho mejor, gracias.",
+    "answer": "me siento",
+    "accepted_answers": [
+     "me siento",
+     "me encuentro",
+     "estoy"
+    ],
+    "translation": "오늘은 몸이 훨씬 나아졌어요. 고마워요."
+   },
+   {
+    "sentence": "Ana ___ sola en la nueva ciudad.",
+    "answer": "se siente",
+    "accepted_answers": [
+     "se siente"
+    ],
+    "translation": "아나는 새 도시에서 외로움을 느껴요."
+   },
+   {
+    "sentence": "Si no ___ bien, vete a casa.",
+    "answer": "te sientes",
+    "accepted_answers": [
+     "te sientes",
+     "te sentís",
+     "te encuentras",
+     "estás"
+    ],
+    "translation": "몸이 안 좋으면 집에 가."
+   },
+   {
+    "sentence": "Con ustedes ___ como en casa.",
+    "answer": "me siento",
+    "accepted_answers": [
+     "me siento"
+    ],
+    "translation": "여러분과 있으면 집에 있는 것처럼 편해요."
+   },
+   {
+    "sentence": "¿Cómo ___ cuando viste a tu hijo por primera vez?",
+    "answer": "te sentiste",
+    "accepted_answers": [
+     "te sentiste"
+    ],
+    "translation": "아들을 처음 봤을 때 기분이 어땠어?"
+   },
+   {
+    "sentence": "Después de comer tanto, ___ mal.",
+    "answer": "nos sentimos",
+    "accepted_answers": [
+     "nos sentimos",
+     "nos sentíamos"
+    ],
+    "translation": "그렇게 많이 먹고 나서 우리는 속이 안 좋았어요."
+   }
+  ],
+  "compose": {
+   "prompt": "감기에 걸린 친구에게 몸이 어떤지 묻는 상황입니다. 'sentirse'를 넣어 한 문장을 써 보세요.",
+   "model_answer": "¿Te sientes mejor hoy?"
+  }
+ },
+ {
+  "level": "A2",
+  "expression": "fiesta",
+  "sentences": [
+   {
+    "sentence": "El sábado hacemos una ___ en mi casa.",
+    "answer": "fiesta",
+    "accepted_answers": [
+     "fiesta"
+    ],
+    "translation": "토요일에 우리 집에서 파티를 해요."
+   },
+   {
+    "sentence": "¿Qué te vas a poner para la ___ de esta noche?",
+    "answer": "fiesta",
+    "accepted_answers": [
+     "fiesta"
+    ],
+    "translation": "오늘 밤 파티에 뭐 입고 갈 거야?"
+   },
+   {
+    "sentence": "La ___ terminó a las tres de la mañana.",
+    "answer": "fiesta",
+    "accepted_answers": [
+     "fiesta"
+    ],
+    "translation": "파티는 새벽 세 시에 끝났어요."
+   },
+   {
+    "sentence": "Lleva algo de beber a la ___ de Carlos.",
+    "answer": "fiesta",
+    "accepted_answers": [
+     "fiesta"
+    ],
+    "translation": "카를로스네 파티에 마실 것을 좀 가져가."
+   },
+   {
+    "sentence": "No conocía a nadie en la ___, pero bailé mucho.",
+    "answer": "fiesta",
+    "accepted_answers": [
+     "fiesta"
+    ],
+    "translation": "파티에 아는 사람은 없었지만 춤을 많이 췄어요."
+   },
+   {
+    "sentence": "Los vecinos hicieron una ___ y no pude dormir.",
+    "answer": "fiesta",
+    "accepted_answers": [
+     "fiesta"
+    ],
+    "translation": "이웃들이 파티를 해서 저는 잠을 못 잤어요."
+   }
+  ],
+  "compose": {
+   "prompt": "친구에게 어제 파티가 어땠는지 묻는 상황입니다. 'fiesta'를 넣어 한 문장을 써 보세요.",
+   "model_answer": "¿Había mucha gente en la fiesta de ayer?"
+  }
+ },
+ {
+  "level": "A2",
+  "expression": "qué te parece",
+  "sentences": [
+   {
+    "sentence": "¿___ mi nuevo corte de pelo?",
+    "answer": "Qué te parece",
+    "accepted_answers": [
+     "Qué te parece",
+     "Qué tal"
+    ],
+    "translation": "내 새 머리 스타일 어떻게 생각해?"
+   },
+   {
+    "sentence": "¿___ si pedimos una pizza?",
+    "answer": "Qué te parece",
+    "accepted_answers": [
+     "Qué te parece",
+     "Qué tal"
+    ],
+    "translation": "우리 피자 시키는 거 어때?"
+   },
+   {
+    "sentence": "Esta es mi idea. ¿___?",
+    "answer": "Qué te parece",
+    "accepted_answers": [
+     "Qué te parece",
+     "Qué opinas",
+     "Qué piensas",
+     "Qué dices"
+    ],
+    "translation": "이게 내 생각이야. 어떻게 생각해?"
+   },
+   {
+    "sentence": "Mira este sofá y dime ___.",
+    "answer": "qué te parece",
+    "accepted_answers": [
+     "qué te parece",
+     "qué opinas",
+     "qué piensas"
+    ],
+    "translation": "이 소파 보고 어떻게 생각하는지 말해 줘."
+   },
+   {
+    "sentence": "¿Y a ti ___ el novio de Laura?",
+    "answer": "qué te parece",
+    "accepted_answers": [
+     "qué te parece"
+    ],
+    "translation": "그럼 너는 라우라 남자 친구를 어떻게 생각해?"
+   },
+   {
+    "sentence": "¿___ el domingo para ir a la playa?",
+    "answer": "Qué te parece",
+    "accepted_answers": [
+     "Qué te parece",
+     "Qué tal"
+    ],
+    "translation": "해변에 가는 건 일요일이 어때?"
+   }
+  ],
+  "compose": {
+   "prompt": "친구에게 새로 산 재킷에 대한 의견을 묻는 상황입니다. 'qué te parece'를 넣어 한 문장을 써 보세요.",
+   "model_answer": "¿Qué te parece esta chaqueta que compré ayer?"
+  }
+ },
+ {
+  "level": "A2",
+  "expression": "probar",
+  "sentences": [
+   {
+    "sentence": "¿Quieres ___ mi sopa? Está muy rica.",
+    "answer": "probar",
+    "accepted_answers": [
+     "probar"
+    ],
+    "translation": "내 수프 먹어 볼래? 아주 맛있어."
+   },
+   {
+    "sentence": "Nunca ___ la comida coreana.",
+    "answer": "he probado",
+    "accepted_answers": [
+     "he probado",
+     "probé",
+     "he comido",
+     "comí"
+    ],
+    "translation": "저는 한국 음식을 한 번도 먹어 본 적이 없어요."
+   },
+   {
+    "sentence": "¿Puedo ___ estos pantalones?",
+    "answer": "probarme",
+    "accepted_answers": [
+     "probarme",
+     "medirme"
+    ],
+    "translation": "이 바지 입어 봐도 돼요?"
+   },
+   {
+    "sentence": "___ este queso, te va a gustar.",
+    "answer": "Prueba",
+    "accepted_answers": [
+     "Prueba",
+     "Probá"
+    ],
+    "translation": "이 치즈 먹어 봐. 네 마음에 들 거야."
+   },
+   {
+    "sentence": "Ella siempre ___ la ropa antes de comprarla.",
+    "answer": "se prueba",
+    "accepted_answers": [
+     "se prueba",
+     "se mide"
+    ],
+    "translation": "그녀는 옷을 사기 전에 항상 입어 봐요."
+   },
+   {
+    "sentence": "En casa de mi amigo mexicano ___ un plato muy picante.",
+    "answer": "probamos",
+    "accepted_answers": [
+     "probamos",
+     "comimos"
+    ],
+    "translation": "우리는 멕시코 친구 집에서 아주 매운 요리를 먹어 봤어요."
+   }
+  ],
+  "compose": {
+   "prompt": "손님에게 직접 만든 케이크를 권하는 상황입니다. 'probar'를 넣어 한 문장을 써 보세요.",
+   "model_answer": "Tienes que probar esta tarta, la hice yo."
+  }
+ },
+ {
+  "level": "A2",
+  "expression": "receta",
+  "sentences": [
+   {
+    "sentence": "¿Me das la ___ de esta tarta?",
+    "answer": "receta",
+    "accepted_answers": [
+     "receta"
+    ],
+    "translation": "이 케이크 요리법 좀 알려 줄래?"
+   },
+   {
+    "sentence": "La ___ lleva tres huevos y un poco de leche.",
+    "answer": "receta",
+    "accepted_answers": [
+     "receta"
+    ],
+    "translation": "그 요리법에는 달걀 세 개와 우유가 조금 들어가요."
+   },
+   {
+    "sentence": "Sigue la ___ paso a paso y sale perfecto.",
+    "answer": "receta",
+    "accepted_answers": [
+     "receta"
+    ],
+    "translation": "요리법을 하나하나 따라 하면 완벽하게 돼."
+   },
+   {
+    "sentence": "Encontré una ___ fácil de arroz con pollo.",
+    "answer": "receta",
+    "accepted_answers": [
+     "receta"
+    ],
+    "translation": "쉬운 닭고기 밥 요리법을 찾았어요."
+   },
+   {
+    "sentence": "No necesito ___, siempre cocino sin mirar nada.",
+    "answer": "receta",
+    "accepted_answers": [
+     "receta",
+     "recetas"
+    ],
+    "translation": "요리법은 필요 없어요. 저는 늘 아무것도 안 보고 요리해요."
+   },
+   {
+    "sentence": "Mi abuela nunca quiso escribir sus ___.",
+    "answer": "recetas",
+    "accepted_answers": [
+     "recetas"
+    ],
+    "translation": "할머니는 자신의 요리법을 결코 적어 두려 하지 않으셨어요."
+   }
+  ],
+  "compose": {
+   "prompt": "음식을 칭찬하는 친구에게 엄마의 요리법이라고 말하는 상황입니다. 'receta'를 넣어 한 문장을 써 보세요.",
+   "model_answer": "Es una receta de mi madre, muy fácil de hacer."
+  }
+ },
+ {
+  "level": "A2",
+  "expression": "salado",
+  "sentences": [
+   {
+    "sentence": "La sopa está demasiado ___, no puedo comerla.",
+    "answer": "salada",
+    "accepted_answers": [
+     "salada"
+    ],
+    "translation": "수프가 너무 짜서 못 먹겠어요."
+   },
+   {
+    "sentence": "No pongas más sal, ya está ___.",
+    "answer": "salado",
+    "accepted_answers": [
+     "salado"
+    ],
+    "translation": "소금 더 넣지 마. 이미 짜."
+   },
+   {
+    "sentence": "¿Prefieres desayunar algo dulce o algo ___?",
+    "answer": "salado",
+    "accepted_answers": [
+     "salado"
+    ],
+    "translation": "아침으로 단것을 먹는 게 좋아, 짭짤한 것을 먹는 게 좋아?"
+   },
+   {
+    "sentence": "El arroz me quedó un poco ___.",
+    "answer": "salado",
+    "accepted_answers": [
+     "salado"
+    ],
+    "translation": "밥이 좀 짜게 됐어요."
+   },
+   {
+    "sentence": "El agua del mar es ___.",
+    "answer": "salada",
+    "accepted_answers": [
+     "salada"
+    ],
+    "translation": "바닷물은 짜요."
+   },
+   {
+    "sentence": "Tengo mucha sed porque las papas fritas estaban muy ___.",
+    "answer": "saladas",
+    "accepted_answers": [
+     "saladas"
+    ],
+    "translation": "감자튀김이 너무 짜서 목이 많이 말라요."
+   }
+  ],
+  "compose": {
+   "prompt": "식당에서 직원에게 음식이 너무 짜다고 말하는 상황입니다. 'salado'를 넣어 한 문장을 써 보세요.",
+   "model_answer": "Perdone, la carne está muy salada."
+  }
+ },
+ {
+  "level": "A2",
+  "expression": "temprano",
+  "sentences": [
+   {
+    "sentence": "Mañana tengo que levantarme ___.",
+    "answer": "temprano",
+    "accepted_answers": [
+     "temprano",
+     "pronto"
+    ],
+    "translation": "저는 내일 일찍 일어나야 해요."
+   },
+   {
+    "sentence": "¿Por qué llegaste tan ___?",
+    "answer": "temprano",
+    "accepted_answers": [
+     "temprano",
+     "pronto"
+    ],
+    "translation": "너 왜 이렇게 일찍 왔어?"
+   },
+   {
+    "sentence": "Mis abuelos cenan ___, a las seis.",
+    "answer": "temprano",
+    "accepted_answers": [
+     "temprano",
+     "pronto"
+    ],
+    "translation": "조부모님은 저녁을 여섯 시에 일찍 드세요."
+   },
+   {
+    "sentence": "Es muy ___ para llamar, todos duermen.",
+    "answer": "temprano",
+    "accepted_answers": [
+     "temprano",
+     "pronto"
+    ],
+    "translation": "전화하기에는 너무 일러요. 다들 자고 있어요."
+   },
+   {
+    "sentence": "Si salimos ___, no hay tráfico.",
+    "answer": "temprano",
+    "accepted_answers": [
+     "temprano",
+     "pronto"
+    ],
+    "translation": "일찍 출발하면 길이 안 막혀요."
+   },
+   {
+    "sentence": "Vuelve ___ a casa, hoy cenamos todos juntos.",
+    "answer": "temprano",
+    "accepted_answers": [
+     "temprano",
+     "pronto"
+    ],
+    "translation": "집에 일찍 들어와. 오늘은 다 같이 저녁 먹어."
+   }
+  ],
+  "compose": {
+   "prompt": "내일 할 일이 있어서 오늘은 일찍 자겠다고 하는 상황입니다. 'temprano'를 넣어 한 문장을 써 보세요.",
+   "model_answer": "Hoy me voy a dormir temprano porque mañana trabajo."
+  }
+ },
+ {
+  "level": "A2",
+  "expression": "poner la mesa",
+  "sentences": [
+   {
+    "sentence": "Niños, ¿pueden ___, por favor?",
+    "answer": "poner la mesa",
+    "accepted_answers": [
+     "poner la mesa",
+     "preparar la mesa"
+    ],
+    "translation": "얘들아, 상 좀 차려 줄래?"
+   },
+   {
+    "sentence": "Yo cocino y tú ___.",
+    "answer": "pones la mesa",
+    "accepted_answers": [
+     "pones la mesa",
+     "preparas la mesa"
+    ],
+    "translation": "내가 요리하고 네가 상을 차려."
+   },
+   {
+    "sentence": "Mi hijo ___ todas las noches.",
+    "answer": "pone la mesa",
+    "accepted_answers": [
+     "pone la mesa",
+     "prepara la mesa"
+    ],
+    "translation": "매일 저녁 아들이 상을 차려요."
+   },
+   {
+    "sentence": "¿Ya ___? La comida está lista.",
+    "answer": "pusiste la mesa",
+    "accepted_answers": [
+     "pusiste la mesa",
+     "has puesto la mesa",
+     "preparaste la mesa"
+    ],
+    "translation": "상 다 차렸어? 음식 다 됐어."
+   },
+   {
+    "sentence": "Cuando llegamos, la abuela estaba ___.",
+    "answer": "poniendo la mesa",
+    "accepted_answers": [
+     "poniendo la mesa",
+     "preparando la mesa"
+    ],
+    "translation": "우리가 도착했을 때 할머니는 상을 차리고 계셨어요."
+   },
+   {
+    "sentence": "Ayer ___ en el jardín.",
+    "answer": "pusimos la mesa",
+    "accepted_answers": [
+     "pusimos la mesa",
+     "preparamos la mesa"
+    ],
+    "translation": "어제 우리는 정원에 상을 차렸어요."
+   }
+  ],
+  "compose": {
+   "prompt": "저녁 준비를 하면서 남편에게 상을 차려 달라고 하는 상황입니다. 'poner la mesa'를 넣어 한 문장을 써 보세요.",
+   "model_answer": "¿Pones la mesa mientras termino la cena?"
+  }
+ },
+ {
+  "level": "A2",
+  "expression": "limpiar",
+  "sentences": [
+   {
+    "sentence": "Los sábados ___ toda la casa.",
+    "answer": "limpio",
+    "accepted_answers": [
+     "limpio"
+    ],
+    "translation": "저는 토요일마다 온 집을 청소해요."
+   },
+   {
+    "sentence": "¿Quién va a ___ el baño esta semana?",
+    "answer": "limpiar",
+    "accepted_answers": [
+     "limpiar"
+    ],
+    "translation": "이번 주에는 누가 화장실을 청소할 거야?"
+   },
+   {
+    "sentence": "___ tu cuarto antes de salir, hijo.",
+    "answer": "Limpia",
+    "accepted_answers": [
+     "Limpia"
+    ],
+    "translation": "얘야, 나가기 전에 네 방 청소해."
+   },
+   {
+    "sentence": "Mi hermano nunca ___ la cocina después de cocinar.",
+    "answer": "limpia",
+    "accepted_answers": [
+     "limpia"
+    ],
+    "translation": "형은 요리하고 나서 절대 부엌을 청소하지 않아요."
+   },
+   {
+    "sentence": "No entres, estoy ___ el suelo.",
+    "answer": "limpiando",
+    "accepted_answers": [
+     "limpiando",
+     "fregando",
+     "trapeando"
+    ],
+    "translation": "들어오지 마. 바닥 청소하고 있어."
+   },
+   {
+    "sentence": "Después de la fiesta, ___ todo entre los tres.",
+    "answer": "limpiamos",
+    "accepted_answers": [
+     "limpiamos"
+    ],
+    "translation": "파티가 끝나고 우리 셋이서 전부 청소했어요."
+   }
+  ],
+  "compose": {
+   "prompt": "손님이 오기 전에 거실을 청소해야 한다고 말하는 상황입니다. 'limpiar'를 넣어 한 문장을 써 보세요.",
+   "model_answer": "Tenemos que limpiar la sala antes de la visita."
+  }
+ },
+ {
+  "level": "A2",
+  "expression": "no te preocupes",
+  "sentences": [
+   {
+    "sentence": "___, todo va a salir bien.",
+    "answer": "No te preocupes",
+    "accepted_answers": [
+     "No te preocupes",
+     "Tranquilo",
+     "Tranquila"
+    ],
+    "translation": "걱정하지 마. 다 잘될 거야."
+   },
+   {
+    "sentence": "___ por el dinero, pago yo.",
+    "answer": "No te preocupes",
+    "accepted_answers": [
+     "No te preocupes"
+    ],
+    "translation": "돈은 걱정하지 마. 내가 낼게."
+   },
+   {
+    "sentence": "—Rompí un vaso. —___, tengo más.",
+    "answer": "No te preocupes",
+    "accepted_answers": [
+     "No te preocupes",
+     "Tranquilo",
+     "Tranquila"
+    ],
+    "translation": "\"컵을 하나 깼어.\" \"걱정하지 마. 더 있어.\""
+   },
+   {
+    "sentence": "Si llegas tarde, ___, te esperamos.",
+    "answer": "no te preocupes",
+    "accepted_answers": [
+     "no te preocupes",
+     "tranquilo",
+     "tranquila"
+    ],
+    "translation": "늦더라도 걱정하지 마. 우리가 기다릴게."
+   },
+   {
+    "sentence": "___ tanto por tu hermano, ya es mayor.",
+    "answer": "No te preocupes",
+    "accepted_answers": [
+     "No te preocupes"
+    ],
+    "translation": "동생 일로 너무 걱정하지 마. 이제 다 컸잖아."
+   },
+   {
+    "sentence": "Mi padre siempre me dice: \"___ por mí\".",
+    "answer": "No te preocupes",
+    "accepted_answers": [
+     "No te preocupes"
+    ],
+    "translation": "아버지는 늘 제게 \"내 걱정은 하지 마\"라고 하세요."
+   }
+  ],
+  "compose": {
+   "prompt": "길을 잃을까 봐 불안해하는 친구를 안심시키는 상황입니다. 'no te preocupes'를 넣어 한 문장을 써 보세요.",
+   "model_answer": "No te preocupes, yo conozco bien el camino."
+  }
+ },
+ {
+  "level": "A2",
+  "expression": "talla",
+  "sentences": [
+   {
+    "sentence": "¿Qué ___ de camisa usas?",
+    "answer": "talla",
+    "accepted_answers": [
+     "talla",
+     "talle"
+    ],
+    "translation": "너는 셔츠 치수가 어떻게 돼?"
+   },
+   {
+    "sentence": "¿Tienen esta falda en otra ___?",
+    "answer": "talla",
+    "accepted_answers": [
+     "talla"
+    ],
+    "translation": "이 치마 다른 치수 있어요?"
+   },
+   {
+    "sentence": "No es mi ___, me queda pequeño.",
+    "answer": "talla",
+    "accepted_answers": [
+     "talla",
+     "talle"
+    ],
+    "translation": "제 치수가 아니에요. 저한테 작아요."
+   },
+   {
+    "sentence": "Necesito una ___ más grande.",
+    "answer": "talla",
+    "accepted_answers": [
+     "talla"
+    ],
+    "translation": "한 치수 큰 게 필요해요."
+   },
+   {
+    "sentence": "Compré el vestido sin mirar la ___.",
+    "answer": "talla",
+    "accepted_answers": [
+     "talla"
+    ],
+    "translation": "저는 치수를 안 보고 원피스를 샀어요."
+   },
+   {
+    "sentence": "Esta tienda vende ropa de todas las ___.",
+    "answer": "tallas",
+    "accepted_answers": [
+     "tallas"
+    ],
+    "translation": "이 가게는 모든 치수의 옷을 팔아요."
+   }
+  ],
+  "compose": {
+   "prompt": "옷 가게에서 M 사이즈가 있는지 묻는 상황입니다. 'talla'를 넣어 한 문장을 써 보세요.",
+   "model_answer": "¿Tiene esta camiseta en la talla M?"
+  }
+ },
+ {
+  "level": "A2",
+  "expression": "aburrido",
+  "sentences": [
+   {
+    "sentence": "Estoy ___, ¿vamos al cine?",
+    "answer": "aburrido",
+    "accepted_answers": [
+     "aburrido",
+     "aburrida"
+    ],
+    "translation": "심심해. 영화 보러 갈까?"
+   },
+   {
+    "sentence": "La película era tan ___ que me dormí.",
+    "answer": "aburrida",
+    "accepted_answers": [
+     "aburrida"
+    ],
+    "translation": "영화가 너무 지루해서 잠들었어요."
+   },
+   {
+    "sentence": "¡Qué domingo tan ___! No hicimos nada.",
+    "answer": "aburrido",
+    "accepted_answers": [
+     "aburrido"
+    ],
+    "translation": "정말 지루한 일요일이었어! 우리 아무것도 안 했잖아."
+   },
+   {
+    "sentence": "Los niños están ___ porque llueve y no pueden salir.",
+    "answer": "aburridos",
+    "accepted_answers": [
+     "aburridos"
+    ],
+    "translation": "비가 와서 못 나가니까 아이들이 심심해해요."
+   },
+   {
+    "sentence": "¿Tu trabajo es ___ o te gusta?",
+    "answer": "aburrido",
+    "accepted_answers": [
+     "aburrido"
+    ],
+    "translation": "네 일은 지루해, 아니면 마음에 들어?"
+   },
+   {
+    "sentence": "Las historias de mi tío nunca son ___.",
+    "answer": "aburridas",
+    "accepted_answers": [
+     "aburridas"
+    ],
+    "translation": "삼촌 이야기는 절대 지루하지 않아요."
+   }
+  ],
+  "compose": {
+   "prompt": "집에 혼자 있어 심심하다고 친구에게 메시지를 보내는 상황입니다. 'aburrido'를 넣어 한 문장을 써 보세요.",
+   "model_answer": "Estoy muy aburrido en casa, ¿quieres venir?"
+  }
+ },
+ {
+  "level": "A2",
+  "expression": "acostarse",
+  "sentences": [
+   {
+    "sentence": "Normalmente ___ a las once.",
+    "answer": "me acuesto",
+    "accepted_answers": [
+     "me acuesto",
+     "me voy a la cama",
+     "me voy a dormir"
+    ],
+    "translation": "저는 보통 열한 시에 잠자리에 들어요."
+   },
+   {
+    "sentence": "¿A qué hora ___ anoche?",
+    "answer": "te acostaste",
+    "accepted_answers": [
+     "te acostaste",
+     "te fuiste a la cama",
+     "te fuiste a dormir"
+    ],
+    "translation": "어젯밤에 몇 시에 잠자리에 들었어?"
+   },
+   {
+    "sentence": "Papá ya fue a ___ porque mañana trabaja temprano.",
+    "answer": "acostarse",
+    "accepted_answers": [
+     "acostarse",
+     "dormir"
+    ],
+    "translation": "아빠는 내일 일찍 일하셔서 벌써 잠자리에 드셨어요."
+   },
+   {
+    "sentence": "Es muy tarde, hijo, ___ ya.",
+    "answer": "acuéstate",
+    "accepted_answers": [
+     "acuéstate",
+     "acostate",
+     "vete a la cama",
+     "vete a dormir"
+    ],
+    "translation": "너무 늦었어, 얘야. 이제 잠자리에 들어."
+   },
+   {
+    "sentence": "Subí a ___ temprano porque me dolía la cabeza.",
+    "answer": "acostarme",
+    "accepted_answers": [
+     "acostarme",
+     "dormir"
+    ],
+    "translation": "저는 머리가 아파서 일찍 위층에 올라가 잠자리에 들었어요."
+   },
+   {
+    "sentence": "Estaba tan cansada que ___ sin cenar.",
+    "answer": "se acostó",
+    "accepted_answers": [
+     "se acostó",
+     "se fue a la cama",
+     "se fue a dormir"
+    ],
+    "translation": "그녀는 너무 피곤해서 저녁도 안 먹고 잠자리에 들었어요."
+   }
+  ],
+  "compose": {
+   "prompt": "주말에는 늦게 잠자리에 든다고 말하는 상황입니다. 'acostarse'를 넣어 한 문장을 써 보세요.",
+   "model_answer": "Los viernes me acuesto muy tarde."
+  }
+ },
+ {
+  "level": "A2",
+  "expression": "basura",
+  "sentences": [
+   {
+    "sentence": "¿Puedes sacar la ___, por favor?",
+    "answer": "basura",
+    "accepted_answers": [
+     "basura"
+    ],
+    "translation": "쓰레기 좀 내다 버려 줄래?"
+   },
+   {
+    "sentence": "No tires esos zapatos a la ___, son nuevos.",
+    "answer": "basura",
+    "accepted_answers": [
+     "basura"
+    ],
+    "translation": "그 신발 쓰레기통에 버리지 마. 새 거야."
+   },
+   {
+    "sentence": "El camión de la ___ pasa a las seis.",
+    "answer": "basura",
+    "accepted_answers": [
+     "basura"
+    ],
+    "translation": "쓰레기차는 여섯 시에 지나가요."
+   },
+   {
+    "sentence": "La cocina huele mal por la ___.",
+    "answer": "basura",
+    "accepted_answers": [
+     "basura"
+    ],
+    "translation": "쓰레기 때문에 부엌에서 안 좋은 냄새가 나요."
+   },
+   {
+    "sentence": "¿Dónde pongo esta bolsa de ___?",
+    "answer": "basura",
+    "accepted_answers": [
+     "basura"
+    ],
+    "translation": "이 쓰레기봉투 어디에 둘까요?"
+   },
+   {
+    "sentence": "Había mucha ___ en el parque después del concierto.",
+    "answer": "basura",
+    "accepted_answers": [
+     "basura"
+    ],
+    "translation": "콘서트가 끝난 뒤 공원에 쓰레기가 많았어요."
+   }
+  ],
+  "compose": {
+   "prompt": "룸메이트에게 오늘은 네가 쓰레기를 버릴 차례라고 말하는 상황입니다. 'basura'를 넣어 한 문장을 써 보세요.",
+   "model_answer": "Hoy te toca a ti sacar la basura."
+  }
+ },
+ {
+  "level": "A2",
+  "expression": "me duele",
+  "sentences": [
+   {
+    "sentence": "___ la cabeza, ¿tienes una aspirina?",
+    "answer": "Me duele",
+    "accepted_answers": [
+     "Me duele"
+    ],
+    "translation": "머리가 아파. 아스피린 있어?"
+   },
+   {
+    "sentence": "Doctor, ___ mucho el estómago.",
+    "answer": "me duele",
+    "accepted_answers": [
+     "me duele"
+    ],
+    "translation": "선생님, 배가 많이 아파요."
+   },
+   {
+    "sentence": "___ los pies de tanto caminar.",
+    "answer": "Me duelen",
+    "accepted_answers": [
+     "Me duelen"
+    ],
+    "translation": "너무 많이 걸어서 발이 아파요."
+   },
+   {
+    "sentence": "Hoy no voy a correr porque ___ la rodilla.",
+    "answer": "me duele",
+    "accepted_answers": [
+     "me duele"
+    ],
+    "translation": "무릎이 아파서 오늘은 달리기하러 안 가요."
+   },
+   {
+    "sentence": "Anoche no dormí porque ___ un diente.",
+    "answer": "me dolía",
+    "accepted_answers": [
+     "me dolía"
+    ],
+    "translation": "어젯밤에 이가 아파서 못 잤어요."
+   },
+   {
+    "sentence": "Si ___ la espalda, pongo un cojín en la silla.",
+    "answer": "me duele",
+    "accepted_answers": [
+     "me duele"
+    ],
+    "translation": "저는 등이 아프면 의자에 쿠션을 놓아요."
+   }
+  ],
+  "compose": {
+   "prompt": "감기에 걸려서 약국에서 증상을 말하는 상황입니다. 'me duele'를 넣어 한 문장을 써 보세요.",
+   "model_answer": "Me duele la garganta desde ayer."
+  }
+ },
+ {
+  "level": "A2",
+  "expression": "prestar",
+  "sentences": [
+   {
+    "sentence": "¿Me ___ tu chaqueta? Tengo frío.",
+    "answer": "prestas",
+    "accepted_answers": [
+     "prestas",
+     "dejas"
+    ],
+    "translation": "네 재킷 좀 빌려줄래? 추워."
+   },
+   {
+    "sentence": "Mi hermana me ___ su bicicleta ayer.",
+    "answer": "prestó",
+    "accepted_answers": [
+     "prestó",
+     "dejó"
+    ],
+    "translation": "어제 언니가 저에게 자전거를 빌려줬어요."
+   },
+   {
+    "sentence": "¿Puedes ___ un paraguas? Está lloviendo.",
+    "answer": "prestarme",
+    "accepted_answers": [
+     "prestarme",
+     "dejarme"
+    ],
+    "translation": "우산 좀 빌려줄 수 있어? 비가 와."
+   },
+   {
+    "sentence": "Nunca le ___ dinero a nadie.",
+    "answer": "presto",
+    "accepted_answers": [
+     "presto",
+     "dejo"
+    ],
+    "translation": "저는 아무에게도 절대 돈을 빌려주지 않아요."
+   },
+   {
+    "sentence": "No me gusta ___ mi ropa, ni a mi hermana.",
+    "answer": "prestar",
+    "accepted_answers": [
+     "prestar",
+     "dejar"
+    ],
+    "translation": "저는 제 옷을 빌려주는 게 싫어요. 언니한테도요."
+   },
+   {
+    "sentence": "El vecino nos ___ su coche cuando lo necesitamos.",
+    "answer": "presta",
+    "accepted_answers": [
+     "presta",
+     "deja"
+    ],
+    "translation": "이웃은 우리가 필요할 때 차를 빌려줘요."
+   }
+  ],
+  "compose": {
+   "prompt": "친구에게 책을 빌려 달라고 부탁하는 상황입니다. 'prestar'를 넣어 한 문장을 써 보세요.",
+   "model_answer": "¿Me prestas ese libro cuando lo termines?"
+  }
+ },
+ {
+  "level": "A2",
+  "expression": "novio",
+  "sentences": [
+   {
+    "sentence": "Mi ___ y yo queremos vivir juntos.",
+    "answer": "novio",
+    "accepted_answers": [
+     "novio"
+    ],
+    "translation": "남자 친구와 저는 같이 살고 싶어요."
+   },
+   {
+    "sentence": "¿Cómo conociste a tu ___?",
+    "answer": "novio",
+    "accepted_answers": [
+     "novio"
+    ],
+    "translation": "남자 친구를 어떻게 만났어?"
+   },
+   {
+    "sentence": "Elena tiene ___, pero sus padres no lo saben.",
+    "answer": "novio",
+    "accepted_answers": [
+     "novio"
+    ],
+    "translation": "엘레나는 남자 친구가 있지만 부모님은 몰라요."
+   },
+   {
+    "sentence": "Este sábado mis padres van a conocer a mi ___.",
+    "answer": "novio",
+    "accepted_answers": [
+     "novio"
+    ],
+    "translation": "이번 토요일에 부모님이 제 남자 친구를 만나실 거예요."
+   },
+   {
+    "sentence": "Sandra y su ___ se conocen desde la escuela.",
+    "answer": "novio",
+    "accepted_answers": [
+     "novio"
+    ],
+    "translation": "산드라와 남자 친구는 학교 다닐 때부터 아는 사이예요."
+   },
+   {
+    "sentence": "Mi primer ___ era muy guapo, pero hablaba poco.",
+    "answer": "novio",
+    "accepted_answers": [
+     "novio"
+    ],
+    "translation": "제 첫 남자 친구는 아주 잘생겼지만 말이 별로 없었어요."
+   }
+  ],
+  "compose": {
+   "prompt": "주말에 남자 친구와 무엇을 할지 말하는 상황입니다. 'novio'를 넣어 한 문장을 써 보세요.",
+   "model_answer": "Voy a cocinar con mi novio este fin de semana."
+  }
+ },
+ {
+  "level": "A2",
+  "expression": "roto",
+  "sentences": [
+   {
+    "sentence": "Esta silla está ___, no te sientes.",
+    "answer": "rota",
+    "accepted_answers": [
+     "rota",
+     "quebrada"
+    ],
+    "translation": "이 의자는 부서졌어. 앉지 마."
+   },
+   {
+    "sentence": "¿Quién dejó este vaso ___ en la mesa?",
+    "answer": "roto",
+    "accepted_answers": [
+     "roto",
+     "quebrado"
+    ],
+    "translation": "누가 이 깨진 컵을 식탁에 뒀어?"
+   },
+   {
+    "sentence": "Tienes los pantalones ___. ¿Te caíste?",
+    "answer": "rotos",
+    "accepted_answers": [
+     "rotos",
+     "rasgados"
+    ],
+    "translation": "네 바지가 찢어졌어. 넘어졌어?"
+   },
+   {
+    "sentence": "El niño llora por su juguete ___.",
+    "answer": "roto",
+    "accepted_answers": [
+     "roto",
+     "quebrado"
+    ],
+    "translation": "아이는 부서진 장난감 때문에 울어요."
+   },
+   {
+    "sentence": "No tires los calcetines ___, los puedo coser.",
+    "answer": "rotos",
+    "accepted_answers": [
+     "rotos"
+    ],
+    "translation": "구멍 난 양말 버리지 마. 내가 꿰맬 수 있어."
+   },
+   {
+    "sentence": "Mis gafas están ___ y no veo nada.",
+    "answer": "rotas",
+    "accepted_answers": [
+     "rotas",
+     "quebradas"
+    ],
+    "translation": "제 안경이 부서져서 아무것도 안 보여요."
+   }
+  ],
+  "compose": {
+   "prompt": "옷 가게에서 산 셔츠가 찢어져 있어 직원에게 말하는 상황입니다. 'roto'를 넣어 한 문장을 써 보세요.",
+   "model_answer": "Compré esta camisa ayer, pero está rota."
+  }
+ },
+ {
+  "level": "A2",
+  "expression": "encantar",
+  "sentences": [
+   {
+    "sentence": "Me ___ tu vestido nuevo.",
+    "answer": "encanta",
+    "accepted_answers": [
+     "encanta",
+     "fascina",
+     "gusta mucho"
+    ],
+    "translation": "네 새 원피스 정말 마음에 들어."
+   },
+   {
+    "sentence": "A mi hija le gustan los gatos, pero le ___ los perros.",
+    "answer": "encantan",
+    "accepted_answers": [
+     "encantan",
+     "fascinan"
+    ],
+    "translation": "딸은 고양이도 좋아하지만 개를 정말 좋아해요."
+   },
+   {
+    "sentence": "¡Nos ___ la cena! Gracias por todo.",
+    "answer": "encantó",
+    "accepted_answers": [
+     "encantó",
+     "ha encantado",
+     "fascinó",
+     "gustó mucho"
+    ],
+    "translation": "저녁 식사 정말 좋았어요! 여러 가지로 고마워요."
+   },
+   {
+    "sentence": "¿Solo te gusta cocinar? ¡A mí me ___!",
+    "answer": "encanta",
+    "accepted_answers": [
+     "encanta",
+     "fascina"
+    ],
+    "translation": "요리를 그냥 좋아하는 정도야? 나는 정말 좋아해!"
+   },
+   {
+    "sentence": "Vi el apartamento y me ___, pero es carísimo.",
+    "answer": "encantó",
+    "accepted_answers": [
+     "encantó",
+     "fascinó",
+     "gustó mucho"
+    ],
+    "translation": "아파트를 보고 정말 마음에 들었지만 너무 비싸요."
+   },
+   {
+    "sentence": "Mira esta serie, te va a ___.",
+    "answer": "encantar",
+    "accepted_answers": [
+     "encantar",
+     "fascinar",
+     "gustar mucho"
+    ],
+    "translation": "이 드라마 봐. 네 마음에 쏙 들 거야."
+   }
+  ],
+  "compose": {
+   "prompt": "친구에게 자기가 아주 좋아하는 계절을 말하는 상황입니다. 'encantar'를 넣어 한 문장을 써 보세요.",
+   "model_answer": "Me encanta el otoño porque no hace calor."
+  }
+ },
+ {
+  "level": "A2",
+  "expression": "pronto",
+  "sentences": [
+   {
+    "sentence": "Tranquila, tu madre va a llegar ___.",
+    "answer": "pronto",
+    "accepted_answers": [
+     "pronto",
+     "enseguida"
+    ],
+    "translation": "안심해. 네 엄마가 곧 오실 거야."
+   },
+   {
+    "sentence": "Mi hermana va a tener un bebé muy ___.",
+    "answer": "pronto",
+    "accepted_answers": [
+     "pronto"
+    ],
+    "translation": "언니는 이제 곧 아기를 낳아요."
+   },
+   {
+    "sentence": "Te echo de menos, espero verte ___.",
+    "answer": "pronto",
+    "accepted_answers": [
+     "pronto"
+    ],
+    "translation": "보고 싶어. 곧 만나면 좋겠어."
+   },
+   {
+    "sentence": "¿Vas a volver ___ a Corea?",
+    "answer": "pronto",
+    "accepted_answers": [
+     "pronto"
+    ],
+    "translation": "너 곧 한국에 돌아올 거야?"
+   },
+   {
+    "sentence": "___ empiezan las vacaciones y no tengo planes.",
+    "answer": "Pronto",
+    "accepted_answers": [
+     "Pronto"
+    ],
+    "translation": "곧 휴가가 시작되는데 저는 아무 계획이 없어요."
+   },
+   {
+    "sentence": "Toma esta medicina y ___ vas a estar bien.",
+    "answer": "pronto",
+    "accepted_answers": [
+     "pronto",
+     "enseguida"
+    ],
+    "translation": "이 약을 먹으면 곧 괜찮아질 거야."
+   }
+  ],
+  "compose": {
+   "prompt": "멀리 사는 친구에게 곧 놀러 가겠다고 메시지를 쓰는 상황입니다. 'pronto'를 넣어 한 문장을 써 보세요.",
+   "model_answer": "Voy a visitarte muy pronto."
+  }
+ },
+ {
+  "level": "A2",
+  "expression": "quedar bien",
+  "sentences": [
+   {
+    "sentence": "Ese color te ___.",
+    "answer": "queda bien",
+    "accepted_answers": [
+     "queda bien",
+     "sienta bien",
+     "va bien"
+    ],
+    "translation": "그 색은 너한테 잘 어울려."
+   },
+   {
+    "sentence": "¿Me ___ este sombrero?",
+    "answer": "queda bien",
+    "accepted_answers": [
+     "queda bien",
+     "sienta bien",
+     "va bien"
+    ],
+    "translation": "이 모자 나한테 잘 어울려?"
+   },
+   {
+    "sentence": "Las gafas nuevas le ___ a tu padre.",
+    "answer": "quedan bien",
+    "accepted_answers": [
+     "quedan bien",
+     "sientan bien",
+     "van bien"
+    ],
+    "translation": "새 안경이 너희 아버지께 잘 어울려."
+   },
+   {
+    "sentence": "Estos pantalones no me ___, parezco mi abuelo.",
+    "answer": "quedan bien",
+    "accepted_answers": [
+     "quedan bien",
+     "sientan bien",
+     "van bien"
+    ],
+    "translation": "이 바지는 저한테 안 어울려요. 꼭 우리 할아버지 같아요."
+   },
+   {
+    "sentence": "A Luis el traje le ___, pero era carísimo.",
+    "answer": "quedaba bien",
+    "accepted_answers": [
+     "quedaba bien",
+     "sentaba bien",
+     "iba bien"
+    ],
+    "translation": "그 양복은 루이스에게 잘 어울렸지만 너무 비쌌어요."
+   },
+   {
+    "sentence": "Pruébate la falda roja, te va a ___.",
+    "answer": "quedar bien",
+    "accepted_answers": [
+     "quedar bien",
+     "sentar bien"
+    ],
+    "translation": "빨간 치마 입어 봐. 너한테 잘 어울릴 거야."
+   }
+  ],
+  "compose": {
+   "prompt": "새 머리 모양을 한 친구를 칭찬하는 상황입니다. 'quedar bien'을 넣어 한 문장을 써 보세요.",
+   "model_answer": "El pelo corto te queda bien."
+  }
+ },
+ {
+  "level": "A2",
+  "expression": "casarse",
+  "sentences": [
+   {
+    "sentence": "Mi hermana ___ en junio.",
+    "answer": "se casa",
+    "accepted_answers": [
+     "se casa",
+     "se va a casar"
+    ],
+    "translation": "언니는 6월에 결혼해요."
+   },
+   {
+    "sentence": "¿Quieres ___ conmigo?",
+    "answer": "casarte",
+    "accepted_answers": [
+     "casarte"
+    ],
+    "translation": "나랑 결혼해 줄래?"
+   },
+   {
+    "sentence": "Mis padres ___ hace treinta años.",
+    "answer": "se casaron",
+    "accepted_answers": [
+     "se casaron"
+    ],
+    "translation": "부모님은 30년 전에 결혼하셨어요."
+   },
+   {
+    "sentence": "No quiero ___, estoy bien así.",
+    "answer": "casarme",
+    "accepted_answers": [
+     "casarme"
+    ],
+    "translation": "저는 결혼하고 싶지 않아요. 지금 이대로 좋아요."
+   },
+   {
+    "sentence": "¿Cuántos años tenías cuando ___?",
+    "answer": "te casaste",
+    "accepted_answers": [
+     "te casaste"
+    ],
+    "translation": "결혼했을 때 몇 살이었어?"
+   },
+   {
+    "sentence": "Vamos a ___ en la playa, con pocos amigos.",
+    "answer": "casarnos",
+    "accepted_answers": [
+     "casarnos"
+    ],
+    "translation": "우리는 친구 몇 명만 불러서 해변에서 결혼할 거예요."
+   }
+  ],
+  "compose": {
+   "prompt": "친한 친구에게 내년에 결혼한다고 알리는 상황입니다. 'casarse'를 넣어 한 문장을 써 보세요.",
+   "model_answer": "Pablo y yo nos casamos el año que viene."
+  }
+ },
+ {
+  "level": "A2",
+  "expression": "nervioso",
+  "sentences": [
+   {
+    "sentence": "Estoy ___ por la entrevista de mañana.",
+    "answer": "nervioso",
+    "accepted_answers": [
+     "nervioso",
+     "nerviosa"
+    ],
+    "translation": "내일 면접 때문에 긴장돼요."
+   },
+   {
+    "sentence": "La novia estaba muy ___ antes de la boda.",
+    "answer": "nerviosa",
+    "accepted_answers": [
+     "nerviosa"
+    ],
+    "translation": "신부는 결혼식 전에 몹시 긴장했어요."
+   },
+   {
+    "sentence": "No te pongas ___, solo es una cena.",
+    "answer": "nervioso",
+    "accepted_answers": [
+     "nervioso",
+     "nerviosa"
+    ],
+    "translation": "긴장하지 마. 그냥 저녁 식사일 뿐이야."
+   },
+   {
+    "sentence": "Cuando Ana está ___, habla muy rápido.",
+    "answer": "nerviosa",
+    "accepted_answers": [
+     "nerviosa"
+    ],
+    "translation": "아나는 긴장하면 말을 아주 빨리 해요."
+   },
+   {
+    "sentence": "¿Por qué los niños están tan ___? ¿Hay un examen?",
+    "answer": "nerviosos",
+    "accepted_answers": [
+     "nerviosos"
+    ],
+    "translation": "아이들이 왜 저렇게 긴장했어? 시험 있어?"
+   },
+   {
+    "sentence": "Mi perro se pone ___ con los ruidos fuertes.",
+    "answer": "nervioso",
+    "accepted_answers": [
+     "nervioso"
+    ],
+    "translation": "우리 개는 큰 소리가 나면 불안해해요."
+   }
+  ],
+  "compose": {
+   "prompt": "여자 친구의 부모님을 처음 만나기 전에 기분을 말하는 상황입니다. 'nervioso'를 넣어 한 문장을 써 보세요.",
+   "model_answer": "Hoy conozco a sus padres y estoy muy nervioso."
+  }
+ },
+ {
+  "level": "A2",
+  "expression": "hacer la cama",
+  "sentences": [
+   {
+    "sentence": "¿Ya ___?",
+    "answer": "hiciste la cama",
+    "accepted_answers": [
+     "hiciste la cama",
+     "has hecho la cama",
+     "tendiste la cama"
+    ],
+    "translation": "이부자리 벌써 정리했어?"
+   },
+   {
+    "sentence": "___ todas las mañanas.",
+    "answer": "Hago la cama",
+    "accepted_answers": [
+     "Hago la cama",
+     "Tiendo la cama"
+    ],
+    "translation": "저는 매일 아침 이부자리를 정리해요."
+   },
+   {
+    "sentence": "Hijo, ___ antes de ir a la escuela.",
+    "answer": "haz la cama",
+    "accepted_answers": [
+     "haz la cama",
+     "hacé la cama",
+     "tiende la cama",
+     "tendé la cama"
+    ],
+    "translation": "얘야, 학교 가기 전에 이부자리를 정리해."
+   },
+   {
+    "sentence": "Mi marido nunca ___, siempre me toca a mí.",
+    "answer": "hace la cama",
+    "accepted_answers": [
+     "hace la cama",
+     "tiende la cama"
+    ],
+    "translation": "남편은 절대 이부자리를 정리하지 않아서 늘 제 차례예요."
+   },
+   {
+    "sentence": "Salí tarde y no tuve tiempo de ___.",
+    "answer": "hacer la cama",
+    "accepted_answers": [
+     "hacer la cama",
+     "tender la cama"
+    ],
+    "translation": "늦게 나오느라 이부자리를 정리할 시간이 없었어요."
+   },
+   {
+    "sentence": "Papá está ___ con sábanas limpias.",
+    "answer": "haciendo la cama",
+    "accepted_answers": [
+     "haciendo la cama",
+     "tendiendo la cama"
+    ],
+    "translation": "아빠가 깨끗한 시트로 이부자리를 정리하고 계세요."
+   }
+  ],
+  "compose": {
+   "prompt": "아침에 일어나서 가장 먼저 무엇을 하는지 말하는 상황입니다. 'hacer la cama'를 넣어 한 문장을 써 보세요.",
+   "model_answer": "Primero hago la cama y luego desayuno."
+  }
+ },
+ {
+  "level": "A2",
+  "expression": "mueble",
+  "sentences": [
+   {
+    "sentence": "Este ___ es demasiado grande para la sala.",
+    "answer": "mueble",
+    "accepted_answers": [
+     "mueble"
+    ],
+    "translation": "이 가구는 거실에 두기에는 너무 커요."
+   },
+   {
+    "sentence": "Compramos ___ de segunda mano para el apartamento.",
+    "answer": "muebles",
+    "accepted_answers": [
+     "muebles"
+    ],
+    "translation": "우리는 아파트에 놓을 중고 가구를 샀어요."
+   },
+   {
+    "sentence": "¿Me ayudas a mover este ___? Pesa mucho.",
+    "answer": "mueble",
+    "accepted_answers": [
+     "mueble"
+    ],
+    "translation": "이 가구 옮기는 것 좀 도와줄래? 많이 무거워."
+   },
+   {
+    "sentence": "La casa ya tiene ___, solo necesitas tu ropa.",
+    "answer": "muebles",
+    "accepted_answers": [
+     "muebles"
+    ],
+    "translation": "그 집에는 이미 가구가 있어서 네 옷만 있으면 돼."
+   },
+   {
+    "sentence": "Mi abuelo hacía mesas y otros ___ de madera.",
+    "answer": "muebles",
+    "accepted_answers": [
+     "muebles"
+    ],
+    "translation": "할아버지는 탁자와 다른 나무 가구를 만드셨어요."
+   },
+   {
+    "sentence": "No pongas tantos ___ en un cuarto tan pequeño.",
+    "answer": "muebles",
+    "accepted_answers": [
+     "muebles"
+    ],
+    "translation": "그렇게 작은 방에 가구를 너무 많이 놓지 마."
+   }
+  ],
+  "compose": {
+   "prompt": "이사한 뒤 거실에 놓을 가구가 필요하다고 말하는 상황입니다. 'mueble'를 넣어 한 문장을 써 보세요.",
+   "model_answer": "Necesitamos algunos muebles para la sala."
+  }
+ },
+ {
+  "level": "A2",
+  "expression": "pasarlo bien",
+  "sentences": [
+   {
+    "sentence": "Anoche ___ en casa de Luis.",
+    "answer": "lo pasamos bien",
+    "accepted_answers": [
+     "lo pasamos bien",
+     "la pasamos bien",
+     "nos divertimos"
+    ],
+    "translation": "어젯밤에 우리는 루이스네 집에서 즐거운 시간을 보냈어요."
+   },
+   {
+    "sentence": "¡___ en la playa, chicos!",
+    "answer": "Pásenlo bien",
+    "accepted_answers": [
+     "Pásenlo bien",
+     "Pásenla bien",
+     "Diviértanse",
+     "Disfruten"
+    ],
+    "translation": "얘들아, 해변에서 즐거운 시간 보내!"
+   },
+   {
+    "sentence": "Siempre ___ con mis primos.",
+    "answer": "lo paso bien",
+    "accepted_answers": [
+     "lo paso bien",
+     "la paso bien",
+     "me divierto"
+    ],
+    "translation": "저는 사촌들과 있으면 늘 즐거워요."
+   },
+   {
+    "sentence": "¿Los niños ___ ayer en el zoo?",
+    "answer": "lo pasaron bien",
+    "accepted_answers": [
+     "lo pasaron bien",
+     "la pasaron bien",
+     "se divirtieron"
+    ],
+    "translation": "어제 아이들은 동물원에서 즐거운 시간을 보냈어요?"
+   },
+   {
+    "sentence": "Ven con nosotros, vamos a ___.",
+    "answer": "pasarlo bien",
+    "accepted_answers": [
+     "pasarlo bien",
+     "pasarla bien",
+     "divertirnos"
+    ],
+    "translation": "우리랑 같이 가자. 재미있을 거야."
+   },
+   {
+    "sentence": "No hace falta mucho dinero para ___.",
+    "answer": "pasarlo bien",
+    "accepted_answers": [
+     "pasarlo bien",
+     "pasarla bien",
+     "divertirse"
+    ],
+    "translation": "즐거운 시간을 보내는 데 많은 돈은 필요 없어요."
+   }
+  ],
+  "compose": {
+   "prompt": "파티에 초대해 준 친구에게 고맙다고 인사하는 상황입니다. 'pasarlo bien'을 넣어 한 문장을 써 보세요.",
+   "model_answer": "Gracias por invitarme, lo pasé muy bien."
+  }
+ },
+ {
+  "level": "B1",
+  "expression": "quedar en",
+  "sentences": [
+   {
+    "sentence": "___ vernos a las ocho delante del cine.",
+    "answer": "Quedamos en",
+    "accepted_answers": [
+     "Quedamos en",
+     "Quedamos de",
+     "Hemos quedado en",
+     "Acordamos"
+    ],
+    "translation": "우리는 여덟 시에 극장 앞에서 만나기로 했어요."
+   },
+   {
+    "sentence": "¿No ___ que tú comprabas las bebidas?",
+    "answer": "quedamos en",
+    "accepted_answers": [
+     "quedamos en",
+     "habíamos quedado en",
+     "hemos quedado en",
+     "acordamos"
+    ],
+    "translation": "음료수는 네가 사기로 하지 않았어?"
+   },
+   {
+    "sentence": "Marcos ___ llamarme, pero todavía no sé nada de él.",
+    "answer": "quedó en",
+    "accepted_answers": [
+     "quedó en",
+     "quedó de",
+     "prometió"
+    ],
+    "translation": "마르코스가 나한테 전화하기로 했는데 아직 아무 소식이 없어."
+   },
+   {
+    "sentence": "Mis hermanos ___ turnarse para cuidar a mamá.",
+    "answer": "quedaron en",
+    "accepted_answers": [
+     "quedaron en",
+     "quedaron de",
+     "acordaron"
+    ],
+    "translation": "형제들은 돌아가며 엄마를 돌보기로 했어요."
+   },
+   {
+    "sentence": "Entonces, ¿___ que cada uno paga lo suyo?",
+    "answer": "quedamos en",
+    "accepted_answers": [
+     "quedamos en"
+    ],
+    "translation": "그럼 각자 자기 것을 내기로 한 거지?"
+   },
+   {
+    "sentence": "Ana y yo ___ no volver a hablar del tema.",
+    "answer": "quedamos en",
+    "accepted_answers": [
+     "quedamos en",
+     "quedamos de",
+     "hemos quedado en",
+     "acordamos"
+    ],
+    "translation": "아나와 저는 그 얘기를 다시 꺼내지 않기로 했어요."
+   }
+  ],
+  "compose": {
+   "prompt": "친구와 토요일에 만나기로 했다고 가족에게 말하는 상황입니다. 'quedar en'을 넣어 한 문장을 써 보세요.",
+   "model_answer": "Lucía y yo quedamos en ir juntas al mercado el sábado."
+  }
+ },
+ {
+  "level": "B1",
+  "expression": "disculparse",
+  "sentences": [
+   {
+    "sentence": "Luis ___ con todos por llegar tarde a la cena.",
+    "answer": "se disculpó",
+    "accepted_answers": [
+     "se disculpó",
+     "se ha disculpado"
+    ],
+    "translation": "루이스는 저녁 식사에 늦은 것을 모두에게 사과했어요."
+   },
+   {
+    "sentence": "Creo que deberías ___ con tu hermana.",
+    "answer": "disculparte",
+    "accepted_answers": [
+     "disculparte"
+    ],
+    "translation": "네가 언니한테 사과해야 할 것 같아."
+   },
+   {
+    "sentence": "No tienes que ___, no fue culpa tuya.",
+    "answer": "disculparte",
+    "accepted_answers": [
+     "disculparte",
+     "pedir perdón",
+     "pedir disculpas"
+    ],
+    "translation": "사과할 필요 없어. 네 잘못이 아니었어."
+   },
+   {
+    "sentence": "Ya ___ tres veces, ¿qué más quieres?",
+    "answer": "me disculpé",
+    "accepted_answers": [
+     "me disculpé",
+     "me he disculpado",
+     "pedí perdón",
+     "pedí disculpas"
+    ],
+    "translation": "벌써 세 번이나 사과했잖아. 뭘 더 바라?"
+   },
+   {
+    "sentence": "Si el vecino no ___ conmigo, no vuelvo a saludarlo.",
+    "answer": "se disculpa",
+    "accepted_answers": [
+     "se disculpa"
+    ],
+    "translation": "이웃이 저한테 사과하지 않으면 다시는 인사 안 할 거예요."
+   },
+   {
+    "sentence": "Queremos ___ con ustedes por el ruido de anoche.",
+    "answer": "disculparnos",
+    "accepted_answers": [
+     "disculparnos"
+    ],
+    "translation": "어젯밤 소음에 대해 여러분께 사과드리고 싶습니다."
+   }
+  ],
+  "compose": {
+   "prompt": "약속을 잊어버린 친구가 사과했는지 다른 친구에게 말하는 상황입니다. 'disculparse'를 넣어 한 문장을 써 보세요.",
+   "model_answer": "Marta se disculpó por olvidar nuestra cita."
+  }
+ },
+ {
+  "level": "B1",
+  "expression": "pareja",
+  "sentences": [
+   {
+    "sentence": "Mis tíos hacen muy buena ___.",
+    "answer": "pareja",
+    "accepted_answers": [
+     "pareja"
+    ],
+    "translation": "삼촌과 숙모는 아주 잘 어울리는 한 쌍이에요."
+   },
+   {
+    "sentence": "¿Vas a ir a la boda con tu ___ o solo?",
+    "answer": "pareja",
+    "accepted_answers": [
+     "pareja",
+     "novia",
+     "novio"
+    ],
+    "translation": "그 결혼식에 연인이랑 갈 거야, 아니면 혼자 갈 거야?"
+   },
+   {
+    "sentence": "Una ___ joven se mudó al piso de arriba.",
+    "answer": "pareja",
+    "accepted_answers": [
+     "pareja"
+    ],
+    "translation": "젊은 커플이 위층으로 이사 왔어요."
+   },
+   {
+    "sentence": "Llevan diez años juntos y siguen siendo una ___ feliz.",
+    "answer": "pareja",
+    "accepted_answers": [
+     "pareja"
+    ],
+    "translation": "두 사람은 10년째 함께 지내는데 여전히 행복한 커플이에요."
+   },
+   {
+    "sentence": "En la mesa de al lado, una ___ discutía en voz baja.",
+    "answer": "pareja",
+    "accepted_answers": [
+     "pareja"
+    ],
+    "translation": "옆 테이블에서 한 커플이 작은 소리로 말다툼하고 있었어요."
+   },
+   {
+    "sentence": "No le mientas nunca a tu ___, tarde o temprano se entera.",
+    "answer": "pareja",
+    "accepted_answers": [
+     "pareja",
+     "novia",
+     "novio"
+    ],
+    "translation": "연인에게 절대 거짓말하지 마. 언젠가는 알게 돼."
+   }
+  ],
+  "compose": {
+   "prompt": "친구 두 사람이 잘 어울리는 커플이라고 말하는 상황입니다. 'pareja'를 넣어 한 문장을 써 보세요.",
+   "model_answer": "Creo que Eva y Mario son la pareja perfecta."
+  }
+ },
+ {
+  "level": "B1",
+  "expression": "harto",
+  "sentences": [
+   {
+    "sentence": "Estoy ___ de lavar los platos todos los días.",
+    "answer": "harto",
+    "accepted_answers": [
+     "harto",
+     "harta",
+     "cansado",
+     "cansada"
+    ],
+    "translation": "매일 설거지하는 거 지긋지긋해요."
+   },
+   {
+    "sentence": "Mi madre está ___ de repetirnos siempre lo mismo.",
+    "answer": "harta",
+    "accepted_answers": [
+     "harta",
+     "cansada"
+    ],
+    "translation": "엄마는 우리에게 늘 같은 말을 되풀이하는 데 질리셨어요."
+   },
+   {
+    "sentence": "Los vecinos están ___ del ruido de la obra.",
+    "answer": "hartos",
+    "accepted_answers": [
+     "hartos",
+     "cansados"
+    ],
+    "translation": "이웃들은 공사 소음에 질렸어요."
+   },
+   {
+    "sentence": "Papá, ¿no estás ___ de comer siempre en el mismo sitio?",
+    "answer": "harto",
+    "accepted_answers": [
+     "harto",
+     "cansado"
+    ],
+    "translation": "아빠, 늘 같은 곳에서 드시는 거 질리지 않으세요?"
+   },
+   {
+    "sentence": "Carla dejó el trabajo porque estaba ___ de su jefe.",
+    "answer": "harta",
+    "accepted_answers": [
+     "harta",
+     "cansada"
+    ],
+    "translation": "카를라는 상사가 지긋지긋해서 일을 그만뒀어요."
+   },
+   {
+    "sentence": "¡Me tienes ___ con tus excusas!",
+    "answer": "harto",
+    "accepted_answers": [
+     "harto",
+     "harta",
+     "cansado",
+     "cansada"
+    ],
+    "translation": "네 변명 때문에 아주 지긋지긋해!"
+   }
+  ],
+  "compose": {
+   "prompt": "며칠째 계속 비가 와서 불평하는 상황입니다. 'harto'를 넣어 한 문장을 써 보세요.",
+   "model_answer": "Estoy harta de tanta lluvia, quiero ver el sol."
+  }
+ },
+ {
+  "level": "B1",
+  "expression": "dar igual",
+  "sentences": [
+   {
+    "sentence": "Pizza o pasta, me ___.",
+    "answer": "da igual",
+    "accepted_answers": [
+     "da igual",
+     "da lo mismo"
+    ],
+    "translation": "피자든 파스타든 난 상관없어."
+   },
+   {
+    "sentence": "A Marta le ___ la moda, solo quiere estar cómoda.",
+    "answer": "da igual",
+    "accepted_answers": [
+     "da igual",
+     "da lo mismo"
+    ],
+    "translation": "마르타는 유행은 상관하지 않고 그저 편하기만 하면 돼요."
+   },
+   {
+    "sentence": "¿De verdad te ___ lo que piensen tus padres?",
+    "answer": "da igual",
+    "accepted_answers": [
+     "da igual",
+     "da lo mismo"
+    ],
+    "translation": "부모님이 어떻게 생각하시든 정말 상관없어?"
+   },
+   {
+    "sentence": "Nos ___ el frío, queríamos ver la nieve.",
+    "answer": "daba igual",
+    "accepted_answers": [
+     "daba igual",
+     "daba lo mismo"
+    ],
+    "translation": "우리는 추위는 상관없었어요. 눈이 보고 싶었거든요."
+   },
+   {
+    "sentence": "No me digas que te ___, sé que estás triste.",
+    "answer": "da igual",
+    "accepted_answers": [
+     "da igual",
+     "da lo mismo"
+    ],
+    "translation": "상관없다고 하지 마. 네가 슬픈 거 알아."
+   },
+   {
+    "sentence": "Si a ustedes les ___, prefiero el asiento de la ventana.",
+    "answer": "da igual",
+    "accepted_answers": [
+     "da igual",
+     "da lo mismo"
+    ],
+    "translation": "여러분이 상관없으시면 저는 창가 자리가 더 좋아요."
+   }
+  ],
+  "compose": {
+   "prompt": "저녁 시간을 정하는데 언제든 괜찮다고 답하는 상황입니다. 'dar igual'을 넣어 한 문장을 써 보세요.",
+   "model_answer": "Me da igual cenar a las siete o a las nueve."
+  }
+ },
+ {
+  "level": "B1",
+  "expression": "confiar",
+  "sentences": [
+   {
+    "sentence": "Puedes ___ en mí, no se lo diré a nadie.",
+    "answer": "confiar",
+    "accepted_answers": [
+     "confiar"
+    ],
+    "translation": "날 믿어도 돼. 아무한테도 말 안 할게."
+   },
+   {
+    "sentence": "Mi abuela no ___ en los bancos y guarda el dinero en casa.",
+    "answer": "confía",
+    "accepted_answers": [
+     "confía"
+    ],
+    "translation": "할머니는 은행을 믿지 않으셔서 돈을 집에 보관하세요."
+   },
+   {
+    "sentence": "¿Por qué no ___ en tu propio hijo?",
+    "answer": "confías",
+    "accepted_answers": [
+     "confías"
+    ],
+    "translation": "왜 네 아들을 믿지 않아?"
+   },
+   {
+    "sentence": "Mis padres siempre ___ en mí.",
+    "answer": "confiaron",
+    "accepted_answers": [
+     "confiaron",
+     "confiaban",
+     "han confiado",
+     "creyeron"
+    ],
+    "translation": "부모님은 늘 저를 믿어 주셨어요."
+   },
+   {
+    "sentence": "___ un poco más en ti misma, Julia.",
+    "answer": "Confía",
+    "accepted_answers": [
+     "Confía",
+     "Cree"
+    ],
+    "translation": "훌리아, 너 자신을 좀 더 믿어."
+   },
+   {
+    "sentence": "Solo le dejo las llaves a alguien en quien ___.",
+    "answer": "confío",
+    "accepted_answers": [
+     "confío"
+    ],
+    "translation": "저는 신뢰하는 사람에게만 열쇠를 맡겨요."
+   }
+  ],
+  "compose": {
+   "prompt": "비밀을 털어놓은 친구에게 말하지 않겠다고 안심시키는 상황입니다. 'confiar'를 넣어 한 문장을 써 보세요.",
+   "model_answer": "Gracias por confiar en mí, tu secreto está seguro."
+  }
+ },
+ {
+  "level": "B1",
+  "expression": "echar una mano",
+  "sentences": [
+   {
+    "sentence": "¿Me ___ con estas cajas?",
+    "answer": "echas una mano",
+    "accepted_answers": [
+     "echas una mano",
+     "das una mano",
+     "ayudas"
+    ],
+    "translation": "이 상자들 좀 도와줄래?"
+   },
+   {
+    "sentence": "Mis amigos me ___ con la mudanza.",
+    "answer": "echaron una mano",
+    "accepted_answers": [
+     "echaron una mano",
+     "dieron una mano",
+     "ayudaron"
+    ],
+    "translation": "친구들이 제 이사를 도와줬어요."
+   },
+   {
+    "sentence": "Si necesitas algo, te puedo ___.",
+    "answer": "echar una mano",
+    "accepted_answers": [
+     "echar una mano",
+     "dar una mano",
+     "ayudar"
+    ],
+    "translation": "필요한 게 있으면 내가 도와줄 수 있어."
+   },
+   {
+    "sentence": "Nadie le ___ a mi madre en la cocina.",
+    "answer": "echa una mano",
+    "accepted_answers": [
+     "echa una mano",
+     "da una mano",
+     "ayuda"
+    ],
+    "translation": "아무도 부엌일을 하는 엄마를 도와주지 않아요."
+   },
+   {
+    "sentence": "Mi suegro siempre está dispuesto a ___.",
+    "answer": "echar una mano",
+    "accepted_answers": [
+     "echar una mano",
+     "dar una mano",
+     "ayudar"
+    ],
+    "translation": "장인어른은 언제나 기꺼이 도와주려고 하세요."
+   },
+   {
+    "sentence": "___, que esta mesa pesa mucho.",
+    "answer": "Échame una mano",
+    "accepted_answers": [
+     "Échame una mano",
+     "Dame una mano",
+     "Ayúdame"
+    ],
+    "translation": "나 좀 도와줘. 이 탁자 정말 무거워."
+   }
+  ],
+  "compose": {
+   "prompt": "파티 준비로 바쁜 친구에게 도와주겠다고 하는 상황입니다. 'echar una mano'를 넣어 한 문장을 써 보세요.",
+   "model_answer": "¿Quieres que te eche una mano con la comida?"
+  }
+ },
+ {
+  "level": "B1",
+  "expression": "pelea",
+  "sentences": [
+   {
+    "sentence": "Tuvieron una ___ y ya no se hablan.",
+    "answer": "pelea",
+    "accepted_answers": [
+     "pelea",
+     "discusión",
+     "riña"
+    ],
+    "translation": "두 사람은 다툰 뒤로 이제 서로 말을 안 해요."
+   },
+   {
+    "sentence": "¿Quién separó a los chicos en la ___ de ayer?",
+    "answer": "pelea",
+    "accepted_answers": [
+     "pelea",
+     "riña"
+    ],
+    "translation": "어제 싸움에서 누가 그 아이들을 떼어 놓았어요?"
+   },
+   {
+    "sentence": "Mi hijo perdió un diente en una ___ en el colegio.",
+    "answer": "pelea",
+    "accepted_answers": [
+     "pelea",
+     "riña"
+    ],
+    "translation": "아들은 학교에서 싸우다가 이가 하나 빠졌어요."
+   },
+   {
+    "sentence": "Después de cada ___, él prepara la cena.",
+    "answer": "pelea",
+    "accepted_answers": [
+     "pelea",
+     "discusión",
+     "riña"
+    ],
+    "translation": "싸우고 나면 매번 그가 저녁을 차려요."
+   },
+   {
+    "sentence": "La ___ de los gatos en el tejado me despertó anoche.",
+    "answer": "pelea",
+    "accepted_answers": [
+     "pelea",
+     "riña"
+    ],
+    "translation": "어젯밤 지붕에서 벌어진 고양이들 싸움에 잠이 깼어요."
+   },
+   {
+    "sentence": "No quiero otra ___ por culpa del dinero.",
+    "answer": "pelea",
+    "accepted_answers": [
+     "pelea",
+     "discusión",
+     "riña"
+    ],
+    "translation": "돈 때문에 또 싸우고 싶지 않아."
+   }
+  ],
+  "compose": {
+   "prompt": "남매가 텔레비전 때문에 자주 다툰다고 말하는 상황입니다. 'pelea'를 넣어 한 문장을 써 보세요.",
+   "model_answer": "En mi casa siempre hay peleas por la televisión."
+  }
+ },
+ {
+  "level": "B1",
+  "expression": "arreglar",
+  "sentences": [
+   {
+    "sentence": "¿Sabes ___ una bicicleta?",
+    "answer": "arreglar",
+    "accepted_answers": [
+     "arreglar",
+     "reparar"
+    ],
+    "translation": "너 자전거 고칠 줄 알아?"
+   },
+   {
+    "sentence": "Mi padre ___ la lavadora con ayuda de internet.",
+    "answer": "arregló",
+    "accepted_answers": [
+     "arregló",
+     "reparó"
+    ],
+    "translation": "아버지는 인터넷의 도움을 받아 세탁기를 고치셨어요."
+   },
+   {
+    "sentence": "Tengo que ___ mi cuarto antes de que llegue mi suegra.",
+    "answer": "arreglar",
+    "accepted_answers": [
+     "arreglar",
+     "ordenar",
+     "recoger"
+    ],
+    "translation": "시어머니가 오시기 전에 방을 정리해야 해요."
+   },
+   {
+    "sentence": "Este reloj ya no se puede ___.",
+    "answer": "arreglar",
+    "accepted_answers": [
+     "arreglar",
+     "reparar"
+    ],
+    "translation": "이 시계는 이제 고칠 수 없어요."
+   },
+   {
+    "sentence": "Hace un mes que nadie ___ el ascensor.",
+    "answer": "arregla",
+    "accepted_answers": [
+     "arregla",
+     "repara"
+    ],
+    "translation": "한 달째 아무도 엘리베이터를 고치지 않고 있어요."
+   },
+   {
+    "sentence": "Ya ___ la puerta, ahora cierra perfectamente.",
+    "answer": "arreglé",
+    "accepted_answers": [
+     "arreglé",
+     "reparé",
+     "he arreglado"
+    ],
+    "translation": "문 다 고쳤어. 이제 완벽하게 닫혀."
+   }
+  ],
+  "compose": {
+   "prompt": "집주인에게 고장 난 샤워기를 고쳐 달라고 하는 상황입니다. 'arreglar'를 넣어 한 문장을 써 보세요.",
+   "model_answer": "¿Podría arreglar la ducha esta semana, por favor?"
+  }
+ },
+ {
+  "level": "B1",
+  "expression": "celoso",
+  "sentences": [
+   {
+    "sentence": "Mi novio se pone ___ cuando salgo con mis amigos.",
+    "answer": "celoso",
+    "accepted_answers": [
+     "celoso"
+    ],
+    "translation": "남자 친구는 내가 친구들과 놀러 가면 질투해요."
+   },
+   {
+    "sentence": "El niño está ___ de su hermana recién nacida.",
+    "answer": "celoso",
+    "accepted_answers": [
+     "celoso"
+    ],
+    "translation": "아이는 갓 태어난 여동생을 질투해요."
+   },
+   {
+    "sentence": "¿Estás ___ porque bailé con ella?",
+    "answer": "celoso",
+    "accepted_answers": [
+     "celoso",
+     "celosa"
+    ],
+    "translation": "내가 그 여자랑 춤춰서 질투하는 거야?"
+   },
+   {
+    "sentence": "Marta es tan ___ que le revisa el teléfono a su marido.",
+    "answer": "celosa",
+    "accepted_answers": [
+     "celosa"
+    ],
+    "translation": "마르타는 질투가 어찌나 심한지 남편의 전화기를 뒤져 봐요."
+   },
+   {
+    "sentence": "Los dos gatos están ___ del perro nuevo.",
+    "answer": "celosos",
+    "accepted_answers": [
+     "celosos"
+    ],
+    "translation": "고양이 두 마리가 새로 온 개를 질투해요."
+   },
+   {
+    "sentence": "Nunca he sido ___, confío en mi pareja.",
+    "answer": "celoso",
+    "accepted_answers": [
+     "celoso",
+     "celosa"
+    ],
+    "translation": "저는 질투심이 많았던 적이 없어요. 제 연인을 믿거든요."
+   }
+  ],
+  "compose": {
+   "prompt": "질투가 심했던 전 여자 친구에 대해 말하는 상황입니다. 'celoso'를 넣어 한 문장을 써 보세요.",
+   "model_answer": "Mi exnovia era muy celosa y discutíamos mucho."
+  }
+ },
+ {
+  "level": "B1",
+  "expression": "por cierto",
+  "sentences": [
+   {
+    "sentence": "___, ¿cómo está tu madre?",
+    "answer": "Por cierto",
+    "accepted_answers": [
+     "Por cierto",
+     "A propósito"
+    ],
+    "translation": "참, 어머니는 어떠셔?"
+   },
+   {
+    "sentence": "Me encantó la cena. ___, ¿quién hizo el postre?",
+    "answer": "Por cierto",
+    "accepted_answers": [
+     "Por cierto",
+     "A propósito"
+    ],
+    "translation": "저녁 정말 맛있었어. 그런데 말이야, 디저트는 누가 만들었어?"
+   },
+   {
+    "sentence": "Ayer vi a Luis, que, ___, se va a casar.",
+    "answer": "por cierto",
+    "accepted_answers": [
+     "por cierto",
+     "a propósito"
+    ],
+    "translation": "어제 루이스를 봤는데, 참, 걔 결혼한대."
+   },
+   {
+    "sentence": "Ah, ___, tienes un paquete en la entrada.",
+    "answer": "por cierto",
+    "accepted_answers": [
+     "por cierto",
+     "a propósito"
+    ],
+    "translation": "아, 참, 현관에 네 택배 왔어."
+   },
+   {
+    "sentence": "Bueno, me voy. ___, mañana no puedo ir al gimnasio contigo.",
+    "answer": "Por cierto",
+    "accepted_answers": [
+     "Por cierto",
+     "A propósito"
+    ],
+    "translation": "그럼 나 갈게. 참, 내일은 너랑 헬스장에 못 가."
+   },
+   {
+    "sentence": "Este vino, ___, lo trajo tu hermana.",
+    "answer": "por cierto",
+    "accepted_answers": [
+     "por cierto",
+     "a propósito"
+    ],
+    "translation": "그런데 말이야, 이 와인은 네 언니가 가져온 거야."
+   }
+  ],
+  "compose": {
+   "prompt": "통화를 끝내기 전에 친구에게 주말 계획을 묻는 상황입니다. 'por cierto'를 넣어 한 문장을 써 보세요.",
+   "model_answer": "Por cierto, ¿qué vas a hacer este fin de semana?"
+  }
+ },
+ {
+  "level": "B1",
+  "expression": "compromiso",
+  "sentences": [
+   {
+    "sentence": "No puedo ir a cenar, tengo otro ___.",
+    "answer": "compromiso",
+    "accepted_answers": [
+     "compromiso",
+     "plan"
+    ],
+    "translation": "저녁 먹으러 못 가. 다른 약속이 있어."
+   },
+   {
+    "sentence": "¿Tienes algún ___ este fin de semana?",
+    "answer": "compromiso",
+    "accepted_answers": [
+     "compromiso",
+     "plan"
+    ],
+    "translation": "이번 주말에 약속 있어?"
+   },
+   {
+    "sentence": "Se fue temprano porque tenía un ___ familiar.",
+    "answer": "compromiso",
+    "accepted_answers": [
+     "compromiso"
+    ],
+    "translation": "그녀는 가족 약속이 있어서 일찍 갔어요."
+   },
+   {
+    "sentence": "Canceló todos sus ___ para cuidar a su hija enferma.",
+    "answer": "compromisos",
+    "accepted_answers": [
+     "compromisos",
+     "planes"
+    ],
+    "translation": "그는 아픈 딸을 돌보려고 약속을 모두 취소했어요."
+   },
+   {
+    "sentence": "Con tantos ___, a mi marido no le queda tiempo para descansar.",
+    "answer": "compromisos",
+    "accepted_answers": [
+     "compromisos"
+    ],
+    "translation": "약속이 너무 많아서 남편은 쉴 시간이 없어요."
+   },
+   {
+    "sentence": "El sábado no tengo ningún ___, podemos vernos.",
+    "answer": "compromiso",
+    "accepted_answers": [
+     "compromiso",
+     "plan"
+    ],
+    "translation": "토요일에는 아무 약속도 없어. 만날 수 있어."
+   }
+  ],
+  "compose": {
+   "prompt": "선약이 있어서 친구의 초대를 거절하는 상황입니다. 'compromiso'를 넣어 한 문장을 써 보세요.",
+   "model_answer": "Lo siento, ya tengo un compromiso esa noche."
+  }
+ },
+ {
+  "level": "B1",
+  "expression": "hacer las paces",
+  "sentences": [
+   {
+    "sentence": "Los dos hermanos ___ después de una semana.",
+    "answer": "hicieron las paces",
+    "accepted_answers": [
+     "hicieron las paces",
+     "se reconciliaron"
+    ],
+    "translation": "두 형제는 일주일 만에 화해했어요."
+   },
+   {
+    "sentence": "¿Por qué no ___ con tu padre?",
+    "answer": "haces las paces",
+    "accepted_answers": [
+     "haces las paces",
+     "te reconcilias"
+    ],
+    "translation": "아버지랑 화해하는 게 어때?"
+   },
+   {
+    "sentence": "Mi hermana me dio un abrazo para ___.",
+    "answer": "hacer las paces",
+    "accepted_answers": [
+     "hacer las paces",
+     "reconciliarse",
+     "reconciliarnos"
+    ],
+    "translation": "언니는 화해하려고 저를 안아 주었어요."
+   },
+   {
+    "sentence": "Siempre discuten, pero ___ enseguida.",
+    "answer": "hacen las paces",
+    "accepted_answers": [
+     "hacen las paces",
+     "se reconcilian"
+    ],
+    "translation": "두 사람은 늘 다투지만 금방 화해해요."
+   },
+   {
+    "sentence": "Ya ___ con Eva, todo está bien.",
+    "answer": "hice las paces",
+    "accepted_answers": [
+     "hice las paces",
+     "he hecho las paces",
+     "me reconcilié"
+    ],
+    "translation": "에바랑 벌써 화해했어. 다 괜찮아."
+   },
+   {
+    "sentence": "Quiero que ustedes dos ___ antes de la boda.",
+    "answer": "hagan las paces",
+    "accepted_answers": [
+     "hagan las paces",
+     "se reconcilien"
+    ],
+    "translation": "결혼식 전에 너희 둘이 화해하면 좋겠어."
+   }
+  ],
+  "compose": {
+   "prompt": "싸운 친구에게 화해하자고 말하는 상황입니다. 'hacer las paces'를 넣어 한 문장을 써 보세요.",
+   "model_answer": "No quiero seguir enfadada, ¿hacemos las paces?"
+  }
+ },
+ {
+  "level": "B1",
+  "expression": "mudarse",
+  "sentences": [
+   {
+    "sentence": "El mes que viene ___ a un apartamento más grande.",
+    "answer": "nos mudamos",
+    "accepted_answers": [
+     "nos mudamos",
+     "nos vamos a mudar",
+     "nos cambiamos"
+    ],
+    "translation": "다음 달에 우리는 더 큰 아파트로 이사해요."
+   },
+   {
+    "sentence": "¿Por qué quieres ___ si tu casa es preciosa?",
+    "answer": "mudarte",
+    "accepted_answers": [
+     "mudarte",
+     "cambiarte"
+    ],
+    "translation": "네 집은 정말 예쁜데 왜 이사하고 싶어?"
+   },
+   {
+    "sentence": "Mi mejor amiga ___ a otra ciudad cuando teníamos diez años.",
+    "answer": "se mudó",
+    "accepted_answers": [
+     "se mudó",
+     "se trasladó",
+     "se fue"
+    ],
+    "translation": "제 가장 친한 친구는 우리가 열 살 때 다른 도시로 이사 갔어요."
+   },
+   {
+    "sentence": "Acabo de ___ y todavía no conozco a nadie en el barrio.",
+    "answer": "mudarme",
+    "accepted_answers": [
+     "mudarme"
+    ],
+    "translation": "저는 막 이사 와서 아직 동네에 아는 사람이 없어요."
+   },
+   {
+    "sentence": "Los del tercero ___ porque el alquiler subió mucho.",
+    "answer": "se mudan",
+    "accepted_answers": [
+     "se mudan",
+     "se van"
+    ],
+    "translation": "3층 사람들은 월세가 많이 올라서 이사 가요."
+   },
+   {
+    "sentence": "Desde que ___ cerca del mar, Pablo duerme mejor.",
+    "answer": "se mudó",
+    "accepted_answers": [
+     "se mudó"
+    ],
+    "translation": "파블로는 바다 근처로 이사한 뒤로 잠을 더 잘 자요."
+   }
+  ],
+  "compose": {
+   "prompt": "친구에게 이사하는 날 와 달라고 부탁하는 상황입니다. 'mudarse'를 넣어 한 문장을 써 보세요.",
+   "model_answer": "Me mudo el sábado, ¿puedes venir a ayudarme?"
+  }
+ },
+ {
+  "level": "B1",
+  "expression": "vergüenza",
+  "sentences": [
+   {
+    "sentence": "Me da ___ cantar delante de la gente.",
+    "answer": "vergüenza",
+    "accepted_answers": [
+     "vergüenza",
+     "pena",
+     "corte"
+    ],
+    "translation": "사람들 앞에서 노래하는 건 창피해요."
+   },
+   {
+    "sentence": "¡Qué ___! Olvidé el nombre de mi suegro.",
+    "answer": "vergüenza",
+    "accepted_answers": [
+     "vergüenza",
+     "pena"
+    ],
+    "translation": "창피해라! 장인어른 성함을 잊어버렸어."
+   },
+   {
+    "sentence": "No tengas ___, pregunta lo que quieras.",
+    "answer": "vergüenza",
+    "accepted_answers": [
+     "vergüenza",
+     "pena"
+    ],
+    "translation": "부끄러워하지 말고 궁금한 거 다 물어봐."
+   },
+   {
+    "sentence": "Se puso rojo de ___.",
+    "answer": "vergüenza",
+    "accepted_answers": [
+     "vergüenza",
+     "pena"
+    ],
+    "translation": "그는 창피해서 얼굴이 빨개졌어요."
+   },
+   {
+    "sentence": "Mi hija siente ___ cuando la beso delante de sus amigos.",
+    "answer": "vergüenza",
+    "accepted_answers": [
+     "vergüenza",
+     "pena"
+    ],
+    "translation": "딸은 친구들 앞에서 내가 뽀뽀하면 창피해해요."
+   },
+   {
+    "sentence": "¿No te da ___ llegar tarde todos los días?",
+    "answer": "vergüenza",
+    "accepted_answers": [
+     "vergüenza",
+     "pena"
+    ],
+    "translation": "매일 늦는 게 부끄럽지도 않아?"
+   }
+  ],
+  "compose": {
+   "prompt": "길에서 넘어졌던 일을 친구에게 이야기하는 상황입니다. 'vergüenza'를 넣어 한 문장을 써 보세요.",
+   "model_answer": "Me caí en la calle y pasé mucha vergüenza."
+  }
+ },
+ {
+  "level": "B1",
+  "expression": "sensible",
+  "sentences": [
+   {
+    "sentence": "Ten cuidado con lo que dices, Ana es muy ___.",
+    "answer": "sensible",
+    "accepted_answers": [
+     "sensible",
+     "susceptible"
+    ],
+    "translation": "말조심해. 아나는 아주 예민해."
+   },
+   {
+    "sentence": "Tengo la piel muy ___, no puedo usar cualquier crema.",
+    "answer": "sensible",
+    "accepted_answers": [
+     "sensible",
+     "delicada"
+    ],
+    "translation": "저는 피부가 아주 예민해서 아무 크림이나 쓸 수 없어요."
+   },
+   {
+    "sentence": "De niño era muy ___ y lloraba con las películas.",
+    "answer": "sensible",
+    "accepted_answers": [
+     "sensible"
+    ],
+    "translation": "그는 어릴 때 감수성이 아주 풍부해서 영화를 보며 울곤 했어요."
+   },
+   {
+    "sentence": "¿Eres ___ a la luz cuando te duele la cabeza?",
+    "answer": "sensible",
+    "accepted_answers": [
+     "sensible"
+    ],
+    "translation": "머리가 아플 때 빛에 예민해져?"
+   },
+   {
+    "sentence": "No seas tan ___, solo era una broma.",
+    "answer": "sensible",
+    "accepted_answers": [
+     "sensible",
+     "susceptible"
+    ],
+    "translation": "너무 예민하게 굴지 마. 그냥 농담이었어."
+   },
+   {
+    "sentence": "Los perros son muy ___ a los ruidos fuertes.",
+    "answer": "sensibles",
+    "accepted_answers": [
+     "sensibles"
+    ],
+    "translation": "개는 큰 소리에 아주 예민해요."
+   }
+  ],
+  "compose": {
+   "prompt": "작은 일에도 잘 우는 동생에 대해 말하는 상황입니다. 'sensible'를 넣어 한 문장을 써 보세요.",
+   "model_answer": "Mi hermano es muy sensible y llora por todo."
+  }
+ },
+ {
+  "level": "B1",
+  "expression": "sin querer",
+  "sentences": [
+   {
+    "sentence": "Perdón, te pisé ___.",
+    "answer": "sin querer",
+    "accepted_answers": [
+     "sin querer",
+     "por accidente"
+    ],
+    "translation": "미안, 실수로 네 발을 밟았어."
+   },
+   {
+    "sentence": "¿Lo hiciste a propósito o ___?",
+    "answer": "sin querer",
+    "accepted_answers": [
+     "sin querer",
+     "por accidente"
+    ],
+    "translation": "일부러 그랬어, 아니면 실수로 그랬어?"
+   },
+   {
+    "sentence": "Rompí el jarrón de mi abuela ___.",
+    "answer": "sin querer",
+    "accepted_answers": [
+     "sin querer",
+     "por accidente",
+     "accidentalmente"
+    ],
+    "translation": "저는 실수로 할머니의 꽃병을 깼어요."
+   },
+   {
+    "sentence": "___, escuché su conversación en la cocina.",
+    "answer": "Sin querer",
+    "accepted_answers": [
+     "Sin querer",
+     "Por accidente",
+     "Accidentalmente"
+    ],
+    "translation": "저는 본의 아니게 그들이 부엌에서 나누는 대화를 들었어요."
+   },
+   {
+    "sentence": "Mi hijo borró todas mis fotos ___.",
+    "answer": "sin querer",
+    "accepted_answers": [
+     "sin querer",
+     "por accidente",
+     "por error",
+     "accidentalmente"
+    ],
+    "translation": "아들이 실수로 제 사진을 모두 지워 버렸어요."
+   },
+   {
+    "sentence": "No le grites, te empujó ___.",
+    "answer": "sin querer",
+    "accepted_answers": [
+     "sin querer",
+     "por accidente"
+    ],
+    "translation": "걔한테 소리 지르지 마. 실수로 널 민 거야."
+   }
+  ],
+  "compose": {
+   "prompt": "친구의 옷에 커피를 쏟고 사과하는 상황입니다. 'sin querer'를 넣어 한 문장을 써 보세요.",
+   "model_answer": "Perdona, te manché la camisa sin querer."
+  }
+ },
+ {
+  "level": "B1",
+  "expression": "regañar",
+  "sentences": [
+   {
+    "sentence": "Mi madre me ___ por no recoger mi cuarto.",
+    "answer": "regañó",
+    "accepted_answers": [
+     "regañó",
+     "riñó",
+     "retó"
+    ],
+    "translation": "제가 방을 안 치워서 엄마가 저를 혼냈어요."
+   },
+   {
+    "sentence": "No ___ al perro, no entiende lo que hizo.",
+    "answer": "regañes",
+    "accepted_answers": [
+     "regañes",
+     "riñas",
+     "retes"
+    ],
+    "translation": "개를 혼내지 마. 자기가 뭘 했는지 몰라."
+   },
+   {
+    "sentence": "¿Te ___ en casa por llegar tan tarde?",
+    "answer": "regañaron",
+    "accepted_answers": [
+     "regañaron",
+     "riñeron",
+     "retaron"
+    ],
+    "translation": "너무 늦게 들어가서 집에서 혼났어?"
+   },
+   {
+    "sentence": "El abuelo nunca nos ___, era un hombre muy tranquilo.",
+    "answer": "regañaba",
+    "accepted_answers": [
+     "regañaba",
+     "regañó",
+     "reñía",
+     "retaba"
+    ],
+    "translation": "할아버지는 우리를 절대 혼내지 않으셨어요. 아주 온화한 분이셨어요."
+   },
+   {
+    "sentence": "A veces tengo que ___ a mis hijos para que hagan la tarea.",
+    "answer": "regañar",
+    "accepted_answers": [
+     "regañar",
+     "reñir",
+     "retar"
+    ],
+    "translation": "가끔은 아이들이 숙제를 하도록 혼내야 해요."
+   },
+   {
+    "sentence": "La maestra ___ a los niños que hablan en clase.",
+    "answer": "regaña",
+    "accepted_answers": [
+     "regaña",
+     "riñe",
+     "reta"
+    ],
+    "translation": "선생님은 수업 중에 떠드는 아이들을 혼내요."
+   }
+  ],
+  "compose": {
+   "prompt": "어릴 때 장난을 쳐서 아버지에게 혼난 일을 말하는 상황입니다. 'regañar'를 넣어 한 문장을 써 보세요.",
+   "model_answer": "Mi padre me regañó por pintar las paredes."
+  }
+ },
+ {
+  "level": "B1",
+  "expression": "caer bien",
+  "sentences": [
+   {
+    "sentence": "Tu hermano me ___, es muy divertido.",
+    "answer": "cae bien",
+    "accepted_answers": [
+     "cae bien",
+     "agrada"
+    ],
+    "translation": "난 네 형이 마음에 들어. 아주 재미있어."
+   },
+   {
+    "sentence": "¿Te ___ mi novia?",
+    "answer": "cayó bien",
+    "accepted_answers": [
+     "cayó bien",
+     "ha caído bien",
+     "agradó"
+    ],
+    "translation": "내 여자 친구 인상 좋았어?"
+   },
+   {
+    "sentence": "Al principio el jefe no nos ___, pero ahora sí.",
+    "answer": "caía bien",
+    "accepted_answers": [
+     "caía bien",
+     "agradaba"
+    ],
+    "translation": "처음에는 우리가 상사를 별로 안 좋아했지만 지금은 좋아해요."
+   },
+   {
+    "sentence": "Me ___ casi todos mis compañeros de clase.",
+    "answer": "caen bien",
+    "accepted_answers": [
+     "caen bien",
+     "agradan"
+    ],
+    "translation": "저는 거의 모든 반 친구들에게 호감이 가요."
+   },
+   {
+    "sentence": "Quiero ___ a los padres de mi novio.",
+    "answer": "caerles bien",
+    "accepted_answers": [
+     "caerles bien",
+     "gustarles",
+     "agradarles"
+    ],
+    "translation": "남자 친구 부모님께 호감을 얻고 싶어요."
+   },
+   {
+    "sentence": "Sé tú mismo y les vas a ___ a todos.",
+    "answer": "caer bien",
+    "accepted_answers": [
+     "caer bien",
+     "gustar",
+     "agradar"
+    ],
+    "translation": "네 모습 그대로 해. 그러면 모두가 널 마음에 들어 할 거야."
+   }
+  ],
+  "compose": {
+   "prompt": "새로 온 이웃이 마음에 든다고 말하는 상황입니다. 'caer bien'을 넣어 한 문장을 써 보세요.",
+   "model_answer": "La nueva vecina me cae muy bien."
+  }
+ },
+ {
+  "level": "B1",
+  "expression": "soportar",
+  "sentences": [
+   {
+    "sentence": "No ___ el calor de agosto.",
+    "answer": "soporto",
+    "accepted_answers": [
+     "soporto",
+     "aguanto",
+     "tolero"
+    ],
+    "translation": "저는 8월 더위를 못 견디겠어요."
+   },
+   {
+    "sentence": "¿Cómo ___ a ese jefe todos los días?",
+    "answer": "soportas",
+    "accepted_answers": [
+     "soportas",
+     "aguantas",
+     "toleras"
+    ],
+    "translation": "매일 그 상사를 어떻게 견뎌?"
+   },
+   {
+    "sentence": "Ya no puedo ___ más este ruido.",
+    "answer": "soportar",
+    "accepted_answers": [
+     "soportar",
+     "aguantar",
+     "tolerar"
+    ],
+    "translation": "이 소음을 더는 못 참겠어요."
+   },
+   {
+    "sentence": "Mi tía no ___ que la gente coma con la boca abierta.",
+    "answer": "soporta",
+    "accepted_answers": [
+     "soporta",
+     "aguanta",
+     "tolera"
+    ],
+    "translation": "이모는 사람들이 입을 벌리고 먹는 걸 못 참아요."
+   },
+   {
+    "sentence": "___ el dolor sin decirle nada a nadie.",
+    "answer": "Soportó",
+    "accepted_answers": [
+     "Soportó",
+     "Aguantó"
+    ],
+    "translation": "그는 아무에게도 말하지 않고 통증을 참았어요."
+   },
+   {
+    "sentence": "Vivimos juntos dos años, pero al final no nos ___.",
+    "answer": "soportábamos",
+    "accepted_answers": [
+     "soportábamos",
+     "aguantábamos"
+    ],
+    "translation": "우리는 2년을 함께 살았지만 결국에는 서로를 견딜 수 없었어요."
+   }
+  ],
+  "compose": {
+   "prompt": "룸메이트의 담배 냄새를 참을 수 없다고 말하는 상황입니다. 'soportar'를 넣어 한 문장을 써 보세요.",
+   "model_answer": "No soporto el olor a tabaco en casa."
+  }
+ },
+ {
+  "level": "B1",
+  "expression": "ganga",
+  "sentences": [
+   {
+    "sentence": "Estos zapatos eran una ___, me costaron solo diez euros.",
+    "answer": "ganga",
+    "accepted_answers": [
+     "ganga"
+    ],
+    "translation": "이 신발은 정말 횡재였어요. 10유로밖에 안 했거든요."
+   },
+   {
+    "sentence": "¿Veinte euros por esta mesa? ¡Qué ___!",
+    "answer": "ganga",
+    "accepted_answers": [
+     "ganga",
+     "chollo"
+    ],
+    "translation": "이 탁자가 20유로라고? 완전 횡재네!"
+   },
+   {
+    "sentence": "En el mercado de los domingos siempre encuentro alguna ___.",
+    "answer": "ganga",
+    "accepted_answers": [
+     "ganga",
+     "oferta"
+    ],
+    "translation": "일요 시장에 가면 늘 싸고 좋은 물건을 찾게 돼요."
+   },
+   {
+    "sentence": "El coche parecía una ___, pero tenía muchos problemas.",
+    "answer": "ganga",
+    "accepted_answers": [
+     "ganga"
+    ],
+    "translation": "그 차는 싸고 좋은 물건 같았지만 문제가 많았어요."
+   },
+   {
+    "sentence": "Mi madre espera a las rebajas para buscar ___.",
+    "answer": "gangas",
+    "accepted_answers": [
+     "gangas",
+     "ofertas",
+     "chollos"
+    ],
+    "translation": "엄마는 싸고 좋은 물건을 찾으려고 세일을 기다리세요."
+   },
+   {
+    "sentence": "No fue una ___, pero este abrigo me va a durar años.",
+    "answer": "ganga",
+    "accepted_answers": [
+     "ganga"
+    ],
+    "translation": "횡재한 건 아니지만 이 코트는 몇 년은 입을 거예요."
+   }
+  ],
+  "compose": {
+   "prompt": "중고 가게에서 산 자전거가 아주 쌌다고 자랑하는 상황입니다. 'ganga'를 넣어 한 문장을 써 보세요.",
+   "model_answer": "Mira mi bicicleta nueva, fue una verdadera ganga."
+  }
+ },
+ {
+  "level": "B1",
+  "expression": "tacaño",
+  "sentences": [
+   {
+    "sentence": "Mi tío es tan ___ que nunca deja propina.",
+    "answer": "tacaño",
+    "accepted_answers": [
+     "tacaño",
+     "agarrado",
+     "avaro"
+    ],
+    "translation": "삼촌은 어찌나 인색한지 절대 팁을 안 줘요."
+   },
+   {
+    "sentence": "No seas ___, Pedro, y compra un regalo mejor.",
+    "answer": "tacaño",
+    "accepted_answers": [
+     "tacaño",
+     "agarrado",
+     "avaro"
+    ],
+    "translation": "페드로, 인색하게 굴지 말고 더 좋은 선물을 사."
+   },
+   {
+    "sentence": "¿___ yo? ¡Si soy tu tía más generosa!",
+    "answer": "Tacaña",
+    "accepted_answers": [
+     "Tacaña",
+     "Agarrada",
+     "Avara"
+    ],
+    "translation": "내가 인색하다고? 나는 네 이모 중에 제일 후한 사람이야!"
+   },
+   {
+    "sentence": "Sus padres tienen dinero, pero son muy ___.",
+    "answer": "tacaños",
+    "accepted_answers": [
+     "tacaños",
+     "agarrados",
+     "avaros"
+    ],
+    "translation": "그의 부모님은 돈이 있지만 아주 인색해요."
+   },
+   {
+    "sentence": "Dejó a su novio porque era ___ hasta para comprar pan.",
+    "answer": "tacaño",
+    "accepted_answers": [
+     "tacaño",
+     "agarrado",
+     "avaro"
+    ],
+    "translation": "그녀는 남자 친구가 빵 하나 사는 데도 인색해서 헤어졌어요."
+   },
+   {
+    "sentence": "De joven era generosa, pero se volvió ___ con los años.",
+    "answer": "tacaña",
+    "accepted_answers": [
+     "tacaña",
+     "agarrada",
+     "avara"
+    ],
+    "translation": "그녀는 젊을 때는 후했는데 나이가 들면서 인색해졌어요."
+   }
+  ],
+  "compose": {
+   "prompt": "밥값을 절대 내지 않는 친구에 대해 불평하는 상황입니다. 'tacaño'를 넣어 한 문장을 써 보세요.",
+   "model_answer": "Raúl es muy tacaño, nunca paga ni un café."
+  }
+ },
+ {
+  "level": "B1",
+  "expression": "tener prisa",
+  "sentences": [
+   {
+    "sentence": "___, hablamos luego.",
+    "answer": "Tengo prisa",
+    "accepted_answers": [
+     "Tengo prisa",
+     "Tengo apuro",
+     "Estoy apurado",
+     "Estoy apurada",
+     "Llevo prisa"
+    ],
+    "translation": "나 급해. 나중에 얘기하자."
+   },
+   {
+    "sentence": "Señora Ruiz, ¿___? Siéntese un rato.",
+    "answer": "tiene prisa",
+    "accepted_answers": [
+     "tiene prisa",
+     "tiene apuro",
+     "está apurada",
+     "lleva prisa"
+    ],
+    "translation": "루이스 부인, 급하세요? 잠깐 앉으세요."
+   },
+   {
+    "sentence": "En esta ciudad todo el mundo ___.",
+    "answer": "tiene prisa",
+    "accepted_answers": [
+     "tiene prisa",
+     "tiene apuro",
+     "está apurado",
+     "lleva prisa"
+    ],
+    "translation": "이 도시에서는 모두가 급해요."
+   },
+   {
+    "sentence": "Mis abuelos pasean despacio porque nunca ___.",
+    "answer": "tienen prisa",
+    "accepted_answers": [
+     "tienen prisa",
+     "tienen apuro",
+     "están apurados",
+     "llevan prisa"
+    ],
+    "translation": "조부모님은 급한 법이 없으셔서 천천히 산책하세요."
+   },
+   {
+    "sentence": "Mi hermano salió sin desayunar porque ___.",
+    "answer": "tenía prisa",
+    "accepted_answers": [
+     "tenía prisa",
+     "tenía apuro",
+     "estaba apurado",
+     "llevaba prisa"
+    ],
+    "translation": "형은 급해서 아침도 안 먹고 나갔어요."
+   },
+   {
+    "sentence": "Quédense a tomar un café si no ___.",
+    "answer": "tienen prisa",
+    "accepted_answers": [
+     "tienen prisa",
+     "tienen apuro",
+     "están apurados",
+     "llevan prisa"
+    ],
+    "translation": "급하지 않으시면 커피 한잔하고 가세요."
+   }
+  ],
+  "compose": {
+   "prompt": "급해서 이야기를 오래 할 수 없다고 이웃에게 말하는 상황입니다. 'tener prisa'를 넣어 한 문장을 써 보세요.",
+   "model_answer": "Perdone, tengo prisa porque mi autobús sale ya."
+  }
+ },
+ {
+  "level": "B1",
+  "expression": "estrenar",
+  "sentences": [
+   {
+    "sentence": "Hoy voy a ___ los zapatos que me regalaste.",
+    "answer": "estrenar",
+    "accepted_answers": [
+     "estrenar"
+    ],
+    "translation": "네가 선물해 준 구두를 오늘 처음 신을 거야."
+   },
+   {
+    "sentence": "¿Cuándo vas a ___ la bicicleta que te regalaron?",
+    "answer": "estrenar",
+    "accepted_answers": [
+     "estrenar"
+    ],
+    "translation": "선물 받은 자전거는 언제 처음 탈 거야?"
+   },
+   {
+    "sentence": "Marta ___ un vestido rojo en la boda de su prima.",
+    "answer": "estrenó",
+    "accepted_answers": [
+     "estrenó"
+    ],
+    "translation": "마르타는 사촌 결혼식에서 빨간 새 원피스를 처음 입었어요."
+   },
+   {
+    "sentence": "En Año Nuevo mi abuela siempre ___ ropa.",
+    "answer": "estrena",
+    "accepted_answers": [
+     "estrena"
+    ],
+    "translation": "새해 첫날이면 할머니는 늘 새 옷을 처음 꺼내 입으세요."
+   },
+   {
+    "sentence": "Mis padres ___ el horno con un pastel de manzana.",
+    "answer": "estrenaron",
+    "accepted_answers": [
+     "estrenaron"
+    ],
+    "translation": "부모님은 사과 케이크를 구우며 새 오븐을 처음 쓰셨어요."
+   },
+   {
+    "sentence": "No ___ esas botas en la montaña, te van a doler los pies.",
+    "answer": "estrenes",
+    "accepted_answers": [
+     "estrenes"
+    ],
+    "translation": "그 부츠를 산에서 처음 신지 마. 발이 아플 거야."
+   }
+  ],
+  "compose": {
+   "prompt": "새로 산 재킷을 내일 처음 입을 거라고 말하는 상황입니다. 'estrenar'를 넣어 한 문장을 써 보세요.",
+   "model_answer": "Mañana estreno la chaqueta que compré en las rebajas."
+  }
+ },
+ {
+  "level": "B1",
+  "expression": "no pegar ojo",
+  "sentences": [
+   {
+    "sentence": "Anoche ___ por el calor.",
+    "answer": "no pegué ojo",
+    "accepted_answers": [
+     "no pegué ojo",
+     "no pegué un ojo",
+     "no dormí nada",
+     "no pude pegar ojo"
+    ],
+    "translation": "어젯밤에 더워서 한숨도 못 잤어요."
+   },
+   {
+    "sentence": "El bebé lloró toda la noche y ___.",
+    "answer": "no pegamos ojo",
+    "accepted_answers": [
+     "no pegamos ojo",
+     "no pegamos un ojo",
+     "no dormimos nada",
+     "no pudimos pegar ojo"
+    ],
+    "translation": "아기가 밤새 울어서 우리는 한숨도 못 잤어요."
+   },
+   {
+    "sentence": "Tienes mala cara. ¿___?",
+    "answer": "No pegaste ojo",
+    "accepted_answers": [
+     "No pegaste ojo",
+     "No has pegado ojo",
+     "No pegaste un ojo",
+     "No dormiste nada"
+    ],
+    "translation": "안색이 안 좋네. 한숨도 못 잤어?"
+   },
+   {
+    "sentence": "Mi marido ronca tanto que ___.",
+    "answer": "no pego ojo",
+    "accepted_answers": [
+     "no pego ojo",
+     "no pego un ojo",
+     "no duermo nada"
+    ],
+    "translation": "남편이 코를 너무 심하게 골아서 저는 한숨도 못 자요."
+   },
+   {
+    "sentence": "Estaban tan preocupados que ___ en toda la noche.",
+    "answer": "no pegaron ojo",
+    "accepted_answers": [
+     "no pegaron ojo",
+     "no pegaron un ojo",
+     "no durmieron nada",
+     "no pudieron pegar ojo"
+    ],
+    "translation": "그들은 너무 걱정돼서 밤새 한숨도 못 잤어요."
+   },
+   {
+    "sentence": "Antes de un viaje, mi hija ___ de la emoción.",
+    "answer": "no pega ojo",
+    "accepted_answers": [
+     "no pega ojo",
+     "no pega un ojo",
+     "no duerme nada"
+    ],
+    "translation": "여행 전날이면 딸은 들떠서 한숨도 못 자요."
+   }
+  ],
+  "compose": {
+   "prompt": "이웃집 파티 때문에 잠을 못 잤다고 말하는 상황입니다. 'no pegar ojo'를 넣어 한 문장을 써 보세요.",
+   "model_answer": "Con la fiesta de los vecinos no pegué ojo."
+  }
+ },
+ {
+  "level": "B1",
+  "expression": "mentir",
+  "sentences": [
+   {
+    "sentence": "No me ___, sé que fuiste tú.",
+    "answer": "mientas",
+    "accepted_answers": [
+     "mientas",
+     "engañes"
+    ],
+    "translation": "나한테 거짓말하지 마. 너였다는 거 알아."
+   },
+   {
+    "sentence": "¿Por qué me ___? Podías contarme la verdad.",
+    "answer": "mentiste",
+    "accepted_answers": [
+     "mentiste",
+     "has mentido",
+     "engañaste"
+    ],
+    "translation": "왜 나한테 거짓말했어? 사실대로 말해도 됐잖아."
+   },
+   {
+    "sentence": "Mi hijo se pone rojo cuando ___.",
+    "answer": "miente",
+    "accepted_answers": [
+     "miente",
+     "dice mentiras"
+    ],
+    "translation": "아들은 거짓말할 때 얼굴이 빨개져요."
+   },
+   {
+    "sentence": "Le ___ a mi madre sobre mis notas.",
+    "answer": "mentí",
+    "accepted_answers": [
+     "mentí"
+    ],
+    "translation": "저는 엄마에게 성적에 대해 거짓말했어요."
+   },
+   {
+    "sentence": "No sé ___, se me nota en la cara.",
+    "answer": "mentir",
+    "accepted_answers": [
+     "mentir",
+     "decir mentiras"
+    ],
+    "translation": "저는 거짓말을 못해요. 얼굴에 다 티가 나요."
+   },
+   {
+    "sentence": "Si te dijera que me gusta, estaría ___.",
+    "answer": "mintiendo",
+    "accepted_answers": [
+     "mintiendo"
+    ],
+    "translation": "마음에 든다고 하면 거짓말일 거야."
+   }
+  ],
+  "compose": {
+   "prompt": "나이를 속인 적이 있다고 친구에게 털어놓는 상황입니다. 'mentir'를 넣어 한 문장을 써 보세요.",
+   "model_answer": "Mentí sobre mi edad para entrar en la discoteca."
+  }
+ },
+ {
+  "level": "B1",
+  "expression": "electrodoméstico",
+  "sentences": [
+   {
+    "sentence": "La cocina está llena de ___ que nunca uso.",
+    "answer": "electrodomésticos",
+    "accepted_answers": [
+     "electrodomésticos"
+    ],
+    "translation": "부엌에는 제가 전혀 쓰지 않는 가전제품이 가득해요."
+   },
+   {
+    "sentence": "¿Qué ___ usas más, la lavadora o el horno?",
+    "answer": "electrodoméstico",
+    "accepted_answers": [
+     "electrodoméstico"
+    ],
+    "translation": "세탁기와 오븐 중에 어떤 가전제품을 더 많이 써?"
+   },
+   {
+    "sentence": "Los ___ viejos gastan mucha más luz.",
+    "answer": "electrodomésticos",
+    "accepted_answers": [
+     "electrodomésticos"
+    ],
+    "translation": "오래된 가전제품은 전기를 훨씬 많이 써요."
+   },
+   {
+    "sentence": "Compramos la nevera y los demás ___ cuando nos casamos.",
+    "answer": "electrodomésticos",
+    "accepted_answers": [
+     "electrodomésticos"
+    ],
+    "translation": "우리는 결혼할 때 냉장고와 다른 가전제품들을 샀어요."
+   },
+   {
+    "sentence": "Mi primo trabaja en una tienda de ___.",
+    "answer": "electrodomésticos",
+    "accepted_answers": [
+     "electrodomésticos"
+    ],
+    "translation": "사촌은 가전제품 매장에서 일해요."
+   },
+   {
+    "sentence": "El lavavajillas es el único ___ que me falta.",
+    "answer": "electrodoméstico",
+    "accepted_answers": [
+     "electrodoméstico"
+    ],
+    "translation": "식기세척기는 저에게 없는 유일한 가전제품이에요."
+   }
+  ],
+  "compose": {
+   "prompt": "새 아파트에 어떤 가전제품이 있는지 집주인에게 묻는 상황입니다. 'electrodoméstico'를 넣어 한 문장을 써 보세요.",
+   "model_answer": "¿El apartamento incluye todos los electrodomésticos?"
+  }
+ },
+ {
+  "level": "B1",
+  "expression": "terco",
+  "sentences": [
+   {
+    "sentence": "Mi abuelo es muy ___, nunca cambia de opinión.",
+    "answer": "terco",
+    "accepted_answers": [
+     "terco",
+     "testarudo",
+     "cabezota",
+     "obstinado",
+     "necio"
+    ],
+    "translation": "할아버지는 아주 고집이 세서 절대 생각을 바꾸지 않으세요."
+   },
+   {
+    "sentence": "No seas ___, hijo, y ponte el abrigo.",
+    "answer": "terco",
+    "accepted_answers": [
+     "terco",
+     "testarudo",
+     "cabezota",
+     "necio"
+    ],
+    "translation": "얘야, 고집부리지 말고 외투 입어."
+   },
+   {
+    "sentence": "¡Qué niña más ___! No quiere comer nada.",
+    "answer": "terca",
+    "accepted_answers": [
+     "terca",
+     "testaruda",
+     "cabezota",
+     "necia"
+    ],
+    "translation": "정말 고집 센 아이네! 아무것도 안 먹으려고 해."
+   },
+   {
+    "sentence": "Los dos son igual de ___, por eso discuten tanto.",
+    "answer": "tercos",
+    "accepted_answers": [
+     "tercos",
+     "testarudos",
+     "cabezotas",
+     "obstinados"
+    ],
+    "translation": "둘 다 똑같이 고집이 세서 그렇게 자주 다퉈요."
+   },
+   {
+    "sentence": "Mi padre es demasiado ___ para pedir ayuda.",
+    "answer": "terco",
+    "accepted_answers": [
+     "terco",
+     "testarudo",
+     "cabezota",
+     "obstinado"
+    ],
+    "translation": "아버지는 고집이 너무 세서 도움을 청하지 못하세요."
+   },
+   {
+    "sentence": "Cuando quiere algo, Elena es ___ como una mula.",
+    "answer": "terca",
+    "accepted_answers": [
+     "terca",
+     "testaruda",
+     "tozuda",
+     "cabezota"
+    ],
+    "translation": "엘레나는 원하는 게 있으면 황소처럼 고집이 세요."
+   }
+  ],
+  "compose": {
+   "prompt": "병원에 가지 않으려는 삼촌에 대해 말하는 상황입니다. 'terco'를 넣어 한 문장을 써 보세요.",
+   "model_answer": "Mi tío es muy terco y no quiere ir al médico."
+  }
+ },
+ {
+  "level": "B1",
+  "expression": "salir con",
+  "sentences": [
+   {
+    "sentence": "¿Desde cuándo ___ Marta?",
+    "answer": "sales con",
+    "accepted_answers": [
+     "sales con",
+     "estás saliendo con",
+     "andas con",
+     "estás con"
+    ],
+    "translation": "언제부터 마르타랑 사귄 거야?"
+   },
+   {
+    "sentence": "Mi hermana ___ un chico de su clase.",
+    "answer": "sale con",
+    "accepted_answers": [
+     "sale con",
+     "está saliendo con",
+     "anda con",
+     "está con"
+    ],
+    "translation": "언니는 같은 반 남자애와 사귀어요."
+   },
+   {
+    "sentence": "Nunca ___ alguien tan celoso.",
+    "answer": "saldría con",
+    "accepted_answers": [
+     "saldría con",
+     "estaría con"
+    ],
+    "translation": "저는 그렇게 질투가 심한 사람과는 절대 안 사귈 거예요."
+   },
+   {
+    "sentence": "Antes de casarse, mi madre ___ un músico.",
+    "answer": "salió con",
+    "accepted_answers": [
+     "salió con",
+     "salía con"
+    ],
+    "translation": "엄마는 결혼 전에 음악가와 사귀었어요."
+   },
+   {
+    "sentence": "¿Es verdad que Lucas está ___ tu prima?",
+    "answer": "saliendo con",
+    "accepted_answers": [
+     "saliendo con"
+    ],
+    "translation": "루카스가 네 사촌이랑 사귄다는 게 정말이야?"
+   },
+   {
+    "sentence": "Me gustaría ___ Pablo, pero es mi mejor amigo.",
+    "answer": "salir con",
+    "accepted_answers": [
+     "salir con"
+    ],
+    "translation": "파블로와 사귀고 싶지만 그 친구는 제 가장 친한 친구예요."
+   }
+  ],
+  "compose": {
+   "prompt": "친구가 누구와 사귀는지 다른 친구에게 말해 주는 상황입니다. 'salir con'을 넣어 한 문장을 써 보세요.",
+   "model_answer": "Laura sale con el hermano de Miguel desde abril."
+  }
+ },
+ {
+  "level": "B1",
+  "expression": "factura",
+  "sentences": [
+   {
+    "sentence": "Este mes la ___ de la luz es altísima.",
+    "answer": "factura",
+    "accepted_answers": [
+     "factura",
+     "cuenta",
+     "boleta"
+    ],
+    "translation": "이번 달은 전기 요금이 엄청나게 많이 나왔어요."
+   },
+   {
+    "sentence": "¿Ya pagaste la ___ del agua?",
+    "answer": "factura",
+    "accepted_answers": [
+     "factura",
+     "cuenta",
+     "boleta"
+    ],
+    "translation": "수도 요금 고지서 벌써 냈어?"
+   },
+   {
+    "sentence": "Si no pagas esta ___, nos van a cortar internet.",
+    "answer": "factura",
+    "accepted_answers": [
+     "factura",
+     "cuenta",
+     "boleta"
+    ],
+    "translation": "이 청구서 요금을 안 내면 우리 인터넷이 끊길 거야."
+   },
+   {
+    "sentence": "Compartimos los gastos y dividimos cada ___ entre tres.",
+    "answer": "factura",
+    "accepted_answers": [
+     "factura",
+     "cuenta",
+     "recibo",
+     "boleta"
+    ],
+    "translation": "우리는 생활비를 함께 내고 청구서마다 셋이 나눠 내요."
+   },
+   {
+    "sentence": "Las ___ del gas llegan siempre a principios de mes.",
+    "answer": "facturas",
+    "accepted_answers": [
+     "facturas",
+     "cuentas",
+     "boletas"
+    ],
+    "translation": "가스 요금 고지서는 늘 월초에 와요."
+   },
+   {
+    "sentence": "Guardo las ___ de los últimos dos años en esta caja.",
+    "answer": "facturas",
+    "accepted_answers": [
+     "facturas"
+    ],
+    "translation": "저는 지난 2년 치 청구서를 이 상자에 보관해요."
+   }
+  ],
+  "compose": {
+   "prompt": "룸메이트에게 가스 요금을 나눠 내자고 하는 상황입니다. 'factura'를 넣어 한 문장을 써 보세요.",
+   "model_answer": "Llegó la factura del gas, ¿la pagamos a medias?"
+  }
+ },
+ {
+  "level": "B2",
+  "expression": "desahogarse",
+  "sentences": [
+   {
+    "sentence": "Llamé a mi hermana para ___ después de la discusión.",
+    "answer": "desahogarme",
+    "accepted_answers": [
+     "desahogarme"
+    ],
+    "translation": "말다툼을 하고 나서 답답한 속을 풀려고 언니에게 전화했어요."
+   },
+   {
+    "sentence": "Si necesitas ___, aquí estoy para escucharte.",
+    "answer": "desahogarte",
+    "accepted_answers": [
+     "desahogarte"
+    ],
+    "translation": "속마음을 털어놓고 싶으면 내가 여기서 들어 줄게."
+   },
+   {
+    "sentence": "Lloró un buen rato hasta que ___.",
+    "answer": "se desahogó",
+    "accepted_answers": [
+     "se desahogó"
+    ],
+    "translation": "그녀는 속이 풀릴 때까지 한참을 울었어요."
+   },
+   {
+    "sentence": "¿Con quién ___ cuando tienes problemas en casa?",
+    "answer": "te desahogas",
+    "accepted_answers": [
+     "te desahogas"
+    ],
+    "translation": "집에 문제가 있을 때 누구한테 속마음을 털어놔?"
+   },
+   {
+    "sentence": "Déjala hablar, solo está ___.",
+    "answer": "desahogándose",
+    "accepted_answers": [
+     "desahogándose"
+    ],
+    "translation": "말하게 둬. 그냥 답답한 속을 푸는 거야."
+   },
+   {
+    "sentence": "Cuando algo me preocupa, ___ escribiendo en mi diario.",
+    "answer": "me desahogo",
+    "accepted_answers": [
+     "me desahogo"
+    ],
+    "translation": "저는 걱정거리가 있으면 일기를 쓰면서 답답한 마음을 풀어요."
+   }
+  ],
+  "compose": {
+   "prompt": "힘든 하루를 보낸 뒤 친구에게 속마음을 털어놓고 고마움을 전하는 상황입니다. 'desahogarse'를 넣어 한 문장을 써 보세요.",
+   "model_answer": "Gracias por escucharme, necesitaba desahogarme con alguien."
+  }
+ },
+ {
+  "level": "B2",
+  "expression": "malentendido",
+  "sentences": [
+   {
+    "sentence": "Todo fue un ___, nadie quería ofenderte.",
+    "answer": "malentendido",
+    "accepted_answers": [
+     "malentendido"
+    ],
+    "translation": "전부 오해였어. 아무도 네 기분을 상하게 하려던 게 아니야."
+   },
+   {
+    "sentence": "Dejaron de hablarse durante años por un simple ___.",
+    "answer": "malentendido",
+    "accepted_answers": [
+     "malentendido"
+    ],
+    "translation": "두 사람은 단순한 오해 때문에 몇 년 동안 말을 안 했어요."
+   },
+   {
+    "sentence": "¿No crees que deberías aclarar el ___ con tu prima?",
+    "answer": "malentendido",
+    "accepted_answers": [
+     "malentendido"
+    ],
+    "translation": "사촌과 오해를 풀어야 한다고 생각하지 않아?"
+   },
+   {
+    "sentence": "Para evitar ___, prefiero que lo hablemos en persona.",
+    "answer": "malentendidos",
+    "accepted_answers": [
+     "malentendidos",
+     "malos entendidos"
+    ],
+    "translation": "오해가 생기지 않도록 직접 만나서 얘기하는 게 좋겠어요."
+   },
+   {
+    "sentence": "Hubo un ___ con la hora y llegamos cuando ya no quedaba nadie.",
+    "answer": "malentendido",
+    "accepted_answers": [
+     "malentendido"
+    ],
+    "translation": "시간을 두고 오해가 있어서 우리가 도착했을 때는 이미 아무도 없었어요."
+   },
+   {
+    "sentence": "Por culpa de aquel ___ casi perdemos la amistad.",
+    "answer": "malentendido",
+    "accepted_answers": [
+     "malentendido"
+    ],
+    "translation": "그 오해 때문에 우리 우정이 깨질 뻔했어요."
+   }
+  ],
+  "compose": {
+   "prompt": "메시지를 잘못 이해한 친구에게 오해였다고 설명하는 상황입니다. 'malentendido'를 넣어 한 문장을 써 보세요.",
+   "model_answer": "Creo que hubo un malentendido, yo no estaba enfadado contigo."
+  }
+ },
+ {
+  "level": "B2",
+  "expression": "hacerse el tonto",
+  "sentences": [
+   {
+    "sentence": "No ___, Javier, sabes perfectamente de qué hablo.",
+    "answer": "te hagas el tonto",
+    "accepted_answers": [
+     "te hagas el tonto",
+     "te hagas el loco",
+     "te hagas el sueco",
+     "te hagas el desentendido"
+    ],
+    "translation": "하비에르, 모르는 척하지 마. 내가 무슨 말 하는지 아주 잘 알잖아."
+   },
+   {
+    "sentence": "Cuando toca pagar, mi primo siempre ___.",
+    "answer": "se hace el tonto",
+    "accepted_answers": [
+     "se hace el tonto",
+     "se hace el loco",
+     "se hace el sueco",
+     "se hace el desentendido"
+    ],
+    "translation": "돈을 낼 때가 되면 사촌 형은 늘 모르는 척해요."
+   },
+   {
+    "sentence": "Le pregunté por el jarrón roto y ella ___.",
+    "answer": "se hizo la tonta",
+    "accepted_answers": [
+     "se hizo la tonta",
+     "se hizo la loca",
+     "se hizo la sueca",
+     "se hizo la desentendida"
+    ],
+    "translation": "깨진 꽃병에 대해 물었더니 그녀는 모르는 척했어요."
+   },
+   {
+    "sentence": "Raúl, ¿vas a ___ toda la vida o vas a contestarme?",
+    "answer": "hacerte el tonto",
+    "accepted_answers": [
+     "hacerte el tonto",
+     "hacerte el loco",
+     "hacerte el sueco",
+     "hacerte el desentendido"
+    ],
+    "translation": "라울, 평생 모르는 척할 거야, 아니면 대답할 거야?"
+   },
+   {
+    "sentence": "Mis hijos ___ cada vez que les pido que recojan la mesa.",
+    "answer": "se hacen los tontos",
+    "accepted_answers": [
+     "se hacen los tontos",
+     "se hacen los locos",
+     "se hacen los suecos",
+     "se hacen los desentendidos"
+    ],
+    "translation": "우리 아이들은 상을 치우라고 할 때마다 모르는 척해요."
+   },
+   {
+    "sentence": "Ya sabía lo de la fiesta sorpresa, pero ___ y puse cara de asombro.",
+    "answer": "me hice el tonto",
+    "accepted_answers": [
+     "me hice el tonto",
+     "me hice el loco",
+     "me hice el desentendido"
+    ],
+    "translation": "깜짝 파티를 이미 알고 있었지만 저는 모르는 척하며 놀란 얼굴을 했어요."
+   }
+  ],
+  "compose": {
+   "prompt": "빌려 간 돈 얘기만 나오면 못 들은 척하는 친구에 대해 말하는 상황입니다. 'hacerse el tonto'를 넣어 한 문장을 써 보세요.",
+   "model_answer": "Cada vez que le hablo del dinero, Iván se hace el tonto."
+  }
+ },
+ {
+  "level": "B2",
+  "expression": "entrañable",
+  "sentences": [
+   {
+    "sentence": "Mi abuelo era un hombre ___ al que todo el barrio quería.",
+    "answer": "entrañable",
+    "accepted_answers": [
+     "entrañable"
+    ],
+    "translation": "할아버지는 온 동네 사람이 좋아하던 정감 가는 분이셨어요."
+   },
+   {
+    "sentence": "¡Qué pareja tan ___! Llevan sesenta años paseando de la mano.",
+    "answer": "entrañable",
+    "accepted_answers": [
+     "entrañable"
+    ],
+    "translation": "정말 정겨운 부부야! 60년째 손을 잡고 산책하잖아."
+   },
+   {
+    "sentence": "Guardo un recuerdo ___ de los veranos en casa de mis tíos.",
+    "answer": "entrañable",
+    "accepted_answers": [
+     "entrañable"
+    ],
+    "translation": "삼촌 댁에서 보낸 여름은 저에게 애틋한 추억으로 남아 있어요."
+   },
+   {
+    "sentence": "Fue una cena ___, llena de anécdotas y risas.",
+    "answer": "entrañable",
+    "accepted_answers": [
+     "entrañable"
+    ],
+    "translation": "이런저런 추억담과 웃음이 가득한 정겨운 저녁 식사였어요."
+   },
+   {
+    "sentence": "Aquella casa vieja tenía algo ___ que esta no tiene.",
+    "answer": "entrañable",
+    "accepted_answers": [
+     "entrañable"
+    ],
+    "translation": "그 오래된 집에는 이 집에 없는 정감 가는 무언가가 있었어요."
+   },
+   {
+    "sentence": "¿Recuerdas a los vecinos del primero? Eran ___, siempre nos daban galletas.",
+    "answer": "entrañables",
+    "accepted_answers": [
+     "entrañables"
+    ],
+    "translation": "1층 이웃들 기억나? 늘 우리에게 과자를 주던 정감 가는 분들이었지."
+   }
+  ],
+  "compose": {
+   "prompt": "어릴 때 살던 동네의 빵집 할머니를 떠올리며 말하는 상황입니다. 'entrañable'를 넣어 한 문장을 써 보세요.",
+   "model_answer": "La señora de la panadería era una persona entrañable."
+  }
+ },
+ {
+  "level": "B2",
+  "expression": "guardar rencor",
+  "sentences": [
+   {
+    "sentence": "A pesar de todo, no te ___.",
+    "answer": "guardo rencor",
+    "accepted_answers": [
+     "guardo rencor",
+     "tengo rencor"
+    ],
+    "translation": "그 모든 일에도 불구하고 나는 너에게 앙심을 품고 있지 않아."
+   },
+   {
+    "sentence": "¿Todavía me ___ por lo que dije en tu boda?",
+    "answer": "guardas rencor",
+    "accepted_answers": [
+     "guardas rencor",
+     "tienes rencor"
+    ],
+    "translation": "내가 네 결혼식에서 한 말 때문에 아직도 나한테 앙심을 품고 있어?"
+   },
+   {
+    "sentence": "Mi hermano ___ durante años, nunca olvida nada.",
+    "answer": "guarda rencor",
+    "accepted_answers": [
+     "guarda rencor"
+    ],
+    "translation": "형은 몇 년씩 앙심을 품고 아무것도 잊지 않아요."
+   },
+   {
+    "sentence": "No vale la pena ___ a la familia por una herencia.",
+    "answer": "guardar rencor",
+    "accepted_answers": [
+     "guardar rencor",
+     "tener rencor"
+    ],
+    "translation": "유산 때문에 가족에게 앙심을 품을 가치는 없어요."
+   },
+   {
+    "sentence": "Se divorciaron sin ___ y siguen siendo buenos amigos.",
+    "answer": "guardarse rencor",
+    "accepted_answers": [
+     "guardarse rencor",
+     "tenerse rencor"
+    ],
+    "translation": "두 사람은 서로 앙심 없이 이혼했고 지금도 좋은 친구로 지내요."
+   },
+   {
+    "sentence": "Aunque sus amigas la traicionaron, Eva nunca les ___.",
+    "answer": "guardó rencor",
+    "accepted_answers": [
+     "guardó rencor",
+     "tuvo rencor"
+    ],
+    "translation": "친구들이 배신했지만 에바는 그들에게 결코 앙심을 품지 않았어요."
+   }
+  ],
+  "compose": {
+   "prompt": "예전에 다퉜던 이웃들을 이제는 원망하지 않는다고 말하는 상황입니다. 'guardar rencor'를 넣어 한 문장을 써 보세요.",
+   "model_answer": "Discutimos mucho, pero ya no les guardo rencor."
+  }
+ },
+ {
+  "level": "B2",
+  "expression": "remordimiento",
+  "sentences": [
+   {
+    "sentence": "Le mentí a mi madre y ahora tengo ___.",
+    "answer": "remordimientos",
+    "accepted_answers": [
+     "remordimientos",
+     "remordimiento",
+     "cargo de conciencia"
+    ],
+    "translation": "엄마한테 거짓말했더니 지금 양심의 가책이 느껴져요."
+   },
+   {
+    "sentence": "Se comió el último trozo de tarta sin el menor ___.",
+    "answer": "remordimiento",
+    "accepted_answers": [
+     "remordimiento",
+     "cargo de conciencia"
+    ],
+    "translation": "그는 조금의 양심의 가책도 없이 마지막 남은 케이크 조각을 먹어 버렸어요."
+   },
+   {
+    "sentence": "¿No sientes ningún ___ por haberla dejado sola?",
+    "answer": "remordimiento",
+    "accepted_answers": [
+     "remordimiento",
+     "cargo de conciencia"
+    ],
+    "translation": "그녀를 혼자 두고 온 것에 아무런 양심의 가책도 안 느껴?"
+   },
+   {
+    "sentence": "El ___ no lo dejaba dormir, así que confesó todo.",
+    "answer": "remordimiento",
+    "accepted_answers": [
+     "remordimiento",
+     "cargo de conciencia"
+    ],
+    "translation": "양심의 가책 때문에 잠을 잘 수가 없어서 그는 모든 것을 털어놓았어요."
+   },
+   {
+    "sentence": "Llena de ___, llamó a su amiga para pedirle perdón.",
+    "answer": "remordimientos",
+    "accepted_answers": [
+     "remordimientos",
+     "remordimiento",
+     "culpa"
+    ],
+    "translation": "그녀는 양심의 가책에 시달리다가 친구에게 전화해 용서를 구했어요."
+   },
+   {
+    "sentence": "Vive con el ___ de no haber cuidado mejor a su padre.",
+    "answer": "remordimiento",
+    "accepted_answers": [
+     "remordimiento",
+     "cargo de conciencia"
+    ],
+    "translation": "그는 아버지를 더 잘 돌보지 못했다는 가책을 안고 살아요."
+   }
+  ],
+  "compose": {
+   "prompt": "동생에게 심한 말을 한 뒤 마음이 무겁다고 말하는 상황입니다. 'remordimiento'를 넣어 한 문장을 써 보세요.",
+   "model_answer": "Le grité a mi hermana y siento remordimientos."
+  }
+ },
+ {
+  "level": "B2",
+  "expression": "agobiarse",
+  "sentences": [
+   {
+    "sentence": "No ___, tenemos todo el fin de semana para terminar la mudanza.",
+    "answer": "te agobies",
+    "accepted_answers": [
+     "te agobies",
+     "te estreses",
+     "te abrumes"
+    ],
+    "translation": "너무 스트레스받지 마. 이사를 끝낼 시간이 주말 내내 있잖아."
+   },
+   {
+    "sentence": "___ en cuanto veo la casa desordenada.",
+    "answer": "Me agobio",
+    "accepted_answers": [
+     "Me agobio",
+     "Me estreso",
+     "Me abrumo"
+    ],
+    "translation": "저는 집이 어질러진 걸 보기만 해도 압박감을 느껴요."
+   },
+   {
+    "sentence": "Mi hermana ___ cada vez que tiene que organizar una cena.",
+    "answer": "se agobia",
+    "accepted_answers": [
+     "se agobia",
+     "se estresa",
+     "se abruma"
+    ],
+    "translation": "언니는 저녁 모임을 준비해야 할 때마다 압박감에 시달려요."
+   },
+   {
+    "sentence": "Con tres hijos y dos trabajos, es normal ___.",
+    "answer": "agobiarse",
+    "accepted_answers": [
+     "agobiarse",
+     "estresarse",
+     "abrumarse"
+    ],
+    "translation": "아이 셋에 일이 두 개면 압박감에 시달리는 게 당연해요."
+   },
+   {
+    "sentence": "¿Por qué ___ tanto por lo que opinan los demás?",
+    "answer": "te agobias",
+    "accepted_answers": [
+     "te agobias",
+     "te estresas",
+     "te abrumas"
+    ],
+    "translation": "남들 생각에 왜 그렇게 스트레스를 받아?"
+   },
+   {
+    "sentence": "Cuando vi todas las facturas juntas, ___.",
+    "answer": "me agobié",
+    "accepted_answers": [
+     "me agobié",
+     "me estresé",
+     "me abrumé"
+    ],
+    "translation": "청구서가 한꺼번에 쌓인 걸 보고 저는 압박감에 시달렸어요."
+   }
+  ],
+  "compose": {
+   "prompt": "결혼 준비로 힘들어하는 친구에게 조언하는 상황입니다. 'agobiarse'를 넣어 한 문장을 써 보세요.",
+   "model_answer": "Si haces una lista, no te agobiarás tanto con la boda."
+  }
+ },
+ {
+  "level": "B2",
+  "expression": "consultar con la almohada",
+  "sentences": [
+   {
+    "sentence": "No decidas ahora, ___ y mañana hablamos.",
+    "answer": "consúltalo con la almohada",
+    "accepted_answers": [
+     "consúltalo con la almohada",
+     "consulta con la almohada"
+    ],
+    "translation": "지금 결정하지 마. 하룻밤 자면서 생각해 보고 내일 얘기하자."
+   },
+   {
+    "sentence": "Antes de aceptar la propuesta, prefiero ___.",
+    "answer": "consultarlo con la almohada",
+    "accepted_answers": [
+     "consultarlo con la almohada",
+     "consultarla con la almohada",
+     "consultar con la almohada"
+    ],
+    "translation": "그 제안을 받아들이기 전에 하룻밤 자면서 생각해 보고 싶어요."
+   },
+   {
+    "sentence": "Lo ___ y al final no voy a comprar ese sofá.",
+    "answer": "consulté con la almohada",
+    "accepted_answers": [
+     "consulté con la almohada",
+     "he consultado con la almohada"
+    ],
+    "translation": "하룻밤 자면서 생각해 봤는데 결국 그 소파는 안 사려고."
+   },
+   {
+    "sentence": "¿Te vas a mudar con él? Yo lo ___.",
+    "answer": "consultaría con la almohada",
+    "accepted_answers": [
+     "consultaría con la almohada"
+    ],
+    "translation": "그 사람이랑 같이 살 거라고? 나라면 하룻밤 자면서 생각해 보겠어."
+   },
+   {
+    "sentence": "Mi padre nunca toma una decisión importante sin ___.",
+    "answer": "consultarla con la almohada",
+    "accepted_answers": [
+     "consultarla con la almohada",
+     "consultarlo con la almohada"
+    ],
+    "translation": "아버지는 중요한 결정을 할 때는 꼭 하룻밤 자면서 생각해 보세요."
+   },
+   {
+    "sentence": "Dijeron que lo ___ y que nos llamarían hoy.",
+    "answer": "consultarían con la almohada",
+    "accepted_answers": [
+     "consultarían con la almohada"
+    ],
+    "translation": "그들은 하룻밤 자면서 생각해 보고 오늘 우리에게 전화하겠다고 했어요."
+   }
+  ],
+  "compose": {
+   "prompt": "강아지를 키우자는 가족에게 내일 답하겠다고 말하는 상황입니다. 'consultar con la almohada'를 넣어 한 문장을 써 보세요.",
+   "model_answer": "Déjame consultarlo con la almohada y mañana te digo."
+  }
+ },
+ {
+  "level": "B2",
+  "expression": "manía",
+  "sentences": [
+   {
+    "sentence": "Tiene la ___ de revisar tres veces si cerró la puerta.",
+    "answer": "manía",
+    "accepted_answers": [
+     "manía",
+     "costumbre"
+    ],
+    "translation": "그는 문을 잠갔는지 세 번씩 확인하는 이상한 버릇이 있어요."
+   },
+   {
+    "sentence": "Mi marido tiene muchas ___, pero ya me he acostumbrado.",
+    "answer": "manías",
+    "accepted_answers": [
+     "manías",
+     "rarezas"
+    ],
+    "translation": "남편은 이상한 버릇이 많지만 저는 이제 익숙해졌어요."
+   },
+   {
+    "sentence": "¿De dónde sacaste esa ___ de oler toda la comida?",
+    "answer": "manía",
+    "accepted_answers": [
+     "manía",
+     "costumbre"
+    ],
+    "translation": "음식마다 냄새를 맡는 그 이상한 버릇은 어디서 생긴 거야?"
+   },
+   {
+    "sentence": "No soporta que toquen su almohada, es una de sus ___.",
+    "answer": "manías",
+    "accepted_answers": [
+     "manías",
+     "rarezas"
+    ],
+    "translation": "그녀는 누가 자기 베개를 만지는 걸 못 참는데, 그게 그녀의 유별난 버릇 중 하나예요."
+   },
+   {
+    "sentence": "Con la edad, mi abuela tiene cada vez más ___.",
+    "answer": "manías",
+    "accepted_answers": [
+     "manías",
+     "rarezas"
+    ],
+    "translation": "할머니는 나이가 드시면서 별난 버릇이 점점 많아지세요."
+   },
+   {
+    "sentence": "Cuando vives con alguien, acabas conociendo todas sus ___.",
+    "answer": "manías",
+    "accepted_answers": [
+     "manías",
+     "rarezas"
+    ],
+    "translation": "누군가와 함께 살다 보면 결국 그 사람의 별난 버릇을 다 알게 돼요."
+   }
+  ],
+  "compose": {
+   "prompt": "룸메이트의 이상한 버릇을 친구에게 이야기하는 상황입니다. 'manía'를 넣어 한 문장을 써 보세요.",
+   "model_answer": "Mi compañera tiene la manía de contar las escaleras."
+  }
+ },
+ {
+  "level": "B2",
+  "expression": "acogedor",
+  "sentences": [
+   {
+    "sentence": "El salón es pequeño, pero muy ___.",
+    "answer": "acogedor",
+    "accepted_answers": [
+     "acogedor"
+    ],
+    "translation": "거실은 작지만 아주 아늑해요."
+   },
+   {
+    "sentence": "Buscábamos una casa ___, no un palacio.",
+    "answer": "acogedora",
+    "accepted_answers": [
+     "acogedora"
+    ],
+    "translation": "우리가 찾던 건 궁전이 아니라 아늑한 집이었어요."
+   },
+   {
+    "sentence": "¿Conoces algún café ___ para pasar la tarde leyendo?",
+    "answer": "acogedor",
+    "accepted_answers": [
+     "acogedor"
+    ],
+    "translation": "책 읽으며 오후를 보내기 좋은 아늑한 카페 아는 데 있어?"
+   },
+   {
+    "sentence": "Con una alfombra y dos lámparas, el cuarto quedó mucho más ___.",
+    "answer": "acogedor",
+    "accepted_answers": [
+     "acogedor"
+    ],
+    "translation": "러그 하나와 램프 두 개를 놓으니 방이 훨씬 아늑해졌어요."
+   },
+   {
+    "sentence": "Las habitaciones eran sencillas pero ___, con mantas de lana en cada cama.",
+    "answer": "acogedoras",
+    "accepted_answers": [
+     "acogedoras"
+    ],
+    "translation": "방들은 소박하지만 아늑했고 침대마다 양털 담요가 있었어요."
+   },
+   {
+    "sentence": "Pon unas velas y verás qué ___ se vuelve la terraza.",
+    "answer": "acogedora",
+    "accepted_answers": [
+     "acogedora"
+    ],
+    "translation": "초를 몇 개 놓아 봐. 테라스가 얼마나 아늑해지는지 알게 될 거야."
+   }
+  ],
+  "compose": {
+   "prompt": "친구의 새집을 둘러보고 칭찬하는 상황입니다. 'acogedor'를 넣어 한 문장을 써 보세요.",
+   "model_answer": "Tu nuevo apartamento es precioso y muy acogedor."
+  }
+ },
+ {
+  "level": "B2",
+  "expression": "a regañadientes",
+  "sentences": [
+   {
+    "sentence": "Mi hijo recogió su cuarto ___.",
+    "answer": "a regañadientes",
+    "accepted_answers": [
+     "a regañadientes",
+     "de mala gana"
+    ],
+    "translation": "아들은 투덜거리며 마지못해 방을 치웠어요."
+   },
+   {
+    "sentence": "___, mi padre me dejó usar su coche el fin de semana.",
+    "answer": "A regañadientes",
+    "accepted_answers": [
+     "A regañadientes",
+     "De mala gana"
+    ],
+    "translation": "아버지는 마지못해 주말에 자기 차를 쓰게 해 주셨어요."
+   },
+   {
+    "sentence": "¿Por qué lo haces todo ___?",
+    "answer": "a regañadientes",
+    "accepted_answers": [
+     "a regañadientes",
+     "de mala gana"
+    ],
+    "translation": "너는 왜 뭐든지 마지못해 해?"
+   },
+   {
+    "sentence": "Aceptó la invitación ___, solo por no quedar mal.",
+    "answer": "a regañadientes",
+    "accepted_answers": [
+     "a regañadientes",
+     "de mala gana"
+    ],
+    "translation": "그녀는 그저 나쁘게 보이지 않으려고 마지못해 초대를 받아들였어요."
+   },
+   {
+    "sentence": "Si vas a ayudarme ___, mejor no me ayudes.",
+    "answer": "a regañadientes",
+    "accepted_answers": [
+     "a regañadientes",
+     "de mala gana"
+    ],
+    "translation": "마지못해 도와줄 거면 차라리 도와주지 마."
+   },
+   {
+    "sentence": "Siempre termina pidiendo perdón, aunque sea ___.",
+    "answer": "a regañadientes",
+    "accepted_answers": [
+     "a regañadientes",
+     "de mala gana"
+    ],
+    "translation": "그는 마지못해서라도 결국에는 늘 사과해요."
+   }
+  ],
+  "compose": {
+   "prompt": "채소를 싫어하는 딸이 억지로 먹었다고 말하는 상황입니다. 'a regañadientes'를 넣어 한 문장을 써 보세요.",
+   "model_answer": "Mi hija se comió las verduras a regañadientes."
+  }
+ },
+ {
+  "level": "B2",
+  "expression": "disimular",
+  "sentences": [
+   {
+    "sentence": "Intentó ___ las lágrimas, pero todos nos dimos cuenta.",
+    "answer": "disimular",
+    "accepted_answers": [
+     "disimular",
+     "ocultar",
+     "esconder"
+    ],
+    "translation": "그녀는 눈물을 숨기려고 했지만 우리 모두 알아챘어요."
+   },
+   {
+    "sentence": "___, que viene mamá y no sabe nada de la fiesta.",
+    "answer": "Disimula",
+    "accepted_answers": [
+     "Disimula"
+    ],
+    "translation": "티 내지 마. 엄마가 오시는데 파티에 대해 아무것도 모르셔."
+   },
+   {
+    "sentence": "No sabes ___, se nota que te gusta Carlos.",
+    "answer": "disimular",
+    "accepted_answers": [
+     "disimular",
+     "fingir"
+    ],
+    "translation": "너는 숨기는 걸 정말 못하는구나. 카를로스 좋아하는 게 다 보여."
+   },
+   {
+    "sentence": "El regalo no le gustó, aunque lo ___ bastante bien.",
+    "answer": "disimuló",
+    "accepted_answers": [
+     "disimuló",
+     "ocultó"
+    ],
+    "translation": "그는 선물이 마음에 안 들었지만 꽤 티 안 나게 잘 숨겼어요."
+   },
+   {
+    "sentence": "¿Para qué ___, si ya sabemos que estás molesto?",
+    "answer": "disimular",
+    "accepted_answers": [
+     "disimular",
+     "fingir",
+     "disimularlo",
+     "ocultarlo"
+    ],
+    "translation": "네가 화난 거 우리가 다 아는데 뭐 하러 숨겨?"
+   },
+   {
+    "sentence": "Se puso maquillaje para ___ las ojeras.",
+    "answer": "disimular",
+    "accepted_answers": [
+     "disimular",
+     "ocultar",
+     "esconder",
+     "tapar"
+    ],
+    "translation": "그녀는 다크서클을 티 안 나게 하려고 화장을 했어요."
+   }
+  ],
+  "compose": {
+   "prompt": "깜짝 선물을 들킬까 봐 동생에게 티 내지 말라고 하는 상황입니다. 'disimular'를 넣어 한 문장을 써 보세요.",
+   "model_answer": "Tienes que disimular cuando papá pregunte por la caja."
+  }
+ },
+ {
+  "level": "B2",
+  "expression": "irse por las ramas",
+  "sentences": [
+   {
+    "sentence": "No ___ y dime qué pasó.",
+    "answer": "te vayas por las ramas",
+    "accepted_answers": [
+     "te vayas por las ramas",
+     "te andes por las ramas",
+     "des rodeos"
+    ],
+    "translation": "말 빙빙 돌리지 말고 무슨 일이 있었는지 말해."
+   },
+   {
+    "sentence": "Cada vez que le pregunto por su novia, ___.",
+    "answer": "se va por las ramas",
+    "accepted_answers": [
+     "se va por las ramas",
+     "se anda por las ramas",
+     "da rodeos"
+    ],
+    "translation": "여자 친구에 대해 물을 때마다 그는 말을 빙빙 돌려요."
+   },
+   {
+    "sentence": "¿Quieres dejar de ___ y contestarme de una vez?",
+    "answer": "irte por las ramas",
+    "accepted_answers": [
+     "irte por las ramas",
+     "andarte por las ramas",
+     "dar rodeos"
+    ],
+    "translation": "말 그만 돌리고 이제 좀 대답해 줄래?"
+   },
+   {
+    "sentence": "Sé que ___, pero todo esto tiene que ver con tu pregunta.",
+    "answer": "me voy por las ramas",
+    "accepted_answers": [
+     "me voy por las ramas",
+     "me estoy yendo por las ramas",
+     "me ando por las ramas"
+    ],
+    "translation": "말이 빙빙 돈다는 건 알지만 이게 다 네 질문과 관련이 있어."
+   },
+   {
+    "sentence": "Mi cuñado ___ media hora antes de pedirnos dinero.",
+    "answer": "se fue por las ramas",
+    "accepted_answers": [
+     "se fue por las ramas",
+     "se anduvo por las ramas",
+     "dio rodeos"
+    ],
+    "translation": "매형은 30분 동안 말을 빙빙 돌린 끝에야 우리에게 돈을 부탁했어요."
+   },
+   {
+    "sentence": "Sin ___: ¿vamos a vender la casa o no?",
+    "answer": "irnos por las ramas",
+    "accepted_answers": [
+     "irnos por las ramas",
+     "andarnos por las ramas",
+     "dar rodeos"
+    ],
+    "translation": "말 빙빙 돌리지 말고, 우리 집을 팔 거야, 말 거야?"
+   }
+  ],
+  "compose": {
+   "prompt": "전화로 용건을 말하지 않는 친구에게 바로 말하라고 하는 상황입니다. 'irse por las ramas'를 넣어 한 문장을 써 보세요.",
+   "model_answer": "No te vayas por las ramas, ¿qué necesitas?"
+  }
+ },
+ {
+  "level": "B2",
+  "expression": "convivencia",
+  "sentences": [
+   {
+    "sentence": "La ___ con mis suegros no siempre es fácil.",
+    "answer": "convivencia",
+    "accepted_answers": [
+     "convivencia"
+    ],
+    "translation": "시부모님과 함께 사는 게 늘 쉽지만은 않아요."
+   },
+   {
+    "sentence": "Después de seis meses de ___, decidieron casarse.",
+    "answer": "convivencia",
+    "accepted_answers": [
+     "convivencia"
+    ],
+    "translation": "두 사람은 여섯 달을 함께 살아 본 뒤 결혼하기로 했어요."
+   },
+   {
+    "sentence": "¿Qué es lo más difícil de la ___ en pareja?",
+    "answer": "convivencia",
+    "accepted_answers": [
+     "convivencia"
+    ],
+    "translation": "커플이 함께 사는 데 가장 어려운 점은 뭐예요?"
+   },
+   {
+    "sentence": "Repartir bien las tareas de la casa mejora mucho la ___.",
+    "answer": "convivencia",
+    "accepted_answers": [
+     "convivencia"
+    ],
+    "translation": "집안일을 잘 나누면 함께 사는 생활이 훨씬 좋아져요."
+   },
+   {
+    "sentence": "Pusimos en la nevera las normas de ___ de la casa compartida.",
+    "answer": "convivencia",
+    "accepted_answers": [
+     "convivencia"
+    ],
+    "translation": "우리는 함께 쓰는 집의 공동생활 규칙을 냉장고에 붙여 놓았어요."
+   },
+   {
+    "sentence": "Tantos años de ___ nos enseñaron a respetar los silencios del otro.",
+    "answer": "convivencia",
+    "accepted_answers": [
+     "convivencia"
+    ],
+    "translation": "그토록 오랜 세월을 함께 살면서 우리는 서로의 침묵을 존중하는 법을 배웠어요."
+   }
+  ],
+  "compose": {
+   "prompt": "친구와 같이 살아 본 경험이 어땠는지 말하는 상황입니다. 'convivencia'를 넣어 한 문장을 써 보세요.",
+   "model_answer": "La convivencia con Marta fue mejor de lo que esperaba."
+  }
+ },
+ {
+  "level": "B2",
+  "expression": "quisquilloso",
+  "sentences": [
+   {
+    "sentence": "Mi sobrino es muy ___ con la comida, no come nada verde.",
+    "answer": "quisquilloso",
+    "accepted_answers": [
+     "quisquilloso",
+     "exigente",
+     "tiquismiquis",
+     "delicado"
+    ],
+    "translation": "조카는 음식에 아주 까다로워서 초록색은 아무것도 안 먹어요."
+   },
+   {
+    "sentence": "No seas tan ___, la camisa está perfectamente planchada.",
+    "answer": "quisquilloso",
+    "accepted_answers": [
+     "quisquilloso",
+     "quisquillosa",
+     "tiquismiquis"
+    ],
+    "translation": "그렇게 트집 잡지 마. 셔츠는 완벽하게 다려져 있어."
+   },
+   {
+    "sentence": "El casero es tan ___ que se queja hasta de las plantas.",
+    "answer": "quisquilloso",
+    "accepted_answers": [
+     "quisquilloso",
+     "tiquismiquis"
+    ],
+    "translation": "집주인은 어찌나 까다로운지 화분을 두고도 불평해요."
+   },
+   {
+    "sentence": "¿Siempre has sido tan ___ con la limpieza, Rosa?",
+    "answer": "quisquillosa",
+    "accepted_answers": [
+     "quisquillosa",
+     "exigente",
+     "tiquismiquis"
+    ],
+    "translation": "로사, 너는 청소에 늘 그렇게 까다로웠어?"
+   },
+   {
+    "sentence": "Con los años, mis tías se han vuelto bastante ___.",
+    "answer": "quisquillosas",
+    "accepted_answers": [
+     "quisquillosas",
+     "exigentes",
+     "tiquismiquis"
+    ],
+    "translation": "나이가 들면서 이모들은 꽤 까다로워졌어요."
+   },
+   {
+    "sentence": "Salir a cenar con gente ___ me quita el apetito.",
+    "answer": "quisquillosa",
+    "accepted_answers": [
+     "quisquillosa",
+     "tiquismiquis"
+    ],
+    "translation": "사사건건 트집 잡는 사람들과 외식하면 입맛이 떨어져요."
+   }
+  ],
+  "compose": {
+   "prompt": "호텔 방에 대해 계속 트집을 잡는 친구에게 말하는 상황입니다. 'quisquilloso'를 넣어 한 문장을 써 보세요.",
+   "model_answer": "Eres muy quisquilloso, a mí la habitación me parece perfecta."
+  }
+ },
+ {
+  "level": "B2",
+  "expression": "presumir",
+  "sentences": [
+   {
+    "sentence": "Mi cuñado no para de ___ de su coche nuevo.",
+    "answer": "presumir",
+    "accepted_answers": [
+     "presumir",
+     "alardear",
+     "fanfarronear"
+    ],
+    "translation": "매형은 새 차 자랑을 멈추지 않아요."
+   },
+   {
+    "sentence": "Mi abuela ___ de no haber ido nunca al médico.",
+    "answer": "presume",
+    "accepted_answers": [
+     "presume",
+     "alardea"
+    ],
+    "translation": "할머니는 병원에 한 번도 안 가 봤다고 자랑하세요."
+   },
+   {
+    "sentence": "No ___ tanto, que la tarta la hizo tu madre.",
+    "answer": "presumas",
+    "accepted_answers": [
+     "presumas",
+     "alardees",
+     "fanfarronees"
+    ],
+    "translation": "그렇게 뽐내지 마. 그 케이크는 네 엄마가 만드셨잖아."
+   },
+   {
+    "sentence": "No es por ___, pero mi paella es la mejor del barrio.",
+    "answer": "presumir",
+    "accepted_answers": [
+     "presumir",
+     "alardear",
+     "fanfarronear"
+    ],
+    "translation": "자랑하려는 건 아니지만 우리 동네에서 내 파에야가 제일 맛있어."
+   },
+   {
+    "sentence": "¿De qué ___, si todavía vives con tus padres?",
+    "answer": "presumes",
+    "accepted_answers": [
+     "presumes",
+     "alardeas",
+     "fanfarroneas"
+    ],
+    "translation": "아직 부모님이랑 살면서 뭘 그렇게 뽐내?"
+   },
+   {
+    "sentence": "Ya lo dice el refrán: \"Dime de qué ___ y te diré de qué careces\".",
+    "answer": "presumes",
+    "accepted_answers": [
+     "presumes",
+     "alardeas"
+    ],
+    "translation": "속담에도 있잖아. \"네가 무엇을 자랑하는지 말하면 네게 무엇이 없는지 말해 주마.\""
+   }
+  ],
+  "compose": {
+   "prompt": "자식 자랑을 많이 하는 이웃에 대해 말하는 상황입니다. 'presumir'를 넣어 한 문장을 써 보세요.",
+   "model_answer": "La vecina siempre presume de las notas de sus hijos."
+  }
+ },
+ {
+  "level": "B2",
+  "expression": "hacer la vista gorda",
+  "sentences": [
+   {
+    "sentence": "Mi madre sabía que salíamos de noche, pero ___.",
+    "answer": "hacía la vista gorda",
+    "accepted_answers": [
+     "hacía la vista gorda",
+     "se hacía de la vista gorda"
+    ],
+    "translation": "엄마는 우리가 밤에 놀러 나가는 걸 알면서도 눈감아 주셨어요."
+   },
+   {
+    "sentence": "Por esta vez voy a ___, pero que no se repita.",
+    "answer": "hacer la vista gorda",
+    "accepted_answers": [
+     "hacer la vista gorda",
+     "hacerme de la vista gorda"
+    ],
+    "translation": "이번 한 번은 눈감아 주겠지만 다시는 이런 일 없도록 해."
+   },
+   {
+    "sentence": "¿Hasta cuándo vas a ___ con las mentiras de tu hermano?",
+    "answer": "hacer la vista gorda",
+    "accepted_answers": [
+     "hacer la vista gorda",
+     "hacerte de la vista gorda"
+    ],
+    "translation": "네 형의 거짓말을 언제까지 눈감아 줄 거야?"
+   },
+   {
+    "sentence": "El conserje ___ cuando dejamos las bicicletas en la entrada.",
+    "answer": "hace la vista gorda",
+    "accepted_answers": [
+     "hace la vista gorda",
+     "se hace de la vista gorda"
+    ],
+    "translation": "우리가 현관에 자전거를 두면 관리인은 눈감아 줘요."
+   },
+   {
+    "sentence": "___ con el desorden porque los niños estaban felices.",
+    "answer": "Hicimos la vista gorda",
+    "accepted_answers": [
+     "Hicimos la vista gorda",
+     "Nos hicimos de la vista gorda"
+    ],
+    "translation": "아이들이 즐거워해서 우리는 어질러 놓은 걸 눈감아 줬어요."
+   },
+   {
+    "sentence": "Si los vecinos no ___, ya nos habrían denunciado.",
+    "answer": "hicieran la vista gorda",
+    "accepted_answers": [
+     "hicieran la vista gorda",
+     "se hicieran de la vista gorda"
+    ],
+    "translation": "이웃들이 눈감아 주지 않았다면 벌써 우리를 신고했을 거예요."
+   }
+  ],
+  "compose": {
+   "prompt": "동생이 몰래 과자를 먹은 것을 못 본 척해 주었다고 말하는 상황입니다. 'hacer la vista gorda'를 넣어 한 문장을 써 보세요.",
+   "model_answer": "Vi las galletas en su cama, pero hice la vista gorda."
+  }
+ },
+ {
+  "level": "B2",
+  "expression": "apuro",
+  "sentences": [
+   {
+    "sentence": "Un amigo de verdad te ayuda cuando estás en un ___.",
+    "answer": "apuro",
+    "accepted_answers": [
+     "apuro",
+     "aprieto",
+     "lío",
+     "problema"
+    ],
+    "translation": "진정한 친구는 네가 곤경에 처했을 때 도와줘."
+   },
+   {
+    "sentence": "Gracias por prestarme el dinero, me sacaste de un ___.",
+    "answer": "apuro",
+    "accepted_answers": [
+     "apuro",
+     "aprieto",
+     "lío",
+     "problema"
+    ],
+    "translation": "돈을 빌려줘서 고마워. 네 덕분에 곤경에서 벗어났어."
+   },
+   {
+    "sentence": "¿A quién llamarías si te vieras en ___ en plena noche?",
+    "answer": "apuros",
+    "accepted_answers": [
+     "apuros",
+     "aprietos",
+     "problemas"
+    ],
+    "translation": "한밤중에 곤경에 처하면 누구에게 전화할 거야?"
+   },
+   {
+    "sentence": "La pregunta de mi suegra sobre los hijos me puso en un ___.",
+    "answer": "apuro",
+    "accepted_answers": [
+     "apuro",
+     "aprieto",
+     "compromiso"
+    ],
+    "translation": "아이 계획을 묻는 시어머니의 질문에 저는 난처해졌어요."
+   },
+   {
+    "sentence": "Mis vecinos pasan ___ para pagar el alquiler desde que él perdió el trabajo.",
+    "answer": "apuros",
+    "accepted_answers": [
+     "apuros",
+     "dificultades",
+     "aprietos"
+    ],
+    "translation": "이웃 부부는 남편이 실직한 뒤로 월세를 내는 데 곤란을 겪고 있어요."
+   },
+   {
+    "sentence": "Perdí la cartera en el extranjero y me vi en un verdadero ___.",
+    "answer": "apuro",
+    "accepted_answers": [
+     "apuro",
+     "aprieto"
+    ],
+    "translation": "저는 외국에서 지갑을 잃어버려서 정말 난처한 상황에 놓였어요."
+   }
+  ],
+  "compose": {
+   "prompt": "열쇠를 잃어버렸을 때 도와준 이웃에 대해 말하는 상황입니다. 'apuro'를 넣어 한 문장을 써 보세요.",
+   "model_answer": "Perdí las llaves y mi vecina me sacó del apuro."
+  }
+ },
+ {
+  "level": "B2",
+  "expression": "echar en cara",
+  "sentences": [
+   {
+    "sentence": "Me ___ que nunca lo llamo.",
+    "answer": "echó en cara",
+    "accepted_answers": [
+     "echó en cara",
+     "sacó en cara",
+     "reprochó"
+    ],
+    "translation": "그는 내가 절대 자기에게 전화를 안 한다고 면전에서 탓했어요."
+   },
+   {
+    "sentence": "No me ___ lo que hiciste por mí, yo no te lo pedí.",
+    "answer": "eches en cara",
+    "accepted_answers": [
+     "eches en cara",
+     "saques en cara",
+     "reproches"
+    ],
+    "translation": "나한테 해 준 걸로 생색내며 탓하지 마. 내가 부탁한 적 없잖아."
+   },
+   {
+    "sentence": "¿Me vas a ___ ese error el resto de mi vida?",
+    "answer": "echar en cara",
+    "accepted_answers": [
+     "echar en cara",
+     "sacar en cara",
+     "reprochar"
+    ],
+    "translation": "그 실수를 두고 평생 나를 탓할 거야?"
+   },
+   {
+    "sentence": "Siempre le ___ a su marido el dinero que gasta.",
+    "answer": "echa en cara",
+    "accepted_answers": [
+     "echa en cara",
+     "saca en cara",
+     "reprocha"
+    ],
+    "translation": "그녀는 남편이 쓰는 돈을 두고 늘 대놓고 탓해요."
+   },
+   {
+    "sentence": "Discutieron y se ___ cosas de hace veinte años.",
+    "answer": "echaron en cara",
+    "accepted_answers": [
+     "echaron en cara",
+     "sacaron en cara",
+     "reprocharon"
+    ],
+    "translation": "두 사람은 말다툼을 하다가 20년 전 일까지 들먹이며 서로를 탓했어요."
+   },
+   {
+    "sentence": "Te ayudo con gusto y jamás te lo voy a ___.",
+    "answer": "echar en cara",
+    "accepted_answers": [
+     "echar en cara",
+     "sacar en cara",
+     "reprochar"
+    ],
+    "translation": "기꺼이 도와줄게. 그걸 가지고 널 탓하는 일은 절대 없을 거야."
+   }
+  ],
+  "compose": {
+   "prompt": "자기가 집안일을 다 한다고 룸메이트가 탓한 일을 말하는 상황입니다. 'echar en cara'를 넣어 한 문장을 써 보세요.",
+   "model_answer": "Mi compañero me echó en cara que él siempre limpia solo."
+  }
+ },
+ {
+  "level": "B2",
+  "expression": "mimar",
+  "sentences": [
+   {
+    "sentence": "Mis suegros ___ demasiado a los nietos.",
+    "answer": "miman",
+    "accepted_answers": [
+     "miman",
+     "consienten",
+     "malcrían"
+    ],
+    "translation": "시부모님은 손주들의 응석을 너무 받아 주세요."
+   },
+   {
+    "sentence": "Estaba enfermo y mi madre me ___ como cuando era pequeño.",
+    "answer": "mimó",
+    "accepted_answers": [
+     "mimó",
+     "consintió"
+    ],
+    "translation": "제가 아프니까 엄마는 어릴 때처럼 저를 애지중지 돌봐 주셨어요."
+   },
+   {
+    "sentence": "Si sigues ___ así a ese gato, no te va a dejar en paz.",
+    "answer": "mimando",
+    "accepted_answers": [
+     "mimando",
+     "consintiendo",
+     "malcriando"
+    ],
+    "translation": "그 고양이 응석을 계속 그렇게 받아 주면 널 가만두지 않을 거야."
+   },
+   {
+    "sentence": "De pequeña, a Clara la ___ todos porque era la única niña.",
+    "answer": "mimaban",
+    "accepted_answers": [
+     "mimaban",
+     "consentían"
+    ],
+    "translation": "클라라는 어릴 때 유일한 여자아이라서 모두가 애지중지했어요."
+   },
+   {
+    "sentence": "¿Por qué no te ___ un poco y te das un baño caliente?",
+    "answer": "mimas",
+    "accepted_answers": [
+     "mimas",
+     "consientes"
+    ],
+    "translation": "너 자신도 좀 아껴 주면서 따뜻한 물에 목욕하는 게 어때?"
+   },
+   {
+    "sentence": "No se trata de ___ a los hijos, sino de escucharlos.",
+    "answer": "mimar",
+    "accepted_answers": [
+     "mimar",
+     "consentir",
+     "malcriar"
+    ],
+    "translation": "아이들의 응석을 받아 주자는 게 아니라 아이들 말을 들어 주자는 거예요."
+   }
+  ],
+  "compose": {
+   "prompt": "막내라서 온 가족이 응석을 받아 준다고 말하는 상황입니다. 'mimar'를 넣어 한 문장을 써 보세요.",
+   "model_answer": "Soy el menor y toda la familia me mima."
+  }
+ },
+ {
+  "level": "B2",
+  "expression": "sobremesa",
+  "sentences": [
+   {
+    "sentence": "En mi casa, la ___ dura más que la comida.",
+    "answer": "sobremesa",
+    "accepted_answers": [
+     "sobremesa"
+    ],
+    "translation": "우리 집에서는 밥 먹고 나누는 담소가 식사보다 더 길어요."
+   },
+   {
+    "sentence": "No te vayas todavía, lo mejor de estas comidas es la ___.",
+    "answer": "sobremesa",
+    "accepted_answers": [
+     "sobremesa"
+    ],
+    "translation": "아직 가지 마. 이런 식사에서 제일 좋은 건 식사 후의 담소야."
+   },
+   {
+    "sentence": "¿Sacamos el café y seguimos con la ___ en la terraza?",
+    "answer": "sobremesa",
+    "accepted_answers": [
+     "sobremesa"
+    ],
+    "translation": "커피를 내와서 테라스에서 식사 후 담소를 이어 갈까요?"
+   },
+   {
+    "sentence": "Nos quedamos de ___ hasta las seis de la tarde.",
+    "answer": "sobremesa",
+    "accepted_answers": [
+     "sobremesa",
+     "charla"
+    ],
+    "translation": "우리는 식사를 마치고 저녁 여섯 시까지 앉아서 담소를 나눴어요."
+   },
+   {
+    "sentence": "Durante la ___, mi abuelo contó cómo había conocido a mi abuela.",
+    "answer": "sobremesa",
+    "accepted_answers": [
+     "sobremesa"
+    ],
+    "translation": "식사 후 담소를 나누는 동안 할아버지는 할머니를 어떻게 만나셨는지 이야기해 주셨어요."
+   },
+   {
+    "sentence": "Extraño aquellas largas ___ de domingo con toda la familia.",
+    "answer": "sobremesas",
+    "accepted_answers": [
+     "sobremesas"
+    ],
+    "translation": "일요일에 온 가족이 밥을 먹고 오래도록 담소를 나누던 때가 그리워요."
+   }
+  ],
+  "compose": {
+   "prompt": "외국인 친구에게 식사 후 오래 이야기하는 문화를 설명하는 상황입니다. 'sobremesa'를 넣어 한 문장을 써 보세요.",
+   "model_answer": "Después de comer nadie se levanta, porque la sobremesa es sagrada."
+  }
+ },
+ {
+  "level": "B2",
+  "expression": "chismoso",
+  "sentences": [
+   {
+    "sentence": "Ten cuidado con lo que cuentas, la vecina del quinto es muy ___.",
+    "answer": "chismosa",
+    "accepted_answers": [
+     "chismosa",
+     "cotilla"
+    ],
+    "translation": "말조심해. 5층 이웃은 남 얘기를 아주 좋아해."
+   },
+   {
+    "sentence": "No quiero parecer ___, pero ¿es verdad que se separaron?",
+    "answer": "chismoso",
+    "accepted_answers": [
+     "chismoso",
+     "chismosa",
+     "cotilla"
+    ],
+    "translation": "남 얘기 좋아하는 사람처럼 보이긴 싫은데, 그 두 사람 헤어졌다는 게 정말이야?"
+   },
+   {
+    "sentence": "Mis tías son tan ___ que en una hora lo sabe todo el pueblo.",
+    "answer": "chismosas",
+    "accepted_answers": [
+     "chismosas",
+     "cotillas"
+    ],
+    "translation": "이모들은 남 얘기를 어찌나 좋아하는지 한 시간이면 온 마을이 다 알아요."
+   },
+   {
+    "sentence": "¿Desde cuándo eres tan ___, Martín?",
+    "answer": "chismoso",
+    "accepted_answers": [
+     "chismoso",
+     "cotilla"
+    ],
+    "translation": "마르틴, 너 언제부터 그렇게 남 얘기를 좋아했어?"
+   },
+   {
+    "sentence": "En los pueblos pequeños siempre hay algún vecino ___.",
+    "answer": "chismoso",
+    "accepted_answers": [
+     "chismoso",
+     "cotilla"
+    ],
+    "translation": "작은 마을에는 남 얘기 좋아하는 이웃이 꼭 있어요."
+   },
+   {
+    "sentence": "Los amigos más ___ ya habían inventado toda una historia de amor.",
+    "answer": "chismosos",
+    "accepted_answers": [
+     "chismosos",
+     "cotillas"
+    ],
+    "translation": "남 얘기 좋아하는 친구들은 벌써 사랑 이야기를 통째로 지어냈더라고요."
+   }
+  ],
+  "compose": {
+   "prompt": "비밀을 아무에게나 퍼뜨리는 사촌에 대해 경고하는 상황입니다. 'chismoso'를 넣어 한 문장을 써 보세요.",
+   "model_answer": "No se lo cuentes a mi primo, es muy chismoso."
+  }
+ },
+ {
+  "level": "B2",
+  "expression": "ponerse las pilas",
+  "sentences": [
+   {
+    "sentence": "___, que la boda es en un mes y no hay nada listo.",
+    "answer": "Ponte las pilas",
+    "accepted_answers": [
+     "Ponte las pilas",
+     "Ponete las pilas",
+     "Espabila"
+    ],
+    "translation": "정신 차리고 서둘러. 결혼식이 한 달 뒤인데 준비된 게 하나도 없잖아."
+   },
+   {
+    "sentence": "Si no ___, no vamos a terminar la mudanza hoy.",
+    "answer": "nos ponemos las pilas",
+    "accepted_answers": [
+     "nos ponemos las pilas",
+     "espabilamos"
+    ],
+    "translation": "우리가 분발하지 않으면 오늘 이사를 못 끝낼 거야."
+   },
+   {
+    "sentence": "Mi hermano ___ y en dos meses encontró trabajo y casa.",
+    "answer": "se puso las pilas",
+    "accepted_answers": [
+     "se puso las pilas",
+     "espabiló"
+    ],
+    "translation": "형은 정신 차리고 분발하더니 두 달 만에 일자리와 집을 구했어요."
+   },
+   {
+    "sentence": "Ya es hora de que ___ y ayudes más en casa.",
+    "answer": "te pongas las pilas",
+    "accepted_answers": [
+     "te pongas las pilas",
+     "espabiles"
+    ],
+    "translation": "이제 너도 정신 차리고 집안일을 더 도울 때가 됐어."
+   },
+   {
+    "sentence": "¿Cuándo van a ___ y arreglar el ascensor de una vez?",
+    "answer": "ponerse las pilas",
+    "accepted_answers": [
+     "ponerse las pilas",
+     "espabilar"
+    ],
+    "translation": "그 사람들은 언제쯤 정신 차리고 엘리베이터를 고칠까요?"
+   },
+   {
+    "sentence": "Tuve que ___ con la cocina cuando me fui a vivir solo.",
+    "answer": "ponerme las pilas",
+    "accepted_answers": [
+     "ponerme las pilas"
+    ],
+    "translation": "저는 혼자 살게 되면서 요리를 익히느라 분발해야 했어요."
+   }
+  ],
+  "compose": {
+   "prompt": "여름 전에 운동을 열심히 해야겠다고 다짐하는 상황입니다. 'ponerse las pilas'를 넣어 한 문장을 써 보세요.",
+   "model_answer": "Tengo que ponerme las pilas con el ejercicio antes del verano."
+  }
+ },
+ {
+  "level": "B2",
+  "expression": "derrochar",
+  "sentences": [
+   {
+    "sentence": "Cobró la herencia y la ___ en menos de un año.",
+    "answer": "derrochó",
+    "accepted_answers": [
+     "derrochó",
+     "malgastó",
+     "despilfarró"
+    ],
+    "translation": "그는 유산을 받아서 1년도 안 돼 흥청망청 써 버렸어요."
+   },
+   {
+    "sentence": "No ___ agua, cierra el grifo mientras te lavas los dientes.",
+    "answer": "derroches",
+    "accepted_answers": [
+     "derroches",
+     "desperdicies",
+     "malgastes",
+     "despilfarres"
+    ],
+    "translation": "물 낭비하지 마. 이 닦는 동안에는 수도꼭지를 잠가."
+   },
+   {
+    "sentence": "¿En qué ___ el dinero para no llegar nunca a fin de mes?",
+    "answer": "derrochas",
+    "accepted_answers": [
+     "derrochas",
+     "malgastas",
+     "despilfarras"
+    ],
+    "translation": "돈을 어디에 그렇게 헤프게 쓰길래 늘 월말이 되기 전에 돈이 떨어져?"
+   },
+   {
+    "sentence": "Mi abuela pasó hambre de niña y no soporta que la gente ___ comida.",
+    "answer": "derroche",
+    "accepted_answers": [
+     "derroche",
+     "desperdicie",
+     "malgaste"
+    ],
+    "translation": "할머니는 어릴 때 배를 곯으셔서 사람들이 음식을 낭비하는 걸 못 참으세요."
+   },
+   {
+    "sentence": "Prefiero viajar una vez al año que ___ en ropa cada semana.",
+    "answer": "derrochar",
+    "accepted_answers": [
+     "derrochar",
+     "malgastar",
+     "despilfarrar"
+    ],
+    "translation": "저는 매주 옷에 돈을 낭비하느니 1년에 한 번 여행하는 게 좋아요."
+   },
+   {
+    "sentence": "No somos ricos, así que en esta casa no se ___ nada.",
+    "answer": "derrocha",
+    "accepted_answers": [
+     "derrocha",
+     "malgasta",
+     "desperdicia",
+     "despilfarra"
+    ],
+    "translation": "우리는 부자가 아니라서 이 집에서는 아무것도 낭비하지 않아요."
+   }
+  ],
+  "compose": {
+   "prompt": "월급을 받자마자 다 써 버리는 동생을 걱정하는 상황입니다. 'derrochar'를 넣어 한 문장을 써 보세요.",
+   "model_answer": "Mi hermano derrocha todo el sueldo en la primera semana."
+  }
+ },
+ {
+  "level": "B2",
+  "expression": "no venir a cuento",
+  "sentences": [
+   {
+    "sentence": "Perdona, sé que ___, pero ¿dónde compraste esos zapatos?",
+    "answer": "no viene a cuento",
+    "accepted_answers": [
+     "no viene a cuento",
+     "no viene al caso"
+    ],
+    "translation": "미안, 뜬금없는 건 아는데 그 신발 어디서 샀어?"
+   },
+   {
+    "sentence": "¿Por qué hablas de dinero ahora? ___.",
+    "answer": "No viene a cuento",
+    "accepted_answers": [
+     "No viene a cuento",
+     "No viene al caso"
+    ],
+    "translation": "왜 지금 돈 얘기를 해? 상황에 안 맞잖아."
+   },
+   {
+    "sentence": "Mi tío siempre suelta chistes que ___.",
+    "answer": "no vienen a cuento",
+    "accepted_answers": [
+     "no vienen a cuento",
+     "no vienen al caso"
+    ],
+    "translation": "삼촌은 늘 상황에 안 맞는 농담을 툭툭 던져요."
+   },
+   {
+    "sentence": "Ese comentario sobre mi ex ___.",
+    "answer": "no venía a cuento",
+    "accepted_answers": [
+     "no venía a cuento",
+     "no vino a cuento",
+     "no venía al caso",
+     "no vino al caso"
+    ],
+    "translation": "내 전 애인에 대한 그 말은 상황에 안 맞는 거였어."
+   },
+   {
+    "sentence": "No dije nada de la herencia porque pensé que ___.",
+    "answer": "no venía a cuento",
+    "accepted_answers": [
+     "no venía a cuento",
+     "no venía al caso",
+     "no vendría a cuento"
+    ],
+    "translation": "상황에 안 맞는다고 생각해서 유산 얘기는 하지 않았어요."
+   },
+   {
+    "sentence": "Sacar ahora esa vieja pelea ___.",
+    "answer": "no viene a cuento",
+    "accepted_answers": [
+     "no viene a cuento",
+     "no viene al caso"
+    ],
+    "translation": "지금 그 옛날 싸움 얘기를 꺼내는 건 엉뚱해."
+   }
+  ],
+  "compose": {
+   "prompt": "생일 파티에서 정치 얘기를 꺼내는 친구에게 말하는 상황입니다. 'no venir a cuento'를 넣어 한 문장을 써 보세요.",
+   "model_answer": "Hablar de política en un cumpleaños no viene a cuento."
+  }
+ },
+ {
+  "level": "B2",
+  "expression": "empeñarse",
+  "sentences": [
+   {
+    "sentence": "Mi padre ___ en arreglarlo todo él mismo.",
+    "answer": "se empeña",
+    "accepted_answers": [
+     "se empeña",
+     "insiste",
+     "se obstina"
+    ],
+    "translation": "아버지는 뭐든지 직접 고치겠다고 고집하세요."
+   },
+   {
+    "sentence": "No ___ en llevar tacones, vamos a caminar mucho.",
+    "answer": "te empeñes",
+    "accepted_answers": [
+     "te empeñes",
+     "insistas",
+     "te obstines"
+    ],
+    "translation": "굳이 하이힐을 신겠다고 고집하지 마. 우리 많이 걸을 거야."
+   },
+   {
+    "sentence": "___ en pagar la cena y no hubo manera de convencerlo.",
+    "answer": "Se empeñó",
+    "accepted_answers": [
+     "Se empeñó",
+     "Insistió",
+     "Se obstinó"
+    ],
+    "translation": "그는 저녁을 사겠다고 고집했고 도무지 말릴 수가 없었어요."
+   },
+   {
+    "sentence": "¿Por qué ___ en vivir solo si no te alcanza el dinero?",
+    "answer": "te empeñas",
+    "accepted_answers": [
+     "te empeñas",
+     "insistes",
+     "te obstinas"
+    ],
+    "translation": "돈도 모자라면서 왜 굳이 혼자 살겠다고 고집해?"
+   },
+   {
+    "sentence": "Si mis hijos ___ en algo, no hay quien los pare.",
+    "answer": "se empeñan",
+    "accepted_answers": [
+     "se empeñan",
+     "insisten",
+     "se obstinan"
+    ],
+    "translation": "우리 아이들이 뭔가를 기어이 하려고 들면 아무도 못 말려요."
+   },
+   {
+    "sentence": "De tanto ___ en adelgazar, Julia acabó enfermando.",
+    "answer": "empeñarse",
+    "accepted_answers": [
+     "empeñarse",
+     "insistir",
+     "obstinarse"
+    ],
+    "translation": "훌리아는 살을 빼겠다고 그렇게 고집을 부리다가 결국 병이 났어요."
+   }
+  ],
+  "compose": {
+   "prompt": "비가 오는데도 기어이 걸어가겠다고 하는 할머니에 대해 말하는 상황입니다. 'empeñarse'를 넣어 한 문장을 써 보세요.",
+   "model_answer": "Mi abuela se empeñó en volver a pie bajo la lluvia."
+  }
+ },
+ {
+  "level": "B2",
+  "expression": "capricho",
+  "sentences": [
+   {
+    "sentence": "No necesitaba otro bolso, fue un simple ___.",
+    "answer": "capricho",
+    "accepted_answers": [
+     "capricho",
+     "antojo"
+    ],
+    "translation": "가방이 또 필요했던 건 아니고 그냥 충동적으로 산 거예요."
+   },
+   {
+    "sentence": "Los abuelos le conceden todos los ___ a la niña.",
+    "answer": "caprichos",
+    "accepted_answers": [
+     "caprichos",
+     "antojos"
+    ],
+    "translation": "조부모님은 손녀의 변덕을 다 받아 주세요."
+   },
+   {
+    "sentence": "¿Es un ___ o de verdad quieres aprender a tocar el piano?",
+    "answer": "capricho",
+    "accepted_answers": [
+     "capricho",
+     "antojo"
+    ],
+    "translation": "그냥 변덕이야, 아니면 정말로 피아노를 배우고 싶은 거야?"
+   },
+   {
+    "sentence": "No podemos cambiar las vacaciones de todos por un ___ tuyo.",
+    "answer": "capricho",
+    "accepted_answers": [
+     "capricho",
+     "antojo"
+    ],
+    "translation": "네 변덕 하나 때문에 모두의 휴가를 바꿀 수는 없어."
+   },
+   {
+    "sentence": "Compró la moto por ___ y ahora está llena de polvo en el garaje.",
+    "answer": "capricho",
+    "accepted_answers": [
+     "capricho",
+     "impulso"
+    ],
+    "translation": "그는 충동적으로 오토바이를 샀는데 지금은 차고에서 먼지만 잔뜩 쌓여 있어요."
+   },
+   {
+    "sentence": "De vez en cuando me doy un ___ y desayuno en una buena cafetería.",
+    "answer": "capricho",
+    "accepted_answers": [
+     "capricho",
+     "gusto",
+     "antojo"
+    ],
+    "translation": "저는 가끔 기분을 내서 좋은 카페에서 아침을 먹어요."
+   }
+  ],
+  "compose": {
+   "prompt": "장난감을 사 달라고 조르는 아이에게 안 된다고 말하는 상황입니다. 'capricho'를 넣어 한 문장을 써 보세요.",
+   "model_answer": "Ya tienes muchos juguetes, no te voy a comprar otro capricho."
+  }
+ },
+ {
+  "level": "B2",
+  "expression": "empalagoso",
+  "sentences": [
+   {
+    "sentence": "El postre estaba tan ___ que dejé la mitad.",
+    "answer": "empalagoso",
+    "accepted_answers": [
+     "empalagoso",
+     "dulce"
+    ],
+    "translation": "디저트가 느끼할 정도로 달아서 반을 남겼어요."
+   },
+   {
+    "sentence": "Esta crema es demasiado ___ para mi gusto.",
+    "answer": "empalagosa",
+    "accepted_answers": [
+     "empalagosa",
+     "dulce"
+    ],
+    "translation": "이 크림은 제 입맛에는 지나치게 달아요."
+   },
+   {
+    "sentence": "¿No te parecen ___ estos pasteles con tanto chocolate?",
+    "answer": "empalagosos",
+    "accepted_answers": [
+     "empalagosos",
+     "dulces"
+    ],
+    "translation": "초콜릿이 이렇게 많이 든 케이크들이 너무 달지 않아?"
+   },
+   {
+    "sentence": "Ponle un poco de limón para que el pastel no quede ___.",
+    "answer": "empalagoso",
+    "accepted_answers": [
+     "empalagoso",
+     "muy dulce",
+     "demasiado dulce"
+    ],
+    "translation": "케이크가 지나치게 달지 않도록 레몬을 조금 넣어."
+   },
+   {
+    "sentence": "Esa pareja es tan ___ que nadie quiere sentarse a su lado.",
+    "answer": "empalagosa",
+    "accepted_answers": [
+     "empalagosa",
+     "cursi"
+    ],
+    "translation": "그 커플은 어찌나 느끼하게 구는지 아무도 옆에 앉으려 하지 않아요."
+   },
+   {
+    "sentence": "Sus mensajes de amor me resultan un poco ___.",
+    "answer": "empalagosos",
+    "accepted_answers": [
+     "empalagosos",
+     "cursis"
+    ],
+    "translation": "그의 사랑 메시지는 저한테는 좀 느끼해요."
+   }
+  ],
+  "compose": {
+   "prompt": "설탕을 너무 많이 넣은 케이크를 맛보고 솔직하게 말하는 상황입니다. 'empalagoso'를 넣어 한 문장을 써 보세요.",
+   "model_answer": "La tarta está buena, pero me resulta un poco empalagosa."
+  }
+ },
+ {
+  "level": "B2",
+  "expression": "poner los pelos de punta",
+  "sentences": [
+   {
+    "sentence": "Esa historia de fantasmas me ___.",
+    "answer": "puso los pelos de punta",
+    "accepted_answers": [
+     "puso los pelos de punta",
+     "puso la piel de gallina"
+    ],
+    "translation": "그 귀신 이야기에 저는 소름이 돋았어요."
+   },
+   {
+    "sentence": "El ruido de las uñas en la pizarra me ___.",
+    "answer": "pone los pelos de punta",
+    "accepted_answers": [
+     "pone los pelos de punta",
+     "pone la piel de gallina"
+    ],
+    "translation": "손톱으로 칠판 긁는 소리는 저를 소름 돋게 해요."
+   },
+   {
+    "sentence": "¿No te ___ quedarte sola en esa casa tan vieja?",
+    "answer": "pone los pelos de punta",
+    "accepted_answers": [
+     "pone los pelos de punta",
+     "pone la piel de gallina"
+    ],
+    "translation": "그렇게 오래된 집에 혼자 있으면 소름 돋지 않아?"
+   },
+   {
+    "sentence": "A mi hermana las películas de terror le ___.",
+    "answer": "ponen los pelos de punta",
+    "accepted_answers": [
+     "ponen los pelos de punta",
+     "ponen la piel de gallina"
+    ],
+    "translation": "공포 영화는 언니를 소름 돋게 해요."
+   },
+   {
+    "sentence": "Cuando la niña empezó a cantar, nos ___ a todos.",
+    "answer": "puso los pelos de punta",
+    "accepted_answers": [
+     "puso los pelos de punta",
+     "puso la piel de gallina"
+    ],
+    "translation": "아이가 노래를 시작하자 우리 모두 소름이 돋았어요."
+   },
+   {
+    "sentence": "Solo de pensar en el accidente se me ___.",
+    "answer": "ponen los pelos de punta",
+    "accepted_answers": [
+     "ponen los pelos de punta",
+     "pone la piel de gallina"
+    ],
+    "translation": "그 사고는 생각만 해도 소름이 돋아요."
+   }
+  ],
+  "compose": {
+   "prompt": "한밤중에 들린 이상한 소리에 대해 말하는 상황입니다. 'poner los pelos de punta'를 넣어 한 문장을 써 보세요.",
+   "model_answer": "Anoche oí unos pasos que me pusieron los pelos de punta."
+  }
+ },
+ {
+  "level": "B2",
+  "expression": "atragantarse",
+  "sentences": [
+   {
+    "sentence": "Mi hijo ___ con un trozo de manzana.",
+    "answer": "se atragantó",
+    "accepted_answers": [
+     "se atragantó",
+     "se atoró"
+    ],
+    "translation": "아들이 사과 조각을 먹다가 목에 걸렸어요."
+   },
+   {
+    "sentence": "No comas tan rápido, que te vas a ___.",
+    "answer": "atragantar",
+    "accepted_answers": [
+     "atragantar",
+     "atorar",
+     "ahogar"
+    ],
+    "translation": "그렇게 빨리 먹지 마. 목에 걸리겠다."
+   },
+   {
+    "sentence": "¿Sabes qué hacer si alguien ___ en la mesa?",
+    "answer": "se atraganta",
+    "accepted_answers": [
+     "se atraganta",
+     "se atora",
+     "se ahoga"
+    ],
+    "translation": "식사 중에 누군가 목에 음식이 걸리면 어떻게 해야 하는지 알아?"
+   },
+   {
+    "sentence": "Me hizo reír justo cuando bebía y casi ___.",
+    "answer": "me atraganto",
+    "accepted_answers": [
+     "me atraganto",
+     "me atoro",
+     "me ahogo"
+    ],
+    "translation": "막 마시고 있는데 그가 웃겨서 사레들릴 뻔했어요."
+   },
+   {
+    "sentence": "Corta las uvas por la mitad para que los niños no ___.",
+    "answer": "se atraganten",
+    "accepted_answers": [
+     "se atraganten",
+     "se atoren",
+     "se ahoguen"
+    ],
+    "translation": "아이들 목에 걸리지 않게 포도를 반으로 잘라."
+   },
+   {
+    "sentence": "El abuelo tosía sin parar porque ___ con una espina.",
+    "answer": "se había atragantado",
+    "accepted_answers": [
+     "se había atragantado",
+     "se había atorado"
+    ],
+    "translation": "할아버지는 생선 가시가 목에 걸려서 계속 기침을 하셨어요."
+   }
+  ],
+  "compose": {
+   "prompt": "물을 급하게 마시다가 사레들린 일을 말하는 상황입니다. 'atragantarse'를 넣어 한 문장을 써 보세요.",
+   "model_answer": "Bebí tan deprisa que me atraganté con el agua."
+  }
+ }
+]

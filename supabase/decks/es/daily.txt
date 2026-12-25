@@ -1,0 +1,125 @@
+# 스페인어 일상 회화 덱. 형식: 품사|표현|뜻|성(명사만 m·f)
+## A1
+p|mucho gusto|만나서 반갑습니다
+v|llamarse|이름이 ~이다
+n|familia|가족|f
+a|contento|기쁜, 만족한
+p|hasta luego|나중에 봐요
+n|hermano|남자 형제|m
+v|beber|마시다
+n|pan|빵|m
+p|tener sed|목마르다
+a|rico|맛있는
+n|cocina|부엌|f
+r|hoy|오늘
+p|cuánto cuesta|얼마예요?
+n|ropa|옷|f
+a|caro|비싼
+v|levantarse|일어나다
+p|lo siento|미안합니다
+r|mañana|내일
+n|cumpleaños|생일|m
+v|dormir|자다
+p|tener sueño|졸리다
+a|triste|슬픈
+n|fruta|과일|f
+n|perro|개|m
+v|ducharse|샤워하다
+p|por la noche|밤에, 저녁에
+a|bonito|예쁜
+n|carne|고기|f
+r|también|~도, 또한
+n|hijo|아들|m
+## A2
+v|invitar|초대하다, 한턱내다
+n|regalo|선물|m
+p|llevarse bien|사이가 좋다
+a|preocupado|걱정하는
+v|sentirse|(기분·몸 상태가) ~하다고 느끼다
+n|fiesta|파티|f
+p|qué te parece|어떻게 생각해?
+v|probar|먹어 보다, 입어 보다
+n|receta|요리법|f
+a|salado|짠
+r|temprano|일찍
+p|poner la mesa|상을 차리다
+v|limpiar|청소하다
+p|no te preocupes|걱정하지 마
+n|talla|(옷) 치수|f
+a|aburrido|지루한, 심심한
+v|acostarse|잠자리에 들다
+n|basura|쓰레기|f
+p|me duele|(나는) ~이 아프다
+v|prestar|빌려주다
+n|novio|남자 친구|m
+a|roto|부서진, 찢어진
+v|encantar|아주 마음에 들다
+r|pronto|곧
+p|quedar bien|(옷이) 잘 어울리다
+v|casarse|결혼하다
+a|nervioso|긴장한, 초조한
+p|hacer la cama|이부자리를 정리하다
+n|mueble|가구|m
+p|pasarlo bien|즐거운 시간을 보내다
+## B1
+p|quedar en|~하기로 약속하다
+v|disculparse|사과하다
+n|pareja|연인, 커플|f
+a|harto|질린, 지긋지긋한
+p|dar igual|상관없다
+v|confiar|믿다, 신뢰하다
+i|echar una mano|도와주다
+n|pelea|다툼, 싸움|f
+v|arreglar|고치다, 정리하다
+a|celoso|질투하는
+p|por cierto|그런데 말이야, 참
+n|compromiso|약속, 선약|m
+p|hacer las paces|화해하다
+v|mudarse|이사하다
+n|vergüenza|부끄러움, 창피|f
+a|sensible|예민한, 감수성이 강한
+p|sin querer|실수로, 무심코
+v|regañar|혼내다, 꾸짖다
+p|caer bien|호감을 주다, 마음에 들다
+v|soportar|참다, 견디다
+n|ganga|싸고 좋은 물건, 횡재|f
+a|tacaño|인색한
+p|tener prisa|급하다
+v|estrenar|처음 입다, 처음 쓰다
+i|no pegar ojo|한숨도 못 자다
+v|mentir|거짓말하다
+n|electrodoméstico|가전제품|m
+a|terco|고집 센
+p|salir con|~와 사귀다
+n|factura|(요금) 청구서, 고지서|f
+## B2
+v|desahogarse|속마음을 털어놓다, 답답함을 풀다
+n|malentendido|오해|m
+i|hacerse el tonto|모르는 척하다
+a|entrañable|정감 가는, 애틋한
+p|guardar rencor|앙심을 품다
+n|remordimiento|양심의 가책|m
+v|agobiarse|압박감에 시달리다
+i|consultar con la almohada|하룻밤 자며 생각해 보다
+n|manía|이상한 버릇|f
+a|acogedor|아늑한
+p|a regañadientes|마지못해, 투덜거리며
+v|disimular|티 내지 않다, 숨기다
+i|irse por las ramas|말을 빙빙 돌리다
+n|convivencia|함께 사는 생활|f
+a|quisquilloso|까다로운, 트집을 잘 잡는
+v|presumir|뽐내다, 자랑하다
+i|hacer la vista gorda|눈감아 주다
+n|apuro|곤경, 난처한 상황|m
+p|echar en cara|면전에서 탓하다
+v|mimar|응석을 받아 주다, 애지중지하다
+n|sobremesa|식사 후에 나누는 담소|f
+a|chismoso|남 얘기를 좋아하는
+i|ponerse las pilas|정신 차리고 분발하다
+v|derrochar|낭비하다, 헤프게 쓰다
+i|no venir a cuento|상황에 맞지 않다, 엉뚱하다
+v|empeñarse|고집하다, 기어이 ~하려 하다
+n|capricho|변덕, 충동적인 욕심|m
+a|empalagoso|지나치게 단, 느끼한
+i|poner los pelos de punta|소름 돋게 하다
+v|atragantarse|목에 걸리다, 사레들리다

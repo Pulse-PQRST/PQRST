@@ -1,0 +1,7699 @@
+[
+ {
+  "level": "A1",
+  "expression": "在哪儿",
+  "sentences": [
+   {
+    "sentence": "请问，地铁站___？",
+    "answer": "在哪儿",
+    "accepted_answers": [
+     "在哪儿",
+     "在哪里",
+     "在哪",
+     "在什么地方"
+    ],
+    "translation": "말씀 좀 묻겠습니다. 지하철역이 어디에 있어요?"
+   },
+   {
+    "sentence": "我的手机___？",
+    "answer": "在哪儿",
+    "accepted_answers": [
+     "在哪儿",
+     "在哪里",
+     "在哪",
+     "在什么地方"
+    ],
+    "translation": "제 휴대폰 어디 있어요?"
+   },
+   {
+    "sentence": "妈妈，我们的票___？",
+    "answer": "在哪儿",
+    "accepted_answers": [
+     "在哪儿",
+     "在哪里",
+     "在哪",
+     "在什么地方"
+    ],
+    "translation": "엄마, 우리 표 어디 있어요?"
+   },
+   {
+    "sentence": "我不知道车站___。",
+    "answer": "在哪儿",
+    "accepted_answers": [
+     "在哪儿",
+     "在哪里",
+     "在哪",
+     "在什么地方"
+    ],
+    "translation": "저는 정류장이 어디에 있는지 몰라요."
+   },
+   {
+    "sentence": "小李，你___？我去找你。",
+    "answer": "在哪儿",
+    "accepted_answers": [
+     "在哪儿",
+     "在哪里",
+     "在哪",
+     "在什么地方"
+    ],
+    "translation": "샤오리, 어디에 있어요? 제가 그쪽으로 갈게요."
+   },
+   {
+    "sentence": "你知道他家___吗？",
+    "answer": "在哪儿",
+    "accepted_answers": [
+     "在哪儿",
+     "在哪里",
+     "在哪",
+     "在什么地方"
+    ],
+    "translation": "그 사람 집이 어디에 있는지 알아요?"
+   }
+  ],
+  "compose": {
+   "prompt": "식당에서 화장실의 위치를 묻는 상황입니다. '在哪儿'을 넣어 한 문장을 써 보세요.",
+   "model_answer": "请问，洗手间在哪儿？"
+  }
+ },
+ {
+  "level": "A1",
+  "expression": "机场",
+  "sentences": [
+   {
+    "sentence": "我们坐出租车去___。",
+    "answer": "机场",
+    "accepted_answers": [
+     "机场"
+    ],
+    "translation": "우리는 택시를 타고 공항에 가요."
+   },
+   {
+    "sentence": "___离这儿远吗？",
+    "answer": "机场",
+    "accepted_answers": [
+     "机场"
+    ],
+    "translation": "공항은 여기서 멀어요?"
+   },
+   {
+    "sentence": "我在___等你。",
+    "answer": "机场",
+    "accepted_answers": [
+     "机场"
+    ],
+    "translation": "저는 공항에서 당신을 기다릴게요."
+   },
+   {
+    "sentence": "你的飞机几点到___？",
+    "answer": "机场",
+    "accepted_answers": [
+     "机场"
+    ],
+    "translation": "당신이 탄 비행기는 몇 시에 공항에 도착해요?"
+   },
+   {
+    "sentence": "北京有两个大___。",
+    "answer": "机场",
+    "accepted_answers": [
+     "机场"
+    ],
+    "translation": "베이징에는 큰 공항이 두 개 있어요."
+   },
+   {
+    "sentence": "他在___工作，每天都很忙。",
+    "answer": "机场",
+    "accepted_answers": [
+     "机场"
+    ],
+    "translation": "그는 공항에서 일하는데 매일 바빠요."
+   }
+  ],
+  "compose": {
+   "prompt": "택시를 타고 기사에게 갈 곳을 말하는 상황입니다. '机场'을 넣어 한 문장을 써 보세요.",
+   "model_answer": "师傅，我去机场。"
+  }
+ },
+ {
+  "level": "A1",
+  "expression": "去",
+  "sentences": [
+   {
+    "sentence": "我明天___上海。",
+    "answer": "去",
+    "accepted_answers": [
+     "去"
+    ],
+    "translation": "저는 내일 상하이에 가요."
+   },
+   {
+    "sentence": "你想___中国吗？",
+    "answer": "去",
+    "accepted_answers": [
+     "去"
+    ],
+    "translation": "중국에 가고 싶어요?"
+   },
+   {
+    "sentence": "爸爸___买票了。",
+    "answer": "去",
+    "accepted_answers": [
+     "去"
+    ],
+    "translation": "아빠는 표를 사러 갔어요."
+   },
+   {
+    "sentence": "我们一起___看大海吧。",
+    "answer": "去",
+    "accepted_answers": [
+     "去"
+    ],
+    "translation": "우리 같이 바다 보러 가요."
+   },
+   {
+    "sentence": "这个车不___火车站。",
+    "answer": "去",
+    "accepted_answers": [
+     "去",
+     "到"
+    ],
+    "translation": "이 차는 기차역에 안 가요."
+   },
+   {
+    "sentence": "你___过几个国家？",
+    "answer": "去",
+    "accepted_answers": [
+     "去",
+     "到"
+    ],
+    "translation": "몇 개국에 가 봤어요?"
+   }
+  ],
+  "compose": {
+   "prompt": "친구에게 올여름에 가고 싶은 곳을 말하는 상황입니다. '去'를 넣어 한 문장을 써 보세요.",
+   "model_answer": "今年夏天我想去青岛。"
+  }
+ },
+ {
+  "level": "A1",
+  "expression": "远",
+  "sentences": [
+   {
+    "sentence": "酒店离这儿___吗？",
+    "answer": "远",
+    "accepted_answers": [
+     "远"
+    ],
+    "translation": "호텔은 여기서 멀어요?"
+   },
+   {
+    "sentence": "太___了，我们坐车去吧。",
+    "answer": "远",
+    "accepted_answers": [
+     "远"
+    ],
+    "translation": "너무 멀어요. 우리 차 타고 가요."
+   },
+   {
+    "sentence": "不___，走五分钟就到。",
+    "answer": "远",
+    "accepted_answers": [
+     "远"
+    ],
+    "translation": "안 멀어요. 걸어서 5분이면 도착해요."
+   },
+   {
+    "sentence": "我家离学校很___。",
+    "answer": "远",
+    "accepted_answers": [
+     "远"
+    ],
+    "translation": "우리 집은 학교에서 멀어요."
+   },
+   {
+    "sentence": "从这儿到北京有多___？",
+    "answer": "远",
+    "accepted_answers": [
+     "远"
+    ],
+    "translation": "여기서 베이징까지 얼마나 멀어요?"
+   },
+   {
+    "sentence": "别走那么___，我看不见你。",
+    "answer": "远",
+    "accepted_answers": [
+     "远"
+    ],
+    "translation": "그렇게 멀리 가지 마세요. 안 보여요."
+   }
+  ],
+  "compose": {
+   "prompt": "걸어가자는 친구에게 지하철을 타자고 하는 상황입니다. '远'을 넣어 한 문장을 써 보세요.",
+   "model_answer": "博物馆很远，我们坐地铁吧。"
+  }
+ },
+ {
+  "level": "A1",
+  "expression": "酒店",
+  "sentences": [
+   {
+    "sentence": "我住在那家___。",
+    "answer": "酒店",
+    "accepted_answers": [
+     "酒店",
+     "宾馆",
+     "饭店",
+     "旅馆"
+    ],
+    "translation": "저는 저 호텔에 묵어요."
+   },
+   {
+    "sentence": "你们住的___叫什么？",
+    "answer": "酒店",
+    "accepted_answers": [
+     "酒店",
+     "宾馆",
+     "饭店",
+     "旅馆"
+    ],
+    "translation": "묵으시는 호텔 이름이 뭐예요?"
+   },
+   {
+    "sentence": "这是一家五星级___，很贵。",
+    "answer": "酒店",
+    "accepted_answers": [
+     "酒店",
+     "宾馆",
+     "饭店"
+    ],
+    "translation": "여기는 5성급 호텔인데 비싸요."
+   },
+   {
+    "sentence": "这家___的床很舒服。",
+    "answer": "酒店",
+    "accepted_answers": [
+     "酒店",
+     "宾馆",
+     "饭店",
+     "旅馆"
+    ],
+    "translation": "이 호텔의 침대는 편안해요."
+   },
+   {
+    "sentence": "今天太累了，回___吧。",
+    "answer": "酒店",
+    "accepted_answers": [
+     "酒店",
+     "宾馆",
+     "饭店",
+     "旅馆"
+    ],
+    "translation": "오늘 너무 피곤해요. 호텔로 돌아가요."
+   },
+   {
+    "sentence": "___里可以吃早饭吗？",
+    "answer": "酒店",
+    "accepted_answers": [
+     "酒店",
+     "宾馆",
+     "饭店",
+     "旅馆"
+    ],
+    "translation": "호텔 안에서 아침을 먹을 수 있어요?"
+   }
+  ],
+  "compose": {
+   "prompt": "지금 어디냐고 묻는 친구에게 답하는 상황입니다. '酒店'을 넣어 한 문장을 써 보세요.",
+   "model_answer": "我在酒店休息呢。"
+  }
+ },
+ {
+  "level": "A1",
+  "expression": "请问",
+  "sentences": [
+   {
+    "sentence": "___，这儿有洗手间吗？",
+    "answer": "请问",
+    "accepted_answers": [
+     "请问",
+     "请问一下"
+    ],
+    "translation": "말씀 좀 묻겠습니다. 여기 화장실이 있나요?"
+   },
+   {
+    "sentence": "___，去机场坐几路车？",
+    "answer": "请问",
+    "accepted_answers": [
+     "请问",
+     "请问一下"
+    ],
+    "translation": "말씀 좀 묻겠습니다. 공항에 가려면 몇 번 버스를 타요?"
+   },
+   {
+    "sentence": "___，您是王老师吗？",
+    "answer": "请问",
+    "accepted_answers": [
+     "请问",
+     "请问一下"
+    ],
+    "translation": "말씀 좀 묻겠습니다. 왕 선생님이신가요?"
+   },
+   {
+    "sentence": "您好，___现在几点？",
+    "answer": "请问",
+    "accepted_answers": [
+     "请问",
+     "请问一下"
+    ],
+    "translation": "안녕하세요, 말씀 좀 묻겠습니다. 지금 몇 시예요?"
+   },
+   {
+    "sentence": "___，这儿能坐吗？",
+    "answer": "请问",
+    "accepted_answers": [
+     "请问",
+     "请问一下"
+    ],
+    "translation": "말씀 좀 묻겠습니다. 여기 앉아도 되나요?"
+   },
+   {
+    "sentence": "问路的时候，先说“___”。",
+    "answer": "请问",
+    "accepted_answers": [
+     "请问",
+     "请问一下"
+    ],
+    "translation": "길을 물을 때는 먼저 '말씀 좀 묻겠습니다'라고 말하세요."
+   }
+  ],
+  "compose": {
+   "prompt": "길에서 모르는 사람에게 근처에 지하철역이 있는지 묻는 상황입니다. '请问'을 넣어 한 문장을 써 보세요.",
+   "model_answer": "请问，附近有地铁站吗？"
+  }
+ },
+ {
+  "level": "A1",
+  "expression": "要",
+  "sentences": [
+   {
+    "sentence": "老板，我___这个苹果。",
+    "answer": "要",
+    "accepted_answers": [
+     "要",
+     "想要",
+     "买"
+    ],
+    "translation": "사장님, 저 이 사과로 할게요."
+   },
+   {
+    "sentence": "您___大的还是小的？",
+    "answer": "要",
+    "accepted_answers": [
+     "要",
+     "想要"
+    ],
+    "translation": "큰 걸 원하세요, 작은 걸 원하세요?"
+   },
+   {
+    "sentence": "我不___辣的，谢谢。",
+    "answer": "要",
+    "accepted_answers": [
+     "要",
+     "想要"
+    ],
+    "translation": "매운 건 원하지 않아요. 고마워요."
+   },
+   {
+    "sentence": "坐船去___几个小时？",
+    "answer": "要",
+    "accepted_answers": [
+     "要",
+     "需要",
+     "得"
+    ],
+    "translation": "배를 타고 가면 몇 시간이 걸려요?"
+   },
+   {
+    "sentence": "住这儿___多少钱？",
+    "answer": "要",
+    "accepted_answers": [
+     "要",
+     "需要",
+     "得"
+    ],
+    "translation": "여기 묵으려면 돈이 얼마나 들어요?"
+   },
+   {
+    "sentence": "弟弟___一个新手机。",
+    "answer": "要",
+    "accepted_answers": [
+     "要",
+     "想要"
+    ],
+    "translation": "남동생은 새 휴대폰을 갖고 싶어 해요."
+   }
+  ],
+  "compose": {
+   "prompt": "가게에서 물 두 병을 달라고 하는 상황입니다. '要'를 넣어 한 문장을 써 보세요.",
+   "model_answer": "我要两瓶水。"
+  }
+ },
+ {
+  "level": "A1",
+  "expression": "洗手间",
+  "sentences": [
+   {
+    "sentence": "___在二楼。",
+    "answer": "洗手间",
+    "accepted_answers": [
+     "洗手间",
+     "卫生间",
+     "厕所"
+    ],
+    "translation": "화장실은 2층에 있어요."
+   },
+   {
+    "sentence": "我想去一下___。",
+    "answer": "洗手间",
+    "accepted_answers": [
+     "洗手间",
+     "卫生间",
+     "厕所"
+    ],
+    "translation": "저 화장실에 좀 다녀오고 싶어요."
+   },
+   {
+    "sentence": "飞机上的___很小。",
+    "answer": "洗手间",
+    "accepted_answers": [
+     "洗手间",
+     "卫生间",
+     "厕所"
+    ],
+    "translation": "비행기의 화장실은 작아요."
+   },
+   {
+    "sentence": "等一下，___里有人。",
+    "answer": "洗手间",
+    "accepted_answers": [
+     "洗手间",
+     "卫生间",
+     "厕所"
+    ],
+    "translation": "잠깐만요, 화장실 안에 사람이 있어요."
+   },
+   {
+    "sentence": "这个房间没有___吗？",
+    "answer": "洗手间",
+    "accepted_answers": [
+     "洗手间",
+     "卫生间",
+     "厕所"
+    ],
+    "translation": "이 방에는 화장실이 없어요?"
+   },
+   {
+    "sentence": "这家店的___真干净！",
+    "answer": "洗手间",
+    "accepted_answers": [
+     "洗手间",
+     "卫生间",
+     "厕所"
+    ],
+    "translation": "이 가게 화장실은 정말 깨끗하네요!"
+   }
+  ],
+  "compose": {
+   "prompt": "기차역 직원에게 화장실이 있는지 묻는 상황입니다. '洗手间'을 넣어 한 문장을 써 보세요.",
+   "model_answer": "请问，这里有洗手间吗？"
+  }
+ },
+ {
+  "level": "A1",
+  "expression": "怎么",
+  "sentences": [
+   {
+    "sentence": "去火车站___走？",
+    "answer": "怎么",
+    "accepted_answers": [
+     "怎么",
+     "怎样",
+     "如何"
+    ],
+    "translation": "기차역에 어떻게 가요?"
+   },
+   {
+    "sentence": "这个菜___吃？",
+    "answer": "怎么",
+    "accepted_answers": [
+     "怎么",
+     "怎样",
+     "如何"
+    ],
+    "translation": "이 음식은 어떻게 먹어요?"
+   },
+   {
+    "sentence": "你是___来酒店的？",
+    "answer": "怎么",
+    "accepted_answers": [
+     "怎么",
+     "怎样",
+     "如何"
+    ],
+    "translation": "호텔에 어떻게 왔어요?"
+   },
+   {
+    "sentence": "这个字___读？",
+    "answer": "怎么",
+    "accepted_answers": [
+     "怎么",
+     "怎样",
+     "如何"
+    ],
+    "translation": "이 글자는 어떻게 읽어요?"
+   },
+   {
+    "sentence": "我不知道___买票。",
+    "answer": "怎么",
+    "accepted_answers": [
+     "怎么",
+     "怎样",
+     "如何"
+    ],
+    "translation": "저는 표를 어떻게 사는지 몰라요."
+   },
+   {
+    "sentence": "“谢谢”用韩语___说？",
+    "answer": "怎么",
+    "accepted_answers": [
+     "怎么",
+     "怎样",
+     "如何"
+    ],
+    "translation": "'谢谢'는 한국어로 어떻게 말해요?"
+   }
+  ],
+  "compose": {
+   "prompt": "호텔 직원에게 시내로 가는 방법을 묻는 상황입니다. '怎么'를 넣어 한 문장을 써 보세요.",
+   "model_answer": "从这儿怎么去市中心？"
+  }
+ },
+ {
+  "level": "A1",
+  "expression": "打车",
+  "sentences": [
+   {
+    "sentence": "我们___去吧。",
+    "answer": "打车",
+    "accepted_answers": [
+     "打车",
+     "打的",
+     "坐出租车",
+     "打出租车"
+    ],
+    "translation": "우리 택시 타고 가요."
+   },
+   {
+    "sentence": "下雨了，___回家吧。",
+    "answer": "打车",
+    "accepted_answers": [
+     "打车",
+     "打的",
+     "坐出租车",
+     "打出租车"
+    ],
+    "translation": "비가 오네요. 택시 타고 집에 가요."
+   },
+   {
+    "sentence": "从这儿___多少钱？",
+    "answer": "打车",
+    "accepted_answers": [
+     "打车",
+     "打的",
+     "坐出租车",
+     "打出租车"
+    ],
+    "translation": "여기서 택시를 타면 얼마예요?"
+   },
+   {
+    "sentence": "我不想走路，我想___。",
+    "answer": "打车",
+    "accepted_answers": [
+     "打车",
+     "打的",
+     "坐出租车",
+     "打出租车"
+    ],
+    "translation": "저는 걷기 싫어요. 택시를 타고 싶어요."
+   },
+   {
+    "sentence": "他每天___上班，太贵了！",
+    "answer": "打车",
+    "accepted_answers": [
+     "打车",
+     "打的",
+     "坐出租车",
+     "打出租车"
+    ],
+    "translation": "그는 매일 택시를 타고 출근해요. 너무 비싸요!"
+   },
+   {
+    "sentence": "你会用手机___吗？",
+    "answer": "打车",
+    "accepted_answers": [
+     "打车",
+     "打的",
+     "叫车",
+     "叫出租车"
+    ],
+    "translation": "휴대폰으로 택시를 잡을 줄 알아요?"
+   }
+  ],
+  "compose": {
+   "prompt": "밤늦게 호텔로 돌아가면서 친구에게 어떻게 갈지 말하는 상황입니다. '打车'를 넣어 한 문장을 써 보세요.",
+   "model_answer": "太晚了，我打车回去。"
+  }
+ },
+ {
+  "level": "A1",
+  "expression": "走",
+  "sentences": [
+   {
+    "sentence": "我们___着去公园吧。",
+    "answer": "走",
+    "accepted_answers": [
+     "走"
+    ],
+    "translation": "우리 공원에 걸어서 가요."
+   },
+   {
+    "sentence": "我累了，不想___了。",
+    "answer": "走",
+    "accepted_answers": [
+     "走",
+     "走路"
+    ],
+    "translation": "피곤해서 더는 걷고 싶지 않아요."
+   },
+   {
+    "sentence": "别___那么快，等等我！",
+    "answer": "走",
+    "accepted_answers": [
+     "走"
+    ],
+    "translation": "그렇게 빨리 걷지 마세요. 저 좀 기다려요!"
+   },
+   {
+    "sentence": "从这儿到海边要___多久？",
+    "answer": "走",
+    "accepted_answers": [
+     "走"
+    ],
+    "translation": "여기서 바닷가까지 얼마나 걸어야 해요?"
+   },
+   {
+    "sentence": "他昨天就___了。",
+    "answer": "走",
+    "accepted_answers": [
+     "走",
+     "离开"
+    ],
+    "translation": "그는 어제 이미 떠났어요."
+   },
+   {
+    "sentence": "你什么时候___？我去送你。",
+    "answer": "走",
+    "accepted_answers": [
+     "走",
+     "出发",
+     "离开"
+    ],
+    "translation": "언제 떠나요? 제가 배웅할게요."
+   }
+  ],
+  "compose": {
+   "prompt": "언제 떠나는지 묻는 호텔 직원에게 답하는 상황입니다. '走'를 넣어 한 문장을 써 보세요.",
+   "model_answer": "我明天早上八点走。"
+  }
+ },
+ {
+  "level": "A1",
+  "expression": "票",
+  "sentences": [
+   {
+    "sentence": "您好，我买两张___。",
+    "answer": "票",
+    "accepted_answers": [
+     "票"
+    ],
+    "translation": "안녕하세요, 표 두 장 살게요."
+   },
+   {
+    "sentence": "去上海的___多少钱？",
+    "answer": "票",
+    "accepted_answers": [
+     "票",
+     "车票",
+     "机票",
+     "火车票"
+    ],
+    "translation": "상하이 가는 표는 얼마예요?"
+   },
+   {
+    "sentence": "对不起，今天没有___了。",
+    "answer": "票",
+    "accepted_answers": [
+     "票"
+    ],
+    "translation": "죄송합니다. 오늘은 표가 없어요."
+   },
+   {
+    "sentence": "请给我看一下您的___。",
+    "answer": "票",
+    "accepted_answers": [
+     "票",
+     "车票",
+     "门票"
+    ],
+    "translation": "표 좀 보여 주세요."
+   },
+   {
+    "sentence": "小孩子进公园不要___。",
+    "answer": "票",
+    "accepted_answers": [
+     "票",
+     "门票"
+    ],
+    "translation": "어린아이는 공원에 들어갈 때 표가 필요 없어요."
+   },
+   {
+    "sentence": "我有两张电影___，一起去吧。",
+    "answer": "票",
+    "accepted_answers": [
+     "票"
+    ],
+    "translation": "영화표가 두 장 있어요. 같이 가요."
+   }
+  ],
+  "compose": {
+   "prompt": "기차역 매표소에서 내일 표가 있는지 묻는 상황입니다. '票'를 넣어 한 문장을 써 보세요.",
+   "model_answer": "明天上午还有票吗？"
+  }
+ },
+ {
+  "level": "A1",
+  "expression": "点菜",
+  "sentences": [
+   {
+    "sentence": "服务员，我们要___。",
+    "answer": "点菜",
+    "accepted_answers": [
+     "点菜",
+     "点餐",
+     "点单"
+    ],
+    "translation": "여기요, 저희 주문할게요."
+   },
+   {
+    "sentence": "您现在___吗？",
+    "answer": "点菜",
+    "accepted_answers": [
+     "点菜",
+     "点餐",
+     "点单"
+    ],
+    "translation": "지금 주문하시겠어요?"
+   },
+   {
+    "sentence": "你来___，我来点喝的。",
+    "answer": "点菜",
+    "accepted_answers": [
+     "点菜",
+     "点餐"
+    ],
+    "translation": "음식은 당신이 주문하세요. 마실 건 제가 시킬게요."
+   },
+   {
+    "sentence": "我不会说汉语，怎么___？",
+    "answer": "点菜",
+    "accepted_answers": [
+     "点菜",
+     "点餐",
+     "点单"
+    ],
+    "translation": "저는 중국어를 못하는데 어떻게 주문해요?"
+   },
+   {
+    "sentence": "爸爸在___呢，等一下。",
+    "answer": "点菜",
+    "accepted_answers": [
+     "点菜",
+     "点餐",
+     "点单"
+    ],
+    "translation": "아빠가 음식을 주문하고 계세요. 잠깐만요."
+   },
+   {
+    "sentence": "她很会___，都很好吃。",
+    "answer": "点菜",
+    "accepted_answers": [
+     "点菜",
+     "点餐"
+    ],
+    "translation": "그녀는 음식을 잘 시켜요. 다 맛있어요."
+   }
+  ],
+  "compose": {
+   "prompt": "메뉴판을 못 읽어서 친구에게 주문을 부탁하는 상황입니다. '点菜'를 넣어 한 문장을 써 보세요.",
+   "model_answer": "我看不懂，你点菜吧。"
+  }
+ },
+ {
+  "level": "A1",
+  "expression": "到",
+  "sentences": [
+   {
+    "sentence": "我们___酒店了。",
+    "answer": "到",
+    "accepted_answers": [
+     "到",
+     "到达"
+    ],
+    "translation": "우리 호텔에 도착했어요."
+   },
+   {
+    "sentence": "飞机几点___？",
+    "answer": "到",
+    "accepted_answers": [
+     "到",
+     "到达"
+    ],
+    "translation": "비행기는 몇 시에 도착해요?"
+   },
+   {
+    "sentence": "你___家了吗？",
+    "answer": "到",
+    "accepted_answers": [
+     "到"
+    ],
+    "translation": "집에 도착했어요?"
+   },
+   {
+    "sentence": "车还没___，再等一会儿吧。",
+    "answer": "到",
+    "accepted_answers": [
+     "到",
+     "来"
+    ],
+    "translation": "차가 아직 도착하지 않았어요. 조금 더 기다려요."
+   },
+   {
+    "sentence": "___了北京，给我打电话。",
+    "answer": "到",
+    "accepted_answers": [
+     "到",
+     "到达"
+    ],
+    "translation": "베이징에 도착하면 저한테 전화하세요."
+   },
+   {
+    "sentence": "昨天晚上我十点才___。",
+    "answer": "到",
+    "accepted_answers": [
+     "到",
+     "到达"
+    ],
+    "translation": "어젯밤에 저는 열 시에야 도착했어요."
+   }
+  ],
+  "compose": {
+   "prompt": "기다리는 친구에게 곧 도착한다고 전화하는 상황입니다. '到'를 넣어 한 문장을 써 보세요.",
+   "model_answer": "我五分钟后到。"
+  }
+ },
+ {
+  "level": "A1",
+  "expression": "火车站",
+  "sentences": [
+   {
+    "sentence": "师傅，我要去___。",
+    "answer": "火车站",
+    "accepted_answers": [
+     "火车站"
+    ],
+    "translation": "기사님, 저는 기차역에 가려고 해요."
+   },
+   {
+    "sentence": "___里人真多！",
+    "answer": "火车站",
+    "accepted_answers": [
+     "火车站"
+    ],
+    "translation": "기차역 안에 사람이 정말 많네요!"
+   },
+   {
+    "sentence": "我在___等朋友。",
+    "answer": "火车站",
+    "accepted_answers": [
+     "火车站"
+    ],
+    "translation": "저는 기차역에서 친구를 기다리고 있어요."
+   },
+   {
+    "sentence": "坐地铁能到___吗？",
+    "answer": "火车站",
+    "accepted_answers": [
+     "火车站"
+    ],
+    "translation": "지하철을 타고 기차역까지 갈 수 있어요?"
+   },
+   {
+    "sentence": "他家在___的后面。",
+    "answer": "火车站",
+    "accepted_answers": [
+     "火车站"
+    ],
+    "translation": "그의 집은 기차역 뒤에 있어요."
+   },
+   {
+    "sentence": "这个城市有三个___。",
+    "answer": "火车站",
+    "accepted_answers": [
+     "火车站"
+    ],
+    "translation": "이 도시에는 기차역이 세 개 있어요."
+   }
+  ],
+  "compose": {
+   "prompt": "길을 가는 사람에게 기차역으로 가는 길을 묻는 상황입니다. '火车站'을 넣어 한 문장을 써 보세요.",
+   "model_answer": "请问，火车站怎么走？"
+  }
+ },
+ {
+  "level": "A1",
+  "expression": "近",
+  "sentences": [
+   {
+    "sentence": "酒店离地铁站很___。",
+    "answer": "近",
+    "accepted_answers": [
+     "近"
+    ],
+    "translation": "호텔은 지하철역에서 가까워요."
+   },
+   {
+    "sentence": "哪个公园离这儿最___？",
+    "answer": "近",
+    "accepted_answers": [
+     "近"
+    ],
+    "translation": "어느 공원이 여기서 제일 가까워요?"
+   },
+   {
+    "sentence": "这么___，不用坐车。",
+    "answer": "近",
+    "accepted_answers": [
+     "近"
+    ],
+    "translation": "이렇게 가까우니 차를 탈 필요 없어요."
+   },
+   {
+    "sentence": "走这条路更___。",
+    "answer": "近",
+    "accepted_answers": [
+     "近"
+    ],
+    "translation": "이 길로 가는 것이 더 가까워요."
+   },
+   {
+    "sentence": "学校离我家不___。",
+    "answer": "近",
+    "accepted_answers": [
+     "近"
+    ],
+    "translation": "학교는 우리 집에서 가깝지 않아요."
+   },
+   {
+    "sentence": "别坐得太___，对眼睛不好。",
+    "answer": "近",
+    "accepted_answers": [
+     "近"
+    ],
+    "translation": "너무 가까이 앉지 마세요. 눈에 안 좋아요."
+   }
+  ],
+  "compose": {
+   "prompt": "어떤 호텔에 묵고 싶은지 말하는 상황입니다. '近'을 넣어 한 문장을 써 보세요.",
+   "model_answer": "我想住离车站近的酒店。"
+  }
+ },
+ {
+  "level": "A1",
+  "expression": "买单",
+  "sentences": [
+   {
+    "sentence": "服务员，___！",
+    "answer": "买单",
+    "accepted_answers": [
+     "买单",
+     "结账",
+     "埋单"
+    ],
+    "translation": "여기요, 계산할게요!"
+   },
+   {
+    "sentence": "今天我___，你别客气。",
+    "answer": "买单",
+    "accepted_answers": [
+     "买单",
+     "结账",
+     "埋单",
+     "付钱"
+    ],
+    "translation": "오늘은 제가 계산할게요. 사양하지 마세요."
+   },
+   {
+    "sentence": "请问，在哪儿___？",
+    "answer": "买单",
+    "accepted_answers": [
+     "买单",
+     "结账",
+     "埋单",
+     "付钱"
+    ],
+    "translation": "말씀 좀 묻겠습니다. 어디에서 계산해요?"
+   },
+   {
+    "sentence": "等一下，爸爸去___了。",
+    "answer": "买单",
+    "accepted_answers": [
+     "买单",
+     "结账",
+     "埋单",
+     "付钱"
+    ],
+    "translation": "잠깐만요, 아빠가 계산하러 갔어요."
+   },
+   {
+    "sentence": "菜还没来，你怎么就___了？",
+    "answer": "买单",
+    "accepted_answers": [
+     "买单",
+     "结账",
+     "埋单",
+     "付钱"
+    ],
+    "translation": "음식이 아직 안 나왔는데 왜 벌써 계산했어요?"
+   },
+   {
+    "sentence": "昨天的晚饭是谁___的？",
+    "answer": "买单",
+    "accepted_answers": [
+     "买单",
+     "结账",
+     "埋单",
+     "付钱"
+    ],
+    "translation": "어제 저녁은 누가 계산했어요?"
+   }
+  ],
+  "compose": {
+   "prompt": "밥을 사 준 친구에게 다음에는 자기가 내겠다고 말하는 상황입니다. '买单'을 넣어 한 문장을 써 보세요.",
+   "model_answer": "下次我买单！"
+  }
+ },
+ {
+  "level": "A1",
+  "expression": "房间",
+  "sentences": [
+   {
+    "sentence": "我的___在八楼。",
+    "answer": "房间",
+    "accepted_answers": [
+     "房间"
+    ],
+    "translation": "제 방은 8층에 있어요."
+   },
+   {
+    "sentence": "今天还有___吗？",
+    "answer": "房间",
+    "accepted_answers": [
+     "房间",
+     "空房",
+     "客房"
+    ],
+    "translation": "오늘 아직 방이 있나요?"
+   },
+   {
+    "sentence": "这个___太小了，能换吗？",
+    "answer": "房间",
+    "accepted_answers": [
+     "房间"
+    ],
+    "translation": "이 방은 너무 작아요. 바꿀 수 있어요?"
+   },
+   {
+    "sentence": "早饭可以在___里吃吗？",
+    "answer": "房间",
+    "accepted_answers": [
+     "房间"
+    ],
+    "translation": "아침을 방에서 먹어도 돼요?"
+   },
+   {
+    "sentence": "弟弟在自己的___里看书。",
+    "answer": "房间",
+    "accepted_answers": [
+     "房间"
+    ],
+    "translation": "남동생은 자기 방에서 책을 읽고 있어요."
+   },
+   {
+    "sentence": "我想住安静一点儿的___。",
+    "answer": "房间",
+    "accepted_answers": [
+     "房间"
+    ],
+    "translation": "저는 좀 조용한 방에 묵고 싶어요."
+   }
+  ],
+  "compose": {
+   "prompt": "호텔 직원에게 방에 뜨거운 물이 안 나온다고 말하는 상황입니다. '房间'을 넣어 한 문장을 써 보세요.",
+   "model_answer": "我的房间没有热水。"
+  }
+ },
+ {
+  "level": "A1",
+  "expression": "旅游",
+  "sentences": [
+   {
+    "sentence": "你一个人来___吗？",
+    "answer": "旅游",
+    "accepted_answers": [
+     "旅游",
+     "旅行"
+    ],
+    "translation": "혼자 여행 왔어요?"
+   },
+   {
+    "sentence": "我们夏天去中国___。",
+    "answer": "旅游",
+    "accepted_answers": [
+     "旅游",
+     "旅行"
+    ],
+    "translation": "우리는 여름에 중국으로 여행 가요."
+   },
+   {
+    "sentence": "爸爸妈妈在日本___呢。",
+    "answer": "旅游",
+    "accepted_answers": [
+     "旅游",
+     "旅行"
+    ],
+    "translation": "부모님은 일본에서 여행 중이세요."
+   },
+   {
+    "sentence": "春天来这儿___的人很多。",
+    "answer": "旅游",
+    "accepted_answers": [
+     "旅游",
+     "旅行"
+    ],
+    "translation": "봄에는 이곳에 여행 오는 사람이 많아요."
+   },
+   {
+    "sentence": "我没有时间去___。",
+    "answer": "旅游",
+    "accepted_answers": [
+     "旅游",
+     "旅行"
+    ],
+    "translation": "저는 여행 갈 시간이 없어요."
+   },
+   {
+    "sentence": "这本书是___的时候买的。",
+    "answer": "旅游",
+    "accepted_answers": [
+     "旅游",
+     "旅行"
+    ],
+    "translation": "이 책은 여행할 때 산 거예요."
+   }
+  ],
+  "compose": {
+   "prompt": "친구에게 어느 나라로 여행 가고 싶은지 말하는 상황입니다. '旅游'를 넣어 한 문장을 써 보세요.",
+   "model_answer": "我想和你去泰国旅游。"
+  }
+ },
+ {
+  "level": "A1",
+  "expression": "辣",
+  "sentences": [
+   {
+    "sentence": "这个汤___吗？",
+    "answer": "辣",
+    "accepted_answers": [
+     "辣"
+    ],
+    "translation": "이 국은 매워요?"
+   },
+   {
+    "sentence": "太___了！我要喝水！",
+    "answer": "辣",
+    "accepted_answers": [
+     "辣"
+    ],
+    "translation": "너무 매워요! 물 마실래요!"
+   },
+   {
+    "sentence": "你好，我要不___的。",
+    "answer": "辣",
+    "accepted_answers": [
+     "辣"
+    ],
+    "translation": "저기요, 저는 안 매운 걸로 할게요."
+   },
+   {
+    "sentence": "这个菜很___，我吃不了。",
+    "answer": "辣",
+    "accepted_answers": [
+     "辣"
+    ],
+    "translation": "이 음식은 매워서 저는 못 먹겠어요."
+   },
+   {
+    "sentence": "妈妈做的菜一点儿也不___。",
+    "answer": "辣",
+    "accepted_answers": [
+     "辣"
+    ],
+    "translation": "엄마가 만든 음식은 하나도 안 매워요."
+   },
+   {
+    "sentence": "四川人喜欢吃___的菜。",
+    "answer": "辣",
+    "accepted_answers": [
+     "辣"
+    ],
+    "translation": "쓰촨 사람들은 매운 음식을 좋아해요."
+   }
+  ],
+  "compose": {
+   "prompt": "식당에서 너무 맵지 않게 해 달라고 부탁하는 상황입니다. '辣'를 넣어 한 문장을 써 보세요.",
+   "model_answer": "请不要做得太辣。"
+  }
+ },
+ {
+  "level": "A1",
+  "expression": "听不懂",
+  "sentences": [
+   {
+    "sentence": "对不起，我___。",
+    "answer": "听不懂",
+    "accepted_answers": [
+     "听不懂",
+     "没听懂",
+     "听不明白"
+    ],
+    "translation": "죄송해요, 못 알아듣겠어요."
+   },
+   {
+    "sentence": "您说得太快，我___。",
+    "answer": "听不懂",
+    "accepted_answers": [
+     "听不懂",
+     "没听懂",
+     "听不明白"
+    ],
+    "translation": "말이 너무 빨라서 못 알아듣겠어요."
+   },
+   {
+    "sentence": "他说上海话，我___。",
+    "answer": "听不懂",
+    "accepted_answers": [
+     "听不懂",
+     "没听懂"
+    ],
+    "translation": "그가 상하이 말을 해서 저는 알아듣지 못해요."
+   },
+   {
+    "sentence": "爷爷___英语。",
+    "answer": "听不懂",
+    "accepted_answers": [
+     "听不懂",
+     "不懂"
+    ],
+    "translation": "할아버지는 영어를 알아듣지 못하세요."
+   },
+   {
+    "sentence": "你___的时候，可以问我。",
+    "answer": "听不懂",
+    "accepted_answers": [
+     "听不懂",
+     "没听懂"
+    ],
+    "translation": "알아듣지 못할 때는 저한테 물어봐도 돼요."
+   },
+   {
+    "sentence": "她说的话你也___吗？",
+    "answer": "听不懂",
+    "accepted_answers": [
+     "听不懂",
+     "没听懂"
+    ],
+    "translation": "그녀가 하는 말을 당신도 알아듣지 못해요?"
+   }
+  ],
+  "compose": {
+   "prompt": "말이 빠른 가게 주인에게 천천히 말해 달라고 하는 상황입니다. '听不懂'을 넣어 한 문장을 써 보세요.",
+   "model_answer": "我听不懂，请说慢一点儿。"
+  }
+ },
+ {
+  "level": "A1",
+  "expression": "左边",
+  "sentences": [
+   {
+    "sentence": "洗手间在___。",
+    "answer": "左边",
+    "accepted_answers": [
+     "左边",
+     "左面",
+     "左侧"
+    ],
+    "translation": "화장실은 왼쪽에 있어요."
+   },
+   {
+    "sentence": "往___走，就能看见银行。",
+    "answer": "左边",
+    "accepted_answers": [
+     "左边",
+     "左面",
+     "左侧",
+     "左"
+    ],
+    "translation": "왼쪽으로 가면 은행이 보여요."
+   },
+   {
+    "sentence": "我的房间在右边，你的在___。",
+    "answer": "左边",
+    "accepted_answers": [
+     "左边",
+     "左面",
+     "左侧"
+    ],
+    "translation": "제 방은 오른쪽이고 당신 방은 왼쪽이에요."
+   },
+   {
+    "sentence": "请坐在我的___。",
+    "answer": "左边",
+    "accepted_answers": [
+     "左边",
+     "左面",
+     "左侧"
+    ],
+    "translation": "제 왼쪽에 앉으세요."
+   },
+   {
+    "sentence": "___的那个人是谁？",
+    "answer": "左边",
+    "accepted_answers": [
+     "左边",
+     "左面",
+     "左侧"
+    ],
+    "translation": "왼쪽의 저 사람은 누구예요?"
+   },
+   {
+    "sentence": "酒店___有一家小商店。",
+    "answer": "左边",
+    "accepted_answers": [
+     "左边",
+     "左面",
+     "左侧"
+    ],
+    "translation": "호텔 왼쪽에 작은 가게가 하나 있어요."
+   }
+  ],
+  "compose": {
+   "prompt": "친구에게 지하철역의 위치를 알려 주는 상황입니다. '左边'을 넣어 한 문장을 써 보세요.",
+   "model_answer": "地铁站在银行的左边。"
+  }
+ },
+ {
+  "level": "A1",
+  "expression": "找",
+  "sentences": [
+   {
+    "sentence": "你好，我在___地铁站。",
+    "answer": "找",
+    "accepted_answers": [
+     "找"
+    ],
+    "translation": "안녕하세요, 저는 지하철역을 찾고 있어요."
+   },
+   {
+    "sentence": "您___谁？",
+    "answer": "找",
+    "accepted_answers": [
+     "找"
+    ],
+    "translation": "누구를 찾으세요?"
+   },
+   {
+    "sentence": "您给我一百，___您二十。",
+    "answer": "找",
+    "accepted_answers": [
+     "找"
+    ],
+    "translation": "100위안 주셨으니 20위안 거슬러 드릴게요."
+   },
+   {
+    "sentence": "我们没___到那家饭馆。",
+    "answer": "找",
+    "accepted_answers": [
+     "找"
+    ],
+    "translation": "우리는 그 식당을 못 찾았어요."
+   },
+   {
+    "sentence": "您___我的钱不对。",
+    "answer": "找",
+    "accepted_answers": [
+     "找"
+    ],
+    "translation": "저한테 거슬러 주신 돈이 안 맞아요."
+   },
+   {
+    "sentence": "我的票呢？快帮我___一下！",
+    "answer": "找",
+    "accepted_answers": [
+     "找"
+    ],
+    "translation": "제 표 어디 갔죠? 빨리 좀 찾아 주세요!"
+   }
+  ],
+  "compose": {
+   "prompt": "호텔 직원에게 근처에서 약을 살 곳을 찾는다고 말하는 상황입니다. '找'를 넣어 한 문장을 써 보세요.",
+   "model_answer": "我想找一家药店。"
+  }
+ },
+ {
+  "level": "A1",
+  "expression": "飞机",
+  "sentences": [
+   {
+    "sentence": "我坐___去北京。",
+    "answer": "飞机",
+    "accepted_answers": [
+     "飞机"
+    ],
+    "translation": "저는 비행기를 타고 베이징에 가요."
+   },
+   {
+    "sentence": "你的___是几点的？",
+    "answer": "飞机",
+    "accepted_answers": [
+     "飞机",
+     "航班"
+    ],
+    "translation": "당신 비행기는 몇 시 거예요?"
+   },
+   {
+    "sentence": "我在___上睡了三个小时。",
+    "answer": "飞机",
+    "accepted_answers": [
+     "飞机"
+    ],
+    "translation": "저는 비행기에서 세 시간 잤어요."
+   },
+   {
+    "sentence": "你看，天上有一架___！",
+    "answer": "飞机",
+    "accepted_answers": [
+     "飞机"
+    ],
+    "translation": "봐요, 하늘에 비행기가 한 대 있어요!"
+   },
+   {
+    "sentence": "坐___比坐火车贵。",
+    "answer": "飞机",
+    "accepted_answers": [
+     "飞机"
+    ],
+    "translation": "비행기를 타는 것이 기차를 타는 것보다 비싸요."
+   },
+   {
+    "sentence": "妹妹第一次坐___，很高兴。",
+    "answer": "飞机",
+    "accepted_answers": [
+     "飞机"
+    ],
+    "translation": "여동생은 비행기를 처음 타서 기뻐해요."
+   }
+  ],
+  "compose": {
+   "prompt": "친구에게 내일 몇 시 비행기를 타는지 말하는 상황입니다. '飞机'를 넣어 한 문장을 써 보세요.",
+   "model_answer": "我们坐下午三点的飞机。"
+  }
+ },
+ {
+  "level": "A1",
+  "expression": "几点",
+  "sentences": [
+   {
+    "sentence": "现在___了？",
+    "answer": "几点",
+    "accepted_answers": [
+     "几点",
+     "几点钟"
+    ],
+    "translation": "지금 몇 시예요?"
+   },
+   {
+    "sentence": "去上海的火车___开？",
+    "answer": "几点",
+    "accepted_answers": [
+     "几点",
+     "几点钟"
+    ],
+    "translation": "상하이 가는 기차는 몇 시에 출발해요?"
+   },
+   {
+    "sentence": "你们___关门？",
+    "answer": "几点",
+    "accepted_answers": [
+     "几点",
+     "几点钟"
+    ],
+    "translation": "몇 시에 문을 닫아요?"
+   },
+   {
+    "sentence": "明天我们___见？",
+    "answer": "几点",
+    "accepted_answers": [
+     "几点",
+     "几点钟"
+    ],
+    "translation": "우리 내일 몇 시에 만나요?"
+   },
+   {
+    "sentence": "酒店___可以吃早饭？",
+    "answer": "几点",
+    "accepted_answers": [
+     "几点",
+     "几点钟"
+    ],
+    "translation": "호텔에서 몇 시에 아침을 먹을 수 있어요?"
+   },
+   {
+    "sentence": "你昨天___睡的？",
+    "answer": "几点",
+    "accepted_answers": [
+     "几点",
+     "几点钟"
+    ],
+    "translation": "어제 몇 시에 잤어요?"
+   }
+  ],
+  "compose": {
+   "prompt": "박물관에 전화해서 문 여는 시간을 묻는 상황입니다. '几点'을 넣어 한 문장을 써 보세요.",
+   "model_answer": "博物馆几点开门？"
+  }
+ },
+ {
+  "level": "A1",
+  "expression": "来",
+  "sentences": [
+   {
+    "sentence": "你___过中国吗？",
+    "answer": "来",
+    "accepted_answers": [
+     "来",
+     "到"
+    ],
+    "translation": "중국에 와 본 적 있어요?"
+   },
+   {
+    "sentence": "给我___一碗面条。",
+    "answer": "来",
+    "accepted_answers": [
+     "来",
+     "上",
+     "拿"
+    ],
+    "translation": "국수 한 그릇 주세요."
+   },
+   {
+    "sentence": "公共汽车___了，快上车！",
+    "answer": "来",
+    "accepted_answers": [
+     "来",
+     "到"
+    ],
+    "translation": "버스가 왔어요. 빨리 타요!"
+   },
+   {
+    "sentence": "再___两瓶啤酒！",
+    "answer": "来",
+    "accepted_answers": [
+     "来",
+     "上",
+     "拿",
+     "要"
+    ],
+    "translation": "맥주 두 병 더 주세요!"
+   },
+   {
+    "sentence": "你什么时候___韩国？",
+    "answer": "来",
+    "accepted_answers": [
+     "来",
+     "到"
+    ],
+    "translation": "한국에 언제 와요?"
+   },
+   {
+    "sentence": "他有事，今天不___了。",
+    "answer": "来",
+    "accepted_answers": [
+     "来"
+    ],
+    "translation": "그는 일이 있어서 오늘 안 와요."
+   }
+  ],
+  "compose": {
+   "prompt": "식당에서 만두 한 접시를 시키는 상황입니다. '来'를 넣어 한 문장을 써 보세요.",
+   "model_answer": "服务员，来一盘饺子。"
+  }
+ },
+ {
+  "level": "A1",
+  "expression": "热",
+  "sentences": [
+   {
+    "sentence": "今天太___了！",
+    "answer": "热",
+    "accepted_answers": [
+     "热"
+    ],
+    "translation": "오늘 너무 더워요!"
+   },
+   {
+    "sentence": "那儿夏天___吗？",
+    "answer": "热",
+    "accepted_answers": [
+     "热"
+    ],
+    "translation": "거기는 여름에 더워요?"
+   },
+   {
+    "sentence": "这杯茶很___，慢点儿喝。",
+    "answer": "热",
+    "accepted_answers": [
+     "热",
+     "烫"
+    ],
+    "translation": "이 차는 뜨거워요. 천천히 드세요."
+   },
+   {
+    "sentence": "我不喝冷水，我要___水。",
+    "answer": "热",
+    "accepted_answers": [
+     "热"
+    ],
+    "translation": "저는 찬물은 안 마셔요. 뜨거운 물로 주세요."
+   },
+   {
+    "sentence": "房间里很___，开门吧。",
+    "answer": "热",
+    "accepted_answers": [
+     "热"
+    ],
+    "translation": "방 안이 더워요. 문을 열어요."
+   },
+   {
+    "sentence": "天___了，多喝水。",
+    "answer": "热",
+    "accepted_answers": [
+     "热"
+    ],
+    "translation": "날이 더워졌어요. 물을 많이 드세요."
+   }
+  ],
+  "compose": {
+   "prompt": "한낮에 걸어가자는 친구에게 싫다고 말하는 상황입니다. '热'를 넣어 한 문장을 써 보세요.",
+   "model_answer": "太热了，我不想走路。"
+  }
+ },
+ {
+  "level": "A1",
+  "expression": "菜单",
+  "sentences": [
+   {
+    "sentence": "请给我看一下___。",
+    "answer": "菜单",
+    "accepted_answers": [
+     "菜单"
+    ],
+    "translation": "메뉴판 좀 보여 주세요."
+   },
+   {
+    "sentence": "你们有英文___吗？",
+    "answer": "菜单",
+    "accepted_answers": [
+     "菜单"
+    ],
+    "translation": "영어 메뉴판 있어요?"
+   },
+   {
+    "sentence": "我看不懂这个___。",
+    "answer": "菜单",
+    "accepted_answers": [
+     "菜单"
+    ],
+    "translation": "저는 이 메뉴판을 읽을 수 없어요."
+   },
+   {
+    "sentence": "这是我们的新___。",
+    "answer": "菜单",
+    "accepted_answers": [
+     "菜单"
+    ],
+    "translation": "이것은 저희 새 메뉴판이에요."
+   },
+   {
+    "sentence": "你看___，我去打个电话。",
+    "answer": "菜单",
+    "accepted_answers": [
+     "菜单"
+    ],
+    "translation": "메뉴판 보고 있어요. 저는 전화 한 통 하고 올게요."
+   },
+   {
+    "sentence": "___上没有啤酒吗？",
+    "answer": "菜单",
+    "accepted_answers": [
+     "菜单"
+    ],
+    "translation": "메뉴판에 맥주가 없어요?"
+   }
+  ],
+  "compose": {
+   "prompt": "식당에서 사진이 있는 메뉴판이 있는지 묻는 상황입니다. '菜单'을 넣어 한 문장을 써 보세요.",
+   "model_answer": "有没有带照片的菜单？"
+  }
+ },
+ {
+  "level": "A1",
+  "expression": "一个人",
+  "sentences": [
+   {
+    "sentence": "我是___来中国的。",
+    "answer": "一个人",
+    "accepted_answers": [
+     "一个人",
+     "自己",
+     "独自"
+    ],
+    "translation": "저는 혼자 중국에 왔어요."
+   },
+   {
+    "sentence": "就我___，有座位吗？",
+    "answer": "一个人",
+    "accepted_answers": [
+     "一个人",
+     "自己"
+    ],
+    "translation": "저 혼자예요. 자리 있어요?"
+   },
+   {
+    "sentence": "晚上别___出去。",
+    "answer": "一个人",
+    "accepted_answers": [
+     "一个人",
+     "自己",
+     "独自"
+    ],
+    "translation": "밤에 혼자 나가지 마세요."
+   },
+   {
+    "sentence": "你___住吗？",
+    "answer": "一个人",
+    "accepted_answers": [
+     "一个人",
+     "自己",
+     "独自"
+    ],
+    "translation": "혼자 살아요?"
+   },
+   {
+    "sentence": "___去便宜，还是两个人去便宜？",
+    "answer": "一个人",
+    "accepted_answers": [
+     "一个人",
+     "自己"
+    ],
+    "translation": "혼자 가는 게 싸요, 둘이 가는 게 싸요?"
+   },
+   {
+    "sentence": "他___吃了三碗饭！",
+    "answer": "一个人",
+    "accepted_answers": [
+     "一个人",
+     "自己"
+    ],
+    "translation": "그는 혼자서 밥을 세 그릇이나 먹었어요!"
+   }
+  ],
+  "compose": {
+   "prompt": "친구에게 이번 여행은 혼자 가고 싶다고 말하는 상황입니다. '一个人'을 넣어 한 문장을 써 보세요.",
+   "model_answer": "这次我想一个人去。"
+  }
+ },
+ {
+  "level": "A1",
+  "expression": "前面",
+  "sentences": [
+   {
+    "sentence": "地铁站就在___。",
+    "answer": "前面",
+    "accepted_answers": [
+     "前面",
+     "前边",
+     "前方"
+    ],
+    "translation": "지하철역은 바로 앞에 있어요."
+   },
+   {
+    "sentence": "师傅，在___停一下。",
+    "answer": "前面",
+    "accepted_answers": [
+     "前面",
+     "前边",
+     "前方"
+    ],
+    "translation": "기사님, 앞에 좀 세워 주세요."
+   },
+   {
+    "sentence": "酒店___有一条河。",
+    "answer": "前面",
+    "accepted_answers": [
+     "前面",
+     "前边"
+    ],
+    "translation": "호텔 앞에는 강이 하나 있어요."
+   },
+   {
+    "sentence": "___人太多，我看不见。",
+    "answer": "前面",
+    "accepted_answers": [
+     "前面",
+     "前边",
+     "前方"
+    ],
+    "translation": "앞에 사람이 너무 많아서 안 보여요."
+   },
+   {
+    "sentence": "谁坐在你___？",
+    "answer": "前面",
+    "accepted_answers": [
+     "前面",
+     "前边"
+    ],
+    "translation": "당신 앞에 누가 앉아 있어요?"
+   },
+   {
+    "sentence": "哥哥走在我们___。",
+    "answer": "前面",
+    "accepted_answers": [
+     "前面",
+     "前边"
+    ],
+    "translation": "형은 우리 앞에서 걸어가요."
+   }
+  ],
+  "compose": {
+   "prompt": "친구와 만날 시간과 장소를 정하는 상황입니다. '前面'을 넣어 한 문장을 써 보세요.",
+   "model_answer": "我们八点在酒店前面见吧。"
+  }
+ },
+ {
+  "level": "A2",
+  "expression": "护照",
+  "sentences": [
+   {
+    "sentence": "请把您的___给我看一下。",
+    "answer": "护照",
+    "accepted_answers": [
+     "护照"
+    ],
+    "translation": "여권 좀 보여 주세요."
+   },
+   {
+    "sentence": "去国外旅游，一定要带___。",
+    "answer": "护照",
+    "accepted_answers": [
+     "护照"
+    ],
+    "translation": "해외로 여행 갈 때는 여권을 꼭 가져가야 해요."
+   },
+   {
+    "sentence": "我的___在酒店的房间里。",
+    "answer": "护照",
+    "accepted_answers": [
+     "护照"
+    ],
+    "translation": "제 여권은 호텔 방에 있어요."
+   },
+   {
+    "sentence": "糟糕，我找不到___了！",
+    "answer": "护照",
+    "accepted_answers": [
+     "护照"
+    ],
+    "translation": "큰일 났어요, 여권을 못 찾겠어요!"
+   },
+   {
+    "sentence": "___上的照片是五年前照的。",
+    "answer": "护照",
+    "accepted_answers": [
+     "护照"
+    ],
+    "translation": "여권에 있는 사진은 5년 전에 찍은 거예요."
+   },
+   {
+    "sentence": "办一本新___要多长时间？",
+    "answer": "护照",
+    "accepted_answers": [
+     "护照"
+    ],
+    "translation": "새 여권을 만드는 데 얼마나 걸려요?"
+   }
+  ],
+  "compose": {
+   "prompt": "공항으로 출발하기 전에 동생에게 확인하는 상황입니다. '护照'를 넣어 한 문장을 써 보세요.",
+   "model_answer": "你带护照了吗？"
+  }
+ },
+ {
+  "level": "A2",
+  "expression": "订",
+  "sentences": [
+   {
+    "sentence": "你好，我想___一个双人间。",
+    "answer": "订",
+    "accepted_answers": [
+     "订",
+     "预订",
+     "定",
+     "预定"
+    ],
+    "translation": "안녕하세요, 2인실을 하나 예약하고 싶어요."
+   },
+   {
+    "sentence": "我已经在网上___了酒店。",
+    "answer": "订",
+    "accepted_answers": [
+     "订",
+     "预订",
+     "定",
+     "预定"
+    ],
+    "translation": "저는 이미 인터넷으로 호텔을 예약했어요."
+   },
+   {
+    "sentence": "你___好去上海的机票了吗？",
+    "answer": "订",
+    "accepted_answers": [
+     "订",
+     "预订",
+     "定",
+     "预定"
+    ],
+    "translation": "상하이 가는 비행기표는 예약해 뒀어요?"
+   },
+   {
+    "sentence": "周末人多，最好先___位子。",
+    "answer": "订",
+    "accepted_answers": [
+     "订",
+     "预订",
+     "定",
+     "预定"
+    ],
+    "translation": "주말에는 사람이 많으니 먼저 자리를 예약하는 게 좋아요."
+   },
+   {
+    "sentence": "这家餐厅是我朋友帮我___的。",
+    "answer": "订",
+    "accepted_answers": [
+     "订",
+     "预订",
+     "定",
+     "预定"
+    ],
+    "translation": "이 식당은 친구가 저 대신 예약해 준 거예요."
+   },
+   {
+    "sentence": "我给妈妈___了一个生日蛋糕。",
+    "answer": "订",
+    "accepted_answers": [
+     "订",
+     "预订",
+     "定",
+     "预定"
+    ],
+    "translation": "엄마 드릴 생일 케이크를 하나 예약했어요."
+   }
+  ],
+  "compose": {
+   "prompt": "호텔에 전화해서 토요일에 묵을 방을 예약하는 상황입니다. '订'을 넣어 한 문장을 써 보세요.",
+   "model_answer": "你好，我要订一个星期六的房间。"
+  }
+ },
+ {
+  "level": "A2",
+  "expression": "迷路",
+  "sentences": [
+   {
+    "sentence": "你好，我___了，这是哪儿？",
+    "answer": "迷路",
+    "accepted_answers": [
+     "迷路"
+    ],
+    "translation": "저기요, 제가 길을 잃었는데 여기가 어디예요?"
+   },
+   {
+    "sentence": "手机没电了，我们___了。",
+    "answer": "迷路",
+    "accepted_answers": [
+     "迷路"
+    ],
+    "translation": "휴대폰 배터리가 다 돼서 우리는 길을 잃었어요."
+   },
+   {
+    "sentence": "这里的小路太多，很容易___。",
+    "answer": "迷路",
+    "accepted_answers": [
+     "迷路"
+    ],
+    "translation": "여기는 골목이 너무 많아서 길을 잃기 쉬워요."
+   },
+   {
+    "sentence": "别怕，跟着我走就不会___。",
+    "answer": "迷路",
+    "accepted_answers": [
+     "迷路"
+    ],
+    "translation": "무서워하지 마세요. 저를 따라오면 길을 잃지 않을 거예요."
+   },
+   {
+    "sentence": "有一个孩子在山里___了。",
+    "answer": "迷路",
+    "accepted_answers": [
+     "迷路",
+     "走丢"
+    ],
+    "translation": "한 아이가 산속에서 길을 잃었어요."
+   },
+   {
+    "sentence": "第一天上学，他在学校里___了。",
+    "answer": "迷路",
+    "accepted_answers": [
+     "迷路"
+    ],
+    "translation": "학교에 간 첫날, 그는 학교 안에서 길을 잃었어요."
+   }
+  ],
+  "compose": {
+   "prompt": "친구에게 전화해서 데리러 와 달라고 부탁하는 상황입니다. '迷路'를 넣어 한 문장을 써 보세요.",
+   "model_answer": "我迷路了，你能来接我吗？"
+  }
+ },
+ {
+  "level": "A2",
+  "expression": "地方",
+  "sentences": [
+   {
+    "sentence": "这个___真漂亮，我想多住几天。",
+    "answer": "地方",
+    "accepted_answers": [
+     "地方"
+    ],
+    "translation": "이곳은 정말 예뻐서 며칠 더 묵고 싶어요."
+   },
+   {
+    "sentence": "你还想去什么___玩儿？",
+    "answer": "地方",
+    "accepted_answers": [
+     "地方"
+    ],
+    "translation": "또 어떤 곳에 놀러 가고 싶어요?"
+   },
+   {
+    "sentence": "附近有没有吃饭的___？",
+    "answer": "地方",
+    "accepted_answers": [
+     "地方"
+    ],
+    "translation": "근처에 밥 먹을 곳이 있나요?"
+   },
+   {
+    "sentence": "我累了，找个___坐一下吧。",
+    "answer": "地方",
+    "accepted_answers": [
+     "地方"
+    ],
+    "translation": "피곤해요. 어디 좀 앉을 곳을 찾아봐요."
+   },
+   {
+    "sentence": "车里没有___放行李了。",
+    "answer": "地方",
+    "accepted_answers": [
+     "地方",
+     "位置",
+     "空间"
+    ],
+    "translation": "차 안에 짐을 놓을 곳이 없어요."
+   },
+   {
+    "sentence": "这就是我小时候住过的___。",
+    "answer": "地方",
+    "accepted_answers": [
+     "地方"
+    ],
+    "translation": "여기가 바로 제가 어릴 때 살던 곳이에요."
+   }
+  ],
+  "compose": {
+   "prompt": "가이드에게 사진 찍기 좋은 곳을 묻는 상황입니다. '地方'을 넣어 한 문장을 써 보세요.",
+   "model_answer": "什么地方最适合拍照？"
+  }
+ },
+ {
+  "level": "A2",
+  "expression": "有名",
+  "sentences": [
+   {
+    "sentence": "这家饭馆在北京很___。",
+    "answer": "有名",
+    "accepted_answers": [
+     "有名",
+     "出名",
+     "著名"
+    ],
+    "translation": "이 식당은 베이징에서 유명해요."
+   },
+   {
+    "sentence": "这个城市最___的菜是什么？",
+    "answer": "有名",
+    "accepted_answers": [
+     "有名",
+     "出名",
+     "著名"
+    ],
+    "translation": "이 도시에서 가장 유명한 음식은 뭐예요?"
+   },
+   {
+    "sentence": "听说那座山很___，我们去看看吧。",
+    "answer": "有名",
+    "accepted_answers": [
+     "有名",
+     "出名",
+     "著名"
+    ],
+    "translation": "그 산이 유명하다던데 우리 가 봐요."
+   },
+   {
+    "sentence": "杭州因为西湖而___。",
+    "answer": "有名",
+    "accepted_answers": [
+     "有名",
+     "出名",
+     "著名",
+     "闻名"
+    ],
+    "translation": "항저우는 시후호 때문에 유명해요."
+   },
+   {
+    "sentence": "她写了一本书，一下子就___了。",
+    "answer": "有名",
+    "accepted_answers": [
+     "有名",
+     "出名"
+    ],
+    "translation": "그녀는 책을 한 권 쓰고 단번에 유명해졌어요."
+   },
+   {
+    "sentence": "他是一位很___的医生。",
+    "answer": "有名",
+    "accepted_answers": [
+     "有名",
+     "出名",
+     "著名"
+    ],
+    "translation": "그는 아주 유명한 의사예요."
+   }
+  ],
+  "compose": {
+   "prompt": "외국인 친구에게 고향의 음식을 소개하는 상황입니다. '有名'을 넣어 한 문장을 써 보세요.",
+   "model_answer": "我家乡的面条很有名。"
+  }
+ },
+ {
+  "level": "A2",
+  "expression": "拍照",
+  "sentences": [
+   {
+    "sentence": "请问，这里可以___吗？",
+    "answer": "拍照",
+    "accepted_answers": [
+     "拍照",
+     "照相",
+     "拍照片"
+    ],
+    "translation": "말씀 좀 묻겠습니다. 여기서 사진을 찍어도 되나요?"
+   },
+   {
+    "sentence": "博物馆里不能___。",
+    "answer": "拍照",
+    "accepted_answers": [
+     "拍照",
+     "照相",
+     "拍照片"
+    ],
+    "translation": "박물관 안에서는 사진을 찍을 수 없어요."
+   },
+   {
+    "sentence": "站在那棵树下，我给你___。",
+    "answer": "拍照",
+    "accepted_answers": [
+     "拍照",
+     "照相",
+     "拍照片"
+    ],
+    "translation": "저 나무 아래에 서세요. 제가 사진 찍어 줄게요."
+   },
+   {
+    "sentence": "她每到一个地方都要先___。",
+    "answer": "拍照",
+    "accepted_answers": [
+     "拍照",
+     "照相",
+     "拍照片"
+    ],
+    "translation": "그녀는 가는 곳마다 꼭 사진부터 찍어요."
+   },
+   {
+    "sentence": "爷爷不太喜欢___。",
+    "answer": "拍照",
+    "accepted_answers": [
+     "拍照",
+     "照相",
+     "拍照片"
+    ],
+    "translation": "할아버지는 사진 찍는 것을 별로 좋아하지 않으세요."
+   },
+   {
+    "sentence": "别只忙着___，菜都冷了。",
+    "answer": "拍照",
+    "accepted_answers": [
+     "拍照",
+     "照相",
+     "拍照片"
+    ],
+    "translation": "사진 찍는 데만 정신 팔지 마세요. 음식이 다 식었어요."
+   }
+  ],
+  "compose": {
+   "prompt": "경치가 좋은 곳에서 친구에게 사진을 찍자고 하는 상황입니다. '拍照'를 넣어 한 문장을 써 보세요.",
+   "model_answer": "这里风景真好，我们拍照吧。"
+  }
+ },
+ {
+  "level": "A2",
+  "expression": "带",
+  "sentences": [
+   {
+    "sentence": "明天有雨，别忘了___雨伞。",
+    "answer": "带",
+    "accepted_answers": [
+     "带",
+     "拿"
+    ],
+    "translation": "내일 비가 오니 우산 가져가는 것을 잊지 마세요."
+   },
+   {
+    "sentence": "这个箱子太大，不能___上飞机。",
+    "answer": "带",
+    "accepted_answers": [
+     "带",
+     "拿"
+    ],
+    "translation": "이 트렁크는 너무 커서 비행기에 가지고 탈 수 없어요."
+   },
+   {
+    "sentence": "我想___爸妈去海边玩儿。",
+    "answer": "带",
+    "accepted_answers": [
+     "带",
+     "陪"
+    ],
+    "translation": "부모님을 모시고 바닷가에 놀러 가고 싶어요."
+   },
+   {
+    "sentence": "请问，可以___小狗进去吗？",
+    "answer": "带",
+    "accepted_answers": [
+     "带"
+    ],
+    "translation": "말씀 좀 묻겠습니다. 강아지를 데리고 들어가도 되나요?"
+   },
+   {
+    "sentence": "你今天___了多少钱？",
+    "answer": "带",
+    "accepted_answers": [
+     "带",
+     "拿"
+    ],
+    "translation": "오늘 돈을 얼마나 가지고 왔어요?"
+   },
+   {
+    "sentence": "导游___我们去了一个老市场。",
+    "answer": "带",
+    "accepted_answers": [
+     "带",
+     "领"
+    ],
+    "translation": "가이드가 우리를 오래된 시장에 데리고 갔어요."
+   }
+  ],
+  "compose": {
+   "prompt": "등산을 가는 친구에게 챙길 것을 말해 주는 상황입니다. '带'를 넣어 한 문장을 써 보세요.",
+   "model_answer": "爬山的时候，多带点儿水。"
+  }
+ },
+ {
+  "level": "A2",
+  "expression": "大概",
+  "sentences": [
+   {
+    "sentence": "从机场到酒店___要一个小时。",
+    "answer": "大概",
+    "accepted_answers": [
+     "大概",
+     "大约",
+     "差不多"
+    ],
+    "translation": "공항에서 호텔까지 대략 한 시간 걸려요."
+   },
+   {
+    "sentence": "我们___七点到，你先吃吧。",
+    "answer": "大概",
+    "accepted_answers": [
+     "大概",
+     "大约",
+     "差不多"
+    ],
+    "translation": "우리는 대략 일곱 시에 도착해요. 먼저 드세요."
+   },
+   {
+    "sentence": "去北京玩儿一次___要多少钱？",
+    "answer": "大概",
+    "accepted_answers": [
+     "大概",
+     "大约",
+     "差不多"
+    ],
+    "translation": "베이징에 한 번 놀러 가는 데 대략 얼마나 들어요?"
+   },
+   {
+    "sentence": "他___不来了，我们先走吧。",
+    "answer": "大概",
+    "accepted_answers": [
+     "大概",
+     "可能",
+     "也许",
+     "应该"
+    ],
+    "translation": "그는 아마 안 올 거예요. 우리 먼저 가요."
+   },
+   {
+    "sentence": "飞机上___有两百个人。",
+    "answer": "大概",
+    "accepted_answers": [
+     "大概",
+     "大约",
+     "差不多"
+    ],
+    "translation": "비행기에는 대략 200명이 있어요."
+   },
+   {
+    "sentence": "你___什么时候回国？",
+    "answer": "大概",
+    "accepted_answers": [
+     "大概",
+     "大约"
+    ],
+    "translation": "대략 언제쯤 귀국해요?"
+   }
+  ],
+  "compose": {
+   "prompt": "사람이 많은 식당에서 얼마나 기다려야 하는지 묻는 상황입니다. '大概'를 넣어 한 문장을 써 보세요.",
+   "model_answer": "大概要等多长时间？"
+  }
+ },
+ {
+  "level": "A2",
+  "expression": "刷卡",
+  "sentences": [
+   {
+    "sentence": "请问，这里可以___吗？",
+    "answer": "刷卡",
+    "accepted_answers": [
+     "刷卡",
+     "用卡"
+    ],
+    "translation": "말씀 좀 묻겠습니다. 여기 카드로 결제할 수 있나요?"
+   },
+   {
+    "sentence": "您付现金还是___？",
+    "answer": "刷卡",
+    "accepted_answers": [
+     "刷卡",
+     "用卡"
+    ],
+    "translation": "현금으로 내시겠어요, 카드로 결제하시겠어요?"
+   },
+   {
+    "sentence": "我没有现金，只能___。",
+    "answer": "刷卡",
+    "accepted_answers": [
+     "刷卡",
+     "用卡"
+    ],
+    "translation": "저는 현금이 없어서 카드로 결제할 수밖에 없어요."
+   },
+   {
+    "sentence": "对不起，机器坏了，不能___。",
+    "answer": "刷卡",
+    "accepted_answers": [
+     "刷卡",
+     "用卡"
+    ],
+    "translation": "죄송합니다. 기계가 고장 나서 카드로 결제하실 수 없어요."
+   },
+   {
+    "sentence": "她买东西总是___。",
+    "answer": "刷卡",
+    "accepted_answers": [
+     "刷卡",
+     "用卡"
+    ],
+    "translation": "그녀는 물건을 살 때 항상 카드로 결제해요."
+   },
+   {
+    "sentence": "___以后，请在这里签名。",
+    "answer": "刷卡",
+    "accepted_answers": [
+     "刷卡"
+    ],
+    "translation": "카드로 결제하신 뒤에 여기에 서명해 주세요."
+   }
+  ],
+  "compose": {
+   "prompt": "호텔 프런트에서 방값을 카드로 내겠다고 말하는 상황입니다. '刷卡'를 넣어 한 문장을 써 보세요.",
+   "model_answer": "房费我想刷卡。"
+  }
+ },
+ {
+  "level": "A2",
+  "expression": "公交车",
+  "sentences": [
+   {
+    "sentence": "我们坐___去吧，很便宜。",
+    "answer": "公交车",
+    "accepted_answers": [
+     "公交车",
+     "公共汽车",
+     "公车"
+    ],
+    "translation": "우리 버스 타고 가요. 아주 싸요."
+   },
+   {
+    "sentence": "请问，这路___到博物馆吗？",
+    "answer": "公交车",
+    "accepted_answers": [
+     "公交车",
+     "公共汽车",
+     "公车"
+    ],
+    "translation": "말씀 좀 묻겠습니다. 이 버스 박물관에 가나요?"
+   },
+   {
+    "sentence": "等了二十分钟，___还没来。",
+    "answer": "公交车",
+    "accepted_answers": [
+     "公交车",
+     "公共汽车",
+     "公车"
+    ],
+    "translation": "20분을 기다렸는데 버스가 아직 안 왔어요."
+   },
+   {
+    "sentence": "最后一班___是晚上十点。",
+    "answer": "公交车",
+    "accepted_answers": [
+     "公交车",
+     "公共汽车",
+     "公车"
+    ],
+    "translation": "마지막 버스는 밤 열 시예요."
+   },
+   {
+    "sentence": "坐___要从前门上，后门下。",
+    "answer": "公交车",
+    "accepted_answers": [
+     "公交车",
+     "公共汽车",
+     "公车"
+    ],
+    "translation": "버스는 앞문으로 타고 뒷문으로 내려야 해요."
+   },
+   {
+    "sentence": "他在___上看见了老同学。",
+    "answer": "公交车",
+    "accepted_answers": [
+     "公交车",
+     "公共汽车",
+     "公车"
+    ],
+    "translation": "그는 버스에서 옛 동창을 봤어요."
+   }
+  ],
+  "compose": {
+   "prompt": "호텔 직원에게 시내로 가는 버스가 있는지 묻는 상황입니다. '公交车'를 넣어 한 문장을 써 보세요.",
+   "model_answer": "有去市中心的公交车吗？"
+  }
+ },
+ {
+  "level": "A2",
+  "expression": "换乘",
+  "sentences": [
+   {
+    "sentence": "我们在下一站___二号线。",
+    "answer": "换乘",
+    "accepted_answers": [
+     "换乘",
+     "换",
+     "转",
+     "转乘"
+    ],
+    "translation": "우리는 다음 역에서 2호선으로 환승해요."
+   },
+   {
+    "sentence": "去机场要在哪儿___？",
+    "answer": "换乘",
+    "accepted_answers": [
+     "换乘",
+     "换车",
+     "转车",
+     "转乘"
+    ],
+    "translation": "공항에 가려면 어디에서 환승해야 해요?"
+   },
+   {
+    "sentence": "坐这趟车不用___，很方便。",
+    "answer": "换乘",
+    "accepted_answers": [
+     "换乘",
+     "换车",
+     "转车",
+     "转乘"
+    ],
+    "translation": "이 차를 타면 환승할 필요가 없어서 편해요."
+   },
+   {
+    "sentence": "这一站是___站，所以人特别多。",
+    "answer": "换乘",
+    "accepted_answers": [
+     "换乘",
+     "转乘",
+     "中转"
+    ],
+    "translation": "이번 역은 환승역이라 사람이 유난히 많아요."
+   },
+   {
+    "sentence": "下了火车，可以直接___地铁。",
+    "answer": "换乘",
+    "accepted_answers": [
+     "换乘",
+     "换",
+     "转",
+     "转乘"
+    ],
+    "translation": "기차에서 내려서 바로 지하철로 갈아탈 수 있어요."
+   },
+   {
+    "sentence": "我每天上班要___两次。",
+    "answer": "换乘",
+    "accepted_answers": [
+     "换乘",
+     "换车",
+     "转车",
+     "转乘"
+    ],
+    "translation": "저는 매일 출근할 때 두 번 갈아타야 해요."
+   }
+  ],
+  "compose": {
+   "prompt": "공항에 가려는 사람에게 지하철 타는 법을 알려 주는 상황입니다. '换乘'을 넣어 한 문장을 써 보세요.",
+   "model_answer": "到市政府站换乘一号线就行。"
+  }
+ },
+ {
+  "level": "A2",
+  "expression": "排队",
+  "sentences": [
+   {
+    "sentence": "要上车的人请在这里___。",
+    "answer": "排队",
+    "accepted_answers": [
+     "排队"
+    ],
+    "translation": "차에 타실 분은 여기에 줄을 서 주세요."
+   },
+   {
+    "sentence": "买票的人太多了，得___。",
+    "answer": "排队",
+    "accepted_answers": [
+     "排队"
+    ],
+    "translation": "표를 사는 사람이 너무 많아서 줄을 서야 해요."
+   },
+   {
+    "sentence": "很多人在那家店门口___。",
+    "answer": "排队",
+    "accepted_answers": [
+     "排队"
+    ],
+    "translation": "많은 사람이 그 가게 앞에서 줄을 서고 있어요."
+   },
+   {
+    "sentence": "你去___，我去买水。",
+    "answer": "排队",
+    "accepted_answers": [
+     "排队"
+    ],
+    "translation": "가서 줄을 서세요. 저는 물을 사 올게요."
+   },
+   {
+    "sentence": "我最不喜欢___，太累了。",
+    "answer": "排队",
+    "accepted_answers": [
+     "排队"
+    ],
+    "translation": "저는 줄 서는 것을 제일 싫어해요. 너무 힘들어요."
+   },
+   {
+    "sentence": "大家都在等，你怎么不___？",
+    "answer": "排队",
+    "accepted_answers": [
+     "排队"
+    ],
+    "translation": "다들 기다리고 있는데 왜 줄을 안 서요?"
+   }
+  ],
+  "compose": {
+   "prompt": "전망대 입구에서 직원에게 줄을 서야 하는지 묻는 상황입니다. '排队'를 넣어 한 문장을 써 보세요.",
+   "model_answer": "进去要排队吗？"
+  }
+ },
+ {
+  "level": "A2",
+  "expression": "地图",
+  "sentences": [
+   {
+    "sentence": "你有这个城市的___吗？",
+    "answer": "地图",
+    "accepted_answers": [
+     "地图"
+    ],
+    "translation": "이 도시의 지도가 있어요?"
+   },
+   {
+    "sentence": "我看不懂这张中文___。",
+    "answer": "地图",
+    "accepted_answers": [
+     "地图"
+    ],
+    "translation": "저는 이 중국어 지도를 못 알아보겠어요."
+   },
+   {
+    "sentence": "___上没有这条小路。",
+    "answer": "地图",
+    "accepted_answers": [
+     "地图"
+    ],
+    "translation": "지도에는 이 작은 길이 없어요."
+   },
+   {
+    "sentence": "请在___上告诉我酒店在哪儿。",
+    "answer": "地图",
+    "accepted_answers": [
+     "地图"
+    ],
+    "translation": "호텔이 어디 있는지 지도에서 알려 주세요."
+   },
+   {
+    "sentence": "教室的墙上有一张世界___。",
+    "answer": "地图",
+    "accepted_answers": [
+     "地图"
+    ],
+    "translation": "교실 벽에 세계 지도가 한 장 있어요."
+   },
+   {
+    "sentence": "别着急，我用手机看一下___。",
+    "answer": "地图",
+    "accepted_answers": [
+     "地图"
+    ],
+    "translation": "조급해하지 마세요. 제가 휴대폰으로 지도를 좀 볼게요."
+   }
+  ],
+  "compose": {
+   "prompt": "관광 안내소에서 지하철 지도를 부탁하는 상황입니다. '地图'를 넣어 한 문장을 써 보세요.",
+   "model_answer": "请给我一张地铁地图。"
+  }
+ },
+ {
+  "level": "A2",
+  "expression": "拐",
+  "sentences": [
+   {
+    "sentence": "到了红绿灯，往左___。",
+    "answer": "拐",
+    "accepted_answers": [
+     "拐",
+     "转"
+    ],
+    "translation": "신호등에 도착하면 왼쪽으로 도세요."
+   },
+   {
+    "sentence": "前面右___就是地铁站。",
+    "answer": "拐",
+    "accepted_answers": [
+     "拐",
+     "转"
+    ],
+    "translation": "앞에서 오른쪽으로 돌면 바로 지하철역이에요."
+   },
+   {
+    "sentence": "师傅，别往右___，一直开。",
+    "answer": "拐",
+    "accepted_answers": [
+     "拐",
+     "转"
+    ],
+    "translation": "기사님, 오른쪽으로 꺾지 말고 쭉 가 주세요."
+   },
+   {
+    "sentence": "从银行那儿___进去，就能看到酒店。",
+    "answer": "拐",
+    "accepted_answers": [
+     "拐",
+     "转"
+    ],
+    "translation": "은행 쪽에서 꺾어 들어가면 호텔이 보여요."
+   },
+   {
+    "sentence": "那辆车突然往左___了，真危险！",
+    "answer": "拐",
+    "accepted_answers": [
+     "拐",
+     "转"
+    ],
+    "translation": "저 차가 갑자기 왼쪽으로 꺾었어요. 정말 위험하네요!"
+   },
+   {
+    "sentence": "你___错了，应该走那条路。",
+    "answer": "拐",
+    "accepted_answers": [
+     "拐",
+     "转"
+    ],
+    "translation": "잘못 꺾었어요. 저 길로 가야 해요."
+   }
+  ],
+  "compose": {
+   "prompt": "약국을 찾는 사람에게 길을 알려 주는 상황입니다. '拐'를 넣어 한 문장을 써 보세요.",
+   "model_answer": "过了银行再往右拐。"
+  }
+ },
+ {
+  "level": "A2",
+  "expression": "堵车",
+  "sentences": [
+   {
+    "sentence": "对不起，路上___，我晚到十分钟。",
+    "answer": "堵车",
+    "accepted_answers": [
+     "堵车",
+     "塞车"
+    ],
+    "translation": "미안해요, 길에 차가 막혀서 10분 늦게 도착해요."
+   },
+   {
+    "sentence": "现在去机场会___吗？",
+    "answer": "堵车",
+    "accepted_answers": [
+     "堵车",
+     "塞车"
+    ],
+    "translation": "지금 공항에 가면 차가 막힐까요?"
+   },
+   {
+    "sentence": "前面___了，我们走别的路吧。",
+    "answer": "堵车",
+    "accepted_answers": [
+     "堵车",
+     "塞车"
+    ],
+    "translation": "앞에 차가 막히네요. 우리 다른 길로 가요."
+   },
+   {
+    "sentence": "早上八点，这条路总是___。",
+    "answer": "堵车",
+    "accepted_answers": [
+     "堵车",
+     "塞车"
+    ],
+    "translation": "아침 여덟 시에는 이 길이 항상 막혀요."
+   },
+   {
+    "sentence": "今天没___，很快就到了。",
+    "answer": "堵车",
+    "accepted_answers": [
+     "堵车",
+     "塞车"
+    ],
+    "translation": "오늘은 차가 안 막혀서 금방 도착했어요."
+   },
+   {
+    "sentence": "这个城市天天___，还是坐地铁好。",
+    "answer": "堵车",
+    "accepted_answers": [
+     "堵车",
+     "塞车"
+    ],
+    "translation": "이 도시는 매일 차가 막혀서 지하철을 타는 게 나아요."
+   }
+  ],
+  "compose": {
+   "prompt": "택시 안에서 기다리는 친구에게 전화하는 상황입니다. '堵车'를 넣어 한 문장을 써 보세요.",
+   "model_answer": "堵车了，再等我一会儿吧。"
+  }
+ },
+ {
+  "level": "A2",
+  "expression": "咸",
+  "sentences": [
+   {
+    "sentence": "这个汤太___了，我喝不了。",
+    "answer": "咸",
+    "accepted_answers": [
+     "咸"
+    ],
+    "translation": "이 국은 너무 짜서 못 먹겠어요."
+   },
+   {
+    "sentence": "服务员，请别做得太___。",
+    "answer": "咸",
+    "accepted_answers": [
+     "咸"
+    ],
+    "translation": "여기요, 너무 짜지 않게 해 주세요."
+   },
+   {
+    "sentence": "海水是___的，不能喝。",
+    "answer": "咸",
+    "accepted_answers": [
+     "咸"
+    ],
+    "translation": "바닷물은 짜서 마시면 안 돼요."
+   },
+   {
+    "sentence": "菜有点儿___，再来一碗米饭吧。",
+    "answer": "咸",
+    "accepted_answers": [
+     "咸"
+    ],
+    "translation": "음식이 좀 짜네요. 밥 한 그릇 더 시켜요."
+   },
+   {
+    "sentence": "你喜欢吃甜的还是___的？",
+    "answer": "咸",
+    "accepted_answers": [
+     "咸"
+    ],
+    "translation": "단 걸 좋아해요, 짠 걸 좋아해요?"
+   },
+   {
+    "sentence": "我放了两次盐，当然___了。",
+    "answer": "咸",
+    "accepted_answers": [
+     "咸"
+    ],
+    "translation": "소금을 두 번 넣었으니 당연히 짜죠."
+   }
+  ],
+  "compose": {
+   "prompt": "식당에서 요리를 맛보고 직원에게 말하는 상황입니다. '咸'을 넣어 한 문장을 써 보세요.",
+   "model_answer": "这个菜太咸了，能换一个吗？"
+  }
+ },
+ {
+  "level": "A2",
+  "expression": "服务员",
+  "sentences": [
+   {
+    "sentence": "___，我们的菜还没来。",
+    "answer": "服务员",
+    "accepted_answers": [
+     "服务员",
+     "你好",
+     "您好"
+    ],
+    "translation": "여기요, 저희 음식이 아직 안 나왔어요."
+   },
+   {
+    "sentence": "你去问问___洗手间在哪儿。",
+    "answer": "服务员",
+    "accepted_answers": [
+     "服务员"
+    ],
+    "translation": "종업원에게 화장실이 어디 있는지 물어보세요."
+   },
+   {
+    "sentence": "这家饭馆的___都很热情。",
+    "answer": "服务员",
+    "accepted_answers": [
+     "服务员"
+    ],
+    "translation": "이 식당의 종업원들은 모두 친절해요."
+   },
+   {
+    "sentence": "___给我们拿来了两杯水。",
+    "answer": "服务员",
+    "accepted_answers": [
+     "服务员"
+    ],
+    "translation": "종업원이 우리에게 물 두 잔을 가져다줬어요."
+   },
+   {
+    "sentence": "那位___会说一点儿韩语。",
+    "answer": "服务员",
+    "accepted_answers": [
+     "服务员"
+    ],
+    "translation": "저 종업원은 한국어를 조금 할 줄 알아요."
+   },
+   {
+    "sentence": "他上大学的时候，在餐厅当过___。",
+    "answer": "服务员",
+    "accepted_answers": [
+     "服务员"
+    ],
+    "translation": "그는 대학 다닐 때 식당에서 종업원으로 일한 적이 있어요."
+   }
+  ],
+  "compose": {
+   "prompt": "식당에서 젓가락을 하나 더 부탁하는 상황입니다. '服务员'을 넣어 한 문장을 써 보세요.",
+   "model_answer": "服务员，请再拿一双筷子。"
+  }
+ },
+ {
+  "level": "A2",
+  "expression": "退房",
+  "sentences": [
+   {
+    "sentence": "您好，我想___，这是房卡。",
+    "answer": "退房",
+    "accepted_answers": [
+     "退房"
+    ],
+    "translation": "안녕하세요, 체크아웃하려고요. 카드 키 여기 있어요."
+   },
+   {
+    "sentence": "中午十二点以前要___。",
+    "answer": "退房",
+    "accepted_answers": [
+     "退房"
+    ],
+    "translation": "낮 열두 시 전에 체크아웃해야 해요."
+   },
+   {
+    "sentence": "___的时候，别忘了拿行李。",
+    "answer": "退房",
+    "accepted_answers": [
+     "退房"
+    ],
+    "translation": "체크아웃할 때 짐 챙기는 것을 잊지 마세요."
+   },
+   {
+    "sentence": "我们六点就___，去看日出。",
+    "answer": "退房",
+    "accepted_answers": [
+     "退房"
+    ],
+    "translation": "우리는 여섯 시에 바로 체크아웃하고 일출을 보러 가요."
+   },
+   {
+    "sentence": "802的客人已经___了吗？",
+    "answer": "退房",
+    "accepted_answers": [
+     "退房"
+    ],
+    "translation": "802호 손님은 벌써 체크아웃하셨나요?"
+   },
+   {
+    "sentence": "___以后，行李可以放在这儿吗？",
+    "answer": "退房",
+    "accepted_answers": [
+     "退房"
+    ],
+    "translation": "체크아웃한 뒤에 짐을 여기에 둬도 되나요?"
+   }
+  ],
+  "compose": {
+   "prompt": "호텔 프런트에 늦게 체크아웃해도 되는지 묻는 상황입니다. '退房'을 넣어 한 문장을 써 보세요.",
+   "model_answer": "可以下午两点退房吗？"
+  }
+ },
+ {
+  "level": "A2",
+  "expression": "丢",
+  "sentences": [
+   {
+    "sentence": "我的钱包___了！",
+    "answer": "丢",
+    "accepted_answers": [
+     "丢",
+     "弄丢",
+     "不见"
+    ],
+    "translation": "제 지갑을 잃어버렸어요!"
+   },
+   {
+    "sentence": "别把票___了，出站的时候还要用。",
+    "answer": "丢",
+    "accepted_answers": [
+     "丢",
+     "弄丢"
+    ],
+    "translation": "표를 잃어버리지 마세요. 역에서 나갈 때도 써야 해요."
+   },
+   {
+    "sentence": "您___了什么东西？",
+    "answer": "丢",
+    "accepted_answers": [
+     "丢",
+     "弄丢"
+    ],
+    "translation": "무엇을 잃어버리셨어요?"
+   },
+   {
+    "sentence": "我在火车上___了一个包。",
+    "answer": "丢",
+    "accepted_answers": [
+     "丢",
+     "弄丢"
+    ],
+    "translation": "저는 기차에서 가방을 하나 잃어버렸어요."
+   },
+   {
+    "sentence": "她把房卡弄___了，进不去房间。",
+    "answer": "丢",
+    "accepted_answers": [
+     "丢"
+    ],
+    "translation": "그녀는 카드 키를 잃어버려서 방에 못 들어가요."
+   },
+   {
+    "sentence": "这个月他___了三把雨伞。",
+    "answer": "丢",
+    "accepted_answers": [
+     "丢",
+     "弄丢"
+    ],
+    "translation": "이번 달에 그는 우산을 세 개나 잃어버렸어요."
+   }
+  ],
+  "compose": {
+   "prompt": "경찰서에서 여권을 잃어버렸다고 말하는 상황입니다. '丢'를 넣어 한 문장을 써 보세요.",
+   "model_answer": "您好，我的护照丢了。"
+  }
+ },
+ {
+  "level": "A2",
+  "expression": "打包",
+  "sentences": [
+   {
+    "sentence": "服务员，请帮我___。",
+    "answer": "打包",
+    "accepted_answers": [
+     "打包"
+    ],
+    "translation": "여기요, 이거 포장해 주세요."
+   },
+   {
+    "sentence": "您在这儿吃还是___？",
+    "answer": "打包",
+    "accepted_answers": [
+     "打包",
+     "带走",
+     "外带"
+    ],
+    "translation": "여기서 드세요, 포장하세요?"
+   },
+   {
+    "sentence": "菜太多了，吃不完就___吧。",
+    "answer": "打包",
+    "accepted_answers": [
+     "打包",
+     "带走"
+    ],
+    "translation": "음식이 너무 많아요. 다 못 먹으면 포장해요."
+   },
+   {
+    "sentence": "我___了一些饺子，明天早上吃。",
+    "answer": "打包",
+    "accepted_answers": [
+     "打包"
+    ],
+    "translation": "만두를 좀 포장했어요. 내일 아침에 먹으려고요."
+   },
+   {
+    "sentence": "都吃完了，不用___了。",
+    "answer": "打包",
+    "accepted_answers": [
+     "打包"
+    ],
+    "translation": "다 먹었으니 포장할 필요 없어요."
+   },
+   {
+    "sentence": "汤也可以___吗？",
+    "answer": "打包",
+    "accepted_answers": [
+     "打包",
+     "带走"
+    ],
+    "translation": "국물도 포장할 수 있어요?"
+   }
+  ],
+  "compose": {
+   "prompt": "식당에서 피자가 반이나 남은 상황입니다. '打包'를 넣어 한 문장을 써 보세요.",
+   "model_answer": "剩下的比萨可以打包吗？"
+  }
+ },
+ {
+  "level": "A2",
+  "expression": "出口",
+  "sentences": [
+   {
+    "sentence": "人太多了，我找不到___。",
+    "answer": "出口",
+    "accepted_answers": [
+     "出口"
+    ],
+    "translation": "사람이 너무 많아서 출구를 못 찾겠어요."
+   },
+   {
+    "sentence": "我在地铁站三号___等你。",
+    "answer": "出口",
+    "accepted_answers": [
+     "出口",
+     "口"
+    ],
+    "translation": "지하철역 3번 출구에서 기다릴게요."
+   },
+   {
+    "sentence": "请往前走，___在右边。",
+    "answer": "出口",
+    "accepted_answers": [
+     "出口"
+    ],
+    "translation": "앞으로 가세요. 출구는 오른쪽에 있어요."
+   },
+   {
+    "sentence": "我们走错___了，酒店在那边。",
+    "answer": "出口",
+    "accepted_answers": [
+     "出口"
+    ],
+    "translation": "우리 출구를 잘못 나왔어요. 호텔은 저쪽이에요."
+   },
+   {
+    "sentence": "这个停车场只有一个___。",
+    "answer": "出口",
+    "accepted_answers": [
+     "出口"
+    ],
+    "translation": "이 주차장은 출구가 하나뿐이에요."
+   },
+   {
+    "sentence": "超市___旁边有洗手间吗？",
+    "answer": "出口",
+    "accepted_answers": [
+     "出口"
+    ],
+    "translation": "슈퍼마켓 출구 옆에 화장실이 있어요?"
+   }
+  ],
+  "compose": {
+   "prompt": "지하철역 직원에게 박물관은 몇 번 출구인지 묻는 상황입니다. '出口'를 넣어 한 문장을 써 보세요.",
+   "model_answer": "去博物馆走几号出口？"
+  }
+ },
+ {
+  "level": "A2",
+  "expression": "直接",
+  "sentences": [
+   {
+    "sentence": "下了飞机，我们___去酒店。",
+    "answer": "直接",
+    "accepted_answers": [
+     "直接"
+    ],
+    "translation": "비행기에서 내려서 우리는 곧장 호텔로 가요."
+   },
+   {
+    "sentence": "请问，这水能___喝吗？",
+    "answer": "直接",
+    "accepted_answers": [
+     "直接"
+    ],
+    "translation": "말씀 좀 묻겠습니다. 이 물은 바로 마셔도 되나요?"
+   },
+   {
+    "sentence": "在网上买了票，就能___进去。",
+    "answer": "直接",
+    "accepted_answers": [
+     "直接"
+    ],
+    "translation": "인터넷에서 표를 샀으면 바로 들어갈 수 있어요."
+   },
+   {
+    "sentence": "有___到北京的火车吗？",
+    "answer": "直接",
+    "accepted_answers": [
+     "直接"
+    ],
+    "translation": "베이징까지 곧장 가는 기차가 있어요?"
+   },
+   {
+    "sentence": "有问题可以___问我，不用问他。",
+    "answer": "直接",
+    "accepted_answers": [
+     "直接"
+    ],
+    "translation": "문제가 있으면 그 사람에게 물을 필요 없이 바로 저한테 물어보세요."
+   },
+   {
+    "sentence": "下班以后他没回家，___去了医院。",
+    "answer": "直接",
+    "accepted_answers": [
+     "直接"
+    ],
+    "translation": "퇴근 후 그는 집에 가지 않고 곧장 병원으로 갔어요."
+   }
+  ],
+  "compose": {
+   "prompt": "갈아탈 필요가 없는 버스를 알려 주는 상황입니다. '直接'를 넣어 한 문장을 써 보세요.",
+   "model_answer": "坐这路车可以直接到博物馆。"
+  }
+ },
+ {
+  "level": "A2",
+  "expression": "换钱",
+  "sentences": [
+   {
+    "sentence": "请问，哪儿可以___？",
+    "answer": "换钱",
+    "accepted_answers": [
+     "换钱",
+     "兑换"
+    ],
+    "translation": "말씀 좀 묻겠습니다. 어디에서 환전할 수 있어요?"
+   },
+   {
+    "sentence": "___的时候要带护照。",
+    "answer": "换钱",
+    "accepted_answers": [
+     "换钱",
+     "兑换"
+    ],
+    "translation": "환전할 때는 여권을 가져가야 해요."
+   },
+   {
+    "sentence": "在机场___比在银行贵。",
+    "answer": "换钱",
+    "accepted_answers": [
+     "换钱",
+     "兑换"
+    ],
+    "translation": "공항에서 환전하는 것이 은행에서 하는 것보다 비싸요."
+   },
+   {
+    "sentence": "我忘了___，现在一块钱也没有。",
+    "answer": "换钱",
+    "accepted_answers": [
+     "换钱"
+    ],
+    "translation": "환전하는 것을 잊어서 지금 1위안도 없어요."
+   },
+   {
+    "sentence": "明天就出国了，你___了没有？",
+    "answer": "换钱",
+    "accepted_answers": [
+     "换钱"
+    ],
+    "translation": "내일이면 출국인데 환전했어요?"
+   },
+   {
+    "sentence": "妈妈去银行___了，马上回来。",
+    "answer": "换钱",
+    "accepted_answers": [
+     "换钱"
+    ],
+    "translation": "엄마는 은행에 환전하러 가셨어요. 금방 돌아오세요."
+   }
+  ],
+  "compose": {
+   "prompt": "여행 가기 전에 친구에게 함께 은행에 가자고 하는 상황입니다. '换钱'을 넣어 한 문장을 써 보세요.",
+   "model_answer": "下午一起去银行换钱吧。"
+  }
+ },
+ {
+  "level": "A2",
+  "expression": "新鲜",
+  "sentences": [
+   {
+    "sentence": "这家饭馆的鱼很___。",
+    "answer": "新鲜",
+    "accepted_answers": [
+     "新鲜"
+    ],
+    "translation": "이 식당의 생선은 신선해요."
+   },
+   {
+    "sentence": "老板，哪种水果最___？",
+    "answer": "新鲜",
+    "accepted_answers": [
+     "新鲜"
+    ],
+    "translation": "사장님, 어떤 과일이 제일 신선해요?"
+   },
+   {
+    "sentence": "山上的空气真___！",
+    "answer": "新鲜",
+    "accepted_answers": [
+     "新鲜",
+     "清新"
+    ],
+    "translation": "산 위의 공기는 정말 신선하네요!"
+   },
+   {
+    "sentence": "这个牛奶不___了，别喝。",
+    "answer": "新鲜",
+    "accepted_answers": [
+     "新鲜"
+    ],
+    "translation": "이 우유는 신선하지 않아요. 마시지 마세요."
+   },
+   {
+    "sentence": "早上去市场，能买到___的菜。",
+    "answer": "新鲜",
+    "accepted_answers": [
+     "新鲜"
+    ],
+    "translation": "아침에 시장에 가면 신선한 채소를 살 수 있어요."
+   },
+   {
+    "sentence": "面包是今天早上做的，非常___。",
+    "answer": "新鲜",
+    "accepted_answers": [
+     "新鲜"
+    ],
+    "translation": "빵은 오늘 아침에 만든 거라 아주 신선해요."
+   }
+  ],
+  "compose": {
+   "prompt": "바닷가 식당에서 주문하기 전에 해산물이 어떤지 묻는 상황입니다. '新鲜'을 넣어 한 문장을 써 보세요.",
+   "model_answer": "今天的海鲜新鲜吗？"
+  }
+ },
+ {
+  "level": "A2",
+  "expression": "药店",
+  "sentences": [
+   {
+    "sentence": "请问，附近有___吗？",
+    "answer": "药店",
+    "accepted_answers": [
+     "药店",
+     "药房"
+    ],
+    "translation": "말씀 좀 묻겠습니다. 근처에 약국이 있나요?"
+   },
+   {
+    "sentence": "我头疼，想去___买点儿药。",
+    "answer": "药店",
+    "accepted_answers": [
+     "药店",
+     "药房"
+    ],
+    "translation": "머리가 아파서 약국에 약을 좀 사러 가고 싶어요."
+   },
+   {
+    "sentence": "酒店旁边的___晚上也开门。",
+    "answer": "药店",
+    "accepted_answers": [
+     "药店",
+     "药房"
+    ],
+    "translation": "호텔 옆 약국은 밤에도 문을 열어요."
+   },
+   {
+    "sentence": "这种感冒药在___就能买到。",
+    "answer": "药店",
+    "accepted_answers": [
+     "药店",
+     "药房"
+    ],
+    "translation": "이 감기약은 약국에서 바로 살 수 있어요."
+   },
+   {
+    "sentence": "___就在医院的对面。",
+    "answer": "药店",
+    "accepted_answers": [
+     "药店",
+     "药房"
+    ],
+    "translation": "약국은 바로 병원 맞은편에 있어요."
+   },
+   {
+    "sentence": "他妈妈开了一家小___。",
+    "answer": "药店",
+    "accepted_answers": [
+     "药店",
+     "药房"
+    ],
+    "translation": "그의 어머니는 작은 약국을 열었어요."
+   }
+  ],
+  "compose": {
+   "prompt": "여행 중에 배가 아파서 호텔 직원에게 묻는 상황입니다. '药店'을 넣어 한 문장을 써 보세요.",
+   "model_answer": "最近的药店在哪儿？"
+  }
+ },
+ {
+  "level": "A2",
+  "expression": "离",
+  "sentences": [
+   {
+    "sentence": "海边___酒店只有两公里。",
+    "answer": "离",
+    "accepted_answers": [
+     "离",
+     "距离",
+     "距"
+    ],
+    "translation": "해변은 호텔에서 2킬로미터밖에 안 떨어져 있어요."
+   },
+   {
+    "sentence": "哪家酒店___火车站最近？",
+    "answer": "离",
+    "accepted_answers": [
+     "离",
+     "距离",
+     "距"
+    ],
+    "translation": "어느 호텔이 기차역에서 제일 가까워요?"
+   },
+   {
+    "sentence": "机场___市中心有点儿远。",
+    "answer": "离",
+    "accepted_answers": [
+     "离",
+     "距离",
+     "距"
+    ],
+    "translation": "공항은 시내에서 좀 멀어요."
+   },
+   {
+    "sentence": "你家___这儿远不远？",
+    "answer": "离",
+    "accepted_answers": [
+     "离",
+     "距离"
+    ],
+    "translation": "당신 집은 여기서 멀어요?"
+   },
+   {
+    "sentence": "___飞机起飞只有一个小时了。",
+    "answer": "离",
+    "accepted_answers": [
+     "离",
+     "距离",
+     "距"
+    ],
+    "translation": "비행기 이륙까지 한 시간밖에 안 남았어요."
+   },
+   {
+    "sentence": "你坐得___我太远了，过来一点儿。",
+    "answer": "离",
+    "accepted_answers": [
+     "离",
+     "距离"
+    ],
+    "translation": "저한테서 너무 멀리 앉았어요. 이쪽으로 좀 오세요."
+   }
+  ],
+  "compose": {
+   "prompt": "친구에게 지하철역이 가까운 호텔을 추천하는 상황입니다. '离'를 넣어 한 문장을 써 보세요.",
+   "model_answer": "这家酒店离地铁站很近。"
+  }
+ },
+ {
+  "level": "A2",
+  "expression": "过马路",
+  "sentences": [
+   {
+    "sentence": "现在是红灯，不能___。",
+    "answer": "过马路",
+    "accepted_answers": [
+     "过马路",
+     "穿马路",
+     "过街"
+    ],
+    "translation": "지금은 빨간불이라 길을 건너면 안 돼요."
+   },
+   {
+    "sentence": "___的时候要小心车。",
+    "answer": "过马路",
+    "accepted_answers": [
+     "过马路",
+     "穿马路",
+     "过街"
+    ],
+    "translation": "길을 건널 때는 차를 조심해야 해요."
+   },
+   {
+    "sentence": "这里车太多了，怎么___？",
+    "answer": "过马路",
+    "accepted_answers": [
+     "过马路",
+     "穿马路",
+     "过街"
+    ],
+    "translation": "여기는 차가 너무 많은데 어떻게 길을 건너요?"
+   },
+   {
+    "sentence": "车站在对面，我们得___。",
+    "answer": "过马路",
+    "accepted_answers": [
+     "过马路",
+     "穿马路",
+     "过街"
+    ],
+    "translation": "정류장이 맞은편에 있어서 우리는 길을 건너야 해요."
+   },
+   {
+    "sentence": "她牵着孩子的手___。",
+    "answer": "过马路",
+    "accepted_answers": [
+     "过马路",
+     "穿马路",
+     "过街"
+    ],
+    "translation": "그녀는 아이의 손을 잡고 길을 건너요."
+   },
+   {
+    "sentence": "别一边看手机一边___。",
+    "answer": "过马路",
+    "accepted_answers": [
+     "过马路",
+     "穿马路",
+     "过街"
+    ],
+    "translation": "휴대폰을 보면서 길을 건너지 마세요."
+   }
+  ],
+  "compose": {
+   "prompt": "약국의 위치를 묻는 사람에게 길 맞은편을 가리키는 상황입니다. '过马路'를 넣어 한 문장을 써 보세요.",
+   "model_answer": "过马路以后就能看见药店。"
+  }
+ },
+ {
+  "level": "A2",
+  "expression": "司机",
+  "sentences": [
+   {
+    "sentence": "出租车___帮我拿了行李。",
+    "answer": "司机",
+    "accepted_answers": [
+     "司机",
+     "师傅"
+    ],
+    "translation": "택시 운전기사가 제 짐을 들어 줬어요."
+   },
+   {
+    "sentence": "___问我们要去哪儿。",
+    "answer": "司机",
+    "accepted_answers": [
+     "司机",
+     "师傅"
+    ],
+    "translation": "운전기사가 우리에게 어디로 가는지 물어봐요."
+   },
+   {
+    "sentence": "我不知道在哪儿下车，你问一下___吧。",
+    "answer": "司机",
+    "accepted_answers": [
+     "司机",
+     "师傅"
+    ],
+    "translation": "어디에서 내리는지 모르겠어요. 운전기사에게 좀 물어보세요."
+   },
+   {
+    "sentence": "这位___开得太快了，我有点儿怕。",
+    "answer": "司机",
+    "accepted_answers": [
+     "司机",
+     "师傅"
+    ],
+    "translation": "이 운전기사가 너무 빨리 달려서 좀 무서워요."
+   },
+   {
+    "sentence": "我爸爸当了二十年公交车___。",
+    "answer": "司机",
+    "accepted_answers": [
+     "司机"
+    ],
+    "translation": "우리 아빠는 20년 동안 시내버스 운전기사로 일하셨어요."
+   },
+   {
+    "sentence": "车来了，可是___去哪儿了？",
+    "answer": "司机",
+    "accepted_answers": [
+     "司机",
+     "师傅"
+    ],
+    "translation": "차는 왔는데 운전기사는 어디 갔어요?"
+   }
+  ],
+  "compose": {
+   "prompt": "친구에게 어제 탄 택시의 기사에 대해 이야기하는 상황입니다. '司机'를 넣어 한 문장을 써 보세요.",
+   "model_answer": "昨天那位司机很热情。"
+  }
+ },
+ {
+  "level": "A2",
+  "expression": "爬山",
+  "sentences": [
+   {
+    "sentence": "这个周末一起去___吧。",
+    "answer": "爬山",
+    "accepted_answers": [
+     "爬山",
+     "登山"
+    ],
+    "translation": "이번 주말에 같이 등산하러 가요."
+   },
+   {
+    "sentence": "___的时候要穿舒服的鞋。",
+    "answer": "爬山",
+    "accepted_answers": [
+     "爬山",
+     "登山"
+    ],
+    "translation": "등산할 때는 편한 신발을 신어야 해요."
+   },
+   {
+    "sentence": "昨天去___了，今天腿很疼。",
+    "answer": "爬山",
+    "accepted_answers": [
+     "爬山",
+     "登山"
+    ],
+    "translation": "어제 등산하러 갔더니 오늘 다리가 아파요."
+   },
+   {
+    "sentence": "你想去海边还是去___？",
+    "answer": "爬山",
+    "accepted_answers": [
+     "爬山",
+     "登山"
+    ],
+    "translation": "바닷가에 가고 싶어요, 아니면 등산하러 가고 싶어요?"
+   },
+   {
+    "sentence": "下大雨的时候___很危险。",
+    "answer": "爬山",
+    "accepted_answers": [
+     "爬山",
+     "登山"
+    ],
+    "translation": "비가 많이 올 때 등산하는 것은 위험해요."
+   },
+   {
+    "sentence": "爷爷七十岁了，还常常___。",
+    "answer": "爬山",
+    "accepted_answers": [
+     "爬山",
+     "登山"
+    ],
+    "translation": "할아버지는 일흔이신데도 자주 등산하세요."
+   }
+  ],
+  "compose": {
+   "prompt": "등산 중에 힘들어서 친구에게 쉬자고 하는 상황입니다. '爬山'을 넣어 한 문장을 써 보세요.",
+   "model_answer": "爬山太累了，休息一下吧。"
+  }
+ },
+ {
+  "level": "A2",
+  "expression": "坐过站",
+  "sentences": [
+   {
+    "sentence": "我在车上睡着了，___了。",
+    "answer": "坐过站",
+    "accepted_answers": [
+     "坐过站",
+     "坐过头"
+    ],
+    "translation": "차에서 잠이 들어서 내릴 곳을 지나쳤어요."
+   },
+   {
+    "sentence": "别看手机了，小心___！",
+    "answer": "坐过站",
+    "accepted_answers": [
+     "坐过站",
+     "坐过头"
+    ],
+    "translation": "휴대폰 그만 봐요. 내릴 곳 지나치지 않게 조심하고요!"
+   },
+   {
+    "sentence": "糟糕，我们好像___了！",
+    "answer": "坐过站",
+    "accepted_answers": [
+     "坐过站",
+     "坐过头"
+    ],
+    "translation": "큰일이네요, 우리 내릴 곳을 지나친 것 같아요!"
+   },
+   {
+    "sentence": "如果___了，就在下一站下车。",
+    "answer": "坐过站",
+    "accepted_answers": [
+     "坐过站",
+     "坐过头"
+    ],
+    "translation": "내릴 곳을 지나쳤으면 다음 정류장에서 내리세요."
+   },
+   {
+    "sentence": "到了请叫我一下，我怕___。",
+    "answer": "坐过站",
+    "accepted_answers": [
+     "坐过站",
+     "坐过头"
+    ],
+    "translation": "도착하면 저 좀 불러 주세요. 내릴 곳을 지나칠까 봐 걱정돼요."
+   },
+   {
+    "sentence": "你怎么又___了？",
+    "answer": "坐过站",
+    "accepted_answers": [
+     "坐过站",
+     "坐过头"
+    ],
+    "translation": "어쩌다 또 내릴 곳을 지나쳤어요?"
+   }
+  ],
+  "compose": {
+   "prompt": "약속에 늦어서 친구에게 이유를 설명하는 상황입니다. '坐过站'을 넣어 한 문장을 써 보세요.",
+   "model_answer": "对不起，我坐过站了，马上就回去。"
+  }
+ },
+ {
+  "level": "B1",
+  "expression": "景点",
+  "sentences": [
+   {
+    "sentence": "你能推荐几个适合孩子去的___吗？",
+    "answer": "景点",
+    "accepted_answers": [
+     "景点",
+     "景区"
+    ],
+    "translation": "아이들이 가기 좋은 관광 명소를 몇 군데 추천해 줄 수 있어요?"
+   },
+   {
+    "sentence": "这座城市有很多有名的___，三天都看不完。",
+    "answer": "景点",
+    "accepted_answers": [
+     "景点",
+     "景区"
+    ],
+    "translation": "이 도시에는 유명한 관광 명소가 많아서 사흘로도 다 못 봐요."
+   },
+   {
+    "sentence": "导游说这个___下午五点就关门。",
+    "answer": "景点",
+    "accepted_answers": [
+     "景点",
+     "景区"
+    ],
+    "translation": "가이드가 이 관광 명소는 오후 다섯 시면 문을 닫는다고 했어요."
+   },
+   {
+    "sentence": "比起热门___，我更喜欢安静的小镇。",
+    "answer": "景点",
+    "accepted_answers": [
+     "景点",
+     "景区"
+    ],
+    "translation": "저는 인기 있는 관광 명소보다 조용한 작은 마을을 더 좋아해요."
+   },
+   {
+    "sentence": "一到放假，各大___都挤满了人。",
+    "answer": "景点",
+    "accepted_answers": [
+     "景点",
+     "景区"
+    ],
+    "translation": "연휴만 되면 주요 관광 명소마다 사람들로 가득 차요."
+   },
+   {
+    "sentence": "我家附近本来很安静，现在成了旅游___。",
+    "answer": "景点",
+    "accepted_answers": [
+     "景点",
+     "景区"
+    ],
+    "translation": "우리 집 근처는 원래 조용했는데 지금은 관광 명소가 됐어요."
+   }
+  ],
+  "compose": {
+   "prompt": "호텔 직원에게 근처에 가 볼 만한 곳을 묻는 상황입니다. '景点'을 넣어 한 문장을 써 보세요.",
+   "model_answer": "附近有什么值得去的景点？"
+  }
+ },
+ {
+  "level": "B1",
+  "expression": "取消",
+  "sentences": [
+   {
+    "sentence": "因为台风，今天的航班全部___了。",
+    "answer": "取消",
+    "accepted_answers": [
+     "取消"
+    ],
+    "translation": "태풍 때문에 오늘 항공편이 전부 취소됐어요."
+   },
+   {
+    "sentence": "我想___明天的酒店预订，可以退钱吗？",
+    "answer": "取消",
+    "accepted_answers": [
+     "取消"
+    ],
+    "translation": "내일 호텔 예약을 취소하고 싶은데 환불되나요?"
+   },
+   {
+    "sentence": "他突然生病了，只好___旅行计划。",
+    "answer": "取消",
+    "accepted_answers": [
+     "取消"
+    ],
+    "translation": "그는 갑자기 병이 나서 여행 계획을 취소할 수밖에 없었어요."
+   },
+   {
+    "sentence": "入住前一天___的话，要付一半的房费。",
+    "answer": "取消",
+    "accepted_answers": [
+     "取消",
+     "退订"
+    ],
+    "translation": "투숙 하루 전에 취소하면 방값의 절반을 내야 해요."
+   },
+   {
+    "sentence": "下午的会议怎么又___了？",
+    "answer": "取消",
+    "accepted_answers": [
+     "取消"
+    ],
+    "translation": "오후 회의가 왜 또 취소됐어요?"
+   },
+   {
+    "sentence": "现在下单，十分钟以内都可以免费___。",
+    "answer": "取消",
+    "accepted_answers": [
+     "取消"
+    ],
+    "translation": "지금 주문하시면 10분 안에는 무료로 취소할 수 있어요."
+   }
+  ],
+  "compose": {
+   "prompt": "여행사에 전화해서 토요일 당일치기 여행에 못 간다고 말하는 상황입니다. '取消'를 넣어 한 문장을 써 보세요.",
+   "model_answer": "不好意思，我想取消周六的一日游。"
+  }
+ },
+ {
+  "level": "B1",
+  "expression": "办手续",
+  "sentences": [
+   {
+    "sentence": "请提前两个小时到机场___。",
+    "answer": "办手续",
+    "accepted_answers": [
+     "办手续",
+     "办理手续",
+     "值机"
+    ],
+    "translation": "두 시간 전에 공항에 도착해서 수속을 밟아 주세요."
+   },
+   {
+    "sentence": "我去前台___，你看着行李。",
+    "answer": "办手续",
+    "accepted_answers": [
+     "办手续",
+     "办理手续"
+    ],
+    "translation": "제가 프런트에 가서 수속을 밟을 테니 짐을 보고 있어요."
+   },
+   {
+    "sentence": "___的时候，工作人员要看护照。",
+    "answer": "办手续",
+    "accepted_answers": [
+     "办手续",
+     "办理手续"
+    ],
+    "translation": "수속을 밟을 때 직원이 여권을 확인해요."
+   },
+   {
+    "sentence": "住院以前，要先去一楼___。",
+    "answer": "办手续",
+    "accepted_answers": [
+     "办手续",
+     "办理手续"
+    ],
+    "translation": "입원하기 전에 먼저 1층에 가서 수속을 밟아야 해요."
+   },
+   {
+    "sentence": "现在在网上也能___，不用排队。",
+    "answer": "办手续",
+    "accepted_answers": [
+     "办手续",
+     "办理手续"
+    ],
+    "translation": "이제는 인터넷으로도 수속을 밟을 수 있어서 줄을 설 필요가 없어요."
+   },
+   {
+    "sentence": "给孩子转学，光___就花了一整天。",
+    "answer": "办手续",
+    "accepted_answers": [
+     "办手续",
+     "办理手续"
+    ],
+    "translation": "아이를 전학시키는데 수속을 밟는 데만 꼬박 하루가 걸렸어요."
+   }
+  ],
+  "compose": {
+   "prompt": "공항에 도착해서 밥부터 먹자는 친구에게 말하는 상황입니다. '办手续'를 넣어 한 문장을 써 보세요.",
+   "model_answer": "我们先去办手续，然后再吃饭吧。"
+  }
+ },
+ {
+  "level": "B1",
+  "expression": "地道",
+  "sentences": [
+   {
+    "sentence": "这家小店的四川菜很___。",
+    "answer": "地道",
+    "accepted_answers": [
+     "地道",
+     "正宗"
+    ],
+    "translation": "이 작은 가게의 쓰촨 요리는 본고장 맛 그대로예요."
+   },
+   {
+    "sentence": "想吃___的北京烤鸭，就去这条街。",
+    "answer": "地道",
+    "accepted_answers": [
+     "地道",
+     "正宗"
+    ],
+    "translation": "정통 베이징 오리구이를 먹고 싶으면 이 거리로 가세요."
+   },
+   {
+    "sentence": "她在上海住了十年，上海话说得很___。",
+    "answer": "地道",
+    "accepted_answers": [
+     "地道",
+     "正宗",
+     "纯正"
+    ],
+    "translation": "그녀는 상하이에서 10년을 살아서 상하이 말을 본토박이처럼 해요."
+   },
+   {
+    "sentence": "辣椒放得太少，味道就不___了。",
+    "answer": "地道",
+    "accepted_answers": [
+     "地道",
+     "正宗"
+    ],
+    "translation": "고추를 너무 적게 넣으면 본고장 맛이 안 나요."
+   },
+   {
+    "sentence": "在韩国能吃到这么___的中国菜，真没想到！",
+    "answer": "地道",
+    "accepted_answers": [
+     "地道",
+     "正宗"
+    ],
+    "translation": "한국에서 이렇게 정통 중국 요리를 먹을 수 있다니, 정말 생각도 못 했어요!"
+   },
+   {
+    "sentence": "你是怎么学会这么___的英语的？",
+    "answer": "地道",
+    "accepted_answers": [
+     "地道",
+     "纯正"
+    ],
+    "translation": "어떻게 이렇게 원어민 같은 영어를 익혔어요?"
+   }
+  ],
+  "compose": {
+   "prompt": "현지에 사는 친구에게 훠궈 식당을 추천받는 상황입니다. '地道'를 넣어 한 문장을 써 보세요.",
+   "model_answer": "你知道哪儿有地道的火锅吗？"
+  }
+ },
+ {
+  "level": "B1",
+  "expression": "顺便",
+  "sentences": [
+   {
+    "sentence": "你订机票的时候，___把酒店也订了吧。",
+    "answer": "顺便",
+    "accepted_answers": [
+     "顺便",
+     "顺带",
+     "顺手"
+    ],
+    "translation": "비행기표를 예매하는 김에 호텔도 예약해 주세요."
+   },
+   {
+    "sentence": "我去上海出差，___看了看老朋友。",
+    "answer": "顺便",
+    "accepted_answers": [
+     "顺便",
+     "顺路",
+     "顺带",
+     "顺道"
+    ],
+    "translation": "상하이로 출장 간 김에 오랜 친구를 만나고 왔어요."
+   },
+   {
+    "sentence": "导游介绍景点的时候，___讲了几个有趣的故事。",
+    "answer": "顺便",
+    "accepted_answers": [
+     "顺便",
+     "顺带"
+    ],
+    "translation": "가이드가 관광 명소를 소개하는 김에 재미있는 이야기도 몇 개 들려줬어요."
+   },
+   {
+    "sentence": "取票的时候，我___问了一下洗手间在哪儿。",
+    "answer": "顺便",
+    "accepted_answers": [
+     "顺便",
+     "顺带"
+    ],
+    "translation": "표를 찾는 김에 화장실이 어디 있는지 물어봤어요."
+   },
+   {
+    "sentence": "她打扫房间，___把窗户也擦了。",
+    "answer": "顺便",
+    "accepted_answers": [
+     "顺便",
+     "顺带",
+     "顺手"
+    ],
+    "translation": "그녀는 방을 청소하는 김에 창문도 닦았어요."
+   },
+   {
+    "sentence": "我下楼取快递，___把垃圾扔了。",
+    "answer": "顺便",
+    "accepted_answers": [
+     "顺便",
+     "顺带",
+     "顺手"
+    ],
+    "translation": "택배를 찾으러 내려가는 김에 쓰레기를 버렸어요."
+   }
+  ],
+  "compose": {
+   "prompt": "외출하는 룸메이트에게 부탁을 하나 하는 상황입니다. '顺便'을 넣어 한 문장을 써 보세요.",
+   "model_answer": "你出门的话，顺便帮我寄封信吧。"
+  }
+ },
+ {
+  "level": "B1",
+  "expression": "签证",
+  "sentences": [
+   {
+    "sentence": "去那个国家旅游需要办___吗？",
+    "answer": "签证",
+    "accepted_answers": [
+     "签证"
+    ],
+    "translation": "그 나라로 여행 가려면 비자를 받아야 해요?"
+   },
+   {
+    "sentence": "我的___下个月就到期了，怎么办？",
+    "answer": "签证",
+    "accepted_answers": [
+     "签证"
+    ],
+    "translation": "제 비자가 다음 달이면 만료되는데 어떡하죠?"
+   },
+   {
+    "sentence": "在那里玩儿两个星期，不用___。",
+    "answer": "签证",
+    "accepted_answers": [
+     "签证"
+    ],
+    "translation": "그곳에서 2주 동안 여행하는 데는 비자가 필요 없어요."
+   },
+   {
+    "sentence": "他少交了一张照片，没拿到___。",
+    "answer": "签证",
+    "accepted_answers": [
+     "签证"
+    ],
+    "translation": "그는 사진을 한 장 덜 내서 비자를 못 받았어요."
+   },
+   {
+    "sentence": "大使馆只用了三天就把___发下来了。",
+    "answer": "签证",
+    "accepted_answers": [
+     "签证"
+    ],
+    "translation": "대사관은 사흘 만에 비자를 내줬어요."
+   },
+   {
+    "sentence": "拿旅游___不能在当地工作。",
+    "answer": "签证",
+    "accepted_answers": [
+     "签证"
+    ],
+    "translation": "관광 비자로는 현지에서 일할 수 없어요."
+   }
+  ],
+  "compose": {
+   "prompt": "여행사 직원에게 비자가 나오는 데 며칠 걸리는지 묻는 상황입니다. '签证'을 넣어 한 문장을 써 보세요.",
+   "model_answer": "办签证大概需要几天？"
+  }
+ },
+ {
+  "level": "B1",
+  "expression": "托运",
+  "sentences": [
+   {
+    "sentence": "您有几件行李要___？",
+    "answer": "托运",
+    "accepted_answers": [
+     "托运"
+    ],
+    "translation": "부치실 짐이 몇 개인가요?"
+   },
+   {
+    "sentence": "这个箱子太大，不能带上飞机，得___。",
+    "answer": "托运",
+    "accepted_answers": [
+     "托运"
+    ],
+    "translation": "이 트렁크는 너무 커서 기내에 못 가지고 타니 부쳐야 해요."
+   },
+   {
+    "sentence": "我只有一个小包，不用___。",
+    "answer": "托运",
+    "accepted_answers": [
+     "托运"
+    ],
+    "translation": "저는 작은 가방 하나뿐이라 짐을 부칠 필요가 없어요."
+   },
+   {
+    "sentence": "___的行李出来了，我们去拿吧。",
+    "answer": "托运",
+    "accepted_answers": [
+     "托运"
+    ],
+    "translation": "부친 짐이 나왔어요. 가지러 가요."
+   },
+   {
+    "sentence": "超过一百毫升的液体必须___。",
+    "answer": "托运",
+    "accepted_answers": [
+     "托运"
+    ],
+    "translation": "100밀리리터가 넘는 액체는 반드시 짐으로 부쳐야 해요."
+   },
+   {
+    "sentence": "坐飞机的时候，小狗也可以___吗？",
+    "answer": "托运",
+    "accepted_answers": [
+     "托运"
+    ],
+    "translation": "비행기를 탈 때 강아지도 짐처럼 부칠 수 있어요?"
+   }
+  ],
+  "compose": {
+   "prompt": "공항 카운터에서 직원에게 짐에 대해 말하는 상황입니다. '托运'을 넣어 한 문장을 써 보세요.",
+   "model_answer": "我想托运这个行李箱。"
+  }
+ },
+ {
+  "level": "B1",
+  "expression": "赶不上",
+  "sentences": [
+   {
+    "sentence": "快点儿，不然就___飞机了！",
+    "answer": "赶不上",
+    "accepted_answers": [
+     "赶不上",
+     "坐不上",
+     "错过"
+    ],
+    "translation": "서둘러요, 안 그러면 비행기를 놓치겠어요!"
+   },
+   {
+    "sentence": "路上这么堵，恐怕___八点的火车了。",
+    "answer": "赶不上",
+    "accepted_answers": [
+     "赶不上",
+     "坐不上"
+    ],
+    "translation": "길이 이렇게 막히니 여덟 시 기차는 못 탈 것 같아요."
+   },
+   {
+    "sentence": "你再不起床，就___酒店的早餐了。",
+    "answer": "赶不上",
+    "accepted_answers": [
+     "赶不上",
+     "吃不上",
+     "错过"
+    ],
+    "translation": "계속 안 일어나면 호텔 조식을 놓칠 거예요."
+   },
+   {
+    "sentence": "就算跑过去，也___那班船了。",
+    "answer": "赶不上",
+    "accepted_answers": [
+     "赶不上",
+     "坐不上",
+     "追不上"
+    ],
+    "translation": "뛰어가도 그 배는 놓칠 거예요."
+   },
+   {
+    "sentence": "飞机要是晚到，我就___下午的会了。",
+    "answer": "赶不上",
+    "accepted_answers": [
+     "赶不上",
+     "错过"
+    ],
+    "translation": "비행기가 늦게 도착하면 저는 오후 회의 시간에 대지 못해요."
+   },
+   {
+    "sentence": "这么晚出门，会不会___末班车？",
+    "answer": "赶不上",
+    "accepted_answers": [
+     "赶不上",
+     "坐不上",
+     "错过"
+    ],
+    "translation": "이렇게 늦게 나가면 막차를 놓치지 않을까요?"
+   }
+  ],
+  "compose": {
+   "prompt": "막차 시간이 다 되어 친구를 재촉하는 상황입니다. '赶不上'을 넣어 한 문장을 써 보세요.",
+   "model_answer": "我怕赶不上末班地铁，咱们快走吧。"
+  }
+ },
+ {
+  "level": "B1",
+  "expression": "押金",
+  "sentences": [
+   {
+    "sentence": "入住的时候要交两百块___。",
+    "answer": "押金",
+    "accepted_answers": [
+     "押金",
+     "保证金"
+    ],
+    "translation": "투숙할 때 보증금 200위안을 내야 해요."
+   },
+   {
+    "sentence": "租自行车需要___吗？",
+    "answer": "押金",
+    "accepted_answers": [
+     "押金",
+     "保证金"
+    ],
+    "translation": "자전거를 빌리려면 보증금이 필요해요?"
+   },
+   {
+    "sentence": "退房的时候，前台会把___退给您。",
+    "answer": "押金",
+    "accepted_answers": [
+     "押金",
+     "保证金"
+    ],
+    "translation": "체크아웃하실 때 프런트에서 보증금을 돌려드려요."
+   },
+   {
+    "sentence": "要是把钥匙弄丢了，___就拿不回来了。",
+    "answer": "押金",
+    "accepted_answers": [
+     "押金",
+     "保证金"
+    ],
+    "translation": "열쇠를 잃어버리면 보증금을 돌려받지 못해요."
+   },
+   {
+    "sentence": "房东说墙坏了，不肯退我___。",
+    "answer": "押金",
+    "accepted_answers": [
+     "押金",
+     "保证金"
+    ],
+    "translation": "집주인이 벽이 망가졌다며 보증금을 안 돌려주려고 해요."
+   },
+   {
+    "sentence": "这家酒店不收___，看一下身份证就行。",
+    "answer": "押金",
+    "accepted_answers": [
+     "押金",
+     "保证金"
+    ],
+    "translation": "이 호텔은 보증금을 받지 않고 신분증만 확인하면 돼요."
+   }
+  ],
+  "compose": {
+   "prompt": "관광지에서 전동 자전거를 빌리면서 비용을 묻는 상황입니다. '押金'을 넣어 한 문장을 써 보세요.",
+   "model_answer": "租一辆电动车要多少押金？"
+  }
+ },
+ {
+  "level": "B1",
+  "expression": "免费",
+  "sentences": [
+   {
+    "sentence": "请问，房间里的水是___的吗？",
+    "answer": "免费",
+    "accepted_answers": [
+     "免费",
+     "不要钱"
+    ],
+    "translation": "말씀 좀 묻겠습니다. 방에 있는 물은 무료인가요?"
+   },
+   {
+    "sentence": "这家博物馆对学生___。",
+    "answer": "免费",
+    "accepted_answers": [
+     "免费",
+     "不收费"
+    ],
+    "translation": "이 박물관은 학생에게 무료예요."
+   },
+   {
+    "sentence": "火车站里可以___上网。",
+    "answer": "免费",
+    "accepted_answers": [
+     "免费"
+    ],
+    "translation": "기차역 안에서는 무료로 인터넷을 할 수 있어요."
+   },
+   {
+    "sentence": "一米二以下的孩子坐车___。",
+    "answer": "免费",
+    "accepted_answers": [
+     "免费",
+     "不要钱",
+     "不收费"
+    ],
+    "translation": "키가 1미터 20 이하인 아이는 차를 타는 것이 무료예요."
+   },
+   {
+    "sentence": "这杯茶是___的，您慢慢喝。",
+    "answer": "免费",
+    "accepted_answers": [
+     "免费",
+     "不要钱"
+    ],
+    "translation": "이 차는 무료예요. 천천히 드세요."
+   },
+   {
+    "sentence": "买两件的话，我们___给您送到家。",
+    "answer": "免费",
+    "accepted_answers": [
+     "免费"
+    ],
+    "translation": "두 개를 사시면 저희가 무료로 집까지 배달해 드려요."
+   }
+  ],
+  "compose": {
+   "prompt": "호텔 직원에게 아침 식사에 돈을 내야 하는지 묻는 상황입니다. '免费'를 넣어 한 문장을 써 보세요.",
+   "model_answer": "早餐是免费的吗？"
+  }
+ },
+ {
+  "level": "B1",
+  "expression": "入住",
+  "sentences": [
+   {
+    "sentence": "您好，我今天___，已经订好房间了。",
+    "answer": "入住",
+    "accepted_answers": [
+     "入住",
+     "办理入住"
+    ],
+    "translation": "안녕하세요, 오늘 체크인하는데 방은 예약해 뒀어요."
+   },
+   {
+    "sentence": "下午两点以后才能___。",
+    "answer": "入住",
+    "accepted_answers": [
+     "入住",
+     "办理入住"
+    ],
+    "translation": "오후 두 시 이후에야 체크인할 수 있어요."
+   },
+   {
+    "sentence": "___的时候，请出示护照。",
+    "answer": "入住",
+    "accepted_answers": [
+     "入住",
+     "办理入住"
+    ],
+    "translation": "체크인하실 때 여권을 보여 주세요."
+   },
+   {
+    "sentence": "这个房间最多可以___三个人。",
+    "answer": "入住",
+    "accepted_answers": [
+     "入住",
+     "住"
+    ],
+    "translation": "이 방에는 최대 세 명까지 투숙할 수 있어요."
+   },
+   {
+    "sentence": "___的第一天，空调就坏了。",
+    "answer": "入住",
+    "accepted_answers": [
+     "入住"
+    ],
+    "translation": "투숙한 첫날부터 에어컨이 고장 났어요."
+   },
+   {
+    "sentence": "我们坐了一夜的车，能不能提前___？",
+    "answer": "入住",
+    "accepted_answers": [
+     "入住",
+     "办理入住"
+    ],
+    "translation": "저희가 밤새 차를 타고 왔는데 일찍 체크인할 수 있을까요?"
+   }
+  ],
+  "compose": {
+   "prompt": "호텔에 전화해서 밤늦게 도착한다고 알리는 상황입니다. '入住'를 넣어 한 문장을 써 보세요.",
+   "model_answer": "我们可能晚上十一点才能入住。"
+  }
+ },
+ {
+  "level": "B1",
+  "expression": "上当",
+  "sentences": [
+   {
+    "sentence": "在旅游区买东西要小心，别___。",
+    "answer": "上当",
+    "accepted_answers": [
+     "上当",
+     "受骗",
+     "被骗"
+    ],
+    "translation": "관광지에서 물건을 살 때는 속지 않게 조심하세요."
+   },
+   {
+    "sentence": "我花五百块买了假茶叶，___了！",
+    "answer": "上当",
+    "accepted_answers": [
+     "上当",
+     "受骗",
+     "被骗"
+    ],
+    "translation": "500위안을 주고 가짜 찻잎을 샀어요. 속았어요!"
+   },
+   {
+    "sentence": "价格低得奇怪，我怕___，就没买。",
+    "answer": "上当",
+    "accepted_answers": [
+     "上当",
+     "受骗",
+     "被骗"
+    ],
+    "translation": "가격이 이상하게 싸서 속을까 봐 안 샀어요."
+   },
+   {
+    "sentence": "老人接到这种电话，很容易___。",
+    "answer": "上当",
+    "accepted_answers": [
+     "上当",
+     "受骗",
+     "被骗"
+    ],
+    "translation": "어르신들은 이런 전화를 받으면 속기 쉬워요."
+   },
+   {
+    "sentence": "你怎么又___了？这根本不是真的。",
+    "answer": "上当",
+    "accepted_answers": [
+     "上当",
+     "受骗",
+     "被骗"
+    ],
+    "translation": "어쩌다 또 속았어요? 이건 완전히 가짜예요."
+   },
+   {
+    "sentence": "先看房子再付钱，就不会___了。",
+    "answer": "上当",
+    "accepted_answers": [
+     "上当",
+     "受骗",
+     "被骗"
+    ],
+    "translation": "집을 먼저 보고 돈을 내면 속지 않을 거예요."
+   }
+  ],
+  "compose": {
+   "prompt": "길거리에서 아주 싼 명품 시계를 사려는 친구를 말리는 상황입니다. '上当'을 넣어 한 문장을 써 보세요.",
+   "model_answer": "那块表是假的，千万别上当。"
+  }
+ },
+ {
+  "level": "B1",
+  "expression": "品尝",
+  "sentences": [
+   {
+    "sentence": "来到成都，一定要___当地的火锅。",
+    "answer": "品尝",
+    "accepted_answers": [
+     "品尝",
+     "尝尝",
+     "尝一尝"
+    ],
+    "translation": "청두에 오면 현지 훠궈를 꼭 맛봐야 해요."
+   },
+   {
+    "sentence": "您想___一下我们今年的新茶吗？",
+    "answer": "品尝",
+    "accepted_answers": [
+     "品尝",
+     "尝"
+    ],
+    "translation": "올해 나온 저희 햇차를 한번 맛보시겠어요?"
+   },
+   {
+    "sentence": "在农场里，客人可以免费___各种水果。",
+    "answer": "品尝",
+    "accepted_answers": [
+     "品尝",
+     "尝",
+     "试吃"
+    ],
+    "translation": "농장에서 손님들은 여러 가지 과일을 무료로 맛볼 수 있어요."
+   },
+   {
+    "sentence": "美食节上能___到十几个国家的菜。",
+    "answer": "品尝",
+    "accepted_answers": [
+     "品尝",
+     "尝"
+    ],
+    "translation": "음식 축제에서는 열 몇 개 나라의 요리를 맛볼 수 있어요."
+   },
+   {
+    "sentence": "做好以后，厨师自己先___了一口。",
+    "answer": "品尝",
+    "accepted_answers": [
+     "品尝",
+     "尝"
+    ],
+    "translation": "다 만든 뒤 요리사가 먼저 한 입 맛봤어요."
+   },
+   {
+    "sentence": "别喝那么快，好酒要慢慢___。",
+    "answer": "品尝",
+    "accepted_answers": [
+     "品尝",
+     "品",
+     "品味",
+     "尝"
+    ],
+    "translation": "그렇게 빨리 마시지 마세요. 좋은 술은 천천히 맛봐야 해요."
+   }
+  ],
+  "compose": {
+   "prompt": "외국인 친구에게 고향의 해산물을 권하는 상황입니다. '品尝'을 넣어 한 문장을 써 보세요.",
+   "model_answer": "欢迎来我的家乡品尝海鲜。"
+  }
+ },
+ {
+  "level": "B1",
+  "expression": "旺季",
+  "sentences": [
+   {
+    "sentence": "七八月是这个海岛的旅游___。",
+    "answer": "旺季",
+    "accepted_answers": [
+     "旺季"
+    ],
+    "translation": "7, 8월은 이 섬의 관광 성수기예요."
+   },
+   {
+    "sentence": "现在是___，不提前订就没有房间。",
+    "answer": "旺季",
+    "accepted_answers": [
+     "旺季"
+    ],
+    "translation": "지금은 성수기라 미리 예약하지 않으면 방이 없어요."
+   },
+   {
+    "sentence": "___的房价比平时贵一倍。",
+    "answer": "旺季",
+    "accepted_answers": [
+     "旺季"
+    ],
+    "translation": "성수기 방값은 평소의 두 배예요."
+   },
+   {
+    "sentence": "我们想避开___，十一月再去。",
+    "answer": "旺季",
+    "accepted_answers": [
+     "旺季"
+    ],
+    "translation": "우리는 성수기를 피해서 11월에 가려고 해요."
+   },
+   {
+    "sentence": "这里的___从几月开始？",
+    "answer": "旺季",
+    "accepted_answers": [
+     "旺季"
+    ],
+    "translation": "이곳의 성수기는 몇 월부터예요?"
+   },
+   {
+    "sentence": "一到___，饭店老板就得多请几个人。",
+    "answer": "旺季",
+    "accepted_answers": [
+     "旺季"
+    ],
+    "translation": "성수기가 되면 식당 사장님은 사람을 몇 명 더 써야 해요."
+   }
+  ],
+  "compose": {
+   "prompt": "비행기표가 왜 이렇게 비싼지 묻는 친구에게 설명하는 상황입니다. '旺季'를 넣어 한 문장을 써 보세요.",
+   "model_answer": "现在是旺季，机票特别贵。"
+  }
+ },
+ {
+  "level": "B1",
+  "expression": "人山人海",
+  "sentences": [
+   {
+    "sentence": "放假的时候，长城上___，走都走不动。",
+    "answer": "人山人海",
+    "accepted_answers": [
+     "人山人海"
+    ],
+    "translation": "연휴 때 만리장성은 인산인해라 걷지도 못할 정도예요."
+   },
+   {
+    "sentence": "车站里___，我差点儿找不到你。",
+    "answer": "人山人海",
+    "accepted_answers": [
+     "人山人海"
+    ],
+    "translation": "역 안이 인산인해라 당신을 못 찾을 뻔했어요."
+   },
+   {
+    "sentence": "你看这张照片，夏天的沙滩真是___！",
+    "answer": "人山人海",
+    "accepted_answers": [
+     "人山人海"
+    ],
+    "translation": "이 사진 좀 봐요. 여름 모래사장은 정말 인산인해네요!"
+   },
+   {
+    "sentence": "平时安静的小镇，一到春节就___。",
+    "answer": "人山人海",
+    "accepted_answers": [
+     "人山人海"
+    ],
+    "translation": "평소에는 조용한 작은 마을이 설만 되면 인산인해를 이뤄요."
+   },
+   {
+    "sentence": "演唱会还没开始，门口已经___了。",
+    "answer": "人山人海",
+    "accepted_answers": [
+     "人山人海"
+    ],
+    "translation": "콘서트가 아직 시작하지도 않았는데 입구는 벌써 인산인해예요."
+   },
+   {
+    "sentence": "我不想去___的地方，在家休息多好。",
+    "answer": "人山人海",
+    "accepted_answers": [
+     "人山人海"
+    ],
+    "translation": "저는 인산인해인 곳에 가기 싫어요. 집에서 쉬면 얼마나 좋아요."
+   }
+  ],
+  "compose": {
+   "prompt": "주말에 동물원에 가자는 가족에게 다른 날에 가자고 하는 상황입니다. '人山人海'를 넣어 한 문장을 써 보세요.",
+   "model_answer": "周末的动物园人山人海，我们改天去吧。"
+  }
+ },
+ {
+  "level": "B1",
+  "expression": "拥挤",
+  "sentences": [
+   {
+    "sentence": "上下班时间，地铁非常___。",
+    "answer": "拥挤",
+    "accepted_answers": [
+     "拥挤",
+     "挤"
+    ],
+    "translation": "출퇴근 시간에는 지하철이 매우 붐벼요."
+   },
+   {
+    "sentence": "这条老街又窄又___，车开不过去。",
+    "answer": "拥挤",
+    "accepted_answers": [
+     "拥挤",
+     "挤"
+    ],
+    "translation": "이 오래된 거리는 좁고 붐벼서 차가 지나갈 수 없어요."
+   },
+   {
+    "sentence": "什么时候去博物馆最不___？",
+    "answer": "拥挤",
+    "accepted_answers": [
+     "拥挤",
+     "挤"
+    ],
+    "translation": "언제 박물관에 가면 제일 안 붐벼요?"
+   },
+   {
+    "sentence": "我们离开___的市中心，去了海边。",
+    "answer": "拥挤",
+    "accepted_answers": [
+     "拥挤"
+    ],
+    "translation": "우리는 붐비는 시내를 떠나 바닷가로 갔어요."
+   },
+   {
+    "sentence": "车厢里太___了，我连手都动不了。",
+    "answer": "拥挤",
+    "accepted_answers": [
+     "拥挤",
+     "挤"
+    ],
+    "translation": "차 안이 너무 붐벼서 손도 움직일 수 없어요."
+   },
+   {
+    "sentence": "为了避开___的人群，他们早上六点就出门了。",
+    "answer": "拥挤",
+    "accepted_answers": [
+     "拥挤"
+    ],
+    "translation": "붐비는 인파를 피하려고 그들은 아침 여섯 시에 집을 나섰어요."
+   }
+  ],
+  "compose": {
+   "prompt": "친구에게 공원에 아침 일찍 가자고 하는 상황입니다. '拥挤'를 넣어 한 문장을 써 보세요.",
+   "model_answer": "早上去吧，下午公园里太拥挤了。"
+  }
+ },
+ {
+  "level": "B1",
+  "expression": "推迟",
+  "sentences": [
+   {
+    "sentence": "因为大雾，起飞时间___到了下午。",
+    "answer": "推迟",
+    "accepted_answers": [
+     "推迟",
+     "延迟",
+     "延后"
+    ],
+    "translation": "짙은 안개 때문에 이륙 시간이 오후로 미뤄졌어요."
+   },
+   {
+    "sentence": "他的脚受伤了，我们只好把旅行___一个月。",
+    "answer": "推迟",
+    "accepted_answers": [
+     "推迟",
+     "延后",
+     "延期"
+    ],
+    "translation": "그가 발을 다쳐서 우리는 여행을 한 달 미룰 수밖에 없었어요."
+   },
+   {
+    "sentence": "能不能把出发时间___半个小时？",
+    "answer": "推迟",
+    "accepted_answers": [
+     "推迟",
+     "延后",
+     "延迟"
+    ],
+    "translation": "출발 시간을 30분 미룰 수 있을까요?"
+   },
+   {
+    "sentence": "会议___到下周三了，你知道吗？",
+    "answer": "推迟",
+    "accepted_answers": [
+     "推迟",
+     "延后",
+     "延期"
+    ],
+    "translation": "회의가 다음 주 수요일로 미뤄졌는데 알고 있어요?"
+   },
+   {
+    "sentence": "雨一直不停，比赛又___了。",
+    "answer": "推迟",
+    "accepted_answers": [
+     "推迟",
+     "延后",
+     "延期"
+    ],
+    "translation": "비가 계속 그치지 않아서 경기가 또 미뤄졌어요."
+   },
+   {
+    "sentence": "他们决定先买房子，把婚礼___到明年。",
+    "answer": "推迟",
+    "accepted_answers": [
+     "推迟",
+     "延后",
+     "延期"
+    ],
+    "translation": "그들은 집부터 사고 결혼식은 내년으로 미루기로 했어요."
+   }
+  ],
+  "compose": {
+   "prompt": "호텔에 전화해서 체크인 날짜를 하루 늦추는 상황입니다. '推迟'를 넣어 한 문장을 써 보세요.",
+   "model_answer": "我想把入住日期推迟一天。"
+  }
+ },
+ {
+  "level": "B1",
+  "expression": "倒时差",
+  "sentences": [
+   {
+    "sentence": "刚从美国回来，我还在___。",
+    "answer": "倒时差",
+    "accepted_answers": [
+     "倒时差",
+     "适应时差",
+     "调时差",
+     "调整时差"
+    ],
+    "translation": "미국에서 막 돌아와서 아직 시차에 적응하는 중이에요."
+   },
+   {
+    "sentence": "第一天别安排太多活动，先___。",
+    "answer": "倒时差",
+    "accepted_answers": [
+     "倒时差",
+     "适应时差",
+     "调时差",
+     "调整时差"
+    ],
+    "translation": "첫날에는 활동을 너무 많이 잡지 말고 먼저 시차에 적응하세요."
+   },
+   {
+    "sentence": "你___一般需要几天？",
+    "answer": "倒时差",
+    "accepted_answers": [
+     "倒时差",
+     "适应时差",
+     "调时差",
+     "调整时差"
+    ],
+    "translation": "시차에 적응하는 데 보통 며칠 걸려요?"
+   },
+   {
+    "sentence": "为了___，我在飞机上没怎么睡。",
+    "answer": "倒时差",
+    "accepted_answers": [
+     "倒时差",
+     "适应时差",
+     "调时差",
+     "调整时差"
+    ],
+    "translation": "시차에 적응하려고 비행기에서 별로 안 잤어요."
+   },
+   {
+    "sentence": "他半夜三点还醒着，因为正在___。",
+    "answer": "倒时差",
+    "accepted_answers": [
+     "倒时差",
+     "适应时差",
+     "调时差",
+     "调整时差"
+    ],
+    "translation": "그는 시차에 적응하는 중이라 새벽 세 시에도 깨어 있어요."
+   },
+   {
+    "sentence": "从韩国去中国玩儿，不用___。",
+    "answer": "倒时差",
+    "accepted_answers": [
+     "倒时差",
+     "适应时差",
+     "调时差",
+     "调整时差"
+    ],
+    "translation": "한국에서 중국으로 놀러 가면 시차에 적응할 필요가 없어요."
+   }
+  ],
+  "compose": {
+   "prompt": "유럽에서 막 돌아와서 친구와의 약속을 미루는 상황입니다. '倒时差'를 넣어 한 문장을 써 보세요.",
+   "model_answer": "我在倒时差，过两天再见面吧。"
+  }
+ },
+ {
+  "level": "B1",
+  "expression": "登机口",
+  "sentences": [
+   {
+    "sentence": "请在起飞前四十分钟到达___。",
+    "answer": "登机口",
+    "accepted_answers": [
+     "登机口"
+    ],
+    "translation": "이륙 40분 전에 탑승구에 도착해 주세요."
+   },
+   {
+    "sentence": "请问，B6___怎么走？",
+    "answer": "登机口",
+    "accepted_answers": [
+     "登机口"
+    ],
+    "translation": "말씀 좀 묻겠습니다. B6 탑승구는 어떻게 가요?"
+   },
+   {
+    "sentence": "我们的___换了，快看屏幕！",
+    "answer": "登机口",
+    "accepted_answers": [
+     "登机口"
+    ],
+    "translation": "우리 탑승구가 바뀌었어요. 빨리 화면을 봐요!"
+   },
+   {
+    "sentence": "从这里到十二号___，要走十五分钟。",
+    "answer": "登机口",
+    "accepted_answers": [
+     "登机口"
+    ],
+    "translation": "여기서 12번 탑승구까지 15분 걸어야 해요."
+   },
+   {
+    "sentence": "他在___旁边的椅子上睡着了。",
+    "answer": "登机口",
+    "accepted_answers": [
+     "登机口"
+    ],
+    "translation": "그는 탑승구 옆 의자에서 잠이 들었어요."
+   },
+   {
+    "sentence": "飞机马上就要起飞，___已经关了。",
+    "answer": "登机口",
+    "accepted_answers": [
+     "登机口"
+    ],
+    "translation": "비행기가 곧 이륙해서 탑승구는 이미 닫혔어요."
+   }
+  ],
+  "compose": {
+   "prompt": "공항에서 쇼핑을 하러 가는 일행과 만날 곳을 정하는 상황입니다. '登机口'를 넣어 한 문장을 써 보세요.",
+   "model_answer": "买完东西，我们在登机口见。"
+  }
+ },
+ {
+  "level": "B1",
+  "expression": "临时",
+  "sentences": [
+   {
+    "sentence": "航班___换了登机口，大家都跑了起来。",
+    "answer": "临时",
+    "accepted_answers": [
+     "临时",
+     "突然"
+    ],
+    "translation": "항공편 탑승구가 갑자기 바뀌어서 다들 뛰기 시작했어요."
+   },
+   {
+    "sentence": "他___有事，不能跟我们去爬山了。",
+    "answer": "临时",
+    "accepted_answers": [
+     "临时",
+     "突然"
+    ],
+    "translation": "그는 갑자기 일이 생겨서 우리와 등산을 못 가게 됐어요."
+   },
+   {
+    "sentence": "房间不够，酒店___加了一张床。",
+    "answer": "临时",
+    "accepted_answers": [
+     "临时"
+    ],
+    "translation": "방이 모자라서 호텔에서 임시로 침대를 하나 더 놓아 줬어요."
+   },
+   {
+    "sentence": "我们___决定在这个小镇多住一晚。",
+    "answer": "临时",
+    "accepted_answers": [
+     "临时",
+     "突然"
+    ],
+    "translation": "우리는 갑자기 이 작은 마을에서 하룻밤 더 묵기로 했어요."
+   },
+   {
+    "sentence": "这家店在装修，___搬到了二楼。",
+    "answer": "临时",
+    "accepted_answers": [
+     "临时",
+     "暂时"
+    ],
+    "translation": "이 가게는 내부 공사 중이라 임시로 2층으로 옮겼어요."
+   },
+   {
+    "sentence": "张老师病了，这周___由王老师上课。",
+    "answer": "临时",
+    "accepted_answers": [
+     "临时",
+     "暂时"
+    ],
+    "translation": "장 선생님이 편찮으셔서 이번 주는 임시로 왕 선생님이 수업하세요."
+   }
+  ],
+  "compose": {
+   "prompt": "박물관에 도착했는데 문이 닫힌 것을 보고 일행에게 말하는 상황입니다. '临时'를 넣어 한 문장을 써 보세요.",
+   "model_answer": "博物馆临时关门，我们换个地方吧。"
+  }
+ },
+ {
+  "level": "B1",
+  "expression": "报警",
+  "sentences": [
+   {
+    "sentence": "钱包被偷了，赶快___吧！",
+    "answer": "报警",
+    "accepted_answers": [
+     "报警",
+     "报案",
+     "叫警察"
+    ],
+    "translation": "지갑을 도둑맞았으니 얼른 경찰에 신고해요!"
+   },
+   {
+    "sentence": "在中国，___要打110。",
+    "answer": "报警",
+    "accepted_answers": [
+     "报警",
+     "报案"
+    ],
+    "translation": "중국에서는 경찰에 신고하려면 110에 전화해야 해요."
+   },
+   {
+    "sentence": "护照丢了以后，你___了没有？",
+    "answer": "报警",
+    "accepted_answers": [
+     "报警",
+     "报案"
+    ],
+    "translation": "여권을 잃어버린 뒤에 경찰에 신고했어요?"
+   },
+   {
+    "sentence": "你再不走，我就___了！",
+    "answer": "报警",
+    "accepted_answers": [
+     "报警",
+     "叫警察"
+    ],
+    "translation": "계속 안 가시면 경찰에 신고할 거예요!"
+   },
+   {
+    "sentence": "邻居听到奇怪的声音，马上___了。",
+    "answer": "报警",
+    "accepted_answers": [
+     "报警",
+     "报案"
+    ],
+    "translation": "이웃이 이상한 소리를 듣고 바로 경찰에 신고했어요."
+   },
+   {
+    "sentence": "他觉得丢的钱不多，就没___。",
+    "answer": "报警",
+    "accepted_answers": [
+     "报警",
+     "报案"
+    ],
+    "translation": "그는 잃어버린 돈이 많지 않다고 생각해서 경찰에 신고하지 않았어요."
+   }
+  ],
+  "compose": {
+   "prompt": "호텔 방에서 물건이 없어져 직원에게 도움을 청하는 상황입니다. '报警'을 넣어 한 문장을 써 보세요.",
+   "model_answer": "我的电脑被偷了，请帮我报警。"
+  }
+ },
+ {
+  "level": "B1",
+  "expression": "耽误",
+  "sentences": [
+   {
+    "sentence": "路上堵车，我们___了一个多小时。",
+    "answer": "耽误",
+    "accepted_answers": [
+     "耽误",
+     "延误"
+    ],
+    "translation": "길이 막혀서 우리는 한 시간 넘게 지체됐어요."
+   },
+   {
+    "sentence": "他一个人迟到，___了全团的出发时间。",
+    "answer": "耽误",
+    "accepted_answers": [
+     "耽误",
+     "延误"
+    ],
+    "translation": "그 사람 하나가 늦는 바람에 단체 전체의 출발 시간이 지체됐어요."
+   },
+   {
+    "sentence": "早点儿睡吧，别___了明天看日出。",
+    "answer": "耽误",
+    "accepted_answers": [
+     "耽误",
+     "误"
+    ],
+    "translation": "일찍 자요. 내일 일출 보는 일을 그르치면 안 되니까요."
+   },
+   {
+    "sentence": "他天天玩儿游戏，把学习都___了。",
+    "answer": "耽误",
+    "accepted_answers": [
+     "耽误",
+     "荒废"
+    ],
+    "translation": "그는 매일 게임을 하느라 공부를 그르쳤어요."
+   },
+   {
+    "sentence": "生病了要马上去医院，千万别___。",
+    "answer": "耽误",
+    "accepted_answers": [
+     "耽误",
+     "延误",
+     "拖延",
+     "拖"
+    ],
+    "translation": "병이 나면 바로 병원에 가세요. 절대 지체하지 마세요."
+   },
+   {
+    "sentence": "能___您几分钟吗？我想问个问题。",
+    "answer": "耽误",
+    "accepted_answers": [
+     "耽误",
+     "占用",
+     "打扰"
+    ],
+    "translation": "몇 분만 시간을 뺏어도 될까요? 여쭤볼 게 있어요."
+   }
+  ],
+  "compose": {
+   "prompt": "늦잠을 자서 단체 여행 일행을 기다리게 한 상황입니다. '耽误'를 넣어 한 문장을 써 보세요.",
+   "model_answer": "对不起，我起晚了，耽误大家出发了。"
+  }
+ },
+ {
+  "level": "B1",
+  "expression": "靠窗",
+  "sentences": [
+   {
+    "sentence": "您要___还是靠过道的座位？",
+    "answer": "靠窗",
+    "accepted_answers": [
+     "靠窗",
+     "靠窗户"
+    ],
+    "translation": "창가 쪽 좌석으로 드릴까요, 통로 쪽 좌석으로 드릴까요?"
+   },
+   {
+    "sentence": "麻烦给我一个___的座位。",
+    "answer": "靠窗",
+    "accepted_answers": [
+     "靠窗",
+     "窗边",
+     "靠窗户"
+    ],
+    "translation": "창가 쪽 자리로 부탁드려요."
+   },
+   {
+    "sentence": "___的位子都满了，坐里面可以吗？",
+    "answer": "靠窗",
+    "accepted_answers": [
+     "靠窗",
+     "窗边",
+     "靠窗户"
+    ],
+    "translation": "창가 쪽 자리는 다 찼는데 안쪽에 앉으셔도 괜찮으세요?"
+   },
+   {
+    "sentence": "孩子想看飞机起飞，我们就选了___的座位。",
+    "answer": "靠窗",
+    "accepted_answers": [
+     "靠窗",
+     "窗边",
+     "靠窗户"
+    ],
+    "translation": "아이가 비행기 이륙하는 걸 보고 싶어 해서 창가 쪽 좌석을 골랐어요."
+   },
+   {
+    "sentence": "她每天坐在咖啡馆___的那张桌子写东西。",
+    "answer": "靠窗",
+    "accepted_answers": [
+     "靠窗",
+     "窗边",
+     "靠窗户"
+    ],
+    "translation": "그녀는 매일 카페 창가 쪽 그 테이블에 앉아 글을 써요."
+   },
+   {
+    "sentence": "我的办公桌___，冬天有点儿冷。",
+    "answer": "靠窗",
+    "accepted_answers": [
+     "靠窗",
+     "靠窗户"
+    ],
+    "translation": "제 사무실 책상은 창가 쪽이라 겨울에 좀 추워요."
+   }
+  ],
+  "compose": {
+   "prompt": "식당에 전화해서 창가 자리를 예약하는 상황입니다. '靠窗'을 넣어 한 문장을 써 보세요.",
+   "model_answer": "我想订一张靠窗的桌子。"
+  }
+ },
+ {
+  "level": "B1",
+  "expression": "特产",
+  "sentences": [
+   {
+    "sentence": "请问，你们这儿有什么___？",
+    "answer": "特产",
+    "accepted_answers": [
+     "特产",
+     "土特产"
+    ],
+    "translation": "말씀 좀 묻겠습니다. 여기는 어떤 특산물이 있어요?"
+   },
+   {
+    "sentence": "这种茶叶是当地的___。",
+    "answer": "特产",
+    "accepted_answers": [
+     "特产",
+     "土特产"
+    ],
+    "translation": "이 찻잎은 현지 특산물이에요."
+   },
+   {
+    "sentence": "回国前，我想买点儿___送给同事。",
+    "answer": "特产",
+    "accepted_answers": [
+     "特产",
+     "土特产"
+    ],
+    "translation": "귀국하기 전에 동료들에게 줄 특산물을 좀 사고 싶어요."
+   },
+   {
+    "sentence": "机场的___店比市场贵得多。",
+    "answer": "特产",
+    "accepted_answers": [
+     "特产",
+     "土特产"
+    ],
+    "translation": "공항의 특산물 가게는 시장보다 훨씬 비싸요."
+   },
+   {
+    "sentence": "奶奶给我寄来了一箱家乡的___。",
+    "answer": "特产",
+    "accepted_answers": [
+     "特产",
+     "土特产"
+    ],
+    "translation": "할머니께서 고향 특산물을 한 상자 보내 주셨어요."
+   },
+   {
+    "sentence": "很多农民在网上卖自己家乡的___。",
+    "answer": "特产",
+    "accepted_answers": [
+     "特产",
+     "土特产"
+    ],
+    "translation": "많은 농민이 인터넷에서 자기 고향의 특산물을 팔아요."
+   }
+  ],
+  "compose": {
+   "prompt": "외국인 친구에게 제주도에서 유명한 과일을 소개하는 상황입니다. '特产'을 넣어 한 문장을 써 보세요.",
+   "model_answer": "橘子是济州岛的特产。"
+  }
+ },
+ {
+  "level": "B1",
+  "expression": "壮观",
+  "sentences": [
+   {
+    "sentence": "山上的日出真___！",
+    "answer": "壮观",
+    "accepted_answers": [
+     "壮观"
+    ],
+    "translation": "산 위에서 보는 일출은 정말 장관이에요!"
+   },
+   {
+    "sentence": "从飞机上往下看，雪山特别___。",
+    "answer": "壮观",
+    "accepted_answers": [
+     "壮观",
+     "雄伟"
+    ],
+    "translation": "비행기에서 내려다보면 설산이 정말 장관이에요."
+   },
+   {
+    "sentence": "夏天雨水多，那时候的瀑布最___。",
+    "answer": "壮观",
+    "accepted_answers": [
+     "壮观"
+    ],
+    "translation": "여름에는 비가 많이 와서 그때 폭포가 가장 장관이에요."
+   },
+   {
+    "sentence": "几千盏灯一起亮起来，非常___。",
+    "answer": "壮观",
+    "accepted_answers": [
+     "壮观"
+    ],
+    "translation": "수천 개의 등이 한꺼번에 켜지면 정말 장관이에요."
+   },
+   {
+    "sentence": "你见过几万只鸟一起飞的___景象吗？",
+    "answer": "壮观",
+    "accepted_answers": [
+     "壮观"
+    ],
+    "translation": "새 수만 마리가 함께 날아오르는 장관을 본 적 있어요?"
+   },
+   {
+    "sentence": "这张照片没拍出长城的___。",
+    "answer": "壮观",
+    "accepted_answers": [
+     "壮观",
+     "雄伟",
+     "宏伟"
+    ],
+    "translation": "이 사진은 만리장성의 장관을 담아내지 못했어요."
+   }
+  ],
+  "compose": {
+   "prompt": "사막에서 해가 지는 모습을 보고 감탄하는 상황입니다. '壮观'을 넣어 한 문장을 써 보세요.",
+   "model_answer": "沙漠的日落太壮观了！"
+  }
+ },
+ {
+  "level": "B1",
+  "expression": "晕车",
+  "sentences": [
+   {
+    "sentence": "我___，想坐前面的座位。",
+    "answer": "晕车",
+    "accepted_answers": [
+     "晕车"
+    ],
+    "translation": "제가 차멀미를 해서 앞자리에 앉고 싶어요."
+   },
+   {
+    "sentence": "上车前吃一片药，就不容易___了。",
+    "answer": "晕车",
+    "accepted_answers": [
+     "晕车"
+    ],
+    "translation": "차에 타기 전에 약을 한 알 먹으면 차멀미를 잘 안 하게 돼요."
+   },
+   {
+    "sentence": "___的时候，看看远处会舒服一点儿。",
+    "answer": "晕车",
+    "accepted_answers": [
+     "晕车"
+    ],
+    "translation": "차멀미할 때는 먼 곳을 보면 좀 편해져요."
+   },
+   {
+    "sentence": "山路弯太多，孩子___了，吐了两次。",
+    "answer": "晕车",
+    "accepted_answers": [
+     "晕车"
+    ],
+    "translation": "산길에 커브가 너무 많아서 아이가 차멀미로 두 번 토했어요."
+   },
+   {
+    "sentence": "她一___，脸就变得特别白。",
+    "answer": "晕车",
+    "accepted_answers": [
+     "晕车"
+    ],
+    "translation": "그녀는 차멀미만 하면 얼굴이 아주 하얘져요."
+   },
+   {
+    "sentence": "为什么有的人从来不___？",
+    "answer": "晕车",
+    "accepted_answers": [
+     "晕车"
+    ],
+    "translation": "왜 어떤 사람은 차멀미를 전혀 안 해요?"
+   }
+  ],
+  "compose": {
+   "prompt": "관광버스에서 속이 안 좋아 가이드에게 말하는 상황입니다. '晕车'를 넣어 한 문장을 써 보세요.",
+   "model_answer": "我有点儿晕车，您有药吗？"
+  }
+ },
+ {
+  "level": "B1",
+  "expression": "导航",
+  "sentences": [
+   {
+    "sentence": "打开___，看看还有多远。",
+    "answer": "导航",
+    "accepted_answers": [
+     "导航",
+     "导航仪"
+    ],
+    "translation": "내비게이션을 켜서 얼마나 더 남았는지 봐요."
+   },
+   {
+    "sentence": "___说前面堵车，让我们换条路。",
+    "answer": "导航",
+    "accepted_answers": [
+     "导航",
+     "导航仪"
+    ],
+    "translation": "내비게이션이 앞에 차가 막힌다고 다른 길로 가래요."
+   },
+   {
+    "sentence": "跟着___走，怎么走到河边来了？",
+    "answer": "导航",
+    "accepted_answers": [
+     "导航",
+     "导航仪"
+    ],
+    "translation": "내비게이션을 따라왔는데 왜 강가로 왔죠?"
+   },
+   {
+    "sentence": "山里没有信号，___用不了。",
+    "answer": "导航",
+    "accepted_answers": [
+     "导航",
+     "导航仪"
+    ],
+    "translation": "산속은 신호가 안 잡혀서 내비게이션을 쓸 수 없어요."
+   },
+   {
+    "sentence": "我爸开车从来不用___，路他都记得。",
+    "answer": "导航",
+    "accepted_answers": [
+     "导航",
+     "导航仪"
+    ],
+    "translation": "우리 아빠는 길을 다 기억하고 계셔서 운전할 때 내비게이션을 전혀 안 쓰세요."
+   },
+   {
+    "sentence": "没有___的时候，司机都看纸地图。",
+    "answer": "导航",
+    "accepted_answers": [
+     "导航",
+     "导航仪"
+    ],
+    "translation": "내비게이션이 없던 시절에는 운전기사들이 다 종이 지도를 봤어요."
+   }
+  ],
+  "compose": {
+   "prompt": "렌터카를 운전하는 친구가 길을 잘 모르는 상황입니다. '导航'을 넣어 한 문장을 써 보세요.",
+   "model_answer": "这条路我们不熟，开导航吧。"
+  }
+ },
+ {
+  "level": "B1",
+  "expression": "水土不服",
+  "sentences": [
+   {
+    "sentence": "我刚到这里就___，肚子疼了三天。",
+    "answer": "水土不服",
+    "accepted_answers": [
+     "水土不服"
+    ],
+    "translation": "이곳에 오자마자 물갈이를 해서 사흘 동안 배가 아팠어요."
+   },
+   {
+    "sentence": "刚到国外，有点儿___很正常。",
+    "answer": "水土不服",
+    "accepted_answers": [
+     "水土不服"
+    ],
+    "translation": "외국에 막 도착하면 물갈이를 좀 하는 건 정상이에요."
+   },
+   {
+    "sentence": "你是吃坏了肚子，还是___？",
+    "answer": "水土不服",
+    "accepted_answers": [
+     "水土不服"
+    ],
+    "translation": "배탈이 난 거예요, 아니면 물갈이하는 거예요?"
+   },
+   {
+    "sentence": "每次带父母旅行，我都担心他们___。",
+    "answer": "水土不服",
+    "accepted_answers": [
+     "水土不服"
+    ],
+    "translation": "부모님을 모시고 여행할 때마다 물갈이하실까 봐 걱정돼요."
+   },
+   {
+    "sentence": "搬到南方以后，他___，瘦了五公斤。",
+    "answer": "水土不服",
+    "accepted_answers": [
+     "水土不服"
+    ],
+    "translation": "남쪽으로 이사한 뒤 그는 풍토가 맞지 않아 5킬로그램이 빠졌어요."
+   },
+   {
+    "sentence": "她脸上长了很多痘，医生说是___。",
+    "answer": "水土不服",
+    "accepted_answers": [
+     "水土不服"
+    ],
+    "translation": "그녀는 얼굴에 여드름이 많이 났는데 의사가 풍토가 맞지 않아서 그렇대요."
+   }
+  ],
+  "compose": {
+   "prompt": "여행지에서 며칠째 속이 안 좋은 친구를 걱정하는 상황입니다. '水土不服'를 넣어 한 문장을 써 보세요.",
+   "model_answer": "你可能是水土不服，先吃点儿清淡的吧。"
+  }
+ },
+ {
+  "level": "B1",
+  "expression": "自由行",
+  "sentences": [
+   {
+    "sentence": "这次我们不跟团，选择___。",
+    "answer": "自由行",
+    "accepted_answers": [
+     "自由行",
+     "自助游"
+    ],
+    "translation": "이번에 우리는 단체 여행 말고 자유 여행을 선택했어요."
+   },
+   {
+    "sentence": "你喜欢跟团游还是___？",
+    "answer": "自由行",
+    "accepted_answers": [
+     "自由行",
+     "自助游"
+    ],
+    "translation": "단체 여행이 좋아요, 자유 여행이 좋아요?"
+   },
+   {
+    "sentence": "第一次出国就___，你不怕吗？",
+    "answer": "自由行",
+    "accepted_answers": [
+     "自由行",
+     "自助游"
+    ],
+    "translation": "첫 해외여행부터 자유 여행이라니, 겁나지 않아요?"
+   },
+   {
+    "sentence": "___可以自己安排时间，比较轻松。",
+    "answer": "自由行",
+    "accepted_answers": [
+     "自由行",
+     "自助游"
+    ],
+    "translation": "자유 여행은 시간을 스스로 짤 수 있어서 비교적 여유로워요."
+   },
+   {
+    "sentence": "这家旅行社也帮___的客人订酒店。",
+    "answer": "自由行",
+    "accepted_answers": [
+     "自由行",
+     "自助游"
+    ],
+    "translation": "이 여행사는 자유 여행을 하는 손님의 호텔도 예약해 줘요."
+   },
+   {
+    "sentence": "我父母不会外语，不太适合___。",
+    "answer": "自由行",
+    "accepted_answers": [
+     "自由行",
+     "自助游"
+    ],
+    "translation": "우리 부모님은 외국어를 못하셔서 자유 여행이 별로 맞지 않아요."
+   }
+  ],
+  "compose": {
+   "prompt": "휴가 계획을 묻는 동료에게 답하는 상황입니다. '自由行'을 넣어 한 문장을 써 보세요.",
+   "model_answer": "下个月我要去云南自由行。"
+  }
+ },
+ {
+  "level": "B1",
+  "expression": "忌口",
+  "sentences": [
+   {
+    "sentence": "您有什么___吗？我们可以不放辣椒。",
+    "answer": "忌口",
+    "accepted_answers": [
+     "忌口"
+    ],
+    "translation": "가려 드시는 음식이 있으세요? 고추를 안 넣어 드릴 수 있어요."
+   },
+   {
+    "sentence": "点菜以前，先问问客人有没有___。",
+    "answer": "忌口",
+    "accepted_answers": [
+     "忌口"
+    ],
+    "translation": "주문하기 전에 손님이 가려 먹는 음식이 있는지 먼저 물어보세요."
+   },
+   {
+    "sentence": "我没有___，什么都能吃。",
+    "answer": "忌口",
+    "accepted_answers": [
+     "忌口"
+    ],
+    "translation": "저는 가려 먹는 음식이 없어요. 뭐든 다 먹을 수 있어요."
+   },
+   {
+    "sentence": "吃这种药要___吗？",
+    "answer": "忌口",
+    "accepted_answers": [
+     "忌口",
+     "忌嘴"
+    ],
+    "translation": "이 약을 먹을 때는 음식을 가려 먹어야 해요?"
+   },
+   {
+    "sentence": "你肚子刚好，还得___几天。",
+    "answer": "忌口",
+    "accepted_answers": [
+     "忌口",
+     "忌嘴"
+    ],
+    "translation": "배탈이 이제 막 나았으니 며칠 더 음식을 가려 먹어야 해요."
+   },
+   {
+    "sentence": "医生让他___，酒和海鲜都不能碰。",
+    "answer": "忌口",
+    "accepted_answers": [
+     "忌口",
+     "忌嘴"
+    ],
+    "translation": "의사가 그에게 음식을 가려 먹으라고 해서 술과 해산물은 입에도 못 대요."
+   }
+  ],
+  "compose": {
+   "prompt": "식당 직원에게 소고기를 못 먹는다고 알리는 상황입니다. '忌口'를 넣어 한 문장을 써 보세요.",
+   "model_answer": "我有忌口，不能吃牛肉。"
+  }
+ },
+ {
+  "level": "B2",
+  "expression": "行程",
+  "sentences": [
+   {
+    "sentence": "这次旅行的___太满，连喝杯咖啡的时间都没有。",
+    "answer": "行程",
+    "accepted_answers": [
+     "行程",
+     "日程"
+    ],
+    "translation": "이번 여행은 일정이 너무 빡빡해서 커피 한잔 마실 시간도 없어요."
+   },
+   {
+    "sentence": "麻烦您把详细的___发到我邮箱，好吗？",
+    "answer": "行程",
+    "accepted_answers": [
+     "行程",
+     "日程",
+     "行程表",
+     "日程表"
+    ],
+    "translation": "자세한 일정을 제 이메일로 보내 주시겠어요?"
+   },
+   {
+    "sentence": "因为台风，旅行社不得不调整后面的___。",
+    "answer": "行程",
+    "accepted_answers": [
+     "行程",
+     "日程"
+    ],
+    "translation": "태풍 때문에 여행사는 이후 일정을 조정할 수밖에 없었어요."
+   },
+   {
+    "sentence": "全部___大约两百公里，中途会休息三次。",
+    "answer": "行程",
+    "accepted_answers": [
+     "行程",
+     "路程",
+     "旅程"
+    ],
+    "translation": "전체 여정은 약 200킬로미터이고 중간에 세 번 쉬어요."
+   },
+   {
+    "sentence": "带着两个孩子，___还是安排得轻松一点儿好。",
+    "answer": "行程",
+    "accepted_answers": [
+     "行程",
+     "日程"
+    ],
+    "translation": "아이 둘을 데리고 다니니 일정은 좀 여유롭게 짜는 편이 나아요."
+   },
+   {
+    "sentence": "经理下周的___已经定了，周三飞广州，周五回来。",
+    "answer": "行程",
+    "accepted_answers": [
+     "行程",
+     "日程"
+    ],
+    "translation": "부장님의 다음 주 일정은 이미 정해졌어요. 수요일에 광저우로 갔다가 금요일에 돌아오세요."
+   }
+  ],
+  "compose": {
+   "prompt": "여행 마지막 날에 갈 곳이 너무 많아 일행에게 의견을 내는 상황입니다. '行程'을 넣어 한 문장을 써 보세요.",
+   "model_answer": "最后一天的行程太赶了，去掉一个景点吧。"
+  }
+ },
+ {
+  "level": "B2",
+  "expression": "延误",
+  "sentences": [
+   {
+    "sentence": "受暴雨影响，多个航班___了三个小时以上。",
+    "answer": "延误",
+    "accepted_answers": [
+     "延误",
+     "晚点",
+     "误点",
+     "延迟"
+    ],
+    "translation": "폭우의 영향으로 여러 항공편이 세 시간 넘게 지연됐어요."
+   },
+   {
+    "sentence": "幸好买了航班___险，飞机晚了五个小时，赔了三百块。",
+    "answer": "延误",
+    "accepted_answers": [
+     "延误"
+    ],
+    "translation": "항공편 지연 보험을 들어 두길 잘했어요. 비행기가 다섯 시간 늦어서 300위안을 보상받았어요."
+   },
+   {
+    "sentence": "如果第一段航班___，赶不上下一班怎么办？",
+    "answer": "延误",
+    "accepted_answers": [
+     "延误",
+     "晚点",
+     "误点",
+     "延迟"
+    ],
+    "translation": "첫 번째 항공편이 지연돼서 다음 편을 놓치면 어떡하죠?"
+   },
+   {
+    "sentence": "保险公司要航班___证明，请问在哪儿可以开？",
+    "answer": "延误",
+    "accepted_answers": [
+     "延误",
+     "晚点"
+    ],
+    "translation": "보험사에서 항공편 지연 증명서를 요구하는데 어디서 발급받을 수 있나요?"
+   },
+   {
+    "sentence": "本次列车因故___，给您带来不便，敬请谅解。",
+    "answer": "延误",
+    "accepted_answers": [
+     "延误",
+     "晚点",
+     "误点",
+     "延迟"
+    ],
+    "translation": "이번 열차가 사정으로 지연되어 불편을 드린 점 양해 부탁드립니다."
+   },
+   {
+    "sentence": "大雪造成列车严重___，很多人在车站过了一夜。",
+    "answer": "延误",
+    "accepted_answers": [
+     "延误",
+     "晚点",
+     "误点"
+    ],
+    "translation": "폭설로 열차가 심하게 지연돼서 많은 사람이 역에서 밤을 보냈어요."
+   }
+  ],
+  "compose": {
+   "prompt": "호텔에 전화해서 비행기 때문에 늦게 도착한다고 알리는 상황입니다. '延误'를 넣어 한 문장을 써 보세요.",
+   "model_answer": "我的航班延误了，可能半夜才能到酒店。"
+  }
+ },
+ {
+  "level": "B2",
+  "expression": "走马观花",
+  "sentences": [
+   {
+    "sentence": "跟团游总是___，回来什么都不记得。",
+    "answer": "走马观花",
+    "accepted_answers": [
+     "走马观花",
+     "蜻蜓点水",
+     "走马看花"
+    ],
+    "translation": "단체 여행은 늘 대충 훑어보기만 해서 돌아오면 아무것도 기억나지 않아요."
+   },
+   {
+    "sentence": "我不喜欢___，宁愿在一个地方多住几天。",
+    "answer": "走马观花",
+    "accepted_answers": [
+     "走马观花",
+     "走马看花",
+     "蜻蜓点水"
+    ],
+    "translation": "저는 대충 훑어보는 건 싫어서 차라리 한곳에 며칠 더 묵는 쪽을 택해요."
+   },
+   {
+    "sentence": "一天逛五个博物馆，只能___地看一看。",
+    "answer": "走马观花",
+    "accepted_answers": [
+     "走马观花",
+     "蜻蜓点水",
+     "走马看花"
+    ],
+    "translation": "하루에 박물관 다섯 곳을 돌면 대충 훑어볼 수밖에 없어요."
+   },
+   {
+    "sentence": "上次时间太紧，只是___，这次我要仔细看看。",
+    "answer": "走马观花",
+    "accepted_answers": [
+     "走马观花",
+     "走马看花",
+     "蜻蜓点水"
+    ],
+    "translation": "지난번에는 시간이 너무 빠듯해서 대충 훑어보기만 했으니 이번에는 꼼꼼히 볼 거예요."
+   },
+   {
+    "sentence": "与其___地跑十个城市，不如好好感受一个。",
+    "answer": "走马观花",
+    "accepted_answers": [
+     "走马观花",
+     "蜻蜓点水",
+     "走马看花"
+    ],
+    "translation": "대충 훑어보며 도시 열 곳을 도느니 한 곳을 제대로 느끼는 게 나아요."
+   },
+   {
+    "sentence": "领导来工厂___地转了一圈，根本没发现问题。",
+    "answer": "走马观花",
+    "accepted_answers": [
+     "走马观花",
+     "蜻蜓点水",
+     "走马看花"
+    ],
+    "translation": "윗사람들은 공장에 와서 대충 훑어보며 한 바퀴 돌았을 뿐 문제를 전혀 발견하지 못했어요."
+   }
+  ],
+  "compose": {
+   "prompt": "하루 만에 경주를 다 보겠다는 친구를 말리는 상황입니다. '走马观花'를 넣어 한 문장을 써 보세요.",
+   "model_answer": "一天逛完庆州只能走马观花，还是住一晚吧。"
+  }
+ },
+ {
+  "level": "B2",
+  "expression": "偏僻",
+  "sentences": [
+   {
+    "sentence": "那家民宿很___，晚上连出租车都叫不到。",
+    "answer": "偏僻",
+    "accepted_answers": [
+     "偏僻",
+     "偏远",
+     "偏"
+    ],
+    "translation": "그 민박은 외진 곳에 있어서 밤에는 택시도 안 잡혀요."
+   },
+   {
+    "sentence": "晚上一个人千万别走___的小路。",
+    "answer": "偏僻",
+    "accepted_answers": [
+     "偏僻",
+     "僻静"
+    ],
+    "translation": "밤에 혼자서는 절대로 외진 골목길로 다니지 마세요."
+   },
+   {
+    "sentence": "我们开了三个小时的车，才找到那个___的山村。",
+    "answer": "偏僻",
+    "accepted_answers": [
+     "偏僻",
+     "偏远"
+    ],
+    "translation": "우리는 차로 세 시간을 달려서야 그 외진 산골 마을을 찾았어요."
+   },
+   {
+    "sentence": "这个地方虽然___，风景却美得让人吃惊。",
+    "answer": "偏僻",
+    "accepted_answers": [
+     "偏僻",
+     "偏远"
+    ],
+    "translation": "이곳은 외지긴 하지만 풍경은 놀랄 만큼 아름다워요."
+   },
+   {
+    "sentence": "房租是便宜，可位置这么___，上班方便吗？",
+    "answer": "偏僻",
+    "accepted_answers": [
+     "偏僻",
+     "偏远",
+     "偏"
+    ],
+    "translation": "집세가 싸긴 한데 위치가 이렇게 외져서 출근하기 편하겠어요?"
+   },
+   {
+    "sentence": "他故意把书店开在___的巷子里，想让人慢慢发现。",
+    "answer": "偏僻",
+    "accepted_answers": [
+     "偏僻",
+     "僻静"
+    ],
+    "translation": "그는 사람들이 천천히 발견하기를 바라며 일부러 외진 골목에 서점을 열었어요."
+   }
+  ],
+  "compose": {
+   "prompt": "싼 호텔을 예약하려는 친구에게 위치가 안 좋다고 말하는 상황입니다. '偏僻'를 넣어 한 문장을 써 보세요.",
+   "model_answer": "这家酒店太偏僻了，附近什么都没有。"
+  }
+ },
+ {
+  "level": "B2",
+  "expression": "攻略",
+  "sentences": [
+   {
+    "sentence": "你能把那份云南旅游___发给我吗？",
+    "answer": "攻略",
+    "accepted_answers": [
+     "攻略",
+     "指南"
+    ],
+    "translation": "그 윈난 여행 공략집 좀 저한테 보내 줄 수 있어요?"
+   },
+   {
+    "sentence": "出发前，她花了两个晚上做旅行___。",
+    "answer": "攻略",
+    "accepted_answers": [
+     "攻略"
+    ],
+    "translation": "출발하기 전에 그녀는 이틀 밤을 들여 여행 공략을 짰어요."
+   },
+   {
+    "sentence": "按照___上的路线走，半天就能逛完古城。",
+    "answer": "攻略",
+    "accepted_answers": [
+     "攻略",
+     "旅游攻略",
+     "指南"
+    ],
+    "translation": "공략집에 나온 코스대로 가면 반나절이면 옛 도시를 다 둘러볼 수 있어요."
+   },
+   {
+    "sentence": "网上的美食___不一定可靠，还是问问本地人吧。",
+    "answer": "攻略",
+    "accepted_answers": [
+     "攻略",
+     "指南"
+    ],
+    "translation": "인터넷에 있는 맛집 공략이 꼭 믿을 만한 건 아니니 현지인에게 물어봐요."
+   },
+   {
+    "sentence": "我把这次的经验写成了___，希望对大家有帮助。",
+    "answer": "攻略",
+    "accepted_answers": [
+     "攻略",
+     "旅游攻略",
+     "指南"
+    ],
+    "translation": "이번 경험을 공략집으로 정리했는데 여러분께 도움이 되면 좋겠어요."
+   },
+   {
+    "sentence": "这个游戏太难了，我看了___才过关。",
+    "answer": "攻略",
+    "accepted_answers": [
+     "攻略"
+    ],
+    "translation": "이 게임은 너무 어려워서 공략법을 보고서야 깼어요."
+   }
+  ],
+  "compose": {
+   "prompt": "여행 준비를 하나도 못 했다는 친구를 안심시키는 상황입니다. '攻略'를 넣어 한 문장을 써 보세요.",
+   "model_answer": "我已经做好攻略了，你跟着我走就行。"
+  }
+ },
+ {
+  "level": "B2",
+  "expression": "宰客",
+  "sentences": [
+   {
+    "sentence": "一碗面八十块，这不是___吗？",
+    "answer": "宰客",
+    "accepted_answers": [
+     "宰客",
+     "宰人",
+     "坑人"
+    ],
+    "translation": "국수 한 그릇에 80위안이라니, 이거 바가지 씌우는 거 아니에요?"
+   },
+   {
+    "sentence": "景区门口有些饭店专门___，点菜前先问清楚价格。",
+    "answer": "宰客",
+    "accepted_answers": [
+     "宰客",
+     "宰人",
+     "坑人"
+    ],
+    "translation": "관광지 입구의 일부 식당은 작정하고 바가지를 씌우니 주문하기 전에 가격을 확실히 물어보세요."
+   },
+   {
+    "sentence": "为了防止出租车___，机场公布了统一的价格。",
+    "answer": "宰客",
+    "accepted_answers": [
+     "宰客"
+    ],
+    "translation": "택시가 바가지를 씌우는 것을 막으려고 공항에서 통일된 요금을 공개했어요."
+   },
+   {
+    "sentence": "本地人常去的小吃街很实在，从不___。",
+    "answer": "宰客",
+    "accepted_answers": [
+     "宰客",
+     "宰人",
+     "坑人"
+    ],
+    "translation": "현지인이 자주 가는 먹자골목은 양심적이라 절대 바가지를 씌우지 않아요."
+   },
+   {
+    "sentence": "这家海鲜店因为___被罚了五万块。",
+    "answer": "宰客",
+    "accepted_answers": [
+     "宰客"
+    ],
+    "translation": "이 해산물 식당은 바가지를 씌워서 5만 위안의 벌금을 물었어요."
+   },
+   {
+    "sentence": "有人把老板___的经过拍下来，发到了网上。",
+    "answer": "宰客",
+    "accepted_answers": [
+     "宰客"
+    ],
+    "translation": "누군가 사장이 바가지를 씌우는 과정을 찍어서 인터넷에 올렸어요."
+   }
+  ],
+  "compose": {
+   "prompt": "관광지에서 비싼 값을 치른 식당의 후기를 쓰는 상황입니다. '宰客'를 넣어 한 문장을 써 보세요.",
+   "model_answer": "这家店宰客，大家千万别去。"
+  }
+ },
+ {
+  "level": "B2",
+  "expression": "投诉",
+  "sentences": [
+   {
+    "sentence": "房间里到处是虫子，我要向你们经理___！",
+    "answer": "投诉",
+    "accepted_answers": [
+     "投诉"
+    ],
+    "translation": "방 여기저기에 벌레가 있어요. 지배인에게 불만을 신고하겠어요!"
+   },
+   {
+    "sentence": "导游如果强迫你购物，可以打电话___。",
+    "answer": "投诉",
+    "accepted_answers": [
+     "投诉",
+     "举报"
+    ],
+    "translation": "가이드가 쇼핑을 강요하면 전화로 신고할 수 있어요."
+   },
+   {
+    "sentence": "对服务不满意的话，请拨打___电话。",
+    "answer": "投诉",
+    "accepted_answers": [
+     "投诉"
+    ],
+    "translation": "서비스에 만족하지 못하셨다면 불만 신고 전화로 연락해 주세요."
+   },
+   {
+    "sentence": "航空公司接到很多旅客的___，终于道歉了。",
+    "answer": "投诉",
+    "accepted_answers": [
+     "投诉"
+    ],
+    "translation": "항공사는 많은 승객의 불만 신고를 받고 마침내 사과했어요."
+   },
+   {
+    "sentence": "我___了那家网店，第二天就收到了退款。",
+    "answer": "投诉",
+    "accepted_answers": [
+     "投诉"
+    ],
+    "translation": "그 온라인 쇼핑몰에 대해 불만을 신고했더니 다음 날 바로 환불을 받았어요."
+   },
+   {
+    "sentence": "楼上半夜还在装修，你怎么不___？",
+    "answer": "投诉",
+    "accepted_answers": [
+     "投诉",
+     "举报"
+    ],
+    "translation": "위층에서 한밤중에도 공사를 하는데 왜 신고하지 않아요?"
+   }
+  ],
+  "compose": {
+   "prompt": "광고와 전혀 다른 단체 여행을 다녀와서 여행사에 말하는 상황입니다. '投诉'를 넣어 한 문장을 써 보세요.",
+   "model_answer": "行程跟广告完全不一样，我要投诉。"
+  }
+ },
+ {
+  "level": "B2",
+  "expression": "流连忘返",
+  "sentences": [
+   {
+    "sentence": "湖边的夕阳太美了，游客们都___。",
+    "answer": "流连忘返",
+    "accepted_answers": [
+     "流连忘返",
+     "恋恋不舍",
+     "依依不舍"
+    ],
+    "translation": "호숫가의 석양이 너무 아름다워서 관광객들은 모두 떠날 줄을 몰라요."
+   },
+   {
+    "sentence": "这座古镇有一种让人___的魅力。",
+    "answer": "流连忘返",
+    "accepted_answers": [
+     "流连忘返"
+    ],
+    "translation": "이 옛 마을에는 떠날 줄 모르게 만드는 매력이 있어요."
+   },
+   {
+    "sentence": "本来只打算住一晚，结果我们___，住了一个星期。",
+    "answer": "流连忘返",
+    "accepted_answers": [
+     "流连忘返"
+    ],
+    "translation": "원래 하룻밤만 묵으려 했는데 떠나기가 아쉬워서 결국 일주일을 묵었어요."
+   },
+   {
+    "sentence": "孩子们在海洋馆里___，怎么叫都不肯走。",
+    "answer": "流连忘返",
+    "accepted_answers": [
+     "流连忘返"
+    ],
+    "translation": "아이들은 아쿠아리움에서 떠날 줄을 몰라서 아무리 불러도 가려고 하지 않아요."
+   },
+   {
+    "sentence": "到底是什么让他在这个小岛上___？",
+    "answer": "流连忘返",
+    "accepted_answers": [
+     "流连忘返"
+    ],
+    "translation": "도대체 무엇 때문에 그는 이 작은 섬에서 떠날 줄을 모르는 걸까요?"
+   },
+   {
+    "sentence": "这家书店安静又温暖，我常常___，一待就是半天。",
+    "answer": "流连忘返",
+    "accepted_answers": [
+     "流连忘返"
+    ],
+    "translation": "이 서점은 조용하고 따뜻해서 저는 떠날 줄 모르고 반나절씩 머물곤 해요."
+   }
+  ],
+  "compose": {
+   "prompt": "다녀온 여행지의 야경을 추천하는 글을 쓰는 상황입니다. '流连忘返'을 넣어 한 문장을 써 보세요.",
+   "model_answer": "那里的夜景美得让人流连忘返。"
+  }
+ },
+ {
+  "level": "B2",
+  "expression": "沿途",
+  "sentences": [
+   {
+    "sentence": "坐慢车的好处，就是可以慢慢欣赏___风景。",
+    "answer": "沿途",
+    "accepted_answers": [
+     "沿途",
+     "沿路",
+     "途中"
+    ],
+    "translation": "완행열차의 좋은 점은 가는 길 내내 풍경을 천천히 감상할 수 있다는 거예요."
+   },
+   {
+    "sentence": "高铁开通以后，___的小城也热闹起来了。",
+    "answer": "沿途",
+    "accepted_answers": [
+     "沿途",
+     "沿线",
+     "沿路"
+    ],
+    "translation": "고속철도가 개통된 뒤로 길을 따라 있는 작은 도시들도 활기를 띠기 시작했어요."
+   },
+   {
+    "sentence": "车快没油了，你能在地图上找找___加油站的位置吗？",
+    "answer": "沿途",
+    "accepted_answers": [
+     "沿途",
+     "沿路",
+     "路上"
+    ],
+    "translation": "기름이 거의 다 떨어졌는데 가는 길에 있는 주유소 위치를 지도에서 찾아봐 줄래요?"
+   },
+   {
+    "sentence": "火车经过草原，___到处都是牛羊。",
+    "answer": "沿途",
+    "accepted_answers": [
+     "沿途",
+     "一路上",
+     "沿路",
+     "途中"
+    ],
+    "translation": "기차가 초원을 지나는데 가는 길 내내 온통 소와 양이에요."
+   },
+   {
+    "sentence": "马拉松比赛那天，___站满了加油的市民。",
+    "answer": "沿途",
+    "accepted_answers": [
+     "沿途",
+     "沿路",
+     "沿线"
+    ],
+    "translation": "마라톤 대회 날, 코스를 따라 응원하는 시민들이 가득 서 있었어요."
+   },
+   {
+    "sentence": "她一边开车，一边给孩子讲___小镇的历史。",
+    "answer": "沿途",
+    "accepted_answers": [
+     "沿途",
+     "沿路"
+    ],
+    "translation": "그녀는 운전하면서 아이에게 길을 따라 있는 작은 마을들의 역사를 들려줬어요."
+   }
+  ],
+  "compose": {
+   "prompt": "친구에게 바닷가 도로 드라이브를 추천하는 상황입니다. '沿途'를 넣어 한 문장을 써 보세요.",
+   "model_answer": "这条海边公路沿途风景特别美。"
+  }
+ },
+ {
+  "level": "B2",
+  "expression": "惬意",
+  "sentences": [
+   {
+    "sentence": "躺在沙滩上听海浪，真是太___了。",
+    "answer": "惬意",
+    "accepted_answers": [
+     "惬意",
+     "舒服",
+     "悠闲"
+    ],
+    "translation": "모래사장에 누워 파도 소리를 들으니 정말 느긋하고 기분 좋네요."
+   },
+   {
+    "sentence": "没有闹钟，没有会议，这样的早晨多___啊！",
+    "answer": "惬意",
+    "accepted_answers": [
+     "惬意",
+     "舒服",
+     "悠闲"
+    ],
+    "translation": "알람도 없고 회의도 없는 이런 아침, 얼마나 느긋하고 기분 좋은지 몰라요!"
+   },
+   {
+    "sentence": "傍晚在湖边散步，微风吹来，十分___。",
+    "answer": "惬意",
+    "accepted_answers": [
+     "惬意",
+     "舒服"
+    ],
+    "translation": "저녁 무렵 호숫가를 산책하는데 산들바람이 불어와 아주 느긋하고 기분 좋았어요."
+   },
+   {
+    "sentence": "泡完温泉再喝一杯冰啤酒，还有比这更___的吗？",
+    "answer": "惬意",
+    "accepted_answers": [
+     "惬意",
+     "舒服"
+    ],
+    "translation": "온천욕을 하고 나서 시원한 맥주 한 잔, 이보다 더 느긋하고 기분 좋은 게 있을까요?"
+   },
+   {
+    "sentence": "退休后，他在海边小镇过着___的生活。",
+    "answer": "惬意",
+    "accepted_answers": [
+     "惬意",
+     "舒适",
+     "悠闲"
+    ],
+    "translation": "은퇴 후 그는 바닷가 작은 마을에서 느긋하고 기분 좋은 생활을 하고 있어요."
+   },
+   {
+    "sentence": "她端着咖啡，___地翻着一本旧杂志。",
+    "answer": "惬意",
+    "accepted_answers": [
+     "惬意",
+     "悠闲"
+    ],
+    "translation": "그녀는 커피를 들고 느긋하고 기분 좋게 낡은 잡지를 넘기고 있어요."
+   }
+  ],
+  "compose": {
+   "prompt": "휴가 중에 친구에게 지금 모습을 자랑하는 상황입니다. '惬意'를 넣어 한 문장을 써 보세요.",
+   "model_answer": "我正坐在海边喝椰子汁，惬意极了。"
+  }
+ },
+ {
+  "level": "B2",
+  "expression": "滞留",
+  "sentences": [
+   {
+    "sentence": "大雪关闭了机场，上千名旅客被迫___。",
+    "answer": "滞留",
+    "accepted_answers": [
+     "滞留",
+     "停留"
+    ],
+    "translation": "폭설로 공항이 폐쇄돼서 천 명이 넘는 승객의 발이 묶였어요."
+   },
+   {
+    "sentence": "航空公司为___的乘客安排了酒店。",
+    "answer": "滞留",
+    "accepted_answers": [
+     "滞留",
+     "被困"
+    ],
+    "translation": "항공사는 발이 묶인 승객들에게 호텔을 마련해 줬어요."
+   },
+   {
+    "sentence": "风浪太大，我们在岛上___了两天。",
+    "answer": "滞留",
+    "accepted_answers": [
+     "滞留",
+     "被困"
+    ],
+    "translation": "풍랑이 너무 거세서 우리는 섬에 이틀이나 발이 묶였어요."
+   },
+   {
+    "sentence": "签证过期后继续___是违法的。",
+    "answer": "滞留",
+    "accepted_answers": [
+     "滞留",
+     "停留",
+     "逗留",
+     "居留"
+    ],
+    "translation": "비자가 만료된 뒤에 계속 체류하는 것은 불법이에요."
+   },
+   {
+    "sentence": "因为火山喷发，他们___在国外，回不了家。",
+    "answer": "滞留",
+    "accepted_answers": [
+     "滞留",
+     "被困"
+    ],
+    "translation": "화산 폭발 때문에 그들은 외국에 발이 묶여 집에 돌아오지 못하고 있어요."
+   },
+   {
+    "sentence": "还有多少人___在火车站，等着回家过年？",
+    "answer": "滞留",
+    "accepted_answers": [
+     "滞留",
+     "被困"
+    ],
+    "translation": "설을 쇠러 집에 가려다 기차역에 발이 묶인 사람이 아직 얼마나 돼요?"
+   }
+  ],
+  "compose": {
+   "prompt": "태풍 때문에 비행기를 못 타서 회사에 연락하는 상황입니다. '滞留'를 넣어 한 문장을 써 보세요.",
+   "model_answer": "因为台风，我滞留在机场，明天上不了班。"
+  }
+ },
+ {
+  "level": "B2",
+  "expression": "错峰出行",
+  "sentences": [
+   {
+    "sentence": "假期高速公路车多，请大家尽量___。",
+    "answer": "错峰出行",
+    "accepted_answers": [
+     "错峰出行"
+    ],
+    "translation": "연휴에는 고속도로에 차가 많으니 되도록 혼잡한 때를 피해 이동해 주세요."
+   },
+   {
+    "sentence": "我们十月中旬才去旅游，___，人少又便宜。",
+    "answer": "错峰出行",
+    "accepted_answers": [
+     "错峰出行",
+     "错峰出游",
+     "错峰旅游"
+    ],
+    "translation": "우리는 혼잡한 때를 피해 10월 중순에야 여행을 가는데, 사람도 적고 싸요."
+   },
+   {
+    "sentence": "要不是___，光排队就得两个小时。",
+    "answer": "错峰出行",
+    "accepted_answers": [
+     "错峰出行",
+     "错峰出游"
+    ],
+    "translation": "혼잡한 때를 피해서 움직이지 않았다면 줄 서는 데만 두 시간은 걸렸을 거예요."
+   },
+   {
+    "sentence": "公司允许晚一点儿上班，鼓励员工___。",
+    "answer": "错峰出行",
+    "accepted_answers": [
+     "错峰出行",
+     "错峰上班",
+     "错峰通勤"
+    ],
+    "translation": "회사는 조금 늦은 출근을 허용하며 직원들에게 혼잡한 때를 피해 이동하도록 권장해요."
+   },
+   {
+    "sentence": "___真的有用吗？早上六点，地铁里还是很挤。",
+    "answer": "错峰出行",
+    "accepted_answers": [
+     "错峰出行"
+    ],
+    "translation": "혼잡한 때를 피해 이동하는 게 정말 효과가 있어요? 아침 여섯 시에도 지하철은 여전히 붐벼요."
+   },
+   {
+    "sentence": "如果大家都___，城市的交通压力就会小很多。",
+    "answer": "错峰出行",
+    "accepted_answers": [
+     "错峰出行"
+    ],
+    "translation": "모두가 혼잡한 때를 피해 이동하면 도시의 교통 부담이 훨씬 줄어들 거예요."
+   }
+  ],
+  "compose": {
+   "prompt": "가족과 연휴 여행 날짜를 의논하는 상황입니다. '错峰出行'을 넣어 한 문장을 써 보세요.",
+   "model_answer": "国庆节人太多，我们错峰出行吧。"
+  }
+ },
+ {
+  "level": "B2",
+  "expression": "中转",
+  "sentences": [
+   {
+    "sentence": "没有直飞的航班，我们得在曼谷___。",
+    "answer": "中转",
+    "accepted_answers": [
+     "中转",
+     "转机"
+    ],
+    "translation": "직항편이 없어서 우리는 방콕에서 경유해야 해요."
+   },
+   {
+    "sentence": "___的时间只有五十分钟，来得及吗？",
+    "answer": "中转",
+    "accepted_answers": [
+     "中转",
+     "转机"
+    ],
+    "translation": "경유 시간이 50분밖에 없는데 시간이 충분할까요?"
+   },
+   {
+    "sentence": "从首尔到南美，至少要___一次。",
+    "answer": "中转",
+    "accepted_answers": [
+     "中转",
+     "转机"
+    ],
+    "translation": "서울에서 남미까지는 최소한 한 번은 경유해야 해요."
+   },
+   {
+    "sentence": "行李会直接送到终点，___时不用取。",
+    "answer": "中转",
+    "accepted_answers": [
+     "中转",
+     "转机"
+    ],
+    "translation": "짐은 최종 목적지까지 바로 보내지니 경유할 때 찾지 않아도 돼요."
+   },
+   {
+    "sentence": "他利用在香港___的八个小时，去吃了一碗云吞面。",
+    "answer": "中转",
+    "accepted_answers": [
+     "中转",
+     "转机"
+    ],
+    "translation": "그는 홍콩에서 경유하는 여덟 시간을 이용해 완탕면을 먹고 왔어요."
+   },
+   {
+    "sentence": "这座城市是重要的铁路___站，每天有上百趟列车经过。",
+    "answer": "中转",
+    "accepted_answers": [
+     "中转"
+    ],
+    "translation": "이 도시는 중요한 철도 경유지로 매일 백 편이 넘는 열차가 지나가요."
+   }
+  ],
+  "compose": {
+   "prompt": "여행사 직원에게 더 싼 항공편이 있는지 묻는 상황입니다. '中转'을 넣어 한 문장을 써 보세요.",
+   "model_answer": "在东京中转的航班会便宜一些吗？"
+  }
+ },
+ {
+  "level": "B2",
+  "expression": "名不虚传",
+  "sentences": [
+   {
+    "sentence": "桂林的山水果然___，像画一样。",
+    "answer": "名不虚传",
+    "accepted_answers": [
+     "名不虚传",
+     "名副其实"
+    ],
+    "translation": "구이린의 산수는 과연 명성 그대로 그림 같아요."
+   },
+   {
+    "sentence": "都说这家的烤鸭好吃，今天一尝，真是___。",
+    "answer": "名不虚传",
+    "accepted_answers": [
+     "名不虚传",
+     "名副其实"
+    ],
+    "translation": "다들 이 집 오리구이가 맛있다더니, 오늘 먹어 보니 정말 명성 그대로예요."
+   },
+   {
+    "sentence": "你觉得那个海滩___，还是让人失望？",
+    "answer": "名不虚传",
+    "accepted_answers": [
+     "名不虚传"
+    ],
+    "translation": "그 해변은 명성 그대로던가요, 아니면 실망스럽던가요?"
+   },
+   {
+    "sentence": "亲眼看到长城以后，我才明白什么叫___。",
+    "answer": "名不虚传",
+    "accepted_answers": [
+     "名不虚传"
+    ],
+    "translation": "만리장성을 직접 보고 나서야 명성 그대로라는 말이 무엇인지 알았어요."
+   },
+   {
+    "sentence": "那位钢琴家___，演出结束后掌声响了五分钟。",
+    "answer": "名不虚传",
+    "accepted_answers": [
+     "名不虚传"
+    ],
+    "translation": "그 피아니스트는 명성 그대로여서 공연이 끝난 뒤 박수가 5분이나 이어졌어요."
+   },
+   {
+    "sentence": "早就听说你做菜好吃，果然___！",
+    "answer": "名不虚传",
+    "accepted_answers": [
+     "名不虚传"
+    ],
+    "translation": "요리 솜씨가 좋다는 얘기는 진작 들었는데 과연 명성 그대로네요!"
+   }
+  ],
+  "compose": {
+   "prompt": "두 시간 동안 줄을 서서 먹은 유명 맛집의 후기를 쓰는 상황입니다. '名不虚传'을 넣어 한 문장을 써 보세요.",
+   "model_answer": "虽然排了两个小时的队，但味道名不虚传。"
+  }
+ },
+ {
+  "level": "B2",
+  "expression": "差价",
+  "sentences": [
+   {
+    "sentence": "升级到海景房，需要补多少___？",
+    "answer": "差价",
+    "accepted_answers": [
+     "差价",
+     "差额"
+    ],
+    "translation": "바다 전망 객실로 업그레이드하려면 차액을 얼마나 더 내야 해요?"
+   },
+   {
+    "sentence": "改了航班以后，我又补了两百块___。",
+    "answer": "差价",
+    "accepted_answers": [
+     "差价",
+     "差额"
+    ],
+    "translation": "항공편을 바꾸고 나서 200위안의 차액을 더 냈어요."
+   },
+   {
+    "sentence": "新票更便宜的话，会把___退给我吗？",
+    "answer": "差价",
+    "accepted_answers": [
+     "差价",
+     "差额"
+    ],
+    "translation": "새 표가 더 싸면 차액을 저에게 돌려주나요?"
+   },
+   {
+    "sentence": "同样的相机，两家店的___竟然有五百块。",
+    "answer": "差价",
+    "accepted_answers": [
+     "差价",
+     "价差"
+    ],
+    "translation": "똑같은 카메라인데 두 가게의 가격 차이가 무려 500위안이에요."
+   },
+   {
+    "sentence": "有人买了演唱会门票再高价卖出去，赚___。",
+    "answer": "差价",
+    "accepted_answers": [
+     "差价",
+     "价差"
+    ],
+    "translation": "콘서트 표를 산 다음 비싸게 되팔아 차액을 버는 사람이 있어요."
+   },
+   {
+    "sentence": "昨天刚买就降价了，商店答应退我___。",
+    "answer": "差价",
+    "accepted_answers": [
+     "差价",
+     "差额"
+    ],
+    "translation": "어제 사자마자 가격이 내렸는데 가게에서 차액을 돌려주기로 했어요."
+   }
+  ],
+  "compose": {
+   "prompt": "항공사 직원에게 아침 비행기로 바꾸는 비용을 묻는 상황입니다. '差价'를 넣어 한 문장을 써 보세요.",
+   "model_answer": "换成早上的航班要补差价吗？"
+  }
+ },
+ {
+  "level": "B2",
+  "expression": "陡峭",
+  "sentences": [
+   {
+    "sentence": "这段台阶非常___，老人和孩子要小心。",
+    "answer": "陡峭",
+    "accepted_answers": [
+     "陡峭",
+     "陡"
+    ],
+    "translation": "이 구간의 계단은 매우 가파르니 어르신과 아이들은 조심해야 해요."
+   },
+   {
+    "sentence": "那座山有多___？我这样的新手爬得上去吗？",
+    "answer": "陡峭",
+    "accepted_answers": [
+     "陡峭",
+     "陡"
+    ],
+    "translation": "그 산은 얼마나 가팔라요? 저 같은 초보자도 올라갈 수 있어요?"
+   },
+   {
+    "sentence": "山路越来越___，我们只好抓着铁链往上爬。",
+    "answer": "陡峭",
+    "accepted_answers": [
+     "陡峭",
+     "陡"
+    ],
+    "translation": "산길이 점점 가팔라져서 우리는 쇠사슬을 잡고 올라갈 수밖에 없었어요."
+   },
+   {
+    "sentence": "他背着二十公斤的包，爬上了___的山坡。",
+    "answer": "陡峭",
+    "accepted_answers": [
+     "陡峭",
+     "陡"
+    ],
+    "translation": "그는 20킬로그램짜리 배낭을 메고 가파른 산비탈을 올랐어요."
+   },
+   {
+    "sentence": "下雪天，那条___的坡路连汽车都上不去。",
+    "answer": "陡峭",
+    "accepted_answers": [
+     "陡峭",
+     "陡"
+    ],
+    "translation": "눈 오는 날에는 그 가파른 비탈길을 자동차도 못 올라가요."
+   },
+   {
+    "sentence": "谁也没想到，___的悬崖上竟然住着一户人家。",
+    "answer": "陡峭",
+    "accepted_answers": [
+     "陡峭",
+     "险峻"
+    ],
+    "translation": "가파른 절벽 위에 한 가구가 살고 있을 줄은 아무도 생각하지 못했어요."
+   }
+  ],
+  "compose": {
+   "prompt": "산을 뛰어서 내려가려는 친구에게 주의를 주는 상황입니다. '陡峭'를 넣어 한 문장을 써 보세요.",
+   "model_answer": "下山的路很陡峭，千万别跑。"
+  }
+ },
+ {
+  "level": "B2",
+  "expression": "打卡",
+  "sentences": [
+   {
+    "sentence": "来上海的第一天，我就去外滩___了。",
+    "answer": "打卡",
+    "accepted_answers": [
+     "打卡"
+    ],
+    "translation": "상하이에 온 첫날, 저는 바로 와이탄에 가서 인증을 남겼어요."
+   },
+   {
+    "sentence": "这家咖啡馆成了年轻人___的热门地点。",
+    "answer": "打卡",
+    "accepted_answers": [
+     "打卡"
+    ],
+    "translation": "이 카페는 젊은이들이 인증하러 찾아오는 인기 장소가 됐어요."
+   },
+   {
+    "sentence": "我们一天___了六个景点，腿都快断了。",
+    "answer": "打卡",
+    "accepted_answers": [
+     "打卡"
+    ],
+    "translation": "하루에 명소 여섯 곳을 돌며 인증했더니 다리가 끊어질 것 같아요."
+   },
+   {
+    "sentence": "你不觉得只为了___去旅行很累吗？",
+    "answer": "打卡",
+    "accepted_answers": [
+     "打卡"
+    ],
+    "translation": "인증만 하려고 여행을 다니는 건 피곤하다고 생각하지 않아요?"
+   },
+   {
+    "sentence": "她喜欢没人知道的小店，不爱去网红___点。",
+    "answer": "打卡",
+    "accepted_answers": [
+     "打卡"
+    ],
+    "translation": "그녀는 아무도 모르는 작은 가게를 좋아하고, SNS 인증 명소에 가는 건 좋아하지 않아요."
+   },
+   {
+    "sentence": "电视剧播出以后，粉丝们纷纷来这条老街___。",
+    "answer": "打卡",
+    "accepted_answers": [
+     "打卡"
+    ],
+    "translation": "드라마가 방영된 뒤 팬들이 이 오래된 거리에 너도나도 인증하러 오고 있어요."
+   }
+  ],
+  "compose": {
+   "prompt": "새로 생긴 전망대에 같이 가자고 친구에게 제안하는 상황입니다. '打卡'를 넣어 한 문장을 써 보세요.",
+   "model_answer": "周末一起去新开的观景台打卡吧。"
+  }
+ },
+ {
+  "level": "B2",
+  "expression": "领略",
+  "sentences": [
+   {
+    "sentence": "坐船游江，可以___两岸的美丽风光。",
+    "answer": "领略",
+    "accepted_answers": [
+     "领略",
+     "欣赏",
+     "感受"
+    ],
+    "translation": "배를 타고 강을 유람하면 양쪽 강변의 아름다운 풍광을 음미할 수 있어요."
+   },
+   {
+    "sentence": "只有走进小巷，才能真正___这座城市的魅力。",
+    "answer": "领略",
+    "accepted_answers": [
+     "领略",
+     "感受",
+     "体会"
+    ],
+    "translation": "골목에 들어가 봐야 이 도시의 매력을 제대로 느낄 수 있어요."
+   },
+   {
+    "sentence": "你想不想亲自___一下沙漠的夜晚？",
+    "answer": "领略",
+    "accepted_answers": [
+     "领略",
+     "感受",
+     "体验"
+    ],
+    "translation": "사막의 밤을 직접 느껴 보고 싶지 않아요?"
+   },
+   {
+    "sentence": "这次旅行让我们___到了草原的辽阔。",
+    "answer": "领略",
+    "accepted_answers": [
+     "领略",
+     "感受",
+     "体会"
+    ],
+    "translation": "이번 여행에서 우리는 초원의 광활함을 느꼈어요."
+   },
+   {
+    "sentence": "听了他的演奏，我才___到古典音乐的美。",
+    "answer": "领略",
+    "accepted_answers": [
+     "领略",
+     "感受",
+     "体会"
+    ],
+    "translation": "그의 연주를 듣고서야 클래식 음악의 아름다움을 느꼈어요."
+   },
+   {
+    "sentence": "观众不用出门，就能通过这部纪录片___各地的风光。",
+    "answer": "领略",
+    "accepted_answers": [
+     "领略",
+     "感受",
+     "欣赏"
+    ],
+    "translation": "시청자는 집을 나서지 않고도 이 다큐멘터리를 통해 각지의 풍광을 음미할 수 있어요."
+   }
+  ],
+  "compose": {
+   "prompt": "외국인 친구에게 한옥에서 묵어 보라고 권하는 상황입니다. '领略'를 넣어 한 문장을 써 보세요.",
+   "model_answer": "住一晚韩屋，你就能领略韩国的传统之美。"
+  }
+ },
+ {
+  "level": "B2",
+  "expression": "人生地不熟",
+  "sentences": [
+   {
+    "sentence": "我刚到这里，___，幸好有你帮忙。",
+    "answer": "人生地不熟",
+    "accepted_answers": [
+     "人生地不熟",
+     "人地生疏"
+    ],
+    "translation": "저는 이곳에 막 와서 아는 사람도 없고 모든 것이 낯선데 도와주셔서 다행이에요."
+   },
+   {
+    "sentence": "在___的地方，晚上最好别乱走。",
+    "answer": "人生地不熟",
+    "accepted_answers": [
+     "人生地不熟",
+     "人地生疏"
+    ],
+    "translation": "아는 사람도 없고 모든 것이 낯선 곳에서는 밤에 함부로 돌아다니지 않는 게 좋아요."
+   },
+   {
+    "sentence": "我们___的，上哪儿找修车的人呢？",
+    "answer": "人生地不熟",
+    "accepted_answers": [
+     "人生地不熟"
+    ],
+    "translation": "우리는 아는 사람도 없고 모든 것이 낯선데 어디서 차 고칠 사람을 찾죠?"
+   },
+   {
+    "sentence": "虽然___，他还是很快找到了工作。",
+    "answer": "人生地不熟",
+    "accepted_answers": [
+     "人生地不熟",
+     "人地生疏"
+    ],
+    "translation": "아는 사람도 없고 모든 것이 낯설었지만 그는 그래도 금방 일자리를 찾았어요."
+   },
+   {
+    "sentence": "女儿一个人去留学，___，妈妈很不放心。",
+    "answer": "人生地不熟",
+    "accepted_answers": [
+     "人生地不熟",
+     "人地生疏"
+    ],
+    "translation": "딸이 혼자 유학을 가는데 아는 사람도 없고 모든 것이 낯설어서 엄마는 걱정이 많아요."
+   },
+   {
+    "sentence": "那年他来到北京，___，连地铁都不会坐。",
+    "answer": "人生地不熟",
+    "accepted_answers": [
+     "人生地不熟",
+     "人地生疏"
+    ],
+    "translation": "그해 그가 베이징에 왔을 때는 아는 사람도 없고 모든 것이 낯설어서 지하철도 탈 줄 몰랐어요."
+   }
+  ],
+  "compose": {
+   "prompt": "낯선 도시에 사는 친구에게 안내를 부탁하는 상황입니다. '人生地不熟'를 넣어 한 문장을 써 보세요.",
+   "model_answer": "我在这儿人生地不熟，你能带我转转吗？"
+  }
+ },
+ {
+  "level": "B2",
+  "expression": "颠簸",
+  "sentences": [
+   {
+    "sentence": "坐后排会更___吗？我怕晕车。",
+    "answer": "颠簸",
+    "accepted_answers": [
+     "颠簸",
+     "颠"
+    ],
+    "translation": "뒷자리에 앉으면 더 덜컹거려요? 차멀미할까 봐 걱정돼요."
+   },
+   {
+    "sentence": "前方有气流，飞机会有些___，请系好安全带。",
+    "answer": "颠簸",
+    "accepted_answers": [
+     "颠簸",
+     "摇晃",
+     "晃动"
+    ],
+    "translation": "앞쪽에 난기류가 있어 비행기가 다소 흔들릴 수 있으니 안전벨트를 매 주세요."
+   },
+   {
+    "sentence": "船在海上___了一整夜，谁也没睡好。",
+    "answer": "颠簸",
+    "accepted_answers": [
+     "颠簸",
+     "摇晃"
+    ],
+    "translation": "배가 바다에서 밤새도록 흔들려서 아무도 잠을 제대로 못 잤어요."
+   },
+   {
+    "sentence": "吉普车在沙漠里___着前进，大家又怕又兴奋。",
+    "answer": "颠簸",
+    "accepted_answers": [
+     "颠簸",
+     "摇晃"
+    ],
+    "translation": "지프차가 사막에서 덜컹거리며 나아가자 다들 무서우면서도 신났어요."
+   },
+   {
+    "sentence": "经过八个小时的___，我们终于到了山顶的村子。",
+    "answer": "颠簸",
+    "accepted_answers": [
+     "颠簸"
+    ],
+    "translation": "여덟 시간을 덜컹거리며 달린 끝에 우리는 마침내 산꼭대기 마을에 도착했어요."
+   },
+   {
+    "sentence": "这条路修好以后，再也不___了。",
+    "answer": "颠簸",
+    "accepted_answers": [
+     "颠簸",
+     "颠"
+    ],
+    "translation": "이 길은 보수된 뒤로 더 이상 덜컹거리지 않아요."
+   }
+  ],
+  "compose": {
+   "prompt": "작은 배를 타고 섬에 다녀온 경험을 친구에게 이야기하는 상황입니다. '颠簸'를 넣어 한 문장을 써 보세요.",
+   "model_answer": "船颠簸得很厉害，好几个人都吐了。"
+  }
+ },
+ {
+  "level": "B2",
+  "expression": "风土人情",
+  "sentences": [
+   {
+    "sentence": "我旅行不只看风景，更想了解当地的___。",
+    "answer": "风土人情",
+    "accepted_answers": [
+     "风土人情",
+     "风俗习惯"
+    ],
+    "translation": "저는 여행할 때 풍경만 보는 게 아니라 그 고장의 풍속과 정서를 더 알고 싶어요."
+   },
+   {
+    "sentence": "想体验这里的___，有什么好办法吗？",
+    "answer": "风土人情",
+    "accepted_answers": [
+     "风土人情"
+    ],
+    "translation": "이곳의 풍속과 정서를 체험하고 싶은데 좋은 방법이 있을까요?"
+   },
+   {
+    "sentence": "这本书介绍了云南各地的___。",
+    "answer": "风土人情",
+    "accepted_answers": [
+     "风土人情",
+     "风俗习惯"
+    ],
+    "translation": "이 책은 윈난 각지의 풍속과 정서를 소개해요."
+   },
+   {
+    "sentence": "在火车上，一位老人给我们讲草原上的___。",
+    "answer": "风土人情",
+    "accepted_answers": [
+     "风土人情",
+     "风俗习惯"
+    ],
+    "translation": "기차에서 한 노인이 우리에게 초원의 풍속과 정서를 이야기해 줬어요."
+   },
+   {
+    "sentence": "她用十年时间，拍下了沿海渔村的___。",
+    "answer": "风土人情",
+    "accepted_answers": [
+     "风土人情"
+    ],
+    "translation": "그녀는 10년에 걸쳐 바닷가 어촌의 풍속과 정서를 사진에 담았어요."
+   },
+   {
+    "sentence": "他的小说里有浓浓的南方___，读起来很亲切。",
+    "answer": "风土人情",
+    "accepted_answers": [
+     "风土人情"
+    ],
+    "translation": "그의 소설에는 남쪽 지방의 풍속과 정서가 짙게 배어 있어서 읽으면 친근해요."
+   }
+  ],
+  "compose": {
+   "prompt": "대도시보다 시골 마을 여행을 추천하는 이유를 말하는 상황입니다. '风土人情'을 넣어 한 문장을 써 보세요.",
+   "model_answer": "在村子里住几天，才能感受到当地的风土人情。"
+  }
+ },
+ {
+  "level": "B2",
+  "expression": "淳朴",
+  "sentences": [
+   {
+    "sentence": "山里的人特别___，见到陌生人也会打招呼。",
+    "answer": "淳朴",
+    "accepted_answers": [
+     "淳朴",
+     "纯朴",
+     "朴实"
+    ],
+    "translation": "산골 사람들은 아주 순박해서 낯선 사람을 봐도 인사를 해요."
+   },
+   {
+    "sentence": "村民们___又热情，非要留我们吃饭。",
+    "answer": "淳朴",
+    "accepted_answers": [
+     "淳朴",
+     "纯朴",
+     "朴实"
+    ],
+    "translation": "마을 사람들은 순박하고 정이 많아서 우리에게 꼭 밥을 먹고 가라고 했어요."
+   },
+   {
+    "sentence": "那里民风___，晚上睡觉都不用锁门。",
+    "answer": "淳朴",
+    "accepted_answers": [
+     "淳朴",
+     "纯朴",
+     "朴实"
+    ],
+    "translation": "그곳은 인심이 순박해서 밤에 잘 때도 문을 잠글 필요가 없어요."
+   },
+   {
+    "sentence": "旅游开发以后，小镇的人还会那么___吗？",
+    "answer": "淳朴",
+    "accepted_answers": [
+     "淳朴",
+     "纯朴",
+     "朴实"
+    ],
+    "translation": "관광지로 개발된 뒤에도 작은 마을 사람들은 여전히 그렇게 순박할까요?"
+   },
+   {
+    "sentence": "他虽然成了明星，性格还是像以前一样___。",
+    "answer": "淳朴",
+    "accepted_answers": [
+     "淳朴",
+     "纯朴",
+     "朴实"
+    ],
+    "translation": "그는 스타가 됐지만 성격은 여전히 예전처럼 순박해요."
+   },
+   {
+    "sentence": "孩子们___的笑容，给老师留下了很深的印象。",
+    "answer": "淳朴",
+    "accepted_answers": [
+     "淳朴",
+     "纯朴",
+     "朴实"
+    ],
+    "translation": "아이들의 순박한 미소는 선생님에게 깊은 인상을 남겼어요."
+   }
+  ],
+  "compose": {
+   "prompt": "여행 중에 묵은 시골 마을의 인상을 말하는 상황입니다. '淳朴'를 넣어 한 문장을 써 보세요.",
+   "model_answer": "那个村子不大，但人们很淳朴。"
+  }
+ },
+ {
+  "level": "B2",
+  "expression": "向导",
+  "sentences": [
+   {
+    "sentence": "没有___，千万不要自己进沙漠。",
+    "answer": "向导",
+    "accepted_answers": [
+     "向导"
+    ],
+    "translation": "길 안내인 없이는 절대로 혼자 사막에 들어가지 마세요."
+   },
+   {
+    "sentence": "您对这里这么熟，能给我们当一天___吗？",
+    "answer": "向导",
+    "accepted_answers": [
+     "向导",
+     "导游"
+    ],
+    "translation": "이곳을 이렇게 잘 아시니 하루만 저희 길 안내인이 되어 주실 수 있을까요?"
+   },
+   {
+    "sentence": "我们请了一位当地牧民做___，骑马穿过了草原。",
+    "answer": "向导",
+    "accepted_answers": [
+     "向导"
+    ],
+    "translation": "우리는 현지 유목민을 길 안내인으로 삼아 말을 타고 초원을 지났어요."
+   },
+   {
+    "sentence": "___提醒我们，天黑之前必须下山。",
+    "answer": "向导",
+    "accepted_answers": [
+     "向导",
+     "导游"
+    ],
+    "translation": "길 안내인이 우리에게 어두워지기 전에 꼭 산을 내려가야 한다고 일러 줬어요."
+   },
+   {
+    "sentence": "雾太大了，连在山里长大的___也迷了路。",
+    "answer": "向导",
+    "accepted_answers": [
+     "向导"
+    ],
+    "translation": "안개가 너무 짙어서 산에서 자란 길 안내인조차 길을 잃었어요."
+   },
+   {
+    "sentence": "探险队的___是个猎人，山里的每条路他都认识。",
+    "answer": "向导",
+    "accepted_answers": [
+     "向导"
+    ],
+    "translation": "탐험대의 길 안내인은 사냥꾼인데 산속의 모든 길을 알고 있어요."
+   }
+  ],
+  "compose": {
+   "prompt": "산악 트레킹을 준비하면서 여행사에 비용을 묻는 상황입니다. '向导'를 넣어 한 문장을 써 보세요.",
+   "model_answer": "请一位会英语的向导，一天多少钱？"
+  }
+ },
+ {
+  "level": "B2",
+  "expression": "随身携带",
+  "sentences": [
+   {
+    "sentence": "贵重物品请___，不要放在大行李里。",
+    "answer": "随身携带",
+    "accepted_answers": [
+     "随身携带",
+     "随身带好",
+     "随身带着"
+    ],
+    "translation": "귀중품은 몸에 지니시고 큰 짐에 넣지 마세요."
+   },
+   {
+    "sentence": "每位旅客可以___多少液体？",
+    "answer": "随身携带",
+    "accepted_answers": [
+     "随身携带",
+     "携带",
+     "随身带"
+    ],
+    "translation": "승객 한 명이 액체를 얼마나 휴대할 수 있어요?"
+   },
+   {
+    "sentence": "充电宝必须___，不能托运。",
+    "answer": "随身携带",
+    "accepted_answers": [
+     "随身携带",
+     "随身带",
+     "随身带着"
+    ],
+    "translation": "보조 배터리는 반드시 휴대해야 하고 짐으로 부칠 수 없어요."
+   },
+   {
+    "sentence": "他有心脏病，出门时药一定要___。",
+    "answer": "随身携带",
+    "accepted_answers": [
+     "随身携带",
+     "随身带着",
+     "带在身上"
+    ],
+    "translation": "그는 심장병이 있어서 외출할 때 약을 꼭 몸에 지녀야 해요."
+   },
+   {
+    "sentence": "这种相机又小又轻，很适合___。",
+    "answer": "随身携带",
+    "accepted_answers": [
+     "随身携带",
+     "携带"
+    ],
+    "translation": "이런 카메라는 작고 가벼워서 휴대하기 아주 좋아요."
+   },
+   {
+    "sentence": "作家总是___一个本子，想到什么就写下来。",
+    "answer": "随身携带",
+    "accepted_answers": [
+     "随身携带",
+     "随身带着",
+     "带着"
+    ],
+    "translation": "작가는 항상 수첩을 몸에 지니고 다니며 뭐든 떠오르면 적어요."
+   }
+  ],
+  "compose": {
+   "prompt": "사람이 많은 시장에 가는 동생에게 지갑을 조심하라고 하는 상황입니다. '随身携带'를 넣어 한 문장을 써 보세요.",
+   "model_answer": "那里小偷多，钱包一定要随身携带。"
+  }
+ },
+ {
+  "level": "B2",
+  "expression": "启程",
+  "sentences": [
+   {
+    "sentence": "天还没亮，他们就___了。",
+    "answer": "启程",
+    "accepted_answers": [
+     "启程",
+     "出发",
+     "动身",
+     "上路"
+    ],
+    "translation": "날이 밝기도 전에 그들은 길을 떠났어요."
+   },
+   {
+    "sentence": "您打算什么时候___去敦煌？",
+    "answer": "启程",
+    "accepted_answers": [
+     "启程",
+     "出发",
+     "动身"
+    ],
+    "translation": "언제 둔황으로 길을 떠나실 계획이에요?"
+   },
+   {
+    "sentence": "行李都收拾好了，随时可以___。",
+    "answer": "启程",
+    "accepted_answers": [
+     "启程",
+     "出发",
+     "动身",
+     "上路"
+    ],
+    "translation": "짐은 다 쌌으니 언제든 길을 떠날 수 있어요."
+   },
+   {
+    "sentence": "___之前，奶奶往我包里塞了一袋水果。",
+    "answer": "启程",
+    "accepted_answers": [
+     "启程",
+     "出发",
+     "动身",
+     "上路"
+    ],
+    "translation": "길을 떠나기 전에 할머니가 제 가방에 과일 한 봉지를 넣어 주셨어요."
+   },
+   {
+    "sentence": "代表团将于下周一___回国。",
+    "answer": "启程",
+    "accepted_answers": [
+     "启程",
+     "出发",
+     "动身"
+    ],
+    "translation": "대표단은 다음 주 월요일에 귀국길에 오를 예정이에요."
+   },
+   {
+    "sentence": "他们告别了家人，___前往非洲做志愿者。",
+    "answer": "启程",
+    "accepted_answers": [
+     "启程",
+     "出发",
+     "动身"
+    ],
+    "translation": "그들은 가족과 작별하고 자원봉사를 하러 아프리카로 길을 떠났어요."
+   }
+  ],
+  "compose": {
+   "prompt": "여행 중에 만난 친구에게 내일 떠난다고 알리는 상황입니다. '启程'을 넣어 한 문장을 써 보세요.",
+   "model_answer": "我们明天吃完早饭就启程。"
+  }
+ },
+ {
+  "level": "B2",
+  "expression": "原汁原味",
+  "sentences": [
+   {
+    "sentence": "想吃___的川菜，就得去老城区的小馆子。",
+    "answer": "原汁原味",
+    "accepted_answers": [
+     "原汁原味",
+     "地道",
+     "正宗"
+    ],
+    "translation": "본래의 맛 그대로인 쓰촨 요리를 먹으려면 구시가지의 작은 식당에 가야 해요."
+   },
+   {
+    "sentence": "在这里能看到___的京剧演出吗？",
+    "answer": "原汁原味",
+    "accepted_answers": [
+     "原汁原味",
+     "地道",
+     "正宗"
+    ],
+    "translation": "여기서 본래의 멋을 그대로 살린 경극 공연을 볼 수 있어요?"
+   },
+   {
+    "sentence": "古镇保留了___的老街，没有一家连锁店。",
+    "answer": "原汁原味",
+    "accepted_answers": [
+     "原汁原味"
+    ],
+    "translation": "옛 마을은 오래된 거리를 본래의 멋 그대로 보존해서 체인점이 하나도 없어요."
+   },
+   {
+    "sentence": "村里的婚礼___，跟一百年前几乎一样。",
+    "answer": "原汁原味",
+    "accepted_answers": [
+     "原汁原味"
+    ],
+    "translation": "마을의 결혼식은 본래의 멋 그대로여서 100년 전과 거의 똑같아요."
+   },
+   {
+    "sentence": "这条鱼只放了一点儿盐，吃的就是___。",
+    "answer": "原汁原味",
+    "accepted_answers": [
+     "原汁原味",
+     "原味"
+    ],
+    "translation": "이 생선은 소금만 조금 넣어 본래의 맛 그대로 먹는 거예요."
+   },
+   {
+    "sentence": "这部小说翻译得非常好，读起来___。",
+    "answer": "原汁原味",
+    "accepted_answers": [
+     "原汁原味"
+    ],
+    "translation": "이 소설은 번역이 아주 훌륭해서 읽어 보면 원작의 맛이 그대로 살아 있어요."
+   }
+  ],
+  "compose": {
+   "prompt": "외국인 친구에게 전통 시장에 가 보라고 권하는 상황입니다. '原汁原味'를 넣어 한 문장을 써 보세요.",
+   "model_answer": "在传统市场，你能吃到原汁原味的韩国小吃。"
+  }
+ },
+ {
+  "level": "B2",
+  "expression": "眺望",
+  "sentences": [
+   {
+    "sentence": "从这个阳台能___对面的小岛吗？",
+    "answer": "眺望",
+    "accepted_answers": [
+     "眺望",
+     "远望",
+     "遥望"
+    ],
+    "translation": "이 발코니에서 맞은편의 작은 섬을 멀리 바라볼 수 있어요?"
+   },
+   {
+    "sentence": "她常常坐在窗前___大海。",
+    "answer": "眺望",
+    "accepted_answers": [
+     "眺望",
+     "远望",
+     "遥望"
+    ],
+    "translation": "그녀는 자주 창가에 앉아 바다를 멀리 바라봐요."
+   },
+   {
+    "sentence": "在塔上___远处的雪山，心情格外平静。",
+    "answer": "眺望",
+    "accepted_answers": [
+     "眺望",
+     "远望",
+     "遥望"
+    ],
+    "translation": "탑 위에서 먼 곳의 설산을 바라보니 마음이 유난히 평온해요."
+   },
+   {
+    "sentence": "爬到一半，我们停下来___山下的田野。",
+    "answer": "眺望",
+    "accepted_answers": [
+     "眺望",
+     "远望"
+    ],
+    "translation": "절반쯤 오른 뒤 우리는 멈춰 서서 산 아래 들판을 멀리 바라봤어요."
+   },
+   {
+    "sentence": "老船长站在船头，___着远方的灯塔。",
+    "answer": "眺望",
+    "accepted_answers": [
+     "眺望",
+     "遥望",
+     "远望"
+    ],
+    "translation": "늙은 선장이 뱃머리에 서서 먼 곳의 등대를 바라보고 있어요."
+   },
+   {
+    "sentence": "站在山顶___，整座城市都变小了。",
+    "answer": "眺望",
+    "accepted_answers": [
+     "眺望",
+     "远望"
+    ],
+    "translation": "산꼭대기에 서서 멀리 바라보니 도시 전체가 작아 보여요."
+   }
+  ],
+  "compose": {
+   "prompt": "묵고 있는 호텔 방의 전망을 가족에게 소개하는 상황입니다. '眺望'을 넣어 한 문장을 써 보세요.",
+   "model_answer": "从房间的阳台可以眺望整个海湾。"
+  }
+ },
+ {
+  "level": "B2",
+  "expression": "说走就走",
+  "sentences": [
+   {
+    "sentence": "我一直想来一次___的旅行。",
+    "answer": "说走就走",
+    "accepted_answers": [
+     "说走就走"
+    ],
+    "translation": "저는 마음먹으면 바로 훌쩍 떠나는 여행을 늘 해 보고 싶었어요."
+   },
+   {
+    "sentence": "他___，当天晚上就买了去三亚的机票。",
+    "answer": "说走就走",
+    "accepted_answers": [
+     "说走就走"
+    ],
+    "translation": "그는 마음먹자마자 훌쩍 떠나기로 하고 그날 밤 바로 싼야행 비행기표를 샀어요."
+   },
+   {
+    "sentence": "有了孩子以后，就不能___了。",
+    "answer": "说走就走",
+    "accepted_answers": [
+     "说走就走"
+    ],
+    "translation": "아이가 생긴 뒤로는 마음먹는다고 바로 훌쩍 떠날 수 없게 됐어요."
+   },
+   {
+    "sentence": "年轻就是好，背上包就能___。",
+    "answer": "说走就走",
+    "accepted_answers": [
+     "说走就走"
+    ],
+    "translation": "젊은 게 좋긴 좋네요. 배낭만 메면 바로 훌쩍 떠날 수 있으니까요."
+   },
+   {
+    "sentence": "她羡慕那些___的人，自己却总是犹豫。",
+    "answer": "说走就走",
+    "accepted_answers": [
+     "说走就走"
+    ],
+    "translation": "그녀는 마음먹으면 바로 훌쩍 떠나는 사람들을 부러워하지만 정작 자신은 늘 망설여요."
+   },
+   {
+    "sentence": "你怎么___，也不跟我打个招呼？",
+    "answer": "说走就走",
+    "accepted_answers": [
+     "说走就走"
+    ],
+    "translation": "어떻게 저한테 인사 한마디 없이 바로 훌쩍 떠나 버려요?"
+   }
+  ],
+  "compose": {
+   "prompt": "주말에 갑자기 바다가 보고 싶어 친구를 설득하는 상황입니다. '说走就走'를 넣어 한 문장을 써 보세요.",
+   "model_answer": "别想太多了，咱们说走就走！"
+  }
+ },
+ {
+  "level": "B2",
+  "expression": "尽收眼底",
+  "sentences": [
+   {
+    "sentence": "登上塔顶，全城的景色___。",
+    "answer": "尽收眼底",
+    "accepted_answers": [
+     "尽收眼底",
+     "一览无余",
+     "一览无遗"
+    ],
+    "translation": "탑 꼭대기에 오르면 도시 전체의 경치가 한눈에 들어와요."
+   },
+   {
+    "sentence": "从缆车上往下看，整片森林___。",
+    "answer": "尽收眼底",
+    "accepted_answers": [
+     "尽收眼底",
+     "一览无余",
+     "一览无遗"
+    ],
+    "translation": "케이블카에서 내려다보면 숲 전체가 한눈에 들어와요."
+   },
+   {
+    "sentence": "在哪儿能把长江两岸的风景___？",
+    "answer": "尽收眼底",
+    "accepted_answers": [
+     "尽收眼底"
+    ],
+    "translation": "어디에서 창장강 양쪽 기슭의 풍경을 한눈에 담을 수 있어요?"
+   },
+   {
+    "sentence": "这个房间位置极好，海湾的夜景___。",
+    "answer": "尽收眼底",
+    "accepted_answers": [
+     "尽收眼底",
+     "一览无余",
+     "一览无遗"
+    ],
+    "translation": "이 방은 위치가 아주 좋아서 만의 야경이 한눈에 들어와요."
+   },
+   {
+    "sentence": "他坐在看台最高处，全场比赛___。",
+    "answer": "尽收眼底",
+    "accepted_answers": [
+     "尽收眼底",
+     "一览无余",
+     "一览无遗"
+    ],
+    "translation": "그는 관중석 가장 높은 곳에 앉아 있어서 경기 전체가 한눈에 들어와요."
+   },
+   {
+    "sentence": "天气晴朗的时候，连几十公里外的岛都能___。",
+    "answer": "尽收眼底",
+    "accepted_answers": [
+     "尽收眼底"
+    ],
+    "translation": "날씨가 맑을 때는 수십 킬로미터 밖의 섬까지 한눈에 들어와요."
+   }
+  ],
+  "compose": {
+   "prompt": "외국인 친구에게 서울의 전망대를 소개하는 상황입니다. '尽收眼底'를 넣어 한 문장을 써 보세요.",
+   "model_answer": "站在观景台上，首尔的美景尽收眼底。"
+  }
+ },
+ {
+  "level": "B2",
+  "expression": "满载而归",
+  "sentences": [
+   {
+    "sentence": "在海鲜市场逛了一上午，我们___。",
+    "answer": "满载而归",
+    "accepted_answers": [
+     "满载而归"
+    ],
+    "translation": "해산물 시장을 오전 내내 돌아다닌 끝에 우리는 한가득 사서 돌아왔어요."
+   },
+   {
+    "sentence": "祝大家旅途愉快，___！",
+    "answer": "满载而归",
+    "accepted_answers": [
+     "满载而归"
+    ],
+    "translation": "여러분, 즐거운 여행 하시고 한가득 얻어 돌아오세요!"
+   },
+   {
+    "sentence": "妈妈每次去国外都___，行李箱都关不上。",
+    "answer": "满载而归",
+    "accepted_answers": [
+     "满载而归"
+    ],
+    "translation": "엄마는 외국에 갈 때마다 트렁크가 안 닫힐 만큼 한가득 사서 돌아오세요."
+   },
+   {
+    "sentence": "渔民们一大早出海，傍晚___。",
+    "answer": "满载而归",
+    "accepted_answers": [
+     "满载而归"
+    ],
+    "translation": "어민들은 이른 아침에 바다로 나가 저녁 무렵 한가득 싣고 돌아와요."
+   },
+   {
+    "sentence": "本来想___，没想到一条鱼都没钓到。",
+    "answer": "满载而归",
+    "accepted_answers": [
+     "满载而归"
+    ],
+    "translation": "원래는 한가득 잡아 돌아올 생각이었는데 한 마리도 못 낚을 줄은 몰랐어요."
+   },
+   {
+    "sentence": "你们这次去广州参加展会，是不是___啊？",
+    "answer": "满载而归",
+    "accepted_answers": [
+     "满载而归"
+    ],
+    "translation": "이번에 광저우 박람회에 가서 한가득 얻어 돌아온 거 아니에요?"
+   }
+  ],
+  "compose": {
+   "prompt": "벼룩시장에서 물건을 많이 사 온 날 가족에게 자랑하는 상황입니다. '满载而归'를 넣어 한 문장을 써 보세요.",
+   "model_answer": "今天的跳蚤市场真不错，我满载而归！"
+  }
+ }
+]

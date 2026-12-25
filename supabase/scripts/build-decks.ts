@@ -1,14 +1,18 @@
-// 기본 덱 만들기: supabase/decks/<언어>.txt(사람이 쓴 표현·뜻) → <언어>.json(예문 추가) → 마이그레이션 SQL
-//   deno run -A --config supabase/functions/capture/deno.json --env-file=supabase/functions/.env supabase/scripts/build-decks.ts gen
-//   (gen 자리에 review를 넣으면 문장을 하나씩 검토해 틀린 것을 지운다. 그 뒤 gen을 다시 돌리면 빈 만큼 채운다)
-//   deno run -A --config supabase/functions/capture/deno.json supabase/scripts/build-decks.ts check | sql <출력 파일>
-//   gen은 문장이 6개인 표현은 건너뛴다. 다시 만들려면 json에서 그 문장이나 항목을 지운다
+// 기본 덱 만들기: supabase/decks의 txt(표현·뜻)와 json(예문) → 검사 → 마이그레이션 SQL
+//   deno run -A --config supabase/functions/capture/deno.json supabase/scripts/build-decks.ts <명령>
+//     words <언어>              표현만 검사 (개수, 품사 섞기, 주제끼리 중복, 읽기, 성)
+//     check [언어] [덱]         표현과 예문을 모두 검사. 문제가 있으면 종료 코드 1
+//     sql <언어> <출력 파일>    마이그레이션 만들기. 검사를 통과해야 쓴다
+//   파일: 주제 없는 덱은 decks/<언어>.txt·json, 주제 덱은 decks/<언어>/<주제>.txt·json
+//   txt 한 줄: 품사|표현|뜻|(ja·zh 읽기, es·fr 명사 성)|(ja 활용, fr 관사를 직접 정할 때)
+//   json: [{level, expression, sentences: 6개, compose}]. 뜻과 품사는 txt에서 읽는다
 //   표현마다 문장 6개: 첫 문장은 '저장한 문장' 자리, 나머지 5개는 익숙해진 뒤 나오는 새 문장
-import { claudeFromEnv } from "../functions/_shared/anthropic.ts";
-import { acceptedWithReading, hasHan, looseKey } from "../functions/_shared/text.ts";
+//   내용은 Claude Code 세션에서 만들고 다른 에이전트가 검토했다 (docs/onboarding-topics.md §4.4)
+import { acceptedWithReading, hasHan, looseKey, normalizeExpression } from "../functions/_shared/text.ts";
 import * as qi from "../functions/_shared/prompts/quiz_items_v2.ts";
 
-const LANGS = ["en", "es", "ja", "zh"];
+const LANGS = ["en", "es", "fr", "ja", "zh"];
+const TOPICS = ["daily", "travel", "work", "media", "exam"];
 const LEVELS = ["A1", "A2", "B1", "B2"];
 const SENTENCES = 6;
 const DIR = new URL("../decks/", import.meta.url).pathname;
@@ -24,6 +28,7 @@ const POS: Record<string, string> = {
 
 interface Word {
   lang: string;
+  topic: string;
   level: string;
   position: number;
   expression: string;
@@ -38,39 +43,56 @@ interface Card extends Word {
   compose: { prompt: string; model_answer: string };
 }
 
-function parse(lang: string): Word[] {
+const path = (lang: string, topic: string) => `${DIR}${topic === "general" ? lang : `${lang}/${topic}`}`;
+
+/** 프랑스어 관사: 모음과 묵음 h 앞은 l'. 유음 h(le héros)는 txt에 직접 적는다 */
+function frenchArticle(expression: string, gender: string): string {
+  return /^[aeiouh]/.test(looseKey(expression)) ? "l'" : gender === "m" ? "le" : "la";
+}
+
+const EL_FEMININE = new Set(["agua", "hambre", "arma", "área", "aula", "alma", "águila", "ala", "ancla", "habla"]);
+
+function parse(lang: string, topic: string): Word[] {
   const out: Word[] = [];
   let level = "";
   let position = 0;
-  for (const line of Deno.readTextFileSync(`${DIR}${lang}.txt`).split("\n")) {
+  for (const line of Deno.readTextFileSync(`${path(lang, topic)}.txt`).split("\n")) {
     if (line.startsWith("## ")) {
       level = line.slice(3).trim();
       position = 0;
     } else if (line.trim() && !line.startsWith("#")) {
       const [p, expression, meaning, x, y] = line.split("|").map((s) => s.trim());
-      if (!POS[p] || !expression || !meaning) throw new Error(`${lang}: ${line}`);
+      if (!POS[p] || !expression || !meaning) throw new Error(`${lang}/${topic}: ${line}`);
       const grammar: Record<string, string> = {};
       if (lang === "es" && x) {
         grammar.gender = x;
         // 강세 있는 a로 시작하는 여성 명사는 el을 쓴다
-        grammar.article = x === "m" || expression === "agua" ? "el" : "la";
+        grammar.article = x === "m" || EL_FEMININE.has(expression) ? "el" : "la";
+      }
+      if (lang === "fr" && p === "n" && x) {
+        grammar.gender = x;
+        grammar.article = y || frenchArticle(expression, x);
       }
       if (lang === "ja" && y) grammar[p === "v" ? "verb_class" : "adj_class"] = y;
       out.push({
         lang,
+        topic,
         level,
         position: position++,
         expression,
         meaning,
         pos: POS[p],
         kind: p === "p" ? "phrase" : p === "i" ? "idiom" : "word",
-        reading: lang === "ja" || lang === "zh" ? x : null,
+        reading: lang === "ja" || lang === "zh" ? x || null : null,
         grammar,
       });
     }
   }
   return out;
 }
+
+/** 첫 글자가 바뀌는 불규칙 동사 */
+const IRREGULAR = new Set(["tenir à", "ir", "ser", "haber", "go", "be", "aller", "s'en aller", "être", "avoir"]);
 
 /** 자동 검사 — 이상한 문장이면 이유, 괜찮으면 null */
 function problem(w: Word, c: qi.Cloze): string | null {
@@ -88,184 +110,137 @@ function problem(w: Word, c: qi.Cloze): string | null {
     if (!chars.some((ch) => c.answer.includes(ch))) return "정답이 표현과 다름";
   } else if (w.kind === "word") {
     // 불규칙 활용은 첫 글자만 같을 때가 많아 1글자만 본다. 재귀동사는 me quejo처럼 앞에 말이 붙는다
-    const first = looseKey(w.expression)[0];
-    if (!c.answer.split(/\s+/).some((x) => looseKey(x)[0] === first) && w.expression !== "ir") {
+    // 프랑스어는 s'appeler → m'appelle, l'eau처럼 앞말이 아포스트로피로 붙는다
+    const first = looseKey(w.expression.replace(/^(se |s['’])/, ""))[0];
+    if (!c.answer.split(/[\s'’]+/).some((x) => looseKey(x)[0] === first) && !IRREGULAR.has(w.expression)) {
       return "정답이 표현과 다름";
     }
   } else {
     const words = w.expression.split(/\s+/).map((x) => looseKey(x).slice(0, 2)).filter((x) => x.length > 1);
-    if (!words.some((x) => answer.includes(x))) return "정답이 표현과 다름";
+    if (!words.some((x) => answer.includes(x)) && !IRREGULAR.has(w.expression)) return "정답이 표현과 다름";
   }
   return null;
 }
 
-function load(lang: string): Card[] {
-  try {
-    return JSON.parse(Deno.readTextFileSync(`${DIR}${lang}.json`));
-  } catch {
-    return [];
-  }
-}
-const id = (w: Word) => `${w.level}|${w.expression}`;
+const id = (w: { level: string; expression: string }) => `${w.level}|${w.expression}`;
 
-/** txt의 순서·뜻에 json의 문장을 붙인다. 문장이 없는 표현은 빠짐 */
-function cards(lang: string): Card[] {
-  const have = new Map(load(lang).map((c) => [id(c), c]));
-  return parse(lang).flatMap((w) => {
-    const c = have.get(id(w));
-    return c ? [{ ...w, sentences: c.sentences.filter((s) => !problem(w, s)), compose: c.compose }] : [];
+/** txt의 순서·뜻에 json의 문장을 붙인다. 문장이 없는 표현은 빈 채로 */
+function cards(lang: string, topic: string): Card[] {
+  const json: Pick<Card, "level" | "expression" | "sentences" | "compose">[] = JSON.parse(
+    Deno.readTextFileSync(`${path(lang, topic)}.json`),
+  );
+  const have = new Map(json.map((c) => [id(c), c]));
+  const none = { sentences: [], compose: { prompt: "", model_answer: "" } };
+  return parse(lang, topic).map((w) => {
+    const c = have.get(id(w)) ?? none;
+    return { ...w, sentences: c.sentences, compose: c.compose };
   });
 }
 
-async function gen() {
-  const claude = claudeFromEnv();
-  const jobs: { lang: string; level: string; words: Word[] }[] = [];
-  const done: Record<string, Card[]> = {};
-  for (const lang of LANGS) {
-    done[lang] = cards(lang);
-    const have = new Set(done[lang].filter((c) => c.sentences.length === SENTENCES).map(id));
-    for (const level of LEVELS) {
-      const todo = parse(lang).filter((w) => w.level === level && !have.has(id(w)));
-      for (let i = 0; i < todo.length; i += 3) jobs.push({ lang, level, words: todo.slice(i, i + 3) });
+/** 표현 목록의 문제. seen은 같은 언어의 다른 주제 덱에서 이미 나온 표현 */
+function wordProblems(words: Word[], seen: Map<string, string>): string[] {
+  const out: string[] = [];
+  const { lang, topic } = words[0] ?? { lang: "?", topic: "?" };
+  const at = (w: Word) => `${lang}/${topic} ${id(w)}`;
+  for (const level of LEVELS) {
+    const deck = words.filter((w) => w.level === level);
+    const name = `${lang}/${topic} ${level}`;
+    const single = deck.filter((w) => w.kind === "word").length;
+    if (deck.length !== 30) out.push(`${name}: ${deck.length}개 (30개여야 함)`);
+    if (single < 10) out.push(`${name}: 단어 ${single}개 (10개 이상)`);
+    if (deck.length - single < 5) out.push(`${name}: 어구·숙어 ${deck.length - single}개 (5개 이상)`);
+    // 주제를 여러 개 고르면 앞쪽만 뽑히니 앞 6개에 품사를 섞는다
+    const head = deck.slice(0, 6);
+    if (topic !== "general") {
+      if (head.filter((w) => w.pos === "noun").length > 3) out.push(`${name}: 앞 6개에 명사가 3개를 넘음`);
+      if (!head.some((w) => w.kind !== "word")) out.push(`${name}: 앞 6개에 어구·숙어가 없음`);
     }
   }
-  console.log(`호출 ${jobs.length}번`);
-  const usage = { input: 0, output: 0 };
-  const save = (lang: string) =>
-    Deno.writeTextFileSync(`${DIR}${lang}.json`, JSON.stringify(done[lang], null, 1) + "\n");
-  const worker = async () => {
-    for (let job = jobs.shift(); job; job = jobs.shift()) {
-      const { lang, level, words } = job;
-      // 몇 개는 검사에서 떨어지니 넉넉히 받는다
-      const old = words.map((w) => done[lang].find((c) => id(c) === id(w)));
-      const senses = words.map((w, k) => ({
-        key: `s${k}`,
-        expression: w.expression,
-        meaning: w.meaning,
-        reading: w.reading,
-        count: SENTENCES - (old[k]?.sentences.length ?? 0) + 2,
-        previous: old[k]?.sentences.map(qi.filled) ?? [],
-      }));
-      const input = { targetLang: lang, nativeLang: "ko", level, compose: true, senses };
-      try {
-        const res = await claude({
-          system: qi.buildSystem(input),
-          content: [{ type: "text", text: qi.buildUserText(input) }],
-          schema: qi.buildSchema(true),
-          effort: "medium",
-          maxTokens: 16000,
-        });
-        // deno-lint-ignore no-explicit-any
-        const u = res.usage as any;
-        usage.input += u?.input_tokens ?? 0;
-        usage.output += u?.output_tokens ?? 0;
-        for (const o of qi.cleanOutput(res.json, senses)) {
-          const w = words[Number(o.key.slice(1))];
-          const kept = old[Number(o.key.slice(1))];
-          const seen = new Set(kept?.sentences.map(qi.filled));
-          const fresh = o.clozes.filter((c) => !problem(w, c) && !seen.has(qi.filled(c)));
-          const ok = [...(kept?.sentences ?? []), ...fresh].slice(0, SENTENCES);
-          const compose = kept?.compose ?? o.compose;
-          if (ok.length < SENTENCES || !compose) {
-            console.log("모자람", lang, id(w), ok.length, o.clozes.map((c) => problem(w, c)).filter(Boolean).join(","));
-            continue;
-          }
-          done[lang] = [...done[lang].filter((c) => id(c) !== id(w)), { ...w, sentences: ok, compose }];
-        }
-        save(lang);
-      } catch (e) {
-        console.log("실패", lang, level, words.map((w) => w.expression).join(","), String(e));
-      }
+  for (const w of words) {
+    const key = normalizeExpression(w.expression);
+    const before = seen.get(key);
+    if (before) out.push(`${at(w)}: ${before}에도 있음`);
+    else seen.set(key, `${topic} ${w.level}`);
+    if ((lang === "ja" || lang === "zh") && !w.reading) out.push(`${at(w)}: 읽기 없음`);
+    if ((lang === "es" || lang === "fr") && w.pos === "noun" && !["m", "f"].includes(w.grammar.gender)) {
+      out.push(`${at(w)}: 성 없음`);
     }
-  };
-  await Promise.all(Array.from({ length: 10 }, worker));
-  console.log("토큰", JSON.stringify(usage));
-  for (const lang of LANGS) {
-    // txt 순서로 다시 저장
-    done[lang] = cards(lang);
-    save(lang);
+    if (!/[가-힣]/.test(w.meaning)) out.push(`${at(w)}: 뜻이 한국어가 아님`);
   }
-  check();
+  return out;
 }
 
-const REVIEW_SCHEMA = {
-  type: "object",
-  additionalProperties: false,
-  required: ["bad"],
-  properties: {
-    bad: {
-      type: "array",
-      items: {
-        type: "object",
-        additionalProperties: false,
-        required: ["id", "reason"],
-        properties: { id: { type: "string" }, reason: { type: "string" } },
-      },
-    },
-  },
-};
+const MAX_WORDS: Record<string, number> = { A1: 9, A2: 14, B1: 18, B2: 22 };
+const MAX_CHARS: Record<string, number> = { A1: 18, A2: 28, B1: 38, B2: 48 };
 
-/** 문장을 검토해 틀린 것을 json에서 지운다 */
-async function review(langs: string[]) {
-  const claude = claudeFromEnv();
-  for (const lang of langs) {
-    const all = cards(lang);
-    const bad = new Set<string>();
-    const jobs: Card[][] = [];
-    for (let i = 0; i < all.length; i += 5) jobs.push(all.slice(i, i + 5));
-    const worker = async () => {
-      for (let job = jobs.shift(); job; job = jobs.shift()) {
-        const list = job.map((c) => ({
-          expression: c.expression,
-          meaning: c.meaning,
-          level: c.level,
-          sentences: c.sentences.map((s, k) => ({
-            id: `${c.level}|${c.expression}|${k}`,
-            sentence: qi.filled(s),
-            answer: s.answer,
-            translation: s.translation,
-          })),
-        }));
-        const res = await claude({
-          system:
-            `You are a strict native-speaker editor (language code: ${lang}) checking example sentences for Korean learners. Report ONLY sentences with a real error: ungrammatical or clearly unnatural sentence; the answer is not a form of the expression or is used in a different meaning from the given one; the Korean translation is wrong or missing part of the sentence. Do not report style preferences, or a sentence that is merely simple. Copy the id exactly. Give the reason in under 15 words. Return an empty list when all are fine.`,
-          content: [{ type: "text", text: JSON.stringify(list) }],
-          schema: REVIEW_SCHEMA,
-          effort: "high",
-          maxTokens: 16000,
-        });
-        for (const b of (res.json as { bad: { id: string; reason: string }[] }).bad) {
-          bad.add(b.id);
-          const s = list.flatMap((x) => x.sentences).find((x) => x.id === b.id);
-          console.log([lang, b.id, s?.sentence, s?.translation, b.reason].join("\t"));
-        }
-      }
-    };
-    await Promise.all(Array.from({ length: 8 }, worker));
-    for (const c of all) c.sentences = c.sentences.filter((_, k) => !bad.has(`${c.level}|${c.expression}|${k}`));
-    Deno.writeTextFileSync(`${DIR}${lang}.json`, JSON.stringify(all, null, 1) + "\n");
-    console.log(`== ${lang} ${bad.size}개 지움`);
-  }
+/** 길이와 관사 — GUIDE.md §2의 기준보다 조금 넉넉하게 본다. 기준이 생기기 전에 만든 덱에는 쓰지 않는다 */
+function styleProblem(c: Card, s: { sentence: string; answer: string; accepted_answers: string[] }): string | null {
+  const full = s.sentence.replace("___", s.answer);
+  const long = c.lang === "ja" || c.lang === "zh"
+    ? [...full].length > MAX_CHARS[c.level]
+    : full.split(/\s+/).length > MAX_WORDS[c.level];
+  if (long) return "난이도에 비해 긴 문장";
+  if (!s.accepted_answers.includes(s.answer)) return "accepted_answers에 정답이 없음";
+  const article = c.lang === "en" ? s.sentence.match(/\b(an?) ___/i)?.[1].toLowerCase() : null;
+  // 소리는 글자로 다 알 수 없어서 정답과 첫 글자 종류가 다른 것만 잡는다
+  const vowel = (w: string) => /^[aeiou]/i.test(w);
+  if (article && s.accepted_answers.some((a) => vowel(a) !== vowel(s.answer))) return "관사와 안 맞는 다른 답";
+  return null;
 }
 
-function check() {
-  for (const lang of LANGS) {
-    const all = cards(lang);
-    const n = LEVELS.map((l) => all.filter((c) => c.level === l && c.sentences.length === SENTENCES).length);
-    console.log(lang, n.join(" "));
-    for (const c of all) {
-      for (const s of c.sentences) {
-        const p = problem(c, s);
-        if (p) console.log("  ", p, id(c), s.sentence, s.answer);
-      }
+function cardProblems(all: Card[]): string[] {
+  const out: string[] = [];
+  for (const c of all) {
+    const at = `${c.lang}/${c.topic} ${id(c)}`;
+    if (c.sentences.length !== SENTENCES) out.push(`${at}: 문장 ${c.sentences.length}개`);
+    if (new Set(c.sentences.map((s) => looseKey(qi.filled(s)))).size !== c.sentences.length) {
+      out.push(`${at}: 같은 문장`);
+    }
+    if (!c.compose?.prompt || !c.compose?.model_answer) out.push(`${at}: 작문 문제 없음`);
+    for (const s of c.sentences) {
+      const p = s.sentence.split("___").length !== 2
+        ? "빈칸이 하나가 아님"
+        : problem(c, s) ?? (c.topic === "general" && c.lang !== "fr" ? null : styleProblem(c, s));
+      if (p) out.push(`${at}: ${p} — ${s.sentence} [${s.answer}]`);
     }
   }
+  return out;
 }
 
-function sql(path: string) {
-  const rows = LANGS.flatMap(cards).map((c) => ({
+function report(problems: string[]) {
+  for (const p of problems) console.log(p);
+  console.log(problems.length ? `문제 ${problems.length}개` : "문제 없음");
+  if (problems.length) Deno.exit(1);
+}
+
+/** 주제 덱끼리만 중복을 막는다. general과는 겹쳐도 된다 */
+function words(lang: string): string[] {
+  const seen = new Map<string, string>();
+  return TOPICS.flatMap((topic) => wordProblems(parse(lang, topic), seen));
+}
+
+function check(langs: string[], decks: string[]): string[] {
+  return langs.flatMap((lang) => {
+    const seen = new Map<string, string>();
+    return decks.flatMap((topic) => {
+      const all = cards(lang, topic);
+      return [...wordProblems(all, topic === "general" ? new Map() : seen), ...cardProblems(all)];
+    });
+  });
+}
+
+/** 프랑스어 문장부호 앞의 공백은 줄이 바뀌지 않는 공백으로 (? 하나만 다음 줄로 넘어가지 않게) */
+const frenchSpaces = (s: string) => s.replace(/ ([?!:;»])/g, "\u00a0$1").replace(/« /g, "«\u00a0");
+
+/** general은 en·es·ja·zh가 20261222130100에 이미 있어서 fr만 같이 넣는다 */
+function sql(lang: string, out: string) {
+  const decks = lang === "fr" ? ["general", ...TOPICS] : TOPICS;
+  const bad = check([lang], decks);
+  if (bad.length) return report(bad);
+  const rows = decks.flatMap((topic) => cards(lang, topic)).map((c) => ({
     lang: c.lang,
     level: c.level,
+    topic: c.topic,
     position: c.position,
     expression: c.expression,
     meaning: c.meaning,
@@ -274,7 +249,7 @@ function sql(path: string) {
     reading: c.reading,
     grammar: c.grammar,
     sentences: c.sentences.map((s) => ({
-      sentence: s.sentence,
+      sentence: c.lang === "fr" ? frenchSpaces(s.sentence) : s.sentence,
       answer: s.answer,
       accepted: [
         ...new Set([...acceptedWithReading(s.answer, [c.expression], c.reading), ...s.accepted_answers]),
@@ -283,31 +258,27 @@ function sql(path: string) {
     })),
     compose: c.compose,
   }));
-  if (rows.length !== 480 || rows.some((r) => r.sentences.length !== SENTENCES)) {
-    throw new Error(`480개가 아님: ${rows.length}`);
-  }
   const lines = rows.map((r) => JSON.stringify(r)).join(",\n");
   if (lines.includes("$deck$")) throw new Error("$deck$");
   Deno.writeTextFileSync(
-    path,
-    `-- 기본 덱 내용 (언어 4 × 레벨 4 × 30). supabase/scripts/build-decks.ts가 supabase/decks에서 만든 파일이라 손으로 고치지 않는다
-insert into public.deck_cards (lang, level, position, expression, meaning, pos, kind, reading, grammar, sentences, compose)
-select lang, level, position, expression, meaning, pos, kind, reading, grammar, sentences, compose
+    out,
+    `-- 주제별 덱 내용 (${lang}, ${rows.length}개). supabase/scripts/build-decks.ts가 supabase/decks에서 만든 파일이라 손으로 고치지 않는다
+insert into public.deck_cards (lang, level, topic, position, expression, meaning, pos, kind, reading, grammar, sentences, compose)
+select lang, level, topic, position, expression, meaning, pos, kind, reading, grammar, sentences, compose
   from jsonb_to_recordset($deck$[
 ${lines}
-]$deck$::jsonb) as x(lang text, level text, position smallint, expression text, meaning text, pos text, kind text,
+]$deck$::jsonb) as x(lang text, level text, topic text, position smallint, expression text, meaning text, pos text, kind text,
                      reading text, grammar jsonb, sentences jsonb, compose jsonb)
-on conflict (lang, level, position) do update set
+on conflict (lang, level, topic, position) do update set
   expression = excluded.expression, meaning = excluded.meaning, pos = excluded.pos, kind = excluded.kind,
   reading = excluded.reading, grammar = excluded.grammar, sentences = excluded.sentences, compose = excluded.compose;
 `,
   );
-  console.log(`${path} ${rows.length}개`);
+  console.log(`${out} ${rows.length}개`);
 }
 
-const [cmd, arg] = Deno.args;
-if (cmd === "gen") await gen();
-else if (cmd === "review") await review(arg ? [arg] : LANGS);
-else if (cmd === "check") check();
-else if (cmd === "sql" && arg) sql(arg);
-else console.log("gen | review [언어] | check | sql <파일>");
+const [cmd, lang, arg] = Deno.args;
+if (cmd === "words" && lang) report(words(lang));
+else if (cmd === "check") report(check(lang ? [lang] : LANGS, arg ? [arg] : ["general", ...TOPICS]));
+else if (cmd === "sql" && lang && arg) sql(lang, arg);
+else console.log("words <언어> | check [언어] [덱] | sql <언어> <파일>");

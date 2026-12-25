@@ -21,12 +21,12 @@ end $$;
 grant execute on all functions in schema pg_temp to authenticated, anon, service_role;
 
 -- ---------------- 내용 ----------------
-select pg_temp.check('4 languages × 4 levels × 30', (select count(*) = 16 and min(n) = 30 and max(n) = 30
-  from (select count(*) as n from public.deck_cards group by lang, level) x));
+select pg_temp.check('every language has 4 levels × 30', (select count(*) >= 16 and count(*) % 4 = 0 and min(n) = 30 and max(n) = 30
+  from (select count(*) as n from public.deck_cards where topic = 'general' group by lang, level) x));
 select pg_temp.check('every deck mixes words and idioms/phrases', (select bool_and(w >= 10 and p >= 5) from (
-  select count(*) filter (where kind = 'word') as w, count(*) filter (where kind <> 'word') as p from public.deck_cards group by lang, level) x));
+  select count(*) filter (where kind = 'word') as w, count(*) filter (where kind <> 'word') as p from public.deck_cards where topic = 'general' group by lang, level) x));
 select pg_temp.check('no duplicate expression within a language', not exists (
-  select 1 from public.deck_cards group by lang, public.normalize_expression(expression) having count(*) > 1));
+  select 1 from public.deck_cards where topic = 'general' group by lang, public.normalize_expression(expression) having count(*) > 1));
 select pg_temp.check('6 distinct sentences each, one blank, accepted has the answer', not exists (
   select 1 from public.deck_cards d
    where jsonb_array_length(d.sentences) <> 6
@@ -47,7 +47,7 @@ reset role;
 set local role authenticated;
 select pg_temp.act_as('aaaaaaaa-0000-0000-0000-000000000001');
 select pg_temp.expect_fail('deck_cards is not readable directly', 'select * from public.deck_cards');
-select pg_temp.expect_fail('unknown deck', $$select public.add_deck('fr', 'A1')$$);
+select pg_temp.expect_fail('unknown deck', $$select public.add_deck('xx', 'A1')$$);
 select pg_temp.check('list before: have 1 of 30', (select public.list_decks('es') -> 0 ->> 'have') = '1');
 select pg_temp.check('add 29 (casa already saved)', public.add_deck('es', 'A1') = 29);
 select pg_temp.check('adding again adds nothing', public.add_deck('es', 'A1') = 0);

@@ -1,0 +1,125 @@
+# 스페인어 여행 덱. 형식: 품사|표현|뜻|성(명사만 m·f)
+## A1
+p|dónde está|~은 어디에 있나요?
+n|aeropuerto|공항|m
+v|viajar|여행하다
+n|billete|(교통) 표|m
+a|cerrado|닫힌, 영업이 끝난
+p|a la izquierda|왼쪽에
+n|habitación|방, 객실|f
+v|pagar|돈을 내다
+p|a pie|걸어서
+n|maleta|여행 가방|f
+a|libre|비어 있는
+r|lejos|멀리
+n|cuenta|계산서|f
+p|para llevar|포장해서 (가져갈 것)
+v|tomar|(교통수단을) 타다
+n|baño|화장실|m
+a|abierto|열린, 영업 중인
+r|aquí|여기
+p|cómo se llega a|~에 어떻게 가나요?
+n|tren|기차|m
+v|salir|출발하다, 나가다
+n|playa|해변|f
+p|no entiendo|이해가 안 돼요
+a|turístico|관광의, 관광객이 많은
+v|visitar|방문하다, 구경하다
+n|mapa|지도|m
+p|ida y vuelta|왕복
+n|museo|박물관, 미술관|m
+p|hace sol|날씨가 맑다, 해가 나다
+v|nadar|수영하다
+## A2
+v|reservar|예약하다
+n|vuelo|항공편, 비행|m
+p|hacer cola|줄을 서다
+a|lleno|가득 찬, 만석인
+n|parada|정류장|f
+p|al lado de|~ 옆에
+v|perderse|길을 잃다
+n|pasaporte|여권|m
+p|en efectivo|현금으로
+a|incluido|포함된
+n|retraso|지연|m
+r|enfrente|맞은편에
+p|sacar fotos|사진을 찍다
+v|bajar|(차에서) 내리다
+n|llave|열쇠|f
+a|picante|매운
+v|cruzar|건너다
+n|propina|팁|f
+p|estar de vacaciones|휴가 중이다
+v|recomendar|추천하다
+n|recuerdo|기념품|m
+a|antiguo|오래된, 옛날의
+p|hacer la maleta|짐을 싸다
+n|esquina|모퉁이|f
+v|disfrutar|즐기다
+n|andén|승강장|m
+p|por aquí|이 근처에, 이쪽으로
+a|peligroso|위험한
+n|isla|섬|f
+p|buen viaje|즐거운 여행 되세요
+## B1
+v|alojarse|묵다, 숙박하다
+n|tarjeta de embarque|탑승권|f
+p|hacer escala|경유하다
+a|disponible|이용 가능한, 남아 있는
+v|cancelar|취소하다
+n|aduana|세관|f
+p|valer la pena|~할 가치가 있다
+n|seguro|보험|m
+v|recorrer|두루 돌아다니다
+a|agotado|매진된
+n|paisaje|풍경|m
+p|con vistas a|~이 보이는, ~ 전망의
+v|despegar|이륙하다
+n|temporada alta|성수기|f
+p|quedarse sin|~이 다 떨어지다
+a|impresionante|인상적인, 굉장한
+v|robar|훔치다
+n|comisaría|경찰서|f
+p|presentar una denuncia|(경찰에) 신고하다
+v|aterrizar|착륙하다
+n|carretera|도로|f
+p|al aire libre|야외에서
+a|costero|해안의, 바닷가의
+v|marearse|멀미하다, 어지럽다
+p|ir de excursión|소풍 가다, 당일 여행을 가다
+n|albergue|호스텔|m
+p|por adelantado|선불로
+n|folleto|안내 책자|m
+p|a mitad de camino|가는 도중에, 중간 지점에
+n|atasco|교통 체증|m
+## B2
+v|regatear|흥정하다, 값을 깎다
+n|itinerario|여행 일정, 경로|m
+p|con antelación|미리, 사전에
+a|abarrotado|사람들로 꽉 찬
+n|trayecto|(이동하는) 구간, 여정|m
+i|a la vuelta de la esquina|바로 가까이에, 코앞에
+v|reembolsar|환불해 주다
+n|percance|뜻밖의 작은 사고|m
+p|hacer noche|(여행 중에) 하룻밤 묵다
+a|pintoresco|그림 같은, 운치 있는
+n|escapada|짧은 여행|f
+v|extraviar|분실하다
+p|dar un rodeo|빙 돌아서 가다
+n|recargo|추가 요금|m
+v|desplazarse|이동하다
+a|recóndito|외진, 깊숙이 숨은
+n|patrimonio|(문화) 유산|m
+p|a última hora|막판에, 임박해서
+v|deambular|정처 없이 거닐다
+p|a orillas de|~ 물가에, ~ 강변에
+n|huésped|투숙객|m
+a|accidentado|(지형이) 험한
+v|degustar|맛보다, 음미하다
+p|de paso|지나는 길에, 가는 김에
+n|mirador|전망대|m
+a|inhóspito|황량한, 사람이 지내기 힘든
+v|adentrarse|깊숙이 들어가다
+p|a la intemperie|한데에서, 지붕 없는 곳에서
+n|travesía|횡단, 항해|f
+p|tomarse un respiro|한숨 돌리다

@@ -1,0 +1,7516 @@
+[
+ {
+  "level": "A1",
+  "expression": "电影",
+  "sentences": [
+   {
+    "sentence": "我们去看___吧。",
+    "answer": "电影",
+    "accepted_answers": [
+     "电影"
+    ],
+    "translation": "우리 영화 보러 가요."
+   },
+   {
+    "sentence": "这个___长吗？",
+    "answer": "电影",
+    "accepted_answers": [
+     "电影"
+    ],
+    "translation": "이 영화 길어요?"
+   },
+   {
+    "sentence": "___几点开始？",
+    "answer": "电影",
+    "accepted_answers": [
+     "电影"
+    ],
+    "translation": "영화 몇 시에 시작해요?"
+   },
+   {
+    "sentence": "我买了两张___票。",
+    "answer": "电影",
+    "accepted_answers": [
+     "电影"
+    ],
+    "translation": "영화표를 두 장 샀어요."
+   },
+   {
+    "sentence": "你喜欢看哪国___？",
+    "answer": "电影",
+    "accepted_answers": [
+     "电影"
+    ],
+    "translation": "어느 나라 영화 보는 걸 좋아해요?"
+   },
+   {
+    "sentence": "昨天看的___很有意思。",
+    "answer": "电影",
+    "accepted_answers": [
+     "电影"
+    ],
+    "translation": "어제 본 영화는 아주 재미있었어요."
+   }
+  ],
+  "compose": {
+   "prompt": "주말에 같이 영화를 보자고 친구에게 말하는 상황입니다. '电影'을 넣어 한 문장을 써 보세요.",
+   "model_answer": "周末一起看电影，好吗？"
+  }
+ },
+ {
+  "level": "A1",
+  "expression": "看",
+  "sentences": [
+   {
+    "sentence": "我和妈妈一起___电视。",
+    "answer": "看",
+    "accepted_answers": [
+     "看"
+    ],
+    "translation": "저는 엄마와 같이 텔레비전을 봐요."
+   },
+   {
+    "sentence": "他在房间里___书。",
+    "answer": "看",
+    "accepted_answers": [
+     "看",
+     "读"
+    ],
+    "translation": "그는 방에서 책을 보고 있어요."
+   },
+   {
+    "sentence": "这个电影我___过三次。",
+    "answer": "看",
+    "accepted_answers": [
+     "看"
+    ],
+    "translation": "이 영화는 세 번 봤어요."
+   },
+   {
+    "sentence": "你___，那儿有一只猫！",
+    "answer": "看",
+    "accepted_answers": [
+     "看",
+     "瞧"
+    ],
+    "translation": "봐요, 저기 고양이가 있어요!"
+   },
+   {
+    "sentence": "别___手机了，吃饭吧。",
+    "answer": "看",
+    "accepted_answers": [
+     "看",
+     "玩",
+     "玩儿"
+    ],
+    "translation": "휴대폰 그만 보고 밥 먹어요."
+   },
+   {
+    "sentence": "晚上来我家___足球比赛吧。",
+    "answer": "看",
+    "accepted_answers": [
+     "看"
+    ],
+    "translation": "저녁에 우리 집에 축구 경기 보러 와요."
+   }
+  ],
+  "compose": {
+   "prompt": "휴대폰을 보며 웃는 친구에게 무엇을 보는지 묻는 상황입니다. '看'을 넣어 한 문장을 써 보세요.",
+   "model_answer": "你在看什么？"
+  }
+ },
+ {
+  "level": "A1",
+  "expression": "好看",
+  "sentences": [
+   {
+    "sentence": "这个电影很___。",
+    "answer": "好看",
+    "accepted_answers": [
+     "好看",
+     "有意思",
+     "有趣"
+    ],
+    "translation": "이 영화 아주 재미있어요."
+   },
+   {
+    "sentence": "你穿红色的衣服真___。",
+    "answer": "好看",
+    "accepted_answers": [
+     "好看",
+     "漂亮"
+    ],
+    "translation": "빨간 옷 입으니까 정말 보기 좋아요."
+   },
+   {
+    "sentence": "那本书___吗？",
+    "answer": "好看",
+    "accepted_answers": [
+     "好看",
+     "有意思",
+     "有趣"
+    ],
+    "translation": "그 책 재미있어요?"
+   },
+   {
+    "sentence": "这张照片真___！",
+    "answer": "好看",
+    "accepted_answers": [
+     "好看",
+     "漂亮"
+    ],
+    "translation": "이 사진 정말 보기 좋네요!"
+   },
+   {
+    "sentence": "这个手机很___，但是太贵了。",
+    "answer": "好看",
+    "accepted_answers": [
+     "好看",
+     "漂亮"
+    ],
+    "translation": "이 휴대폰은 보기는 좋은데 너무 비싸요."
+   },
+   {
+    "sentence": "我觉得黑色的比白色的___。",
+    "answer": "好看",
+    "accepted_answers": [
+     "好看",
+     "漂亮"
+    ],
+    "translation": "저는 검은색이 흰색보다 보기 좋은 것 같아요."
+   }
+  ],
+  "compose": {
+   "prompt": "어제 본 드라마가 재미있었다고 친구에게 말하는 상황입니다. '好看'을 넣어 한 문장을 써 보세요.",
+   "model_answer": "昨天的电视剧很好看。"
+  }
+ },
+ {
+  "level": "A1",
+  "expression": "上网",
+  "sentences": [
+   {
+    "sentence": "这儿可以___吗？",
+    "answer": "上网",
+    "accepted_answers": [
+     "上网"
+    ],
+    "translation": "여기서 인터넷 할 수 있어요?"
+   },
+   {
+    "sentence": "他每天晚上都___。",
+    "answer": "上网",
+    "accepted_answers": [
+     "上网"
+    ],
+    "translation": "그는 매일 밤 인터넷을 해요."
+   },
+   {
+    "sentence": "我奶奶不会___。",
+    "answer": "上网",
+    "accepted_answers": [
+     "上网"
+    ],
+    "translation": "우리 할머니는 인터넷을 할 줄 모르세요."
+   },
+   {
+    "sentence": "别___了，快睡觉吧。",
+    "answer": "上网",
+    "accepted_answers": [
+     "上网"
+    ],
+    "translation": "인터넷 그만하고 얼른 자요."
+   },
+   {
+    "sentence": "我喜欢___看电影。",
+    "answer": "上网",
+    "accepted_answers": [
+     "上网",
+     "在网上"
+    ],
+    "translation": "저는 인터넷으로 영화 보는 걸 좋아해요."
+   },
+   {
+    "sentence": "没有手机，怎么___？",
+    "answer": "上网",
+    "accepted_answers": [
+     "上网"
+    ],
+    "translation": "휴대폰이 없는데 어떻게 인터넷을 해요?"
+   }
+  ],
+  "compose": {
+   "prompt": "호텔 직원에게 방에서 인터넷을 할 수 있는지 묻는 상황입니다. '上网'을 넣어 한 문장을 써 보세요.",
+   "model_answer": "房间里能上网吗？"
+  }
+ },
+ {
+  "level": "A1",
+  "expression": "音乐",
+  "sentences": [
+   {
+    "sentence": "你喜欢听什么___？",
+    "answer": "音乐",
+    "accepted_answers": [
+     "音乐"
+    ],
+    "translation": "어떤 음악 듣는 걸 좋아해요?"
+   },
+   {
+    "sentence": "我每天听中国___。",
+    "answer": "音乐",
+    "accepted_answers": [
+     "音乐"
+    ],
+    "translation": "저는 매일 중국 음악을 들어요."
+   },
+   {
+    "sentence": "姐姐在大学学___。",
+    "answer": "音乐",
+    "accepted_answers": [
+     "音乐"
+    ],
+    "translation": "누나는 대학에서 음악을 공부해요."
+   },
+   {
+    "sentence": "这个电影的___很好听。",
+    "answer": "音乐",
+    "accepted_answers": [
+     "音乐"
+    ],
+    "translation": "이 영화는 음악이 아주 듣기 좋아요."
+   },
+   {
+    "sentence": "我们的___老师很年轻。",
+    "answer": "音乐",
+    "accepted_answers": [
+     "音乐"
+    ],
+    "translation": "우리 음악 선생님은 아주 젊어요."
+   },
+   {
+    "sentence": "___声太大了，我睡不着。",
+    "answer": "音乐",
+    "accepted_answers": [
+     "音乐"
+    ],
+    "translation": "음악 소리가 너무 커서 잠이 안 와요."
+   }
+  ],
+  "compose": {
+   "prompt": "쉬는 날 집에서 무엇을 하는지 말하는 상황입니다. '音乐'를 넣어 한 문장을 써 보세요.",
+   "model_answer": "我喜欢在家听音乐。"
+  }
+ },
+ {
+  "level": "A1",
+  "expression": "最",
+  "sentences": [
+   {
+    "sentence": "你___喜欢哪个电影？",
+    "answer": "最",
+    "accepted_answers": [
+     "最"
+    ],
+    "translation": "어느 영화를 가장 좋아해요?"
+   },
+   {
+    "sentence": "这是今年___好看的电影。",
+    "answer": "最",
+    "accepted_answers": [
+     "最"
+    ],
+    "translation": "이건 올해 가장 재미있는 영화예요."
+   },
+   {
+    "sentence": "我___爱听他的歌。",
+    "answer": "最",
+    "accepted_answers": [
+     "最"
+    ],
+    "translation": "저는 그 사람 노래 듣는 걸 제일 좋아해요."
+   },
+   {
+    "sentence": "哪个游戏___有意思？",
+    "answer": "最",
+    "accepted_answers": [
+     "最"
+    ],
+    "translation": "어느 게임이 제일 재미있어요?"
+   },
+   {
+    "sentence": "我们班谁___高？",
+    "answer": "最",
+    "accepted_answers": [
+     "最"
+    ],
+    "translation": "우리 반에서 누가 제일 키가 커요?"
+   },
+   {
+    "sentence": "这个手机___贵，我不买。",
+    "answer": "最",
+    "accepted_answers": [
+     "最"
+    ],
+    "translation": "이 휴대폰이 제일 비싸요. 저는 안 살래요."
+   }
+  ],
+  "compose": {
+   "prompt": "어느 나라 영화를 가장 좋아하는지 친구에게 말하는 상황입니다. '最'를 넣어 한 문장을 써 보세요.",
+   "model_answer": "我最喜欢看中国电影。"
+  }
+ },
+ {
+  "level": "A1",
+  "expression": "听",
+  "sentences": [
+   {
+    "sentence": "我们一起___音乐吧。",
+    "answer": "听",
+    "accepted_answers": [
+     "听"
+    ],
+    "translation": "우리 같이 음악 들어요."
+   },
+   {
+    "sentence": "这首歌你___过吗？",
+    "answer": "听",
+    "accepted_answers": [
+     "听"
+    ],
+    "translation": "이 노래 들어 본 적 있어요?"
+   },
+   {
+    "sentence": "你___，外面有人唱歌。",
+    "answer": "听",
+    "accepted_answers": [
+     "听"
+    ],
+    "translation": "들어 봐요, 밖에서 누가 노래해요."
+   },
+   {
+    "sentence": "她喜欢在车上___歌。",
+    "answer": "听",
+    "accepted_answers": [
+     "听"
+    ],
+    "translation": "그녀는 차에서 노래 듣는 걸 좋아해요."
+   },
+   {
+    "sentence": "老师说的话你___懂了吗？",
+    "answer": "听",
+    "accepted_answers": [
+     "听"
+    ],
+    "translation": "선생님이 하신 말씀 알아들었어요?"
+   },
+   {
+    "sentence": "别说话，好好儿___。",
+    "answer": "听",
+    "accepted_answers": [
+     "听"
+    ],
+    "translation": "말하지 말고 잘 들어요."
+   }
+  ],
+  "compose": {
+   "prompt": "새로 나온 노래를 친구에게 권하는 상황입니다. '听'을 넣어 한 문장을 써 보세요.",
+   "model_answer": "你听听，这是他的新歌。"
+  }
+ },
+ {
+  "level": "A1",
+  "expression": "有意思",
+  "sentences": [
+   {
+    "sentence": "这个游戏真___。",
+    "answer": "有意思",
+    "accepted_answers": [
+     "有意思",
+     "有趣",
+     "好玩",
+     "好玩儿"
+    ],
+    "translation": "이 게임 정말 재미있어요."
+   },
+   {
+    "sentence": "学汉语很___。",
+    "answer": "有意思",
+    "accepted_answers": [
+     "有意思",
+     "有趣"
+    ],
+    "translation": "중국어 공부는 아주 재미있어요."
+   },
+   {
+    "sentence": "他是一个很___的人。",
+    "answer": "有意思",
+    "accepted_answers": [
+     "有意思",
+     "有趣"
+    ],
+    "translation": "그는 아주 재미있는 사람이에요."
+   },
+   {
+    "sentence": "今天的课___吗？",
+    "answer": "有意思",
+    "accepted_answers": [
+     "有意思",
+     "有趣"
+    ],
+    "translation": "오늘 수업 재미있었어요?"
+   },
+   {
+    "sentence": "看电影比看书___。",
+    "answer": "有意思",
+    "accepted_answers": [
+     "有意思",
+     "有趣"
+    ],
+    "translation": "영화 보는 게 책 보는 것보다 재미있어요."
+   },
+   {
+    "sentence": "你听，这首歌很___。",
+    "answer": "有意思",
+    "accepted_answers": [
+     "有意思",
+     "有趣"
+    ],
+    "translation": "들어 봐요, 이 노래 아주 재미있어요."
+   }
+  ],
+  "compose": {
+   "prompt": "새로 산 게임이 어떤지 친구에게 말하는 상황입니다. '有意思'를 넣어 한 문장을 써 보세요.",
+   "model_answer": "新买的游戏很有意思。"
+  }
+ },
+ {
+  "level": "A1",
+  "expression": "电视",
+  "sentences": [
+   {
+    "sentence": "晚上我常常在家看___。",
+    "answer": "电视",
+    "accepted_answers": [
+     "电视"
+    ],
+    "translation": "저녁에 저는 자주 집에서 텔레비전을 봐요."
+   },
+   {
+    "sentence": "你家的___真大！",
+    "answer": "电视",
+    "accepted_answers": [
+     "电视",
+     "电视机"
+    ],
+    "translation": "집에 있는 텔레비전이 정말 크네요!"
+   },
+   {
+    "sentence": "他上___了，你看见了吗？",
+    "answer": "电视",
+    "accepted_answers": [
+     "电视"
+    ],
+    "translation": "그 사람 텔레비전에 나왔는데, 봤어요?"
+   },
+   {
+    "sentence": "___在桌子上。",
+    "answer": "电视",
+    "accepted_answers": [
+     "电视",
+     "电视机"
+    ],
+    "translation": "텔레비전은 탁자 위에 있어요."
+   },
+   {
+    "sentence": "别看___了，去睡觉。",
+    "answer": "电视",
+    "accepted_answers": [
+     "电视"
+    ],
+    "translation": "텔레비전 그만 보고 가서 자."
+   },
+   {
+    "sentence": "我的房间里没有___。",
+    "answer": "电视",
+    "accepted_answers": [
+     "电视",
+     "电视机"
+    ],
+    "translation": "제 방에는 텔레비전이 없어요."
+   }
+  ],
+  "compose": {
+   "prompt": "집에 새 텔레비전을 샀다고 친구에게 말하는 상황입니다. '电视'를 넣어 한 문장을 써 보세요.",
+   "model_answer": "我们家买了一个新电视。"
+  }
+ },
+ {
+  "level": "A1",
+  "expression": "爱",
+  "sentences": [
+   {
+    "sentence": "妈妈，我___你。",
+    "answer": "爱",
+    "accepted_answers": [
+     "爱"
+    ],
+    "translation": "엄마, 사랑해요."
+   },
+   {
+    "sentence": "那个歌手很___她的孩子。",
+    "answer": "爱",
+    "accepted_answers": [
+     "爱"
+    ],
+    "translation": "그 가수는 자기 아이를 아주 사랑해요."
+   },
+   {
+    "sentence": "电影里，他___了她三十年。",
+    "answer": "爱",
+    "accepted_answers": [
+     "爱"
+    ],
+    "translation": "영화에서 그는 그녀를 30년 동안 사랑했어요."
+   },
+   {
+    "sentence": "歌里说：“你还___我吗？”",
+    "answer": "爱",
+    "accepted_answers": [
+     "爱"
+    ],
+    "translation": "노래에서 \"아직 나를 사랑해?\"라고 해요."
+   },
+   {
+    "sentence": "没有人不___自己的家。",
+    "answer": "爱",
+    "accepted_answers": [
+     "爱"
+    ],
+    "translation": "자기 집을 사랑하지 않는 사람은 없어요."
+   },
+   {
+    "sentence": "爸爸说，他只___妈妈一个人。",
+    "answer": "爱",
+    "accepted_answers": [
+     "爱"
+    ],
+    "translation": "아빠는 엄마 한 사람만 사랑한다고 하세요."
+   }
+  ],
+  "compose": {
+   "prompt": "드라마 주인공이 되어 사랑을 고백하는 상황입니다. '爱'를 넣어 한 문장을 써 보세요.",
+   "model_answer": "我爱你，我们在一起吧。"
+  }
+ },
+ {
+  "level": "A1",
+  "expression": "为什么",
+  "sentences": [
+   {
+    "sentence": "你___喜欢他的歌？",
+    "answer": "为什么",
+    "accepted_answers": [
+     "为什么",
+     "为啥"
+    ],
+    "translation": "그 사람 노래를 왜 좋아해요?"
+   },
+   {
+    "sentence": "她___哭了？",
+    "answer": "为什么",
+    "accepted_answers": [
+     "为什么",
+     "为啥",
+     "怎么"
+    ],
+    "translation": "그녀는 왜 울었어요?"
+   },
+   {
+    "sentence": "“我不看了。”“___？”",
+    "answer": "为什么",
+    "accepted_answers": [
+     "为什么",
+     "为啥"
+    ],
+    "translation": "\"나 안 볼래.\" \"왜?\""
+   },
+   {
+    "sentence": "这个电影___叫《猫》？",
+    "answer": "为什么",
+    "accepted_answers": [
+     "为什么",
+     "为啥",
+     "怎么"
+    ],
+    "translation": "이 영화는 왜 제목이 '고양이'예요?"
+   },
+   {
+    "sentence": "___他没来看电影？",
+    "answer": "为什么",
+    "accepted_answers": [
+     "为什么",
+     "为啥",
+     "怎么"
+    ],
+    "translation": "왜 그는 영화 보러 안 왔어요?"
+   },
+   {
+    "sentence": "我不知道___，但是我很快乐。",
+    "answer": "为什么",
+    "accepted_answers": [
+     "为什么",
+     "为啥"
+    ],
+    "translation": "왜인지는 모르겠지만 저는 즐거워요."
+   }
+  ],
+  "compose": {
+   "prompt": "어제 전화를 받지 않은 친구에게 이유를 묻는 상황입니다. '为什么'를 넣어 한 문장을 써 보세요.",
+   "model_answer": "你昨天为什么不接电话？"
+  }
+ },
+ {
+  "level": "A1",
+  "expression": "可爱",
+  "sentences": [
+   {
+    "sentence": "那只小狗真___。",
+    "answer": "可爱",
+    "accepted_answers": [
+     "可爱"
+    ],
+    "translation": "그 강아지 정말 귀여워요."
+   },
+   {
+    "sentence": "电影里的小猫太___了！",
+    "answer": "可爱",
+    "accepted_answers": [
+     "可爱"
+    ],
+    "translation": "영화 속 새끼 고양이가 너무 귀여워요!"
+   },
+   {
+    "sentence": "照片上的孩子真___。",
+    "answer": "可爱",
+    "accepted_answers": [
+     "可爱"
+    ],
+    "translation": "사진 속 아이가 정말 귀여워요."
+   },
+   {
+    "sentence": "她笑的时候最___。",
+    "answer": "可爱",
+    "accepted_answers": [
+     "可爱"
+    ],
+    "translation": "그녀는 웃을 때 제일 귀여워요."
+   },
+   {
+    "sentence": "你小时候很___。",
+    "answer": "可爱",
+    "accepted_answers": [
+     "可爱"
+    ],
+    "translation": "너는 어릴 때 아주 귀여웠어."
+   },
+   {
+    "sentence": "我有一个___的妹妹。",
+    "answer": "可爱",
+    "accepted_answers": [
+     "可爱"
+    ],
+    "translation": "저는 귀여운 여동생이 하나 있어요."
+   }
+  ],
+  "compose": {
+   "prompt": "친구가 보여 준 고양이 사진을 보고 말하는 상황입니다. '可爱'를 넣어 한 문장을 써 보세요.",
+   "model_answer": "你的猫真可爱！"
+  }
+ },
+ {
+  "level": "A1",
+  "expression": "照片",
+  "sentences": [
+   {
+    "sentence": "这张___是谁的？",
+    "answer": "照片",
+    "accepted_answers": [
+     "照片",
+     "相片"
+    ],
+    "translation": "이 사진은 누구 거예요?"
+   },
+   {
+    "sentence": "手机里有很多___。",
+    "answer": "照片",
+    "accepted_answers": [
+     "照片",
+     "相片"
+    ],
+    "translation": "휴대폰 안에 사진이 많아요."
+   },
+   {
+    "sentence": "我能看看你的___吗？",
+    "answer": "照片",
+    "accepted_answers": [
+     "照片",
+     "相片"
+    ],
+    "translation": "사진 좀 봐도 돼요?"
+   },
+   {
+    "sentence": "___上的人是我哥哥。",
+    "answer": "照片",
+    "accepted_answers": [
+     "照片",
+     "相片"
+    ],
+    "translation": "사진 속 사람은 우리 형이에요."
+   },
+   {
+    "sentence": "他的___上电视了。",
+    "answer": "照片",
+    "accepted_answers": [
+     "照片",
+     "相片"
+    ],
+    "translation": "그의 사진이 텔레비전에 나왔어요."
+   },
+   {
+    "sentence": "这是我十岁时的___。",
+    "answer": "照片",
+    "accepted_answers": [
+     "照片",
+     "相片"
+    ],
+    "translation": "이건 제가 열 살 때 사진이에요."
+   }
+  ],
+  "compose": {
+   "prompt": "베이징에서 찍은 사진을 친구에게 보여 주는 상황입니다. '照片'을 넣어 한 문장을 써 보세요.",
+   "model_answer": "你看，这是我在北京的照片。"
+  }
+ },
+ {
+  "level": "A1",
+  "expression": "唱歌",
+  "sentences": [
+   {
+    "sentence": "我喜欢___，也喜欢跳舞。",
+    "answer": "唱歌",
+    "accepted_answers": [
+     "唱歌"
+    ],
+    "translation": "저는 노래 부르는 것도 좋아하고 춤추는 것도 좋아해요."
+   },
+   {
+    "sentence": "她在电视上___。",
+    "answer": "唱歌",
+    "accepted_answers": [
+     "唱歌"
+    ],
+    "translation": "그녀가 텔레비전에서 노래를 불러요."
+   },
+   {
+    "sentence": "谁在外面___？",
+    "answer": "唱歌",
+    "accepted_answers": [
+     "唱歌"
+    ],
+    "translation": "누가 밖에서 노래를 불러요?"
+   },
+   {
+    "sentence": "你___真好听！",
+    "answer": "唱歌",
+    "accepted_answers": [
+     "唱歌",
+     "唱得"
+    ],
+    "translation": "노래 정말 듣기 좋게 부르시네요!"
+   },
+   {
+    "sentence": "下课后我们去___吧。",
+    "answer": "唱歌",
+    "accepted_answers": [
+     "唱歌"
+    ],
+    "translation": "수업 끝나고 노래 부르러 가요."
+   },
+   {
+    "sentence": "我不会___，你来吧。",
+    "answer": "唱歌",
+    "accepted_answers": [
+     "唱歌"
+    ],
+    "translation": "저는 노래를 못 불러요. 당신이 하세요."
+   }
+  ],
+  "compose": {
+   "prompt": "생일 파티에서 다 같이 노래를 부르자고 말하는 상황입니다. '唱歌'를 넣어 한 문장을 써 보세요.",
+   "model_answer": "大家一起唱歌吧！"
+  }
+ },
+ {
+  "level": "A1",
+  "expression": "笑",
+  "sentences": [
+   {
+    "sentence": "你在___什么？",
+    "answer": "笑",
+    "accepted_answers": [
+     "笑"
+    ],
+    "translation": "왜 웃고 있어요?"
+   },
+   {
+    "sentence": "看了这个电影，大家都___了。",
+    "answer": "笑",
+    "accepted_answers": [
+     "笑"
+    ],
+    "translation": "이 영화를 보고 다들 웃었어요."
+   },
+   {
+    "sentence": "照片里的人都在___。",
+    "answer": "笑",
+    "accepted_answers": [
+     "笑"
+    ],
+    "translation": "사진 속 사람들은 모두 웃고 있어요."
+   },
+   {
+    "sentence": "别___！我说的是真的。",
+    "answer": "笑",
+    "accepted_answers": [
+     "笑"
+    ],
+    "translation": "웃지 마! 내 말 진짜야."
+   },
+   {
+    "sentence": "他___着说：“没关系。”",
+    "answer": "笑",
+    "accepted_answers": [
+     "笑"
+    ],
+    "translation": "그는 웃으면서 \"괜찮아요.\"라고 말했어요."
+   },
+   {
+    "sentence": "那个孩子很爱___。",
+    "answer": "笑",
+    "accepted_answers": [
+     "笑"
+    ],
+    "translation": "그 아이는 잘 웃어요."
+   }
+  ],
+  "compose": {
+   "prompt": "친구들의 사진을 찍어 주면서 웃으라고 말하는 상황입니다. '笑'를 넣어 한 문장을 써 보세요.",
+   "model_answer": "来，大家笑一笑！"
+  }
+ },
+ {
+  "level": "A1",
+  "expression": "太",
+  "sentences": [
+   {
+    "sentence": "这个电影___长了。",
+    "answer": "太",
+    "accepted_answers": [
+     "太"
+    ],
+    "translation": "이 영화는 너무 길어요."
+   },
+   {
+    "sentence": "电视的声音___大了。",
+    "answer": "太",
+    "accepted_answers": [
+     "太"
+    ],
+    "translation": "텔레비전 소리가 너무 커요."
+   },
+   {
+    "sentence": "___好了，我们去看电影吧！",
+    "answer": "太",
+    "accepted_answers": [
+     "太"
+    ],
+    "translation": "너무 잘됐네요, 우리 영화 보러 가요!"
+   },
+   {
+    "sentence": "别看___多电视。",
+    "answer": "太",
+    "accepted_answers": [
+     "太"
+    ],
+    "translation": "텔레비전을 너무 많이 보지 마세요."
+   },
+   {
+    "sentence": "今天___热了，我不想出去。",
+    "answer": "太",
+    "accepted_answers": [
+     "太"
+    ],
+    "translation": "오늘은 너무 더워서 나가고 싶지 않아요."
+   },
+   {
+    "sentence": "字___小了，我看不见。",
+    "answer": "太",
+    "accepted_answers": [
+     "太"
+    ],
+    "translation": "글자가 너무 작아서 안 보여요."
+   }
+  ],
+  "compose": {
+   "prompt": "사고 싶은 게임이 비싸서 안 사겠다고 말하는 상황입니다. '太'를 넣어 한 문장을 써 보세요.",
+   "model_answer": "这个游戏太贵了，我不买。"
+  }
+ },
+ {
+  "level": "A1",
+  "expression": "游戏",
+  "sentences": [
+   {
+    "sentence": "你想玩儿什么___？",
+    "answer": "游戏",
+    "accepted_answers": [
+     "游戏"
+    ],
+    "translation": "무슨 게임 하고 싶어요?"
+   },
+   {
+    "sentence": "弟弟每天玩儿手机___。",
+    "answer": "游戏",
+    "accepted_answers": [
+     "游戏"
+    ],
+    "translation": "남동생은 매일 휴대폰 게임을 해요."
+   },
+   {
+    "sentence": "这个___怎么玩儿？",
+    "answer": "游戏",
+    "accepted_answers": [
+     "游戏"
+    ],
+    "translation": "이 게임 어떻게 해요?"
+   },
+   {
+    "sentence": "我昨天买了一个新___。",
+    "answer": "游戏",
+    "accepted_answers": [
+     "游戏"
+    ],
+    "translation": "저는 어제 새 게임을 하나 샀어요."
+   },
+   {
+    "sentence": "别玩儿___了，来吃饭。",
+    "answer": "游戏",
+    "accepted_answers": [
+     "游戏"
+    ],
+    "translation": "게임 그만하고 와서 밥 먹어."
+   },
+   {
+    "sentence": "有没有四个人玩儿的___？",
+    "answer": "游戏",
+    "accepted_answers": [
+     "游戏"
+    ],
+    "translation": "네 명이 하는 게임 있어요?"
+   }
+  ],
+  "compose": {
+   "prompt": "주말에 무엇을 했는지 말하는 상황입니다. '游戏'를 넣어 한 문장을 써 보세요.",
+   "model_answer": "周末我在家玩儿游戏了。"
+  }
+ },
+ {
+  "level": "A1",
+  "expression": "真的吗",
+  "sentences": [
+   {
+    "sentence": "“我上电视了！”“___？”",
+    "answer": "真的吗",
+    "accepted_answers": [
+     "真的吗",
+     "真的",
+     "是吗",
+     "真的假的"
+    ],
+    "translation": "\"나 텔레비전에 나왔어!\" \"정말?\""
+   },
+   {
+    "sentence": "这张照片是___？",
+    "answer": "真的吗",
+    "accepted_answers": [
+     "真的吗",
+     "真的"
+    ],
+    "translation": "이 사진 진짜예요?"
+   },
+   {
+    "sentence": "网上说的都是___？",
+    "answer": "真的吗",
+    "accepted_answers": [
+     "真的吗",
+     "真的"
+    ],
+    "translation": "인터넷에 나온 말이 다 정말이에요?"
+   },
+   {
+    "sentence": "他说他爱你，是___？",
+    "answer": "真的吗",
+    "accepted_answers": [
+     "真的吗",
+     "真的"
+    ],
+    "translation": "그 사람이 너를 사랑한다던데, 정말이야?"
+   },
+   {
+    "sentence": "___？你见过他？",
+    "answer": "真的吗",
+    "accepted_answers": [
+     "真的吗",
+     "真的",
+     "是吗",
+     "真的假的"
+    ],
+    "translation": "정말? 그 사람을 만난 적이 있어?"
+   },
+   {
+    "sentence": "电影里说的事是___？",
+    "answer": "真的吗",
+    "accepted_answers": [
+     "真的吗",
+     "真的"
+    ],
+    "translation": "영화에 나오는 일이 정말이에요?"
+   }
+  ],
+  "compose": {
+   "prompt": "유명한 배우를 봤다는 친구의 말에 놀라서 되묻는 상황입니다. '真的吗'를 넣어 한 문장을 써 보세요.",
+   "model_answer": "真的吗？你在哪儿看见的？"
+  }
+ },
+ {
+  "level": "A1",
+  "expression": "知道",
+  "sentences": [
+   {
+    "sentence": "你___这是谁的歌吗？",
+    "answer": "知道",
+    "accepted_answers": [
+     "知道"
+    ],
+    "translation": "이거 누구 노래인지 알아요?"
+   },
+   {
+    "sentence": "我不___这个电影叫什么。",
+    "answer": "知道",
+    "accepted_answers": [
+     "知道"
+    ],
+    "translation": "저는 이 영화 제목이 뭔지 몰라요."
+   },
+   {
+    "sentence": "这件事大家都___。",
+    "answer": "知道",
+    "accepted_answers": [
+     "知道"
+    ],
+    "translation": "이 일은 다들 알아요."
+   },
+   {
+    "sentence": "“八点开始。”“我___了。”",
+    "answer": "知道",
+    "accepted_answers": [
+     "知道",
+     "明白"
+    ],
+    "translation": "\"여덟 시에 시작해요.\" \"알겠어요.\""
+   },
+   {
+    "sentence": "她还不___你来了。",
+    "answer": "知道",
+    "accepted_answers": [
+     "知道"
+    ],
+    "translation": "그녀는 네가 온 걸 아직 몰라."
+   },
+   {
+    "sentence": "你怎么___他是歌手？",
+    "answer": "知道",
+    "accepted_answers": [
+     "知道"
+    ],
+    "translation": "그 사람이 가수인 걸 어떻게 알아요?"
+   }
+  ],
+  "compose": {
+   "prompt": "영화가 몇 시에 시작하는지 친구에게 묻는 상황입니다. '知道'를 넣어 한 문장을 써 보세요.",
+   "model_answer": "你知道电影几点开始吗？"
+  }
+ },
+ {
+  "level": "A1",
+  "expression": "新",
+  "sentences": [
+   {
+    "sentence": "这是他的___歌，你听听。",
+    "answer": "新",
+    "accepted_answers": [
+     "新"
+    ],
+    "translation": "이건 그의 새 노래예요. 들어 보세요."
+   },
+   {
+    "sentence": "我想看那个___电影。",
+    "answer": "新",
+    "accepted_answers": [
+     "新"
+    ],
+    "translation": "저는 그 새 영화를 보고 싶어요."
+   },
+   {
+    "sentence": "你的手机是___的吗？",
+    "answer": "新",
+    "accepted_answers": [
+     "新"
+    ],
+    "translation": "휴대폰 새것이에요?"
+   },
+   {
+    "sentence": "我们班来了一个___同学。",
+    "answer": "新",
+    "accepted_answers": [
+     "新"
+    ],
+    "translation": "우리 반에 새 친구가 한 명 왔어요."
+   },
+   {
+    "sentence": "电视坏了，买个___的吧。",
+    "answer": "新",
+    "accepted_answers": [
+     "新"
+    ],
+    "translation": "텔레비전이 고장 났으니 새것으로 사요."
+   },
+   {
+    "sentence": "妈妈今天穿了___衣服。",
+    "answer": "新",
+    "accepted_answers": [
+     "新"
+    ],
+    "translation": "엄마는 오늘 새 옷을 입었어요."
+   }
+  ],
+  "compose": {
+   "prompt": "방금 산 휴대폰을 친구에게 보여 주는 상황입니다. '新'을 넣어 한 문장을 써 보세요.",
+   "model_answer": "你看，我买了新手机！"
+  }
+ },
+ {
+  "level": "A1",
+  "expression": "男朋友",
+  "sentences": [
+   {
+    "sentence": "他是你的___吗？",
+    "answer": "男朋友",
+    "accepted_answers": [
+     "男朋友",
+     "男友"
+    ],
+    "translation": "그 사람이 네 남자 친구야?"
+   },
+   {
+    "sentence": "她还没有___。",
+    "answer": "男朋友",
+    "accepted_answers": [
+     "男朋友",
+     "男友"
+    ],
+    "translation": "그녀는 아직 남자 친구가 없어요."
+   },
+   {
+    "sentence": "我想和___去看电影。",
+    "answer": "男朋友",
+    "accepted_answers": [
+     "男朋友",
+     "男友"
+    ],
+    "translation": "저는 남자 친구와 영화를 보러 가고 싶어요."
+   },
+   {
+    "sentence": "她___唱得很好听。",
+    "answer": "男朋友",
+    "accepted_answers": [
+     "男朋友",
+     "男友"
+    ],
+    "translation": "그녀의 남자 친구는 노래를 아주 듣기 좋게 불러요."
+   },
+   {
+    "sentence": "你___做什么工作？",
+    "answer": "男朋友",
+    "accepted_answers": [
+     "男朋友",
+     "男友"
+    ],
+    "translation": "남자 친구는 무슨 일을 해요?"
+   },
+   {
+    "sentence": "我___爱玩儿游戏。",
+    "answer": "男朋友",
+    "accepted_answers": [
+     "男朋友",
+     "男友"
+    ],
+    "translation": "제 남자 친구는 게임을 아주 좋아해요."
+   }
+  ],
+  "compose": {
+   "prompt": "친구에게 남자 친구를 소개하는 상황입니다. '男朋友'를 넣어 한 문장을 써 보세요.",
+   "model_answer": "这是我男朋友，他叫小明。"
+  }
+ },
+ {
+  "level": "A1",
+  "expression": "等一下",
+  "sentences": [
+   {
+    "sentence": "你___我，我去买票。",
+    "answer": "等一下",
+    "accepted_answers": [
+     "等一下",
+     "等等",
+     "等一等",
+     "等下"
+    ],
+    "translation": "나 잠깐 기다려 줘. 표 사 올게."
+   },
+   {
+    "sentence": "___，别打开电视！",
+    "answer": "等一下",
+    "accepted_answers": [
+     "等一下",
+     "等等",
+     "等一等",
+     "等会儿",
+     "等下",
+     "先等等"
+    ],
+    "translation": "잠깐 기다려요, 텔레비전 켜지 마세요!"
+   },
+   {
+    "sentence": "请___小月，她在买票。",
+    "answer": "等一下",
+    "accepted_answers": [
+     "等一下",
+     "等等",
+     "等一等",
+     "等下"
+    ],
+    "translation": "샤오웨를 잠깐 기다려 주세요. 지금 표를 사고 있어요."
+   },
+   {
+    "sentence": "我们___他吧。",
+    "answer": "等一下",
+    "accepted_answers": [
+     "等一下",
+     "等等",
+     "等一等",
+     "等下"
+    ],
+    "translation": "우리 그 사람 잠깐 기다려요."
+   },
+   {
+    "sentence": "别走！___我！",
+    "answer": "等一下",
+    "accepted_answers": [
+     "等一下",
+     "等等",
+     "等一等",
+     "等下"
+    ],
+    "translation": "가지 마! 나 좀 잠깐 기다려 줘!"
+   },
+   {
+    "sentence": "先别吃，___爸爸。",
+    "answer": "等一下",
+    "accepted_answers": [
+     "等一下",
+     "等等",
+     "等一等",
+     "等下"
+    ],
+    "translation": "먼저 먹지 말고 아빠를 잠깐 기다려요."
+   }
+  ],
+  "compose": {
+   "prompt": "영화관 앞에서 기다리는 친구에게 전화하는 상황입니다. '等一下'를 넣어 한 문장을 써 보세요.",
+   "model_answer": "你等一下，我五分钟后到。"
+  }
+ },
+ {
+  "level": "A1",
+  "expression": "哭",
+  "sentences": [
+   {
+    "sentence": "看电影的时候，她___了。",
+    "answer": "哭",
+    "accepted_answers": [
+     "哭"
+    ],
+    "translation": "영화를 볼 때 그녀는 울었어요."
+   },
+   {
+    "sentence": "别___了，我们回家吧。",
+    "answer": "哭",
+    "accepted_answers": [
+     "哭"
+    ],
+    "translation": "그만 울고 집에 가요."
+   },
+   {
+    "sentence": "你的眼睛很红，你___了吗？",
+    "answer": "哭",
+    "accepted_answers": [
+     "哭"
+    ],
+    "translation": "눈이 빨갛네요. 울었어요?"
+   },
+   {
+    "sentence": "我一听这首歌就想___。",
+    "answer": "哭",
+    "accepted_answers": [
+     "哭"
+    ],
+    "translation": "저는 이 노래만 들으면 울고 싶어져요."
+   },
+   {
+    "sentence": "孩子___了，他想妈妈了。",
+    "answer": "哭",
+    "accepted_answers": [
+     "哭"
+    ],
+    "translation": "아이가 울어요. 엄마가 보고 싶은 거예요."
+   },
+   {
+    "sentence": "电影里的女孩儿一直在___。",
+    "answer": "哭",
+    "accepted_answers": [
+     "哭"
+    ],
+    "translation": "영화 속 여자아이가 계속 울고 있어요."
+   }
+  ],
+  "compose": {
+   "prompt": "슬픈 영화를 보고 우는 친구를 달래는 상황입니다. '哭'를 넣어 한 문장을 써 보세요.",
+   "model_answer": "别哭了，这是电影。"
+  }
+ },
+ {
+  "level": "A1",
+  "expression": "猫",
+  "sentences": [
+   {
+    "sentence": "我家有两只___。",
+    "answer": "猫",
+    "accepted_answers": [
+     "猫",
+     "猫咪",
+     "小猫"
+    ],
+    "translation": "우리 집에는 고양이가 두 마리 있어요."
+   },
+   {
+    "sentence": "你的___叫什么名字？",
+    "answer": "猫",
+    "accepted_answers": [
+     "猫",
+     "猫咪",
+     "小猫"
+    ],
+    "translation": "고양이 이름이 뭐예요?"
+   },
+   {
+    "sentence": "网上有很多___的照片。",
+    "answer": "猫",
+    "accepted_answers": [
+     "猫",
+     "猫咪"
+    ],
+    "translation": "인터넷에는 고양이 사진이 많아요."
+   },
+   {
+    "sentence": "小___在椅子下面睡觉。",
+    "answer": "猫",
+    "accepted_answers": [
+     "猫",
+     "猫咪"
+    ],
+    "translation": "새끼 고양이가 의자 밑에서 자요."
+   },
+   {
+    "sentence": "姐姐爱狗，我爱___。",
+    "answer": "猫",
+    "accepted_answers": [
+     "猫",
+     "猫咪"
+    ],
+    "translation": "누나는 개를 좋아하고 저는 고양이를 좋아해요."
+   },
+   {
+    "sentence": "电影里的那只___会说话。",
+    "answer": "猫",
+    "accepted_answers": [
+     "猫",
+     "猫咪",
+     "小猫"
+    ],
+    "translation": "영화 속 그 고양이는 말을 할 줄 알아요."
+   }
+  ],
+  "compose": {
+   "prompt": "어떤 동물을 좋아하는지 친구와 이야기하는 상황입니다. '猫'를 넣어 한 문장을 써 보세요.",
+   "model_answer": "我很喜欢猫，你呢？"
+  }
+ },
+ {
+  "level": "A1",
+  "expression": "快点儿",
+  "sentences": [
+   {
+    "sentence": "___，电影要开始了！",
+    "answer": "快点儿",
+    "accepted_answers": [
+     "快点儿",
+     "快点",
+     "快",
+     "快一点儿",
+     "快一点",
+     "赶快",
+     "赶紧"
+    ],
+    "translation": "빨리요, 영화가 곧 시작해요!"
+   },
+   {
+    "sentence": "你能不能___？",
+    "answer": "快点儿",
+    "accepted_answers": [
+     "快点儿",
+     "快点",
+     "快一点儿",
+     "快一点"
+    ],
+    "translation": "좀 서두를 수 없어요?"
+   },
+   {
+    "sentence": "你写___，我们要去看电影。",
+    "answer": "快点儿",
+    "accepted_answers": [
+     "快点儿",
+     "快点",
+     "快一点儿",
+     "快一点"
+    ],
+    "translation": "빨리 써, 우리 영화 보러 가야 해."
+   },
+   {
+    "sentence": "妈妈说：“吃___！”",
+    "answer": "快点儿",
+    "accepted_answers": [
+     "快点儿",
+     "快点",
+     "快一点儿",
+     "快一点"
+    ],
+    "translation": "엄마가 \"빨리 먹어!\"라고 하세요."
+   },
+   {
+    "sentence": "你___，大家都在等你。",
+    "answer": "快点儿",
+    "accepted_answers": [
+     "快点儿",
+     "快点",
+     "快一点儿",
+     "快一点"
+    ],
+    "translation": "서둘러요, 다들 기다리고 있어요."
+   },
+   {
+    "sentence": "___来看，他上电视了！",
+    "answer": "快点儿",
+    "accepted_answers": [
+     "快点儿",
+     "快点",
+     "快",
+     "赶快",
+     "赶紧"
+    ],
+    "translation": "빨리 와서 봐, 그 사람이 텔레비전에 나왔어!"
+   }
+  ],
+  "compose": {
+   "prompt": "공연에 늦을 것 같아서 친구를 재촉하는 상황입니다. '快点儿'을 넣어 한 문장을 써 보세요.",
+   "model_answer": "快点儿，我们要迟到了！"
+  }
+ },
+ {
+  "level": "A1",
+  "expression": "叫",
+  "sentences": [
+   {
+    "sentence": "你___什么名字？",
+    "answer": "叫",
+    "accepted_answers": [
+     "叫"
+    ],
+    "translation": "이름이 뭐예요?"
+   },
+   {
+    "sentence": "这个电影___什么？",
+    "answer": "叫",
+    "accepted_answers": [
+     "叫"
+    ],
+    "translation": "이 영화 제목이 뭐예요?"
+   },
+   {
+    "sentence": "妈妈___你吃饭呢。",
+    "answer": "叫",
+    "accepted_answers": [
+     "叫",
+     "喊"
+    ],
+    "translation": "엄마가 밥 먹으라고 부르셔."
+   },
+   {
+    "sentence": "那个唱歌的人___小月。",
+    "answer": "叫",
+    "accepted_answers": [
+     "叫"
+    ],
+    "translation": "노래하는 저 사람은 샤오웨라고 해요."
+   },
+   {
+    "sentence": "有人在外面___我。",
+    "answer": "叫",
+    "accepted_answers": [
+     "叫",
+     "喊"
+    ],
+    "translation": "누가 밖에서 저를 불러요."
+   },
+   {
+    "sentence": "电影里，大家都___他“老师”。",
+    "answer": "叫",
+    "accepted_answers": [
+     "叫",
+     "喊"
+    ],
+    "translation": "영화에서 다들 그를 '선생님'이라고 불러요."
+   }
+  ],
+  "compose": {
+   "prompt": "키우는 고양이의 이름을 친구에게 알려 주는 상황입니다. '叫'를 넣어 한 문장을 써 보세요.",
+   "model_answer": "我的猫叫咪咪。"
+  }
+ },
+ {
+  "level": "A1",
+  "expression": "快乐",
+  "sentences": [
+   {
+    "sentence": "新年___！",
+    "answer": "快乐",
+    "accepted_answers": [
+     "快乐",
+     "好"
+    ],
+    "translation": "새해 복 많이 받으세요!"
+   },
+   {
+    "sentence": "电视里在唱“祝你生日___”。",
+    "answer": "快乐",
+    "accepted_answers": [
+     "快乐"
+    ],
+    "translation": "텔레비전에서 \"생일 축하합니다\"를 부르고 있어요."
+   },
+   {
+    "sentence": "周末___！星期一见。",
+    "answer": "快乐",
+    "accepted_answers": [
+     "快乐",
+     "愉快"
+    ],
+    "translation": "즐거운 주말 보내요! 월요일에 봐요."
+   },
+   {
+    "sentence": "听歌是我最大的___。",
+    "answer": "快乐",
+    "accepted_answers": [
+     "快乐",
+     "乐趣"
+    ],
+    "translation": "노래를 듣는 게 저의 가장 큰 즐거움이에요."
+   },
+   {
+    "sentence": "祝你天天___！",
+    "answer": "快乐",
+    "accepted_answers": [
+     "快乐",
+     "开心"
+    ],
+    "translation": "매일매일 즐겁길 바라요!"
+   },
+   {
+    "sentence": "和你在一起，我很___。",
+    "answer": "快乐",
+    "accepted_answers": [
+     "快乐",
+     "开心",
+     "高兴"
+    ],
+    "translation": "너와 함께 있으면 아주 즐거워."
+   }
+  ],
+  "compose": {
+   "prompt": "생일을 맞은 친구에게 메시지를 보내는 상황입니다. '快乐'를 넣어 한 문장을 써 보세요.",
+   "model_answer": "小月，生日快乐！"
+  }
+ },
+ {
+  "level": "A1",
+  "expression": "孩子",
+  "sentences": [
+   {
+    "sentence": "你有几个___？",
+    "answer": "孩子",
+    "accepted_answers": [
+     "孩子",
+     "小孩",
+     "小孩儿"
+    ],
+    "translation": "아이가 몇 명이에요?"
+   },
+   {
+    "sentence": "___们都在看电视。",
+    "answer": "孩子",
+    "accepted_answers": [
+     "孩子",
+     "小孩",
+     "小孩儿",
+     "小朋友"
+    ],
+    "translation": "아이들은 모두 텔레비전을 보고 있어요."
+   },
+   {
+    "sentence": "电影里，妈妈说：“你是好___。”",
+    "answer": "孩子",
+    "accepted_answers": [
+     "孩子"
+    ],
+    "translation": "영화에서 엄마가 \"너는 착한 아이야.\"라고 해요."
+   },
+   {
+    "sentence": "她的___今年八岁。",
+    "answer": "孩子",
+    "accepted_answers": [
+     "孩子",
+     "小孩",
+     "小孩儿"
+    ],
+    "translation": "그녀의 아이는 올해 여덟 살이에요."
+   },
+   {
+    "sentence": "那个___唱得真好！",
+    "answer": "孩子",
+    "accepted_answers": [
+     "孩子",
+     "小孩",
+     "小孩儿",
+     "小孩子"
+    ],
+    "translation": "저 아이 노래 정말 잘해요!"
+   },
+   {
+    "sentence": "我不是___，我二十岁了。",
+    "answer": "孩子",
+    "accepted_answers": [
+     "孩子",
+     "小孩",
+     "小孩儿",
+     "小孩子"
+    ],
+    "translation": "저는 아이가 아니에요. 스무 살이에요."
+   }
+  ],
+  "compose": {
+   "prompt": "주말에 아이와 무엇을 할지 말하는 상황입니다. '孩子'를 넣어 한 문장을 써 보세요.",
+   "model_answer": "我想和孩子一起看电影。"
+  }
+ },
+ {
+  "level": "A1",
+  "expression": "打开",
+  "sentences": [
+   {
+    "sentence": "___电视，比赛开始了！",
+    "answer": "打开",
+    "accepted_answers": [
+     "打开",
+     "开"
+    ],
+    "translation": "텔레비전 켜요, 경기 시작했어요!"
+   },
+   {
+    "sentence": "这个门怎么___？",
+    "answer": "打开",
+    "accepted_answers": [
+     "打开",
+     "开"
+    ],
+    "translation": "이 문 어떻게 열어요?"
+   },
+   {
+    "sentence": "请___书，看第八页。",
+    "answer": "打开",
+    "accepted_answers": [
+     "打开",
+     "翻开"
+    ],
+    "translation": "책을 펴고 8쪽을 보세요."
+   },
+   {
+    "sentence": "你___照片看看。",
+    "answer": "打开",
+    "accepted_answers": [
+     "打开",
+     "点开"
+    ],
+    "translation": "사진을 열어서 한번 봐요."
+   },
+   {
+    "sentence": "他一回家就___电视。",
+    "answer": "打开",
+    "accepted_answers": [
+     "打开",
+     "开"
+    ],
+    "translation": "그는 집에 오자마자 텔레비전을 켜요."
+   },
+   {
+    "sentence": "有点儿热，能___门吗？",
+    "answer": "打开",
+    "accepted_answers": [
+     "打开",
+     "开"
+    ],
+    "translation": "좀 더운데 문 좀 열어도 돼요?"
+   }
+  ],
+  "compose": {
+   "prompt": "컴퓨터로 사진을 보여 주려고 친구에게 부탁하는 상황입니다. '打开'를 넣어 한 문장을 써 보세요.",
+   "model_answer": "请打开电脑，我们看照片。"
+  }
+ },
+ {
+  "level": "A1",
+  "expression": "玩儿",
+  "sentences": [
+   {
+    "sentence": "你会___这个游戏吗？",
+    "answer": "玩儿",
+    "accepted_answers": [
+     "玩儿",
+     "玩",
+     "打"
+    ],
+    "translation": "이 게임 할 줄 알아요?"
+   },
+   {
+    "sentence": "周末来我家___吧。",
+    "answer": "玩儿",
+    "accepted_answers": [
+     "玩儿",
+     "玩"
+    ],
+    "translation": "주말에 우리 집에 놀러 와요."
+   },
+   {
+    "sentence": "弟弟在外面___。",
+    "answer": "玩儿",
+    "accepted_answers": [
+     "玩儿",
+     "玩"
+    ],
+    "translation": "남동생은 밖에서 놀고 있어요."
+   },
+   {
+    "sentence": "他每天___两个小时游戏。",
+    "answer": "玩儿",
+    "accepted_answers": [
+     "玩儿",
+     "玩",
+     "打"
+    ],
+    "translation": "그는 매일 게임을 두 시간 해요."
+   },
+   {
+    "sentence": "别___手机了，看电影吧。",
+    "answer": "玩儿",
+    "accepted_answers": [
+     "玩儿",
+     "玩",
+     "看"
+    ],
+    "translation": "휴대폰 그만하고 영화 봐요."
+   },
+   {
+    "sentence": "昨天我们___得很高兴。",
+    "answer": "玩儿",
+    "accepted_answers": [
+     "玩儿",
+     "玩"
+    ],
+    "translation": "어제 우리는 아주 즐겁게 놀았어요."
+   }
+  ],
+  "compose": {
+   "prompt": "친구에게 집에 와서 같이 게임을 하자고 말하는 상황입니다. '玩儿'을 넣어 한 문장을 써 보세요.",
+   "model_answer": "来我家玩儿游戏吧！"
+  }
+ },
+ {
+  "level": "A2",
+  "expression": "视频",
+  "sentences": [
+   {
+    "sentence": "这个___太好笑了，你快看看。",
+    "answer": "视频",
+    "accepted_answers": [
+     "视频",
+     "短视频"
+    ],
+    "translation": "이 동영상 너무 웃겨요. 얼른 봐요."
+   },
+   {
+    "sentence": "她每周在网上发两个___。",
+    "answer": "视频",
+    "accepted_answers": [
+     "视频",
+     "短视频"
+    ],
+    "translation": "그녀는 매주 인터넷에 동영상을 두 개 올려요."
+   },
+   {
+    "sentence": "你的___有多少人看过？",
+    "answer": "视频",
+    "accepted_answers": [
+     "视频",
+     "短视频"
+    ],
+    "translation": "네 동영상은 몇 명이나 봤어?"
+   },
+   {
+    "sentence": "我常常看着___学做菜。",
+    "answer": "视频",
+    "accepted_answers": [
+     "视频"
+    ],
+    "translation": "저는 자주 동영상을 보면서 요리를 배워요."
+   },
+   {
+    "sentence": "___里说话的那个人是我们老师。",
+    "answer": "视频",
+    "accepted_answers": [
+     "视频",
+     "录像"
+    ],
+    "translation": "동영상에서 말하는 저 사람은 우리 선생님이에요."
+   },
+   {
+    "sentence": "请把昨天开会的___发给我。",
+    "answer": "视频",
+    "accepted_answers": [
+     "视频",
+     "录像"
+    ],
+    "translation": "어제 회의 동영상을 저한테 보내 주세요."
+   }
+  ],
+  "compose": {
+   "prompt": "여행하면서 찍은 동영상을 친구에게 보냈다고 말하는 상황입니다. '视频'을 넣어 한 문장을 써 보세요.",
+   "model_answer": "我给你发了一个旅行的视频。"
+  }
+ },
+ {
+  "level": "A2",
+  "expression": "关注",
+  "sentences": [
+   {
+    "sentence": "我___了三个中国歌手。",
+    "answer": "关注",
+    "accepted_answers": [
+     "关注"
+    ],
+    "translation": "저는 중국 가수 세 명을 팔로우했어요."
+   },
+   {
+    "sentence": "喜欢我的视频，就___我吧。",
+    "answer": "关注",
+    "accepted_answers": [
+     "关注"
+    ],
+    "translation": "제 동영상이 마음에 들면 저를 팔로우해 주세요."
+   },
+   {
+    "sentence": "你___那个演员了吗？",
+    "answer": "关注",
+    "accepted_answers": [
+     "关注"
+    ],
+    "translation": "그 배우 팔로우했어요?"
+   },
+   {
+    "sentence": "我不认识他，他为什么___了我？",
+    "answer": "关注",
+    "accepted_answers": [
+     "关注"
+    ],
+    "translation": "모르는 사람인데 왜 저를 팔로우했을까요?"
+   },
+   {
+    "sentence": "大家都很___这个新闻。",
+    "answer": "关注",
+    "accepted_answers": [
+     "关注",
+     "关心"
+    ],
+    "translation": "모두가 이 뉴스에 관심을 갖고 있어요."
+   },
+   {
+    "sentence": "最近，越来越多的人开始___环境问题。",
+    "answer": "关注",
+    "accepted_answers": [
+     "关注",
+     "关心"
+    ],
+    "translation": "요즘 점점 더 많은 사람이 환경 문제에 관심을 갖기 시작했어요."
+   }
+  ],
+  "compose": {
+   "prompt": "새 계정을 만들고 친구들에게 팔로우해 달라고 말하는 상황입니다. '关注'를 넣어 한 문장을 써 보세요.",
+   "model_answer": "我有新号了，快来关注我！"
+  }
+ },
+ {
+  "level": "A2",
+  "expression": "点赞",
+  "sentences": [
+   {
+    "sentence": "你觉得有意思，就给我___吧。",
+    "answer": "点赞",
+    "accepted_answers": [
+     "点赞",
+     "点个赞"
+    ],
+    "translation": "재미있으면 '좋아요'를 눌러 주세요."
+   },
+   {
+    "sentence": "有五十个人给这张照片___。",
+    "answer": "点赞",
+    "accepted_answers": [
+     "点赞",
+     "点了赞"
+    ],
+    "translation": "50명이 이 사진에 '좋아요'를 눌렀어요."
+   },
+   {
+    "sentence": "妈妈每天都给我的视频___。",
+    "answer": "点赞",
+    "accepted_answers": [
+     "点赞",
+     "点个赞"
+    ],
+    "translation": "엄마는 매일 제 동영상에 '좋아요'를 눌러 주세요."
+   },
+   {
+    "sentence": "他只看，从来不___。",
+    "answer": "点赞",
+    "accepted_answers": [
+     "点赞"
+    ],
+    "translation": "그는 보기만 하고 '좋아요'는 절대 안 눌러요."
+   },
+   {
+    "sentence": "为什么没有人给我___呢？",
+    "answer": "点赞",
+    "accepted_answers": [
+     "点赞"
+    ],
+    "translation": "왜 아무도 제게 '좋아요'를 안 눌러 줄까요?"
+   },
+   {
+    "sentence": "谢谢大家给我们的节目___！",
+    "answer": "点赞",
+    "accepted_answers": [
+     "点赞"
+    ],
+    "translation": "저희 프로그램에 '좋아요'를 눌러 주신 여러분, 감사합니다!"
+   }
+  ],
+  "compose": {
+   "prompt": "친구가 올린 사진에 '좋아요'를 눌렀다고 말하는 상황입니다. '点赞'을 넣어 한 문장을 써 보세요.",
+   "model_answer": "你的照片真漂亮，我已经点赞了。"
+  }
+ },
+ {
+  "level": "A2",
+  "expression": "精彩",
+  "sentences": [
+   {
+    "sentence": "昨天的足球比赛非常___。",
+    "answer": "精彩",
+    "accepted_answers": [
+     "精彩",
+     "好看"
+    ],
+    "translation": "어제 축구 경기는 정말 흥미진진했어요."
+   },
+   {
+    "sentence": "电影的最后十分钟最___。",
+    "answer": "精彩",
+    "accepted_answers": [
+     "精彩",
+     "好看"
+    ],
+    "translation": "영화의 마지막 10분이 제일 흥미진진해요."
+   },
+   {
+    "sentence": "别走，___的还在后面呢！",
+    "answer": "精彩",
+    "accepted_answers": [
+     "精彩",
+     "好看"
+    ],
+    "translation": "가지 마요. 흥미진진한 건 이제부터예요!"
+   },
+   {
+    "sentence": "您讲得太___了，谢谢您！",
+    "answer": "精彩",
+    "accepted_answers": [
+     "精彩",
+     "好",
+     "棒"
+    ],
+    "translation": "정말 훌륭한 말씀이었어요. 감사합니다!"
+   },
+   {
+    "sentence": "第二个节目没有第一个那么___。",
+    "answer": "精彩",
+    "accepted_answers": [
+     "精彩",
+     "好看"
+    ],
+    "translation": "두 번째 프로그램은 첫 번째만큼 흥미진진하지 않아요."
+   },
+   {
+    "sentence": "你觉得哪个演员的表演最___？",
+    "answer": "精彩",
+    "accepted_answers": [
+     "精彩",
+     "好",
+     "棒"
+    ],
+    "translation": "어느 배우의 연기가 제일 훌륭하다고 생각해요?"
+   }
+  ],
+  "compose": {
+   "prompt": "공연이 끝난 뒤 친구에게 소감을 말하는 상황입니다. '精彩'를 넣어 한 문장을 써 보세요.",
+   "model_answer": "今天的演出真精彩！"
+  }
+ },
+ {
+  "level": "A2",
+  "expression": "新闻",
+  "sentences": [
+   {
+    "sentence": "爸爸每天晚上七点看___。",
+    "answer": "新闻",
+    "accepted_answers": [
+     "新闻"
+    ],
+    "translation": "아빠는 매일 저녁 7시에 뉴스를 보세요."
+   },
+   {
+    "sentence": "今天有什么重要的___？",
+    "answer": "新闻",
+    "accepted_answers": [
+     "新闻",
+     "消息"
+    ],
+    "translation": "오늘 중요한 뉴스 뭐 있어요?"
+   },
+   {
+    "sentence": "我在___里看到了你们学校。",
+    "answer": "新闻",
+    "accepted_answers": [
+     "新闻"
+    ],
+    "translation": "뉴스에서 너희 학교를 봤어."
+   },
+   {
+    "sentence": "这个___是真的还是假的？",
+    "answer": "新闻",
+    "accepted_answers": [
+     "新闻",
+     "消息"
+    ],
+    "translation": "이 뉴스는 진짜예요, 가짜예요?"
+   },
+   {
+    "sentence": "她喜欢一边吃早饭，一边听___。",
+    "answer": "新闻",
+    "accepted_answers": [
+     "新闻"
+    ],
+    "translation": "그녀는 아침을 먹으면서 뉴스 듣는 걸 좋아해요."
+   },
+   {
+    "sentence": "___里说，明天会下大雪。",
+    "answer": "新闻",
+    "accepted_answers": [
+     "新闻"
+    ],
+    "translation": "뉴스에서 내일 눈이 많이 온대요."
+   }
+  ],
+  "compose": {
+   "prompt": "오늘 나온 큰 뉴스를 봤는지 친구에게 묻는 상황입니다. '新闻'을 넣어 한 문장을 써 보세요.",
+   "model_answer": "你看今天的新闻了吗？"
+  }
+ },
+ {
+  "level": "A2",
+  "expression": "原来",
+  "sentences": [
+   {
+    "sentence": "___你也喜欢这个歌手！",
+    "answer": "原来",
+    "accepted_answers": [
+     "原来"
+    ],
+    "translation": "알고 보니 너도 이 가수를 좋아하는구나!"
+   },
+   {
+    "sentence": "他唱得这么好，___以前是歌手啊！",
+    "answer": "原来",
+    "accepted_answers": [
+     "原来"
+    ],
+    "translation": "노래를 이렇게 잘하더니, 알고 보니 예전에 가수였네요!"
+   },
+   {
+    "sentence": "___是你啊！照片上没看出来。",
+    "answer": "原来",
+    "accepted_answers": [
+     "原来"
+    ],
+    "translation": "알고 보니 너였구나! 사진으로는 못 알아봤어."
+   },
+   {
+    "sentence": "怪不得人这么多，___今天有比赛。",
+    "answer": "原来",
+    "accepted_answers": [
+     "原来"
+    ],
+    "translation": "어쩐지 사람이 이렇게 많더라니, 알고 보니 오늘 경기가 있네요."
+   },
+   {
+    "sentence": "难怪我找不到你，___你换名字了。",
+    "answer": "原来",
+    "accepted_answers": [
+     "原来"
+    ],
+    "translation": "어쩐지 널 못 찾겠더라니, 알고 보니 이름을 바꿨구나."
+   },
+   {
+    "sentence": "我听见门口有声音，___是一只猫。",
+    "answer": "原来",
+    "accepted_answers": [
+     "原来"
+    ],
+    "translation": "문 앞에서 소리가 났는데, 알고 보니 고양이였어요."
+   }
+  ],
+  "compose": {
+   "prompt": "전화가 안 온 이유가 휴대폰 배터리 때문이었음을 알게 된 상황입니다. '原来'를 넣어 한 문장을 써 보세요.",
+   "model_answer": "原来我的手机没电了！"
+  }
+ },
+ {
+  "level": "A2",
+  "expression": "下载",
+  "sentences": [
+   {
+    "sentence": "这个游戏可以免费___。",
+    "answer": "下载",
+    "accepted_answers": [
+     "下载",
+     "下"
+    ],
+    "translation": "이 게임은 무료로 내려받을 수 있어요."
+   },
+   {
+    "sentence": "我___了两部电影，准备在飞机上看。",
+    "answer": "下载",
+    "accepted_answers": [
+     "下载",
+     "下"
+    ],
+    "translation": "비행기에서 보려고 영화를 두 편 내려받았어요."
+   },
+   {
+    "sentence": "这首歌你是从哪个网站___的？",
+    "answer": "下载",
+    "accepted_answers": [
+     "下载",
+     "下"
+    ],
+    "translation": "이 노래 어느 사이트에서 내려받은 거예요?"
+   },
+   {
+    "sentence": "这里网太慢，___不了视频。",
+    "answer": "下载",
+    "accepted_answers": [
+     "下载",
+     "下"
+    ],
+    "translation": "여기는 인터넷이 너무 느려서 동영상을 내려받을 수가 없어요."
+   },
+   {
+    "sentence": "别___不认识的人发来的东西。",
+    "answer": "下载",
+    "accepted_answers": [
+     "下载",
+     "下"
+    ],
+    "translation": "모르는 사람이 보낸 건 내려받지 마세요."
+   },
+   {
+    "sentence": "___要多长时间？",
+    "answer": "下载",
+    "accepted_answers": [
+     "下载"
+    ],
+    "translation": "내려받는 데 얼마나 걸려요?"
+   }
+  ],
+  "compose": {
+   "prompt": "중국어 공부에 좋은 앱을 친구에게 권하는 상황입니다. '下载'를 넣어 한 문장을 써 보세요.",
+   "model_answer": "你下载这个吧，学汉语很方便。"
+  }
+ },
+ {
+  "level": "A2",
+  "expression": "电视剧",
+  "sentences": [
+   {
+    "sentence": "最近有什么好看的___？",
+    "answer": "电视剧",
+    "accepted_answers": [
+     "电视剧",
+     "剧",
+     "连续剧"
+    ],
+    "translation": "요즘 재미있는 드라마 뭐 있어요?"
+   },
+   {
+    "sentence": "这部___一共有四十集。",
+    "answer": "电视剧",
+    "accepted_answers": [
+     "电视剧",
+     "剧",
+     "连续剧"
+    ],
+    "translation": "이 드라마는 모두 40부작이에요."
+   },
+   {
+    "sentence": "她是___演员，没演过电影。",
+    "answer": "电视剧",
+    "accepted_answers": [
+     "电视剧"
+    ],
+    "translation": "그녀는 드라마 배우이고, 영화에는 나온 적이 없어요."
+   },
+   {
+    "sentence": "我一边看中国___一边学汉语。",
+    "answer": "电视剧",
+    "accepted_answers": [
+     "电视剧",
+     "剧",
+     "连续剧"
+    ],
+    "translation": "저는 중국 드라마를 보면서 중국어를 공부해요."
+   },
+   {
+    "sentence": "这个故事后来拍成了___。",
+    "answer": "电视剧",
+    "accepted_answers": [
+     "电视剧",
+     "连续剧"
+    ],
+    "translation": "이 이야기는 나중에 드라마로 만들어졌어요."
+   },
+   {
+    "sentence": "___里的人都住大房子。",
+    "answer": "电视剧",
+    "accepted_answers": [
+     "电视剧",
+     "剧",
+     "连续剧"
+    ],
+    "translation": "드라마 속 사람들은 다 큰 집에 살아요."
+   }
+  ],
+  "compose": {
+   "prompt": "퇴근한 뒤에 보통 무엇을 하는지 말하는 상황입니다. '电视剧'를 넣어 한 문장을 써 보세요.",
+   "model_answer": "下班以后，我常常在家看电视剧。"
+  }
+ },
+ {
+  "level": "A2",
+  "expression": "受欢迎",
+  "sentences": [
+   {
+    "sentence": "这个歌手在中国很___。",
+    "answer": "受欢迎",
+    "accepted_answers": [
+     "受欢迎",
+     "红",
+     "火",
+     "有人气"
+    ],
+    "translation": "이 가수는 중국에서 인기가 아주 많아요."
+   },
+   {
+    "sentence": "今年最___的节目是哪个？",
+    "answer": "受欢迎",
+    "accepted_answers": [
+     "受欢迎",
+     "火",
+     "红",
+     "有人气"
+    ],
+    "translation": "올해 가장 인기 있는 프로그램은 뭐예요?"
+   },
+   {
+    "sentence": "这种面包特别___，很快就卖完了。",
+    "answer": "受欢迎",
+    "accepted_answers": [
+     "受欢迎"
+    ],
+    "translation": "이 빵은 특히 인기가 있어서 금방 다 팔렸어요."
+   },
+   {
+    "sentence": "他的课为什么这么___？",
+    "answer": "受欢迎",
+    "accepted_answers": [
+     "受欢迎",
+     "火"
+    ],
+    "translation": "그 사람 수업은 왜 이렇게 인기가 있어요?"
+   },
+   {
+    "sentence": "她又漂亮又聪明，在学校里很___。",
+    "answer": "受欢迎",
+    "accepted_answers": [
+     "受欢迎",
+     "有人气"
+    ],
+    "translation": "그녀는 예쁘고 똑똑해서 학교에서 인기가 많아요."
+   },
+   {
+    "sentence": "这部电影在国外比在国内___。",
+    "answer": "受欢迎",
+    "accepted_answers": [
+     "受欢迎",
+     "火"
+    ],
+    "translation": "이 영화는 국내보다 해외에서 더 인기가 있어요."
+   }
+  ],
+  "compose": {
+   "prompt": "한국 드라마의 인기를 중국 친구에게 말하는 상황입니다. '受欢迎'을 넣어 한 문장을 써 보세요.",
+   "model_answer": "韩国电视剧在很多国家都很受欢迎。"
+  }
+ },
+ {
+  "level": "A2",
+  "expression": "流行",
+  "sentences": [
+   {
+    "sentence": "最近___什么歌？",
+    "answer": "流行",
+    "accepted_answers": [
+     "流行"
+    ],
+    "translation": "요즘 무슨 노래가 유행해요?"
+   },
+   {
+    "sentence": "今年___穿白色的鞋。",
+    "answer": "流行",
+    "accepted_answers": [
+     "流行"
+    ],
+    "translation": "올해는 흰색 신발을 신는 게 유행이에요."
+   },
+   {
+    "sentence": "这首歌十年前非常___。",
+    "answer": "流行",
+    "accepted_answers": [
+     "流行",
+     "火",
+     "红"
+    ],
+    "translation": "이 노래는 10년 전에 크게 유행했어요."
+   },
+   {
+    "sentence": "这个词在网上很___。",
+    "answer": "流行",
+    "accepted_answers": [
+     "流行",
+     "火"
+    ],
+    "translation": "이 말은 인터넷에서 아주 유행하고 있어요."
+   },
+   {
+    "sentence": "现在已经不___这种衣服了。",
+    "answer": "流行",
+    "accepted_answers": [
+     "流行"
+    ],
+    "translation": "지금은 이런 옷이 더는 유행하지 않아요."
+   },
+   {
+    "sentence": "这个游戏是什么时候开始___的？",
+    "answer": "流行",
+    "accepted_answers": [
+     "流行",
+     "火"
+    ],
+    "translation": "이 게임은 언제부터 유행하기 시작했어요?"
+   }
+  ],
+  "compose": {
+   "prompt": "요즘 학교에서 무엇이 유행하는지 말하는 상황입니다. '流行'을 넣어 한 문장을 써 보세요.",
+   "model_answer": "最近我们学校流行玩儿这个游戏。"
+  }
+ },
+ {
+  "level": "A2",
+  "expression": "帅",
+  "sentences": [
+   {
+    "sentence": "那个演员又高又___。",
+    "answer": "帅",
+    "accepted_answers": [
+     "帅",
+     "英俊"
+    ],
+    "translation": "저 배우는 키도 크고 잘생겼어요."
+   },
+   {
+    "sentence": "你穿黑色的衣服真___！",
+    "answer": "帅",
+    "accepted_answers": [
+     "帅",
+     "酷",
+     "好看"
+    ],
+    "translation": "검은 옷 입으니까 정말 멋있다!"
+   },
+   {
+    "sentence": "他没有照片上那么___。",
+    "answer": "帅",
+    "accepted_answers": [
+     "帅",
+     "英俊",
+     "好看"
+    ],
+    "translation": "그는 사진만큼 잘생기지 않았어요."
+   },
+   {
+    "sentence": "那个___哥是新来的演员吗？",
+    "answer": "帅",
+    "accepted_answers": [
+     "帅"
+    ],
+    "translation": "저 잘생긴 남자는 새로 온 배우예요?"
+   },
+   {
+    "sentence": "爸爸年轻的时候特别___。",
+    "answer": "帅",
+    "accepted_answers": [
+     "帅",
+     "英俊",
+     "好看"
+    ],
+    "translation": "아빠는 젊었을 때 정말 잘생기셨어요."
+   },
+   {
+    "sentence": "他踢球的样子太___了！",
+    "answer": "帅",
+    "accepted_answers": [
+     "帅",
+     "酷"
+    ],
+    "translation": "그 사람 공 차는 모습 너무 멋있어요!"
+   }
+  ],
+  "compose": {
+   "prompt": "친구가 좋아하는 남자 배우의 사진을 보고 말하는 상황입니다. '帅'를 넣어 한 문장을 써 보세요.",
+   "model_answer": "他真帅！是哪个电影的演员？"
+  }
+ },
+ {
+  "level": "A2",
+  "expression": "分手",
+  "sentences": [
+   {
+    "sentence": "他们上个月___了。",
+    "answer": "分手",
+    "accepted_answers": [
+     "分手",
+     "分开"
+    ],
+    "translation": "그들은 지난달에 헤어졌어요."
+   },
+   {
+    "sentence": "我们___吧，别再给我打电话了。",
+    "answer": "分手",
+    "accepted_answers": [
+     "分手",
+     "分开"
+    ],
+    "translation": "우리 헤어지자. 다시는 나한테 전화하지 마."
+   },
+   {
+    "sentence": "电视剧里的两个人最后___了吗？",
+    "answer": "分手",
+    "accepted_answers": [
+     "分手",
+     "分开"
+    ],
+    "translation": "드라마 속 두 사람은 마지막에 헤어졌어요?"
+   },
+   {
+    "sentence": "她和男朋友___以后，每天都哭。",
+    "answer": "分手",
+    "accepted_answers": [
+     "分手",
+     "分开"
+    ],
+    "translation": "그녀는 남자 친구와 헤어진 뒤로 매일 울어요."
+   },
+   {
+    "sentence": "这是一首___以后听的歌。",
+    "answer": "分手",
+    "accepted_answers": [
+     "分手"
+    ],
+    "translation": "이건 헤어진 뒤에 듣는 노래예요."
+   },
+   {
+    "sentence": "你那么爱他，为什么要___？",
+    "answer": "分手",
+    "accepted_answers": [
+     "分手",
+     "分开"
+    ],
+    "translation": "그 사람을 그렇게 사랑하면서 왜 헤어지려는 거야?"
+   }
+  ],
+  "compose": {
+   "prompt": "사귀던 두 배우가 헤어졌다는 소식을 친구에게 전하는 상황입니다. '分手'를 넣어 한 문장을 써 보세요.",
+   "model_answer": "你知道吗？他们俩分手了。"
+  }
+ },
+ {
+  "level": "A2",
+  "expression": "演员",
+  "sentences": [
+   {
+    "sentence": "你最喜欢的___是谁？",
+    "answer": "演员",
+    "accepted_answers": [
+     "演员"
+    ],
+    "translation": "제일 좋아하는 배우가 누구예요?"
+   },
+   {
+    "sentence": "她从小就想当___。",
+    "answer": "演员",
+    "accepted_answers": [
+     "演员"
+    ],
+    "translation": "그녀는 어릴 때부터 배우가 되고 싶어 했어요."
+   },
+   {
+    "sentence": "这个电影的___我都不认识。",
+    "answer": "演员",
+    "accepted_answers": [
+     "演员"
+    ],
+    "translation": "이 영화의 배우들은 다 모르는 사람이에요."
+   },
+   {
+    "sentence": "他不但是歌手，还是___。",
+    "answer": "演员",
+    "accepted_answers": [
+     "演员"
+    ],
+    "translation": "그는 가수일 뿐만 아니라 배우이기도 해요."
+   },
+   {
+    "sentence": "那位___在很多电影里演过医生。",
+    "answer": "演员",
+    "accepted_answers": [
+     "演员"
+    ],
+    "translation": "그 배우는 많은 영화에서 의사 역을 했어요."
+   },
+   {
+    "sentence": "___的工作真累，常常晚上也要拍戏。",
+    "answer": "演员",
+    "accepted_answers": [
+     "演员"
+    ],
+    "translation": "배우 일은 정말 힘들어요. 자주 밤에도 촬영해야 해요."
+   }
+  ],
+  "compose": {
+   "prompt": "영화관 앞에서 유명한 배우를 봤다고 말하는 상황입니다. '演员'을 넣어 한 문장을 써 보세요.",
+   "model_answer": "我在电影院门口看见了一个有名的演员！"
+  }
+ },
+ {
+  "level": "A2",
+  "expression": "相信",
+  "sentences": [
+   {
+    "sentence": "请___我，我没骗你。",
+    "answer": "相信",
+    "accepted_answers": [
+     "相信",
+     "信"
+    ],
+    "translation": "저를 믿어 주세요. 당신을 속이지 않았어요."
+   },
+   {
+    "sentence": "我不___这个新闻是真的。",
+    "answer": "相信",
+    "accepted_answers": [
+     "相信",
+     "信"
+    ],
+    "translation": "저는 이 뉴스가 진짜라고 믿지 않아요."
+   },
+   {
+    "sentence": "网上的话，你别都___。",
+    "answer": "相信",
+    "accepted_answers": [
+     "相信",
+     "信"
+    ],
+    "translation": "인터넷에 있는 말을 다 믿지는 마세요."
+   },
+   {
+    "sentence": "你___他说的故事吗？",
+    "answer": "相信",
+    "accepted_answers": [
+     "相信",
+     "信"
+    ],
+    "translation": "그가 한 이야기를 믿어요?"
+   },
+   {
+    "sentence": "妈妈一直___我能当演员。",
+    "answer": "相信",
+    "accepted_answers": [
+     "相信"
+    ],
+    "translation": "엄마는 제가 배우가 될 수 있다고 늘 믿어 주셨어요."
+   },
+   {
+    "sentence": "他常常说假话，没有人___他。",
+    "answer": "相信",
+    "accepted_answers": [
+     "相信",
+     "信"
+    ],
+    "translation": "그는 자주 거짓말을 해서 아무도 그를 믿지 않아요."
+   }
+  ],
+  "compose": {
+   "prompt": "이상한 문자를 받은 친구에게 믿지 말라고 말하는 상황입니다. '相信'을 넣어 한 문장을 써 보세요.",
+   "model_answer": "这是假的，千万别相信！"
+  }
+ },
+ {
+  "level": "A2",
+  "expression": "其实",
+  "sentences": [
+   {
+    "sentence": "___我不太喜欢看这种节目。",
+    "answer": "其实",
+    "accepted_answers": [
+     "其实",
+     "说实话",
+     "实际上"
+    ],
+    "translation": "사실 저는 이런 프로그램을 별로 안 좋아해요."
+   },
+   {
+    "sentence": "她看起来很年轻，___已经五十岁了。",
+    "answer": "其实",
+    "accepted_answers": [
+     "其实",
+     "实际上",
+     "事实上"
+    ],
+    "translation": "그녀는 젊어 보이지만 사실은 벌써 쉰 살이에요."
+   },
+   {
+    "sentence": "他常常演坏人，___他人很好。",
+    "answer": "其实",
+    "accepted_answers": [
+     "其实",
+     "实际上",
+     "事实上"
+    ],
+    "translation": "그는 나쁜 사람을 자주 연기하지만 사실은 아주 좋은 사람이에요."
+   },
+   {
+    "sentence": "我说这个电影我看过，___没看过。",
+    "answer": "其实",
+    "accepted_answers": [
+     "其实",
+     "实际上",
+     "事实上"
+    ],
+    "translation": "저는 이 영화를 봤다고 했지만 사실은 안 봤어요."
+   },
+   {
+    "sentence": "你___早就知道了，对吧？",
+    "answer": "其实",
+    "accepted_answers": [
+     "其实"
+    ],
+    "translation": "너 사실은 진작 알고 있었지, 그렇지?"
+   },
+   {
+    "sentence": "做视频看起来简单，___很难。",
+    "answer": "其实",
+    "accepted_answers": [
+     "其实",
+     "实际上",
+     "事实上"
+    ],
+    "translation": "동영상 만드는 건 간단해 보이지만 사실은 아주 어려워요."
+   }
+  ],
+  "compose": {
+   "prompt": "노래방에 가자는 친구에게 솔직하게 말하는 상황입니다. '其实'를 넣어 한 문장을 써 보세요.",
+   "model_answer": "其实我不会唱歌。"
+  }
+ },
+ {
+  "level": "A2",
+  "expression": "加好友",
+  "sentences": [
+   {
+    "sentence": "我们___吧，我把照片发给你。",
+    "answer": "加好友",
+    "accepted_answers": [
+     "加好友",
+     "加个好友"
+    ],
+    "translation": "우리 친구 추가 해요. 제가 사진 보내 줄게요."
+   },
+   {
+    "sentence": "玩儿这个游戏以前，要先___。",
+    "answer": "加好友",
+    "accepted_answers": [
+     "加好友"
+    ],
+    "translation": "이 게임을 하기 전에 먼저 친구 추가를 해야 해요."
+   },
+   {
+    "sentence": "有个不认识的人想跟我___。",
+    "answer": "加好友",
+    "accepted_answers": [
+     "加好友",
+     "加个好友"
+    ],
+    "translation": "모르는 사람이 저와 친구 추가를 하고 싶어 해요."
+   },
+   {
+    "sentence": "你怎么还没跟她___？",
+    "answer": "加好友",
+    "accepted_answers": [
+     "加好友"
+    ],
+    "translation": "왜 아직도 그녀랑 친구 추가를 안 했어?"
+   },
+   {
+    "sentence": "___的时候，请写上你的名字。",
+    "answer": "加好友",
+    "accepted_answers": [
+     "加好友",
+     "加我好友"
+    ],
+    "translation": "친구 추가를 할 때 이름을 적어 주세요."
+   },
+   {
+    "sentence": "他们是在网上___以后认识的。",
+    "answer": "加好友",
+    "accepted_answers": [
+     "加好友"
+    ],
+    "translation": "그들은 인터넷에서 친구 추가를 한 뒤에 알게 됐어요."
+   }
+  ],
+  "compose": {
+   "prompt": "모임에서 처음 만난 사람과 계속 연락하고 싶은 상황입니다. '加好友'를 넣어 한 문장을 써 보세요.",
+   "model_answer": "可以加好友吗？我想跟你练习汉语。"
+  }
+ },
+ {
+  "level": "A2",
+  "expression": "节目",
+  "sentences": [
+   {
+    "sentence": "星期六晚上有什么___？",
+    "answer": "节目",
+    "accepted_answers": [
+     "节目"
+    ],
+    "translation": "토요일 밤에 무슨 프로그램 해요?"
+   },
+   {
+    "sentence": "我最爱看音乐___。",
+    "answer": "节目",
+    "accepted_answers": [
+     "节目"
+    ],
+    "translation": "저는 음악 프로그램 보는 걸 제일 좋아해요."
+   },
+   {
+    "sentence": "这是一个给孩子看的___。",
+    "answer": "节目",
+    "accepted_answers": [
+     "节目"
+    ],
+    "translation": "이건 아이들에게 보여 주는 프로그램이에요."
+   },
+   {
+    "sentence": "___马上要开始了，快来！",
+    "answer": "节目",
+    "accepted_answers": [
+     "节目"
+    ],
+    "translation": "프로그램이 곧 시작해요. 빨리 와요!"
+   },
+   {
+    "sentence": "昨天的___请了一位有名的医生。",
+    "answer": "节目",
+    "accepted_answers": [
+     "节目"
+    ],
+    "translation": "어제 프로그램에서는 유명한 의사를 초대했어요."
+   },
+   {
+    "sentence": "他参加过电视台的唱歌___。",
+    "answer": "节目",
+    "accepted_answers": [
+     "节目"
+    ],
+    "translation": "그는 방송국 노래 프로그램에 나간 적이 있어요."
+   }
+  ],
+  "compose": {
+   "prompt": "요즘 즐겨 보는 텔레비전 프로그램을 친구에게 추천하는 상황입니다. '节目'를 넣어 한 문장을 써 보세요.",
+   "model_answer": "你看过这个节目吗？特别有意思。"
+  }
+ },
+ {
+  "level": "A2",
+  "expression": "骗",
+  "sentences": [
+   {
+    "sentence": "别___我，你真的见过他？",
+    "answer": "骗",
+    "accepted_answers": [
+     "骗"
+    ],
+    "translation": "나 속이지 마. 정말 그 사람 만나 봤어?"
+   },
+   {
+    "sentence": "那张照片是假的，我们都被___了。",
+    "answer": "骗",
+    "accepted_answers": [
+     "骗"
+    ],
+    "translation": "그 사진은 가짜예요. 우리 모두 속았어요."
+   },
+   {
+    "sentence": "小心，这种电话都是___人的。",
+    "answer": "骗",
+    "accepted_answers": [
+     "骗"
+    ],
+    "translation": "조심하세요. 이런 전화는 다 사람을 속이는 거예요."
+   },
+   {
+    "sentence": "电影里，他为了钱___了自己的朋友。",
+    "answer": "骗",
+    "accepted_answers": [
+     "骗",
+     "欺骗"
+    ],
+    "translation": "영화에서 그는 돈 때문에 자기 친구를 속였어요."
+   },
+   {
+    "sentence": "你怎么能___自己的妈妈呢？",
+    "answer": "骗",
+    "accepted_answers": [
+     "骗",
+     "欺骗"
+    ],
+    "translation": "어떻게 자기 엄마를 속일 수가 있어?"
+   },
+   {
+    "sentence": "他在网上买票的时候，被___了五百块钱。",
+    "answer": "骗",
+    "accepted_answers": [
+     "骗"
+    ],
+    "translation": "그는 인터넷에서 표를 사다가 속아서 500위안을 잃었어요."
+   }
+  ],
+  "compose": {
+   "prompt": "인터넷에서 산 물건이 가짜라는 것을 알게 된 상황입니다. '骗'을 넣어 한 문장을 써 보세요.",
+   "model_answer": "这个手机是假的，我被骗了！"
+  }
+ },
+ {
+  "level": "A2",
+  "expression": "紧张",
+  "sentences": [
+   {
+    "sentence": "别___，慢慢说。",
+    "answer": "紧张",
+    "accepted_answers": [
+     "紧张"
+    ],
+    "translation": "긴장하지 말고 천천히 말해요."
+   },
+   {
+    "sentence": "第一次上电视，我非常___。",
+    "answer": "紧张",
+    "accepted_answers": [
+     "紧张"
+    ],
+    "translation": "처음 텔레비전에 나가서 무척 긴장했어요."
+   },
+   {
+    "sentence": "她唱歌以前总是有点儿___。",
+    "answer": "紧张",
+    "accepted_answers": [
+     "紧张"
+    ],
+    "translation": "그녀는 노래하기 전에 늘 조금 긴장해요."
+   },
+   {
+    "sentence": "比赛只剩一分钟了，大家都很___。",
+    "answer": "紧张",
+    "accepted_answers": [
+     "紧张"
+    ],
+    "translation": "경기가 1분밖에 안 남아서 모두 긴장했어요."
+   },
+   {
+    "sentence": "你___的时候会做什么？",
+    "answer": "紧张",
+    "accepted_answers": [
+     "紧张"
+    ],
+    "translation": "긴장될 때 뭐 해요?"
+   },
+   {
+    "sentence": "我一___就忘了要说的话。",
+    "answer": "紧张",
+    "accepted_answers": [
+     "紧张"
+    ],
+    "translation": "저는 긴장하면 할 말을 잊어버려요."
+   }
+  ],
+  "compose": {
+   "prompt": "많은 사람 앞에서 노래하기 직전에 친구에게 말하는 상황입니다. '紧张'을 넣어 한 문장을 써 보세요.",
+   "model_answer": "人这么多，我好紧张啊！"
+  }
+ },
+ {
+  "level": "A2",
+  "expression": "没电",
+  "sentences": [
+   {
+    "sentence": "我的手机___了，不能打电话。",
+    "answer": "没电",
+    "accepted_answers": [
+     "没电"
+    ],
+    "translation": "휴대폰 배터리가 없어서 전화를 못 해요."
+   },
+   {
+    "sentence": "电影还没看完，电脑就___了。",
+    "answer": "没电",
+    "accepted_answers": [
+     "没电"
+    ],
+    "translation": "영화를 다 보기도 전에 컴퓨터 배터리가 나갔어요."
+   },
+   {
+    "sentence": "手机快___了，哪儿可以充电？",
+    "answer": "没电",
+    "accepted_answers": [
+     "没电"
+    ],
+    "translation": "휴대폰 배터리가 거의 없어요. 어디서 충전할 수 있어요?"
+   },
+   {
+    "sentence": "对不起，昨天手机___，没看到你的短信。",
+    "answer": "没电",
+    "accepted_answers": [
+     "没电"
+    ],
+    "translation": "죄송해요. 어제 휴대폰 배터리가 없어서 문자를 못 봤어요."
+   },
+   {
+    "sentence": "相机怎么又___了？我还想拍照呢。",
+    "answer": "没电",
+    "accepted_answers": [
+     "没电"
+    ],
+    "translation": "카메라 배터리가 왜 또 없지? 사진 더 찍고 싶은데."
+   },
+   {
+    "sentence": "别玩儿游戏了，一会儿手机该___了。",
+    "answer": "没电",
+    "accepted_answers": [
+     "没电"
+    ],
+    "translation": "게임 그만해. 조금 있으면 휴대폰 배터리가 없어질 거야."
+   }
+  ],
+  "compose": {
+   "prompt": "휴대폰을 충전하려고 친구에게 충전기를 빌리는 상황입니다. '没电'을 넣어 한 문장을 써 보세요.",
+   "model_answer": "我手机没电了，能用一下你的充电器吗？"
+  }
+ },
+ {
+  "level": "A2",
+  "expression": "故事",
+  "sentences": [
+   {
+    "sentence": "妈妈，再给我讲一个___吧。",
+    "answer": "故事",
+    "accepted_answers": [
+     "故事"
+    ],
+    "translation": "엄마, 이야기 하나만 더 해 주세요."
+   },
+   {
+    "sentence": "这部电影讲了一个爱情___。",
+    "answer": "故事",
+    "accepted_answers": [
+     "故事"
+    ],
+    "translation": "이 영화는 사랑 이야기를 들려줘요."
+   },
+   {
+    "sentence": "书里的___又短又有意思。",
+    "answer": "故事",
+    "accepted_answers": [
+     "故事"
+    ],
+    "translation": "책 속의 이야기는 짧고 재미있어요."
+   },
+   {
+    "sentence": "他的___上了电视新闻。",
+    "answer": "故事",
+    "accepted_answers": [
+     "故事"
+    ],
+    "translation": "그의 이야기가 텔레비전 뉴스에 나왔어요."
+   },
+   {
+    "sentence": "你知道这个节日的___吗？",
+    "answer": "故事",
+    "accepted_answers": [
+     "故事"
+    ],
+    "translation": "이 명절에 얽힌 이야기를 알아요?"
+   },
+   {
+    "sentence": "我看过这个电影，但是___都忘了。",
+    "answer": "故事",
+    "accepted_answers": [
+     "故事",
+     "情节"
+    ],
+    "translation": "이 영화를 봤는데 이야기는 다 잊어버렸어요."
+   }
+  ],
+  "compose": {
+   "prompt": "어떤 영화가 왜 좋은지 친구에게 말하는 상황입니다. '故事'를 넣어 한 문장을 써 보세요.",
+   "model_answer": "我很喜欢这部电影的故事。"
+  }
+ },
+ {
+  "level": "A2",
+  "expression": "直播",
+  "sentences": [
+   {
+    "sentence": "电视台今晚八点___这场比赛。",
+    "answer": "直播",
+    "accepted_answers": [
+     "直播"
+    ],
+    "translation": "방송국이 오늘 저녁 8시에 이 경기를 생방송해요."
+   },
+   {
+    "sentence": "她每天晚上在网上___唱歌。",
+    "answer": "直播",
+    "accepted_answers": [
+     "直播"
+    ],
+    "translation": "그녀는 매일 밤 인터넷에서 노래 부르는 걸 생방송해요."
+   },
+   {
+    "sentence": "你___的时候，有多少人看？",
+    "answer": "直播",
+    "accepted_answers": [
+     "直播",
+     "开直播"
+    ],
+    "translation": "생방송할 때 몇 명이 봐요?"
+   },
+   {
+    "sentence": "他喜欢一边做饭一边___。",
+    "answer": "直播",
+    "accepted_answers": [
+     "直播",
+     "开直播",
+     "做直播"
+    ],
+    "translation": "그는 요리하면서 생방송하는 걸 좋아해요."
+   },
+   {
+    "sentence": "这个节目是___的，不能说错话。",
+    "answer": "直播",
+    "accepted_answers": [
+     "直播"
+    ],
+    "translation": "이 프로그램은 생방송이라 말을 잘못하면 안 돼요."
+   },
+   {
+    "sentence": "明天我第一次___，有点儿紧张。",
+    "answer": "直播",
+    "accepted_answers": [
+     "直播",
+     "开直播",
+     "做直播"
+    ],
+    "translation": "내일 처음으로 생방송을 하는데 좀 긴장돼요."
+   }
+  ],
+  "compose": {
+   "prompt": "오늘 밤 인터넷 방송을 한다고 팬들에게 알리는 상황입니다. '直播'를 넣어 한 문장을 써 보세요.",
+   "model_answer": "今晚九点我要直播，大家都来看吧！"
+  }
+ },
+ {
+  "level": "A2",
+  "expression": "结婚",
+  "sentences": [
+   {
+    "sentence": "那个歌手下个月要___了。",
+    "answer": "结婚",
+    "accepted_answers": [
+     "结婚"
+    ],
+    "translation": "그 가수는 다음 달에 결혼해요."
+   },
+   {
+    "sentence": "你打算什么时候___？",
+    "answer": "结婚",
+    "accepted_answers": [
+     "结婚"
+    ],
+    "translation": "언제 결혼할 생각이에요?"
+   },
+   {
+    "sentence": "电视剧的最后，他们___了。",
+    "answer": "结婚",
+    "accepted_answers": [
+     "结婚"
+    ],
+    "translation": "드라마 마지막에 그들은 결혼했어요."
+   },
+   {
+    "sentence": "我爸爸妈妈___三十年了。",
+    "answer": "结婚",
+    "accepted_answers": [
+     "结婚"
+    ],
+    "translation": "우리 부모님은 결혼한 지 30년 됐어요."
+   },
+   {
+    "sentence": "跟我___吧，我会一直爱你。",
+    "answer": "结婚",
+    "accepted_answers": [
+     "结婚"
+    ],
+    "translation": "나랑 결혼해 줘. 언제나 너를 사랑할게."
+   },
+   {
+    "sentence": "网上说她已经___了，是真的吗？",
+    "answer": "结婚",
+    "accepted_answers": [
+     "结婚"
+    ],
+    "translation": "인터넷에서 그녀가 이미 결혼했다던데, 정말이에요?"
+   }
+  ],
+  "compose": {
+   "prompt": "친구가 좋아하는 배우의 결혼 소식을 전하는 상황입니다. '结婚'을 넣어 한 문장을 써 보세요.",
+   "model_answer": "你喜欢的那个演员要结婚了！"
+  }
+ },
+ {
+  "level": "A2",
+  "expression": "密码",
+  "sentences": [
+   {
+    "sentence": "请问，这儿的无线网___是多少？",
+    "answer": "密码",
+    "accepted_answers": [
+     "密码"
+    ],
+    "translation": "저기요, 여기 와이파이 비밀번호가 뭐예요?"
+   },
+   {
+    "sentence": "我忘了___，打不开电脑了。",
+    "answer": "密码",
+    "accepted_answers": [
+     "密码"
+    ],
+    "translation": "비밀번호를 잊어버려서 컴퓨터를 못 켜요."
+   },
+   {
+    "sentence": "别告诉别人你的___。",
+    "answer": "密码",
+    "accepted_answers": [
+     "密码"
+    ],
+    "translation": "다른 사람에게 비밀번호를 알려 주지 마세요."
+   },
+   {
+    "sentence": "你的___太简单了，换一个吧。",
+    "answer": "密码",
+    "accepted_answers": [
+     "密码"
+    ],
+    "translation": "비밀번호가 너무 간단해요. 바꾸세요."
+   },
+   {
+    "sentence": "没有___，就看不了这个视频。",
+    "answer": "密码",
+    "accepted_answers": [
+     "密码"
+    ],
+    "translation": "비밀번호가 없으면 이 동영상을 볼 수 없어요."
+   },
+   {
+    "sentence": "很多人用生日做___，这样不安全。",
+    "answer": "密码",
+    "accepted_answers": [
+     "密码"
+    ],
+    "translation": "많은 사람이 생일을 비밀번호로 쓰는데, 그러면 안전하지 않아요."
+   }
+  ],
+  "compose": {
+   "prompt": "웹사이트에 들어가지 못해서 친구에게 도움을 청하는 상황입니다. '密码'를 넣어 한 문장을 써 보세요.",
+   "model_answer": "我忘了这个网站的密码，怎么办？"
+  }
+ },
+ {
+  "level": "A2",
+  "expression": "害怕",
+  "sentences": [
+   {
+    "sentence": "别___，这只狗很听话。",
+    "answer": "害怕",
+    "accepted_answers": [
+     "害怕",
+     "怕"
+    ],
+    "translation": "무서워하지 마세요. 이 개는 말을 잘 들어요."
+   },
+   {
+    "sentence": "你最___什么动物？",
+    "answer": "害怕",
+    "accepted_answers": [
+     "害怕",
+     "怕"
+    ],
+    "translation": "어떤 동물을 제일 무서워해요?"
+   },
+   {
+    "sentence": "她___一个人看这种电影。",
+    "answer": "害怕",
+    "accepted_answers": [
+     "害怕",
+     "怕"
+    ],
+    "translation": "그녀는 이런 영화를 혼자 보는 걸 무서워해요."
+   },
+   {
+    "sentence": "孩子听了这个故事，有点儿___。",
+    "answer": "害怕",
+    "accepted_answers": [
+     "害怕"
+    ],
+    "translation": "아이는 이 이야기를 듣고 조금 무서워했어요."
+   },
+   {
+    "sentence": "电影里的声音让我很___。",
+    "answer": "害怕",
+    "accepted_answers": [
+     "害怕"
+    ],
+    "translation": "영화 속 소리 때문에 아주 무서웠어요."
+   },
+   {
+    "sentence": "我一___就想大叫。",
+    "answer": "害怕",
+    "accepted_answers": [
+     "害怕"
+    ],
+    "translation": "저는 무서우면 크게 소리를 지르고 싶어져요."
+   }
+  ],
+  "compose": {
+   "prompt": "무서운 영화를 보자는 친구의 말을 거절하는 상황입니다. '害怕'를 넣어 한 문장을 써 보세요.",
+   "model_answer": "我不想看，晚上会害怕。"
+  }
+ },
+ {
+  "level": "A2",
+  "expression": "讲笑话",
+  "sentences": [
+   {
+    "sentence": "爸爸吃饭的时候喜欢___。",
+    "answer": "讲笑话",
+    "accepted_answers": [
+     "讲笑话",
+     "说笑话",
+     "开玩笑"
+    ],
+    "translation": "아빠는 밥 먹을 때 우스갯소리 하는 걸 좋아하세요."
+   },
+   {
+    "sentence": "他在节目里___，大家都笑了。",
+    "answer": "讲笑话",
+    "accepted_answers": [
+     "讲笑话",
+     "说笑话"
+    ],
+    "translation": "그가 프로그램에서 우스갯소리를 하자 다들 웃었어요."
+   },
+   {
+    "sentence": "我不会___，还是唱歌吧。",
+    "answer": "讲笑话",
+    "accepted_answers": [
+     "讲笑话",
+     "说笑话"
+    ],
+    "translation": "저는 우스갯소리를 못하니까 그냥 노래할게요."
+   },
+   {
+    "sentence": "那个演员很会___。",
+    "answer": "讲笑话",
+    "accepted_answers": [
+     "讲笑话",
+     "说笑话"
+    ],
+    "translation": "그 배우는 우스갯소리를 아주 잘해요."
+   },
+   {
+    "sentence": "谁来给大家___？",
+    "answer": "讲笑话",
+    "accepted_answers": [
+     "讲笑话",
+     "说笑话",
+     "讲个笑话",
+     "说个笑话"
+    ],
+    "translation": "누가 모두에게 우스갯소리를 해 줄래요?"
+   },
+   {
+    "sentence": "别___了，我肚子都疼了。",
+    "answer": "讲笑话",
+    "accepted_answers": [
+     "讲笑话",
+     "说笑话"
+    ],
+    "translation": "우스갯소리 그만해. 배까지 아파."
+   }
+  ],
+  "compose": {
+   "prompt": "기분이 안 좋은 친구를 웃게 해 주려는 상황입니다. '讲笑话'를 넣어 한 문장을 써 보세요.",
+   "model_answer": "别难过，我给你讲笑话吧。"
+  }
+ },
+ {
+  "level": "A2",
+  "expression": "歌手",
+  "sentences": [
+   {
+    "sentence": "这位___的新歌很好听。",
+    "answer": "歌手",
+    "accepted_answers": [
+     "歌手"
+    ],
+    "translation": "이 가수의 새 노래는 아주 듣기 좋아요."
+   },
+   {
+    "sentence": "我弟弟唱得很好，他想当___。",
+    "answer": "歌手",
+    "accepted_answers": [
+     "歌手"
+    ],
+    "translation": "제 남동생은 노래를 아주 잘해서 가수가 되고 싶어 해요."
+   },
+   {
+    "sentence": "这首歌是哪个___唱的？",
+    "answer": "歌手",
+    "accepted_answers": [
+     "歌手"
+    ],
+    "translation": "이 노래는 어느 가수가 불렀어요?"
+   },
+   {
+    "sentence": "有两万人来听这个___唱歌。",
+    "answer": "歌手",
+    "accepted_answers": [
+     "歌手"
+    ],
+    "translation": "이 가수의 노래를 들으러 2만 명이 왔어요."
+   },
+   {
+    "sentence": "她以前是老师，现在是有名的___。",
+    "answer": "歌手",
+    "accepted_answers": [
+     "歌手"
+    ],
+    "translation": "그녀는 예전에 선생님이었는데 지금은 유명한 가수예요."
+   },
+   {
+    "sentence": "我不认识这个___，但是听过他的歌。",
+    "answer": "歌手",
+    "accepted_answers": [
+     "歌手"
+    ],
+    "translation": "이 가수는 모르지만 노래는 들어 봤어요."
+   }
+  ],
+  "compose": {
+   "prompt": "좋아하는 가수의 공연에 가고 싶다고 말하는 상황입니다. '歌手'를 넣어 한 문장을 써 보세요.",
+   "model_answer": "我很想去看这个歌手的演出。"
+  }
+ },
+ {
+  "level": "A2",
+  "expression": "结束",
+  "sentences": [
+   {
+    "sentence": "电影几点___？",
+    "answer": "结束",
+    "accepted_answers": [
+     "结束",
+     "完"
+    ],
+    "translation": "영화 몇 시에 끝나요?"
+   },
+   {
+    "sentence": "比赛___了，我们赢了！",
+    "answer": "结束",
+    "accepted_answers": [
+     "结束",
+     "完"
+    ],
+    "translation": "경기가 끝났어요. 우리가 이겼어요!"
+   },
+   {
+    "sentence": "节目___以后，我们去吃饭吧。",
+    "answer": "结束",
+    "accepted_answers": [
+     "结束"
+    ],
+    "translation": "프로그램이 끝나면 우리 밥 먹으러 가요."
+   },
+   {
+    "sentence": "直播已经___了，你明天再来吧。",
+    "answer": "结束",
+    "accepted_answers": [
+     "结束"
+    ],
+    "translation": "생방송은 이미 끝났어요. 내일 다시 오세요."
+   },
+   {
+    "sentence": "考试一___，我就去看电影。",
+    "answer": "结束",
+    "accepted_answers": [
+     "结束",
+     "完"
+    ],
+    "translation": "시험이 끝나자마자 영화 보러 갈 거예요."
+   },
+   {
+    "sentence": "故事还没有___，下个星期再看吧。",
+    "answer": "结束",
+    "accepted_answers": [
+     "结束",
+     "完"
+    ],
+    "translation": "이야기는 아직 안 끝났어요. 다음 주에 또 봐요."
+   }
+  ],
+  "compose": {
+   "prompt": "영화를 다 보고 나서 전화하겠다고 말하는 상황입니다. '结束'를 넣어 한 문장을 써 보세요.",
+   "model_answer": "电影结束以后，我给你打电话。"
+  }
+ },
+ {
+  "level": "A2",
+  "expression": "网站",
+  "sentences": [
+   {
+    "sentence": "你常去哪个___看新闻？",
+    "answer": "网站",
+    "accepted_answers": [
+     "网站"
+    ],
+    "translation": "뉴스를 볼 때 어느 웹사이트에 자주 가요?"
+   },
+   {
+    "sentence": "这个___上有很多免费的电影。",
+    "answer": "网站",
+    "accepted_answers": [
+     "网站"
+    ],
+    "translation": "이 웹사이트에는 무료 영화가 많아요."
+   },
+   {
+    "sentence": "我们公司的___打不开了。",
+    "answer": "网站",
+    "accepted_answers": [
+     "网站",
+     "网页"
+    ],
+    "translation": "우리 회사 웹사이트가 안 열려요."
+   },
+   {
+    "sentence": "买票请上我们的___。",
+    "answer": "网站",
+    "accepted_answers": [
+     "网站",
+     "官网"
+    ],
+    "translation": "표는 저희 웹사이트에서 사세요."
+   },
+   {
+    "sentence": "我是在一个学汉语的___上认识他的。",
+    "answer": "网站",
+    "accepted_answers": [
+     "网站"
+    ],
+    "translation": "저는 중국어를 배우는 웹사이트에서 그를 알게 됐어요."
+   },
+   {
+    "sentence": "这个___需要密码吗？",
+    "answer": "网站",
+    "accepted_answers": [
+     "网站"
+    ],
+    "translation": "이 웹사이트는 비밀번호가 필요해요?"
+   }
+  ],
+  "compose": {
+   "prompt": "공연 표를 어디서 사는지 묻는 친구에게 답하는 상황입니다. '网站'을 넣어 한 문장을 써 보세요.",
+   "model_answer": "你可以在这个网站上买票。"
+  }
+ },
+ {
+  "level": "A2",
+  "expression": "选",
+  "sentences": [
+   {
+    "sentence": "电影太多了，我不知道___哪个。",
+    "answer": "选",
+    "accepted_answers": [
+     "选",
+     "挑"
+    ],
+    "translation": "영화가 너무 많아서 어느 걸 골라야 할지 모르겠어요."
+   },
+   {
+    "sentence": "大家都___他当班长。",
+    "answer": "选",
+    "accepted_answers": [
+     "选"
+    ],
+    "translation": "다들 그를 반장으로 뽑았어요."
+   },
+   {
+    "sentence": "请从下面___一个对的答案。",
+    "answer": "选",
+    "accepted_answers": [
+     "选",
+     "选择",
+     "挑",
+     "选出"
+    ],
+    "translation": "아래에서 맞는 답을 하나 고르세요."
+   },
+   {
+    "sentence": "你___好了吗？我们要买票了。",
+    "answer": "选",
+    "accepted_answers": [
+     "选",
+     "挑"
+    ],
+    "translation": "다 골랐어요? 우리 표 사야 해요."
+   },
+   {
+    "sentence": "看这个节目的人可以___自己喜欢的歌手。",
+    "answer": "选",
+    "accepted_answers": [
+     "选"
+    ],
+    "translation": "이 프로그램을 보는 사람은 자기가 좋아하는 가수를 뽑을 수 있어요."
+   },
+   {
+    "sentence": "她被___上了，要去演电影！",
+    "answer": "选",
+    "accepted_answers": [
+     "选"
+    ],
+    "translation": "그녀가 뽑혔어요. 영화에 출연할 거예요!"
+   }
+  ],
+  "compose": {
+   "prompt": "오늘 볼 영화를 친구에게 고르라고 하는 상황입니다. '选'을 넣어 한 문장을 써 보세요.",
+   "model_answer": "今天看什么电影，你来选吧。"
+  }
+ },
+ {
+  "level": "B1",
+  "expression": "评论",
+  "sentences": [
+   {
+    "sentence": "看完视频以后，别忘了在下面写___。",
+    "answer": "评论",
+    "accepted_answers": [
+     "评论",
+     "留言"
+    ],
+    "translation": "동영상을 다 보고 나서 아래에 댓글 쓰는 것 잊지 마세요."
+   },
+   {
+    "sentence": "这条___有三千多人点赞。",
+    "answer": "评论",
+    "accepted_answers": [
+     "评论",
+     "留言"
+    ],
+    "translation": "이 댓글에 3천 명 넘게 '좋아요'를 눌렀어요."
+   },
+   {
+    "sentence": "你为什么把我的___删了？",
+    "answer": "评论",
+    "accepted_answers": [
+     "评论",
+     "留言"
+    ],
+    "translation": "왜 내 댓글을 지웠어?"
+   },
+   {
+    "sentence": "他从来不看网友的___，怕影响心情。",
+    "answer": "评论",
+    "accepted_answers": [
+     "评论",
+     "留言"
+    ],
+    "translation": "그는 기분에 영향을 받을까 봐 네티즌 댓글을 절대 안 봐요."
+   },
+   {
+    "sentence": "报纸上有一篇关于这部电影的___。",
+    "answer": "评论",
+    "accepted_answers": [
+     "评论",
+     "影评"
+    ],
+    "translation": "신문에 이 영화에 관한 평론이 한 편 실렸어요."
+   },
+   {
+    "sentence": "骂她的人太多，她只好把___关了。",
+    "answer": "评论",
+    "accepted_answers": [
+     "评论",
+     "评论区"
+    ],
+    "translation": "욕하는 사람이 너무 많아서 그녀는 댓글을 닫을 수밖에 없었어요."
+   }
+  ],
+  "compose": {
+   "prompt": "내 동영상에 댓글을 남긴 사람들에게 고마움을 전하는 상황입니다. '评论'을 넣어 한 문장을 써 보세요.",
+   "model_answer": "谢谢大家的评论，每一条我都看了。"
+  }
+ },
+ {
+  "level": "B1",
+  "expression": "追剧",
+  "sentences": [
+   {
+    "sentence": "周末我哪儿也不去，就在家___。",
+    "answer": "追剧",
+    "accepted_answers": [
+     "追剧",
+     "看剧",
+     "刷剧"
+    ],
+    "translation": "주말에 저는 아무 데도 안 가고 집에서 드라마만 챙겨 봐요."
+   },
+   {
+    "sentence": "每周才更新一集，___的人都等得着急。",
+    "answer": "追剧",
+    "accepted_answers": [
+     "追剧",
+     "看剧"
+    ],
+    "translation": "매주 한 회씩만 올라와서 드라마를 챙겨 보는 사람들은 다들 애타게 기다려요."
+   },
+   {
+    "sentence": "我不___，我喜欢等全部播完了再一口气看完。",
+    "answer": "追剧",
+    "accepted_answers": [
+     "追剧"
+    ],
+    "translation": "저는 드라마를 챙겨 보지 않아요. 다 방영된 뒤에 한 번에 몰아 보는 걸 좋아해요."
+   },
+   {
+    "sentence": "你最近在___吗？给我推荐一部吧。",
+    "answer": "追剧",
+    "accepted_answers": [
+     "追剧",
+     "看剧",
+     "刷剧"
+    ],
+    "translation": "요즘 드라마 챙겨 봐요? 저한테 하나 추천해 주세요."
+   },
+   {
+    "sentence": "为了___，她每个星期五都准时回家。",
+    "answer": "追剧",
+    "accepted_answers": [
+     "追剧",
+     "看剧"
+    ],
+    "translation": "드라마를 챙겨 보려고 그녀는 금요일마다 제시간에 집에 와요."
+   },
+   {
+    "sentence": "每天晚上八点准时___，是妈妈最大的爱好。",
+    "answer": "追剧",
+    "accepted_answers": [
+     "追剧",
+     "看剧"
+    ],
+    "translation": "매일 저녁 8시 정각에 드라마를 챙겨 보는 게 엄마의 가장 큰 취미예요."
+   }
+  ],
+  "compose": {
+   "prompt": "퇴근 뒤에 무엇을 하느냐는 동료의 질문에 답하는 상황입니다. '追剧'를 넣어 한 문장을 써 보세요.",
+   "model_answer": "我下班以后一般在家追剧。"
+  }
+ },
+ {
+  "level": "B1",
+  "expression": "转发",
+  "sentences": [
+   {
+    "sentence": "觉得有用的朋友，欢迎点赞和___！",
+    "answer": "转发",
+    "accepted_answers": [
+     "转发",
+     "分享"
+    ],
+    "translation": "유용하다고 느끼신 분은 '좋아요'와 공유 부탁드려요!"
+   },
+   {
+    "sentence": "请把这条消息___给更多的人。",
+    "answer": "转发",
+    "accepted_answers": [
+     "转发",
+     "转",
+     "发"
+    ],
+    "translation": "이 소식을 더 많은 사람에게 전달해 주세요."
+   },
+   {
+    "sentence": "他的视频一天之内被___了十万次。",
+    "answer": "转发",
+    "accepted_answers": [
+     "转发",
+     "分享"
+    ],
+    "translation": "그의 동영상은 하루 만에 10만 번 공유됐어요."
+   },
+   {
+    "sentence": "没有经过我同意，你怎么能___我的照片？",
+    "answer": "转发",
+    "accepted_answers": [
+     "转发",
+     "分享"
+    ],
+    "translation": "내 동의도 없이 어떻게 내 사진을 공유할 수 있어?"
+   },
+   {
+    "sentence": "___之前，最好先看看内容是不是真的。",
+    "answer": "转发",
+    "accepted_answers": [
+     "转发",
+     "分享"
+    ],
+    "translation": "공유하기 전에 내용이 사실인지 먼저 확인하는 게 좋아요."
+   },
+   {
+    "sentence": "经理把客户的邮件___给了我。",
+    "answer": "转发",
+    "accepted_answers": [
+     "转发",
+     "转"
+    ],
+    "translation": "팀장님이 고객의 이메일을 저에게 전달해 주셨어요."
+   }
+  ],
+  "compose": {
+   "prompt": "잃어버린 강아지를 찾는 글을 널리 알려 달라고 부탁하는 상황입니다. '转发'를 넣어 한 문장을 써 보세요.",
+   "model_answer": "我的狗丢了，请大家帮忙转发。"
+  }
+ },
+ {
+  "level": "B1",
+  "expression": "搞笑",
+  "sentences": [
+   {
+    "sentence": "这个节目特别___，我从头笑到尾。",
+    "answer": "搞笑",
+    "accepted_answers": [
+     "搞笑",
+     "好笑",
+     "逗"
+    ],
+    "translation": "이 프로그램은 정말 웃겨서 저는 처음부터 끝까지 웃었어요."
+   },
+   {
+    "sentence": "心情不好的时候，我就看___视频。",
+    "answer": "搞笑",
+    "accepted_answers": [
+     "搞笑"
+    ],
+    "translation": "기분이 안 좋을 때 저는 웃긴 동영상을 봐요."
+   },
+   {
+    "sentence": "你怎么发这种照片？太___了吧！",
+    "answer": "搞笑",
+    "accepted_answers": [
+     "搞笑",
+     "好笑",
+     "逗"
+    ],
+    "translation": "어떻게 이런 사진을 올려? 너무 웃기잖아!"
+   },
+   {
+    "sentence": "他平时很严肃，没想到能演这么___的角色。",
+    "answer": "搞笑",
+    "accepted_answers": [
+     "搞笑",
+     "好笑"
+    ],
+    "translation": "그는 평소에 아주 진지해서 이렇게 웃긴 역할을 할 수 있을 줄은 몰랐어요."
+   },
+   {
+    "sentence": "这个广告一点儿也不___，反而有点儿无聊。",
+    "answer": "搞笑",
+    "accepted_answers": [
+     "搞笑",
+     "好笑"
+    ],
+    "translation": "이 광고는 하나도 안 웃기고 오히려 좀 지루해요."
+   },
+   {
+    "sentence": "他专门模仿动物的声音，是个很___的人。",
+    "answer": "搞笑",
+    "accepted_answers": [
+     "搞笑",
+     "好笑",
+     "逗"
+    ],
+    "translation": "그는 동물 소리를 전문으로 흉내 내는 아주 웃긴 사람이에요."
+   }
+  ],
+  "compose": {
+   "prompt": "아주 웃긴 동영상을 친구에게 추천하는 상황입니다. '搞笑'를 넣어 한 문장을 써 보세요.",
+   "model_answer": "你一定要看这个视频，太搞笑了！"
+  }
+ },
+ {
+  "level": "B1",
+  "expression": "主角",
+  "sentences": [
+   {
+    "sentence": "这部电影的___是一个普通的出租车司机。",
+    "answer": "主角",
+    "accepted_answers": [
+     "主角",
+     "主人公"
+    ],
+    "translation": "이 영화의 주인공은 평범한 택시 기사예요."
+   },
+   {
+    "sentence": "她演了十年戏，终于当上了___。",
+    "answer": "主角",
+    "accepted_answers": [
+     "主角",
+     "女主角",
+     "主演"
+    ],
+    "translation": "그녀는 10년 동안 연기한 끝에 마침내 주인공을 맡았어요."
+   },
+   {
+    "sentence": "你觉得谁最适合演这部剧的___？",
+    "answer": "主角",
+    "accepted_answers": [
+     "主角",
+     "主人公"
+    ],
+    "translation": "이 드라마 주인공으로 누가 제일 어울린다고 생각해요?"
+   },
+   {
+    "sentence": "今天的___是你，快站到中间来！",
+    "answer": "主角",
+    "accepted_answers": [
+     "主角",
+     "主人公"
+    ],
+    "translation": "오늘의 주인공은 너야. 얼른 가운데로 와!"
+   },
+   {
+    "sentence": "小说的___最后离开了自己的家乡。",
+    "answer": "主角",
+    "accepted_answers": [
+     "主角",
+     "主人公"
+    ],
+    "translation": "소설의 주인공은 마지막에 자기 고향을 떠났어요."
+   },
+   {
+    "sentence": "虽然他不是___，但是观众都记住了他。",
+    "answer": "主角",
+    "accepted_answers": [
+     "主角",
+     "男主角"
+    ],
+    "translation": "그는 주인공이 아니었지만 관객들은 모두 그를 기억했어요."
+   }
+  ],
+  "compose": {
+   "prompt": "영화의 주인공이 왜 마음에 드는지 말하는 상황입니다. '主角'를 넣어 한 문장을 써 보세요.",
+   "model_answer": "我喜欢这个主角，因为他很勇敢。"
+  }
+ },
+ {
+  "level": "B1",
+  "expression": "居然",
+  "sentences": [
+   {
+    "sentence": "这么有名的演员___住在我家楼下！",
+    "answer": "居然",
+    "accepted_answers": [
+     "居然",
+     "竟然"
+    ],
+    "translation": "이렇게 유명한 배우가 놀랍게도 우리 집 아래층에 살아요!"
+   },
+   {
+    "sentence": "票___十分钟就卖完了，我一张也没买到。",
+    "answer": "居然",
+    "accepted_answers": [
+     "居然",
+     "竟然"
+    ],
+    "translation": "놀랍게도 표가 10분 만에 다 팔려서 저는 한 장도 못 샀어요."
+   },
+   {
+    "sentence": "才学了三个月，他___能看懂中文电影了。",
+    "answer": "居然",
+    "accepted_answers": [
+     "居然",
+     "竟然"
+    ],
+    "translation": "겨우 석 달 배웠는데 놀랍게도 그는 중국어 영화를 보고 이해할 수 있게 됐어요."
+   },
+   {
+    "sentence": "我随便拍的视频，___有一百万人看。",
+    "answer": "居然",
+    "accepted_answers": [
+     "居然",
+     "竟然"
+    ],
+    "translation": "제가 대충 찍은 동영상을 놀랍게도 100만 명이 봤어요."
+   },
+   {
+    "sentence": "他___没听过这首歌？全国人都会唱啊！",
+    "answer": "居然",
+    "accepted_answers": [
+     "居然",
+     "竟然"
+    ],
+    "translation": "뜻밖이네요, 그가 이 노래를 못 들어 봤다고요? 온 나라 사람이 다 부를 줄 아는데요!"
+   },
+   {
+    "sentence": "更让人吃惊的是，坏人___是他最好的朋友。",
+    "answer": "居然",
+    "accepted_answers": [
+     "居然",
+     "竟然"
+    ],
+    "translation": "더 놀라운 건, 뜻밖에도 악당이 그의 가장 친한 친구였다는 거예요."
+   }
+  ],
+  "compose": {
+   "prompt": "드라마의 결말이 예상과 너무 달라서 놀란 상황입니다. '居然'을 넣어 한 문장을 써 보세요.",
+   "model_answer": "没想到主角最后居然死了！"
+  }
+ },
+ {
+  "level": "B1",
+  "expression": "搜索",
+  "sentences": [
+   {
+    "sentence": "不认识这个演员的话，可以上网___一下。",
+    "answer": "搜索",
+    "accepted_answers": [
+     "搜索",
+     "搜",
+     "查"
+    ],
+    "translation": "이 배우를 모르면 인터넷에 검색해 보세요."
+   },
+   {
+    "sentence": "我___了半天，也没找到那首歌。",
+    "answer": "搜索",
+    "accepted_answers": [
+     "搜索",
+     "搜",
+     "查"
+    ],
+    "translation": "한참 검색했는데도 그 노래를 못 찾았어요."
+   },
+   {
+    "sentence": "___结果这么多，该看哪一个呢？",
+    "answer": "搜索",
+    "accepted_answers": [
+     "搜索"
+    ],
+    "translation": "검색 결과가 이렇게 많은데 어느 걸 봐야 할까요?"
+   },
+   {
+    "sentence": "这个网站的___功能不太好用。",
+    "answer": "搜索",
+    "accepted_answers": [
+     "搜索"
+    ],
+    "translation": "이 웹사이트의 검색 기능은 쓰기에 별로 편하지 않아요."
+   },
+   {
+    "sentence": "把电影的名字写在上面的___框里就行。",
+    "answer": "搜索",
+    "accepted_answers": [
+     "搜索"
+    ],
+    "translation": "영화 제목을 위쪽 검색창에 쓰면 돼요."
+   },
+   {
+    "sentence": "昨天一天，这位歌手的___量就涨了十倍。",
+    "answer": "搜索",
+    "accepted_answers": [
+     "搜索"
+    ],
+    "translation": "어제 하루 만에 이 가수의 검색량이 열 배나 늘었어요."
+   }
+  ],
+  "compose": {
+   "prompt": "노래 제목이 생각나지 않는다는 친구에게 방법을 알려 주는 상황입니다. '搜索'를 넣어 한 문장을 써 보세요.",
+   "model_answer": "你搜索一下歌词，就能找到歌名。"
+  }
+ },
+ {
+  "level": "B1",
+  "expression": "上热搜",
+  "sentences": [
+   {
+    "sentence": "那个歌手昨天又___了。",
+    "answer": "上热搜",
+    "accepted_answers": [
+     "上热搜",
+     "登上热搜",
+     "冲上热搜"
+    ],
+    "translation": "그 가수는 어제 또 인기 검색어에 올랐어요."
+   },
+   {
+    "sentence": "我们学校怎么___了？出什么事了？",
+    "answer": "上热搜",
+    "accepted_answers": [
+     "上热搜",
+     "登上热搜"
+    ],
+    "translation": "우리 학교가 왜 인기 검색어에 올랐지? 무슨 일 났어?"
+   },
+   {
+    "sentence": "只因为说错了一句话，他就___了。",
+    "answer": "上热搜",
+    "accepted_answers": [
+     "上热搜",
+     "登上热搜",
+     "冲上热搜"
+    ],
+    "translation": "말 한마디 잘못했다는 이유로 그는 인기 검색어에 올랐어요."
+   },
+   {
+    "sentence": "这部剧播出第一天就___了。",
+    "answer": "上热搜",
+    "accepted_answers": [
+     "上热搜",
+     "登上热搜",
+     "冲上热搜"
+    ],
+    "translation": "이 드라마는 방송 첫날 바로 인기 검색어에 올랐어요."
+   },
+   {
+    "sentence": "为了___，有些人什么话都敢说。",
+    "answer": "上热搜",
+    "accepted_answers": [
+     "上热搜",
+     "登上热搜"
+    ],
+    "translation": "인기 검색어에 오르려고 무슨 말이든 서슴지 않는 사람들도 있어요."
+   },
+   {
+    "sentence": "她不喜欢___，只想好好演戏。",
+    "answer": "上热搜",
+    "accepted_answers": [
+     "上热搜"
+    ],
+    "translation": "그녀는 인기 검색어에 오르는 걸 싫어하고 그저 열심히 연기하고 싶어 할 뿐이에요."
+   }
+  ],
+  "compose": {
+   "prompt": "친구가 좋아하는 배우가 화제가 된 것을 보고 알려 주는 상황입니다. '上热搜'를 넣어 한 문장을 써 보세요.",
+   "model_answer": "快看，你喜欢的演员上热搜了！"
+  }
+ },
+ {
+  "level": "B1",
+  "expression": "情节",
+  "sentences": [
+   {
+    "sentence": "这部电影的___太简单，我一开始就猜到了。",
+    "answer": "情节",
+    "accepted_answers": [
+     "情节",
+     "剧情",
+     "故事"
+    ],
+    "translation": "이 영화는 줄거리가 너무 단순해서 저는 처음부터 알아맞혔어요."
+   },
+   {
+    "sentence": "我忘了演员的名字，但还记得___。",
+    "answer": "情节",
+    "accepted_answers": [
+     "情节",
+     "剧情",
+     "故事"
+    ],
+    "translation": "배우 이름은 잊어버렸지만 줄거리는 아직 기억나요."
+   },
+   {
+    "sentence": "小说的故事___和电视剧不太一样。",
+    "answer": "情节",
+    "accepted_answers": [
+     "情节",
+     "剧情"
+    ],
+    "translation": "소설 속 이야기의 줄거리는 드라마와 좀 달라요."
+   },
+   {
+    "sentence": "你能介绍一下这本书的主要___吗？",
+    "answer": "情节",
+    "accepted_answers": [
+     "情节",
+     "故事情节",
+     "剧情"
+    ],
+    "translation": "이 책의 주요 줄거리를 소개해 줄 수 있어요?"
+   },
+   {
+    "sentence": "为了让___更有意思，导演加了一个新角色。",
+    "answer": "情节",
+    "accepted_answers": [
+     "情节",
+     "剧情",
+     "故事"
+    ],
+    "translation": "줄거리를 더 재미있게 하려고 감독은 새 인물을 하나 넣었어요."
+   },
+   {
+    "sentence": "这样的___，在现实生活中不可能发生。",
+    "answer": "情节",
+    "accepted_answers": [
+     "情节",
+     "剧情",
+     "故事"
+    ],
+    "translation": "이런 줄거리는 현실에서는 일어날 수 없어요."
+   }
+  ],
+  "compose": {
+   "prompt": "친구에게 드라마를 추천하면서 줄거리를 칭찬하는 상황입니다. '情节'를 넣어 한 문장을 써 보세요.",
+   "model_answer": "这部剧的情节很精彩，你一定会喜欢。"
+  }
+ },
+ {
+  "level": "B1",
+  "expression": "感人",
+  "sentences": [
+   {
+    "sentence": "电影的最后十分钟特别___，很多人都哭了。",
+    "answer": "感人",
+    "accepted_answers": [
+     "感人",
+     "动人"
+    ],
+    "translation": "영화의 마지막 10분이 특히 감동적이어서 많은 사람이 울었어요."
+   },
+   {
+    "sentence": "这是一个关于父亲和儿子的___故事。",
+    "answer": "感人",
+    "accepted_answers": [
+     "感人",
+     "动人"
+    ],
+    "translation": "이건 아버지와 아들에 관한 감동적인 이야기예요."
+   },
+   {
+    "sentence": "她在节目里说的话真___。",
+    "answer": "感人",
+    "accepted_answers": [
+     "感人",
+     "动人"
+    ],
+    "translation": "그녀가 프로그램에서 한 말이 정말 감동적이에요."
+   },
+   {
+    "sentence": "有没有既___又不太长的电影？",
+    "answer": "感人",
+    "accepted_answers": [
+     "感人",
+     "动人"
+    ],
+    "translation": "감동적이면서도 너무 길지 않은 영화 있어요?"
+   },
+   {
+    "sentence": "歌词写得很___，但是音乐一般。",
+    "answer": "感人",
+    "accepted_answers": [
+     "感人",
+     "动人"
+    ],
+    "translation": "가사는 아주 감동적인데 음악은 그저 그래요."
+   },
+   {
+    "sentence": "最___的是，他整整等了她三十年。",
+    "answer": "感人",
+    "accepted_answers": [
+     "感人",
+     "动人"
+    ],
+    "translation": "가장 감동적인 건 그가 꼬박 30년 동안 그녀를 기다렸다는 거예요."
+   }
+  ],
+  "compose": {
+   "prompt": "친구가 빌려준 소설을 다 읽고 소감을 말하는 상황입니다. '感人'을 넣어 한 문장을 써 보세요.",
+   "model_answer": "这本小说太感人了，我哭了好几次。"
+  }
+ },
+ {
+  "level": "B1",
+  "expression": "采访",
+  "sentences": [
+   {
+    "sentence": "您好，可以___您几分钟吗？",
+    "answer": "采访",
+    "accepted_answers": [
+     "采访",
+     "访问"
+    ],
+    "translation": "안녕하세요, 몇 분만 인터뷰해도 될까요?"
+   },
+   {
+    "sentence": "记者正在___这位年轻的导演。",
+    "answer": "采访",
+    "accepted_answers": [
+     "采访",
+     "访问"
+    ],
+    "translation": "기자가 이 젊은 감독을 인터뷰하고 있어요."
+   },
+   {
+    "sentence": "比赛结束后，他接受了电视台的___。",
+    "answer": "采访",
+    "accepted_answers": [
+     "采访",
+     "访问"
+    ],
+    "translation": "경기가 끝난 뒤 그는 방송국의 인터뷰에 응했어요."
+   },
+   {
+    "sentence": "第一次被___的时候，我紧张得说不出话来。",
+    "answer": "采访",
+    "accepted_answers": [
+     "采访",
+     "访问"
+    ],
+    "translation": "처음 인터뷰를 받았을 때 저는 긴장해서 말이 안 나왔어요."
+   },
+   {
+    "sentence": "为了写这篇文章，她___了二十多个工人。",
+    "answer": "采访",
+    "accepted_answers": [
+     "采访",
+     "访问"
+    ],
+    "translation": "이 글을 쓰려고 그녀는 노동자를 스무 명 넘게 취재했어요."
+   },
+   {
+    "sentence": "你___过的人里面，谁给你的印象最深？",
+    "answer": "采访",
+    "accepted_answers": [
+     "采访",
+     "访问"
+    ],
+    "translation": "인터뷰했던 사람 중에 누가 가장 인상 깊었어요?"
+   }
+  ],
+  "compose": {
+   "prompt": "학교 신문 기자로서 하고 싶은 일을 말하는 상황입니다. '采访'을 넣어 한 문장을 써 보세요.",
+   "model_answer": "我想采访一位有名的歌手。"
+  }
+ },
+ {
+  "level": "B1",
+  "expression": "一见钟情",
+  "sentences": [
+   {
+    "sentence": "你相信___吗？",
+    "answer": "一见钟情",
+    "accepted_answers": [
+     "一见钟情"
+    ],
+    "translation": "첫눈에 반한다는 걸 믿어요?"
+   },
+   {
+    "sentence": "他对邻居家的女儿___。",
+    "answer": "一见钟情",
+    "accepted_answers": [
+     "一见钟情",
+     "一见倾心"
+    ],
+    "translation": "그는 이웃집 딸에게 첫눈에 반했어요."
+   },
+   {
+    "sentence": "电影里，两个人在火车上___。",
+    "answer": "一见钟情",
+    "accepted_answers": [
+     "一见钟情",
+     "一见倾心"
+    ],
+    "translation": "영화에서 두 사람은 기차에서 첫눈에 반해요."
+   },
+   {
+    "sentence": "这种___的爱情故事，我已经看够了。",
+    "answer": "一见钟情",
+    "accepted_answers": [
+     "一见钟情"
+    ],
+    "translation": "첫눈에 반하는 이런 사랑 이야기는 이제 질렸어요."
+   },
+   {
+    "sentence": "我和我先生不是___，我们先做了五年朋友。",
+    "answer": "一见钟情",
+    "accepted_answers": [
+     "一见钟情"
+    ],
+    "translation": "저와 남편은 첫눈에 반한 게 아니라 먼저 5년 동안 친구로 지냈어요."
+   },
+   {
+    "sentence": "真没想到，我会对一只流浪猫___。",
+    "answer": "一见钟情",
+    "accepted_answers": [
+     "一见钟情"
+    ],
+    "translation": "제가 길고양이에게 첫눈에 반할 줄은 정말 몰랐어요."
+   }
+  ],
+  "compose": {
+   "prompt": "부모님이 어떻게 사귀게 되었는지 이야기하는 상황입니다. '一见钟情'을 넣어 한 문장을 써 보세요.",
+   "model_answer": "我爸爸对我妈妈是一见钟情。"
+  }
+ },
+ {
+  "level": "B1",
+  "expression": "粉丝",
+  "sentences": [
+   {
+    "sentence": "我是您的___，能跟您合个影吗？",
+    "answer": "粉丝",
+    "accepted_answers": [
+     "粉丝",
+     "歌迷",
+     "影迷"
+    ],
+    "translation": "저 팬이에요. 같이 사진 찍어도 될까요?"
+   },
+   {
+    "sentence": "她的账号只有两百个___。",
+    "answer": "粉丝",
+    "accepted_answers": [
+     "粉丝"
+    ],
+    "translation": "그녀의 계정은 팔로워가 200명뿐이에요."
+   },
+   {
+    "sentence": "几千名___在机场等那位歌手。",
+    "answer": "粉丝",
+    "accepted_answers": [
+     "粉丝",
+     "歌迷"
+    ],
+    "translation": "팬 수천 명이 공항에서 그 가수를 기다리고 있어요."
+   },
+   {
+    "sentence": "怎么才能让自己账号的___变多呢？",
+    "answer": "粉丝",
+    "accepted_answers": [
+     "粉丝"
+    ],
+    "translation": "어떻게 해야 제 계정의 팔로워가 늘어날까요?"
+   },
+   {
+    "sentence": "听说有个___送了那位演员一辆车。",
+    "answer": "粉丝",
+    "accepted_answers": [
+     "粉丝",
+     "影迷"
+    ],
+    "translation": "어떤 팬이 그 배우에게 차를 선물했대요."
+   },
+   {
+    "sentence": "他每周直播一次，跟___们聊聊天儿。",
+    "answer": "粉丝",
+    "accepted_answers": [
+     "粉丝"
+    ],
+    "translation": "그는 매주 한 번 생방송을 하면서 팬들과 이야기를 나눠요."
+   }
+  ],
+  "compose": {
+   "prompt": "좋아하는 배우에게 팬레터를 쓰는 상황입니다. '粉丝'를 넣어 한 문장을 써 보세요.",
+   "model_answer": "我是您的粉丝，您演的电影我都看过。"
+  }
+ },
+ {
+  "level": "B1",
+  "expression": "据说",
+  "sentences": [
+   {
+    "sentence": "___拍这部电影花了三个亿。",
+    "answer": "据说",
+    "accepted_answers": [
+     "据说",
+     "听说"
+    ],
+    "translation": "듣자 하니 이 영화를 찍는 데 3억 위안이 들었대요."
+   },
+   {
+    "sentence": "___为了演好这个角色，她瘦了二十斤。",
+    "answer": "据说",
+    "accepted_answers": [
+     "据说",
+     "听说"
+    ],
+    "translation": "듣자 하니 이 역할을 잘 연기하려고 그녀는 10킬로를 뺐대요."
+   },
+   {
+    "sentence": "街角那家餐厅___是一位明星开的。",
+    "answer": "据说",
+    "accepted_answers": [
+     "据说",
+     "听说"
+    ],
+    "translation": "듣자 하니 길모퉁이의 그 식당은 어느 스타가 연 거래요."
+   },
+   {
+    "sentence": "明年___还要拍第二部，你期待吗？",
+    "answer": "据说",
+    "accepted_answers": [
+     "据说",
+     "听说"
+    ],
+    "translation": "듣자 하니 내년에 2편도 찍는다던데, 기대돼요?"
+   },
+   {
+    "sentence": "这个故事___是真的，就发生在我们城市。",
+    "answer": "据说",
+    "accepted_answers": [
+     "据说",
+     "听说"
+    ],
+    "translation": "듣자 하니 이 이야기는 진짜이고 바로 우리 도시에서 일어났대요."
+   },
+   {
+    "sentence": "___多看绿色对眼睛有好处。",
+    "answer": "据说",
+    "accepted_answers": [
+     "据说",
+     "听说"
+    ],
+    "translation": "듣자 하니 초록색을 많이 보는 게 눈에 좋대요."
+   }
+  ],
+  "compose": {
+   "prompt": "유명한 배우가 곧 은퇴한다는 소문을 친구에게 전하는 상황입니다. '据说'를 넣어 한 문장을 써 보세요.",
+   "model_answer": "据说他明年就不演戏了。"
+  }
+ },
+ {
+  "level": "B1",
+  "expression": "上瘾",
+  "sentences": [
+   {
+    "sentence": "这个游戏太好玩儿了，很容易___。",
+    "answer": "上瘾",
+    "accepted_answers": [
+     "上瘾",
+     "入迷",
+     "着迷"
+    ],
+    "translation": "이 게임은 너무 재미있어서 중독되기 쉬워요."
+   },
+   {
+    "sentence": "她看短视频看___了，每天要看五个小时。",
+    "answer": "上瘾",
+    "accepted_answers": [
+     "上瘾",
+     "入迷",
+     "着迷"
+    ],
+    "translation": "그녀는 짧은 동영상에 푹 빠져서 매일 다섯 시간씩 봐요."
+   },
+   {
+    "sentence": "别喝那么多咖啡，会___的。",
+    "answer": "上瘾",
+    "accepted_answers": [
+     "上瘾"
+    ],
+    "translation": "커피를 그렇게 많이 마시지 마세요. 중독돼요."
+   },
+   {
+    "sentence": "怎样才能不让孩子对手机___？",
+    "answer": "上瘾",
+    "accepted_answers": [
+     "上瘾",
+     "着迷"
+    ],
+    "translation": "어떻게 하면 아이가 휴대폰에 중독되지 않게 할 수 있을까요?"
+   },
+   {
+    "sentence": "他对网上购物___了，每个月都没钱。",
+    "answer": "上瘾",
+    "accepted_answers": [
+     "上瘾",
+     "着迷"
+    ],
+    "translation": "그는 온라인 쇼핑에 중독돼서 매달 돈이 없어요."
+   },
+   {
+    "sentence": "这部剧让人___，我一晚上看了十集。",
+    "answer": "上瘾",
+    "accepted_answers": [
+     "上瘾",
+     "着迷",
+     "入迷"
+    ],
+    "translation": "이 드라마는 사람을 푹 빠지게 해요. 저는 하룻밤에 10회를 봤어요."
+   }
+  ],
+  "compose": {
+   "prompt": "요즘 짧은 동영상을 너무 많이 봐서 친구에게 고민을 말하는 상황입니다. '上瘾'을 넣어 한 문장을 써 보세요.",
+   "model_answer": "我刷视频上瘾了，怎么办？"
+  }
+ },
+ {
+  "level": "B1",
+  "expression": "字幕",
+  "sentences": [
+   {
+    "sentence": "没有___，我就看不懂中文电影。",
+    "answer": "字幕",
+    "accepted_answers": [
+     "字幕"
+    ],
+    "translation": "자막이 없으면 저는 중국어 영화를 이해하지 못해요."
+   },
+   {
+    "sentence": "___太小了，坐在后面看不清楚。",
+    "answer": "字幕",
+    "accepted_answers": [
+     "字幕"
+    ],
+    "translation": "자막이 너무 작아서 뒤에 앉으면 잘 안 보여요."
+   },
+   {
+    "sentence": "你看外国电影的时候，开不开___？",
+    "answer": "字幕",
+    "accepted_answers": [
+     "字幕"
+    ],
+    "translation": "외국 영화 볼 때 자막을 켜요, 안 켜요?"
+   },
+   {
+    "sentence": "她的工作是给外国电影翻译___。",
+    "answer": "字幕",
+    "accepted_answers": [
+     "字幕"
+    ],
+    "translation": "그녀의 일은 외국 영화의 자막을 번역하는 거예요."
+   },
+   {
+    "sentence": "电影结束以后，___里出现了我的名字！",
+    "answer": "字幕",
+    "accepted_answers": [
+     "字幕"
+    ],
+    "translation": "영화가 끝난 뒤 자막에 제 이름이 나왔어요!"
+   },
+   {
+    "sentence": "这个视频声音很小，还好下面有___。",
+    "answer": "字幕",
+    "accepted_answers": [
+     "字幕"
+    ],
+    "translation": "이 동영상은 소리가 아주 작은데 다행히 아래에 자막이 있어요."
+   }
+  ],
+  "compose": {
+   "prompt": "친구와 외국 영화를 고르면서 자막이 있는지 묻는 상황입니다. '字幕'를 넣어 한 문장을 써 보세요.",
+   "model_answer": "这部电影有韩文字幕吗？"
+  }
+ },
+ {
+  "level": "B1",
+  "expression": "剧透",
+  "sentences": [
+   {
+    "sentence": "我还没看呢，你千万别___！",
+    "answer": "剧透",
+    "accepted_answers": [
+     "剧透"
+    ],
+    "translation": "나 아직 안 봤어. 절대 스포일러 하지 마!"
+   },
+   {
+    "sentence": "他总是___，我再也不想跟他聊电影了。",
+    "answer": "剧透",
+    "accepted_answers": [
+     "剧透"
+    ],
+    "translation": "그는 늘 스포일러를 해서 다시는 그와 영화 얘기를 하고 싶지 않아요."
+   },
+   {
+    "sentence": "在评论里___的人真讨厌。",
+    "answer": "剧透",
+    "accepted_answers": [
+     "剧透"
+    ],
+    "translation": "댓글로 스포일러 하는 사람은 정말 싫어요."
+   },
+   {
+    "sentence": "放心，我不会___的，你自己去看吧。",
+    "answer": "剧透",
+    "accepted_answers": [
+     "剧透"
+    ],
+    "translation": "걱정 마세요, 스포일러 안 할게요. 직접 가서 보세요."
+   },
+   {
+    "sentence": "我不小心给妹妹___了，她气得不理我。",
+    "answer": "剧透",
+    "accepted_answers": [
+     "剧透"
+    ],
+    "translation": "제가 실수로 여동생에게 스포일러를 하는 바람에 동생이 화가 나서 저를 본체만체해요."
+   },
+   {
+    "sentence": "这篇文章会___，没看过电影的人请小心。",
+    "answer": "剧透",
+    "accepted_answers": [
+     "剧透"
+    ],
+    "translation": "이 글에는 스포일러가 있으니 영화를 안 보신 분은 조심하세요."
+   }
+  ],
+  "compose": {
+   "prompt": "영화를 먼저 본 친구가 내용을 말하려고 해서 막는 상황입니다. '剧透'를 넣어 한 문장을 써 보세요.",
+   "model_answer": "别说了，不要剧透！"
+  }
+ },
+ {
+  "level": "B1",
+  "expression": "浪漫",
+  "sentences": [
+   {
+    "sentence": "电影里，他们在雨中跳舞，真___啊！",
+    "answer": "浪漫",
+    "accepted_answers": [
+     "浪漫"
+    ],
+    "translation": "영화에서 그들이 빗속에서 춤을 추는데, 정말 낭만적이에요!"
+   },
+   {
+    "sentence": "你先生真___，每个月都送你花。",
+    "answer": "浪漫",
+    "accepted_answers": [
+     "浪漫"
+    ],
+    "translation": "남편분이 정말 낭만적이네요. 매달 꽃을 선물하시잖아요."
+   },
+   {
+    "sentence": "电视剧里的爱情比现实中的___多了。",
+    "answer": "浪漫",
+    "accepted_answers": [
+     "浪漫"
+    ],
+    "translation": "드라마 속 사랑은 현실의 사랑보다 훨씬 낭만적이에요."
+   },
+   {
+    "sentence": "她想要一个___的婚礼，他却只想省钱。",
+    "answer": "浪漫",
+    "accepted_answers": [
+     "浪漫"
+    ],
+    "translation": "그녀는 낭만적인 결혼식을 원하는데 그는 돈을 아낄 생각뿐이에요."
+   },
+   {
+    "sentence": "我不是一个___的人，不会说好听的话。",
+    "answer": "浪漫",
+    "accepted_answers": [
+     "浪漫"
+    ],
+    "translation": "저는 낭만적인 사람이 아니라서 듣기 좋은 말을 할 줄 몰라요."
+   },
+   {
+    "sentence": "能推荐几首适合约会时听的___歌曲吗？",
+    "answer": "浪漫",
+    "accepted_answers": [
+     "浪漫"
+    ],
+    "translation": "데이트할 때 듣기 좋은 낭만적인 노래 몇 곡 추천해 줄 수 있어요?"
+   }
+  ],
+  "compose": {
+   "prompt": "영화에서 본 고백 장면이 어땠는지 말하는 상황입니다. '浪漫'을 넣어 한 문장을 써 보세요.",
+   "model_answer": "他在海边说“我爱你”，太浪漫了！"
+  }
+ },
+ {
+  "level": "B1",
+  "expression": "走红",
+  "sentences": [
+   {
+    "sentence": "她因为一首歌一夜___。",
+    "answer": "走红",
+    "accepted_answers": [
+     "走红",
+     "爆红",
+     "成名"
+    ],
+    "translation": "그녀는 노래 한 곡으로 하룻밤 사이에 떴어요."
+   },
+   {
+    "sentence": "你知道这段舞蹈为什么会___网络吗？",
+    "answer": "走红",
+    "accepted_answers": [
+     "走红",
+     "爆红"
+    ],
+    "translation": "이 춤이 왜 인터넷에서 떴는지 알아요?"
+   },
+   {
+    "sentence": "这位演员四十岁才___。",
+    "answer": "走红",
+    "accepted_answers": [
+     "走红",
+     "成名",
+     "红",
+     "出名"
+    ],
+    "translation": "이 배우는 마흔 살이 되어서야 인기를 얻었어요."
+   },
+   {
+    "sentence": "在网上___以后，这家小面馆天天排长队。",
+    "answer": "走红",
+    "accepted_answers": [
+     "走红",
+     "爆红",
+     "出名"
+    ],
+    "translation": "인터넷에서 인기를 얻은 뒤로 이 작은 국숫집은 날마다 줄이 길어요."
+   },
+   {
+    "sentence": "___不一定是好事，压力也会变大。",
+    "answer": "走红",
+    "accepted_answers": [
+     "走红",
+     "成名",
+     "出名"
+    ],
+    "translation": "인기를 얻는 게 꼭 좋은 일은 아니에요. 부담도 커지니까요."
+   },
+   {
+    "sentence": "这首二十年前的歌，最近又意外___。",
+    "answer": "走红",
+    "accepted_answers": [
+     "走红",
+     "爆红"
+    ],
+    "translation": "20년 전에 나온 이 노래가 요즘 뜻밖에 다시 떴어요."
+   }
+  ],
+  "compose": {
+   "prompt": "무명이던 가수가 어떻게 인기를 얻었는지 이야기하는 상황입니다. '走红'을 넣어 한 문장을 써 보세요.",
+   "model_answer": "他靠一个唱歌的视频走红了。"
+  }
+ },
+ {
+  "level": "B1",
+  "expression": "承认",
+  "sentences": [
+   {
+    "sentence": "他___自己在节目里说了假话。",
+    "answer": "承认",
+    "accepted_answers": [
+     "承认"
+    ],
+    "translation": "그는 프로그램에서 거짓말을 했다고 인정했어요."
+   },
+   {
+    "sentence": "两位明星终于___他们在一起了。",
+    "answer": "承认",
+    "accepted_answers": [
+     "承认"
+    ],
+    "translation": "두 스타는 마침내 사귀고 있다고 인정했어요."
+   },
+   {
+    "sentence": "我___，这部电影比我想的好看。",
+    "answer": "承认",
+    "accepted_answers": [
+     "承认"
+    ],
+    "translation": "인정할게요. 이 영화는 제 생각보다 재미있네요."
+   },
+   {
+    "sentence": "你为什么不敢___自己错了？",
+    "answer": "承认",
+    "accepted_answers": [
+     "承认"
+    ],
+    "translation": "왜 네가 틀렸다는 걸 인정하지 못해?"
+   },
+   {
+    "sentence": "记者问了三次，他还是不___。",
+    "answer": "承认",
+    "accepted_answers": [
+     "承认"
+    ],
+    "translation": "기자가 세 번이나 물었는데 그는 여전히 인정하지 않았어요."
+   },
+   {
+    "sentence": "___自己不懂，并不丢人。",
+    "answer": "承认",
+    "accepted_answers": [
+     "承认"
+    ],
+    "translation": "모른다고 인정하는 건 결코 부끄러운 일이 아니에요."
+   }
+  ],
+  "compose": {
+   "prompt": "휴대폰을 너무 많이 본다는 말을 듣고 사실이라고 말하는 상황입니다. '承认'을 넣어 한 문장을 써 보세요.",
+   "model_answer": "我承认，我看手机的时间太长了。"
+  }
+ },
+ {
+  "level": "B1",
+  "expression": "隐私",
+  "sentences": [
+   {
+    "sentence": "明星也应该有自己的___。",
+    "answer": "隐私",
+    "accepted_answers": [
+     "隐私",
+     "私生活"
+    ],
+    "translation": "스타에게도 자기 사생활이 있어야 해요."
+   },
+   {
+    "sentence": "对不起，这是我的___，我不想回答。",
+    "answer": "隐私",
+    "accepted_answers": [
+     "隐私",
+     "个人隐私",
+     "私事"
+    ],
+    "translation": "죄송해요. 그건 제 사생활이라 대답하고 싶지 않아요."
+   },
+   {
+    "sentence": "别随便在网上发照片，要保护好___。",
+    "answer": "隐私",
+    "accepted_answers": [
+     "隐私",
+     "个人隐私",
+     "个人信息"
+    ],
+    "translation": "인터넷에 함부로 사진을 올리지 말고 개인 정보를 잘 보호해야 해요."
+   },
+   {
+    "sentence": "这个软件可能会把你的___卖给广告公司。",
+    "answer": "隐私",
+    "accepted_answers": [
+     "隐私",
+     "个人信息"
+    ],
+    "translation": "이 앱은 당신의 개인 정보를 광고 회사에 팔아넘길 수도 있어요."
+   },
+   {
+    "sentence": "父母看孩子的手机，是不是不尊重孩子的___？",
+    "answer": "隐私",
+    "accepted_answers": [
+     "隐私",
+     "个人隐私"
+    ],
+    "translation": "부모가 아이의 휴대폰을 보는 건 아이의 사생활을 존중하지 않는 걸까요?"
+   },
+   {
+    "sentence": "记者为了拍到他的___，在门口等了三天。",
+    "answer": "隐私",
+    "accepted_answers": [
+     "隐私",
+     "私生活"
+    ],
+    "translation": "기자는 그의 사생활을 찍으려고 문 앞에서 사흘을 기다렸어요."
+   }
+  ],
+  "compose": {
+   "prompt": "내 휴대폰을 몰래 본 친구에게 항의하는 상황입니다. '隐私'를 넣어 한 문장을 써 보세요.",
+   "model_answer": "请尊重我的隐私，别看我的手机。"
+  }
+ },
+ {
+  "level": "B1",
+  "expression": "果然",
+  "sentences": [
+   {
+    "sentence": "大家都说这部电影好看，___没让我失望。",
+    "answer": "果然",
+    "accepted_answers": [
+     "果然",
+     "果真"
+    ],
+    "translation": "다들 이 영화가 재미있다더니, 과연 저를 실망시키지 않았어요."
+   },
+   {
+    "sentence": "我早就猜他是坏人，最后___是他。",
+    "answer": "果然",
+    "accepted_answers": [
+     "果然",
+     "果真"
+    ],
+    "translation": "저는 진작부터 그가 악당일 거라고 짐작했는데, 마지막에 보니 역시 그였어요."
+   },
+   {
+    "sentence": "天气预报说有雨，下午___下起了大雨。",
+    "answer": "果然",
+    "accepted_answers": [
+     "果然",
+     "果真"
+    ],
+    "translation": "일기 예보에서 비가 온다더니, 과연 오후에 큰비가 내리기 시작했어요."
+   },
+   {
+    "sentence": "你___在这儿追剧！作业写完了吗？",
+    "answer": "果然",
+    "accepted_answers": [
+     "果然"
+    ],
+    "translation": "역시 여기서 드라마를 보고 있었구나! 숙제는 다 했어?"
+   },
+   {
+    "sentence": "你说得对，这首歌___越听越好听。",
+    "answer": "果然",
+    "accepted_answers": [
+     "果然",
+     "果真",
+     "确实"
+    ],
+    "translation": "당신 말이 맞았어요. 이 노래는 과연 들을수록 좋네요."
+   },
+   {
+    "sentence": "听说结局很感人，我看完___哭了。",
+    "answer": "果然",
+    "accepted_answers": [
+     "果然",
+     "果真"
+    ],
+    "translation": "결말이 감동적이라더니, 다 보고 나서 저는 역시 울었어요."
+   }
+  ],
+  "compose": {
+   "prompt": "유명한 맛집 영상을 보고 찾아가서 먹어 본 뒤 말하는 상황입니다. '果然'을 넣어 한 문장을 써 보세요.",
+   "model_answer": "这家店的菜果然很好吃！"
+  }
+ },
+ {
+  "level": "B1",
+  "expression": "模仿",
+  "sentences": [
+   {
+    "sentence": "他很会___明星说话，大家都笑了。",
+    "answer": "模仿",
+    "accepted_answers": [
+     "模仿",
+     "学"
+    ],
+    "translation": "그가 스타의 말투를 아주 잘 흉내 내서 다들 웃었어요."
+   },
+   {
+    "sentence": "孩子们喜欢___动画片里的动作。",
+    "answer": "模仿",
+    "accepted_answers": [
+     "模仿",
+     "学"
+    ],
+    "translation": "아이들은 만화영화 속 동작을 흉내 내는 걸 좋아해요."
+   },
+   {
+    "sentence": "你能___一下你们老师吗？",
+    "answer": "模仿",
+    "accepted_answers": [
+     "模仿",
+     "学"
+    ],
+    "translation": "너희 선생님 흉내 한번 내 볼래?"
+   },
+   {
+    "sentence": "别总是___别人，要有自己的风格。",
+    "answer": "模仿",
+    "accepted_answers": [
+     "模仿",
+     "学"
+    ],
+    "translation": "늘 남을 모방하지만 말고 자기만의 스타일이 있어야 해요."
+   },
+   {
+    "sentence": "很多人___她的舞蹈，拍成视频发到网上。",
+    "answer": "模仿",
+    "accepted_answers": [
+     "模仿",
+     "学"
+    ],
+    "translation": "많은 사람이 그녀의 춤을 흉내 내서 동영상으로 찍어 인터넷에 올려요."
+   },
+   {
+    "sentence": "新手画画儿，可以从___名画开始。",
+    "answer": "模仿",
+    "accepted_answers": [
+     "模仿",
+     "临摹"
+    ],
+    "translation": "그림을 처음 그리는 사람은 명화를 모방하는 것부터 시작해도 돼요."
+   }
+  ],
+  "compose": {
+   "prompt": "장기 자랑에서 무엇을 할 수 있는지 말하는 상황입니다. '模仿'을 넣어 한 문장을 써 보세요.",
+   "model_answer": "我会模仿很多动物的声音。"
+  }
+ },
+ {
+  "level": "B1",
+  "expression": "刷屏",
+  "sentences": [
+   {
+    "sentence": "别在群里___，重要的消息都看不到了。",
+    "answer": "刷屏",
+    "accepted_answers": [
+     "刷屏"
+    ],
+    "translation": "단체방에서 도배하지 마세요. 중요한 메시지가 안 보이잖아요."
+   },
+   {
+    "sentence": "昨晚，他们结婚的消息在网上___了。",
+    "answer": "刷屏",
+    "accepted_answers": [
+     "刷屏"
+    ],
+    "translation": "어젯밤 그들의 결혼 소식이 인터넷을 도배했어요."
+   },
+   {
+    "sentence": "直播的时候，有个人一直在___。",
+    "answer": "刷屏",
+    "accepted_answers": [
+     "刷屏"
+    ],
+    "translation": "생방송 때 어떤 사람이 계속 화면을 도배했어요."
+   },
+   {
+    "sentence": "他一晚上发了五十条，简直是___。",
+    "answer": "刷屏",
+    "accepted_answers": [
+     "刷屏"
+    ],
+    "translation": "그는 하룻밤에 50개를 올렸어요. 그야말로 도배예요."
+   },
+   {
+    "sentence": "今天下了第一场雪，雪景照片___了。",
+    "answer": "刷屏",
+    "accepted_answers": [
+     "刷屏"
+    ],
+    "translation": "오늘 첫눈이 내려서 눈 풍경 사진이 화면을 도배했어요."
+   },
+   {
+    "sentence": "你再___的话，我就把你踢出群。",
+    "answer": "刷屏",
+    "accepted_answers": [
+     "刷屏"
+    ],
+    "translation": "너 또 도배하면 단체방에서 내보낼 거야."
+   }
+  ],
+  "compose": {
+   "prompt": "단체 대화방에 같은 광고를 계속 올리는 사람에게 말하는 상황입니다. '刷屏'을 넣어 한 문장을 써 보세요.",
+   "model_answer": "请不要在群里发广告刷屏。"
+  }
+ },
+ {
+  "level": "B1",
+  "expression": "结局",
+  "sentences": [
+   {
+    "sentence": "别告诉我___，我还没看完。",
+    "answer": "结局",
+    "accepted_answers": [
+     "结局",
+     "结尾"
+    ],
+    "translation": "결말은 말하지 마세요. 저 아직 다 안 봤어요."
+   },
+   {
+    "sentence": "这部剧的___让观众很失望。",
+    "answer": "结局",
+    "accepted_answers": [
+     "结局",
+     "结尾",
+     "大结局"
+    ],
+    "translation": "이 드라마의 결말은 시청자들을 크게 실망시켰어요."
+   },
+   {
+    "sentence": "她希望每个故事都有幸福的___。",
+    "answer": "结局",
+    "accepted_answers": [
+     "结局",
+     "结尾"
+    ],
+    "translation": "그녀는 모든 이야기가 행복한 결말이길 바라요."
+   },
+   {
+    "sentence": "如果你是导演，你会怎么改___？",
+    "answer": "结局",
+    "accepted_answers": [
+     "结局",
+     "结尾"
+    ],
+    "translation": "당신이 감독이라면 결말을 어떻게 바꾸겠어요?"
+   },
+   {
+    "sentence": "看完第一集，我就已经猜到___了。",
+    "answer": "结局",
+    "accepted_answers": [
+     "结局",
+     "结尾",
+     "大结局"
+    ],
+    "translation": "1회를 다 보고 저는 벌써 결말을 짐작했어요."
+   },
+   {
+    "sentence": "这个游戏有两个不同的___，你可以都试试。",
+    "answer": "结局",
+    "accepted_answers": [
+     "结局",
+     "结尾"
+    ],
+    "translation": "이 게임에는 서로 다른 결말이 두 개 있으니 둘 다 해 보세요."
+   }
+  ],
+  "compose": {
+   "prompt": "재미있게 보던 영화의 끝부분이 마음에 안 들었다고 말하는 상황입니다. '结局'를 넣어 한 문장을 써 보세요.",
+   "model_answer": "电影很好看，但是我不喜欢结局。"
+  }
+ },
+ {
+  "level": "B1",
+  "expression": "暗恋",
+  "sentences": [
+   {
+    "sentence": "你是不是在___她？脸都红了。",
+    "answer": "暗恋",
+    "accepted_answers": [
+     "暗恋"
+    ],
+    "translation": "너 걔 짝사랑하는 거 아니야? 얼굴까지 빨개졌네."
+   },
+   {
+    "sentence": "他___了同桌三年，一直没敢说。",
+    "answer": "暗恋",
+    "accepted_answers": [
+     "暗恋"
+    ],
+    "translation": "그는 짝꿍을 3년 동안 짝사랑하면서 내내 말할 용기를 못 냈어요."
+   },
+   {
+    "sentence": "这首歌写的是___的感觉。",
+    "answer": "暗恋",
+    "accepted_answers": [
+     "暗恋",
+     "单恋",
+     "单相思"
+    ],
+    "translation": "이 노래는 짝사랑하는 느낌을 담았어요."
+   },
+   {
+    "sentence": "剧里，女主角___的人就是自己的老板。",
+    "answer": "暗恋",
+    "accepted_answers": [
+     "暗恋"
+    ],
+    "translation": "드라마에서 여주인공이 짝사랑하는 사람은 바로 자기 사장님이에요."
+   },
+   {
+    "sentence": "上高中的时候，我___过一个打篮球的男生。",
+    "answer": "暗恋",
+    "accepted_answers": [
+     "暗恋"
+    ],
+    "translation": "고등학교 다닐 때 저는 농구를 하던 남학생을 짝사랑한 적이 있어요."
+   },
+   {
+    "sentence": "看到最后才知道，原来他也一直___着她。",
+    "answer": "暗恋",
+    "accepted_answers": [
+     "暗恋"
+    ],
+    "translation": "끝까지 보고서야 알았어요. 알고 보니 그도 줄곧 그녀를 짝사랑하고 있었어요."
+   }
+  ],
+  "compose": {
+   "prompt": "오랜 친구에게 옛날의 비밀을 털어놓는 상황입니다. '暗恋'을 넣어 한 문장을 써 보세요.",
+   "model_answer": "其实我上大学的时候暗恋过你。"
+  }
+ },
+ {
+  "level": "B1",
+  "expression": "真实",
+  "sentences": [
+   {
+    "sentence": "这部电影是根据___故事拍的。",
+    "answer": "真实",
+    "accepted_answers": [
+     "真实"
+    ],
+    "translation": "이 영화는 실제 이야기를 바탕으로 찍은 거예요."
+   },
+   {
+    "sentence": "网上的他和___的他完全不一样。",
+    "answer": "真实",
+    "accepted_answers": [
+     "真实",
+     "现实中"
+    ],
+    "translation": "인터넷에서 보는 그와 실제의 그는 완전히 달라요."
+   },
+   {
+    "sentence": "演员的表演很___，就像在过自己的生活。",
+    "answer": "真实",
+    "accepted_answers": [
+     "真实",
+     "逼真",
+     "自然"
+    ],
+    "translation": "배우들의 연기가 아주 사실적이어서 마치 자기 삶을 살고 있는 것 같아요."
+   },
+   {
+    "sentence": "请说出你___的想法，别怕我生气。",
+    "answer": "真实",
+    "accepted_answers": [
+     "真实",
+     "真正"
+    ],
+    "translation": "당신의 진짜 생각을 말해 주세요. 제가 화낼까 봐 걱정하지 말고요."
+   },
+   {
+    "sentence": "这张照片修得太多，一点儿也不___。",
+    "answer": "真实",
+    "accepted_answers": [
+     "真实"
+    ],
+    "translation": "이 사진은 보정을 너무 많이 해서 조금도 실제 같지 않아요."
+   },
+   {
+    "sentence": "对新闻来说，___比速度更重要。",
+    "answer": "真实",
+    "accepted_answers": [
+     "真实"
+    ],
+    "translation": "뉴스에서는 사실 그대로인 것이 속도보다 더 중요해요."
+   }
+  ],
+  "compose": {
+   "prompt": "평범한 가족의 생활을 찍은 영화를 보고 소감을 말하는 상황입니다. '真实'를 넣어 한 문장을 써 보세요.",
+   "model_answer": "这部电影很真实，让我想起了自己的家。"
+  }
+ },
+ {
+  "level": "B1",
+  "expression": "跟风",
+  "sentences": [
+   {
+    "sentence": "别___，买自己真正需要的东西。",
+    "answer": "跟风",
+    "accepted_answers": [
+     "跟风"
+    ],
+    "translation": "유행을 무작정 따라 하지 말고 자기에게 정말 필요한 걸 사세요."
+   },
+   {
+    "sentence": "我不是___，我十年前就喜欢这个乐队了。",
+    "answer": "跟风",
+    "accepted_answers": [
+     "跟风"
+    ],
+    "translation": "저는 유행을 따라 하는 게 아니에요. 10년 전부터 이 밴드를 좋아했어요."
+   },
+   {
+    "sentence": "看别人拍做菜视频，他也___拍了起来。",
+    "answer": "跟风",
+    "accepted_answers": [
+     "跟风",
+     "跟着"
+    ],
+    "translation": "남들이 요리 동영상을 찍는 걸 보고 그도 유행을 따라 찍기 시작했어요."
+   },
+   {
+    "sentence": "一部剧火了，很多公司就___拍差不多的故事。",
+    "answer": "跟风",
+    "accepted_answers": [
+     "跟风"
+    ],
+    "translation": "드라마 하나가 뜨면 많은 회사가 유행을 좇아 비슷한 이야기를 찍어요."
+   },
+   {
+    "sentence": "你为什么总喜欢___，没有自己的想法吗？",
+    "answer": "跟风",
+    "accepted_answers": [
+     "跟风"
+    ],
+    "translation": "왜 늘 유행을 무작정 따라 하는 걸 좋아해? 자기 생각은 없어?"
+   },
+   {
+    "sentence": "那双___买的鞋，她一次也没穿过。",
+    "answer": "跟风",
+    "accepted_answers": [
+     "跟风"
+    ],
+    "translation": "유행을 따라 산 그 신발을 그녀는 한 번도 안 신었어요."
+   }
+  ],
+  "compose": {
+   "prompt": "남들이 다 산다는 이유로 새 휴대폰을 사려는 친구에게 말하는 상황입니다. '跟风'을 넣어 한 문장을 써 보세요.",
+   "model_answer": "你的手机还能用，不要跟风买新的。"
+  }
+ },
+ {
+  "level": "B1",
+  "expression": "报道",
+  "sentences": [
+   {
+    "sentence": "这么大的事，为什么没有媒体___？",
+    "answer": "报道",
+    "accepted_answers": [
+     "报道",
+     "报导"
+    ],
+    "translation": "이렇게 큰일을 왜 어떤 언론도 보도하지 않아요?"
+   },
+   {
+    "sentence": "各大电视台都___了这次地震。",
+    "answer": "报道",
+    "accepted_answers": [
+     "报道",
+     "报导"
+    ],
+    "translation": "주요 방송국이 모두 이번 지진을 보도했어요."
+   },
+   {
+    "sentence": "记者应该客观地___事实。",
+    "answer": "报道",
+    "accepted_answers": [
+     "报道",
+     "报导"
+    ],
+    "translation": "기자는 사실을 객관적으로 보도해야 해요."
+   },
+   {
+    "sentence": "据___，这位导演明年要拍新电影。",
+    "answer": "报道",
+    "accepted_answers": [
+     "报道",
+     "报导"
+    ],
+    "translation": "보도에 따르면 이 감독은 내년에 새 영화를 찍는대요."
+   },
+   {
+    "sentence": "那家报纸因为___假新闻，向读者道了歉。",
+    "answer": "报道",
+    "accepted_answers": [
+     "报道",
+     "报导"
+    ],
+    "translation": "그 신문은 가짜 뉴스를 보도해서 독자들에게 사과했어요."
+   },
+   {
+    "sentence": "他的专业是新闻，毕业后想___体育比赛。",
+    "answer": "报道",
+    "accepted_answers": [
+     "报道",
+     "报导"
+    ],
+    "translation": "그의 전공은 언론학이고, 졸업 후에는 스포츠 경기를 보도하고 싶어 해요."
+   }
+  ],
+  "compose": {
+   "prompt": "기자인 친구가 어떤 일을 하는지 소개하는 상황입니다. '报道'를 넣어 한 문장을 써 보세요.",
+   "model_answer": "我朋友是记者，专门报道国际新闻。"
+  }
+ },
+ {
+  "level": "B1",
+  "expression": "屏幕",
+  "sentences": [
+   {
+    "sentence": "手机___摔坏了，修一下要多少钱？",
+    "answer": "屏幕",
+    "accepted_answers": [
+     "屏幕",
+     "屏"
+    ],
+    "translation": "휴대폰을 떨어뜨려서 화면이 깨졌는데, 고치는 데 얼마예요?"
+   },
+   {
+    "sentence": "长时间看___对眼睛不好。",
+    "answer": "屏幕",
+    "accepted_answers": [
+     "屏幕"
+    ],
+    "translation": "오랫동안 화면을 보면 눈에 안 좋아요."
+   },
+   {
+    "sentence": "这家电影院的___特别大。",
+    "answer": "屏幕",
+    "accepted_answers": [
+     "屏幕",
+     "银幕"
+    ],
+    "translation": "이 영화관은 스크린이 특히 커요."
+   },
+   {
+    "sentence": "___太亮了，晚上看着不舒服。",
+    "answer": "屏幕",
+    "accepted_answers": [
+     "屏幕"
+    ],
+    "translation": "화면이 너무 밝아서 밤에 보기에 불편해요."
+   },
+   {
+    "sentence": "请大家看___，这是去年的数据。",
+    "answer": "屏幕",
+    "accepted_answers": [
+     "屏幕",
+     "大屏幕"
+    ],
+    "translation": "모두 화면을 봐 주세요. 이건 작년 데이터입니다."
+   },
+   {
+    "sentence": "他一出现在___上，粉丝们就叫了起来。",
+    "answer": "屏幕",
+    "accepted_answers": [
+     "屏幕",
+     "大屏幕"
+    ],
+    "translation": "그가 화면에 나타나자마자 팬들이 소리를 지르기 시작했어요."
+   }
+  ],
+  "compose": {
+   "prompt": "컴퓨터가 고장 나서 수리 기사에게 증상을 설명하는 상황입니다. '屏幕'를 넣어 한 문장을 써 보세요.",
+   "model_answer": "电脑的屏幕突然黑了。"
+  }
+ },
+ {
+  "level": "B2",
+  "expression": "舆论",
+  "sentences": [
+   {
+    "sentence": "为什么___一夜之间就变了？",
+    "answer": "舆论",
+    "accepted_answers": [
+     "舆论"
+    ],
+    "translation": "왜 여론이 하룻밤 사이에 바뀌었을까요?"
+   },
+   {
+    "sentence": "在___的压力下，公司终于公开道歉了。",
+    "answer": "舆论",
+    "accepted_answers": [
+     "舆论"
+    ],
+    "translation": "여론의 압박에 회사는 마침내 공개적으로 사과했어요."
+   },
+   {
+    "sentence": "这起事件引起了___的广泛关注。",
+    "answer": "舆论",
+    "accepted_answers": [
+     "舆论"
+    ],
+    "translation": "이 사건은 여론의 폭넓은 관심을 끌었어요."
+   },
+   {
+    "sentence": "法官的判断不应该受___影响。",
+    "answer": "舆论",
+    "accepted_answers": [
+     "舆论"
+    ],
+    "translation": "판사의 판단은 여론의 영향을 받아서는 안 돼요."
+   },
+   {
+    "sentence": "他故意公布录音，想让___站在自己这一边。",
+    "answer": "舆论",
+    "accepted_answers": [
+     "舆论"
+    ],
+    "translation": "그는 일부러 녹음을 공개해 여론을 자기편으로 만들려고 했어요."
+   },
+   {
+    "sentence": "媒体能够引导___，所以更不能随便下结论。",
+    "answer": "舆论",
+    "accepted_answers": [
+     "舆论"
+    ],
+    "translation": "언론은 여론을 이끌 수 있기 때문에 더더욱 함부로 결론을 내려서는 안 돼요."
+   }
+  ],
+  "compose": {
+   "prompt": "논란이 된 연예인의 진실이 밝혀진 뒤 분위기가 바뀐 상황입니다. '舆论'을 넣어 한 문장을 써 보세요.",
+   "model_answer": "真相公布以后，舆论开始同情她了。"
+  }
+ },
+ {
+  "level": "B2",
+  "expression": "曝光",
+  "sentences": [
+   {
+    "sentence": "新手机的照片提前___了。",
+    "answer": "曝光",
+    "accepted_answers": [
+     "曝光",
+     "泄露",
+     "流出"
+    ],
+    "translation": "새 휴대폰 사진이 미리 노출됐어요."
+   },
+   {
+    "sentence": "两人的恋情一___，就上了热搜第一名。",
+    "answer": "曝光",
+    "accepted_answers": [
+     "曝光",
+     "公开"
+    ],
+    "translation": "두 사람의 열애 사실이 폭로되자마자 인기 검색어 1위에 올랐어요."
+   },
+   {
+    "sentence": "记者___了这家餐厅的卫生问题。",
+    "answer": "曝光",
+    "accepted_answers": [
+     "曝光",
+     "揭露",
+     "披露"
+    ],
+    "translation": "기자가 이 식당의 위생 문제를 폭로했어요."
+   },
+   {
+    "sentence": "你就不怕我把聊天记录___吗？",
+    "answer": "曝光",
+    "accepted_answers": [
+     "曝光",
+     "公开"
+    ],
+    "translation": "내가 채팅 기록을 폭로할까 봐 겁나지도 않아?"
+   },
+   {
+    "sentence": "偷税的事___后，他的广告全都停了。",
+    "answer": "曝光",
+    "accepted_answers": [
+     "曝光",
+     "公开",
+     "败露"
+    ],
+    "translation": "탈세 사실이 폭로된 뒤 그의 광고는 전부 중단됐어요."
+   },
+   {
+    "sentence": "她很少接受采访，尽量减少在媒体上的___。",
+    "answer": "曝光",
+    "accepted_answers": [
+     "曝光"
+    ],
+    "translation": "그녀는 인터뷰에 거의 응하지 않고 언론 노출을 최대한 줄여요."
+   }
+  ],
+  "compose": {
+   "prompt": "유명한 식당의 문제가 인터넷에 알려진 뒤 친구와 이야기하는 상황입니다. '曝光'을 넣어 한 문장을 써 보세요.",
+   "model_answer": "那家店用过期的肉，被网友曝光了。"
+  }
+ },
+ {
+  "level": "B2",
+  "expression": "家喻户晓",
+  "sentences": [
+   {
+    "sentence": "这部老电影在中国___。",
+    "answer": "家喻户晓",
+    "accepted_answers": [
+     "家喻户晓",
+     "人人皆知",
+     "众所周知",
+     "无人不知"
+    ],
+    "translation": "이 옛날 영화는 중국에서 누구나 다 알아요."
+   },
+   {
+    "sentence": "凭借这个角色，她成了___的明星。",
+    "answer": "家喻户晓",
+    "accepted_answers": [
+     "家喻户晓",
+     "人人皆知"
+    ],
+    "translation": "이 역할 덕분에 그녀는 누구나 다 아는 스타가 됐어요."
+   },
+   {
+    "sentence": "他的名字早已___，根本不用介绍。",
+    "answer": "家喻户晓",
+    "accepted_answers": [
+     "家喻户晓",
+     "人人皆知",
+     "众所周知"
+    ],
+    "translation": "그의 이름은 이미 누구나 다 알아서 소개할 필요가 전혀 없어요."
+   },
+   {
+    "sentence": "一个小品牌怎样才能变得___？",
+    "answer": "家喻户晓",
+    "accepted_answers": [
+     "家喻户晓",
+     "人人皆知"
+    ],
+    "translation": "작은 브랜드가 어떻게 하면 누구나 다 알게 될 수 있을까요?"
+   },
+   {
+    "sentence": "这首歌___，但很少有人知道是谁写的。",
+    "answer": "家喻户晓",
+    "accepted_answers": [
+     "家喻户晓",
+     "人人皆知"
+    ],
+    "translation": "이 노래는 누구나 다 알지만 누가 썼는지 아는 사람은 드물어요."
+   },
+   {
+    "sentence": "在当地，这是一个___的故事，连孩子都会讲。",
+    "answer": "家喻户晓",
+    "accepted_answers": [
+     "家喻户晓",
+     "人人皆知"
+    ],
+    "translation": "그 지역에서 이건 누구나 다 아는 이야기라 아이들도 들려줄 줄 알아요."
+   }
+  ],
+  "compose": {
+   "prompt": "어릴 때 온 국민이 보던 만화영화를 외국인 친구에게 소개하는 상황입니다. '家喻户晓'를 넣어 한 문장을 써 보세요.",
+   "model_answer": "这是一部家喻户晓的动画片。"
+  }
+ },
+ {
+  "level": "B2",
+  "expression": "逼真",
+  "sentences": [
+   {
+    "sentence": "这部电影的特效非常___，我差点儿以为是真的。",
+    "answer": "逼真",
+    "accepted_answers": [
+     "逼真",
+     "真实"
+    ],
+    "translation": "이 영화의 특수 효과는 아주 실감 나서 하마터면 진짜인 줄 알 뻔했어요."
+   },
+   {
+    "sentence": "墙上的猫画得太___了，好像要跳出来一样。",
+    "answer": "逼真",
+    "accepted_answers": [
+     "逼真",
+     "真实",
+     "生动"
+    ],
+    "translation": "벽에 그린 고양이가 너무 진짜 같아서 금방이라도 튀어나올 것만 같아요."
+   },
+   {
+    "sentence": "他装病装得很___，连医生都被骗了。",
+    "answer": "逼真",
+    "accepted_answers": [
+     "逼真",
+     "像"
+    ],
+    "translation": "그가 아주 진짜처럼 꾀병을 부려서 의사까지 속았어요."
+   },
+   {
+    "sentence": "AI做的假视频越来越___，普通人很难分辨。",
+    "answer": "逼真",
+    "accepted_answers": [
+     "逼真",
+     "真实"
+    ],
+    "translation": "AI가 만든 가짜 동영상이 갈수록 진짜 같아져서 일반인은 구별하기 어려워요."
+   },
+   {
+    "sentence": "戴上这个设备，你会看到非常___的海底世界。",
+    "answer": "逼真",
+    "accepted_answers": [
+     "逼真",
+     "真实"
+    ],
+    "translation": "이 기기를 쓰면 아주 실감 나는 바닷속 세계를 보게 될 거예요."
+   },
+   {
+    "sentence": "演员脸上的伤是化妆画的，看上去却十分___。",
+    "answer": "逼真",
+    "accepted_answers": [
+     "逼真",
+     "真实"
+    ],
+    "translation": "배우 얼굴의 상처는 분장으로 그린 건데도 정말 진짜 같아 보여요."
+   }
+  ],
+  "compose": {
+   "prompt": "새로 나온 게임의 화면을 보고 감탄하는 상황입니다. '逼真'을 넣어 한 문장을 써 보세요.",
+   "model_answer": "这个游戏的画面太逼真了！"
+  }
+ },
+ {
+  "level": "B2",
+  "expression": "口碑",
+  "sentences": [
+   {
+    "sentence": "这部电影没怎么宣传，但是___特别好。",
+    "answer": "口碑",
+    "accepted_answers": [
+     "口碑",
+     "评价"
+    ],
+    "translation": "이 영화는 홍보를 별로 안 했지만 평판이 아주 좋아요."
+   },
+   {
+    "sentence": "你选电影是看演员，还是看___？",
+    "answer": "口碑",
+    "accepted_answers": [
+     "口碑",
+     "评价"
+    ],
+    "translation": "영화를 고를 때 배우를 봐요, 아니면 평판을 봐요?"
+   },
+   {
+    "sentence": "靠着观众的___，票房一天比一天高。",
+    "answer": "口碑",
+    "accepted_answers": [
+     "口碑"
+    ],
+    "translation": "관객들의 입소문 덕분에 흥행 수입이 날이 갈수록 올라가요."
+   },
+   {
+    "sentence": "第二季拍得太差，把第一季的好___都毁了。",
+    "answer": "口碑",
+    "accepted_answers": [
+     "口碑",
+     "名声"
+    ],
+    "translation": "시즌 2를 너무 못 만들어서 시즌 1의 좋은 평판을 다 망쳤어요."
+   },
+   {
+    "sentence": "这家老店的___是几十年积累起来的。",
+    "answer": "口碑",
+    "accepted_answers": [
+     "口碑",
+     "名声",
+     "信誉",
+     "声誉"
+    ],
+    "translation": "이 오래된 가게의 평판은 수십 년에 걸쳐 쌓인 거예요."
+   },
+   {
+    "sentence": "他在圈内___很好，导演们都愿意跟他合作。",
+    "answer": "口碑",
+    "accepted_answers": [
+     "口碑",
+     "名声"
+    ],
+    "translation": "그는 업계에서 평판이 좋아서 감독들이 다 그와 함께 일하고 싶어 해요."
+   }
+  ],
+  "compose": {
+   "prompt": "본 사람들이 모두 칭찬하는 드라마를 친구에게 추천하는 상황입니다. '口碑'를 넣어 한 문장을 써 보세요.",
+   "model_answer": "这部剧口碑很好，你一定要看看。"
+  }
+ },
+ {
+  "level": "B2",
+  "expression": "蹭热度",
+  "sentences": [
+   {
+    "sentence": "我跟他根本不熟，请别拿我___。",
+    "answer": "蹭热度",
+    "accepted_answers": [
+     "蹭热度",
+     "蹭流量"
+    ],
+    "translation": "저는 그와 전혀 친하지 않아요. 저를 이용해 화제에 편승하지 마세요."
+   },
+   {
+    "sentence": "每次有大新闻她都要发言，明显是想___。",
+    "answer": "蹭热度",
+    "accepted_answers": [
+     "蹭热度",
+     "蹭热点",
+     "蹭流量"
+    ],
+    "translation": "큰 뉴스가 있을 때마다 그녀가 꼭 한마디 하는 건 화제에 편승하려는 게 뻔해요."
+   },
+   {
+    "sentence": "这部片子的名字跟那部大片很像，不就是___吗？",
+    "answer": "蹭热度",
+    "accepted_answers": [
+     "蹭热度",
+     "蹭流量"
+    ],
+    "translation": "이 영화는 제목이 그 대작과 아주 비슷한데, 화제에 편승하는 거 아니에요?"
+   },
+   {
+    "sentence": "不少商家借这场球赛___，推出了各种优惠。",
+    "answer": "蹭热度",
+    "accepted_answers": [
+     "蹭热度",
+     "蹭热点",
+     "蹭流量"
+    ],
+    "translation": "많은 업체가 이번 경기를 이용해 화제에 편승하면서 갖가지 할인 행사를 내놓았어요."
+   },
+   {
+    "sentence": "有人说他去灾区是为了___，他觉得很委屈。",
+    "answer": "蹭热度",
+    "accepted_answers": [
+     "蹭热度",
+     "蹭热点",
+     "蹭流量"
+    ],
+    "translation": "그가 재해 지역에 간 게 화제에 편승하기 위해서라는 사람도 있어서 그는 억울해해요."
+   },
+   {
+    "sentence": "靠___得来的粉丝，很快就会离开。",
+    "answer": "蹭热度",
+    "accepted_answers": [
+     "蹭热度",
+     "蹭热点",
+     "蹭流量"
+    ],
+    "translation": "화제에 편승해서 얻은 팬은 금방 떠나요."
+   }
+  ],
+  "compose": {
+   "prompt": "모르는 사이이면서 유명인과의 친분을 자랑하는 사람을 보고 말하는 상황입니다. '蹭热度'를 넣어 한 문장을 써 보세요.",
+   "model_answer": "他根本不认识那位明星，就是想蹭热度。"
+  }
+ },
+ {
+  "level": "B2",
+  "expression": "炒作",
+  "sentences": [
+   {
+    "sentence": "你觉得他们吵架是真的，还是在___？",
+    "answer": "炒作",
+    "accepted_answers": [
+     "炒作",
+     "作秀"
+    ],
+    "translation": "그들이 싸운 게 진짜 같아요, 아니면 일부러 화제를 만들어 띄우는 것 같아요?"
+   },
+   {
+    "sentence": "这种新闻别信，都是在为新片___。",
+    "answer": "炒作",
+    "accepted_answers": [
+     "炒作",
+     "造势"
+    ],
+    "translation": "이런 뉴스 믿지 마세요. 다 새 영화를 띄우려고 화제를 만드는 거예요."
+   },
+   {
+    "sentence": "媒体过度___，把一件小事变成了大新闻。",
+    "answer": "炒作",
+    "accepted_answers": [
+     "炒作",
+     "渲染"
+    ],
+    "translation": "언론이 지나치게 띄우는 바람에 작은 일이 큰 뉴스가 됐어요."
+   },
+   {
+    "sentence": "她不想靠___出名，只想用作品说话。",
+    "answer": "炒作",
+    "accepted_answers": [
+     "炒作"
+    ],
+    "translation": "그녀는 화제를 만들어 띄우는 식으로 유명해지고 싶지 않고, 작품으로만 말하고 싶어 해요."
+   },
+   {
+    "sentence": "有人故意___这款鞋，价格涨了十倍。",
+    "answer": "炒作",
+    "accepted_answers": [
+     "炒作",
+     "炒"
+    ],
+    "translation": "누군가 일부러 이 신발을 과하게 띄워서 가격이 열 배나 올랐어요."
+   },
+   {
+    "sentence": "所谓的恋情不过是公司的___，两人根本没在一起。",
+    "answer": "炒作",
+    "accepted_answers": [
+     "炒作"
+    ],
+    "translation": "이른바 열애설은 회사가 화제를 만들어 띄운 것일 뿐, 두 사람은 전혀 사귀지 않았어요."
+   }
+  ],
+  "compose": {
+   "prompt": "영화 개봉 직전에 나온 배우들의 열애설을 의심하는 상황입니다. '炒作'를 넣어 한 문장을 써 보세요.",
+   "model_answer": "电影快上映了，我看这就是炒作。"
+  }
+ },
+ {
+  "level": "B2",
+  "expression": "纷纷",
+  "sentences": [
+   {
+    "sentence": "演出结束后，观众___站起来鼓掌。",
+    "answer": "纷纷",
+    "accepted_answers": [
+     "纷纷",
+     "陆续"
+    ],
+    "translation": "공연이 끝나자 관객들이 잇달아 일어나 박수를 쳤어요."
+   },
+   {
+    "sentence": "消息一出，网友___留言表示祝福。",
+    "answer": "纷纷",
+    "accepted_answers": [
+     "纷纷"
+    ],
+    "translation": "소식이 나오자마자 네티즌들이 너도나도 댓글을 남겨 축하했어요."
+   },
+   {
+    "sentence": "各国媒体___报道了这一消息。",
+    "answer": "纷纷",
+    "accepted_answers": [
+     "纷纷",
+     "陆续",
+     "相继"
+    ],
+    "translation": "각국 언론이 잇달아 이 소식을 보도했어요."
+   },
+   {
+    "sentence": "丑闻曝光后，广告商___跟他解约。",
+    "answer": "纷纷",
+    "accepted_answers": [
+     "纷纷",
+     "陆续",
+     "相继"
+    ],
+    "translation": "스캔들이 폭로된 뒤 광고주들이 잇달아 그와 계약을 해지했어요."
+   },
+   {
+    "sentence": "见有人开始拍照，大家也___拿出了手机。",
+    "answer": "纷纷",
+    "accepted_answers": [
+     "纷纷"
+    ],
+    "translation": "누군가 사진을 찍기 시작하자 다들 너도나도 휴대폰을 꺼냈어요."
+   },
+   {
+    "sentence": "年轻人为什么___离开这个平台？",
+    "answer": "纷纷",
+    "accepted_answers": [
+     "纷纷"
+    ],
+    "translation": "젊은이들은 왜 너도나도 이 플랫폼을 떠날까요?"
+   }
+  ],
+  "compose": {
+   "prompt": "공연이 갑자기 취소된 뒤 팬들의 반응을 전하는 상황입니다. '纷纷'을 넣어 한 문장을 써 보세요.",
+   "model_answer": "演唱会取消后，粉丝纷纷要求退票。"
+  }
+ },
+ {
+  "level": "B2",
+  "expression": "断章取义",
+  "sentences": [
+   {
+    "sentence": "你这样引用我的文章，不是___吗？",
+    "answer": "断章取义",
+    "accepted_answers": [
+     "断章取义"
+    ],
+    "translation": "제 글을 이렇게 인용하는 건 일부만 떼어 제멋대로 해석하는 거 아닌가요?"
+   },
+   {
+    "sentence": "请看完整个采访再评论，不要___。",
+    "answer": "断章取义",
+    "accepted_answers": [
+     "断章取义"
+    ],
+    "translation": "인터뷰를 끝까지 다 보고 나서 평가해 주세요. 일부만 떼어 제멋대로 해석하지 말고요."
+   },
+   {
+    "sentence": "记者___，把他的玩笑写成了真话。",
+    "answer": "断章取义",
+    "accepted_answers": [
+     "断章取义"
+    ],
+    "translation": "기자가 일부만 떼어 제멋대로 해석해서 그의 농담을 진담처럼 썼어요."
+   },
+   {
+    "sentence": "这段视频是___，他的原话不是这个意思。",
+    "answer": "断章取义",
+    "accepted_answers": [
+     "断章取义"
+    ],
+    "translation": "이 동영상은 일부만 떼어 제멋대로 해석한 거예요. 그가 원래 한 말은 이런 뜻이 아니에요."
+   },
+   {
+    "sentence": "为了吸引读者点击，有些标题故意___。",
+    "answer": "断章取义",
+    "accepted_answers": [
+     "断章取义"
+    ],
+    "translation": "독자의 클릭을 유도하려고 일부러 일부만 떼어 제멋대로 해석한 제목도 있어요."
+   },
+   {
+    "sentence": "律师指出，对方只引用合同里的一句话，是在___。",
+    "answer": "断章取义",
+    "accepted_answers": [
+     "断章取义"
+    ],
+    "translation": "변호사는 상대방이 계약서의 한 문장만 인용한 것은 일부만 떼어 제멋대로 해석하는 것이라고 지적했어요."
+   }
+  ],
+  "compose": {
+   "prompt": "자기 말이 잘못 전해진 기사를 보고 배우가 항의하는 상황입니다. '断章取义'를 넣어 한 문장을 써 보세요.",
+   "model_answer": "这篇报道断章取义，我根本不是那个意思。"
+  }
+ },
+ {
+  "level": "B2",
+  "expression": "澄清",
+  "sentences": [
+   {
+    "sentence": "我想___一下，我们只是普通朋友。",
+    "answer": "澄清",
+    "accepted_answers": [
+     "澄清",
+     "声明",
+     "说明"
+    ],
+    "translation": "분명히 밝히고 싶은데, 우리는 그냥 친구예요."
+   },
+   {
+    "sentence": "误会这么深，你怎么不早点儿___呢？",
+    "answer": "澄清",
+    "accepted_answers": [
+     "澄清",
+     "解释"
+    ],
+    "translation": "오해가 이렇게 깊은데 왜 진작 해명하지 않았어요?"
+   },
+   {
+    "sentence": "当事人终于站出来___了事实。",
+    "answer": "澄清",
+    "accepted_answers": [
+     "澄清",
+     "说明"
+    ],
+    "translation": "당사자가 마침내 나서서 사실을 분명히 밝혔어요."
+   },
+   {
+    "sentence": "他发视频___了自己离婚的传闻。",
+    "answer": "澄清",
+    "accepted_answers": [
+     "澄清"
+    ],
+    "translation": "그는 동영상을 올려 이혼했다는 소문을 해명했어요."
+   },
+   {
+    "sentence": "公司很快发表声明，___了网上的谣言。",
+    "answer": "澄清",
+    "accepted_answers": [
+     "澄清"
+    ],
+    "translation": "회사는 곧바로 성명을 내고 인터넷에 떠도는 헛소문을 해명했어요."
+   },
+   {
+    "sentence": "警方___，网上流传的照片与本案无关。",
+    "answer": "澄清",
+    "accepted_answers": [
+     "澄清",
+     "说明",
+     "表示"
+    ],
+    "translation": "경찰은 인터넷에 떠도는 사진이 이 사건과 무관하다고 분명히 밝혔어요."
+   }
+  ],
+  "compose": {
+   "prompt": "열애설이 난 배우가 기자들에게 사실을 말하는 상황입니다. '澄清'을 넣어 한 문장을 써 보세요.",
+   "model_answer": "我必须澄清，我和她没有在谈恋爱。"
+  }
+ },
+ {
+  "level": "B2",
+  "expression": "谣言",
+  "sentences": [
+   {
+    "sentence": "这只是___，没有任何证据。",
+    "answer": "谣言",
+    "accepted_answers": [
+     "谣言",
+     "传言",
+     "流言"
+    ],
+    "translation": "이건 헛소문일 뿐이에요. 아무 증거도 없어요."
+   },
+   {
+    "sentence": "一条___让几百人排队买盐。",
+    "answer": "谣言",
+    "accepted_answers": [
+     "谣言",
+     "传言"
+    ],
+    "translation": "헛소문 하나 때문에 수백 명이 줄을 서서 소금을 샀어요."
+   },
+   {
+    "sentence": "关于他去世的___，到底是谁编的？",
+    "answer": "谣言",
+    "accepted_answers": [
+     "谣言",
+     "传言"
+    ],
+    "translation": "그가 세상을 떠났다는 헛소문은 대체 누가 지어낸 거예요?"
+   },
+   {
+    "sentence": "在网上散布___是要负法律责任的。",
+    "answer": "谣言",
+    "accepted_answers": [
+     "谣言"
+    ],
+    "translation": "인터넷에 유언비어를 퍼뜨리면 법적 책임을 져야 해요."
+   },
+   {
+    "sentence": "___往往比真相传得更快。",
+    "answer": "谣言",
+    "accepted_answers": [
+     "谣言",
+     "流言",
+     "传言"
+    ],
+    "translation": "헛소문은 흔히 진실보다 더 빨리 퍼져요."
+   },
+   {
+    "sentence": "常言道，___止于智者，没核实的消息就别转发了。",
+    "answer": "谣言",
+    "accepted_answers": [
+     "谣言",
+     "流言"
+    ],
+    "translation": "'헛소문은 지혜로운 사람에게서 멈춘다'고 하잖아요. 확인 안 된 소식은 퍼 나르지 마세요."
+   }
+  ],
+  "compose": {
+   "prompt": "확인되지 않은 소식을 단체방에 올린 친구에게 말하는 상황입니다. '谣言'을 넣어 한 문장을 써 보세요.",
+   "model_answer": "这是谣言，你别再转发了。"
+  }
+ },
+ {
+  "level": "B2",
+  "expression": "引发热议",
+  "sentences": [
+   {
+    "sentence": "这部剧的结局在网上___。",
+    "answer": "引发热议",
+    "accepted_answers": [
+     "引发热议",
+     "引起热议"
+    ],
+    "translation": "이 드라마의 결말은 인터넷에서 열띤 논쟁을 불러일으켰어요."
+   },
+   {
+    "sentence": "我没想到一张旧照片会___。",
+    "answer": "引发热议",
+    "accepted_answers": [
+     "引发热议",
+     "引起热议"
+    ],
+    "translation": "옛날 사진 한 장이 열띤 논쟁을 불러일으킬 줄은 몰랐어요."
+   },
+   {
+    "sentence": "该不该让小学生用手机？这个话题再次___。",
+    "answer": "引发热议",
+    "accepted_answers": [
+     "引发热议",
+     "引起热议"
+    ],
+    "translation": "초등학생이 휴대폰을 쓰게 해야 할까? 이 화제가 다시 열띤 논쟁을 불러일으켰어요."
+   },
+   {
+    "sentence": "他在节目里的一句话___，甚至上了新闻。",
+    "answer": "引发热议",
+    "accepted_answers": [
+     "引发热议",
+     "引起热议"
+    ],
+    "translation": "그가 프로그램에서 한 말 한마디가 열띤 논쟁을 불러일으켜 뉴스에까지 나왔어요."
+   },
+   {
+    "sentence": "一则招聘广告因为条件太奇怪而___。",
+    "answer": "引发热议",
+    "accepted_answers": [
+     "引发热议",
+     "引起热议"
+    ],
+    "translation": "한 채용 광고가 조건이 너무 이상해서 열띤 논쟁을 불러일으켰어요."
+   },
+   {
+    "sentence": "为什么这么普通的视频也能___？",
+    "answer": "引发热议",
+    "accepted_answers": [
+     "引发热议",
+     "引起热议"
+    ],
+    "translation": "왜 이렇게 평범한 동영상도 열띤 논쟁을 불러일으킬 수 있을까요?"
+   }
+  ],
+  "compose": {
+   "prompt": "어제 축구 경기의 판정 때문에 인터넷이 시끄럽다고 전하는 상황입니다. '引发热议'를 넣어 한 문장을 써 보세요.",
+   "model_answer": "裁判的决定在网上引发热议。"
+  }
+ },
+ {
+  "level": "B2",
+  "expression": "煽情",
+  "sentences": [
+   {
+    "sentence": "我不喜欢太___的音乐，听着很不自然。",
+    "answer": "煽情",
+    "accepted_answers": [
+     "煽情"
+    ],
+    "translation": "저는 지나치게 감정을 자극하는 음악이 싫어요. 듣기에 아주 부자연스러워요."
+   },
+   {
+    "sentence": "这个节目太___了，动不动就让嘉宾哭。",
+    "answer": "煽情",
+    "accepted_answers": [
+     "煽情"
+    ],
+    "translation": "이 프로그램은 너무 신파적이에요. 걸핏하면 게스트를 울려요."
+   },
+   {
+    "sentence": "导演没有故意___，反而更打动人。",
+    "answer": "煽情",
+    "accepted_answers": [
+     "煽情"
+    ],
+    "translation": "감독이 일부러 감정을 자극하지 않아서 오히려 더 마음을 울려요."
+   },
+   {
+    "sentence": "前半部分很搞笑，后半部分怎么突然___起来了？",
+    "answer": "煽情",
+    "accepted_answers": [
+     "煽情"
+    ],
+    "translation": "전반부는 아주 웃긴데 후반부는 왜 갑자기 신파적으로 변했죠?"
+   },
+   {
+    "sentence": "新闻报道应该客观，不需要这么___。",
+    "answer": "煽情",
+    "accepted_answers": [
+     "煽情"
+    ],
+    "translation": "뉴스 보도는 객관적이어야지, 이렇게 감정을 자극할 필요는 없어요."
+   },
+   {
+    "sentence": "他的演讲一点儿也不___，却让全场安静了下来。",
+    "answer": "煽情",
+    "accepted_answers": [
+     "煽情"
+    ],
+    "translation": "그의 연설은 조금도 신파적이지 않았는데도 장내를 조용하게 만들었어요."
+   }
+  ],
+  "compose": {
+   "prompt": "억지로 눈물을 짜내는 영화를 보고 불만을 말하는 상황입니다. '煽情'을 넣어 한 문장을 써 보세요.",
+   "model_answer": "电影的结尾太煽情了，我受不了。"
+  }
+ },
+ {
+  "level": "B2",
+  "expression": "塑造",
+  "sentences": [
+   {
+    "sentence": "他成功地___了一个善良的警察形象。",
+    "answer": "塑造",
+    "accepted_answers": [
+     "塑造",
+     "刻画"
+    ],
+    "translation": "그는 착한 경찰의 모습을 성공적으로 그려 냈어요."
+   },
+   {
+    "sentence": "作者用很少的文字就___出了鲜明的人物。",
+    "answer": "塑造",
+    "accepted_answers": [
+     "塑造",
+     "刻画"
+    ],
+    "translation": "작가는 아주 적은 글로 개성이 뚜렷한 인물을 그려 냈어요."
+   },
+   {
+    "sentence": "公司想___一个环保的品牌形象。",
+    "answer": "塑造",
+    "accepted_answers": [
+     "塑造",
+     "打造",
+     "树立",
+     "建立"
+    ],
+    "translation": "회사는 친환경 브랜드 이미지를 만들어 내고 싶어 해요."
+   },
+   {
+    "sentence": "剧里的坏人___得太成功了，观众都恨他。",
+    "answer": "塑造",
+    "accepted_answers": [
+     "塑造",
+     "刻画"
+    ],
+    "translation": "드라마 속 악당을 아주 성공적으로 그려 내서 시청자들이 다 그를 미워해요."
+   },
+   {
+    "sentence": "为什么老电影里的人物___得那么生动？",
+    "answer": "塑造",
+    "accepted_answers": [
+     "塑造",
+     "刻画"
+    ],
+    "translation": "왜 옛날 영화 속 인물은 그렇게 생생하게 그려졌을까요?"
+   },
+   {
+    "sentence": "这位女演员最擅长___坚强的母亲形象。",
+    "answer": "塑造",
+    "accepted_answers": [
+     "塑造",
+     "刻画"
+    ],
+    "translation": "이 여배우는 강인한 어머니의 모습을 그려 내는 데 가장 뛰어나요."
+   }
+  ],
+  "compose": {
+   "prompt": "좋아하는 배우의 연기가 왜 훌륭한지 말하는 상황입니다. '塑造'를 넣어 한 문장을 써 보세요.",
+   "model_answer": "他塑造的每个角色都让人难忘。"
+  }
+ },
+ {
+  "level": "B2",
+  "expression": "扣人心弦",
+  "sentences": [
+   {
+    "sentence": "比赛到了最后一分钟，真是___。",
+    "answer": "扣人心弦",
+    "accepted_answers": [
+     "扣人心弦",
+     "惊心动魄"
+    ],
+    "translation": "경기가 마지막 1분에 이르자 정말 손에 땀을 쥐게 했어요."
+   },
+   {
+    "sentence": "这部小说的情节___，我一晚上就读完了。",
+    "answer": "扣人心弦",
+    "accepted_answers": [
+     "扣人心弦",
+     "惊心动魄",
+     "引人入胜"
+    ],
+    "translation": "이 소설은 줄거리가 손에 땀을 쥐게 해서 하룻밤에 다 읽었어요."
+   },
+   {
+    "sentence": "有没有___的电影，看了不会犯困的那种？",
+    "answer": "扣人心弦",
+    "accepted_answers": [
+     "扣人心弦",
+     "惊心动魄"
+    ],
+    "translation": "손에 땀을 쥐게 하는 영화 있어요? 봐도 안 졸리는 그런 걸로요."
+   },
+   {
+    "sentence": "开头五分钟就如此___，后面更让人期待。",
+    "answer": "扣人心弦",
+    "accepted_answers": [
+     "扣人心弦"
+    ],
+    "translation": "첫 5분부터 이렇게 손에 땀을 쥐게 하니 뒷부분이 더 기대돼요."
+   },
+   {
+    "sentence": "她用一曲___的演奏征服了全场观众。",
+    "answer": "扣人心弦",
+    "accepted_answers": [
+     "扣人心弦",
+     "动人心弦"
+    ],
+    "translation": "그녀는 심금을 울리는 연주 한 곡으로 모든 관객을 사로잡았어요."
+   },
+   {
+    "sentence": "好的悬疑片不一定要血腥，但一定要___。",
+    "answer": "扣人心弦",
+    "accepted_answers": [
+     "扣人心弦"
+    ],
+    "translation": "좋은 스릴러가 꼭 잔인해야 하는 건 아니지만 손에 땀을 쥐게는 해야 해요."
+   }
+  ],
+  "compose": {
+   "prompt": "범인을 쫓는 드라마를 재미있게 보고 친구에게 추천하는 상황입니다. '扣人心弦'을 넣어 한 문장을 써 보세요.",
+   "model_answer": "这部剧每一集都扣人心弦。"
+  }
+ },
+ {
+  "level": "B2",
+  "expression": "伏笔",
+  "sentences": [
+   {
+    "sentence": "原来第一集里的那封信是个___。",
+    "answer": "伏笔",
+    "accepted_answers": [
+     "伏笔",
+     "铺垫"
+    ],
+    "translation": "알고 보니 1회에 나온 그 편지가 복선이었어요."
+   },
+   {
+    "sentence": "作者一开头就埋下了___，可惜我没注意到。",
+    "answer": "伏笔",
+    "accepted_answers": [
+     "伏笔"
+    ],
+    "translation": "작가가 첫머리부터 복선을 깔아 놓았는데 아쉽게도 저는 알아채지 못했어요."
+   },
+   {
+    "sentence": "看第二遍的时候，我才发现到处都是___。",
+    "answer": "伏笔",
+    "accepted_answers": [
+     "伏笔"
+    ],
+    "translation": "두 번째 볼 때에야 저는 곳곳에 복선이 있다는 걸 알아챘어요."
+   },
+   {
+    "sentence": "最后这个镜头是不是在为续集留___？",
+    "answer": "伏笔",
+    "accepted_answers": [
+     "伏笔"
+    ],
+    "translation": "마지막 이 장면은 속편을 위해 복선을 남겨 두는 걸까요?"
+   },
+   {
+    "sentence": "___如果太明显，观众很快就能猜到结局。",
+    "answer": "伏笔",
+    "accepted_answers": [
+     "伏笔"
+    ],
+    "translation": "복선이 너무 뻔하면 관객이 금방 결말을 알아맞혀요."
+   },
+   {
+    "sentence": "编剧忘了回收前面的___，让人觉得故事没讲完。",
+    "answer": "伏笔",
+    "accepted_answers": [
+     "伏笔"
+    ],
+    "translation": "작가가 앞에 깐 복선을 회수하는 걸 잊어서 이야기가 덜 끝난 느낌이에요."
+   }
+  ],
+  "compose": {
+   "prompt": "드라마를 보다가 의미심장한 대사를 듣고 친구에게 말하는 상황입니다. '伏笔'를 넣어 한 문장을 써 보세요.",
+   "model_answer": "我觉得这句话是伏笔，后面一定有用。"
+  }
+ },
+ {
+  "level": "B2",
+  "expression": "反转",
+  "sentences": [
+   {
+    "sentence": "你猜到结局会___吗？",
+    "answer": "反转",
+    "accepted_answers": [
+     "反转",
+     "逆转"
+    ],
+    "translation": "결말이 반전될 줄 짐작했어요?"
+   },
+   {
+    "sentence": "没想到剧情最后又___了，凶手竟然是医生。",
+    "answer": "反转",
+    "accepted_answers": [
+     "反转",
+     "逆转"
+    ],
+    "translation": "줄거리가 마지막에 또 반전될 줄은 몰랐어요. 범인이 놀랍게도 의사였어요."
+   },
+   {
+    "sentence": "这件事已经___了三次，先别急着骂人。",
+    "answer": "反转",
+    "accepted_answers": [
+     "反转"
+    ],
+    "translation": "이 일은 벌써 세 번이나 반전됐으니 성급하게 욕부터 하지 마세요."
+   },
+   {
+    "sentence": "录音一公布，舆论立刻___。",
+    "answer": "反转",
+    "accepted_answers": [
+     "反转",
+     "逆转"
+    ],
+    "translation": "녹음이 공개되자마자 여론이 곧바로 반전됐어요."
+   },
+   {
+    "sentence": "短短三分钟的视频，情节居然___了两次。",
+    "answer": "反转",
+    "accepted_answers": [
+     "反转"
+    ],
+    "translation": "고작 3분짜리 동영상인데 놀랍게도 줄거리가 두 번이나 반전됐어요."
+   },
+   {
+    "sentence": "这位导演最喜欢在观众放心的时候突然___。",
+    "answer": "反转",
+    "accepted_answers": [
+     "反转"
+    ],
+    "translation": "이 감독은 관객이 마음을 놓았을 때 갑자기 반전시키는 걸 제일 좋아해요."
+   }
+  ],
+  "compose": {
+   "prompt": "마지막에 이야기가 완전히 뒤집힌 영화를 보고 말하는 상황입니다. '反转'을 넣어 한 문장을 써 보세요.",
+   "model_answer": "电影最后十分钟突然反转，太精彩了！"
+  }
+ },
+ {
+  "level": "B2",
+  "expression": "带节奏",
+  "sentences": [
+   {
+    "sentence": "评论里有人故意___，大家别上当。",
+    "answer": "带节奏",
+    "accepted_answers": [
+     "带节奏"
+    ],
+    "translation": "댓글에 일부러 여론을 몰아가는 사람이 있으니 다들 속지 마세요."
+   },
+   {
+    "sentence": "你这不是讨论问题，是在___吧？",
+    "answer": "带节奏",
+    "accepted_answers": [
+     "带节奏"
+    ],
+    "translation": "이건 문제를 토론하는 게 아니라 여론을 몰아가는 거 아니에요?"
+   },
+   {
+    "sentence": "事情还没查清楚，不要被人___。",
+    "answer": "带节奏",
+    "accepted_answers": [
+     "带节奏"
+    ],
+    "translation": "아직 일의 진상이 밝혀지지 않았으니 남의 여론몰이에 휩쓸리지 마세요."
+   },
+   {
+    "sentence": "他只说了一半事实，就是想___。",
+    "answer": "带节奏",
+    "accepted_answers": [
+     "带节奏"
+    ],
+    "translation": "그가 사실을 절반만 말한 건 바로 여론을 한쪽으로 몰아가고 싶어서예요."
+   },
+   {
+    "sentence": "这些账号同时发文___，实在太可疑了。",
+    "answer": "带节奏",
+    "accepted_answers": [
+     "带节奏"
+    ],
+    "translation": "이 계정들은 동시에 글을 올려 여론을 몰아가고 있는데, 정말 너무 수상해요."
+   },
+   {
+    "sentence": "平台应该管一管那些专门___的账号。",
+    "answer": "带节奏",
+    "accepted_answers": [
+     "带节奏"
+    ],
+    "translation": "플랫폼은 여론몰이를 전문으로 하는 계정들을 단속해야 해요."
+   }
+  ],
+  "compose": {
+   "prompt": "근거도 없이 남을 비난하도록 부추기는 댓글에 답글을 다는 상황입니다. '带节奏'를 넣어 한 문장을 써 보세요.",
+   "model_answer": "没有证据就别带节奏。"
+  }
+ },
+ {
+  "level": "B2",
+  "expression": "片面",
+  "sentences": [
+   {
+    "sentence": "这篇报道太___了，根本没有采访当事人。",
+    "answer": "片面",
+    "accepted_answers": [
+     "片面"
+    ],
+    "translation": "이 보도는 너무 한쪽으로 치우쳤어요. 당사자는 아예 취재하지도 않았어요."
+   },
+   {
+    "sentence": "仅凭一段视频就下结论，是不是有点儿___？",
+    "answer": "片面",
+    "accepted_answers": [
+     "片面"
+    ],
+    "translation": "동영상 하나만 보고 결론을 내리는 건 좀 단편적이지 않아요?"
+   },
+   {
+    "sentence": "只听一方的话，难免会有___的看法。",
+    "answer": "片面",
+    "accepted_answers": [
+     "片面"
+    ],
+    "translation": "한쪽 말만 들으면 치우친 견해를 갖기 마련이에요."
+   },
+   {
+    "sentence": "我承认，我对这个角色的理解有些___。",
+    "answer": "片面",
+    "accepted_answers": [
+     "片面"
+    ],
+    "translation": "인정할게요. 이 역할에 대한 제 이해가 다소 단편적이었어요."
+   },
+   {
+    "sentence": "网友看到的往往只是___的信息。",
+    "answer": "片面",
+    "accepted_answers": [
+     "片面"
+    ],
+    "translation": "네티즌이 보는 것은 흔히 단편적인 정보일 뿐이에요."
+   },
+   {
+    "sentence": "只谈缺点不谈优点，这样的影评未免太___了。",
+    "answer": "片面",
+    "accepted_answers": [
+     "片面"
+    ],
+    "translation": "단점만 말하고 장점은 말하지 않는 이런 영화평은 아무래도 너무 한쪽으로 치우쳤어요."
+   }
+  ],
+  "compose": {
+   "prompt": "한 사람의 주장만 실은 뉴스를 보고 의견을 말하는 상황입니다. '片面'을 넣어 한 문장을 써 보세요.",
+   "model_answer": "这条新闻只说了一方的观点，太片面了。"
+  }
+ },
+ {
+  "level": "B2",
+  "expression": "收视率",
+  "sentences": [
+   {
+    "sentence": "___高不等于质量好。",
+    "answer": "收视率",
+    "accepted_answers": [
+     "收视率",
+     "收视"
+    ],
+    "translation": "시청률이 높다고 해서 질이 좋은 것은 아니에요."
+   },
+   {
+    "sentence": "你知道昨晚那场决赛的___是多少吗？",
+    "answer": "收视率",
+    "accepted_answers": [
+     "收视率"
+    ],
+    "translation": "어젯밤 그 결승전 시청률이 얼마인지 알아요?"
+   },
+   {
+    "sentence": "为了提高___，电视台请来了很多明星。",
+    "answer": "收视率",
+    "accepted_answers": [
+     "收视率",
+     "收视"
+    ],
+    "translation": "시청률을 높이려고 방송국은 스타를 많이 불렀어요."
+   },
+   {
+    "sentence": "换了主持人以后，节目的___下降了一半。",
+    "answer": "收视率",
+    "accepted_answers": [
+     "收视率"
+    ],
+    "translation": "진행자가 바뀐 뒤 프로그램 시청률이 절반으로 떨어졌어요."
+   },
+   {
+    "sentence": "现在大家都在网上看，___已经没那么重要了。",
+    "answer": "收视率",
+    "accepted_answers": [
+     "收视率"
+    ],
+    "translation": "요즘은 다들 인터넷으로 봐서 시청률은 이제 그렇게 중요하지 않아요."
+   },
+   {
+    "sentence": "这部剧的大结局创下了今年的最高___。",
+    "answer": "收视率",
+    "accepted_answers": [
+     "收视率",
+     "收视"
+    ],
+    "translation": "이 드라마의 마지막 회는 올해 최고 시청률을 기록했어요."
+   }
+  ],
+  "compose": {
+   "prompt": "새로 시작한 드라마가 얼마나 인기 있는지 동료에게 전하는 상황입니다. '收视率'를 넣어 한 문장을 써 보세요.",
+   "model_answer": "听说那部新剧的收视率超过了百分之二十。"
+  }
+ },
+ {
+  "level": "B2",
+  "expression": "渲染",
+  "sentences": [
+   {
+    "sentence": "低沉的音乐___了悲伤的气氛。",
+    "answer": "渲染",
+    "accepted_answers": [
+     "渲染",
+     "烘托",
+     "营造"
+    ],
+    "translation": "낮고 무거운 음악이 슬픈 분위기를 부각했어요."
+   },
+   {
+    "sentence": "请如实报道，不要过分___。",
+    "answer": "渲染",
+    "accepted_answers": [
+     "渲染",
+     "夸大"
+    ],
+    "translation": "사실대로 보도하고 지나치게 과장하지 마세요."
+   },
+   {
+    "sentence": "这件事被他一___，听起来像恐怖故事。",
+    "answer": "渲染",
+    "accepted_answers": [
+     "渲染"
+    ],
+    "translation": "이 일은 그가 과장해서 말하니까 무서운 이야기처럼 들려요."
+   },
+   {
+    "sentence": "导演用一场大雨来___主角内心的痛苦。",
+    "answer": "渲染",
+    "accepted_answers": [
+     "渲染",
+     "烘托",
+     "突出"
+    ],
+    "translation": "감독은 큰비 내리는 장면으로 주인공 마음속의 고통을 부각했어요."
+   },
+   {
+    "sentence": "为什么有些媒体喜欢___暴力事件的细节？",
+    "answer": "渲染",
+    "accepted_answers": [
+     "渲染",
+     "夸大"
+    ],
+    "translation": "왜 어떤 언론은 폭력 사건의 세부 내용을 과장하기를 좋아할까요?"
+   },
+   {
+    "sentence": "他把国外的生活___得像天堂一样，其实并不轻松。",
+    "answer": "渲染",
+    "accepted_answers": [
+     "渲染",
+     "吹"
+    ],
+    "translation": "그는 해외 생활을 천국처럼 과장했지만, 사실은 결코 편하지 않아요."
+   }
+  ],
+  "compose": {
+   "prompt": "공포 영화에서 조명이 어떤 역할을 했는지 말하는 상황입니다. '渲染'을 넣어 한 문장을 써 보세요.",
+   "model_answer": "昏暗的灯光渲染了恐怖的气氛。"
+  }
+ },
+ {
+  "level": "B2",
+  "expression": "跌宕起伏",
+  "sentences": [
+   {
+    "sentence": "这部剧情节___，让人停不下来。",
+    "answer": "跌宕起伏",
+    "accepted_answers": [
+     "跌宕起伏",
+     "一波三折",
+     "曲折"
+    ],
+    "translation": "이 드라마는 줄거리에 우여곡절이 많아서 보는 걸 멈출 수가 없어요."
+   },
+   {
+    "sentence": "他___的一生被拍成了电影。",
+    "answer": "跌宕起伏",
+    "accepted_answers": [
+     "跌宕起伏",
+     "曲折",
+     "坎坷"
+    ],
+    "translation": "우여곡절 많은 그의 일생이 영화로 만들어졌어요."
+   },
+   {
+    "sentence": "昨天的决赛___，观众的心一直悬着。",
+    "answer": "跌宕起伏",
+    "accepted_answers": [
+     "跌宕起伏",
+     "一波三折"
+    ],
+    "translation": "어제 결승전은 우여곡절이 많아서 관객들은 내내 마음을 졸였어요."
+   },
+   {
+    "sentence": "你喜欢平静的生活，还是___的人生？",
+    "answer": "跌宕起伏",
+    "accepted_answers": [
+     "跌宕起伏",
+     "曲折"
+    ],
+    "translation": "평온한 생활이 좋아요, 아니면 우여곡절 많은 인생이 좋아요?"
+   },
+   {
+    "sentence": "故事并不___，却让人感到很温暖。",
+    "answer": "跌宕起伏",
+    "accepted_answers": [
+     "跌宕起伏",
+     "曲折"
+    ],
+    "translation": "이야기에 우여곡절이 많지는 않지만 아주 따뜻한 느낌을 줘요."
+   },
+   {
+    "sentence": "为了让剧情更加___，编剧又加了一个反派。",
+    "answer": "跌宕起伏",
+    "accepted_answers": [
+     "跌宕起伏",
+     "曲折"
+    ],
+    "translation": "줄거리를 더욱 우여곡절 많게 만들려고 작가는 악역을 하나 더 넣었어요."
+   }
+  ],
+  "compose": {
+   "prompt": "밤새워 본 역사 드라마를 친구에게 추천하는 상황입니다. '跌宕起伏'를 넣어 한 문장을 써 보세요.",
+   "model_answer": "故事跌宕起伏，我一口气看了三十集。"
+  }
+ },
+ {
+  "level": "B2",
+  "expression": "抹黑",
+  "sentences": [
+   {
+    "sentence": "请不要为了流量___别人。",
+    "answer": "抹黑",
+    "accepted_answers": [
+     "抹黑",
+     "诋毁"
+    ],
+    "translation": "조회 수를 위해 남을 깎아내리지 마세요."
+   },
+   {
+    "sentence": "有人花钱在网上___竞争对手。",
+    "answer": "抹黑",
+    "accepted_answers": [
+     "抹黑",
+     "诋毁"
+    ],
+    "translation": "돈을 들여 인터넷에서 경쟁 상대를 깎아내리는 사람이 있어요."
+   },
+   {
+    "sentence": "我只是说了实话，怎么能叫___呢？",
+    "answer": "抹黑",
+    "accepted_answers": [
+     "抹黑",
+     "诋毁"
+    ],
+    "translation": "저는 사실을 말했을 뿐인데, 어떻게 그걸 깎아내린다고 할 수 있죠?"
+   },
+   {
+    "sentence": "这篇文章是在故意___我们学校。",
+    "answer": "抹黑",
+    "accepted_answers": [
+     "抹黑",
+     "诋毁"
+    ],
+    "translation": "이 글은 일부러 우리 학교에 먹칠을 하고 있어요."
+   },
+   {
+    "sentence": "多次被匿名账号___后，他决定找律师。",
+    "answer": "抹黑",
+    "accepted_answers": [
+     "抹黑",
+     "诋毁"
+    ],
+    "translation": "익명 계정이 여러 번 자신을 깎아내리자 그는 변호사를 찾기로 했어요."
+   },
+   {
+    "sentence": "他的粉丝到处___其他演员，反而让他很尴尬。",
+    "answer": "抹黑",
+    "accepted_answers": [
+     "抹黑",
+     "诋毁",
+     "贬低"
+    ],
+    "translation": "그의 팬들이 여기저기서 다른 배우를 깎아내리는 바람에 오히려 그가 아주 난처해졌어요."
+   }
+  ],
+  "compose": {
+   "prompt": "근거 없이 좋아하는 가수를 욕하는 글에 답글을 다는 상황입니다. '抹黑'를 넣어 한 문장을 써 보세요.",
+   "model_answer": "你有证据吗？别随便抹黑她。"
+  }
+ },
+ {
+  "level": "B2",
+  "expression": "耍大牌",
+  "sentences": [
+   {
+    "sentence": "导演最讨厌___的演员。",
+    "answer": "耍大牌",
+    "accepted_answers": [
+     "耍大牌",
+     "摆架子"
+    ],
+    "translation": "감독은 스타랍시고 거만하게 구는 배우를 제일 싫어해요."
+   },
+   {
+    "sentence": "她虽然很红，却从来不___。",
+    "answer": "耍大牌",
+    "accepted_answers": [
+     "耍大牌",
+     "摆架子"
+    ],
+    "translation": "그녀는 인기가 아주 많은데도 스타랍시고 거만하게 구는 법이 없어요."
+   },
+   {
+    "sentence": "听说他在片场___，让大家等了三个小时。",
+    "answer": "耍大牌",
+    "accepted_answers": [
+     "耍大牌",
+     "摆架子"
+    ],
+    "translation": "듣자 하니 그가 촬영장에서 스타랍시고 거만하게 굴면서 모두를 세 시간이나 기다리게 했대요."
+   },
+   {
+    "sentence": "才演了一部戏就___，以后谁还敢请他？",
+    "answer": "耍大牌",
+    "accepted_answers": [
+     "耍大牌",
+     "摆架子"
+    ],
+    "translation": "작품 하나 찍고 벌써 스타랍시고 거만하게 굴면 앞으로 누가 그를 부르겠어요?"
+   },
+   {
+    "sentence": "网友说他___，其实那天他发着高烧。",
+    "answer": "耍大牌",
+    "accepted_answers": [
+     "耍大牌",
+     "摆架子"
+    ],
+    "translation": "네티즌들은 그가 스타랍시고 거만하게 굴었다고 했지만, 사실 그날 그는 열이 펄펄 끓고 있었어요."
+   },
+   {
+    "sentence": "别___了，快过来帮忙搬东西！",
+    "answer": "耍大牌",
+    "accepted_answers": [
+     "耍大牌",
+     "摆架子"
+    ],
+    "translation": "스타라도 되는 양 거만하게 굴지 말고 얼른 와서 짐 나르는 것 좀 도와줘!"
+   }
+  ],
+  "compose": {
+   "prompt": "유명한 가수가 행사에서 교체된 이유를 전하는 상황입니다. '耍大牌'를 넣어 한 문장을 써 보세요.",
+   "model_answer": "那位歌手因为耍大牌被换掉了。"
+  }
+ },
+ {
+  "level": "B2",
+  "expression": "嘉宾",
+  "sentences": [
+   {
+    "sentence": "这期节目的___是谁？怎么这么搞笑？",
+    "answer": "嘉宾",
+    "accepted_answers": [
+     "嘉宾"
+    ],
+    "translation": "이번 회 게스트가 누구예요? 왜 이렇게 웃겨요?"
+   },
+   {
+    "sentence": "下面有请今晚的第一位___上场！",
+    "answer": "嘉宾",
+    "accepted_answers": [
+     "嘉宾"
+    ],
+    "translation": "이제 오늘 밤의 첫 번째 게스트를 무대로 모시겠습니다!"
+   },
+   {
+    "sentence": "她曾经以___的身份参加过这个综艺节目。",
+    "answer": "嘉宾",
+    "accepted_answers": [
+     "嘉宾"
+    ],
+    "translation": "그녀는 게스트로 이 예능 프로그램에 출연한 적이 있어요."
+   },
+   {
+    "sentence": "主持人的问题太尖锐，___半天没说话。",
+    "answer": "嘉宾",
+    "accepted_answers": [
+     "嘉宾"
+    ],
+    "translation": "진행자의 질문이 너무 날카로워서 게스트는 한참 동안 말이 없었어요."
+   },
+   {
+    "sentence": "出席电影节的___都坐在第一排。",
+    "answer": "嘉宾",
+    "accepted_answers": [
+     "嘉宾",
+     "贵宾",
+     "来宾"
+    ],
+    "translation": "영화제에 참석한 초대 손님들은 모두 첫째 줄에 앉았어요."
+   },
+   {
+    "sentence": "节目组原来请的___病了，只好临时换人。",
+    "answer": "嘉宾",
+    "accepted_answers": [
+     "嘉宾"
+    ],
+    "translation": "제작진이 원래 섭외한 게스트가 아파서 급하게 사람을 바꿀 수밖에 없었어요."
+   }
+  ],
+  "compose": {
+   "prompt": "라디오 진행자가 되어 초대 손님을 소개하는 상황입니다. '嘉宾'을 넣어 한 문장을 써 보세요.",
+   "model_answer": "欢迎我们今天的嘉宾，年轻导演李明！"
+  }
+ },
+ {
+  "level": "B2",
+  "expression": "老套",
+  "sentences": [
+   {
+    "sentence": "又是失忆？这种剧情太___了。",
+    "answer": "老套",
+    "accepted_answers": [
+     "老套",
+     "俗套"
+    ],
+    "translation": "또 기억 상실이에요? 이런 줄거리는 너무 진부해요."
+   },
+   {
+    "sentence": "故事虽然___，但演员的表演很有感染力。",
+    "answer": "老套",
+    "accepted_answers": [
+     "老套",
+     "俗套"
+    ],
+    "translation": "이야기는 진부하지만 배우들의 연기에는 아주 호소력이 있어요."
+   },
+   {
+    "sentence": "这句广告词有点儿___，能不能换个说法？",
+    "answer": "老套",
+    "accepted_answers": [
+     "老套",
+     "俗套"
+    ],
+    "translation": "이 광고 문구는 좀 진부한데, 다른 말로 바꿀 수 없을까요?"
+   },
+   {
+    "sentence": "他用最___的方式求婚，她却感动得哭了。",
+    "answer": "老套",
+    "accepted_answers": [
+     "老套",
+     "俗套"
+    ],
+    "translation": "그는 가장 진부한 방식으로 청혼했는데도 그녀는 감동해서 울었어요."
+   },
+   {
+    "sentence": "年轻观众早就听腻了那些___的笑话。",
+    "answer": "老套",
+    "accepted_answers": [
+     "老套",
+     "俗套"
+    ],
+    "translation": "젊은 관객들은 그런 진부한 농담에 진작 질렸어요."
+   },
+   {
+    "sentence": "这话听起来可能很___，但努力真的不会白费。",
+    "answer": "老套",
+    "accepted_answers": [
+     "老套",
+     "俗套"
+    ],
+    "translation": "진부하게 들릴지 모르지만 노력은 정말 헛되지 않아요."
+   }
+  ],
+  "compose": {
+   "prompt": "뻔한 로맨스 영화를 보고 나와 소감을 말하는 상황입니다. '老套'를 넣어 한 문장을 써 보세요.",
+   "model_answer": "一见钟情又分手，情节太老套了。"
+  }
+ },
+ {
+  "level": "B2",
+  "expression": "耳熟能详",
+  "sentences": [
+   {
+    "sentence": "这句广告词，你是不是也___？",
+    "answer": "耳熟能详",
+    "accepted_answers": [
+     "耳熟能详"
+    ],
+    "translation": "이 광고 문구, 당신도 하도 들어서 훤히 알죠?"
+   },
+   {
+    "sentence": "这首歌的旋律，大家早就___了。",
+    "answer": "耳熟能详",
+    "accepted_answers": [
+     "耳熟能详"
+    ],
+    "translation": "이 노래의 멜로디는 다들 하도 들어서 진작부터 훤히 알아요."
+   },
+   {
+    "sentence": "他唱了几首大家___的老歌，全场都跟着唱。",
+    "answer": "耳熟能详",
+    "accepted_answers": [
+     "耳熟能详"
+    ],
+    "translation": "그가 다들 하도 들어서 훤히 아는 옛 노래를 몇 곡 부르자 모든 관객이 따라 불렀어요."
+   },
+   {
+    "sentence": "对中国人来说，这是一个___的故事。",
+    "answer": "耳熟能详",
+    "accepted_answers": [
+     "耳熟能详",
+     "家喻户晓"
+    ],
+    "translation": "중국인에게 이건 하도 들어서 훤히 아는 이야기예요."
+   },
+   {
+    "sentence": "很多我们___的台词，其实是演员临时加的。",
+    "answer": "耳熟能详",
+    "accepted_answers": [
+     "耳熟能详"
+    ],
+    "translation": "우리가 하도 들어서 훤히 아는 많은 대사는 사실 배우가 즉흥으로 넣은 거예요."
+   },
+   {
+    "sentence": "连孩子都___的名字，他居然没听说过！",
+    "answer": "耳熟能详",
+    "accepted_answers": [
+     "耳熟能详"
+    ],
+    "translation": "아이들조차 하도 들어서 훤히 아는 이름을 그는 놀랍게도 들어 본 적이 없대요!"
+   }
+  ],
+  "compose": {
+   "prompt": "어릴 때부터 자주 듣던 동요를 외국인 친구에게 소개하는 상황입니다. '耳熟能详'을 넣어 한 문장을 써 보세요.",
+   "model_answer": "这是一首我们从小就耳熟能详的儿歌。"
+  }
+ },
+ {
+  "level": "B2",
+  "expression": "侵权",
+  "sentences": [
+   {
+    "sentence": "你用这首歌当背景音乐，不怕___吗？",
+    "answer": "侵权",
+    "accepted_answers": [
+     "侵权"
+    ],
+    "translation": "이 노래를 배경 음악으로 쓰는데, 권리를 침해할까 봐 걱정되지 않아요?"
+   },
+   {
+    "sentence": "未经同意使用别人的照片，属于___行为。",
+    "answer": "侵权",
+    "accepted_answers": [
+     "侵权"
+    ],
+    "translation": "동의 없이 남의 사진을 쓰는 것은 권리를 침해하는 행위예요."
+   },
+   {
+    "sentence": "如果视频内容___，请联系我们删除。",
+    "answer": "侵权",
+    "accepted_answers": [
+     "侵权"
+    ],
+    "translation": "동영상 내용이 권리를 침해하는 경우 연락 주시면 삭제하겠습니다."
+   },
+   {
+    "sentence": "这家网站因为___，被音乐公司告上了法庭。",
+    "answer": "侵权",
+    "accepted_answers": [
+     "侵权"
+    ],
+    "translation": "이 웹사이트는 권리를 침해해서 음반사에 소송을 당했어요."
+   },
+   {
+    "sentence": "法院认为，这款游戏并没有___。",
+    "answer": "侵权",
+    "accepted_answers": [
+     "侵权"
+    ],
+    "translation": "법원은 이 게임이 권리를 침해하지 않았다고 판단했어요."
+   },
+   {
+    "sentence": "为了避免___，文章里的图片都是他自己拍的。",
+    "answer": "侵权",
+    "accepted_answers": [
+     "侵权"
+    ],
+    "translation": "권리를 침해하지 않으려고 글에 넣은 사진은 모두 그가 직접 찍었어요."
+   }
+  ],
+  "compose": {
+   "prompt": "내 그림을 허락 없이 광고에 쓴 가게에 항의하는 상황입니다. '侵权'을 넣어 한 문장을 써 보세요.",
+   "model_answer": "你们用我的画做广告，已经侵权了。"
+  }
+ },
+ {
+  "level": "B2",
+  "expression": "人设崩塌",
+  "sentences": [
+   {
+    "sentence": "为什么有些明星那么容易___？",
+    "answer": "人设崩塌",
+    "accepted_answers": [
+     "人设崩塌",
+     "形象崩塌",
+     "塌房"
+    ],
+    "translation": "왜 어떤 스타들은 그렇게 쉽게 이미지가 무너질까요?"
+   },
+   {
+    "sentence": "偷税的事一曝光，他立刻___。",
+    "answer": "人设崩塌",
+    "accepted_answers": [
+     "人设崩塌",
+     "形象崩塌",
+     "塌房"
+    ],
+    "translation": "탈세가 폭로되자마자 그는 곧바로 이미지가 무너졌어요."
+   },
+   {
+    "sentence": "她怕___，从不在镜头前发脾气。",
+    "answer": "人设崩塌",
+    "accepted_answers": [
+     "人设崩塌",
+     "形象崩塌",
+     "塌房"
+    ],
+    "translation": "그녀는 이미지가 무너질까 봐 카메라 앞에서 절대 화를 내지 않아요."
+   },
+   {
+    "sentence": "只要做真实的自己，就不用担心___。",
+    "answer": "人设崩塌",
+    "accepted_answers": [
+     "人设崩塌",
+     "形象崩塌",
+     "塌房"
+    ],
+    "translation": "있는 그대로의 자신으로 살기만 하면 이미지가 무너질까 봐 걱정할 필요가 없어요."
+   },
+   {
+    "sentence": "一段录音让这位“好爸爸”演员___。",
+    "answer": "人设崩塌",
+    "accepted_answers": [
+     "人设崩塌",
+     "形象崩塌",
+     "塌房"
+    ],
+    "translation": "녹음 하나 때문에 '좋은 아빠'로 알려진 이 배우의 이미지가 무너졌어요."
+   },
+   {
+    "sentence": "___以后，广告商都不再找他合作了。",
+    "answer": "人设崩塌",
+    "accepted_answers": [
+     "人设崩塌",
+     "形象崩塌",
+     "塌房"
+    ],
+    "translation": "이미지가 무너진 뒤로 광고주들은 더 이상 그에게 함께 일하자고 하지 않아요."
+   }
+  ],
+  "compose": {
+   "prompt": "정직한 이미지로 유명하던 스타의 거짓말이 들통난 상황입니다. '人设崩塌'를 넣어 한 문장을 써 보세요.",
+   "model_answer": "他说谎的事传开以后，人设崩塌了。"
+  }
+ },
+ {
+  "level": "B2",
+  "expression": "演绎",
+  "sentences": [
+   {
+    "sentence": "谁最适合___这个复杂的人物？",
+    "answer": "演绎",
+    "accepted_answers": [
+     "演绎",
+     "诠释",
+     "扮演"
+    ],
+    "translation": "누가 이 복잡한 인물을 표현해 내기에 가장 적합할까요?"
+   },
+   {
+    "sentence": "两位演员完美地___了这段爱情故事。",
+    "answer": "演绎",
+    "accepted_answers": [
+     "演绎",
+     "诠释",
+     "表现"
+    ],
+    "translation": "두 배우는 이 사랑 이야기를 완벽하게 표현해 냈어요."
+   },
+   {
+    "sentence": "她把这首老歌___出了全新的味道。",
+    "answer": "演绎",
+    "accepted_answers": [
+     "演绎",
+     "唱",
+     "诠释"
+    ],
+    "translation": "그녀는 이 옛 노래를 완전히 새로운 느낌으로 표현해 냈어요."
+   },
+   {
+    "sentence": "他用舞蹈___了四季的变化。",
+    "answer": "演绎",
+    "accepted_answers": [
+     "演绎",
+     "诠释",
+     "表现"
+    ],
+    "translation": "그는 춤으로 사계절의 변화를 표현해 냈어요."
+   },
+   {
+    "sentence": "同一个角色，不同的演员会有不同的___。",
+    "answer": "演绎",
+    "accepted_answers": [
+     "演绎",
+     "诠释"
+    ],
+    "translation": "같은 배역이라도 배우마다 다르게 표현해 내요."
+   },
+   {
+    "sentence": "经过他的___，简单的台词也变得特别动人。",
+    "answer": "演绎",
+    "accepted_answers": [
+     "演绎",
+     "诠释"
+    ],
+    "translation": "그가 표현해 내면 단순한 대사도 유난히 감동적으로 변해요."
+   }
+  ],
+  "compose": {
+   "prompt": "뮤지컬을 보고 나와 주연 배우의 연기를 칭찬하는 상황입니다. '演绎'를 넣어 한 문장을 써 보세요.",
+   "model_answer": "他把主角的痛苦演绎得非常真实。"
+  }
+ }
+]

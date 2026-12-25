@@ -1,0 +1,125 @@
+# 영어 미디어 덱. 형식: 품사|표현|뜻  (품사 n 명사 v 동사 a 형용사 r 부사 c 접속사 p 어구 i 숙어)
+## A1
+n|movie|영화
+p|listen to|~을 듣다
+v|watch|보다
+a|funny|웃긴, 재미있는
+n|song|노래
+p|on TV|텔레비전에서
+v|sing|노래하다
+a|popular|인기 있는
+n|actor|배우
+p|be a fan of|~의 팬이다
+v|laugh|(소리 내어) 웃다
+r|really|정말로
+n|story|이야기
+a|sad|슬픈
+p|on the Internet|인터넷에서
+v|dance|춤추다
+n|news|뉴스, 소식
+a|favorite|가장 좋아하는
+p|take a selfie|셀카를 찍다
+v|cry|울다
+n|voice|목소리
+a|exciting|신나는, 흥미진진한
+p|play the guitar|기타를 치다
+v|win|이기다, (상을) 타다
+n|game|게임, 경기
+p|be called|~라고 불리다
+a|boring|지루한
+v|draw|(그림을) 그리다
+n|cartoon|만화, 만화 영화
+p|what kind of|어떤 종류의
+## A2
+n|episode|(드라마 등의) 한 회
+p|come out|(영화·노래가) 나오다
+v|post|(글·사진을) 올리다, 게시하다
+a|scary|무서운
+n|character|등장인물, 캐릭터
+p|turn down|(소리를) 줄이다
+v|search|검색하다, 찾다
+n|comment|댓글, 의견
+p|sing along|노래를 따라 부르다
+a|live|생방송의, 라이브의
+v|record|녹음하다, 녹화하다
+r|suddenly|갑자기
+p|fall in love with|~와 사랑에 빠지다
+n|ending|결말
+a|surprised|놀란
+v|follow|(SNS에서) 팔로우하다
+p|log in|로그인하다
+n|subtitles|자막
+a|amazing|놀라운, 굉장한
+p|find out|알아내다, 알게 되다
+v|guess|추측하다, 알아맞히다
+n|director|감독
+i|no way|말도 안 돼, 절대 아니다
+v|download|내려받다
+a|serious|심각한, 진지한
+p|all over the world|전 세계에서
+n|password|비밀번호
+p|once upon a time|옛날 옛적에
+n|lyrics|가사
+p|turn up|(소리를) 키우다
+## B1
+n|plot|줄거리
+p|be based on|~을 바탕으로 하다
+v|release|공개하다, 발매하다
+a|addictive|중독성 있는
+p|go viral|(인터넷에서) 순식간에 퍼지다
+n|audience|관객, 시청자
+v|subscribe|구독하다
+a|hilarious|아주 웃긴
+p|turn out|~인 것으로 드러나다
+n|trailer|예고편
+r|meanwhile|한편, 그사이에
+i|love at first sight|첫눈에 반한 사랑
+v|investigate|조사하다, 수사하다
+n|celebrity|유명인
+p|according to|~에 따르면
+a|suspicious|수상한, 의심하는
+v|broadcast|방송하다
+p|break up|헤어지다
+n|sequel|속편
+a|fake|가짜의
+p|scroll through|(화면을) 쭉 넘겨 보다
+v|betray|배신하다
+i|on the edge of one's seat|손에 땀을 쥐고
+n|rumor|소문
+a|catchy|(노래·문구가) 귀에 쏙 들어오는
+p|get caught|들키다, 붙잡히다
+v|rescue|구조하다
+n|witness|목격자, 증인
+p|skip ahead|(영상·책에서) 앞으로 건너뛰다
+p|be nominated for|~의 후보에 오르다
+## B2
+n|coverage|보도, 취재
+p|tune in|(방송을) 시청하다, 청취하다
+a|biased|편향된
+v|portray|묘사하다, 그리다
+i|read between the lines|숨은 뜻을 읽어 내다
+r|reportedly|보도에 따르면, 전하는 바에 따르면
+p|make headlines|크게 보도되다
+n|backlash|거센 반발
+v|binge-watch|(드라마 등을) 몰아 보다
+a|compelling|눈을 뗄 수 없는, 설득력 있는
+i|with a grain of salt|걸러서, 곧이곧대로 믿지 않고
+n|protagonist|주인공
+p|crack down on|~을 엄중히 단속하다
+v|debunk|(통념·주장이) 틀렸음을 밝히다
+a|far-fetched|억지스러운, 믿기 어려운
+i|steal the show|(주인공보다) 더 큰 주목을 받다
+n|misinformation|잘못된 정보
+p|call for|~을 촉구하다
+v|manipulate|조작하다, 조종하다
+a|anonymous|익명의
+i|behind the scenes|무대 뒤에서, 막후에서
+n|cliffhanger|(다음이 궁금해지는) 아슬아슬한 결말
+p|step down|(직책에서) 물러나다
+v|allege|(증거 없이) 주장하다
+a|nostalgic|향수를 불러일으키는, 향수에 젖은
+i|come to light|(사실이) 드러나다
+n|satire|풍자
+p|spark controversy|논란을 일으키다
+v|censor|검열하다
+i|spill the beans|비밀을 털어놓다

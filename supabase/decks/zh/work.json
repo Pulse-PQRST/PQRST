@@ -1,0 +1,7559 @@
+[
+ {
+  "level": "A1",
+  "expression": "上课",
+  "sentences": [
+   {
+    "sentence": "你今天几点___？",
+    "answer": "上课",
+    "accepted_answers": [
+     "上课"
+    ],
+    "translation": "오늘 몇 시에 수업해요?"
+   },
+   {
+    "sentence": "我们星期六不___。",
+    "answer": "上课",
+    "accepted_answers": [
+     "上课"
+    ],
+    "translation": "우리는 토요일에는 수업을 안 해요."
+   },
+   {
+    "sentence": "大家请坐，我们___吧。",
+    "answer": "上课",
+    "accepted_answers": [
+     "上课"
+    ],
+    "translation": "여러분, 앉으세요. 수업합시다."
+   },
+   {
+    "sentence": "___的时候不要睡觉。",
+    "answer": "上课",
+    "accepted_answers": [
+     "上课"
+    ],
+    "translation": "수업할 때 자지 마세요."
+   },
+   {
+    "sentence": "他在三楼的教室___。",
+    "answer": "上课",
+    "accepted_answers": [
+     "上课",
+     "听课"
+    ],
+    "translation": "그는 3층 교실에서 수업을 들어요."
+   },
+   {
+    "sentence": "昨天下雨，他没来___。",
+    "answer": "上课",
+    "accepted_answers": [
+     "上课",
+     "听课"
+    ],
+    "translation": "어제 비가 와서 그는 수업을 들으러 오지 않았어요."
+   }
+  ],
+  "compose": {
+   "prompt": "친구에게 내일 수업 시간을 알려 주는 상황입니다. '上课'를 넣어 한 문장을 써 보세요.",
+   "model_answer": "我们明天九点上课。"
+  }
+ },
+ {
+  "level": "A1",
+  "expression": "公司",
+  "sentences": [
+   {
+    "sentence": "我爸爸在一家大___工作。",
+    "answer": "公司",
+    "accepted_answers": [
+     "公司"
+    ],
+    "translation": "우리 아빠는 큰 회사에서 일하세요."
+   },
+   {
+    "sentence": "你们___有多少人？",
+    "answer": "公司",
+    "accepted_answers": [
+     "公司"
+    ],
+    "translation": "그쪽 회사에는 사람이 몇 명 있어요?"
+   },
+   {
+    "sentence": "___在火车站旁边。",
+    "answer": "公司",
+    "accepted_answers": [
+     "公司"
+    ],
+    "translation": "회사는 기차역 옆에 있어요."
+   },
+   {
+    "sentence": "他每天坐地铁去___。",
+    "answer": "公司",
+    "accepted_answers": [
+     "公司"
+    ],
+    "translation": "그는 매일 지하철을 타고 회사에 가요."
+   },
+   {
+    "sentence": "中午我在___吃饭。",
+    "answer": "公司",
+    "accepted_answers": [
+     "公司"
+    ],
+    "translation": "점심에 저는 회사에서 밥을 먹어요."
+   },
+   {
+    "sentence": "这家___是卖电脑的。",
+    "answer": "公司",
+    "accepted_answers": [
+     "公司"
+    ],
+    "translation": "이 회사는 컴퓨터를 파는 곳이에요."
+   }
+  ],
+  "compose": {
+   "prompt": "처음 만난 사람에게 자기 회사가 어디에 있는지 말하는 상황입니다. '公司'를 넣어 한 문장을 써 보세요.",
+   "model_answer": "我们公司在学校前面。"
+  }
+ },
+ {
+  "level": "A1",
+  "expression": "写",
+  "sentences": [
+   {
+    "sentence": "这个字怎么___？",
+    "answer": "写",
+    "accepted_answers": [
+     "写"
+    ],
+    "translation": "이 글자는 어떻게 써요?"
+   },
+   {
+    "sentence": "她的汉字___得真好看。",
+    "answer": "写",
+    "accepted_answers": [
+     "写"
+    ],
+    "translation": "그녀는 한자를 정말 예쁘게 써요."
+   },
+   {
+    "sentence": "别用红笔___，用黑笔吧。",
+    "answer": "写",
+    "accepted_answers": [
+     "写"
+    ],
+    "translation": "빨간 펜으로 쓰지 말고 검은 펜을 쓰세요."
+   },
+   {
+    "sentence": "我还没___完作业。",
+    "answer": "写",
+    "accepted_answers": [
+     "写",
+     "做"
+    ],
+    "translation": "저는 아직 숙제를 다 못 했어요."
+   },
+   {
+    "sentence": "他常常给朋友___信。",
+    "answer": "写",
+    "accepted_answers": [
+     "写"
+    ],
+    "translation": "그는 자주 친구에게 편지를 써요."
+   },
+   {
+    "sentence": "你在本子上___什么呢？",
+    "answer": "写",
+    "accepted_answers": [
+     "写"
+    ],
+    "translation": "공책에 뭘 쓰고 있어요?"
+   }
+  ],
+  "compose": {
+   "prompt": "칠판 글씨가 너무 작아서 선생님께 부탁하는 상황입니다. '写'를 넣어 한 문장을 써 보세요.",
+   "model_answer": "老师，请写大一点儿。"
+  }
+ },
+ {
+  "level": "A1",
+  "expression": "老师",
+  "sentences": [
+   {
+    "sentence": "___，我有一个问题。",
+    "answer": "老师",
+    "accepted_answers": [
+     "老师"
+    ],
+    "translation": "선생님, 질문이 하나 있어요."
+   },
+   {
+    "sentence": "王___的课很有意思。",
+    "answer": "老师",
+    "accepted_answers": [
+     "老师"
+    ],
+    "translation": "왕 선생님 수업은 아주 재미있어요."
+   },
+   {
+    "sentence": "我们的___很年轻。",
+    "answer": "老师",
+    "accepted_answers": [
+     "老师"
+    ],
+    "translation": "우리 선생님은 아주 젊으세요."
+   },
+   {
+    "sentence": "你去问___吧，他知道。",
+    "answer": "老师",
+    "accepted_answers": [
+     "老师"
+    ],
+    "translation": "선생님께 가서 여쭤봐. 선생님은 아셔."
+   },
+   {
+    "sentence": "我妹妹想当___。",
+    "answer": "老师",
+    "accepted_answers": [
+     "老师",
+     "教师"
+    ],
+    "translation": "제 여동생은 선생님이 되고 싶어 해요."
+   },
+   {
+    "sentence": "___说明天没有课。",
+    "answer": "老师",
+    "accepted_answers": [
+     "老师"
+    ],
+    "translation": "선생님께서 내일은 수업이 없다고 하셨어요."
+   }
+  ],
+  "compose": {
+   "prompt": "친구에게 새로 오신 선생님을 소개하는 상황입니다. '老师'를 넣어 한 문장을 써 보세요.",
+   "model_answer": "她是我们的新老师。"
+  }
+ },
+ {
+  "level": "A1",
+  "expression": "难",
+  "sentences": [
+   {
+    "sentence": "这个问题太___了！",
+    "answer": "难",
+    "accepted_answers": [
+     "难"
+    ],
+    "translation": "이 문제는 너무 어려워요!"
+   },
+   {
+    "sentence": "昨天的考试___吗？",
+    "answer": "难",
+    "accepted_answers": [
+     "难"
+    ],
+    "translation": "어제 시험은 어려웠어요?"
+   },
+   {
+    "sentence": "第三题不___，你看看。",
+    "answer": "难",
+    "accepted_answers": [
+     "难"
+    ],
+    "translation": "3번 문제는 안 어려워. 한번 봐 봐."
+   },
+   {
+    "sentence": "汉字很___，我写得很慢。",
+    "answer": "难",
+    "accepted_answers": [
+     "难"
+    ],
+    "translation": "한자는 아주 어려워서 저는 쓰는 게 느려요."
+   },
+   {
+    "sentence": "我觉得说汉语比写___。",
+    "answer": "难",
+    "accepted_answers": [
+     "难"
+    ],
+    "translation": "저는 중국어로 말하는 게 쓰는 것보다 어려운 것 같아요."
+   },
+   {
+    "sentence": "新工作有点儿___，但是很有意思。",
+    "answer": "难",
+    "accepted_answers": [
+     "难"
+    ],
+    "translation": "새 일은 조금 어렵지만 아주 재미있어요."
+   }
+  ],
+  "compose": {
+   "prompt": "시험을 보고 나와서 친구에게 시험이 어땠는지 말하는 상황입니다. '难'을 넣어 한 문장을 써 보세요.",
+   "model_answer": "今天的考试真难，我有三道题不会。"
+  }
+ },
+ {
+  "level": "A1",
+  "expression": "上班",
+  "sentences": [
+   {
+    "sentence": "我早上八点___。",
+    "answer": "上班",
+    "accepted_answers": [
+     "上班"
+    ],
+    "translation": "저는 아침 8시에 출근해요."
+   },
+   {
+    "sentence": "妈妈每天开车去___。",
+    "answer": "上班",
+    "accepted_answers": [
+     "上班"
+    ],
+    "translation": "엄마는 매일 운전해서 출근하세요."
+   },
+   {
+    "sentence": "今天星期天，他不___。",
+    "answer": "上班",
+    "accepted_answers": [
+     "上班"
+    ],
+    "translation": "오늘은 일요일이라 그는 출근하지 않아요."
+   },
+   {
+    "sentence": "我在___的路上。",
+    "answer": "上班",
+    "accepted_answers": [
+     "上班"
+    ],
+    "translation": "저는 출근하는 길이에요."
+   },
+   {
+    "sentence": "你坐几路车___？",
+    "answer": "上班",
+    "accepted_answers": [
+     "上班"
+    ],
+    "translation": "몇 번 버스를 타고 출근해요?"
+   },
+   {
+    "sentence": "小李病了，今天没来___。",
+    "answer": "上班",
+    "accepted_answers": [
+     "上班"
+    ],
+    "translation": "샤오리는 아파서 오늘 출근하지 않았어요."
+   }
+  ],
+  "compose": {
+   "prompt": "새 동료에게 매일 어떻게 회사에 오는지 말하는 상황입니다. '上班'을 넣어 한 문장을 써 보세요.",
+   "model_answer": "我每天坐地铁上班。"
+  }
+ },
+ {
+  "level": "A1",
+  "expression": "问",
+  "sentences": [
+   {
+    "sentence": "他___我叫什么名字。",
+    "answer": "问",
+    "accepted_answers": [
+     "问"
+    ],
+    "translation": "그가 저에게 이름이 뭐냐고 물었어요."
+   },
+   {
+    "sentence": "不懂的时候，就___老师。",
+    "answer": "问",
+    "accepted_answers": [
+     "问"
+    ],
+    "translation": "이해가 안 될 때는 선생님께 물어보세요."
+   },
+   {
+    "sentence": "别___了，我也不知道。",
+    "answer": "问",
+    "accepted_answers": [
+     "问"
+    ],
+    "translation": "그만 물어봐. 나도 몰라."
+   },
+   {
+    "sentence": "我想___一下，厕所在哪儿？",
+    "answer": "问",
+    "accepted_answers": [
+     "问",
+     "打听"
+    ],
+    "translation": "좀 물어볼게요. 화장실이 어디예요?"
+   },
+   {
+    "sentence": "你___的是哪个字？",
+    "answer": "问",
+    "accepted_answers": [
+     "问"
+    ],
+    "translation": "물어본 게 어느 글자예요?"
+   },
+   {
+    "sentence": "她常常来___我汉字。",
+    "answer": "问",
+    "accepted_answers": [
+     "问"
+    ],
+    "translation": "그녀는 자주 와서 저에게 한자를 물어봐요."
+   }
+  ],
+  "compose": {
+   "prompt": "수업 시간을 모르는 친구에게 선생님께 가 보라고 하는 상황입니다. '问'을 넣어 한 문장을 써 보세요.",
+   "model_answer": "你去问老师几点上课吧。"
+  }
+ },
+ {
+  "level": "A1",
+  "expression": "作业",
+  "sentences": [
+   {
+    "sentence": "今天的___多不多？",
+    "answer": "作业",
+    "accepted_answers": [
+     "作业",
+     "功课"
+    ],
+    "translation": "오늘 숙제 많아요?"
+   },
+   {
+    "sentence": "你的___写完了吗？",
+    "answer": "作业",
+    "accepted_answers": [
+     "作业",
+     "功课"
+    ],
+    "translation": "너 숙제 다 했어?"
+   },
+   {
+    "sentence": "我吃完饭再做___。",
+    "answer": "作业",
+    "accepted_answers": [
+     "作业",
+     "功课"
+    ],
+    "translation": "저는 밥을 먹고 나서 숙제를 할 거예요."
+   },
+   {
+    "sentence": "写___的时候别看电视。",
+    "answer": "作业",
+    "accepted_answers": [
+     "作业",
+     "功课"
+    ],
+    "translation": "숙제할 때 텔레비전 보지 마."
+   },
+   {
+    "sentence": "老师在看我们的___。",
+    "answer": "作业",
+    "accepted_answers": [
+     "作业",
+     "功课"
+    ],
+    "translation": "선생님께서 우리 숙제를 보고 계세요."
+   },
+   {
+    "sentence": "对不起，我忘了带___。",
+    "answer": "作业",
+    "accepted_answers": [
+     "作业",
+     "功课"
+    ],
+    "translation": "죄송해요, 숙제를 깜빡하고 안 가져왔어요."
+   }
+  ],
+  "compose": {
+   "prompt": "놀러 가자는 친구에게 갈 수 없는 이유를 말하는 상황입니다. '作业'를 넣어 한 문장을 써 보세요.",
+   "model_answer": "我今天作业很多，不能去。"
+  }
+ },
+ {
+  "level": "A1",
+  "expression": "开始",
+  "sentences": [
+   {
+    "sentence": "汉语课几点___？",
+    "answer": "开始",
+    "accepted_answers": [
+     "开始"
+    ],
+    "translation": "중국어 수업은 몇 시에 시작해요?"
+   },
+   {
+    "sentence": "都来了吗？那我们___吧。",
+    "answer": "开始",
+    "accepted_answers": [
+     "开始"
+    ],
+    "translation": "다 왔어요? 그럼 시작합시다."
+   },
+   {
+    "sentence": "现在___考试，请别说话。",
+    "answer": "开始",
+    "accepted_answers": [
+     "开始"
+    ],
+    "translation": "지금 시험을 시작하겠습니다. 말하지 마세요."
+   },
+   {
+    "sentence": "我想下个月___学汉语。",
+    "answer": "开始",
+    "accepted_answers": [
+     "开始"
+    ],
+    "translation": "저는 다음 달에 중국어를 배우기 시작하고 싶어요."
+   },
+   {
+    "sentence": "他从七月___在这儿工作。",
+    "answer": "开始",
+    "accepted_answers": [
+     "开始"
+    ],
+    "translation": "그는 7월부터 여기에서 일하기 시작했어요."
+   },
+   {
+    "sentence": "快回家吧，___下雨了。",
+    "answer": "开始",
+    "accepted_answers": [
+     "开始"
+    ],
+    "translation": "빨리 집에 가자. 비가 내리기 시작했어."
+   }
+  ],
+  "compose": {
+   "prompt": "가족에게 새 회사에 처음 나가는 날을 말하는 상황입니다. '开始'를 넣어 한 문장을 써 보세요.",
+   "model_answer": "我下星期一开始上班。"
+  }
+ },
+ {
+  "level": "A1",
+  "expression": "再",
+  "sentences": [
+   {
+    "sentence": "请你___说一次。",
+    "answer": "再",
+    "accepted_answers": [
+     "再",
+     "重新"
+    ],
+    "translation": "다시 한번 말해 주세요."
+   },
+   {
+    "sentence": "老师不在，你明天___来吧。",
+    "answer": "再",
+    "accepted_answers": [
+     "再"
+    ],
+    "translation": "선생님은 안 계세요. 내일 다시 오세요."
+   },
+   {
+    "sentence": "我想___看一次这本书。",
+    "answer": "再",
+    "accepted_answers": [
+     "再",
+     "重新"
+    ],
+    "translation": "저는 이 책을 다시 한번 보고 싶어요."
+   },
+   {
+    "sentence": "他没听见，你___叫他一下。",
+    "answer": "再",
+    "accepted_answers": [
+     "再"
+    ],
+    "translation": "그가 못 들었으니까 다시 불러 봐."
+   },
+   {
+    "sentence": "那家店不好，我不想___去了。",
+    "answer": "再",
+    "accepted_answers": [
+     "再"
+    ],
+    "translation": "그 가게는 별로라서 다시 가고 싶지 않아요."
+   },
+   {
+    "sentence": "我等一下___给你打电话。",
+    "answer": "再",
+    "accepted_answers": [
+     "再"
+    ],
+    "translation": "제가 잠시 후에 다시 전화할게요."
+   }
+  ],
+  "compose": {
+   "prompt": "시험을 못 본 친구에게 다시 한번 해 보자고 하는 상황입니다. '再'를 넣어 한 문장을 써 보세요.",
+   "model_answer": "没关系，我们再试一次。"
+  }
+ },
+ {
+  "level": "A1",
+  "expression": "同学",
+  "sentences": [
+   {
+    "sentence": "新___叫什么名字？",
+    "answer": "同学",
+    "accepted_answers": [
+     "同学"
+    ],
+    "translation": "새로 온 반 친구는 이름이 뭐예요?"
+   },
+   {
+    "sentence": "他是我的大学___。",
+    "answer": "同学",
+    "accepted_answers": [
+     "同学"
+    ],
+    "translation": "그는 제 대학 동창이에요."
+   },
+   {
+    "sentence": "老师和___们都来了。",
+    "answer": "同学",
+    "accepted_answers": [
+     "同学"
+    ],
+    "translation": "선생님과 반 친구들이 모두 왔어요."
+   },
+   {
+    "sentence": "下课后，我和___去打篮球。",
+    "answer": "同学",
+    "accepted_answers": [
+     "同学"
+    ],
+    "translation": "수업이 끝나고 저는 반 친구와 농구하러 가요."
+   },
+   {
+    "sentence": "这是我___的书，不是我的。",
+    "answer": "同学",
+    "accepted_answers": [
+     "同学"
+    ],
+    "translation": "이건 제 책이 아니라 반 친구 책이에요."
+   },
+   {
+    "sentence": "我有两个___是中国人。",
+    "answer": "同学",
+    "accepted_answers": [
+     "同学"
+    ],
+    "translation": "제 반 친구 중 두 명은 중국인이에요."
+   }
+  ],
+  "compose": {
+   "prompt": "사진 속 사람이 누구인지 가족에게 말하는 상황입니다. '同学'를 넣어 한 문장을 써 보세요.",
+   "model_answer": "这个人是我的同学，他姓李。"
+  }
+ },
+ {
+  "level": "A1",
+  "expression": "考试",
+  "sentences": [
+   {
+    "sentence": "你们什么时候___？",
+    "answer": "考试",
+    "accepted_answers": [
+     "考试"
+    ],
+    "translation": "너희는 언제 시험을 봐?"
+   },
+   {
+    "sentence": "我们明天上午___。",
+    "answer": "考试",
+    "accepted_answers": [
+     "考试"
+    ],
+    "translation": "우리는 내일 오전에 시험을 봐요."
+   },
+   {
+    "sentence": "___的时候不能说话。",
+    "answer": "考试",
+    "accepted_answers": [
+     "考试"
+    ],
+    "translation": "시험을 볼 때는 말하면 안 돼요."
+   },
+   {
+    "sentence": "他病了，不能来___。",
+    "answer": "考试",
+    "accepted_answers": [
+     "考试"
+    ],
+    "translation": "그는 아파서 시험을 보러 올 수 없어요."
+   },
+   {
+    "sentence": "今天不上课，只___。",
+    "answer": "考试",
+    "accepted_answers": [
+     "考试"
+    ],
+    "translation": "오늘은 수업은 안 하고 시험만 봐요."
+   },
+   {
+    "sentence": "___前，我喝了一杯咖啡。",
+    "answer": "考试",
+    "accepted_answers": [
+     "考试"
+    ],
+    "translation": "시험을 보기 전에 저는 커피를 한 잔 마셨어요."
+   }
+  ],
+  "compose": {
+   "prompt": "놀자는 친구에게 오늘은 공부해야 한다고 말하는 상황입니다. '考试'를 넣어 한 문장을 써 보세요.",
+   "model_answer": "我明天考试，今天要学习。"
+  }
+ },
+ {
+  "level": "A1",
+  "expression": "懂",
+  "sentences": [
+   {
+    "sentence": "老师说的话，你听___了吗？",
+    "answer": "懂",
+    "accepted_answers": [
+     "懂",
+     "明白"
+    ],
+    "translation": "선생님 말씀을 알아들었어요?"
+   },
+   {
+    "sentence": "我不___这个字的意思。",
+    "answer": "懂",
+    "accepted_answers": [
+     "懂",
+     "明白",
+     "理解"
+    ],
+    "translation": "저는 이 글자의 뜻을 이해하지 못해요."
+   },
+   {
+    "sentence": "这本书太难，我看不___。",
+    "answer": "懂",
+    "accepted_answers": [
+     "懂",
+     "明白"
+    ],
+    "translation": "이 책은 너무 어려워서 읽어도 이해가 안 돼요."
+   },
+   {
+    "sentence": "他不___汉语，请说英语。",
+    "answer": "懂",
+    "accepted_answers": [
+     "懂",
+     "会"
+    ],
+    "translation": "그는 중국어를 모르니까 영어로 말해 주세요."
+   },
+   {
+    "sentence": "没关系，___了就好。",
+    "answer": "懂",
+    "accepted_answers": [
+     "懂",
+     "明白"
+    ],
+    "translation": "괜찮아요, 이해했으면 됐어요."
+   },
+   {
+    "sentence": "这个问题，我想了很久才___。",
+    "answer": "懂",
+    "accepted_answers": [
+     "懂",
+     "明白"
+    ],
+    "translation": "이 문제는 한참 생각하고서야 이해했어요."
+   }
+  ],
+  "compose": {
+   "prompt": "수업이 끝나고 친구에게 오늘 수업이 어땠는지 말하는 상황입니다. '懂'을 넣어 한 문장을 써 보세요.",
+   "model_answer": "今天的课我都听懂了。"
+  }
+ },
+ {
+  "level": "A1",
+  "expression": "电脑",
+  "sentences": [
+   {
+    "sentence": "我的___坏了，怎么办？",
+    "answer": "电脑",
+    "accepted_answers": [
+     "电脑",
+     "计算机"
+    ],
+    "translation": "제 컴퓨터가 고장 났어요. 어떡하죠?"
+   },
+   {
+    "sentence": "他每天用___工作。",
+    "answer": "电脑",
+    "accepted_answers": [
+     "电脑",
+     "计算机"
+    ],
+    "translation": "그는 매일 컴퓨터로 일해요."
+   },
+   {
+    "sentence": "公司给了我一台新___。",
+    "answer": "电脑",
+    "accepted_answers": [
+     "电脑",
+     "计算机"
+    ],
+    "translation": "회사에서 저에게 새 컴퓨터를 한 대 줬어요."
+   },
+   {
+    "sentence": "能用一下你的___吗？",
+    "answer": "电脑",
+    "accepted_answers": [
+     "电脑",
+     "计算机"
+    ],
+    "translation": "당신 컴퓨터를 좀 써도 될까요?"
+   },
+   {
+    "sentence": "那张桌子上没有___。",
+    "answer": "电脑",
+    "accepted_answers": [
+     "电脑",
+     "计算机"
+    ],
+    "translation": "저 책상 위에는 컴퓨터가 없어요."
+   },
+   {
+    "sentence": "他在___前坐了三个小时。",
+    "answer": "电脑",
+    "accepted_answers": [
+     "电脑",
+     "计算机"
+    ],
+    "translation": "그는 컴퓨터 앞에 세 시간 동안 앉아 있었어요."
+   }
+  ],
+  "compose": {
+   "prompt": "가게에서 점원에게 사고 싶은 물건을 말하는 상황입니다. '电脑'를 넣어 한 문장을 써 보세요.",
+   "model_answer": "我想买一台便宜的电脑。"
+  }
+ },
+ {
+  "level": "A1",
+  "expression": "对",
+  "sentences": [
+   {
+    "sentence": "你说得___，我错了。",
+    "answer": "对",
+    "accepted_answers": [
+     "对",
+     "没错"
+    ],
+    "translation": "네 말이 맞아. 내가 틀렸어."
+   },
+   {
+    "sentence": "这个字写得___吗？",
+    "answer": "对",
+    "accepted_answers": [
+     "对",
+     "正确"
+    ],
+    "translation": "이 글자 맞게 썼나요?"
+   },
+   {
+    "sentence": "十个题，他做___了八个。",
+    "answer": "对",
+    "accepted_answers": [
+     "对"
+    ],
+    "translation": "열 문제 중에 그는 여덟 개를 맞혔어요."
+   },
+   {
+    "sentence": "电话号码不___，少了一个数。",
+    "answer": "对",
+    "accepted_answers": [
+     "对",
+     "正确"
+    ],
+    "translation": "전화번호가 안 맞아요. 숫자가 하나 빠졌어요."
+   },
+   {
+    "sentence": "第一题和第二题都___。",
+    "answer": "对",
+    "accepted_answers": [
+     "对",
+     "正确"
+    ],
+    "translation": "1번과 2번 문제는 다 맞았어요."
+   },
+   {
+    "sentence": "这么做___吗？我不知道。",
+    "answer": "对",
+    "accepted_answers": [
+     "对",
+     "正确"
+    ],
+    "translation": "이렇게 하는 게 맞나요? 저는 모르겠어요."
+   }
+  ],
+  "compose": {
+   "prompt": "숙제 답을 보여 주는 친구에게 맞았다고 말해 주는 상황입니다. '对'를 넣어 한 문장을 써 보세요.",
+   "model_answer": "你的回答是对的。"
+  }
+ },
+ {
+  "level": "A1",
+  "expression": "有时间",
+  "sentences": [
+   {
+    "sentence": "你星期六___吗？",
+    "answer": "有时间",
+    "accepted_answers": [
+     "有时间",
+     "有空",
+     "有空儿"
+    ],
+    "translation": "토요일에 시간이 있어요?"
+   },
+   {
+    "sentence": "我现在___，你说吧。",
+    "answer": "有时间",
+    "accepted_answers": [
+     "有时间",
+     "有空",
+     "有空儿"
+    ],
+    "translation": "저 지금 시간이 있어요. 말씀하세요."
+   },
+   {
+    "sentence": "等你___，我们去喝茶吧。",
+    "answer": "有时间",
+    "accepted_answers": [
+     "有时间",
+     "有空",
+     "有空儿"
+    ],
+    "translation": "너 시간 있을 때 차 마시러 가자."
+   },
+   {
+    "sentence": "老师下午___，你去问吧。",
+    "answer": "有时间",
+    "accepted_answers": [
+     "有时间",
+     "有空",
+     "有空儿"
+    ],
+    "translation": "선생님은 오후에 시간이 있으시니까 가서 여쭤봐."
+   },
+   {
+    "sentence": "他太忙了，很少___休息。",
+    "answer": "有时间",
+    "accepted_answers": [
+     "有时间",
+     "有空",
+     "有空儿"
+    ],
+    "translation": "그는 너무 바빠서 쉴 시간이 거의 없어요."
+   },
+   {
+    "sentence": "___的话，请来我们公司。",
+    "answer": "有时间",
+    "accepted_answers": [
+     "有时间",
+     "有空",
+     "有空儿"
+    ],
+    "translation": "시간이 있으면 저희 회사에 와 주세요."
+   }
+  ],
+  "compose": {
+   "prompt": "동료에게 내일 점심을 같이 먹자고 하는 상황입니다. '有时间'을 넣어 한 문장을 써 보세요.",
+   "model_answer": "你明天中午有时间吗？我们一起吃饭吧。"
+  }
+ },
+ {
+  "level": "A1",
+  "expression": "教",
+  "sentences": [
+   {
+    "sentence": "她在大学___汉语。",
+    "answer": "教",
+    "accepted_answers": [
+     "教"
+    ],
+    "translation": "그녀는 대학에서 중국어를 가르쳐요."
+   },
+   {
+    "sentence": "你能___我写汉字吗？",
+    "answer": "教",
+    "accepted_answers": [
+     "教"
+    ],
+    "translation": "저에게 한자 쓰는 법을 가르쳐 줄 수 있어요?"
+   },
+   {
+    "sentence": "哥哥每个星期天___我游泳。",
+    "answer": "教",
+    "accepted_answers": [
+     "教"
+    ],
+    "translation": "오빠는 매주 일요일에 저에게 수영을 가르쳐 줘요."
+   },
+   {
+    "sentence": "谁___你做中国菜的？",
+    "answer": "教",
+    "accepted_answers": [
+     "教"
+    ],
+    "translation": "중국 요리는 누가 가르쳐 줬어요?"
+   },
+   {
+    "sentence": "我妈妈是老师，___小学生。",
+    "answer": "教",
+    "accepted_answers": [
+     "教"
+    ],
+    "translation": "우리 엄마는 선생님인데 초등학생을 가르치세요."
+   },
+   {
+    "sentence": "他___得很好，我都懂了。",
+    "answer": "教",
+    "accepted_answers": [
+     "教"
+    ],
+    "translation": "그가 아주 잘 가르쳐서 다 이해했어요."
+   }
+  ],
+  "compose": {
+   "prompt": "회사에서 새 컴퓨터를 쓸 줄 몰라 동료에게 부탁하는 상황입니다. '教'를 넣어 한 문장을 써 보세요.",
+   "model_answer": "请你教我用这台电脑。"
+  }
+ },
+ {
+  "level": "A1",
+  "expression": "学校",
+  "sentences": [
+   {
+    "sentence": "你怎么去___？",
+    "answer": "学校",
+    "accepted_answers": [
+     "学校"
+    ],
+    "translation": "학교에 어떻게 가요?"
+   },
+   {
+    "sentence": "我家离___很近。",
+    "answer": "学校",
+    "accepted_answers": [
+     "学校"
+    ],
+    "translation": "우리 집은 학교에서 가까워요."
+   },
+   {
+    "sentence": "___旁边有一家书店。",
+    "answer": "学校",
+    "accepted_answers": [
+     "学校"
+    ],
+    "translation": "학교 옆에 서점이 하나 있어요."
+   },
+   {
+    "sentence": "我们___有很多外国学生。",
+    "answer": "学校",
+    "accepted_answers": [
+     "学校"
+    ],
+    "translation": "우리 학교에는 외국인 학생이 많아요."
+   },
+   {
+    "sentence": "弟弟还在___，没回来。",
+    "answer": "学校",
+    "accepted_answers": [
+     "学校"
+    ],
+    "translation": "남동생은 아직 학교에 있고 안 돌아왔어요."
+   },
+   {
+    "sentence": "星期天___里没有人。",
+    "answer": "学校",
+    "accepted_answers": [
+     "学校"
+    ],
+    "translation": "일요일에는 학교에 사람이 없어요."
+   }
+  ],
+  "compose": {
+   "prompt": "외국인 친구에게 자기가 다니는 학교를 소개하는 상황입니다. '学校'를 넣어 한 문장을 써 보세요.",
+   "model_answer": "我们学校很大，也很漂亮。"
+  }
+ },
+ {
+  "level": "A1",
+  "expression": "先",
+  "sentences": [
+   {
+    "sentence": "你___走吧，我还有工作。",
+    "answer": "先",
+    "accepted_answers": [
+     "先"
+    ],
+    "translation": "먼저 가세요. 저는 아직 일이 있어요."
+   },
+   {
+    "sentence": "请___在这儿写名字。",
+    "answer": "先",
+    "accepted_answers": [
+     "先"
+    ],
+    "translation": "먼저 여기에 이름을 써 주세요."
+   },
+   {
+    "sentence": "我们___吃饭，再工作吧。",
+    "answer": "先",
+    "accepted_answers": [
+     "先"
+    ],
+    "translation": "우리 먼저 밥을 먹고 나서 일합시다."
+   },
+   {
+    "sentence": "昨天是他___到公司的。",
+    "answer": "先",
+    "accepted_answers": [
+     "先"
+    ],
+    "translation": "어제는 그가 먼저 회사에 도착했어요."
+   },
+   {
+    "sentence": "考试的时候，我___做难的。",
+    "answer": "先",
+    "accepted_answers": [
+     "先"
+    ],
+    "translation": "시험을 볼 때 저는 어려운 것을 먼저 풀어요."
+   },
+   {
+    "sentence": "你___听我说，好吗？",
+    "answer": "先",
+    "accepted_answers": [
+     "先"
+    ],
+    "translation": "먼저 내 말 좀 들어 볼래?"
+   }
+  ],
+  "compose": {
+   "prompt": "문 앞에서 같이 온 손님에게 먼저 들어가라고 하는 상황입니다. '先'을 넣어 한 문장을 써 보세요.",
+   "model_answer": "您先进去吧，我打个电话。"
+  }
+ },
+ {
+  "level": "A1",
+  "expression": "休息",
+  "sentences": [
+   {
+    "sentence": "你太累了，___一下吧。",
+    "answer": "休息",
+    "accepted_answers": [
+     "休息",
+     "歇"
+    ],
+    "translation": "너무 피곤해 보여요. 좀 쉬세요."
+   },
+   {
+    "sentence": "我们___十分钟再上课。",
+    "answer": "休息",
+    "accepted_answers": [
+     "休息",
+     "歇"
+    ],
+    "translation": "10분 쉬고 다시 수업합시다."
+   },
+   {
+    "sentence": "昨天你___得好吗？",
+    "answer": "休息",
+    "accepted_answers": [
+     "休息"
+    ],
+    "translation": "어제 잘 쉬었어요?"
+   },
+   {
+    "sentence": "他们公司星期六不___。",
+    "answer": "休息",
+    "accepted_answers": [
+     "休息"
+    ],
+    "translation": "그 회사는 토요일에 쉬지 않아요."
+   },
+   {
+    "sentence": "中午我常常在车里___。",
+    "answer": "休息",
+    "accepted_answers": [
+     "休息"
+    ],
+    "translation": "점심에 저는 자주 차 안에서 쉬어요."
+   },
+   {
+    "sentence": "医生让她在家___三天。",
+    "answer": "休息",
+    "accepted_answers": [
+     "休息",
+     "歇"
+    ],
+    "translation": "의사가 그녀에게 집에서 사흘 쉬라고 했어요."
+   }
+  ],
+  "compose": {
+   "prompt": "하루 종일 일한 동료에게 집에 가라고 하는 상황입니다. '休息'를 넣어 한 문장을 써 보세요.",
+   "model_answer": "今天太累了，早点儿回家休息吧。"
+  }
+ },
+ {
+  "level": "A1",
+  "expression": "明天",
+  "sentences": [
+   {
+    "sentence": "我们___见！",
+    "answer": "明天",
+    "accepted_answers": [
+     "明天"
+    ],
+    "translation": "우리 내일 봐요!"
+   },
+   {
+    "sentence": "___是我第一天上班。",
+    "answer": "明天",
+    "accepted_answers": [
+     "明天"
+    ],
+    "translation": "내일은 제 첫 출근 날이에요."
+   },
+   {
+    "sentence": "你___几点来公司？",
+    "answer": "明天",
+    "accepted_answers": [
+     "明天"
+    ],
+    "translation": "내일 몇 시에 회사에 와요?"
+   },
+   {
+    "sentence": "今天做不完，___再做吧。",
+    "answer": "明天",
+    "accepted_answers": [
+     "明天"
+    ],
+    "translation": "오늘은 다 못 하니까 내일 하자."
+   },
+   {
+    "sentence": "___上午九点有考试。",
+    "answer": "明天",
+    "accepted_answers": [
+     "明天"
+    ],
+    "translation": "내일 오전 9시에 시험이 있어요."
+   },
+   {
+    "sentence": "听说___会下雪。",
+    "answer": "明天",
+    "accepted_answers": [
+     "明天"
+    ],
+    "translation": "내일 눈이 온대요."
+   }
+  ],
+  "compose": {
+   "prompt": "선생님께 다음 날 수업에 못 온다고 말하는 상황입니다. '明天'을 넣어 한 문장을 써 보세요.",
+   "model_answer": "老师，我明天不能来上课。"
+  }
+ },
+ {
+  "level": "A1",
+  "expression": "请进",
+  "sentences": [
+   {
+    "sentence": "___，门开着。",
+    "answer": "请进",
+    "accepted_answers": [
+     "请进",
+     "请进来",
+     "进来吧",
+     "进来"
+    ],
+    "translation": "들어오세요, 문 열려 있어요."
+   },
+   {
+    "sentence": "王先生，___，请坐。",
+    "answer": "请进",
+    "accepted_answers": [
+     "请进",
+     "请进来"
+    ],
+    "translation": "왕 선생님, 들어오세요. 앉으세요."
+   },
+   {
+    "sentence": "外面很冷，快___吧。",
+    "answer": "请进",
+    "accepted_answers": [
+     "请进",
+     "进来",
+     "进",
+     "请进来"
+    ],
+    "translation": "밖이 추워요. 어서 들어오세요."
+   },
+   {
+    "sentence": "您是李老师吧？___。",
+    "answer": "请进",
+    "accepted_answers": [
+     "请进",
+     "请进来",
+     "进来吧"
+    ],
+    "translation": "이 선생님이시죠? 들어오세요."
+   },
+   {
+    "sentence": "门上写着“___”。",
+    "answer": "请进",
+    "accepted_answers": [
+     "请进"
+    ],
+    "translation": "문에 '들어오세요'라고 쓰여 있어요."
+   },
+   {
+    "sentence": "“我可以进来吗？”“___！”",
+    "answer": "请进",
+    "accepted_answers": [
+     "请进",
+     "请进来",
+     "进来吧"
+    ],
+    "translation": "\"들어가도 될까요?\" \"들어오세요!\""
+   }
+  ],
+  "compose": {
+   "prompt": "사무실로 찾아온 손님에게 문을 열어 주는 상황입니다. '请进'을 넣어 한 문장을 써 보세요.",
+   "model_answer": "请进，王先生在里面。"
+  }
+ },
+ {
+  "level": "A1",
+  "expression": "会",
+  "sentences": [
+   {
+    "sentence": "你___说汉语吗？",
+    "answer": "会",
+    "accepted_answers": [
+     "会"
+    ],
+    "translation": "중국어 할 줄 알아요?"
+   },
+   {
+    "sentence": "我不___用这个电脑。",
+    "answer": "会",
+    "accepted_answers": [
+     "会"
+    ],
+    "translation": "저는 이 컴퓨터를 쓸 줄 몰라요."
+   },
+   {
+    "sentence": "我姐姐___开车。",
+    "answer": "会",
+    "accepted_answers": [
+     "会"
+    ],
+    "translation": "우리 언니는 운전할 줄 알아요."
+   },
+   {
+    "sentence": "这个题谁___做？",
+    "answer": "会",
+    "accepted_answers": [
+     "会",
+     "能"
+    ],
+    "translation": "이 문제는 누가 풀 줄 알아요?"
+   },
+   {
+    "sentence": "我只___写三个汉字。",
+    "answer": "会",
+    "accepted_answers": [
+     "会",
+     "能"
+    ],
+    "translation": "저는 한자를 세 개밖에 쓸 줄 몰라요."
+   },
+   {
+    "sentence": "他六岁就___写字了。",
+    "answer": "会",
+    "accepted_answers": [
+     "会",
+     "能"
+    ],
+    "translation": "그는 여섯 살 때 벌써 글씨를 쓸 줄 알았어요."
+   }
+  ],
+  "compose": {
+   "prompt": "회사에서 할 줄 아는 외국어를 묻는 말에 대답하는 상황입니다. '会'를 넣어 한 문장을 써 보세요.",
+   "model_answer": "我会说英语，也会说一点儿汉语。"
+  }
+ },
+ {
+  "level": "A1",
+  "expression": "问题",
+  "sentences": [
+   {
+    "sentence": "大家还有___吗？",
+    "answer": "问题",
+    "accepted_answers": [
+     "问题",
+     "疑问"
+    ],
+    "translation": "여러분, 질문 더 있어요?"
+   },
+   {
+    "sentence": "我想问您一个___。",
+    "answer": "问题",
+    "accepted_answers": [
+     "问题"
+    ],
+    "translation": "질문을 하나 드리고 싶어요."
+   },
+   {
+    "sentence": "这个___很容易。",
+    "answer": "问题",
+    "accepted_answers": [
+     "问题",
+     "题"
+    ],
+    "translation": "이 문제는 아주 쉬워요."
+   },
+   {
+    "sentence": "他没回答我的___。",
+    "answer": "问题",
+    "accepted_answers": [
+     "问题",
+     "提问"
+    ],
+    "translation": "그는 제 질문에 대답하지 않았어요."
+   },
+   {
+    "sentence": "老师说：“好___！”",
+    "answer": "问题",
+    "accepted_answers": [
+     "问题"
+    ],
+    "translation": "선생님께서 \"좋은 질문이에요!\"라고 하셨어요."
+   },
+   {
+    "sentence": "电脑没有___，你试试。",
+    "answer": "问题",
+    "accepted_answers": [
+     "问题",
+     "毛病"
+    ],
+    "translation": "컴퓨터는 문제가 없으니까 한번 써 보세요."
+   }
+  ],
+  "compose": {
+   "prompt": "수업 시간에 손을 들고 선생님께 말하는 상황입니다. '问题'를 넣어 한 문장을 써 보세요.",
+   "model_answer": "老师，我可以问一个问题吗？"
+  }
+ },
+ {
+  "level": "A1",
+  "expression": "早",
+  "sentences": [
+   {
+    "sentence": "你今天来得真___！",
+    "answer": "早",
+    "accepted_answers": [
+     "早"
+    ],
+    "translation": "오늘 정말 일찍 왔네요!"
+   },
+   {
+    "sentence": "六点上课太___了。",
+    "answer": "早",
+    "accepted_answers": [
+     "早"
+    ],
+    "translation": "6시 수업은 너무 일러요."
+   },
+   {
+    "sentence": "现在还___，再睡一会儿吧。",
+    "answer": "早",
+    "accepted_answers": [
+     "早"
+    ],
+    "translation": "아직 이르니까 좀 더 자."
+   },
+   {
+    "sentence": "爸爸每天很___去上班。",
+    "answer": "早",
+    "accepted_answers": [
+     "早"
+    ],
+    "translation": "아빠는 매일 아주 일찍 출근하세요."
+   },
+   {
+    "sentence": "考试那天，你要___点儿来。",
+    "answer": "早",
+    "accepted_answers": [
+     "早"
+    ],
+    "translation": "시험 보는 날에는 좀 일찍 와야 해요."
+   },
+   {
+    "sentence": "今天下课比昨天___。",
+    "answer": "早",
+    "accepted_answers": [
+     "早"
+    ],
+    "translation": "오늘은 어제보다 수업이 일찍 끝났어요."
+   }
+  ],
+  "compose": {
+   "prompt": "내일 아침 일곱 시에 일을 시작한다는 말을 듣고 놀라는 상황입니다. '早'를 넣어 한 문장을 써 보세요.",
+   "model_answer": "七点开始？太早了吧！"
+  }
+ },
+ {
+  "level": "A1",
+  "expression": "汉语",
+  "sentences": [
+   {
+    "sentence": "你的___说得真好！",
+    "answer": "汉语",
+    "accepted_answers": [
+     "汉语",
+     "中文"
+    ],
+    "translation": "중국어를 정말 잘하시네요!"
+   },
+   {
+    "sentence": "这个用___怎么说？",
+    "answer": "汉语",
+    "accepted_answers": [
+     "汉语",
+     "中文"
+    ],
+    "translation": "이건 중국어로 어떻게 말해요?"
+   },
+   {
+    "sentence": "我每天学一个小时___。",
+    "answer": "汉语",
+    "accepted_answers": [
+     "汉语",
+     "中文"
+    ],
+    "translation": "저는 매일 한 시간씩 중국어를 공부해요."
+   },
+   {
+    "sentence": "我们___老师姓张。",
+    "answer": "汉语",
+    "accepted_answers": [
+     "汉语",
+     "中文"
+    ],
+    "translation": "우리 중국어 선생님은 성이 장이에요."
+   },
+   {
+    "sentence": "这本___书多少钱？",
+    "answer": "汉语",
+    "accepted_answers": [
+     "汉语",
+     "中文"
+    ],
+    "translation": "이 중국어 책은 얼마예요?"
+   },
+   {
+    "sentence": "公司里会___的人不多。",
+    "answer": "汉语",
+    "accepted_answers": [
+     "汉语",
+     "中文"
+    ],
+    "translation": "회사에 중국어를 할 줄 아는 사람은 많지 않아요."
+   }
+  ],
+  "compose": {
+   "prompt": "중국어를 왜 배우느냐는 질문에 대답하는 상황입니다. '汉语'를 넣어 한 문장을 써 보세요.",
+   "model_answer": "我学汉语，因为我想去中国工作。"
+  }
+ },
+ {
+  "level": "A1",
+  "expression": "读",
+  "sentences": [
+   {
+    "sentence": "请大家跟我___。",
+    "answer": "读",
+    "accepted_answers": [
+     "读",
+     "念"
+    ],
+    "translation": "여러분, 저를 따라 읽으세요."
+   },
+   {
+    "sentence": "“银行”的“行”怎么___？",
+    "answer": "读",
+    "accepted_answers": [
+     "读",
+     "念"
+    ],
+    "translation": "'银行'의 '行'은 어떻게 읽어요?"
+   },
+   {
+    "sentence": "请___一下第二个句子。",
+    "answer": "读",
+    "accepted_answers": [
+     "读",
+     "念"
+    ],
+    "translation": "두 번째 문장을 읽어 주세요."
+   },
+   {
+    "sentence": "他喜欢___中国历史书。",
+    "answer": "读",
+    "accepted_answers": [
+     "读",
+     "看"
+    ],
+    "translation": "그는 중국 역사책 읽는 것을 좋아해요."
+   },
+   {
+    "sentence": "她___得太快，我听不懂。",
+    "answer": "读",
+    "accepted_answers": [
+     "读",
+     "念"
+    ],
+    "translation": "그녀가 너무 빨리 읽어서 못 알아듣겠어요."
+   },
+   {
+    "sentence": "这本书我___了两个月。",
+    "answer": "读",
+    "accepted_answers": [
+     "读",
+     "看"
+    ],
+    "translation": "이 책은 두 달 동안 읽었어요."
+   }
+  ],
+  "compose": {
+   "prompt": "교실에서 옆자리 친구와 책의 첫 부분을 같이 보는 상황입니다. '读'를 넣어 한 문장을 써 보세요.",
+   "model_answer": "我们一起读第一课吧。"
+  }
+ },
+ {
+  "level": "A1",
+  "expression": "明白了",
+  "sentences": [
+   {
+    "sentence": "我___，谢谢老师！",
+    "answer": "明白了",
+    "accepted_answers": [
+     "明白了",
+     "懂了",
+     "知道了"
+    ],
+    "translation": "이해했어요. 감사합니다, 선생님!"
+   },
+   {
+    "sentence": "___，我现在就去做。",
+    "answer": "明白了",
+    "accepted_answers": [
+     "明白了",
+     "知道了",
+     "好的",
+     "懂了"
+    ],
+    "translation": "알겠습니다. 지금 바로 하겠습니다."
+   },
+   {
+    "sentence": "听你一说，我就___。",
+    "answer": "明白了",
+    "accepted_answers": [
+     "明白了",
+     "懂了"
+    ],
+    "translation": "네 말을 들으니까 바로 이해가 됐어."
+   },
+   {
+    "sentence": "这个问题你___吗？",
+    "answer": "明白了",
+    "accepted_answers": [
+     "明白了",
+     "懂了"
+    ],
+    "translation": "이 문제 이해했어요?"
+   },
+   {
+    "sentence": "看了这张画，大家都___。",
+    "answer": "明白了",
+    "accepted_answers": [
+     "明白了",
+     "懂了"
+    ],
+    "translation": "이 그림을 보고 모두 이해했어요."
+   },
+   {
+    "sentence": "你___就说一声。",
+    "answer": "明白了",
+    "accepted_answers": [
+     "明白了",
+     "懂了"
+    ],
+    "translation": "이해했으면 말해 주세요."
+   }
+  ],
+  "compose": {
+   "prompt": "할 일을 설명해 준 회사 사람에게 대답하는 상황입니다. '明白了'를 넣어 한 문장을 써 보세요.",
+   "model_answer": "明白了，我今天做完。"
+  }
+ },
+ {
+  "level": "A1",
+  "expression": "星期一",
+  "sentences": [
+   {
+    "sentence": "今天___，明天星期二。",
+    "answer": "星期一",
+    "accepted_answers": [
+     "星期一",
+     "周一",
+     "礼拜一"
+    ],
+    "translation": "오늘은 월요일이고 내일은 화요일이에요."
+   },
+   {
+    "sentence": "我最不喜欢___。",
+    "answer": "星期一",
+    "accepted_answers": [
+     "星期一",
+     "周一",
+     "礼拜一"
+    ],
+    "translation": "저는 월요일을 제일 싫어해요."
+   },
+   {
+    "sentence": "___有考试，星期二呢？",
+    "answer": "星期一",
+    "accepted_answers": [
+     "星期一",
+     "周一",
+     "礼拜一"
+    ],
+    "translation": "월요일에는 시험이 있는데, 화요일은요?"
+   },
+   {
+    "sentence": "老师星期天不在，___在。",
+    "answer": "星期一",
+    "accepted_answers": [
+     "星期一",
+     "周一",
+     "礼拜一"
+    ],
+    "translation": "선생님은 일요일에는 안 계시고 월요일에는 계세요."
+   },
+   {
+    "sentence": "我们每个___都很忙。",
+    "answer": "星期一",
+    "accepted_answers": [
+     "星期一",
+     "周一",
+     "礼拜一"
+    ],
+    "translation": "우리는 월요일마다 아주 바빠요."
+   },
+   {
+    "sentence": "下个___我去上海。",
+    "answer": "星期一",
+    "accepted_answers": [
+     "星期一",
+     "周一",
+     "礼拜一"
+    ],
+    "translation": "다음 주 월요일에 저는 상하이에 가요."
+   }
+  ],
+  "compose": {
+   "prompt": "친구에게 중국어 수업이 있는 요일을 말하는 상황입니다. '星期一'를 넣어 한 문장을 써 보세요.",
+   "model_answer": "我星期一和星期四有汉语课。"
+  }
+ },
+ {
+  "level": "A1",
+  "expression": "本子",
+  "sentences": [
+   {
+    "sentence": "这个___是谁的？",
+    "answer": "本子",
+    "accepted_answers": [
+     "本子",
+     "笔记本",
+     "练习本"
+    ],
+    "translation": "이 공책은 누구 거예요?"
+   },
+   {
+    "sentence": "我买了三个___。",
+    "answer": "本子",
+    "accepted_answers": [
+     "本子",
+     "笔记本",
+     "练习本"
+    ],
+    "translation": "저는 공책을 세 권 샀어요."
+   },
+   {
+    "sentence": "上课要带书和___。",
+    "answer": "本子",
+    "accepted_answers": [
+     "本子",
+     "笔记本",
+     "练习本"
+    ],
+    "translation": "수업에는 책과 공책을 가져와야 해요."
+   },
+   {
+    "sentence": "___里有他写的汉字。",
+    "answer": "本子",
+    "accepted_answers": [
+     "本子",
+     "笔记本",
+     "练习本"
+    ],
+    "translation": "공책 안에 그가 쓴 한자가 있어요."
+   },
+   {
+    "sentence": "名字写在___上了吗？",
+    "answer": "本子",
+    "accepted_answers": [
+     "本子",
+     "笔记本",
+     "练习本"
+    ],
+    "translation": "이름을 공책에 썼어요?"
+   },
+   {
+    "sentence": "我的___用完了，要买新的。",
+    "answer": "本子",
+    "accepted_answers": [
+     "本子",
+     "笔记本",
+     "练习本"
+    ],
+    "translation": "제 공책을 다 써서 새것을 사야 해요."
+   }
+  ],
+  "compose": {
+   "prompt": "가게에서 더 큰 공책이 있는지 물어보는 상황입니다. '本子'를 넣어 한 문장을 써 보세요.",
+   "model_answer": "有没有大一点儿的本子？"
+  }
+ },
+ {
+  "level": "A2",
+  "expression": "开会",
+  "sentences": [
+   {
+    "sentence": "我们每周一上午九点___。",
+    "answer": "开会",
+    "accepted_answers": [
+     "开会"
+    ],
+    "translation": "우리는 매주 월요일 오전 9시에 회의해요."
+   },
+   {
+    "sentence": "我们去哪个房间___？",
+    "answer": "开会",
+    "accepted_answers": [
+     "开会"
+    ],
+    "translation": "우리는 어느 방에서 회의해요?"
+   },
+   {
+    "sentence": "___的时候，请不要玩手机。",
+    "answer": "开会",
+    "accepted_answers": [
+     "开会"
+    ],
+    "translation": "회의할 때는 휴대폰을 만지지 마세요."
+   },
+   {
+    "sentence": "他正在___，请您一会儿再打来。",
+    "answer": "开会",
+    "accepted_answers": [
+     "开会"
+    ],
+    "translation": "그는 지금 회의 중이니 조금 있다가 다시 전화해 주세요."
+   },
+   {
+    "sentence": "人都到了，现在可以___了吧？",
+    "answer": "开会",
+    "accepted_answers": [
+     "开会"
+    ],
+    "translation": "다 왔으니까 이제 회의해도 되겠죠?"
+   },
+   {
+    "sentence": "经理突然说下午要___，我还没准备好呢。",
+    "answer": "开会",
+    "accepted_answers": [
+     "开会"
+    ],
+    "translation": "매니저가 갑자기 오후에 회의를 한다고 했는데, 저는 아직 준비가 안 됐어요."
+   }
+  ],
+  "compose": {
+   "prompt": "동료에게 이번 주에 회의가 더 있는지 물어보는 상황입니다. '开会'를 넣어 한 문장을 써 보세요.",
+   "model_answer": "这个星期我们还要开会吗？"
+  }
+ },
+ {
+  "level": "A2",
+  "expression": "准备",
+  "sentences": [
+   {
+    "sentence": "我在___明天的考试。",
+    "answer": "准备",
+    "accepted_answers": [
+     "准备"
+    ],
+    "translation": "저는 내일 시험을 준비하고 있어요."
+   },
+   {
+    "sentence": "请大家___好笔和纸。",
+    "answer": "准备",
+    "accepted_answers": [
+     "准备"
+    ],
+    "translation": "여러분, 펜과 종이를 준비해 주세요."
+   },
+   {
+    "sentence": "开会用的东西都___好了。",
+    "answer": "准备",
+    "accepted_answers": [
+     "准备"
+    ],
+    "translation": "회의에 쓸 물건은 다 준비됐어요."
+   },
+   {
+    "sentence": "你讲得真好！___了多长时间？",
+    "answer": "准备",
+    "accepted_answers": [
+     "准备"
+    ],
+    "translation": "말씀 정말 잘하시네요! 얼마나 오래 준비하셨어요?"
+   },
+   {
+    "sentence": "他什么都没___就去上课了。",
+    "answer": "准备",
+    "accepted_answers": [
+     "准备"
+    ],
+    "translation": "그는 아무것도 준비하지 않고 수업에 갔어요."
+   },
+   {
+    "sentence": "妈妈每天六点起床，给我___早饭。",
+    "answer": "准备",
+    "accepted_answers": [
+     "准备"
+    ],
+    "translation": "엄마는 매일 6시에 일어나서 제 아침밥을 준비해 주세요."
+   }
+  ],
+  "compose": {
+   "prompt": "손님이 회사에 오기 전에 동료에게 할 일을 말하는 상황입니다. '准备'를 넣어 한 문장을 써 보세요.",
+   "model_answer": "客人两点到，我们先准备一下房间吧。"
+  }
+ },
+ {
+  "level": "A2",
+  "expression": "同事",
+  "sentences": [
+   {
+    "sentence": "我中午常常和___一起吃饭。",
+    "answer": "同事",
+    "accepted_answers": [
+     "同事"
+    ],
+    "translation": "저는 점심에 자주 동료와 함께 밥을 먹어요."
+   },
+   {
+    "sentence": "新来的___坐在你旁边。",
+    "answer": "同事",
+    "accepted_answers": [
+     "同事"
+    ],
+    "translation": "새로 온 동료가 당신 옆자리에 앉아요."
+   },
+   {
+    "sentence": "你跟___的关系怎么样？",
+    "answer": "同事",
+    "accepted_answers": [
+     "同事"
+    ],
+    "translation": "동료와의 관계는 어때요?"
+   },
+   {
+    "sentence": "他是我以前的___，现在在别的公司。",
+    "answer": "同事",
+    "accepted_answers": [
+     "同事"
+    ],
+    "translation": "그는 제 예전 동료인데 지금은 다른 회사에 있어요."
+   },
+   {
+    "sentence": "我生病的时候，有两个___来看我。",
+    "answer": "同事",
+    "accepted_answers": [
+     "同事"
+    ],
+    "translation": "제가 아팠을 때 동료 두 명이 저를 보러 와 줬어요."
+   },
+   {
+    "sentence": "___们都下班了，只有她还在工作。",
+    "answer": "同事",
+    "accepted_answers": [
+     "同事"
+    ],
+    "translation": "동료들은 모두 퇴근했는데 그녀만 아직 일하고 있어요."
+   }
+  ],
+  "compose": {
+   "prompt": "부모님께 회사 사람들이 어떤지 말씀드리는 상황입니다. '同事'를 넣어 한 문장을 써 보세요.",
+   "model_answer": "我的同事都很热情，常常帮助我。"
+  }
+ },
+ {
+  "level": "A2",
+  "expression": "认真",
+  "sentences": [
+   {
+    "sentence": "她上课很___，从来不玩手机。",
+    "answer": "认真",
+    "accepted_answers": [
+     "认真",
+     "专心"
+    ],
+    "translation": "그녀는 수업을 성실하게 듣고 절대 휴대폰을 만지지 않아요."
+   },
+   {
+    "sentence": "他工作特别___，经理很喜欢他。",
+    "answer": "认真",
+    "accepted_answers": [
+     "认真",
+     "努力"
+    ],
+    "translation": "그는 일을 무척 성실하게 해서 매니저가 아주 좋아해요."
+   },
+   {
+    "sentence": "我不是开玩笑，我是___的。",
+    "answer": "认真",
+    "accepted_answers": [
+     "认真"
+    ],
+    "translation": "농담 아니야. 나 진지해."
+   },
+   {
+    "sentence": "这次作业写得不太___，再写一遍吧。",
+    "answer": "认真",
+    "accepted_answers": [
+     "认真"
+    ],
+    "translation": "이번 숙제는 그다지 성실하게 하지 않았네요. 다시 한번 써 보세요."
+   },
+   {
+    "sentence": "你应该___想一想以后做什么工作。",
+    "answer": "认真",
+    "accepted_answers": [
+     "认真",
+     "好好"
+    ],
+    "translation": "앞으로 무슨 일을 할지 진지하게 생각해 봐야 해요."
+   },
+   {
+    "sentence": "大家都在___地听老师说话。",
+    "answer": "认真",
+    "accepted_answers": [
+     "认真",
+     "专心"
+    ],
+    "translation": "모두 진지하게 선생님 말씀을 듣고 있어요."
+   }
+  ],
+  "compose": {
+   "prompt": "새로 온 동료가 어떤 사람인지 묻는 매니저에게 대답하는 상황입니다. '认真'을 넣어 한 문장을 써 보세요.",
+   "model_answer": "小王做事很认真，您可以放心。"
+  }
+ },
+ {
+  "level": "A2",
+  "expression": "发邮件",
+  "sentences": [
+   {
+    "sentence": "开完会我给你___。",
+    "answer": "发邮件",
+    "accepted_answers": [
+     "发邮件",
+     "发电子邮件"
+    ],
+    "translation": "회의가 끝나면 제가 이메일을 보낼게요."
+   },
+   {
+    "sentence": "你可以___问老师。",
+    "answer": "发邮件",
+    "accepted_answers": [
+     "发邮件",
+     "发电子邮件"
+    ],
+    "translation": "선생님께 이메일을 보내서 여쭤보면 돼요."
+   },
+   {
+    "sentence": "请不要打电话，___就行。",
+    "answer": "发邮件",
+    "accepted_answers": [
+     "发邮件",
+     "发电子邮件"
+    ],
+    "translation": "전화하지 마시고 이메일을 보내시면 돼요."
+   },
+   {
+    "sentence": "我刚才忘了给客人___。",
+    "answer": "发邮件",
+    "accepted_answers": [
+     "发邮件",
+     "发电子邮件"
+    ],
+    "translation": "방금 손님에게 이메일 보내는 것을 깜빡했어요."
+   },
+   {
+    "sentence": "他从来不___，有事就打电话。",
+    "answer": "发邮件",
+    "accepted_answers": [
+     "发邮件",
+     "发电子邮件"
+    ],
+    "translation": "그는 절대 이메일을 보내지 않고 일이 있으면 전화를 해요."
+   },
+   {
+    "sentence": "给外国公司___的时候，要用英语。",
+    "answer": "发邮件",
+    "accepted_answers": [
+     "发邮件",
+     "发电子邮件"
+    ],
+    "translation": "외국 회사에 이메일을 보낼 때는 영어를 써야 해요."
+   }
+  ],
+  "compose": {
+   "prompt": "회사에 못 가게 되어 매니저에게 어떻게 알릴지 말하는 상황입니다. '发邮件'을 넣어 한 문장을 써 보세요.",
+   "model_answer": "我今天不能去公司，先给经理发邮件吧。"
+  }
+ },
+ {
+  "level": "A2",
+  "expression": "已经",
+  "sentences": [
+   {
+    "sentence": "会议___开始了，你快来！",
+    "answer": "已经",
+    "accepted_answers": [
+     "已经",
+     "都"
+    ],
+    "translation": "회의가 벌써 시작됐어. 빨리 와!"
+   },
+   {
+    "sentence": "作业我___写完了。",
+    "answer": "已经",
+    "accepted_answers": [
+     "已经",
+     "早就",
+     "都"
+    ],
+    "translation": "숙제는 이미 다 했어요."
+   },
+   {
+    "sentence": "他在这儿工作___五年了。",
+    "answer": "已经",
+    "accepted_answers": [
+     "已经",
+     "都"
+    ],
+    "translation": "그가 여기서 일한 지 벌써 5년이 됐어요."
+   },
+   {
+    "sentence": "___十一点了，你怎么还在公司？",
+    "answer": "已经",
+    "accepted_answers": [
+     "已经",
+     "都"
+    ],
+    "translation": "벌써 11시인데 왜 아직 회사에 있어요?"
+   },
+   {
+    "sentence": "不用告诉她，她___知道了。",
+    "answer": "已经",
+    "accepted_answers": [
+     "已经",
+     "早就",
+     "都"
+    ],
+    "translation": "그녀에게 말할 필요 없어요. 이미 알고 있어요."
+   },
+   {
+    "sentence": "我到教室的时候，老师___来了。",
+    "answer": "已经",
+    "accepted_answers": [
+     "已经",
+     "早就",
+     "都"
+    ],
+    "translation": "제가 교실에 도착했을 때 선생님은 이미 와 계셨어요."
+   }
+  ],
+  "compose": {
+   "prompt": "같이 점심을 먹으러 가자는 동료에게 대답하는 상황입니다. '已经'을 넣어 한 문장을 써 보세요.",
+   "model_answer": "谢谢，我已经吃过了。"
+  }
+ },
+ {
+  "level": "A2",
+  "expression": "经理",
+  "sentences": [
+   {
+    "sentence": "新来的___你见过没有？",
+    "answer": "经理",
+    "accepted_answers": [
+     "经理"
+    ],
+    "translation": "새로 온 매니저를 만나 봤어요?"
+   },
+   {
+    "sentence": "您好，我是这家店的___。",
+    "answer": "经理",
+    "accepted_answers": [
+     "经理"
+    ],
+    "translation": "안녕하세요, 저는 이 가게 매니저입니다."
+   },
+   {
+    "sentence": "这件事你得去问王___。",
+    "answer": "经理",
+    "accepted_answers": [
+     "经理"
+    ],
+    "translation": "이 일은 왕 매니저님께 가서 여쭤봐야 해요."
+   },
+   {
+    "sentence": "___让我明天早点儿来。",
+    "answer": "经理",
+    "accepted_answers": [
+     "经理"
+    ],
+    "translation": "매니저님이 저에게 내일 좀 일찍 오라고 하셨어요."
+   },
+   {
+    "sentence": "他工作了三年就当上了___。",
+    "answer": "经理",
+    "accepted_answers": [
+     "经理"
+    ],
+    "translation": "그는 일한 지 3년 만에 매니저가 됐어요."
+   },
+   {
+    "sentence": "我们___很忙，每天九点才回家。",
+    "answer": "经理",
+    "accepted_answers": [
+     "经理"
+    ],
+    "translation": "우리 매니저는 바빠서 매일 9시가 되어서야 집에 가요."
+   }
+  ],
+  "compose": {
+   "prompt": "몸이 안 좋아서 하루 쉬고 싶다고 말하는 상황입니다. '经理'를 넣어 한 문장을 써 보세요.",
+   "model_answer": "经理，我不舒服，明天想休息一天。"
+  }
+ },
+ {
+  "level": "A2",
+  "expression": "加班",
+  "sentences": [
+   {
+    "sentence": "我今天要___，你们先吃吧。",
+    "answer": "加班",
+    "accepted_answers": [
+     "加班"
+    ],
+    "translation": "저는 오늘 야근해야 해요. 먼저 드세요."
+   },
+   {
+    "sentence": "你们公司周末也___吗？",
+    "answer": "加班",
+    "accepted_answers": [
+     "加班"
+    ],
+    "translation": "그쪽 회사는 주말에도 초과 근무를 해요?"
+   },
+   {
+    "sentence": "经理说这个月不用___了。",
+    "answer": "加班",
+    "accepted_answers": [
+     "加班"
+    ],
+    "translation": "매니저가 이번 달에는 야근하지 않아도 된다고 했어요."
+   },
+   {
+    "sentence": "这个星期每天都___，我太累了。",
+    "answer": "加班",
+    "accepted_answers": [
+     "加班"
+    ],
+    "translation": "이번 주는 매일 야근해서 너무 피곤해요."
+   },
+   {
+    "sentence": "昨晚我___到十一点，没吃晚饭。",
+    "answer": "加班",
+    "accepted_answers": [
+     "加班"
+    ],
+    "translation": "어젯밤에 저는 11시까지 야근해서 저녁을 못 먹었어요."
+   },
+   {
+    "sentence": "因为___，他没去看孩子的比赛。",
+    "answer": "加班",
+    "accepted_answers": [
+     "加班"
+    ],
+    "translation": "야근 때문에 그는 아이의 경기를 보러 가지 못했어요."
+   }
+  ],
+  "compose": {
+   "prompt": "저녁 약속에 못 간다고 친구에게 말하는 상황입니다. '加班'을 넣어 한 문장을 써 보세요.",
+   "model_answer": "对不起，我今晚加班，不能去了。"
+  }
+ },
+ {
+  "level": "A2",
+  "expression": "检查",
+  "sentences": [
+   {
+    "sentence": "老师在___谁没写作业。",
+    "answer": "检查",
+    "accepted_answers": [
+     "检查",
+     "查",
+     "看"
+    ],
+    "translation": "선생님이 누가 숙제를 안 했는지 검사하고 계세요."
+   },
+   {
+    "sentence": "考试的时候，写完要___一遍。",
+    "answer": "检查",
+    "accepted_answers": [
+     "检查"
+    ],
+    "translation": "시험을 볼 때는 다 쓰고 나서 한 번 점검해야 해요."
+   },
+   {
+    "sentence": "请你___一下这些数字对不对。",
+    "answer": "检查",
+    "accepted_answers": [
+     "检查",
+     "看",
+     "核对",
+     "确认"
+    ],
+    "translation": "이 숫자들이 맞는지 확인해 주세요."
+   },
+   {
+    "sentence": "电脑坏了，得找人来___。",
+    "answer": "检查",
+    "accepted_answers": [
+     "检查"
+    ],
+    "translation": "컴퓨터가 고장 나서 사람을 불러 점검해야 해요."
+   },
+   {
+    "sentence": "离开办公室前，他___了一下门窗。",
+    "answer": "检查",
+    "accepted_answers": [
+     "检查"
+    ],
+    "translation": "사무실을 나서기 전에 그는 문과 창문을 점검했어요."
+   },
+   {
+    "sentence": "上飞机以前，机场的人会___行李。",
+    "answer": "检查",
+    "accepted_answers": [
+     "检查",
+     "查"
+    ],
+    "translation": "비행기에 타기 전에 공항 직원이 짐을 검사할 거예요."
+   }
+  ],
+  "compose": {
+   "prompt": "이메일을 보내려는 동료에게 이름이 맞는지 다시 보라고 하는 상황입니다. '检查'를 넣어 한 문장을 써 보세요.",
+   "model_answer": "发以前，你再检查一下客人的名字。"
+  }
+ },
+ {
+  "level": "A2",
+  "expression": "成绩",
+  "sentences": [
+   {
+    "sentence": "你看到自己的___了吗？",
+    "answer": "成绩",
+    "accepted_answers": [
+     "成绩"
+    ],
+    "translation": "네 성적 봤어?"
+   },
+   {
+    "sentence": "这次考试他的___很好。",
+    "answer": "成绩",
+    "accepted_answers": [
+     "成绩"
+    ],
+    "translation": "이번 시험에서 그의 성적은 아주 좋아요."
+   },
+   {
+    "sentence": "我的数学___不好，怎么办？",
+    "answer": "成绩",
+    "accepted_answers": [
+     "成绩"
+    ],
+    "translation": "제 수학 성적이 안 좋은데 어떡하죠?"
+   },
+   {
+    "sentence": "妈妈很关心我的学习___。",
+    "answer": "成绩",
+    "accepted_answers": [
+     "成绩"
+    ],
+    "translation": "엄마는 제 학업 성적에 관심이 아주 많으세요."
+   },
+   {
+    "sentence": "她每天复习，___越来越好。",
+    "answer": "成绩",
+    "accepted_answers": [
+     "成绩"
+    ],
+    "translation": "그녀는 매일 복습해서 성적이 점점 좋아지고 있어요."
+   },
+   {
+    "sentence": "老师下星期才会告诉我们___。",
+    "answer": "成绩",
+    "accepted_answers": [
+     "成绩"
+    ],
+    "translation": "선생님은 다음 주에야 우리에게 성적을 알려 주실 거예요."
+   }
+  ],
+  "compose": {
+   "prompt": "시험 결과를 묻는 부모님께 대답하는 상황입니다. '成绩'를 넣어 한 문장을 써 보세요.",
+   "model_answer": "我这次的成绩比上次高。"
+  }
+ },
+ {
+  "level": "A2",
+  "expression": "清楚",
+  "sentences": [
+   {
+    "sentence": "请把地址写___。",
+    "answer": "清楚",
+    "accepted_answers": [
+     "清楚",
+     "清"
+    ],
+    "translation": "주소를 또렷하게 써 주세요."
+   },
+   {
+    "sentence": "您说得太快，我没听___。",
+    "answer": "清楚",
+    "accepted_answers": [
+     "清楚",
+     "清"
+    ],
+    "translation": "말씀이 너무 빨라서 또렷하게 못 들었어요."
+   },
+   {
+    "sentence": "电话里的声音不太___。",
+    "answer": "清楚",
+    "accepted_answers": [
+     "清楚",
+     "清晰"
+    ],
+    "translation": "전화 속 목소리가 그다지 또렷하지 않아요."
+   },
+   {
+    "sentence": "她讲得很___，大家都听懂了。",
+    "answer": "清楚",
+    "accepted_answers": [
+     "清楚",
+     "明白"
+    ],
+    "translation": "그녀가 분명하게 설명해서 모두 알아들었어요."
+   },
+   {
+    "sentence": "坐在后面，看不___黑板上的字。",
+    "answer": "清楚",
+    "accepted_answers": [
+     "清楚",
+     "清"
+    ],
+    "translation": "뒤에 앉으면 칠판 글씨가 또렷하게 보이지 않아요."
+   },
+   {
+    "sentence": "你先想___，再告诉我。",
+    "answer": "清楚",
+    "accepted_answers": [
+     "清楚",
+     "明白",
+     "好"
+    ],
+    "translation": "먼저 분명하게 생각해 보고 나서 말해 줘."
+   }
+  ],
+  "compose": {
+   "prompt": "동료가 보낸 사진이 흐려서 다시 보내 달라고 하는 상황입니다. '清楚'를 넣어 한 문장을 써 보세요.",
+   "model_answer": "这张照片不清楚，你再发一张吧。"
+  }
+ },
+ {
+  "level": "A2",
+  "expression": "完成",
+  "sentences": [
+   {
+    "sentence": "这个工作今天能___吗？",
+    "answer": "完成",
+    "accepted_answers": [
+     "完成",
+     "做完"
+    ],
+    "translation": "이 일을 오늘 끝낼 수 있어요?"
+   },
+   {
+    "sentence": "他一个人___了所有的工作。",
+    "answer": "完成",
+    "accepted_answers": [
+     "完成",
+     "做完"
+    ],
+    "translation": "그는 혼자서 모든 일을 끝냈어요."
+   },
+   {
+    "sentence": "经理希望我们五点以前___。",
+    "answer": "完成",
+    "accepted_answers": [
+     "完成",
+     "做完"
+    ],
+    "translation": "매니저는 우리가 5시 전에 끝내기를 바라요."
+   },
+   {
+    "sentence": "作业___以后，才可以出去玩。",
+    "answer": "完成",
+    "accepted_answers": [
+     "完成",
+     "做完",
+     "写完"
+    ],
+    "translation": "숙제를 끝낸 뒤에야 나가 놀 수 있어요."
+   },
+   {
+    "sentence": "这是她十六岁时___的画。",
+    "answer": "完成",
+    "accepted_answers": [
+     "完成"
+    ],
+    "translation": "이것은 그녀가 열여섯 살 때 완성한 그림이에요."
+   },
+   {
+    "sentence": "我需要两个星期才能___这本书。",
+    "answer": "完成",
+    "accepted_answers": [
+     "完成",
+     "写完"
+    ],
+    "translation": "저는 이 책을 완성하려면 2주가 필요해요."
+   }
+  ],
+  "compose": {
+   "prompt": "매니저에게 맡은 일이 언제 끝나는지 말하는 상황입니다. '完成'을 넣어 한 문장을 써 보세요.",
+   "model_answer": "经理，我明天下午可以完成。"
+  }
+ },
+ {
+  "level": "A2",
+  "expression": "出差",
+  "sentences": [
+   {
+    "sentence": "你一年___几次？",
+    "answer": "出差",
+    "accepted_answers": [
+     "出差"
+    ],
+    "translation": "1년에 출장을 몇 번 가요?"
+   },
+   {
+    "sentence": "这次谁跟你一起___？",
+    "answer": "出差",
+    "accepted_answers": [
+     "出差"
+    ],
+    "translation": "이번에는 누가 같이 출장을 가요?"
+   },
+   {
+    "sentence": "爸爸下个星期要去上海___。",
+    "answer": "出差",
+    "accepted_answers": [
+     "出差"
+    ],
+    "translation": "아빠는 다음 주에 상하이로 출장을 가세요."
+   },
+   {
+    "sentence": "张经理___了，星期五才回来。",
+    "answer": "出差",
+    "accepted_answers": [
+     "出差"
+    ],
+    "translation": "장 매니저님은 출장을 가셔서 금요일에야 돌아오세요."
+   },
+   {
+    "sentence": "我不喜欢___，因为在外面睡不好。",
+    "answer": "出差",
+    "accepted_answers": [
+     "出差"
+    ],
+    "translation": "저는 밖에서는 잠을 잘 못 자서 출장 가는 것을 싫어해요."
+   },
+   {
+    "sentence": "___的时候，公司给我们买机票。",
+    "answer": "出差",
+    "accepted_answers": [
+     "出差"
+    ],
+    "translation": "출장을 갈 때는 회사에서 우리에게 비행기표를 사 줘요."
+   }
+  ],
+  "compose": {
+   "prompt": "주말에 만나자는 친구에게 갈 수 없는 이유를 말하는 상황입니다. '出差'를 넣어 한 문장을 써 보세요.",
+   "model_answer": "这个周末我得出差，下次再见面吧。"
+  }
+ },
+ {
+  "level": "A2",
+  "expression": "办公室",
+  "sentences": [
+   {
+    "sentence": "王老师在___等你。",
+    "answer": "办公室",
+    "accepted_answers": [
+     "办公室"
+    ],
+    "translation": "왕 선생님이 사무실에서 기다리고 계세요."
+   },
+   {
+    "sentence": "我们的___在五楼。",
+    "answer": "办公室",
+    "accepted_answers": [
+     "办公室"
+    ],
+    "translation": "우리 사무실은 5층에 있어요."
+   },
+   {
+    "sentence": "他把钥匙忘在___了。",
+    "answer": "办公室",
+    "accepted_answers": [
+     "办公室"
+    ],
+    "translation": "그는 열쇠를 사무실에 두고 왔어요."
+   },
+   {
+    "sentence": "___里太热了，开一下空调吧。",
+    "answer": "办公室",
+    "accepted_answers": [
+     "办公室"
+    ],
+    "translation": "사무실 안이 너무 더워요. 에어컨 좀 켜 주세요."
+   },
+   {
+    "sentence": "这么晚了，___还有人吗？",
+    "answer": "办公室",
+    "accepted_answers": [
+     "办公室"
+    ],
+    "translation": "이렇게 늦었는데 사무실에 아직 사람이 있어요?"
+   },
+   {
+    "sentence": "从___的窗户可以看见公园。",
+    "answer": "办公室",
+    "accepted_answers": [
+     "办公室"
+    ],
+    "translation": "사무실 창문으로 공원이 보여요."
+   }
+  ],
+  "compose": {
+   "prompt": "첫 출근한 동료에게 일할 자리를 알려 주는 상황입니다. '办公室'를 넣어 한 문장을 써 보세요.",
+   "model_answer": "这是我们的办公室，你坐这儿吧。"
+  }
+ },
+ {
+  "level": "A2",
+  "expression": "告诉",
+  "sentences": [
+   {
+    "sentence": "是谁___你的？",
+    "answer": "告诉",
+    "accepted_answers": [
+     "告诉"
+    ],
+    "translation": "누가 당신에게 알려 줬어요?"
+   },
+   {
+    "sentence": "请___我你的电话号码。",
+    "answer": "告诉",
+    "accepted_answers": [
+     "告诉",
+     "给"
+    ],
+    "translation": "저에게 전화번호를 알려 주세요."
+   },
+   {
+    "sentence": "小李___我今天不开会。",
+    "answer": "告诉",
+    "accepted_answers": [
+     "告诉",
+     "通知"
+    ],
+    "translation": "샤오리가 오늘은 회의를 안 한다고 저에게 알려 줬어요."
+   },
+   {
+    "sentence": "别___老师我没写作业。",
+    "answer": "告诉",
+    "accepted_answers": [
+     "告诉"
+    ],
+    "translation": "선생님께 내가 숙제 안 했다고 말하지 마."
+   },
+   {
+    "sentence": "你病了，为什么不___经理？",
+    "answer": "告诉",
+    "accepted_answers": [
+     "告诉"
+    ],
+    "translation": "아픈데 왜 매니저에게 말하지 않았어요?"
+   },
+   {
+    "sentence": "有了好消息，我马上___你。",
+    "answer": "告诉",
+    "accepted_answers": [
+     "告诉",
+     "通知"
+    ],
+    "translation": "좋은 소식이 생기면 바로 알려 줄게."
+   }
+  ],
+  "compose": {
+   "prompt": "회의 시간이 바뀔 수도 있어서 동료에게 부탁하는 상황입니다. '告诉'를 넣어 한 문장을 써 보세요.",
+   "model_answer": "要是时间变了，请告诉我。"
+  }
+ },
+ {
+  "level": "A2",
+  "expression": "按时",
+  "sentences": [
+   {
+    "sentence": "请大家___交作业。",
+    "answer": "按时",
+    "accepted_answers": [
+     "按时",
+     "准时"
+    ],
+    "translation": "여러분, 숙제를 제때 내 주세요."
+   },
+   {
+    "sentence": "医生说要___吃药。",
+    "answer": "按时",
+    "accepted_answers": [
+     "按时",
+     "准时"
+    ],
+    "translation": "의사가 약을 제때 먹어야 한다고 했어요."
+   },
+   {
+    "sentence": "他每天都___上班，从来不迟到。",
+    "answer": "按时",
+    "accepted_answers": [
+     "按时",
+     "准时"
+    ],
+    "translation": "그는 매일 제때 출근하고 절대 지각하지 않아요."
+   },
+   {
+    "sentence": "你能不能___做完这个工作？",
+    "answer": "按时",
+    "accepted_answers": [
+     "按时",
+     "准时"
+    ],
+    "translation": "이 일을 제때 끝낼 수 있어요?"
+   },
+   {
+    "sentence": "工作太多了，我们不能___下班。",
+    "answer": "按时",
+    "accepted_answers": [
+     "按时",
+     "准时"
+    ],
+    "translation": "일이 너무 많아서 우리는 제때 퇴근할 수 없어요."
+   },
+   {
+    "sentence": "孩子不___睡觉，妈妈很生气。",
+    "answer": "按时",
+    "accepted_answers": [
+     "按时",
+     "准时"
+    ],
+    "translation": "아이가 제때 자지 않아서 엄마가 화가 많이 났어요."
+   }
+  ],
+  "compose": {
+   "prompt": "중요한 회의를 앞두고 팀원들에게 늦지 말라고 하는 상황입니다. '按时'를 넣어 한 문장을 써 보세요.",
+   "model_answer": "明天的会很重要，请大家按时到。"
+  }
+ },
+ {
+  "level": "A2",
+  "expression": "毕业",
+  "sentences": [
+   {
+    "sentence": "我明年六月大学___。",
+    "answer": "毕业",
+    "accepted_answers": [
+     "毕业"
+    ],
+    "translation": "저는 내년 6월에 대학을 졸업해요."
+   },
+   {
+    "sentence": "恭喜你___！这是给你的花。",
+    "answer": "毕业",
+    "accepted_answers": [
+     "毕业"
+    ],
+    "translation": "졸업 축하해! 이건 너에게 주는 꽃이야."
+   },
+   {
+    "sentence": "你___以后想做什么工作？",
+    "answer": "毕业",
+    "accepted_answers": [
+     "毕业"
+    ],
+    "translation": "졸업한 후에 무슨 일을 하고 싶어요?"
+   },
+   {
+    "sentence": "姐姐刚___，还没开始上班。",
+    "answer": "毕业",
+    "accepted_answers": [
+     "毕业"
+    ],
+    "translation": "언니는 막 졸업해서 아직 출근하기 전이에요."
+   },
+   {
+    "sentence": "我们___十年了，还常常见面。",
+    "answer": "毕业",
+    "accepted_answers": [
+     "毕业"
+    ],
+    "translation": "우리는 졸업한 지 10년이 됐지만 아직도 자주 만나요."
+   },
+   {
+    "sentence": "离___只有三个月了，他很着急。",
+    "answer": "毕业",
+    "accepted_answers": [
+     "毕业"
+    ],
+    "translation": "졸업까지 석 달밖에 안 남아서 그는 마음이 급해요."
+   }
+  ],
+  "compose": {
+   "prompt": "언제까지 학교를 다녔는지 묻는 동료에게 대답하는 상황입니다. '毕业'를 넣어 한 문장을 써 보세요.",
+   "model_answer": "我是去年二月毕业的。"
+  }
+ },
+ {
+  "level": "A2",
+  "expression": "水平",
+  "sentences": [
+   {
+    "sentence": "他的汉语___很高。",
+    "answer": "水平",
+    "accepted_answers": [
+     "水平"
+    ],
+    "translation": "그는 중국어 수준이 아주 높아요."
+   },
+   {
+    "sentence": "怎么才能提高英语___？",
+    "answer": "水平",
+    "accepted_answers": [
+     "水平",
+     "能力"
+    ],
+    "translation": "어떻게 해야 영어 실력을 높일 수 있을까요?"
+   },
+   {
+    "sentence": "这两个班的___差不多。",
+    "answer": "水平",
+    "accepted_answers": [
+     "水平",
+     "程度"
+    ],
+    "translation": "이 두 반의 수준은 비슷해요."
+   },
+   {
+    "sentence": "我的___不够，看不懂这本书。",
+    "answer": "水平",
+    "accepted_answers": [
+     "水平",
+     "能力"
+    ],
+    "translation": "제 실력이 부족해서 이 책을 이해하지 못해요."
+   },
+   {
+    "sentence": "老师想先了解一下学生的___。",
+    "answer": "水平",
+    "accepted_answers": [
+     "水平",
+     "程度"
+    ],
+    "translation": "선생님은 먼저 학생들의 수준을 알아보고 싶어 하세요."
+   },
+   {
+    "sentence": "你有这么高的___，考试没问题。",
+    "answer": "水平",
+    "accepted_answers": [
+     "水平"
+    ],
+    "translation": "실력이 이렇게 좋으니 시험은 문제없어요."
+   }
+  ],
+  "compose": {
+   "prompt": "중국어 학원에서 어느 반에 들어가고 싶은지 말하는 상황입니다. '水平'을 넣어 한 문장을 써 보세요.",
+   "model_answer": "我的水平不高，想从最容易的班开始学。"
+  }
+ },
+ {
+  "level": "A2",
+  "expression": "负责",
+  "sentences": [
+   {
+    "sentence": "这个工作谁___？",
+    "answer": "负责",
+    "accepted_answers": [
+     "负责",
+     "管"
+    ],
+    "translation": "이 일은 누가 담당해요?"
+   },
+   {
+    "sentence": "出了问题，我来___。",
+    "answer": "负责",
+    "accepted_answers": [
+     "负责"
+    ],
+    "translation": "문제가 생기면 제가 책임지겠습니다."
+   },
+   {
+    "sentence": "我___三个班的汉语课。",
+    "answer": "负责",
+    "accepted_answers": [
+     "负责"
+    ],
+    "translation": "저는 세 반의 중국어 수업을 담당해요."
+   },
+   {
+    "sentence": "小王___买机票，我来找宾馆。",
+    "answer": "负责",
+    "accepted_answers": [
+     "负责"
+    ],
+    "translation": "샤오왕이 비행기표 사는 일을 담당하고 저는 호텔을 찾을게요."
+   },
+   {
+    "sentence": "她在公司___卖新手机。",
+    "answer": "负责",
+    "accepted_answers": [
+     "负责"
+    ],
+    "translation": "그녀는 회사에서 새 휴대폰을 파는 일을 담당해요."
+   },
+   {
+    "sentence": "谁写错了，谁就要___。",
+    "answer": "负责",
+    "accepted_answers": [
+     "负责"
+    ],
+    "translation": "잘못 쓴 사람이 책임져야 해요."
+   }
+  ],
+  "compose": {
+   "prompt": "처음 만난 사람에게 회사에서 맡은 일을 말하는 상황입니다. '负责'를 넣어 한 문장을 써 보세요.",
+   "model_answer": "我负责给客人介绍我们公司。"
+  }
+ },
+ {
+  "level": "A2",
+  "expression": "着急",
+  "sentences": [
+   {
+    "sentence": "别___，我们还有时间。",
+    "answer": "着急",
+    "accepted_answers": [
+     "着急",
+     "急"
+    ],
+    "translation": "조급해하지 마세요. 아직 시간 있어요."
+   },
+   {
+    "sentence": "你为什么这么___？会议三点才开始。",
+    "answer": "着急",
+    "accepted_answers": [
+     "着急",
+     "急"
+    ],
+    "translation": "왜 이렇게 조급해요? 회의는 3시에야 시작해요."
+   },
+   {
+    "sentence": "还没找到工作，他心里很___。",
+    "answer": "着急",
+    "accepted_answers": [
+     "着急",
+     "急"
+    ],
+    "translation": "아직 일자리를 못 구해서 그는 마음이 아주 조급해요."
+   },
+   {
+    "sentence": "___也没用，慢慢来吧。",
+    "answer": "着急",
+    "accepted_answers": [
+     "着急",
+     "急"
+    ],
+    "translation": "조급해해도 소용없으니 천천히 해요."
+   },
+   {
+    "sentence": "看她那么___，我就让她先用电脑了。",
+    "answer": "着急",
+    "accepted_answers": [
+     "着急",
+     "急"
+    ],
+    "translation": "그녀가 너무 조급해 보여서 제가 컴퓨터를 먼저 쓰게 해 줬어요."
+   },
+   {
+    "sentence": "妈妈___地问：“你怎么还没到学校？”",
+    "answer": "着急",
+    "accepted_answers": [
+     "着急",
+     "焦急"
+    ],
+    "translation": "엄마가 조급하게 물으셨어요. \"너 왜 아직도 학교에 도착 안 했니?\""
+   }
+  ],
+  "compose": {
+   "prompt": "회의에 쓸 책을 못 찾고 있는 동료를 도와주는 상황입니다. '着急'를 넣어 한 문장을 써 보세요.",
+   "model_answer": "你别着急，我帮你一起找。"
+  }
+ },
+ {
+  "level": "A2",
+  "expression": "找工作",
+  "sentences": [
+   {
+    "sentence": "我弟弟毕业了，正在___。",
+    "answer": "找工作",
+    "accepted_answers": [
+     "找工作",
+     "求职"
+    ],
+    "translation": "제 남동생은 졸업해서 지금 일자리를 찾고 있어요."
+   },
+   {
+    "sentence": "现在___越来越难了。",
+    "answer": "找工作",
+    "accepted_answers": [
+     "找工作",
+     "求职"
+    ],
+    "translation": "요즘은 일자리 찾기가 점점 어려워지고 있어요."
+   },
+   {
+    "sentence": "她想去上海___。",
+    "answer": "找工作",
+    "accepted_answers": [
+     "找工作",
+     "求职"
+    ],
+    "translation": "그녀는 상하이에 가서 일자리를 찾고 싶어 해요."
+   },
+   {
+    "sentence": "你以前在网上___吗？",
+    "answer": "找工作",
+    "accepted_answers": [
+     "找工作",
+     "求职"
+    ],
+    "translation": "예전에 인터넷으로 일자리를 찾았어요?"
+   },
+   {
+    "sentence": "___的时候，成绩重要吗？",
+    "answer": "找工作",
+    "accepted_answers": [
+     "找工作",
+     "求职"
+    ],
+    "translation": "일자리를 찾을 때 성적이 중요해요?"
+   },
+   {
+    "sentence": "爸爸说别急着___，先好好休息。",
+    "answer": "找工作",
+    "accepted_answers": [
+     "找工作",
+     "求职"
+    ],
+    "translation": "아빠는 서둘러 일자리를 찾지 말고 우선 푹 쉬라고 하셨어요."
+   }
+  ],
+  "compose": {
+   "prompt": "오랜만에 만난 친구에게 요즘 무엇을 하는지 말하는 상황입니다. '找工作'를 넣어 한 문장을 써 보세요.",
+   "model_answer": "我最近在找工作，每天都很忙。"
+  }
+ },
+ {
+  "level": "A2",
+  "expression": "年级",
+  "sentences": [
+   {
+    "sentence": "你今年上几___？",
+    "answer": "年级",
+    "accepted_answers": [
+     "年级"
+    ],
+    "translation": "올해 몇 학년이에요?"
+   },
+   {
+    "sentence": "我儿子上小学二___。",
+    "answer": "年级",
+    "accepted_answers": [
+     "年级"
+    ],
+    "translation": "제 아들은 초등학교 2학년이에요."
+   },
+   {
+    "sentence": "他比我高一个___。",
+    "answer": "年级",
+    "accepted_answers": [
+     "年级"
+    ],
+    "translation": "그는 저보다 한 학년 위예요."
+   },
+   {
+    "sentence": "一___的学生在三楼上课。",
+    "answer": "年级",
+    "accepted_answers": [
+     "年级"
+    ],
+    "translation": "1학년 학생들은 3층에서 수업해요."
+   },
+   {
+    "sentence": "每个___都有自己的篮球队。",
+    "answer": "年级",
+    "accepted_answers": [
+     "年级"
+    ],
+    "translation": "학년마다 농구팀이 있어요."
+   },
+   {
+    "sentence": "到了三___，汉语课就比较难了。",
+    "answer": "年级",
+    "accepted_answers": [
+     "年级"
+    ],
+    "translation": "3학년이 되면 중국어 수업이 꽤 어려워져요."
+   }
+  ],
+  "compose": {
+   "prompt": "여동생이 학생이냐고 묻는 동료에게 대답하는 상황입니다. '年级'를 넣어 한 문장을 써 보세요.",
+   "model_answer": "对，我妹妹是高中三年级的学生。"
+  }
+ },
+ {
+  "level": "A2",
+  "expression": "练习",
+  "sentences": [
+   {
+    "sentence": "我每天___写汉字。",
+    "answer": "练习",
+    "accepted_answers": [
+     "练习",
+     "练"
+    ],
+    "translation": "저는 매일 한자 쓰기를 연습해요."
+   },
+   {
+    "sentence": "想说好汉语，就要多___。",
+    "answer": "练习",
+    "accepted_answers": [
+     "练习",
+     "练"
+    ],
+    "translation": "중국어를 잘하고 싶으면 많이 연습해야 해요."
+   },
+   {
+    "sentence": "我们两个人一起___吧。",
+    "answer": "练习",
+    "accepted_answers": [
+     "练习",
+     "练"
+    ],
+    "translation": "우리 둘이 같이 연습하자."
+   },
+   {
+    "sentence": "她___了一个月才学会。",
+    "answer": "练习",
+    "accepted_answers": [
+     "练习",
+     "练"
+    ],
+    "translation": "그녀는 한 달을 연습하고서야 할 줄 알게 됐어요."
+   },
+   {
+    "sentence": "你明天要在大家面前讲话，___过吗？",
+    "answer": "练习",
+    "accepted_answers": [
+     "练习",
+     "练"
+    ],
+    "translation": "내일 사람들 앞에서 말해야 하는데 연습해 봤어요?"
+   },
+   {
+    "sentence": "没有人跟我___，我只能自己说。",
+    "answer": "练习",
+    "accepted_answers": [
+     "练习",
+     "练"
+    ],
+    "translation": "저와 연습할 사람이 없어서 혼자 말할 수밖에 없어요."
+   }
+  ],
+  "compose": {
+   "prompt": "발음이 좋은 친구에게 비결을 물어보는 상황입니다. '练习'를 넣어 한 문장을 써 보세요.",
+   "model_answer": "你说得真好，每天练习多长时间？"
+  }
+ },
+ {
+  "level": "A2",
+  "expression": "有事",
+  "sentences": [
+   {
+    "sentence": "我明天___，不能去上课。",
+    "answer": "有事",
+    "accepted_answers": [
+     "有事",
+     "有事儿",
+     "有事情"
+    ],
+    "translation": "저는 내일 볼일이 있어서 수업에 못 가요."
+   },
+   {
+    "sentence": "你下班后___吗？一起去吃饭吧。",
+    "answer": "有事",
+    "accepted_answers": [
+     "有事",
+     "有事儿",
+     "有事情"
+    ],
+    "translation": "퇴근 후에 볼일 있어요? 같이 밥 먹으러 가요."
+   },
+   {
+    "sentence": "要是你___，就先走吧。",
+    "answer": "有事",
+    "accepted_answers": [
+     "有事",
+     "有事儿",
+     "有事情"
+    ],
+    "translation": "볼일이 있으면 먼저 가세요."
+   },
+   {
+    "sentence": "我找李老师___，他在吗？",
+    "answer": "有事",
+    "accepted_answers": [
+     "有事",
+     "有事儿"
+    ],
+    "translation": "이 선생님께 볼일이 있는데 계세요?"
+   },
+   {
+    "sentence": "经理今天___，没来公司。",
+    "answer": "有事",
+    "accepted_answers": [
+     "有事",
+     "有事儿",
+     "有事情"
+    ],
+    "translation": "매니저는 오늘 볼일이 있어서 회사에 안 왔어요."
+   },
+   {
+    "sentence": "她说家里___，今天要早点儿回去。",
+    "answer": "有事",
+    "accepted_answers": [
+     "有事",
+     "有事儿",
+     "有事情"
+    ],
+    "translation": "그녀는 집에 일이 있어서 오늘 좀 일찍 들어가야 한대요."
+   }
+  ],
+  "compose": {
+   "prompt": "주말에 같이 공부하자는 친구에게 다른 날을 말하는 상황입니다. '有事'를 넣어 한 문장을 써 보세요.",
+   "model_answer": "对不起，我这周末有事，下周怎么样？"
+  }
+ },
+ {
+  "level": "A2",
+  "expression": "图书馆",
+  "sentences": [
+   {
+    "sentence": "我常常去___借书。",
+    "answer": "图书馆",
+    "accepted_answers": [
+     "图书馆"
+    ],
+    "translation": "저는 자주 도서관에 가서 책을 빌려요."
+   },
+   {
+    "sentence": "学校的___几点关门？",
+    "answer": "图书馆",
+    "accepted_answers": [
+     "图书馆"
+    ],
+    "translation": "학교 도서관은 몇 시에 닫아요?"
+   },
+   {
+    "sentence": "___里要安静，不能大声说话。",
+    "answer": "图书馆",
+    "accepted_answers": [
+     "图书馆"
+    ],
+    "translation": "도서관 안에서는 조용히 해야 하고 큰 소리로 말하면 안 돼요."
+   },
+   {
+    "sentence": "下午没课，我们去___学习吧。",
+    "answer": "图书馆",
+    "accepted_answers": [
+     "图书馆"
+    ],
+    "translation": "오후에 수업이 없으니까 도서관에 가서 공부하자."
+   },
+   {
+    "sentence": "考试前，___里都是学生。",
+    "answer": "图书馆",
+    "accepted_answers": [
+     "图书馆"
+    ],
+    "translation": "시험 전에는 도서관 안이 온통 학생이에요."
+   },
+   {
+    "sentence": "这本书是___的，别在上面写字。",
+    "answer": "图书馆",
+    "accepted_answers": [
+     "图书馆"
+    ],
+    "translation": "이 책은 도서관 거니까 위에 글씨를 쓰지 마."
+   }
+  ],
+  "compose": {
+   "prompt": "책을 어디서 샀냐고 묻는 친구에게 대답하는 상황입니다. '图书馆'을 넣어 한 문장을 써 보세요.",
+   "model_answer": "不是买的，是从图书馆借来的。"
+  }
+ },
+ {
+  "level": "A2",
+  "expression": "讲",
+  "sentences": [
+   {
+    "sentence": "老师，这个题您能再___一遍吗？",
+    "answer": "讲",
+    "accepted_answers": [
+     "讲",
+     "说",
+     "解释"
+    ],
+    "translation": "선생님, 이 문제를 다시 한번 설명해 주실 수 있어요?"
+   },
+   {
+    "sentence": "请用汉语___一下你的想法。",
+    "answer": "讲",
+    "accepted_answers": [
+     "讲",
+     "说",
+     "谈"
+    ],
+    "translation": "당신의 생각을 중국어로 말해 보세요."
+   },
+   {
+    "sentence": "他___得太快，我没记下来。",
+    "answer": "讲",
+    "accepted_answers": [
+     "讲",
+     "说"
+    ],
+    "translation": "그가 너무 빨리 말해서 저는 받아 적지 못했어요."
+   },
+   {
+    "sentence": "经理___了两个小时，大家都累了。",
+    "answer": "讲",
+    "accepted_answers": [
+     "讲",
+     "说"
+    ],
+    "translation": "매니저가 두 시간 동안 말해서 모두 지쳤어요."
+   },
+   {
+    "sentence": "爷爷常常给我们___以前的故事。",
+    "answer": "讲",
+    "accepted_answers": [
+     "讲",
+     "说"
+    ],
+    "translation": "할아버지는 우리에게 자주 옛날이야기를 해 주세요."
+   },
+   {
+    "sentence": "这本书___的是怎么学好外语。",
+    "answer": "讲",
+    "accepted_answers": [
+     "讲",
+     "说"
+    ],
+    "translation": "이 책은 외국어를 잘 배우는 방법을 설명하고 있어요."
+   }
+  ],
+  "compose": {
+   "prompt": "어제 수업에 빠져서 친구에게 도와 달라고 하는 상황입니다. '讲'을 넣어 한 문장을 써 보세요.",
+   "model_answer": "昨天我没来，你给我讲一下吧。"
+  }
+ },
+ {
+  "level": "A2",
+  "expression": "努力",
+  "sentences": [
+   {
+    "sentence": "你已经很___了，别难过。",
+    "answer": "努力",
+    "accepted_answers": [
+     "努力"
+    ],
+    "translation": "넌 이미 많이 노력했어. 슬퍼하지 마."
+   },
+   {
+    "sentence": "他学习很___，成绩也很好。",
+    "answer": "努力",
+    "accepted_answers": [
+     "努力",
+     "用功",
+     "认真",
+     "刻苦"
+    ],
+    "translation": "그는 공부를 아주 열심히 하고 성적도 좋아요."
+   },
+   {
+    "sentence": "只要___，就能学好汉语。",
+    "answer": "努力",
+    "accepted_answers": [
+     "努力"
+    ],
+    "translation": "노력하기만 하면 중국어를 잘 배울 수 있어요."
+   },
+   {
+    "sentence": "谢谢经理，我会更___工作的。",
+    "answer": "努力",
+    "accepted_answers": [
+     "努力",
+     "认真"
+    ],
+    "translation": "감사합니다, 매니저님. 더 열심히 일하겠습니다."
+   },
+   {
+    "sentence": "大家都在___，我也不能休息。",
+    "answer": "努力",
+    "accepted_answers": [
+     "努力"
+    ],
+    "translation": "다들 노력하고 있으니 저도 쉴 수 없어요."
+   },
+   {
+    "sentence": "他不太聪明，但是比别人都___。",
+    "answer": "努力",
+    "accepted_answers": [
+     "努力",
+     "用功",
+     "认真",
+     "勤奋"
+    ],
+    "translation": "그는 그다지 똑똑하지 않지만 누구보다 열심히 해요."
+   }
+  ],
+  "compose": {
+   "prompt": "시험을 앞두고 걱정하는 친구를 응원하는 상황입니다. '努力'를 넣어 한 문장을 써 보세요.",
+   "model_answer": "你这么努力，一定能考好！"
+  }
+ },
+ {
+  "level": "A2",
+  "expression": "考上",
+  "sentences": [
+   {
+    "sentence": "恭喜你___大学！",
+    "answer": "考上",
+    "accepted_answers": [
+     "考上",
+     "考进",
+     "考取"
+    ],
+    "translation": "대학에 합격한 거 축하해!"
+   },
+   {
+    "sentence": "她___了北京的一所大学。",
+    "answer": "考上",
+    "accepted_answers": [
+     "考上",
+     "考进",
+     "考取"
+    ],
+    "translation": "그녀는 베이징의 한 대학에 합격했어요."
+   },
+   {
+    "sentence": "妈妈希望我能___好学校。",
+    "answer": "考上",
+    "accepted_answers": [
+     "考上",
+     "考进",
+     "考取",
+     "进"
+    ],
+    "translation": "엄마는 제가 좋은 학교에 합격하기를 바라세요."
+   },
+   {
+    "sentence": "他考了三次才___。",
+    "answer": "考上",
+    "accepted_answers": [
+     "考上",
+     "考过",
+     "通过",
+     "考取"
+    ],
+    "translation": "그는 세 번 시험을 보고서야 합격했어요."
+   },
+   {
+    "sentence": "要是没___高中，你打算怎么办？",
+    "answer": "考上",
+    "accepted_answers": [
+     "考上",
+     "考进",
+     "考取"
+    ],
+    "translation": "고등학교에 합격하지 못하면 어떻게 할 생각이에요?"
+   },
+   {
+    "sentence": "大学没___，他难过了好几天。",
+    "answer": "考上",
+    "accepted_answers": [
+     "考上"
+    ],
+    "translation": "대학에 합격하지 못해서 그는 며칠 동안 슬퍼했어요."
+   }
+  ],
+  "compose": {
+   "prompt": "친구에게 언니의 기쁜 소식을 전하는 상황입니다. '考上'을 넣어 한 문장을 써 보세요.",
+   "model_answer": "我姐姐考上了她最想去的大学！"
+  }
+ },
+ {
+  "level": "A2",
+  "expression": "名片",
+  "sentences": [
+   {
+    "sentence": "能给我一张您的___吗？",
+    "answer": "名片",
+    "accepted_answers": [
+     "名片"
+    ],
+    "translation": "명함 한 장 주시겠어요?"
+   },
+   {
+    "sentence": "您好，这是我的___，请多关照。",
+    "answer": "名片",
+    "accepted_answers": [
+     "名片"
+    ],
+    "translation": "안녕하세요, 제 명함입니다. 잘 부탁드립니다."
+   },
+   {
+    "sentence": "___上有他的公司地址。",
+    "answer": "名片",
+    "accepted_answers": [
+     "名片"
+    ],
+    "translation": "명함에 그의 회사 주소가 있어요."
+   },
+   {
+    "sentence": "我没带___，给您写个电话吧。",
+    "answer": "名片",
+    "accepted_answers": [
+     "名片"
+    ],
+    "translation": "제가 명함을 안 가져왔으니 전화번호를 적어 드릴게요."
+   },
+   {
+    "sentence": "他第一天上班，还没有___。",
+    "answer": "名片",
+    "accepted_answers": [
+     "名片"
+    ],
+    "translation": "그는 출근 첫날이라 아직 명함이 없어요."
+   },
+   {
+    "sentence": "她把客人的___都放在一个盒子里。",
+    "answer": "名片",
+    "accepted_answers": [
+     "名片"
+    ],
+    "translation": "그녀는 손님들의 명함을 모두 한 상자에 넣어 둬요."
+   }
+  ],
+  "compose": {
+   "prompt": "전화번호를 묻는 손님에게 명함을 건네며 말하는 상황입니다. '名片'을 넣어 한 문장을 써 보세요.",
+   "model_answer": "名片上有我的手机号，您可以给我打电话。"
+  }
+ },
+ {
+  "level": "A2",
+  "expression": "复习",
+  "sentences": [
+   {
+    "sentence": "明天考试，今晚我要___。",
+    "answer": "复习",
+    "accepted_answers": [
+     "复习",
+     "温习"
+    ],
+    "translation": "내일 시험이라 저는 오늘 밤에 복습해야 해요."
+   },
+   {
+    "sentence": "你___到第几课了？",
+    "answer": "复习",
+    "accepted_answers": [
+     "复习",
+     "温习"
+    ],
+    "translation": "몇 과까지 복습했어?"
+   },
+   {
+    "sentence": "这些我都___过三遍了。",
+    "answer": "复习",
+    "accepted_answers": [
+     "复习",
+     "温习"
+    ],
+    "translation": "이건 다 세 번씩 복습했어요."
+   },
+   {
+    "sentence": "我们一起去图书馆___吧。",
+    "answer": "复习",
+    "accepted_answers": [
+     "复习",
+     "温习"
+    ],
+    "translation": "우리 같이 도서관에 가서 복습하자."
+   },
+   {
+    "sentence": "他没___就去考试了，成绩很差。",
+    "answer": "复习",
+    "accepted_answers": [
+     "复习",
+     "温习"
+    ],
+    "translation": "그는 복습하지 않고 시험을 보러 가서 성적이 아주 나빴어요."
+   },
+   {
+    "sentence": "学过的词要常常___，要不然会忘。",
+    "answer": "复习",
+    "accepted_answers": [
+     "复习",
+     "温习"
+    ],
+    "translation": "배운 단어는 자주 복습해야지 안 그러면 잊어버려요."
+   }
+  ],
+  "compose": {
+   "prompt": "영화를 보러 가자는 친구에게 시험공부가 안 끝났다고 말하는 상황입니다. '复习'를 넣어 한 문장을 써 보세요.",
+   "model_answer": "不行，我还没复习完呢。"
+  }
+ },
+ {
+  "level": "B1",
+  "expression": "安排",
+  "sentences": [
+   {
+    "sentence": "你最近时间___得太满了，注意休息。",
+    "answer": "安排",
+    "accepted_answers": [
+     "安排",
+     "排"
+    ],
+    "translation": "요즘 일정을 너무 빡빡하게 짰네요. 휴식에도 신경 쓰세요."
+   },
+   {
+    "sentence": "经理把我的面试___在下周三下午。",
+    "answer": "安排",
+    "accepted_answers": [
+     "安排",
+     "定",
+     "约"
+    ],
+    "translation": "매니저가 제 면접을 다음 주 수요일 오후로 잡았어요."
+   },
+   {
+    "sentence": "这么多工作，你打算怎么___时间？",
+    "answer": "安排",
+    "accepted_answers": [
+     "安排",
+     "分配"
+    ],
+    "translation": "일이 이렇게 많은데 시간을 어떻게 짤 생각이에요?"
+   },
+   {
+    "sentence": "公司___小李去接客户，我留在办公室。",
+    "answer": "安排",
+    "accepted_answers": [
+     "安排",
+     "派",
+     "让",
+     "叫"
+    ],
+    "translation": "회사는 고객을 마중하는 일을 샤오리에게 배정했고, 저는 사무실에 남아요."
+   },
+   {
+    "sentence": "老师还没___好谁跟谁一组。",
+    "answer": "安排",
+    "accepted_answers": [
+     "安排",
+     "分"
+    ],
+    "translation": "선생님은 누가 누구와 한 조인지 아직 배정하지 않으셨어요."
+   },
+   {
+    "sentence": "日程都___好了，你放心去休假吧。",
+    "answer": "安排",
+    "accepted_answers": [
+     "安排",
+     "排"
+    ],
+    "translation": "일정은 다 짜 두었으니 안심하고 휴가 다녀오세요."
+   }
+  ],
+  "compose": {
+   "prompt": "회사를 방문한 고객에게 내일 일정을 설명하는 상황입니다. '安排'를 넣어 한 문장을 써 보세요.",
+   "model_answer": "明天上午我安排了一个会，下午带您参观工厂。"
+  }
+ },
+ {
+  "level": "B1",
+  "expression": "材料",
+  "sentences": [
+   {
+    "sentence": "开会用的___我已经打印好了。",
+    "answer": "材料",
+    "accepted_answers": [
+     "材料",
+     "资料",
+     "文件"
+    ],
+    "translation": "회의에 쓸 자료는 제가 이미 인쇄해 뒀어요."
+   },
+   {
+    "sentence": "这种桌子用的是什么___？",
+    "answer": "材料",
+    "accepted_answers": [
+     "材料"
+    ],
+    "translation": "이런 책상은 어떤 재료를 쓴 거예요?"
+   },
+   {
+    "sentence": "申请奖学金需要准备哪些___？",
+    "answer": "材料",
+    "accepted_answers": [
+     "材料",
+     "资料",
+     "文件"
+    ],
+    "translation": "장학금을 신청하려면 어떤 자료를 준비해야 해요?"
+   },
+   {
+    "sentence": "做实验之前，先检查一下___够不够。",
+    "answer": "材料",
+    "accepted_answers": [
+     "材料"
+    ],
+    "translation": "실험하기 전에 재료가 충분한지 먼저 확인해 보세요."
+   },
+   {
+    "sentence": "您的___不全，请准备好了再来。",
+    "answer": "材料",
+    "accepted_answers": [
+     "材料",
+     "资料",
+     "文件"
+    ],
+    "translation": "자료가 다 갖춰지지 않았으니 준비가 다 되면 다시 와 주세요."
+   },
+   {
+    "sentence": "环保___贵一些，但是对身体好。",
+    "answer": "材料",
+    "accepted_answers": [
+     "材料"
+    ],
+    "translation": "친환경 재료는 조금 비싸지만 몸에 좋아요."
+   }
+  ],
+  "compose": {
+   "prompt": "회의를 앞두고 동료에게 필요한 것을 보내 달라고 하는 상황입니다. '材料'를 넣어 한 문장을 써 보세요.",
+   "model_answer": "请把明天开会的材料发给我。"
+  }
+ },
+ {
+  "level": "B1",
+  "expression": "截止日期",
+  "sentences": [
+   {
+    "sentence": "报名的___是这个月二十号。",
+    "answer": "截止日期",
+    "accepted_answers": [
+     "截止日期",
+     "截止日",
+     "截止时间"
+    ],
+    "translation": "신청 마감일은 이번 달 20일이에요."
+   },
+   {
+    "sentence": "别忘了把___记在日历上。",
+    "answer": "截止日期",
+    "accepted_answers": [
+     "截止日期",
+     "截止日",
+     "截止时间"
+    ],
+    "translation": "마감일을 달력에 적어 두는 걸 잊지 마세요."
+   },
+   {
+    "sentence": "离___只有三天了，得抓紧时间。",
+    "answer": "截止日期",
+    "accepted_answers": [
+     "截止日期",
+     "截止日",
+     "截止时间"
+    ],
+    "translation": "마감일까지 사흘밖에 안 남아서 서둘러야 해요."
+   },
+   {
+    "sentence": "请问，论文的___能不能推迟？",
+    "answer": "截止日期",
+    "accepted_answers": [
+     "截止日期",
+     "截止日",
+     "截止时间"
+    ],
+    "translation": "죄송하지만 논문 마감일을 미룰 수 있을까요?"
+   },
+   {
+    "sentence": "过了___，网站上就不能交作业了。",
+    "answer": "截止日期",
+    "accepted_answers": [
+     "截止日期",
+     "截止日",
+     "截止时间"
+    ],
+    "translation": "마감일이 지나면 사이트에서 과제를 낼 수 없어요."
+   },
+   {
+    "sentence": "他总是等到___的前一天晚上才开始写。",
+    "answer": "截止日期",
+    "accepted_answers": [
+     "截止日期",
+     "截止日"
+    ],
+    "translation": "그는 항상 마감일 전날 밤이 되어서야 쓰기 시작해요."
+   }
+  ],
+  "compose": {
+   "prompt": "교수님께 과제를 언제까지 내야 하는지 묻는 상황입니다. '截止日期'를 넣어 한 문장을 써 보세요.",
+   "model_answer": "老师，这次作业的截止日期是哪天？"
+  }
+ },
+ {
+  "level": "B1",
+  "expression": "尽快",
+  "sentences": [
+   {
+    "sentence": "请您收到邮件后___回复。",
+    "answer": "尽快",
+    "accepted_answers": [
+     "尽快",
+     "尽早"
+    ],
+    "translation": "이메일을 받으시면 되도록 빨리 답장해 주세요."
+   },
+   {
+    "sentence": "我们会___解决这个问题。",
+    "answer": "尽快",
+    "accepted_answers": [
+     "尽快",
+     "尽早"
+    ],
+    "translation": "저희가 이 문제를 되도록 빨리 해결하겠습니다."
+   },
+   {
+    "sentence": "客户希望___看到新产品。",
+    "answer": "尽快",
+    "accepted_answers": [
+     "尽快",
+     "尽早"
+    ],
+    "translation": "고객은 되도록 빨리 신제품을 보고 싶어 해요."
+   },
+   {
+    "sentence": "你最好___把简历发过去，想去的人很多。",
+    "answer": "尽快",
+    "accepted_answers": [
+     "尽快",
+     "尽早"
+    ],
+    "translation": "이력서를 되도록 빨리 보내는 게 좋아요. 가고 싶어 하는 사람이 많거든요."
+   },
+   {
+    "sentence": "他想___适应新的工作环境。",
+    "answer": "尽快",
+    "accepted_answers": [
+     "尽快",
+     "尽早"
+    ],
+    "translation": "그는 새로운 업무 환경에 되도록 빨리 적응하고 싶어 해요."
+   },
+   {
+    "sentence": "身体不舒服的话，就___去医院检查。",
+    "answer": "尽快",
+    "accepted_answers": [
+     "尽快",
+     "尽早"
+    ],
+    "translation": "몸이 안 좋으면 되도록 빨리 병원에 가서 검사를 받으세요."
+   }
+  ],
+  "compose": {
+   "prompt": "사무실 프린터가 고장 나서 수리 업체에 전화하는 상황입니다. '尽快'를 넣어 한 문장을 써 보세요.",
+   "model_answer": "打印机坏了，请尽快派人来修。"
+  }
+ },
+ {
+  "level": "B1",
+  "expression": "熟练",
+  "sentences": [
+   {
+    "sentence": "你开车开得越来越___了。",
+    "answer": "熟练",
+    "accepted_answers": [
+     "熟练"
+    ],
+    "translation": "운전이 점점 능숙해지네요."
+   },
+   {
+    "sentence": "刚开始不___没关系，多做几次就好了。",
+    "answer": "熟练",
+    "accepted_answers": [
+     "熟练"
+    ],
+    "translation": "처음에 능숙하지 않은 건 괜찮아요. 몇 번 더 하면 돼요."
+   },
+   {
+    "sentence": "她能___地使用各种办公软件。",
+    "answer": "熟练",
+    "accepted_answers": [
+     "熟练"
+    ],
+    "translation": "그녀는 각종 사무용 프로그램을 능숙하게 쓸 수 있어요."
+   },
+   {
+    "sentence": "这位老师傅的技术非常___。",
+    "answer": "熟练",
+    "accepted_answers": [
+     "熟练",
+     "娴熟"
+    ],
+    "translation": "이 나이 지긋한 기술자는 솜씨가 아주 능숙해요."
+   },
+   {
+    "sentence": "我们想找一个英语___、会写报告的人。",
+    "answer": "熟练",
+    "accepted_answers": [
+     "熟练"
+    ],
+    "translation": "우리는 영어에 능숙하고 보고서를 쓸 줄 아는 사람을 찾고 싶어요."
+   },
+   {
+    "sentence": "他动作___，几分钟就把电脑修好了。",
+    "answer": "熟练",
+    "accepted_answers": [
+     "熟练",
+     "娴熟"
+    ],
+    "translation": "그는 동작이 능숙해서 몇 분 만에 컴퓨터를 고쳤어요."
+   }
+  ],
+  "compose": {
+   "prompt": "면접에서 컴퓨터로 무엇을 잘할 수 있는지 말하는 상황입니다. '熟练'을 넣어 한 문장을 써 보세요.",
+   "model_answer": "我能熟练地用电脑做表格。"
+  }
+ },
+ {
+  "level": "B1",
+  "expression": "简历",
+  "sentences": [
+   {
+    "sentence": "我把___发到贵公司的邮箱了。",
+    "answer": "简历",
+    "accepted_answers": [
+     "简历",
+     "履历"
+    ],
+    "translation": "귀사 이메일로 이력서를 보냈습니다."
+   },
+   {
+    "sentence": "你的___写得太长了，一页就够。",
+    "answer": "简历",
+    "accepted_answers": [
+     "简历",
+     "履历"
+    ],
+    "translation": "이력서를 너무 길게 썼네요. 한 장이면 충분해요."
+   },
+   {
+    "sentence": "___上的照片要不要换一张？",
+    "answer": "简历",
+    "accepted_answers": [
+     "简历",
+     "履历"
+    ],
+    "translation": "이력서 사진을 바꾸는 게 좋을까요?"
+   },
+   {
+    "sentence": "老板每天要看几十份___。",
+    "answer": "简历",
+    "accepted_answers": [
+     "简历",
+     "履历"
+    ],
+    "translation": "사장님은 매일 이력서를 수십 부씩 봐야 해요."
+   },
+   {
+    "sentence": "请在___里写清楚你的工作经验。",
+    "answer": "简历",
+    "accepted_answers": [
+     "简历",
+     "履历"
+    ],
+    "translation": "이력서에 업무 경험을 분명하게 적어 주세요."
+   },
+   {
+    "sentence": "我投了二十多份___，只有两家公司给我打电话。",
+    "answer": "简历",
+    "accepted_answers": [
+     "简历",
+     "履历"
+    ],
+    "translation": "저는 이력서를 스무 부 넘게 냈는데 전화를 준 회사는 두 곳뿐이에요."
+   }
+  ],
+  "compose": {
+   "prompt": "일자리를 찾는 친구를 도와주겠다고 하는 상황입니다. '简历'를 넣어 한 문장을 써 보세요.",
+   "model_answer": "你把简历发给我，我帮你看看。"
+  }
+ },
+ {
+  "level": "B1",
+  "expression": "沟通",
+  "sentences": [
+   {
+    "sentence": "跟客户___的时候，态度要好。",
+    "answer": "沟通",
+    "accepted_answers": [
+     "沟通",
+     "交流"
+    ],
+    "translation": "고객과 소통할 때는 태도가 좋아야 해요."
+   },
+   {
+    "sentence": "他们俩缺少___，所以经常吵架。",
+    "answer": "沟通",
+    "accepted_answers": [
+     "沟通",
+     "交流"
+    ],
+    "translation": "두 사람은 소통이 부족해서 자주 다퉈요."
+   },
+   {
+    "sentence": "遇到困难，应该及时和老师___。",
+    "answer": "沟通",
+    "accepted_answers": [
+     "沟通",
+     "交流"
+    ],
+    "translation": "어려움이 생기면 바로바로 선생님과 소통해야 해요."
+   },
+   {
+    "sentence": "她很会跟人___，部门里的人都喜欢她。",
+    "answer": "沟通",
+    "accepted_answers": [
+     "沟通",
+     "交流"
+    ],
+    "translation": "그녀는 사람들과 소통을 잘해서 부서 사람들이 모두 좋아해요."
+   },
+   {
+    "sentence": "我们先___一下，再做决定吧。",
+    "answer": "沟通",
+    "accepted_answers": [
+     "沟通",
+     "交流"
+    ],
+    "translation": "우리 먼저 소통해 보고 나서 결정합시다."
+   },
+   {
+    "sentence": "因为语言不同，刚开始___起来特别累。",
+    "answer": "沟通",
+    "accepted_answers": [
+     "沟通",
+     "交流"
+    ],
+    "translation": "언어가 달라서 처음에는 소통하기가 무척 힘들었어요."
+   }
+  ],
+  "compose": {
+   "prompt": "회의에서 팀 분위기를 좋게 만들 방법을 말하는 상황입니다. '沟通'을 넣어 한 문장을 써 보세요.",
+   "model_answer": "我觉得我们应该多沟通，少批评。"
+  }
+ },
+ {
+  "level": "B1",
+  "expression": "提建议",
+  "sentences": [
+   {
+    "sentence": "欢迎大家随时给我们___。",
+    "answer": "提建议",
+    "accepted_answers": [
+     "提建议",
+     "提意见",
+     "提出建议"
+    ],
+    "translation": "언제든지 저희에게 의견을 내 주시기 바랍니다."
+   },
+   {
+    "sentence": "他不太敢给老板___。",
+    "answer": "提建议",
+    "accepted_answers": [
+     "提建议",
+     "提意见",
+     "提出建议"
+    ],
+    "translation": "그는 사장님께 의견을 낼 용기가 별로 없어요."
+   },
+   {
+    "sentence": "开会的时候，新同事也可以___。",
+    "answer": "提建议",
+    "accepted_answers": [
+     "提建议",
+     "提意见",
+     "提出建议"
+    ],
+    "translation": "회의할 때는 새로 온 동료도 의견을 낼 수 있어요."
+   },
+   {
+    "sentence": "经理希望我们多___，少抱怨。",
+    "answer": "提建议",
+    "accepted_answers": [
+     "提建议",
+     "提意见"
+    ],
+    "translation": "매니저는 우리가 의견을 많이 내고 불평은 적게 하기를 바라요."
+   },
+   {
+    "sentence": "___之前，你先了解一下情况吧。",
+    "answer": "提建议",
+    "accepted_answers": [
+     "提建议",
+     "提意见",
+     "提出建议"
+    ],
+    "translation": "의견을 내기 전에 먼저 상황을 알아보세요."
+   },
+   {
+    "sentence": "我只是___，最后还是你自己决定。",
+    "answer": "提建议",
+    "accepted_answers": [
+     "提建议",
+     "提出建议"
+    ],
+    "translation": "저는 제안만 하는 것이고 결국은 본인이 결정하는 거예요."
+   }
+  ],
+  "compose": {
+   "prompt": "수업이 너무 빨라서 반 친구들이 선생님께 말씀드리려는 상황입니다. '提建议'를 넣어 한 문장을 써 보세요.",
+   "model_answer": "我们想给老师提建议，请他讲慢一点儿。"
+  }
+ },
+ {
+  "level": "B1",
+  "expression": "任务",
+  "sentences": [
+   {
+    "sentence": "这个星期的___我都完成了。",
+    "answer": "任务",
+    "accepted_answers": [
+     "任务",
+     "工作"
+    ],
+    "translation": "이번 주에 맡은 일은 제가 다 끝냈어요."
+   },
+   {
+    "sentence": "你今天的___是给客人带路。",
+    "answer": "任务",
+    "accepted_answers": [
+     "任务",
+     "工作"
+    ],
+    "translation": "오늘 당신의 임무는 손님에게 길을 안내하는 거예요."
+   },
+   {
+    "sentence": "经理给每个人都分配了___。",
+    "answer": "任务",
+    "accepted_answers": [
+     "任务",
+     "工作"
+    ],
+    "translation": "매니저가 모든 사람에게 임무를 나눠 줬어요."
+   },
+   {
+    "sentence": "时间紧，___重，大家辛苦了。",
+    "answer": "任务",
+    "accepted_answers": [
+     "任务",
+     "工作"
+    ],
+    "translation": "시간은 빠듯하고 맡은 일은 많은데 모두 고생하셨어요."
+   },
+   {
+    "sentence": "没想到他一个人就接下了这么难的___。",
+    "answer": "任务",
+    "accepted_answers": [
+     "任务",
+     "工作"
+    ],
+    "translation": "그가 이렇게 어려운 임무를 혼자 맡을 줄은 몰랐어요."
+   },
+   {
+    "sentence": "对学生来说，学习是最主要的___。",
+    "answer": "任务",
+    "accepted_answers": [
+     "任务"
+    ],
+    "translation": "학생에게는 공부가 가장 주된 임무예요."
+   }
+  ],
+  "compose": {
+   "prompt": "첫 출근한 신입 사원에게 할 일을 알려 주는 상황입니다. '任务'를 넣어 한 문장을 써 보세요.",
+   "model_answer": "你的第一个任务是整理这些材料。"
+  }
+ },
+ {
+  "level": "B1",
+  "expression": "修改",
+  "sentences": [
+   {
+    "sentence": "你觉得这个计划哪里需要___？",
+    "answer": "修改",
+    "accepted_answers": [
+     "修改",
+     "改"
+    ],
+    "translation": "이 계획에서 어디를 고쳐야 한다고 생각해요?"
+   },
+   {
+    "sentence": "这份报告还要___一下才能交。",
+    "answer": "修改",
+    "accepted_answers": [
+     "修改",
+     "改"
+    ],
+    "translation": "이 보고서는 조금 더 고쳐야 낼 수 있어요."
+   },
+   {
+    "sentence": "老师帮我___了作文里的错误。",
+    "answer": "修改",
+    "accepted_answers": [
+     "修改",
+     "改",
+     "改正",
+     "纠正"
+    ],
+    "translation": "선생님이 제 작문에서 틀린 부분을 고쳐 주셨어요."
+   },
+   {
+    "sentence": "请把___过的文件重新发给大家。",
+    "answer": "修改",
+    "accepted_answers": [
+     "修改",
+     "改"
+    ],
+    "translation": "수정한 파일을 모두에게 다시 보내 주세요."
+   },
+   {
+    "sentence": "合同___了三次，客户才满意。",
+    "answer": "修改",
+    "accepted_answers": [
+     "修改",
+     "改"
+    ],
+    "translation": "계약서를 세 번 고치고서야 고객이 만족했어요."
+   },
+   {
+    "sentence": "时间不够了，来不及___了。",
+    "answer": "修改",
+    "accepted_answers": [
+     "修改",
+     "改"
+    ],
+    "translation": "시간이 부족해서 고칠 겨를이 없어요."
+   }
+  ],
+  "compose": {
+   "prompt": "동료가 만든 발표 자료의 제목이 너무 길다고 말하는 상황입니다. '修改'를 넣어 한 문장을 써 보세요.",
+   "model_answer": "标题太长了，我们修改一下吧。"
+  }
+ },
+ {
+  "level": "B1",
+  "expression": "出色",
+  "sentences": [
+   {
+    "sentence": "你这次的报告写得很___。",
+    "answer": "出色",
+    "accepted_answers": [
+     "出色",
+     "优秀",
+     "棒"
+    ],
+    "translation": "이번 보고서는 아주 뛰어나네요."
+   },
+   {
+    "sentence": "___的老师不一定都很严格。",
+    "answer": "出色",
+    "accepted_answers": [
+     "出色",
+     "优秀"
+    ],
+    "translation": "뛰어난 선생님이라고 해서 모두 엄격한 것은 아니에요."
+   },
+   {
+    "sentence": "她在比赛中的表现非常___。",
+    "answer": "出色",
+    "accepted_answers": [
+     "出色",
+     "优秀",
+     "精彩"
+    ],
+    "translation": "대회에서 그녀의 활약은 아주 뛰어났어요."
+   },
+   {
+    "sentence": "她___地解决了这个难题，很快就当上了经理。",
+    "answer": "出色",
+    "accepted_answers": [
+     "出色"
+    ],
+    "translation": "그녀는 이 어려운 문제를 뛰어나게 해결해서 금세 매니저가 됐어요."
+   },
+   {
+    "sentence": "小张___地完成了公司交给他的工作。",
+    "answer": "出色",
+    "accepted_answers": [
+     "出色"
+    ],
+    "translation": "샤오장은 회사가 맡긴 일을 뛰어나게 해냈어요."
+   },
+   {
+    "sentence": "没有___的团队，就没有今天的成绩。",
+    "answer": "出色",
+    "accepted_answers": [
+     "出色",
+     "优秀"
+    ],
+    "translation": "뛰어난 팀이 없었다면 오늘의 성과도 없었을 거예요."
+   }
+  ],
+  "compose": {
+   "prompt": "발표를 막 끝낸 후배를 칭찬하는 상황입니다. '出色'를 넣어 한 문장을 써 보세요.",
+   "model_answer": "你今天讲得特别出色，大家都很佩服你。"
+  }
+ },
+ {
+  "level": "B1",
+  "expression": "做笔记",
+  "sentences": [
+   {
+    "sentence": "她上课时一直认真___。",
+    "answer": "做笔记",
+    "accepted_answers": [
+     "做笔记",
+     "记笔记"
+    ],
+    "translation": "그녀는 수업 시간에 내내 열심히 필기해요."
+   },
+   {
+    "sentence": "开会时，他喜欢用电脑___。",
+    "answer": "做笔记",
+    "accepted_answers": [
+     "做笔记",
+     "记笔记"
+    ],
+    "translation": "회의할 때 그는 컴퓨터로 필기하는 걸 좋아해요."
+   },
+   {
+    "sentence": "___的时候，不用把每句话都写下来。",
+    "answer": "做笔记",
+    "accepted_answers": [
+     "做笔记",
+     "记笔记"
+    ],
+    "translation": "필기할 때 모든 말을 다 적을 필요는 없어요."
+   },
+   {
+    "sentence": "把本子借我看看吧，我昨天忘了___。",
+    "answer": "做笔记",
+    "accepted_answers": [
+     "做笔记",
+     "记笔记"
+    ],
+    "translation": "공책 좀 보여 줘. 나 어제 필기하는 걸 깜빡했어."
+   },
+   {
+    "sentence": "光听不___，过几天就全忘了。",
+    "answer": "做笔记",
+    "accepted_answers": [
+     "做笔记",
+     "记笔记"
+    ],
+    "translation": "듣기만 하고 필기를 안 하면 며칠 뒤에는 다 잊어버려요."
+   },
+   {
+    "sentence": "边看书边___，对理解很有帮助。",
+    "answer": "做笔记",
+    "accepted_answers": [
+     "做笔记",
+     "记笔记"
+    ],
+    "translation": "책을 보면서 필기하면 이해하는 데 큰 도움이 돼요."
+   }
+  ],
+  "compose": {
+   "prompt": "강연에 늦게 와서 앞부분을 놓친 친구를 안심시키는 상황입니다. '做笔记'를 넣어 한 문장을 써 보세요.",
+   "model_answer": "别担心，我做笔记了，等会儿给你看。"
+  }
+ },
+ {
+  "level": "B1",
+  "expression": "应聘",
+  "sentences": [
+   {
+    "sentence": "你为什么来我们公司___？",
+    "answer": "应聘",
+    "accepted_answers": [
+     "应聘",
+     "求职"
+    ],
+    "translation": "왜 저희 회사에 지원하셨나요?"
+   },
+   {
+    "sentence": "您好，我是来___导游的。",
+    "answer": "应聘",
+    "accepted_answers": [
+     "应聘"
+    ],
+    "translation": "안녕하세요, 가이드 자리에 지원하러 왔습니다."
+   },
+   {
+    "sentence": "他___了三家公司，都没有消息。",
+    "answer": "应聘",
+    "accepted_answers": [
+     "应聘",
+     "申请"
+    ],
+    "translation": "그는 회사 세 곳에 지원했는데 모두 소식이 없어요."
+   },
+   {
+    "sentence": "___这个职位需要会两门外语。",
+    "answer": "应聘",
+    "accepted_answers": [
+     "应聘",
+     "申请"
+    ],
+    "translation": "이 자리에 지원하려면 외국어를 두 가지 할 줄 알아야 해요."
+   },
+   {
+    "sentence": "她想___这家医院的护士职位。",
+    "answer": "应聘",
+    "accepted_answers": [
+     "应聘",
+     "申请"
+    ],
+    "translation": "그녀는 이 병원의 간호사 자리에 지원하고 싶어 해요."
+   },
+   {
+    "sentence": "今天来___的人特别多，门口排起了队。",
+    "answer": "应聘",
+    "accepted_answers": [
+     "应聘",
+     "求职"
+    ],
+    "translation": "오늘은 지원하러 온 사람이 유난히 많아서 입구에 줄이 생겼어요."
+   }
+  ],
+  "compose": {
+   "prompt": "친구에게 어떤 일에 지원하고 싶은지 말하는 상황입니다. '应聘'을 넣어 한 문장을 써 보세요.",
+   "model_answer": "我打算应聘那家报社的记者。"
+  }
+ },
+ {
+  "level": "B1",
+  "expression": "专业",
+  "sentences": [
+   {
+    "sentence": "你大学学的是什么___？",
+    "answer": "专业",
+    "accepted_answers": [
+     "专业"
+    ],
+    "translation": "대학에서 어떤 전공을 공부했어요?"
+   },
+   {
+    "sentence": "我的___是中国历史。",
+    "answer": "专业",
+    "accepted_answers": [
+     "专业"
+    ],
+    "translation": "제 전공은 중국 역사예요."
+   },
+   {
+    "sentence": "他找的工作跟___没什么关系。",
+    "answer": "专业",
+    "accepted_answers": [
+     "专业"
+    ],
+    "translation": "그가 구한 일은 전공과 별로 관계가 없어요."
+   },
+   {
+    "sentence": "上了一年以后，她决定换___。",
+    "answer": "专业",
+    "accepted_answers": [
+     "专业"
+    ],
+    "translation": "1년을 다닌 뒤 그녀는 전공을 바꾸기로 했어요."
+   },
+   {
+    "sentence": "选___的时候，要考虑自己的兴趣。",
+    "answer": "专业",
+    "accepted_answers": [
+     "专业"
+    ],
+    "translation": "전공을 고를 때는 자기의 흥미를 고려해야 해요."
+   },
+   {
+    "sentence": "计算机___的学生越来越多了。",
+    "answer": "专业",
+    "accepted_answers": [
+     "专业"
+    ],
+    "translation": "컴퓨터 전공 학생이 점점 많아지고 있어요."
+   }
+  ],
+  "compose": {
+   "prompt": "대학에 들어갈 동생에게 조언하는 상황입니다. '专业'를 넣어 한 문장을 써 보세요.",
+   "model_answer": "别只看工资，选你喜欢的专业吧。"
+  }
+ },
+ {
+  "level": "B1",
+  "expression": "跳槽",
+  "sentences": [
+   {
+    "sentence": "听说小李要___，是真的吗？",
+    "answer": "跳槽",
+    "accepted_answers": [
+     "跳槽",
+     "换工作"
+    ],
+    "translation": "샤오리가 이직한다던데 정말이에요?"
+   },
+   {
+    "sentence": "他上个月___到一家外国公司了。",
+    "answer": "跳槽",
+    "accepted_answers": [
+     "跳槽"
+    ],
+    "translation": "그는 지난달에 외국 회사로 이직했어요."
+   },
+   {
+    "sentence": "工资太低，很多年轻人都想___。",
+    "answer": "跳槽",
+    "accepted_answers": [
+     "跳槽",
+     "换工作"
+    ],
+    "translation": "월급이 너무 적어서 많은 젊은이가 이직하고 싶어 해요."
+   },
+   {
+    "sentence": "我在这儿干得很开心，没想过___。",
+    "answer": "跳槽",
+    "accepted_answers": [
+     "跳槽",
+     "换工作"
+    ],
+    "translation": "저는 여기서 즐겁게 일하고 있어서 이직은 생각해 본 적이 없어요."
+   },
+   {
+    "sentence": "___之前，最好先了解一下新公司的情况。",
+    "answer": "跳槽",
+    "accepted_answers": [
+     "跳槽",
+     "换工作"
+    ],
+    "translation": "이직하기 전에 새 회사의 상황을 먼저 알아보는 게 좋아요."
+   },
+   {
+    "sentence": "两年___了三次，这样的简历不太好看。",
+    "answer": "跳槽",
+    "accepted_answers": [
+     "跳槽"
+    ],
+    "translation": "2년에 세 번 이직했다니, 이런 이력서는 별로 좋아 보이지 않아요."
+   }
+  ],
+  "compose": {
+   "prompt": "지금 회사에서 발전이 없다고 고민하는 친구에게 조언하는 상황입니다. '跳槽'를 넣어 한 문장을 써 보세요.",
+   "model_answer": "如果在这儿没有发展，你就跳槽吧。"
+  }
+ },
+ {
+  "level": "B1",
+  "expression": "亲自",
+  "sentences": [
+   {
+    "sentence": "这么小的事，不用您___跑一趟。",
+    "answer": "亲自",
+    "accepted_answers": [
+     "亲自"
+    ],
+    "translation": "이런 작은 일로 직접 오실 필요 없어요."
+   },
+   {
+    "sentence": "校长___给每个毕业生送了礼物。",
+    "answer": "亲自",
+    "accepted_answers": [
+     "亲自",
+     "亲手"
+    ],
+    "translation": "교장 선생님이 모든 졸업생에게 직접 선물을 주셨어요."
+   },
+   {
+    "sentence": "这道菜是经理___做的，快尝尝。",
+    "answer": "亲自",
+    "accepted_answers": [
+     "亲自",
+     "亲手"
+    ],
+    "translation": "이 요리는 매니저님이 직접 만드신 거예요. 어서 드셔 보세요."
+   },
+   {
+    "sentence": "老板每天都___检查产品的质量。",
+    "answer": "亲自",
+    "accepted_answers": [
+     "亲自",
+     "自己"
+    ],
+    "translation": "사장님은 매일 직접 제품의 품질을 점검하세요."
+   },
+   {
+    "sentence": "你最好___跟他解释，别让别人说。",
+    "answer": "亲自",
+    "accepted_answers": [
+     "亲自",
+     "自己",
+     "当面"
+    ],
+    "translation": "다른 사람을 시키지 말고 직접 그에게 설명하는 게 좋아요."
+   },
+   {
+    "sentence": "他___打电话来道歉，我就不生气了。",
+    "answer": "亲自",
+    "accepted_answers": [
+     "亲自",
+     "自己"
+    ],
+    "translation": "그가 직접 전화해서 사과하니까 화가 풀렸어요."
+   }
+  ],
+  "compose": {
+   "prompt": "내일 방문할 중요한 고객에게 누가 맞이하는지 알려 주는 상황입니다. '亲自'를 넣어 한 문장을 써 보세요.",
+   "model_answer": "明天我们老板会亲自去机场接您。"
+  }
+ },
+ {
+  "level": "B1",
+  "expression": "汇报",
+  "sentences": [
+   {
+    "sentence": "每周五我们要向经理___工作。",
+    "answer": "汇报",
+    "accepted_answers": [
+     "汇报",
+     "报告"
+    ],
+    "translation": "매주 금요일에 우리는 매니저에게 업무를 보고해야 해요."
+   },
+   {
+    "sentence": "下午轮到你___了，准备好了吗？",
+    "answer": "汇报",
+    "accepted_answers": [
+     "汇报",
+     "报告"
+    ],
+    "translation": "오후에 네가 보고할 차례야. 준비됐어?"
+   },
+   {
+    "sentence": "有什么新情况，请马上向我___。",
+    "answer": "汇报",
+    "accepted_answers": [
+     "汇报",
+     "报告"
+    ],
+    "translation": "새로운 상황이 생기면 바로 저에게 보고해 주세요."
+   },
+   {
+    "sentence": "这件事你___给总公司了吗？",
+    "answer": "汇报",
+    "accepted_answers": [
+     "汇报",
+     "报告",
+     "上报"
+    ],
+    "translation": "이 일을 본사에 보고했어요?"
+   },
+   {
+    "sentence": "他用十分钟___了调查结果。",
+    "answer": "汇报",
+    "accepted_answers": [
+     "汇报",
+     "报告"
+    ],
+    "translation": "그는 10분 동안 조사 결과를 보고했어요."
+   },
+   {
+    "sentence": "她没___清楚，经理又问了一遍。",
+    "answer": "汇报",
+    "accepted_answers": [
+     "汇报",
+     "报告"
+    ],
+    "translation": "그녀가 분명하게 보고하지 않아서 매니저가 다시 한번 물었어요."
+   }
+  ],
+  "compose": {
+   "prompt": "출장에서 돌아와 매니저에게 말을 꺼내는 상황입니다. '汇报'를 넣어 한 문장을 써 보세요.",
+   "model_answer": "经理，我想向您汇报一下这次出差的情况。"
+  }
+ },
+ {
+  "level": "B1",
+  "expression": "附件",
+  "sentences": [
+   {
+    "sentence": "会议材料请看___。",
+    "answer": "附件",
+    "accepted_answers": [
+     "附件"
+    ],
+    "translation": "회의 자료는 첨부 파일을 봐 주세요."
+   },
+   {
+    "sentence": "这个___怎么打不开？",
+    "answer": "附件",
+    "accepted_answers": [
+     "附件"
+    ],
+    "translation": "이 첨부 파일은 왜 안 열리죠?"
+   },
+   {
+    "sentence": "我把照片放在___里了。",
+    "answer": "附件",
+    "accepted_answers": [
+     "附件"
+    ],
+    "translation": "사진은 첨부 파일에 넣어 뒀어요."
+   },
+   {
+    "sentence": "您的邮件里没有___，请再发一次。",
+    "answer": "附件",
+    "accepted_answers": [
+     "附件"
+    ],
+    "translation": "보내신 이메일에 첨부 파일이 없습니다. 다시 보내 주세요."
+   },
+   {
+    "sentence": "___太大，邮件发不出去。",
+    "answer": "附件",
+    "accepted_answers": [
+     "附件"
+    ],
+    "translation": "첨부 파일이 너무 커서 이메일이 안 보내져요."
+   },
+   {
+    "sentence": "不认识的人发来的___，千万别打开。",
+    "answer": "附件",
+    "accepted_answers": [
+     "附件"
+    ],
+    "translation": "모르는 사람이 보낸 첨부 파일은 절대 열지 마세요."
+   }
+  ],
+  "compose": {
+   "prompt": "지원하는 회사에 이력서를 보내며 이메일을 쓰는 상황입니다. '附件'을 넣어 한 문장을 써 보세요.",
+   "model_answer": "附件是我的简历，请您查收。"
+  }
+ },
+ {
+  "level": "B1",
+  "expression": "走神儿",
+  "sentences": [
+   {
+    "sentence": "你又___了，在想什么呢？",
+    "answer": "走神儿",
+    "accepted_answers": [
+     "走神儿",
+     "走神",
+     "分心"
+    ],
+    "translation": "너 또 딴생각했구나. 무슨 생각 해?"
+   },
+   {
+    "sentence": "上课别___，老师在看你呢。",
+    "answer": "走神儿",
+    "accepted_answers": [
+     "走神儿",
+     "走神",
+     "分心",
+     "开小差"
+    ],
+    "translation": "수업 시간에 딴생각하지 마. 선생님이 보고 계셔."
+   },
+   {
+    "sentence": "对不起，我刚才___了，你说什么？",
+    "answer": "走神儿",
+    "accepted_answers": [
+     "走神儿",
+     "走神",
+     "分心"
+    ],
+    "translation": "미안해요, 제가 방금 딴생각을 했어요. 뭐라고 했어요?"
+   },
+   {
+    "sentence": "开车的时候___非常危险。",
+    "answer": "走神儿",
+    "accepted_answers": [
+     "走神儿",
+     "走神",
+     "分心"
+    ],
+    "translation": "운전할 때 딴생각하면 아주 위험해요."
+   },
+   {
+    "sentence": "会开得太长，好几个人都___了。",
+    "answer": "走神儿",
+    "accepted_answers": [
+     "走神儿",
+     "走神",
+     "分心"
+    ],
+    "translation": "회의가 너무 길어서 여러 명이 딴생각을 했어요."
+   },
+   {
+    "sentence": "昨晚没睡好，今天工作时总是___。",
+    "answer": "走神儿",
+    "accepted_answers": [
+     "走神儿",
+     "走神",
+     "分心"
+    ],
+    "translation": "어젯밤에 잠을 잘 못 자서 오늘 일할 때 자꾸 딴생각을 해요."
+   }
+  ],
+  "compose": {
+   "prompt": "공부에 집중을 못 하는 이유를 친구에게 말하는 상황입니다. '走神儿'을 넣어 한 문장을 써 보세요.",
+   "model_answer": "手机一响，我就走神儿。"
+  }
+ },
+ {
+  "level": "B1",
+  "expression": "总结",
+  "sentences": [
+   {
+    "sentence": "会议快结束了，谁来___一下？",
+    "answer": "总结",
+    "accepted_answers": [
+     "总结"
+    ],
+    "translation": "회의가 곧 끝나는데 누가 총정리해 주실래요?"
+   },
+   {
+    "sentence": "老师最后___了这节课的重点。",
+    "answer": "总结",
+    "accepted_answers": [
+     "总结",
+     "归纳",
+     "概括"
+    ],
+    "translation": "선생님은 마지막에 이 수업의 핵심을 총정리해 주셨어요."
+   },
+   {
+    "sentence": "失败了没关系，但是要学会___教训。",
+    "answer": "总结",
+    "accepted_answers": [
+     "总结"
+    ],
+    "translation": "실패해도 괜찮지만 교훈을 정리할 줄 알아야 해요."
+   },
+   {
+    "sentence": "年底了，该___一下今年的工作了。",
+    "answer": "总结",
+    "accepted_answers": [
+     "总结"
+    ],
+    "translation": "연말이니 올해 업무를 총정리할 때가 됐어요."
+   },
+   {
+    "sentence": "每次考完试，我都会___自己的错误。",
+    "answer": "总结",
+    "accepted_answers": [
+     "总结",
+     "整理"
+    ],
+    "translation": "시험을 보고 나면 저는 매번 제가 틀린 것을 총정리해요."
+   },
+   {
+    "sentence": "他把客户的意见___成了五条。",
+    "answer": "总结",
+    "accepted_answers": [
+     "总结",
+     "归纳",
+     "概括",
+     "整理"
+    ],
+    "translation": "그는 고객의 의견을 다섯 가지로 정리했어요."
+   }
+  ],
+  "compose": {
+   "prompt": "프로젝트가 끝난 뒤 팀원들에게 배운 점을 돌아보자고 하는 상황입니다. '总结'를 넣어 한 문장을 써 보세요.",
+   "model_answer": "工作结束了，我们一起总结一下经验吧。"
+  }
+ },
+ {
+  "level": "B1",
+  "expression": "灵活",
+  "sentences": [
+   {
+    "sentence": "我们公司的上班时间很___。",
+    "answer": "灵活",
+    "accepted_answers": [
+     "灵活"
+    ],
+    "translation": "우리 회사는 출근 시간이 아주 유연해요."
+   },
+   {
+    "sentence": "情况变了，你要___处理。",
+    "answer": "灵活",
+    "accepted_answers": [
+     "灵活"
+    ],
+    "translation": "상황이 바뀌었으니 융통성 있게 처리해야 해요."
+   },
+   {
+    "sentence": "她想问题很___，总能找到好办法。",
+    "answer": "灵活",
+    "accepted_answers": [
+     "灵活"
+    ],
+    "translation": "그녀는 유연하게 생각해서 늘 좋은 방법을 찾아내요."
+   },
+   {
+    "sentence": "这个计划不够___，没有考虑天气。",
+    "answer": "灵活",
+    "accepted_answers": [
+     "灵活"
+    ],
+    "translation": "이 계획은 융통성이 부족해요. 날씨를 고려하지 않았어요."
+   },
+   {
+    "sentence": "学过的语法要___使用，不能死记。",
+    "answer": "灵活",
+    "accepted_answers": [
+     "灵活"
+    ],
+    "translation": "배운 문법은 무조건 외우지 말고 유연하게 써야 해요."
+   },
+   {
+    "sentence": "付款方式很___，可以一次付，也可以分几次付。",
+    "answer": "灵活",
+    "accepted_answers": [
+     "灵活"
+    ],
+    "translation": "결제 방식이 유연해서 한 번에 낼 수도 있고 몇 번에 나눠 낼 수도 있어요."
+   }
+  ],
+  "compose": {
+   "prompt": "친구에게 지금 하는 일의 좋은 점을 말하는 상황입니다. '灵活'를 넣어 한 문장을 써 보세요.",
+   "model_answer": "这份工作时间灵活，还可以在家办公。"
+  }
+ },
+ {
+  "level": "B1",
+  "expression": "工资",
+  "sentences": [
+   {
+    "sentence": "公司每个月十号发___。",
+    "answer": "工资",
+    "accepted_answers": [
+     "工资",
+     "薪水",
+     "薪资"
+    ],
+    "translation": "회사는 매달 10일에 월급을 줘요."
+   },
+   {
+    "sentence": "面试的时候可以问___吗？",
+    "answer": "工资",
+    "accepted_answers": [
+     "工资",
+     "薪水",
+     "薪资"
+    ],
+    "translation": "면접 때 월급을 물어봐도 돼요?"
+   },
+   {
+    "sentence": "这个城市的最低___是多少？",
+    "answer": "工资",
+    "accepted_answers": [
+     "工资",
+     "薪资"
+    ],
+    "translation": "이 도시의 최저 임금은 얼마예요?"
+   },
+   {
+    "sentence": "他每个月把一半___存起来。",
+    "answer": "工资",
+    "accepted_answers": [
+     "工资",
+     "薪水",
+     "薪资"
+    ],
+    "translation": "그는 매달 월급의 절반을 저축해요."
+   },
+   {
+    "sentence": "这是你这个月的___条，请看一下对不对。",
+    "answer": "工资",
+    "accepted_answers": [
+     "工资",
+     "薪资"
+    ],
+    "translation": "이건 이번 달 월급 명세서예요. 맞는지 한번 봐 주세요."
+   },
+   {
+    "sentence": "___不是最重要的，我更看重发展机会。",
+    "answer": "工资",
+    "accepted_answers": [
+     "工资",
+     "薪水",
+     "薪资"
+    ],
+    "translation": "월급이 가장 중요한 건 아니에요. 저는 발전 기회를 더 중요하게 봐요."
+   }
+  ],
+  "compose": {
+   "prompt": "첫 월급을 받으면 무엇을 할지 말하는 상황입니다. '工资'를 넣어 한 문장을 써 보세요.",
+   "model_answer": "我想用第一个月的工资给父母买礼物。"
+  }
+ },
+ {
+  "level": "B1",
+  "expression": "熟能生巧",
+  "sentences": [
+   {
+    "sentence": "___，你多练几次就会了。",
+    "answer": "熟能生巧",
+    "accepted_answers": [
+     "熟能生巧"
+    ],
+    "translation": "자꾸 하다 보면 요령이 생기는 법이에요. 몇 번 더 연습하면 할 수 있을 거예요."
+   },
+   {
+    "sentence": "打字也是___，我现在不用看键盘了。",
+    "answer": "熟能生巧",
+    "accepted_answers": [
+     "熟能生巧"
+    ],
+    "translation": "타자도 손에 익으면 요령이 생겨요. 저는 이제 자판을 안 봐도 돼요."
+   },
+   {
+    "sentence": "老师说学外语没有别的办法，就是___。",
+    "answer": "熟能生巧",
+    "accepted_answers": [
+     "熟能生巧"
+    ],
+    "translation": "선생님은 외국어 공부에 별다른 방법은 없고, 계속하다 보면 익숙해져서 요령이 생긴다고 하셨어요."
+   },
+   {
+    "sentence": "她一分钟能包十个饺子，真是___啊！",
+    "answer": "熟能生巧",
+    "accepted_answers": [
+     "熟能生巧"
+    ],
+    "translation": "그녀는 1분에 만두를 열 개나 빚어요. 역시 많이 하면 손에 익어서 요령이 생기네요!"
+   },
+   {
+    "sentence": "你问我为什么做得这么快？___嘛！",
+    "answer": "熟能生巧",
+    "accepted_answers": [
+     "熟能生巧"
+    ],
+    "translation": "왜 이렇게 빨리하냐고요? 많이 하다 보면 요령이 생기잖아요!"
+   },
+   {
+    "sentence": "他相信___，每天都做十道数学题。",
+    "answer": "熟能生巧",
+    "accepted_answers": [
+     "熟能生巧"
+    ],
+    "translation": "그는 꾸준히 하다 보면 요령이 붙는다고 믿고 매일 수학 문제를 열 개씩 풀어요."
+   }
+  ],
+  "compose": {
+   "prompt": "일이 느려서 걱정하는 신입 동료를 격려하는 상황입니다. '熟能生巧'를 넣어 한 문장을 써 보세요.",
+   "model_answer": "刚开始都慢，熟能生巧，别着急。"
+  }
+ },
+ {
+  "level": "B1",
+  "expression": "辞职",
+  "sentences": [
+   {
+    "sentence": "你真的要___吗？再考虑考虑吧。",
+    "answer": "辞职",
+    "accepted_answers": [
+     "辞职",
+     "离职"
+    ],
+    "translation": "정말 사직할 거예요? 좀 더 생각해 보세요."
+   },
+   {
+    "sentence": "他上个月___了，打算自己开店。",
+    "answer": "辞职",
+    "accepted_answers": [
+     "辞职",
+     "离职"
+    ],
+    "translation": "그는 지난달에 사직했고 직접 가게를 열 생각이에요."
+   },
+   {
+    "sentence": "___的话，要提前一个月告诉公司。",
+    "answer": "辞职",
+    "accepted_answers": [
+     "辞职",
+     "离职"
+    ],
+    "translation": "사직하려면 한 달 전에 회사에 알려야 해요."
+   },
+   {
+    "sentence": "听说我想___，家里人都不同意。",
+    "answer": "辞职",
+    "accepted_answers": [
+     "辞职",
+     "离职"
+    ],
+    "translation": "제가 사직하고 싶어 한다는 말을 듣고 가족들이 모두 반대했어요."
+   },
+   {
+    "sentence": "因为身体不好，她只好___回家休息。",
+    "answer": "辞职",
+    "accepted_answers": [
+     "辞职",
+     "离职"
+    ],
+    "translation": "건강이 안 좋아서 그녀는 사직하고 집에서 쉴 수밖에 없었어요."
+   },
+   {
+    "sentence": "老张___以后，他的工作谁来做？",
+    "answer": "辞职",
+    "accepted_answers": [
+     "辞职",
+     "离职"
+    ],
+    "translation": "라오장이 사직하고 나면 그의 일은 누가 하죠?"
+   }
+  ],
+  "compose": {
+   "prompt": "매니저에게 회사를 그만두는 이유를 말하는 상황입니다. '辞职'를 넣어 한 문장을 써 보세요.",
+   "model_answer": "经理，我要去留学，所以想辞职。"
+  }
+ },
+ {
+  "level": "B1",
+  "expression": "挂科",
+  "sentences": [
+   {
+    "sentence": "我数学快要___了，谁能帮帮我？",
+    "answer": "挂科",
+    "accepted_answers": [
+     "挂科",
+     "不及格"
+    ],
+    "translation": "나 수학 낙제할 것 같아. 누가 좀 도와줄래?"
+   },
+   {
+    "sentence": "他上学期___了，下个月得再考一次。",
+    "answer": "挂科",
+    "accepted_answers": [
+     "挂科",
+     "不及格"
+    ],
+    "translation": "그는 지난 학기에 낙제해서 다음 달에 시험을 다시 봐야 해요."
+   },
+   {
+    "sentence": "为了不___，大家都在图书馆复习。",
+    "answer": "挂科",
+    "accepted_answers": [
+     "挂科"
+    ],
+    "translation": "낙제하지 않으려고 다들 도서관에서 복습하고 있어요."
+   },
+   {
+    "sentence": "___的学生不能申请奖学金。",
+    "answer": "挂科",
+    "accepted_answers": [
+     "挂科",
+     "不及格"
+    ],
+    "translation": "낙제한 학생은 장학금을 신청할 수 없어요."
+   },
+   {
+    "sentence": "那位教授很严格，每年都有人___。",
+    "answer": "挂科",
+    "accepted_answers": [
+     "挂科",
+     "不及格"
+    ],
+    "translation": "그 교수님은 아주 엄격해서 매년 낙제하는 사람이 있어요."
+   },
+   {
+    "sentence": "别担心，平时认真听课就不会___。",
+    "answer": "挂科",
+    "accepted_answers": [
+     "挂科",
+     "不及格"
+    ],
+    "translation": "걱정하지 마. 평소에 수업을 열심히 들으면 낙제하지 않아."
+   }
+  ],
+  "compose": {
+   "prompt": "어려운 시험을 보고 나와 친구에게 걱정을 말하는 상황입니다. '挂科'를 넣어 한 문장을 써 보세요.",
+   "model_answer": "这次考试太难了，我怕自己会挂科。"
+  }
+ },
+ {
+  "level": "B1",
+  "expression": "请教",
+  "sentences": [
+   {
+    "sentence": "我有个问题想___您。",
+    "answer": "请教",
+    "accepted_answers": [
+     "请教"
+    ],
+    "translation": "가르침을 청하고 싶은 문제가 하나 있습니다."
+   },
+   {
+    "sentence": "能不能向您___一下学习方法？",
+    "answer": "请教",
+    "accepted_answers": [
+     "请教"
+    ],
+    "translation": "공부 방법에 대해 가르침을 좀 청해도 될까요?"
+   },
+   {
+    "sentence": "遇到不懂的地方，他就去___老同事。",
+    "answer": "请教",
+    "accepted_answers": [
+     "请教"
+    ],
+    "translation": "모르는 것이 있으면 그는 오래된 동료에게 가르침을 청하러 가요."
+   },
+   {
+    "sentence": "多向有经验的人___，进步会更快。",
+    "answer": "请教",
+    "accepted_answers": [
+     "请教"
+    ],
+    "translation": "경험 많은 사람에게 가르침을 많이 청하면 더 빨리 늘 거예요."
+   },
+   {
+    "sentence": "他经常带着论文来___张教授。",
+    "answer": "请教",
+    "accepted_answers": [
+     "请教"
+    ],
+    "translation": "그는 자주 논문을 들고 장 교수님께 가르침을 청하러 와요."
+   },
+   {
+    "sentence": "她不好意思___别人，自己查了一个晚上。",
+    "answer": "请教",
+    "accepted_answers": [
+     "请教"
+    ],
+    "translation": "그녀는 남에게 가르침을 청하기가 쑥스러워서 저녁 내내 혼자 찾아봤어요."
+   }
+  ],
+  "compose": {
+   "prompt": "표를 잘 만드는 동료에게 도움을 구하는 상황입니다. '请教'를 넣어 한 문장을 써 보세요.",
+   "model_answer": "你表格做得真好，我想请教你几个问题。"
+  }
+ },
+ {
+  "level": "B1",
+  "expression": "部门",
+  "sentences": [
+   {
+    "sentence": "你在哪个___工作？",
+    "answer": "部门",
+    "accepted_answers": [
+     "部门"
+    ],
+    "translation": "어느 부서에서 일해요?"
+   },
+   {
+    "sentence": "我们___一共有十二个人。",
+    "answer": "部门",
+    "accepted_answers": [
+     "部门"
+    ],
+    "translation": "우리 부서는 모두 열두 명이에요."
+   },
+   {
+    "sentence": "他下个月要换到别的___去。",
+    "answer": "部门",
+    "accepted_answers": [
+     "部门"
+    ],
+    "translation": "그는 다음 달에 다른 부서로 옮겨요."
+   },
+   {
+    "sentence": "每个___的经理都要参加明天的会议。",
+    "answer": "部门",
+    "accepted_answers": [
+     "部门"
+    ],
+    "translation": "각 부서의 매니저는 모두 내일 회의에 참석해야 해요."
+   },
+   {
+    "sentence": "两个___一起做这个项目，合作得很顺利。",
+    "answer": "部门",
+    "accepted_answers": [
+     "部门"
+    ],
+    "translation": "두 부서가 이 프로젝트를 같이 하는데 협력이 아주 순조로워요."
+   },
+   {
+    "sentence": "这件事不归我们管，您去销售___问问吧。",
+    "answer": "部门",
+    "accepted_answers": [
+     "部门",
+     "部"
+    ],
+    "translation": "이 일은 저희 담당이 아니니 영업 부서에 가서 물어보세요."
+   }
+  ],
+  "compose": {
+   "prompt": "새로 온 직원이 부서 사람들에게 인사하는 상황입니다. '部门'을 넣어 한 문장을 써 보세요.",
+   "model_answer": "大家好，我刚来这个部门，请多关照。"
+  }
+ },
+ {
+  "level": "B1",
+  "expression": "分工合作",
+  "sentences": [
+   {
+    "sentence": "时间不多了，大家___吧。",
+    "answer": "分工合作",
+    "accepted_answers": [
+     "分工合作",
+     "分工协作"
+    ],
+    "translation": "시간이 얼마 없으니 모두 일을 나눠서 함께 합시다."
+   },
+   {
+    "sentence": "我们___，一个小时就打扫完了。",
+    "answer": "分工合作",
+    "accepted_answers": [
+     "分工合作",
+     "分工协作"
+    ],
+    "translation": "우리는 일을 나눠서 같이 했더니 한 시간 만에 청소를 끝냈어요."
+   },
+   {
+    "sentence": "这次的小组作业需要四个人___。",
+    "answer": "分工合作",
+    "accepted_answers": [
+     "分工合作",
+     "分工协作"
+    ],
+    "translation": "이번 조별 과제는 네 명이 역할을 나눠서 함께 해야 해요."
+   },
+   {
+    "sentence": "他们俩___，一个做饭，一个洗碗。",
+    "answer": "分工合作",
+    "accepted_answers": [
+     "分工合作",
+     "分工协作"
+    ],
+    "translation": "두 사람은 일을 나눠서 같이 해요. 한 명은 밥을 하고 한 명은 설거지를 해요."
+   },
+   {
+    "sentence": "如果不会___，人多也没用。",
+    "answer": "分工合作",
+    "accepted_answers": [
+     "分工合作",
+     "分工协作"
+    ],
+    "translation": "서로 일을 나눠서 협력할 줄 모르면 사람이 많아도 소용없어요."
+   },
+   {
+    "sentence": "经理认为，___比一个人加班更有效。",
+    "answer": "分工合作",
+    "accepted_answers": [
+     "分工合作",
+     "分工协作"
+    ],
+    "translation": "매니저는 혼자 야근하는 것보다 일을 나눠서 함께 하는 게 더 효과적이라고 생각해요."
+   }
+  ],
+  "compose": {
+   "prompt": "조별 발표 준비를 시작하면서 할 일을 나누는 상황입니다. '分工合作'를 넣어 한 문장을 써 보세요.",
+   "model_answer": "我们分工合作吧，你找材料，我写报告。"
+  }
+ },
+ {
+  "level": "B1",
+  "expression": "转告",
+  "sentences": [
+   {
+    "sentence": "他现在不在，需要我___他吗？",
+    "answer": "转告",
+    "accepted_answers": [
+     "转告",
+     "告诉"
+    ],
+    "translation": "그는 지금 자리에 없는데 제가 전해 드릴까요?"
+   },
+   {
+    "sentence": "请___小王，明天的会改到十点了。",
+    "answer": "转告",
+    "accepted_answers": [
+     "转告",
+     "告诉",
+     "通知"
+    ],
+    "translation": "샤오왕에게 내일 회의가 10시로 바뀌었다고 전해 주세요."
+   },
+   {
+    "sentence": "老师让我___你，作业不用交了。",
+    "answer": "转告",
+    "accepted_answers": [
+     "转告",
+     "告诉",
+     "通知"
+    ],
+    "translation": "선생님이 숙제는 안 내도 된다고 너에게 전하라고 하셨어."
+   },
+   {
+    "sentence": "麻烦您___张教授，我会晚到一会儿。",
+    "answer": "转告",
+    "accepted_answers": [
+     "转告",
+     "告诉"
+    ],
+    "translation": "번거로우시겠지만 제가 조금 늦는다고 장 교수님께 전해 주세요."
+   },
+   {
+    "sentence": "我忘了把这个消息___大家。",
+    "answer": "转告",
+    "accepted_answers": [
+     "转告",
+     "告诉",
+     "通知"
+    ],
+    "translation": "이 소식을 모두에게 전하는 걸 깜빡했어요."
+   },
+   {
+    "sentence": "您的意见，我一定会___经理。",
+    "answer": "转告",
+    "accepted_answers": [
+     "转告",
+     "告诉"
+    ],
+    "translation": "말씀하신 의견은 제가 꼭 매니저님께 전해 드리겠습니다."
+   }
+  ],
+  "compose": {
+   "prompt": "자리에 없는 이 매니저에게 전화를 부탁하는 말을 남기는 상황입니다. '转告'를 넣어 한 문장을 써 보세요.",
+   "model_answer": "请您转告李经理，让他给我回个电话。"
+  }
+ },
+ {
+  "level": "B1",
+  "expression": "占线",
+  "sentences": [
+   {
+    "sentence": "他的电话怎么打都___。",
+    "answer": "占线",
+    "accepted_answers": [
+     "占线",
+     "忙线"
+    ],
+    "translation": "그의 전화는 아무리 걸어도 통화 중이에요."
+   },
+   {
+    "sentence": "又___了，过十分钟再打吧。",
+    "answer": "占线",
+    "accepted_answers": [
+     "占线",
+     "忙线"
+    ],
+    "translation": "또 통화 중이네요. 10분 뒤에 다시 걸어요."
+   },
+   {
+    "sentence": "你跟谁聊天呢？手机怎么一直___？",
+    "answer": "占线",
+    "accepted_answers": [
+     "占线",
+     "忙线",
+     "通话中"
+    ],
+    "translation": "누구랑 얘기했어? 휴대폰이 왜 계속 통화 중이야?"
+   },
+   {
+    "sentence": "客服电话老___，我只好发邮件了。",
+    "answer": "占线",
+    "accepted_answers": [
+     "占线",
+     "忙线"
+    ],
+    "translation": "고객센터 전화가 늘 통화 중이라서 이메일을 보낼 수밖에 없었어요."
+   },
+   {
+    "sentence": "您拨打的电话___，请等一会儿再拨。",
+    "answer": "占线",
+    "accepted_answers": [
+     "占线",
+     "忙线",
+     "正忙",
+     "通话中"
+    ],
+    "translation": "지금 거신 전화는 통화 중이니 잠시 후 다시 걸어 주세요."
+   },
+   {
+    "sentence": "报名第一天，学校的电话从早___到晚。",
+    "answer": "占线",
+    "accepted_answers": [
+     "占线",
+     "忙线"
+    ],
+    "translation": "접수 첫날에는 학교 전화가 아침부터 저녁까지 통화 중이었어요."
+   }
+  ],
+  "compose": {
+   "prompt": "고객과 연락했는지 묻는 매니저에게 대답하는 상황입니다. '占线'을 넣어 한 문장을 써 보세요.",
+   "model_answer": "客户的电话占线，我等一下再打。"
+  }
+ },
+ {
+  "level": "B2",
+  "expression": "落实",
+  "sentences": [
+   {
+    "sentence": "出差的时间和人员都___了吗？",
+    "answer": "落实",
+    "accepted_answers": [
+     "落实",
+     "确定",
+     "定",
+     "敲定"
+    ],
+    "translation": "출장 날짜와 인원은 모두 확정됐나요?"
+   },
+   {
+    "sentence": "会上定下来的事，各部门要马上___。",
+    "answer": "落实",
+    "accepted_answers": [
+     "落实",
+     "执行"
+    ],
+    "translation": "회의에서 정한 일은 각 부서가 바로 실행에 옮겨야 한다."
+   },
+   {
+    "sentence": "计划再好，___不到位也是白费力气。",
+    "answer": "落实",
+    "accepted_answers": [
+     "落实",
+     "执行",
+     "实施"
+    ],
+    "translation": "계획이 아무리 좋아도 제대로 실행에 옮기지 못하면 헛수고다."
+   },
+   {
+    "sentence": "资金还没___，新项目只好先放一放。",
+    "answer": "落实",
+    "accepted_answers": [
+     "落实",
+     "确定"
+    ],
+    "translation": "자금이 아직 확정되지 않아서 새 프로젝트는 일단 미뤄 둘 수밖에 없다."
+   },
+   {
+    "sentence": "学校正在一步步___减轻学生负担的政策。",
+    "answer": "落实",
+    "accepted_answers": [
+     "落实",
+     "执行",
+     "实施",
+     "推行"
+    ],
+    "translation": "학교는 학생 부담을 줄이는 정책을 하나하나 실행에 옮기고 있다."
+   },
+   {
+    "sentence": "责任要___到每个人，不然出了事没人管。",
+    "answer": "落实",
+    "accepted_answers": [
+     "落实"
+    ],
+    "translation": "책임을 한 사람 한 사람에게까지 확정해 두어야지, 안 그러면 일이 터져도 아무도 나서지 않는다."
+   }
+  ],
+  "compose": {
+   "prompt": "회의를 마치며 팀원들에게 결정한 일을 이번 주에 하자고 하는 상황입니다. '落实'를 넣어 한 문장을 써 보세요.",
+   "model_answer": "今天的决定，请大家这周内落实。"
+  }
+ },
+ {
+  "level": "B2",
+  "expression": "方案",
+  "sentences": [
+   {
+    "sentence": "这是两套不同的___，请您选一个。",
+    "answer": "方案",
+    "accepted_answers": [
+     "方案"
+    ],
+    "translation": "이것은 서로 다른 두 가지 방안이니 하나 골라 주세요."
+   },
+   {
+    "sentence": "客户对第一个设计___不太满意。",
+    "answer": "方案",
+    "accepted_answers": [
+     "方案"
+    ],
+    "translation": "고객은 첫 번째 디자인 기획안을 그다지 마음에 들어 하지 않는다."
+   },
+   {
+    "sentence": "如果大家没有意见，就按这个___办吧。",
+    "answer": "方案",
+    "accepted_answers": [
+     "方案",
+     "办法"
+    ],
+    "translation": "다들 이견이 없으면 이 방안대로 합시다."
+   },
+   {
+    "sentence": "这个___成本太高，老板肯定不会批准。",
+    "answer": "方案",
+    "accepted_answers": [
+     "方案",
+     "提案"
+    ],
+    "translation": "이 방안은 비용이 너무 많이 들어서 사장이 절대 승인하지 않을 것이다."
+   },
+   {
+    "sentence": "明年起，学校将实行新的考试改革___。",
+    "answer": "方案",
+    "accepted_answers": [
+     "方案"
+    ],
+    "translation": "내년부터 학교는 새로운 시험 개혁 방안을 시행할 예정이다."
+   },
+   {
+    "sentence": "专家们花了半年，才拿出一份完整的解决___。",
+    "answer": "方案",
+    "accepted_answers": [
+     "方案"
+    ],
+    "translation": "전문가들은 반년이 걸려서야 완전한 해결 방안을 내놓았다."
+   }
+  ],
+  "compose": {
+   "prompt": "고친 기획안을 상사에게 보여 주며 검토를 부탁하는 상황입니다. '方案'을 넣어 한 문장을 써 보세요.",
+   "model_answer": "这是修改后的方案，请您再看一下。"
+  }
+ },
+ {
+  "level": "B2",
+  "expression": "达成共识",
+  "sentences": [
+   {
+    "sentence": "这个项目要不要做，我们还没___。",
+    "answer": "达成共识",
+    "accepted_answers": [
+     "达成共识",
+     "达成一致",
+     "取得共识"
+    ],
+    "translation": "이 프로젝트를 할지 말지에 대해 우리는 아직 합의에 이르지 못했다."
+   },
+   {
+    "sentence": "经过三轮讨论，专家们终于___：这种药是安全的。",
+    "answer": "达成共识",
+    "accepted_answers": [
+     "达成共识",
+     "达成一致",
+     "取得共识"
+    ],
+    "translation": "세 차례의 논의 끝에 전문가들은 이 약이 안전하다는 합의에 이르렀다."
+   },
+   {
+    "sentence": "既然已经___，就别再争了。",
+    "answer": "达成共识",
+    "accepted_answers": [
+     "达成共识",
+     "达成一致",
+     "达成协议",
+     "取得共识"
+    ],
+    "translation": "이미 합의에 이르렀으니 더는 다투지 맙시다."
+   },
+   {
+    "sentence": "想让所有人都___，几乎是不可能的。",
+    "answer": "达成共识",
+    "accepted_answers": [
+     "达成共识",
+     "达成一致",
+     "取得共识"
+    ],
+    "translation": "모든 사람이 합의에 이르게 하는 것은 거의 불가능하다."
+   },
+   {
+    "sentence": "老师和家长在手机问题上不难___。",
+    "answer": "达成共识",
+    "accepted_answers": [
+     "达成共识",
+     "达成一致",
+     "达成协议",
+     "取得共识"
+    ],
+    "translation": "교사와 학부모가 휴대폰 문제에서 합의에 이르기는 어렵지 않다."
+   },
+   {
+    "sentence": "在___之前，谁也不能对外公布消息。",
+    "answer": "达成共识",
+    "accepted_answers": [
+     "达成共识",
+     "达成一致",
+     "达成协议",
+     "取得共识"
+    ],
+    "translation": "합의에 이르기 전에는 누구도 외부에 소식을 발표해서는 안 된다."
+   }
+  ],
+  "compose": {
+   "prompt": "부서 회의가 끝난 뒤 상사에게 결과를 보고하는 상황입니다. '达成共识'를 넣어 한 문장을 써 보세요.",
+   "model_answer": "我们部门已经达成共识，下周就开始行动。"
+  }
+ },
+ {
+  "level": "B2",
+  "expression": "协调",
+  "sentences": [
+   {
+    "sentence": "两个部门意见不同，需要有人出面___。",
+    "answer": "协调",
+    "accepted_answers": [
+     "协调",
+     "调解"
+    ],
+    "translation": "두 부서의 의견이 달라서 누군가 나서서 조율해야 한다."
+   },
+   {
+    "sentence": "时间由我来___，您只要准备演讲就行。",
+    "answer": "协调",
+    "accepted_answers": [
+     "协调"
+    ],
+    "translation": "시간은 제가 조율할 테니 강연만 준비하시면 됩니다."
+   },
+   {
+    "sentence": "她负责___各个小组的工作时间。",
+    "answer": "协调",
+    "accepted_answers": [
+     "协调"
+    ],
+    "translation": "그녀는 각 조의 작업 시간을 조율하는 일을 맡고 있다."
+   },
+   {
+    "sentence": "双方的日程___了好几次才定下来。",
+    "answer": "协调",
+    "accepted_answers": [
+     "协调",
+     "调整"
+    ],
+    "translation": "양측의 일정은 여러 번 조율하고 나서야 정해졌다."
+   },
+   {
+    "sentence": "没有人从中___，项目很容易乱成一团。",
+    "answer": "协调",
+    "accepted_answers": [
+     "协调"
+    ],
+    "translation": "중간에서 조율하는 사람이 없으면 프로젝트는 쉽게 엉망이 된다."
+   },
+   {
+    "sentence": "当班长不容易，经常要在老师和同学之间___。",
+    "answer": "协调",
+    "accepted_answers": [
+     "协调",
+     "沟通"
+    ],
+    "translation": "반장 노릇은 쉽지 않다. 자주 선생님과 학생들 사이에서 조율해야 한다."
+   }
+  ],
+  "compose": {
+   "prompt": "회의 두 개가 같은 시간에 잡혀서 동료에게 도움을 청하는 상황입니다. '协调'를 넣어 한 문장을 써 보세요.",
+   "model_answer": "两个会议时间冲突了，你能帮我协调一下吗？"
+  }
+ },
+ {
+  "level": "B2",
+  "expression": "严谨",
+  "sentences": [
+   {
+    "sentence": "写合同的时候，用词一定要___。",
+    "answer": "严谨",
+    "accepted_answers": [
+     "严谨",
+     "严密"
+    ],
+    "translation": "계약서를 쓸 때는 반드시 단어를 엄밀하게 써야 한다."
+   },
+   {
+    "sentence": "王教授做研究非常___，每个数据都要核对三遍。",
+    "answer": "严谨",
+    "accepted_answers": [
+     "严谨"
+    ],
+    "translation": "왕 교수는 연구를 매우 빈틈없이 해서 모든 데이터를 세 번씩 대조한다."
+   },
+   {
+    "sentence": "没有证据就下结论，这样不太___吧？",
+    "answer": "严谨",
+    "accepted_answers": [
+     "严谨"
+    ],
+    "translation": "증거도 없이 결론을 내리다니, 그건 좀 엄밀하지 못한 것 아닌가요?"
+   },
+   {
+    "sentence": "这篇论文的结构不够___，需要重写。",
+    "answer": "严谨",
+    "accepted_answers": [
+     "严谨",
+     "严密"
+    ],
+    "translation": "이 논문은 구성이 엄밀하지 않아서 다시 써야 한다."
+   },
+   {
+    "sentence": "他写报告一向___，每个数字都注明出处。",
+    "answer": "严谨",
+    "accepted_answers": [
+     "严谨"
+    ],
+    "translation": "그는 보고서를 늘 빈틈없이 써서 숫자마다 출처를 밝힌다."
+   },
+   {
+    "sentence": "检查飞机这种工作，需要极其___的态度。",
+    "answer": "严谨",
+    "accepted_answers": [
+     "严谨"
+    ],
+    "translation": "비행기를 점검하는 일에는 지극히 빈틈없는 태도가 필요하다."
+   }
+  ],
+  "compose": {
+   "prompt": "후배의 보고서에서 앞뒤 숫자가 다른 것을 지적하는 상황입니다. '严谨'을 넣어 한 문장을 써 보세요.",
+   "model_answer": "报告里的数字前后不一样，这样不够严谨。"
+  }
+ },
+ {
+  "level": "B2",
+  "expression": "事半功倍",
+  "sentences": [
+   {
+    "sentence": "找对方法，学习才能___。",
+    "answer": "事半功倍",
+    "accepted_answers": [
+     "事半功倍"
+    ],
+    "translation": "방법을 제대로 찾아야 적게 공부하고도 큰 성과를 낼 수 있다."
+   },
+   {
+    "sentence": "你先列个提纲再写，会___的。",
+    "answer": "事半功倍",
+    "accepted_answers": [
+     "事半功倍"
+    ],
+    "translation": "먼저 개요를 짜고 나서 쓰면 힘은 덜 들고 결과는 훨씬 좋을 거예요."
+   },
+   {
+    "sentence": "有了这个软件，整理数据真是___。",
+    "answer": "事半功倍",
+    "accepted_answers": [
+     "事半功倍"
+    ],
+    "translation": "이 프로그램이 생기니 데이터 정리가 정말 힘은 반으로 줄고 효과는 배로 늘었다."
+   },
+   {
+    "sentence": "提前做好准备，往往能收到___的效果。",
+    "answer": "事半功倍",
+    "accepted_answers": [
+     "事半功倍"
+    ],
+    "translation": "미리 준비해 두면 적은 힘으로 두 배의 효과를 볼 때가 많다."
+   },
+   {
+    "sentence": "你以为熬夜能___？其实只会影响第二天的效率。",
+    "answer": "事半功倍",
+    "accepted_answers": [
+     "事半功倍"
+    ],
+    "translation": "밤을 새우면 힘을 덜 들이고도 큰 성과를 낼 것 같아요? 사실은 다음 날 효율만 떨어뜨려요."
+   },
+   {
+    "sentence": "与其一个人苦干，不如请教专家，那样才会___。",
+    "answer": "事半功倍",
+    "accepted_answers": [
+     "事半功倍"
+    ],
+    "translation": "혼자 힘들게 하느니 전문가에게 조언을 구하는 편이 낫다. 그래야 적은 노력으로도 큰 성과를 얻는다."
+   }
+  ],
+  "compose": {
+   "prompt": "단어를 하나씩 무작정 외우는 친구에게 더 좋은 방법을 알려 주는 상황입니다. '事半功倍'를 넣어 한 문장을 써 보세요.",
+   "model_answer": "把单词放在句子里记，会事半功倍。"
+  }
+ },
+ {
+  "level": "B2",
+  "expression": "进度",
+  "sentences": [
+   {
+    "sentence": "你的论文写作___怎么样了？",
+    "answer": "进度",
+    "accepted_answers": [
+     "进度",
+     "进展"
+    ],
+    "translation": "논문 작성 진행 상황은 어때요?"
+   },
+   {
+    "sentence": "为了赶___，大家连周末都没休息。",
+    "answer": "进度",
+    "accepted_answers": [
+     "进度"
+    ],
+    "translation": "진도를 맞추려고 다들 주말에도 쉬지 못했다."
+   },
+   {
+    "sentence": "请每天下班前更新一下工作___。",
+    "answer": "进度",
+    "accepted_answers": [
+     "进度",
+     "进展"
+    ],
+    "translation": "매일 퇴근 전에 업무 진행 상황을 업데이트해 주세요."
+   },
+   {
+    "sentence": "王老师上课的___太快，很多学生跟不上。",
+    "answer": "进度",
+    "accepted_answers": [
+     "进度"
+    ],
+    "translation": "왕 선생님은 수업 진도가 너무 빨라서 따라가지 못하는 학생이 많다."
+   },
+   {
+    "sentence": "由于连续下雨，工程的___比计划慢了一周。",
+    "answer": "进度",
+    "accepted_answers": [
+     "进度",
+     "进展"
+    ],
+    "translation": "비가 계속 와서 공사 진도가 계획보다 일주일 늦어졌다."
+   },
+   {
+    "sentence": "按照目前的___，年底之前肯定做不完。",
+    "answer": "进度",
+    "accepted_answers": [
+     "进度",
+     "速度",
+     "进展"
+    ],
+    "translation": "지금 진도대로라면 연말 전에는 절대 끝낼 수 없다."
+   }
+  ],
+  "compose": {
+   "prompt": "언제 일이 끝나는지 묻는 거래처 사람에게 대답하는 상황입니다. '进度'를 넣어 한 문장을 써 보세요.",
+   "model_answer": "目前进度正常，月底可以交货。"
+  }
+ },
+ {
+  "level": "B2",
+  "expression": "报销",
+  "sentences": [
+   {
+    "sentence": "打车的钱可以___吗？",
+    "answer": "报销",
+    "accepted_answers": [
+     "报销",
+     "报",
+     "报账"
+    ],
+    "translation": "택시비도 정산받을 수 있나요?"
+   },
+   {
+    "sentence": "没有发票就不能___，千万别弄丢了。",
+    "answer": "报销",
+    "accepted_answers": [
+     "报销",
+     "报",
+     "报账"
+    ],
+    "translation": "영수증이 없으면 정산받을 수 없으니 절대 잃어버리지 마세요."
+   },
+   {
+    "sentence": "出差的车票和住宿费，公司都给___。",
+    "answer": "报销",
+    "accepted_answers": [
+     "报销",
+     "报"
+    ],
+    "translation": "출장 때 쓴 차표값과 숙박비는 회사에서 모두 정산해 준다."
+   },
+   {
+    "sentence": "财务说，___的钱下周才能到账。",
+    "answer": "报销",
+    "accepted_answers": [
+     "报销",
+     "报账"
+    ],
+    "translation": "재무팀은 정산받는 돈이 다음 주에나 들어온다고 했다."
+   },
+   {
+    "sentence": "他拿着一堆票据去财务部___。",
+    "answer": "报销",
+    "accepted_answers": [
+     "报销",
+     "报账"
+    ],
+    "translation": "그는 영수증 한 뭉치를 들고 재무팀에 경비를 정산받으러 갔다."
+   },
+   {
+    "sentence": "这顿饭是我请朋友吃的，___不合适吧？",
+    "answer": "报销",
+    "accepted_answers": [
+     "报销",
+     "报账"
+    ],
+    "translation": "이 밥은 제가 친구에게 산 건데, 경비로 정산받는 건 좀 아니지 않나요?"
+   }
+  ],
+  "compose": {
+   "prompt": "출장에서 돌아와 재무팀에 영수증을 내는 상황입니다. '报销'를 넣어 한 문장을 써 보세요.",
+   "model_answer": "这些是出差的发票，我想报销一下。"
+  }
+ },
+ {
+  "level": "B2",
+  "expression": "抓重点",
+  "sentences": [
+   {
+    "sentence": "你讲了半天，就是不会___。",
+    "answer": "抓重点",
+    "accepted_answers": [
+     "抓重点",
+     "抓住重点",
+     "抓要点"
+    ],
+    "translation": "한참을 얘기했는데 도무지 핵심을 짚을 줄 모르네요."
+   },
+   {
+    "sentence": "材料这么多，复习时一定要___。",
+    "answer": "抓重点",
+    "accepted_answers": [
+     "抓重点",
+     "抓住重点",
+     "抓要点"
+    ],
+    "translation": "자료가 이렇게 많으니 복습할 때 꼭 핵심을 짚어야 한다."
+   },
+   {
+    "sentence": "汇报工作要___，别什么小事都说。",
+    "answer": "抓重点",
+    "accepted_answers": [
+     "抓重点",
+     "抓住重点",
+     "抓要点"
+    ],
+    "translation": "업무를 보고할 때는 핵심을 짚어야지, 사소한 일까지 다 말하지 마세요."
+   },
+   {
+    "sentence": "做听力题的时候，怎么才能___？",
+    "answer": "抓重点",
+    "accepted_answers": [
+     "抓重点",
+     "抓住重点",
+     "抓要点"
+    ],
+    "translation": "듣기 문제를 풀 때 어떻게 해야 핵심을 짚을 수 있을까요?"
+   },
+   {
+    "sentence": "她很会___，几句话就把问题说清楚了。",
+    "answer": "抓重点",
+    "accepted_answers": [
+     "抓重点",
+     "抓要点"
+    ],
+    "translation": "그녀는 핵심을 잘 짚어서 몇 마디로 문제를 분명하게 설명했다."
+   },
+   {
+    "sentence": "会___的学生，笔记往往写得很短。",
+    "answer": "抓重点",
+    "accepted_answers": [
+     "抓重点",
+     "抓住重点",
+     "抓要点"
+    ],
+    "translation": "핵심을 짚을 줄 아는 학생은 필기가 짧은 편이다."
+   }
+  ],
+  "compose": {
+   "prompt": "후배의 발표 연습을 보고 조언하는 상황입니다. '抓重点'을 넣어 한 문장을 써 보세요.",
+   "model_answer": "内容太多了，你要抓重点讲。"
+  }
+ },
+ {
+  "level": "B2",
+  "expression": "如期",
+  "sentences": [
+   {
+    "sentence": "只要大家配合，工程就能___完成。",
+    "answer": "如期",
+    "accepted_answers": [
+     "如期",
+     "按时",
+     "按期",
+     "准时"
+    ],
+    "translation": "모두가 협조하기만 하면 공사는 기한 안에 끝날 수 있다."
+   },
+   {
+    "sentence": "虽然下着大雨，运动会还是___举行了。",
+    "answer": "如期",
+    "accepted_answers": [
+     "如期",
+     "按时",
+     "照常",
+     "按期"
+    ],
+    "translation": "비가 많이 내렸지만 운동회는 예정대로 열렸다."
+   },
+   {
+    "sentence": "你能保证___还款吗？",
+    "answer": "如期",
+    "accepted_answers": [
+     "如期",
+     "按时",
+     "按期",
+     "准时"
+    ],
+    "translation": "기한 안에 돈을 갚는다고 보장할 수 있습니까?"
+   },
+   {
+    "sentence": "因为缺少资金，新产品没能___上市。",
+    "answer": "如期",
+    "accepted_answers": [
+     "如期",
+     "按时",
+     "按期",
+     "准时"
+    ],
+    "translation": "자금이 부족해서 신제품은 예정대로 출시되지 못했다."
+   },
+   {
+    "sentence": "每到年底，加班的日子总会___而至。",
+    "answer": "如期",
+    "accepted_answers": [
+     "如期",
+     "如约"
+    ],
+    "translation": "연말만 되면 야근하는 날들이 예정대로 어김없이 찾아온다."
+   },
+   {
+    "sentence": "这批货能不能___送到，关系到公司的信誉。",
+    "answer": "如期",
+    "accepted_answers": [
+     "如期",
+     "按时",
+     "按期",
+     "准时"
+    ],
+    "translation": "이 물건을 기한 안에 보낼 수 있느냐는 회사의 신용이 걸린 문제다."
+   }
+  ],
+  "compose": {
+   "prompt": "행사가 미뤄질까 봐 걱정하는 거래처 사람을 안심시키는 상황입니다. '如期'를 넣어 한 문장을 써 보세요.",
+   "model_answer": "请放心，会议会如期召开。"
+  }
+ },
+ {
+  "level": "B2",
+  "expression": "拖延",
+  "sentences": [
+   {
+    "sentence": "别再___了，今天就把报告写完。",
+    "answer": "拖延",
+    "accepted_answers": [
+     "拖延",
+     "拖",
+     "拖拉",
+     "拖拖拉拉"
+    ],
+    "translation": "더는 미루지 말고 오늘 안에 보고서를 다 쓰세요."
+   },
+   {
+    "sentence": "他故意___时间，不想马上回答。",
+    "answer": "拖延",
+    "accepted_answers": [
+     "拖延",
+     "拖"
+    ],
+    "translation": "그는 바로 대답하기 싫어서 일부러 시간을 끌고 있다."
+   },
+   {
+    "sentence": "对方一直___付款，我们只好找律师。",
+    "answer": "拖延",
+    "accepted_answers": [
+     "拖延",
+     "推迟",
+     "延迟"
+    ],
+    "translation": "상대방이 계속 대금 지급을 미뤄서 우리는 변호사를 찾을 수밖에 없었다."
+   },
+   {
+    "sentence": "___得越久，问题就越难解决。",
+    "answer": "拖延",
+    "accepted_answers": [
+     "拖延",
+     "拖"
+    ],
+    "translation": "오래 질질 끌수록 문제는 더 해결하기 어려워진다."
+   },
+   {
+    "sentence": "她的___症很严重，报告总是最后一晚才写。",
+    "answer": "拖延",
+    "accepted_answers": [
+     "拖延"
+    ],
+    "translation": "그녀는 일을 미루는 버릇이 심해서 보고서를 늘 마지막 날 밤에야 쓴다."
+   },
+   {
+    "sentence": "越是重要的任务，人越容易___，这是为什么？",
+    "answer": "拖延",
+    "accepted_answers": [
+     "拖延",
+     "拖"
+    ],
+    "translation": "중요한 일일수록 사람은 더 쉽게 미루는데, 왜 그럴까?"
+   }
+  ],
+  "compose": {
+   "prompt": "과제를 계속 미루는 룸메이트에게 한마디 하는 상황입니다. '拖延'을 넣어 한 문장을 써 보세요.",
+   "model_answer": "明天就要交作业了，你还要拖延到什么时候？"
+  }
+ },
+ {
+  "level": "B2",
+  "expression": "精益求精",
+  "sentences": [
+   {
+    "sentence": "这位老师傅对自己的手艺一向___。",
+    "answer": "精益求精",
+    "accepted_answers": [
+     "精益求精"
+    ],
+    "translation": "이 나이 지긋한 장인은 자기 솜씨를 늘 더 좋게 갈고닦으려 애쓴다."
+   },
+   {
+    "sentence": "时间这么紧，还有必要___吗？",
+    "answer": "精益求精",
+    "accepted_answers": [
+     "精益求精"
+    ],
+    "translation": "시간이 이렇게 빠듯한데 지금보다 더 잘하려고 애쓸 필요가 있을까요?"
+   },
+   {
+    "sentence": "她___，一张海报改了二十几遍。",
+    "answer": "精益求精",
+    "accepted_answers": [
+     "精益求精"
+    ],
+    "translation": "그녀는 조금이라도 더 잘 만들려고 포스터 한 장을 스무 번 넘게 고쳤다."
+   },
+   {
+    "sentence": "做学问就应该___，不能差不多就行。",
+    "answer": "精益求精",
+    "accepted_answers": [
+     "精益求精"
+    ],
+    "translation": "학문을 할 때는 늘 더 나아지려고 애써야지, 이만하면 됐다고 넘겨서는 안 된다."
+   },
+   {
+    "sentence": "客户已经很满意了，设计师却依然___。",
+    "answer": "精益求精",
+    "accepted_answers": [
+     "精益求精"
+    ],
+    "translation": "고객은 이미 아주 만족했는데도 디자이너는 여전히 더 좋게 만들려고 애쓴다."
+   },
+   {
+    "sentence": "正是___的精神，让这个小工厂走向了世界。",
+    "answer": "精益求精",
+    "accepted_answers": [
+     "精益求精"
+    ],
+    "translation": "잘해도 만족하지 않고 더 잘하려고 애쓰는 정신이 바로 이 작은 공장을 세계로 나아가게 했다."
+   }
+  ],
+  "compose": {
+   "prompt": "고객에게 자기 회사가 품질을 어떻게 대하는지 소개하는 상황입니다. '精益求精'을 넣어 한 문장을 써 보세요.",
+   "model_answer": "我们对产品质量精益求精，从不马虎。"
+  }
+ },
+ {
+  "level": "B2",
+  "expression": "繁琐",
+  "sentences": [
+   {
+    "sentence": "办签证的手续太___了，我跑了三趟。",
+    "answer": "繁琐",
+    "accepted_answers": [
+     "繁琐",
+     "烦琐",
+     "麻烦",
+     "复杂"
+    ],
+    "translation": "비자 발급 절차가 너무 번거로워서 나는 세 번이나 다녀왔다."
+   },
+   {
+    "sentence": "报销并不难，就是手续太___，光表格就要填五张。",
+    "answer": "繁琐",
+    "accepted_answers": [
+     "繁琐",
+     "烦琐",
+     "麻烦"
+    ],
+    "translation": "경비 정산은 어렵지는 않은데 절차가 너무 번거롭다. 서류만 다섯 장을 써야 한다."
+   },
+   {
+    "sentence": "每天处理这些___的小事，我哪有时间做研究？",
+    "answer": "繁琐",
+    "accepted_answers": [
+     "繁琐",
+     "烦琐",
+     "琐碎"
+    ],
+    "translation": "매일 이런 자질구레한 일을 처리하는데 연구할 시간이 어디 있겠어요?"
+   },
+   {
+    "sentence": "新系统省去了很多___的步骤。",
+    "answer": "繁琐",
+    "accepted_answers": [
+     "繁琐",
+     "烦琐",
+     "复杂"
+    ],
+    "translation": "새 시스템은 번거로운 단계를 많이 없애 주었다."
+   },
+   {
+    "sentence": "秘书的工作看起来___，其实很锻炼人。",
+    "answer": "繁琐",
+    "accepted_answers": [
+     "繁琐",
+     "烦琐",
+     "琐碎"
+    ],
+    "translation": "비서 일은 자질구레해 보이지만 사실 사람을 많이 성장시킨다."
+   },
+   {
+    "sentence": "规定越___，大家越不愿意遵守。",
+    "answer": "繁琐",
+    "accepted_answers": [
+     "繁琐",
+     "烦琐",
+     "复杂"
+    ],
+    "translation": "규정이 번거로울수록 사람들은 더 지키기 싫어한다."
+   }
+  ],
+  "compose": {
+   "prompt": "신청서를 여러 장 써야 한다는 말을 듣고 담당자에게 건의하는 상황입니다. '繁琐'를 넣어 한 문장을 써 보세요.",
+   "model_answer": "手续太繁琐了，能不能简化一下？"
+  }
+ },
+ {
+  "level": "B2",
+  "expression": "借鉴",
+  "sentences": [
+   {
+    "sentence": "其他国家的经验值得我们___。",
+    "answer": "借鉴",
+    "accepted_answers": [
+     "借鉴",
+     "参考",
+     "学习"
+    ],
+    "translation": "다른 나라의 경험은 우리가 본보기로 삼을 만하다."
+   },
+   {
+    "sentence": "这个设计___了传统建筑的特点。",
+    "answer": "借鉴",
+    "accepted_answers": [
+     "借鉴",
+     "参考"
+    ],
+    "translation": "이 디자인은 전통 건축의 특징을 참고했다."
+   },
+   {
+    "sentence": "你们的管理方法很好，我们可以___一下吗？",
+    "answer": "借鉴",
+    "accepted_answers": [
+     "借鉴",
+     "参考"
+    ],
+    "translation": "그쪽의 관리 방법이 아주 좋은데 저희가 참고해도 될까요?"
+   },
+   {
+    "sentence": "写论文可以___别人的观点，但必须注明出处。",
+    "answer": "借鉴",
+    "accepted_answers": [
+     "借鉴",
+     "参考"
+    ],
+    "translation": "논문을 쓸 때 다른 사람의 관점을 참고할 수 있지만 반드시 출처를 밝혀야 한다."
+   },
+   {
+    "sentence": "失败的案例同样有___的价值。",
+    "answer": "借鉴",
+    "accepted_answers": [
+     "借鉴",
+     "参考"
+    ],
+    "translation": "실패한 사례도 똑같이 참고할 가치가 있다."
+   },
+   {
+    "sentence": "盲目模仿不叫学习，有选择地___才是。",
+    "answer": "借鉴",
+    "accepted_answers": [
+     "借鉴",
+     "参考"
+    ],
+    "translation": "맹목적인 모방은 배움이라 할 수 없고, 가려서 본보기로 삼는 것이 배움이다."
+   }
+  ],
+  "compose": {
+   "prompt": "회의에서 서비스가 좋은 다른 회사를 본받자고 하는 상황입니다. '借鉴'을 넣어 한 문장을 써 보세요.",
+   "model_answer": "他们的服务很周到，我们应该借鉴他们的做法。"
+  }
+ },
+ {
+  "level": "B2",
+  "expression": "背黑锅",
+  "sentences": [
+   {
+    "sentence": "明明是他的错，为什么要我___？",
+    "answer": "背黑锅",
+    "accepted_answers": [
+     "背黑锅",
+     "背锅"
+    ],
+    "translation": "분명히 그의 잘못인데 왜 제가 뒤집어써야 하죠?"
+   },
+   {
+    "sentence": "新来的实习生最容易___。",
+    "answer": "背黑锅",
+    "accepted_answers": [
+     "背黑锅",
+     "背锅"
+    ],
+    "translation": "새로 온 인턴이 남의 잘못을 뒤집어쓰기 가장 쉽다."
+   },
+   {
+    "sentence": "老板把责任推给小李，让他___。",
+    "answer": "背黑锅",
+    "accepted_answers": [
+     "背黑锅",
+     "背锅"
+    ],
+    "translation": "사장은 책임을 샤오리에게 떠넘겨 남의 잘못을 뒤집어쓰게 했다."
+   },
+   {
+    "sentence": "别怕，有我在，谁也不能让你___。",
+    "answer": "背黑锅",
+    "accepted_answers": [
+     "背黑锅",
+     "背锅"
+    ],
+    "translation": "걱정 마. 내가 있는 한 누구도 너에게 남의 잘못을 뒤집어씌우지 못해."
+   },
+   {
+    "sentence": "我不想替别人___，所以邮件一封都没删。",
+    "answer": "背黑锅",
+    "accepted_answers": [
+     "背黑锅",
+     "背锅"
+    ],
+    "translation": "나는 남의 잘못을 뒤집어쓰기 싫어서 메일을 한 통도 지우지 않았다."
+   },
+   {
+    "sentence": "他主动站出来___，是为了保护整个团队。",
+    "answer": "背黑锅",
+    "accepted_answers": [
+     "背黑锅",
+     "背锅"
+    ],
+    "translation": "그가 스스로 나서서 남의 잘못을 뒤집어쓴 것은 팀 전체를 지키기 위해서였다."
+   }
+  ],
+  "compose": {
+   "prompt": "하지도 않은 실수로 혼난 동료를 위로하는 상황입니다. '背黑锅'를 넣어 한 문장을 써 보세요.",
+   "model_answer": "大家都知道你是在背黑锅，别难过。"
+  }
+ },
+ {
+  "level": "B2",
+  "expression": "绩效",
+  "sentences": [
+   {
+    "sentence": "你知道___奖金是怎么算的吗？",
+    "answer": "绩效",
+    "accepted_answers": [
+     "绩效",
+     "业绩"
+    ],
+    "translation": "실적 보너스가 어떻게 계산되는지 아세요?"
+   },
+   {
+    "sentence": "公司每个季度都会考核员工的___。",
+    "answer": "绩效",
+    "accepted_answers": [
+     "绩效",
+     "业绩"
+    ],
+    "translation": "회사는 분기마다 직원의 업무 성과를 평가한다."
+   },
+   {
+    "sentence": "年底的奖金是按照个人___发的。",
+    "answer": "绩效",
+    "accepted_answers": [
+     "绩效",
+     "业绩"
+    ],
+    "translation": "연말 보너스는 개인 업무 성과에 따라 지급된다."
+   },
+   {
+    "sentence": "这个月___不太理想，奖金可能会少。",
+    "answer": "绩效",
+    "accepted_answers": [
+     "绩效",
+     "业绩"
+    ],
+    "translation": "이번 달 실적이 그다지 좋지 않아서 보너스가 줄지도 모른다."
+   },
+   {
+    "sentence": "___高的人，不一定适合当领导。",
+    "answer": "绩效",
+    "accepted_answers": [
+     "绩效",
+     "业绩"
+    ],
+    "translation": "실적이 높은 사람이 꼭 리더에 적합한 것은 아니다."
+   },
+   {
+    "sentence": "领导跟我谈了一次___，指出了我的不足。",
+    "answer": "绩效",
+    "accepted_answers": [
+     "绩效",
+     "业绩"
+    ],
+    "translation": "상사는 나와 업무 성과에 대해 한 차례 면담하며 부족한 점을 짚어 주었다."
+   }
+  ],
+  "compose": {
+   "prompt": "성과 평가 결과를 받고 가족에게 자랑하는 상황입니다. '绩效'를 넣어 한 문장을 써 보세요.",
+   "model_answer": "这次绩效考核，我是部门第一！"
+  }
+ },
+ {
+  "level": "B2",
+  "expression": "兼顾",
+  "sentences": [
+   {
+    "sentence": "怎样才能___工作和家庭？",
+    "answer": "兼顾",
+    "accepted_answers": [
+     "兼顾",
+     "平衡"
+    ],
+    "translation": "어떻게 하면 일과 가정을 함께 챙길 수 있을까?"
+   },
+   {
+    "sentence": "我精力有限，没办法___两个项目。",
+    "answer": "兼顾",
+    "accepted_answers": [
+     "兼顾"
+    ],
+    "translation": "나는 힘에 한계가 있어서 프로젝트 두 개를 함께 챙길 수 없다."
+   },
+   {
+    "sentence": "好的设计应该___美观和实用。",
+    "answer": "兼顾",
+    "accepted_answers": [
+     "兼顾"
+    ],
+    "translation": "좋은 디자인은 아름다움과 실용성을 함께 챙겨야 한다."
+   },
+   {
+    "sentence": "她既要上班又要读研，很难___。",
+    "answer": "兼顾",
+    "accepted_answers": [
+     "兼顾"
+    ],
+    "translation": "그녀는 회사도 다니고 대학원도 다녀야 해서 둘을 함께 챙기기가 어렵다."
+   },
+   {
+    "sentence": "制定计划时，要___各方的利益。",
+    "answer": "兼顾",
+    "accepted_answers": [
+     "兼顾",
+     "照顾",
+     "顾及"
+    ],
+    "translation": "계획을 세울 때는 각 측의 이익을 함께 챙겨야 한다."
+   },
+   {
+    "sentence": "学校的食堂___了南方学生和北方学生的口味。",
+    "answer": "兼顾",
+    "accepted_answers": [
+     "兼顾",
+     "照顾"
+    ],
+    "translation": "학교 식당은 남방 출신 학생과 북방 출신 학생의 입맛을 함께 챙겼다."
+   }
+  ],
+  "compose": {
+   "prompt": "성적도 좋고 동아리 활동도 열심히 하는 선배에게 비결을 묻는 상황입니다. '兼顾'를 넣어 한 문장을 써 보세요.",
+   "model_answer": "你是怎么兼顾学习和社团活动的？"
+  }
+ },
+ {
+  "level": "B2",
+  "expression": "纸上谈兵",
+  "sentences": [
+   {
+    "sentence": "别光___了，先去市场上看看吧。",
+    "answer": "纸上谈兵",
+    "accepted_answers": [
+     "纸上谈兵",
+     "空谈"
+    ],
+    "translation": "탁상공론만 하지 말고 먼저 시장에 나가 보세요."
+   },
+   {
+    "sentence": "没有实践经验，说再多也是___。",
+    "answer": "纸上谈兵",
+    "accepted_answers": [
+     "纸上谈兵",
+     "空谈"
+    ],
+    "translation": "실무 경험이 없으면 아무리 많이 말해도 탁상공론이다."
+   },
+   {
+    "sentence": "他的计划听起来不错，其实全是___。",
+    "answer": "纸上谈兵",
+    "accepted_answers": [
+     "纸上谈兵",
+     "空谈"
+    ],
+    "translation": "그의 계획은 그럴듯하게 들리지만 사실은 전부 탁상공론이다."
+   },
+   {
+    "sentence": "理论学了四年，难道你只会___吗？",
+    "answer": "纸上谈兵",
+    "accepted_answers": [
+     "纸上谈兵",
+     "空谈"
+    ],
+    "translation": "이론을 4년이나 배웠는데 설마 탁상공론밖에 할 줄 모르는 건가요?"
+   },
+   {
+    "sentence": "为了避免___，学校安排学生去工厂实习。",
+    "answer": "纸上谈兵",
+    "accepted_answers": [
+     "纸上谈兵",
+     "空谈"
+    ],
+    "translation": "탁상공론을 피하려고 학교는 학생들을 공장으로 실습을 보낸다."
+   },
+   {
+    "sentence": "投资部的新人大多___，没见过真正的危机。",
+    "answer": "纸上谈兵",
+    "accepted_answers": [
+     "纸上谈兵"
+    ],
+    "translation": "투자부 신입들은 대부분 탁상공론만 할 뿐 진짜 위기를 겪어 본 적이 없다."
+   }
+  ],
+  "compose": {
+   "prompt": "회의에서 말만 오래 하는 팀에게 행동하자고 하는 상황입니다. '纸上谈兵'을 넣어 한 문장을 써 보세요.",
+   "model_answer": "我们不能再纸上谈兵了，明天就去见客户。"
+  }
+ },
+ {
+  "level": "B2",
+  "expression": "策划",
+  "sentences": [
+   {
+    "sentence": "这次活动是谁___的？真有创意！",
+    "answer": "策划",
+    "accepted_answers": [
+     "策划",
+     "筹划"
+    ],
+    "translation": "이번 행사는 누가 기획했어요? 정말 창의적이네요!"
+   },
+   {
+    "sentence": "我们正在___一场线上招聘会。",
+    "answer": "策划",
+    "accepted_answers": [
+     "策划",
+     "筹划"
+    ],
+    "translation": "우리는 온라인 채용 박람회를 기획하고 있다."
+   },
+   {
+    "sentence": "她在广告公司负责___新产品的宣传。",
+    "answer": "策划",
+    "accepted_answers": [
+     "策划"
+    ],
+    "translation": "그녀는 광고 회사에서 신제품 홍보를 기획하는 일을 맡고 있다."
+   },
+   {
+    "sentence": "___一个好节目，至少要花三个月。",
+    "answer": "策划",
+    "accepted_answers": [
+     "策划"
+    ],
+    "translation": "좋은 프로그램 하나를 기획하려면 적어도 석 달은 걸린다."
+   },
+   {
+    "sentence": "学生们自己___了毕业晚会，老师只帮忙借了场地。",
+    "answer": "策划",
+    "accepted_answers": [
+     "策划",
+     "筹划"
+    ],
+    "translation": "학생들이 졸업 파티를 직접 기획했고 선생님은 장소를 빌리는 것만 도와주셨다."
+   },
+   {
+    "sentence": "经过半年的精心___，展览终于开幕了。",
+    "answer": "策划",
+    "accepted_answers": [
+     "策划",
+     "筹划"
+    ],
+    "translation": "반년 동안 공들여 기획한 끝에 전시회가 마침내 막을 올렸다."
+   }
+  ],
+  "compose": {
+   "prompt": "후배에게 회사 창립 기념행사를 맡기는 상황입니다. '策划'를 넣어 한 문장을 써 보세요.",
+   "model_answer": "今年的周年活动就交给你来策划吧。"
+  }
+ },
+ {
+  "level": "B2",
+  "expression": "称职",
+  "sentences": [
+   {
+    "sentence": "什么样的人才算___的翻译？",
+    "answer": "称职",
+    "accepted_answers": [
+     "称职",
+     "合格"
+    ],
+    "translation": "어떤 사람이라야 직무를 잘 해내는 통역사라고 할 수 있을까?"
+   },
+   {
+    "sentence": "他是一位___的班主任，学生们都信任他。",
+    "answer": "称职",
+    "accepted_answers": [
+     "称职",
+     "合格",
+     "尽职"
+    ],
+    "translation": "그는 직무를 잘 해내는 담임 교사라서 학생들이 모두 믿고 따른다."
+   },
+   {
+    "sentence": "连会议都主持不好，他这个经理不太___。",
+    "answer": "称职",
+    "accepted_answers": [
+     "称职",
+     "合格"
+    ],
+    "translation": "회의 진행조차 제대로 못 하다니, 그는 매니저로서 적임이 아니다."
+   },
+   {
+    "sentence": "我担心自己不够___，所以每天都学习到很晚。",
+    "answer": "称职",
+    "accepted_answers": [
+     "称职",
+     "合格"
+    ],
+    "translation": "나는 직무를 잘 해내지 못할까 봐 걱정돼서 매일 늦게까지 공부한다."
+   },
+   {
+    "sentence": "上任一年来，她用成绩证明了自己很___。",
+    "answer": "称职",
+    "accepted_answers": [
+     "称职",
+     "合格",
+     "胜任"
+    ],
+    "translation": "취임 후 1년 동안 그녀는 성과로 자신이 적임임을 증명했다."
+   },
+   {
+    "sentence": "新主管非常___，把工作安排得井井有条。",
+    "answer": "称职",
+    "accepted_answers": [
+     "称职",
+     "尽职",
+     "合格"
+    ],
+    "translation": "새 팀장은 직무를 아주 잘 해내서 업무를 질서 정연하게 배정한다."
+   }
+  ],
+  "compose": {
+   "prompt": "매니저로 승진한 동료를 축하하는 상황입니다. '称职'를 넣어 한 문장을 써 보세요.",
+   "model_answer": "恭喜！你一定会是个称职的经理。"
+  }
+ },
+ {
+  "level": "B2",
+  "expression": "走流程",
+  "sentences": [
+   {
+    "sentence": "买一台打印机也要___吗？",
+    "answer": "走流程",
+    "accepted_answers": [
+     "走流程",
+     "走程序"
+    ],
+    "translation": "프린터 한 대 사는 데도 정해진 절차를 밟아야 하나요?"
+   },
+   {
+    "sentence": "请假也得___，不能只跟经理说一声。",
+    "answer": "走流程",
+    "accepted_answers": [
+     "走流程",
+     "走程序"
+    ],
+    "translation": "휴가를 낼 때도 정해진 절차를 밟아야지, 매니저에게 말 한마디만 해서는 안 된다."
+   },
+   {
+    "sentence": "这次情况紧急，先办事，再___吧。",
+    "answer": "走流程",
+    "accepted_answers": [
+     "走流程",
+     "走程序"
+    ],
+    "translation": "이번에는 상황이 급하니 먼저 일부터 처리하고 나서 정해진 절차를 밟읍시다."
+   },
+   {
+    "sentence": "合同还在___，最快下周才能签字。",
+    "answer": "走流程",
+    "accepted_answers": [
+     "走流程",
+     "走程序"
+    ],
+    "translation": "계약서는 아직 정해진 절차대로 진행 중이라 빨라야 다음 주에 서명할 수 있다."
+   },
+   {
+    "sentence": "他不愿意___，结果钱一直没批下来。",
+    "answer": "走流程",
+    "accepted_answers": [
+     "走流程",
+     "走程序"
+    ],
+    "translation": "그는 정해진 절차를 밟기를 꺼렸고, 결국 돈은 계속 승인이 나지 않았다."
+   },
+   {
+    "sentence": "在大公司里，什么都要___，效率反而不高。",
+    "answer": "走流程",
+    "accepted_answers": [
+     "走流程",
+     "走程序"
+    ],
+    "translation": "대기업에서는 뭐든 정해진 절차대로 진행해야 해서 오히려 효율이 높지 않다."
+   }
+  ],
+  "compose": {
+   "prompt": "급하게 돈을 달라는 동료에게 재무팀 직원이 대답하는 상황입니다. '走流程'을 넣어 한 문장을 써 보세요.",
+   "model_answer": "这笔钱必须先走流程，今天付不了。"
+  }
+ },
+ {
+  "level": "B2",
+  "expression": "瓶颈",
+  "sentences": [
+   {
+    "sentence": "怎样才能突破事业的___？",
+    "answer": "瓶颈",
+    "accepted_answers": [
+     "瓶颈",
+     "瓶颈期"
+    ],
+    "translation": "어떻게 하면 커리어의 정체 구간을 뚫을 수 있을까?"
+   },
+   {
+    "sentence": "我的汉语学习遇到了___，怎么学都没有进步。",
+    "answer": "瓶颈",
+    "accepted_answers": [
+     "瓶颈",
+     "瓶颈期"
+    ],
+    "translation": "내 중국어 공부는 정체 구간에 부딪혀서 아무리 공부해도 늘지 않는다."
+   },
+   {
+    "sentence": "资金不足成了公司发展的___。",
+    "answer": "瓶颈",
+    "accepted_answers": [
+     "瓶颈"
+    ],
+    "translation": "자금 부족이 회사 발전의 병목이 되었다."
+   },
+   {
+    "sentence": "生产线的___在包装环节，得多派几个人。",
+    "answer": "瓶颈",
+    "accepted_answers": [
+     "瓶颈"
+    ],
+    "translation": "생산 라인의 병목은 포장 단계에 있으니 사람을 몇 명 더 보내야 한다."
+   },
+   {
+    "sentence": "几乎每个运动员都会碰到___，关键是别放弃。",
+    "answer": "瓶颈",
+    "accepted_answers": [
+     "瓶颈",
+     "瓶颈期"
+    ],
+    "translation": "거의 모든 운동선수가 정체 구간을 만나는데, 중요한 것은 포기하지 않는 것이다."
+   },
+   {
+    "sentence": "换了新的方法以后，研究终于走出了___。",
+    "answer": "瓶颈",
+    "accepted_answers": [
+     "瓶颈",
+     "瓶颈期"
+    ],
+    "translation": "새로운 방법으로 바꾼 뒤 연구는 마침내 정체 구간에서 벗어났다."
+   }
+  ],
+  "compose": {
+   "prompt": "회의에서 몇 달째 판매량이 늘지 않는다고 말하는 상황입니다. '瓶颈'을 넣어 한 문장을 써 보세요.",
+   "model_answer": "我们的销售遇到了瓶颈，需要新的想法。"
+  }
+ },
+ {
+  "level": "B2",
+  "expression": "答辩",
+  "sentences": [
+   {
+    "sentence": "你___准备得怎么样了？别忘了练习控制时间。",
+    "answer": "答辩",
+    "accepted_answers": [
+     "答辩",
+     "论文答辩"
+    ],
+    "translation": "논문 심사 준비는 어떻게 돼 가요? 시간 조절하는 연습도 잊지 마세요."
+   },
+   {
+    "sentence": "她下周三要___，这几天一直在改论文。",
+    "answer": "答辩",
+    "accepted_answers": [
+     "答辩",
+     "论文答辩"
+    ],
+    "translation": "그녀는 다음 주 수요일에 논문 심사를 받아야 해서 요 며칠 계속 논문을 고치고 있다."
+   },
+   {
+    "sentence": "___的时候，评委问了他一个很尖锐的问题。",
+    "answer": "答辩",
+    "accepted_answers": [
+     "答辩",
+     "论文答辩"
+    ],
+    "translation": "논문 심사를 받을 때 심사위원이 그에게 아주 날카로운 질문을 했다."
+   },
+   {
+    "sentence": "毕业论文写得再好，不参加___也拿不到学位。",
+    "answer": "答辩",
+    "accepted_answers": [
+     "答辩",
+     "论文答辩"
+    ],
+    "translation": "졸업 논문을 아무리 잘 써도 심사에 나가 답변하지 않으면 학위를 받을 수 없다."
+   },
+   {
+    "sentence": "因为紧张，我___时连自己的题目都说错了。",
+    "answer": "答辩",
+    "accepted_answers": [
+     "答辩",
+     "论文答辩"
+    ],
+    "translation": "긴장한 나머지 나는 논문 심사에서 내 논문 제목조차 잘못 말했다."
+   },
+   {
+    "sentence": "五位教授听完他的___，一致给出了高分。",
+    "answer": "答辩",
+    "accepted_answers": [
+     "答辩",
+     "论文答辩",
+     "回答"
+    ],
+    "translation": "교수 다섯 명은 논문 심사에서 그의 답변을 다 듣고 하나같이 높은 점수를 주었다."
+   }
+  ],
+  "compose": {
+   "prompt": "다음 날 논문 심사를 받는 선배를 응원하는 상황입니다. '答辩'을 넣어 한 문장을 써 보세요.",
+   "model_answer": "祝你明天答辩顺利！"
+  }
+ },
+ {
+  "level": "B2",
+  "expression": "抛砖引玉",
+  "sentences": [
+   {
+    "sentence": "我先说几句，___，希望大家多提意见。",
+    "answer": "抛砖引玉",
+    "accepted_answers": [
+     "抛砖引玉"
+    ],
+    "translation": "제가 먼저 부족하나마 몇 마디 꺼내 볼 테니, 여러분도 좋은 의견 많이 내 주시기 바랍니다."
+   },
+   {
+    "sentence": "我的发言只是___，下面请各位专家指教。",
+    "answer": "抛砖引玉",
+    "accepted_answers": [
+     "抛砖引玉"
+    ],
+    "translation": "제 발언은 더 좋은 말씀을 끌어내려고 부족하나마 먼저 드린 것뿐입니다. 이제 전문가 여러분의 가르침을 부탁드립니다."
+   },
+   {
+    "sentence": "既然没人愿意第一个发言，那就由我来___吧。",
+    "answer": "抛砖引玉",
+    "accepted_answers": [
+     "抛砖引玉"
+    ],
+    "translation": "아무도 먼저 발언하려 하지 않으니, 부족하지만 제가 먼저 말을 꺼내 좋은 의견을 끌어내 보겠습니다."
+   },
+   {
+    "sentence": "您太客气了，这哪里是___，您的观点很有价值！",
+    "answer": "抛砖引玉",
+    "accepted_answers": [
+     "抛砖引玉"
+    ],
+    "translation": "겸손이 지나치세요. 부족한 의견을 먼저 꺼내 본 것뿐이라니요. 아주 가치 있는 관점입니다!"
+   },
+   {
+    "sentence": "他写这篇文章是为了___，让更多人参与讨论。",
+    "answer": "抛砖引玉",
+    "accepted_answers": [
+     "抛砖引玉"
+    ],
+    "translation": "그가 이 글을 쓴 것은 부족하나마 먼저 의견을 내서 더 많은 사람을 토론으로 끌어들이기 위해서다."
+   },
+   {
+    "sentence": "主持人先讲了自己的经历___，大家果然纷纷举手。",
+    "answer": "抛砖引玉",
+    "accepted_answers": [
+     "抛砖引玉"
+    ],
+    "translation": "사회자가 먼저 자기 경험을 꺼내며 부족하나마 말문을 트자, 과연 모두가 잇달아 손을 들었다."
+   }
+  ],
+  "compose": {
+   "prompt": "세미나에서 첫 번째로 의견을 말하기 시작하는 상황입니다. '抛砖引玉'를 넣어 한 문장을 써 보세요.",
+   "model_answer": "我先谈谈自己的看法，算是抛砖引玉。"
+  }
+ },
+ {
+  "level": "B2",
+  "expression": "得力",
+  "sentences": [
+   {
+    "sentence": "小陈是经理最___的助手。",
+    "answer": "得力",
+    "accepted_answers": [
+     "得力",
+     "能干"
+    ],
+    "translation": "샤오천은 매니저의 가장 유능한 조수다."
+   },
+   {
+    "sentence": "有这么___的同事，我省心多了。",
+    "answer": "得力",
+    "accepted_answers": [
+     "得力",
+     "能干"
+    ],
+    "translation": "이렇게 일 잘하는 동료가 있으니 나는 마음이 훨씬 편하다."
+   },
+   {
+    "sentence": "这么大的项目，没有___的人手可不行。",
+    "answer": "得力",
+    "accepted_answers": [
+     "得力",
+     "能干"
+    ],
+    "translation": "이렇게 큰 프로젝트는 유능한 일손이 없으면 안 된다."
+   },
+   {
+    "sentence": "他手下没有几个___的人，什么都要自己做。",
+    "answer": "得力",
+    "accepted_answers": [
+     "得力",
+     "能干"
+    ],
+    "translation": "그의 밑에는 유능한 사람이 몇 없어서 뭐든 직접 해야 한다."
+   },
+   {
+    "sentence": "她办事___，不到一年就升了职。",
+    "answer": "得力",
+    "accepted_answers": [
+     "得力",
+     "能干"
+    ],
+    "translation": "그녀는 일을 잘해서 1년도 안 돼 승진했다."
+   },
+   {
+    "sentence": "那位___的秘书一走，老板连开会的时间都记不住了。",
+    "answer": "得力",
+    "accepted_answers": [
+     "得力",
+     "能干"
+    ],
+    "translation": "그 유능한 비서가 떠나자마자 사장은 회의 시간조차 기억하지 못하게 됐다."
+   }
+  ],
+  "compose": {
+   "prompt": "다른 팀에 자기 후배를 추천하는 상황입니다. '得力'를 넣어 한 문장을 써 보세요.",
+   "model_answer": "小林非常得力，这个项目可以放心交给他。"
+  }
+ },
+ {
+  "level": "B2",
+  "expression": "洽谈",
+  "sentences": [
+   {
+    "sentence": "王总去广州___一笔生意，周五才回来。",
+    "answer": "洽谈",
+    "accepted_answers": [
+     "洽谈",
+     "商谈",
+     "谈"
+    ],
+    "translation": "왕 사장은 광저우로 사업을 협의하러 가서 금요일에야 돌아온다."
+   },
+   {
+    "sentence": "您方便的话，我们明天当面___好吗？",
+    "answer": "洽谈",
+    "accepted_answers": [
+     "洽谈",
+     "商谈",
+     "谈",
+     "协商"
+    ],
+    "translation": "괜찮으시면 내일 직접 만나서 협의할까요?"
+   },
+   {
+    "sentence": "双方正在___合作的具体细节。",
+    "answer": "洽谈",
+    "accepted_answers": [
+     "洽谈",
+     "商谈",
+     "协商",
+     "商讨"
+    ],
+    "translation": "양측은 협력의 구체적인 세부 사항을 협의하고 있다."
+   },
+   {
+    "sentence": "想___代理业务的客户，请联系市场部。",
+    "answer": "洽谈",
+    "accepted_answers": [
+     "洽谈",
+     "商谈",
+     "谈"
+    ],
+    "translation": "대리점 사업을 협의하고 싶은 고객은 마케팅부로 연락해 주세요."
+   },
+   {
+    "sentence": "展会上设有专门的___区，方便客户交流。",
+    "answer": "洽谈",
+    "accepted_answers": [
+     "洽谈",
+     "商谈"
+    ],
+    "translation": "박람회에는 고객과 편하게 이야기할 수 있도록 사업 협의 구역이 따로 마련되어 있다."
+   },
+   {
+    "sentence": "他们是在一次贸易___会上认识的，后来成了长期合作伙伴。",
+    "answer": "洽谈",
+    "accepted_answers": [
+     "洽谈"
+    ],
+    "translation": "그들은 한 무역 상담회에서 알게 됐고, 나중에 장기 협력 파트너가 됐다."
+   }
+  ],
+  "compose": {
+   "prompt": "새 프로젝트를 이야기하려고 거래처에 방문하고 싶다고 말하는 상황입니다. '洽谈'을 넣어 한 문장을 써 보세요.",
+   "model_answer": "我们想下周去贵公司洽谈新项目。"
+  }
+ },
+ {
+  "level": "B2",
+  "expression": "打下基础",
+  "sentences": [
+   {
+    "sentence": "想学好外语，先得在发音上___。",
+    "answer": "打下基础",
+    "accepted_answers": [
+     "打下基础",
+     "打好基础",
+     "打基础"
+    ],
+    "translation": "외국어를 잘 배우려면 먼저 발음에서 기초를 다져야 한다."
+   },
+   {
+    "sentence": "你还没___，怎么能学这么难的内容？",
+    "answer": "打下基础",
+    "accepted_answers": [
+     "打下基础",
+     "打好基础",
+     "打基础"
+    ],
+    "translation": "아직 기초도 다지지 않았는데 어떻게 이렇게 어려운 내용을 배울 수 있겠어요?"
+   },
+   {
+    "sentence": "刚毕业的这几年，正是___的时候。",
+    "answer": "打下基础",
+    "accepted_answers": [
+     "打下基础",
+     "打好基础",
+     "打基础"
+    ],
+    "translation": "갓 졸업한 이 몇 년이 바로 기초를 다질 때다."
+   },
+   {
+    "sentence": "小时候多读书，能为将来的学习___。",
+    "answer": "打下基础",
+    "accepted_answers": [
+     "打下基础",
+     "打好基础",
+     "打基础",
+     "奠定基础"
+    ],
+    "translation": "어릴 때 책을 많이 읽으면 앞으로의 공부를 위한 기초를 다질 수 있다."
+   },
+   {
+    "sentence": "这次合作将为两家公司的长期关系___。",
+    "answer": "打下基础",
+    "accepted_answers": [
+     "打下基础",
+     "打好基础",
+     "奠定基础"
+    ],
+    "translation": "이번 협력은 두 회사의 장기적인 관계를 위한 기초를 다질 것이다."
+   },
+   {
+    "sentence": "前任经理已经___，我们接着做就容易多了。",
+    "answer": "打下基础",
+    "accepted_answers": [
+     "打下基础",
+     "打好基础"
+    ],
+    "translation": "전임 매니저가 이미 기초를 다져 놓아서 우리는 이어서 하기가 훨씬 쉽다."
+   }
+  ],
+  "compose": {
+   "prompt": "인턴을 할지 망설이는 후배에게 조언하는 상황입니다. '打下基础'를 넣어 한 문장을 써 보세요.",
+   "model_answer": "实习能为以后找工作打下基础。"
+  }
+ },
+ {
+  "level": "B2",
+  "expression": "课题",
+  "sentences": [
+   {
+    "sentence": "你的___做到哪一步了？",
+    "answer": "课题",
+    "accepted_answers": [
+     "课题",
+     "项目"
+    ],
+    "translation": "당신의 연구 과제는 어디까지 진행됐어요?"
+   },
+   {
+    "sentence": "我们小组研究的___是城市交通。",
+    "answer": "课题",
+    "accepted_answers": [
+     "课题",
+     "题目"
+    ],
+    "translation": "우리 조가 연구하는 과제는 도시 교통이다."
+   },
+   {
+    "sentence": "导师让我自己选一个感兴趣的___。",
+    "answer": "课题",
+    "accepted_answers": [
+     "课题",
+     "题目"
+    ],
+    "translation": "지도 교수님은 나에게 관심 있는 연구 과제를 직접 고르라고 하셨다."
+   },
+   {
+    "sentence": "这个___申请到了五十万元的经费。",
+    "answer": "课题",
+    "accepted_answers": [
+     "课题",
+     "项目"
+    ],
+    "translation": "이 연구 과제는 50만 위안의 연구비를 따냈다."
+   },
+   {
+    "sentence": "这个___太大了，一篇论文说不清楚。",
+    "answer": "课题",
+    "accepted_answers": [
+     "课题",
+     "题目"
+    ],
+    "translation": "이 연구 과제는 너무 커서 논문 한 편으로는 다 설명할 수 없다."
+   },
+   {
+    "sentence": "___组每周开一次会，讨论实验结果。",
+    "answer": "课题",
+    "accepted_answers": [
+     "课题",
+     "项目"
+    ],
+    "translation": "연구 과제 팀은 매주 한 번 모여 실험 결과를 논의한다."
+   }
+  ],
+  "compose": {
+   "prompt": "대학원 면접에서 하고 싶은 연구를 말하는 상황입니다. '课题'를 넣어 한 문장을 써 보세요.",
+   "model_answer": "我想研究环境保护方面的课题。"
+  }
+ },
+ {
+  "level": "B2",
+  "expression": "抄袭",
+  "sentences": [
+   {
+    "sentence": "作业可以讨论，但是不能___。",
+    "answer": "抄袭",
+    "accepted_answers": [
+     "抄袭",
+     "抄",
+     "剽窃"
+    ],
+    "translation": "과제는 토론해도 되지만 표절해서는 안 된다."
+   },
+   {
+    "sentence": "老师用软件检查学生有没有___。",
+    "answer": "抄袭",
+    "accepted_answers": [
+     "抄袭",
+     "剽窃"
+    ],
+    "translation": "선생님은 프로그램으로 학생들이 표절했는지 확인한다."
+   },
+   {
+    "sentence": "这篇论文被发现___，学位也被取消了。",
+    "answer": "抄袭",
+    "accepted_answers": [
+     "抄袭",
+     "剽窃"
+    ],
+    "translation": "이 논문은 표절한 사실이 드러나 학위까지 취소되었다."
+   },
+   {
+    "sentence": "有人说这首歌___了二十年前的作品。",
+    "answer": "抄袭",
+    "accepted_answers": [
+     "抄袭",
+     "剽窃"
+    ],
+    "translation": "이 노래가 20년 전 작품을 표절했다고 말하는 사람이 있다."
+   },
+   {
+    "sentence": "直接___网上的文章，难道不怕被发现吗？",
+    "answer": "抄袭",
+    "accepted_answers": [
+     "抄袭",
+     "抄",
+     "剽窃"
+    ],
+    "translation": "인터넷 글을 그대로 표절하다니, 들킬까 봐 두렵지도 않나요?"
+   },
+   {
+    "sentence": "设计师否认自己___，并公开了最初的草图。",
+    "answer": "抄袭",
+    "accepted_answers": [
+     "抄袭",
+     "剽窃"
+    ],
+    "translation": "디자이너는 자신이 표절했다는 것을 부인하며 최초의 스케치를 공개했다."
+   }
+  ],
+  "compose": {
+   "prompt": "후배의 보고서에서 인터넷 글과 똑같은 문장을 발견한 상황입니다. '抄袭'를 넣어 한 문장을 써 보세요.",
+   "model_answer": "这段话跟网上的一样，别人会说你抄袭。"
+  }
+ },
+ {
+  "level": "B2",
+  "expression": "打退堂鼓",
+  "sentences": [
+   {
+    "sentence": "他刚学了两周就想___。",
+    "answer": "打退堂鼓",
+    "accepted_answers": [
+     "打退堂鼓",
+     "退缩",
+     "放弃"
+    ],
+    "translation": "그는 겨우 2주 배우고는 벌써 포기하고 물러서려고 한다."
+   },
+   {
+    "sentence": "都走到这一步了，你怎么能___呢？",
+    "answer": "打退堂鼓",
+    "accepted_answers": [
+     "打退堂鼓",
+     "退缩",
+     "放弃"
+    ],
+    "translation": "여기까지 왔는데 어떻게 포기하고 물러설 수가 있어요?"
+   },
+   {
+    "sentence": "听说要加班半年，好几个人___了。",
+    "answer": "打退堂鼓",
+    "accepted_answers": [
+     "打退堂鼓",
+     "退缩",
+     "放弃"
+    ],
+    "translation": "반년 동안 야근해야 한다는 말을 듣고 여러 명이 포기하고 물러섰다."
+   },
+   {
+    "sentence": "一看到申请材料有几十页，我就___了。",
+    "answer": "打退堂鼓",
+    "accepted_answers": [
+     "打退堂鼓",
+     "退缩",
+     "放弃"
+    ],
+    "translation": "신청 서류가 수십 쪽이나 되는 것을 보자마자 나는 포기하고 물러섰다."
+   },
+   {
+    "sentence": "投资人中途___，工程只好停了下来。",
+    "answer": "打退堂鼓",
+    "accepted_answers": [
+     "打退堂鼓",
+     "退缩",
+     "退出",
+     "放弃"
+    ],
+    "translation": "투자자가 도중에 포기하고 물러서서 공사는 중단될 수밖에 없었다."
+   },
+   {
+    "sentence": "他嘴上说没问题，心里却早就在___了。",
+    "answer": "打退堂鼓",
+    "accepted_answers": [
+     "打退堂鼓",
+     "退缩"
+    ],
+    "translation": "그는 말로는 문제없다고 하지만 속으로는 벌써 포기하고 물러서려 하고 있다."
+   }
+  ],
+  "compose": {
+   "prompt": "자격증 시험을 한 달 앞두고 그만두려는 친구를 말리는 상황입니다. '打退堂鼓'를 넣어 한 문장을 써 보세요.",
+   "model_answer": "只剩最后一个月了，别打退堂鼓！"
+  }
+ }
+]

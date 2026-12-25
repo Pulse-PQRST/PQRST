@@ -1,0 +1,7758 @@
+[
+ {
+  "level": "A1",
+  "expression": "dónde está",
+  "sentences": [
+   {
+    "sentence": "¿___ el baño, por favor?",
+    "answer": "Dónde está",
+    "accepted_answers": [
+     "Dónde está",
+     "Dónde queda",
+     "Dónde se encuentra"
+    ],
+    "translation": "화장실이 어디에 있나요?"
+   },
+   {
+    "sentence": "¿___ mi mochila? No la veo.",
+    "answer": "Dónde está",
+    "accepted_answers": [
+     "Dónde está"
+    ],
+    "translation": "제 배낭이 어디에 있죠? 안 보여요."
+   },
+   {
+    "sentence": "Perdón, ¿___ la oficina de turismo?",
+    "answer": "dónde está",
+    "accepted_answers": [
+     "dónde está",
+     "dónde queda",
+     "dónde se encuentra"
+    ],
+    "translation": "실례지만 관광 안내소가 어디에 있나요?"
+   },
+   {
+    "sentence": "No sé ___ mi hermano.",
+    "answer": "dónde está",
+    "accepted_answers": [
+     "dónde está"
+    ],
+    "translation": "제 남동생이 어디에 있는지 모르겠어요."
+   },
+   {
+    "sentence": "¿___ usted ahora?",
+    "answer": "Dónde está",
+    "accepted_answers": [
+     "Dónde está",
+     "Dónde se encuentra"
+    ],
+    "translation": "지금 어디에 계세요?"
+   },
+   {
+    "sentence": "¿___ Cancún, en México o en Cuba?",
+    "answer": "Dónde está",
+    "accepted_answers": [
+     "Dónde está",
+     "Dónde queda",
+     "Dónde se encuentra"
+    ],
+    "translation": "칸쿤은 어디에 있어요? 멕시코예요, 쿠바예요?"
+   }
+  ],
+  "compose": {
+   "prompt": "길에서 지하철역 위치를 묻는 상황입니다. 'dónde está'를 넣어 한 문장을 써 보세요.",
+   "model_answer": "Disculpe, ¿dónde está la estación de metro?"
+  }
+ },
+ {
+  "level": "A1",
+  "expression": "aeropuerto",
+  "sentences": [
+   {
+    "sentence": "Vamos al ___ en taxi.",
+    "answer": "aeropuerto",
+    "accepted_answers": [
+     "aeropuerto"
+    ],
+    "translation": "우리는 택시를 타고 공항에 가요."
+   },
+   {
+    "sentence": "El ___ de Madrid es muy grande.",
+    "answer": "aeropuerto",
+    "accepted_answers": [
+     "aeropuerto"
+    ],
+    "translation": "마드리드 공항은 아주 커요."
+   },
+   {
+    "sentence": "¿Hay un autobús al ___?",
+    "answer": "aeropuerto",
+    "accepted_answers": [
+     "aeropuerto"
+    ],
+    "translation": "공항 가는 버스가 있나요?"
+   },
+   {
+    "sentence": "Es piloto y trabaja en el ___.",
+    "answer": "aeropuerto",
+    "accepted_answers": [
+     "aeropuerto"
+    ],
+    "translation": "그는 조종사이고 공항에서 일해요."
+   },
+   {
+    "sentence": "Espérame en la puerta del ___.",
+    "answer": "aeropuerto",
+    "accepted_answers": [
+     "aeropuerto"
+    ],
+    "translation": "공항 입구에서 나를 기다려 줘."
+   },
+   {
+    "sentence": "Hay muchos aviones en este ___.",
+    "answer": "aeropuerto",
+    "accepted_answers": [
+     "aeropuerto"
+    ],
+    "translation": "이 공항에는 비행기가 많아요."
+   }
+  ],
+  "compose": {
+   "prompt": "택시를 타고 기사에게 갈 곳을 말하는 상황입니다. 'aeropuerto'를 넣어 한 문장을 써 보세요.",
+   "model_answer": "Quiero ir al aeropuerto, por favor."
+  }
+ },
+ {
+  "level": "A1",
+  "expression": "viajar",
+  "sentences": [
+   {
+    "sentence": "Me gusta ___ en tren.",
+    "answer": "viajar",
+    "accepted_answers": [
+     "viajar"
+    ],
+    "translation": "저는 기차로 여행하는 걸 좋아해요."
+   },
+   {
+    "sentence": "Ana ___ mucho por su trabajo.",
+    "answer": "viaja",
+    "accepted_answers": [
+     "viaja"
+    ],
+    "translation": "아나는 일 때문에 여행을 많이 다녀요."
+   },
+   {
+    "sentence": "¿Quieres ___ solo o con amigos?",
+    "answer": "viajar",
+    "accepted_answers": [
+     "viajar",
+     "ir de viaje"
+    ],
+    "translation": "혼자 여행하고 싶어, 아니면 친구들과 여행하고 싶어?"
+   },
+   {
+    "sentence": "Mis abuelos ___ a París cada año.",
+    "answer": "viajan",
+    "accepted_answers": [
+     "viajan",
+     "van de viaje"
+    ],
+    "translation": "우리 조부모님은 해마다 파리로 여행을 가세요."
+   },
+   {
+    "sentence": "Este año no puedo ___, no tengo dinero.",
+    "answer": "viajar",
+    "accepted_answers": [
+     "viajar",
+     "ir de viaje"
+    ],
+    "translation": "올해는 여행을 못 가요. 돈이 없거든요."
+   },
+   {
+    "sentence": "Para mí, ___ es aprender.",
+    "answer": "viajar",
+    "accepted_answers": [
+     "viajar"
+    ],
+    "translation": "저에게 여행하는 것은 배우는 거예요."
+   }
+  ],
+  "compose": {
+   "prompt": "친구에게 여름에 여행 가고 싶은 나라를 말하는 상황입니다. 'viajar'를 넣어 한 문장을 써 보세요.",
+   "model_answer": "Este verano quiero viajar a Perú."
+  }
+ },
+ {
+  "level": "A1",
+  "expression": "billete",
+  "sentences": [
+   {
+    "sentence": "Un ___ a Sevilla, por favor.",
+    "answer": "billete",
+    "accepted_answers": [
+     "billete",
+     "boleto",
+     "pasaje",
+     "tiquete"
+    ],
+    "translation": "세비야행 표 한 장 주세요."
+   },
+   {
+    "sentence": "¿Cuánto cuesta el ___ de avión?",
+    "answer": "billete",
+    "accepted_answers": [
+     "billete",
+     "boleto",
+     "pasaje",
+     "tiquete"
+    ],
+    "translation": "비행기 표는 얼마예요?"
+   },
+   {
+    "sentence": "Tengo el ___ de tren en el teléfono.",
+    "answer": "billete",
+    "accepted_answers": [
+     "billete",
+     "boleto",
+     "pasaje",
+     "tiquete"
+    ],
+    "translation": "기차표는 휴대폰에 있어요."
+   },
+   {
+    "sentence": "Necesitamos cuatro ___ de autobús.",
+    "answer": "billetes",
+    "accepted_answers": [
+     "billetes",
+     "boletos",
+     "pasajes",
+     "tiquetes"
+    ],
+    "translation": "우리는 버스표 네 장이 필요해요."
+   },
+   {
+    "sentence": "No encuentro mi ___ de metro.",
+    "answer": "billete",
+    "accepted_answers": [
+     "billete",
+     "boleto",
+     "tiquete",
+     "ticket"
+    ],
+    "translation": "제 지하철 표를 못 찾겠어요."
+   },
+   {
+    "sentence": "Compra tu ___ antes de subir al tren.",
+    "answer": "billete",
+    "accepted_answers": [
+     "billete",
+     "boleto",
+     "pasaje",
+     "tiquete"
+    ],
+    "translation": "기차에 타기 전에 표를 사."
+   }
+  ],
+  "compose": {
+   "prompt": "기차역 창구에서 표 두 장을 사는 상황입니다. 'billete'를 넣어 한 문장을 써 보세요.",
+   "model_answer": "Dos billetes para Granada, por favor."
+  }
+ },
+ {
+  "level": "A1",
+  "expression": "cerrado",
+  "sentences": [
+   {
+    "sentence": "El museo está ___ los lunes.",
+    "answer": "cerrado",
+    "accepted_answers": [
+     "cerrado"
+    ],
+    "translation": "그 박물관은 월요일에 문을 닫아요."
+   },
+   {
+    "sentence": "No podemos entrar, la tienda está ___.",
+    "answer": "cerrada",
+    "accepted_answers": [
+     "cerrada"
+    ],
+    "translation": "우리는 못 들어가요. 가게가 문을 닫았어요."
+   },
+   {
+    "sentence": "Hoy es domingo y los bancos están ___.",
+    "answer": "cerrados",
+    "accepted_answers": [
+     "cerrados"
+    ],
+    "translation": "오늘은 일요일이라 은행들이 문을 닫았어요."
+   },
+   {
+    "sentence": "¿Por qué están ___ las ventanas? Hace calor.",
+    "answer": "cerradas",
+    "accepted_answers": [
+     "cerradas"
+    ],
+    "translation": "창문이 왜 닫혀 있어요? 더워요."
+   },
+   {
+    "sentence": "La puerta está ___ con llave.",
+    "answer": "cerrada",
+    "accepted_answers": [
+     "cerrada"
+    ],
+    "translation": "문이 열쇠로 잠겨 있어요."
+   },
+   {
+    "sentence": "Esta calle está ___ hoy por la fiesta.",
+    "answer": "cerrada",
+    "accepted_answers": [
+     "cerrada",
+     "cortada"
+    ],
+    "translation": "오늘은 축제 때문에 이 길이 막혀 있어요."
+   }
+  ],
+  "compose": {
+   "prompt": "저녁을 먹으러 간 식당이 문을 닫아서 친구에게 알려 주는 상황입니다. 'cerrado'를 넣어 한 문장을 써 보세요.",
+   "model_answer": "El restaurante está cerrado, vamos a otro."
+  }
+ },
+ {
+  "level": "A1",
+  "expression": "a la izquierda",
+  "sentences": [
+   {
+    "sentence": "El baño está ___.",
+    "answer": "a la izquierda",
+    "accepted_answers": [
+     "a la izquierda",
+     "a mano izquierda"
+    ],
+    "translation": "화장실은 왼쪽에 있어요."
+   },
+   {
+    "sentence": "¿Es a la derecha o ___?",
+    "answer": "a la izquierda",
+    "accepted_answers": [
+     "a la izquierda",
+     "a mano izquierda"
+    ],
+    "translation": "오른쪽인가요, 왼쪽인가요?"
+   },
+   {
+    "sentence": "En el banco, gira ___.",
+    "answer": "a la izquierda",
+    "accepted_answers": [
+     "a la izquierda",
+     "hacia la izquierda",
+     "a mano izquierda"
+    ],
+    "translation": "은행에서 왼쪽으로 돌아."
+   },
+   {
+    "sentence": "La farmacia está ___ del cine.",
+    "answer": "a la izquierda",
+    "accepted_answers": [
+     "a la izquierda"
+    ],
+    "translation": "약국은 영화관 왼쪽에 있어요."
+   },
+   {
+    "sentence": "En la foto, Ana está ___.",
+    "answer": "a la izquierda",
+    "accepted_answers": [
+     "a la izquierda"
+    ],
+    "translation": "사진에서 아나는 왼쪽에 있어요."
+   },
+   {
+    "sentence": "Mira ___, ¡ahí está el mar!",
+    "answer": "a la izquierda",
+    "accepted_answers": [
+     "a la izquierda",
+     "hacia la izquierda",
+     "a tu izquierda"
+    ],
+    "translation": "왼쪽을 봐, 저기 바다가 있어!"
+   }
+  ],
+  "compose": {
+   "prompt": "길에서 은행이 어디 있는지 묻는 사람에게 알려 주는 상황입니다. 'a la izquierda'를 넣어 한 문장을 써 보세요.",
+   "model_answer": "Siga recto, el banco está a la izquierda."
+  }
+ },
+ {
+  "level": "A1",
+  "expression": "habitación",
+  "sentences": [
+   {
+    "sentence": "Quiero una ___ con dos camas.",
+    "answer": "habitación",
+    "accepted_answers": [
+     "habitación",
+     "pieza"
+    ],
+    "translation": "침대가 두 개 있는 방을 원해요."
+   },
+   {
+    "sentence": "La llave de la ___ 205, por favor.",
+    "answer": "habitación",
+    "accepted_answers": [
+     "habitación",
+     "pieza"
+    ],
+    "translation": "205호 방 열쇠 주세요."
+   },
+   {
+    "sentence": "No hay agua caliente en mi ___.",
+    "answer": "habitación",
+    "accepted_answers": [
+     "habitación",
+     "cuarto",
+     "pieza"
+    ],
+    "translation": "제 방에 뜨거운 물이 안 나와요."
+   },
+   {
+    "sentence": "¿Cuál es su número de ___?",
+    "answer": "habitación",
+    "accepted_answers": [
+     "habitación",
+     "cuarto",
+     "pieza"
+    ],
+    "translation": "방 번호가 어떻게 되세요?"
+   },
+   {
+    "sentence": "Las ___ de este hotel son pequeñas.",
+    "answer": "habitaciones",
+    "accepted_answers": [
+     "habitaciones",
+     "piezas"
+    ],
+    "translation": "이 호텔은 방들이 작아요."
+   },
+   {
+    "sentence": "La ___ de mi hijo es azul.",
+    "answer": "habitación",
+    "accepted_answers": [
+     "habitación",
+     "pieza",
+     "recámara"
+    ],
+    "translation": "제 아들 방은 파란색이에요."
+   }
+  ],
+  "compose": {
+   "prompt": "호텔 프런트에서 하룻밤 묵을 방이 있는지 묻는 상황입니다. 'habitación'을 넣어 한 문장을 써 보세요.",
+   "model_answer": "¿Tienen una habitación para esta noche?"
+  }
+ },
+ {
+  "level": "A1",
+  "expression": "pagar",
+  "sentences": [
+   {
+    "sentence": "¿Puedo ___ con tarjeta?",
+    "answer": "pagar",
+    "accepted_answers": [
+     "pagar"
+    ],
+    "translation": "카드로 내도 돼요?"
+   },
+   {
+    "sentence": "Los niños no ___ en este museo.",
+    "answer": "pagan",
+    "accepted_answers": [
+     "pagan"
+    ],
+    "translation": "이 박물관에서 아이들은 돈을 안 내요."
+   },
+   {
+    "sentence": "Tienes que ___ antes de entrar.",
+    "answer": "pagar",
+    "accepted_answers": [
+     "pagar"
+    ],
+    "translation": "들어가기 전에 돈을 내야 해."
+   },
+   {
+    "sentence": "Hoy ___ yo, tú no.",
+    "answer": "pago",
+    "accepted_answers": [
+     "pago",
+     "pagaré",
+     "invito"
+    ],
+    "translation": "오늘은 네가 아니라 내가 낼게."
+   },
+   {
+    "sentence": "¿Cuánto ___ ustedes por el hotel?",
+    "answer": "pagan",
+    "accepted_answers": [
+     "pagan"
+    ],
+    "translation": "여러분은 호텔비로 얼마를 내세요?"
+   },
+   {
+    "sentence": "Mi madre ___ el taxi ayer.",
+    "answer": "pagó",
+    "accepted_answers": [
+     "pagó"
+    ],
+    "translation": "어제는 우리 어머니가 택시비를 내셨어요."
+   }
+  ],
+  "compose": {
+   "prompt": "가게에서 달러로 내도 되는지 묻는 상황입니다. 'pagar'를 넣어 한 문장을 써 보세요.",
+   "model_answer": "¿Se puede pagar en dólares?"
+  }
+ },
+ {
+  "level": "A1",
+  "expression": "a pie",
+  "sentences": [
+   {
+    "sentence": "Vamos al hotel ___.",
+    "answer": "a pie",
+    "accepted_answers": [
+     "a pie",
+     "caminando",
+     "andando"
+    ],
+    "translation": "우리는 호텔까지 걸어서 가요."
+   },
+   {
+    "sentence": "¿Vas en autobús o ___?",
+    "answer": "a pie",
+    "accepted_answers": [
+     "a pie",
+     "caminando",
+     "andando"
+    ],
+    "translation": "너는 버스로 가, 걸어서 가?"
+   },
+   {
+    "sentence": "El centro está a diez minutos ___.",
+    "answer": "a pie",
+    "accepted_answers": [
+     "a pie",
+     "caminando",
+     "andando"
+    ],
+    "translation": "시내는 걸어서 10분 거리예요."
+   },
+   {
+    "sentence": "Está muy lejos para ir ___.",
+    "answer": "a pie",
+    "accepted_answers": [
+     "a pie",
+     "caminando",
+     "andando"
+    ],
+    "translation": "걸어서 가기에는 너무 멀어요."
+   },
+   {
+    "sentence": "Llego al trabajo ___ en media hora.",
+    "answer": "a pie",
+    "accepted_answers": [
+     "a pie",
+     "caminando",
+     "andando"
+    ],
+    "translation": "저는 걸어서 30분이면 직장에 도착해요."
+   },
+   {
+    "sentence": "Se puede visitar toda la ciudad ___.",
+    "answer": "a pie",
+    "accepted_answers": [
+     "a pie",
+     "caminando",
+     "andando"
+    ],
+    "translation": "걸어서 도시 전체를 구경할 수 있어요."
+   }
+  ],
+  "compose": {
+   "prompt": "해변에 가는 방법을 친구에게 말하는 상황입니다. 'a pie'를 넣어 한 문장을 써 보세요.",
+   "model_answer": "La playa está cerca, podemos ir a pie."
+  }
+ },
+ {
+  "level": "A1",
+  "expression": "maleta",
+  "sentences": [
+   {
+    "sentence": "Mi ___ es la roja.",
+    "answer": "maleta",
+    "accepted_answers": [
+     "maleta",
+     "valija"
+    ],
+    "translation": "제 여행 가방은 빨간 거예요."
+   },
+   {
+    "sentence": "Perdón, esta no es mi ___.",
+    "answer": "maleta",
+    "accepted_answers": [
+     "maleta",
+     "valija"
+    ],
+    "translation": "죄송하지만 이건 제 여행 가방이 아니에요."
+   },
+   {
+    "sentence": "¿Cuántas ___ lleva usted?",
+    "answer": "maletas",
+    "accepted_answers": [
+     "maletas",
+     "valijas"
+    ],
+    "translation": "여행 가방을 몇 개 가져가세요?"
+   },
+   {
+    "sentence": "La ___ pesa veinte kilos.",
+    "answer": "maleta",
+    "accepted_answers": [
+     "maleta",
+     "valija"
+    ],
+    "translation": "여행 가방 무게가 20킬로예요."
+   },
+   {
+    "sentence": "Pon tus zapatos en la ___.",
+    "answer": "maleta",
+    "accepted_answers": [
+     "maleta",
+     "valija"
+    ],
+    "translation": "네 신발을 여행 가방에 넣어."
+   },
+   {
+    "sentence": "Para dos semanas necesito una ___ grande.",
+    "answer": "maleta",
+    "accepted_answers": [
+     "maleta",
+     "valija"
+    ],
+    "translation": "2주면 큰 여행 가방이 필요해요."
+   }
+  ],
+  "compose": {
+   "prompt": "공항에서 가방이 나오지 않아 직원에게 말하는 상황입니다. 'maleta'를 넣어 한 문장을 써 보세요.",
+   "model_answer": "Mi maleta no está aquí, ¿puede ayudarme?"
+  }
+ },
+ {
+  "level": "A1",
+  "expression": "libre",
+  "sentences": [
+   {
+    "sentence": "¿Está ___ este asiento?",
+    "answer": "libre",
+    "accepted_answers": [
+     "libre",
+     "desocupado",
+     "vacío",
+     "disponible"
+    ],
+    "translation": "이 자리 비어 있나요?"
+   },
+   {
+    "sentence": "¡Mira, ese taxi está ___!",
+    "answer": "libre",
+    "accepted_answers": [
+     "libre",
+     "desocupado",
+     "vacío",
+     "disponible"
+    ],
+    "translation": "저기 봐, 저 택시 비어 있어!"
+   },
+   {
+    "sentence": "Mañana tengo todo el día ___.",
+    "answer": "libre",
+    "accepted_answers": [
+     "libre"
+    ],
+    "translation": "저는 내일 하루가 통째로 비어 있어요."
+   },
+   {
+    "sentence": "¿Tienen una mesa ___ para dos?",
+    "answer": "libre",
+    "accepted_answers": [
+     "libre",
+     "disponible",
+     "desocupada",
+     "vacía"
+    ],
+    "translation": "두 명이 앉을 빈 테이블 있어요?"
+   },
+   {
+    "sentence": "Esta noche no hay habitaciones ___.",
+    "answer": "libres",
+    "accepted_answers": [
+     "libres",
+     "disponibles",
+     "desocupadas",
+     "vacías"
+    ],
+    "translation": "오늘 밤에는 빈방이 없습니다."
+   },
+   {
+    "sentence": "¿A qué hora estás ___ hoy?",
+    "answer": "libre",
+    "accepted_answers": [
+     "libre",
+     "desocupado",
+     "desocupada",
+     "disponible"
+    ],
+    "translation": "너 오늘 몇 시에 시간이 비어?"
+   }
+  ],
+  "compose": {
+   "prompt": "카페에서 옆 의자가 비었는지 묻는 상황입니다. 'libre'를 넣어 한 문장을 써 보세요.",
+   "model_answer": "Perdón, ¿está libre esta silla?"
+  }
+ },
+ {
+  "level": "A1",
+  "expression": "lejos",
+  "sentences": [
+   {
+    "sentence": "El hotel está muy ___ de la playa.",
+    "answer": "lejos",
+    "accepted_answers": [
+     "lejos",
+     "alejado"
+    ],
+    "translation": "호텔은 해변에서 아주 멀어요."
+   },
+   {
+    "sentence": "No está ___, son cinco minutos.",
+    "answer": "lejos",
+    "accepted_answers": [
+     "lejos"
+    ],
+    "translation": "멀지 않아요. 5분이면 돼요."
+   },
+   {
+    "sentence": "¿Está ___ el centro de la ciudad?",
+    "answer": "lejos",
+    "accepted_answers": [
+     "lejos"
+    ],
+    "translation": "시내 중심가는 멀어요?"
+   },
+   {
+    "sentence": "Mis padres viven ___, en otro país.",
+    "answer": "lejos",
+    "accepted_answers": [
+     "lejos"
+    ],
+    "translation": "우리 부모님은 멀리 다른 나라에 사세요."
+   },
+   {
+    "sentence": "Desde ___, la montaña parece pequeña.",
+    "answer": "lejos",
+    "accepted_answers": [
+     "lejos"
+    ],
+    "translation": "멀리서 보면 산이 작아 보여요."
+   },
+   {
+    "sentence": "No vayas muy ___, vamos a comer.",
+    "answer": "lejos",
+    "accepted_answers": [
+     "lejos"
+    ],
+    "translation": "너무 멀리 가지 마, 우리 밥 먹을 거야."
+   }
+  ],
+  "compose": {
+   "prompt": "공항까지 걸어가려는 친구에게 택시를 타자고 하는 상황입니다. 'lejos'를 넣어 한 문장을 써 보세요.",
+   "model_answer": "El aeropuerto está lejos, mejor vamos en taxi."
+  }
+ },
+ {
+  "level": "A1",
+  "expression": "cuenta",
+  "sentences": [
+   {
+    "sentence": "La ___, por favor.",
+    "answer": "cuenta",
+    "accepted_answers": [
+     "cuenta"
+    ],
+    "translation": "계산서 주세요."
+   },
+   {
+    "sentence": "¿Nos trae la ___, por favor?",
+    "answer": "cuenta",
+    "accepted_answers": [
+     "cuenta"
+    ],
+    "translation": "저희 계산서 좀 가져다주시겠어요?"
+   },
+   {
+    "sentence": "Perdón, hay un error en la ___.",
+    "answer": "cuenta",
+    "accepted_answers": [
+     "cuenta"
+    ],
+    "translation": "죄송한데 계산서가 잘못됐어요."
+   },
+   {
+    "sentence": "Esta ___ no es de nuestra mesa.",
+    "answer": "cuenta",
+    "accepted_answers": [
+     "cuenta"
+    ],
+    "translation": "이 계산서는 우리 테이블 것이 아니에요."
+   },
+   {
+    "sentence": "La ___ es de treinta euros.",
+    "answer": "cuenta",
+    "accepted_answers": [
+     "cuenta"
+    ],
+    "translation": "계산서 금액은 30유로예요."
+   },
+   {
+    "sentence": "Mi padre siempre paga la ___.",
+    "answer": "cuenta",
+    "accepted_answers": [
+     "cuenta"
+    ],
+    "translation": "계산서는 항상 우리 아버지가 내세요."
+   }
+  ],
+  "compose": {
+   "prompt": "식사를 마치고 직원에게 카드로 계산하겠다고 하는 상황입니다. 'cuenta'를 넣어 한 문장을 써 보세요.",
+   "model_answer": "La cuenta, por favor, voy a pagar con tarjeta."
+  }
+ },
+ {
+  "level": "A1",
+  "expression": "para llevar",
+  "sentences": [
+   {
+    "sentence": "Dos cafés ___, por favor.",
+    "answer": "para llevar",
+    "accepted_answers": [
+     "para llevar"
+    ],
+    "translation": "커피 두 잔 포장해 주세요."
+   },
+   {
+    "sentence": "¿Es para comer aquí o ___?",
+    "answer": "para llevar",
+    "accepted_answers": [
+     "para llevar"
+    ],
+    "translation": "여기서 드실 건가요, 포장해 가실 건가요?"
+   },
+   {
+    "sentence": "Quiero una pizza grande ___.",
+    "answer": "para llevar",
+    "accepted_answers": [
+     "para llevar"
+    ],
+    "translation": "큰 피자 한 판 포장해 주세요."
+   },
+   {
+    "sentence": "Este restaurante solo tiene comida ___.",
+    "answer": "para llevar",
+    "accepted_answers": [
+     "para llevar"
+    ],
+    "translation": "이 식당에는 포장 음식만 있어요."
+   },
+   {
+    "sentence": "No tengo tiempo, pido una ensalada ___.",
+    "answer": "para llevar",
+    "accepted_answers": [
+     "para llevar"
+    ],
+    "translation": "시간이 없어서 샐러드를 포장으로 주문해요."
+   },
+   {
+    "sentence": "¿Tienen platos ___? El hotel está cerca.",
+    "answer": "para llevar",
+    "accepted_answers": [
+     "para llevar"
+    ],
+    "translation": "포장되는 음식이 있나요? 호텔이 근처예요."
+   }
+  ],
+  "compose": {
+   "prompt": "타코 가게에서 먹을 것을 포장으로 주문하는 상황입니다. 'para llevar'를 넣어 한 문장을 써 보세요.",
+   "model_answer": "Tres tacos de pollo para llevar, por favor."
+  }
+ },
+ {
+  "level": "A1",
+  "expression": "tomar",
+  "sentences": [
+   {
+    "sentence": "¿Dónde puedo ___ un taxi?",
+    "answer": "tomar",
+    "accepted_answers": [
+     "tomar",
+     "coger",
+     "agarrar"
+    ],
+    "translation": "어디서 택시를 탈 수 있어요?"
+   },
+   {
+    "sentence": "Ana ___ el metro todos los días.",
+    "answer": "toma",
+    "accepted_answers": [
+     "toma",
+     "coge",
+     "agarra"
+    ],
+    "translation": "아나는 매일 지하철을 타요."
+   },
+   {
+    "sentence": "Tenemos que ___ el tren de las ocho.",
+    "answer": "tomar",
+    "accepted_answers": [
+     "tomar",
+     "coger",
+     "agarrar"
+    ],
+    "translation": "우리는 8시 기차를 타야 해요."
+   },
+   {
+    "sentence": "Mis padres nunca ___ el avión.",
+    "answer": "toman",
+    "accepted_answers": [
+     "toman",
+     "cogen"
+    ],
+    "translation": "우리 부모님은 절대 비행기를 안 타세요."
+   },
+   {
+    "sentence": "¡___ un taxi, ya es tarde!",
+    "answer": "Toma",
+    "accepted_answers": [
+     "Toma",
+     "Coge",
+     "Agarra"
+    ],
+    "translation": "택시를 타, 벌써 늦었어!"
+   },
+   {
+    "sentence": "Yo siempre ___ el autobús aquí.",
+    "answer": "tomo",
+    "accepted_answers": [
+     "tomo",
+     "cojo",
+     "agarro"
+    ],
+    "translation": "저는 항상 여기서 버스를 타요."
+   }
+  ],
+  "compose": {
+   "prompt": "관광객에게 박물관에 가려면 2번 버스를 타라고 알려 주는 상황입니다. 'tomar'를 넣어 한 문장을 써 보세요.",
+   "model_answer": "Para ir al museo, puede tomar el autobús número dos."
+  }
+ },
+ {
+  "level": "A1",
+  "expression": "baño",
+  "sentences": [
+   {
+    "sentence": "Perdón, ¿puedo usar el ___?",
+    "answer": "baño",
+    "accepted_answers": [
+     "baño",
+     "servicio",
+     "aseo",
+     "lavabo"
+    ],
+    "translation": "실례지만 화장실 좀 써도 될까요?"
+   },
+   {
+    "sentence": "Necesito ir al ___ ahora mismo.",
+    "answer": "baño",
+    "accepted_answers": [
+     "baño",
+     "servicio",
+     "aseo",
+     "lavabo"
+    ],
+    "translation": "저 지금 당장 화장실에 가야 해요."
+   },
+   {
+    "sentence": "¿La habitación tiene ___ privado?",
+    "answer": "baño",
+    "accepted_answers": [
+     "baño"
+    ],
+    "translation": "방에 전용 화장실이 있나요?"
+   },
+   {
+    "sentence": "No hay papel en el ___.",
+    "answer": "baño",
+    "accepted_answers": [
+     "baño",
+     "servicio",
+     "aseo",
+     "lavabo"
+    ],
+    "translation": "화장실에 휴지가 없어요."
+   },
+   {
+    "sentence": "Mi casa tiene dos ___.",
+    "answer": "baños",
+    "accepted_answers": [
+     "baños",
+     "aseos"
+    ],
+    "translation": "우리 집에는 화장실이 두 개 있어요."
+   },
+   {
+    "sentence": "El ___ de mujeres está ahí.",
+    "answer": "baño",
+    "accepted_answers": [
+     "baño",
+     "servicio",
+     "aseo",
+     "lavabo"
+    ],
+    "translation": "여자 화장실은 저기 있어요."
+   }
+  ],
+  "compose": {
+   "prompt": "식당에서 직원에게 화장실이 있는지 묻는 상황입니다. 'baño'를 넣어 한 문장을 써 보세요.",
+   "model_answer": "Disculpe, ¿hay un baño aquí?"
+  }
+ },
+ {
+  "level": "A1",
+  "expression": "abierto",
+  "sentences": [
+   {
+    "sentence": "¿Está ___ el museo hoy?",
+    "answer": "abierto",
+    "accepted_answers": [
+     "abierto"
+    ],
+    "translation": "오늘 박물관 문 열었나요?"
+   },
+   {
+    "sentence": "Las tiendas están ___ hasta las nueve.",
+    "answer": "abiertas",
+    "accepted_answers": [
+     "abiertas"
+    ],
+    "translation": "가게들은 9시까지 문을 열어요."
+   },
+   {
+    "sentence": "La puerta está ___, puedes entrar.",
+    "answer": "abierta",
+    "accepted_answers": [
+     "abierta"
+    ],
+    "translation": "문이 열려 있으니 들어와도 돼."
+   },
+   {
+    "sentence": "A esta hora no hay restaurantes ___.",
+    "answer": "abiertos",
+    "accepted_answers": [
+     "abiertos"
+    ],
+    "translation": "이 시간에는 문을 연 식당이 없어요."
+   },
+   {
+    "sentence": "Hace frío, ¿por qué está ___ la ventana?",
+    "answer": "abierta",
+    "accepted_answers": [
+     "abierta"
+    ],
+    "translation": "추운데 창문이 왜 열려 있어요?"
+   },
+   {
+    "sentence": "El supermercado está ___ todos los días.",
+    "answer": "abierto",
+    "accepted_answers": [
+     "abierto"
+    ],
+    "translation": "그 슈퍼마켓은 매일 영업해요."
+   }
+  ],
+  "compose": {
+   "prompt": "밤에 약이 필요해서 문을 연 약국이 있는지 묻는 상황입니다. 'abierto'를 넣어 한 문장을 써 보세요.",
+   "model_answer": "¿Hay una farmacia abierta ahora?"
+  }
+ },
+ {
+  "level": "A1",
+  "expression": "aquí",
+  "sentences": [
+   {
+    "sentence": "Quiero bajar ___, por favor.",
+    "answer": "aquí",
+    "accepted_answers": [
+     "aquí",
+     "acá"
+    ],
+    "translation": "여기서 내리고 싶어요."
+   },
+   {
+    "sentence": "___ tiene su llave, señora.",
+    "answer": "Aquí",
+    "accepted_answers": [
+     "Aquí",
+     "Acá"
+    ],
+    "translation": "여기 열쇠 있습니다, 부인."
+   },
+   {
+    "sentence": "¿Puedo sentarme ___?",
+    "answer": "aquí",
+    "accepted_answers": [
+     "aquí",
+     "acá"
+    ],
+    "translation": "여기 앉아도 돼요?"
+   },
+   {
+    "sentence": "Mis amigos no están ___.",
+    "answer": "aquí",
+    "accepted_answers": [
+     "aquí",
+     "acá"
+    ],
+    "translation": "제 친구들은 여기 없어요."
+   },
+   {
+    "sentence": "¿Hay un banco cerca de ___?",
+    "answer": "aquí",
+    "accepted_answers": [
+     "aquí",
+     "acá"
+    ],
+    "translation": "여기 가까이에 은행이 있나요?"
+   },
+   {
+    "sentence": "___ hace mucho calor en agosto.",
+    "answer": "Aquí",
+    "accepted_answers": [
+     "Aquí",
+     "Acá"
+    ],
+    "translation": "여기는 8월에 아주 더워요."
+   }
+  ],
+  "compose": {
+   "prompt": "버스 정류장에서 시내 가는 버스가 서는지 확인하는 상황입니다. 'aquí'를 넣어 한 문장을 써 보세요.",
+   "model_answer": "¿El autobús al centro para aquí?"
+  }
+ },
+ {
+  "level": "A1",
+  "expression": "cómo se llega a",
+  "sentences": [
+   {
+    "sentence": "Perdón, ¿___ la estación?",
+    "answer": "cómo se llega a",
+    "accepted_answers": [
+     "cómo se llega a",
+     "cómo llego a",
+     "cómo puedo llegar a",
+     "cómo se va a"
+    ],
+    "translation": "실례지만 역에 어떻게 가나요?"
+   },
+   {
+    "sentence": "¿___ Granada en tren?",
+    "answer": "Cómo se llega a",
+    "accepted_answers": [
+     "Cómo se llega a",
+     "Cómo llego a",
+     "Cómo puedo llegar a",
+     "Cómo se va a"
+    ],
+    "translation": "기차로 그라나다에 어떻게 가나요?"
+   },
+   {
+    "sentence": "Señora, ¿sabe ___ la catedral?",
+    "answer": "cómo se llega a",
+    "accepted_answers": [
+     "cómo se llega a",
+     "cómo llegar a",
+     "cómo se va a",
+     "cómo ir a"
+    ],
+    "translation": "부인, 대성당에 어떻게 가는지 아세요?"
+   },
+   {
+    "sentence": "No sé ___ tu casa.",
+    "answer": "cómo se llega a",
+    "accepted_answers": [
+     "cómo se llega a",
+     "cómo llegar a",
+     "cómo se va a",
+     "cómo ir a"
+    ],
+    "translation": "너희 집에 어떻게 가는지 모르겠어."
+   },
+   {
+    "sentence": "¿___ esa isla? ¿En barco?",
+    "answer": "Cómo se llega a",
+    "accepted_answers": [
+     "Cómo se llega a",
+     "Cómo se va a",
+     "Cómo llego a",
+     "Cómo puedo llegar a"
+    ],
+    "translation": "그 섬에는 어떻게 가나요? 배로요?"
+   },
+   {
+    "sentence": "Pregunta ___ la playa.",
+    "answer": "cómo se llega a",
+    "accepted_answers": [
+     "cómo se llega a",
+     "cómo llegar a",
+     "cómo se va a",
+     "cómo ir a"
+    ],
+    "translation": "해변에 어떻게 가는지 물어봐."
+   }
+  ],
+  "compose": {
+   "prompt": "호텔 직원에게 중앙 광장에 가는 길을 묻는 상황입니다. 'cómo se llega a'를 넣어 한 문장을 써 보세요.",
+   "model_answer": "Disculpe, ¿cómo se llega a la plaza central?"
+  }
+ },
+ {
+  "level": "A1",
+  "expression": "tren",
+  "sentences": [
+   {
+    "sentence": "El ___ sale a las siete.",
+    "answer": "tren",
+    "accepted_answers": [
+     "tren"
+    ],
+    "translation": "기차는 7시에 출발해요."
+   },
+   {
+    "sentence": "Vamos a Toledo en ___.",
+    "answer": "tren",
+    "accepted_answers": [
+     "tren"
+    ],
+    "translation": "우리는 기차로 톨레도에 가요."
+   },
+   {
+    "sentence": "Me gusta leer en el ___.",
+    "answer": "tren",
+    "accepted_answers": [
+     "tren"
+    ],
+    "translation": "저는 기차에서 책 읽는 걸 좋아해요."
+   },
+   {
+    "sentence": "¿Cuándo llega el ___ de Barcelona?",
+    "answer": "tren",
+    "accepted_answers": [
+     "tren"
+    ],
+    "translation": "바르셀로나에서 오는 기차는 언제 도착해요?"
+   },
+   {
+    "sentence": "¡Corre, vamos a perder el ___!",
+    "answer": "tren",
+    "accepted_answers": [
+     "tren"
+    ],
+    "translation": "뛰어, 이러다 기차를 놓치겠어!"
+   },
+   {
+    "sentence": "Este ___ no para en mi pueblo.",
+    "answer": "tren",
+    "accepted_answers": [
+     "tren"
+    ],
+    "translation": "이 기차는 우리 마을에 서지 않아요."
+   }
+  ],
+  "compose": {
+   "prompt": "역에서 말라가로 가는 다음 기차 시간을 묻는 상황입니다. 'tren'을 넣어 한 문장을 써 보세요.",
+   "model_answer": "¿A qué hora sale el próximo tren a Málaga?"
+  }
+ },
+ {
+  "level": "A1",
+  "expression": "salir",
+  "sentences": [
+   {
+    "sentence": "¿A qué hora ___ el autobús?",
+    "answer": "sale",
+    "accepted_answers": [
+     "sale",
+     "parte"
+    ],
+    "translation": "버스는 몇 시에 출발해요?"
+   },
+   {
+    "sentence": "Mañana tenemos que ___ muy temprano.",
+    "answer": "salir",
+    "accepted_answers": [
+     "salir",
+     "partir"
+    ],
+    "translation": "우리는 내일 아주 일찍 출발해야 해요."
+   },
+   {
+    "sentence": "Está lloviendo, no quiero ___.",
+    "answer": "salir",
+    "accepted_answers": [
+     "salir"
+    ],
+    "translation": "비가 와서 나가고 싶지 않아요."
+   },
+   {
+    "sentence": "Yo ___ de casa a las ocho.",
+    "answer": "salgo",
+    "accepted_answers": [
+     "salgo"
+    ],
+    "translation": "저는 8시에 집에서 나가요."
+   },
+   {
+    "sentence": "Los trenes a Roma ___ cada hora.",
+    "answer": "salen",
+    "accepted_answers": [
+     "salen",
+     "parten"
+    ],
+    "translation": "로마행 기차는 한 시간마다 출발해요."
+   },
+   {
+    "sentence": "Ellos ___ del hotel con dos maletas.",
+    "answer": "salen",
+    "accepted_answers": [
+     "salen"
+    ],
+    "translation": "그들이 여행 가방 두 개를 들고 호텔에서 나가요."
+   }
+  ],
+  "compose": {
+   "prompt": "친구에게 비행기 출발 시각을 알려 주는 상황입니다. 'salir'를 넣어 한 문장을 써 보세요.",
+   "model_answer": "Mi avión sale a las tres de la tarde."
+  }
+ },
+ {
+  "level": "A1",
+  "expression": "playa",
+  "sentences": [
+   {
+    "sentence": "Hoy nadamos en la ___.",
+    "answer": "playa",
+    "accepted_answers": [
+     "playa"
+    ],
+    "translation": "오늘 우리는 해변에서 수영해요."
+   },
+   {
+    "sentence": "¿Hay una ___ cerca del hotel?",
+    "answer": "playa",
+    "accepted_answers": [
+     "playa"
+    ],
+    "translation": "호텔 근처에 해변이 있나요?"
+   },
+   {
+    "sentence": "Cancún tiene ___ muy bonitas.",
+    "answer": "playas",
+    "accepted_answers": [
+     "playas"
+    ],
+    "translation": "칸쿤에는 아주 예쁜 해변들이 있어요."
+   },
+   {
+    "sentence": "La arena de esta ___ es blanca.",
+    "answer": "playa",
+    "accepted_answers": [
+     "playa"
+    ],
+    "translation": "이 해변의 모래는 하얘요."
+   },
+   {
+    "sentence": "Por la mañana camino por la ___.",
+    "answer": "playa",
+    "accepted_answers": [
+     "playa"
+    ],
+    "translation": "저는 아침에 해변을 걸어요."
+   },
+   {
+    "sentence": "En verano hay mucha gente en la ___.",
+    "answer": "playa",
+    "accepted_answers": [
+     "playa"
+    ],
+    "translation": "여름에는 해변에 사람이 많아요."
+   }
+  ],
+  "compose": {
+   "prompt": "날씨가 더워서 친구에게 바다에 가자고 하는 상황입니다. 'playa'를 넣어 한 문장을 써 보세요.",
+   "model_answer": "Hace calor, ¿vamos a la playa?"
+  }
+ },
+ {
+  "level": "A1",
+  "expression": "no entiendo",
+  "sentences": [
+   {
+    "sentence": "Perdón, ___. Más despacio, por favor.",
+    "answer": "no entiendo",
+    "accepted_answers": [
+     "no entiendo",
+     "no comprendo"
+    ],
+    "translation": "죄송하지만 이해가 안 돼요. 더 천천히 말씀해 주세요."
+   },
+   {
+    "sentence": "___ esta palabra. ¿Qué significa?",
+    "answer": "No entiendo",
+    "accepted_answers": [
+     "No entiendo",
+     "No comprendo"
+    ],
+    "translation": "이 단어가 이해가 안 돼요. 무슨 뜻이에요?"
+   },
+   {
+    "sentence": "Hablas muy rápido y ___ nada.",
+    "answer": "no entiendo",
+    "accepted_answers": [
+     "no entiendo",
+     "no comprendo"
+    ],
+    "translation": "네가 너무 빨리 말해서 하나도 이해가 안 돼."
+   },
+   {
+    "sentence": "¿Hay un menú en inglés? ___ este.",
+    "answer": "No entiendo",
+    "accepted_answers": [
+     "No entiendo",
+     "No comprendo"
+    ],
+    "translation": "영어 메뉴판 있어요? 이건 이해가 안 돼요."
+   },
+   {
+    "sentence": "___ por qué el tren no sale.",
+    "answer": "No entiendo",
+    "accepted_answers": [
+     "No entiendo",
+     "No comprendo"
+    ],
+    "translation": "기차가 왜 출발하지 않는지 이해가 안 돼요."
+   },
+   {
+    "sentence": "Yo ___ los mapas del metro.",
+    "answer": "no entiendo",
+    "accepted_answers": [
+     "no entiendo",
+     "no comprendo"
+    ],
+    "translation": "저는 지하철 노선도가 이해가 안 돼요."
+   }
+  ],
+  "compose": {
+   "prompt": "길에서 누가 말을 걸었는데 못 알아들은 상황입니다. 'no entiendo'를 넣어 한 문장을 써 보세요.",
+   "model_answer": "Lo siento, no entiendo, hablo poco español."
+  }
+ },
+ {
+  "level": "A1",
+  "expression": "turístico",
+  "sentences": [
+   {
+    "sentence": "Es una ciudad muy ___.",
+    "answer": "turística",
+    "accepted_answers": [
+     "turística"
+    ],
+    "translation": "관광객이 아주 많은 도시예요."
+   },
+   {
+    "sentence": "Quiero un mapa ___ de Quito.",
+    "answer": "turístico",
+    "accepted_answers": [
+     "turístico"
+    ],
+    "translation": "키토 관광 지도를 원해요."
+   },
+   {
+    "sentence": "Aquí hay muchos lugares ___.",
+    "answer": "turísticos",
+    "accepted_answers": [
+     "turísticos"
+    ],
+    "translation": "여기에는 관광지가 많아요."
+   },
+   {
+    "sentence": "El autobús ___ para en el palacio.",
+    "answer": "turístico",
+    "accepted_answers": [
+     "turístico"
+    ],
+    "translation": "관광버스는 궁전 앞에 서요."
+   },
+   {
+    "sentence": "¿Tienen información ___ en coreano?",
+    "answer": "turística",
+    "accepted_answers": [
+     "turística"
+    ],
+    "translation": "한국어로 된 관광 정보가 있나요?"
+   },
+   {
+    "sentence": "Las zonas ___ son más caras.",
+    "answer": "turísticas",
+    "accepted_answers": [
+     "turísticas"
+    ],
+    "translation": "관광 지역은 더 비싸요."
+   }
+  ],
+  "compose": {
+   "prompt": "친구에게 관광객이 별로 없는 조용한 동네를 소개하는 상황입니다. 'turístico'를 넣어 한 문장을 써 보세요.",
+   "model_answer": "Mi barrio es tranquilo y poco turístico."
+  }
+ },
+ {
+  "level": "A1",
+  "expression": "visitar",
+  "sentences": [
+   {
+    "sentence": "Queremos ___ el castillo mañana.",
+    "answer": "visitar",
+    "accepted_answers": [
+     "visitar",
+     "ver",
+     "conocer"
+    ],
+    "translation": "우리는 내일 성을 구경하고 싶어요."
+   },
+   {
+    "sentence": "Mucha gente ___ esta iglesia.",
+    "answer": "visita",
+    "accepted_answers": [
+     "visita"
+    ],
+    "translation": "많은 사람이 이 성당을 방문해요."
+   },
+   {
+    "sentence": "Los domingos ___ a mis abuelos.",
+    "answer": "visito",
+    "accepted_answers": [
+     "visito"
+    ],
+    "translation": "저는 일요일마다 조부모님을 찾아뵈어요."
+   },
+   {
+    "sentence": "¿Qué ciudad quieres ___ primero?",
+    "answer": "visitar",
+    "accepted_answers": [
+     "visitar",
+     "ver",
+     "conocer"
+    ],
+    "translation": "어느 도시를 먼저 구경하고 싶어?"
+   },
+   {
+    "sentence": "Ayer mis amigos ___ dos museos.",
+    "answer": "visitaron",
+    "accepted_answers": [
+     "visitaron"
+    ],
+    "translation": "어제 제 친구들은 박물관 두 곳을 방문했어요."
+   },
+   {
+    "sentence": "¿Se puede ___ el palacio de noche?",
+    "answer": "visitar",
+    "accepted_answers": [
+     "visitar"
+    ],
+    "translation": "밤에도 궁전을 방문할 수 있나요?"
+   }
+  ],
+  "compose": {
+   "prompt": "한국에 오는 친구에게 가 볼 곳을 알려 주는 상황입니다. 'visitar'를 넣어 한 문장을 써 보세요.",
+   "model_answer": "En Seúl puedes visitar un palacio muy bonito."
+  }
+ },
+ {
+  "level": "A1",
+  "expression": "mapa",
+  "sentences": [
+   {
+    "sentence": "¿Tiene un ___ de la ciudad?",
+    "answer": "mapa",
+    "accepted_answers": [
+     "mapa",
+     "plano"
+    ],
+    "translation": "시내 지도 있으세요?"
+   },
+   {
+    "sentence": "Mira el ___: el hotel está aquí.",
+    "answer": "mapa",
+    "accepted_answers": [
+     "mapa",
+     "plano"
+    ],
+    "translation": "지도를 봐, 호텔은 여기 있어."
+   },
+   {
+    "sentence": "No necesito ___, conozco bien la ciudad.",
+    "answer": "mapa",
+    "accepted_answers": [
+     "mapa",
+     "plano"
+    ],
+    "translation": "지도는 필요 없어요. 이 도시를 잘 알거든요."
+   },
+   {
+    "sentence": "Hay un ___ grande en la estación.",
+    "answer": "mapa",
+    "accepted_answers": [
+     "mapa",
+     "plano"
+    ],
+    "translation": "역에 큰 지도가 있어요."
+   },
+   {
+    "sentence": "En clase miramos un ___ de Asia.",
+    "answer": "mapa",
+    "accepted_answers": [
+     "mapa"
+    ],
+    "translation": "우리는 수업에서 아시아 지도를 봐요."
+   },
+   {
+    "sentence": "No veo esta calle en el ___.",
+    "answer": "mapa",
+    "accepted_answers": [
+     "mapa",
+     "plano"
+    ],
+    "translation": "지도에서 이 길이 안 보여요."
+   }
+  ],
+  "compose": {
+   "prompt": "친구가 호텔을 못 찾아서 휴대폰으로 확인하라고 하는 상황입니다. 'mapa'를 넣어 한 문장을 써 보세요.",
+   "model_answer": "Busca el hotel en el mapa de tu teléfono."
+  }
+ },
+ {
+  "level": "A1",
+  "expression": "ida y vuelta",
+  "sentences": [
+   {
+    "sentence": "Un billete de ___, por favor.",
+    "answer": "ida y vuelta",
+    "accepted_answers": [
+     "ida y vuelta",
+     "ida y regreso",
+     "viaje redondo"
+    ],
+    "translation": "왕복표 한 장 주세요."
+   },
+   {
+    "sentence": "¿Cuánto cuesta el vuelo de ___?",
+    "answer": "ida y vuelta",
+    "accepted_answers": [
+     "ida y vuelta",
+     "ida y regreso",
+     "viaje redondo"
+    ],
+    "translation": "왕복 항공편은 얼마예요?"
+   },
+   {
+    "sentence": "Son cien pesos, ___.",
+    "answer": "ida y vuelta",
+    "accepted_answers": [
+     "ida y vuelta",
+     "ida y regreso"
+    ],
+    "translation": "왕복으로 100페소예요."
+   },
+   {
+    "sentence": "¿Solo de ida o de ___?",
+    "answer": "ida y vuelta",
+    "accepted_answers": [
+     "ida y vuelta",
+     "ida y regreso",
+     "viaje redondo"
+    ],
+    "translation": "편도로 드릴까요, 왕복으로 드릴까요?"
+   },
+   {
+    "sentence": "Son dos horas en autobús, ___.",
+    "answer": "ida y vuelta",
+    "accepted_answers": [
+     "ida y vuelta",
+     "ida y regreso"
+    ],
+    "translation": "버스로 왕복 두 시간이에요."
+   },
+   {
+    "sentence": "Mi billete es de ___.",
+    "answer": "ida y vuelta",
+    "accepted_answers": [
+     "ida y vuelta",
+     "ida y regreso",
+     "viaje redondo"
+    ],
+    "translation": "제 표는 왕복이에요."
+   }
+  ],
+  "compose": {
+   "prompt": "역 창구에서 코르도바에 갔다가 돌아오는 표를 사는 상황입니다. 'ida y vuelta'를 넣어 한 문장을 써 보세요.",
+   "model_answer": "Quiero un billete de ida y vuelta a Córdoba."
+  }
+ },
+ {
+  "level": "A1",
+  "expression": "museo",
+  "sentences": [
+   {
+    "sentence": "El ___ abre a las diez.",
+    "answer": "museo",
+    "accepted_answers": [
+     "museo"
+    ],
+    "translation": "박물관은 10시에 열어요."
+   },
+   {
+    "sentence": "Este ___ tiene cuadros de Picasso.",
+    "answer": "museo",
+    "accepted_answers": [
+     "museo"
+    ],
+    "translation": "이 미술관에는 피카소의 그림이 있어요."
+   },
+   {
+    "sentence": "La entrada al ___ es gratis hoy.",
+    "answer": "museo",
+    "accepted_answers": [
+     "museo"
+    ],
+    "translation": "오늘은 박물관 입장이 무료예요."
+   },
+   {
+    "sentence": "En Madrid hay ___ muy famosos.",
+    "answer": "museos",
+    "accepted_answers": [
+     "museos"
+    ],
+    "translation": "마드리드에는 아주 유명한 미술관들이 있어요."
+   },
+   {
+    "sentence": "¿Se puede comer dentro del ___?",
+    "answer": "museo",
+    "accepted_answers": [
+     "museo"
+    ],
+    "translation": "박물관 안에서 음식을 먹어도 되나요?"
+   },
+   {
+    "sentence": "Mi clase va al ___ de ciencias.",
+    "answer": "museo",
+    "accepted_answers": [
+     "museo"
+    ],
+    "translation": "우리 반은 과학 박물관에 가요."
+   }
+  ],
+  "compose": {
+   "prompt": "비가 오는 날 친구에게 실내에서 할 일을 제안하는 상황입니다. 'museo'를 넣어 한 문장을 써 보세요.",
+   "model_answer": "Hoy llueve, vamos al museo de arte."
+  }
+ },
+ {
+  "level": "A1",
+  "expression": "hace sol",
+  "sentences": [
+   {
+    "sentence": "Hoy ___, vamos a la playa.",
+    "answer": "hace sol",
+    "accepted_answers": [
+     "hace sol",
+     "hay sol",
+     "está soleado"
+    ],
+    "translation": "오늘은 해가 나니까 해변에 가자."
+   },
+   {
+    "sentence": "Ayer llovió, pero hoy ___.",
+    "answer": "hace sol",
+    "accepted_answers": [
+     "hace sol",
+     "hay sol",
+     "está soleado"
+    ],
+    "translation": "어제는 비가 왔는데 오늘은 해가 나요."
+   },
+   {
+    "sentence": "¿___ en Cartagena ahora?",
+    "answer": "Hace sol",
+    "accepted_answers": [
+     "Hace sol",
+     "Hay sol",
+     "Está soleado"
+    ],
+    "translation": "지금 카르타헤나는 날씨가 맑아요?"
+   },
+   {
+    "sentence": "Cuando ___, comemos en el jardín.",
+    "answer": "hace sol",
+    "accepted_answers": [
+     "hace sol",
+     "hay sol",
+     "está soleado"
+    ],
+    "translation": "날씨가 맑으면 우리는 정원에서 밥을 먹어요."
+   },
+   {
+    "sentence": "En Sevilla casi siempre ___.",
+    "answer": "hace sol",
+    "accepted_answers": [
+     "hace sol",
+     "hay sol",
+     "está soleado"
+    ],
+    "translation": "세비야는 거의 항상 날씨가 맑아요."
+   },
+   {
+    "sentence": "Lleva un sombrero, ___.",
+    "answer": "hace sol",
+    "accepted_answers": [
+     "hace sol",
+     "hay sol",
+     "está soleado"
+    ],
+    "translation": "모자 챙겨, 해가 났어."
+   }
+  ],
+  "compose": {
+   "prompt": "여행지에서 가족에게 전화로 날씨를 말하는 상황입니다. 'hace sol'을 넣어 한 문장을 써 보세요.",
+   "model_answer": "Aquí hace sol y no hace frío."
+  }
+ },
+ {
+  "level": "A1",
+  "expression": "nadar",
+  "sentences": [
+   {
+    "sentence": "¿Se puede ___ en este lago?",
+    "answer": "nadar",
+    "accepted_answers": [
+     "nadar"
+    ],
+    "translation": "이 호수에서 수영해도 되나요?"
+   },
+   {
+    "sentence": "No sé ___ muy bien.",
+    "answer": "nadar",
+    "accepted_answers": [
+     "nadar"
+    ],
+    "translation": "저는 수영을 아주 잘하지는 못해요."
+   },
+   {
+    "sentence": "Mi hijo ___ como un pez.",
+    "answer": "nada",
+    "accepted_answers": [
+     "nada"
+    ],
+    "translation": "제 아들은 물고기처럼 수영해요."
+   },
+   {
+    "sentence": "Voy a ___ en la piscina del hotel.",
+    "answer": "nadar",
+    "accepted_answers": [
+     "nadar"
+    ],
+    "translation": "저는 호텔 수영장에서 수영할 거예요."
+   },
+   {
+    "sentence": "Hay dos chicas ___ en el río.",
+    "answer": "nadando",
+    "accepted_answers": [
+     "nadando"
+    ],
+    "translation": "강에서 여자아이 두 명이 수영하고 있어요."
+   },
+   {
+    "sentence": "Mis amigos ___ en el mar en invierno.",
+    "answer": "nadan",
+    "accepted_answers": [
+     "nadan"
+    ],
+    "translation": "제 친구들은 겨울에 바다에서 수영해요."
+   }
+  ],
+  "compose": {
+   "prompt": "해변에서 물이 차가워 수영하고 싶지 않다고 말하는 상황입니다. 'nadar'를 넣어 한 문장을 써 보세요.",
+   "model_answer": "El agua está fría, no quiero nadar."
+  }
+ },
+ {
+  "level": "A2",
+  "expression": "reservar",
+  "sentences": [
+   {
+    "sentence": "Quiero ___ una habitación para dos noches.",
+    "answer": "reservar",
+    "accepted_answers": [
+     "reservar"
+    ],
+    "translation": "이틀 밤 묵을 방을 예약하고 싶어요."
+   },
+   {
+    "sentence": "¿Es necesario ___ mesa los fines de semana?",
+    "answer": "reservar",
+    "accepted_answers": [
+     "reservar"
+    ],
+    "translation": "주말에는 테이블을 예약해야 하나요?"
+   },
+   {
+    "sentence": "Ya ___ los asientos junto a la ventana, no te preocupes.",
+    "answer": "reservé",
+    "accepted_answers": [
+     "reservé",
+     "he reservado"
+    ],
+    "translation": "창가 자리는 내가 이미 예약했으니까 걱정하지 마."
+   },
+   {
+    "sentence": "Si ___ por internet, el precio es más bajo.",
+    "answer": "reservas",
+    "accepted_answers": [
+     "reservas"
+    ],
+    "translation": "인터넷으로 예약하면 가격이 더 싸."
+   },
+   {
+    "sentence": "Mi jefe siempre ___ el mismo restaurante para las cenas de trabajo.",
+    "answer": "reserva",
+    "accepted_answers": [
+     "reserva"
+    ],
+    "translation": "제 상사는 회식 때 항상 같은 식당을 예약해요."
+   },
+   {
+    "sentence": "Olvidamos ___ el hotel y dormimos en la estación.",
+    "answer": "reservar",
+    "accepted_answers": [
+     "reservar"
+    ],
+    "translation": "우리는 호텔 예약하는 걸 깜빡해서 역에서 잤어요."
+   }
+  ],
+  "compose": {
+   "prompt": "식당에 전화해서 저녁 자리를 잡는 상황입니다. 'reservar'를 넣어 한 문장을 써 보세요.",
+   "model_answer": "Buenas tardes, quisiera reservar una mesa para cuatro personas."
+  }
+ },
+ {
+  "level": "A2",
+  "expression": "vuelo",
+  "sentences": [
+   {
+    "sentence": "Mi ___ a Bogotá sale a medianoche.",
+    "answer": "vuelo",
+    "accepted_answers": [
+     "vuelo"
+    ],
+    "translation": "제 보고타행 항공편은 자정에 출발해요."
+   },
+   {
+    "sentence": "¿Hay ___ directos de Seúl a Madrid?",
+    "answer": "vuelos",
+    "accepted_answers": [
+     "vuelos"
+    ],
+    "translation": "서울에서 마드리드로 가는 직항 항공편이 있나요?"
+   },
+   {
+    "sentence": "El ___ dura once horas, así que lleva un libro.",
+    "answer": "vuelo",
+    "accepted_answers": [
+     "vuelo"
+    ],
+    "translation": "비행이 열한 시간 걸리니까 책을 가져가."
+   },
+   {
+    "sentence": "Cambiaron la hora de nuestro ___ por la tormenta.",
+    "answer": "vuelo",
+    "accepted_answers": [
+     "vuelo"
+    ],
+    "translation": "폭풍 때문에 우리 항공편의 시간이 바뀌었어요."
+   },
+   {
+    "sentence": "Durante el ___ vi dos películas y dormí un poco.",
+    "answer": "vuelo",
+    "accepted_answers": [
+     "vuelo"
+    ],
+    "translation": "비행 중에 영화 두 편을 보고 조금 잤어요."
+   },
+   {
+    "sentence": "Pasajeros del ___ 305, vayan a la puerta doce, por favor.",
+    "answer": "vuelo",
+    "accepted_answers": [
+     "vuelo"
+    ],
+    "translation": "305편 승객께서는 12번 탑승구로 가 주시기 바랍니다."
+   }
+  ],
+  "compose": {
+   "prompt": "공항에 데리러 올 친구에게 비행기 도착 시각을 알려 주는 상황입니다. 'vuelo'를 넣어 한 문장을 써 보세요.",
+   "model_answer": "Mi vuelo llega a las cinco y media de la tarde."
+  }
+ },
+ {
+  "level": "A2",
+  "expression": "hacer cola",
+  "sentences": [
+   {
+    "sentence": "Hay que ___ para entrar al museo.",
+    "answer": "hacer cola",
+    "accepted_answers": [
+     "hacer cola",
+     "hacer fila",
+     "formarse"
+    ],
+    "translation": "박물관에 들어가려면 줄을 서야 해요."
+   },
+   {
+    "sentence": "Si compras la entrada en línea, no tienes que ___.",
+    "answer": "hacer cola",
+    "accepted_answers": [
+     "hacer cola",
+     "hacer fila",
+     "formarte"
+    ],
+    "translation": "입장권을 온라인으로 사면 줄을 서지 않아도 돼."
+   },
+   {
+    "sentence": "Ayer ___ una hora para ver el palacio.",
+    "answer": "hicimos cola",
+    "accepted_answers": [
+     "hicimos cola",
+     "hicimos fila"
+    ],
+    "translation": "어제 우리는 궁전을 보려고 한 시간 동안 줄을 섰어요."
+   },
+   {
+    "sentence": "Mucha gente ___ delante de la panadería cada mañana.",
+    "answer": "hace cola",
+    "accepted_answers": [
+     "hace cola",
+     "hace fila"
+    ],
+    "translation": "매일 아침 많은 사람이 빵집 앞에 줄을 서요."
+   },
+   {
+    "sentence": "Llevamos veinte minutos ___ para subir a la torre.",
+    "answer": "haciendo cola",
+    "accepted_answers": [
+     "haciendo cola",
+     "haciendo fila",
+     "en la cola",
+     "en la fila"
+    ],
+    "translation": "우리는 탑에 올라가려고 20분째 줄을 서 있어요."
+   },
+   {
+    "sentence": "No me gusta ___, mejor volvemos más tarde.",
+    "answer": "hacer cola",
+    "accepted_answers": [
+     "hacer cola",
+     "hacer fila",
+     "formarme"
+    ],
+    "translation": "난 줄 서는 거 싫어. 나중에 다시 오는 게 낫겠어."
+   }
+  ],
+  "compose": {
+   "prompt": "유명한 식당 앞에 사람이 많아서 친구에게 다른 곳에 가자고 하는 상황입니다. 'hacer cola'를 넣어 한 문장을 써 보세요.",
+   "model_answer": "No quiero hacer cola, vamos a otro restaurante."
+  }
+ },
+ {
+  "level": "A2",
+  "expression": "lleno",
+  "sentences": [
+   {
+    "sentence": "El tren va ___, no queda ningún asiento.",
+    "answer": "lleno",
+    "accepted_answers": [
+     "lleno",
+     "completo",
+     "repleto"
+    ],
+    "translation": "기차가 만석이라 자리가 하나도 안 남았어요."
+   },
+   {
+    "sentence": "Lo siento, el hotel está ___ esta semana.",
+    "answer": "lleno",
+    "accepted_answers": [
+     "lleno",
+     "completo"
+    ],
+    "translation": "죄송하지만 이번 주는 호텔이 꽉 찼습니다."
+   },
+   {
+    "sentence": "La maleta está tan ___ que no puedo cerrarla.",
+    "answer": "llena",
+    "accepted_answers": [
+     "llena"
+    ],
+    "translation": "여행 가방이 너무 꽉 차서 닫을 수가 없어요."
+   },
+   {
+    "sentence": "Las calles del centro estaban ___ de turistas.",
+    "answer": "llenas",
+    "accepted_answers": [
+     "llenas",
+     "repletas",
+     "abarrotadas"
+    ],
+    "translation": "시내 거리는 관광객으로 가득했어요."
+   },
+   {
+    "sentence": "La botella todavía está ___, nadie bebió agua.",
+    "answer": "llena",
+    "accepted_answers": [
+     "llena"
+    ],
+    "translation": "물병이 아직 가득 차 있어요. 아무도 물을 안 마셨어요."
+   },
+   {
+    "sentence": "El autobús pasó ___ y no paró.",
+    "answer": "lleno",
+    "accepted_answers": [
+     "lleno",
+     "repleto",
+     "completo",
+     "abarrotado"
+    ],
+    "translation": "버스가 꽉 찬 채로 지나가면서 서지 않았어요."
+   }
+  ],
+  "compose": {
+   "prompt": "콘서트장에 사람이 너무 많아 들어가지 못했다고 말하는 상황입니다. 'lleno'를 넣어 한 문장을 써 보세요.",
+   "model_answer": "No pudimos entrar porque el teatro estaba lleno."
+  }
+ },
+ {
+  "level": "A2",
+  "expression": "parada",
+  "sentences": [
+   {
+    "sentence": "¿Dónde está la ___ del autobús 24?",
+    "answer": "parada",
+    "accepted_answers": [
+     "parada"
+    ],
+    "translation": "24번 버스 정류장이 어디예요?"
+   },
+   {
+    "sentence": "Nos bajamos en la próxima ___.",
+    "answer": "parada",
+    "accepted_answers": [
+     "parada",
+     "estación"
+    ],
+    "translation": "우리는 다음 정류장에서 내려요."
+   },
+   {
+    "sentence": "El hotel está a dos ___ de aquí.",
+    "answer": "paradas",
+    "accepted_answers": [
+     "paradas",
+     "estaciones",
+     "paraderos"
+    ],
+    "translation": "호텔은 여기서 두 정거장 거리에 있어요."
+   },
+   {
+    "sentence": "Hay una ___ de taxis delante del hospital.",
+    "answer": "parada",
+    "accepted_answers": [
+     "parada",
+     "estación"
+    ],
+    "translation": "병원 앞에 택시 승차장이 있어요."
+   },
+   {
+    "sentence": "Llovía mucho y en la ___ no había techo.",
+    "answer": "parada",
+    "accepted_answers": [
+     "parada"
+    ],
+    "translation": "비가 많이 왔는데 정류장에 지붕이 없었어요."
+   },
+   {
+    "sentence": "La última ___ de esta línea está cerca del mar.",
+    "answer": "parada",
+    "accepted_answers": [
+     "parada",
+     "estación"
+    ],
+    "translation": "이 노선의 마지막 정류장은 바다 근처에 있어요."
+   }
+  ],
+  "compose": {
+   "prompt": "버스 기사에게 어디서 내려야 하는지 묻는 상황입니다. 'parada'를 넣어 한 문장을 써 보세요.",
+   "model_answer": "¿En qué parada tengo que bajar para ir al mercado?"
+  }
+ },
+ {
+  "level": "A2",
+  "expression": "al lado de",
+  "sentences": [
+   {
+    "sentence": "El banco está ___ la oficina de correos.",
+    "answer": "al lado de",
+    "accepted_answers": [
+     "al lado de",
+     "junto a"
+    ],
+    "translation": "은행은 우체국 옆에 있어요."
+   },
+   {
+    "sentence": "¿Puedo sentarme ___ la ventana?",
+    "answer": "al lado de",
+    "accepted_answers": [
+     "al lado de",
+     "junto a"
+    ],
+    "translation": "창문 옆에 앉아도 될까요?"
+   },
+   {
+    "sentence": "Nuestra habitación está ___ la piscina y hay ruido.",
+    "answer": "al lado de",
+    "accepted_answers": [
+     "al lado de",
+     "junto a"
+    ],
+    "translation": "우리 방은 수영장 옆에 있어서 시끄러워요."
+   },
+   {
+    "sentence": "Deja las maletas ___ la puerta, por favor.",
+    "answer": "al lado de",
+    "accepted_answers": [
+     "al lado de",
+     "junto a"
+    ],
+    "translation": "여행 가방들은 문 옆에 놔 줘."
+   },
+   {
+    "sentence": "En la boda me senté ___ mi abuela.",
+    "answer": "al lado de",
+    "accepted_answers": [
+     "al lado de",
+     "junto a"
+    ],
+    "translation": "결혼식에서 저는 할머니 옆에 앉았어요."
+   },
+   {
+    "sentence": "Vivo ___ una panadería y siempre huele bien.",
+    "answer": "al lado de",
+    "accepted_answers": [
+     "al lado de",
+     "junto a"
+    ],
+    "translation": "저는 빵집 옆에 살아서 늘 좋은 냄새가 나요."
+   }
+  ],
+  "compose": {
+   "prompt": "전화로 친구에게 묵는 호텔의 위치를 설명하는 상황입니다. 'al lado de'를 넣어 한 문장을 써 보세요.",
+   "model_answer": "Mi hotel está al lado de la estación de tren."
+  }
+ },
+ {
+  "level": "A2",
+  "expression": "perderse",
+  "sentences": [
+   {
+    "sentence": "___ en el centro y llegamos tarde a la cena.",
+    "answer": "Nos perdimos",
+    "accepted_answers": [
+     "Nos perdimos",
+     "Nos hemos perdido"
+    ],
+    "translation": "우리는 시내에서 길을 잃어서 저녁 식사에 늦었어요."
+   },
+   {
+    "sentence": "Es fácil ___ en las calles del barrio viejo.",
+    "answer": "perderse",
+    "accepted_answers": [
+     "perderse"
+    ],
+    "translation": "옛 동네 골목에서는 길을 잃기 쉬워요."
+   },
+   {
+    "sentence": "Usa el mapa del teléfono para no ___.",
+    "answer": "perderte",
+    "accepted_answers": [
+     "perderte"
+    ],
+    "translation": "길을 잃지 않게 휴대폰 지도를 써."
+   },
+   {
+    "sentence": "Perdón, creo que ___. ¿Dónde está la plaza?",
+    "answer": "me perdí",
+    "accepted_answers": [
+     "me perdí",
+     "me he perdido",
+     "estoy perdido",
+     "estoy perdida"
+    ],
+    "translation": "죄송한데 제가 길을 잃은 것 같아요. 광장이 어디예요?"
+   },
+   {
+    "sentence": "El niño ___ en el supermercado, pero su madre lo encontró.",
+    "answer": "se perdió",
+    "accepted_answers": [
+     "se perdió",
+     "se ha perdido"
+    ],
+    "translation": "아이가 슈퍼마켓에서 길을 잃었지만 엄마가 찾았어요."
+   },
+   {
+    "sentence": "Si ___, llámame y voy a buscarte.",
+    "answer": "te pierdes",
+    "accepted_answers": [
+     "te pierdes"
+    ],
+    "translation": "길을 잃으면 전화해. 내가 데리러 갈게."
+   }
+  ],
+  "compose": {
+   "prompt": "약속에 늦은 이유를 친구에게 설명하는 상황입니다. 'perderse'를 넣어 한 문장을 써 보세요.",
+   "model_answer": "Llego tarde porque me perdí en el metro."
+  }
+ },
+ {
+  "level": "A2",
+  "expression": "pasaporte",
+  "sentences": [
+   {
+    "sentence": "Escriba aquí su número de ___, por favor.",
+    "answer": "pasaporte",
+    "accepted_answers": [
+     "pasaporte"
+    ],
+    "translation": "여기에 여권 번호를 적어 주세요."
+   },
+   {
+    "sentence": "Necesito una foto nueva para el ___.",
+    "answer": "pasaporte",
+    "accepted_answers": [
+     "pasaporte"
+    ],
+    "translation": "여권에 쓸 새 사진이 필요해요."
+   },
+   {
+    "sentence": "¿Dónde guardaste los ___? No están en el bolso.",
+    "answer": "pasaportes",
+    "accepted_answers": [
+     "pasaportes"
+    ],
+    "translation": "여권들 어디에 뒀어? 가방에 없어."
+   },
+   {
+    "sentence": "El policía miró mi ___ y me preguntó la edad.",
+    "answer": "pasaporte",
+    "accepted_answers": [
+     "pasaporte"
+    ],
+    "translation": "경찰이 제 여권을 보고 나이를 물었어요."
+   },
+   {
+    "sentence": "Perdí el ___ en Lima y tuve que ir a la embajada.",
+    "answer": "pasaporte",
+    "accepted_answers": [
+     "pasaporte"
+    ],
+    "translation": "리마에서 여권을 잃어버려서 대사관에 가야 했어요."
+   },
+   {
+    "sentence": "Para viajar a otro país, mi bebé también necesita ___.",
+    "answer": "pasaporte",
+    "accepted_answers": [
+     "pasaporte"
+    ],
+    "translation": "다른 나라로 여행하려면 제 아기도 여권이 필요해요."
+   }
+  ],
+  "compose": {
+   "prompt": "공항에 가기 전에 가족에게 중요한 물건을 챙겼는지 확인하는 상황입니다. 'pasaporte'를 넣어 한 문장을 써 보세요.",
+   "model_answer": "¿Llevas el pasaporte en la mochila?"
+  }
+ },
+ {
+  "level": "A2",
+  "expression": "en efectivo",
+  "sentences": [
+   {
+    "sentence": "¿Puedo pagar ___?",
+    "answer": "en efectivo",
+    "accepted_answers": [
+     "en efectivo",
+     "en metálico",
+     "con efectivo"
+    ],
+    "translation": "현금으로 내도 될까요?"
+   },
+   {
+    "sentence": "En este mercado solo aceptan pagos ___.",
+    "answer": "en efectivo",
+    "accepted_answers": [
+     "en efectivo",
+     "en metálico"
+    ],
+    "translation": "이 시장에서는 현금 결제만 받아요."
+   },
+   {
+    "sentence": "No llevo dinero ___, solo tengo tarjeta.",
+    "answer": "en efectivo",
+    "accepted_answers": [
+     "en efectivo",
+     "en metálico"
+    ],
+    "translation": "저는 현금은 없고 카드만 있어요."
+   },
+   {
+    "sentence": "Si paga ___, le hacemos un descuento.",
+    "answer": "en efectivo",
+    "accepted_answers": [
+     "en efectivo",
+     "en metálico",
+     "con efectivo"
+    ],
+    "translation": "현금으로 내시면 할인해 드려요."
+   },
+   {
+    "sentence": "Mi abuelo no usa tarjetas, lo paga todo ___.",
+    "answer": "en efectivo",
+    "accepted_answers": [
+     "en efectivo",
+     "en metálico",
+     "con efectivo"
+    ],
+    "translation": "우리 할아버지는 카드를 안 쓰시고 뭐든 현금으로 내세요."
+   },
+   {
+    "sentence": "El hotel me devolvió los cien dólares ___.",
+    "answer": "en efectivo",
+    "accepted_answers": [
+     "en efectivo",
+     "en metálico"
+    ],
+    "translation": "호텔은 100달러를 현금으로 돌려줬어요."
+   }
+  ],
+  "compose": {
+   "prompt": "카드 기계가 고장 난 가게에서 직원에게 말하는 상황입니다. 'en efectivo'를 넣어 한 문장을 써 보세요.",
+   "model_answer": "No hay problema, puedo pagar en efectivo."
+  }
+ },
+ {
+  "level": "A2",
+  "expression": "incluido",
+  "sentences": [
+   {
+    "sentence": "¿Está ___ el desayuno en el precio?",
+    "answer": "incluido",
+    "accepted_answers": [
+     "incluido"
+    ],
+    "translation": "가격에 아침 식사가 포함되어 있나요?"
+   },
+   {
+    "sentence": "Las bebidas no están ___, hay que pagarlas aparte.",
+    "answer": "incluidas",
+    "accepted_answers": [
+     "incluidas"
+    ],
+    "translation": "음료는 포함되어 있지 않아서 따로 계산해야 해요."
+   },
+   {
+    "sentence": "El viaje cuesta trescientos euros, con el hotel ___.",
+    "answer": "incluido",
+    "accepted_answers": [
+     "incluido"
+    ],
+    "translation": "여행 비용은 호텔 포함 300유로예요."
+   },
+   {
+    "sentence": "La entrada al castillo está ___ en la visita con guía.",
+    "answer": "incluida",
+    "accepted_answers": [
+     "incluida"
+    ],
+    "translation": "성 입장료는 가이드 투어에 포함되어 있어요."
+   },
+   {
+    "sentence": "Compré una cámara barata con la batería ___.",
+    "answer": "incluida",
+    "accepted_answers": [
+     "incluida"
+    ],
+    "translation": "배터리가 포함된 싼 카메라를 샀어요."
+   },
+   {
+    "sentence": "¿Los impuestos están ___ en la cuenta?",
+    "answer": "incluidos",
+    "accepted_answers": [
+     "incluidos"
+    ],
+    "translation": "계산서에 세금이 포함되어 있나요?"
+   }
+  ],
+  "compose": {
+   "prompt": "렌터카를 빌리면서 가격에 보험이 들어 있는지 묻는 상황입니다. 'incluido'를 넣어 한 문장을 써 보세요.",
+   "model_answer": "¿El seguro está incluido en el precio?"
+  }
+ },
+ {
+  "level": "A2",
+  "expression": "retraso",
+  "sentences": [
+   {
+    "sentence": "El tren llegó con una hora de ___.",
+    "answer": "retraso",
+    "accepted_answers": [
+     "retraso",
+     "demora",
+     "atraso"
+    ],
+    "translation": "기차가 한 시간 지연되어 도착했어요."
+   },
+   {
+    "sentence": "¿Sabe si el vuelo a Lima tiene ___?",
+    "answer": "retraso",
+    "accepted_answers": [
+     "retraso",
+     "demora",
+     "atraso"
+    ],
+    "translation": "리마행 항공편이 지연되는지 아세요?"
+   },
+   {
+    "sentence": "Por la nieve, hay ___ en todos los aeropuertos.",
+    "answer": "retrasos",
+    "accepted_answers": [
+     "retrasos",
+     "demoras",
+     "atrasos"
+    ],
+    "translation": "눈 때문에 모든 공항에서 지연이 생기고 있어요."
+   },
+   {
+    "sentence": "Nadie nos explicó la razón del ___.",
+    "answer": "retraso",
+    "accepted_answers": [
+     "retraso",
+     "atraso"
+    ],
+    "translation": "아무도 우리에게 지연 이유를 설명해 주지 않았어요."
+   },
+   {
+    "sentence": "Con este ___, vamos a perder el otro avión.",
+    "answer": "retraso",
+    "accepted_answers": [
+     "retraso",
+     "atraso"
+    ],
+    "translation": "이렇게 지연되면 우리는 다른 비행기를 놓칠 거예요."
+   },
+   {
+    "sentence": "La película empezó con diez minutos de ___.",
+    "answer": "retraso",
+    "accepted_answers": [
+     "retraso",
+     "demora",
+     "atraso"
+    ],
+    "translation": "영화는 10분 지연되어 시작했어요."
+   }
+  ],
+  "compose": {
+   "prompt": "역에서 기다리는 친구에게 버스가 늦어진다고 알리는 상황입니다. 'retraso'를 넣어 한 문장을 써 보세요.",
+   "model_answer": "Mi autobús tiene un retraso de veinte minutos."
+  }
+ },
+ {
+  "level": "A2",
+  "expression": "enfrente",
+  "sentences": [
+   {
+    "sentence": "El hotel está ahí ___, solo hay que cruzar la calle.",
+    "answer": "enfrente",
+    "accepted_answers": [
+     "enfrente",
+     "al frente"
+    ],
+    "translation": "호텔은 저기 맞은편에 있어요. 길만 건너면 돼요."
+   },
+   {
+    "sentence": "La parada está justo ___ del museo.",
+    "answer": "enfrente",
+    "accepted_answers": [
+     "enfrente",
+     "al frente"
+    ],
+    "translation": "정류장은 박물관 바로 맞은편에 있어요."
+   },
+   {
+    "sentence": "¿Ves la tienda de ___? Allí venden mapas.",
+    "answer": "enfrente",
+    "accepted_answers": [
+     "enfrente"
+    ],
+    "translation": "맞은편 가게 보여? 거기서 지도를 팔아."
+   },
+   {
+    "sentence": "En el tren, un señor se sentó ___ de mí.",
+    "answer": "enfrente",
+    "accepted_answers": [
+     "enfrente",
+     "al frente"
+    ],
+    "translation": "기차에서 한 아저씨가 제 맞은편에 앉았어요."
+   },
+   {
+    "sentence": "Aquí no hay mesas, vamos al café de ___.",
+    "answer": "enfrente",
+    "accepted_answers": [
+     "enfrente"
+    ],
+    "translation": "여기는 자리가 없으니 맞은편 카페로 가자."
+   },
+   {
+    "sentence": "Vivimos ___ de un parque muy tranquilo.",
+    "answer": "enfrente",
+    "accepted_answers": [
+     "enfrente",
+     "al frente"
+    ],
+    "translation": "우리는 아주 조용한 공원 맞은편에 살아요."
+   }
+  ],
+  "compose": {
+   "prompt": "길을 묻는 사람에게 약국이 은행 건너편에 있다고 알려 주는 상황입니다. 'enfrente'를 넣어 한 문장을 써 보세요.",
+   "model_answer": "La farmacia está enfrente del banco."
+  }
+ },
+ {
+  "level": "A2",
+  "expression": "sacar fotos",
+  "sentences": [
+   {
+    "sentence": "¿Se puede ___ dentro de la iglesia?",
+    "answer": "sacar fotos",
+    "accepted_answers": [
+     "sacar fotos",
+     "hacer fotos",
+     "tomar fotos"
+    ],
+    "translation": "성당 안에서 사진을 찍어도 되나요?"
+   },
+   {
+    "sentence": "Subimos a la torre para ___ de la ciudad.",
+    "answer": "sacar fotos",
+    "accepted_answers": [
+     "sacar fotos",
+     "hacer fotos",
+     "tomar fotos"
+    ],
+    "translation": "우리는 도시 사진을 찍으려고 탑에 올라갔어요."
+   },
+   {
+    "sentence": "Mi padre ___ de todo lo que come.",
+    "answer": "saca fotos",
+    "accepted_answers": [
+     "saca fotos",
+     "hace fotos",
+     "toma fotos"
+    ],
+    "translation": "우리 아버지는 드시는 건 전부 사진을 찍으세요."
+   },
+   {
+    "sentence": "Ayer mis amigas ___ en la playa.",
+    "answer": "sacaron fotos",
+    "accepted_answers": [
+     "sacaron fotos",
+     "hicieron fotos",
+     "tomaron fotos"
+    ],
+    "translation": "어제 제 친구들은 해변에서 사진을 찍었어요."
+   },
+   {
+    "sentence": "No puedo ___, mi teléfono no tiene batería.",
+    "answer": "sacar fotos",
+    "accepted_answers": [
+     "sacar fotos",
+     "hacer fotos",
+     "tomar fotos"
+    ],
+    "translation": "휴대폰 배터리가 없어서 사진을 못 찍어요."
+   },
+   {
+    "sentence": "¿Por qué estás ___ de mi plato?",
+    "answer": "sacando fotos",
+    "accepted_answers": [
+     "sacando fotos",
+     "haciendo fotos",
+     "tomando fotos"
+    ],
+    "translation": "왜 내 음식 사진을 찍고 있어?"
+   }
+  ],
+  "compose": {
+   "prompt": "여행에서 돌아와 친구에게 무엇을 했는지 말하는 상황입니다. 'sacar fotos'를 넣어 한 문장을 써 보세요.",
+   "model_answer": "Me gustó sacar fotos de las casas de colores."
+  }
+ },
+ {
+  "level": "A2",
+  "expression": "bajar",
+  "sentences": [
+   {
+    "sentence": "Tienes que ___ en la próxima estación.",
+    "answer": "bajar",
+    "accepted_answers": [
+     "bajar",
+     "bajarte"
+    ],
+    "translation": "너는 다음 역에서 내려야 해."
+   },
+   {
+    "sentence": "¿En qué parada ___ usted?",
+    "answer": "baja",
+    "accepted_answers": [
+     "baja",
+     "se baja"
+    ],
+    "translation": "어느 정류장에서 내리세요?"
+   },
+   {
+    "sentence": "Espere, por favor, quiero ___ aquí.",
+    "answer": "bajar",
+    "accepted_answers": [
+     "bajar",
+     "bajarme"
+    ],
+    "translation": "잠깐만요, 저 여기서 내리고 싶어요."
+   },
+   {
+    "sentence": "Un hombre ___ del taxi y entró en el hotel.",
+    "answer": "bajó",
+    "accepted_answers": [
+     "bajó",
+     "se bajó",
+     "salió"
+    ],
+    "translation": "한 남자가 택시에서 내려 호텔로 들어갔어요."
+   },
+   {
+    "sentence": "No ___ del autobús todavía, está en marcha.",
+    "answer": "bajes",
+    "accepted_answers": [
+     "bajes",
+     "te bajes",
+     "salgas"
+    ],
+    "translation": "아직 버스에서 내리지 마. 움직이고 있어."
+   },
+   {
+    "sentence": "Los pasajeros ___ del barco uno por uno.",
+    "answer": "bajaron",
+    "accepted_answers": [
+     "bajaron",
+     "se bajaron",
+     "salieron"
+    ],
+    "translation": "승객들이 한 명씩 배에서 내렸어요."
+   }
+  ],
+  "compose": {
+   "prompt": "지하철에서 옆 사람에게 내릴 역을 확인하는 상황입니다. 'bajar'를 넣어 한 문장을 써 보세요.",
+   "model_answer": "Para ir a la plaza, ¿tengo que bajar aquí?"
+  }
+ },
+ {
+  "level": "A2",
+  "expression": "llave",
+  "sentences": [
+   {
+    "sentence": "La ___ de mi habitación no funciona.",
+    "answer": "llave",
+    "accepted_answers": [
+     "llave"
+    ],
+    "translation": "제 방 열쇠가 말을 안 들어요."
+   },
+   {
+    "sentence": "Deje la ___ en recepción antes de salir.",
+    "answer": "llave",
+    "accepted_answers": [
+     "llave"
+    ],
+    "translation": "나가시기 전에 열쇠를 프런트에 맡겨 주세요."
+   },
+   {
+    "sentence": "Perdí las ___ de casa en el autobús.",
+    "answer": "llaves",
+    "accepted_answers": [
+     "llaves"
+    ],
+    "translation": "버스에서 집 열쇠를 잃어버렸어요."
+   },
+   {
+    "sentence": "¿Quién tiene la ___ del coche? Quiero sacar mi bolsa.",
+    "answer": "llave",
+    "accepted_answers": [
+     "llave"
+    ],
+    "translation": "누가 차 열쇠를 갖고 있어? 내 가방을 꺼내고 싶어."
+   },
+   {
+    "sentence": "El dueño del apartamento nos dio dos ___, una para cada uno.",
+    "answer": "llaves",
+    "accepted_answers": [
+     "llaves"
+    ],
+    "translation": "아파트 주인이 우리에게 열쇠를 하나씩, 두 개 줬어요."
+   },
+   {
+    "sentence": "No podemos abrir esta puerta sin ___.",
+    "answer": "llave",
+    "accepted_answers": [
+     "llave"
+    ],
+    "translation": "열쇠 없이는 이 문을 열 수 없어요."
+   }
+  ],
+  "compose": {
+   "prompt": "호텔에서 방문이 잠겨 들어가지 못해 프런트에 말하는 상황입니다. 'llave'를 넣어 한 문장을 써 보세요.",
+   "model_answer": "Dejé la llave dentro de la habitación."
+  }
+ },
+ {
+  "level": "A2",
+  "expression": "picante",
+  "sentences": [
+   {
+    "sentence": "¿Este plato es muy ___?",
+    "answer": "picante",
+    "accepted_answers": [
+     "picante",
+     "picoso"
+    ],
+    "translation": "이 요리 많이 매워요?"
+   },
+   {
+    "sentence": "Una hamburguesa sin salsa ___, por favor.",
+    "answer": "picante",
+    "accepted_answers": [
+     "picante",
+     "picosa"
+    ],
+    "translation": "매운 소스 뺀 햄버거 하나 주세요."
+   },
+   {
+    "sentence": "Mi novio no come nada ___.",
+    "answer": "picante",
+    "accepted_answers": [
+     "picante",
+     "picoso"
+    ],
+    "translation": "제 남자친구는 매운 건 아무것도 안 먹어요."
+   },
+   {
+    "sentence": "Cuidado, esos chiles son pequeños pero muy ___.",
+    "answer": "picantes",
+    "accepted_answers": [
+     "picantes",
+     "picosos"
+    ],
+    "translation": "조심해, 그 고추들은 작지만 아주 매워."
+   },
+   {
+    "sentence": "Pedí la sopa más ___ y bebí un litro de agua.",
+    "answer": "picante",
+    "accepted_answers": [
+     "picante",
+     "picosa"
+    ],
+    "translation": "제일 매운 수프를 시키고는 물을 1리터나 마셨어요."
+   },
+   {
+    "sentence": "Para algunos turistas, la comida coreana es demasiado ___.",
+    "answer": "picante",
+    "accepted_answers": [
+     "picante",
+     "picosa"
+    ],
+    "translation": "어떤 관광객들에게 한국 음식은 너무 매워요."
+   }
+  ],
+  "compose": {
+   "prompt": "식당에서 맵지 않은 음식을 부탁하는 상황입니다. 'picante'를 넣어 한 문장을 써 보세요.",
+   "model_answer": "¿Tienen algo que no sea picante?"
+  }
+ },
+ {
+  "level": "A2",
+  "expression": "cruzar",
+  "sentences": [
+   {
+    "sentence": "Hay que ___ el puente para llegar al castillo.",
+    "answer": "cruzar",
+    "accepted_answers": [
+     "cruzar",
+     "atravesar",
+     "pasar"
+    ],
+    "translation": "성에 가려면 다리를 건너야 해요."
+   },
+   {
+    "sentence": "Mira a los dos lados antes de ___.",
+    "answer": "cruzar",
+    "accepted_answers": [
+     "cruzar"
+    ],
+    "translation": "건너기 전에 양쪽을 봐."
+   },
+   {
+    "sentence": "___ la calle y verás el museo a la derecha.",
+    "answer": "Cruza",
+    "accepted_answers": [
+     "Cruza",
+     "Atraviesa"
+    ],
+    "translation": "길을 건너면 오른쪽에 박물관이 보일 거야."
+   },
+   {
+    "sentence": "Los niños ___ cuando el semáforo está en verde.",
+    "answer": "cruzan",
+    "accepted_answers": [
+     "cruzan"
+    ],
+    "translation": "아이들은 신호등이 초록불일 때 건너요."
+   },
+   {
+    "sentence": "Este barco ___ el río cada media hora.",
+    "answer": "cruza",
+    "accepted_answers": [
+     "cruza",
+     "atraviesa"
+    ],
+    "translation": "이 배는 30분마다 강을 건너요."
+   },
+   {
+    "sentence": "Una señora mayor me pidió ayuda para ___ la avenida.",
+    "answer": "cruzar",
+    "accepted_answers": [
+     "cruzar",
+     "atravesar"
+    ],
+    "translation": "한 할머니가 큰길을 건너게 도와 달라고 하셨어요."
+   }
+  ],
+  "compose": {
+   "prompt": "길을 묻는 관광객에게 광장을 건너가라고 알려 주는 상황입니다. 'cruzar'를 넣어 한 문장을 써 보세요.",
+   "model_answer": "Tiene que cruzar la plaza y girar a la izquierda."
+  }
+ },
+ {
+  "level": "A2",
+  "expression": "propina",
+  "sentences": [
+   {
+    "sentence": "¿Cuánto se deja de ___ en este país?",
+    "answer": "propina",
+    "accepted_answers": [
+     "propina"
+    ],
+    "translation": "이 나라에서는 팁을 얼마나 줘요?"
+   },
+   {
+    "sentence": "En Corea no es normal dejar ___.",
+    "answer": "propina",
+    "accepted_answers": [
+     "propina"
+    ],
+    "translation": "한국에서는 팁을 주는 게 일반적이지 않아요."
+   },
+   {
+    "sentence": "La guía fue muy amable y le dimos una buena ___.",
+    "answer": "propina",
+    "accepted_answers": [
+     "propina"
+    ],
+    "translation": "가이드가 아주 친절해서 우리는 팁을 넉넉히 줬어요."
+   },
+   {
+    "sentence": "Dejé dos euros de ___ en la mesa.",
+    "answer": "propina",
+    "accepted_answers": [
+     "propina"
+    ],
+    "translation": "저는 테이블에 팁으로 2유로를 놔뒀어요."
+   },
+   {
+    "sentence": "¿El precio incluye el servicio y la ___?",
+    "answer": "propina",
+    "accepted_answers": [
+     "propina"
+    ],
+    "translation": "가격에 서비스료와 팁이 포함되어 있나요?"
+   },
+   {
+    "sentence": "Trabaja en un bar y ahorra todas sus ___.",
+    "answer": "propinas",
+    "accepted_answers": [
+     "propinas"
+    ],
+    "translation": "그는 바에서 일하면서 팁을 전부 모아요."
+   }
+  ],
+  "compose": {
+   "prompt": "식당에서 나오면서 친구에게 팁을 두고 가자고 하는 상황입니다. 'propina'를 넣어 한 문장을 써 보세요.",
+   "model_answer": "La comida estuvo muy buena, vamos a dejar propina."
+  }
+ },
+ {
+  "level": "A2",
+  "expression": "estar de vacaciones",
+  "sentences": [
+   {
+    "sentence": "Mi jefa ___ hasta el lunes.",
+    "answer": "está de vacaciones",
+    "accepted_answers": [
+     "está de vacaciones"
+    ],
+    "translation": "제 상사는 월요일까지 휴가 중이에요."
+   },
+   {
+    "sentence": "No contesto correos del trabajo porque ___.",
+    "answer": "estoy de vacaciones",
+    "accepted_answers": [
+     "estoy de vacaciones"
+    ],
+    "translation": "저는 휴가 중이라 업무 메일에 답장하지 않아요."
+   },
+   {
+    "sentence": "¿___ o viaja por trabajo?",
+    "answer": "Está de vacaciones",
+    "accepted_answers": [
+     "Está de vacaciones"
+    ],
+    "translation": "휴가 중이세요, 아니면 일 때문에 여행하세요?"
+   },
+   {
+    "sentence": "Cuando ___, nos levantamos muy tarde.",
+    "answer": "estamos de vacaciones",
+    "accepted_answers": [
+     "estamos de vacaciones"
+    ],
+    "translation": "우리는 휴가 중일 때 아주 늦게 일어나요."
+   },
+   {
+    "sentence": "Conocí a mi esposa cuando ___ en Cuba.",
+    "answer": "estaba de vacaciones",
+    "accepted_answers": [
+     "estaba de vacaciones"
+    ],
+    "translation": "저는 쿠바에서 휴가 중일 때 아내를 만났어요."
+   },
+   {
+    "sentence": "Los vecinos ___, por eso no hay luz en su casa.",
+    "answer": "están de vacaciones",
+    "accepted_answers": [
+     "están de vacaciones"
+    ],
+    "translation": "이웃들은 휴가 중이라 집에 불이 꺼져 있어요."
+   }
+  ],
+  "compose": {
+   "prompt": "비행기에서 옆 사람에게 여행 이유를 말하는 상황입니다. 'estar de vacaciones'를 넣어 한 문장을 써 보세요.",
+   "model_answer": "Estoy de vacaciones con mi familia."
+  }
+ },
+ {
+  "level": "A2",
+  "expression": "recomendar",
+  "sentences": [
+   {
+    "sentence": "¿Qué plato nos ___ usted?",
+    "answer": "recomienda",
+    "accepted_answers": [
+     "recomienda",
+     "sugiere",
+     "aconseja"
+    ],
+    "translation": "저희에게 어떤 요리를 추천해 주시겠어요?"
+   },
+   {
+    "sentence": "Mi amiga me ___ este hotel y es perfecto.",
+    "answer": "recomendó",
+    "accepted_answers": [
+     "recomendó",
+     "ha recomendado",
+     "sugirió"
+    ],
+    "translation": "친구가 이 호텔을 추천해 줬는데 완벽해요."
+   },
+   {
+    "sentence": "Te ___ visitar el mercado por la mañana.",
+    "answer": "recomiendo",
+    "accepted_answers": [
+     "recomiendo",
+     "aconsejo",
+     "sugiero"
+    ],
+    "translation": "시장은 아침에 가 보는 걸 추천해."
+   },
+   {
+    "sentence": "¿Puede ___ un restaurante barato?",
+    "answer": "recomendarme",
+    "accepted_answers": [
+     "recomendarme",
+     "recomendar",
+     "sugerirme",
+     "sugerir"
+    ],
+    "translation": "싼 식당 하나 추천해 주실 수 있나요?"
+   },
+   {
+    "sentence": "Muchas guías ___ este barrio para salir de noche.",
+    "answer": "recomiendan",
+    "accepted_answers": [
+     "recomiendan"
+    ],
+    "translation": "많은 여행 안내서가 밤에 놀기 좋은 곳으로 이 동네를 추천해요."
+   },
+   {
+    "sentence": "No ___ esta película a los niños.",
+    "answer": "recomiendo",
+    "accepted_answers": [
+     "recomiendo"
+    ],
+    "translation": "저는 이 영화를 아이들에게는 추천하지 않아요."
+   }
+  ],
+  "compose": {
+   "prompt": "관광 안내소에서 갈 만한 박물관을 물어보는 상황입니다. 'recomendar'를 넣어 한 문장을 써 보세요.",
+   "model_answer": "¿Qué museo me recomienda para ir con niños?"
+  }
+ },
+ {
+  "level": "A2",
+  "expression": "recuerdo",
+  "sentences": [
+   {
+    "sentence": "¿Hay una tienda de ___ por aquí?",
+    "answer": "recuerdos",
+    "accepted_answers": [
+     "recuerdos",
+     "souvenirs",
+     "suvenires"
+    ],
+    "translation": "이 근처에 기념품 가게가 있나요?"
+   },
+   {
+    "sentence": "Compré un ___ para mi madre en el mercado.",
+    "answer": "recuerdo",
+    "accepted_answers": [
+     "recuerdo",
+     "souvenir",
+     "suvenir"
+    ],
+    "translation": "시장에서 어머니께 드릴 기념품을 샀어요."
+   },
+   {
+    "sentence": "Los ___ son más baratos lejos de la plaza.",
+    "answer": "recuerdos",
+    "accepted_answers": [
+     "recuerdos",
+     "souvenirs",
+     "suvenires"
+    ],
+    "translation": "기념품은 광장에서 먼 곳이 더 싸요."
+   },
+   {
+    "sentence": "Esta taza es un ___ de mi viaje a Perú.",
+    "answer": "recuerdo",
+    "accepted_answers": [
+     "recuerdo",
+     "souvenir",
+     "suvenir"
+    ],
+    "translation": "이 머그잔은 제 페루 여행 기념품이에요."
+   },
+   {
+    "sentence": "No me traigas ___, no tengo espacio en casa.",
+    "answer": "recuerdos",
+    "accepted_answers": [
+     "recuerdos",
+     "souvenirs",
+     "suvenires"
+    ],
+    "translation": "기념품은 사 오지 마. 집에 둘 데가 없어."
+   },
+   {
+    "sentence": "Al final del concierto vendían camisetas y otros ___.",
+    "answer": "recuerdos",
+    "accepted_answers": [
+     "recuerdos",
+     "souvenirs",
+     "suvenires"
+    ],
+    "translation": "콘서트가 끝날 때 티셔츠와 다른 기념품들을 팔았어요."
+   }
+  ],
+  "compose": {
+   "prompt": "여행 마지막 날 친구에게 가게에 들르자고 하는 상황입니다. 'recuerdo'를 넣어 한 문장을 써 보세요.",
+   "model_answer": "Quiero comprar unos recuerdos para mis compañeros."
+  }
+ },
+ {
+  "level": "A2",
+  "expression": "antiguo",
+  "sentences": [
+   {
+    "sentence": "Esta es la iglesia más ___ de la ciudad.",
+    "answer": "antigua",
+    "accepted_answers": [
+     "antigua",
+     "vieja"
+    ],
+    "translation": "이곳은 이 도시에서 가장 오래된 성당이에요."
+   },
+   {
+    "sentence": "¿Este puente es ___ o moderno?",
+    "answer": "antiguo",
+    "accepted_answers": [
+     "antiguo",
+     "viejo"
+    ],
+    "translation": "이 다리는 오래된 거예요, 현대에 지은 거예요?"
+   },
+   {
+    "sentence": "En el museo vimos mapas muy ___ de América.",
+    "answer": "antiguos",
+    "accepted_answers": [
+     "antiguos",
+     "viejos"
+    ],
+    "translation": "박물관에서 우리는 아주 오래된 아메리카 지도들을 봤어요."
+   },
+   {
+    "sentence": "Dormimos en un hotel muy ___, de 1890.",
+    "answer": "antiguo",
+    "accepted_answers": [
+     "antiguo",
+     "viejo"
+    ],
+    "translation": "우리는 1890년에 생긴 아주 오래된 호텔에서 잤어요."
+   },
+   {
+    "sentence": "Mi abuelo tiene una colección de monedas ___.",
+    "answer": "antiguas",
+    "accepted_answers": [
+     "antiguas",
+     "viejas"
+    ],
+    "translation": "우리 할아버지는 옛날 동전을 수집하세요."
+   },
+   {
+    "sentence": "Me gustan los coches ___, son más bonitos que los nuevos.",
+    "answer": "antiguos",
+    "accepted_answers": [
+     "antiguos",
+     "viejos"
+    ],
+    "translation": "저는 옛날 자동차가 좋아요. 새 차보다 더 예쁘거든요."
+   }
+  ],
+  "compose": {
+   "prompt": "관광객에게 우리 동네의 오래된 시장을 소개하는 상황입니다. 'antiguo'를 넣어 한 문장을 써 보세요.",
+   "model_answer": "Este mercado es muy antiguo, tiene doscientos años."
+  }
+ },
+ {
+  "level": "A2",
+  "expression": "hacer la maleta",
+  "sentences": [
+   {
+    "sentence": "Esta noche tengo que ___.",
+    "answer": "hacer la maleta",
+    "accepted_answers": [
+     "hacer la maleta",
+     "hacer las maletas",
+     "empacar",
+     "hacer la valija"
+    ],
+    "translation": "저는 오늘 밤에 짐을 싸야 해요."
+   },
+   {
+    "sentence": "¡___ ya, el taxi llega en diez minutos!",
+    "answer": "Haz la maleta",
+    "accepted_answers": [
+     "Haz la maleta",
+     "Haz las maletas",
+     "Empaca",
+     "Haz la valija"
+    ],
+    "translation": "어서 짐 싸, 택시가 10분 뒤에 와!"
+   },
+   {
+    "sentence": "Siempre ___ la noche antes del viaje.",
+    "answer": "hago la maleta",
+    "accepted_answers": [
+     "hago la maleta",
+     "hago las maletas",
+     "empaco",
+     "hago la valija"
+    ],
+    "translation": "저는 항상 여행 전날 밤에 짐을 싸요."
+   },
+   {
+    "sentence": "Carlos está ___ en su habitación.",
+    "answer": "haciendo la maleta",
+    "accepted_answers": [
+     "haciendo la maleta",
+     "haciendo las maletas",
+     "empacando",
+     "haciendo la valija"
+    ],
+    "translation": "카를로스는 자기 방에서 짐을 싸고 있어요."
+   },
+   {
+    "sentence": "Mi madre me ayudó a ___ para el campamento.",
+    "answer": "hacer la maleta",
+    "accepted_answers": [
+     "hacer la maleta",
+     "hacer las maletas",
+     "empacar",
+     "hacer la valija"
+    ],
+    "translation": "어머니가 캠프에 가져갈 짐을 싸는 걸 도와주셨어요."
+   },
+   {
+    "sentence": "Después de la discusión, él ___ y se fue.",
+    "answer": "hizo la maleta",
+    "accepted_answers": [
+     "hizo la maleta",
+     "hizo las maletas",
+     "empacó",
+     "hizo la valija"
+    ],
+    "translation": "말다툼을 한 뒤에 그는 짐을 싸서 떠났어요."
+   }
+  ],
+  "compose": {
+   "prompt": "내일 떠나는데 아직 준비를 못 했다고 친구에게 말하는 상황입니다. 'hacer la maleta'를 넣어 한 문장을 써 보세요.",
+   "model_answer": "Salgo mañana y todavía tengo que hacer la maleta."
+  }
+ },
+ {
+  "level": "A2",
+  "expression": "esquina",
+  "sentences": [
+   {
+    "sentence": "Gira a la derecha en la primera ___.",
+    "answer": "esquina",
+    "accepted_answers": [
+     "esquina"
+    ],
+    "translation": "첫 번째 모퉁이에서 오른쪽으로 돌아."
+   },
+   {
+    "sentence": "El taxi nos espera en la ___, delante de la farmacia.",
+    "answer": "esquina",
+    "accepted_answers": [
+     "esquina"
+    ],
+    "translation": "택시가 모퉁이 약국 앞에서 우리를 기다리고 있어요."
+   },
+   {
+    "sentence": "¿Nos vemos en la ___ del cine a las ocho?",
+    "answer": "esquina",
+    "accepted_answers": [
+     "esquina"
+    ],
+    "translation": "8시에 영화관 모퉁이에서 만날까?"
+   },
+   {
+    "sentence": "Caminé hasta la ___, pero no vi el hotel.",
+    "answer": "esquina",
+    "accepted_answers": [
+     "esquina"
+    ],
+    "translation": "모퉁이까지 걸어갔는데 호텔이 안 보였어요."
+   },
+   {
+    "sentence": "Mi perro se para en todas las ___ de la calle.",
+    "answer": "esquinas",
+    "accepted_answers": [
+     "esquinas"
+    ],
+    "translation": "우리 개는 길모퉁이마다 멈춰 서요."
+   },
+   {
+    "sentence": "En esa ___, donde se cruzan las dos calles, hay un banco.",
+    "answer": "esquina",
+    "accepted_answers": [
+     "esquina"
+    ],
+    "translation": "두 길이 만나는 저 모퉁이에 은행이 있어요."
+   }
+  ],
+  "compose": {
+   "prompt": "친구에게 버스 정류장이 길모퉁이에 있다고 알려 주는 상황입니다. 'esquina'를 넣어 한 문장을 써 보세요.",
+   "model_answer": "La parada está en la esquina, al lado del quiosco."
+  }
+ },
+ {
+  "level": "A2",
+  "expression": "disfrutar",
+  "sentences": [
+   {
+    "sentence": "¡___ mucho de tu viaje y manda fotos!",
+    "answer": "Disfruta",
+    "accepted_answers": [
+     "Disfruta",
+     "Goza"
+    ],
+    "translation": "여행 실컷 즐기고 사진 보내 줘!"
+   },
+   {
+    "sentence": "Queremos ___ del sol antes de volver a casa.",
+    "answer": "disfrutar",
+    "accepted_answers": [
+     "disfrutar",
+     "gozar"
+    ],
+    "translation": "우리는 집에 돌아가기 전에 햇볕을 즐기고 싶어요."
+   },
+   {
+    "sentence": "Los turistas ___ de la música en la plaza.",
+    "answer": "disfrutan",
+    "accepted_answers": [
+     "disfrutan",
+     "gozan"
+    ],
+    "translation": "관광객들이 광장에서 음악을 즐기고 있어요."
+   },
+   {
+    "sentence": "No pude ___ del concierto porque me dolía la cabeza.",
+    "answer": "disfrutar",
+    "accepted_answers": [
+     "disfrutar",
+     "gozar"
+    ],
+    "translation": "머리가 아파서 콘서트를 즐길 수 없었어요."
+   },
+   {
+    "sentence": "Mi padre ya no trabaja y ___ de su tiempo libre.",
+    "answer": "disfruta",
+    "accepted_answers": [
+     "disfruta",
+     "goza"
+    ],
+    "translation": "우리 아버지는 이제 일을 안 하시고 여가를 즐기세요."
+   },
+   {
+    "sentence": "¿___ ustedes de la cena de anoche?",
+    "answer": "Disfrutaron",
+    "accepted_answers": [
+     "Disfrutaron",
+     "Han disfrutado",
+     "Gozaron"
+    ],
+    "translation": "여러분, 어젯밤 저녁 식사는 즐거우셨나요?"
+   }
+  ],
+  "compose": {
+   "prompt": "섬으로 휴가를 떠나는 동료에게 인사하는 상황입니다. 'disfrutar'를 넣어 한 문장을 써 보세요.",
+   "model_answer": "Descansa y disfruta de la playa."
+  }
+ },
+ {
+  "level": "A2",
+  "expression": "andén",
+  "sentences": [
+   {
+    "sentence": "El tren a Toledo sale del ___ número cuatro.",
+    "answer": "andén",
+    "accepted_answers": [
+     "andén"
+    ],
+    "translation": "톨레도행 기차는 4번 승강장에서 출발합니다."
+   },
+   {
+    "sentence": "Te espero en el ___ con dos cafés.",
+    "answer": "andén",
+    "accepted_answers": [
+     "andén"
+    ],
+    "translation": "커피 두 잔 들고 승강장에서 기다릴게."
+   },
+   {
+    "sentence": "¿De qué ___ sale el próximo tren?",
+    "answer": "andén",
+    "accepted_answers": [
+     "andén",
+     "vía",
+     "plataforma"
+    ],
+    "translation": "다음 기차는 몇 번 승강장에서 출발해요?"
+   },
+   {
+    "sentence": "Bajamos del tren y el ___ estaba vacío.",
+    "answer": "andén",
+    "accepted_answers": [
+     "andén"
+    ],
+    "translation": "우리가 기차에서 내리니 승강장이 텅 비어 있었어요."
+   },
+   {
+    "sentence": "Está prohibido fumar en los ___ de esta estación.",
+    "answer": "andenes",
+    "accepted_answers": [
+     "andenes"
+    ],
+    "translation": "이 역 승강장에서는 담배를 피우면 안 됩니다."
+   },
+   {
+    "sentence": "Nos equivocamos de ___ y perdimos el último metro.",
+    "answer": "andén",
+    "accepted_answers": [
+     "andén",
+     "vía",
+     "plataforma"
+    ],
+    "translation": "우리는 승강장을 잘못 찾아서 지하철 막차를 놓쳤어요."
+   }
+  ],
+  "compose": {
+   "prompt": "역에서 기차를 어디서 타는지 직원에게 확인하는 상황입니다. 'andén'을 넣어 한 문장을 써 보세요.",
+   "model_answer": "¿Es este el andén para ir a Barcelona?"
+  }
+ },
+ {
+  "level": "A2",
+  "expression": "por aquí",
+  "sentences": [
+   {
+    "sentence": "¿Hay una farmacia ___?",
+    "answer": "por aquí",
+    "accepted_answers": [
+     "por aquí",
+     "por acá",
+     "cerca de aquí",
+     "aquí cerca"
+    ],
+    "translation": "이 근처에 약국이 있나요?"
+   },
+   {
+    "sentence": "Pasen ___, su mesa está lista.",
+    "answer": "por aquí",
+    "accepted_answers": [
+     "por aquí",
+     "por acá"
+    ],
+    "translation": "이쪽으로 오세요. 자리가 준비됐습니다."
+   },
+   {
+    "sentence": "El autobús no pasa ___ los domingos.",
+    "answer": "por aquí",
+    "accepted_answers": [
+     "por aquí",
+     "por acá"
+    ],
+    "translation": "일요일에는 버스가 이쪽으로 안 다녀요."
+   },
+   {
+    "sentence": "Es más rápido ___, conozco bien el camino.",
+    "answer": "por aquí",
+    "accepted_answers": [
+     "por aquí",
+     "por acá"
+    ],
+    "translation": "이쪽으로 가는 게 더 빨라요. 제가 길을 잘 알아요."
+   },
+   {
+    "sentence": "No vivo ___, así que no conozco los restaurantes.",
+    "answer": "por aquí",
+    "accepted_answers": [
+     "por aquí",
+     "por acá",
+     "cerca de aquí",
+     "aquí cerca"
+    ],
+    "translation": "저는 이 근처에 안 살아서 식당들을 몰라요."
+   },
+   {
+    "sentence": "¿La salida es ___ o por la otra puerta?",
+    "answer": "por aquí",
+    "accepted_answers": [
+     "por aquí",
+     "por acá"
+    ],
+    "translation": "나가는 곳이 이쪽인가요, 다른 문 쪽인가요?"
+   }
+  ],
+  "compose": {
+   "prompt": "여행지에서 가까운 곳에 현금 인출기가 있는지 묻는 상황입니다. 'por aquí'를 넣어 한 문장을 써 보세요.",
+   "model_answer": "Perdone, ¿hay algún cajero por aquí?"
+  }
+ },
+ {
+  "level": "A2",
+  "expression": "peligroso",
+  "sentences": [
+   {
+    "sentence": "¿Es ___ caminar por el centro de noche?",
+    "answer": "peligroso",
+    "accepted_answers": [
+     "peligroso",
+     "arriesgado",
+     "riesgoso"
+    ],
+    "translation": "밤에 시내를 걸어 다니면 위험한가요?"
+   },
+   {
+    "sentence": "Esta carretera es muy ___ cuando llueve.",
+    "answer": "peligrosa",
+    "accepted_answers": [
+     "peligrosa"
+    ],
+    "translation": "이 도로는 비가 오면 아주 위험해요."
+   },
+   {
+    "sentence": "No subas ahí, esas rocas son ___.",
+    "answer": "peligrosas",
+    "accepted_answers": [
+     "peligrosas"
+    ],
+    "translation": "거기 올라가지 마. 그 바위들은 위험해."
+   },
+   {
+    "sentence": "En esa selva hay animales ___.",
+    "answer": "peligrosos",
+    "accepted_answers": [
+     "peligrosos"
+    ],
+    "translation": "그 정글에는 위험한 동물들이 있어요."
+   },
+   {
+    "sentence": "El guía dijo que el río es más ___ en primavera.",
+    "answer": "peligroso",
+    "accepted_answers": [
+     "peligroso"
+    ],
+    "translation": "가이드가 그 강은 봄에 더 위험하다고 했어요."
+   },
+   {
+    "sentence": "Usar el teléfono en la bicicleta es muy ___.",
+    "answer": "peligroso",
+    "accepted_answers": [
+     "peligroso",
+     "arriesgado",
+     "riesgoso"
+    ],
+    "translation": "자전거를 타면서 휴대폰을 쓰는 건 아주 위험해요."
+   }
+  ],
+  "compose": {
+   "prompt": "바다에 큰 파도가 치는데 수영하려는 친구를 말리는 상황입니다. 'peligroso'를 넣어 한 문장을 써 보세요.",
+   "model_answer": "No nades hoy, el mar está peligroso."
+  }
+ },
+ {
+  "level": "A2",
+  "expression": "isla",
+  "sentences": [
+   {
+    "sentence": "Fuimos a la ___ en un barco pequeño.",
+    "answer": "isla",
+    "accepted_answers": [
+     "isla"
+    ],
+    "translation": "우리는 작은 배를 타고 섬에 갔어요."
+   },
+   {
+    "sentence": "Jeju es la ___ más grande de Corea.",
+    "answer": "isla",
+    "accepted_answers": [
+     "isla"
+    ],
+    "translation": "제주도는 한국에서 가장 큰 섬이에요."
+   },
+   {
+    "sentence": "Solo viven cien personas en esa ___.",
+    "answer": "isla",
+    "accepted_answers": [
+     "isla"
+    ],
+    "translation": "그 섬에는 백 명밖에 살지 않아요."
+   },
+   {
+    "sentence": "¿Qué ___ griega te gustó más?",
+    "answer": "isla",
+    "accepted_answers": [
+     "isla"
+    ],
+    "translation": "어느 그리스 섬이 제일 좋았어?"
+   },
+   {
+    "sentence": "Cuando hay tormenta, nadie puede salir de la ___.",
+    "answer": "isla",
+    "accepted_answers": [
+     "isla"
+    ],
+    "translation": "폭풍이 치면 아무도 섬에서 나갈 수 없어요."
+   },
+   {
+    "sentence": "En este país hay más de mil ___ sin gente.",
+    "answer": "islas",
+    "accepted_answers": [
+     "islas"
+    ],
+    "translation": "이 나라에는 사람이 없는 섬이 천 개가 넘어요."
+   }
+  ],
+  "compose": {
+   "prompt": "휴가 때 가고 싶은 곳을 가족에게 말하는 상황입니다. 'isla'를 넣어 한 문장을 써 보세요.",
+   "model_answer": "Me gustaría pasar una semana en una isla tranquila."
+  }
+ },
+ {
+  "level": "A2",
+  "expression": "buen viaje",
+  "sentences": [
+   {
+    "sentence": "¡___! Escríbeme cuando llegues.",
+    "answer": "Buen viaje",
+    "accepted_answers": [
+     "Buen viaje",
+     "Feliz viaje"
+    ],
+    "translation": "여행 잘 다녀와! 도착하면 연락해."
+   },
+   {
+    "sentence": "Señores pasajeros, les deseamos un ___.",
+    "answer": "buen viaje",
+    "accepted_answers": [
+     "buen viaje",
+     "feliz viaje"
+    ],
+    "translation": "승객 여러분, 즐거운 여행 되시길 바랍니다."
+   },
+   {
+    "sentence": "Adiós y ___, nos vemos en septiembre.",
+    "answer": "buen viaje",
+    "accepted_answers": [
+     "buen viaje",
+     "feliz viaje"
+    ],
+    "translation": "안녕, 여행 잘 다녀오고 9월에 보자."
+   },
+   {
+    "sentence": "El taxista me dejó en el aeropuerto y me dijo: \"¡___!\".",
+    "answer": "Buen viaje",
+    "accepted_answers": [
+     "Buen viaje",
+     "Feliz viaje"
+    ],
+    "translation": "택시 기사님은 저를 공항에 내려 주면서 \"즐거운 여행 되세요!\"라고 했어요."
+   },
+   {
+    "sentence": "Vamos a llamar a Ana para desearle ___.",
+    "answer": "buen viaje",
+    "accepted_answers": [
+     "buen viaje",
+     "feliz viaje",
+     "un buen viaje"
+    ],
+    "translation": "아나에게 전화해서 여행 잘 다녀오라고 말하자."
+   },
+   {
+    "sentence": "Toma, unas galletas para el tren. ¡___!",
+    "answer": "Buen viaje",
+    "accepted_answers": [
+     "Buen viaje",
+     "Feliz viaje"
+    ],
+    "translation": "자, 기차에서 먹을 쿠키야. 여행 잘 다녀와!"
+   }
+  ],
+  "compose": {
+   "prompt": "공항에서 떠나는 친구에게 작별 인사를 하는 상황입니다. 'buen viaje'를 넣어 한 문장을 써 보세요.",
+   "model_answer": "¡Buen viaje y saluda a tus padres!"
+  }
+ },
+ {
+  "level": "B1",
+  "expression": "alojarse",
+  "sentences": [
+   {
+    "sentence": "¿En qué hotel ___ ustedes esta semana?",
+    "answer": "se alojan",
+    "accepted_answers": [
+     "se alojan",
+     "se hospedan",
+     "se quedan"
+    ],
+    "translation": "이번 주에 여러분은 어느 호텔에 묵으세요?"
+   },
+   {
+    "sentence": "Cuando voy a Buenos Aires, siempre ___ en casa de mi prima.",
+    "answer": "me alojo",
+    "accepted_answers": [
+     "me alojo",
+     "me quedo",
+     "me hospedo"
+    ],
+    "translation": "저는 부에노스아이레스에 가면 항상 사촌 집에 묵어요."
+   },
+   {
+    "sentence": "Buscamos un sitio céntrico para ___ dos noches.",
+    "answer": "alojarnos",
+    "accepted_answers": [
+     "alojarnos",
+     "hospedarnos",
+     "quedarnos"
+    ],
+    "translation": "우리는 이틀 밤 묵을 시내 중심의 숙소를 찾고 있어요."
+   },
+   {
+    "sentence": "Los jugadores ___ en un hotel cerca del estadio.",
+    "answer": "se alojaron",
+    "accepted_answers": [
+     "se alojaron",
+     "se hospedaron",
+     "se quedaron"
+    ],
+    "translation": "선수들은 경기장 근처 호텔에 묵었어요."
+   },
+   {
+    "sentence": "Es más barato ___ fuera del centro, pero se pierde tiempo en transporte.",
+    "answer": "alojarse",
+    "accepted_answers": [
+     "alojarse",
+     "hospedarse",
+     "quedarse"
+    ],
+    "translation": "시내 밖에 묵는 게 더 싸지만 이동하느라 시간을 뺏겨요."
+   },
+   {
+    "sentence": "Durante las fiestas no hay hoteles libres y mucha gente ___ en casas particulares.",
+    "answer": "se aloja",
+    "accepted_answers": [
+     "se aloja",
+     "se hospeda",
+     "se queda"
+    ],
+    "translation": "축제 때는 빈 호텔이 없어서 많은 사람이 일반 가정집에 묵어요."
+   }
+  ],
+  "compose": {
+   "prompt": "입국 심사에서 직원이 어디서 지내는지 물어본 상황입니다. 'alojarse'를 넣어 한 문장을 써 보세요.",
+   "model_answer": "Voy a alojarme en un hotel cerca de la playa."
+  }
+ },
+ {
+  "level": "B1",
+  "expression": "tarjeta de embarque",
+  "sentences": [
+   {
+    "sentence": "Muestre su ___ y su pasaporte, por favor.",
+    "answer": "tarjeta de embarque",
+    "accepted_answers": [
+     "tarjeta de embarque",
+     "pase de abordar",
+     "pase de embarque",
+     "tarjeta de abordar"
+    ],
+    "translation": "탑승권과 여권을 보여 주세요."
+   },
+   {
+    "sentence": "¿Puedo imprimir mi ___ en el hotel?",
+    "answer": "tarjeta de embarque",
+    "accepted_answers": [
+     "tarjeta de embarque",
+     "pase de abordar",
+     "pase de embarque",
+     "tarjeta de abordar"
+    ],
+    "translation": "호텔에서 제 탑승권을 출력할 수 있을까요?"
+   },
+   {
+    "sentence": "El número de asiento aparece en la ___.",
+    "answer": "tarjeta de embarque",
+    "accepted_answers": [
+     "tarjeta de embarque",
+     "tarjeta de abordar"
+    ],
+    "translation": "좌석 번호는 탑승권에 나와 있어요."
+   },
+   {
+    "sentence": "Sin ___ no se puede pasar el control de seguridad.",
+    "answer": "tarjeta de embarque",
+    "accepted_answers": [
+     "tarjeta de embarque",
+     "pase de abordar",
+     "pase de embarque",
+     "tarjeta de abordar"
+    ],
+    "translation": "탑승권 없이는 보안 검색대를 통과할 수 없어요."
+   },
+   {
+    "sentence": "Perdí mi ___ y tuve que volver al mostrador.",
+    "answer": "tarjeta de embarque",
+    "accepted_answers": [
+     "tarjeta de embarque",
+     "pase de abordar",
+     "pase de embarque",
+     "tarjeta de abordar"
+    ],
+    "translation": "탑승권을 잃어버려서 카운터로 다시 가야 했어요."
+   },
+   {
+    "sentence": "En la tienda del aeropuerto me pidieron la ___ para cobrarme.",
+    "answer": "tarjeta de embarque",
+    "accepted_answers": [
+     "tarjeta de embarque",
+     "tarjeta de abordar"
+    ],
+    "translation": "공항 매장에서 계산하려고 하니 탑승권을 보여 달라고 했어요."
+   }
+  ],
+  "compose": {
+   "prompt": "공항에서 휴대폰이 꺼져 탑승권을 열 수 없다고 직원에게 말하는 상황입니다. 'tarjeta de embarque'를 넣어 한 문장을 써 보세요.",
+   "model_answer": "No puedo abrir la tarjeta de embarque porque mi teléfono se apagó."
+  }
+ },
+ {
+  "level": "B1",
+  "expression": "hacer escala",
+  "sentences": [
+   {
+    "sentence": "Nuestro vuelo ___ en París antes de seguir a Seúl.",
+    "answer": "hace escala",
+    "accepted_answers": [
+     "hace escala",
+     "hace una escala"
+    ],
+    "translation": "우리 비행기는 파리를 경유한 다음 서울로 가요."
+   },
+   {
+    "sentence": "Preferimos no ___, aunque el billete sea más caro.",
+    "answer": "hacer escala",
+    "accepted_answers": [
+     "hacer escala",
+     "hacer escalas"
+    ],
+    "translation": "표가 더 비싸더라도 우리는 경유하지 않는 편이 좋아요."
+   },
+   {
+    "sentence": "¿Dónde ___ cuando volaste a Nueva Zelanda?",
+    "answer": "hiciste escala",
+    "accepted_answers": [
+     "hiciste escala",
+     "hiciste una escala"
+    ],
+    "translation": "비행기로 뉴질랜드에 갔을 때 어디를 경유했어?"
+   },
+   {
+    "sentence": "Tuvimos que ___ en Lima porque no había vuelos directos.",
+    "answer": "hacer escala",
+    "accepted_answers": [
+     "hacer escala",
+     "hacer una escala"
+    ],
+    "translation": "직항이 없어서 우리는 리마를 경유해야 했어요."
+   },
+   {
+    "sentence": "Si ___ en Dubái, puedes aprovechar para conocer la ciudad.",
+    "answer": "haces escala",
+    "accepted_answers": [
+     "haces escala",
+     "haces una escala"
+    ],
+    "translation": "두바이를 경유하면 그 기회에 도시를 구경할 수 있어."
+   },
+   {
+    "sentence": "Durante el crucero, el barco ___ en un puerto italiano.",
+    "answer": "hizo escala",
+    "accepted_answers": [
+     "hizo escala",
+     "hizo una escala"
+    ],
+    "translation": "크루즈 여행 중에 배는 이탈리아의 한 항구를 경유했어요."
+   }
+  ],
+  "compose": {
+   "prompt": "여행사 직원에게 직항인지 경유 편인지 묻는 상황입니다. 'hacer escala'를 넣어 한 문장을 써 보세요.",
+   "model_answer": "¿El avión hace escala en alguna ciudad?"
+  }
+ },
+ {
+  "level": "B1",
+  "expression": "disponible",
+  "sentences": [
+   {
+    "sentence": "¿Tienen habitaciones ___ para este fin de semana?",
+    "answer": "disponibles",
+    "accepted_answers": [
+     "disponibles",
+     "libres"
+    ],
+    "translation": "이번 주말에 이용 가능한 방이 있나요?"
+   },
+   {
+    "sentence": "Ya no quedan asientos ___ en el vuelo de las nueve.",
+    "answer": "disponibles",
+    "accepted_answers": [
+     "disponibles",
+     "libres"
+    ],
+    "translation": "9시 항공편에는 이제 남은 좌석이 없어요."
+   },
+   {
+    "sentence": "La aplicación del metro está ___ en español, inglés y coreano.",
+    "answer": "disponible",
+    "accepted_answers": [
+     "disponible"
+    ],
+    "translation": "그 지하철 앱은 스페인어, 영어, 한국어로 이용할 수 있어요."
+   },
+   {
+    "sentence": "El autobús al aeropuerto está ___ las veinticuatro horas.",
+    "answer": "disponible",
+    "accepted_answers": [
+     "disponible"
+    ],
+    "translation": "공항버스는 24시간 이용할 수 있습니다."
+   },
+   {
+    "sentence": "La doctora no está ___ ahora; llame por la tarde.",
+    "answer": "disponible",
+    "accepted_answers": [
+     "disponible",
+     "libre"
+    ],
+    "translation": "의사 선생님은 지금 시간이 안 되세요. 오후에 전화해 주세요."
+   },
+   {
+    "sentence": "Esta camisa solo está ___ en negro y en blanco.",
+    "answer": "disponible",
+    "accepted_answers": [
+     "disponible"
+    ],
+    "translation": "이 셔츠는 검은색과 흰색으로만 구할 수 있어요."
+   }
+  ],
+  "compose": {
+   "prompt": "자전거 대여점에서 남은 자전거가 있는지 묻는 상황입니다. 'disponible'를 넣어 한 문장을 써 보세요.",
+   "model_answer": "¿Hay alguna bicicleta disponible para mañana?"
+  }
+ },
+ {
+  "level": "B1",
+  "expression": "cancelar",
+  "sentences": [
+   {
+    "sentence": "¿Puedo ___ la reserva sin pagar nada?",
+    "answer": "cancelar",
+    "accepted_answers": [
+     "cancelar",
+     "anular"
+    ],
+    "translation": "돈을 안 내고 예약을 취소할 수 있나요?"
+   },
+   {
+    "sentence": "La aerolínea ___ mi vuelo sin avisarme.",
+    "answer": "canceló",
+    "accepted_answers": [
+     "canceló",
+     "ha cancelado",
+     "anuló",
+     "ha anulado"
+    ],
+    "translation": "항공사가 알려 주지도 않고 제 항공편을 취소했어요."
+   },
+   {
+    "sentence": "Si llueve mañana, ___ la excursión y vamos al museo.",
+    "answer": "cancelamos",
+    "accepted_answers": [
+     "cancelamos",
+     "anulamos",
+     "suspendemos"
+    ],
+    "translation": "내일 비가 오면 소풍은 취소하고 박물관에 가자."
+   },
+   {
+    "sentence": "Han ___ el concierto porque el cantante está enfermo.",
+    "answer": "cancelado",
+    "accepted_answers": [
+     "cancelado",
+     "suspendido",
+     "anulado"
+    ],
+    "translation": "가수가 아파서 콘서트가 취소됐어요."
+   },
+   {
+    "sentence": "Tienes hasta el viernes para ___ el hotel gratis.",
+    "answer": "cancelar",
+    "accepted_answers": [
+     "cancelar",
+     "anular"
+    ],
+    "translation": "금요일까지는 호텔을 무료로 취소할 수 있어."
+   },
+   {
+    "sentence": "Mi hermana ___ su boda una semana antes de la fecha.",
+    "answer": "canceló",
+    "accepted_answers": [
+     "canceló",
+     "ha cancelado",
+     "anuló",
+     "ha anulado"
+    ],
+    "translation": "제 언니는 날짜를 일주일 앞두고 결혼식을 취소했어요."
+   }
+  ],
+  "compose": {
+   "prompt": "갑자기 아파서 호텔에 전화해 예약을 취소하는 상황입니다. 'cancelar'를 넣어 한 문장을 써 보세요.",
+   "model_answer": "Lo siento, tengo que cancelar mi reserva de mañana."
+  }
+ },
+ {
+  "level": "B1",
+  "expression": "aduana",
+  "sentences": [
+   {
+    "sentence": "En la ___ me preguntaron si llevaba comida.",
+    "answer": "aduana",
+    "accepted_answers": [
+     "aduana"
+    ],
+    "translation": "세관에서 음식을 가지고 있는지 저에게 물었어요."
+   },
+   {
+    "sentence": "Pasamos la ___ sin problemas y salimos a buscar un taxi.",
+    "answer": "aduana",
+    "accepted_answers": [
+     "aduana"
+    ],
+    "translation": "우리는 세관을 문제없이 통과하고 택시를 잡으러 나갔어요."
+   },
+   {
+    "sentence": "Un agente de ___ me pidió que abriera la maleta.",
+    "answer": "aduana",
+    "accepted_answers": [
+     "aduana",
+     "aduanas"
+    ],
+    "translation": "세관 직원이 저에게 여행 가방을 열어 달라고 했어요."
+   },
+   {
+    "sentence": "Si lleva más de diez mil euros, debe declararlos en la ___.",
+    "answer": "aduana",
+    "accepted_answers": [
+     "aduana"
+    ],
+    "translation": "1만 유로가 넘는 돈을 가지고 있으면 세관에 신고해야 합니다."
+   },
+   {
+    "sentence": "Mi paquete lleva dos semanas parado en la ___.",
+    "answer": "aduana",
+    "accepted_answers": [
+     "aduana"
+    ],
+    "translation": "제 소포가 2주째 세관에 묶여 있어요."
+   },
+   {
+    "sentence": "¿La ___ cobra impuestos por un regalo como este?",
+    "answer": "aduana",
+    "accepted_answers": [
+     "aduana"
+    ],
+    "translation": "이런 선물에도 세관에서 세금을 매기나요?"
+   }
+  ],
+  "compose": {
+   "prompt": "공항에서 술 두 병을 신고해야 하는지 묻는 상황입니다. 'aduana'를 넣어 한 문장을 써 보세요.",
+   "model_answer": "¿Tengo que declarar estas botellas en la aduana?"
+  }
+ },
+ {
+  "level": "B1",
+  "expression": "valer la pena",
+  "sentences": [
+   {
+    "sentence": "La entrada es cara, pero ___.",
+    "answer": "vale la pena",
+    "accepted_answers": [
+     "vale la pena",
+     "merece la pena"
+    ],
+    "translation": "입장료가 비싸지만 그만한 가치가 있어요."
+   },
+   {
+    "sentence": "¿___ subir hasta el castillo con este calor?",
+    "answer": "Vale la pena",
+    "accepted_answers": [
+     "Vale la pena",
+     "Merece la pena"
+    ],
+    "translation": "이 더위에 성까지 올라갈 가치가 있을까요?"
+   },
+   {
+    "sentence": "Esperamos dos horas, pero ___: la vista era increíble.",
+    "answer": "valió la pena",
+    "accepted_answers": [
+     "valió la pena",
+     "mereció la pena"
+    ],
+    "translation": "두 시간을 기다렸지만 그럴 가치가 있었어요. 전망이 놀라웠거든요."
+   },
+   {
+    "sentence": "No ___ alquilar un coche para un solo día.",
+    "answer": "vale la pena",
+    "accepted_answers": [
+     "vale la pena",
+     "merece la pena"
+    ],
+    "translation": "겨우 하루 때문에 차를 빌릴 가치는 없어요."
+   },
+   {
+    "sentence": "Aprender otro idioma siempre ___.",
+    "answer": "vale la pena",
+    "accepted_answers": [
+     "vale la pena",
+     "merece la pena"
+    ],
+    "translation": "다른 언어를 배우는 건 언제나 가치 있는 일이에요."
+   },
+   {
+    "sentence": "Espero que ___ levantarse a las cuatro de la mañana.",
+    "answer": "valga la pena",
+    "accepted_answers": [
+     "valga la pena",
+     "merezca la pena"
+    ],
+    "translation": "새벽 4시에 일어날 만한 가치가 있으면 좋겠어요."
+   }
+  ],
+  "compose": {
+   "prompt": "유명한 식당에 가 보고 나서 친구에게 추천하는 상황입니다. 'valer la pena'를 넣어 한 문장을 써 보세요.",
+   "model_answer": "Hay que esperar un poco, pero vale la pena."
+  }
+ },
+ {
+  "level": "B1",
+  "expression": "seguro",
+  "sentences": [
+   {
+    "sentence": "¿Tu ___ de viaje cubre los gastos médicos?",
+    "answer": "seguro",
+    "accepted_answers": [
+     "seguro"
+    ],
+    "translation": "네 여행자 보험은 의료비를 보장해 줘?"
+   },
+   {
+    "sentence": "Te aconsejo contratar un ___ antes de salir del país.",
+    "answer": "seguro",
+    "accepted_answers": [
+     "seguro"
+    ],
+    "translation": "출국하기 전에 보험에 드는 걸 권해."
+   },
+   {
+    "sentence": "Me rompí una pierna esquiando, pero el ___ pagó el hospital.",
+    "answer": "seguro",
+    "accepted_answers": [
+     "seguro"
+    ],
+    "translation": "스키를 타다 다리가 부러졌지만 병원비는 보험에서 내 줬어요."
+   },
+   {
+    "sentence": "El precio del coche de alquiler no incluye el ___.",
+    "answer": "seguro",
+    "accepted_answers": [
+     "seguro"
+    ],
+    "translation": "렌터카 가격에 보험은 포함되어 있지 않아요."
+   },
+   {
+    "sentence": "Para conducir una moto en este país es obligatorio tener ___.",
+    "answer": "seguro",
+    "accepted_answers": [
+     "seguro"
+    ],
+    "translation": "이 나라에서 오토바이를 몰려면 의무적으로 보험이 있어야 해요."
+   },
+   {
+    "sentence": "Desde que tuvo el accidente, paga más por el ___ del coche.",
+    "answer": "seguro",
+    "accepted_answers": [
+     "seguro"
+    ],
+    "translation": "그는 사고를 낸 뒤로 자동차 보험료를 더 많이 내요."
+   }
+  ],
+  "compose": {
+   "prompt": "렌터카 회사 직원에게 보험을 추가하고 싶다고 말하는 상황입니다. 'seguro'를 넣어 한 문장을 써 보세요.",
+   "model_answer": "Quisiera añadir un seguro completo, por favor."
+  }
+ },
+ {
+  "level": "B1",
+  "expression": "recorrer",
+  "sentences": [
+   {
+    "sentence": "___ toda la isla en moto en tres días.",
+    "answer": "Recorrimos",
+    "accepted_answers": [
+     "Recorrimos",
+     "Hemos recorrido"
+    ],
+    "translation": "우리는 사흘 동안 오토바이로 섬 전체를 돌아다녔어요."
+   },
+   {
+    "sentence": "Mi sueño es ___ Sudamérica con una mochila.",
+    "answer": "recorrer",
+    "accepted_answers": [
+     "recorrer"
+    ],
+    "translation": "제 꿈은 배낭을 메고 남미를 두루 돌아다니는 거예요."
+   },
+   {
+    "sentence": "Este tren turístico ___ los pueblos más bonitos de la costa.",
+    "answer": "recorre",
+    "accepted_answers": [
+     "recorre"
+    ],
+    "translation": "이 관광 열차는 해안의 가장 예쁜 마을들을 두루 돌아요."
+   },
+   {
+    "sentence": "Si ___ el mercado con calma, encontrarás frutas que no conoces.",
+    "answer": "recorres",
+    "accepted_answers": [
+     "recorres"
+    ],
+    "translation": "시장을 느긋하게 돌아다니면 모르는 과일들을 발견하게 될 거야."
+   },
+   {
+    "sentence": "Estuvimos ___ el barrio antiguo hasta que se hizo de noche.",
+    "answer": "recorriendo",
+    "accepted_answers": [
+     "recorriendo"
+    ],
+    "translation": "우리는 날이 저물 때까지 옛 동네를 두루 돌아다녔어요."
+   },
+   {
+    "sentence": "El periodista ___ el país entero para escribir su libro.",
+    "answer": "recorrió",
+    "accepted_answers": [
+     "recorrió",
+     "ha recorrido"
+    ],
+    "translation": "그 기자는 책을 쓰려고 나라 전체를 두루 돌아다녔어요."
+   }
+  ],
+  "compose": {
+   "prompt": "친구에게 차로 여러 도시를 여행한 경험을 말하는 상황입니다. 'recorrer'를 넣어 한 문장을 써 보세요.",
+   "model_answer": "El verano pasado recorrí el sur de España en coche."
+  }
+ },
+ {
+  "level": "B1",
+  "expression": "agotado",
+  "sentences": [
+   {
+    "sentence": "Las entradas para el concierto ya están ___.",
+    "answer": "agotadas",
+    "accepted_answers": [
+     "agotadas"
+    ],
+    "translation": "그 콘서트 표는 이미 매진됐어요."
+   },
+   {
+    "sentence": "Lo siento, los billetes para el tren nocturno están ___.",
+    "answer": "agotados",
+    "accepted_answers": [
+     "agotados"
+    ],
+    "translation": "죄송합니다만 야간열차 표는 매진입니다."
+   },
+   {
+    "sentence": "¿La excursión de mañana está ___ o todavía hay plazas?",
+    "answer": "agotada",
+    "accepted_answers": [
+     "agotada",
+     "completa",
+     "llena"
+    ],
+    "translation": "내일 투어는 매진됐나요, 아니면 아직 자리가 있나요?"
+   },
+   {
+    "sentence": "Esa novela está ___ en todas las librerías desde hace meses.",
+    "answer": "agotada",
+    "accepted_answers": [
+     "agotada"
+    ],
+    "translation": "그 소설은 몇 달 전부터 모든 서점에서 품절이에요."
+   },
+   {
+    "sentence": "El plato del día está ___, pero puede pedir otra cosa.",
+    "answer": "agotado",
+    "accepted_answers": [
+     "agotado"
+    ],
+    "translation": "오늘의 요리는 다 팔렸지만 다른 걸 주문하실 수 있어요."
+   },
+   {
+    "sentence": "Quise comprar crema solar en la playa, pero estaba ___.",
+    "answer": "agotada",
+    "accepted_answers": [
+     "agotada"
+    ],
+    "translation": "해변에서 선크림을 사려고 했는데 품절이었어요."
+   }
+  ],
+  "compose": {
+   "prompt": "박물관 매표소 앞에서 친구에게 오늘 표가 없다고 알리는 상황입니다. 'agotado'를 넣어 한 문장을 써 보세요.",
+   "model_answer": "Las entradas de hoy están agotadas, ¿volvemos mañana?"
+  }
+ },
+ {
+  "level": "B1",
+  "expression": "paisaje",
+  "sentences": [
+   {
+    "sentence": "Desde la ventana del tren se ve un ___ precioso.",
+    "answer": "paisaje",
+    "accepted_answers": [
+     "paisaje"
+    ],
+    "translation": "기차 창밖으로 아름다운 풍경이 보여요."
+   },
+   {
+    "sentence": "Paramos el coche para sacar una foto del ___.",
+    "answer": "paisaje",
+    "accepted_answers": [
+     "paisaje"
+    ],
+    "translation": "우리는 풍경 사진을 찍으려고 차를 세웠어요."
+   },
+   {
+    "sentence": "Con la nieve, el ___ cambia por completo.",
+    "answer": "paisaje",
+    "accepted_answers": [
+     "paisaje"
+    ],
+    "translation": "눈이 오면 풍경이 완전히 달라져요."
+   },
+   {
+    "sentence": "Me quedé dormida y me perdí el mejor ___ de la ruta.",
+    "answer": "paisaje",
+    "accepted_answers": [
+     "paisaje"
+    ],
+    "translation": "저는 잠드는 바람에 그 길에서 가장 멋진 풍경을 놓쳤어요."
+   },
+   {
+    "sentence": "¿Qué te gustó más de Islandia, la comida o los ___?",
+    "answer": "paisajes",
+    "accepted_answers": [
+     "paisajes"
+    ],
+    "translation": "아이슬란드에서 음식과 풍경 중에 뭐가 더 좋았어?"
+   },
+   {
+    "sentence": "Este artista pinta ___ de montañas y lagos.",
+    "answer": "paisajes",
+    "accepted_answers": [
+     "paisajes"
+    ],
+    "translation": "이 화가는 산과 호수 풍경을 그려요."
+   }
+  ],
+  "compose": {
+   "prompt": "산 위에 올라가 친구에게 경치에 감탄하며 말하는 상황입니다. 'paisaje'를 넣어 한 문장을 써 보세요.",
+   "model_answer": "¡Qué paisaje tan bonito hay desde aquí!"
+  }
+ },
+ {
+  "level": "B1",
+  "expression": "con vistas a",
+  "sentences": [
+   {
+    "sentence": "Pedimos una habitación ___ la montaña.",
+    "answer": "con vistas a",
+    "accepted_answers": [
+     "con vistas a",
+     "con vista a"
+    ],
+    "translation": "우리는 산이 보이는 방을 부탁했어요."
+   },
+   {
+    "sentence": "¿Queda alguna mesa ___ la bahía?",
+    "answer": "con vistas a",
+    "accepted_answers": [
+     "con vistas a",
+     "con vista a"
+    ],
+    "translation": "만이 보이는 테이블이 남아 있나요?"
+   },
+   {
+    "sentence": "Las habitaciones ___ la piscina cuestan un poco más.",
+    "answer": "con vistas a",
+    "accepted_answers": [
+     "con vistas a",
+     "con vista a"
+    ],
+    "translation": "수영장 전망 객실은 조금 더 비싸요."
+   },
+   {
+    "sentence": "Cenamos en una terraza ___ toda la ciudad.",
+    "answer": "con vistas a",
+    "accepted_answers": [
+     "con vistas a",
+     "con vista a"
+    ],
+    "translation": "우리는 도시 전체가 보이는 테라스에서 저녁을 먹었어요."
+   },
+   {
+    "sentence": "Mis tíos se compraron un apartamento ___ un parque enorme.",
+    "answer": "con vistas a",
+    "accepted_answers": [
+     "con vistas a",
+     "con vista a"
+    ],
+    "translation": "삼촌 내외가 커다란 공원이 보이는 아파트를 샀어요."
+   },
+   {
+    "sentence": "Trabajar en una oficina ___ las montañas me relaja.",
+    "answer": "con vistas a",
+    "accepted_answers": [
+     "con vistas a",
+     "con vista a"
+    ],
+    "translation": "산이 보이는 사무실에서 일하면 마음이 편안해져요."
+   }
+  ],
+  "compose": {
+   "prompt": "호텔에 전화해 바다가 보이는 방을 원한다고 말하는 상황입니다. 'con vistas a'를 넣어 한 문장을 써 보세요.",
+   "model_answer": "¿Tienen una habitación con vistas a la playa?"
+  }
+ },
+ {
+  "level": "B1",
+  "expression": "despegar",
+  "sentences": [
+   {
+    "sentence": "Abróchense los cinturones, vamos a ___.",
+    "answer": "despegar",
+    "accepted_answers": [
+     "despegar"
+    ],
+    "translation": "안전벨트를 매 주십시오. 곧 이륙하겠습니다."
+   },
+   {
+    "sentence": "El avión ___ con media hora de retraso.",
+    "answer": "despegó",
+    "accepted_answers": [
+     "despegó",
+     "ha despegado"
+    ],
+    "translation": "비행기가 30분 늦게 이륙했어요."
+   },
+   {
+    "sentence": "Siempre me pongo nervioso cuando el avión ___.",
+    "answer": "despega",
+    "accepted_answers": [
+     "despega"
+    ],
+    "translation": "저는 비행기가 이륙할 때면 늘 긴장돼요."
+   },
+   {
+    "sentence": "No podremos ___ hasta que deje de nevar.",
+    "answer": "despegar",
+    "accepted_answers": [
+     "despegar"
+    ],
+    "translation": "눈이 그칠 때까지 이륙할 수 없을 거예요."
+   },
+   {
+    "sentence": "Desde mi casa veo cómo ___ los aviones.",
+    "answer": "despegan",
+    "accepted_answers": [
+     "despegan"
+    ],
+    "translation": "우리 집에서는 비행기들이 이륙하는 모습이 보여요."
+   },
+   {
+    "sentence": "Mi hijo pegó la cara a la ventanilla mientras ___.",
+    "answer": "despegábamos",
+    "accepted_answers": [
+     "despegábamos"
+    ],
+    "translation": "우리가 이륙하는 동안 제 아들은 창문에 얼굴을 딱 붙이고 있었어요."
+   }
+  ],
+  "compose": {
+   "prompt": "비행기 안에서 가족에게 곧 출발한다고 마지막으로 전화하는 상황입니다. 'despegar'를 넣어 한 문장을 써 보세요.",
+   "model_answer": "Tengo que apagar el teléfono porque vamos a despegar."
+  }
+ },
+ {
+  "level": "B1",
+  "expression": "temporada alta",
+  "sentences": [
+   {
+    "sentence": "En ___, los hoteles cuestan el doble.",
+    "answer": "temporada alta",
+    "accepted_answers": [
+     "temporada alta",
+     "alta temporada"
+    ],
+    "translation": "성수기에는 호텔이 두 배로 비싸요."
+   },
+   {
+    "sentence": "Agosto es ___ en casi toda la costa.",
+    "answer": "temporada alta",
+    "accepted_answers": [
+     "temporada alta",
+     "alta temporada"
+    ],
+    "translation": "8월은 거의 모든 해안 지역에서 성수기예요."
+   },
+   {
+    "sentence": "Fuera de la ___, la isla está casi vacía.",
+    "answer": "temporada alta",
+    "accepted_answers": [
+     "temporada alta",
+     "alta temporada"
+    ],
+    "translation": "성수기가 아니면 그 섬은 거의 텅 비어 있어요."
+   },
+   {
+    "sentence": "¿Cuándo empieza la ___ en las estaciones de esquí?",
+    "answer": "temporada alta",
+    "accepted_answers": [
+     "temporada alta",
+     "alta temporada"
+    ],
+    "translation": "스키장은 성수기가 언제 시작돼요?"
+   },
+   {
+    "sentence": "El restaurante contrata a diez personas más para la ___.",
+    "answer": "temporada alta",
+    "accepted_answers": [
+     "temporada alta",
+     "alta temporada"
+    ],
+    "translation": "그 식당은 성수기에 대비해 직원을 열 명 더 뽑아요."
+   },
+   {
+    "sentence": "No viajes en ___ si no te gusta esperar.",
+    "answer": "temporada alta",
+    "accepted_answers": [
+     "temporada alta",
+     "alta temporada"
+    ],
+    "translation": "기다리는 게 싫으면 성수기에는 여행하지 마."
+   }
+  ],
+  "compose": {
+   "prompt": "친구에게 왜 5월에 여행하는지 설명하는 상황입니다. 'temporada alta'를 넣어 한 문장을 써 보세요.",
+   "model_answer": "Viajo en mayo porque la temporada alta es muy cara."
+  }
+ },
+ {
+  "level": "B1",
+  "expression": "quedarse sin",
+  "sentences": [
+   {
+    "sentence": "___ gasolina en medio del desierto.",
+    "answer": "Nos quedamos sin",
+    "accepted_answers": [
+     "Nos quedamos sin",
+     "Nos hemos quedado sin"
+    ],
+    "translation": "우리는 사막 한가운데에서 기름이 다 떨어졌어요."
+   },
+   {
+    "sentence": "Si compras más recuerdos, vas a ___ dinero.",
+    "answer": "quedarte sin",
+    "accepted_answers": [
+     "quedarte sin"
+    ],
+    "translation": "기념품을 더 사면 너는 돈이 다 떨어질 거야."
+   },
+   {
+    "sentence": "Mi teléfono ___ batería justo cuando buscaba el hotel.",
+    "answer": "se quedó sin",
+    "accepted_answers": [
+     "se quedó sin",
+     "se ha quedado sin"
+    ],
+    "translation": "호텔을 찾고 있는데 하필 그때 휴대폰 배터리가 다 떨어졌어요."
+   },
+   {
+    "sentence": "Caminé tanto que ___ fuerzas para subir a la torre.",
+    "answer": "me quedé sin",
+    "accepted_answers": [
+     "me quedé sin"
+    ],
+    "translation": "너무 많이 걸어서 탑에 올라갈 힘이 다 떨어졌어요."
+   },
+   {
+    "sentence": "Cuando hay partido, ese bar ___ hielo enseguida.",
+    "answer": "se queda sin",
+    "accepted_answers": [
+     "se queda sin"
+    ],
+    "translation": "경기가 있는 날이면 그 바는 금방 얼음이 다 떨어져요."
+   },
+   {
+    "sentence": "En esta isla, muchas familias ___ agua en agosto.",
+    "answer": "se quedan sin",
+    "accepted_answers": [
+     "se quedan sin"
+    ],
+    "translation": "이 섬에서는 8월이면 많은 집에 물이 다 떨어져요."
+   }
+  ],
+  "compose": {
+   "prompt": "여행 중에 현금이 다 떨어져서 친구에게 부탁하는 상황입니다. 'quedarse sin'을 넣어 한 문장을 써 보세요.",
+   "model_answer": "Me quedé sin efectivo, ¿me prestas veinte euros?"
+  }
+ },
+ {
+  "level": "B1",
+  "expression": "impresionante",
+  "sentences": [
+   {
+    "sentence": "El espectáculo de luces en la catedral fue ___.",
+    "answer": "impresionante",
+    "accepted_answers": [
+     "impresionante",
+     "increíble",
+     "asombroso"
+    ],
+    "translation": "대성당의 조명 쇼는 굉장했어요."
+   },
+   {
+    "sentence": "Después de las lluvias, las cataratas son muy ___.",
+    "answer": "impresionantes",
+    "accepted_answers": [
+     "impresionantes",
+     "espectaculares",
+     "imponentes"
+    ],
+    "translation": "비가 온 뒤에는 그 폭포가 아주 인상적이에요."
+   },
+   {
+    "sentence": "Es ___ que construyeran las pirámides sin máquinas.",
+    "answer": "impresionante",
+    "accepted_answers": [
+     "impresionante",
+     "increíble",
+     "asombroso"
+    ],
+    "translation": "기계도 없이 피라미드를 지었다니 굉장해요."
+   },
+   {
+    "sentence": "Habla seis idiomas a los quince años, ¡qué ___!",
+    "answer": "impresionante",
+    "accepted_answers": [
+     "impresionante",
+     "increíble"
+    ],
+    "translation": "열다섯 살에 6개 국어를 하다니, 정말 굉장하네요!"
+   },
+   {
+    "sentence": "Lo más ___ del viaje fue ver el desierto de noche.",
+    "answer": "impresionante",
+    "accepted_answers": [
+     "impresionante",
+     "espectacular",
+     "increíble"
+    ],
+    "translation": "여행에서 가장 인상적이었던 건 밤에 사막을 본 거예요."
+   },
+   {
+    "sentence": "En persona, el cuadro es más pequeño y menos ___ de lo que esperaba.",
+    "answer": "impresionante",
+    "accepted_answers": [
+     "impresionante",
+     "espectacular",
+     "imponente"
+    ],
+    "translation": "실제로 보니 그 그림은 생각보다 작고 덜 인상적이에요."
+   }
+  ],
+  "compose": {
+   "prompt": "유명한 궁전을 보고 나와서 친구에게 소감을 말하는 상황입니다. 'impresionante'를 넣어 한 문장을 써 보세요.",
+   "model_answer": "El palacio es impresionante, sobre todo los jardines."
+  }
+ },
+ {
+  "level": "B1",
+  "expression": "robar",
+  "sentences": [
+   {
+    "sentence": "Me ___ la cartera en el metro.",
+    "answer": "robaron",
+    "accepted_answers": [
+     "robaron",
+     "han robado"
+    ],
+    "translation": "지하철에서 누가 제 지갑을 훔쳐 갔어요."
+   },
+   {
+    "sentence": "Cuidado con el bolso: en esta plaza ___ mucho.",
+    "answer": "roban",
+    "accepted_answers": [
+     "roban"
+    ],
+    "translation": "가방 조심하세요. 이 광장에서는 물건을 많이 훔쳐 가요."
+   },
+   {
+    "sentence": "Si te ___ el pasaporte, llama a la embajada.",
+    "answer": "roban",
+    "accepted_answers": [
+     "roban"
+    ],
+    "translation": "누가 네 여권을 훔쳐 가면 대사관에 전화해."
+   },
+   {
+    "sentence": "Un hombre intentó ___ una moto, pero lo vio un vecino.",
+    "answer": "robar",
+    "accepted_answers": [
+     "robar",
+     "robarse"
+    ],
+    "translation": "한 남자가 오토바이를 훔치려고 했지만 이웃이 그를 봤어요."
+   },
+   {
+    "sentence": "Alguien entró en la tienda por la noche y ___ dos relojes.",
+    "answer": "robó",
+    "accepted_answers": [
+     "robó",
+     "se robó"
+    ],
+    "translation": "누군가 밤에 가게에 들어와 시계 두 개를 훔쳤어요."
+   },
+   {
+    "sentence": "En la playa, un mono nos ___ las galletas de la mochila.",
+    "answer": "robó",
+    "accepted_answers": [
+     "robó",
+     "ha robado"
+    ],
+    "translation": "해변에서 원숭이가 우리 배낭에 있던 과자를 훔쳐 갔어요."
+   }
+  ],
+  "compose": {
+   "prompt": "경찰에게 식당에서 휴대폰을 도둑맞았다고 말하는 상황입니다. 'robar'를 넣어 한 문장을 써 보세요.",
+   "model_answer": "Me robaron el teléfono mientras comía en un restaurante."
+  }
+ },
+ {
+  "level": "B1",
+  "expression": "comisaría",
+  "sentences": [
+   {
+    "sentence": "Perdone, ¿dónde está la ___ más cercana?",
+    "answer": "comisaría",
+    "accepted_answers": [
+     "comisaría",
+     "estación de policía"
+    ],
+    "translation": "실례지만 가장 가까운 경찰서가 어디예요?"
+   },
+   {
+    "sentence": "Encontraron mi cartera en un taxi y la llevaron a la ___.",
+    "answer": "comisaría",
+    "accepted_answers": [
+     "comisaría",
+     "estación de policía"
+    ],
+    "translation": "누가 택시에서 제 지갑을 발견해서 경찰서에 가져다줬어요."
+   },
+   {
+    "sentence": "En la ___ me dieron un documento para el seguro.",
+    "answer": "comisaría",
+    "accepted_answers": [
+     "comisaría",
+     "estación de policía"
+    ],
+    "translation": "경찰서에서 보험 처리에 필요한 서류를 줬어요."
+   },
+   {
+    "sentence": "Pasamos la tarde en la ___ contando cómo fue el robo.",
+    "answer": "comisaría",
+    "accepted_answers": [
+     "comisaría",
+     "estación de policía"
+    ],
+    "translation": "우리는 절도가 어떻게 일어났는지 이야기하며 오후를 경찰서에서 보냈어요."
+   },
+   {
+    "sentence": "Dos agentes llevaron al ladrón a la ___.",
+    "answer": "comisaría",
+    "accepted_answers": [
+     "comisaría",
+     "estación de policía"
+    ],
+    "translation": "경찰관 두 명이 도둑을 경찰서로 데려갔어요."
+   },
+   {
+    "sentence": "Mi vecino es policía y trabaja en la ___ del barrio.",
+    "answer": "comisaría",
+    "accepted_answers": [
+     "comisaría",
+     "estación de policía"
+    ],
+    "translation": "제 이웃은 경찰관이고 동네 경찰서에서 일해요."
+   }
+  ],
+  "compose": {
+   "prompt": "가방을 도둑맞은 친구에게 어디로 가야 하는지 말하는 상황입니다. 'comisaría'를 넣어 한 문장을 써 보세요.",
+   "model_answer": "Tenemos que ir a la comisaría ahora mismo."
+  }
+ },
+ {
+  "level": "B1",
+  "expression": "presentar una denuncia",
+  "sentences": [
+   {
+    "sentence": "Me robaron la mochila y fui a ___.",
+    "answer": "presentar una denuncia",
+    "accepted_answers": [
+     "presentar una denuncia",
+     "poner una denuncia",
+     "hacer una denuncia",
+     "denunciar"
+    ],
+    "translation": "배낭을 도둑맞아서 경찰에 신고하러 갔어요."
+   },
+   {
+    "sentence": "Para recibir el dinero del seguro, primero hay que ___.",
+    "answer": "presentar una denuncia",
+    "accepted_answers": [
+     "presentar una denuncia",
+     "poner una denuncia",
+     "hacer una denuncia",
+     "denunciar"
+    ],
+    "translation": "보험금을 받으려면 먼저 경찰에 신고해야 해요."
+   },
+   {
+    "sentence": "¿Quiere ___ contra esta persona?",
+    "answer": "presentar una denuncia",
+    "accepted_answers": [
+     "presentar una denuncia",
+     "poner una denuncia",
+     "hacer una denuncia"
+    ],
+    "translation": "이 사람을 경찰에 신고하시겠어요?"
+   },
+   {
+    "sentence": "Los vecinos ___ por el ruido del bar.",
+    "answer": "presentaron una denuncia",
+    "accepted_answers": [
+     "presentaron una denuncia",
+     "pusieron una denuncia",
+     "hicieron una denuncia"
+    ],
+    "translation": "이웃들이 바의 소음 때문에 경찰에 신고했어요."
+   },
+   {
+    "sentence": "Si no ___, la policía no puede hacer nada.",
+    "answer": "presentas una denuncia",
+    "accepted_answers": [
+     "presentas una denuncia",
+     "pones una denuncia",
+     "haces una denuncia",
+     "denuncias"
+    ],
+    "translation": "네가 신고하지 않으면 경찰은 아무것도 할 수 없어."
+   },
+   {
+    "sentence": "La turista ___, pero nunca recuperó sus joyas.",
+    "answer": "presentó una denuncia",
+    "accepted_answers": [
+     "presentó una denuncia",
+     "puso una denuncia",
+     "hizo una denuncia"
+    ],
+    "translation": "그 관광객은 경찰에 신고했지만 끝내 보석을 되찾지 못했어요."
+   }
+  ],
+  "compose": {
+   "prompt": "경찰서에 가서 카메라를 도둑맞아 신고하러 왔다고 말하는 상황입니다. 'presentar una denuncia'를 넣어 한 문장을 써 보세요.",
+   "model_answer": "Vengo a presentar una denuncia porque me robaron la cámara."
+  }
+ },
+ {
+  "level": "B1",
+  "expression": "aterrizar",
+  "sentences": [
+   {
+    "sentence": "El avión no pudo ___ por la niebla.",
+    "answer": "aterrizar",
+    "accepted_answers": [
+     "aterrizar"
+    ],
+    "translation": "안개 때문에 비행기가 착륙하지 못했어요."
+   },
+   {
+    "sentence": "Señores pasajeros, ___ en Santiago en veinte minutos.",
+    "answer": "aterrizaremos",
+    "accepted_answers": [
+     "aterrizaremos",
+     "aterrizamos"
+    ],
+    "translation": "승객 여러분, 우리 비행기는 20분 뒤 산티아고에 착륙합니다."
+   },
+   {
+    "sentence": "Te llamo en cuanto ___.",
+    "answer": "aterrice",
+    "accepted_answers": [
+     "aterrice",
+     "aterricemos"
+    ],
+    "translation": "착륙하자마자 전화할게."
+   },
+   {
+    "sentence": "¿Ya ___ el vuelo de Roma?",
+    "answer": "aterrizó",
+    "accepted_answers": [
+     "aterrizó",
+     "ha aterrizado"
+    ],
+    "translation": "로마에서 오는 항공편은 벌써 착륙했나요?"
+   },
+   {
+    "sentence": "En este aeropuerto ___ aviones cada dos minutos.",
+    "answer": "aterrizan",
+    "accepted_answers": [
+     "aterrizan"
+    ],
+    "translation": "이 공항에는 2분마다 비행기가 착륙해요."
+   },
+   {
+    "sentence": "El helicóptero ___ en el techo del hospital.",
+    "answer": "aterrizó",
+    "accepted_answers": [
+     "aterrizó",
+     "ha aterrizado"
+    ],
+    "translation": "헬리콥터가 병원 옥상에 착륙했어요."
+   }
+  ],
+  "compose": {
+   "prompt": "공항에 마중 나온 가족에게 방금 도착했다고 전화하는 상황입니다. 'aterrizar'를 넣어 한 문장을 써 보세요.",
+   "model_answer": "Acabamos de aterrizar, salimos en media hora."
+  }
+ },
+ {
+  "level": "B1",
+  "expression": "carretera",
+  "sentences": [
+   {
+    "sentence": "La ___ de la costa tiene muchas curvas.",
+    "answer": "carretera",
+    "accepted_answers": [
+     "carretera",
+     "ruta"
+    ],
+    "translation": "해안 도로는 커브가 많아요."
+   },
+   {
+    "sentence": "Conduzca con cuidado: hay hielo en la ___.",
+    "answer": "carretera",
+    "accepted_answers": [
+     "carretera",
+     "ruta"
+    ],
+    "translation": "조심해서 운전하세요. 도로에 얼음이 있어요."
+   },
+   {
+    "sentence": "Cerraron la ___ por la nieve y dormimos en el coche.",
+    "answer": "carretera",
+    "accepted_answers": [
+     "carretera",
+     "ruta"
+    ],
+    "translation": "눈 때문에 도로가 통제돼서 우리는 차에서 잤어요."
+   },
+   {
+    "sentence": "¿Esta ___ lleva directamente al parque nacional?",
+    "answer": "carretera",
+    "accepted_answers": [
+     "carretera",
+     "ruta"
+    ],
+    "translation": "이 도로가 국립공원으로 바로 이어지나요?"
+   },
+   {
+    "sentence": "Comimos en un restaurante de ___ lleno de camioneros.",
+    "answer": "carretera",
+    "accepted_answers": [
+     "carretera",
+     "ruta"
+    ],
+    "translation": "우리는 트럭 기사들로 가득한 도로변 식당에서 밥을 먹었어요."
+   },
+   {
+    "sentence": "Hace años no había ___, y al pueblo se llegaba a caballo.",
+    "answer": "carreteras",
+    "accepted_answers": [
+     "carreteras",
+     "rutas"
+    ],
+    "translation": "옛날에는 도로가 없어서 그 마을에 말을 타고 갔어요."
+   }
+  ],
+  "compose": {
+   "prompt": "친구에게 산으로 가는 도로가 위험하다고 알려 주는 상황입니다. 'carretera'를 넣어 한 문장을 써 보세요.",
+   "model_answer": "La carretera de montaña es estrecha, no vayas de noche."
+  }
+ },
+ {
+  "level": "B1",
+  "expression": "al aire libre",
+  "sentences": [
+   {
+    "sentence": "En verano hay cine ___ en el parque.",
+    "answer": "al aire libre",
+    "accepted_answers": [
+     "al aire libre"
+    ],
+    "translation": "여름에는 공원에서 야외 영화 상영을 해요."
+   },
+   {
+    "sentence": "¿El hotel tiene una piscina ___?",
+    "answer": "al aire libre",
+    "accepted_answers": [
+     "al aire libre",
+     "exterior",
+     "descubierta"
+    ],
+    "translation": "호텔에 야외 수영장이 있나요?"
+   },
+   {
+    "sentence": "El mercado es ___, así que lleva un paraguas.",
+    "answer": "al aire libre",
+    "accepted_answers": [
+     "al aire libre"
+    ],
+    "translation": "그 시장은 야외에서 열리니까 우산을 가져가."
+   },
+   {
+    "sentence": "Cuando hace buen tiempo, desayunamos ___.",
+    "answer": "al aire libre",
+    "accepted_answers": [
+     "al aire libre",
+     "fuera",
+     "afuera"
+    ],
+    "translation": "날씨가 좋으면 우리는 야외에서 아침을 먹어요."
+   },
+   {
+    "sentence": "Prefiero los deportes ___ al gimnasio.",
+    "answer": "al aire libre",
+    "accepted_answers": [
+     "al aire libre"
+    ],
+    "translation": "저는 헬스장보다 야외 스포츠를 더 좋아해요."
+   },
+   {
+    "sentence": "Los niños necesitan jugar ___ todos los días.",
+    "answer": "al aire libre",
+    "accepted_answers": [
+     "al aire libre",
+     "fuera",
+     "afuera"
+    ],
+    "translation": "아이들은 매일 야외에서 놀아야 해요."
+   }
+  ],
+  "compose": {
+   "prompt": "식당에서 실내보다 바깥 자리를 원한다고 말하는 상황입니다. 'al aire libre'를 넣어 한 문장을 써 보세요.",
+   "model_answer": "Preferimos cenar al aire libre, si es posible."
+  }
+ },
+ {
+  "level": "B1",
+  "expression": "costero",
+  "sentences": [
+   {
+    "sentence": "Pasamos la semana en un pueblo ___ muy tranquilo.",
+    "answer": "costero",
+    "accepted_answers": [
+     "costero",
+     "de la costa"
+    ],
+    "translation": "우리는 아주 조용한 바닷가 마을에서 일주일을 보냈어요."
+   },
+   {
+    "sentence": "La carretera ___ está cerrada por obras.",
+    "answer": "costera",
+    "accepted_answers": [
+     "costera",
+     "de la costa"
+    ],
+    "translation": "해안 도로는 공사 때문에 폐쇄됐어요."
+   },
+   {
+    "sentence": "Muchos hoteles ___ cierran en invierno.",
+    "answer": "costeros",
+    "accepted_answers": [
+     "costeros",
+     "de la costa"
+    ],
+    "translation": "바닷가의 많은 호텔이 겨울에는 문을 닫아요."
+   },
+   {
+    "sentence": "En las ciudades ___ se come mucho pescado.",
+    "answer": "costeras",
+    "accepted_answers": [
+     "costeras",
+     "de la costa"
+    ],
+    "translation": "해안 도시에서는 생선을 많이 먹어요."
+   },
+   {
+    "sentence": "Seguimos un camino ___ de diez kilómetros.",
+    "answer": "costero",
+    "accepted_answers": [
+     "costero",
+     "de la costa"
+    ],
+    "translation": "우리는 10킬로미터 길이의 해안 길을 따라갔어요."
+   },
+   {
+    "sentence": "¿El clima ___ es más húmedo que el del interior?",
+    "answer": "costero",
+    "accepted_answers": [
+     "costero",
+     "de la costa"
+    ],
+    "translation": "해안 기후가 내륙 기후보다 더 습한가요?"
+   }
+  ],
+  "compose": {
+   "prompt": "친구에게 바닷가 도시로 여행 가자고 제안하는 상황입니다. 'costero'를 넣어 한 문장을 써 보세요.",
+   "model_answer": "¿Por qué no pasamos unos días en una ciudad costera?"
+  }
+ },
+ {
+  "level": "B1",
+  "expression": "marearse",
+  "sentences": [
+   {
+    "sentence": "Siempre ___ cuando viajo en barco.",
+    "answer": "me mareo",
+    "accepted_answers": [
+     "me mareo"
+    ],
+    "translation": "저는 배를 타면 항상 멀미를 해요."
+   },
+   {
+    "sentence": "Toma esta pastilla para no ___ en el autobús.",
+    "answer": "marearte",
+    "accepted_answers": [
+     "marearte"
+    ],
+    "translation": "버스에서 멀미하지 않게 이 약을 먹어."
+   },
+   {
+    "sentence": "Mi hija ___ si lee en el coche.",
+    "answer": "se marea",
+    "accepted_answers": [
+     "se marea"
+    ],
+    "translation": "제 딸은 차에서 책을 읽으면 멀미를 해요."
+   },
+   {
+    "sentence": "Si ___, abre la ventana y mira a lo lejos.",
+    "answer": "te mareas",
+    "accepted_answers": [
+     "te mareas"
+    ],
+    "translation": "멀미가 나면 창문을 열고 먼 곳을 봐."
+   },
+   {
+    "sentence": "Había tantas curvas que todos ___ y tuvimos que parar.",
+    "answer": "nos mareamos",
+    "accepted_answers": [
+     "nos mareamos"
+    ],
+    "translation": "커브가 너무 많아서 우리는 모두 멀미가 났고, 차를 세워야 했어요."
+   },
+   {
+    "sentence": "Hacía tanto calor en la cola que una señora ___.",
+    "answer": "se mareó",
+    "accepted_answers": [
+     "se mareó"
+    ],
+    "translation": "줄 서 있는 곳이 너무 더워서 한 부인이 어지러워했어요."
+   }
+  ],
+  "compose": {
+   "prompt": "버스 기사에게 멀미가 나니 잠깐 세워 달라고 부탁하는 상황입니다. 'marearse'를 넣어 한 문장을 써 보세요.",
+   "model_answer": "Me estoy mareando, ¿puede parar un momento?"
+  }
+ },
+ {
+  "level": "B1",
+  "expression": "ir de excursión",
+  "sentences": [
+   {
+    "sentence": "El sábado pasado ___ a un pueblo de montaña.",
+    "answer": "fuimos de excursión",
+    "accepted_answers": [
+     "fuimos de excursión",
+     "salimos de excursión"
+    ],
+    "translation": "지난 토요일에 우리는 산골 마을로 당일 여행을 갔어요."
+   },
+   {
+    "sentence": "¿Quieres ___ mañana? Dicen que hará sol.",
+    "answer": "ir de excursión",
+    "accepted_answers": [
+     "ir de excursión",
+     "salir de excursión",
+     "ir de paseo"
+    ],
+    "translation": "내일 소풍 갈래? 날씨가 맑을 거래."
+   },
+   {
+    "sentence": "Los alumnos ___ al zoológico una vez al año.",
+    "answer": "van de excursión",
+    "accepted_answers": [
+     "van de excursión",
+     "van de paseo"
+    ],
+    "translation": "학생들은 일 년에 한 번 동물원으로 소풍을 가요."
+   },
+   {
+    "sentence": "De niña, ___ con mi abuelo todos los domingos.",
+    "answer": "iba de excursión",
+    "accepted_answers": [
+     "iba de excursión",
+     "salía de excursión",
+     "iba de paseo"
+    ],
+    "translation": "어렸을 때 저는 일요일마다 할아버지와 소풍을 갔어요."
+   },
+   {
+    "sentence": "No pudimos ___ a las ruinas porque el guía estaba enfermo.",
+    "answer": "ir de excursión",
+    "accepted_answers": [
+     "ir de excursión",
+     "salir de excursión"
+    ],
+    "translation": "가이드가 아파서 우리는 유적지로 당일 여행을 갈 수 없었어요."
+   },
+   {
+    "sentence": "Si ___, lleven agua y zapatos cómodos.",
+    "answer": "van de excursión",
+    "accepted_answers": [
+     "van de excursión",
+     "salen de excursión"
+    ],
+    "translation": "여러분이 소풍을 가신다면 물과 편한 신발을 챙기세요."
+   }
+  ],
+  "compose": {
+   "prompt": "여행지에서 친구에게 하루 동안 근처 호수에 다녀오자고 하는 상황입니다. 'ir de excursión'을 넣어 한 문장을 써 보세요.",
+   "model_answer": "Mañana podemos ir de excursión al lago."
+  }
+ },
+ {
+  "level": "B1",
+  "expression": "albergue",
+  "sentences": [
+   {
+    "sentence": "En el ___ conocí a gente de todo el mundo.",
+    "answer": "albergue",
+    "accepted_answers": [
+     "albergue",
+     "hostel",
+     "hostal"
+    ],
+    "translation": "호스텔에서 저는 전 세계 사람들을 만났어요."
+   },
+   {
+    "sentence": "¿Este ___ tiene cocina para los viajeros?",
+    "answer": "albergue",
+    "accepted_answers": [
+     "albergue",
+     "hostel",
+     "hostal"
+    ],
+    "translation": "이 호스텔에 여행자용 주방이 있나요?"
+   },
+   {
+    "sentence": "Dormimos en un ___, seis personas en la misma habitación.",
+    "answer": "albergue",
+    "accepted_answers": [
+     "albergue",
+     "hostel",
+     "hostal"
+    ],
+    "translation": "우리는 호스텔에서 한 방에 여섯 명이 잤어요."
+   },
+   {
+    "sentence": "Los ___ son más baratos que los hoteles, pero más ruidosos.",
+    "answer": "albergues",
+    "accepted_answers": [
+     "albergues",
+     "hostels",
+     "hostales"
+    ],
+    "translation": "호스텔은 호텔보다 싸지만 더 시끄러워요."
+   },
+   {
+    "sentence": "Nuestro ___ cerraba la puerta a medianoche.",
+    "answer": "albergue",
+    "accepted_answers": [
+     "albergue",
+     "hostel",
+     "hostal"
+    ],
+    "translation": "우리 호스텔은 자정에 문을 잠갔어요."
+   },
+   {
+    "sentence": "Mi primo trabaja en un ___ a cambio de cama y comida.",
+    "answer": "albergue",
+    "accepted_answers": [
+     "albergue",
+     "hostel",
+     "hostal"
+    ],
+    "translation": "제 사촌은 잠자리와 식사를 제공받고 호스텔에서 일해요."
+   }
+  ],
+  "compose": {
+   "prompt": "혼자 싸게 여행하는 방법을 친구에게 알려 주는 상황입니다. 'albergue'를 넣어 한 문장을 써 보세요.",
+   "model_answer": "Si quieres gastar poco, duerme en un albergue juvenil."
+  }
+ },
+ {
+  "level": "B1",
+  "expression": "por adelantado",
+  "sentences": [
+   {
+    "sentence": "En este hotel hay que pagar ___.",
+    "answer": "por adelantado",
+    "accepted_answers": [
+     "por adelantado",
+     "por anticipado"
+    ],
+    "translation": "이 호텔은 숙박비를 선불로 내야 해요."
+   },
+   {
+    "sentence": "¿Se paga ___ o al final de la excursión?",
+    "answer": "por adelantado",
+    "accepted_answers": [
+     "por adelantado",
+     "por anticipado"
+    ],
+    "translation": "돈은 선불로 내나요, 투어가 끝날 때 내나요?"
+   },
+   {
+    "sentence": "No le des al guía todo el dinero ___.",
+    "answer": "por adelantado",
+    "accepted_answers": [
+     "por adelantado",
+     "por anticipado"
+    ],
+    "translation": "가이드에게 돈을 전부 선불로 주지 마."
+   },
+   {
+    "sentence": "Me hicieron un descuento por pagar dos semanas ___.",
+    "answer": "por adelantado",
+    "accepted_answers": [
+     "por adelantado",
+     "por anticipado"
+    ],
+    "translation": "2주 치를 선불로 내서 할인을 받았어요."
+   },
+   {
+    "sentence": "La dueña del apartamento quiere dos meses de alquiler ___.",
+    "answer": "por adelantado",
+    "accepted_answers": [
+     "por adelantado",
+     "por anticipado"
+    ],
+    "translation": "집주인은 두 달 치 월세를 선불로 받길 원해요."
+   },
+   {
+    "sentence": "Pagamos la mitad ___ y el resto al devolver el coche.",
+    "answer": "por adelantado",
+    "accepted_answers": [
+     "por adelantado",
+     "por anticipado"
+    ],
+    "translation": "우리는 절반은 선불로 내고 나머지는 차를 반납할 때 냈어요."
+   }
+  ],
+  "compose": {
+   "prompt": "숙소 주인에게 숙박비를 미리 내야 하는지 묻는 상황입니다. 'por adelantado'를 넣어 한 문장을 써 보세요.",
+   "model_answer": "¿Tengo que pagar la habitación por adelantado?"
+  }
+ },
+ {
+  "level": "B1",
+  "expression": "folleto",
+  "sentences": [
+   {
+    "sentence": "En la oficina de turismo nos dieron un ___ con los horarios.",
+    "answer": "folleto",
+    "accepted_answers": [
+     "folleto"
+    ],
+    "translation": "관광 안내소에서 시간표가 있는 안내 책자를 우리에게 줬어요."
+   },
+   {
+    "sentence": "¿Tienen ___ en coreano?",
+    "answer": "folletos",
+    "accepted_answers": [
+     "folletos"
+    ],
+    "translation": "한국어로 된 안내 책자가 있나요?"
+   },
+   {
+    "sentence": "Según el ___, la visita al palacio dura una hora.",
+    "answer": "folleto",
+    "accepted_answers": [
+     "folleto"
+    ],
+    "translation": "안내 책자에 따르면 궁전 관람은 한 시간 걸려요."
+   },
+   {
+    "sentence": "La playa del ___ no se parecía nada a la real.",
+    "answer": "folleto",
+    "accepted_answers": [
+     "folleto"
+    ],
+    "translation": "안내 책자에 나온 해변은 실제 해변과 전혀 달랐어요."
+   },
+   {
+    "sentence": "Llévese un ___ si quiere, son gratis.",
+    "answer": "folleto",
+    "accepted_answers": [
+     "folleto"
+    ],
+    "translation": "원하시면 안내 책자를 가져가세요. 무료예요."
+   },
+   {
+    "sentence": "Hicimos un ___ para presentar nuestra escuela a los padres.",
+    "answer": "folleto",
+    "accepted_answers": [
+     "folleto"
+    ],
+    "translation": "우리는 학부모들에게 학교를 소개하는 안내 책자를 만들었어요."
+   }
+  ],
+  "compose": {
+   "prompt": "박물관 입구에서 직원에게 안내 책자를 부탁하는 상황입니다. 'folleto'를 넣어 한 문장을 써 보세요.",
+   "model_answer": "¿Me puede dar un folleto del museo, por favor?"
+  }
+ },
+ {
+  "level": "B1",
+  "expression": "a mitad de camino",
+  "sentences": [
+   {
+    "sentence": "El pueblo está ___ entre Madrid y Valencia.",
+    "answer": "a mitad de camino",
+    "accepted_answers": [
+     "a mitad de camino",
+     "a medio camino"
+    ],
+    "translation": "그 마을은 마드리드와 발렌시아의 중간 지점에 있어요."
+   },
+   {
+    "sentence": "El autobús se rompió ___ y esperamos tres horas.",
+    "answer": "a mitad de camino",
+    "accepted_answers": [
+     "a mitad de camino",
+     "a medio camino",
+     "en el camino",
+     "por el camino"
+    ],
+    "translation": "버스가 가는 도중에 고장 나서 우리는 세 시간을 기다렸어요."
+   },
+   {
+    "sentence": "___, me di cuenta de que no llevaba el pasaporte.",
+    "answer": "A mitad de camino",
+    "accepted_answers": [
+     "A mitad de camino",
+     "A medio camino",
+     "En el camino",
+     "Por el camino"
+    ],
+    "translation": "가는 도중에 저는 여권을 안 가져온 걸 알았어요."
+   },
+   {
+    "sentence": "Mi novia vive lejos, así que nos vemos ___.",
+    "answer": "a mitad de camino",
+    "accepted_answers": [
+     "a mitad de camino",
+     "a medio camino"
+    ],
+    "translation": "여자친구가 멀리 살아서 우리는 중간 지점에서 만나요."
+   },
+   {
+    "sentence": "Algunos se cansaron y dieron la vuelta ___.",
+    "answer": "a mitad de camino",
+    "accepted_answers": [
+     "a mitad de camino",
+     "a medio camino"
+    ],
+    "translation": "몇몇은 지쳐서 가는 도중에 되돌아갔어요."
+   },
+   {
+    "sentence": "¿Paramos a comer ___ o al llegar?",
+    "answer": "a mitad de camino",
+    "accepted_answers": [
+     "a mitad de camino",
+     "a medio camino"
+    ],
+    "translation": "중간 지점에서 멈춰서 밥을 먹을까, 도착해서 먹을까?"
+   }
+  ],
+  "compose": {
+   "prompt": "장거리 운전 중에 친구에게 어디서 쉴지 제안하는 상황입니다. 'a mitad de camino'를 넣어 한 문장을 써 보세요.",
+   "model_answer": "Podemos descansar en un café a mitad de camino."
+  }
+ },
+ {
+  "level": "B1",
+  "expression": "atasco",
+  "sentences": [
+   {
+    "sentence": "Perdimos el avión por culpa de un ___.",
+    "answer": "atasco",
+    "accepted_answers": [
+     "atasco",
+     "embotellamiento",
+     "trancón"
+    ],
+    "translation": "우리는 교통 체증 때문에 비행기를 놓쳤어요."
+   },
+   {
+    "sentence": "Sal antes de las siete para evitar los ___.",
+    "answer": "atascos",
+    "accepted_answers": [
+     "atascos",
+     "embotellamientos",
+     "trancones"
+    ],
+    "translation": "교통 체증을 피하려면 7시 전에 나가."
+   },
+   {
+    "sentence": "Hay un ___ de cinco kilómetros a la salida de la ciudad.",
+    "answer": "atasco",
+    "accepted_answers": [
+     "atasco",
+     "embotellamiento",
+     "trancón"
+    ],
+    "translation": "도시를 빠져나가는 길이 5킬로미터에 걸쳐 막혀 있어요."
+   },
+   {
+    "sentence": "Llevamos una hora en este ___ y casi no avanzamos.",
+    "answer": "atasco",
+    "accepted_answers": [
+     "atasco",
+     "embotellamiento",
+     "trancón"
+    ],
+    "translation": "우리는 한 시간째 이 교통 체증에 갇혀 거의 움직이지 못하고 있어요."
+   },
+   {
+    "sentence": "Cuando llueve, siempre se forman ___ en el centro.",
+    "answer": "atascos",
+    "accepted_answers": [
+     "atascos",
+     "embotellamientos",
+     "trancones"
+    ],
+    "translation": "비가 오면 시내에 항상 교통 체증이 생겨요."
+   },
+   {
+    "sentence": "El taxista conocía otra calle y evitamos el ___.",
+    "answer": "atasco",
+    "accepted_answers": [
+     "atasco",
+     "embotellamiento",
+     "trancón"
+    ],
+    "translation": "택시 기사님이 다른 길을 알고 있어서 우리는 교통 체증을 피했어요."
+   }
+  ],
+  "compose": {
+   "prompt": "약속에 늦어서 친구에게 도로 사정을 설명하는 상황입니다. 'atasco'를 넣어 한 문장을 써 보세요.",
+   "model_answer": "Voy a llegar tarde, estoy en un atasco enorme."
+  }
+ },
+ {
+  "level": "B2",
+  "expression": "regatear",
+  "sentences": [
+   {
+    "sentence": "En este mercado es normal ___ antes de comprar.",
+    "answer": "regatear",
+    "accepted_answers": [
+     "regatear"
+    ],
+    "translation": "이 시장에서는 사기 전에 흥정하는 게 보통이에요."
+   },
+   {
+    "sentence": "Mi tía ___ hasta conseguir la alfombra a mitad de precio.",
+    "answer": "regateó",
+    "accepted_answers": [
+     "regateó"
+    ],
+    "translation": "우리 고모는 흥정 끝에 양탄자를 반값에 손에 넣으셨어요."
+   },
+   {
+    "sentence": "Si ___ con una sonrisa, el vendedor suele bajar un poco el precio.",
+    "answer": "regateas",
+    "accepted_answers": [
+     "regateas"
+    ],
+    "translation": "웃으면서 흥정하면 상인이 보통 가격을 조금 깎아 줘."
+   },
+   {
+    "sentence": "Estuvimos diez minutos ___ por una lámpara que al final no compramos.",
+    "answer": "regateando",
+    "accepted_answers": [
+     "regateando"
+    ],
+    "translation": "우리는 램프 하나를 두고 10분 동안 흥정했지만 결국 사지 않았어요."
+   },
+   {
+    "sentence": "Aquí no se ___: el precio que ves es el que pagas.",
+    "answer": "regatea",
+    "accepted_answers": [
+     "regatea"
+    ],
+    "translation": "여기서는 흥정을 안 해요. 보이는 가격이 내는 가격이에요."
+   },
+   {
+    "sentence": "A mi marido le da vergüenza ___, así que siempre negocio yo.",
+    "answer": "regatear",
+    "accepted_answers": [
+     "regatear"
+    ],
+    "translation": "남편은 흥정하는 걸 창피해해서 항상 제가 협상해요."
+   }
+  ],
+  "compose": {
+   "prompt": "시장에 가는 친구에게 처음 부르는 가격에 사지 말라고 조언하는 상황입니다. 'regatear'를 넣어 한 문장을 써 보세요.",
+   "model_answer": "No aceptes el primer precio, aquí hay que regatear."
+  }
+ },
+ {
+  "level": "B2",
+  "expression": "itinerario",
+  "sentences": [
+   {
+    "sentence": "La agencia nos preparó un ___ de diez días por los Andes.",
+    "answer": "itinerario",
+    "accepted_answers": [
+     "itinerario",
+     "recorrido"
+    ],
+    "translation": "여행사에서 우리에게 열흘짜리 안데스 여행 일정을 짜 줬어요."
+   },
+   {
+    "sentence": "¿Te importa mandarme el ___ para saber dónde estarás cada día?",
+    "answer": "itinerario",
+    "accepted_answers": [
+     "itinerario"
+    ],
+    "translation": "네가 날마다 어디에 있을지 알 수 있게 여행 일정을 보내 줄래?"
+   },
+   {
+    "sentence": "Tuvimos que cambiar el ___ porque una de las carreteras estaba cortada.",
+    "answer": "itinerario",
+    "accepted_answers": [
+     "itinerario",
+     "recorrido"
+    ],
+    "translation": "도로 하나가 막혀서 우리는 여행 경로를 바꿔야 했어요."
+   },
+   {
+    "sentence": "Prefiero viajar sin ___ y decidir cada mañana adónde ir.",
+    "answer": "itinerario",
+    "accepted_answers": [
+     "itinerario"
+    ],
+    "translation": "저는 여행 일정 없이 다니면서 아침마다 어디로 갈지 정하는 게 더 좋아요."
+   },
+   {
+    "sentence": "El ___ incluye tres noches en Cuzco y una visita al lago Titicaca.",
+    "answer": "itinerario",
+    "accepted_answers": [
+     "itinerario",
+     "recorrido"
+    ],
+    "translation": "여행 일정에는 쿠스코에서의 3박과 티티카카 호수 방문이 포함되어 있습니다."
+   },
+   {
+    "sentence": "Por motivos de seguridad, el presidente modificó el ___ de su gira.",
+    "answer": "itinerario",
+    "accepted_answers": [
+     "itinerario"
+    ],
+    "translation": "보안상의 이유로 대통령은 순방 일정을 변경했다."
+   }
+  ],
+  "compose": {
+   "prompt": "여행사 직원에게 일정에 자유 시간을 넣어 달라고 부탁하는 상황입니다. 'itinerario'를 넣어 한 문장을 써 보세요.",
+   "model_answer": "¿Podría añadir una tarde libre al itinerario?"
+  }
+ },
+ {
+  "level": "B2",
+  "expression": "con antelación",
+  "sentences": [
+   {
+    "sentence": "Llegue al aeropuerto ___, como mínimo tres horas antes del vuelo.",
+    "answer": "con antelación",
+    "accepted_answers": [
+     "con antelación",
+     "con anticipación",
+     "con tiempo"
+    ],
+    "translation": "비행기 출발 최소 세 시간 전에는 공항에 미리 도착하세요."
+   },
+   {
+    "sentence": "Hay que solicitar el visado ___, ya que el trámite tarda varias semanas.",
+    "answer": "con antelación",
+    "accepted_answers": [
+     "con antelación",
+     "con anticipación",
+     "con tiempo"
+    ],
+    "translation": "절차가 몇 주 걸리기 때문에 비자는 미리 신청해야 해요."
+   },
+   {
+    "sentence": "Nadie nos avisó ___ de que el museo estaría cerrado.",
+    "answer": "con antelación",
+    "accepted_answers": [
+     "con antelación",
+     "con anticipación",
+     "con tiempo",
+     "de antemano"
+    ],
+    "translation": "박물관이 문을 닫을 거라고 아무도 우리에게 미리 알려 주지 않았어요."
+   },
+   {
+    "sentence": "Salgan del hotel ___ suficiente para no perder el barco.",
+    "answer": "con antelación",
+    "accepted_answers": [
+     "con antelación",
+     "con anticipación"
+    ],
+    "translation": "배를 놓치지 않도록 충분히 미리 호텔에서 출발하세요."
+   },
+   {
+    "sentence": "Los billetes comprados ___ salen mucho más baratos.",
+    "answer": "con antelación",
+    "accepted_answers": [
+     "con antelación",
+     "con anticipación",
+     "con tiempo",
+     "por adelantado"
+    ],
+    "translation": "미리 산 표가 훨씬 싸게 먹혀요."
+   },
+   {
+    "sentence": "Si me lo dices ___, puedo pedir el día libre.",
+    "answer": "con antelación",
+    "accepted_answers": [
+     "con antelación",
+     "con anticipación",
+     "con tiempo",
+     "de antemano"
+    ],
+    "translation": "미리 말해 주면 하루 휴가를 낼 수 있어."
+   }
+  ],
+  "compose": {
+   "prompt": "인기 있는 식당에 가려는 친구에게 예약하라고 조언하는 상황입니다. 'con antelación'을 넣어 한 문장을 써 보세요.",
+   "model_answer": "Reserva mesa con antelación, porque siempre está lleno."
+  }
+ },
+ {
+  "level": "B2",
+  "expression": "abarrotado",
+  "sentences": [
+   {
+    "sentence": "El vagón iba tan ___ que no podía ni sacar el teléfono.",
+    "answer": "abarrotado",
+    "accepted_answers": [
+     "abarrotado",
+     "atestado",
+     "lleno",
+     "repleto"
+    ],
+    "translation": "열차 칸이 사람들로 꽉 차서 저는 휴대폰도 꺼낼 수 없었어요."
+   },
+   {
+    "sentence": "La playa estaba ___ y no encontramos sitio ni para una toalla.",
+    "answer": "abarrotada",
+    "accepted_answers": [
+     "abarrotada",
+     "atestada",
+     "llena",
+     "repleta"
+    ],
+    "translation": "해변이 사람들로 꽉 차서 우리는 수건 한 장 깔 자리도 못 찾았어요."
+   },
+   {
+    "sentence": "Evito los bares ___ de turistas y busco los de barrio.",
+    "answer": "abarrotados",
+    "accepted_answers": [
+     "abarrotados",
+     "atestados",
+     "llenos",
+     "repletos"
+    ],
+    "translation": "저는 관광객으로 꽉 찬 바를 피하고 동네 바를 찾아다녀요."
+   },
+   {
+    "sentence": "En Navidad, las tiendas están ___ a cualquier hora.",
+    "answer": "abarrotadas",
+    "accepted_answers": [
+     "abarrotadas",
+     "atestadas",
+     "llenas",
+     "repletas"
+    ],
+    "translation": "크리스마스에는 어느 시간에 가도 가게들이 사람들로 꽉 차 있어요."
+   },
+   {
+    "sentence": "¿Cómo pretendes hablar con ella en un local tan ___?",
+    "answer": "abarrotado",
+    "accepted_answers": [
+     "abarrotado",
+     "atestado",
+     "lleno",
+     "repleto"
+    ],
+    "translation": "그렇게 사람들로 꽉 찬 가게에서 어떻게 그녀와 이야기하겠다는 거야?"
+   },
+   {
+    "sentence": "La cantante salió al escenario ante un estadio ___.",
+    "answer": "abarrotado",
+    "accepted_answers": [
+     "abarrotado",
+     "atestado",
+     "lleno",
+     "repleto"
+    ],
+    "translation": "가수는 관객으로 꽉 찬 경기장의 무대에 올랐다."
+   }
+  ],
+  "compose": {
+   "prompt": "유명한 광장에 갔다가 사람이 너무 많아 금방 나온 일을 이야기하는 상황입니다. 'abarrotado'를 넣어 한 문장을 써 보세요.",
+   "model_answer": "La plaza estaba abarrotada, así que nos fuimos enseguida."
+  }
+ },
+ {
+  "level": "B2",
+  "expression": "trayecto",
+  "sentences": [
+   {
+    "sentence": "El ___ entre las dos ciudades dura apenas cuarenta minutos.",
+    "answer": "trayecto",
+    "accepted_answers": [
+     "trayecto",
+     "viaje",
+     "recorrido"
+    ],
+    "translation": "두 도시 사이의 이동 시간은 겨우 40분이에요."
+   },
+   {
+    "sentence": "Este billete solo es válido para un ___.",
+    "answer": "trayecto",
+    "accepted_answers": [
+     "trayecto",
+     "viaje"
+    ],
+    "translation": "이 표는 한 구간에만 유효합니다."
+   },
+   {
+    "sentence": "Durante el ___, el guía nos contó varias leyendas de la zona.",
+    "answer": "trayecto",
+    "accepted_answers": [
+     "trayecto",
+     "viaje",
+     "recorrido"
+    ],
+    "translation": "이동하는 동안 가이드가 그 지역의 전설을 여러 개 들려줬어요."
+   },
+   {
+    "sentence": "Se me hizo corto el ___ charlando con mi compañera de asiento.",
+    "answer": "trayecto",
+    "accepted_answers": [
+     "trayecto",
+     "viaje",
+     "camino"
+    ],
+    "translation": "옆자리 승객과 수다를 떨다 보니 가는 길이 짧게 느껴졌어요."
+   },
+   {
+    "sentence": "El último ___ de la ruta se hace a pie, porque no pasan coches.",
+    "answer": "trayecto",
+    "accepted_answers": [
+     "trayecto",
+     "tramo"
+    ],
+    "translation": "차가 다니지 않아서 경로의 마지막 구간은 걸어서 가요."
+   },
+   {
+    "sentence": "Aprovecho el ___ de casa al trabajo para escuchar podcasts.",
+    "answer": "trayecto",
+    "accepted_answers": [
+     "trayecto",
+     "viaje",
+     "camino"
+    ],
+    "translation": "저는 집에서 회사까지 가는 길을 팟캐스트 듣는 데 활용해요."
+   }
+  ],
+  "compose": {
+   "prompt": "공항에서 호텔까지 얼마나 걸리는지 직원에게 묻는 상황입니다. 'trayecto'를 넣어 한 문장을 써 보세요.",
+   "model_answer": "¿Cuánto dura el trayecto del aeropuerto al hotel?"
+  }
+ },
+ {
+  "level": "B2",
+  "expression": "a la vuelta de la esquina",
+  "sentences": [
+   {
+    "sentence": "No hace falta tomar un taxi: el restaurante está ___.",
+    "answer": "a la vuelta de la esquina",
+    "accepted_answers": [
+     "a la vuelta de la esquina",
+     "aquí al lado",
+     "muy cerca"
+    ],
+    "translation": "택시를 탈 필요 없어요. 식당이 바로 코앞이에요."
+   },
+   {
+    "sentence": "Las vacaciones están ___ y todavía no hemos reservado nada.",
+    "answer": "a la vuelta de la esquina",
+    "accepted_answers": [
+     "a la vuelta de la esquina",
+     "al caer",
+     "muy cerca"
+    ],
+    "translation": "휴가가 코앞인데 우리는 아직 아무것도 예약하지 않았어요."
+   },
+   {
+    "sentence": "Buscamos una farmacia durante media hora y había una ___.",
+    "answer": "a la vuelta de la esquina",
+    "accepted_answers": [
+     "a la vuelta de la esquina",
+     "aquí al lado",
+     "muy cerca"
+    ],
+    "translation": "30분 동안 약국을 찾아다녔는데 바로 가까이에 하나 있었어요."
+   },
+   {
+    "sentence": "Con los exámenes ___, la biblioteca está llena hasta la noche.",
+    "answer": "a la vuelta de la esquina",
+    "accepted_answers": [
+     "a la vuelta de la esquina",
+     "al caer",
+     "tan cerca"
+    ],
+    "translation": "시험이 코앞이라 도서관이 밤까지 꽉 차요."
+   },
+   {
+    "sentence": "Creíamos que el acuerdo estaba ___, pero aún falta mucho.",
+    "answer": "a la vuelta de la esquina",
+    "accepted_answers": [
+     "a la vuelta de la esquina",
+     "al caer",
+     "muy cerca"
+    ],
+    "translation": "우리는 합의가 코앞이라고 생각했는데 아직 멀었어요."
+   },
+   {
+    "sentence": "¿Para qué quieres coche si tienes el metro ___?",
+    "answer": "a la vuelta de la esquina",
+    "accepted_answers": [
+     "a la vuelta de la esquina",
+     "aquí al lado",
+     "muy cerca"
+    ],
+    "translation": "지하철역이 바로 코앞에 있는데 차가 왜 필요해?"
+   }
+  ],
+  "compose": {
+   "prompt": "친구에게 숙소가 역에서 아주 가까우니 걱정하지 말라고 하는 상황입니다. 'a la vuelta de la esquina'를 넣어 한 문장을 써 보세요.",
+   "model_answer": "Tranquilo, el hostal está a la vuelta de la esquina."
+  }
+ },
+ {
+  "level": "B2",
+  "expression": "reembolsar",
+  "sentences": [
+   {
+    "sentence": "La aerolínea nos ___ el importe completo de los billetes.",
+    "answer": "reembolsó",
+    "accepted_answers": [
+     "reembolsó",
+     "ha reembolsado",
+     "devolvió",
+     "ha devuelto"
+    ],
+    "translation": "항공사가 표 값 전액을 우리에게 환불해 줬어요."
+   },
+   {
+    "sentence": "¿Me pueden ___ el dinero si se suspende la excursión?",
+    "answer": "reembolsar",
+    "accepted_answers": [
+     "reembolsar",
+     "devolver"
+    ],
+    "translation": "투어가 취소되면 돈을 환불해 주실 수 있나요?"
+   },
+   {
+    "sentence": "Si cancela hoy, solo le ___ la mitad.",
+    "answer": "reembolsamos",
+    "accepted_answers": [
+     "reembolsamos",
+     "reembolsaremos",
+     "devolvemos",
+     "devolveremos"
+    ],
+    "translation": "오늘 취소하시면 절반만 환불해 드립니다."
+   },
+   {
+    "sentence": "Las entradas se ___ únicamente si se cancela el espectáculo.",
+    "answer": "reembolsarán",
+    "accepted_answers": [
+     "reembolsarán",
+     "reembolsan"
+    ],
+    "translation": "입장권은 공연이 취소되는 경우에만 환불됩니다."
+   },
+   {
+    "sentence": "El hotel se negó a ___ la noche que no usamos.",
+    "answer": "reembolsarnos",
+    "accepted_answers": [
+     "reembolsarnos",
+     "devolvernos"
+    ],
+    "translation": "호텔은 우리가 쓰지 않은 하룻밤 숙박비를 환불해 주지 않겠다고 했어요."
+   },
+   {
+    "sentence": "La empresa todavía no me ha ___ los gastos del viaje a Bogotá.",
+    "answer": "reembolsado",
+    "accepted_answers": [
+     "reembolsado",
+     "devuelto"
+    ],
+    "translation": "회사는 아직도 보고타 출장비를 저에게 돌려주지 않았어요."
+   }
+  ],
+  "compose": {
+   "prompt": "태풍으로 배가 뜨지 않아 매표소에 환불을 요구하는 상황입니다. 'reembolsar'를 넣어 한 문장을 써 보세요.",
+   "model_answer": "Como el barco no sale, quiero que me reembolsen el billete."
+  }
+ },
+ {
+  "level": "B2",
+  "expression": "percance",
+  "sentences": [
+   {
+    "sentence": "Tuvimos un pequeño ___ con el coche, pero nadie salió herido.",
+    "answer": "percance",
+    "accepted_answers": [
+     "percance",
+     "accidente",
+     "incidente",
+     "contratiempo"
+    ],
+    "translation": "차로 작은 사고가 있었지만 아무도 다치지 않았어요."
+   },
+   {
+    "sentence": "El viaje transcurrió sin ___ y llegamos a la hora prevista.",
+    "answer": "percances",
+    "accepted_answers": [
+     "percances",
+     "incidentes",
+     "contratiempos",
+     "accidentes"
+    ],
+    "translation": "여행은 별 사고 없이 진행됐고 우리는 예정된 시각에 도착했어요."
+   },
+   {
+    "sentence": "Por si surge algún ___, llevo siempre un botiquín en la mochila.",
+    "answer": "percance",
+    "accepted_answers": [
+     "percance",
+     "imprevisto",
+     "accidente",
+     "contratiempo"
+    ],
+    "translation": "뜻밖의 사고가 생길 때를 대비해 저는 배낭에 늘 구급상자를 넣고 다녀요."
+   },
+   {
+    "sentence": "Un ___ en la cocina nos dejó sin cena: se quemó todo.",
+    "answer": "percance",
+    "accepted_answers": [
+     "percance",
+     "accidente",
+     "incidente",
+     "contratiempo"
+    ],
+    "translation": "주방에서 작은 사고가 나는 바람에 우리는 저녁을 못 먹었어요. 다 타 버렸거든요."
+   },
+   {
+    "sentence": "Después de aquel ___ en el lago, no volvió a subirse a una barca.",
+    "answer": "percance",
+    "accepted_answers": [
+     "percance",
+     "incidente",
+     "accidente"
+    ],
+    "translation": "호수에서 그 뜻밖의 사고를 겪은 뒤로 그는 다시는 배를 타지 않았어요."
+   },
+   {
+    "sentence": "El guía se retrasó por un ___ con la moto.",
+    "answer": "percance",
+    "accepted_answers": [
+     "percance",
+     "incidente",
+     "accidente",
+     "contratiempo"
+    ],
+    "translation": "가이드는 오토바이에 작은 사고가 생겨서 늦었어요."
+   }
+  ],
+  "compose": {
+   "prompt": "여행에서 돌아와 작은 사고가 하나 있었지만 잘 다녀왔다고 말하는 상황입니다. 'percance'를 넣어 한 문장을 써 보세요.",
+   "model_answer": "Tuvimos un percance con las maletas, pero todo salió bien."
+  }
+ },
+ {
+  "level": "B2",
+  "expression": "hacer noche",
+  "sentences": [
+   {
+    "sentence": "___ en un pueblo de Aragón y seguimos hacia Francia al amanecer.",
+    "answer": "Hicimos noche",
+    "accepted_answers": [
+     "Hicimos noche",
+     "Pasamos la noche",
+     "Pernoctamos",
+     "Dormimos"
+    ],
+    "translation": "우리는 아라곤의 한 마을에서 하룻밤 묵고 동틀 무렵 프랑스로 계속 갔어요."
+   },
+   {
+    "sentence": "¿Dónde piensan ___ antes de cruzar la frontera?",
+    "answer": "hacer noche",
+    "accepted_answers": [
+     "hacer noche",
+     "pasar la noche",
+     "pernoctar",
+     "dormir"
+    ],
+    "translation": "국경을 넘기 전에 어디서 하룻밤 묵으실 생각이세요?"
+   },
+   {
+    "sentence": "El viaje es demasiado largo; habrá que ___ por el camino.",
+    "answer": "hacer noche",
+    "accepted_answers": [
+     "hacer noche",
+     "pasar la noche",
+     "pernoctar",
+     "dormir"
+    ],
+    "translation": "갈 길이 너무 멀어서 가는 도중에 하룻밤 묵어야 할 거예요."
+   },
+   {
+    "sentence": "Los camioneros suelen ___ en esta área de servicio.",
+    "answer": "hacer noche",
+    "accepted_answers": [
+     "hacer noche",
+     "pasar la noche",
+     "pernoctar",
+     "dormir"
+    ],
+    "translation": "트럭 기사들은 보통 이 휴게소에서 하룻밤 묵어요."
+   },
+   {
+    "sentence": "Si ___ en el refugio, llegaremos a la cumbre antes que nadie.",
+    "answer": "hacemos noche",
+    "accepted_answers": [
+     "hacemos noche",
+     "pasamos la noche",
+     "pernoctamos",
+     "dormimos"
+    ],
+    "translation": "산장에서 하룻밤 묵으면 우리는 누구보다 먼저 정상에 도착할 거예요."
+   },
+   {
+    "sentence": "La expedición ___ en una cueva para protegerse de la tormenta.",
+    "answer": "hizo noche",
+    "accepted_answers": [
+     "hizo noche",
+     "pasó la noche",
+     "pernoctó",
+     "durmió"
+    ],
+    "translation": "탐험대는 폭풍을 피하려고 동굴에서 하룻밤 묵었다."
+   }
+  ],
+  "compose": {
+   "prompt": "자동차 여행 중에 피곤해서 근처 도시에서 자고 가자고 하는 상황입니다. 'hacer noche'를 넣어 한 문장을 써 보세요.",
+   "model_answer": "Estoy cansado, ¿por qué no hacemos noche en Burgos?"
+  }
+ },
+ {
+  "level": "B2",
+  "expression": "pintoresco",
+  "sentences": [
+   {
+    "sentence": "Es un pueblo ___ de casas blancas y balcones llenos de flores.",
+    "answer": "pintoresco",
+    "accepted_answers": [
+     "pintoresco"
+    ],
+    "translation": "하얀 집들과 꽃이 가득한 발코니가 있는 그림 같은 마을이에요."
+   },
+   {
+    "sentence": "¿Conoces algún rincón ___ que no salga en las guías?",
+    "answer": "pintoresco",
+    "accepted_answers": [
+     "pintoresco",
+     "con encanto"
+    ],
+    "translation": "여행 안내서에 안 나오는 운치 있는 곳 알아?"
+   },
+   {
+    "sentence": "El puerto resulta aún más ___ al amanecer, cuando vuelven los pescadores.",
+    "answer": "pintoresco",
+    "accepted_answers": [
+     "pintoresco"
+    ],
+    "translation": "항구는 어부들이 돌아오는 새벽녘에 한층 더 그림 같아요."
+   },
+   {
+    "sentence": "Nos perdimos a propósito por las ___ calles del barrio judío.",
+    "answer": "pintorescas",
+    "accepted_answers": [
+     "pintorescas"
+    ],
+    "translation": "우리는 유대인 지구의 그림 같은 거리에서 일부러 길을 잃어 봤어요."
+   },
+   {
+    "sentence": "La postal muestra la parte más ___ de la ciudad, no la real.",
+    "answer": "pintoresca",
+    "accepted_answers": [
+     "pintoresca"
+    ],
+    "translation": "그 엽서는 도시의 진짜 모습이 아니라 가장 그림 같은 부분을 보여 줘요."
+   },
+   {
+    "sentence": "Alquilaron una ___ casita de madera junto al molino.",
+    "answer": "pintoresca",
+    "accepted_answers": [
+     "pintoresca"
+    ],
+    "translation": "그들은 풍차 옆의 그림 같은 작은 나무 집을 빌렸어요."
+   }
+  ],
+  "compose": {
+   "prompt": "블로그에 작은 마을을 다녀온 소감을 쓰는 상황입니다. 'pintoresco'를 넣어 한 문장을 써 보세요.",
+   "model_answer": "Es el pueblo más pintoresco que he visto en este viaje."
+  }
+ },
+ {
+  "level": "B2",
+  "expression": "escapada",
+  "sentences": [
+   {
+    "sentence": "Hicimos una ___ de fin de semana a la sierra.",
+    "answer": "escapada",
+    "accepted_answers": [
+     "escapada"
+    ],
+    "translation": "우리는 주말에 산으로 짧은 여행을 다녀왔어요."
+   },
+   {
+    "sentence": "Necesito una ___ a la costa para desconectar del trabajo.",
+    "answer": "escapada",
+    "accepted_answers": [
+     "escapada"
+    ],
+    "translation": "일에서 벗어나려면 바닷가로 짧은 여행이라도 다녀와야겠어요."
+   },
+   {
+    "sentence": "Granada es ideal para una ___ de dos o tres días.",
+    "answer": "escapada",
+    "accepted_answers": [
+     "escapada"
+    ],
+    "translation": "그라나다는 이삼일짜리 짧은 여행을 하기에 딱 좋아요."
+   },
+   {
+    "sentence": "La revista propone cinco ___ cerca de la capital para este otoño.",
+    "answer": "escapadas",
+    "accepted_answers": [
+     "escapadas"
+    ],
+    "translation": "그 잡지는 올가을에 수도 근교로 떠날 만한 짧은 여행 다섯 가지를 제안해요."
+   },
+   {
+    "sentence": "Una vez al año hacen una ___ romántica sin los niños.",
+    "answer": "escapada",
+    "accepted_answers": [
+     "escapada"
+    ],
+    "translation": "그들은 일 년에 한 번 아이들 없이 낭만적인 짧은 여행을 떠나요."
+   },
+   {
+    "sentence": "¿Te animas a una ___ improvisada a Lisboa este sábado?",
+    "answer": "escapada",
+    "accepted_answers": [
+     "escapada"
+    ],
+    "translation": "이번 토요일에 즉흥적으로 리스본에 짧은 여행 다녀올래?"
+   }
+  ],
+  "compose": {
+   "prompt": "바쁜 친구에게 이틀만 시간을 내서 놀러 가자고 권하는 상황입니다. 'escapada'를 넣어 한 문장을 써 보세요.",
+   "model_answer": "Nos vendría bien una escapada a la montaña."
+  }
+ },
+ {
+  "level": "B2",
+  "expression": "extraviar",
+  "sentences": [
+   {
+    "sentence": "La compañía aérea ___ mi equipaje en la conexión.",
+    "answer": "extravió",
+    "accepted_answers": [
+     "extravió",
+     "ha extraviado",
+     "perdió",
+     "ha perdido"
+    ],
+    "translation": "항공사가 환승 과정에서 제 짐을 분실했어요."
+   },
+   {
+    "sentence": "Si ___ la tarjeta de la habitación, avise en recepción de inmediato.",
+    "answer": "extravía",
+    "accepted_answers": [
+     "extravía",
+     "pierde"
+    ],
+    "translation": "객실 카드를 분실하시면 즉시 프런트에 알려 주세요."
+   },
+   {
+    "sentence": "Nos ___ dos maletas y tardaron una semana en encontrarlas.",
+    "answer": "extraviaron",
+    "accepted_answers": [
+     "extraviaron",
+     "perdieron"
+    ],
+    "translation": "우리 여행 가방 두 개가 분실됐는데 찾는 데 일주일이 걸렸어요."
+   },
+   {
+    "sentence": "Procure no ___ este recibo: lo necesitará para recoger el abrigo.",
+    "answer": "extraviar",
+    "accepted_answers": [
+     "extraviar",
+     "perder"
+    ],
+    "translation": "이 영수증을 분실하지 않도록 하세요. 외투를 찾을 때 필요합니다."
+   },
+   {
+    "sentence": "No es la primera vez que la oficina ___ documentos importantes.",
+    "answer": "extravía",
+    "accepted_answers": [
+     "extravía",
+     "pierde"
+    ],
+    "translation": "그 사무실이 중요한 서류를 분실한 게 이번이 처음이 아니에요."
+   },
+   {
+    "sentence": "El turista declaró que había ___ el pasaporte en el tren.",
+    "answer": "extraviado",
+    "accepted_answers": [
+     "extraviado",
+     "perdido"
+    ],
+    "translation": "그 관광객은 기차에서 여권을 분실했다고 진술했다."
+   }
+  ],
+  "compose": {
+   "prompt": "공항 수하물 창구에서 항공사가 짐을 잃어버렸다고 항의하는 상황입니다. 'extraviar'를 넣어 한 문장을 써 보세요.",
+   "model_answer": "Es la segunda vez que ustedes extravían mi maleta."
+  }
+ },
+ {
+  "level": "B2",
+  "expression": "dar un rodeo",
+  "sentences": [
+   {
+    "sentence": "El puente estaba cortado y tuvimos que ___ de treinta kilómetros.",
+    "answer": "dar un rodeo",
+    "accepted_answers": [
+     "dar un rodeo",
+     "hacer un rodeo",
+     "dar una vuelta",
+     "hacer un desvío"
+    ],
+    "translation": "다리가 통제돼서 우리는 30킬로미터를 빙 돌아서 가야 했어요."
+   },
+   {
+    "sentence": "El taxista ___ enorme para cobrarnos más.",
+    "answer": "dio un rodeo",
+    "accepted_answers": [
+     "dio un rodeo",
+     "dio una vuelta",
+     "hizo un rodeo"
+    ],
+    "translation": "택시 기사가 요금을 더 받으려고 엄청나게 빙 돌아서 갔어요."
+   },
+   {
+    "sentence": "Si ___ por el parque, evitamos las obras.",
+    "answer": "damos un rodeo",
+    "accepted_answers": [
+     "damos un rodeo",
+     "hacemos un rodeo",
+     "hacemos un desvío"
+    ],
+    "translation": "공원 쪽으로 빙 돌아서 가면 공사 구간을 피할 수 있어요."
+   },
+   {
+    "sentence": "Compensa ___ para pasar por el valle, sobre todo en otoño.",
+    "answer": "dar un rodeo",
+    "accepted_answers": [
+     "dar un rodeo",
+     "hacer un rodeo",
+     "hacer un desvío"
+    ],
+    "translation": "특히 가을에는 빙 돌아서 가더라도 계곡을 지나갈 만해요."
+   },
+   {
+    "sentence": "Por miedo a los lobos, los pastores ___ en vez de cruzar el bosque.",
+    "answer": "daban un rodeo",
+    "accepted_answers": [
+     "daban un rodeo",
+     "hacían un rodeo",
+     "hacían un desvío"
+    ],
+    "translation": "늑대가 무서워서 목동들은 숲을 가로지르는 대신 빙 돌아서 갔다."
+   },
+   {
+    "sentence": "¿Por qué ___ tan grande si la oficina está ahí mismo?",
+    "answer": "das un rodeo",
+    "accepted_answers": [
+     "das un rodeo",
+     "haces un rodeo",
+     "das una vuelta"
+    ],
+    "translation": "사무실이 바로 저기인데 왜 그렇게 크게 빙 돌아서 가?"
+   }
+  ],
+  "compose": {
+   "prompt": "운전 중에 앞길이 막혀 동승자에게 다른 길로 돌아가자고 하는 상황입니다. 'dar un rodeo'를 넣어 한 문장을 써 보세요.",
+   "model_answer": "La calle está cerrada, vamos a tener que dar un rodeo."
+  }
+ },
+ {
+  "level": "B2",
+  "expression": "recargo",
+  "sentences": [
+   {
+    "sentence": "Facturar una segunda maleta tiene un ___ de cuarenta euros.",
+    "answer": "recargo",
+    "accepted_answers": [
+     "recargo",
+     "suplemento",
+     "cargo adicional"
+    ],
+    "translation": "두 번째 여행 가방을 부치면 40유로의 추가 요금이 붙어요."
+   },
+   {
+    "sentence": "¿Cobran algún ___ por pagar con tarjeta?",
+    "answer": "recargo",
+    "accepted_answers": [
+     "recargo",
+     "suplemento",
+     "cargo adicional"
+    ],
+    "translation": "카드로 내면 추가 요금을 받나요?"
+   },
+   {
+    "sentence": "A partir de las diez, los taxis aplican un ___ nocturno.",
+    "answer": "recargo",
+    "accepted_answers": [
+     "recargo",
+     "suplemento"
+    ],
+    "translation": "10시부터는 택시에 야간 추가 요금이 적용됩니다."
+   },
+   {
+    "sentence": "Me pareció abusivo el ___ por habitación individual.",
+    "answer": "recargo",
+    "accepted_answers": [
+     "recargo",
+     "suplemento"
+    ],
+    "translation": "1인실 추가 요금은 너무 심한 것 같았어요."
+   },
+   {
+    "sentence": "Puede cambiar la fecha del vuelo sin ___.",
+    "answer": "recargo",
+    "accepted_answers": [
+     "recargo",
+     "recargos",
+     "cargo adicional",
+     "suplemento"
+    ],
+    "translation": "항공편 날짜는 추가 요금 없이 바꾸실 수 있습니다."
+   },
+   {
+    "sentence": "Quien pague la factura fuera de plazo tendrá un ___ del cinco por ciento.",
+    "answer": "recargo",
+    "accepted_answers": [
+     "recargo"
+    ],
+    "translation": "기한이 지나 요금을 내는 사람에게는 5퍼센트의 추가 요금이 부과됩니다."
+   }
+  ],
+  "compose": {
+   "prompt": "렌터카를 다른 도시에서 반납하면 돈을 더 내야 하는지 묻는 상황입니다. 'recargo'를 넣어 한 문장을 써 보세요.",
+   "model_answer": "¿Hay recargo si devuelvo el coche en otra ciudad?"
+  }
+ },
+ {
+  "level": "B2",
+  "expression": "desplazarse",
+  "sentences": [
+   {
+    "sentence": "Para ___ por la isla, lo más práctico es alquilar una moto.",
+    "answer": "desplazarse",
+    "accepted_answers": [
+     "desplazarse",
+     "moverse"
+    ],
+    "translation": "섬에서 이동하기에는 오토바이를 빌리는 게 가장 편리해요."
+   },
+   {
+    "sentence": "En el centro prefiero ___ a pie o en bicicleta.",
+    "answer": "desplazarme",
+    "accepted_answers": [
+     "desplazarme",
+     "moverme"
+    ],
+    "translation": "저는 시내에서는 걷거나 자전거로 이동하는 편이 더 좋아요."
+   },
+   {
+    "sentence": "Cada día miles de personas ___ a la capital para trabajar.",
+    "answer": "se desplazan",
+    "accepted_answers": [
+     "se desplazan",
+     "se trasladan"
+    ],
+    "translation": "매일 수천 명이 일하러 수도로 이동해요."
+   },
+   {
+    "sentence": "Si ___ en silla de ruedas, solicite ayuda al personal del aeropuerto.",
+    "answer": "se desplaza",
+    "accepted_answers": [
+     "se desplaza",
+     "se mueve"
+    ],
+    "translation": "휠체어로 이동하신다면 공항 직원에게 도움을 요청하세요."
+   },
+   {
+    "sentence": "El equipo ___ hasta Sevilla en tren para jugar la final.",
+    "answer": "se desplazó",
+    "accepted_answers": [
+     "se desplazó",
+     "se trasladó"
+    ],
+    "translation": "팀은 결승전을 치르러 기차로 세비야까지 이동했다."
+   },
+   {
+    "sentence": "Los médicos tuvieron que ___ en helicóptero al pueblo aislado.",
+    "answer": "desplazarse",
+    "accepted_answers": [
+     "desplazarse",
+     "trasladarse"
+    ],
+    "translation": "의사들은 고립된 마을까지 헬리콥터로 이동해야 했어요."
+   }
+  ],
+  "compose": {
+   "prompt": "여행 온 친구에게 도시 안에서 다니는 가장 편한 방법을 알려 주는 상황입니다. 'desplazarse'를 넣어 한 문장을 써 보세요.",
+   "model_answer": "Lo mejor es desplazarse en metro, porque hay mucho tráfico."
+  }
+ },
+ {
+  "level": "B2",
+  "expression": "recóndito",
+  "sentences": [
+   {
+    "sentence": "Encontramos una playa ___ a la que solo se llega en barco.",
+    "answer": "recóndita",
+    "accepted_answers": [
+     "recóndita",
+     "escondida",
+     "apartada",
+     "remota"
+    ],
+    "translation": "우리는 배로만 갈 수 있는 외진 해변을 발견했어요."
+   },
+   {
+    "sentence": "Viven en un pueblo ___ de los Pirineos, sin tiendas ni internet.",
+    "answer": "recóndito",
+    "accepted_answers": [
+     "recóndito",
+     "remoto",
+     "apartado",
+     "perdido"
+    ],
+    "translation": "그들은 가게도 인터넷도 없는 피레네산맥의 외진 마을에 살아요."
+   },
+   {
+    "sentence": "¿Cómo diste con un restaurante tan ___?",
+    "answer": "recóndito",
+    "accepted_answers": [
+     "recóndito",
+     "escondido",
+     "apartado"
+    ],
+    "translation": "이렇게 깊숙이 숨은 식당을 어떻게 찾아냈어?"
+   },
+   {
+    "sentence": "La fotógrafa viajó hasta el rincón más ___ de la selva.",
+    "answer": "recóndito",
+    "accepted_answers": [
+     "recóndito",
+     "remoto",
+     "apartado",
+     "escondido"
+    ],
+    "translation": "그 사진작가는 정글의 가장 깊숙한 곳까지 갔다."
+   },
+   {
+    "sentence": "La noticia llegó incluso a las aldeas más ___.",
+    "answer": "recónditas",
+    "accepted_answers": [
+     "recónditas",
+     "remotas",
+     "apartadas"
+    ],
+    "translation": "그 소식은 가장 외진 마을에까지 전해졌다."
+   },
+   {
+    "sentence": "Guardaba aquel secreto en lo más ___ de su corazón.",
+    "answer": "recóndito",
+    "accepted_answers": [
+     "recóndito",
+     "profundo",
+     "hondo"
+    ],
+    "translation": "그녀는 그 비밀을 마음속 가장 깊숙한 곳에 간직하고 있었다."
+   }
+  ],
+  "compose": {
+   "prompt": "친구에게 관광객이 전혀 없는 외진 계곡을 소개하는 상황입니다. 'recóndito'를 넣어 한 문장을 써 보세요.",
+   "model_answer": "Es un valle recóndito donde casi no llega nadie."
+  }
+ },
+ {
+  "level": "B2",
+  "expression": "patrimonio",
+  "sentences": [
+   {
+    "sentence": "El casco antiguo fue declarado ___ de la humanidad en 1985.",
+    "answer": "patrimonio",
+    "accepted_answers": [
+     "patrimonio"
+    ],
+    "translation": "그 구시가지는 1985년에 세계 유산으로 지정되었다."
+   },
+   {
+    "sentence": "Con el precio de la entrada ayudas a conservar el ___ del país.",
+    "answer": "patrimonio",
+    "accepted_answers": [
+     "patrimonio",
+     "patrimonio cultural",
+     "patrimonio histórico"
+    ],
+    "translation": "입장료를 내면 그 나라의 문화유산을 보존하는 데 도움이 돼."
+   },
+   {
+    "sentence": "El flamenco forma parte del ___ cultural de Andalucía.",
+    "answer": "patrimonio",
+    "accepted_answers": [
+     "patrimonio"
+    ],
+    "translation": "플라멩코는 안달루시아 문화유산의 일부예요."
+   },
+   {
+    "sentence": "Muchos pueblos pequeños no tienen dinero para restaurar su ___ histórico.",
+    "answer": "patrimonio",
+    "accepted_answers": [
+     "patrimonio"
+    ],
+    "translation": "많은 작은 마을에는 역사 유산을 복원할 돈이 없어요."
+   },
+   {
+    "sentence": "El incendio causó daños graves en el ___ artístico de la ciudad.",
+    "answer": "patrimonio",
+    "accepted_answers": [
+     "patrimonio"
+    ],
+    "translation": "화재는 그 도시의 예술 유산에 심각한 피해를 입혔다."
+   },
+   {
+    "sentence": "¿Qué medidas se toman para proteger el ___ arqueológico del saqueo?",
+    "answer": "patrimonio",
+    "accepted_answers": [
+     "patrimonio"
+    ],
+    "translation": "고고학 유산을 도굴에서 보호하기 위해 어떤 조치를 취하나요?"
+   }
+  ],
+  "compose": {
+   "prompt": "관광객에게 우리 도시의 유적을 자랑스럽게 소개하는 상황입니다. 'patrimonio'를 넣어 한 문장을 써 보세요.",
+   "model_answer": "Estas murallas son parte del patrimonio de nuestra ciudad."
+  }
+ },
+ {
+  "level": "B2",
+  "expression": "a última hora",
+  "sentences": [
+   {
+    "sentence": "Cambiaron la puerta de embarque ___ y casi perdemos el vuelo.",
+    "answer": "a última hora",
+    "accepted_answers": [
+     "a última hora",
+     "en el último momento",
+     "a último momento",
+     "en el último minuto"
+    ],
+    "translation": "막판에 탑승구가 바뀌어서 우리는 하마터면 비행기를 놓칠 뻔했어요."
+   },
+   {
+    "sentence": "Si haces la maleta ___, seguro que olvidas algo.",
+    "answer": "a última hora",
+    "accepted_answers": [
+     "a última hora",
+     "en el último momento",
+     "a último momento",
+     "en el último minuto"
+    ],
+    "translation": "막판에 짐을 싸면 틀림없이 뭔가 빠뜨릴 거야."
+   },
+   {
+    "sentence": "Consigue gangas porque siempre reserva ___.",
+    "answer": "a última hora",
+    "accepted_answers": [
+     "a última hora",
+     "en el último momento",
+     "a último momento",
+     "en el último minuto"
+    ],
+    "translation": "그는 항상 임박해서 예약하기 때문에 특가를 잡아요."
+   },
+   {
+    "sentence": "La visita se canceló ___ por falta de guías.",
+    "answer": "a última hora",
+    "accepted_answers": [
+     "a última hora",
+     "en el último momento",
+     "a último momento",
+     "en el último minuto"
+    ],
+    "translation": "가이드가 부족해서 투어가 막판에 취소됐어요."
+   },
+   {
+    "sentence": "¿Por qué me avisas ___, cuando ya no puedo cambiar de planes?",
+    "answer": "a última hora",
+    "accepted_answers": [
+     "a última hora",
+     "en el último momento",
+     "a último momento",
+     "en el último minuto"
+    ],
+    "translation": "이제 계획을 바꿀 수도 없는데 왜 막판에 알려 주는 거야?"
+   },
+   {
+    "sentence": "Mi hermano iba a venir, pero ___ se echó atrás.",
+    "answer": "a última hora",
+    "accepted_answers": [
+     "a última hora",
+     "en el último momento",
+     "a último momento",
+     "en el último minuto"
+    ],
+    "translation": "형이 오기로 했는데 막판에 마음을 바꿨어요."
+   }
+  ],
+  "compose": {
+   "prompt": "친구들에게 늦게 표를 사서 비싸게 냈다고 말하는 상황입니다. 'a última hora'를 넣어 한 문장을 써 보세요.",
+   "model_answer": "Compré el billete a última hora y me costó el doble."
+  }
+ },
+ {
+  "level": "B2",
+  "expression": "deambular",
+  "sentences": [
+   {
+    "sentence": "Pasamos la tarde ___ por el casco antiguo.",
+    "answer": "deambulando",
+    "accepted_answers": [
+     "deambulando",
+     "vagando",
+     "vagabundeando",
+     "callejeando"
+    ],
+    "translation": "우리는 구시가지를 정처 없이 거닐며 오후를 보냈어요."
+   },
+   {
+    "sentence": "Me encanta ___ por los mercados sin comprar nada.",
+    "answer": "deambular",
+    "accepted_answers": [
+     "deambular",
+     "vagar",
+     "vagabundear"
+    ],
+    "translation": "저는 아무것도 사지 않고 시장을 정처 없이 거니는 걸 아주 좋아해요."
+   },
+   {
+    "sentence": "Después de ___ durante horas, dimos por casualidad con un café encantador.",
+    "answer": "deambular",
+    "accepted_answers": [
+     "deambular",
+     "vagar",
+     "vagabundear",
+     "callejear"
+    ],
+    "translation": "몇 시간을 정처 없이 거닌 끝에 우리는 우연히 멋진 카페를 발견했어요."
+   },
+   {
+    "sentence": "Los turistas ___ por el puerto a la espera del último barco.",
+    "answer": "deambulaban",
+    "accepted_answers": [
+     "deambulaban",
+     "vagaban"
+    ],
+    "translation": "관광객들은 마지막 배를 기다리며 항구를 정처 없이 거닐고 있었다."
+   },
+   {
+    "sentence": "Un perro abandonado ___ por la estación desde hace días.",
+    "answer": "deambula",
+    "accepted_answers": [
+     "deambula",
+     "vaga",
+     "vagabundea"
+    ],
+    "translation": "버려진 개 한 마리가 며칠째 역을 정처 없이 돌아다니고 있어요."
+   },
+   {
+    "sentence": "No conseguía dormir y ___ por los pasillos del hotel hasta las tres.",
+    "answer": "deambulé",
+    "accepted_answers": [
+     "deambulé",
+     "vagué"
+    ],
+    "translation": "저는 잠이 오지 않아 세 시까지 호텔 복도를 정처 없이 거닐었어요."
+   }
+  ],
+  "compose": {
+   "prompt": "계획 없이 도시를 걸어 다닌 하루를 일기에 쓰는 상황입니다. 'deambular'를 넣어 한 문장을 써 보세요.",
+   "model_answer": "Hoy deambulé por las calles sin mirar el mapa."
+  }
+ },
+ {
+  "level": "B2",
+  "expression": "a orillas de",
+  "sentences": [
+   {
+    "sentence": "Cenamos en un restaurante ___ Sena.",
+    "answer": "a orillas del",
+    "accepted_answers": [
+     "a orillas del",
+     "a la orilla del",
+     "en la orilla del",
+     "junto al"
+    ],
+    "translation": "우리는 센강 변에 있는 식당에서 저녁을 먹었어요."
+   },
+   {
+    "sentence": "El pueblo creció ___ un lago rodeado de montañas.",
+    "answer": "a orillas de",
+    "accepted_answers": [
+     "a orillas de",
+     "a la orilla de",
+     "en la orilla de",
+     "junto a"
+    ],
+    "translation": "그 마을은 산으로 둘러싸인 호숫가에서 성장했다."
+   },
+   {
+    "sentence": "Acampamos ___ una laguna donde no había nadie más.",
+    "answer": "a orillas de",
+    "accepted_answers": [
+     "a orillas de",
+     "a la orilla de",
+     "en la orilla de",
+     "junto a"
+    ],
+    "translation": "우리는 우리 말고는 아무도 없는 작은 호숫가에서 야영했어요."
+   },
+   {
+    "sentence": "¿Te imaginas tener una casa ___ Mediterráneo?",
+    "answer": "a orillas del",
+    "accepted_answers": [
+     "a orillas del",
+     "a la orilla del",
+     "en la orilla del",
+     "junto al"
+    ],
+    "translation": "지중해 바닷가에 집이 있다고 상상해 볼래?"
+   },
+   {
+    "sentence": "Las primeras fábricas se construyeron ___ este río.",
+    "answer": "a orillas de",
+    "accepted_answers": [
+     "a orillas de",
+     "a la orilla de",
+     "en la orilla de",
+     "junto a"
+    ],
+    "translation": "최초의 공장들은 이 강변에 세워졌다."
+   },
+   {
+    "sentence": "Todos los domingos salen a correr ___ Guadalquivir.",
+    "answer": "a orillas del",
+    "accepted_answers": [
+     "a orillas del",
+     "a la orilla del",
+     "en la orilla del",
+     "junto al"
+    ],
+    "translation": "그들은 일요일마다 과달키비르강 변으로 달리기를 하러 나가요."
+   }
+  ],
+  "compose": {
+   "prompt": "친구에게 강가에 있는 숙소를 예약했다고 알려 주는 상황입니다. 'a orillas de'를 넣어 한 문장을 써 보세요.",
+   "model_answer": "He reservado una cabaña a orillas de un río precioso."
+  }
+ },
+ {
+  "level": "B2",
+  "expression": "huésped",
+  "sentences": [
+   {
+    "sentence": "Los ___ deben dejar la habitación antes de las doce.",
+    "answer": "huéspedes",
+    "accepted_answers": [
+     "huéspedes",
+     "clientes"
+    ],
+    "translation": "투숙객은 12시 전에 객실을 비워 주셔야 합니다."
+   },
+   {
+    "sentence": "Un ___ se quejó del ruido de la habitación de al lado.",
+    "answer": "huésped",
+    "accepted_answers": [
+     "huésped",
+     "cliente"
+    ],
+    "translation": "한 투숙객이 옆방 소음 때문에 항의했어요."
+   },
+   {
+    "sentence": "El gimnasio del hotel es de uso exclusivo para ___.",
+    "answer": "huéspedes",
+    "accepted_answers": [
+     "huéspedes",
+     "clientes"
+    ],
+    "translation": "호텔 헬스장은 투숙객 전용입니다."
+   },
+   {
+    "sentence": "¿Es usted ___ del hotel o ha venido solo a cenar?",
+    "answer": "huésped",
+    "accepted_answers": [
+     "huésped",
+     "cliente"
+    ],
+    "translation": "저희 호텔 투숙객이신가요, 아니면 저녁 식사만 하러 오셨나요?"
+   },
+   {
+    "sentence": "La dueña de la pensión trata a cada ___ como si fuera de la familia.",
+    "answer": "huésped",
+    "accepted_answers": [
+     "huésped",
+     "cliente"
+    ],
+    "translation": "그 민박 주인은 투숙객 한 명 한 명을 가족처럼 대해요."
+   },
+   {
+    "sentence": "Aquella noche, el único ___ del viejo hotel oyó pasos en el pasillo.",
+    "answer": "huésped",
+    "accepted_answers": [
+     "huésped",
+     "cliente"
+    ],
+    "translation": "그날 밤 낡은 호텔의 유일한 투숙객은 복도에서 발소리를 들었다."
+   }
+  ],
+  "compose": {
+   "prompt": "호텔 직원에게 투숙객이 주차장을 무료로 쓸 수 있는지 묻는 상황입니다. 'huésped'를 넣어 한 문장을 써 보세요.",
+   "model_answer": "¿El aparcamiento es gratuito para los huéspedes?"
+  }
+ },
+ {
+  "level": "B2",
+  "expression": "accidentado",
+  "sentences": [
+   {
+    "sentence": "El terreno es tan ___ que solo se puede subir a pie.",
+    "answer": "accidentado",
+    "accepted_answers": [
+     "accidentado",
+     "abrupto",
+     "escarpado",
+     "escabroso"
+    ],
+    "translation": "지형이 너무 험해서 걸어서만 올라갈 수 있어요."
+   },
+   {
+    "sentence": "Eligieron el sendero menos ___ porque iban con niños.",
+    "answer": "accidentado",
+    "accepted_answers": [
+     "accidentado",
+     "abrupto",
+     "escarpado",
+     "escabroso"
+    ],
+    "translation": "그들은 아이들과 함께 가느라 가장 험하지 않은 오솔길을 골랐어요."
+   },
+   {
+    "sentence": "La costa norte, ___ y salvaje, atrae a muchos fotógrafos.",
+    "answer": "accidentada",
+    "accepted_answers": [
+     "accidentada",
+     "abrupta",
+     "escarpada"
+    ],
+    "translation": "험하고 야생 그대로인 북쪽 해안은 많은 사진작가를 끌어들여요."
+   },
+   {
+    "sentence": "El relieve ___ del país dificulta la construcción de vías de tren.",
+    "answer": "accidentado",
+    "accepted_answers": [
+     "accidentado",
+     "abrupto",
+     "escarpado"
+    ],
+    "translation": "그 나라의 험한 지형은 철로 건설을 어렵게 한다."
+   },
+   {
+    "sentence": "¿Se puede recorrer en bicicleta una zona tan ___?",
+    "answer": "accidentada",
+    "accepted_answers": [
+     "accidentada",
+     "abrupta",
+     "escarpada",
+     "escabrosa"
+    ],
+    "translation": "그렇게 험한 지역을 자전거로 돌아볼 수 있나요?"
+   },
+   {
+    "sentence": "Cruzamos a caballo una sierra ___, llena de rocas y barrancos.",
+    "answer": "accidentada",
+    "accepted_answers": [
+     "accidentada",
+     "abrupta",
+     "escarpada",
+     "escabrosa"
+    ],
+    "translation": "우리는 바위와 협곡이 가득한 험한 산악 지대를 말을 타고 가로질렀어요."
+   }
+  ],
+  "compose": {
+   "prompt": "등산을 하려는 여행객에게 튼튼한 신발을 신으라고 조언하는 상황입니다. 'accidentado'를 넣어 한 문장을 써 보세요.",
+   "model_answer": "El camino es muy accidentado, lleve botas de montaña."
+  }
+ },
+ {
+  "level": "B2",
+  "expression": "degustar",
+  "sentences": [
+   {
+    "sentence": "En la bodega pudimos ___ cuatro vinos de la región.",
+    "answer": "degustar",
+    "accepted_answers": [
+     "degustar",
+     "catar",
+     "probar"
+    ],
+    "translation": "와이너리에서 우리는 그 지역 와인 네 가지를 맛볼 수 있었어요."
+   },
+   {
+    "sentence": "La ruta permite ___ los platos típicos de cada pueblo.",
+    "answer": "degustar",
+    "accepted_answers": [
+     "degustar",
+     "probar",
+     "saborear"
+    ],
+    "translation": "이 코스에서는 마을마다 대표 요리를 맛볼 수 있습니다."
+   },
+   {
+    "sentence": "Cierra los ojos y ___ el chocolate despacio.",
+    "answer": "degusta",
+    "accepted_answers": [
+     "degusta",
+     "saborea",
+     "paladea"
+    ],
+    "translation": "눈을 감고 초콜릿을 천천히 음미해 봐."
+   },
+   {
+    "sentence": "Los visitantes ___ quesos artesanales mientras escuchan al productor.",
+    "answer": "degustan",
+    "accepted_answers": [
+     "degustan",
+     "prueban",
+     "saborean"
+    ],
+    "translation": "방문객들은 생산자의 설명을 들으며 수제 치즈를 맛봐요."
+   },
+   {
+    "sentence": "El jurado ___ más de treinta postres antes de elegir al ganador.",
+    "answer": "degustó",
+    "accepted_answers": [
+     "degustó",
+     "probó",
+     "cató",
+     "saboreó"
+    ],
+    "translation": "심사위원단은 우승자를 뽑기 전에 서른 가지가 넘는 디저트를 맛보았다."
+   },
+   {
+    "sentence": "Quien visita este puerto no se va sin ___ el pescado a la brasa.",
+    "answer": "degustar",
+    "accepted_answers": [
+     "degustar",
+     "probar",
+     "saborear"
+    ],
+    "translation": "이 항구를 찾는 사람은 숯불 생선구이를 맛보지 않고는 떠나지 않아요."
+   }
+  ],
+  "compose": {
+   "prompt": "여행 블로그에 시장에서 여러 음식을 맛본 경험을 쓰는 상황입니다. 'degustar'를 넣어 한 문장을 써 보세요.",
+   "model_answer": "En el mercado se pueden degustar quesos y aceites de la zona."
+  }
+ },
+ {
+  "level": "B2",
+  "expression": "de paso",
+  "sentences": [
+   {
+    "sentence": "Solo estamos ___: mañana seguimos hacia Portugal.",
+    "answer": "de paso",
+    "accepted_answers": [
+     "de paso"
+    ],
+    "translation": "저희는 지나는 길에 들렀을 뿐이에요. 내일 포르투갈로 계속 가요."
+   },
+   {
+    "sentence": "No conozco bien Zaragoza, solo he estado ___.",
+    "answer": "de paso",
+    "accepted_answers": [
+     "de paso"
+    ],
+    "translation": "사라고사는 잘 몰라요. 지나는 길에 들러 봤을 뿐이에요."
+   },
+   {
+    "sentence": "Voy a la oficina de correos y, ___, compraré fruta en el mercado.",
+    "answer": "de paso",
+    "accepted_answers": [
+     "de paso",
+     "de camino"
+    ],
+    "translation": "저는 우체국에 가는데, 가는 김에 시장에서 과일도 살 거예요."
+   },
+   {
+    "sentence": "Fuimos a ver la catedral y, ___, subimos a la torre.",
+    "answer": "de paso",
+    "accepted_answers": [
+     "de paso"
+    ],
+    "translation": "우리는 대성당을 보러 간 김에 탑에도 올라갔어요."
+   },
+   {
+    "sentence": "Es un hostal para gente ___: casi nadie se queda más de una noche.",
+    "answer": "de paso",
+    "accepted_answers": [
+     "de paso"
+    ],
+    "translation": "지나는 길에 들르는 사람들을 위한 숙소라서 하룻밤 넘게 묵는 사람은 거의 없어요."
+   },
+   {
+    "sentence": "Si vas a la cocina, ¿me traes ___ un vaso de agua?",
+    "answer": "de paso",
+    "accepted_answers": [
+     "de paso"
+    ],
+    "translation": "부엌에 가는 김에 물 한 잔 가져다줄래?"
+   }
+  ],
+  "compose": {
+   "prompt": "작은 마을에서 만난 주민에게 오래 머물지 않는다고 말하는 상황입니다. 'de paso'를 넣어 한 문장을 써 보세요.",
+   "model_answer": "Estoy de paso, mañana tomo el autobús a la costa."
+  }
+ },
+ {
+  "level": "B2",
+  "expression": "mirador",
+  "sentences": [
+   {
+    "sentence": "Subimos al ___ justo a tiempo para ver la puesta de sol.",
+    "answer": "mirador",
+    "accepted_answers": [
+     "mirador"
+    ],
+    "translation": "우리는 해 지는 모습을 볼 수 있게 딱 맞춰 전망대에 올라갔어요."
+   },
+   {
+    "sentence": "¿Se puede llegar al ___ en coche o hay que caminar?",
+    "answer": "mirador",
+    "accepted_answers": [
+     "mirador"
+    ],
+    "translation": "전망대까지 차로 갈 수 있나요, 아니면 걸어가야 하나요?"
+   },
+   {
+    "sentence": "La carretera tiene varios ___ donde parar a contemplar el cañón.",
+    "answer": "miradores",
+    "accepted_answers": [
+     "miradores"
+    ],
+    "translation": "그 도로에는 멈춰서 협곡을 감상할 수 있는 전망대가 여러 곳 있어요."
+   },
+   {
+    "sentence": "Han cerrado el ___ porque la barandilla está en mal estado.",
+    "answer": "mirador",
+    "accepted_answers": [
+     "mirador"
+    ],
+    "translation": "난간 상태가 나빠서 전망대가 폐쇄됐어요."
+   },
+   {
+    "sentence": "Desde el ___ se distinguen los barcos que entran en la bahía.",
+    "answer": "mirador",
+    "accepted_answers": [
+     "mirador"
+    ],
+    "translation": "전망대에서는 만으로 들어오는 배들이 보여요."
+   },
+   {
+    "sentence": "Le pidió matrimonio en un ___, con toda la ciudad a sus pies.",
+    "answer": "mirador",
+    "accepted_answers": [
+     "mirador"
+    ],
+    "translation": "그는 온 도시가 발아래 펼쳐진 전망대에서 청혼했어요."
+   }
+  ],
+  "compose": {
+   "prompt": "친구에게 도시 야경을 보기 좋은 곳을 추천하는 상황입니다. 'mirador'를 넣어 한 문장을 써 보세요.",
+   "model_answer": "Desde el mirador hay una vista preciosa de la ciudad de noche."
+  }
+ },
+ {
+  "level": "B2",
+  "expression": "inhóspito",
+  "sentences": [
+   {
+    "sentence": "Cruzaron un desierto ___ con muy poca agua.",
+    "answer": "inhóspito",
+    "accepted_answers": [
+     "inhóspito",
+     "desolado",
+     "hostil"
+    ],
+    "translation": "그들은 아주 적은 물만 가지고 황량한 사막을 건넜다."
+   },
+   {
+    "sentence": "Casi nadie vive en esta región ___, donde apenas llueve.",
+    "answer": "inhóspita",
+    "accepted_answers": [
+     "inhóspita",
+     "desolada",
+     "hostil"
+    ],
+    "translation": "비가 거의 오지 않는 이 황량한 지역에는 사람이 거의 살지 않아요."
+   },
+   {
+    "sentence": "De noche, la estación vacía resultaba fría e ___.",
+    "answer": "inhóspita",
+    "accepted_answers": [
+     "inhóspita"
+    ],
+    "translation": "밤이면 텅 빈 역은 춥고 황량했어요."
+   },
+   {
+    "sentence": "Algunas plantas logran crecer incluso en los lugares más ___.",
+    "answer": "inhóspitos",
+    "accepted_answers": [
+     "inhóspitos",
+     "hostiles",
+     "desolados"
+    ],
+    "translation": "어떤 식물들은 가장 황량한 곳에서도 자라나요."
+   },
+   {
+    "sentence": "¿A quién se le ocurriría construir un monasterio en un lugar tan ___?",
+    "answer": "inhóspito",
+    "accepted_answers": [
+     "inhóspito",
+     "desolado",
+     "hostil"
+    ],
+    "translation": "이렇게 황량한 곳에 수도원을 지을 생각을 누가 했을까요?"
+   },
+   {
+    "sentence": "El clima ___ de la Antártida pone a prueba a los científicos.",
+    "answer": "inhóspito",
+    "accepted_answers": [
+     "inhóspito",
+     "hostil"
+    ],
+    "translation": "사람이 지내기 힘든 남극의 기후는 과학자들을 시험한다."
+   }
+  ],
+  "compose": {
+   "prompt": "다큐멘터리에서 본 추운 섬을 친구에게 설명하는 상황입니다. 'inhóspito'를 넣어 한 문장을 써 보세요.",
+   "model_answer": "Es una isla inhóspita donde solo viven aves marinas."
+  }
+ },
+ {
+  "level": "B2",
+  "expression": "adentrarse",
+  "sentences": [
+   {
+    "sentence": "No conviene ___ en la selva sin un guía local.",
+    "answer": "adentrarse",
+    "accepted_answers": [
+     "adentrarse",
+     "internarse",
+     "meterse"
+    ],
+    "translation": "현지 가이드 없이 정글에 깊숙이 들어가지 않는 게 좋아요."
+   },
+   {
+    "sentence": "Si ___ en el barrio árabe, encontrarás talleres de artesanos.",
+    "answer": "te adentras",
+    "accepted_answers": [
+     "te adentras",
+     "te internas",
+     "te metes"
+    ],
+    "translation": "아랍인 지구로 깊숙이 들어가면 장인들의 공방을 발견하게 될 거야."
+   },
+   {
+    "sentence": "Los espeleólogos ___ en la cueva con linternas.",
+    "answer": "se adentraron",
+    "accepted_answers": [
+     "se adentraron",
+     "se internaron",
+     "se metieron"
+    ],
+    "translation": "동굴 탐험가들은 손전등을 들고 동굴 깊숙이 들어갔다."
+   },
+   {
+    "sentence": "A medida que ___ en el valle, el aire se volvía más frío.",
+    "answer": "nos adentrábamos",
+    "accepted_answers": [
+     "nos adentrábamos",
+     "nos internábamos",
+     "nos metíamos"
+    ],
+    "translation": "우리가 계곡 깊숙이 들어갈수록 공기가 더 차가워졌어요."
+   },
+   {
+    "sentence": "El sendero ___ en el bosque y desaparece entre los árboles.",
+    "answer": "se adentra",
+    "accepted_answers": [
+     "se adentra",
+     "se interna",
+     "se mete"
+    ],
+    "translation": "오솔길은 숲속 깊숙이 들어가 나무들 사이로 사라져요."
+   },
+   {
+    "sentence": "En su última novela, la autora ___ en la mente de un asesino.",
+    "answer": "se adentra",
+    "accepted_answers": [
+     "se adentra",
+     "se mete",
+     "se sumerge"
+    ],
+    "translation": "최신 소설에서 작가는 살인자의 마음속으로 깊숙이 들어간다."
+   }
+  ],
+  "compose": {
+   "prompt": "국립공원 직원이 방문객에게 혼자 숲에 깊이 들어가지 말라고 경고하는 상황입니다. 'adentrarse'를 넣어 한 문장을 써 보세요.",
+   "model_answer": "Es peligroso adentrarse en el bosque al anochecer."
+  }
+ },
+ {
+  "level": "B2",
+  "expression": "a la intemperie",
+  "sentences": [
+   {
+    "sentence": "Perdieron el último autobús y pasaron la noche ___.",
+    "answer": "a la intemperie",
+    "accepted_answers": [
+     "a la intemperie",
+     "al raso",
+     "al aire libre"
+    ],
+    "translation": "그들은 버스 막차를 놓치고 한데에서 밤을 보냈어요."
+   },
+   {
+    "sentence": "No dejes las bicicletas ___, que se oxidan.",
+    "answer": "a la intemperie",
+    "accepted_answers": [
+     "a la intemperie",
+     "al aire libre"
+    ],
+    "translation": "자전거를 지붕 없는 곳에 두지 마. 녹슬어."
+   },
+   {
+    "sentence": "Dormir ___ en enero es una locura, aunque lleves un buen saco.",
+    "answer": "a la intemperie",
+    "accepted_answers": [
+     "a la intemperie",
+     "al raso",
+     "al aire libre"
+    ],
+    "translation": "좋은 침낭이 있더라도 1월에 한데에서 자는 건 미친 짓이야."
+   },
+   {
+    "sentence": "Las estatuas se han deteriorado tras siglos ___.",
+    "answer": "a la intemperie",
+    "accepted_answers": [
+     "a la intemperie",
+     "al aire libre"
+    ],
+    "translation": "그 조각상들은 수백 년 동안 지붕 없는 곳에 있으면서 손상됐어요."
+   },
+   {
+    "sentence": "Cientos de familias quedaron ___ después del terremoto.",
+    "answer": "a la intemperie",
+    "accepted_answers": [
+     "a la intemperie"
+    ],
+    "translation": "지진 뒤에 수백 가구가 한데에 나앉게 되었다."
+   },
+   {
+    "sentence": "¿Cómo aguantan los pastores tantas horas ___ en pleno invierno?",
+    "answer": "a la intemperie",
+    "accepted_answers": [
+     "a la intemperie",
+     "al aire libre"
+    ],
+    "translation": "한겨울에 목동들은 어떻게 그렇게 오랜 시간을 한데에서 버티나요?"
+   }
+  ],
+  "compose": {
+   "prompt": "캠핑장에 자리가 없어 텐트 없이 밖에서 잔 일을 이야기하는 상황입니다. 'a la intemperie'를 넣어 한 문장을 써 보세요.",
+   "model_answer": "Tuvimos que dormir a la intemperie y pasamos mucho frío."
+  }
+ },
+ {
+  "level": "B2",
+  "expression": "travesía",
+  "sentences": [
+   {
+    "sentence": "La ___ en ferry hasta la isla dura seis horas.",
+    "answer": "travesía",
+    "accepted_answers": [
+     "travesía"
+    ],
+    "translation": "페리를 타고 그 섬까지 항해하는 데는 여섯 시간이 걸려요."
+   },
+   {
+    "sentence": "Durante la ___ vimos delfines saltando junto al barco.",
+    "answer": "travesía",
+    "accepted_answers": [
+     "travesía",
+     "navegación"
+    ],
+    "translation": "항해하는 동안 우리는 배 옆에서 뛰어오르는 돌고래들을 봤어요."
+   },
+   {
+    "sentence": "El velero completó la ___ del Atlántico en veinte días.",
+    "answer": "travesía",
+    "accepted_answers": [
+     "travesía"
+    ],
+    "translation": "그 요트는 20일 만에 대서양 횡단을 마쳤다."
+   },
+   {
+    "sentence": "Prepararon durante meses la ___ del desierto en camello.",
+    "answer": "travesía",
+    "accepted_answers": [
+     "travesía"
+    ],
+    "translation": "그들은 낙타를 타고 하는 사막 횡단을 몇 달 동안 준비했어요."
+   },
+   {
+    "sentence": "¿No te da miedo hacer una ___ tan larga en un barco tan pequeño?",
+    "answer": "travesía",
+    "accepted_answers": [
+     "travesía"
+    ],
+    "translation": "그렇게 작은 배로 그렇게 긴 항해를 하는 게 무섭지 않아?"
+   },
+   {
+    "sentence": "Muchos marineros enfermaban en aquellas largas ___ sin fruta ni verdura.",
+    "answer": "travesías",
+    "accepted_answers": [
+     "travesías"
+    ],
+    "translation": "과일도 채소도 없는 그 긴 항해에서 많은 선원이 병에 걸렸다."
+   }
+  ],
+  "compose": {
+   "prompt": "배로 바다를 건넌 경험을 친구에게 이야기하는 상황입니다. 'travesía'를 넣어 한 문장을 써 보세요.",
+   "model_answer": "La travesía fue dura porque había muchas olas."
+  }
+ },
+ {
+  "level": "B2",
+  "expression": "tomarse un respiro",
+  "sentences": [
+   {
+    "sentence": "Después de tres museos seguidos, ___ en una cafetería.",
+    "answer": "nos tomamos un respiro",
+    "accepted_answers": [
+     "nos tomamos un respiro",
+     "nos dimos un respiro",
+     "nos tomamos un descanso"
+    ],
+    "translation": "박물관 세 곳을 연달아 본 뒤 우리는 카페에서 한숨 돌렸어요."
+   },
+   {
+    "sentence": "Llevas todo el día conduciendo; deberías ___.",
+    "answer": "tomarte un respiro",
+    "accepted_answers": [
+     "tomarte un respiro",
+     "darte un respiro",
+     "tomarte un descanso"
+    ],
+    "translation": "너 하루 종일 운전했잖아. 한숨 돌리는 게 좋겠어."
+   },
+   {
+    "sentence": "Siéntate a la sombra y ___, aún queda mucho camino.",
+    "answer": "tómate un respiro",
+    "accepted_answers": [
+     "tómate un respiro",
+     "date un respiro",
+     "tómate un descanso"
+    ],
+    "translation": "그늘에 앉아서 한숨 돌려. 아직 갈 길이 멀어."
+   },
+   {
+    "sentence": "Aprovecharon la escala en Panamá para ___ y estirar las piernas.",
+    "answer": "tomarse un respiro",
+    "accepted_answers": [
+     "tomarse un respiro",
+     "darse un respiro",
+     "tomarse un descanso"
+    ],
+    "translation": "그들은 파나마를 경유하는 틈을 타 한숨 돌리고 다리를 쭉 폈어요."
+   },
+   {
+    "sentence": "No he parado en toda la semana; necesito ___.",
+    "answer": "tomarme un respiro",
+    "accepted_answers": [
+     "tomarme un respiro",
+     "darme un respiro",
+     "tomarme un descanso"
+    ],
+    "translation": "일주일 내내 쉬지를 못했어요. 한숨 돌려야겠어요."
+   },
+   {
+    "sentence": "Los ciclistas ___ antes de afrontar la última subida.",
+    "answer": "se tomaron un respiro",
+    "accepted_answers": [
+     "se tomaron un respiro",
+     "se dieron un respiro",
+     "se tomaron un descanso"
+    ],
+    "translation": "자전거 선수들은 마지막 오르막에 도전하기 전에 한숨 돌렸다."
+   }
+  ],
+  "compose": {
+   "prompt": "하루 종일 관광하느라 지친 친구에게 잠깐 쉬자고 하는 상황입니다. 'tomarse un respiro'를 넣어 한 문장을 써 보세요.",
+   "model_answer": "¿Nos tomamos un respiro en ese parque?"
+  }
+ }
+]

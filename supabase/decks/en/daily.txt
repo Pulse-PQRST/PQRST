@@ -1,0 +1,125 @@
+# 영어 일상 회화 덱. 형식: 품사|표현|뜻  (품사 n 명사 v 동사 a 형용사 r 부사 c 접속사 p 어구 i 숙어)
+## A1
+p|nice to meet you|만나서 반갑습니다
+n|dinner|저녁 식사
+v|cook|요리하다
+a|thirsty|목마른
+p|how much|(값이) 얼마
+n|kitchen|부엌
+p|see you later|나중에 봐요
+v|eat|먹다
+a|delicious|맛있는
+n|clothes|옷
+r|usually|보통, 대개
+v|clean|청소하다
+p|take a shower|샤워하다
+n|birthday|생일
+a|happy|행복한, 기쁜
+v|wear|입고 있다, 쓰고 있다
+p|of course|물론
+n|parents|부모님
+v|sleep|자다
+p|go shopping|쇼핑하러 가다
+a|expensive|비싼
+n|umbrella|우산
+v|call|전화하다
+r|often|자주
+p|wake up|잠에서 깨다
+n|bathroom|욕실, 화장실
+v|wash|씻다
+p|take a walk|산책하다
+a|sick|아픈
+p|you're welcome|천만에요
+## A2
+p|hang out with|~와 어울려 놀다
+n|groceries|식료품, 장 본 것
+v|relax|쉬다, 긴장을 풀다
+a|comfortable|편안한
+p|do the dishes|설거지하다
+n|laundry|빨래
+p|eat out|외식하다
+v|share|나누다, 함께 쓰다
+a|worried|걱정하는
+r|already|이미, 벌써
+n|fridge|냉장고
+p|try on|입어 보다, 신어 보다
+v|lend|빌려주다
+a|lonely|외로운
+p|make friends|친구를 사귀다
+n|headache|두통
+a|spicy|매운
+p|feel like|~하고 싶은 기분이 들다
+v|smell|~한 냄새가 나다
+n|recipe|요리법
+p|get dressed|옷을 입다
+a|messy|지저분한
+p|take out the trash|쓰레기를 내다 버리다
+r|almost|거의
+v|feed|먹이를 주다, 먹이다
+n|blanket|담요
+p|get better|(몸이) 나아지다
+a|proud|자랑스러워하는
+p|fall asleep|잠들다
+i|no big deal|별일 아닌 것
+## B1
+p|catch up|(오랜만에 만나) 밀린 이야기를 나누다
+n|errand|볼일, 심부름
+a|exhausted|기진맥진한
+v|apologize|사과하다
+p|drop by|잠깐 들르다
+r|honestly|솔직히
+n|chore|집안일
+p|get rid of|~을 없애다, 버리다
+a|embarrassed|창피한, 당황한
+v|bother|귀찮게 하다, 신경 쓰이게 하다
+p|grab a bite|간단히 먹다
+n|ingredient|(음식) 재료
+a|picky|까다로운, 가리는 것이 많은
+p|be used to|~에 익숙하다
+v|regret|후회하다
+i|cost an arm and a leg|엄청나게 비싸다
+a|annoyed|짜증 난
+p|stay up late|늦게까지 안 자다
+n|appetite|식욕
+v|trust|믿다, 신뢰하다
+p|make up with|~와 화해하다
+r|apparently|듣자 하니, 보아하니
+p|calm down|진정하다
+a|jealous|질투하는, 부러워하는
+v|spill|엎지르다, 쏟다
+p|keep in touch|계속 연락하고 지내다
+a|stuffed|배가 터질 듯이 부른
+p|ask for a favor|부탁을 하다
+i|make yourself at home|내 집처럼 편하게 있다
+p|get over|(병·이별 등을) 이겨 내다
+## B2
+p|take for granted|당연하게 여기다
+a|considerate|배려심 있는
+v|procrastinate|할 일을 미루다
+i|get on one's nerves|~의 신경을 거스르다
+n|acquaintance|(친하지는 않은) 아는 사람
+a|overwhelmed|(일·감정이) 벅차서 어쩔 줄 모르는
+p|cut down on|~을 줄이다
+v|reassure|안심시키다
+n|craving|(음식 등이) 몹시 당김
+i|have a lot on one's plate|할 일이 산더미 같다
+a|stubborn|고집 센
+p|bump into|~와 우연히 마주치다
+v|vent|(화·답답함을) 쏟아 내다, 하소연하다
+r|deliberately|일부러, 고의로
+p|come across as|~라는 인상을 주다
+n|clutter|어수선하게 널린 잡동사니
+a|self-conscious|남의 시선을 의식하는
+i|sleep on it|하룻밤 더 생각해 보다
+v|nag|잔소리하다
+p|open up|속마음을 털어놓다
+a|grumpy|심술이 난, 기분이 언짢은
+i|beat around the bush|말을 빙빙 돌리다
+n|upbringing|가정 교육, 성장 환경
+p|fall out with|~와 사이가 틀어지다
+v|resent|분하게 여기다, 억울해하다
+p|make it up to|~에게 (잘못을) 만회하다
+n|grudge|앙심, 원한
+p|splurge on|~에 큰맘 먹고 돈을 쓰다
+a|down-to-earth|소탈한, 현실적인
+p|wind down|(하루를 마치고) 긴장을 풀다

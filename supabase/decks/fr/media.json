@@ -1,0 +1,7507 @@
+[
+ {
+  "level": "A1",
+  "expression": "film",
+  "sentences": [
+   {
+    "sentence": "On va au cinéma voir un ___.",
+    "answer": "film",
+    "accepted_answers": [
+     "film"
+    ],
+    "translation": "우리는 영화 보러 영화관에 가요."
+   },
+   {
+    "sentence": "C'est un ___ d'horreur ?",
+    "answer": "film",
+    "accepted_answers": [
+     "film"
+    ],
+    "translation": "공포 영화예요?"
+   },
+   {
+    "sentence": "Mon frère aime les ___ d'action.",
+    "answer": "films",
+    "accepted_answers": [
+     "films"
+    ],
+    "translation": "제 남동생은 액션 영화를 좋아해요."
+   },
+   {
+    "sentence": "Ne parle pas pendant le ___ !",
+    "answer": "film",
+    "accepted_answers": [
+     "film"
+    ],
+    "translation": "영화 보는 동안 말하지 마!"
+   },
+   {
+    "sentence": "Ce ___ dure trois heures.",
+    "answer": "film",
+    "accepted_answers": [
+     "film"
+    ],
+    "translation": "이 영화는 세 시간짜리예요."
+   },
+   {
+    "sentence": "Le ___ commence à vingt heures.",
+    "answer": "film",
+    "accepted_answers": [
+     "film"
+    ],
+    "translation": "영화는 저녁 8시에 시작해요."
+   }
+  ],
+  "compose": {
+   "prompt": "친구에게 오늘 저녁에 같이 영화를 보자고 하는 상황입니다. 'film'을 넣어 한 문장을 써 보세요.",
+   "model_answer": "Tu veux regarder un film avec moi ce soir ?"
+  }
+ },
+ {
+  "level": "A1",
+  "expression": "regarder",
+  "sentences": [
+   {
+    "sentence": "Je ___ une série sur mon ordinateur.",
+    "answer": "regarde",
+    "accepted_answers": [
+     "regarde"
+    ],
+    "translation": "저는 컴퓨터로 드라마를 봐요."
+   },
+   {
+    "sentence": "Vous ___ la télévision le soir ?",
+    "answer": "regardez",
+    "accepted_answers": [
+     "regardez"
+    ],
+    "translation": "저녁에 텔레비전을 보세요?"
+   },
+   {
+    "sentence": "___ cette vidéo, elle est drôle !",
+    "answer": "Regarde",
+    "accepted_answers": [
+     "Regarde"
+    ],
+    "translation": "이 영상 봐, 재미있어!"
+   },
+   {
+    "sentence": "Les enfants ___ un dessin animé.",
+    "answer": "regardent",
+    "accepted_answers": [
+     "regardent"
+    ],
+    "translation": "아이들이 만화 영화를 보고 있어요."
+   },
+   {
+    "sentence": "On va ___ le match ensemble.",
+    "answer": "regarder",
+    "accepted_answers": [
+     "regarder",
+     "voir"
+    ],
+    "translation": "우리는 같이 경기를 볼 거예요."
+   },
+   {
+    "sentence": "Hier, j'ai ___ deux épisodes.",
+    "answer": "regardé",
+    "accepted_answers": [
+     "regardé",
+     "vu"
+    ],
+    "translation": "어제 저는 에피소드를 두 개 봤어요."
+   }
+  ],
+  "compose": {
+   "prompt": "토요일 저녁에 보통 무엇을 하는지 말하는 상황입니다. 'regarder'를 넣어 한 문장을 써 보세요.",
+   "model_answer": "Le samedi soir, je regarde un film avec ma famille."
+  }
+ },
+ {
+  "level": "A1",
+  "expression": "à la télé",
+  "sentences": [
+   {
+    "sentence": "On regarde quoi ___ ?",
+    "answer": "à la télé",
+    "accepted_answers": [
+     "à la télé",
+     "à la télévision"
+    ],
+    "translation": "텔레비전에서 뭐 볼까?"
+   },
+   {
+    "sentence": "Mon film préféré passe ___ !",
+    "answer": "à la télé",
+    "accepted_answers": [
+     "à la télé",
+     "à la télévision"
+    ],
+    "translation": "제가 가장 좋아하는 영화가 텔레비전에서 해요!"
+   },
+   {
+    "sentence": "On voit souvent ce chanteur ___.",
+    "answer": "à la télé",
+    "accepted_answers": [
+     "à la télé",
+     "à la télévision"
+    ],
+    "translation": "이 가수는 텔레비전에 자주 나와요."
+   },
+   {
+    "sentence": "Maman, je suis ___ !",
+    "answer": "à la télé",
+    "accepted_answers": [
+     "à la télé",
+     "à la télévision"
+    ],
+    "translation": "엄마, 나 텔레비전에 나와!"
+   },
+   {
+    "sentence": "Tu as vu le match ___ ?",
+    "answer": "à la télé",
+    "accepted_answers": [
+     "à la télé",
+     "à la télévision"
+    ],
+    "translation": "텔레비전에서 경기 봤어?"
+   },
+   {
+    "sentence": "Ma tante travaille ___.",
+    "answer": "à la télé",
+    "accepted_answers": [
+     "à la télé",
+     "à la télévision"
+    ],
+    "translation": "우리 이모는 텔레비전 쪽에서 일해요."
+   }
+  ],
+  "compose": {
+   "prompt": "친구에게 오늘 저녁에 축구 중계가 있다고 알려 주는 상황입니다. 'à la télé'를 넣어 한 문장을 써 보세요.",
+   "model_answer": "Il y a un match de foot à la télé ce soir."
+  }
+ },
+ {
+  "level": "A1",
+  "expression": "chanson",
+  "sentences": [
+   {
+    "sentence": "Elle chante une ___ d'amour.",
+    "answer": "chanson",
+    "accepted_answers": [
+     "chanson"
+    ],
+    "translation": "그녀는 사랑 노래를 불러요."
+   },
+   {
+    "sentence": "Qui chante cette ___ ?",
+    "answer": "chanson",
+    "accepted_answers": [
+     "chanson"
+    ],
+    "translation": "이 노래는 누가 불러요?"
+   },
+   {
+    "sentence": "Je connais les paroles de cette ___.",
+    "answer": "chanson",
+    "accepted_answers": [
+     "chanson"
+    ],
+    "translation": "저는 이 노래의 가사를 알아요."
+   },
+   {
+    "sentence": "Cette ___ passe souvent à la radio.",
+    "answer": "chanson",
+    "accepted_answers": [
+     "chanson",
+     "musique"
+    ],
+    "translation": "이 노래는 라디오에 자주 나와요."
+   },
+   {
+    "sentence": "Il écrit des ___ pour les enfants.",
+    "answer": "chansons",
+    "accepted_answers": [
+     "chansons"
+    ],
+    "translation": "그는 아이들을 위한 노래를 만들어요."
+   },
+   {
+    "sentence": "La dernière ___ de l'album est triste.",
+    "answer": "chanson",
+    "accepted_answers": [
+     "chanson"
+    ],
+    "translation": "앨범의 마지막 노래는 슬퍼요."
+   }
+  ],
+  "compose": {
+   "prompt": "가장 좋아하는 노래를 친구에게 들려주는 상황입니다. 'chanson'을 넣어 한 문장을 써 보세요.",
+   "model_answer": "Écoute, c'est ma chanson préférée !"
+  }
+ },
+ {
+  "level": "A1",
+  "expression": "célèbre",
+  "sentences": [
+   {
+    "sentence": "C'est une actrice très ___.",
+    "answer": "célèbre",
+    "accepted_answers": [
+     "célèbre",
+     "connue"
+    ],
+    "translation": "아주 유명한 여배우예요."
+   },
+   {
+    "sentence": "Mon voisin est un chanteur ___.",
+    "answer": "célèbre",
+    "accepted_answers": [
+     "célèbre",
+     "connu"
+    ],
+    "translation": "제 이웃은 유명한 가수예요."
+   },
+   {
+    "sentence": "Tu veux devenir ___ ?",
+    "answer": "célèbre",
+    "accepted_answers": [
+     "célèbre",
+     "connu",
+     "connue"
+    ],
+    "translation": "너는 유명해지고 싶어?"
+   },
+   {
+    "sentence": "Cette ville est ___ pour ses musées.",
+    "answer": "célèbre",
+    "accepted_answers": [
+     "célèbre",
+     "connue",
+     "réputée"
+    ],
+    "translation": "이 도시는 박물관으로 유명해요."
+   },
+   {
+    "sentence": "Ce tableau est ___ dans le monde entier.",
+    "answer": "célèbre",
+    "accepted_answers": [
+     "célèbre",
+     "connu"
+    ],
+    "translation": "이 그림은 전 세계에서 유명해요."
+   },
+   {
+    "sentence": "Elle est ___ grâce à ce film.",
+    "answer": "célèbre",
+    "accepted_answers": [
+     "célèbre",
+     "connue"
+    ],
+    "translation": "이 영화 덕분에 그녀는 유명해요."
+   }
+  ],
+  "compose": {
+   "prompt": "길에서 본 사람이 유명한 배우라고 친구에게 알려 주는 상황입니다. 'célèbre'를 넣어 한 문장을 써 보세요.",
+   "model_answer": "Regarde cet homme, c'est un acteur célèbre !"
+  }
+ },
+ {
+  "level": "A1",
+  "expression": "écouter",
+  "sentences": [
+   {
+    "sentence": "J'___ de la musique dans le bus.",
+    "answer": "écoute",
+    "accepted_answers": [
+     "écoute"
+    ],
+    "translation": "저는 버스에서 음악을 들어요."
+   },
+   {
+    "sentence": "Ma mère ___ la radio le matin.",
+    "answer": "écoute",
+    "accepted_answers": [
+     "écoute"
+    ],
+    "translation": "어머니는 아침에 라디오를 들으세요."
+   },
+   {
+    "sentence": "___ bien cette chanson !",
+    "answer": "Écoutez",
+    "accepted_answers": [
+     "Écoutez"
+    ],
+    "translation": "이 노래를 잘 들어 보세요!"
+   },
+   {
+    "sentence": "Tu ___ quel podcast en ce moment ?",
+    "answer": "écoutes",
+    "accepted_answers": [
+     "écoutes"
+    ],
+    "translation": "요즘 어떤 팟캐스트 들어?"
+   },
+   {
+    "sentence": "Nous avons ___ son nouvel album.",
+    "answer": "écouté",
+    "accepted_answers": [
+     "écouté"
+    ],
+    "translation": "우리는 그의 새 앨범을 들었어요."
+   },
+   {
+    "sentence": "Les enfants n'___ pas le professeur.",
+    "answer": "écoutent",
+    "accepted_answers": [
+     "écoutent"
+    ],
+    "translation": "아이들이 선생님 말씀을 안 들어요."
+   }
+  ],
+  "compose": {
+   "prompt": "지하철에서 무엇을 듣는지 묻는 친구에게 대답하는 상황입니다. 'écouter'를 넣어 한 문장을 써 보세요.",
+   "model_answer": "Dans le métro, j'écoute des chansons françaises."
+  }
+ },
+ {
+  "level": "A1",
+  "expression": "histoire",
+  "sentences": [
+   {
+    "sentence": "Papa, lis-moi une ___ !",
+    "answer": "histoire",
+    "accepted_answers": [
+     "histoire"
+    ],
+    "translation": "아빠, 이야기 하나 읽어 줘!"
+   },
+   {
+    "sentence": "C'est l'___ d'un petit chien.",
+    "answer": "histoire",
+    "accepted_answers": [
+     "histoire"
+    ],
+    "translation": "작은 개의 이야기예요."
+   },
+   {
+    "sentence": "Tu connais l'___ de Cendrillon ?",
+    "answer": "histoire",
+    "accepted_answers": [
+     "histoire"
+    ],
+    "translation": "신데렐라 이야기 알아?"
+   },
+   {
+    "sentence": "Cette ___ est vraie ?",
+    "answer": "histoire",
+    "accepted_answers": [
+     "histoire"
+    ],
+    "translation": "이 이야기는 진짜예요?"
+   },
+   {
+    "sentence": "J'aime l'___, mais pas les acteurs.",
+    "answer": "histoire",
+    "accepted_answers": [
+     "histoire",
+     "intrigue"
+    ],
+    "translation": "이야기는 마음에 드는데 배우들은 별로예요."
+   },
+   {
+    "sentence": "Ce livre raconte dix petites ___.",
+    "answer": "histoires",
+    "accepted_answers": [
+     "histoires"
+    ],
+    "translation": "이 책은 짧은 이야기 열 편을 들려줘요."
+   }
+  ],
+  "compose": {
+   "prompt": "요즘 읽는 책이 무슨 내용인지 말하는 상황입니다. 'histoire'를 넣어 한 문장을 써 보세요.",
+   "model_answer": "C'est l'histoire d'une fille et de son chat."
+  }
+ },
+ {
+  "level": "A1",
+  "expression": "tout le monde",
+  "sentences": [
+   {
+    "sentence": "___ connaît cet acteur.",
+    "answer": "Tout le monde",
+    "accepted_answers": [
+     "Tout le monde"
+    ],
+    "translation": "이 배우는 모두가 알아요."
+   },
+   {
+    "sentence": "Est-ce que ___ est prêt ?",
+    "answer": "tout le monde",
+    "accepted_answers": [
+     "tout le monde"
+    ],
+    "translation": "모두 준비됐어요?"
+   },
+   {
+    "sentence": "Bonjour ___, bienvenue sur ma chaîne !",
+    "answer": "tout le monde",
+    "accepted_answers": [
+     "tout le monde",
+     "à tous"
+    ],
+    "translation": "모두 안녕하세요, 제 채널에 오신 걸 환영해요!"
+   },
+   {
+    "sentence": "Il danse devant ___.",
+    "answer": "tout le monde",
+    "accepted_answers": [
+     "tout le monde"
+    ],
+    "translation": "그는 모두 앞에서 춤을 춰요."
+   },
+   {
+    "sentence": "___ a aimé la fin.",
+    "answer": "Tout le monde",
+    "accepted_answers": [
+     "Tout le monde"
+    ],
+    "translation": "모든 사람이 결말을 좋아했어요."
+   },
+   {
+    "sentence": "Elle est gentille avec ___.",
+    "answer": "tout le monde",
+    "accepted_answers": [
+     "tout le monde"
+    ],
+    "translation": "그녀는 모두에게 친절해요."
+   }
+  ],
+  "compose": {
+   "prompt": "콘서트에서 관객이 다 같이 노래하는 것을 보고 말하는 상황입니다. 'tout le monde'를 넣어 한 문장을 써 보세요.",
+   "model_answer": "Écoute, tout le monde chante !"
+  }
+ },
+ {
+  "level": "A1",
+  "expression": "chanter",
+  "sentences": [
+   {
+    "sentence": "Elle ___ très bien.",
+    "answer": "chante",
+    "accepted_answers": [
+     "chante"
+    ],
+    "translation": "그녀는 노래를 아주 잘해요."
+   },
+   {
+    "sentence": "Tu ___ sous la douche ?",
+    "answer": "chantes",
+    "accepted_answers": [
+     "chantes"
+    ],
+    "translation": "너는 샤워하면서 노래해?"
+   },
+   {
+    "sentence": "Ne ___ pas, le bébé dort !",
+    "answer": "chante",
+    "accepted_answers": [
+     "chante"
+    ],
+    "translation": "노래하지 마, 아기가 자고 있어!"
+   },
+   {
+    "sentence": "Ce groupe va ___ à la télé.",
+    "answer": "chanter",
+    "accepted_answers": [
+     "chanter"
+    ],
+    "translation": "이 그룹은 텔레비전에서 노래할 거예요."
+   },
+   {
+    "sentence": "Nous ___ en français avec le professeur.",
+    "answer": "chantons",
+    "accepted_answers": [
+     "chantons"
+    ],
+    "translation": "우리는 선생님과 함께 프랑스어로 노래해요."
+   },
+   {
+    "sentence": "Les fans ont ___ avec lui.",
+    "answer": "chanté",
+    "accepted_answers": [
+     "chanté"
+    ],
+    "translation": "팬들이 그와 함께 노래했어요."
+   }
+  ],
+  "compose": {
+   "prompt": "노래방에 가자는 친구에게 노래를 못한다고 말하는 상황입니다. 'chanter'를 넣어 한 문장을 써 보세요.",
+   "model_answer": "Désolé, je chante très mal."
+  }
+ },
+ {
+  "level": "A1",
+  "expression": "photo",
+  "sentences": [
+   {
+    "sentence": "C'est une ___ de mon chat.",
+    "answer": "photo",
+    "accepted_answers": [
+     "photo",
+     "photographie"
+    ],
+    "translation": "제 고양이 사진이에요."
+   },
+   {
+    "sentence": "Je peux prendre une ___ ?",
+    "answer": "photo",
+    "accepted_answers": [
+     "photo",
+     "photographie"
+    ],
+    "translation": "사진 찍어도 돼요?"
+   },
+   {
+    "sentence": "Elle met ses ___ sur Internet.",
+    "answer": "photos",
+    "accepted_answers": [
+     "photos"
+    ],
+    "translation": "그녀는 인터넷에 자기 사진을 올려요."
+   },
+   {
+    "sentence": "Envoie-moi les ___ de la fête !",
+    "answer": "photos",
+    "accepted_answers": [
+     "photos"
+    ],
+    "translation": "파티 사진 보내 줘!"
+   },
+   {
+    "sentence": "Vous êtes belle sur la ___ !",
+    "answer": "photo",
+    "accepted_answers": [
+     "photo"
+    ],
+    "translation": "사진에 예쁘게 나오셨네요!"
+   },
+   {
+    "sentence": "Sur cette ___, l'acteur a dix ans.",
+    "answer": "photo",
+    "accepted_answers": [
+     "photo",
+     "photographie"
+    ],
+    "translation": "이 사진에서 그 배우는 열 살이에요."
+   }
+  ],
+  "compose": {
+   "prompt": "길에서 만난 배우에게 같이 사진을 찍어도 되는지 묻는 상황입니다. 'photo'를 넣어 한 문장을 써 보세요.",
+   "model_answer": "Je peux faire une photo avec vous ?"
+  }
+ },
+ {
+  "level": "A1",
+  "expression": "préféré",
+  "sentences": [
+   {
+    "sentence": "C'est mon film ___.",
+    "answer": "préféré",
+    "accepted_answers": [
+     "préféré",
+     "favori"
+    ],
+    "translation": "제가 가장 좋아하는 영화예요."
+   },
+   {
+    "sentence": "Quelle est ta chanson ___ ?",
+    "answer": "préférée",
+    "accepted_answers": [
+     "préférée",
+     "favorite"
+    ],
+    "translation": "네가 가장 좋아하는 노래는 뭐야?"
+   },
+   {
+    "sentence": "Ce soir, je regarde ma série ___.",
+    "answer": "préférée",
+    "accepted_answers": [
+     "préférée",
+     "favorite"
+    ],
+    "translation": "오늘 저녁에는 제가 가장 좋아하는 드라마를 봐요."
+   },
+   {
+    "sentence": "Mes acteurs ___ sont français.",
+    "answer": "préférés",
+    "accepted_answers": [
+     "préférés",
+     "favoris"
+    ],
+    "translation": "제가 가장 좋아하는 배우들은 프랑스 사람이에요."
+   },
+   {
+    "sentence": "Le bleu est sa couleur ___.",
+    "answer": "préférée",
+    "accepted_answers": [
+     "préférée",
+     "favorite"
+    ],
+    "translation": "파란색은 그가 가장 좋아하는 색이에요."
+   },
+   {
+    "sentence": "Elle mange son gâteau ___.",
+    "answer": "préféré",
+    "accepted_answers": [
+     "préféré",
+     "favori"
+    ],
+    "translation": "그녀는 자기가 가장 좋아하는 케이크를 먹고 있어요."
+   }
+  ],
+  "compose": {
+   "prompt": "친구에게 가장 좋아하는 가수가 누구인지 묻는 상황입니다. 'préféré'를 넣어 한 문장을 써 보세요.",
+   "model_answer": "Qui est ton chanteur préféré ?"
+  }
+ },
+ {
+  "level": "A1",
+  "expression": "c'est parti",
+  "sentences": [
+   {
+    "sentence": "Vous êtes prêts ? ___ !",
+    "answer": "C'est parti",
+    "accepted_answers": [
+     "C'est parti",
+     "On y va",
+     "Allons-y",
+     "On commence"
+    ],
+    "translation": "준비됐어요? 자, 시작해요!"
+   },
+   {
+    "sentence": "Trois, deux, un, ___ !",
+    "answer": "c'est parti",
+    "accepted_answers": [
+     "c'est parti",
+     "on y va",
+     "partez"
+    ],
+    "translation": "셋, 둘, 하나, 시작!"
+   },
+   {
+    "sentence": "___ pour une heure de musique !",
+    "answer": "C'est parti",
+    "accepted_answers": [
+     "C'est parti"
+    ],
+    "translation": "자, 한 시간 동안 음악을 시작합니다!"
+   },
+   {
+    "sentence": "Voici la première question, ___ !",
+    "answer": "c'est parti",
+    "accepted_answers": [
+     "c'est parti",
+     "on y va",
+     "allons-y"
+    ],
+    "translation": "첫 번째 문제입니다. 자, 시작해요!"
+   },
+   {
+    "sentence": "___ pour le grand match !",
+    "answer": "C'est parti",
+    "accepted_answers": [
+     "C'est parti"
+    ],
+    "translation": "자, 빅 매치 시작입니다!"
+   },
+   {
+    "sentence": "Nos vacances commencent aujourd'hui, ___ !",
+    "answer": "c'est parti",
+    "accepted_answers": [
+     "c'est parti",
+     "on y va",
+     "allons-y"
+    ],
+    "translation": "오늘부터 우리 휴가예요. 자, 시작이에요!"
+   }
+  ],
+  "compose": {
+   "prompt": "모두 모인 친구들과 게임을 막 시작하려는 상황입니다. 'c'est parti'를 넣어 한 문장을 써 보세요.",
+   "model_answer": "Tout le monde est là ? C'est parti !"
+  }
+ },
+ {
+  "level": "A1",
+  "expression": "acteur",
+  "sentences": [
+   {
+    "sentence": "Cet ___ joue dans une série.",
+    "answer": "acteur",
+    "accepted_answers": [
+     "acteur"
+    ],
+    "translation": "이 배우는 드라마에 나와요."
+   },
+   {
+    "sentence": "Mon frère veut devenir ___.",
+    "answer": "acteur",
+    "accepted_answers": [
+     "acteur",
+     "comédien"
+    ],
+    "translation": "우리 형은 배우가 되고 싶어 해요."
+   },
+   {
+    "sentence": "Qui est l'___ principal du film ?",
+    "answer": "acteur",
+    "accepted_answers": [
+     "acteur"
+    ],
+    "translation": "영화의 주연 배우는 누구예요?"
+   },
+   {
+    "sentence": "C'est un jeune ___ coréen.",
+    "answer": "acteur",
+    "accepted_answers": [
+     "acteur",
+     "comédien"
+    ],
+    "translation": "젊은 한국 배우예요."
+   },
+   {
+    "sentence": "Les ___ sont sur la scène.",
+    "answer": "acteurs",
+    "accepted_answers": [
+     "acteurs",
+     "comédiens"
+    ],
+    "translation": "배우들이 무대 위에 있어요."
+   },
+   {
+    "sentence": "L'___ parle avec ses fans.",
+    "answer": "acteur",
+    "accepted_answers": [
+     "acteur"
+    ],
+    "translation": "배우가 팬들과 이야기하고 있어요."
+   }
+  ],
+  "compose": {
+   "prompt": "영화를 보다가 옆 사람에게 배우 이름을 묻는 상황입니다. 'acteur'를 넣어 한 문장을 써 보세요.",
+   "model_answer": "Comment s'appelle cet acteur ?"
+  }
+ },
+ {
+  "level": "A1",
+  "expression": "jouer",
+  "sentences": [
+   {
+    "sentence": "Elle ___ dans un nouveau film.",
+    "answer": "joue",
+    "accepted_answers": [
+     "joue",
+     "tourne"
+    ],
+    "translation": "그녀는 새 영화에서 연기해요."
+   },
+   {
+    "sentence": "Tu ___ de la guitare ?",
+    "answer": "joues",
+    "accepted_answers": [
+     "joues"
+    ],
+    "translation": "너 기타 쳐?"
+   },
+   {
+    "sentence": "Cet acteur ___ très mal.",
+    "answer": "joue",
+    "accepted_answers": [
+     "joue"
+    ],
+    "translation": "이 배우는 연기를 정말 못해요."
+   },
+   {
+    "sentence": "Ils vont ___ du piano ce soir.",
+    "answer": "jouer",
+    "accepted_answers": [
+     "jouer"
+    ],
+    "translation": "그들은 오늘 저녁에 피아노를 칠 거예요."
+   },
+   {
+    "sentence": "Vous ___ d'un instrument ?",
+    "answer": "jouez",
+    "accepted_answers": [
+     "jouez"
+    ],
+    "translation": "악기를 연주하세요?"
+   },
+   {
+    "sentence": "Il a ___ le rôle du roi.",
+    "answer": "joué",
+    "accepted_answers": [
+     "joué",
+     "interprété"
+    ],
+    "translation": "그는 왕 역할을 연기했어요."
+   }
+  ],
+  "compose": {
+   "prompt": "피아노를 배운 지 얼마나 되었는지 말하는 상황입니다. 'jouer'를 넣어 한 문장을 써 보세요.",
+   "model_answer": "Je joue du piano depuis deux ans."
+  }
+ },
+ {
+  "level": "A1",
+  "expression": "triste",
+  "sentences": [
+   {
+    "sentence": "C'est une chanson ___.",
+    "answer": "triste",
+    "accepted_answers": [
+     "triste"
+    ],
+    "translation": "슬픈 노래예요."
+   },
+   {
+    "sentence": "Pourquoi tu es ___ ?",
+    "answer": "triste",
+    "accepted_answers": [
+     "triste"
+    ],
+    "translation": "왜 슬퍼?"
+   },
+   {
+    "sentence": "La fin du film est très ___.",
+    "answer": "triste",
+    "accepted_answers": [
+     "triste"
+    ],
+    "translation": "영화의 결말이 아주 슬퍼요."
+   },
+   {
+    "sentence": "Je suis ___ quand il pleut.",
+    "answer": "triste",
+    "accepted_answers": [
+     "triste"
+    ],
+    "translation": "저는 비가 오면 슬퍼요."
+   },
+   {
+    "sentence": "Elle n'est pas ___, elle est fatiguée.",
+    "answer": "triste",
+    "accepted_answers": [
+     "triste"
+    ],
+    "translation": "그녀는 슬픈 게 아니라 피곤한 거예요."
+   },
+   {
+    "sentence": "Mon père n'aime pas les histoires ___.",
+    "answer": "tristes",
+    "accepted_answers": [
+     "tristes"
+    ],
+    "translation": "아버지는 슬픈 이야기를 안 좋아하세요."
+   }
+  ],
+  "compose": {
+   "prompt": "책을 읽고 운 이유를 말하는 상황입니다. 'triste'를 넣어 한 문장을 써 보세요.",
+   "model_answer": "Je pleure parce que ce livre est triste."
+  }
+ },
+ {
+  "level": "A1",
+  "expression": "à la fin",
+  "sentences": [
+   {
+    "sentence": "Le héros meurt ___.",
+    "answer": "à la fin",
+    "accepted_answers": [
+     "à la fin"
+    ],
+    "translation": "주인공은 마지막에 죽어요."
+   },
+   {
+    "sentence": "Qui gagne ___ ?",
+    "answer": "à la fin",
+    "accepted_answers": [
+     "à la fin"
+    ],
+    "translation": "마지막에 누가 이겨요?"
+   },
+   {
+    "sentence": "___ du film, ils se marient.",
+    "answer": "À la fin",
+    "accepted_answers": [
+     "À la fin"
+    ],
+    "translation": "영화 끝에 두 사람은 결혼해요."
+   },
+   {
+    "sentence": "Écris ton nom ___ du message.",
+    "answer": "à la fin",
+    "accepted_answers": [
+     "à la fin"
+    ],
+    "translation": "메시지 끝에 네 이름을 써."
+   },
+   {
+    "sentence": "La chanteuse dit merci ___.",
+    "answer": "à la fin",
+    "accepted_answers": [
+     "à la fin"
+    ],
+    "translation": "가수는 마지막에 고맙다고 말해요."
+   },
+   {
+    "sentence": "On part ___ du mois.",
+    "answer": "à la fin",
+    "accepted_answers": [
+     "à la fin"
+    ],
+    "translation": "우리는 이달 말에 떠나요."
+   }
+  ],
+  "compose": {
+   "prompt": "영화를 본 친구에게 마지막에 어떻게 되는지 묻는 상황입니다. 'à la fin'을 넣어 한 문장을 써 보세요.",
+   "model_answer": "Qu'est-ce qui se passe à la fin ?"
+  }
+ },
+ {
+  "level": "A1",
+  "expression": "journal",
+  "sentences": [
+   {
+    "sentence": "Mon père lit le ___ le matin.",
+    "answer": "journal",
+    "accepted_answers": [
+     "journal"
+    ],
+    "translation": "아버지는 아침에 신문을 읽으세요."
+   },
+   {
+    "sentence": "J'achète un ___ à la gare.",
+    "answer": "journal",
+    "accepted_answers": [
+     "journal"
+    ],
+    "translation": "저는 역에서 신문을 사요."
+   },
+   {
+    "sentence": "Il y a ta photo dans le ___ !",
+    "answer": "journal",
+    "accepted_answers": [
+     "journal"
+    ],
+    "translation": "신문에 네 사진이 있어!"
+   },
+   {
+    "sentence": "On regarde le ___ de vingt heures.",
+    "answer": "journal",
+    "accepted_answers": [
+     "journal",
+     "JT"
+    ],
+    "translation": "우리는 저녁 8시 뉴스를 봐요."
+   },
+   {
+    "sentence": "Ces ___ sont en anglais.",
+    "answer": "journaux",
+    "accepted_answers": [
+     "journaux"
+    ],
+    "translation": "이 신문들은 영어로 되어 있어요."
+   },
+   {
+    "sentence": "Elle travaille pour un grand ___.",
+    "answer": "journal",
+    "accepted_answers": [
+     "journal",
+     "quotidien"
+    ],
+    "translation": "그녀는 큰 신문사에서 일해요."
+   }
+  ],
+  "compose": {
+   "prompt": "가판대에서 신문을 사는 상황입니다. 'journal'을 넣어 한 문장을 써 보세요.",
+   "model_answer": "Bonjour, je voudrais ce journal, s'il vous plaît."
+  }
+ },
+ {
+  "level": "A1",
+  "expression": "adorer",
+  "sentences": [
+   {
+    "sentence": "J'___ cette chanson de Noël !",
+    "answer": "adore",
+    "accepted_answers": [
+     "adore"
+    ],
+    "translation": "저는 이 크리스마스 노래를 아주 좋아해요!"
+   },
+   {
+    "sentence": "Ma sœur ___ les films d'amour.",
+    "answer": "adore",
+    "accepted_answers": [
+     "adore"
+    ],
+    "translation": "우리 언니는 로맨스 영화를 아주 좋아해요."
+   },
+   {
+    "sentence": "Tu aimes le chocolat ? Moi, j'___ !",
+    "answer": "adore",
+    "accepted_answers": [
+     "adore"
+    ],
+    "translation": "초콜릿 좋아해? 난 아주 좋아해!"
+   },
+   {
+    "sentence": "Les enfants ___ ce dessin animé.",
+    "answer": "adorent",
+    "accepted_answers": [
+     "adorent"
+    ],
+    "translation": "아이들이 이 만화 영화를 아주 좋아해요."
+   },
+   {
+    "sentence": "Vous allez ___ cette série !",
+    "answer": "adorer",
+    "accepted_answers": [
+     "adorer"
+    ],
+    "translation": "이 드라마를 아주 좋아하시게 될 거예요!"
+   },
+   {
+    "sentence": "On a ___ le concert d'hier.",
+    "answer": "adoré",
+    "accepted_answers": [
+     "adoré"
+    ],
+    "translation": "우리는 어제 콘서트가 아주 좋았어요."
+   }
+  ],
+  "compose": {
+   "prompt": "좋아하는 가수의 새 노래를 들은 감상을 말하는 상황입니다. 'adorer'를 넣어 한 문장을 써 보세요.",
+   "model_answer": "J'adore sa nouvelle chanson !"
+  }
+ },
+ {
+  "level": "A1",
+  "expression": "amour",
+  "sentences": [
+   {
+    "sentence": "C'est une belle histoire d'___.",
+    "answer": "amour",
+    "accepted_answers": [
+     "amour"
+    ],
+    "translation": "아름다운 사랑 이야기예요."
+   },
+   {
+    "sentence": "Ce chanteur parle toujours d'___.",
+    "answer": "amour",
+    "accepted_answers": [
+     "amour"
+    ],
+    "translation": "이 가수는 늘 사랑에 대해 이야기해요."
+   },
+   {
+    "sentence": "L'___, c'est parfois compliqué !",
+    "answer": "amour",
+    "accepted_answers": [
+     "amour"
+    ],
+    "translation": "사랑은 가끔 복잡해요!"
+   },
+   {
+    "sentence": "Il écrit une lettre d'___.",
+    "answer": "amour",
+    "accepted_answers": [
+     "amour"
+    ],
+    "translation": "그는 연애편지를 쓰고 있어요."
+   },
+   {
+    "sentence": "Son premier ___ est dans sa classe.",
+    "answer": "amour",
+    "accepted_answers": [
+     "amour"
+    ],
+    "translation": "그의 첫사랑은 같은 반에 있어요."
+   },
+   {
+    "sentence": "Roméo est mort par ___.",
+    "answer": "amour",
+    "accepted_answers": [
+     "amour"
+    ],
+    "translation": "로미오는 사랑 때문에 죽었어요."
+   }
+  ],
+  "compose": {
+   "prompt": "어떤 영화를 좋아하는지 묻는 친구에게 대답하는 상황입니다. 'amour'를 넣어 한 문장을 써 보세요.",
+   "model_answer": "J'aime beaucoup les films d'amour."
+  }
+ },
+ {
+  "level": "A1",
+  "expression": "au secours",
+  "sentences": [
+   {
+    "sentence": "« ___ ! » crie la fille.",
+    "answer": "Au secours",
+    "accepted_answers": [
+     "Au secours",
+     "À l'aide",
+     "Aidez-moi"
+    ],
+    "translation": "소녀가 \"살려 주세요!\" 하고 외쳐요."
+   },
+   {
+    "sentence": "___, je ne sais pas nager !",
+    "answer": "Au secours",
+    "accepted_answers": [
+     "Au secours",
+     "À l'aide",
+     "Aidez-moi"
+    ],
+    "translation": "살려 주세요, 저 수영 못해요!"
+   },
+   {
+    "sentence": "___, il y a un monstre !",
+    "answer": "Au secours",
+    "accepted_answers": [
+     "Au secours",
+     "À l'aide",
+     "Aidez-moi"
+    ],
+    "translation": "살려 주세요, 괴물이 있어요!"
+   },
+   {
+    "sentence": "Dans le film, quelqu'un crie ___.",
+    "answer": "au secours",
+    "accepted_answers": [
+     "au secours",
+     "à l'aide"
+    ],
+    "translation": "영화에서 누군가 살려 달라고 외쳐요."
+   },
+   {
+    "sentence": "Appelle ___, vite !",
+    "answer": "au secours",
+    "accepted_answers": [
+     "au secours",
+     "à l'aide"
+    ],
+    "translation": "빨리 살려 달라고 소리쳐!"
+   },
+   {
+    "sentence": "Personne ne l'entend appeler ___.",
+    "answer": "au secours",
+    "accepted_answers": [
+     "au secours",
+     "à l'aide"
+    ],
+    "translation": "그가 살려 달라고 외치는 소리를 아무도 못 들어요."
+   }
+  ],
+  "compose": {
+   "prompt": "공포 영화에서 괴물에게 쫓기는 주인공의 대사를 쓰는 상황입니다. 'au secours'를 넣어 한 문장을 써 보세요.",
+   "model_answer": "Au secours, il est derrière moi !"
+  }
+ },
+ {
+  "level": "A1",
+  "expression": "intéressant",
+  "sentences": [
+   {
+    "sentence": "J'ai lu un article ___.",
+    "answer": "intéressant",
+    "accepted_answers": [
+     "intéressant",
+     "passionnant"
+    ],
+    "translation": "저는 흥미로운 기사를 읽었어요."
+   },
+   {
+    "sentence": "C'est ___, ton idée !",
+    "answer": "intéressant",
+    "accepted_answers": [
+     "intéressant"
+    ],
+    "translation": "네 생각 흥미롭다!"
+   },
+   {
+    "sentence": "Ce livre n'est pas très ___.",
+    "answer": "intéressant",
+    "accepted_answers": [
+     "intéressant",
+     "passionnant"
+    ],
+    "translation": "이 책은 별로 흥미롭지 않아요."
+   },
+   {
+    "sentence": "Cette vidéo est courte mais ___.",
+    "answer": "intéressante",
+    "accepted_answers": [
+     "intéressante",
+     "passionnante"
+    ],
+    "translation": "이 영상은 짧지만 흥미로워요."
+   },
+   {
+    "sentence": "Il raconte des choses très ___.",
+    "answer": "intéressantes",
+    "accepted_answers": [
+     "intéressantes"
+    ],
+    "translation": "그는 아주 흥미로운 이야기를 해요."
+   },
+   {
+    "sentence": "Vous avez une vie ___, madame !",
+    "answer": "intéressante",
+    "accepted_answers": [
+     "intéressante",
+     "passionnante"
+    ],
+    "translation": "흥미로운 삶을 사시네요, 부인!"
+   }
+  ],
+  "compose": {
+   "prompt": "동물에 관한 다큐멘터리를 보고 감상을 말하는 상황입니다. 'intéressant'을 넣어 한 문장을 써 보세요.",
+   "model_answer": "Ce film sur les animaux est très intéressant."
+  }
+ },
+ {
+  "level": "A1",
+  "expression": "voir",
+  "sentences": [
+   {
+    "sentence": "On va ___ un film ce soir ?",
+    "answer": "voir",
+    "accepted_answers": [
+     "voir",
+     "regarder"
+    ],
+    "translation": "우리 오늘 저녁에 영화 볼까?"
+   },
+   {
+    "sentence": "Tu as ___ son nouveau clip ?",
+    "answer": "vu",
+    "accepted_answers": [
+     "vu",
+     "regardé"
+    ],
+    "translation": "그의 새 뮤직비디오 봤어?"
+   },
+   {
+    "sentence": "Je ne ___ pas bien l'écran.",
+    "answer": "vois",
+    "accepted_answers": [
+     "vois"
+    ],
+    "translation": "저는 화면이 잘 안 보여요."
+   },
+   {
+    "sentence": "D'ici, on ___ la mer.",
+    "answer": "voit",
+    "accepted_answers": [
+     "voit"
+    ],
+    "translation": "여기서 바다가 보여요."
+   },
+   {
+    "sentence": "Vous ___ l'homme à la fenêtre ?",
+    "answer": "voyez",
+    "accepted_answers": [
+     "voyez"
+    ],
+    "translation": "창가에 있는 남자가 보이세요?"
+   },
+   {
+    "sentence": "Les fans veulent ___ la chanteuse.",
+    "answer": "voir",
+    "accepted_answers": [
+     "voir"
+    ],
+    "translation": "팬들은 그 가수를 보고 싶어 해요."
+   }
+  ],
+  "compose": {
+   "prompt": "콘서트에서 앞사람 때문에 무대가 안 보인다고 말하는 상황입니다. 'voir'를 넣어 한 문장을 써 보세요.",
+   "model_answer": "Il est trop grand, je ne vois pas la scène."
+  }
+ },
+ {
+  "level": "A1",
+  "expression": "voix",
+  "sentences": [
+   {
+    "sentence": "Cette chanteuse a une belle ___.",
+    "answer": "voix",
+    "accepted_answers": [
+     "voix"
+    ],
+    "translation": "이 가수는 목소리가 아름다워요."
+   },
+   {
+    "sentence": "J'entends la ___ de ma mère.",
+    "answer": "voix",
+    "accepted_answers": [
+     "voix"
+    ],
+    "translation": "어머니 목소리가 들려요."
+   },
+   {
+    "sentence": "Il parle à ___ basse.",
+    "answer": "voix",
+    "accepted_answers": [
+     "voix"
+    ],
+    "translation": "그는 낮은 목소리로 말해요."
+   },
+   {
+    "sentence": "Je suis malade, je n'ai plus de ___.",
+    "answer": "voix",
+    "accepted_answers": [
+     "voix"
+    ],
+    "translation": "저는 아파서 목소리가 안 나와요."
+   },
+   {
+    "sentence": "Qui fait la ___ du lion ?",
+    "answer": "voix",
+    "accepted_answers": [
+     "voix"
+    ],
+    "translation": "사자 목소리는 누가 맡았어요?"
+   },
+   {
+    "sentence": "Ta ___ est différente au téléphone.",
+    "answer": "voix",
+    "accepted_answers": [
+     "voix"
+    ],
+    "translation": "전화로 들으면 네 목소리가 달라."
+   }
+  ],
+  "compose": {
+   "prompt": "좋아하는 가수의 어떤 점이 좋은지 말하는 상황입니다. 'voix'를 넣어 한 문장을 써 보세요.",
+   "model_answer": "J'aime beaucoup sa voix douce."
+  }
+ },
+ {
+  "level": "A1",
+  "expression": "vraiment",
+  "sentences": [
+   {
+    "sentence": "Ce film est ___ drôle.",
+    "answer": "vraiment",
+    "accepted_answers": [
+     "vraiment",
+     "très",
+     "super"
+    ],
+    "translation": "이 영화는 정말 웃겨요."
+   },
+   {
+    "sentence": "C'est ___ toi sur cette photo ?",
+    "answer": "vraiment",
+    "accepted_answers": [
+     "vraiment",
+     "bien"
+    ],
+    "translation": "이 사진에 있는 사람이 정말로 너야?"
+   },
+   {
+    "sentence": "Je ne sais ___ pas.",
+    "answer": "vraiment",
+    "accepted_answers": [
+     "vraiment"
+    ],
+    "translation": "저는 정말로 몰라요."
+   },
+   {
+    "sentence": "Elle a ___ dit ça ?",
+    "answer": "vraiment",
+    "accepted_answers": [
+     "vraiment"
+    ],
+    "translation": "그녀가 정말로 그렇게 말했어요?"
+   },
+   {
+    "sentence": "___ ? Tu connais cet acteur ?",
+    "answer": "Vraiment",
+    "accepted_answers": [
+     "Vraiment",
+     "C'est vrai",
+     "Ah bon",
+     "Sérieusement"
+    ],
+    "translation": "정말로? 너 이 배우를 알아?"
+   },
+   {
+    "sentence": "Je voudrais ___ aller à ce concert.",
+    "answer": "vraiment",
+    "accepted_answers": [
+     "vraiment"
+    ],
+    "translation": "저는 정말로 이 콘서트에 가고 싶어요."
+   }
+  ],
+  "compose": {
+   "prompt": "친구가 만든 노래를 듣고 칭찬하는 상황입니다. 'vraiment'을 넣어 한 문장을 써 보세요.",
+   "model_answer": "Ta chanson est vraiment belle !"
+  }
+ },
+ {
+  "level": "A1",
+  "expression": "bonne chance",
+  "sentences": [
+   {
+    "sentence": "___ pour ton examen !",
+    "answer": "Bonne chance",
+    "accepted_answers": [
+     "Bonne chance"
+    ],
+    "translation": "시험에 행운을 빌어!"
+   },
+   {
+    "sentence": "Tu chantes ce soir ? ___ !",
+    "answer": "Bonne chance",
+    "accepted_answers": [
+     "Bonne chance"
+    ],
+    "translation": "오늘 저녁에 노래해? 행운을 빌어!"
+   },
+   {
+    "sentence": "___ à toute l'équipe !",
+    "answer": "Bonne chance",
+    "accepted_answers": [
+     "Bonne chance"
+    ],
+    "translation": "팀 모두에게 행운을 빌어요!"
+   },
+   {
+    "sentence": "Il dit ___ à sa sœur.",
+    "answer": "bonne chance",
+    "accepted_answers": [
+     "bonne chance"
+    ],
+    "translation": "그는 누나에게 행운을 빈다고 말해요."
+   },
+   {
+    "sentence": "Un appartement à Paris ? ___ !",
+    "answer": "Bonne chance",
+    "accepted_answers": [
+     "Bonne chance"
+    ],
+    "translation": "파리에 있는 아파트요? 행운을 빌어요!"
+   },
+   {
+    "sentence": "« ___ », écrit-elle dans son message.",
+    "answer": "Bonne chance",
+    "accepted_answers": [
+     "Bonne chance"
+    ],
+    "translation": "그녀는 메시지에 \"행운을 빌어요\"라고 써요."
+   }
+  ],
+  "compose": {
+   "prompt": "오디션을 보러 가는 친구를 응원하는 상황입니다. 'bonne chance'를 넣어 한 문장을 써 보세요.",
+   "model_answer": "Bonne chance pour ton audition !"
+  }
+ },
+ {
+  "level": "A1",
+  "expression": "héros",
+  "sentences": [
+   {
+    "sentence": "Le ___ du film est un chien.",
+    "answer": "héros",
+    "accepted_answers": [
+     "héros",
+     "protagoniste",
+     "personnage principal"
+    ],
+    "translation": "영화의 주인공은 개예요."
+   },
+   {
+    "sentence": "Merci, tu es mon ___ !",
+    "answer": "héros",
+    "accepted_answers": [
+     "héros"
+    ],
+    "translation": "고마워, 넌 내 영웅이야!"
+   },
+   {
+    "sentence": "À la fin, le ___ sauve la ville.",
+    "answer": "héros",
+    "accepted_answers": [
+     "héros"
+    ],
+    "translation": "마지막에 영웅이 도시를 구해요."
+   },
+   {
+    "sentence": "Mon grand-père est un ___ de guerre.",
+    "answer": "héros",
+    "accepted_answers": [
+     "héros"
+    ],
+    "translation": "제 할아버지는 전쟁 영웅이세요."
+   },
+   {
+    "sentence": "Ce ___ peut voler.",
+    "answer": "héros",
+    "accepted_answers": [
+     "héros"
+    ],
+    "translation": "이 영웅은 하늘을 날 수 있어요."
+   },
+   {
+    "sentence": "Les ___ de cette série sont jeunes.",
+    "answer": "héros",
+    "accepted_answers": [
+     "héros",
+     "protagonistes",
+     "personnages principaux"
+    ],
+    "translation": "이 드라마의 주인공들은 젊어요."
+   }
+  ],
+  "compose": {
+   "prompt": "친구에게 좋아하는 영화의 주인공을 소개하는 상황입니다. 'héros'를 넣어 한 문장을 써 보세요.",
+   "model_answer": "Le héros est un petit garçon très courageux."
+  }
+ },
+ {
+  "level": "A1",
+  "expression": "danser",
+  "sentences": [
+   {
+    "sentence": "Tu veux ___ avec moi ?",
+    "answer": "danser",
+    "accepted_answers": [
+     "danser"
+    ],
+    "translation": "나랑 춤출래?"
+   },
+   {
+    "sentence": "Je ne sais pas ___.",
+    "answer": "danser",
+    "accepted_answers": [
+     "danser"
+    ],
+    "translation": "저는 춤을 못 춰요."
+   },
+   {
+    "sentence": "Elle ___ dans ses vidéos.",
+    "answer": "danse",
+    "accepted_answers": [
+     "danse"
+    ],
+    "translation": "그녀는 자기 영상에서 춤을 춰요."
+   },
+   {
+    "sentence": "Tout le monde ___ sur cette chanson.",
+    "answer": "danse",
+    "accepted_answers": [
+     "danse"
+    ],
+    "translation": "모두가 이 노래에 맞춰 춤을 춰요."
+   },
+   {
+    "sentence": "Ils ont ___ toute la nuit.",
+    "answer": "dansé",
+    "accepted_answers": [
+     "dansé"
+    ],
+    "translation": "그들은 밤새 춤을 췄어요."
+   },
+   {
+    "sentence": "Les chanteurs ___ très bien ensemble.",
+    "answer": "dansent",
+    "accepted_answers": [
+     "dansent"
+    ],
+    "translation": "가수들이 함께 춤을 아주 잘 춰요."
+   }
+  ],
+  "compose": {
+   "prompt": "파티에서 앉아 있는 친구를 부르는 상황입니다. 'danser'를 넣어 한 문장을 써 보세요.",
+   "model_answer": "Viens danser avec nous !"
+  }
+ },
+ {
+  "level": "A1",
+  "expression": "jeune",
+  "sentences": [
+   {
+    "sentence": "L'actrice est très ___.",
+    "answer": "jeune",
+    "accepted_answers": [
+     "jeune"
+    ],
+    "translation": "그 여배우는 아주 젊어요."
+   },
+   {
+    "sentence": "C'est l'histoire d'une ___ femme.",
+    "answer": "jeune",
+    "accepted_answers": [
+     "jeune"
+    ],
+    "translation": "한 젊은 여자의 이야기예요."
+   },
+   {
+    "sentence": "Il est trop ___ pour ce film.",
+    "answer": "jeune",
+    "accepted_answers": [
+     "jeune",
+     "petit"
+    ],
+    "translation": "그는 이 영화를 보기에는 너무 어려요."
+   },
+   {
+    "sentence": "Ma mère est plus ___ que mon père.",
+    "answer": "jeune",
+    "accepted_answers": [
+     "jeune"
+    ],
+    "translation": "어머니는 아버지보다 젊으세요."
+   },
+   {
+    "sentence": "Tu es encore ___, tu as le temps.",
+    "answer": "jeune",
+    "accepted_answers": [
+     "jeune"
+    ],
+    "translation": "넌 아직 젊어, 시간이 있어."
+   },
+   {
+    "sentence": "Mes grands-parents sont ___ sur cette photo.",
+    "answer": "jeunes",
+    "accepted_answers": [
+     "jeunes"
+    ],
+    "translation": "이 사진 속 할아버지와 할머니는 젊으세요."
+   }
+  ],
+  "compose": {
+   "prompt": "좋아하는 가수의 나이를 말하는 상황입니다. 'jeune'을 넣어 한 문장을 써 보세요.",
+   "model_answer": "Elle est jeune, elle a vingt ans."
+  }
+ },
+ {
+  "level": "A1",
+  "expression": "portable",
+  "sentences": [
+   {
+    "sentence": "Où est mon ___ ?",
+    "answer": "portable",
+    "accepted_answers": [
+     "portable",
+     "téléphone",
+     "mobile",
+     "smartphone"
+    ],
+    "translation": "내 휴대폰 어디 있지?"
+   },
+   {
+    "sentence": "C'est ton numéro de fixe ou de ___ ?",
+    "answer": "portable",
+    "accepted_answers": [
+     "portable",
+     "mobile"
+    ],
+    "translation": "이거 집 전화번호야, 휴대폰 번호야?"
+   },
+   {
+    "sentence": "Je regarde des vidéos sur mon ___.",
+    "answer": "portable",
+    "accepted_answers": [
+     "portable",
+     "téléphone",
+     "mobile",
+     "smartphone"
+    ],
+    "translation": "저는 휴대폰으로 영상을 봐요."
+   },
+   {
+    "sentence": "Éteignez votre téléphone ___ pendant le film.",
+    "answer": "portable",
+    "accepted_answers": [
+     "portable",
+     "mobile"
+    ],
+    "translation": "영화 보는 동안 휴대폰을 꺼 주세요."
+   },
+   {
+    "sentence": "Pas de téléphone fixe ? Juste un ___ ?",
+    "answer": "portable",
+    "accepted_answers": [
+     "portable",
+     "mobile",
+     "smartphone"
+    ],
+    "translation": "집 전화는 없어요? 휴대폰만 있어요?"
+   },
+   {
+    "sentence": "À dix ans, elle veut un téléphone ___.",
+    "answer": "portable",
+    "accepted_answers": [
+     "portable",
+     "mobile"
+    ],
+    "translation": "열 살인 그녀는 휴대폰을 갖고 싶어 해요."
+   }
+  ],
+  "compose": {
+   "prompt": "친구 집에 휴대폰을 두고 왔다고 말하는 상황입니다. 'portable'을 넣어 한 문장을 써 보세요.",
+   "model_answer": "J'ai oublié mon portable chez toi."
+  }
+ },
+ {
+  "level": "A1",
+  "expression": "pas mal",
+  "sentences": [
+   {
+    "sentence": "Ça va ? — ___, et toi ?",
+    "answer": "Pas mal",
+    "accepted_answers": [
+     "Pas mal",
+     "Plutôt bien",
+     "Assez bien"
+    ],
+    "translation": "잘 지내? — 꽤 괜찮아, 너는?"
+   },
+   {
+    "sentence": "___, ta nouvelle photo !",
+    "answer": "Pas mal",
+    "accepted_answers": [
+     "Pas mal",
+     "Pas mauvaise",
+     "Plutôt bien"
+    ],
+    "translation": "꽤 괜찮은데, 네 새 사진!"
+   },
+   {
+    "sentence": "Comment est la série ? ___ !",
+    "answer": "Pas mal",
+    "accepted_answers": [
+     "Pas mal",
+     "Plutôt bien",
+     "Assez bien",
+     "Pas mauvaise"
+    ],
+    "translation": "드라마 어때? 꽤 괜찮아!"
+   },
+   {
+    "sentence": "___ pour une première fois !",
+    "answer": "Pas mal",
+    "accepted_answers": [
+     "Pas mal",
+     "Plutôt bien",
+     "Assez bien",
+     "Pas mauvais"
+    ],
+    "translation": "처음치고는 꽤 괜찮네!"
+   },
+   {
+    "sentence": "Dix euros le concert ? ___ !",
+    "answer": "Pas mal",
+    "accepted_answers": [
+     "Pas mal",
+     "Plutôt bien",
+     "Pas mauvais"
+    ],
+    "translation": "콘서트가 10유로야? 꽤 괜찮은데!"
+   },
+   {
+    "sentence": "« ___ ! » dit le professeur.",
+    "answer": "Pas mal",
+    "accepted_answers": [
+     "Pas mal",
+     "Plutôt bien",
+     "Assez bien",
+     "Pas mauvais"
+    ],
+    "translation": "선생님이 \"꽤 괜찮아!\" 하고 말해요."
+   }
+  ],
+  "compose": {
+   "prompt": "친구가 만든 영상을 보고 칭찬하는 상황입니다. 'pas mal'을 넣어 한 문장을 써 보세요.",
+   "model_answer": "Bravo, ta vidéo n'est pas mal du tout !"
+  }
+ },
+ {
+  "level": "A2",
+  "expression": "émission",
+  "sentences": [
+   {
+    "sentence": "J'ai regardé une ___ sur les animaux.",
+    "answer": "émission",
+    "accepted_answers": [
+     "émission"
+    ],
+    "translation": "저는 동물에 관한 방송 프로그램을 봤어요."
+   },
+   {
+    "sentence": "Quelle est ton ___ préférée ?",
+    "answer": "émission",
+    "accepted_answers": [
+     "émission"
+    ],
+    "translation": "네가 가장 좋아하는 방송 프로그램은 뭐야?"
+   },
+   {
+    "sentence": "Cette ___ de cuisine passe tous les samedis.",
+    "answer": "émission",
+    "accepted_answers": [
+     "émission"
+    ],
+    "translation": "이 요리 프로그램은 토요일마다 해요."
+   },
+   {
+    "sentence": "L'___ commence juste après les informations.",
+    "answer": "émission",
+    "accepted_answers": [
+     "émission"
+    ],
+    "translation": "그 프로그램은 뉴스가 끝나면 바로 시작해요."
+   },
+   {
+    "sentence": "Le chanteur était invité dans une ___ de radio.",
+    "answer": "émission",
+    "accepted_answers": [
+     "émission"
+    ],
+    "translation": "그 가수는 라디오 프로그램에 초대 손님으로 나왔어요."
+   },
+   {
+    "sentence": "Mes parents ne ratent jamais cette ___ politique.",
+    "answer": "émission",
+    "accepted_answers": [
+     "émission"
+    ],
+    "translation": "부모님은 이 정치 프로그램을 절대 놓치지 않으세요."
+   }
+  ],
+  "compose": {
+   "prompt": "친구에게 재미있는 방송 프로그램을 추천하는 상황입니다. 'émission'을 넣어 한 문장을 써 보세요.",
+   "model_answer": "Regarde cette émission, elle est très drôle."
+  }
+ },
+ {
+  "level": "A2",
+  "expression": "raconter",
+  "sentences": [
+   {
+    "sentence": "___-moi la fin, je ne l'ai pas vue !",
+    "answer": "Raconte",
+    "accepted_answers": [
+     "Raconte",
+     "Dis"
+    ],
+    "translation": "결말 얘기해 줘, 나 못 봤어!"
+   },
+   {
+    "sentence": "Ce film ___ la vie d'un jeune musicien.",
+    "answer": "raconte",
+    "accepted_answers": [
+     "raconte",
+     "retrace"
+    ],
+    "translation": "이 영화는 젊은 음악가의 삶을 들려줘요."
+   },
+   {
+    "sentence": "Mon grand-père nous ___ des histoires le soir.",
+    "answer": "racontait",
+    "accepted_answers": [
+     "racontait"
+    ],
+    "translation": "할아버지는 저녁마다 우리에게 이야기를 들려주셨어요."
+   },
+   {
+    "sentence": "Elle a ___ son voyage à ses abonnés.",
+    "answer": "raconté",
+    "accepted_answers": [
+     "raconté"
+    ],
+    "translation": "그녀는 구독자들에게 자기 여행 이야기를 들려줬어요."
+   },
+   {
+    "sentence": "Vous pouvez nous ___ ce qui s'est passé ?",
+    "answer": "raconter",
+    "accepted_answers": [
+     "raconter",
+     "dire",
+     "expliquer"
+    ],
+    "translation": "무슨 일이 있었는지 저희에게 이야기해 주시겠어요?"
+   },
+   {
+    "sentence": "Arrête de ___ notre vie à tout le monde !",
+    "answer": "raconter",
+    "accepted_answers": [
+     "raconter"
+    ],
+    "translation": "우리 사는 얘기를 아무한테나 하지 마!"
+   }
+  ],
+  "compose": {
+   "prompt": "친구에게 어제 본 영화의 내용을 들려 달라고 하는 상황입니다. 'raconter'를 넣어 한 문장을 써 보세요.",
+   "model_answer": "Tu peux me raconter le film d'hier ?"
+  }
+ },
+ {
+  "level": "A2",
+  "expression": "en direct",
+  "sentences": [
+   {
+    "sentence": "Le concert passe ___ à la télé ce soir.",
+    "answer": "en direct",
+    "accepted_answers": [
+     "en direct",
+     "en live"
+    ],
+    "translation": "콘서트가 오늘 저녁 텔레비전에서 생방송으로 나와요."
+   },
+   {
+    "sentence": "On a suivi le match ___ sur Internet.",
+    "answer": "en direct",
+    "accepted_answers": [
+     "en direct",
+     "en live"
+    ],
+    "translation": "우리는 인터넷에서 생방송으로 경기를 봤어요."
+   },
+   {
+    "sentence": "L'émission n'est pas ___, elle est enregistrée.",
+    "answer": "en direct",
+    "accepted_answers": [
+     "en direct",
+     "en live"
+    ],
+    "translation": "이 프로그램은 생방송이 아니라 녹화 방송이에요."
+   },
+   {
+    "sentence": "La journaliste nous parle ___ de Tokyo.",
+    "answer": "en direct",
+    "accepted_answers": [
+     "en direct",
+     "en live"
+    ],
+    "translation": "기자가 도쿄에서 생방송으로 이야기하고 있어요."
+   },
+   {
+    "sentence": "Attention, nous sommes ___ dans dix secondes !",
+    "answer": "en direct",
+    "accepted_answers": [
+     "en direct",
+     "en live",
+     "à l'antenne"
+    ],
+    "translation": "주의하세요, 10초 뒤에 생방송입니다!"
+   },
+   {
+    "sentence": "Elle répond ___ aux questions de ses fans.",
+    "answer": "en direct",
+    "accepted_answers": [
+     "en direct",
+     "en live"
+    ],
+    "translation": "그녀는 생방송으로 팬들의 질문에 답해요."
+   }
+  ],
+  "compose": {
+   "prompt": "친구에게 시상식 방송을 알려 주는 상황입니다. 'en direct'를 넣어 한 문장을 써 보세요.",
+   "model_answer": "La cérémonie passe en direct ce soir à vingt heures."
+  }
+ },
+ {
+  "level": "A2",
+  "expression": "scène",
+  "sentences": [
+   {
+    "sentence": "La première ___ du film se passe à Paris.",
+    "answer": "scène",
+    "accepted_answers": [
+     "scène",
+     "séquence"
+    ],
+    "translation": "영화의 첫 장면은 파리에서 벌어져요."
+   },
+   {
+    "sentence": "Le groupe monte sur ___ à vingt et une heures.",
+    "answer": "scène",
+    "accepted_answers": [
+     "scène"
+    ],
+    "translation": "그 그룹은 밤 9시에 무대에 올라요."
+   },
+   {
+    "sentence": "J'ai fermé les yeux pendant cette ___.",
+    "answer": "scène",
+    "accepted_answers": [
+     "scène",
+     "séquence"
+    ],
+    "translation": "저는 이 장면에서 눈을 감았어요."
+   },
+   {
+    "sentence": "De ma place, je ne voyais pas bien la ___.",
+    "answer": "scène",
+    "accepted_answers": [
+     "scène"
+    ],
+    "translation": "제 자리에서는 무대가 잘 안 보였어요."
+   },
+   {
+    "sentence": "Ils ont tourné cette ___ dix fois.",
+    "answer": "scène",
+    "accepted_answers": [
+     "scène",
+     "séquence"
+    ],
+    "translation": "그들은 이 장면을 열 번 찍었어요."
+   },
+   {
+    "sentence": "Elle a toujours peur avant d'entrer en ___.",
+    "answer": "scène",
+    "accepted_answers": [
+     "scène"
+    ],
+    "translation": "그녀는 무대에 오르기 전에 늘 겁이 나요."
+   }
+  ],
+  "compose": {
+   "prompt": "같이 영화를 본 친구에게 가장 좋았던 장면을 묻는 상황입니다. 'scène'을 넣어 한 문장을 써 보세요.",
+   "model_answer": "Quelle est ta scène préférée ?"
+  }
+ },
+ {
+  "level": "A2",
+  "expression": "génial",
+  "sentences": [
+   {
+    "sentence": "Ce film est ___, va le voir !",
+    "answer": "génial",
+    "accepted_answers": [
+     "génial",
+     "super",
+     "excellent",
+     "formidable"
+    ],
+    "translation": "이 영화 최고야, 보러 가!"
+   },
+   {
+    "sentence": "C'est une idée ___ !",
+    "answer": "géniale",
+    "accepted_answers": [
+     "géniale",
+     "super",
+     "excellente",
+     "formidable"
+    ],
+    "translation": "굉장한 아이디어예요!"
+   },
+   {
+    "sentence": "Tu as deux billets ? C'est ___ !",
+    "answer": "génial",
+    "accepted_answers": [
+     "génial",
+     "super",
+     "formidable"
+    ],
+    "translation": "표가 두 장 있어? 최고다!"
+   },
+   {
+    "sentence": "C'est le concert le plus ___ de ma vie !",
+    "answer": "génial",
+    "accepted_answers": [
+     "génial",
+     "formidable",
+     "extraordinaire"
+    ],
+    "translation": "내 인생에서 가장 굉장한 콘서트야!"
+   },
+   {
+    "sentence": "Notre prof de musique est vraiment ___.",
+    "answer": "génial",
+    "accepted_answers": [
+     "génial",
+     "géniale",
+     "super",
+     "formidable"
+    ],
+    "translation": "우리 음악 선생님은 정말 최고예요."
+   },
+   {
+    "sentence": "Les acteurs étaient ___ dans cette pièce.",
+    "answer": "géniaux",
+    "accepted_answers": [
+     "géniaux",
+     "super",
+     "excellents",
+     "formidables"
+    ],
+    "translation": "이 연극에서 배우들이 굉장했어요."
+   }
+  ],
+  "compose": {
+   "prompt": "콘서트를 보고 나온 뒤 친구에게 감상을 말하는 상황입니다. 'génial'을 넣어 한 문장을 써 보세요.",
+   "model_answer": "Ce concert était génial, j'ai tout aimé."
+  }
+ },
+ {
+  "level": "A2",
+  "expression": "tomber amoureux",
+  "sentences": [
+   {
+    "sentence": "Dans ce film, un voleur ___ d'une policière.",
+    "answer": "tombe amoureux",
+    "accepted_answers": [
+     "tombe amoureux"
+    ],
+    "translation": "이 영화에서는 도둑이 여자 경찰과 사랑에 빠져요."
+   },
+   {
+    "sentence": "Ma sœur ___ tous les six mois !",
+    "answer": "tombe amoureuse",
+    "accepted_answers": [
+     "tombe amoureuse"
+    ],
+    "translation": "우리 언니는 여섯 달마다 사랑에 빠져요!"
+   },
+   {
+    "sentence": "Je ___ de cette ville.",
+    "answer": "suis tombé amoureux",
+    "accepted_answers": [
+     "suis tombé amoureux",
+     "suis tombée amoureuse"
+    ],
+    "translation": "저는 이 도시와 사랑에 빠졌어요."
+   },
+   {
+    "sentence": "Les deux acteurs ___ pendant le tournage.",
+    "answer": "sont tombés amoureux",
+    "accepted_answers": [
+     "sont tombés amoureux"
+    ],
+    "translation": "두 배우는 촬영 중에 사랑에 빠졌어요."
+   },
+   {
+    "sentence": "Tu crois qu'on peut ___ sur Internet ?",
+    "answer": "tomber amoureux",
+    "accepted_answers": [
+     "tomber amoureux"
+    ],
+    "translation": "인터넷에서 사랑에 빠질 수 있다고 생각해?"
+   },
+   {
+    "sentence": "Elle ne voulait pas ___ de son meilleur ami.",
+    "answer": "tomber amoureuse",
+    "accepted_answers": [
+     "tomber amoureuse"
+    ],
+    "translation": "그녀는 가장 친한 친구와 사랑에 빠지고 싶지 않았어요."
+   }
+  ],
+  "compose": {
+   "prompt": "드라마의 두 주인공이 어떻게 되는지 말하는 상황입니다. 'tomber amoureux'를 넣어 한 문장을 써 보세요.",
+   "model_answer": "Les deux héros tombent amoureux à la fin."
+  }
+ },
+ {
+  "level": "A2",
+  "expression": "télécharger",
+  "sentences": [
+   {
+    "sentence": "J'ai ___ le film avant de prendre l'avion.",
+    "answer": "téléchargé",
+    "accepted_answers": [
+     "téléchargé"
+    ],
+    "translation": "저는 비행기를 타기 전에 영화를 내려받았어요."
+   },
+   {
+    "sentence": "Cette application est gratuite, tu peux la ___.",
+    "answer": "télécharger",
+    "accepted_answers": [
+     "télécharger"
+    ],
+    "translation": "이 앱은 무료니까 내려받으면 돼."
+   },
+   {
+    "sentence": "Comment est-ce qu'on ___ les sous-titres ?",
+    "answer": "télécharge",
+    "accepted_answers": [
+     "télécharge"
+    ],
+    "translation": "자막은 어떻게 내려받아요?"
+   },
+   {
+    "sentence": "Elle ___ des podcasts pour ses longs voyages.",
+    "answer": "télécharge",
+    "accepted_answers": [
+     "télécharge"
+    ],
+    "translation": "그녀는 긴 여행 때 들으려고 팟캐스트를 내려받아요."
+   },
+   {
+    "sentence": "Ne ___ pas ce fichier, il est dangereux.",
+    "answer": "téléchargez",
+    "accepted_answers": [
+     "téléchargez"
+    ],
+    "translation": "이 파일은 위험하니 내려받지 마세요."
+   },
+   {
+    "sentence": "Nous avons déjà ___ les billets sur nos téléphones.",
+    "answer": "téléchargé",
+    "accepted_answers": [
+     "téléchargé"
+    ],
+    "translation": "우리는 벌써 휴대폰에 표를 내려받았어요."
+   }
+  ],
+  "compose": {
+   "prompt": "기차를 타기 전에 들을 노래를 준비하는 상황입니다. 'télécharger'를 넣어 한 문장을 써 보세요.",
+   "model_answer": "Je vais télécharger quelques chansons avant de partir."
+  }
+ },
+ {
+  "level": "A2",
+  "expression": "chaîne",
+  "sentences": [
+   {
+    "sentence": "Le match est sur quelle ___ ?",
+    "answer": "chaîne",
+    "accepted_answers": [
+     "chaîne"
+    ],
+    "translation": "경기는 어느 채널에서 해?"
+   },
+   {
+    "sentence": "Change de ___, ce jeu est nul !",
+    "answer": "chaîne",
+    "accepted_answers": [
+     "chaîne"
+    ],
+    "translation": "채널 돌려, 이 퀴즈 프로 별로야!"
+   },
+   {
+    "sentence": "Cette ___ passe des films toute la journée.",
+    "answer": "chaîne",
+    "accepted_answers": [
+     "chaîne"
+    ],
+    "translation": "이 채널에서는 하루 종일 영화를 틀어 줘요."
+   },
+   {
+    "sentence": "Ma ___ a déjà mille abonnés.",
+    "answer": "chaîne",
+    "accepted_answers": [
+     "chaîne"
+    ],
+    "translation": "제 채널은 벌써 구독자가 천 명이에요."
+   },
+   {
+    "sentence": "Elle a créé sa ___ de cuisine l'année dernière.",
+    "answer": "chaîne",
+    "accepted_answers": [
+     "chaîne"
+    ],
+    "translation": "그녀는 작년에 자기 요리 채널을 만들었어요."
+   },
+   {
+    "sentence": "À l'hôtel, il n'y avait que des ___ étrangères.",
+    "answer": "chaînes",
+    "accepted_answers": [
+     "chaînes"
+    ],
+    "translation": "호텔에는 외국 채널밖에 없었어요."
+   }
+  ],
+  "compose": {
+   "prompt": "인터넷에 영상을 올린다는 친구에게 채널 이름을 묻는 상황입니다. 'chaîne'을 넣어 한 문장을 써 보세요.",
+   "model_answer": "Comment s'appelle ta chaîne ?"
+  }
+ },
+ {
+  "level": "A2",
+  "expression": "en ligne",
+  "sentences": [
+   {
+    "sentence": "J'ai vu ce film ___, pas au cinéma.",
+    "answer": "en ligne",
+    "accepted_answers": [
+     "en ligne",
+     "sur Internet"
+    ],
+    "translation": "저는 이 영화를 영화관이 아니라 온라인으로 봤어요."
+   },
+   {
+    "sentence": "Tu achètes tes vêtements ___ ?",
+    "answer": "en ligne",
+    "accepted_answers": [
+     "en ligne",
+     "sur Internet"
+    ],
+    "translation": "너는 옷을 온라인으로 사?"
+   },
+   {
+    "sentence": "Il joue ___ avec des amis coréens.",
+    "answer": "en ligne",
+    "accepted_answers": [
+     "en ligne",
+     "sur Internet"
+    ],
+    "translation": "그는 한국 친구들과 온라인으로 게임을 해요."
+   },
+   {
+    "sentence": "La vidéo est ___ depuis ce matin.",
+    "answer": "en ligne",
+    "accepted_answers": [
+     "en ligne",
+     "sur Internet"
+    ],
+    "translation": "그 영상은 오늘 아침부터 온라인에 올라와 있어요."
+   },
+   {
+    "sentence": "Ce journal existe seulement ___.",
+    "answer": "en ligne",
+    "accepted_answers": [
+     "en ligne",
+     "sur Internet"
+    ],
+    "translation": "이 신문은 온라인으로만 나와요."
+   },
+   {
+    "sentence": "Ma grand-mère suit des cours de dessin ___.",
+    "answer": "en ligne",
+    "accepted_answers": [
+     "en ligne",
+     "sur Internet"
+    ],
+    "translation": "할머니는 온라인으로 그림 수업을 들으세요."
+   }
+  ],
+  "compose": {
+   "prompt": "콘서트 표를 어떻게 샀는지 말하는 상황입니다. 'en ligne'를 넣어 한 문장을 써 보세요.",
+   "model_answer": "J'ai acheté mes places en ligne hier soir."
+  }
+ },
+ {
+  "level": "A2",
+  "expression": "ennuyeux",
+  "sentences": [
+   {
+    "sentence": "Le film était long et ___.",
+    "answer": "ennuyeux",
+    "accepted_answers": [
+     "ennuyeux"
+    ],
+    "translation": "영화가 길고 지루했어요."
+   },
+   {
+    "sentence": "Qu'est-ce qu'il est ___, ce jeu !",
+    "answer": "ennuyeux",
+    "accepted_answers": [
+     "ennuyeux"
+    ],
+    "translation": "이 게임 정말 지루하다!"
+   },
+   {
+    "sentence": "Mon père s'endort devant les émissions ___.",
+    "answer": "ennuyeuses",
+    "accepted_answers": [
+     "ennuyeuses"
+    ],
+    "translation": "아버지는 지루한 프로그램을 보다가 잠드세요."
+   },
+   {
+    "sentence": "Ses cours ne sont jamais ___.",
+    "answer": "ennuyeux",
+    "accepted_answers": [
+     "ennuyeux"
+    ],
+    "translation": "그의 수업은 절대 지루하지 않아요."
+   },
+   {
+    "sentence": "Je trouve le début du livre un peu ___.",
+    "answer": "ennuyeux",
+    "accepted_answers": [
+     "ennuyeux"
+    ],
+    "translation": "저는 책의 시작 부분이 좀 지루한 것 같아요."
+   },
+   {
+    "sentence": "Le dimanche, la ville est calme et ___.",
+    "answer": "ennuyeuse",
+    "accepted_answers": [
+     "ennuyeuse"
+    ],
+    "translation": "일요일이면 이 도시는 조용하고 지루해요."
+   }
+  ],
+  "compose": {
+   "prompt": "책을 끝까지 읽지 않은 이유를 말하는 상황입니다. 'ennuyeux'를 넣어 한 문장을 써 보세요.",
+   "model_answer": "Je n'ai pas fini ce roman, il est trop ennuyeux."
+  }
+ },
+ {
+  "level": "A2",
+  "expression": "épisode",
+  "sentences": [
+   {
+    "sentence": "Tu es à quel ___ ?",
+    "answer": "épisode",
+    "accepted_answers": [
+     "épisode"
+    ],
+    "translation": "너 몇 회 보고 있어?"
+   },
+   {
+    "sentence": "Encore un ___ et après, on dort !",
+    "answer": "épisode",
+    "accepted_answers": [
+     "épisode"
+    ],
+    "translation": "한 회만 더 보고 자자!"
+   },
+   {
+    "sentence": "Le dernier ___ sort vendredi soir.",
+    "answer": "épisode",
+    "accepted_answers": [
+     "épisode"
+    ],
+    "translation": "마지막 회가 금요일 저녁에 나와요."
+   },
+   {
+    "sentence": "Cette saison a seulement six ___.",
+    "answer": "épisodes",
+    "accepted_answers": [
+     "épisodes"
+    ],
+    "translation": "이번 시즌은 6회밖에 안 돼요."
+   },
+   {
+    "sentence": "J'ai raté l'___ d'hier soir.",
+    "answer": "épisode",
+    "accepted_answers": [
+     "épisode"
+    ],
+    "translation": "저는 어제저녁 회를 놓쳤어요."
+   },
+   {
+    "sentence": "Chaque ___ dure environ quarante minutes.",
+    "answer": "épisode",
+    "accepted_answers": [
+     "épisode"
+    ],
+    "translation": "한 회는 40분 정도예요."
+   }
+  ],
+  "compose": {
+   "prompt": "같은 드라마를 보는 친구에게 지난 회의 감상을 묻는 상황입니다. 'épisode'를 넣어 한 문장을 써 보세요.",
+   "model_answer": "Tu as aimé l'épisode de lundi ?"
+  }
+ },
+ {
+  "level": "A2",
+  "expression": "pleurer",
+  "sentences": [
+   {
+    "sentence": "Ne ___ pas, c'est seulement un film !",
+    "answer": "pleure",
+    "accepted_answers": [
+     "pleure"
+    ],
+    "translation": "울지 마, 그냥 영화잖아!"
+   },
+   {
+    "sentence": "Pourquoi est-ce que tu ___ ?",
+    "answer": "pleures",
+    "accepted_answers": [
+     "pleures"
+    ],
+    "translation": "왜 울어?"
+   },
+   {
+    "sentence": "Le bébé ___, il a peut-être faim.",
+    "answer": "pleure",
+    "accepted_answers": [
+     "pleure"
+    ],
+    "translation": "아기가 울어요, 배가 고픈지도 몰라요."
+   },
+   {
+    "sentence": "Elle a ___ sur scène en recevant son prix.",
+    "answer": "pleuré",
+    "accepted_answers": [
+     "pleuré"
+    ],
+    "translation": "그녀는 상을 받으면서 무대에서 울었어요."
+   },
+   {
+    "sentence": "Les fans ___ de joie à l'aéroport.",
+    "answer": "pleuraient",
+    "accepted_answers": [
+     "pleuraient"
+    ],
+    "translation": "팬들이 공항에서 기뻐서 울고 있었어요."
+   },
+   {
+    "sentence": "Les dernières pages de ce roman m'ont fait ___.",
+    "answer": "pleurer",
+    "accepted_answers": [
+     "pleurer"
+    ],
+    "translation": "이 소설의 마지막 몇 쪽은 저를 울렸어요."
+   }
+  ],
+  "compose": {
+   "prompt": "슬픈 드라마를 본 뒤 자신이 어땠는지 말하는 상황입니다. 'pleurer'를 넣어 한 문장을 써 보세요.",
+   "model_answer": "J'ai pleuré pendant tout le dernier épisode."
+  }
+ },
+ {
+  "level": "A2",
+  "expression": "faire peur à",
+  "sentences": [
+   {
+    "sentence": "Ce film ___ ma petite sœur.",
+    "answer": "fait peur à",
+    "accepted_answers": [
+     "fait peur à",
+     "effraie",
+     "terrifie"
+    ],
+    "translation": "이 영화는 제 여동생을 무섭게 해요."
+   },
+   {
+    "sentence": "Arrête de ___ ton frère !",
+    "answer": "faire peur à",
+    "accepted_answers": [
+     "faire peur à",
+     "effrayer"
+    ],
+    "translation": "동생 좀 그만 무섭게 해!"
+   },
+   {
+    "sentence": "Le monstre ___ tout le village.",
+    "answer": "fait peur à",
+    "accepted_answers": [
+     "fait peur à",
+     "effraie",
+     "terrifie",
+     "terrorise"
+    ],
+    "translation": "괴물이 온 마을을 무섭게 해요."
+   },
+   {
+    "sentence": "Le bruit de l'orage ___ mon chien.",
+    "answer": "faisait peur à",
+    "accepted_answers": [
+     "faisait peur à",
+     "effrayait",
+     "terrifiait"
+    ],
+    "translation": "천둥 치는 소리가 우리 개를 무섭게 했어요."
+   },
+   {
+    "sentence": "Cette scène ___ beaucoup de spectateurs.",
+    "answer": "a fait peur à",
+    "accepted_answers": [
+     "a fait peur à",
+     "a effrayé",
+     "a terrifié"
+    ],
+    "translation": "이 장면은 많은 관객을 무섭게 했어요."
+   },
+   {
+    "sentence": "Son histoire de fantôme va ___ Léa.",
+    "answer": "faire peur à",
+    "accepted_answers": [
+     "faire peur à",
+     "effrayer",
+     "terrifier"
+    ],
+    "translation": "그의 유령 이야기는 레아를 무섭게 할 거예요."
+   }
+  ],
+  "compose": {
+   "prompt": "친구들과 본 공포 영화가 어땠는지 말하는 상황입니다. 'faire peur à'를 넣어 한 문장을 써 보세요.",
+   "model_answer": "Ce film a fait peur à tout le monde."
+  }
+ },
+ {
+  "level": "A2",
+  "expression": "personnage",
+  "sentences": [
+   {
+    "sentence": "Quel ___ est-ce que tu joues ?",
+    "answer": "personnage",
+    "accepted_answers": [
+     "personnage",
+     "rôle"
+    ],
+    "translation": "너는 어떤 등장인물을 연기해?"
+   },
+   {
+    "sentence": "Il y a trop de ___ dans ce roman.",
+    "answer": "personnages",
+    "accepted_answers": [
+     "personnages"
+    ],
+    "translation": "이 소설에는 등장인물이 너무 많아요."
+   },
+   {
+    "sentence": "C'est un ___ méchant, mais très drôle.",
+    "answer": "personnage",
+    "accepted_answers": [
+     "personnage"
+    ],
+    "translation": "못됐지만 아주 웃긴 등장인물이에요."
+   },
+   {
+    "sentence": "Mon ___ préféré meurt dans la saison deux.",
+    "answer": "personnage",
+    "accepted_answers": [
+     "personnage"
+    ],
+    "translation": "제가 가장 좋아하는 등장인물이 시즌 2에서 죽어요."
+   },
+   {
+    "sentence": "Les enfants dessinent les ___ du dessin animé.",
+    "answer": "personnages",
+    "accepted_answers": [
+     "personnages"
+    ],
+    "translation": "아이들이 만화 영화의 등장인물들을 그리고 있어요."
+   },
+   {
+    "sentence": "Au début du jeu, on choisit son ___.",
+    "answer": "personnage",
+    "accepted_answers": [
+     "personnage"
+    ],
+    "translation": "게임을 시작할 때 자기 캐릭터를 골라요."
+   }
+  ],
+  "compose": {
+   "prompt": "드라마를 보는 친구에게 어떤 등장인물이 좋은지 묻는 상황입니다. 'personnage'를 넣어 한 문장을 써 보세요.",
+   "model_answer": "C'est qui, ton personnage préféré ?"
+  }
+ },
+ {
+  "level": "A2",
+  "expression": "s'abonner",
+  "sentences": [
+   {
+    "sentence": "Tu veux ___ à ce magazine ?",
+    "answer": "t'abonner",
+    "accepted_answers": [
+     "t'abonner"
+    ],
+    "translation": "너 이 잡지 구독하고 싶어?"
+   },
+   {
+    "sentence": "___ à ma chaîne pour voir la suite !",
+    "answer": "Abonnez-vous",
+    "accepted_answers": [
+     "Abonnez-vous"
+    ],
+    "translation": "다음 편을 보시려면 제 채널을 구독하세요!"
+   },
+   {
+    "sentence": "Je ___ à cette chaîne hier.",
+    "answer": "me suis abonné",
+    "accepted_answers": [
+     "me suis abonné",
+     "me suis abonnée"
+    ],
+    "translation": "저는 어제 이 채널을 구독했어요."
+   },
+   {
+    "sentence": "Pour lire cet article, il faut ___.",
+    "answer": "s'abonner",
+    "accepted_answers": [
+     "s'abonner",
+     "être abonné",
+     "être abonnée"
+    ],
+    "translation": "이 기사를 읽으려면 구독해야 해요."
+   },
+   {
+    "sentence": "Beaucoup de gens ___ pour ses vidéos de cuisine.",
+    "answer": "s'abonnent",
+    "accepted_answers": [
+     "s'abonnent"
+    ],
+    "translation": "많은 사람이 그의 요리 영상 때문에 구독해요."
+   },
+   {
+    "sentence": "Mes parents ___ à un service de musique.",
+    "answer": "se sont abonnés",
+    "accepted_answers": [
+     "se sont abonnés"
+    ],
+    "translation": "부모님은 음악 서비스를 구독하셨어요."
+   }
+  ],
+  "compose": {
+   "prompt": "영상 끝에서 시청자에게 구독을 부탁하는 상황입니다. 's'abonner'를 넣어 한 문장을 써 보세요.",
+   "model_answer": "Si vous aimez cette vidéo, abonnez-vous !"
+  }
+ },
+ {
+  "level": "A2",
+  "expression": "sous-titre",
+  "sentences": [
+   {
+    "sentence": "Tu peux enlever les ___ ?",
+    "answer": "sous-titres",
+    "accepted_answers": [
+     "sous-titres"
+    ],
+    "translation": "자막 좀 꺼 줄래?"
+   },
+   {
+    "sentence": "Je regarde les films avec des ___ en français.",
+    "answer": "sous-titres",
+    "accepted_answers": [
+     "sous-titres"
+    ],
+    "translation": "저는 프랑스어 자막으로 영화를 봐요."
+   },
+   {
+    "sentence": "Les ___ sont trop petits, je ne vois rien.",
+    "answer": "sous-titres",
+    "accepted_answers": [
+     "sous-titres"
+    ],
+    "translation": "자막이 너무 작아서 하나도 안 보여요."
+   },
+   {
+    "sentence": "Cette vidéo n'a pas de ___ coréens.",
+    "answer": "sous-titres",
+    "accepted_answers": [
+     "sous-titres"
+    ],
+    "translation": "이 영상에는 한국어 자막이 없어요."
+   },
+   {
+    "sentence": "Il y a une erreur dans ce ___.",
+    "answer": "sous-titre",
+    "accepted_answers": [
+     "sous-titre"
+    ],
+    "translation": "이 자막에 틀린 데가 있어요."
+   },
+   {
+    "sentence": "Sans les ___, elle ne comprend pas les acteurs.",
+    "answer": "sous-titres",
+    "accepted_answers": [
+     "sous-titres"
+    ],
+    "translation": "자막이 없으면 그녀는 배우들의 말을 못 알아들어요."
+   }
+  ],
+  "compose": {
+   "prompt": "영화관 직원에게 영어 자막이 있는지 묻는 상황입니다. 'sous-titre'를 넣어 한 문장을 써 보세요.",
+   "model_answer": "Est-ce qu'il y a des sous-titres en anglais ?"
+  }
+ },
+ {
+  "level": "A2",
+  "expression": "tout à coup",
+  "sentences": [
+   {
+    "sentence": "___, toutes les lumières se sont éteintes.",
+    "answer": "Tout à coup",
+    "accepted_answers": [
+     "Tout à coup",
+     "Soudain",
+     "Tout d'un coup",
+     "Soudainement"
+    ],
+    "translation": "갑자기 불이 모두 꺼졌어요."
+   },
+   {
+    "sentence": "Pourquoi est-ce que tu ris ___ ?",
+    "answer": "tout à coup",
+    "accepted_answers": [
+     "tout à coup",
+     "soudain",
+     "tout d'un coup",
+     "soudainement"
+    ],
+    "translation": "왜 갑자기 웃어?"
+   },
+   {
+    "sentence": "L'image a disparu ___.",
+    "answer": "tout à coup",
+    "accepted_answers": [
+     "tout à coup",
+     "soudain",
+     "tout d'un coup",
+     "soudainement"
+    ],
+    "translation": "화면이 갑자기 사라졌어요."
+   },
+   {
+    "sentence": "___, le héros comprend qui est le voleur.",
+    "answer": "Tout à coup",
+    "accepted_answers": [
+     "Tout à coup",
+     "Soudain",
+     "Tout d'un coup",
+     "Soudainement"
+    ],
+    "translation": "갑자기 주인공은 누가 도둑인지 깨달아요."
+   },
+   {
+    "sentence": "On regardait la série et, ___, quelqu'un a crié.",
+    "answer": "tout à coup",
+    "accepted_answers": [
+     "tout à coup",
+     "soudain",
+     "tout d'un coup",
+     "soudainement"
+    ],
+    "translation": "우리는 드라마를 보고 있었는데 갑자기 누군가 소리를 질렀어요."
+   },
+   {
+    "sentence": "Il faisait beau, puis ___, il a plu.",
+    "answer": "tout à coup",
+    "accepted_answers": [
+     "tout à coup",
+     "soudain",
+     "tout d'un coup",
+     "soudainement"
+    ],
+    "translation": "날씨가 좋았는데 갑자기 비가 왔어요."
+   }
+  ],
+  "compose": {
+   "prompt": "공포 영화의 무서운 장면을 설명하는 상황입니다. 'tout à coup'를 넣어 한 문장을 써 보세요.",
+   "model_answer": "Tout à coup, la porte s'est ouverte."
+  }
+ },
+ {
+  "level": "A2",
+  "expression": "bizarre",
+  "sentences": [
+   {
+    "sentence": "Ce film a une fin ___.",
+    "answer": "bizarre",
+    "accepted_answers": [
+     "bizarre",
+     "étrange"
+    ],
+    "translation": "이 영화는 결말이 이상해요."
+   },
+   {
+    "sentence": "C'est ___, mon portable ne marche plus.",
+    "answer": "bizarre",
+    "accepted_answers": [
+     "bizarre",
+     "étrange",
+     "curieux"
+    ],
+    "translation": "이상하네, 내 휴대폰이 안 돼."
+   },
+   {
+    "sentence": "Tu ne trouves pas cette photo un peu ___ ?",
+    "answer": "bizarre",
+    "accepted_answers": [
+     "bizarre",
+     "étrange"
+    ],
+    "translation": "이 사진 좀 이상하지 않아?"
+   },
+   {
+    "sentence": "J'ai entendu un bruit ___ cette nuit.",
+    "answer": "bizarre",
+    "accepted_answers": [
+     "bizarre",
+     "étrange"
+    ],
+    "translation": "저는 간밤에 이상한 소리를 들었어요."
+   },
+   {
+    "sentence": "Il porte toujours des chapeaux ___ sur scène.",
+    "answer": "bizarres",
+    "accepted_answers": [
+     "bizarres",
+     "étranges"
+    ],
+    "translation": "그는 무대에서 늘 이상한 모자를 써요."
+   },
+   {
+    "sentence": "Le voisin est ___ : il ne sort jamais le jour.",
+    "answer": "bizarre",
+    "accepted_answers": [
+     "bizarre",
+     "étrange"
+    ],
+    "translation": "그 이웃은 이상해요. 낮에는 절대 안 나와요."
+   }
+  ],
+  "compose": {
+   "prompt": "모르는 사람에게서 온 메시지에 대해 친구에게 말하는 상황입니다. 'bizarre'를 넣어 한 문장을 써 보세요.",
+   "model_answer": "J'ai reçu un message bizarre ce matin."
+  }
+ },
+ {
+  "level": "A2",
+  "expression": "publier",
+  "sentences": [
+   {
+    "sentence": "Ne ___ pas cette photo de moi !",
+    "answer": "publie",
+    "accepted_answers": [
+     "publie",
+     "poste",
+     "partage"
+    ],
+    "translation": "내가 나온 이 사진은 게시하지 마!"
+   },
+   {
+    "sentence": "Elle ___ une nouvelle vidéo chaque lundi.",
+    "answer": "publie",
+    "accepted_answers": [
+     "publie",
+     "poste",
+     "met en ligne"
+    ],
+    "translation": "그녀는 월요일마다 새 영상을 게시해요."
+   },
+   {
+    "sentence": "Cet écrivain a ___ son premier roman à vingt ans.",
+    "answer": "publié",
+    "accepted_answers": [
+     "publié",
+     "sorti"
+    ],
+    "translation": "이 작가는 스무 살에 첫 소설을 출판했어요."
+   },
+   {
+    "sentence": "Vous ___ souvent sur les réseaux sociaux ?",
+    "answer": "publiez",
+    "accepted_answers": [
+     "publiez",
+     "postez"
+    ],
+    "translation": "SNS에 게시물을 자주 올리세요?"
+   },
+   {
+    "sentence": "Le journal va ___ une interview de la chanteuse.",
+    "answer": "publier",
+    "accepted_answers": [
+     "publier"
+    ],
+    "translation": "신문에서 그 가수의 인터뷰를 실을 거예요."
+   },
+   {
+    "sentence": "Les deux acteurs ont ___ un message pour leurs fans.",
+    "answer": "publié",
+    "accepted_answers": [
+     "publié",
+     "posté"
+    ],
+    "translation": "두 배우는 팬들을 위해 메시지를 게시했어요."
+   }
+  ],
+  "compose": {
+   "prompt": "함께 찍은 사진을 SNS에 올리기 전에 친구에게 허락을 구하는 상황입니다. 'publier'를 넣어 한 문장을 써 보세요.",
+   "model_answer": "Je peux publier cette photo de nous ?"
+  }
+ },
+ {
+  "level": "A2",
+  "expression": "publicité",
+  "sentences": [
+   {
+    "sentence": "Il y a trop de ___ sur cette chaîne.",
+    "answer": "publicités",
+    "accepted_answers": [
+     "publicités",
+     "publicité",
+     "pubs",
+     "pub"
+    ],
+    "translation": "이 채널에는 광고가 너무 많아요."
+   },
+   {
+    "sentence": "Tu as vu la nouvelle ___ de cette marque ?",
+    "answer": "publicité",
+    "accepted_answers": [
+     "publicité",
+     "pub"
+    ],
+    "translation": "이 브랜드의 새 광고 봤어?"
+   },
+   {
+    "sentence": "Cette actrice joue dans une ___ pour un parfum.",
+    "answer": "publicité",
+    "accepted_answers": [
+     "publicité",
+     "pub"
+    ],
+    "translation": "이 배우는 향수 광고에 나와요."
+   },
+   {
+    "sentence": "La ___ coupe toujours le film au meilleur moment.",
+    "answer": "publicité",
+    "accepted_answers": [
+     "publicité",
+     "pub"
+    ],
+    "translation": "광고는 늘 가장 좋은 순간에 영화를 끊어요."
+   },
+   {
+    "sentence": "Je vais aux toilettes pendant la ___.",
+    "answer": "publicité",
+    "accepted_answers": [
+     "publicité",
+     "pub"
+    ],
+    "translation": "저는 광고가 나오는 동안 화장실에 가요."
+   },
+   {
+    "sentence": "Je jette les ___ sans les lire.",
+    "answer": "publicités",
+    "accepted_answers": [
+     "publicités",
+     "pubs"
+    ],
+    "translation": "저는 광고지를 읽지 않고 버려요."
+   }
+  ],
+  "compose": {
+   "prompt": "영상을 보는데 또 광고가 나와서 불평하는 상황입니다. 'publicité'를 넣어 한 문장을 써 보세요.",
+   "model_answer": "Encore une publicité, c'est énervant !"
+  }
+ },
+ {
+  "level": "A2",
+  "expression": "à suivre",
+  "sentences": [
+   {
+    "sentence": "___ dans le prochain épisode !",
+    "answer": "À suivre",
+    "accepted_answers": [
+     "À suivre",
+     "La suite"
+    ],
+    "translation": "다음 회에 계속됩니다!"
+   },
+   {
+    "sentence": "L'épisode finit avec les mots « ___ ».",
+    "answer": "à suivre",
+    "accepted_answers": [
+     "à suivre"
+    ],
+    "translation": "그 회는 '다음 회에 계속'이라는 말로 끝나요."
+   },
+   {
+    "sentence": "Oh non, « ___ » ! Je veux savoir la fin !",
+    "answer": "à suivre",
+    "accepted_answers": [
+     "à suivre"
+    ],
+    "translation": "아, '다음 회에 계속'이라니! 결말을 알고 싶어!"
+   },
+   {
+    "sentence": "Que va faire la police ? ___...",
+    "answer": "À suivre",
+    "accepted_answers": [
+     "À suivre",
+     "La suite au prochain épisode"
+    ],
+    "translation": "경찰은 어떻게 할까요? 다음 회에 계속..."
+   },
+   {
+    "sentence": "Voilà pour aujourd'hui, ___ demain !",
+    "answer": "à suivre",
+    "accepted_answers": [
+     "à suivre",
+     "la suite"
+    ],
+    "translation": "오늘은 여기까지, 내일 계속됩니다!"
+   },
+   {
+    "sentence": "Il a écrit « ___ » en bas de la dernière page.",
+    "answer": "à suivre",
+    "accepted_answers": [
+     "à suivre"
+    ],
+    "translation": "그는 마지막 쪽 아래에 '다음 회에 계속'이라고 썼어요."
+   }
+  ],
+  "compose": {
+   "prompt": "블로그에 연재하는 이야기의 이번 회를 끝내는 상황입니다. 'à suivre'를 넣어 한 문장을 써 보세요.",
+   "model_answer": "Le héros ouvre la porte... À suivre !"
+  }
+ },
+ {
+  "level": "A2",
+  "expression": "gagner",
+  "sentences": [
+   {
+    "sentence": "Qui va ___ le match, à ton avis ?",
+    "answer": "gagner",
+    "accepted_answers": [
+     "gagner",
+     "remporter"
+    ],
+    "translation": "네 생각엔 누가 경기를 이길 것 같아?"
+   },
+   {
+    "sentence": "Notre équipe ___ deux à zéro !",
+    "answer": "gagne",
+    "accepted_answers": [
+     "gagne",
+     "mène"
+    ],
+    "translation": "우리 팀이 2 대 0으로 이기고 있어!"
+   },
+   {
+    "sentence": "Ce film a ___ trois prix au festival.",
+    "answer": "gagné",
+    "accepted_answers": [
+     "gagné",
+     "remporté",
+     "reçu",
+     "obtenu"
+    ],
+    "translation": "이 영화는 영화제에서 상을 세 개 탔어요."
+   },
+   {
+    "sentence": "Si tu ___, je t'invite au restaurant.",
+    "answer": "gagnes",
+    "accepted_answers": [
+     "gagnes"
+    ],
+    "translation": "네가 이기면 내가 식당에서 한턱낼게."
+   },
+   {
+    "sentence": "Elle a ___ un voyage dans un jeu télévisé.",
+    "answer": "gagné",
+    "accepted_answers": [
+     "gagné",
+     "remporté"
+    ],
+    "translation": "그녀는 텔레비전 퀴즈 프로에서 여행 상품을 탔어요."
+   },
+   {
+    "sentence": "Les Français ont ___ la finale hier soir.",
+    "answer": "gagné",
+    "accepted_answers": [
+     "gagné",
+     "remporté"
+    ],
+    "translation": "프랑스 팀이 어젯밤 결승전에서 이겼어요."
+   }
+  ],
+  "compose": {
+   "prompt": "노래 대회 결과를 못 본 친구에게 우승자를 알려 주는 상황입니다. 'gagner'를 넣어 한 문장을 써 보세요.",
+   "model_answer": "C'est le petit garçon qui a gagné hier soir."
+  }
+ },
+ {
+  "level": "A2",
+  "expression": "écran",
+  "sentences": [
+   {
+    "sentence": "L'___ de mon téléphone est cassé.",
+    "answer": "écran",
+    "accepted_answers": [
+     "écran"
+    ],
+    "translation": "제 휴대폰 화면이 깨졌어요."
+   },
+   {
+    "sentence": "Ne reste pas trop près de l'___ !",
+    "answer": "écran",
+    "accepted_answers": [
+     "écran"
+    ],
+    "translation": "화면에 너무 가까이 있지 마!"
+   },
+   {
+    "sentence": "Touchez l'___ pour commencer le jeu.",
+    "answer": "écran",
+    "accepted_answers": [
+     "écran"
+    ],
+    "translation": "게임을 시작하려면 화면을 터치하세요."
+   },
+   {
+    "sentence": "Cette salle a le plus grand ___ de la ville.",
+    "answer": "écran",
+    "accepted_answers": [
+     "écran"
+    ],
+    "translation": "이 상영관에는 이 도시에서 가장 큰 화면이 있어요."
+   },
+   {
+    "sentence": "Le nom du chanteur apparaît à l'___.",
+    "answer": "écran",
+    "accepted_answers": [
+     "écran"
+    ],
+    "translation": "가수의 이름이 화면에 나타나요."
+   },
+   {
+    "sentence": "Les enfants passent trop de temps devant les ___.",
+    "answer": "écrans",
+    "accepted_answers": [
+     "écrans"
+    ],
+    "translation": "아이들이 화면 앞에서 너무 많은 시간을 보내요."
+   }
+  ],
+  "compose": {
+   "prompt": "영화관에서 앞자리에 앉기 싫은 이유를 말하는 상황입니다. 'écran'을 넣어 한 문장을 써 보세요.",
+   "model_answer": "Ici, on est trop près de l'écran."
+  }
+ },
+ {
+  "level": "A2",
+  "expression": "ça y est",
+  "sentences": [
+   {
+    "sentence": "___, j'ai fini mon livre !",
+    "answer": "Ça y est",
+    "accepted_answers": [
+     "Ça y est",
+     "Enfin",
+     "C'est bon",
+     "Voilà"
+    ],
+    "translation": "드디어 됐다, 책을 다 읽었어!"
+   },
+   {
+    "sentence": "___ ? On peut partir ?",
+    "answer": "Ça y est",
+    "accepted_answers": [
+     "Ça y est",
+     "C'est bon",
+     "C'est fini"
+    ],
+    "translation": "다 됐어? 이제 가도 돼?"
+   },
+   {
+    "sentence": "___, le nouvel épisode est en ligne !",
+    "answer": "Ça y est",
+    "accepted_answers": [
+     "Ça y est",
+     "Enfin",
+     "C'est bon",
+     "Voilà"
+    ],
+    "translation": "드디어 됐다, 새 회가 올라왔어!"
+   },
+   {
+    "sentence": "___, j'ai nos billets pour le concert !",
+    "answer": "Ça y est",
+    "accepted_answers": [
+     "Ça y est",
+     "C'est bon",
+     "C'est fait"
+    ],
+    "translation": "됐다, 우리 콘서트 표 구했어!"
+   },
+   {
+    "sentence": "Le film commence, ___ ! Chut !",
+    "answer": "ça y est",
+    "accepted_answers": [
+     "ça y est"
+    ],
+    "translation": "드디어 영화 시작한다! 쉿!"
+   },
+   {
+    "sentence": "Et ___, notre équipe est championne !",
+    "answer": "ça y est",
+    "accepted_answers": [
+     "ça y est",
+     "voilà",
+     "c'est fait"
+    ],
+    "translation": "자, 드디어 됐습니다, 우리 팀이 챔피언입니다!"
+   }
+  ],
+  "compose": {
+   "prompt": "오래 걸린 숙제를 막 끝내고 말하는 상황입니다. 'ça y est'를 넣어 한 문장을 써 보세요.",
+   "model_answer": "Ça y est, j'ai terminé mes devoirs !"
+  }
+ },
+ {
+  "level": "A2",
+  "expression": "il était une fois",
+  "sentences": [
+   {
+    "sentence": "___ un roi très triste.",
+    "answer": "Il était une fois",
+    "accepted_answers": [
+     "Il était une fois"
+    ],
+    "translation": "옛날 옛적에 아주 슬픈 왕이 있었어요."
+   },
+   {
+    "sentence": "___ une princesse qui n'aimait pas dormir.",
+    "answer": "Il était une fois",
+    "accepted_answers": [
+     "Il était une fois"
+    ],
+    "translation": "옛날 옛적에 잠자기를 싫어하는 공주가 있었어요."
+   },
+   {
+    "sentence": "Beaucoup d'histoires commencent par « ___ ».",
+    "answer": "il était une fois",
+    "accepted_answers": [
+     "il était une fois"
+    ],
+    "translation": "많은 이야기가 '옛날 옛적에'로 시작해요."
+   },
+   {
+    "sentence": "___, dans un petit village, un vieux musicien.",
+    "answer": "Il était une fois",
+    "accepted_answers": [
+     "Il était une fois"
+    ],
+    "translation": "옛날 옛적에 작은 마을에 늙은 음악가가 있었어요."
+   },
+   {
+    "sentence": "« ___ trois frères », lit la maîtresse.",
+    "answer": "Il était une fois",
+    "accepted_answers": [
+     "Il était une fois"
+    ],
+    "translation": "선생님이 \"옛날 옛적에 세 형제가 있었어요\" 하고 읽어요."
+   },
+   {
+    "sentence": "Quand papa dit « ___ », les enfants se taisent.",
+    "answer": "il était une fois",
+    "accepted_answers": [
+     "il était une fois"
+    ],
+    "translation": "아빠가 '옛날 옛적에'라고 말하면 아이들은 조용해져요."
+   }
+  ],
+  "compose": {
+   "prompt": "아이에게 들려줄 동화의 첫 문장을 쓰는 상황입니다. 'il était une fois'를 넣어 한 문장을 써 보세요.",
+   "model_answer": "Il était une fois un petit chat qui parlait."
+  }
+ },
+ {
+  "level": "A2",
+  "expression": "allumer",
+  "sentences": [
+   {
+    "sentence": "___ la télé, le match commence !",
+    "answer": "Allume",
+    "accepted_answers": [
+     "Allume",
+     "Mets"
+    ],
+    "translation": "텔레비전 켜, 경기 시작해!"
+   },
+   {
+    "sentence": "Vous pouvez ___ la lumière, s'il vous plaît ?",
+    "answer": "allumer",
+    "accepted_answers": [
+     "allumer"
+    ],
+    "translation": "불 좀 켜 주시겠어요?"
+   },
+   {
+    "sentence": "Elle ___ la radio dès qu'elle se lève.",
+    "answer": "allume",
+    "accepted_answers": [
+     "allume",
+     "met"
+    ],
+    "translation": "그녀는 일어나자마자 라디오를 켜요."
+   },
+   {
+    "sentence": "J'ai ___ l'ordinateur pour regarder un film.",
+    "answer": "allumé",
+    "accepted_answers": [
+     "allumé"
+    ],
+    "translation": "저는 영화를 보려고 컴퓨터를 켰어요."
+   },
+   {
+    "sentence": "On a ___ des bougies pour son anniversaire.",
+    "answer": "allumé",
+    "accepted_answers": [
+     "allumé"
+    ],
+    "translation": "우리는 그의 생일이라서 초를 켰어요."
+   },
+   {
+    "sentence": "N'___ pas vos téléphones pendant le spectacle.",
+    "answer": "allumez",
+    "accepted_answers": [
+     "allumez"
+    ],
+    "translation": "공연 중에는 휴대폰을 켜지 마세요."
+   }
+  ],
+  "compose": {
+   "prompt": "방이 너무 어두워서 같이 사는 친구에게 부탁하는 상황입니다. 'allumer'를 넣어 한 문장을 써 보세요.",
+   "model_answer": "Allume la lampe, je ne vois rien."
+  }
+ },
+ {
+  "level": "A2",
+  "expression": "nouvelle",
+  "sentences": [
+   {
+    "sentence": "J'ai une bonne ___ : tu as le rôle !",
+    "answer": "nouvelle",
+    "accepted_answers": [
+     "nouvelle"
+    ],
+    "translation": "좋은 소식이 있어. 네가 그 역할을 맡게 됐어!"
+   },
+   {
+    "sentence": "Tu as des ___ de Paul ?",
+    "answer": "nouvelles",
+    "accepted_answers": [
+     "nouvelles"
+    ],
+    "translation": "폴 소식 들은 것 있어?"
+   },
+   {
+    "sentence": "Quelle ___ ! Ils vont se marier !",
+    "answer": "nouvelle",
+    "accepted_answers": [
+     "nouvelle"
+    ],
+    "translation": "놀라운 소식이야! 둘이 결혼한대!"
+   },
+   {
+    "sentence": "Nous avons appris la ___ à la radio.",
+    "answer": "nouvelle",
+    "accepted_answers": [
+     "nouvelle"
+    ],
+    "translation": "우리는 라디오에서 그 소식을 들었어요."
+   },
+   {
+    "sentence": "La ___ a surpris tous ses fans.",
+    "answer": "nouvelle",
+    "accepted_answers": [
+     "nouvelle"
+    ],
+    "translation": "그 소식에 모든 팬이 놀랐어요."
+   },
+   {
+    "sentence": "Les ___ ne sont pas bonnes ce matin.",
+    "answer": "nouvelles",
+    "accepted_answers": [
+     "nouvelles",
+     "informations",
+     "infos"
+    ],
+    "translation": "오늘 아침은 뉴스가 좋지 않아요."
+   }
+  ],
+  "compose": {
+   "prompt": "좋아하는 그룹이 한국에 온다고 친구에게 알려 주는 상황입니다. 'nouvelle'을 넣어 한 문장을 써 보세요.",
+   "model_answer": "J'ai une super nouvelle : le groupe vient à Séoul !"
+  }
+ },
+ {
+  "level": "A2",
+  "expression": "faux",
+  "sentences": [
+   {
+    "sentence": "C'est vrai ou ___ ?",
+    "answer": "faux",
+    "accepted_answers": [
+     "faux"
+    ],
+    "translation": "참이에요, 거짓이에요?"
+   },
+   {
+    "sentence": "Ne partage pas cet article, il est ___.",
+    "answer": "faux",
+    "accepted_answers": [
+     "faux"
+    ],
+    "translation": "이 기사는 거짓이니까 공유하지 마."
+   },
+   {
+    "sentence": "Il porte une ___ moustache dans ce film.",
+    "answer": "fausse",
+    "accepted_answers": [
+     "fausse"
+    ],
+    "translation": "그는 이 영화에서 가짜 콧수염을 달고 나와요."
+   },
+   {
+    "sentence": "Le voleur voyage avec un ___ passeport.",
+    "answer": "faux",
+    "accepted_answers": [
+     "faux"
+    ],
+    "translation": "도둑은 가짜 여권으로 여행해요."
+   },
+   {
+    "sentence": "Attention, il y a beaucoup de ___ comptes sur ce site.",
+    "answer": "faux",
+    "accepted_answers": [
+     "faux"
+    ],
+    "translation": "조심하세요, 이 사이트에는 가짜 계정이 많아요."
+   },
+   {
+    "sentence": "Tout ce qu'il a dit au journaliste est ___.",
+    "answer": "faux",
+    "accepted_answers": [
+     "faux"
+    ],
+    "translation": "그가 기자에게 한 말은 전부 거짓이에요."
+   }
+  ],
+  "compose": {
+   "prompt": "인터넷에 도는 사진이 진짜가 아니라고 말하는 상황입니다. 'faux'를 넣어 한 문장을 써 보세요.",
+   "model_answer": "Cette photo est fausse, regarde bien les mains."
+  }
+ },
+ {
+  "level": "A2",
+  "expression": "réseau social",
+  "sentences": [
+   {
+    "sentence": "Je ne suis sur aucun ___.",
+    "answer": "réseau social",
+    "accepted_answers": [
+     "réseau social"
+    ],
+    "translation": "저는 SNS를 전혀 안 해요."
+   },
+   {
+    "sentence": "C'est le ___ préféré des jeunes.",
+    "answer": "réseau social",
+    "accepted_answers": [
+     "réseau social"
+    ],
+    "translation": "젊은 사람들이 가장 좋아하는 SNS예요."
+   },
+   {
+    "sentence": "Elle partage ses dessins sur les ___.",
+    "answer": "réseaux sociaux",
+    "accepted_answers": [
+     "réseaux sociaux",
+     "réseaux"
+    ],
+    "translation": "그녀는 SNS에 자기 그림을 공유해요."
+   },
+   {
+    "sentence": "Tu passes combien de temps sur les ___ ?",
+    "answer": "réseaux sociaux",
+    "accepted_answers": [
+     "réseaux sociaux",
+     "réseaux"
+    ],
+    "translation": "너는 SNS 하는 데 시간을 얼마나 써?"
+   },
+   {
+    "sentence": "Ce ___ est interdit aux moins de treize ans.",
+    "answer": "réseau social",
+    "accepted_answers": [
+     "réseau social"
+    ],
+    "translation": "이 SNS는 13세 미만은 이용할 수 없어요."
+   },
+   {
+    "sentence": "La nouvelle a vite fait le tour des ___.",
+    "answer": "réseaux sociaux",
+    "accepted_answers": [
+     "réseaux sociaux",
+     "réseaux"
+    ],
+    "translation": "그 소식은 SNS에 빠르게 퍼졌어요."
+   }
+  ],
+  "compose": {
+   "prompt": "새로 만난 친구에게 어떤 SNS를 쓰는지 묻는 상황입니다. 'réseau social'을 넣어 한 문장을 써 보세요.",
+   "model_answer": "Tu utilises quel réseau social ?"
+  }
+ },
+ {
+  "level": "A2",
+  "expression": "cacher",
+  "sentences": [
+   {
+    "sentence": "Qu'est-ce que tu ___ derrière ton dos ?",
+    "answer": "caches",
+    "accepted_answers": [
+     "caches"
+    ],
+    "translation": "등 뒤에 뭘 숨기고 있어?"
+   },
+   {
+    "sentence": "___ les cadeaux, les enfants arrivent !",
+    "answer": "Cache",
+    "accepted_answers": [
+     "Cache"
+    ],
+    "translation": "선물 숨겨, 아이들이 와!"
+   },
+   {
+    "sentence": "Dans le film, il a ___ l'argent sous le lit.",
+    "answer": "caché",
+    "accepted_answers": [
+     "caché"
+    ],
+    "translation": "영화에서 그는 돈을 침대 밑에 숨겼어요."
+   },
+   {
+    "sentence": "Elle ___ quelque chose à sa famille.",
+    "answer": "cache",
+    "accepted_answers": [
+     "cache"
+    ],
+    "translation": "그녀는 가족에게 무언가를 숨기고 있어요."
+   },
+   {
+    "sentence": "Le chanteur ___ toujours son visage avec un masque.",
+    "answer": "cachait",
+    "accepted_answers": [
+     "cachait"
+    ],
+    "translation": "그 가수는 늘 가면으로 얼굴을 숨겼어요."
+   },
+   {
+    "sentence": "On ne peut rien ___ aux journalistes !",
+    "answer": "cacher",
+    "accepted_answers": [
+     "cacher"
+    ],
+    "translation": "기자들에게는 아무것도 숨길 수 없어요!"
+   }
+  ],
+  "compose": {
+   "prompt": "드라마 속 남편이 수상하다고 말하는 상황입니다. 'cacher'를 넣어 한 문장을 써 보세요.",
+   "model_answer": "Je crois qu'il cache un secret à sa femme."
+  }
+ },
+ {
+  "level": "B1",
+  "expression": "actualité",
+  "sentences": [
+   {
+    "sentence": "Je suis l'___ sportive sur mon téléphone.",
+    "answer": "actualité",
+    "accepted_answers": [
+     "actualité"
+    ],
+    "translation": "저는 휴대폰으로 스포츠 소식을 챙겨 봐요."
+   },
+   {
+    "sentence": "Tu regardes les ___ avant de te coucher ?",
+    "answer": "actualités",
+    "accepted_answers": [
+     "actualités",
+     "informations",
+     "infos",
+     "nouvelles"
+    ],
+    "translation": "너는 자기 전에 뉴스를 봐?"
+   },
+   {
+    "sentence": "Cette émission résume l'___ de la semaine en vingt minutes.",
+    "answer": "actualité",
+    "accepted_answers": [
+     "actualité"
+    ],
+    "translation": "이 프로그램은 한 주의 시사를 20분으로 요약해 줘요."
+   },
+   {
+    "sentence": "Notre prof nous fait débattre de sujets d'___.",
+    "answer": "actualité",
+    "accepted_answers": [
+     "actualité"
+    ],
+    "translation": "우리 선생님은 시사 문제로 토론을 시키세요."
+   },
+   {
+    "sentence": "Avec les élections, l'___ politique est très chargée.",
+    "answer": "actualité",
+    "accepted_answers": [
+     "actualité"
+    ],
+    "translation": "선거 때문에 정치 소식이 아주 많아요."
+   },
+   {
+    "sentence": "Pour parler de l'___ du cinéma, nous recevons une grande actrice.",
+    "answer": "actualité",
+    "accepted_answers": [
+     "actualité"
+    ],
+    "translation": "영화계 최신 소식을 이야기하기 위해 유명 배우를 모셨습니다."
+   }
+  ],
+  "compose": {
+   "prompt": "매일 어떻게 뉴스를 접하는지 말하는 상황입니다. 'actualité'를 넣어 한 문장을 써 보세요.",
+   "model_answer": "Je lis l'actualité dans le métro tous les matins."
+  }
+ },
+ {
+  "level": "B1",
+  "expression": "diffuser",
+  "sentences": [
+   {
+    "sentence": "La chaîne ___ le match en direct samedi soir.",
+    "answer": "diffuse",
+    "accepted_answers": [
+     "diffuse",
+     "retransmet",
+     "transmet"
+    ],
+    "translation": "그 채널은 토요일 저녁에 경기를 생방송으로 방송해요."
+   },
+   {
+    "sentence": "Arrêtez de ___ de fausses informations !",
+    "answer": "diffuser",
+    "accepted_answers": [
+     "diffuser",
+     "répandre",
+     "propager"
+    ],
+    "translation": "가짜 정보 좀 그만 퍼뜨리세요!"
+   },
+   {
+    "sentence": "Ce documentaire a été ___ dans vingt pays.",
+    "answer": "diffusé",
+    "accepted_answers": [
+     "diffusé"
+    ],
+    "translation": "이 다큐멘터리는 20개국에서 방송됐어요."
+   },
+   {
+    "sentence": "Quand est-ce que vous allez ___ mon interview ?",
+    "answer": "diffuser",
+    "accepted_answers": [
+     "diffuser",
+     "passer"
+    ],
+    "translation": "제 인터뷰는 언제 방송하실 거예요?"
+   },
+   {
+    "sentence": "La radio locale ___ du jazz toute la nuit.",
+    "answer": "diffusait",
+    "accepted_answers": [
+     "diffusait",
+     "passait"
+    ],
+    "translation": "그 지역 라디오는 밤새 재즈를 방송했어요."
+   },
+   {
+    "sentence": "Quelqu'un a ___ le numéro de la chanteuse sur Internet.",
+    "answer": "diffusé",
+    "accepted_answers": [
+     "diffusé",
+     "publié",
+     "divulgué"
+    ],
+    "translation": "누군가 인터넷에 그 가수의 전화번호를 퍼뜨렸어요."
+   }
+  ],
+  "compose": {
+   "prompt": "방송국 직원으로서 결승전 방송 시간을 알리는 상황입니다. 'diffuser'를 넣어 한 문장을 써 보세요.",
+   "model_answer": "Nous diffuserons la finale dimanche à vingt heures."
+  }
+ },
+ {
+  "level": "B1",
+  "expression": "à la une",
+  "sentences": [
+   {
+    "sentence": "Ta photo est ___ du journal local !",
+    "answer": "à la une",
+    "accepted_answers": [
+     "à la une",
+     "en une",
+     "en première page"
+    ],
+    "translation": "네 사진이 지역 신문 1면에 실렸어!"
+   },
+   {
+    "sentence": "___ ce soir : la grève des trains continue.",
+    "answer": "À la une",
+    "accepted_answers": [
+     "À la une"
+    ],
+    "translation": "오늘 저녁 톱뉴스입니다. 철도 파업이 계속되고 있습니다."
+   },
+   {
+    "sentence": "Cette affaire est ___ depuis trois jours.",
+    "answer": "à la une",
+    "accepted_answers": [
+     "à la une",
+     "en une"
+    ],
+    "translation": "이 사건은 사흘째 톱뉴스예요."
+   },
+   {
+    "sentence": "Le mariage du prince est ___ de tous les journaux.",
+    "answer": "à la une",
+    "accepted_answers": [
+     "à la une",
+     "en une",
+     "en première page"
+    ],
+    "translation": "왕자의 결혼이 모든 신문의 1면에 실렸어요."
+   },
+   {
+    "sentence": "Le journaliste voulait mettre son article ___.",
+    "answer": "à la une",
+    "accepted_answers": [
+     "à la une",
+     "en une",
+     "en première page"
+    ],
+    "translation": "그 기자는 자기 기사를 1면에 싣고 싶어 했어요."
+   },
+   {
+    "sentence": "Pourquoi un sujet aussi banal se retrouve-t-il ___ ?",
+    "answer": "à la une",
+    "accepted_answers": [
+     "à la une",
+     "en une"
+    ],
+    "translation": "왜 이렇게 평범한 주제가 톱뉴스에 올랐을까요?"
+   }
+  ],
+  "compose": {
+   "prompt": "아침 신문 1면에서 본 소식을 전하는 상황입니다. 'à la une'을 넣어 한 문장을 써 보세요.",
+   "model_answer": "Notre équipe est à la une du journal ce matin."
+  }
+ },
+ {
+  "level": "B1",
+  "expression": "émouvant",
+  "sentences": [
+   {
+    "sentence": "C'est un film ___ sur l'amitié entre deux vieux voisins.",
+    "answer": "émouvant",
+    "accepted_answers": [
+     "émouvant",
+     "touchant",
+     "bouleversant"
+    ],
+    "translation": "나이 든 두 이웃의 우정을 그린 감동적인 영화예요."
+   },
+   {
+    "sentence": "La fin était tellement ___ que j'ai pleuré.",
+    "answer": "émouvante",
+    "accepted_answers": [
+     "émouvante",
+     "touchante",
+     "bouleversante"
+    ],
+    "translation": "결말이 너무 감동적이어서 저는 울었어요."
+   },
+   {
+    "sentence": "Vous ne trouvez pas cette chanson ___ ?",
+    "answer": "émouvante",
+    "accepted_answers": [
+     "émouvante",
+     "touchante",
+     "bouleversante"
+    ],
+    "translation": "이 노래 감동적이지 않아요?"
+   },
+   {
+    "sentence": "Elle a prononcé un discours ___ en recevant son prix.",
+    "answer": "émouvant",
+    "accepted_answers": [
+     "émouvant",
+     "touchant",
+     "bouleversant"
+    ],
+    "translation": "그녀는 상을 받으면서 감동적인 연설을 했어요."
+   },
+   {
+    "sentence": "Mes anciens élèves m'ont écrit des lettres ___.",
+    "answer": "émouvantes",
+    "accepted_answers": [
+     "émouvantes",
+     "touchantes",
+     "bouleversantes"
+    ],
+    "translation": "옛 제자들이 저에게 감동적인 편지를 써 줬어요."
+   },
+   {
+    "sentence": "Leur rencontre après trente ans a été un moment très ___.",
+    "answer": "émouvant",
+    "accepted_answers": [
+     "émouvant",
+     "touchant"
+    ],
+    "translation": "30년 만에 이루어진 그들의 만남은 아주 감동적인 순간이었어요."
+   }
+  ],
+  "compose": {
+   "prompt": "구조대원에 관한 다큐멘터리를 본 감상을 말하는 상황입니다. 'émouvant'을 넣어 한 문장을 써 보세요.",
+   "model_answer": "Ce documentaire sur les sauveteurs était très émouvant."
+  }
+ },
+ {
+  "level": "B1",
+  "expression": "enquête",
+  "sentences": [
+   {
+    "sentence": "Où en est l'___ ? Avez-vous un suspect ?",
+    "answer": "enquête",
+    "accepted_answers": [
+     "enquête"
+    ],
+    "translation": "수사는 어디까지 됐나요? 용의자는 있나요?"
+   },
+   {
+    "sentence": "La police a ouvert une ___ sur la mort du banquier.",
+    "answer": "enquête",
+    "accepted_answers": [
+     "enquête"
+    ],
+    "translation": "경찰은 은행가의 죽음에 대해 수사를 시작했어요."
+   },
+   {
+    "sentence": "Dans ce roman, une grand-mère mène l'___ dans son village.",
+    "answer": "enquête",
+    "accepted_answers": [
+     "enquête"
+    ],
+    "translation": "이 소설에서는 할머니가 자기 마을에서 수사를 벌여요."
+   },
+   {
+    "sentence": "Selon une ___, les jeunes regardent moins la télé.",
+    "answer": "enquête",
+    "accepted_answers": [
+     "enquête",
+     "étude"
+    ],
+    "translation": "한 조사에 따르면 젊은 사람들은 텔레비전을 덜 본대요."
+   },
+   {
+    "sentence": "Sans témoin, l'___ n'avance pas.",
+    "answer": "enquête",
+    "accepted_answers": [
+     "enquête"
+    ],
+    "translation": "목격자가 없어서 수사가 진전되지 않아요."
+   },
+   {
+    "sentence": "La journaliste a passé deux ans sur cette ___.",
+    "answer": "enquête",
+    "accepted_answers": [
+     "enquête"
+    ],
+    "translation": "그 기자는 이 조사에 2년을 들였어요."
+   }
+  ],
+  "compose": {
+   "prompt": "형사 드라마의 내용을 소개하는 상황입니다. 'enquête'를 넣어 한 문장을 써 보세요.",
+   "model_answer": "Une jeune policière mène l'enquête sur un vol de tableaux."
+  }
+ },
+ {
+  "level": "B1",
+  "expression": "laisser tomber",
+  "sentences": [
+   {
+    "sentence": "___, il ne changera jamais d'avis.",
+    "answer": "Laisse tomber",
+    "accepted_answers": [
+     "Laisse tomber",
+     "Abandonne",
+     "Oublie"
+    ],
+    "translation": "포기해, 그는 절대 생각을 바꾸지 않을 거야."
+   },
+   {
+    "sentence": "J'ai ___ cette série après trois épisodes.",
+    "answer": "laissé tomber",
+    "accepted_answers": [
+     "laissé tomber",
+     "abandonné",
+     "arrêté"
+    ],
+    "translation": "저는 이 드라마를 세 편 보고 그만뒀어요."
+   },
+   {
+    "sentence": "Elle voulait ___ le piano, mais sa mère a refusé.",
+    "answer": "laisser tomber",
+    "accepted_answers": [
+     "laisser tomber",
+     "abandonner",
+     "arrêter"
+    ],
+    "translation": "그녀는 피아노를 그만두고 싶어 했지만 어머니가 반대했어요."
+   },
+   {
+    "sentence": "Tu ne vas pas ___ si près du but !",
+    "answer": "laisser tomber",
+    "accepted_answers": [
+     "laisser tomber",
+     "abandonner",
+     "renoncer"
+    ],
+    "translation": "목표가 코앞인데 포기하면 안 되지!"
+   },
+   {
+    "sentence": "L'inspecteur refuse de ___ cette affaire.",
+    "answer": "laisser tomber",
+    "accepted_answers": [
+     "laisser tomber",
+     "abandonner"
+    ],
+    "translation": "형사는 이 사건을 포기하려 하지 않아요."
+   },
+   {
+    "sentence": "Nous avons ___ l'idée d'un deuxième film.",
+    "answer": "laissé tomber",
+    "accepted_answers": [
+     "laissé tomber",
+     "abandonné"
+    ],
+    "translation": "우리는 두 번째 영화를 만들려던 생각을 포기했어요."
+   }
+  ],
+  "compose": {
+   "prompt": "불가능한 게임 단계에 계속 도전하는 친구를 말리는 상황입니다. 'laisser tomber'를 넣어 한 문장을 써 보세요.",
+   "model_answer": "Laisse tomber, ce niveau est impossible."
+  }
+ },
+ {
+  "level": "B1",
+  "expression": "avouer",
+  "sentences": [
+   {
+    "sentence": "Le suspect a fini par ___ le meurtre.",
+    "answer": "avouer",
+    "accepted_answers": [
+     "avouer",
+     "confesser",
+     "reconnaître"
+    ],
+    "translation": "용의자는 결국 살인을 자백했어요."
+   },
+   {
+    "sentence": "___ que c'est toi qui as mangé le gâteau !",
+    "answer": "Avoue",
+    "accepted_answers": [
+     "Avoue",
+     "Admets",
+     "Reconnais"
+    ],
+    "translation": "케이크 먹은 사람이 너라고 털어놔!"
+   },
+   {
+    "sentence": "Après dix heures d'interrogatoire, il n'a toujours rien ___.",
+    "answer": "avoué",
+    "accepted_answers": [
+     "avoué",
+     "reconnu"
+    ],
+    "translation": "열 시간 동안 조사를 받고도 그는 여전히 아무것도 자백하지 않았어요."
+   },
+   {
+    "sentence": "Dans la dernière scène, elle lui ___ enfin son amour.",
+    "answer": "avoue",
+    "accepted_answers": [
+     "avoue",
+     "déclare"
+    ],
+    "translation": "마지막 장면에서 그녀는 드디어 그에게 사랑을 고백해요."
+   },
+   {
+    "sentence": "Le chanteur ___ avoir peur avant chaque concert.",
+    "answer": "avoue",
+    "accepted_answers": [
+     "avoue",
+     "admet",
+     "reconnaît"
+    ],
+    "translation": "그 가수는 콘서트 전마다 겁이 난다고 털어놓아요."
+   },
+   {
+    "sentence": "Je dois t'___ que je n'ai pas lu ton article.",
+    "answer": "avouer",
+    "accepted_answers": [
+     "avouer"
+    ],
+    "translation": "네 기사를 안 읽었다고 털어놓아야겠어."
+   }
+  ],
+  "compose": {
+   "prompt": "친구가 좋아하는 그룹이 사실은 별로라고 털어놓는 상황입니다. 'avouer'를 넣어 한 문장을 써 보세요.",
+   "model_answer": "J'avoue que je n'aime pas trop ce groupe."
+  }
+ },
+ {
+  "level": "B1",
+  "expression": "intrigue",
+  "sentences": [
+   {
+    "sentence": "L'___ est simple, mais les acteurs sont excellents.",
+    "answer": "intrigue",
+    "accepted_answers": [
+     "intrigue",
+     "histoire"
+    ],
+    "translation": "줄거리는 단순하지만 배우들이 훌륭해요."
+   },
+   {
+    "sentence": "Qui a écrit l'___ de ce jeu vidéo ?",
+    "answer": "intrigue",
+    "accepted_answers": [
+     "intrigue",
+     "histoire"
+    ],
+    "translation": "이 비디오 게임의 줄거리는 누가 썼어요?"
+   },
+   {
+    "sentence": "L'___ du roman se déroule dans un hôtel isolé.",
+    "answer": "intrigue",
+    "accepted_answers": [
+     "intrigue",
+     "histoire",
+     "action"
+    ],
+    "translation": "그 소설의 줄거리는 외딴 호텔에서 펼쳐져요."
+   },
+   {
+    "sentence": "Il y a trop d'___ secondaires, je suis perdu.",
+    "answer": "intrigues",
+    "accepted_answers": [
+     "intrigues",
+     "histoires"
+    ],
+    "translation": "곁가지 줄거리가 너무 많아서 저는 헷갈려요."
+   },
+   {
+    "sentence": "Une bonne ___ policière garde son secret jusqu'au bout.",
+    "answer": "intrigue",
+    "accepted_answers": [
+     "intrigue",
+     "histoire"
+    ],
+    "translation": "좋은 추리물 줄거리는 끝까지 비밀을 지켜요."
+   },
+   {
+    "sentence": "Les critiques trouvent l'___ trop compliquée.",
+    "answer": "intrigue",
+    "accepted_answers": [
+     "intrigue",
+     "histoire"
+    ],
+    "translation": "평론가들은 줄거리가 너무 복잡하다고 생각해요."
+   }
+  ],
+  "compose": {
+   "prompt": "요즘 보는 드라마의 줄거리가 어떤지 말하는 상황입니다. 'intrigue'를 넣어 한 문장을 써 보세요.",
+   "model_answer": "L'intrigue est pleine de surprises."
+  }
+ },
+ {
+  "level": "B1",
+  "expression": "d'après",
+  "sentences": [
+   {
+    "sentence": "___ la météo, il va neiger demain.",
+    "answer": "D'après",
+    "accepted_answers": [
+     "D'après",
+     "Selon"
+    ],
+    "translation": "일기 예보에 따르면 내일 눈이 온대요."
+   },
+   {
+    "sentence": "___ toi, qui est le coupable ?",
+    "answer": "D'après",
+    "accepted_answers": [
+     "D'après",
+     "Selon"
+    ],
+    "translation": "네 생각에 따르면 누가 범인이야?"
+   },
+   {
+    "sentence": "___ la presse, le couple s'est séparé cet été.",
+    "answer": "D'après",
+    "accepted_answers": [
+     "D'après",
+     "Selon"
+    ],
+    "translation": "언론에 따르면 그 커플은 올여름에 헤어졌대요."
+   },
+   {
+    "sentence": "Le film sortira en mai, ___ le réalisateur.",
+    "answer": "d'après",
+    "accepted_answers": [
+     "d'après",
+     "selon"
+    ],
+    "translation": "감독에 따르면 영화는 5월에 개봉할 거래요."
+   },
+   {
+    "sentence": "___ mes calculs, nous arriverons avant minuit.",
+    "answer": "D'après",
+    "accepted_answers": [
+     "D'après",
+     "Selon"
+    ],
+    "translation": "제 계산에 따르면 우리는 자정 전에 도착할 거예요."
+   },
+   {
+    "sentence": "Ce n'est pas vrai, du moins ___ un témoin.",
+    "answer": "d'après",
+    "accepted_answers": [
+     "d'après",
+     "selon"
+    ],
+    "translation": "적어도 한 목격자에 따르면 그건 사실이 아니에요."
+   }
+  ],
+  "compose": {
+   "prompt": "신문에서 읽은 축제 소식을 전하는 상황입니다. 'd'après'를 넣어 한 문장을 써 보세요.",
+   "model_answer": "D'après ce journal, le festival est annulé."
+  }
+ },
+ {
+  "level": "B1",
+  "expression": "coupable",
+  "sentences": [
+   {
+    "sentence": "L'accusée est-elle vraiment ___ ?",
+    "answer": "coupable",
+    "accepted_answers": [
+     "coupable"
+    ],
+    "translation": "피고인은 정말 유죄일까요?"
+   },
+   {
+    "sentence": "Tout le monde le croit ___, sauf sa sœur.",
+    "answer": "coupable",
+    "accepted_answers": [
+     "coupable"
+    ],
+    "translation": "누나를 빼고는 모두 그가 유죄라고 믿어요."
+   },
+   {
+    "sentence": "Le jury l'a déclaré ___ de meurtre.",
+    "answer": "coupable",
+    "accepted_answers": [
+     "coupable"
+    ],
+    "translation": "배심원단은 그에게 살인죄로 유죄 평결을 내렸어요."
+   },
+   {
+    "sentence": "Dans ce roman, le mari a l'air ___, mais il est innocent.",
+    "answer": "coupable",
+    "accepted_answers": [
+     "coupable"
+    ],
+    "translation": "이 소설에서 남편은 유죄처럼 보이지만 무죄예요."
+   },
+   {
+    "sentence": "Un homme ___ ne reviendrait pas chez sa victime.",
+    "answer": "coupable",
+    "accepted_answers": [
+     "coupable"
+    ],
+    "translation": "죄를 지은 사람이라면 피해자의 집에 다시 오지 않을 거예요."
+   },
+   {
+    "sentence": "Deux employés ont été reconnus ___ du vol des tableaux.",
+    "answer": "coupables",
+    "accepted_answers": [
+     "coupables"
+    ],
+    "translation": "직원 두 명이 그림 절도로 유죄 판결을 받았어요."
+   }
+  ],
+  "compose": {
+   "prompt": "재판 드라마를 보며 피고인을 믿는다고 말하는 상황입니다. 'coupable'을 넣어 한 문장을 써 보세요.",
+   "model_answer": "Je suis sûr qu'elle n'est pas coupable."
+  }
+ },
+ {
+  "level": "B1",
+  "expression": "rumeur",
+  "sentences": [
+   {
+    "sentence": "Qui a lancé cette ___ ridicule ?",
+    "answer": "rumeur",
+    "accepted_answers": [
+     "rumeur"
+    ],
+    "translation": "이 말도 안 되는 소문은 누가 퍼뜨렸어요?"
+   },
+   {
+    "sentence": "Ce n'est qu'une ___, rien n'est confirmé.",
+    "answer": "rumeur",
+    "accepted_answers": [
+     "rumeur"
+    ],
+    "translation": "그건 소문일 뿐이고 확인된 것은 아무것도 없어요."
+   },
+   {
+    "sentence": "Une ___ circule sur le couple de la série.",
+    "answer": "rumeur",
+    "accepted_answers": [
+     "rumeur"
+    ],
+    "translation": "그 드라마 커플에 대한 소문이 돌고 있어요."
+   },
+   {
+    "sentence": "Selon la ___, le groupe va se séparer.",
+    "answer": "rumeur",
+    "accepted_answers": [
+     "rumeur"
+    ],
+    "translation": "소문에 따르면 그 그룹은 해체할 거래요."
+   },
+   {
+    "sentence": "Ne crois pas toutes les ___ que tu lis en ligne.",
+    "answer": "rumeurs",
+    "accepted_answers": [
+     "rumeurs"
+    ],
+    "translation": "온라인에서 읽는 소문을 다 믿지는 마."
+   },
+   {
+    "sentence": "Le chanteur a répondu aux ___ de mariage avec humour.",
+    "answer": "rumeurs",
+    "accepted_answers": [
+     "rumeurs"
+    ],
+    "translation": "그 가수는 결혼 소문에 재치 있게 답했어요."
+   }
+  ],
+  "compose": {
+   "prompt": "회사가 문을 닫는다는 말에 걱정하는 동료를 안심시키는 상황입니다. 'rumeur'를 넣어 한 문장을 써 보세요.",
+   "model_answer": "Ne t'inquiète pas, c'est juste une rumeur."
+  }
+ },
+ {
+  "level": "B1",
+  "expression": "enregistrer",
+  "sentences": [
+   {
+    "sentence": "Appuyez sur ce bouton pour ___ votre message.",
+    "answer": "enregistrer",
+    "accepted_answers": [
+     "enregistrer"
+    ],
+    "translation": "메시지를 녹음하려면 이 버튼을 누르세요."
+   },
+   {
+    "sentence": "Elle ___ son podcast dans sa chambre.",
+    "answer": "enregistre",
+    "accepted_answers": [
+     "enregistre"
+    ],
+    "translation": "그녀는 자기 방에서 팟캐스트를 녹음해요."
+   },
+   {
+    "sentence": "J'ai ___ l'émission pour la regarder ce week-end.",
+    "answer": "enregistré",
+    "accepted_answers": [
+     "enregistré"
+    ],
+    "translation": "저는 이번 주말에 보려고 그 프로그램을 녹화했어요."
+   },
+   {
+    "sentence": "Vous permettez que j'___ notre conversation ?",
+    "answer": "enregistre",
+    "accepted_answers": [
+     "enregistre"
+    ],
+    "translation": "우리 대화를 녹음해도 될까요?"
+   },
+   {
+    "sentence": "Le groupe a ___ son nouvel album à Londres.",
+    "answer": "enregistré",
+    "accepted_answers": [
+     "enregistré"
+    ],
+    "translation": "그 그룹은 런던에서 새 앨범을 녹음했어요."
+   },
+   {
+    "sentence": "Cette comédie est ___ devant un vrai public.",
+    "answer": "enregistrée",
+    "accepted_answers": [
+     "enregistrée",
+     "filmée",
+     "tournée"
+    ],
+    "translation": "이 코미디는 실제 관객 앞에서 녹화돼요."
+   }
+  ],
+  "compose": {
+   "prompt": "공연장 직원에게 공연을 녹화해도 되는지 묻는 상황입니다. 'enregistrer'를 넣어 한 문장을 써 보세요.",
+   "model_answer": "Est-ce qu'on peut enregistrer le spectacle ?"
+  }
+ },
+ {
+  "level": "B1",
+  "expression": "faire semblant de",
+  "sentences": [
+   {
+    "sentence": "Arrête de ___ ne pas comprendre !",
+    "answer": "faire semblant de",
+    "accepted_answers": [
+     "faire semblant de",
+     "feindre de"
+    ],
+    "translation": "못 알아듣는 척 그만해!"
+   },
+   {
+    "sentence": "Elle ___ dormir pour écouter ses parents.",
+    "answer": "fait semblant de",
+    "accepted_answers": [
+     "fait semblant de",
+     "feint de"
+    ],
+    "translation": "그녀는 부모님 말을 엿들으려고 자는 척해요."
+   },
+   {
+    "sentence": "L'espion ___ lire un journal.",
+    "answer": "faisait semblant de",
+    "accepted_answers": [
+     "faisait semblant de",
+     "feignait de"
+    ],
+    "translation": "스파이는 신문을 읽는 척하고 있었어요."
+   },
+   {
+    "sentence": "Dans cette scène, vous allez ___ pleurer.",
+    "answer": "faire semblant de",
+    "accepted_answers": [
+     "faire semblant de",
+     "feindre de"
+    ],
+    "translation": "이 장면에서는 우는 척을 하실 거예요."
+   },
+   {
+    "sentence": "Ils ___ se détester devant les caméras.",
+    "answer": "font semblant de",
+    "accepted_answers": [
+     "font semblant de",
+     "feignent de"
+    ],
+    "translation": "그들은 카메라 앞에서 서로 싫어하는 척해요."
+   },
+   {
+    "sentence": "J'ai ___ rire pour ne pas la vexer.",
+    "answer": "fait semblant de",
+    "accepted_answers": [
+     "fait semblant de",
+     "feint de"
+    ],
+    "translation": "저는 그녀의 기분을 상하게 하지 않으려고 웃는 척했어요."
+   }
+  ],
+  "compose": {
+   "prompt": "말을 걸어오는 사람을 피하려고 전화하는 척했다고 말하는 상황입니다. 'faire semblant de'를 넣어 한 문장을 써 보세요.",
+   "model_answer": "J'ai fait semblant de téléphoner pour l'éviter."
+  }
+ },
+ {
+  "level": "B1",
+  "expression": "bande-annonce",
+  "sentences": [
+   {
+    "sentence": "Tu as vu la ___ de la prochaine saison ?",
+    "answer": "bande-annonce",
+    "accepted_answers": [
+     "bande-annonce"
+    ],
+    "translation": "다음 시즌 예고편 봤어?"
+   },
+   {
+    "sentence": "La ___ donne envie de voir le film.",
+    "answer": "bande-annonce",
+    "accepted_answers": [
+     "bande-annonce"
+    ],
+    "translation": "예고편을 보니 그 영화가 보고 싶어져요."
+   },
+   {
+    "sentence": "Le studio sortira une nouvelle ___ lundi.",
+    "answer": "bande-annonce",
+    "accepted_answers": [
+     "bande-annonce"
+    ],
+    "translation": "제작사가 월요일에 새 예고편을 공개할 거예요."
+   },
+   {
+    "sentence": "La meilleure blague est déjà dans la ___.",
+    "answer": "bande-annonce",
+    "accepted_answers": [
+     "bande-annonce"
+    ],
+    "translation": "제일 웃긴 농담은 이미 예고편에 나와요."
+   },
+   {
+    "sentence": "Je déteste les ___ qui racontent toute l'histoire.",
+    "answer": "bandes-annonces",
+    "accepted_answers": [
+     "bandes-annonces"
+    ],
+    "translation": "저는 내용을 다 알려 주는 예고편이 정말 싫어요."
+   },
+   {
+    "sentence": "Nous sommes entrés dans la salle pendant les ___.",
+    "answer": "bandes-annonces",
+    "accepted_answers": [
+     "bandes-annonces"
+    ],
+    "translation": "우리는 예고편이 나오는 동안 상영관에 들어갔어요."
+   }
+  ],
+  "compose": {
+   "prompt": "영화가 예고편만 못하다고 말하는 상황입니다. 'bande-annonce'를 넣어 한 문장을 써 보세요.",
+   "model_answer": "Franchement, la bande-annonce est meilleure que le film."
+  }
+ },
+ {
+  "level": "B1",
+  "expression": "soupçonner",
+  "sentences": [
+   {
+    "sentence": "La police ___ le mari de la victime.",
+    "answer": "soupçonne",
+    "accepted_answers": [
+     "soupçonne",
+     "suspecte"
+    ],
+    "translation": "경찰은 피해자의 남편을 의심하고 있어요."
+   },
+   {
+    "sentence": "Pourquoi me ___-vous, inspecteur ?",
+    "answer": "soupçonnez",
+    "accepted_answers": [
+     "soupçonnez",
+     "suspectez"
+    ],
+    "translation": "왜 저를 의심하십니까, 형사님?"
+   },
+   {
+    "sentence": "Personne ne ___ le gentil boulanger.",
+    "answer": "soupçonnait",
+    "accepted_answers": [
+     "soupçonnait",
+     "suspectait"
+    ],
+    "translation": "아무도 그 친절한 빵집 주인을 의심하지 않았어요."
+   },
+   {
+    "sentence": "Je le ___ d'avoir lu mes messages.",
+    "answer": "soupçonne",
+    "accepted_answers": [
+     "soupçonne",
+     "suspecte"
+    ],
+    "translation": "저는 그가 제 메시지를 읽었다고 의심하고 있어요."
+   },
+   {
+    "sentence": "Elle a été ___ de vol, puis libérée.",
+    "answer": "soupçonnée",
+    "accepted_answers": [
+     "soupçonnée",
+     "suspectée"
+    ],
+    "translation": "그녀는 절도범으로 의심받다가 풀려났어요."
+   },
+   {
+    "sentence": "L'auteur nous pousse à ___ chaque personnage.",
+    "answer": "soupçonner",
+    "accepted_answers": [
+     "soupçonner",
+     "suspecter"
+    ],
+    "translation": "작가는 우리가 모든 등장인물을 의심하게 만들어요."
+   }
+  ],
+  "compose": {
+   "prompt": "추리 드라마를 보며 범인을 짐작하는 상황입니다. 'soupçonner'를 넣어 한 문장을 써 보세요.",
+   "model_answer": "Moi, je soupçonne la voisine depuis le début."
+  }
+ },
+ {
+  "level": "B1",
+  "expression": "apparemment",
+  "sentences": [
+   {
+    "sentence": "___, le concert est complet.",
+    "answer": "Apparemment",
+    "accepted_answers": [
+     "Apparemment"
+    ],
+    "translation": "듣자 하니 그 콘서트는 매진이래요."
+   },
+   {
+    "sentence": "Tu le connais déjà, ___ !",
+    "answer": "apparemment",
+    "accepted_answers": [
+     "apparemment",
+     "visiblement"
+    ],
+    "translation": "보아하니 너는 벌써 그를 아는구나!"
+   },
+   {
+    "sentence": "Il n'a ___ pas reçu ton message.",
+    "answer": "apparemment",
+    "accepted_answers": [
+     "apparemment",
+     "visiblement"
+    ],
+    "translation": "보아하니 그는 네 메시지를 못 받은 것 같아."
+   },
+   {
+    "sentence": "___, les deux acteurs ne se parlent plus.",
+    "answer": "Apparemment",
+    "accepted_answers": [
+     "Apparemment"
+    ],
+    "translation": "듣자 하니 그 두 배우는 이제 서로 말도 안 한대요."
+   },
+   {
+    "sentence": "La troisième saison sera ___ la dernière.",
+    "answer": "apparemment",
+    "accepted_answers": [
+     "apparemment"
+    ],
+    "translation": "듣자 하니 세 번째 시즌이 마지막이래요."
+   },
+   {
+    "sentence": "Les critiques ont ___ adoré, mais pas le public.",
+    "answer": "apparemment",
+    "accepted_answers": [
+     "apparemment",
+     "visiblement"
+    ],
+    "translation": "보아하니 평론가들은 아주 좋아했지만 관객은 아니었던 것 같아요."
+   }
+  ],
+  "compose": {
+   "prompt": "영화관 문이 닫힌 것을 보고 친구에게 말하는 상황입니다. 'apparemment'을 넣어 한 문장을 써 보세요.",
+   "model_answer": "Apparemment, le cinéma est fermé le lundi."
+  }
+ },
+ {
+  "level": "B1",
+  "expression": "n'importe quoi",
+  "sentences": [
+   {
+    "sentence": "Ne l'écoute pas, il dit ___.",
+    "answer": "n'importe quoi",
+    "accepted_answers": [
+     "n'importe quoi",
+     "des bêtises"
+    ],
+    "translation": "그 사람 말 듣지 마, 말도 안 되는 소리를 하고 있어."
+   },
+   {
+    "sentence": "J'ai tellement faim que je mangerais ___ !",
+    "answer": "n'importe quoi",
+    "accepted_answers": [
+     "n'importe quoi"
+    ],
+    "translation": "너무 배고파서 아무거나 먹을 수 있을 것 같아!"
+   },
+   {
+    "sentence": "Cet article sur mon pays, c'est vraiment ___ !",
+    "answer": "n'importe quoi",
+    "accepted_answers": [
+     "n'importe quoi"
+    ],
+    "translation": "우리나라에 대한 이 기사는 정말 말도 안 되는 소리예요!"
+   },
+   {
+    "sentence": "Tu ne peux pas publier ___ sur ton blog.",
+    "answer": "n'importe quoi",
+    "accepted_answers": [
+     "n'importe quoi"
+    ],
+    "translation": "네 블로그라고 아무거나 올리면 안 돼."
+   },
+   {
+    "sentence": "« ___ ! » a répondu l'acteur aux journalistes.",
+    "answer": "N'importe quoi",
+    "accepted_answers": [
+     "N'importe quoi"
+    ],
+    "translation": "배우는 기자들에게 \"말도 안 되는 소리!\"라고 대답했어요."
+   },
+   {
+    "sentence": "Ils feraient ___ pour passer à la télé.",
+    "answer": "n'importe quoi",
+    "accepted_answers": [
+     "n'importe quoi",
+     "tout"
+    ],
+    "translation": "그들은 텔레비전에 나오려고 무슨 짓이든 할 거예요."
+   }
+  ],
+  "compose": {
+   "prompt": "황당한 소문을 믿는 친구에게 말하는 상황입니다. 'n'importe quoi'를 넣어 한 문장을 써 보세요.",
+   "model_answer": "Tu crois ça ? C'est n'importe quoi !"
+  }
+ },
+ {
+  "level": "B1",
+  "expression": "réalisateur",
+  "sentences": [
+   {
+    "sentence": "C'est le premier film de ce jeune ___.",
+    "answer": "réalisateur",
+    "accepted_answers": [
+     "réalisateur",
+     "cinéaste",
+     "metteur en scène"
+    ],
+    "translation": "이건 이 젊은 영화감독의 첫 영화예요."
+   },
+   {
+    "sentence": "Vous êtes acteur, mais aussi ___, n'est-ce pas ?",
+    "answer": "réalisateur",
+    "accepted_answers": [
+     "réalisateur",
+     "cinéaste",
+     "metteur en scène"
+    ],
+    "translation": "배우이시면서 영화감독이기도 하시죠?"
+   },
+   {
+    "sentence": "Le ___ a choisi des acteurs inconnus.",
+    "answer": "réalisateur",
+    "accepted_answers": [
+     "réalisateur",
+     "cinéaste",
+     "metteur en scène"
+    ],
+    "translation": "감독은 무명 배우들을 골랐어요."
+   },
+   {
+    "sentence": "Le prix du meilleur ___ a été remis à un Coréen.",
+    "answer": "réalisateur",
+    "accepted_answers": [
+     "réalisateur",
+     "metteur en scène"
+    ],
+    "translation": "최우수 감독상은 한국인에게 돌아갔어요."
+   },
+   {
+    "sentence": "« Coupez ! » a crié la ___, furieuse.",
+    "answer": "réalisatrice",
+    "accepted_answers": [
+     "réalisatrice",
+     "cinéaste",
+     "metteuse en scène"
+    ],
+    "translation": "감독은 화가 나서 \"컷!\" 하고 외쳤어요."
+   },
+   {
+    "sentence": "Les acteurs ne s'entendaient pas du tout avec leur ___.",
+    "answer": "réalisateur",
+    "accepted_answers": [
+     "réalisateur",
+     "metteur en scène"
+    ],
+    "translation": "배우들은 감독과 사이가 전혀 좋지 않았어요."
+   }
+  ],
+  "compose": {
+   "prompt": "좋아하는 영화감독을 친구에게 소개하는 상황입니다. 'réalisateur'를 넣어 한 문장을 써 보세요.",
+   "model_answer": "Ce réalisateur sait raconter des histoires simples."
+  }
+ },
+ {
+  "level": "B1",
+  "expression": "trahir",
+  "sentences": [
+   {
+    "sentence": "Tu m'as ___, je ne te le pardonnerai jamais !",
+    "answer": "trahi",
+    "accepted_answers": [
+     "trahi",
+     "trahie"
+    ],
+    "translation": "넌 날 배신했어, 절대 용서하지 않을 거야!"
+   },
+   {
+    "sentence": "Je ne ___ jamais ta confiance.",
+    "answer": "trahirai",
+    "accepted_answers": [
+     "trahirai"
+    ],
+    "translation": "나는 절대 네 믿음을 배신하지 않을게."
+   },
+   {
+    "sentence": "Dans le dernier épisode, son meilleur ami le ___.",
+    "answer": "trahit",
+    "accepted_answers": [
+     "trahit"
+    ],
+    "translation": "마지막 회에서 가장 친한 친구가 그를 배신해요."
+   },
+   {
+    "sentence": "Le général a ___ son pays pour de l'argent.",
+    "answer": "trahi",
+    "accepted_answers": [
+     "trahi"
+    ],
+    "translation": "장군은 돈 때문에 조국을 배신했어요."
+   },
+   {
+    "sentence": "Pourquoi l'espionne a-t-elle décidé de ___ son chef ?",
+    "answer": "trahir",
+    "accepted_answers": [
+     "trahir"
+    ],
+    "translation": "스파이는 왜 상관을 배신하기로 했을까요?"
+   },
+   {
+    "sentence": "Certains fans se sentent ___ par la fin de la série.",
+    "answer": "trahis",
+    "accepted_answers": [
+     "trahis"
+    ],
+    "translation": "일부 팬은 드라마의 결말에 배신당했다고 느껴요."
+   }
+  ],
+  "compose": {
+   "prompt": "드라마에서 가장 충격적이었던 일을 말하는 상황입니다. 'trahir'를 넣어 한 문장을 써 보세요.",
+   "model_answer": "J'ai été choqué quand elle a trahi sa sœur."
+  }
+ },
+ {
+  "level": "B1",
+  "expression": "tiré d'une histoire vraie",
+  "sentences": [
+   {
+    "sentence": "Ce film est ___.",
+    "answer": "tiré d'une histoire vraie",
+    "accepted_answers": [
+     "tiré d'une histoire vraie",
+     "inspiré d'une histoire vraie",
+     "basé sur une histoire vraie",
+     "inspiré de faits réels"
+    ],
+    "translation": "이 영화는 실화를 바탕으로 한 거예요."
+   },
+   {
+    "sentence": "Cette pièce est-elle ___ ?",
+    "answer": "tirée d'une histoire vraie",
+    "accepted_answers": [
+     "tirée d'une histoire vraie",
+     "inspirée d'une histoire vraie",
+     "basée sur une histoire vraie",
+     "inspirée de faits réels"
+    ],
+    "translation": "이 연극은 실화를 바탕으로 한 건가요?"
+   },
+   {
+    "sentence": "Je préfère les romans ___.",
+    "answer": "tirés d'une histoire vraie",
+    "accepted_answers": [
+     "tirés d'une histoire vraie",
+     "inspirés d'une histoire vraie",
+     "basés sur une histoire vraie",
+     "inspirés de faits réels"
+    ],
+    "translation": "저는 실화를 바탕으로 한 소설을 더 좋아해요."
+   },
+   {
+    "sentence": "___, la série a ému tout le pays.",
+    "answer": "Tirée d'une histoire vraie",
+    "accepted_answers": [
+     "Tirée d'une histoire vraie",
+     "Inspirée d'une histoire vraie",
+     "Basée sur une histoire vraie",
+     "Inspirée de faits réels"
+    ],
+    "translation": "실화를 바탕으로 한 그 드라마는 온 나라를 감동시켰어요."
+   },
+   {
+    "sentence": "Ça semble incroyable, mais le scénario est ___.",
+    "answer": "tiré d'une histoire vraie",
+    "accepted_answers": [
+     "tiré d'une histoire vraie",
+     "inspiré d'une histoire vraie",
+     "basé sur une histoire vraie",
+     "inspiré de faits réels"
+    ],
+    "translation": "믿기지 않겠지만 그 각본은 실화를 바탕으로 한 거예요."
+   },
+   {
+    "sentence": "Il cherche un sujet ___ pour son prochain film.",
+    "answer": "tiré d'une histoire vraie",
+    "accepted_answers": [
+     "tiré d'une histoire vraie",
+     "inspiré d'une histoire vraie",
+     "basé sur une histoire vraie",
+     "inspiré de faits réels"
+    ],
+    "translation": "그는 다음 영화를 위해 실화를 바탕으로 한 소재를 찾고 있어요."
+   }
+  ],
+  "compose": {
+   "prompt": "친구에게 실화 영화를 추천하는 상황입니다. 'tiré d'une histoire vraie'를 넣어 한 문장을 써 보세요.",
+   "model_answer": "Regarde ce film, il est tiré d'une histoire vraie."
+  }
+ },
+ {
+  "level": "B1",
+  "expression": "hausse",
+  "sentences": [
+   {
+    "sentence": "Le journal parle de la ___ des prix.",
+    "answer": "hausse",
+    "accepted_answers": [
+     "hausse",
+     "montée"
+    ],
+    "translation": "신문에서 물가 상승을 다루고 있어요."
+   },
+   {
+    "sentence": "Pourquoi les loyers sont-ils encore en ___ ?",
+    "answer": "hausse",
+    "accepted_answers": [
+     "hausse",
+     "augmentation"
+    ],
+    "translation": "집세가 왜 또 상승세인가요?"
+   },
+   {
+    "sentence": "La ___ du prix des places a fâché les spectateurs.",
+    "answer": "hausse",
+    "accepted_answers": [
+     "hausse"
+    ],
+    "translation": "입장권 가격 인상에 관객들이 화가 났어요."
+   },
+   {
+    "sentence": "Les audiences de la chaîne sont en ___ cette année.",
+    "answer": "hausse",
+    "accepted_answers": [
+     "hausse",
+     "augmentation",
+     "progression"
+    ],
+    "translation": "올해 그 채널의 시청률은 상승세예요."
+   },
+   {
+    "sentence": "La météo annonce une forte ___ des températures.",
+    "answer": "hausse",
+    "accepted_answers": [
+     "hausse",
+     "augmentation",
+     "montée"
+    ],
+    "translation": "일기 예보에서 기온이 크게 상승할 거라고 해요."
+   },
+   {
+    "sentence": "Les employés réclament une ___ de salaire depuis des mois.",
+    "answer": "hausse",
+    "accepted_answers": [
+     "hausse",
+     "augmentation"
+    ],
+    "translation": "직원들은 몇 달째 임금 인상을 요구하고 있어요."
+   }
+  ],
+  "compose": {
+   "prompt": "뉴스에서 본 커피값 소식을 말하는 상황입니다. 'hausse'를 넣어 한 문장을 써 보세요.",
+   "model_answer": "La hausse du prix du café inquiète les clients."
+  }
+ },
+ {
+  "level": "B1",
+  "expression": "captivant",
+  "sentences": [
+   {
+    "sentence": "L'auteur a écrit un roman ___ du début à la fin.",
+    "answer": "captivant",
+    "accepted_answers": [
+     "captivant",
+     "passionnant",
+     "fascinant",
+     "prenant"
+    ],
+    "translation": "작가는 처음부터 끝까지 마음을 사로잡는 소설을 썼어요."
+   },
+   {
+    "sentence": "Ce documentaire est si ___ que j'ai oublié l'heure.",
+    "answer": "captivant",
+    "accepted_answers": [
+     "captivant",
+     "passionnant",
+     "fascinant",
+     "prenant"
+    ],
+    "translation": "이 다큐멘터리는 너무나 마음을 사로잡아서 저는 시간 가는 줄도 몰랐어요."
+   },
+   {
+    "sentence": "As-tu déjà vu une série aussi ___ ?",
+    "answer": "captivante",
+    "accepted_answers": [
+     "captivante",
+     "passionnante",
+     "fascinante",
+     "prenante"
+    ],
+    "translation": "이렇게 마음을 사로잡는 드라마를 본 적 있어?"
+   },
+   {
+    "sentence": "Sa voix est ___, on ne peut pas arrêter d'écouter.",
+    "answer": "captivante",
+    "accepted_answers": [
+     "captivante",
+     "fascinante",
+     "envoûtante"
+    ],
+    "translation": "그녀의 목소리는 마음을 사로잡아서 듣는 걸 멈출 수가 없어요."
+   },
+   {
+    "sentence": "Le guide raconte l'histoire du château de façon ___.",
+    "answer": "captivante",
+    "accepted_answers": [
+     "captivante",
+     "passionnante",
+     "fascinante"
+    ],
+    "translation": "가이드는 성의 역사를 마음을 사로잡게 이야기해요."
+   },
+   {
+    "sentence": "Les premiers épisodes sont ___, mais la suite est décevante.",
+    "answer": "captivants",
+    "accepted_answers": [
+     "captivants",
+     "passionnants",
+     "fascinants",
+     "prenants"
+    ],
+    "translation": "처음 몇 회는 마음을 사로잡지만 그 뒤는 실망스러워요."
+   }
+  ],
+  "compose": {
+   "prompt": "밤새워 읽은 소설을 추천하는 상황입니다. 'captivant'을 넣어 한 문장을 써 보세요.",
+   "model_answer": "Lis ce roman, il est vraiment captivant."
+  }
+ },
+ {
+  "level": "B1",
+  "expression": "commenter",
+  "sentences": [
+   {
+    "sentence": "N'oubliez pas de ___ cette vidéo !",
+    "answer": "commenter",
+    "accepted_answers": [
+     "commenter"
+    ],
+    "translation": "이 영상에 댓글 다는 것 잊지 마세요!"
+   },
+   {
+    "sentence": "Je lis tous les messages, mais je ne ___ jamais.",
+    "answer": "commente",
+    "accepted_answers": [
+     "commente"
+    ],
+    "translation": "저는 모든 글을 읽지만 댓글은 절대 안 달아요."
+   },
+   {
+    "sentence": "Un ancien joueur ___ les matchs à la télé.",
+    "answer": "commente",
+    "accepted_answers": [
+     "commente"
+    ],
+    "translation": "전직 선수가 텔레비전에서 경기를 해설해요."
+   },
+   {
+    "sentence": "Des milliers de fans ont ___ sa dernière photo.",
+    "answer": "commenté",
+    "accepted_answers": [
+     "commenté"
+    ],
+    "translation": "수천 명의 팬이 그의 최근 사진에 댓글을 달았어요."
+   },
+   {
+    "sentence": "Qui va ___ la finale dimanche ?",
+    "answer": "commenter",
+    "accepted_answers": [
+     "commenter"
+    ],
+    "translation": "일요일 결승전은 누가 해설해요?"
+   },
+   {
+    "sentence": "Une spécialiste ___ les images du volcan en direct.",
+    "answer": "commentait",
+    "accepted_answers": [
+     "commentait"
+    ],
+    "translation": "한 전문가가 화산 영상을 생방송으로 해설하고 있었어요."
+   }
+  ],
+  "compose": {
+   "prompt": "친구의 사진에 댓글을 남겼다고 말하는 상황입니다. 'commenter'를 넣어 한 문장을 써 보세요.",
+   "model_answer": "J'ai commenté ta photo, tu as vu ?"
+  }
+ },
+ {
+  "level": "B1",
+  "expression": "grève",
+  "sentences": [
+   {
+    "sentence": "Combien de temps va durer cette ___ ?",
+    "answer": "grève",
+    "accepted_answers": [
+     "grève"
+    ],
+    "translation": "이 파업은 얼마나 갈까요?"
+   },
+   {
+    "sentence": "Les conducteurs de métro sont en ___ aujourd'hui.",
+    "answer": "grève",
+    "accepted_answers": [
+     "grève"
+    ],
+    "translation": "오늘 지하철 기관사들이 파업 중이에요."
+   },
+   {
+    "sentence": "À cause de la ___, l'émission n'est pas diffusée ce soir.",
+    "answer": "grève",
+    "accepted_answers": [
+     "grève"
+    ],
+    "translation": "파업 때문에 오늘 저녁에는 그 프로그램이 방송되지 않아요."
+   },
+   {
+    "sentence": "Les scénaristes ont fait ___ pendant cinq mois.",
+    "answer": "grève",
+    "accepted_answers": [
+     "grève"
+    ],
+    "translation": "시나리오 작가들은 다섯 달 동안 파업했어요."
+   },
+   {
+    "sentence": "Les syndicats appellent à la ___ jeudi prochain.",
+    "answer": "grève",
+    "accepted_answers": [
+     "grève"
+    ],
+    "translation": "노조는 다음 주 목요일에 파업하자고 호소하고 있어요."
+   },
+   {
+    "sentence": "Le journal consacre deux pages à la ___ des professeurs.",
+    "answer": "grève",
+    "accepted_answers": [
+     "grève"
+    ],
+    "translation": "신문은 교사들의 파업에 두 면을 할애해요."
+   }
+  ],
+  "compose": {
+   "prompt": "버스 때문에 지각한 이유를 설명하는 상황입니다. 'grève'를 넣어 한 문장을 써 보세요.",
+   "model_answer": "Je suis en retard à cause de la grève des bus."
+  }
+ },
+ {
+  "level": "B1",
+  "expression": "avoir la chair de poule",
+  "sentences": [
+   {
+    "sentence": "Regarde mes bras, j'___ !",
+    "answer": "ai la chair de poule",
+    "accepted_answers": [
+     "ai la chair de poule"
+    ],
+    "translation": "내 팔 좀 봐, 소름 돋았어!"
+   },
+   {
+    "sentence": "Quand elle chante, j'___.",
+    "answer": "ai la chair de poule",
+    "accepted_answers": [
+     "ai la chair de poule",
+     "ai des frissons"
+    ],
+    "translation": "그녀가 노래하면 저는 소름이 돋아요."
+   },
+   {
+    "sentence": "Il fait si froid que nous ___.",
+    "answer": "avons la chair de poule",
+    "accepted_answers": [
+     "avons la chair de poule",
+     "avons des frissons"
+    ],
+    "translation": "너무 추워서 우리는 소름이 돋았어요."
+   },
+   {
+    "sentence": "Tu ___ pendant le film ?",
+    "answer": "as eu la chair de poule",
+    "accepted_answers": [
+     "as eu la chair de poule",
+     "avais la chair de poule",
+     "as eu des frissons"
+    ],
+    "translation": "영화 보는 동안 소름 돋았어?"
+   },
+   {
+    "sentence": "Tout le public ___ à la dernière note.",
+    "answer": "a eu la chair de poule",
+    "accepted_answers": [
+     "a eu la chair de poule",
+     "avait la chair de poule",
+     "a eu des frissons"
+    ],
+    "translation": "마지막 음에서 모든 관객이 소름이 돋았어요."
+   },
+   {
+    "sentence": "Rien qu'en lisant cet article, on ___.",
+    "answer": "a la chair de poule",
+    "accepted_answers": [
+     "a la chair de poule",
+     "a des frissons"
+    ],
+    "translation": "이 기사를 읽기만 해도 소름이 돋아요."
+   }
+  ],
+  "compose": {
+   "prompt": "공포 영화의 한 장면에서 느낀 것을 말하는 상황입니다. 'avoir la chair de poule'을 넣어 한 문장을 써 보세요.",
+   "model_answer": "J'ai eu la chair de poule quand la porte s'est ouverte."
+  }
+ },
+ {
+  "level": "B1",
+  "expression": "tube",
+  "sentences": [
+   {
+    "sentence": "Cette chanson est devenue le ___ de l'été.",
+    "answer": "tube",
+    "accepted_answers": [
+     "tube",
+     "hit",
+     "succès"
+    ],
+    "translation": "이 노래는 올여름의 히트곡이 됐어요."
+   },
+   {
+    "sentence": "Tu connais un ___ français pour le karaoké ?",
+    "answer": "tube",
+    "accepted_answers": [
+     "tube",
+     "hit",
+     "succès"
+    ],
+    "translation": "노래방에서 부를 만한 프랑스 히트곡 알아?"
+   },
+   {
+    "sentence": "Le groupe a joué tous ses ___ des années 90.",
+    "answer": "tubes",
+    "accepted_answers": [
+     "tubes",
+     "hits",
+     "succès"
+    ],
+    "translation": "그 그룹은 자기들의 90년대 히트곡을 모두 연주했어요."
+   },
+   {
+    "sentence": "Elle a écrit ce ___ en une heure.",
+    "answer": "tube",
+    "accepted_answers": [
+     "tube",
+     "hit",
+     "succès"
+    ],
+    "translation": "그녀는 이 히트곡을 한 시간 만에 썼어요."
+   },
+   {
+    "sentence": "Après un seul ___, le chanteur a disparu.",
+    "answer": "tube",
+    "accepted_answers": [
+     "tube",
+     "hit",
+     "succès"
+    ],
+    "translation": "히트곡 하나만 내고 그 가수는 사라졌어요."
+   },
+   {
+    "sentence": "Son dernier ___ passe partout, même au supermarché.",
+    "answer": "tube",
+    "accepted_answers": [
+     "tube",
+     "hit",
+     "succès"
+    ],
+    "translation": "그의 최신 히트곡은 어디서나 나와요, 심지어 슈퍼마켓에서도요."
+   }
+  ],
+  "compose": {
+   "prompt": "라디오에서 고등학교 때 유행하던 노래가 나온 상황입니다. 'tube'를 넣어 한 문장을 써 보세요.",
+   "model_answer": "C'était le tube de mes années de lycée !"
+  }
+ },
+ {
+  "level": "B1",
+  "expression": "menacer",
+  "sentences": [
+   {
+    "sentence": "Arrêtez de me ___, j'appelle la police !",
+    "answer": "menacer",
+    "accepted_answers": [
+     "menacer"
+    ],
+    "translation": "그만 협박하세요, 경찰을 부를 거예요!"
+   },
+   {
+    "sentence": "Dans le film, le tueur ___ la famille du policier.",
+    "answer": "menace",
+    "accepted_answers": [
+     "menace"
+    ],
+    "translation": "영화에서 살인범은 경찰관의 가족을 협박해요."
+   },
+   {
+    "sentence": "Il l'a ___ avec un couteau.",
+    "answer": "menacée",
+    "accepted_answers": [
+     "menacée"
+    ],
+    "translation": "그는 칼로 그녀를 위협했어요."
+   },
+   {
+    "sentence": "Des inconnus ___ la journaliste sur Internet.",
+    "answer": "menacent",
+    "accepted_answers": [
+     "menacent"
+    ],
+    "translation": "모르는 사람들이 인터넷에서 그 기자를 협박하고 있어요."
+   },
+   {
+    "sentence": "La chaîne a ___ d'arrêter la série.",
+    "answer": "menacé",
+    "accepted_answers": [
+     "menacé"
+    ],
+    "translation": "방송국은 드라마를 중단하겠다고 위협했어요."
+   },
+   {
+    "sentence": "La pollution ___ plusieurs espèces d'oiseaux.",
+    "answer": "menace",
+    "accepted_answers": [
+     "menace"
+    ],
+    "translation": "오염이 여러 종의 새를 위협하고 있어요."
+   }
+  ],
+  "compose": {
+   "prompt": "경찰에게 이웃에게 협박당한 일을 말하는 상황입니다. 'menacer'를 넣어 한 문장을 써 보세요.",
+   "model_answer": "Mon voisin m'a menacé hier soir."
+  }
+ },
+ {
+  "level": "B1",
+  "expression": "faire le buzz",
+  "sentences": [
+   {
+    "sentence": "La vidéo de son chat ___ en une nuit.",
+    "answer": "a fait le buzz",
+    "accepted_answers": [
+     "a fait le buzz",
+     "est devenue virale"
+    ],
+    "translation": "그의 고양이 영상은 하룻밤 사이에 화제가 됐어요."
+   },
+   {
+    "sentence": "Il est prêt à tout pour ___.",
+    "answer": "faire le buzz",
+    "accepted_answers": [
+     "faire le buzz",
+     "faire parler de lui"
+    ],
+    "translation": "그는 화제가 되려고 무슨 일이든 할 사람이에요."
+   },
+   {
+    "sentence": "Cette publicité ___ depuis lundi.",
+    "answer": "fait le buzz",
+    "accepted_answers": [
+     "fait le buzz",
+     "fait parler d'elle"
+    ],
+    "translation": "이 광고는 월요일부터 화제가 되고 있어요."
+   },
+   {
+    "sentence": "Comment un clip aussi simple a-t-il pu ___ ?",
+    "answer": "faire le buzz",
+    "accepted_answers": [
+     "faire le buzz",
+     "devenir viral"
+    ],
+    "translation": "이렇게 단순한 뮤직비디오가 어떻게 화제가 될 수 있었을까요?"
+   },
+   {
+    "sentence": "Leurs photos de vacances vont ___ demain matin.",
+    "answer": "faire le buzz",
+    "accepted_answers": [
+     "faire le buzz",
+     "devenir virales"
+    ],
+    "translation": "그들의 휴가 사진은 내일 아침 화제가 될 거예요."
+   },
+   {
+    "sentence": "Plus que le film, c'est la robe de l'actrice qui ___.",
+    "answer": "a fait le buzz",
+    "accepted_answers": [
+     "a fait le buzz",
+     "a fait parler d'elle"
+    ],
+    "translation": "영화보다 그 배우의 드레스가 더 화제가 됐어요."
+   }
+  ],
+  "compose": {
+   "prompt": "요즘 온라인에서 유행하는 춤에 대해 말하는 상황입니다. 'faire le buzz'를 넣어 한 문장을 써 보세요.",
+   "model_answer": "Cette danse fait le buzz chez les adolescents."
+  }
+ },
+ {
+  "level": "B1",
+  "expression": "incendie",
+  "sentences": [
+   {
+    "sentence": "En cas d'___, ne prenez pas l'ascenseur.",
+    "answer": "incendie",
+    "accepted_answers": [
+     "incendie"
+    ],
+    "translation": "화재 시에는 엘리베이터를 타지 마세요."
+   },
+   {
+    "sentence": "Un ___ a détruit le studio de tournage.",
+    "answer": "incendie",
+    "accepted_answers": [
+     "incendie",
+     "feu"
+    ],
+    "translation": "화재로 촬영 스튜디오가 파괴됐어요."
+   },
+   {
+    "sentence": "Est-ce que l'___ a fait des victimes ?",
+    "answer": "incendie",
+    "accepted_answers": [
+     "incendie"
+    ],
+    "translation": "그 화재로 인명 피해가 있었나요?"
+   },
+   {
+    "sentence": "Les pompiers ont éteint l'___ en deux heures.",
+    "answer": "incendie",
+    "accepted_answers": [
+     "incendie"
+    ],
+    "translation": "소방관들이 두 시간 만에 화재를 진압했어요."
+   },
+   {
+    "sentence": "L'___ est parti d'une cuisine, selon les journaux.",
+    "answer": "incendie",
+    "accepted_answers": [
+     "incendie"
+    ],
+    "translation": "신문에 따르면 화재는 한 주방에서 시작됐대요."
+   },
+   {
+    "sentence": "Il faisait très sec, et les ___ de forêt se multipliaient.",
+    "answer": "incendies",
+    "accepted_answers": [
+     "incendies",
+     "feux"
+    ],
+    "translation": "날씨가 아주 건조했고 산불이 점점 늘어났어요."
+   }
+  ],
+  "compose": {
+   "prompt": "뉴스에서 본 화재 소식을 전하는 상황입니다. 'incendie'를 넣어 한 문장을 써 보세요.",
+   "model_answer": "Il y a eu un incendie dans un hôtel du centre-ville."
+  }
+ },
+ {
+  "level": "B1",
+  "expression": "mettre fin à",
+  "sentences": [
+   {
+    "sentence": "Cet accord ___ six semaines de grève.",
+    "answer": "met fin à",
+    "accepted_answers": [
+     "met fin à",
+     "met un terme à"
+    ],
+    "translation": "이 합의로 6주간의 파업이 끝나요."
+   },
+   {
+    "sentence": "Cette interview a ___ toutes les rumeurs.",
+    "answer": "mis fin à",
+    "accepted_answers": [
+     "mis fin à",
+     "mis un terme à"
+    ],
+    "translation": "이 인터뷰가 모든 소문을 끝냈어요."
+   },
+   {
+    "sentence": "Le groupe a décidé de ___ sa tournée.",
+    "answer": "mettre fin à",
+    "accepted_answers": [
+     "mettre fin à",
+     "mettre un terme à",
+     "arrêter"
+    ],
+    "translation": "그 그룹은 투어를 끝내기로 했어요."
+   },
+   {
+    "sentence": "Quand allez-vous ___ cette dispute ridicule ?",
+    "answer": "mettre fin à",
+    "accepted_answers": [
+     "mettre fin à",
+     "mettre un terme à",
+     "arrêter"
+    ],
+    "translation": "이 어리석은 다툼을 언제 끝내실 거예요?"
+   },
+   {
+    "sentence": "Dans le dernier chapitre, la reine ___ la guerre.",
+    "answer": "met fin à",
+    "accepted_answers": [
+     "met fin à",
+     "met un terme à",
+     "arrête"
+    ],
+    "translation": "마지막 장에서 여왕이 전쟁을 끝내요."
+   },
+   {
+    "sentence": "Une blessure a ___ sa carrière de danseur.",
+    "answer": "mis fin à",
+    "accepted_answers": [
+     "mis fin à",
+     "mis un terme à"
+    ],
+    "translation": "부상이 그의 무용수 경력을 끝냈어요."
+   }
+  ],
+  "compose": {
+   "prompt": "오래된 인기 프로그램이 없어진다는 소식을 전하는 상황입니다. 'mettre fin à'를 넣어 한 문장을 써 보세요.",
+   "model_answer": "La chaîne met fin à cette émission après vingt ans."
+  }
+ },
+ {
+  "level": "B2",
+  "expression": "polémique",
+  "sentences": [
+   {
+    "sentence": "Pourquoi ce film fait-il autant ___ ?",
+    "answer": "polémique",
+    "accepted_answers": [
+     "polémique",
+     "débat"
+    ],
+    "translation": "이 영화는 왜 이렇게 논란이 되나요?"
+   },
+   {
+    "sentence": "Les propos de l'animateur ont déclenché une vive ___.",
+    "answer": "polémique",
+    "accepted_answers": [
+     "polémique",
+     "controverse"
+    ],
+    "translation": "진행자의 발언이 거센 논란을 일으켰어요."
+   },
+   {
+    "sentence": "Malgré la ___, son album s'est très bien vendu.",
+    "answer": "polémique",
+    "accepted_answers": [
+     "polémique",
+     "controverse"
+    ],
+    "translation": "논란에도 불구하고 그의 앨범은 아주 잘 팔렸어요."
+   },
+   {
+    "sentence": "La ___ enfle depuis la publication de la photo.",
+    "answer": "polémique",
+    "accepted_answers": [
+     "polémique",
+     "controverse"
+    ],
+    "translation": "사진이 공개된 뒤로 논란이 커지고 있어요."
+   },
+   {
+    "sentence": "Pour éviter toute ___, la chaîne a supprimé la séquence.",
+    "answer": "polémique",
+    "accepted_answers": [
+     "polémique",
+     "controverse"
+    ],
+    "translation": "어떤 논란도 피하려고 방송국은 그 장면을 삭제했어요."
+   },
+   {
+    "sentence": "Le ministre refuse d'entrer dans la ___.",
+    "answer": "polémique",
+    "accepted_answers": [
+     "polémique",
+     "controverse"
+    ],
+    "translation": "장관은 논쟁에 끼어들기를 거부하고 있어요."
+   }
+  ],
+  "compose": {
+   "prompt": "유명인이 올린 글이 일으킨 일을 말하는 상황입니다. 'polémique'를 넣어 한 문장을 써 보세요.",
+   "model_answer": "Son message a provoqué une polémique en quelques heures."
+  }
+ },
+ {
+  "level": "B2",
+  "expression": "dévoiler",
+  "sentences": [
+   {
+    "sentence": "Ne me ___ pas la fin, je n'en suis qu'au troisième épisode !",
+    "answer": "dévoile",
+    "accepted_answers": [
+     "dévoile",
+     "révèle",
+     "raconte"
+    ],
+    "translation": "결말은 밝히지 마, 나 아직 3회밖에 못 봤어!"
+   },
+   {
+    "sentence": "Le studio a ___ les premières images du film.",
+    "answer": "dévoilé",
+    "accepted_answers": [
+     "dévoilé",
+     "révélé"
+    ],
+    "translation": "제작사가 영화의 첫 영상을 공개했어요."
+   },
+   {
+    "sentence": "La chanteuse ___ le titre de son album vendredi.",
+    "answer": "dévoilera",
+    "accepted_answers": [
+     "dévoilera",
+     "révélera",
+     "annoncera"
+    ],
+    "translation": "그 가수는 금요일에 앨범 제목을 공개할 거예요."
+   },
+   {
+    "sentence": "Quand comptez-vous ___ la liste des invités ?",
+    "answer": "dévoiler",
+    "accepted_answers": [
+     "dévoiler",
+     "révéler",
+     "annoncer"
+    ],
+    "translation": "초대 손님 명단은 언제 공개하실 생각이세요?"
+   },
+   {
+    "sentence": "L'enquête ___ les méthodes secrètes de l'entreprise.",
+    "answer": "dévoile",
+    "accepted_answers": [
+     "dévoile",
+     "révèle"
+    ],
+    "translation": "그 조사는 회사의 은밀한 수법을 밝혀요."
+   },
+   {
+    "sentence": "Dans ses mémoires, elle a choisi de ___ un secret de famille.",
+    "answer": "dévoiler",
+    "accepted_answers": [
+     "dévoiler",
+     "révéler"
+    ],
+    "translation": "회고록에서 그녀는 집안의 비밀을 밝히기로 했어요."
+   }
+  ],
+  "compose": {
+   "prompt": "좋아하는 그룹의 콘서트 날짜가 나왔다고 알려 주는 상황입니다. 'dévoiler'를 넣어 한 문장을 써 보세요.",
+   "model_answer": "Le groupe vient de dévoiler les dates de sa tournée."
+  }
+ },
+ {
+  "level": "B2",
+  "expression": "crever l'écran",
+  "sentences": [
+   {
+    "sentence": "Cette jeune actrice ___ dès sa première apparition.",
+    "answer": "crève l'écran",
+    "accepted_answers": [
+     "crève l'écran"
+    ],
+    "translation": "이 젊은 배우는 첫 등장부터 화면에서 존재감이 압도적이에요."
+   },
+   {
+    "sentence": "Il n'a que deux scènes, mais il ___.",
+    "answer": "crève l'écran",
+    "accepted_answers": [
+     "crève l'écran"
+    ],
+    "translation": "그는 두 장면밖에 안 나오지만 화면에서 존재감이 압도적이에요."
+   },
+   {
+    "sentence": "Qui aurait cru que ce comédien de théâtre ___ ?",
+    "answer": "crèverait l'écran",
+    "accepted_answers": [
+     "crèverait l'écran"
+    ],
+    "translation": "이 연극배우가 화면에서 이렇게 압도적인 존재감을 보일 줄 누가 알았겠어요?"
+   },
+   {
+    "sentence": "Même dans un petit rôle, elle réussit à ___.",
+    "answer": "crever l'écran",
+    "accepted_answers": [
+     "crever l'écran"
+    ],
+    "translation": "작은 배역으로도 그녀는 화면에서 압도적인 존재감을 보여 줘요."
+   },
+   {
+    "sentence": "Sans effets spéciaux ni maquillage, les deux amants ___.",
+    "answer": "crèvent l'écran",
+    "accepted_answers": [
+     "crèvent l'écran"
+    ],
+    "translation": "특수 효과도 분장도 없이 두 연인은 화면에서 압도적인 존재감을 뽐내요."
+   },
+   {
+    "sentence": "Le duo ___, et le public en redemande.",
+    "answer": "a crevé l'écran",
+    "accepted_answers": [
+     "a crevé l'écran"
+    ],
+    "translation": "두 사람은 화면에서 압도적인 존재감을 보여 줬고 관객은 더 보고 싶어 해요."
+   }
+  ],
+  "compose": {
+   "prompt": "영화에 나온 아역 배우를 칭찬하는 상황입니다. 'crever l'écran'을 넣어 한 문장을 써 보세요.",
+   "model_answer": "Le petit garçon crève l'écran du début à la fin."
+  }
+ },
+ {
+  "level": "B2",
+  "expression": "rebondissement",
+  "sentences": [
+   {
+    "sentence": "Nouveau ___ dans l'affaire du tableau volé !",
+    "answer": "rebondissement",
+    "accepted_answers": [
+     "rebondissement",
+     "coup de théâtre"
+    ],
+    "translation": "도난당한 그림 사건에 새로운 반전!"
+   },
+   {
+    "sentence": "Je n'avais pas vu venir ce ___ au dernier chapitre.",
+    "answer": "rebondissement",
+    "accepted_answers": [
+     "rebondissement",
+     "retournement",
+     "coup de théâtre"
+    ],
+    "translation": "저는 마지막 장의 이 반전을 예상하지 못했어요."
+   },
+   {
+    "sentence": "Cette série enchaîne les ___ sans jamais lasser.",
+    "answer": "rebondissements",
+    "accepted_answers": [
+     "rebondissements",
+     "retournements",
+     "coups de théâtre"
+    ],
+    "translation": "이 드라마는 반전이 이어지지만 결코 질리지 않아요."
+   },
+   {
+    "sentence": "Combien de ___ peut-on supporter en un seul épisode ?",
+    "answer": "rebondissements",
+    "accepted_answers": [
+     "rebondissements",
+     "retournements",
+     "coups de théâtre"
+    ],
+    "translation": "한 회에 반전을 몇 번이나 견딜 수 있을까요?"
+   },
+   {
+    "sentence": "Le procès a connu un ___ inattendu hier matin.",
+    "answer": "rebondissement",
+    "accepted_answers": [
+     "rebondissement",
+     "retournement",
+     "coup de théâtre"
+    ],
+    "translation": "재판은 어제 아침 예상치 못한 반전을 맞았어요."
+   },
+   {
+    "sentence": "Leur histoire d'amour, riche en ___, ferait un bon roman.",
+    "answer": "rebondissements",
+    "accepted_answers": [
+     "rebondissements",
+     "coups de théâtre"
+    ],
+    "translation": "반전이 많은 그들의 사랑 이야기는 좋은 소설이 될 거예요."
+   }
+  ],
+  "compose": {
+   "prompt": "친구에게 눈을 뗄 수 없는 드라마를 추천하는 상황입니다. 'rebondissement'을 넣어 한 문장을 써 보세요.",
+   "model_answer": "Cette série est pleine de rebondissements, tu vas adorer."
+  }
+ },
+ {
+  "level": "B2",
+  "expression": "poignant",
+  "sentences": [
+   {
+    "sentence": "Le récit de cette survivante est ___.",
+    "answer": "poignant",
+    "accepted_answers": [
+     "poignant",
+     "bouleversant",
+     "déchirant"
+    ],
+    "translation": "이 생존자의 이야기는 가슴을 저며요."
+   },
+   {
+    "sentence": "Peu de chansons sont aussi ___ que celle-ci.",
+    "answer": "poignantes",
+    "accepted_answers": [
+     "poignantes",
+     "bouleversantes",
+     "déchirantes"
+    ],
+    "translation": "이 노래만큼 가슴을 저미는 노래는 거의 없어요."
+   },
+   {
+    "sentence": "Le film s'achève sur un adieu ___ entre le père et la fille.",
+    "answer": "poignant",
+    "accepted_answers": [
+     "poignant",
+     "bouleversant",
+     "déchirant"
+    ],
+    "translation": "영화는 아버지와 딸의 가슴 저미는 작별로 끝나요."
+   },
+   {
+    "sentence": "Comment rester indifférent devant une scène aussi ___ ?",
+    "answer": "poignante",
+    "accepted_answers": [
+     "poignante",
+     "bouleversante",
+     "déchirante"
+    ],
+    "translation": "이렇게 가슴 저미는 장면 앞에서 어떻게 무덤덤할 수 있겠어요?"
+   },
+   {
+    "sentence": "Ses photos ___ de réfugiés ont fait le tour du monde.",
+    "answer": "poignantes",
+    "accepted_answers": [
+     "poignantes",
+     "bouleversantes",
+     "déchirantes"
+    ],
+    "translation": "난민들을 찍은 그의 가슴 저미는 사진은 전 세계에 퍼졌어요."
+   },
+   {
+    "sentence": "Dans une lettre ___, le soldat demande pardon à sa mère.",
+    "answer": "poignante",
+    "accepted_answers": [
+     "poignante",
+     "bouleversante",
+     "déchirante"
+    ],
+    "translation": "가슴 저미는 편지에서 병사는 어머니에게 용서를 구해요."
+   }
+  ],
+  "compose": {
+   "prompt": "전쟁 때문에 헤어진 형제를 그린 소설의 감상을 말하는 상황입니다. 'poignant'을 넣어 한 문장을 써 보세요.",
+   "model_answer": "C'est un roman poignant sur deux frères séparés par la guerre."
+  }
+ },
+ {
+  "level": "B2",
+  "expression": "à l'affiche",
+  "sentences": [
+   {
+    "sentence": "Qu'est-ce qu'il y a ___ en ce moment ?",
+    "answer": "à l'affiche",
+    "accepted_answers": [
+     "à l'affiche",
+     "en salle",
+     "en salles",
+     "au cinéma"
+    ],
+    "translation": "지금 상영 중인 영화가 뭐가 있어요?"
+   },
+   {
+    "sentence": "Dépêche-toi, il ne sera ___ que deux semaines !",
+    "answer": "à l'affiche",
+    "accepted_answers": [
+     "à l'affiche",
+     "en salle",
+     "en salles",
+     "au cinéma"
+    ],
+    "translation": "서둘러, 그 영화는 2주 동안만 상영할 거야!"
+   },
+   {
+    "sentence": "Cette pièce est restée ___ pendant vingt ans.",
+    "answer": "à l'affiche",
+    "accepted_answers": [
+     "à l'affiche"
+    ],
+    "translation": "이 연극은 20년 동안 계속 공연됐어요."
+   },
+   {
+    "sentence": "Elle est ___ de deux comédies ce printemps.",
+    "answer": "à l'affiche",
+    "accepted_answers": [
+     "à l'affiche"
+    ],
+    "translation": "그녀는 올봄에 상영 중인 코미디 두 편에 출연해요."
+   },
+   {
+    "sentence": "Le film n'est plus ___ depuis mercredi.",
+    "answer": "à l'affiche",
+    "accepted_answers": [
+     "à l'affiche",
+     "en salle",
+     "en salles",
+     "au cinéma"
+    ],
+    "translation": "그 영화는 수요일부터 더는 상영하지 않아요."
+   },
+   {
+    "sentence": "Malgré les critiques, la comédie musicale reste ___ jusqu'en juin.",
+    "answer": "à l'affiche",
+    "accepted_answers": [
+     "à l'affiche"
+    ],
+    "translation": "혹평에도 불구하고 그 뮤지컬은 6월까지 계속 공연돼요."
+   }
+  ],
+  "compose": {
+   "prompt": "보고 싶던 영화를 아직 볼 수 있는지 친구에게 묻는 상황입니다. 'à l'affiche'를 넣어 한 문장을 써 보세요.",
+   "model_answer": "Est-ce que ce film est encore à l'affiche ?"
+  }
+ },
+ {
+  "level": "B2",
+  "expression": "démentir",
+  "sentences": [
+   {
+    "sentence": "Le porte-parole a ___ les rumeurs de divorce.",
+    "answer": "démenti",
+    "accepted_answers": [
+     "démenti",
+     "nié",
+     "réfuté"
+    ],
+    "translation": "대변인은 이혼설을 부인했어요."
+   },
+   {
+    "sentence": "Pourquoi n'a-t-il pas ___ tout de suite cette information ?",
+    "answer": "démenti",
+    "accepted_answers": [
+     "démenti",
+     "nié",
+     "réfuté"
+    ],
+    "translation": "그는 왜 그 정보를 바로 부인하지 않았을까요?"
+   },
+   {
+    "sentence": "L'actrice ___ formellement avoir quitté le tournage.",
+    "answer": "dément",
+    "accepted_answers": [
+     "dément",
+     "nie"
+    ],
+    "translation": "그 배우는 촬영장을 떠났다는 것을 단호히 부인해요."
+   },
+   {
+    "sentence": "Le club a publié un communiqué pour ___ le départ de l'entraîneur.",
+    "answer": "démentir",
+    "accepted_answers": [
+     "démentir",
+     "nier",
+     "réfuter"
+    ],
+    "translation": "구단은 감독이 떠난다는 말을 부인하려고 성명을 냈어요."
+   },
+   {
+    "sentence": "Ni confirmée ni ___, la nouvelle continue de circuler.",
+    "answer": "démentie",
+    "accepted_answers": [
+     "démentie"
+    ],
+    "translation": "확인도 부인도 되지 않은 채 그 소식은 계속 퍼지고 있어요."
+   },
+   {
+    "sentence": "Les images de la caméra ___ la version du policier.",
+    "answer": "démentent",
+    "accepted_answers": [
+     "démentent",
+     "contredisent",
+     "réfutent"
+    ],
+    "translation": "카메라 영상은 경찰관의 말이 사실이 아님을 보여 줘요."
+   }
+  ],
+  "compose": {
+   "prompt": "두 배우의 열애설에 대한 소속사의 반응을 전하는 상황입니다. 'démentir'를 넣어 한 문장을 써 보세요.",
+   "model_answer": "L'agence a démenti la relation entre les deux acteurs."
+  }
+ },
+ {
+  "level": "B2",
+  "expression": "désinformation",
+  "sentences": [
+   {
+    "sentence": "La ___ se propage plus vite que les vraies nouvelles.",
+    "answer": "désinformation",
+    "accepted_answers": [
+     "désinformation"
+    ],
+    "translation": "허위 정보는 진짜 뉴스보다 빨리 퍼져요."
+   },
+   {
+    "sentence": "Comment apprendre aux élèves à repérer la ___ ?",
+    "answer": "désinformation",
+    "accepted_answers": [
+     "désinformation"
+    ],
+    "translation": "학생들에게 허위 정보를 알아보는 법을 어떻게 가르칠까요?"
+   },
+   {
+    "sentence": "Des journalistes ont créé une application contre la ___.",
+    "answer": "désinformation",
+    "accepted_answers": [
+     "désinformation"
+    ],
+    "translation": "기자들이 허위 정보 유포에 맞서는 앱을 만들었어요."
+   },
+   {
+    "sentence": "Ce site est accusé de ___ pendant la campagne électorale.",
+    "answer": "désinformation",
+    "accepted_answers": [
+     "désinformation"
+    ],
+    "translation": "이 사이트는 선거 운동 기간에 허위 정보를 유포했다는 비난을 받고 있어요."
+   },
+   {
+    "sentence": "Face à la ___ sur les vaccins, les médecins prennent la parole.",
+    "answer": "désinformation",
+    "accepted_answers": [
+     "désinformation"
+    ],
+    "translation": "백신에 관한 허위 정보에 맞서 의사들이 목소리를 내고 있어요."
+   },
+   {
+    "sentence": "Une armée de faux comptes alimente cette campagne de ___.",
+    "answer": "désinformation",
+    "accepted_answers": [
+     "désinformation"
+    ],
+    "translation": "수많은 가짜 계정이 이 허위 정보 유포 작전을 부추기고 있어요."
+   }
+  ],
+  "compose": {
+   "prompt": "가짜 뉴스의 위험에 대해 토론하는 상황입니다. 'désinformation'을 넣어 한 문장을 써 보세요.",
+   "model_answer": "La désinformation est un danger pour la démocratie."
+  }
+ },
+ {
+  "level": "B2",
+  "expression": "faire couler beaucoup d'encre",
+  "sentences": [
+   {
+    "sentence": "Cette affaire ___ dans les années 80.",
+    "answer": "a fait couler beaucoup d'encre",
+    "accepted_answers": [
+     "a fait couler beaucoup d'encre"
+    ],
+    "translation": "이 사건은 80년대에 언론에 크게 오르내렸어요."
+   },
+   {
+    "sentence": "Le mariage du prince ___ depuis un mois.",
+    "answer": "fait couler beaucoup d'encre",
+    "accepted_answers": [
+     "fait couler beaucoup d'encre"
+    ],
+    "translation": "왕자의 결혼은 한 달째 언론에 크게 오르내리고 있어요."
+   },
+   {
+    "sentence": "La démission du présentateur va ___.",
+    "answer": "faire couler beaucoup d'encre",
+    "accepted_answers": [
+     "faire couler beaucoup d'encre"
+    ],
+    "translation": "그 진행자의 사임은 언론에 크게 오르내릴 거예요."
+   },
+   {
+    "sentence": "Rien de tel qu'un scandale pour ___.",
+    "answer": "faire couler beaucoup d'encre",
+    "accepted_answers": [
+     "faire couler beaucoup d'encre"
+    ],
+    "translation": "언론에 크게 오르내리는 데는 스캔들만 한 것이 없어요."
+   },
+   {
+    "sentence": "Est-ce que cette découverte ___ ?",
+    "answer": "fera couler beaucoup d'encre",
+    "accepted_answers": [
+     "fera couler beaucoup d'encre"
+    ],
+    "translation": "이 발견은 언론에 크게 오르내리게 될까요?"
+   },
+   {
+    "sentence": "Ces deux tableaux, sans doute faux, ___.",
+    "answer": "ont fait couler beaucoup d'encre",
+    "accepted_answers": [
+     "ont fait couler beaucoup d'encre"
+    ],
+    "translation": "아마도 가짜일 이 그림 두 점은 언론에 크게 오르내렸어요."
+   }
+  ],
+  "compose": {
+   "prompt": "유명 작가의 표절 의혹이 큰 뉴스가 된 일을 말하는 상황입니다. 'faire couler beaucoup d'encre'를 넣어 한 문장을 써 보세요.",
+   "model_answer": "Cette accusation de plagiat a fait couler beaucoup d'encre."
+  }
+ },
+ {
+  "level": "B2",
+  "expression": "haletant",
+  "sentences": [
+   {
+    "sentence": "La course-poursuite finale est absolument ___.",
+    "answer": "haletante",
+    "accepted_answers": [
+     "haletante",
+     "palpitante"
+    ],
+    "translation": "마지막 추격전은 정말 숨 막히게 긴박해요."
+   },
+   {
+    "sentence": "Voici un thriller ___ qui vous tiendra éveillé toute la nuit.",
+    "answer": "haletant",
+    "accepted_answers": [
+     "haletant",
+     "palpitant"
+    ],
+    "translation": "밤새 잠 못 들게 할 숨 막히게 긴박한 스릴러입니다."
+   },
+   {
+    "sentence": "Qui gagnera ? Le match reste ___ jusqu'à la dernière minute.",
+    "answer": "haletant",
+    "accepted_answers": [
+     "haletant",
+     "palpitant"
+    ],
+    "translation": "누가 이길까요? 경기는 마지막 순간까지 숨 막히게 긴박해요."
+   },
+   {
+    "sentence": "Le rythme ___ du récit ne laisse aucun répit au lecteur.",
+    "answer": "haletant",
+    "accepted_answers": [
+     "haletant",
+     "effréné"
+    ],
+    "translation": "이야기의 숨 막히게 긴박한 전개는 독자에게 쉴 틈을 주지 않아요."
+   },
+   {
+    "sentence": "Les derniers chapitres, ___, se lisent d'une traite.",
+    "answer": "haletants",
+    "accepted_answers": [
+     "haletants",
+     "palpitants"
+    ],
+    "translation": "숨 막히게 긴박한 마지막 장들은 단숨에 읽혀요."
+   },
+   {
+    "sentence": "Après deux heures d'un suspense ___, toute la salle a applaudi.",
+    "answer": "haletant",
+    "accepted_answers": [
+     "haletant",
+     "insoutenable"
+    ],
+    "translation": "두 시간 동안 숨 막히게 긴박한 서스펜스가 이어진 뒤 관객 모두가 박수를 쳤어요."
+   }
+  ],
+  "compose": {
+   "prompt": "스릴러 영화의 한 줄 평을 쓰는 상황입니다. 'haletant'을 넣어 한 문장을 써 보세요.",
+   "model_answer": "C'est un film haletant où chaque minute compte."
+  }
+ },
+ {
+  "level": "B2",
+  "expression": "dénoncer",
+  "sentences": [
+   {
+    "sentence": "Faut-il ___ un collègue qui triche ?",
+    "answer": "dénoncer",
+    "accepted_answers": [
+     "dénoncer",
+     "signaler"
+    ],
+    "translation": "부정행위를 하는 동료를 고발해야 할까요?"
+   },
+   {
+    "sentence": "Ce documentaire ___ les conditions de travail dans les usines.",
+    "answer": "dénonce",
+    "accepted_answers": [
+     "dénonce",
+     "critique"
+    ],
+    "translation": "이 다큐멘터리는 공장의 노동 환경을 고발해요."
+   },
+   {
+    "sentence": "Une ancienne employée a ___ le scandale à la presse.",
+    "answer": "dénoncé",
+    "accepted_answers": [
+     "dénoncé",
+     "révélé"
+    ],
+    "translation": "한 전직 직원이 언론에 그 비리를 고발했어요."
+   },
+   {
+    "sentence": "Le rappeur ___ le racisme dans son nouvel album.",
+    "answer": "dénonce",
+    "accepted_answers": [
+     "dénonce",
+     "critique"
+    ],
+    "translation": "그 래퍼는 새 앨범에서 인종 차별을 비판해요."
+   },
+   {
+    "sentence": "Les associations ___ le silence des autorités.",
+    "answer": "dénoncent",
+    "accepted_answers": [
+     "dénoncent",
+     "critiquent",
+     "condamnent"
+    ],
+    "translation": "단체들은 당국의 침묵을 비판하고 있어요."
+   },
+   {
+    "sentence": "Par peur de la vengeance, personne n'ose ___ le chef du gang.",
+    "answer": "dénoncer",
+    "accepted_answers": [
+     "dénoncer"
+    ],
+    "translation": "보복이 두려워서 아무도 감히 갱단 두목을 고발하지 못해요."
+   }
+  ],
+  "compose": {
+   "prompt": "강 오염을 다룬 기사를 소개하는 상황입니다. 'dénoncer'를 넣어 한 문장을 써 보세요.",
+   "model_answer": "Cet article dénonce la pollution des rivières."
+  }
+ },
+ {
+  "level": "B2",
+  "expression": "dénouement",
+  "sentences": [
+   {
+    "sentence": "Que pensez-vous du ___ tragique de la pièce ?",
+    "answer": "dénouement",
+    "accepted_answers": [
+     "dénouement"
+    ],
+    "translation": "이 연극의 비극적인 결말을 어떻게 생각하세요?"
+   },
+   {
+    "sentence": "Le ___ de ce polar m'a laissé sans voix.",
+    "answer": "dénouement",
+    "accepted_answers": [
+     "dénouement"
+    ],
+    "translation": "이 추리물의 결말에 저는 할 말을 잃었어요."
+   },
+   {
+    "sentence": "Après trois saisons, les fans attendaient un ___ plus heureux.",
+    "answer": "dénouement",
+    "accepted_answers": [
+     "dénouement"
+    ],
+    "translation": "세 시즌이 지나고 팬들은 더 행복한 결말을 기대했어요."
+   },
+   {
+    "sentence": "La prise d'otages a connu un ___ heureux ce matin.",
+    "answer": "dénouement",
+    "accepted_answers": [
+     "dénouement"
+    ],
+    "translation": "인질극은 오늘 아침 다행스러운 결말을 맞았어요."
+   },
+   {
+    "sentence": "L'auteur a réécrit cinq fois le ___ de son roman.",
+    "answer": "dénouement",
+    "accepted_answers": [
+     "dénouement"
+    ],
+    "translation": "작가는 소설의 결말을 다섯 번 고쳐 썼어요."
+   },
+   {
+    "sentence": "Sans révéler le ___, disons que personne n'est vraiment innocent.",
+    "answer": "dénouement",
+    "accepted_answers": [
+     "dénouement"
+    ],
+    "translation": "결말을 밝히지 않고 말하자면, 정말로 결백한 사람은 아무도 없어요."
+   }
+  ],
+  "compose": {
+   "prompt": "영화는 좋았지만 결말이 아쉬웠다고 말하는 상황입니다. 'dénouement'을 넣어 한 문장을 써 보세요.",
+   "model_answer": "J'ai adoré le film, mais le dénouement m'a déçu."
+  }
+ },
+ {
+  "level": "B2",
+  "expression": "mettre en scène",
+  "sentences": [
+   {
+    "sentence": "C'est elle qui ___ la pièce cette année.",
+    "answer": "met en scène",
+    "accepted_answers": [
+     "met en scène",
+     "monte",
+     "dirige"
+    ],
+    "translation": "올해 이 연극은 그녀가 연출해요."
+   },
+   {
+    "sentence": "Il a ___ plusieurs opéras à Vienne.",
+    "answer": "mis en scène",
+    "accepted_answers": [
+     "mis en scène",
+     "monté"
+    ],
+    "translation": "그는 빈에서 오페라 여러 편을 연출했어요."
+   },
+   {
+    "sentence": "Qui oserait ___ un texte aussi difficile ?",
+    "answer": "mettre en scène",
+    "accepted_answers": [
+     "mettre en scène",
+     "monter"
+    ],
+    "translation": "누가 감히 이렇게 어려운 작품을 연출하겠어요?"
+   },
+   {
+    "sentence": "Avant de faire du cinéma, elle ___ des comédies musicales.",
+    "answer": "mettait en scène",
+    "accepted_answers": [
+     "mettait en scène",
+     "montait",
+     "dirigeait"
+    ],
+    "translation": "영화를 하기 전에 그녀는 뮤지컬을 연출했어요."
+   },
+   {
+    "sentence": "Certains influenceurs ___ leur vie quotidienne.",
+    "answer": "mettent en scène",
+    "accepted_answers": [
+     "mettent en scène"
+    ],
+    "translation": "일부 인플루언서는 자신의 일상을 연출해요."
+   },
+   {
+    "sentence": "Ce spectacle, ___ par une danseuse, surprend le public.",
+    "answer": "mis en scène",
+    "accepted_answers": [
+     "mis en scène",
+     "monté",
+     "dirigé"
+    ],
+    "translation": "무용수가 연출한 이 공연은 관객을 놀라게 해요."
+   }
+  ],
+  "compose": {
+   "prompt": "연극반에서 하고 싶은 일을 말하는 상황입니다. 'mettre en scène'을 넣어 한 문장을 써 보세요.",
+   "model_answer": "J'aimerais mettre en scène une pièce de Molière."
+  }
+ },
+ {
+  "level": "B2",
+  "expression": "fuite",
+  "sentences": [
+   {
+    "sentence": "À qui profite la ___ de ces documents ?",
+    "answer": "fuite",
+    "accepted_answers": [
+     "fuite"
+    ],
+    "translation": "이 문서들의 유출로 이득을 보는 사람은 누구인가요?"
+   },
+   {
+    "sentence": "Le studio enquête sur la ___ du scénario.",
+    "answer": "fuite",
+    "accepted_answers": [
+     "fuite"
+    ],
+    "translation": "제작사는 각본 유출을 조사하고 있어요."
+   },
+   {
+    "sentence": "Des millions de comptes ont été touchés par cette ___ de données.",
+    "answer": "fuite",
+    "accepted_answers": [
+     "fuite"
+    ],
+    "translation": "이번 데이터 유출로 수백만 개의 계정이 피해를 봤어요."
+   },
+   {
+    "sentence": "Grâce à une ___, le journal a pu publier le rapport secret.",
+    "answer": "fuite",
+    "accepted_answers": [
+     "fuite"
+    ],
+    "translation": "유출 덕분에 신문은 비밀 보고서를 실을 수 있었어요."
+   },
+   {
+    "sentence": "Le ministère dément toute ___ d'informations confidentielles.",
+    "answer": "fuite",
+    "accepted_answers": [
+     "fuite",
+     "divulgation"
+    ],
+    "translation": "정부 부처는 기밀 정보 유출을 전면 부인하고 있어요."
+   },
+   {
+    "sentence": "Pour éviter les ___, les acteurs reçoivent chaque page au dernier moment.",
+    "answer": "fuites",
+    "accepted_answers": [
+     "fuites"
+    ],
+    "translation": "유출을 막기 위해 배우들은 대본을 한 장씩 마지막 순간에 받아요."
+   }
+  ],
+  "compose": {
+   "prompt": "시험이 취소된 이유를 설명하는 상황입니다. 'fuite'를 넣어 한 문장을 써 보세요.",
+   "model_answer": "L'examen a été annulé à cause d'une fuite."
+  }
+ },
+ {
+  "level": "B2",
+  "expression": "censurer",
+  "sentences": [
+   {
+    "sentence": "Qui décide de ___ un livre, et selon quels critères ?",
+    "answer": "censurer",
+    "accepted_answers": [
+     "censurer"
+    ],
+    "translation": "책을 검열하는 것은 누가, 어떤 기준으로 정하나요?"
+   },
+   {
+    "sentence": "Le régime ___ les journaux depuis des années.",
+    "answer": "censure",
+    "accepted_answers": [
+     "censure"
+    ],
+    "translation": "그 정권은 수년째 신문을 검열하고 있어요."
+   },
+   {
+    "sentence": "Plusieurs scènes du film ont été ___ dans ce pays.",
+    "answer": "censurées",
+    "accepted_answers": [
+     "censurées"
+    ],
+    "translation": "이 나라에서는 영화의 여러 장면이 검열됐어요."
+   },
+   {
+    "sentence": "Le rappeur refuse qu'on ___ ses paroles.",
+    "answer": "censure",
+    "accepted_answers": [
+     "censure"
+    ],
+    "translation": "그 래퍼는 자기 가사가 검열되는 것을 거부해요."
+   },
+   {
+    "sentence": "La radio ___ les gros mots en ajoutant un bip.",
+    "answer": "censurait",
+    "accepted_answers": [
+     "censurait"
+    ],
+    "translation": "그 라디오는 삐 소리를 넣어 욕설을 검열했어요."
+   },
+   {
+    "sentence": "Fatigué de se faire ___, le dessinateur a quitté le journal.",
+    "answer": "censurer",
+    "accepted_answers": [
+     "censurer"
+    ],
+    "translation": "검열당하는 데 지친 만평가는 신문사를 떠났어요."
+   }
+  ],
+  "compose": {
+   "prompt": "정부가 영화를 검열하는 것에 반대하는 상황입니다. 'censurer'를 넣어 한 문장을 써 보세요.",
+   "model_answer": "L'État ne devrait pas censurer les films."
+  }
+ },
+ {
+  "level": "B2",
+  "expression": "vendre la mèche",
+  "sentences": [
+   {
+    "sentence": "Promets-moi de ne pas ___ !",
+    "answer": "vendre la mèche",
+    "accepted_answers": [
+     "vendre la mèche",
+     "révéler le secret",
+     "cracher le morceau"
+    ],
+    "translation": "비밀을 누설하지 않겠다고 약속해 줘!"
+   },
+   {
+    "sentence": "La surprise est gâchée : quelqu'un ___.",
+    "answer": "a vendu la mèche",
+    "accepted_answers": [
+     "a vendu la mèche",
+     "a révélé le secret",
+     "a craché le morceau"
+    ],
+    "translation": "깜짝 이벤트는 망했어요. 누군가 비밀을 누설했어요."
+   },
+   {
+    "sentence": "L'acteur ___ pendant une interview.",
+    "answer": "a vendu la mèche",
+    "accepted_answers": [
+     "a vendu la mèche",
+     "a révélé le secret",
+     "a craché le morceau"
+    ],
+    "translation": "그 배우는 인터뷰 중에 비밀을 누설했어요."
+   },
+   {
+    "sentence": "Si tu ___, plus personne ne te fera confiance.",
+    "answer": "vends la mèche",
+    "accepted_answers": [
+     "vends la mèche",
+     "révèles le secret",
+     "craches le morceau"
+    ],
+    "translation": "네가 비밀을 누설하면 이제 아무도 널 믿지 않을 거야."
+   },
+   {
+    "sentence": "Qui ___ en premier, le mari ou la femme ?",
+    "answer": "vendra la mèche",
+    "accepted_answers": [
+     "vendra la mèche",
+     "révélera le secret",
+     "crachera le morceau"
+    ],
+    "translation": "남편과 아내 중 누가 먼저 비밀을 누설할까요?"
+   },
+   {
+    "sentence": "C'est en souriant à la caméra qu'elle ___.",
+    "answer": "a vendu la mèche",
+    "accepted_answers": [
+     "a vendu la mèche",
+     "a révélé le secret",
+     "a craché le morceau"
+    ],
+    "translation": "그녀는 카메라를 보고 웃는 바람에 비밀을 누설하고 말았어요."
+   }
+  ],
+  "compose": {
+   "prompt": "깜짝 생일 파티를 준비하며 친구에게 당부하는 상황입니다. 'vendre la mèche'를 넣어 한 문장을 써 보세요.",
+   "model_answer": "Surtout, ne vends pas la mèche avant samedi !"
+  }
+ },
+ {
+  "level": "B2",
+  "expression": "truqué",
+  "sentences": [
+   {
+    "sentence": "Cette photo est ___ : l'ombre est du mauvais côté.",
+    "answer": "truquée",
+    "accepted_answers": [
+     "truquée",
+     "trafiquée",
+     "falsifiée"
+    ],
+    "translation": "이 사진은 조작됐어요. 그림자가 반대쪽에 있거든요."
+   },
+   {
+    "sentence": "Et si le concours était ___ depuis le début ?",
+    "answer": "truqué",
+    "accepted_answers": [
+     "truqué",
+     "arrangé"
+    ],
+    "translation": "대회가 처음부터 조작된 거라면요?"
+   },
+   {
+    "sentence": "Le match était ___, l'arbitre a tout avoué.",
+    "answer": "truqué",
+    "accepted_answers": [
+     "truqué",
+     "arrangé"
+    ],
+    "translation": "그 경기는 조작됐고, 심판이 모든 것을 자백했어요."
+   },
+   {
+    "sentence": "Des vidéos ___ du président circulent depuis hier.",
+    "answer": "truquées",
+    "accepted_answers": [
+     "truquées",
+     "trafiquées",
+     "falsifiées"
+    ],
+    "translation": "조작된 대통령 영상이 어제부터 돌고 있어요."
+   },
+   {
+    "sentence": "Les candidats accusent la production d'avoir organisé un vote ___.",
+    "answer": "truqué",
+    "accepted_answers": [
+     "truqué"
+    ],
+    "translation": "참가자들은 제작진이 조작된 투표를 했다고 비난해요."
+   },
+   {
+    "sentence": "Le casino a fermé à cause de ses machines ___.",
+    "answer": "truquées",
+    "accepted_answers": [
+     "truquées",
+     "trafiquées"
+    ],
+    "translation": "그 카지노는 조작된 기계 때문에 문을 닫았어요."
+   }
+  ],
+  "compose": {
+   "prompt": "오디션 프로그램의 결과를 믿지 못하는 상황입니다. 'truqué'를 넣어 한 문장을 써 보세요.",
+   "model_answer": "Je suis sûr que les résultats étaient truqués."
+  }
+ },
+ {
+  "level": "B2",
+  "expression": "internaute",
+  "sentences": [
+   {
+    "sentence": "Que reprochent les ___ à cette influenceuse ?",
+    "answer": "internautes",
+    "accepted_answers": [
+     "internautes"
+    ],
+    "translation": "네티즌들은 이 인플루언서의 무엇을 비난하나요?"
+   },
+   {
+    "sentence": "Un ___ a repéré une erreur dans la bande-annonce.",
+    "answer": "internaute",
+    "accepted_answers": [
+     "internaute"
+    ],
+    "translation": "한 네티즌이 예고편에서 오류를 찾아냈어요."
+   },
+   {
+    "sentence": "Les ___ se moquent de la nouvelle affiche du film.",
+    "answer": "internautes",
+    "accepted_answers": [
+     "internautes"
+    ],
+    "translation": "네티즌들이 그 영화의 새 포스터를 놀리고 있어요."
+   },
+   {
+    "sentence": "Des milliers d'___ ont signé la pétition en ligne.",
+    "answer": "internautes",
+    "accepted_answers": [
+     "internautes"
+    ],
+    "translation": "네티즌 수천 명이 온라인 청원에 서명했어요."
+   },
+   {
+    "sentence": "Face à la colère des ___, la marque a retiré sa publicité.",
+    "answer": "internautes",
+    "accepted_answers": [
+     "internautes"
+    ],
+    "translation": "네티즌들이 분노하자 그 브랜드는 광고를 내렸어요."
+   },
+   {
+    "sentence": "Chaque ___ laisse des traces sans le savoir.",
+    "answer": "internaute",
+    "accepted_answers": [
+     "internaute"
+    ],
+    "translation": "네티즌은 누구나 자기도 모르게 흔적을 남겨요."
+   }
+  ],
+  "compose": {
+   "prompt": "인기 영상에 대한 온라인 반응을 전하는 상황입니다. 'internaute'를 넣어 한 문장을 써 보세요.",
+   "model_answer": "Les internautes ont adoré cette vidéo de deux minutes."
+  }
+ },
+ {
+  "level": "B2",
+  "expression": "tirer les ficelles",
+  "sentences": [
+   {
+    "sentence": "On découvre enfin qui ___ depuis la première saison.",
+    "answer": "tire les ficelles",
+    "accepted_answers": [
+     "tire les ficelles"
+    ],
+    "translation": "첫 시즌부터 뒤에서 조종해 온 사람이 누구인지 마침내 밝혀져요."
+   },
+   {
+    "sentence": "Le ministre parle, mais c'est son conseiller qui ___.",
+    "answer": "tire les ficelles",
+    "accepted_answers": [
+     "tire les ficelles"
+    ],
+    "translation": "말하는 것은 장관이지만 뒤에서 조종하는 것은 그의 보좌관이에요."
+   },
+   {
+    "sentence": "À ton avis, qui ___ de ce complot ?",
+    "answer": "tirait les ficelles",
+    "accepted_answers": [
+     "tirait les ficelles"
+    ],
+    "translation": "네 생각에는 누가 이 음모를 뒤에서 조종하고 있었던 것 같아?"
+   },
+   {
+    "sentence": "Ce vieux producteur adore ___ sans jamais se montrer.",
+    "answer": "tirer les ficelles",
+    "accepted_answers": [
+     "tirer les ficelles"
+    ],
+    "translation": "그 늙은 제작자는 절대 모습을 드러내지 않고 뒤에서 조종하기를 아주 좋아해요."
+   },
+   {
+    "sentence": "Pendant dix ans, un milliardaire ___ du journal.",
+    "answer": "a tiré les ficelles",
+    "accepted_answers": [
+     "a tiré les ficelles"
+    ],
+    "translation": "10년 동안 한 억만장자가 그 신문사를 뒤에서 조종했어요."
+   },
+   {
+    "sentence": "Les présentateurs changent, mais les mêmes hommes ___.",
+    "answer": "tirent les ficelles",
+    "accepted_answers": [
+     "tirent les ficelles"
+    ],
+    "translation": "진행자는 바뀌어도 뒤에서 조종하는 사람들은 똑같아요."
+   }
+  ],
+  "compose": {
+   "prompt": "드라마의 진짜 악당이 누구인지 말하는 상황입니다. 'tirer les ficelles'을 넣어 한 문장을 써 보세요.",
+   "model_answer": "Depuis le début, c'est la grand-mère qui tire les ficelles."
+  }
+ },
+ {
+  "level": "B2",
+  "expression": "fredonner",
+  "sentences": [
+   {
+    "sentence": "Qu'est-ce que tu ___ ? Ça me dit quelque chose.",
+    "answer": "fredonnes",
+    "accepted_answers": [
+     "fredonnes",
+     "chantonnes"
+    ],
+    "translation": "뭘 흥얼거리는 거야? 어디서 들어 본 것 같은데."
+   },
+   {
+    "sentence": "Elle ___ toujours le même air en cuisinant.",
+    "answer": "fredonne",
+    "accepted_answers": [
+     "fredonne",
+     "chantonne"
+    ],
+    "translation": "그녀는 요리할 때 늘 같은 곡조를 흥얼거려요."
+   },
+   {
+    "sentence": "Cette mélodie, tout le monde l'a déjà ___.",
+    "answer": "fredonnée",
+    "accepted_answers": [
+     "fredonnée",
+     "chantonnée"
+    ],
+    "translation": "이 멜로디는 누구나 한 번쯤 흥얼거려 봤어요."
+   },
+   {
+    "sentence": "Je me suis surpris à ___ la musique de la pub.",
+    "answer": "fredonner",
+    "accepted_answers": [
+     "fredonner",
+     "chantonner"
+    ],
+    "translation": "저도 모르게 광고 음악을 흥얼거리고 있었어요."
+   },
+   {
+    "sentence": "Le compositeur ___ ses idées dans un vieux magnétophone.",
+    "answer": "fredonnait",
+    "accepted_answers": [
+     "fredonnait",
+     "chantonnait"
+    ],
+    "translation": "작곡가는 떠오르는 악상을 낡은 녹음기에 대고 흥얼거리곤 했어요."
+   },
+   {
+    "sentence": "À la sortie du concert, les gens ___ encore le dernier morceau.",
+    "answer": "fredonnaient",
+    "accepted_answers": [
+     "fredonnaient",
+     "chantonnaient"
+    ],
+    "translation": "콘서트장을 나서면서도 사람들은 여전히 마지막 곡을 흥얼거리고 있었어요."
+   }
+  ],
+  "compose": {
+   "prompt": "온종일 같은 노래를 부르는 동료에게 말하는 상황입니다. 'fredonner'를 넣어 한 문장을 써 보세요.",
+   "model_answer": "Tu fredonnes cette chanson depuis ce matin !"
+  }
+ },
+ {
+  "level": "B2",
+  "expression": "parti pris",
+  "sentences": [
+   {
+    "sentence": "Y a-t-il un ___ politique dans ce reportage ?",
+    "answer": "parti pris",
+    "accepted_answers": [
+     "parti pris",
+     "biais"
+    ],
+    "translation": "이 보도에 정치적 편향이 있나요?"
+   },
+   {
+    "sentence": "Cet article est écrit sans ___.",
+    "answer": "parti pris",
+    "accepted_answers": [
+     "parti pris",
+     "préjugé",
+     "préjugés",
+     "a priori"
+    ],
+    "translation": "이 기사는 편견 없이 쓰였어요."
+   },
+   {
+    "sentence": "On reproche au journaliste son ___ évident.",
+    "answer": "parti pris",
+    "accepted_answers": [
+     "parti pris"
+    ],
+    "translation": "그 기자는 뚜렷한 편향 때문에 비난받아요."
+   },
+   {
+    "sentence": "Dès le titre, le ___ de l'auteur saute aux yeux.",
+    "answer": "parti pris",
+    "accepted_answers": [
+     "parti pris"
+    ],
+    "translation": "제목에서부터 저자의 편향이 눈에 띄어요."
+   },
+   {
+    "sentence": "Les spectateurs ont dénoncé le ___ du jury.",
+    "answer": "parti pris",
+    "accepted_answers": [
+     "parti pris"
+    ],
+    "translation": "관객들은 심사위원단의 편향을 비판했어요."
+   },
+   {
+    "sentence": "Le commentateur analyse les matchs avec un ___ gênant.",
+    "answer": "parti pris",
+    "accepted_answers": [
+     "parti pris"
+    ],
+    "translation": "그 해설자는 거슬릴 만큼 편향된 시각으로 경기를 분석해요."
+   }
+  ],
+  "compose": {
+   "prompt": "한쪽 의견만 싣는 신문을 비판하는 상황입니다. 'parti pris'를 넣어 한 문장을 써 보세요.",
+   "model_answer": "Le parti pris de ce journal me dérange."
+  }
+ },
+ {
+  "level": "B2",
+  "expression": "porter plainte",
+  "sentences": [
+   {
+    "sentence": "Vous devriez ___ au commissariat le plus proche.",
+    "answer": "porter plainte",
+    "accepted_answers": [
+     "porter plainte",
+     "déposer plainte"
+    ],
+    "translation": "가장 가까운 경찰서에 신고하시는 게 좋겠어요."
+   },
+   {
+    "sentence": "Le chanteur ___ contre un magazine.",
+    "answer": "a porté plainte",
+    "accepted_answers": [
+     "a porté plainte",
+     "a déposé plainte"
+    ],
+    "translation": "그 가수는 한 잡지사를 고소했어요."
+   },
+   {
+    "sentence": "Si vous publiez ces photos, je ___.",
+    "answer": "porterai plainte",
+    "accepted_answers": [
+     "porterai plainte",
+     "porte plainte",
+     "déposerai plainte"
+    ],
+    "translation": "이 사진들을 공개하시면 고소하겠습니다."
+   },
+   {
+    "sentence": "Pourquoi la famille n'a-t-elle jamais ___ ?",
+    "answer": "porté plainte",
+    "accepted_answers": [
+     "porté plainte",
+     "déposé plainte"
+    ],
+    "translation": "그 가족은 왜 한 번도 고소하지 않았을까요?"
+   },
+   {
+    "sentence": "Harcelée en ligne, l'actrice a décidé de ___.",
+    "answer": "porter plainte",
+    "accepted_answers": [
+     "porter plainte",
+     "déposer plainte"
+    ],
+    "translation": "온라인에서 괴롭힘을 당한 그 배우는 고소하기로 했어요."
+   },
+   {
+    "sentence": "Beaucoup de victimes hésitent encore à ___.",
+    "answer": "porter plainte",
+    "accepted_answers": [
+     "porter plainte",
+     "déposer plainte"
+    ],
+    "translation": "많은 피해자가 아직도 신고하기를 망설여요."
+   }
+  ],
+  "compose": {
+   "prompt": "휴대폰을 도난당해 경찰서에 간 상황입니다. 'porter plainte'를 넣어 한 문장을 써 보세요.",
+   "model_answer": "Je voudrais porter plainte pour le vol de mon portable."
+  }
+ },
+ {
+  "level": "B2",
+  "expression": "entraînant",
+  "sentences": [
+   {
+    "sentence": "Le film s'ouvre sur une musique ___.",
+    "answer": "entraînante",
+    "accepted_answers": [
+     "entraînante",
+     "rythmée",
+     "dansante"
+    ],
+    "translation": "영화는 흥겨운 음악으로 시작해요."
+   },
+   {
+    "sentence": "Vous n'auriez pas quelque chose de plus ___ pour la soirée ?",
+    "answer": "entraînant",
+    "accepted_answers": [
+     "entraînant",
+     "rythmé",
+     "dansant"
+    ],
+    "translation": "파티에 틀 만한 좀 더 신나는 곡은 없을까요?"
+   },
+   {
+    "sentence": "Le refrain est si ___ qu'on le chante sans y penser.",
+    "answer": "entraînant",
+    "accepted_answers": [
+     "entraînant"
+    ],
+    "translation": "후렴이 너무 흥겨워서 무심코 따라 부르게 돼요."
+   },
+   {
+    "sentence": "Avec son rythme ___, ce morceau plaît à tous les âges.",
+    "answer": "entraînant",
+    "accepted_answers": [
+     "entraînant"
+    ],
+    "translation": "흥겨운 리듬 덕분에 이 곡은 모든 연령층에게 사랑받아요."
+   },
+   {
+    "sentence": "La fanfare a joué un air ___ dans les rues du village.",
+    "answer": "entraînant",
+    "accepted_answers": [
+     "entraînant",
+     "dansant"
+    ],
+    "translation": "악대가 마을 거리에서 흥겨운 곡을 연주했어요."
+   },
+   {
+    "sentence": "Des chansons ___ accompagnent chaque numéro du spectacle.",
+    "answer": "entraînantes",
+    "accepted_answers": [
+     "entraînantes",
+     "rythmées",
+     "dansantes"
+    ],
+    "translation": "공연의 순서마다 신나는 노래가 함께해요."
+   }
+  ],
+  "compose": {
+   "prompt": "달리기할 때 들을 노래를 고르는 상황입니다. 'entraînant'을 넣어 한 문장을 써 보세요.",
+   "model_answer": "Il me faut une musique entraînante pour courir."
+  }
+ },
+ {
+  "level": "B2",
+  "expression": "refrain",
+  "sentences": [
+   {
+    "sentence": "Ce ___ me trotte dans la tête depuis ce matin.",
+    "answer": "refrain",
+    "accepted_answers": [
+     "refrain"
+    ],
+    "translation": "이 후렴이 아침부터 머릿속에서 맴돌아요."
+   },
+   {
+    "sentence": "Tout le stade a repris le ___ en chœur.",
+    "answer": "refrain",
+    "accepted_answers": [
+     "refrain"
+    ],
+    "translation": "경기장 전체가 후렴을 한목소리로 따라 불렀어요."
+   },
+   {
+    "sentence": "J'ai oublié les couplets, mais je connais le ___ par cœur.",
+    "answer": "refrain",
+    "accepted_answers": [
+     "refrain"
+    ],
+    "translation": "저는 절 부분은 잊어버렸지만 후렴은 외우고 있어요."
+   },
+   {
+    "sentence": "Pourquoi ne pas chanter le dernier ___ plus doucement ?",
+    "answer": "refrain",
+    "accepted_answers": [
+     "refrain"
+    ],
+    "translation": "마지막 후렴은 더 부드럽게 부르면 어때요?"
+   },
+   {
+    "sentence": "Le titre de la chanson revient quatre fois dans le ___.",
+    "answer": "refrain",
+    "accepted_answers": [
+     "refrain"
+    ],
+    "translation": "노래 제목이 후렴에서 네 번 반복돼요."
+   },
+   {
+    "sentence": "Elle a trouvé un ___ de trois mots, et c'est devenu un tube.",
+    "answer": "refrain",
+    "accepted_answers": [
+     "refrain"
+    ],
+    "translation": "그녀는 세 단어짜리 후렴을 떠올렸고, 그 노래는 히트곡이 됐어요."
+   }
+  ],
+  "compose": {
+   "prompt": "함께 노래를 만드는 친구에게 의견을 말하는 상황입니다. 'refrain'을 넣어 한 문장을 써 보세요.",
+   "model_answer": "Le refrain est trop long, on devrait le raccourcir."
+  }
+ },
+ {
+  "level": "B2",
+  "expression": "en boucle",
+  "sentences": [
+   {
+    "sentence": "J'écoute son nouvel album ___ depuis hier.",
+    "answer": "en boucle",
+    "accepted_answers": [
+     "en boucle",
+     "sans arrêt"
+    ],
+    "translation": "저는 어제부터 그의 새 앨범을 반복해서 계속 듣고 있어요."
+   },
+   {
+    "sentence": "Mets ce morceau ___, il m'aide à travailler.",
+    "answer": "en boucle",
+    "accepted_answers": [
+     "en boucle"
+    ],
+    "translation": "이 곡을 반복 재생해 줘, 일하는 데 도움이 돼."
+   },
+   {
+    "sentence": "Pourquoi tu regardes cette scène ___ ?",
+    "answer": "en boucle",
+    "accepted_answers": [
+     "en boucle",
+     "sans arrêt"
+    ],
+    "translation": "왜 그 장면을 반복해서 계속 봐?"
+   },
+   {
+    "sentence": "Les chaînes d'info passent ces images ___.",
+    "answer": "en boucle",
+    "accepted_answers": [
+     "en boucle",
+     "sans arrêt",
+     "sans cesse"
+    ],
+    "translation": "뉴스 채널들은 이 영상을 반복해서 계속 내보내요."
+   },
+   {
+    "sentence": "La même publicité tourne ___ sur tous les écrans du métro.",
+    "answer": "en boucle",
+    "accepted_answers": [
+     "en boucle",
+     "sans arrêt",
+     "sans cesse"
+    ],
+    "translation": "지하철의 모든 화면에서 같은 광고가 반복해서 계속 나와요."
+   },
+   {
+    "sentence": "Sa dernière phrase tournait ___ dans ma tête.",
+    "answer": "en boucle",
+    "accepted_answers": [
+     "en boucle",
+     "sans arrêt",
+     "sans cesse"
+    ],
+    "translation": "그의 마지막 말이 머릿속에서 계속 되풀이됐어요."
+   }
+  ],
+  "compose": {
+   "prompt": "요즘 푹 빠진 노래에 대해 말하는 상황입니다. 'en boucle'을 넣어 한 문장을 써 보세요.",
+   "model_answer": "Cette chanson passe en boucle chez moi."
+  }
+ },
+ {
+  "level": "B2",
+  "expression": "garde à vue",
+  "sentences": [
+   {
+    "sentence": "Le suspect a passé la nuit au commissariat, en ___.",
+    "answer": "garde à vue",
+    "accepted_answers": [
+     "garde à vue"
+    ],
+    "translation": "용의자는 경찰서에 구금된 채 하룻밤을 보냈어요."
+   },
+   {
+    "sentence": "A-t-il pu parler à un avocat pendant sa ___ ?",
+    "answer": "garde à vue",
+    "accepted_answers": [
+     "garde à vue",
+     "détention"
+    ],
+    "translation": "그는 경찰에 구금된 동안 변호사와 이야기할 수 있었나요?"
+   },
+   {
+    "sentence": "Après vingt heures de ___, l'acteur a quitté le commissariat.",
+    "answer": "garde à vue",
+    "accepted_answers": [
+     "garde à vue"
+    ],
+    "translation": "그 배우는 20시간의 구금 끝에 경찰서를 나왔어요."
+   },
+   {
+    "sentence": "La ___ du maire fait la une des journaux.",
+    "answer": "garde à vue",
+    "accepted_answers": [
+     "garde à vue",
+     "détention"
+    ],
+    "translation": "시장의 구금 소식이 신문 1면을 장식하고 있어요."
+   },
+   {
+    "sentence": "En France, une ___ dure en principe vingt-quatre heures.",
+    "answer": "garde à vue",
+    "accepted_answers": [
+     "garde à vue"
+    ],
+    "translation": "프랑스에서 경찰의 구금은 원칙적으로 24시간이에요."
+   },
+   {
+    "sentence": "Dans la série, l'inspectrice obtient des aveux juste avant la fin de la ___.",
+    "answer": "garde à vue",
+    "accepted_answers": [
+     "garde à vue"
+    ],
+    "translation": "드라마에서 형사는 경찰 구금 시간이 끝나기 직전에 자백을 받아 내요."
+   }
+  ],
+  "compose": {
+   "prompt": "뉴스에서 본 유명 배우의 체포 소식을 전하는 상황입니다. 'garde à vue'를 넣어 한 문장을 써 보세요.",
+   "model_answer": "Un acteur connu est en garde à vue depuis ce matin."
+  }
+ },
+ {
+  "level": "B2",
+  "expression": "jeter de l'huile sur le feu",
+  "sentences": [
+   {
+    "sentence": "Inutile de répondre, tu ___.",
+    "answer": "jetterais de l'huile sur le feu",
+    "accepted_answers": [
+     "jetterais de l'huile sur le feu",
+     "mettrais de l'huile sur le feu"
+    ],
+    "translation": "대답할 필요 없어, 불난 집에 부채질하는 꼴이 될 거야."
+   },
+   {
+    "sentence": "Son message ironique n'a fait que ___.",
+    "answer": "jeter de l'huile sur le feu",
+    "accepted_answers": [
+     "jeter de l'huile sur le feu",
+     "mettre de l'huile sur le feu"
+    ],
+    "translation": "그의 비꼬는 메시지는 불난 집에 부채질만 했어요."
+   },
+   {
+    "sentence": "Pourquoi ___ alors qu'ils allaient se réconcilier ?",
+    "answer": "jeter de l'huile sur le feu",
+    "accepted_answers": [
+     "jeter de l'huile sur le feu",
+     "mettre de l'huile sur le feu"
+    ],
+    "translation": "화해하려던 참인데 왜 불난 집에 부채질을 해?"
+   },
+   {
+    "sentence": "Certains médias ___ pour faire de l'audience.",
+    "answer": "jettent de l'huile sur le feu",
+    "accepted_answers": [
+     "jettent de l'huile sur le feu",
+     "mettent de l'huile sur le feu"
+    ],
+    "translation": "일부 언론은 시청률을 올리려고 불난 집에 부채질해요."
+   },
+   {
+    "sentence": "En se moquant des fans, il ___.",
+    "answer": "a jeté de l'huile sur le feu",
+    "accepted_answers": [
+     "a jeté de l'huile sur le feu",
+     "a mis de l'huile sur le feu"
+    ],
+    "translation": "그는 팬들을 조롱해서 불난 집에 부채질했어요."
+   },
+   {
+    "sentence": "Le maire accuse la presse de ___.",
+    "answer": "jeter de l'huile sur le feu",
+    "accepted_answers": [
+     "jeter de l'huile sur le feu",
+     "mettre de l'huile sur le feu"
+    ],
+    "translation": "시장은 언론이 불난 집에 부채질한다고 비난해요."
+   }
+  ],
+  "compose": {
+   "prompt": "두 친구의 말다툼에 끼어들어 한마디 보탠 사람을 말리는 상황입니다. 'jeter de l'huile sur le feu'를 넣어 한 문장을 써 보세요.",
+   "model_answer": "Tais-toi, tu jettes de l'huile sur le feu !"
+  }
+ },
+ {
+  "level": "B2",
+  "expression": "s'insurger",
+  "sentences": [
+   {
+    "sentence": "Pourquoi personne ne ___ contre le prix des places ?",
+    "answer": "s'insurge",
+    "accepted_answers": [
+     "s'insurge",
+     "s'élève",
+     "se révolte",
+     "proteste"
+    ],
+    "translation": "왜 아무도 푯값에 거세게 반발하지 않을까요?"
+   },
+   {
+    "sentence": "« C'est une honte ! » ___ une téléspectatrice.",
+    "answer": "s'insurge",
+    "accepted_answers": [
+     "s'insurge",
+     "s'indigne",
+     "proteste"
+    ],
+    "translation": "한 시청자는 \"수치스러운 일이에요!\"라며 거세게 반발해요."
+   },
+   {
+    "sentence": "Je ___ contre l'idée que la télé rend bête.",
+    "answer": "m'insurge",
+    "accepted_answers": [
+     "m'insurge",
+     "m'élève",
+     "proteste"
+    ],
+    "translation": "저는 텔레비전이 사람을 바보로 만든다는 생각에 거세게 반발해요."
+   },
+   {
+    "sentence": "Les syndicats ___ contre la fermeture de la radio locale.",
+    "answer": "s'insurgent",
+    "accepted_answers": [
+     "s'insurgent",
+     "s'élèvent",
+     "se révoltent",
+     "protestent"
+    ],
+    "translation": "노조는 지역 라디오 폐쇄에 거세게 반발하고 있어요."
+   },
+   {
+    "sentence": "Des auteurs ___ contre cette nouvelle loi.",
+    "answer": "se sont insurgés",
+    "accepted_answers": [
+     "se sont insurgés",
+     "se sont élevés",
+     "se sont révoltés",
+     "ont protesté"
+    ],
+    "translation": "작가들이 이 새로운 법에 거세게 반발했어요."
+   },
+   {
+    "sentence": "L'opposition a raison de ___ contre cette censure.",
+    "answer": "s'insurger",
+    "accepted_answers": [
+     "s'insurger",
+     "s'élever",
+     "se révolter",
+     "protester"
+    ],
+    "translation": "야당이 이 검열에 거세게 반발하는 것은 옳아요."
+   }
+  ],
+  "compose": {
+   "prompt": "인기 프로그램의 폐지에 대한 시청자들의 반응을 전하는 상황입니다. 's'insurger'를 넣어 한 문장을 써 보세요.",
+   "model_answer": "Les téléspectateurs s'insurgent contre la fin de l'émission."
+  }
+ },
+ {
+  "level": "B2",
+  "expression": "navet",
+  "sentences": [
+   {
+    "sentence": "Quel ___ ! Je veux qu'on me rembourse ma place.",
+    "answer": "navet",
+    "accepted_answers": [
+     "navet",
+     "nanar"
+    ],
+    "translation": "정말 형편없는 영화네! 푯값을 돌려받고 싶어."
+   },
+   {
+    "sentence": "Malgré un budget énorme, ce film est un vrai ___.",
+    "answer": "navet",
+    "accepted_answers": [
+     "navet",
+     "nanar"
+    ],
+    "translation": "엄청난 제작비에도 불구하고 이 영화는 그야말로 졸작이에요."
+   },
+   {
+    "sentence": "Comment un si grand acteur a-t-il pu jouer dans ce ___ ?",
+    "answer": "navet",
+    "accepted_answers": [
+     "navet",
+     "nanar"
+    ],
+    "translation": "어떻게 그렇게 훌륭한 배우가 이런 졸작에 출연할 수 있었을까요?"
+   },
+   {
+    "sentence": "La critique a traité son dernier film de ___.",
+    "answer": "navet",
+    "accepted_answers": [
+     "navet",
+     "nanar"
+    ],
+    "translation": "평론가들은 그의 최신 영화를 졸작이라고 불렀어요."
+   },
+   {
+    "sentence": "On a bien ri devant un vieux ___ des années 70.",
+    "answer": "navet",
+    "accepted_answers": [
+     "navet",
+     "nanar"
+    ],
+    "translation": "우리는 70년대의 오래된 졸작 영화를 보면서 실컷 웃었어요."
+   },
+   {
+    "sentence": "Ce ___ a pourtant attiré deux millions de spectateurs.",
+    "answer": "navet",
+    "accepted_answers": [
+     "navet",
+     "nanar"
+    ],
+    "translation": "그런데도 이 졸작은 관객을 200만 명이나 끌어모았어요."
+   }
+  ],
+  "compose": {
+   "prompt": "친구에게 형편없는 영화를 보지 말라고 하는 상황입니다. 'navet'를 넣어 한 문장을 써 보세요.",
+   "model_answer": "C'est un navet, ne perds pas ton temps."
+  }
+ },
+ {
+  "level": "B2",
+  "expression": "en exclusivité",
+  "sentences": [
+   {
+    "sentence": "Quel site a publié la nouvelle ___ ?",
+    "answer": "en exclusivité",
+    "accepted_answers": [
+     "en exclusivité"
+    ],
+    "translation": "어느 사이트가 그 소식을 독점으로 실었나요?"
+   },
+   {
+    "sentence": "___, découvrez les premières images du tournage !",
+    "answer": "En exclusivité",
+    "accepted_answers": [
+     "En exclusivité"
+    ],
+    "translation": "독점으로 촬영 현장의 첫 영상을 만나 보세요!"
+   },
+   {
+    "sentence": "Cette série est disponible ___ sur notre plateforme.",
+    "answer": "en exclusivité",
+    "accepted_answers": [
+     "en exclusivité",
+     "exclusivement"
+    ],
+    "translation": "이 드라마는 저희 플랫폼에서 독점으로 보실 수 있습니다."
+   },
+   {
+    "sentence": "Le magazine a obtenu ___ les photos du mariage.",
+    "answer": "en exclusivité",
+    "accepted_answers": [
+     "en exclusivité"
+    ],
+    "translation": "그 잡지는 결혼식 사진을 독점으로 입수했어요."
+   },
+   {
+    "sentence": "Le frère du chanteur s'est confié ___ à notre journaliste.",
+    "answer": "en exclusivité",
+    "accepted_answers": [
+     "en exclusivité"
+    ],
+    "translation": "그 가수의 형이 저희 기자에게 독점으로 심경을 털어놓았습니다."
+   },
+   {
+    "sentence": "Ce soir, la chaîne diffuse ___ le dernier concert du groupe.",
+    "answer": "en exclusivité",
+    "accepted_answers": [
+     "en exclusivité"
+    ],
+    "translation": "오늘 저녁 그 채널은 그룹의 마지막 콘서트를 독점으로 방송해요."
+   }
+  ],
+  "compose": {
+   "prompt": "뉴스 진행자로서 초대 손님을 소개하는 상황입니다. 'en exclusivité'를 넣어 한 문장을 써 보세요.",
+   "model_answer": "En exclusivité ce soir, nous recevons la réalisatrice du film."
+  }
+ }
+]

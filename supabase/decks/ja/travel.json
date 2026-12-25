@@ -1,0 +1,9053 @@
+[
+ {
+  "level": "A1",
+  "expression": "切符",
+  "sentences": [
+   {
+    "sentence": "京都までの___をください。",
+    "answer": "切符",
+    "accepted_answers": [
+     "切符",
+     "チケット"
+    ],
+    "translation": "교토까지 가는 표 주세요."
+   },
+   {
+    "sentence": "___はどこで買いますか。",
+    "answer": "切符",
+    "accepted_answers": [
+     "切符",
+     "チケット"
+    ],
+    "translation": "표는 어디에서 사요?"
+   },
+   {
+    "sentence": "電車の___を三枚買いました。",
+    "answer": "切符",
+    "accepted_answers": [
+     "切符",
+     "チケット"
+    ],
+    "translation": "전철 표를 세 장 샀어요."
+   },
+   {
+    "sentence": "私の___がありません。",
+    "answer": "切符",
+    "accepted_answers": [
+     "切符",
+     "チケット"
+    ],
+    "translation": "제 표가 없어요."
+   },
+   {
+    "sentence": "この___でバスにも乗れます。",
+    "answer": "切符",
+    "accepted_answers": [
+     "切符",
+     "チケット"
+    ],
+    "translation": "이 표로 버스도 탈 수 있어요."
+   },
+   {
+    "sentence": "子どもの___は安いです。",
+    "answer": "切符",
+    "accepted_answers": [
+     "切符",
+     "チケット"
+    ],
+    "translation": "어린이 표는 싸요."
+   }
+  ],
+  "compose": {
+   "prompt": "역 창구에서 표를 두 장 사는 상황입니다. '切符'를 넣어 한 문장을 써 보세요.",
+   "model_answer": "大阪までの切符を二枚お願いします。"
+  }
+ },
+ {
+  "level": "A1",
+  "expression": "いくらですか",
+  "sentences": [
+   {
+    "sentence": "すみません、これは___。",
+    "answer": "いくらですか",
+    "accepted_answers": [
+     "いくらですか",
+     "おいくらですか",
+     "何円ですか",
+     "なんえんですか"
+    ],
+    "translation": "저기요, 이거 얼마예요?"
+   },
+   {
+    "sentence": "空港までのバスは___。",
+    "answer": "いくらですか",
+    "accepted_answers": [
+     "いくらですか",
+     "おいくらですか",
+     "何円ですか",
+     "なんえんですか"
+    ],
+    "translation": "공항까지 가는 버스는 얼마예요?"
+   },
+   {
+    "sentence": "この部屋は一泊___。",
+    "answer": "いくらですか",
+    "accepted_answers": [
+     "いくらですか",
+     "おいくらですか",
+     "何円ですか",
+     "なんえんですか"
+    ],
+    "translation": "이 방은 하룻밤에 얼마예요?"
+   },
+   {
+    "sentence": "朝ご飯は___。",
+    "answer": "いくらですか",
+    "accepted_answers": [
+     "いくらですか",
+     "おいくらですか",
+     "何円ですか",
+     "なんえんですか"
+    ],
+    "translation": "아침밥은 얼마예요?"
+   },
+   {
+    "sentence": "「___。」「千円です。」",
+    "answer": "いくらですか",
+    "accepted_answers": [
+     "いくらですか",
+     "おいくらですか",
+     "何円ですか",
+     "なんえんですか"
+    ],
+    "translation": "\"얼마예요?\" \"천 엔이에요.\""
+   },
+   {
+    "sentence": "子どものくつは___。",
+    "answer": "いくらですか",
+    "accepted_answers": [
+     "いくらですか",
+     "おいくらですか",
+     "何円ですか",
+     "なんえんですか"
+    ],
+    "translation": "어린이 신발은 얼마예요?"
+   }
+  ],
+  "compose": {
+   "prompt": "시장에서 사과 한 개의 값을 묻는 상황입니다. 'いくらですか'를 넣어 한 문장을 써 보세요.",
+   "model_answer": "このりんごは一ついくらですか。"
+  }
+ },
+ {
+  "level": "A1",
+  "expression": "乗る",
+  "sentences": [
+   {
+    "sentence": "駅の前でバスに___。",
+    "answer": "乗ります",
+    "accepted_answers": [
+     "乗ります",
+     "乗る",
+     "のります",
+     "のる"
+    ],
+    "translation": "역 앞에서 버스를 타요."
+   },
+   {
+    "sentence": "ここから電車に___ください。",
+    "answer": "乗って",
+    "accepted_answers": [
+     "乗って",
+     "のって"
+    ],
+    "translation": "여기에서 전철을 타세요."
+   },
+   {
+    "sentence": "タクシーに___。",
+    "answer": "乗りましょう",
+    "accepted_answers": [
+     "乗りましょう",
+     "乗ろう",
+     "のりましょう",
+     "のろう"
+    ],
+    "translation": "택시를 탑시다."
+   },
+   {
+    "sentence": "飛行機に___ことがありますか。",
+    "answer": "乗った",
+    "accepted_answers": [
+     "乗った",
+     "のった"
+    ],
+    "translation": "비행기를 타 본 적이 있어요?"
+   },
+   {
+    "sentence": "船に___前に、写真を撮りました。",
+    "answer": "乗る",
+    "accepted_answers": [
+     "乗る"
+    ],
+    "translation": "배를 타기 전에 사진을 찍었어요."
+   },
+   {
+    "sentence": "弟はまだ馬に___。",
+    "answer": "乗れません",
+    "accepted_answers": [
+     "乗れません",
+     "乗れない",
+     "乗ることができません",
+     "のれません",
+     "のれない",
+     "のることができません"
+    ],
+    "translation": "남동생은 아직 말을 못 타요."
+   }
+  ],
+  "compose": {
+   "prompt": "매일 아침 타는 전철을 말하는 상황입니다. '乗る'를 넣어 한 문장을 써 보세요.",
+   "model_answer": "毎朝八時の電車に乗ります。"
+  }
+ },
+ {
+  "level": "A1",
+  "expression": "高い",
+  "sentences": [
+   {
+    "sentence": "このホテルはとても___です。",
+    "answer": "高い",
+    "accepted_answers": [
+     "高い"
+    ],
+    "translation": "이 호텔은 아주 비싸요."
+   },
+   {
+    "sentence": "タクシーは___ですよ。",
+    "answer": "高くない",
+    "accepted_answers": [
+     "高くない",
+     "たかくない"
+    ],
+    "translation": "택시는 안 비싸요."
+   },
+   {
+    "sentence": "___から、買いませんでした。",
+    "answer": "高かった",
+    "accepted_answers": [
+     "高かった",
+     "高い",
+     "たかかった",
+     "たかい"
+    ],
+    "translation": "비싸서 안 샀어요."
+   },
+   {
+    "sentence": "駅の近くの店は___ですか。",
+    "answer": "高い",
+    "accepted_answers": [
+     "高い"
+    ],
+    "translation": "역 근처 가게는 비싸요?"
+   },
+   {
+    "sentence": "___山に雪があります。",
+    "answer": "高い",
+    "accepted_answers": [
+     "高い"
+    ],
+    "translation": "높은 산에 눈이 있어요."
+   },
+   {
+    "sentence": "日本で一番___山は富士山です。",
+    "answer": "高い",
+    "accepted_answers": [
+     "高い"
+    ],
+    "translation": "일본에서 제일 높은 산은 후지산이에요."
+   }
+  ],
+  "compose": {
+   "prompt": "가게 점원에게 더 싼 물건을 보여 달라고 하는 상황입니다. '高い'를 넣어 한 문장을 써 보세요.",
+   "model_answer": "これは高いから、もっと安いのを見せてください。"
+  }
+ },
+ {
+  "level": "A1",
+  "expression": "空港",
+  "sentences": [
+   {
+    "sentence": "___までお願いします。",
+    "answer": "空港",
+    "accepted_answers": [
+     "空港"
+    ],
+    "translation": "공항까지 가 주세요."
+   },
+   {
+    "sentence": "このバスは___に行きますか。",
+    "answer": "空港",
+    "accepted_answers": [
+     "空港"
+    ],
+    "translation": "이 버스는 공항에 가요?"
+   },
+   {
+    "sentence": "___で両親に会いました。",
+    "answer": "空港",
+    "accepted_answers": [
+     "空港"
+    ],
+    "translation": "공항에서 부모님을 만났어요."
+   },
+   {
+    "sentence": "朝六時に___に着きました。",
+    "answer": "空港",
+    "accepted_answers": [
+     "空港"
+    ],
+    "translation": "아침 여섯 시에 공항에 도착했어요."
+   },
+   {
+    "sentence": "___は町から遠いです。",
+    "answer": "空港",
+    "accepted_answers": [
+     "空港"
+    ],
+    "translation": "공항은 시내에서 멀어요."
+   },
+   {
+    "sentence": "飛行機が遅れて、___で寝ました。",
+    "answer": "空港",
+    "accepted_answers": [
+     "空港"
+    ],
+    "translation": "비행기가 늦어져서 공항에서 잤어요."
+   }
+  ],
+  "compose": {
+   "prompt": "내일 공항에 몇 시까지 갈지 말하는 상황입니다. '空港'를 넣어 한 문장을 써 보세요.",
+   "model_answer": "明日は八時までに空港へ行きます。"
+  }
+ },
+ {
+  "level": "A1",
+  "expression": "これをください",
+  "sentences": [
+   {
+    "sentence": "すみません、___。",
+    "answer": "これをください",
+    "accepted_answers": [
+     "これをください",
+     "これください",
+     "これをお願いします",
+     "これをおねがいします",
+     "これお願いします",
+     "これおねがいします",
+     "これを下さい",
+     "これ下さい"
+    ],
+    "translation": "저기요, 이거 주세요."
+   },
+   {
+    "sentence": "おみやげに___。",
+    "answer": "これをください",
+    "accepted_answers": [
+     "これをください",
+     "これください",
+     "これをお願いします",
+     "これをおねがいします",
+     "これお願いします",
+     "これおねがいします",
+     "これを下さい",
+     "これ下さい"
+    ],
+    "translation": "선물로 이거 주세요."
+   },
+   {
+    "sentence": "じゃあ、___。",
+    "answer": "これをください",
+    "accepted_answers": [
+     "これをください",
+     "これください",
+     "これをお願いします",
+     "これをおねがいします",
+     "これお願いします",
+     "これおねがいします",
+     "これを下さい",
+     "これ下さい"
+    ],
+    "translation": "그럼 이거 주세요."
+   },
+   {
+    "sentence": "かわいいですね。___。",
+    "answer": "これをください",
+    "accepted_answers": [
+     "これをください",
+     "これください",
+     "これをお願いします",
+     "これをおねがいします",
+     "これお願いします",
+     "これおねがいします",
+     "これを下さい",
+     "これ下さい"
+    ],
+    "translation": "귀엽네요. 이거 주세요."
+   },
+   {
+    "sentence": "「___。」「はい。」",
+    "answer": "これをください",
+    "accepted_answers": [
+     "これをください",
+     "これください",
+     "これをお願いします",
+     "これをおねがいします",
+     "これお願いします",
+     "これおねがいします",
+     "これを下さい",
+     "これ下さい"
+    ],
+    "translation": "\"이거 주세요.\" \"네.\""
+   },
+   {
+    "sentence": "___。あれはいいです。",
+    "answer": "これをください",
+    "accepted_answers": [
+     "これをください",
+     "これください",
+     "これをお願いします",
+     "これをおねがいします",
+     "これお願いします",
+     "これおねがいします",
+     "これを下さい",
+     "これ下さい"
+    ],
+    "translation": "이거 주세요. 저건 됐어요."
+   }
+  ],
+  "compose": {
+   "prompt": "카페에서 커피를 시키고 진열된 케이크를 가리키며 주문하는 상황입니다. 'これをください'를 넣어 한 문장을 써 보세요.",
+   "model_answer": "コーヒーと、これをください。"
+  }
+ },
+ {
+  "level": "A1",
+  "expression": "着く",
+  "sentences": [
+   {
+    "sentence": "もうすぐ空港に___。",
+    "answer": "着きます",
+    "accepted_answers": [
+     "着きます",
+     "着く",
+     "到着します",
+     "とうちゃくします",
+     "つきます",
+     "つく"
+    ],
+    "translation": "이제 곧 공항에 도착해요."
+   },
+   {
+    "sentence": "電車は何時に東京に___か。",
+    "answer": "着きます",
+    "accepted_answers": [
+     "着きます",
+     "到着します",
+     "とうちゃくします",
+     "つきます"
+    ],
+    "translation": "전철은 몇 시에 도쿄에 도착해요?"
+   },
+   {
+    "sentence": "ホテルに___、電話します。",
+    "answer": "着いたら",
+    "accepted_answers": [
+     "着いたら",
+     "到着したら",
+     "とうちゃくしたら",
+     "ついたら"
+    ],
+    "translation": "호텔에 도착하면 전화할게요."
+   },
+   {
+    "sentence": "昨日の夜、日本に___。",
+    "answer": "着きました",
+    "accepted_answers": [
+     "着きました",
+     "着いた",
+     "到着しました",
+     "とうちゃくしました",
+     "つきました",
+     "ついた"
+    ],
+    "translation": "어젯밤에 일본에 도착했어요."
+   },
+   {
+    "sentence": "駅に___とき、雨でした。",
+    "answer": "着いた",
+    "accepted_answers": [
+     "着いた",
+     "到着した",
+     "とうちゃくした",
+     "ついた"
+    ],
+    "translation": "역에 도착했을 때 비가 오고 있었어요."
+   },
+   {
+    "sentence": "早く___、駅で待ちました。",
+    "answer": "着いて",
+    "accepted_answers": [
+     "着いて",
+     "到着して",
+     "とうちゃくして",
+     "ついて"
+    ],
+    "translation": "일찍 도착해서 역에서 기다렸어요."
+   }
+  ],
+  "compose": {
+   "prompt": "친구에게 역에 도착하는 시간을 알리는 상황입니다. '着く'를 넣어 한 문장을 써 보세요.",
+   "model_answer": "三時ごろ駅に着きます。"
+  }
+ },
+ {
+  "level": "A1",
+  "expression": "出口",
+  "sentences": [
+   {
+    "sentence": "南の___はどこですか。",
+    "answer": "出口",
+    "accepted_answers": [
+     "出口"
+    ],
+    "translation": "남쪽 출구는 어디예요?"
+   },
+   {
+    "sentence": "三番___を出てください。",
+    "answer": "出口",
+    "accepted_answers": [
+     "出口"
+    ],
+    "translation": "3번 출구로 나가세요."
+   },
+   {
+    "sentence": "___で友だちが待っています。",
+    "answer": "出口",
+    "accepted_answers": [
+     "出口"
+    ],
+    "translation": "출구에서 친구가 기다리고 있어요."
+   },
+   {
+    "sentence": "ここは入口です。___は後ろです。",
+    "answer": "出口",
+    "accepted_answers": [
+     "出口"
+    ],
+    "translation": "여기는 입구예요. 출구는 뒤쪽이에요."
+   },
+   {
+    "sentence": "この駅は___が多いですね。",
+    "answer": "出口",
+    "accepted_answers": [
+     "出口"
+    ],
+    "translation": "이 역은 출구가 많네요."
+   },
+   {
+    "sentence": "人が多くて、___が見えません。",
+    "answer": "出口",
+    "accepted_answers": [
+     "出口"
+    ],
+    "translation": "사람이 많아서 출구가 안 보여요."
+   }
+  ],
+  "compose": {
+   "prompt": "영화가 끝난 뒤 만날 곳을 정하는 상황입니다. '出口'를 넣어 한 문장을 써 보세요.",
+   "model_answer": "映画館の出口で会いましょう。"
+  }
+ },
+ {
+  "level": "A1",
+  "expression": "近い",
+  "sentences": [
+   {
+    "sentence": "ホテルは駅から___です。",
+    "answer": "近い",
+    "accepted_answers": [
+     "近い"
+    ],
+    "translation": "호텔은 역에서 가까워요."
+   },
+   {
+    "sentence": "一番___駅はどこですか。",
+    "answer": "近い",
+    "accepted_answers": [
+     "近い"
+    ],
+    "translation": "제일 가까운 역은 어디예요?"
+   },
+   {
+    "sentence": "___から、歩きましょう。",
+    "answer": "近い",
+    "accepted_answers": [
+     "近い"
+    ],
+    "translation": "가까우니까 걸어가요."
+   },
+   {
+    "sentence": "空港に___ホテルがいいです。",
+    "answer": "近い",
+    "accepted_answers": [
+     "近い"
+    ],
+    "translation": "공항에서 가까운 호텔이 좋아요."
+   },
+   {
+    "sentence": "ここから海は___です。",
+    "answer": "近くない",
+    "accepted_answers": [
+     "近くない",
+     "ちかくない"
+    ],
+    "translation": "여기에서 바다는 가깝지 않아요."
+   },
+   {
+    "sentence": "会社が___、便利です。",
+    "answer": "近くて",
+    "accepted_answers": [
+     "近くて",
+     "近いから",
+     "近いので",
+     "ちかくて",
+     "ちかいから",
+     "ちかいので"
+    ],
+    "translation": "회사가 가까워서 편리해요."
+   }
+  ],
+  "compose": {
+   "prompt": "현지 친구에게 역에서 가까운 식당을 묻는 상황입니다. '近い'를 넣어 한 문장을 써 보세요.",
+   "model_answer": "駅に近いレストランを知っていますか。"
+  }
+ },
+ {
+  "level": "A1",
+  "expression": "まっすぐ",
+  "sentences": [
+   {
+    "sentence": "この道を___行ってください。",
+    "answer": "まっすぐ",
+    "accepted_answers": [
+     "まっすぐ",
+     "真っ直ぐ",
+     "真っすぐ"
+    ],
+    "translation": "이 길을 곧장 가세요."
+   },
+   {
+    "sentence": "___行くと、駅があります。",
+    "answer": "まっすぐ",
+    "accepted_answers": [
+     "まっすぐ",
+     "真っ直ぐ",
+     "真っすぐ"
+    ],
+    "translation": "곧장 가면 역이 있어요."
+   },
+   {
+    "sentence": "銀行まで___歩きました。",
+    "answer": "まっすぐ",
+    "accepted_answers": [
+     "まっすぐ",
+     "真っ直ぐ",
+     "真っすぐ"
+    ],
+    "translation": "은행까지 똑바로 걸어갔어요."
+   },
+   {
+    "sentence": "今日は___家に帰ります。",
+    "answer": "まっすぐ",
+    "accepted_answers": [
+     "まっすぐ",
+     "真っ直ぐ",
+     "真っすぐ",
+     "すぐ",
+     "すぐに"
+    ],
+    "translation": "오늘은 곧장 집에 가요."
+   },
+   {
+    "sentence": "___前を見てください。",
+    "answer": "まっすぐ",
+    "accepted_answers": [
+     "まっすぐ",
+     "真っ直ぐ",
+     "真っすぐ"
+    ],
+    "translation": "똑바로 앞을 보세요."
+   },
+   {
+    "sentence": "ペンで___線をひきます。",
+    "answer": "まっすぐ",
+    "accepted_answers": [
+     "まっすぐ",
+     "真っ直ぐ",
+     "真っすぐ"
+    ],
+    "translation": "펜으로 선을 똑바로 그어요."
+   }
+  ],
+  "compose": {
+   "prompt": "택시 기사에게 꺾지 말고 가라고 하는 상황입니다. 'まっすぐ'를 넣어 한 문장을 써 보세요.",
+   "model_answer": "ここは曲がらないで、まっすぐ行ってください。"
+  }
+ },
+ {
+  "level": "A1",
+  "expression": "すみません",
+  "sentences": [
+   {
+    "sentence": "___、駅はどこですか。",
+    "answer": "すみません",
+    "accepted_answers": [
+     "すみません",
+     "あの",
+     "あのう",
+     "すいません"
+    ],
+    "translation": "저기요, 역이 어디예요?"
+   },
+   {
+    "sentence": "遅れて___。",
+    "answer": "すみません",
+    "accepted_answers": [
+     "すみません",
+     "ごめんなさい",
+     "申し訳ありません",
+     "もうしわけありません",
+     "すいません",
+     "申し訳ございません",
+     "もうしわけございません"
+    ],
+    "translation": "늦어서 죄송합니다."
+   },
+   {
+    "sentence": "___、お水をください。",
+    "answer": "すみません",
+    "accepted_answers": [
+     "すみません",
+     "あの",
+     "あのう",
+     "すいません"
+    ],
+    "translation": "저기요, 물 주세요."
+   },
+   {
+    "sentence": "___、日本語が分かりません。",
+    "answer": "すみません",
+    "accepted_answers": [
+     "すみません",
+     "ごめんなさい",
+     "すいません"
+    ],
+    "translation": "죄송합니다, 일본어를 몰라요."
+   },
+   {
+    "sentence": "あ、___。席をまちがえました。",
+    "answer": "すみません",
+    "accepted_answers": [
+     "すみません",
+     "ごめんなさい",
+     "すいません"
+    ],
+    "translation": "아, 죄송합니다. 자리를 잘못 앉았어요."
+   },
+   {
+    "sentence": "___、今日は休みです。",
+    "answer": "すみません",
+    "accepted_answers": [
+     "すみません",
+     "ごめんなさい",
+     "すいません"
+    ],
+    "translation": "죄송합니다, 오늘은 쉬는 날이에요."
+   }
+  ],
+  "compose": {
+   "prompt": "전철에서 옆 사람과 부딪친 상황입니다. 'すみません'을 넣어 한 문장을 써 보세요.",
+   "model_answer": "すみません、大丈夫ですか。"
+  }
+ },
+ {
+  "level": "A1",
+  "expression": "降りる",
+  "sentences": [
+   {
+    "sentence": "次の駅で___。",
+    "answer": "降ります",
+    "accepted_answers": [
+     "降ります",
+     "降りる",
+     "おります",
+     "おりる"
+    ],
+    "translation": "다음 역에서 내려요."
+   },
+   {
+    "sentence": "バスを___、右に行きます。",
+    "answer": "降りて",
+    "accepted_answers": [
+     "降りて",
+     "おりて"
+    ],
+    "translation": "버스에서 내려서 오른쪽으로 가요."
+   },
+   {
+    "sentence": "ここで___ください。",
+    "answer": "降りないで",
+    "accepted_answers": [
+     "降りないで",
+     "おりないで"
+    ],
+    "translation": "여기에서 내리지 마세요."
+   },
+   {
+    "sentence": "京都駅で___です。",
+    "answer": "降りたい",
+    "accepted_answers": [
+     "降りたい",
+     "おりたい"
+    ],
+    "translation": "교토역에서 내리고 싶어요."
+   },
+   {
+    "sentence": "電車を___人が多いです。",
+    "answer": "降りる",
+    "accepted_answers": [
+     "降りる"
+    ],
+    "translation": "전철에서 내리는 사람이 많아요."
+   },
+   {
+    "sentence": "子どもが先に車から___。",
+    "answer": "降りました",
+    "accepted_answers": [
+     "降りました",
+     "降りた",
+     "おりました",
+     "おりた"
+    ],
+    "translation": "아이가 먼저 차에서 내렸어요."
+   }
+  ],
+  "compose": {
+   "prompt": "버스 기사에게 내릴 곳을 묻는 상황입니다. '降りる'를 넣어 한 문장을 써 보세요.",
+   "model_answer": "美術館はどこで降りますか。"
+  }
+ },
+ {
+  "level": "A1",
+  "expression": "お手洗い",
+  "sentences": [
+   {
+    "sentence": "___はどこですか。",
+    "answer": "お手洗い",
+    "accepted_answers": [
+     "お手洗い",
+     "トイレ"
+    ],
+    "translation": "화장실은 어디예요?"
+   },
+   {
+    "sentence": "___に行ってもいいですか。",
+    "answer": "お手洗い",
+    "accepted_answers": [
+     "お手洗い",
+     "トイレ"
+    ],
+    "translation": "화장실에 가도 돼요?"
+   },
+   {
+    "sentence": "この電車に___はありますか。",
+    "answer": "お手洗い",
+    "accepted_answers": [
+     "お手洗い",
+     "トイレ"
+    ],
+    "translation": "이 전철에 화장실이 있어요?"
+   },
+   {
+    "sentence": "___は二階にあります。",
+    "answer": "お手洗い",
+    "accepted_answers": [
+     "お手洗い",
+     "トイレ"
+    ],
+    "translation": "화장실은 2층에 있어요."
+   },
+   {
+    "sentence": "姉は今___にいます。",
+    "answer": "お手洗い",
+    "accepted_answers": [
+     "お手洗い",
+     "トイレ"
+    ],
+    "translation": "언니는 지금 화장실에 있어요."
+   },
+   {
+    "sentence": "駅の___はきれいでした。",
+    "answer": "お手洗い",
+    "accepted_answers": [
+     "お手洗い",
+     "トイレ"
+    ],
+    "translation": "역 화장실은 깨끗했어요."
+   }
+  ],
+  "compose": {
+   "prompt": "가게 점원에게 화장실을 써도 되는지 묻는 상황입니다. 'お手洗い'를 넣어 한 문장을 써 보세요.",
+   "model_answer": "すみません、お手洗いを借りてもいいですか。"
+  }
+ },
+ {
+  "level": "A1",
+  "expression": "遠い",
+  "sentences": [
+   {
+    "sentence": "ホテルは駅から___ですか。",
+    "answer": "遠い",
+    "accepted_answers": [
+     "遠い"
+    ],
+    "translation": "호텔은 역에서 멀어요?"
+   },
+   {
+    "sentence": "歩くと___ですよ。",
+    "answer": "遠い",
+    "accepted_answers": [
+     "遠い"
+    ],
+    "translation": "걸어가면 멀어요."
+   },
+   {
+    "sentence": "___国から来ました。",
+    "answer": "遠い",
+    "accepted_answers": [
+     "遠い"
+    ],
+    "translation": "먼 나라에서 왔어요."
+   },
+   {
+    "sentence": "海はあまり___。",
+    "answer": "遠くないです",
+    "accepted_answers": [
+     "遠くないです",
+     "遠くありません",
+     "遠くない",
+     "とおくないです",
+     "とおくありません",
+     "とおくない"
+    ],
+    "translation": "바다는 별로 안 멀어요."
+   },
+   {
+    "sentence": "家が___から、朝早く出ます。",
+    "answer": "遠い",
+    "accepted_answers": [
+     "遠い"
+    ],
+    "translation": "집이 머니까 아침 일찍 나가요."
+   },
+   {
+    "sentence": "昨日の店はとても___です。",
+    "answer": "遠かった",
+    "accepted_answers": [
+     "遠かった",
+     "とおかった"
+    ],
+    "translation": "어제 간 가게는 아주 멀었어요."
+   }
+  ],
+  "compose": {
+   "prompt": "공항까지 택시를 타자고 친구에게 말하는 상황입니다. '遠い'를 넣어 한 문장을 써 보세요.",
+   "model_answer": "空港は遠いから、タクシーで行きましょう。"
+  }
+ },
+ {
+  "level": "A1",
+  "expression": "曲がる",
+  "sentences": [
+   {
+    "sentence": "次の角を右に___ください。",
+    "answer": "曲がって",
+    "accepted_answers": [
+     "曲がって",
+     "まがって"
+    ],
+    "translation": "다음 모퉁이에서 오른쪽으로 꺾으세요."
+   },
+   {
+    "sentence": "左に___と、ホテルがあります。",
+    "answer": "曲がる",
+    "accepted_answers": [
+     "曲がる"
+    ],
+    "translation": "왼쪽으로 돌면 호텔이 있어요."
+   },
+   {
+    "sentence": "どの角を___か。",
+    "answer": "曲がります",
+    "accepted_answers": [
+     "曲がります",
+     "曲がるんです",
+     "曲がればいいです",
+     "まがります",
+     "まがるんです",
+     "まがればいいです"
+    ],
+    "translation": "어느 모퉁이에서 꺾어요?"
+   },
+   {
+    "sentence": "車はゆっくり左に___。",
+    "answer": "曲がりました",
+    "accepted_answers": [
+     "曲がりました",
+     "曲がった",
+     "まがりました",
+     "まがった"
+    ],
+    "translation": "차는 천천히 왼쪽으로 돌았어요."
+   },
+   {
+    "sentence": "ここは右に___。",
+    "answer": "曲がれません",
+    "accepted_answers": [
+     "曲がれません",
+     "曲がれない",
+     "曲がることができません",
+     "まがれません",
+     "まがれない",
+     "まがることができません"
+    ],
+    "translation": "여기에서는 오른쪽으로 꺾을 수 없어요."
+   },
+   {
+    "sentence": "___、まっすぐ行きます。",
+    "answer": "曲がらないで",
+    "accepted_answers": [
+     "曲がらないで",
+     "曲がらずに",
+     "まがらないで",
+     "まがらずに"
+    ],
+    "translation": "꺾지 않고 곧장 가요."
+   }
+  ],
+  "compose": {
+   "prompt": "택시 기사에게 신호등에서 꺾어 달라고 하는 상황입니다. '曲がる'를 넣어 한 문장을 써 보세요.",
+   "model_answer": "あの信号を左に曲がってください。"
+  }
+ },
+ {
+  "level": "A1",
+  "expression": "地図",
+  "sentences": [
+   {
+    "sentence": "この町の___はありますか。",
+    "answer": "地図",
+    "accepted_answers": [
+     "地図",
+     "マップ"
+    ],
+    "translation": "이 동네 지도 있어요?"
+   },
+   {
+    "sentence": "___を見て、歩きました。",
+    "answer": "地図",
+    "accepted_answers": [
+     "地図",
+     "マップ"
+    ],
+    "translation": "지도를 보고 걸었어요."
+   },
+   {
+    "sentence": "ホテルで___をもらいました。",
+    "answer": "地図",
+    "accepted_answers": [
+     "地図",
+     "マップ"
+    ],
+    "translation": "호텔에서 지도를 받았어요."
+   },
+   {
+    "sentence": "ここは___のどこですか。",
+    "answer": "地図",
+    "accepted_answers": [
+     "地図",
+     "マップ"
+    ],
+    "translation": "여기가 지도에서 어디예요?"
+   },
+   {
+    "sentence": "___で駅を探しています。",
+    "answer": "地図",
+    "accepted_answers": [
+     "地図",
+     "マップ"
+    ],
+    "translation": "지도에서 역을 찾고 있어요."
+   },
+   {
+    "sentence": "父は___をかくのが上手です。",
+    "answer": "地図",
+    "accepted_answers": [
+     "地図"
+    ],
+    "translation": "아버지는 지도를 잘 그리세요."
+   }
+  ],
+  "compose": {
+   "prompt": "관광 안내소에서 한국어 지도를 받고 싶은 상황입니다. '地図'를 넣어 한 문장을 써 보세요.",
+   "model_answer": "韓国語の地図を一枚ください。"
+  }
+ },
+ {
+  "level": "A1",
+  "expression": "どのくらいかかりますか",
+  "sentences": [
+   {
+    "sentence": "空港まで___。",
+    "answer": "どのくらいかかりますか",
+    "accepted_answers": [
+     "どのくらいかかりますか",
+     "どれくらいかかりますか",
+     "どのぐらいかかりますか",
+     "どれぐらいかかりますか"
+    ],
+    "translation": "공항까지 얼마나 걸려요?"
+   },
+   {
+    "sentence": "歩いて___。",
+    "answer": "どのくらいかかりますか",
+    "accepted_answers": [
+     "どのくらいかかりますか",
+     "どれくらいかかりますか",
+     "どのぐらいかかりますか",
+     "どれぐらいかかりますか"
+    ],
+    "translation": "걸어서 얼마나 걸려요?"
+   },
+   {
+    "sentence": "船だと___。",
+    "answer": "どのくらいかかりますか",
+    "accepted_answers": [
+     "どのくらいかかりますか",
+     "どれくらいかかりますか",
+     "どのぐらいかかりますか",
+     "どれぐらいかかりますか"
+    ],
+    "translation": "배로 가면 얼마나 걸려요?"
+   },
+   {
+    "sentence": "時間は___。",
+    "answer": "どのくらいかかりますか",
+    "accepted_answers": [
+     "どのくらいかかりますか",
+     "どれくらいかかりますか",
+     "どのぐらいかかりますか",
+     "どれぐらいかかりますか"
+    ],
+    "translation": "시간은 얼마나 걸려요?"
+   },
+   {
+    "sentence": "あと___。",
+    "answer": "どのくらいかかりますか",
+    "accepted_answers": [
+     "どのくらいかかりますか",
+     "どれくらいかかりますか",
+     "どのぐらいかかりますか",
+     "どれぐらいかかりますか"
+    ],
+    "translation": "앞으로 얼마나 더 걸려요?"
+   },
+   {
+    "sentence": "この料理は___。",
+    "answer": "どのくらいかかりますか",
+    "accepted_answers": [
+     "どのくらいかかりますか",
+     "どれくらいかかりますか",
+     "どのぐらいかかりますか",
+     "どれぐらいかかりますか"
+    ],
+    "translation": "이 요리는 얼마나 걸려요?"
+   }
+  ],
+  "compose": {
+   "prompt": "역에서 신칸센으로 오사카까지 걸리는 시간을 묻는 상황입니다. 'どのくらいかかりますか'를 넣어 한 문장을 써 보세요.",
+   "model_answer": "新幹線で大阪までどのくらいかかりますか。"
+  }
+ },
+ {
+  "level": "A1",
+  "expression": "旅館",
+  "sentences": [
+   {
+    "sentence": "この___は古いですが、きれいです。",
+    "answer": "旅館",
+    "accepted_answers": [
+     "旅館",
+     "宿",
+     "やど"
+    ],
+    "translation": "이 일본식 여관은 오래됐지만 깨끗해요."
+   },
+   {
+    "sentence": "温泉がある___はどこですか。",
+    "answer": "旅館",
+    "accepted_answers": [
+     "旅館",
+     "宿",
+     "やど"
+    ],
+    "translation": "온천이 있는 일본식 여관은 어디예요?"
+   },
+   {
+    "sentence": "ホテルより___が好きです。",
+    "answer": "旅館",
+    "accepted_answers": [
+     "旅館"
+    ],
+    "translation": "호텔보다 일본식 여관이 좋아요."
+   },
+   {
+    "sentence": "___で浴衣を着ました。",
+    "answer": "旅館",
+    "accepted_answers": [
+     "旅館"
+    ],
+    "translation": "일본식 여관에서 유카타를 입었어요."
+   },
+   {
+    "sentence": "___の朝ご飯は魚でした。",
+    "answer": "旅館",
+    "accepted_answers": [
+     "旅館",
+     "宿",
+     "やど"
+    ],
+    "translation": "일본식 여관의 아침밥은 생선이었어요."
+   },
+   {
+    "sentence": "山の中の___に泊まりたいです。",
+    "answer": "旅館",
+    "accepted_answers": [
+     "旅館",
+     "宿",
+     "やど"
+    ],
+    "translation": "산속에 있는 일본식 여관에 묵고 싶어요."
+   }
+  ],
+  "compose": {
+   "prompt": "친구에게 지금 묵는 여관을 자랑하는 상황입니다. '旅館'을 넣어 한 문장을 써 보세요.",
+   "model_answer": "この旅館は部屋から海が見えます。"
+  }
+ },
+ {
+  "level": "A1",
+  "expression": "泊まる",
+  "sentences": [
+   {
+    "sentence": "今日はこのホテルに___。",
+    "answer": "泊まります",
+    "accepted_answers": [
+     "泊まります",
+     "泊まる",
+     "とまります",
+     "とまる"
+    ],
+    "translation": "오늘은 이 호텔에 묵어요."
+   },
+   {
+    "sentence": "温泉の近くに___です。",
+    "answer": "泊まりたい",
+    "accepted_answers": [
+     "泊まりたい",
+     "とまりたい"
+    ],
+    "translation": "온천 근처에 묵고 싶어요."
+   },
+   {
+    "sentence": "何日___か。",
+    "answer": "泊まります",
+    "accepted_answers": [
+     "泊まります",
+     "滞在します",
+     "たいざいします",
+     "とまります"
+    ],
+    "translation": "며칠 묵어요?"
+   },
+   {
+    "sentence": "友だちの家に___。",
+    "answer": "泊まりました",
+    "accepted_answers": [
+     "泊まりました",
+     "泊まった",
+     "とまりました",
+     "とまった"
+    ],
+    "translation": "친구 집에 묵었어요."
+   },
+   {
+    "sentence": "駅の前のホテルに___います。",
+    "answer": "泊まって",
+    "accepted_answers": [
+     "泊まって",
+     "とまって"
+    ],
+    "translation": "역 앞 호텔에 묵고 있어요."
+   },
+   {
+    "sentence": "ここは安く___。",
+    "answer": "泊まれます",
+    "accepted_answers": [
+     "泊まれます",
+     "泊まれる",
+     "泊まることができます",
+     "とまれます",
+     "とまれる",
+     "とまることができます"
+    ],
+    "translation": "여기는 싸게 묵을 수 있어요."
+   }
+  ],
+  "compose": {
+   "prompt": "호텔에 전화해 두 사람이 묵을 방을 찾는 상황입니다. '泊まる'를 넣어 한 문장을 써 보세요.",
+   "model_answer": "明日、二人で泊まりたいです。"
+  }
+ },
+ {
+  "level": "A1",
+  "expression": "温泉",
+  "sentences": [
+   {
+    "sentence": "冬は___に行きたいです。",
+    "answer": "温泉",
+    "accepted_answers": [
+     "温泉"
+    ],
+    "translation": "겨울에는 온천에 가고 싶어요."
+   },
+   {
+    "sentence": "この町は___が有名です。",
+    "answer": "温泉",
+    "accepted_answers": [
+     "温泉"
+    ],
+    "translation": "이 동네는 온천이 유명해요."
+   },
+   {
+    "sentence": "母と___に入りました。",
+    "answer": "温泉",
+    "accepted_answers": [
+     "温泉"
+    ],
+    "translation": "엄마와 온천에 들어갔어요."
+   },
+   {
+    "sentence": "___のお湯はとても熱いです。",
+    "answer": "温泉",
+    "accepted_answers": [
+     "温泉"
+    ],
+    "translation": "온천물은 아주 뜨거워요."
+   },
+   {
+    "sentence": "このホテルに___はありますか。",
+    "answer": "温泉",
+    "accepted_answers": [
+     "温泉"
+    ],
+    "translation": "이 호텔에 온천이 있어요?"
+   },
+   {
+    "sentence": "ここの___は体にいいです。",
+    "answer": "温泉",
+    "accepted_answers": [
+     "温泉"
+    ],
+    "translation": "여기 온천은 몸에 좋아요."
+   }
+  ],
+  "compose": {
+   "prompt": "친구에게 주말에 온천에 가자고 하는 상황입니다. '温泉'을 넣어 한 문장을 써 보세요.",
+   "model_answer": "日曜日に一緒に温泉に行きませんか。"
+  }
+ },
+ {
+  "level": "A1",
+  "expression": "有名",
+  "sentences": [
+   {
+    "sentence": "ここは___なお寺です。",
+    "answer": "有名",
+    "accepted_answers": [
+     "有名"
+    ],
+    "translation": "여기는 유명한 절이에요."
+   },
+   {
+    "sentence": "この町は何が___ですか。",
+    "answer": "有名",
+    "accepted_answers": [
+     "有名"
+    ],
+    "translation": "이 동네는 뭐가 유명해요?"
+   },
+   {
+    "sentence": "___なラーメンを食べました。",
+    "answer": "有名",
+    "accepted_answers": [
+     "有名"
+    ],
+    "translation": "유명한 라멘을 먹었어요."
+   },
+   {
+    "sentence": "京都で一番___な庭はどこですか。",
+    "answer": "有名",
+    "accepted_answers": [
+     "有名"
+    ],
+    "translation": "교토에서 제일 유명한 정원은 어디예요?"
+   },
+   {
+    "sentence": "このお菓子は韓国でも___です。",
+    "answer": "有名",
+    "accepted_answers": [
+     "有名"
+    ],
+    "translation": "이 과자는 한국에서도 유명해요."
+   },
+   {
+    "sentence": "あの人は歌で___になりました。",
+    "answer": "有名",
+    "accepted_answers": [
+     "有名"
+    ],
+    "translation": "저 사람은 노래로 유명해졌어요."
+   }
+  ],
+  "compose": {
+   "prompt": "외국인 친구에게 부산을 소개하는 상황입니다. '有名'를 넣어 한 문장을 써 보세요.",
+   "model_answer": "プサンは海がとても有名です。"
+  }
+ },
+ {
+  "level": "A1",
+  "expression": "お会計お願いします",
+  "sentences": [
+   {
+    "sentence": "すみません、___。",
+    "answer": "お会計お願いします",
+    "accepted_answers": [
+     "お会計お願いします",
+     "お会計をお願いします",
+     "おかいけいをおねがいします",
+     "お勘定お願いします",
+     "おかんじょうおねがいします",
+     "お勘定をお願いします",
+     "おかんじょうをおねがいします",
+     "会計お願いします",
+     "会計をお願いします",
+     "かいけいおねがいします",
+     "かいけいをおねがいします"
+    ],
+    "translation": "저기요, 계산해 주세요."
+   },
+   {
+    "sentence": "カードで___。",
+    "answer": "お会計お願いします",
+    "accepted_answers": [
+     "お会計お願いします",
+     "お会計をお願いします",
+     "おかいけいをおねがいします",
+     "お勘定お願いします",
+     "おかんじょうおねがいします",
+     "お勘定をお願いします",
+     "おかんじょうをおねがいします",
+     "会計お願いします",
+     "会計をお願いします",
+     "かいけいおねがいします",
+     "かいけいをおねがいします"
+    ],
+    "translation": "카드로 계산해 주세요."
+   },
+   {
+    "sentence": "三人一緒に___。",
+    "answer": "お会計お願いします",
+    "accepted_answers": [
+     "お会計お願いします",
+     "お会計をお願いします",
+     "おかいけいをおねがいします",
+     "お勘定お願いします",
+     "おかんじょうおねがいします",
+     "お勘定をお願いします",
+     "おかんじょうをおねがいします",
+     "会計お願いします",
+     "会計をお願いします",
+     "かいけいおねがいします",
+     "かいけいをおねがいします"
+    ],
+    "translation": "세 명 같이 계산해 주세요."
+   },
+   {
+    "sentence": "別々に___。",
+    "answer": "お会計お願いします",
+    "accepted_answers": [
+     "お会計お願いします",
+     "お会計をお願いします",
+     "おかいけいをおねがいします",
+     "お勘定お願いします",
+     "おかんじょうおねがいします",
+     "お勘定をお願いします",
+     "おかんじょうをおねがいします",
+     "会計お願いします",
+     "会計をお願いします",
+     "かいけいおねがいします",
+     "かいけいをおねがいします"
+    ],
+    "translation": "따로따로 계산해 주세요."
+   },
+   {
+    "sentence": "先に___。",
+    "answer": "お会計お願いします",
+    "accepted_answers": [
+     "お会計お願いします",
+     "お会計をお願いします",
+     "おかいけいをおねがいします",
+     "お勘定お願いします",
+     "おかんじょうおねがいします",
+     "お勘定をお願いします",
+     "おかんじょうをおねがいします",
+     "会計お願いします",
+     "会計をお願いします",
+     "かいけいおねがいします",
+     "かいけいをおねがいします"
+    ],
+    "translation": "먼저 계산해 주세요."
+   },
+   {
+    "sentence": "そろそろ___。",
+    "answer": "お会計お願いします",
+    "accepted_answers": [
+     "お会計お願いします",
+     "お会計をお願いします",
+     "おかいけいをおねがいします",
+     "お勘定お願いします",
+     "おかんじょうおねがいします",
+     "お勘定をお願いします",
+     "おかんじょうをおねがいします",
+     "会計お願いします",
+     "会計をお願いします",
+     "かいけいおねがいします",
+     "かいけいをおねがいします"
+    ],
+    "translation": "슬슬 계산해 주세요."
+   }
+  ],
+  "compose": {
+   "prompt": "식당에서 다 먹고 점원을 부르는 상황입니다. 'お会計お願いします'를 넣어 한 문장을 써 보세요.",
+   "model_answer": "ごちそうさまでした、お会計お願いします。"
+  }
+ },
+ {
+  "level": "A1",
+  "expression": "歩く",
+  "sentences": [
+   {
+    "sentence": "駅まで___十分です。",
+    "answer": "歩いて",
+    "accepted_answers": [
+     "歩いて",
+     "あるいて"
+    ],
+    "translation": "역까지 걸어서 10분이에요."
+   },
+   {
+    "sentence": "ホテルまで___。",
+    "answer": "歩きましょう",
+    "accepted_answers": [
+     "歩きましょう",
+     "歩こう",
+     "歩いて行きましょう",
+     "歩いていきましょう",
+     "あるきましょう",
+     "あるこう",
+     "あるいていきましょう"
+    ],
+    "translation": "호텔까지 걸어갑시다."
+   },
+   {
+    "sentence": "たくさん___から、足が痛いです。",
+    "answer": "歩いた",
+    "accepted_answers": [
+     "歩いた",
+     "歩きました",
+     "あるいた",
+     "あるきました"
+    ],
+    "translation": "많이 걸어서 다리가 아파요."
+   },
+   {
+    "sentence": "川の近くを___のが好きです。",
+    "answer": "歩く",
+    "accepted_answers": [
+     "歩く",
+     "散歩する",
+     "さんぽする"
+    ],
+    "translation": "강 근처를 걷는 걸 좋아해요."
+   },
+   {
+    "sentence": "道の右側を___ください。",
+    "answer": "歩いて",
+    "accepted_answers": [
+     "歩いて",
+     "あるいて"
+    ],
+    "translation": "길 오른쪽으로 걸으세요."
+   },
+   {
+    "sentence": "今日は二時間も___。",
+    "answer": "歩きました",
+    "accepted_answers": [
+     "歩きました",
+     "歩いた",
+     "あるきました",
+     "あるいた"
+    ],
+    "translation": "오늘은 두 시간이나 걸었어요."
+   }
+  ],
+  "compose": {
+   "prompt": "날씨가 좋아서 친구에게 걷자고 하는 상황입니다. '歩く'를 넣어 한 문장을 써 보세요.",
+   "model_answer": "天気がいいから、公園まで歩きませんか。"
+  }
+ },
+ {
+  "level": "A1",
+  "expression": "すぐ",
+  "sentences": [
+   {
+    "sentence": "電車は___来ますよ。",
+    "answer": "すぐ",
+    "accepted_answers": [
+     "すぐ",
+     "すぐに",
+     "もうすぐ",
+     "まもなく"
+    ],
+    "translation": "전철은 금방 와요."
+   },
+   {
+    "sentence": "駅は___そこです。",
+    "answer": "すぐ",
+    "accepted_answers": [
+     "すぐ"
+    ],
+    "translation": "역은 바로 저기예요."
+   },
+   {
+    "sentence": "ホテルに着いて、___寝ました。",
+    "answer": "すぐ",
+    "accepted_answers": [
+     "すぐ",
+     "すぐに"
+    ],
+    "translation": "호텔에 도착해서 바로 잤어요."
+   },
+   {
+    "sentence": "バス停は駅の___前です。",
+    "answer": "すぐ",
+    "accepted_answers": [
+     "すぐ"
+    ],
+    "translation": "버스 정류장은 역 바로 앞이에요."
+   },
+   {
+    "sentence": "今___行きます。",
+    "answer": "すぐ",
+    "accepted_answers": [
+     "すぐ",
+     "すぐに"
+    ],
+    "translation": "지금 바로 갈게요."
+   },
+   {
+    "sentence": "薬を飲んで、___よくなりました。",
+    "answer": "すぐ",
+    "accepted_answers": [
+     "すぐ",
+     "すぐに"
+    ],
+    "translation": "약을 먹고 금방 나았어요."
+   }
+  ],
+  "compose": {
+   "prompt": "가게에 전화해서 곧 도착한다고 알리는 상황입니다. 'すぐ'를 넣어 한 문장을 써 보세요.",
+   "model_answer": "駅に着いたから、すぐ行きます。"
+  }
+ },
+ {
+  "level": "A1",
+  "expression": "交番",
+  "sentences": [
+   {
+    "sentence": "駅の前に___があります。",
+    "answer": "交番",
+    "accepted_answers": [
+     "交番",
+     "派出所",
+     "はしゅつじょ"
+    ],
+    "translation": "역 앞에 파출소가 있어요."
+   },
+   {
+    "sentence": "___で道を聞きました。",
+    "answer": "交番",
+    "accepted_answers": [
+     "交番",
+     "派出所",
+     "はしゅつじょ"
+    ],
+    "translation": "파출소에서 길을 물었어요."
+   },
+   {
+    "sentence": "一番近い___はどこですか。",
+    "answer": "交番",
+    "accepted_answers": [
+     "交番",
+     "派出所",
+     "はしゅつじょ"
+    ],
+    "translation": "제일 가까운 파출소는 어디예요?"
+   },
+   {
+    "sentence": "財布がないから、___に行きます。",
+    "answer": "交番",
+    "accepted_answers": [
+     "交番",
+     "派出所",
+     "はしゅつじょ"
+    ],
+    "translation": "지갑이 없어서 파출소에 가요."
+   },
+   {
+    "sentence": "この___には今だれもいません。",
+    "answer": "交番",
+    "accepted_answers": [
+     "交番",
+     "派出所",
+     "はしゅつじょ"
+    ],
+    "translation": "이 파출소에는 지금 아무도 없어요."
+   },
+   {
+    "sentence": "___のおまわりさんは親切でした。",
+    "answer": "交番",
+    "accepted_answers": [
+     "交番",
+     "派出所",
+     "はしゅつじょ"
+    ],
+    "translation": "파출소 경찰관은 친절했어요."
+   }
+  ],
+  "compose": {
+   "prompt": "길에서 지갑을 주운 상황입니다. '交番'을 넣어 한 문장을 써 보세요.",
+   "model_answer": "この財布を交番に持っていきます。"
+  }
+ },
+ {
+  "level": "A1",
+  "expression": "開く",
+  "sentences": [
+   {
+    "sentence": "この店は何時に___か。",
+    "answer": "開きます",
+    "accepted_answers": [
+     "開きます",
+     "オープンします",
+     "あきます"
+    ],
+    "translation": "이 가게는 몇 시에 열어요?"
+   },
+   {
+    "sentence": "右のドアが___。",
+    "answer": "開きます",
+    "accepted_answers": [
+     "開きます",
+     "開く",
+     "ひらきます",
+     "あきます",
+     "あく",
+     "ひらく"
+    ],
+    "translation": "오른쪽 문이 열립니다."
+   },
+   {
+    "sentence": "部屋の窓が___。",
+    "answer": "開きません",
+    "accepted_answers": [
+     "開きません",
+     "開かない",
+     "あきません",
+     "あかない"
+    ],
+    "translation": "방 창문이 안 열려요."
+   },
+   {
+    "sentence": "朝早く___パン屋はありますか。",
+    "answer": "開く",
+    "accepted_answers": [
+     "開く",
+     "開いている",
+     "オープンする",
+     "あいている"
+    ],
+    "translation": "아침 일찍 여는 빵집이 있어요?"
+   },
+   {
+    "sentence": "銀行はもう___いますか。",
+    "answer": "開いて",
+    "accepted_answers": [
+     "開いて",
+     "あいて"
+    ],
+    "translation": "은행은 벌써 문이 열려 있어요?"
+   },
+   {
+    "sentence": "箱が___、本が落ちました。",
+    "answer": "開いて",
+    "accepted_answers": [
+     "開いて",
+     "あいて"
+    ],
+    "translation": "상자가 열려서 책이 떨어졌어요."
+   }
+  ],
+  "compose": {
+   "prompt": "가게가 여는 시간을 친구에게 알려 주는 상황입니다. '開く'를 넣어 한 문장을 써 보세요.",
+   "model_answer": "あの店は十一時に開きます。"
+  }
+ },
+ {
+  "level": "A1",
+  "expression": "どこにありますか",
+  "sentences": [
+   {
+    "sentence": "すみません、駅は___。",
+    "answer": "どこにありますか",
+    "accepted_answers": [
+     "どこにありますか",
+     "どこですか",
+     "どちらにありますか",
+     "どちらですか"
+    ],
+    "translation": "저기요, 역은 어디에 있어요?"
+   },
+   {
+    "sentence": "切符売り場は___。",
+    "answer": "どこにありますか",
+    "accepted_answers": [
+     "どこにありますか",
+     "どこですか",
+     "どちらにありますか",
+     "どちらですか"
+    ],
+    "translation": "매표소는 어디에 있어요?"
+   },
+   {
+    "sentence": "ビールは___。",
+    "answer": "どこにありますか",
+    "accepted_answers": [
+     "どこにありますか",
+     "どこですか",
+     "どちらにありますか",
+     "どちらですか"
+    ],
+    "translation": "맥주는 어디에 있어요?"
+   },
+   {
+    "sentence": "私のかばんは___。",
+    "answer": "どこにありますか",
+    "accepted_answers": [
+     "どこにありますか",
+     "どこですか",
+     "どちらにありますか",
+     "どちらですか"
+    ],
+    "translation": "제 가방은 어디에 있어요?"
+   },
+   {
+    "sentence": "このお寺は___。",
+    "answer": "どこにありますか",
+    "accepted_answers": [
+     "どこにありますか",
+     "どこですか",
+     "どちらにありますか",
+     "どちらですか"
+    ],
+    "translation": "이 절은 어디에 있어요?"
+   },
+   {
+    "sentence": "エレベーターは___。",
+    "answer": "どこにありますか",
+    "accepted_answers": [
+     "どこにありますか",
+     "どこですか",
+     "どちらにありますか",
+     "どちらですか"
+    ],
+    "translation": "엘리베이터는 어디에 있어요?"
+   }
+  ],
+  "compose": {
+   "prompt": "길에서 가까운 은행의 위치를 묻는 상황입니다. 'どこにありますか'를 넣어 한 문장을 써 보세요.",
+   "model_answer": "一番近い銀行はどこにありますか。"
+  }
+ },
+ {
+  "level": "A1",
+  "expression": "古い",
+  "sentences": [
+   {
+    "sentence": "この駅はとても___ですね。",
+    "answer": "古い",
+    "accepted_answers": [
+     "古い"
+    ],
+    "translation": "이 역은 아주 오래됐네요."
+   },
+   {
+    "sentence": "ここは京都で一番___お寺です。",
+    "answer": "古い",
+    "accepted_answers": [
+     "古い"
+    ],
+    "translation": "여기는 교토에서 제일 오래된 절이에요."
+   },
+   {
+    "sentence": "___町の写真を撮りました。",
+    "answer": "古い",
+    "accepted_answers": [
+     "古い"
+    ],
+    "translation": "오래된 동네의 사진을 찍었어요."
+   },
+   {
+    "sentence": "部屋は___、寒かったです。",
+    "answer": "古くて",
+    "accepted_answers": [
+     "古くて",
+     "ふるくて"
+    ],
+    "translation": "방은 오래되고 추웠어요."
+   },
+   {
+    "sentence": "兄の車は___です。",
+    "answer": "古くない",
+    "accepted_answers": [
+     "古くない",
+     "ふるくない"
+    ],
+    "translation": "형 차는 오래되지 않았어요."
+   },
+   {
+    "sentence": "この牛乳は___から、飲まないで。",
+    "answer": "古い",
+    "accepted_answers": [
+     "古い"
+    ],
+    "translation": "이 우유는 오래됐으니까 마시지 마."
+   }
+  ],
+  "compose": {
+   "prompt": "여행지에서 본 오래된 건물을 말하는 상황입니다. '古い'를 넣어 한 문장을 써 보세요.",
+   "model_answer": "この町には古い建物がたくさんあります。"
+  }
+ },
+ {
+  "level": "A1",
+  "expression": "全部で",
+  "sentences": [
+   {
+    "sentence": "___いくらですか。",
+    "answer": "全部で",
+    "accepted_answers": [
+     "全部で",
+     "合計で",
+     "ごうけいで",
+     "合わせて",
+     "あわせて"
+    ],
+    "translation": "전부 합해서 얼마예요?"
+   },
+   {
+    "sentence": "___五人です。",
+    "answer": "全部で",
+    "accepted_answers": [
+     "全部で",
+     "合計で",
+     "ごうけいで",
+     "合わせて",
+     "あわせて",
+     "みんなで",
+     "全員で",
+     "ぜんいんで"
+    ],
+    "translation": "전부 합해서 다섯 명이에요."
+   },
+   {
+    "sentence": "荷物は___三つです。",
+    "answer": "全部で",
+    "accepted_answers": [
+     "全部で",
+     "合計で",
+     "ごうけいで",
+     "合わせて",
+     "あわせて"
+    ],
+    "translation": "짐은 전부 합해서 세 개예요."
+   },
+   {
+    "sentence": "切符は___二千円でした。",
+    "answer": "全部で",
+    "accepted_answers": [
+     "全部で",
+     "合計で",
+     "ごうけいで",
+     "合わせて",
+     "あわせて"
+    ],
+    "translation": "표는 전부 합해서 2천 엔이었어요."
+   },
+   {
+    "sentence": "この町に駅は___二つです。",
+    "answer": "全部で",
+    "accepted_answers": [
+     "全部で",
+     "合計で",
+     "ごうけいで",
+     "合わせて",
+     "あわせて"
+    ],
+    "translation": "이 동네에 역은 전부 합해서 두 개예요."
+   },
+   {
+    "sentence": "この本は___百ページあります。",
+    "answer": "全部で",
+    "accepted_answers": [
+     "全部で",
+     "合計で",
+     "ごうけいで"
+    ],
+    "translation": "이 책은 전부 합해서 100쪽이에요."
+   }
+  ],
+  "compose": {
+   "prompt": "친구에게 산 기념품의 개수를 말하는 상황입니다. '全部で'를 넣어 한 문장을 써 보세요.",
+   "model_answer": "おみやげを全部で六つ買いました。"
+  }
+ },
+ {
+  "level": "A1",
+  "expression": "気持ちがいい",
+  "sentences": [
+   {
+    "sentence": "温泉はとても___です。",
+    "answer": "気持ちがいい",
+    "accepted_answers": [
+     "気持ちがいい",
+     "気持ちいい",
+     "きもちいい",
+     "気持ちが良い",
+     "気持ち良い",
+     "きもちがよい",
+     "きもちよい"
+    ],
+    "translation": "온천은 아주 기분이 좋아요."
+   },
+   {
+    "sentence": "朝の海は___ですね。",
+    "answer": "気持ちがいい",
+    "accepted_answers": [
+     "気持ちがいい",
+     "気持ちいい",
+     "きもちいい",
+     "気持ちが良い",
+     "気持ち良い",
+     "きもちがよい",
+     "きもちよい"
+    ],
+    "translation": "아침 바다는 상쾌하네요."
+   },
+   {
+    "sentence": "___風ですね。",
+    "answer": "気持ちがいい",
+    "accepted_answers": [
+     "気持ちがいい",
+     "気持ちいい",
+     "気持ちのいい",
+     "きもちいい",
+     "きもちのいい",
+     "気持ちが良い",
+     "気持ち良い",
+     "きもちがよい",
+     "きもちよい"
+    ],
+    "translation": "상쾌한 바람이네요."
+   },
+   {
+    "sentence": "プールは___です。",
+    "answer": "気持ちがよかった",
+    "accepted_answers": [
+     "気持ちがよかった",
+     "気持ちよかった",
+     "きもちがよかった",
+     "きもちよかった",
+     "気持ちが良かった",
+     "気持ち良かった"
+    ],
+    "translation": "수영장은 기분이 좋았어요."
+   },
+   {
+    "sentence": "晴れて、___朝です。",
+    "answer": "気持ちがいい",
+    "accepted_answers": [
+     "気持ちがいい",
+     "気持ちいい",
+     "気持ちのいい",
+     "きもちいい",
+     "きもちのいい",
+     "気持ちが良い",
+     "気持ち良い",
+     "きもちがよい",
+     "きもちよい"
+    ],
+    "translation": "날이 맑아서 상쾌한 아침이에요."
+   },
+   {
+    "sentence": "シャワーの後は___です。",
+    "answer": "気持ちがいい",
+    "accepted_answers": [
+     "気持ちがいい",
+     "気持ちいい",
+     "きもちいい",
+     "気持ちが良い",
+     "気持ち良い",
+     "きもちがよい",
+     "きもちよい"
+    ],
+    "translation": "샤워한 뒤에는 상쾌해요."
+   }
+  ],
+  "compose": {
+   "prompt": "친구와 산책하면서 날씨에 대해 말하는 상황입니다. '気持ちがいい'를 넣어 한 문장을 써 보세요.",
+   "model_answer": "天気がよくて、とても気持ちがいいですね。"
+  }
+ },
+ {
+  "level": "A2",
+  "expression": "乗り換える",
+  "sentences": [
+   {
+    "sentence": "次の駅で地下鉄に___ください。",
+    "answer": "乗り換えて",
+    "accepted_answers": [
+     "乗り換えて",
+     "のりかえて"
+    ],
+    "translation": "다음 역에서 지하철로 갈아타세요."
+   },
+   {
+    "sentence": "新宿で___と、早く着きます。",
+    "answer": "乗り換える",
+    "accepted_answers": [
+     "乗り換える"
+    ],
+    "translation": "신주쿠에서 갈아타면 빨리 도착해요."
+   },
+   {
+    "sentence": "何回___空港に行けますか。",
+    "answer": "乗り換えれば",
+    "accepted_answers": [
+     "乗り換えれば",
+     "乗り換えたら",
+     "乗り換えると",
+     "のりかえれば",
+     "のりかえたら",
+     "のりかえると"
+    ],
+    "translation": "몇 번 갈아타면 공항에 갈 수 있어요?"
+   },
+   {
+    "sentence": "バスに___時間が五分しかありません。",
+    "answer": "乗り換える",
+    "accepted_answers": [
+     "乗り換える"
+    ],
+    "translation": "버스로 갈아탈 시간이 5분밖에 없어요."
+   },
+   {
+    "sentence": "このバスなら___美術館まで行けます。",
+    "answer": "乗り換えないで",
+    "accepted_answers": [
+     "乗り換えないで",
+     "乗り換えずに",
+     "乗り換えなしで",
+     "のりかえないで",
+     "のりかえずに",
+     "のりかえなしで"
+    ],
+    "translation": "이 버스라면 갈아타지 않고 미술관까지 갈 수 있어요."
+   },
+   {
+    "sentence": "間違えて、反対の電車に___しまいました。",
+    "answer": "乗り換えて",
+    "accepted_answers": [
+     "乗り換えて",
+     "のりかえて"
+    ],
+    "translation": "실수로 반대쪽 전철로 갈아타 버렸어요."
+   }
+  ],
+  "compose": {
+   "prompt": "친구에게 오사카역에서 특급으로 갈아타라고 알려 주는 상황입니다. '乗り換える'를 넣어 한 문장을 써 보세요.",
+   "model_answer": "大阪駅で特急に乗り換えたほうが早いですよ。"
+  }
+ },
+ {
+  "level": "A2",
+  "expression": "両替",
+  "sentences": [
+   {
+    "sentence": "___はどこでできますか。",
+    "answer": "両替",
+    "accepted_answers": [
+     "両替"
+    ],
+    "translation": "환전은 어디에서 할 수 있어요?"
+   },
+   {
+    "sentence": "空港で___をしました。",
+    "answer": "両替",
+    "accepted_answers": [
+     "両替"
+    ],
+    "translation": "공항에서 환전을 했어요."
+   },
+   {
+    "sentence": "十万ウォンを円に___してください。",
+    "answer": "両替",
+    "accepted_answers": [
+     "両替"
+    ],
+    "translation": "10만 원을 엔으로 환전해 주세요."
+   },
+   {
+    "sentence": "ホテルの___は銀行より少し高いです。",
+    "answer": "両替",
+    "accepted_answers": [
+     "両替"
+    ],
+    "translation": "호텔 환전은 은행보다 조금 비싸요."
+   },
+   {
+    "sentence": "___を忘れて、バスに乗れませんでした。",
+    "answer": "両替",
+    "accepted_answers": [
+     "両替"
+    ],
+    "translation": "환전하는 걸 잊어서 버스를 못 탔어요."
+   },
+   {
+    "sentence": "この店は外国人が多いので、___もできます。",
+    "answer": "両替",
+    "accepted_answers": [
+     "両替"
+    ],
+    "translation": "이 가게는 외국인이 많아서 환전도 할 수 있어요."
+   }
+  ],
+  "compose": {
+   "prompt": "여행 전날 은행에 가려는 이유를 말하는 상황입니다. '両替'를 넣어 한 문장을 써 보세요.",
+   "model_answer": "明日から旅行なので、今日銀行で両替をします。"
+  }
+ },
+ {
+  "level": "A2",
+  "expression": "道を聞く",
+  "sentences": [
+   {
+    "sentence": "迷ったので、交番で___。",
+    "answer": "道を聞きました",
+    "accepted_answers": [
+     "道を聞きました",
+     "道を聞いた",
+     "道を尋ねました",
+     "みちをたずねました",
+     "みちをききました",
+     "みちをきいた",
+     "道をききました",
+     "道をきいた"
+    ],
+    "translation": "길을 잃어서 파출소에서 길을 물었어요."
+   },
+   {
+    "sentence": "英語で___のは少し恥ずかしいです。",
+    "answer": "道を聞く",
+    "accepted_answers": [
+     "道を聞く",
+     "道を尋ねる",
+     "みちをたずねる",
+     "道をきく"
+    ],
+    "translation": "영어로 길을 묻는 건 조금 부끄러워요."
+   },
+   {
+    "sentence": "知らない人に___。",
+    "answer": "道を聞かれました",
+    "accepted_answers": [
+     "道を聞かれました",
+     "道を聞かれた",
+     "道を尋ねられました",
+     "みちをたずねられました",
+     "みちをきかれました",
+     "みちをきかれた",
+     "道をきかれました",
+     "道をきかれた"
+    ],
+    "translation": "모르는 사람이 저에게 길을 물었어요."
+   },
+   {
+    "sentence": "分からなかったら、だれかに___ください。",
+    "answer": "道を聞いて",
+    "accepted_answers": [
+     "道を聞いて",
+     "道を尋ねて",
+     "みちをたずねて",
+     "みちをきいて",
+     "道をきいて"
+    ],
+    "translation": "모르면 누군가에게 길을 물어보세요."
+   },
+   {
+    "sentence": "___、駅まで一緒に来てくれました。",
+    "answer": "道を聞いたら",
+    "accepted_answers": [
+     "道を聞いたら",
+     "道を聞くと",
+     "道を尋ねたら",
+     "みちをたずねたら",
+     "みちをきいたら",
+     "みちをきくと",
+     "道をきいたら",
+     "道をきくと"
+    ],
+    "translation": "길을 물었더니 역까지 같이 와 줬어요."
+   },
+   {
+    "sentence": "父は迷っても、絶対に人に___。",
+    "answer": "道を聞きません",
+    "accepted_answers": [
+     "道を聞きません",
+     "道を聞かない",
+     "道を尋ねません",
+     "みちをたずねません",
+     "みちをききません",
+     "みちをきかない",
+     "道をききません",
+     "道をきかない"
+    ],
+    "translation": "아버지는 길을 잃어도 절대로 남에게 길을 묻지 않아요."
+   }
+  ],
+  "compose": {
+   "prompt": "호텔을 찾지 못해 편의점에 들어간 일을 말하는 상황입니다. '道を聞く'를 넣어 한 문장을 써 보세요.",
+   "model_answer": "ホテルが見つからなくて、コンビニの人に道を聞きました。"
+  }
+ },
+ {
+  "level": "A2",
+  "expression": "お土産",
+  "sentences": [
+   {
+    "sentence": "この町の___は何が人気ですか。",
+    "answer": "お土産",
+    "accepted_answers": [
+     "お土産"
+    ],
+    "translation": "이 동네 기념품은 뭐가 인기예요?"
+   },
+   {
+    "sentence": "会社の人に___を買って帰ります。",
+    "answer": "お土産",
+    "accepted_answers": [
+     "お土産"
+    ],
+    "translation": "회사 사람들에게 줄 여행 선물을 사서 돌아가요."
+   },
+   {
+    "sentence": "はい、これ、京都の___です。",
+    "answer": "お土産",
+    "accepted_answers": [
+     "お土産"
+    ],
+    "translation": "자, 이거 교토에서 사 온 여행 선물이에요."
+   },
+   {
+    "sentence": "空港にも___を売っている店があります。",
+    "answer": "お土産",
+    "accepted_answers": [
+     "お土産"
+    ],
+    "translation": "공항에도 기념품을 파는 가게가 있어요."
+   },
+   {
+    "sentence": "___でかばんがいっぱいになりました。",
+    "answer": "お土産",
+    "accepted_answers": [
+     "お土産"
+    ],
+    "translation": "기념품으로 가방이 가득 찼어요."
+   },
+   {
+    "sentence": "友だちが北海道の___にお菓子をくれました。",
+    "answer": "お土産",
+    "accepted_answers": [
+     "お土産"
+    ],
+    "translation": "친구가 홋카이도 여행 선물로 과자를 줬어요."
+   }
+  ],
+  "compose": {
+   "prompt": "부모님께 드릴 여행 선물을 고르는 상황입니다. 'お土産'를 넣어 한 문장을 써 보세요.",
+   "model_answer": "両親へのお土産はどれがいいと思いますか。"
+  }
+ },
+ {
+  "level": "A2",
+  "expression": "珍しい",
+  "sentences": [
+   {
+    "sentence": "動物園で___鳥を見ました。",
+    "answer": "珍しい",
+    "accepted_answers": [
+     "珍しい"
+    ],
+    "translation": "동물원에서 보기 드문 새를 봤어요."
+   },
+   {
+    "sentence": "四月に雪が降るのは___ですね。",
+    "answer": "珍しい",
+    "accepted_answers": [
+     "珍しい"
+    ],
+    "translation": "4월에 눈이 오는 건 드문 일이네요."
+   },
+   {
+    "sentence": "市場で___果物を見つけました。",
+    "answer": "珍しい",
+    "accepted_answers": [
+     "珍しい"
+    ],
+    "translation": "시장에서 보기 드문 과일을 발견했어요."
+   },
+   {
+    "sentence": "この村では、外国人はまだ___そうです。",
+    "answer": "珍しい",
+    "accepted_answers": [
+     "珍しい",
+     "少ない",
+     "すくない"
+    ],
+    "translation": "이 마을에서는 외국인이 아직 드물다고 해요."
+   },
+   {
+    "sentence": "___お名前ですね。どう読むんですか。",
+    "answer": "珍しい",
+    "accepted_answers": [
+     "珍しい",
+     "変わった",
+     "かわった"
+    ],
+    "translation": "드문 이름이네요. 어떻게 읽어요?"
+   },
+   {
+    "sentence": "兄が時間どおりに来るのは___。",
+    "answer": "珍しい",
+    "accepted_answers": [
+     "珍しい"
+    ],
+    "translation": "형이 제시간에 오는 건 드문 일이다."
+   }
+  ],
+  "compose": {
+   "prompt": "여행지에서 처음 보는 음식을 먹은 일을 친구에게 말하는 상황입니다. '珍しい'를 넣어 한 문장을 써 보세요.",
+   "model_answer": "旅行で珍しい魚の料理を食べたよ。"
+  }
+ },
+ {
+  "level": "A2",
+  "expression": "予約する",
+  "sentences": [
+   {
+    "sentence": "七時に二人で___んですが。",
+    "answer": "予約したい",
+    "accepted_answers": [
+     "予約したい",
+     "予約をしたい",
+     "よやくしたい",
+     "よやくをしたい"
+    ],
+    "translation": "일곱 시에 두 명 예약하고 싶은데요."
+   },
+   {
+    "sentence": "その店は___と入れません。",
+    "answer": "予約しない",
+    "accepted_answers": [
+     "予約しない",
+     "予約をしない",
+     "よやくしない",
+     "よやくをしない"
+    ],
+    "translation": "그 가게는 예약하지 않으면 못 들어가요."
+   },
+   {
+    "sentence": "昨日___田中です。",
+    "answer": "予約した",
+    "accepted_answers": [
+     "予約した",
+     "予約をした",
+     "よやくした",
+     "よやくをした"
+    ],
+    "translation": "어제 예약한 다나카입니다."
+   },
+   {
+    "sentence": "ホテルはもう___か。",
+    "answer": "予約しました",
+    "accepted_answers": [
+     "予約しました",
+     "予約をしました",
+     "予約してあります",
+     "よやくしました",
+     "よやくをしました",
+     "よやくしてあります"
+    ],
+    "translation": "호텔은 벌써 예약했어요?"
+   },
+   {
+    "sentence": "インターネットで___と、少し安くなります。",
+    "answer": "予約する",
+    "accepted_answers": [
+     "予約する",
+     "予約をする",
+     "よやくをする"
+    ],
+    "translation": "인터넷으로 예약하면 조금 싸져요."
+   },
+   {
+    "sentence": "窓の近くの席を___おきました。",
+    "answer": "予約して",
+    "accepted_answers": [
+     "予約して",
+     "よやくして"
+    ],
+    "translation": "창문 근처 자리를 예약해 뒀어요."
+   }
+  ],
+  "compose": {
+   "prompt": "주말에 묵을 여관에 전화하는 상황입니다. '予約する'를 넣어 한 문장을 써 보세요.",
+   "model_answer": "土曜日の部屋を予約することはできますか。"
+  }
+ },
+ {
+  "level": "A2",
+  "expression": "道が混む",
+  "sentences": [
+   {
+    "sentence": "朝は___ので、電車で行きましょう。",
+    "answer": "道が混む",
+    "accepted_answers": [
+     "道が混む",
+     "道が混んでいる",
+     "渋滞する",
+     "じゅうたいする",
+     "みちがこんでいる",
+     "道が込む",
+     "道が込んでいる",
+     "道がこむ",
+     "道がこんでいる"
+    ],
+    "translation": "아침에는 길이 막히니까 전철로 가요."
+   },
+   {
+    "sentence": "___、バスが三十分遅れました。",
+    "answer": "道が混んでいて",
+    "accepted_answers": [
+     "道が混んでいて",
+     "道が混んで",
+     "渋滞していて",
+     "じゅうたいしていて",
+     "みちがこんでいて",
+     "みちがこんで",
+     "道が込んでいて",
+     "道が込んで",
+     "道がこんでいて",
+     "道がこんで"
+    ],
+    "translation": "길이 막혀서 버스가 30분 늦었어요."
+   },
+   {
+    "sentence": "___いなければ、一時間で着きます。",
+    "answer": "道が混んで",
+    "accepted_answers": [
+     "道が混んで",
+     "渋滞して",
+     "じゅうたいして",
+     "みちがこんで",
+     "道が込んで",
+     "道がこんで"
+    ],
+    "translation": "길이 막히지 않으면 한 시간 만에 도착해요."
+   },
+   {
+    "sentence": "連休は空港までの___。",
+    "answer": "道が混みます",
+    "accepted_answers": [
+     "道が混みます",
+     "道が混む",
+     "みちがこみます",
+     "みちがこむ",
+     "道が込みます",
+     "道が込む",
+     "道がこみます",
+     "道がこむ"
+    ],
+    "translation": "연휴에는 공항까지 가는 길이 막혀요."
+   },
+   {
+    "sentence": "どうして今日はこんなに___んですか。",
+    "answer": "道が混んでいる",
+    "accepted_answers": [
+     "道が混んでいる",
+     "道が混む",
+     "渋滞している",
+     "じゅうたいしている",
+     "みちがこんでいる",
+     "みちがこむ",
+     "道が込んでいる",
+     "道が込む",
+     "道がこんでいる",
+     "道がこむ"
+    ],
+    "translation": "오늘은 왜 이렇게 길이 막혀요?"
+   },
+   {
+    "sentence": "___時間は、車に乗りたくないです。",
+    "answer": "道が混む",
+    "accepted_answers": [
+     "道が混む",
+     "道が混んでいる",
+     "渋滞する",
+     "じゅうたいする",
+     "みちがこんでいる",
+     "道が込む",
+     "道が込んでいる",
+     "道がこむ",
+     "道がこんでいる"
+    ],
+    "translation": "길이 막히는 시간에는 차를 타고 싶지 않아요."
+   }
+  ],
+  "compose": {
+   "prompt": "버스 안에서 친구에게 늦겠다고 연락하는 상황입니다. '道が混む'를 넣어 한 문장을 써 보세요.",
+   "model_answer": "道が混んでいるから、少し遅れると思う。"
+  }
+ },
+ {
+  "level": "A2",
+  "expression": "忘れ物",
+  "sentences": [
+   {
+    "sentence": "電車を降りるとき、___をしないでください。",
+    "answer": "忘れ物",
+    "accepted_answers": [
+     "忘れ物"
+    ],
+    "translation": "전철에서 내릴 때 물건을 두고 내리지 마세요."
+   },
+   {
+    "sentence": "___をしたので、ホテルに戻りました。",
+    "answer": "忘れ物",
+    "accepted_answers": [
+     "忘れ物"
+    ],
+    "translation": "두고 온 물건이 있어서 호텔로 돌아갔어요."
+   },
+   {
+    "sentence": "駅の___センターに電話しました。",
+    "answer": "忘れ物",
+    "accepted_answers": [
+     "忘れ物",
+     "落とし物",
+     "おとしもの",
+     "お忘れ物",
+     "おわすれもの"
+    ],
+    "translation": "역 분실물 센터에 전화했어요."
+   },
+   {
+    "sentence": "___はない？もう一度部屋を見て。",
+    "answer": "忘れ物",
+    "accepted_answers": [
+     "忘れ物"
+    ],
+    "translation": "두고 가는 물건 없어? 한 번 더 방을 봐."
+   },
+   {
+    "sentence": "この傘は、お客さんの___です。",
+    "answer": "忘れ物",
+    "accepted_answers": [
+     "忘れ物"
+    ],
+    "translation": "이 우산은 손님이 두고 간 물건이에요."
+   },
+   {
+    "sentence": "弟はよく学校に___をします。",
+    "answer": "忘れ物",
+    "accepted_answers": [
+     "忘れ物"
+    ],
+    "translation": "남동생은 자주 학교에 물건을 두고 와요."
+   }
+  ],
+  "compose": {
+   "prompt": "버스에 두고 내린 가방 때문에 버스 회사에 전화하는 상황입니다. '忘れ物'를 넣어 한 문장을 써 보세요.",
+   "model_answer": "バスに忘れ物をしたんですが、黒いかばんはありませんか。"
+  }
+ },
+ {
+  "level": "A2",
+  "expression": "足りる",
+  "sentences": [
+   {
+    "sentence": "一万円で___か。",
+    "answer": "足ります",
+    "accepted_answers": [
+     "足ります",
+     "十分です",
+     "じゅうぶんです",
+     "大丈夫です",
+     "だいじょうぶです",
+     "たります"
+    ],
+    "translation": "만 엔이면 충분해요?"
+   },
+   {
+    "sentence": "お金が___から、歩いて帰りました。",
+    "answer": "足りない",
+    "accepted_answers": [
+     "足りない",
+     "足りなかった",
+     "たりない",
+     "たりなかった"
+    ],
+    "translation": "돈이 모자라서 걸어서 돌아왔어요."
+   },
+   {
+    "sentence": "乗り換えの時間は五分で___と思います。",
+    "answer": "足りる",
+    "accepted_answers": [
+     "足りる",
+     "十分だ",
+     "じゅうぶんだ"
+    ],
+    "translation": "갈아타는 시간은 5분이면 충분할 것 같아요."
+   },
+   {
+    "sentence": "すみません、いすが一つ___んですが。",
+    "answer": "足りない",
+    "accepted_answers": [
+     "足りない",
+     "たりない"
+    ],
+    "translation": "저기요, 의자가 하나 모자라는데요."
+   },
+   {
+    "sentence": "朝ご飯はパン一つでは___。",
+    "answer": "足りません",
+    "accepted_answers": [
+     "足りません",
+     "足りない",
+     "たりません",
+     "たりない"
+    ],
+    "translation": "아침밥은 빵 하나로는 모자라요."
+   },
+   {
+    "sentence": "みんなのお皿が___か、見てください。",
+    "answer": "足りる",
+    "accepted_answers": [
+     "足りる",
+     "足りている",
+     "たりている"
+    ],
+    "translation": "모두가 쓸 접시가 모자라지 않은지 봐 주세요."
+   }
+  ],
+  "compose": {
+   "prompt": "여행 중에 돈이 얼마나 남았는지 친구와 이야기하는 상황입니다. '足りる'를 넣어 한 문장을 써 보세요.",
+   "model_answer": "あと三日あるけど、このお金で足りるかな。"
+  }
+ },
+ {
+  "level": "A2",
+  "expression": "にぎやか",
+  "sentences": [
+   {
+    "sentence": "この通りは夜になると___になります。",
+    "answer": "にぎやか",
+    "accepted_answers": [
+     "にぎやか",
+     "賑やか"
+    ],
+    "translation": "이 거리는 밤이 되면 북적여요."
+   },
+   {
+    "sentence": "駅の前は店が多くて___です。",
+    "answer": "にぎやか",
+    "accepted_answers": [
+     "にぎやか",
+     "賑やか"
+    ],
+    "translation": "역 앞은 가게가 많아서 번화해요."
+   },
+   {
+    "sentence": "昨日のお祭りはとても___でした。",
+    "answer": "にぎやか",
+    "accepted_answers": [
+     "にぎやか",
+     "賑やか"
+    ],
+    "translation": "어제 축제는 아주 북적였어요."
+   },
+   {
+    "sentence": "___な市場を歩くのは楽しいです。",
+    "answer": "にぎやか",
+    "accepted_answers": [
+     "にぎやか",
+     "賑やか"
+    ],
+    "translation": "북적이는 시장을 걷는 건 즐거워요."
+   },
+   {
+    "sentence": "静かな町と___な町と、どちらが好きですか。",
+    "answer": "にぎやか",
+    "accepted_answers": [
+     "にぎやか",
+     "賑やか"
+    ],
+    "translation": "조용한 동네와 북적이는 동네 중 어느 쪽을 좋아해요?"
+   },
+   {
+    "sentence": "子どもたちが帰ってくると、家の中が___になる。",
+    "answer": "にぎやか",
+    "accepted_answers": [
+     "にぎやか",
+     "賑やか"
+    ],
+    "translation": "아이들이 돌아오면 집 안이 북적북적해진다."
+   }
+  ],
+  "compose": {
+   "prompt": "여행 온 도시의 첫인상을 가족에게 전하는 상황입니다. 'にぎやか'를 넣어 한 문장을 써 보세요.",
+   "model_answer": "この町は人が多くて、とてもにぎやかです。"
+  }
+ },
+ {
+  "level": "A2",
+  "expression": "片道",
+  "sentences": [
+   {
+    "sentence": "大阪まで___で一枚お願いします。",
+    "answer": "片道",
+    "accepted_answers": [
+     "片道"
+    ],
+    "translation": "오사카까지 편도로 한 장 주세요."
+   },
+   {
+    "sentence": "空港まで___千円です。",
+    "answer": "片道",
+    "accepted_answers": [
+     "片道"
+    ],
+    "translation": "공항까지 편도 천 엔이에요."
+   },
+   {
+    "sentence": "往復と___、どちらにしますか。",
+    "answer": "片道",
+    "accepted_answers": [
+     "片道"
+    ],
+    "translation": "왕복과 편도 중 어느 쪽으로 하시겠어요?"
+   },
+   {
+    "sentence": "___だけ買って、帰りはバスに乗ります。",
+    "answer": "片道",
+    "accepted_answers": [
+     "片道"
+    ],
+    "translation": "편도만 사고 돌아올 때는 버스를 타요."
+   },
+   {
+    "sentence": "学校まで___二時間かかるので、大変です。",
+    "answer": "片道",
+    "accepted_answers": [
+     "片道"
+    ],
+    "translation": "학교까지 편도로 두 시간 걸려서 힘들어요."
+   },
+   {
+    "sentence": "飛行機は___の切符のほうが高いときもあります。",
+    "answer": "片道",
+    "accepted_answers": [
+     "片道"
+    ],
+    "translation": "비행기는 편도 표가 더 비쌀 때도 있어요."
+   }
+  ],
+  "compose": {
+   "prompt": "배표를 사면서 편도 요금을 묻는 상황입니다. '片道'를 넣어 한 문장을 써 보세요.",
+   "model_answer": "島まで片道いくらですか。"
+  }
+ },
+ {
+  "level": "A2",
+  "expression": "途中で",
+  "sentences": [
+   {
+    "sentence": "駅に行く___雨が降ってきました。",
+    "answer": "途中で",
+    "accepted_answers": [
+     "途中で",
+     "途中",
+     "とちゅう"
+    ],
+    "translation": "역에 가는 도중에 비가 내리기 시작했어요."
+   },
+   {
+    "sentence": "電車が___止まってしまいました。",
+    "answer": "途中で",
+    "accepted_answers": [
+     "途中で"
+    ],
+    "translation": "전철이 도중에 멈춰 버렸어요."
+   },
+   {
+    "sentence": "___一度休んで、また歩きました。",
+    "answer": "途中で",
+    "accepted_answers": [
+     "途中で",
+     "途中",
+     "とちゅう"
+    ],
+    "translation": "도중에 한 번 쉬고 다시 걸었어요."
+   },
+   {
+    "sentence": "___コンビニに寄ってもいいですか。",
+    "answer": "途中で",
+    "accepted_answers": [
+     "途中で",
+     "途中",
+     "とちゅう"
+    ],
+    "translation": "도중에 편의점에 들러도 돼요?"
+   },
+   {
+    "sentence": "旅行の___財布をなくしました。",
+    "answer": "途中で",
+    "accepted_answers": [
+     "途中で",
+     "途中",
+     "途中に",
+     "とちゅう",
+     "とちゅうに"
+    ],
+    "translation": "여행 도중에 지갑을 잃어버렸어요."
+   },
+   {
+    "sentence": "映画が長くて、___寝てしまいました。",
+    "answer": "途中で",
+    "accepted_answers": [
+     "途中で"
+    ],
+    "translation": "영화가 길어서 도중에 잠들어 버렸어요."
+   }
+  ],
+  "compose": {
+   "prompt": "호텔로 가다가 친구를 만난 일을 말하는 상황입니다. '途中で'를 넣어 한 문장을 써 보세요.",
+   "model_answer": "ホテルに帰る途中で、友だちに会いました。"
+  }
+ },
+ {
+  "level": "A2",
+  "expression": "チェックインする",
+  "sentences": [
+   {
+    "sentence": "何時から___か。",
+    "answer": "チェックインできます",
+    "accepted_answers": [
+     "チェックインできます",
+     "チェックインすることができます",
+     "チェックイン出来ます"
+    ],
+    "translation": "몇 시부터 체크인할 수 있어요?"
+   },
+   {
+    "sentence": "先に___、荷物を置きましょう。",
+    "answer": "チェックインして",
+    "accepted_answers": [
+     "チェックインして",
+     "チェックインをして"
+    ],
+    "translation": "먼저 체크인하고 짐을 둡시다."
+   },
+   {
+    "sentence": "___とき、パスポートを見せました。",
+    "answer": "チェックインする",
+    "accepted_answers": [
+     "チェックインする",
+     "チェックインの"
+    ],
+    "translation": "체크인할 때 여권을 보여 줬어요."
+   },
+   {
+    "sentence": "ホテルに___後で、町を散歩しました。",
+    "answer": "チェックインした",
+    "accepted_answers": [
+     "チェックインした"
+    ],
+    "translation": "호텔에 체크인한 뒤에 동네를 산책했어요."
+   },
+   {
+    "sentence": "まだ___人はいますか。",
+    "answer": "チェックインしていない",
+    "accepted_answers": [
+     "チェックインしていない",
+     "チェックインしてない",
+     "チェックインをしていない"
+    ],
+    "translation": "아직 체크인하지 않은 사람 있어요?"
+   },
+   {
+    "sentence": "スマホで___と、並ばなくてもいいです。",
+    "answer": "チェックインする",
+    "accepted_answers": [
+     "チェックインする",
+     "チェックインをする"
+    ],
+    "translation": "스마트폰으로 체크인하면 줄 서지 않아도 돼요."
+   }
+  ],
+  "compose": {
+   "prompt": "호텔에 늦게 도착한다고 전화하는 상황입니다. 'チェックインする'를 넣어 한 문장을 써 보세요.",
+   "model_answer": "夜十一時ごろチェックインしてもいいですか。"
+  }
+ },
+ {
+  "level": "A2",
+  "expression": "特急",
+  "sentences": [
+   {
+    "sentence": "この___は次の駅には止まりません。",
+    "answer": "特急",
+    "accepted_answers": [
+     "特急",
+     "特急列車",
+     "とっきゅうれっしゃ",
+     "特急電車",
+     "とっきゅうでんしゃ"
+    ],
+    "translation": "이 특급 열차는 다음 역에는 서지 않아요."
+   },
+   {
+    "sentence": "___に乗れば、一時間で着きますよ。",
+    "answer": "特急",
+    "accepted_answers": [
+     "特急",
+     "特急列車",
+     "とっきゅうれっしゃ",
+     "特急電車",
+     "とっきゅうでんしゃ"
+    ],
+    "translation": "특급 열차를 타면 한 시간 만에 도착해요."
+   },
+   {
+    "sentence": "___の切符はどこで買えますか。",
+    "answer": "特急",
+    "accepted_answers": [
+     "特急",
+     "特急列車",
+     "とっきゅうれっしゃ",
+     "特急電車",
+     "とっきゅうでんしゃ"
+    ],
+    "translation": "특급 열차 표는 어디에서 살 수 있어요?"
+   },
+   {
+    "sentence": "普通の電車より___のほうが高いです。",
+    "answer": "特急",
+    "accepted_answers": [
+     "特急",
+     "特急列車",
+     "とっきゅうれっしゃ",
+     "特急電車",
+     "とっきゅうでんしゃ"
+    ],
+    "translation": "보통 전철보다 특급 열차가 더 비싸요."
+   },
+   {
+    "sentence": "___の窓から富士山が見えました。",
+    "answer": "特急",
+    "accepted_answers": [
+     "特急",
+     "特急列車",
+     "とっきゅうれっしゃ",
+     "特急電車",
+     "とっきゅうでんしゃ"
+    ],
+    "translation": "특급 열차 창밖으로 후지산이 보였어요."
+   },
+   {
+    "sentence": "寝坊して、九時の___に乗れなかった。",
+    "answer": "特急",
+    "accepted_answers": [
+     "特急",
+     "特急列車",
+     "とっきゅうれっしゃ",
+     "特急電車",
+     "とっきゅうでんしゃ"
+    ],
+    "translation": "늦잠을 자서 9시 특급 열차를 못 탔다."
+   }
+  ],
+  "compose": {
+   "prompt": "역에서 다음 특급 열차의 시간을 묻는 상황입니다. '特急'를 넣어 한 문장을 써 보세요.",
+   "model_answer": "次の特急は何時に出ますか。"
+  }
+ },
+ {
+  "level": "A2",
+  "expression": "乗り遅れる",
+  "sentences": [
+   {
+    "sentence": "急がないと、バスに___よ。",
+    "answer": "乗り遅れます",
+    "accepted_answers": [
+     "乗り遅れます",
+     "遅れます",
+     "おくれます",
+     "間に合いません",
+     "まにあいません",
+     "のりおくれます"
+    ],
+    "translation": "서두르지 않으면 버스를 놓쳐요."
+   },
+   {
+    "sentence": "飛行機に___、次の日に帰りました。",
+    "answer": "乗り遅れて",
+    "accepted_answers": [
+     "乗り遅れて",
+     "遅れて",
+     "おくれて",
+     "間に合わなくて",
+     "まにあわなくて",
+     "のりおくれて"
+    ],
+    "translation": "비행기를 놓쳐서 다음 날 돌아왔어요."
+   },
+   {
+    "sentence": "もし最後の船に___、どうしますか。",
+    "answer": "乗り遅れたら",
+    "accepted_answers": [
+     "乗り遅れたら",
+     "遅れたら",
+     "おくれたら",
+     "間に合わなかったら",
+     "まにあわなかったら",
+     "のりおくれたら"
+    ],
+    "translation": "만약 마지막 배를 놓치면 어떻게 할 거예요?"
+   },
+   {
+    "sentence": "___ように、三十分前に駅に着きました。",
+    "answer": "乗り遅れない",
+    "accepted_answers": [
+     "乗り遅れない",
+     "遅れない",
+     "おくれない",
+     "のりおくれない",
+     "間に合う",
+     "まにあう"
+    ],
+    "translation": "열차를 놓치지 않으려고 30분 전에 역에 도착했어요."
+   },
+   {
+    "sentence": "母は電車に___ことが一度もありません。",
+    "answer": "乗り遅れた",
+    "accepted_answers": [
+     "乗り遅れた",
+     "遅れた",
+     "おくれた",
+     "のりおくれた"
+    ],
+    "translation": "엄마는 전철을 놓친 적이 한 번도 없어요."
+   },
+   {
+    "sentence": "___人は、次のバスを待ってください。",
+    "answer": "乗り遅れた",
+    "accepted_answers": [
+     "乗り遅れた",
+     "のりおくれた",
+     "遅れた",
+     "間に合わなかった",
+     "おくれた",
+     "まにあわなかった"
+    ],
+    "translation": "버스를 놓친 사람은 다음 버스를 기다려 주세요."
+   }
+  ],
+  "compose": {
+   "prompt": "회사에 늦는 이유를 전화로 말하는 상황입니다. '乗り遅れる'를 넣어 한 문장을 써 보세요.",
+   "model_answer": "すみません、いつもの電車に乗り遅れてしまいました。"
+  }
+ },
+ {
+  "level": "A2",
+  "expression": "危ない",
+  "sentences": [
+   {
+    "sentence": "夜の海は___ので、入らないでください。",
+    "answer": "危ない",
+    "accepted_answers": [
+     "危ない",
+     "危険な",
+     "きけんな"
+    ],
+    "translation": "밤바다는 위험하니까 들어가지 마세요."
+   },
+   {
+    "sentence": "___！車が来るよ。",
+    "answer": "危ない",
+    "accepted_answers": [
+     "危ない"
+    ],
+    "translation": "위험해! 차가 와."
+   },
+   {
+    "sentence": "この町に___所はありますか。",
+    "answer": "危ない",
+    "accepted_answers": [
+     "危ない",
+     "危険な",
+     "きけんな"
+    ],
+    "translation": "이 동네에 위험한 곳이 있어요?"
+   },
+   {
+    "sentence": "山の道は暗くて___です。",
+    "answer": "危なかった",
+    "accepted_answers": [
+     "危なかった",
+     "あぶなかった"
+    ],
+    "translation": "산길은 어두워서 위험했어요."
+   },
+   {
+    "sentence": "スマホを見ながら歩くのは___ですよ。",
+    "answer": "危ない",
+    "accepted_answers": [
+     "危ない",
+     "危険",
+     "きけん"
+    ],
+    "translation": "스마트폰을 보면서 걷는 건 위험해요."
+   },
+   {
+    "sentence": "台所には___物が多いです。",
+    "answer": "危ない",
+    "accepted_answers": [
+     "危ない",
+     "危険な",
+     "きけんな"
+    ],
+    "translation": "부엌에는 위험한 물건이 많아요."
+   }
+  ],
+  "compose": {
+   "prompt": "밤에 혼자 나가려는 친구를 말리는 상황입니다. '危ない'를 넣어 한 문장을 써 보세요.",
+   "model_answer": "夜遅く一人で歩くのは危ないよ。"
+  }
+ },
+ {
+  "level": "A2",
+  "expression": "席を取る",
+  "sentences": [
+   {
+    "sentence": "早く行って、前の___。",
+    "answer": "席を取りました",
+    "accepted_answers": [
+     "席を取りました",
+     "席を取った",
+     "せきをとりました",
+     "せきをとった",
+     "席をとりました",
+     "席をとった"
+    ],
+    "translation": "일찍 가서 앞자리를 잡았어요."
+   },
+   {
+    "sentence": "私が___おくから、ゆっくり来てね。",
+    "answer": "席を取って",
+    "accepted_answers": [
+     "席を取って",
+     "せきをとって",
+     "席をとって"
+    ],
+    "translation": "내가 자리 잡아 둘 테니까 천천히 와."
+   },
+   {
+    "sentence": "花火がよく見える___です。",
+    "answer": "席を取りたい",
+    "accepted_answers": [
+     "席を取りたい",
+     "せきをとりたい",
+     "席をとりたい"
+    ],
+    "translation": "불꽃놀이가 잘 보이는 자리를 잡고 싶어요."
+   },
+   {
+    "sentence": "込んでいるから、先に___。",
+    "answer": "席を取りましょう",
+    "accepted_answers": [
+     "席を取りましょう",
+     "席を取ろう",
+     "せきをとりましょう",
+     "せきをとろう",
+     "席をとりましょう",
+     "席をとろう"
+    ],
+    "translation": "붐비니까 먼저 자리를 잡읍시다."
+   },
+   {
+    "sentence": "かばんを置いて___のはよくないです。",
+    "answer": "席を取る",
+    "accepted_answers": [
+     "席を取る",
+     "席をとる"
+    ],
+    "translation": "가방을 놓고 자리를 잡는 건 좋지 않아요."
+   },
+   {
+    "sentence": "朝早い電車なら、___ことができますよ。",
+    "answer": "席を取る",
+    "accepted_answers": [
+     "席を取る",
+     "席をとる"
+    ],
+    "translation": "아침 이른 전철이라면 자리를 잡을 수 있어요."
+   }
+  ],
+  "compose": {
+   "prompt": "푸드코트에서 친구에게 자리를 부탁하는 상황입니다. '席を取る'를 넣어 한 문장을 써 보세요.",
+   "model_answer": "私が注文するから、席を取ってくれる？"
+  }
+ },
+ {
+  "level": "A2",
+  "expression": "日帰り",
+  "sentences": [
+   {
+    "sentence": "明日は___で海へ行きます。",
+    "answer": "日帰り",
+    "accepted_answers": [
+     "日帰り"
+    ],
+    "translation": "내일은 당일치기로 바다에 가요."
+   },
+   {
+    "sentence": "東京から___で行ける温泉はありますか。",
+    "answer": "日帰り",
+    "accepted_answers": [
+     "日帰り"
+    ],
+    "translation": "도쿄에서 당일치기로 갈 수 있는 온천이 있어요?"
+   },
+   {
+    "sentence": "___旅行だから、荷物は少ないです。",
+    "answer": "日帰り",
+    "accepted_answers": [
+     "日帰り"
+    ],
+    "translation": "당일치기 여행이라서 짐은 적어요."
+   },
+   {
+    "sentence": "泊まらないで、___にしましょう。",
+    "answer": "日帰り",
+    "accepted_answers": [
+     "日帰り"
+    ],
+    "translation": "묵지 말고 당일치기로 합시다."
+   },
+   {
+    "sentence": "京都は見る所が多くて、___では時間が足りない。",
+    "answer": "日帰り",
+    "accepted_answers": [
+     "日帰り"
+    ],
+    "translation": "교토는 볼 곳이 많아서 당일치기로는 시간이 모자란다."
+   },
+   {
+    "sentence": "父は大阪まで___で仕事に行きました。",
+    "answer": "日帰り",
+    "accepted_answers": [
+     "日帰り"
+    ],
+    "translation": "아버지는 오사카까지 당일치기로 일하러 가셨어요."
+   }
+  ],
+  "compose": {
+   "prompt": "주말에 다녀온 짧은 여행을 동료에게 말하는 상황입니다. '日帰り'를 넣어 한 문장을 써 보세요.",
+   "model_answer": "日曜日に家族と日帰りで箱根に行きました。"
+  }
+ },
+ {
+  "level": "A2",
+  "expression": "案内する",
+  "sentences": [
+   {
+    "sentence": "私が町を___。",
+    "answer": "案内します",
+    "accepted_answers": [
+     "案内します",
+     "案内する",
+     "ご案内します",
+     "ごあんないします",
+     "案内しましょう",
+     "あんないします",
+     "あんないする",
+     "あんないしましょう"
+    ],
+    "translation": "제가 동네를 안내할게요."
+   },
+   {
+    "sentence": "駅の人がホームまで___くれました。",
+    "answer": "案内して",
+    "accepted_answers": [
+     "案内して",
+     "あんないして"
+    ],
+    "translation": "역 직원이 승강장까지 안내해 줬어요."
+   },
+   {
+    "sentence": "外国の友だちにお寺を___ことがあります。",
+    "answer": "案内した",
+    "accepted_answers": [
+     "案内した",
+     "あんないした"
+    ],
+    "translation": "외국인 친구에게 절을 안내한 적이 있어요."
+   },
+   {
+    "sentence": "だれか美術館の中を___人はいますか。",
+    "answer": "案内できる",
+    "accepted_answers": [
+     "案内できる",
+     "あんないできる",
+     "案内出来る"
+    ],
+    "translation": "누구 미술관 안을 안내할 수 있는 사람 있어요?"
+   },
+   {
+    "sentence": "お客様を部屋まで___ください。",
+    "answer": "案内して",
+    "accepted_answers": [
+     "案内して",
+     "ご案内して",
+     "ごあんないして",
+     "あんないして"
+    ],
+    "translation": "손님을 방까지 안내해 주세요."
+   },
+   {
+    "sentence": "英語で___のは初めてなので、心配です。",
+    "answer": "案内する",
+    "accepted_answers": [
+     "案内する",
+     "案内をする",
+     "あんないをする"
+    ],
+    "translation": "영어로 안내하는 건 처음이라 걱정이에요."
+   }
+  ],
+  "compose": {
+   "prompt": "한국에 놀러 오는 일본인 친구에게 메시지를 쓰는 상황입니다. '案内する'를 넣어 한 문장을 써 보세요.",
+   "model_answer": "ソウルに来たら、私がおいしい店に案内するよ。"
+  }
+ },
+ {
+  "level": "A2",
+  "expression": "景色",
+  "sentences": [
+   {
+    "sentence": "部屋は___がいいですが、少し高いです。",
+    "answer": "景色",
+    "accepted_answers": [
+     "景色",
+     "眺め",
+     "ながめ"
+    ],
+    "translation": "방은 경치가 좋지만 조금 비싸요."
+   },
+   {
+    "sentence": "電車の窓から___を見るのが好きです。",
+    "answer": "景色",
+    "accepted_answers": [
+     "景色",
+     "風景",
+     "ふうけい"
+    ],
+    "translation": "전철 창밖으로 경치를 보는 걸 좋아해요."
+   },
+   {
+    "sentence": "山の上からの___はどうでしたか。",
+    "answer": "景色",
+    "accepted_answers": [
+     "景色",
+     "眺め",
+     "ながめ",
+     "風景",
+     "ふうけい"
+    ],
+    "translation": "산 위에서 본 경치는 어땠어요?"
+   },
+   {
+    "sentence": "きれいな___を写真に撮りました。",
+    "answer": "景色",
+    "accepted_answers": [
+     "景色",
+     "風景",
+     "ふうけい"
+    ],
+    "translation": "아름다운 경치를 사진으로 찍었어요."
+   },
+   {
+    "sentence": "雪が降ると、町の___が変わります。",
+    "answer": "景色",
+    "accepted_answers": [
+     "景色",
+     "風景",
+     "ふうけい"
+    ],
+    "translation": "눈이 오면 동네 경치가 달라져요."
+   },
+   {
+    "sentence": "ここは___がよくて有名なレストランです。",
+    "answer": "景色",
+    "accepted_answers": [
+     "景色",
+     "眺め",
+     "ながめ"
+    ],
+    "translation": "여기는 경치가 좋기로 유명한 레스토랑이에요."
+   }
+  ],
+  "compose": {
+   "prompt": "바닷가 호텔 방에 들어간 상황입니다. '景色'를 넣어 한 문장을 써 보세요.",
+   "model_answer": "窓から見える海の景色がすばらしいですね。"
+  }
+ },
+ {
+  "level": "A2",
+  "expression": "お湯が出ない",
+  "sentences": [
+   {
+    "sentence": "シャワーの___んですが。",
+    "answer": "お湯が出ない",
+    "accepted_answers": [
+     "お湯が出ない",
+     "お湯がでない"
+    ],
+    "translation": "샤워기에서 뜨거운 물이 안 나오는데요."
+   },
+   {
+    "sentence": "朝からずっと___。",
+    "answer": "お湯が出ません",
+    "accepted_answers": [
+     "お湯が出ません",
+     "お湯が出ない",
+     "おゆがでません",
+     "おゆがでない",
+     "お湯がでません",
+     "お湯がでない"
+    ],
+    "translation": "아침부터 계속 뜨거운 물이 안 나와요."
+   },
+   {
+    "sentence": "___ときは、フロントに電話してください。",
+    "answer": "お湯が出ない",
+    "accepted_answers": [
+     "お湯が出ない",
+     "お湯がでない"
+    ],
+    "translation": "뜨거운 물이 안 나올 때는 프런트에 전화해 주세요."
+   },
+   {
+    "sentence": "___、冷たい水で顔を洗いました。",
+    "answer": "お湯が出なくて",
+    "accepted_answers": [
+     "お湯が出なくて",
+     "お湯が出ないので",
+     "お湯が出なかったので",
+     "お湯が出ず",
+     "おゆがでなくて",
+     "おゆがでないので",
+     "おゆがでなかったので",
+     "おゆがでず",
+     "お湯がでなくて",
+     "お湯がでないので",
+     "お湯がでなかったので",
+     "お湯がでず"
+    ],
+    "translation": "뜨거운 물이 안 나와서 찬물로 세수했어요."
+   },
+   {
+    "sentence": "前のホテルは夜___んです。",
+    "answer": "お湯が出なかった",
+    "accepted_answers": [
+     "お湯が出なかった",
+     "おゆがでなかった",
+     "お湯がでなかった"
+    ],
+    "translation": "지난번 호텔은 밤에 뜨거운 물이 안 나왔어요."
+   },
+   {
+    "sentence": "___部屋には泊まりたくないです。",
+    "answer": "お湯が出ない",
+    "accepted_answers": [
+     "お湯が出ない",
+     "お湯がでない"
+    ],
+    "translation": "뜨거운 물이 안 나오는 방에는 묵고 싶지 않아요."
+   }
+  ],
+  "compose": {
+   "prompt": "호텔 프런트에 전화해 방을 바꿔 달라고 하는 상황입니다. 'お湯が出ない'를 넣어 한 문장을 써 보세요.",
+   "model_answer": "お湯が出ないので、部屋を変えてもらえますか。"
+  }
+ },
+ {
+  "level": "A2",
+  "expression": "涼しい",
+  "sentences": [
+   {
+    "sentence": "北海道は夏でも___ですか。",
+    "answer": "涼しい",
+    "accepted_answers": [
+     "涼しい"
+    ],
+    "translation": "홋카이도는 여름에도 시원해요?"
+   },
+   {
+    "sentence": "朝の___時間に散歩しましょう。",
+    "answer": "涼しい",
+    "accepted_answers": [
+     "涼しい"
+    ],
+    "translation": "아침 선선한 시간에 산책합시다."
+   },
+   {
+    "sentence": "山の上は___、気持ちがよかったです。",
+    "answer": "涼しくて",
+    "accepted_answers": [
+     "涼しくて",
+     "すずしくて"
+    ],
+    "translation": "산 위는 시원해서 기분이 좋았어요."
+   },
+   {
+    "sentence": "九月になって、少し___なりました。",
+    "answer": "涼しく",
+    "accepted_answers": [
+     "涼しく",
+     "すずしく"
+    ],
+    "translation": "9월이 되어 조금 선선해졌어요."
+   },
+   {
+    "sentence": "外は暑いけど、店の中は___ね。",
+    "answer": "涼しい",
+    "accepted_answers": [
+     "涼しい"
+    ],
+    "translation": "밖은 덥지만 가게 안은 시원하네."
+   },
+   {
+    "sentence": "今日は暑いので、___服を着て出かけます。",
+    "answer": "涼しい",
+    "accepted_answers": [
+     "涼しい"
+    ],
+    "translation": "오늘은 더워서 시원한 옷을 입고 나가요."
+   }
+  ],
+  "compose": {
+   "prompt": "여행지에서 더위를 피할 곳을 찾는 상황입니다. '涼しい'를 넣어 한 문장을 써 보세요.",
+   "model_answer": "どこか涼しい所で少し休みませんか。"
+  }
+ },
+ {
+  "level": "A2",
+  "expression": "改札",
+  "sentences": [
+   {
+    "sentence": "___を出て、右に曲がってください。",
+    "answer": "改札",
+    "accepted_answers": [
+     "改札",
+     "改札口",
+     "かいさつぐち"
+    ],
+    "translation": "개찰구를 나와서 오른쪽으로 꺾으세요."
+   },
+   {
+    "sentence": "友だちと___の前で会う約束をしました。",
+    "answer": "改札",
+    "accepted_answers": [
+     "改札",
+     "改札口",
+     "かいさつぐち"
+    ],
+    "translation": "친구와 개찰구 앞에서 만나기로 약속했어요."
+   },
+   {
+    "sentence": "切符をなくして、___を出られません。",
+    "answer": "改札",
+    "accepted_answers": [
+     "改札",
+     "改札口",
+     "かいさつぐち"
+    ],
+    "translation": "표를 잃어버려서 개찰구를 나갈 수 없어요."
+   },
+   {
+    "sentence": "この駅には___が二つあります。",
+    "answer": "改札",
+    "accepted_answers": [
+     "改札",
+     "改札口",
+     "かいさつぐち"
+    ],
+    "translation": "이 역에는 개찰구가 두 개 있어요."
+   },
+   {
+    "sentence": "___の中にもコンビニはありますか。",
+    "answer": "改札",
+    "accepted_answers": [
+     "改札",
+     "改札口",
+     "かいさつぐち"
+    ],
+    "translation": "개찰구 안에도 편의점이 있어요?"
+   },
+   {
+    "sentence": "朝の___は人でいっぱいです。",
+    "answer": "改札",
+    "accepted_answers": [
+     "改札",
+     "改札口",
+     "かいさつぐち"
+    ],
+    "translation": "아침 개찰구는 사람으로 가득해요."
+   }
+  ],
+  "compose": {
+   "prompt": "역에 도착해 친구에게 기다리는 곳을 알리는 상황입니다. '改札'를 넣어 한 문장을 써 보세요.",
+   "model_answer": "南の改札の近くで待っているね。"
+  }
+ },
+ {
+  "level": "A2",
+  "expression": "持ち帰りにする",
+  "sentences": [
+   {
+    "sentence": "店が込んでいるから、___。",
+    "answer": "持ち帰りにしよう",
+    "accepted_answers": [
+     "持ち帰りにしよう",
+     "持ち帰りにしましょう",
+     "テイクアウトにしよう",
+     "テイクアウトしよう",
+     "もちかえりにしよう",
+     "もちかえりにしましょう"
+    ],
+    "translation": "가게가 붐비니까 포장해 가자."
+   },
+   {
+    "sentence": "___と、少し安くなりますか。",
+    "answer": "持ち帰りにする",
+    "accepted_answers": [
+     "持ち帰りにする",
+     "お持ち帰りにする",
+     "おもちかえりにする",
+     "テイクアウトにする",
+     "テイクアウトする"
+    ],
+    "translation": "포장해 가면 조금 싸져요?"
+   },
+   {
+    "sentence": "夕飯は___、ホテルで食べました。",
+    "answer": "持ち帰りにして",
+    "accepted_answers": [
+     "持ち帰りにして",
+     "テイクアウトにして",
+     "テイクアウトして",
+     "もちかえりにして"
+    ],
+    "translation": "저녁은 포장해 가서 호텔에서 먹었어요."
+   },
+   {
+    "sentence": "すみません、サラダだけ___もらえますか。",
+    "answer": "持ち帰りにして",
+    "accepted_answers": [
+     "持ち帰りにして",
+     "お持ち帰りにして",
+     "おもちかえりにして",
+     "テイクアウトにして",
+     "もちかえりにして"
+    ],
+    "translation": "저기요, 샐러드만 포장해 주시겠어요?"
+   },
+   {
+    "sentence": "時間がないので、コーヒーは___。",
+    "answer": "持ち帰りにした",
+    "accepted_answers": [
+     "持ち帰りにした",
+     "持ち帰りにしました",
+     "テイクアウトにした",
+     "テイクアウトした",
+     "もちかえりにした",
+     "もちかえりにしました"
+    ],
+    "translation": "시간이 없어서 커피는 포장해 갔다."
+   },
+   {
+    "sentence": "雨の日は___お客さんが多いです。",
+    "answer": "持ち帰りにする",
+    "accepted_answers": [
+     "持ち帰りにする",
+     "テイクアウトにする",
+     "テイクアウトする"
+    ],
+    "translation": "비 오는 날은 포장해 가는 손님이 많아요."
+   }
+  ],
+  "compose": {
+   "prompt": "햄버거 가게에서 주문하는 상황입니다. '持ち帰りにする'를 넣어 한 문장을 써 보세요.",
+   "model_answer": "ハンバーガーを二つ、持ち帰りにしてください。"
+  }
+ },
+ {
+  "level": "A2",
+  "expression": "見つかる",
+  "sentences": [
+   {
+    "sentence": "なくした財布が交番で___。",
+    "answer": "見つかりました",
+    "accepted_answers": [
+     "見つかりました",
+     "見つかった",
+     "みつかりました",
+     "みつかった"
+    ],
+    "translation": "잃어버린 지갑이 파출소에서 발견됐어요."
+   },
+   {
+    "sentence": "いいお土産は___か。",
+    "answer": "見つかりました",
+    "accepted_answers": [
+     "見つかりました",
+     "見つけました",
+     "みつけました",
+     "みつかりました"
+    ],
+    "translation": "좋은 기념품은 찾았어요?"
+   },
+   {
+    "sentence": "安いホテルがなかなか___。",
+    "answer": "見つかりません",
+    "accepted_answers": [
+     "見つかりません",
+     "見つからない",
+     "見つけられません",
+     "みつけられません",
+     "みつかりません",
+     "みつからない"
+    ],
+    "translation": "싼 호텔을 좀처럼 찾을 수가 없어요."
+   },
+   {
+    "sentence": "地図があれば、店はすぐに___と思います。",
+    "answer": "見つかる",
+    "accepted_answers": [
+     "見つかる",
+     "見つけられる",
+     "みつけられる"
+    ],
+    "translation": "지도가 있으면 가게는 금방 찾을 거예요."
+   },
+   {
+    "sentence": "かぎが___まで、外で待っていました。",
+    "answer": "見つかる",
+    "accepted_answers": [
+     "見つかる"
+    ],
+    "translation": "열쇠를 찾을 때까지 밖에서 기다리고 있었어요."
+   },
+   {
+    "sentence": "新しい仕事が___、よかったですね。",
+    "answer": "見つかって",
+    "accepted_answers": [
+     "見つかって",
+     "みつかって"
+    ],
+    "translation": "새 일자리를 찾아서 다행이네요."
+   }
+  ],
+  "compose": {
+   "prompt": "역에서 잃어버린 가방을 찾았다고 친구에게 알리는 상황입니다. '見つかる'를 넣어 한 문장을 써 보세요.",
+   "model_answer": "昨日なくしたかばんが駅で見つかったよ。"
+  }
+ },
+ {
+  "level": "A2",
+  "expression": "窓側",
+  "sentences": [
+   {
+    "sentence": "___の席をお願いします。",
+    "answer": "窓側",
+    "accepted_answers": [
+     "窓側",
+     "窓際",
+     "まどぎわ"
+    ],
+    "translation": "창가 쪽 자리로 부탁해요."
+   },
+   {
+    "sentence": "飛行機ではいつも___に座ります。",
+    "answer": "窓側",
+    "accepted_answers": [
+     "窓側",
+     "窓際",
+     "まどぎわ"
+    ],
+    "translation": "비행기에서는 항상 창가 쪽에 앉아요."
+   },
+   {
+    "sentence": "___と通路側、どちらがいいですか。",
+    "answer": "窓側",
+    "accepted_answers": [
+     "窓側",
+     "窓際",
+     "まどぎわ"
+    ],
+    "translation": "창가 쪽과 통로 쪽 중 어느 쪽이 좋아요?"
+   },
+   {
+    "sentence": "右の___なら、富士山がよく見えますよ。",
+    "answer": "窓側",
+    "accepted_answers": [
+     "窓側",
+     "窓際",
+     "まどぎわ"
+    ],
+    "translation": "오른쪽 창가 쪽이라면 후지산이 잘 보여요."
+   },
+   {
+    "sentence": "___は寒かったので、席を変えました。",
+    "answer": "窓側",
+    "accepted_answers": [
+     "窓側",
+     "窓際",
+     "まどぎわ"
+    ],
+    "translation": "창가 쪽은 추워서 자리를 바꿨어요."
+   },
+   {
+    "sentence": "教室で___に座っている人が田中さんです。",
+    "answer": "窓側",
+    "accepted_answers": [
+     "窓側",
+     "窓際",
+     "まどぎわ"
+    ],
+    "translation": "교실에서 창가 쪽에 앉아 있는 사람이 다나카 씨예요."
+   }
+  ],
+  "compose": {
+   "prompt": "신칸센 표를 사면서 자리를 고르는 상황입니다. '窓側'를 넣어 한 문장을 써 보세요.",
+   "model_answer": "窓側の席はまだありますか。"
+  }
+ },
+ {
+  "level": "A2",
+  "expression": "一泊二日",
+  "sentences": [
+   {
+    "sentence": "週末に___で温泉に行きます。",
+    "answer": "一泊二日",
+    "accepted_answers": [
+     "一泊二日",
+     "1泊2日"
+    ],
+    "translation": "주말에 1박 2일로 온천에 가요."
+   },
+   {
+    "sentence": "___の旅行だから、かばんは小さくていいよ。",
+    "answer": "一泊二日",
+    "accepted_answers": [
+     "一泊二日",
+     "1泊2日"
+    ],
+    "translation": "1박 2일 여행이니까 가방은 작아도 돼."
+   },
+   {
+    "sentence": "京都を全部見るには、___では短いです。",
+    "answer": "一泊二日",
+    "accepted_answers": [
+     "一泊二日",
+     "1泊2日"
+    ],
+    "translation": "교토를 전부 보기에는 1박 2일은 짧아요."
+   },
+   {
+    "sentence": "___だと、ホテル代はいくらぐらいですか。",
+    "answer": "一泊二日",
+    "accepted_answers": [
+     "一泊二日",
+     "1泊2日"
+    ],
+    "translation": "1박 2일이면 호텔비는 얼마 정도예요?"
+   },
+   {
+    "sentence": "友だちと___でキャンプをしました。",
+    "answer": "一泊二日",
+    "accepted_answers": [
+     "一泊二日",
+     "1泊2日"
+    ],
+    "translation": "친구와 1박 2일로 캠핑을 했어요."
+   },
+   {
+    "sentence": "会社の旅行は毎年___です。",
+    "answer": "一泊二日",
+    "accepted_answers": [
+     "一泊二日",
+     "1泊2日"
+    ],
+    "translation": "회사 여행은 매년 1박 2일이에요."
+   }
+  ],
+  "compose": {
+   "prompt": "다음 달 부산 여행 일정을 친구에게 말하는 상황입니다. '一泊二日'를 넣어 한 문장을 써 보세요.",
+   "model_answer": "来月、一泊二日でプサンに行くつもりです。"
+  }
+ },
+ {
+  "level": "A2",
+  "expression": "できれば",
+  "sentences": [
+   {
+    "sentence": "___、駅に近いホテルがいいです。",
+    "answer": "できれば",
+    "accepted_answers": [
+     "できれば",
+     "できたら",
+     "可能なら",
+     "かのうなら",
+     "可能であれば",
+     "かのうであれば",
+     "出来れば",
+     "出来たら"
+    ],
+    "translation": "가능하면 역에서 가까운 호텔이 좋아요."
+   },
+   {
+    "sentence": "___たばこを吸わない部屋をお願いします。",
+    "answer": "できれば",
+    "accepted_answers": [
+     "できれば",
+     "できたら",
+     "可能なら",
+     "かのうなら",
+     "可能であれば",
+     "かのうであれば",
+     "出来れば",
+     "出来たら"
+    ],
+    "translation": "가능하면 담배를 안 피우는 방으로 부탁드려요."
+   },
+   {
+    "sentence": "すみませんが、___席を変えてもらえませんか。",
+    "answer": "できれば",
+    "accepted_answers": [
+     "できれば",
+     "できたら",
+     "可能なら",
+     "かのうなら",
+     "可能であれば",
+     "かのうであれば",
+     "出来れば",
+     "出来たら"
+    ],
+    "translation": "죄송하지만 가능하면 자리를 바꿔 주실 수 있어요?"
+   },
+   {
+    "sentence": "明日は、___朝早く出発したいです。",
+    "answer": "できれば",
+    "accepted_answers": [
+     "できれば",
+     "できたら",
+     "可能なら",
+     "かのうなら",
+     "可能であれば",
+     "かのうであれば",
+     "出来れば",
+     "出来たら",
+     "なるべく"
+    ],
+    "translation": "내일은 가능하면 아침 일찍 출발하고 싶어요."
+   },
+   {
+    "sentence": "返事は___金曜日までにください。",
+    "answer": "できれば",
+    "accepted_answers": [
+     "できれば",
+     "できたら",
+     "可能なら",
+     "かのうなら",
+     "可能であれば",
+     "かのうであれば",
+     "出来れば",
+     "出来たら",
+     "なるべく"
+    ],
+    "translation": "답장은 가능하면 금요일까지 주세요."
+   },
+   {
+    "sentence": "___もう一日ここにいたいなあ。",
+    "answer": "できれば",
+    "accepted_answers": [
+     "できれば",
+     "できたら",
+     "可能なら",
+     "かのうなら",
+     "可能であれば",
+     "かのうであれば",
+     "出来れば",
+     "出来たら"
+    ],
+    "translation": "가능하면 하루 더 여기 있고 싶다."
+   }
+  ],
+  "compose": {
+   "prompt": "투어를 예약하면서 한국어 가이드를 부탁하는 상황입니다. 'できれば'를 넣어 한 문장을 써 보세요.",
+   "model_answer": "できれば韓国語が話せる人にお願いしたいです。"
+  }
+ },
+ {
+  "level": "A2",
+  "expression": "不便",
+  "sentences": [
+   {
+    "sentence": "駅から遠くて、少し___です。",
+    "answer": "不便",
+    "accepted_answers": [
+     "不便"
+    ],
+    "translation": "역에서 멀어서 조금 불편해요."
+   },
+   {
+    "sentence": "___な場所ですが、景色は最高です。",
+    "answer": "不便",
+    "accepted_answers": [
+     "不便"
+    ],
+    "translation": "불편한 곳이지만 경치는 최고예요."
+   },
+   {
+    "sentence": "車がないと、この村は___ですよ。",
+    "answer": "不便",
+    "accepted_answers": [
+     "不便"
+    ],
+    "translation": "차가 없으면 이 마을은 불편해요."
+   },
+   {
+    "sentence": "バスが一日に三本だけなのは___だと思う。",
+    "answer": "不便",
+    "accepted_answers": [
+     "不便"
+    ],
+    "translation": "버스가 하루에 세 대뿐인 건 불편하다고 생각한다."
+   },
+   {
+    "sentence": "スマホがない生活は___ですか。",
+    "answer": "不便",
+    "accepted_answers": [
+     "不便"
+    ],
+    "translation": "스마트폰이 없는 생활은 불편해요?"
+   },
+   {
+    "sentence": "階段しかなくて、お年寄りには___だ。",
+    "answer": "不便",
+    "accepted_answers": [
+     "不便"
+    ],
+    "translation": "계단밖에 없어서 어르신들에게는 불편하다."
+   }
+  ],
+  "compose": {
+   "prompt": "묵었던 호텔의 나쁜 점을 말하는 상황입니다. '不便'을 넣어 한 문장을 써 보세요.",
+   "model_answer": "あのホテルは近くに店がなくて不便でした。"
+  }
+ },
+ {
+  "level": "A2",
+  "expression": "行列ができる",
+  "sentences": [
+   {
+    "sentence": "あの店の前にはいつも___。",
+    "answer": "行列ができます",
+    "accepted_answers": [
+     "行列ができます",
+     "行列ができています",
+     "行列ができる",
+     "列ができます",
+     "れつができます",
+     "ぎょうれつができます",
+     "ぎょうれつができています",
+     "ぎょうれつができる",
+     "人が並びます",
+     "人が並んでいます",
+     "行列が出来ます",
+     "ひとがならびます",
+     "ひとがならんでいます"
+    ],
+    "translation": "저 가게 앞에는 항상 사람들이 길게 줄을 서요."
+   },
+   {
+    "sentence": "___ラーメン屋に行ってみたいです。",
+    "answer": "行列ができる",
+    "accepted_answers": [
+     "行列ができる",
+     "人が並ぶ",
+     "ひとがならぶ",
+     "列ができる",
+     "行列が出来る",
+     "れつができる"
+    ],
+    "translation": "사람들이 길게 줄을 서는 라멘집에 가 보고 싶어요."
+   },
+   {
+    "sentence": "開く前から、店の外に___いました。",
+    "answer": "行列ができて",
+    "accepted_answers": [
+     "行列ができて",
+     "列ができて",
+     "れつができて",
+     "人が並んで",
+     "ひとがならんで",
+     "ぎょうれつができて",
+     "行列が出来て"
+    ],
+    "translation": "문을 열기 전부터 가게 밖에 사람들이 길게 줄을 서 있었어요."
+   },
+   {
+    "sentence": "___前に、早く入ろう。",
+    "answer": "行列ができる",
+    "accepted_answers": [
+     "行列ができる",
+     "列ができる",
+     "れつができる",
+     "人が並ぶ",
+     "ひとがならぶ",
+     "行列が出来る"
+    ],
+    "translation": "사람들이 길게 줄을 서기 전에 얼른 들어가자."
+   },
+   {
+    "sentence": "休みの日は、朝からバス停に___そうです。",
+    "answer": "行列ができる",
+    "accepted_answers": [
+     "行列ができる",
+     "列ができる",
+     "れつができる",
+     "人が並ぶ",
+     "ひとがならぶ",
+     "行列が出来る"
+    ],
+    "translation": "쉬는 날에는 아침부터 버스 정류장에 사람들이 길게 줄을 선다고 해요."
+   },
+   {
+    "sentence": "新しいゲームが出た日、店に長い___。",
+    "answer": "行列ができました",
+    "accepted_answers": [
+     "行列ができました",
+     "行列ができた",
+     "列ができました",
+     "れつができました",
+     "ぎょうれつができました",
+     "ぎょうれつができた",
+     "行列が出来ました"
+    ],
+    "translation": "새 게임이 나온 날, 가게에 사람들이 길게 줄을 섰어요."
+   }
+  ],
+  "compose": {
+   "prompt": "유명한 빵집에 다녀온 일을 말하는 상황입니다. '行列ができる'를 넣어 한 문장을 써 보세요.",
+   "model_answer": "有名なパン屋なので、朝から行列ができていました。"
+  }
+ },
+ {
+  "level": "B1",
+  "expression": "見逃す",
+  "sentences": [
+   {
+    "sentence": "富士山を___ように、窓側に座った。",
+    "answer": "見逃さない",
+    "accepted_answers": [
+     "見逃さない",
+     "見落とさない",
+     "みおとさない",
+     "みのがさない",
+     "逃さない",
+     "のがさない"
+    ],
+    "translation": "후지산을 놓치지 않으려고 창가 쪽에 앉았다."
+   },
+   {
+    "sentence": "この町に来たら、夕日を絶対に___ください。",
+    "answer": "見逃さないで",
+    "accepted_answers": [
+     "見逃さないで",
+     "みのがさないで",
+     "逃さないで",
+     "のがさないで"
+    ],
+    "translation": "이 마을에 오면 석양을 절대로 놓치지 마세요."
+   },
+   {
+    "sentence": "昨日のドラマの最終回を___しまいました。",
+    "answer": "見逃して",
+    "accepted_answers": [
+     "見逃して",
+     "みのがして",
+     "逃して",
+     "のがして"
+    ],
+    "translation": "어제 드라마 마지막 회를 놓쳐 버렸어요."
+   },
+   {
+    "sentence": "この展覧会を___のはもったいないですよ。",
+    "answer": "見逃す",
+    "accepted_answers": [
+     "見逃す",
+     "逃す",
+     "のがす"
+    ],
+    "translation": "이 전시회를 놓치는 건 아까워요."
+   },
+   {
+    "sentence": "今夜の花火は今年最後なので、___。",
+    "answer": "見逃せません",
+    "accepted_answers": [
+     "見逃せません",
+     "見逃せない",
+     "見逃すことができません",
+     "みのがせません",
+     "みのがせない",
+     "みのがすことができません",
+     "逃せません",
+     "逃せない",
+     "のがせません",
+     "のがせない"
+    ],
+    "translation": "오늘 밤 불꽃놀이는 올해 마지막이라 놓칠 수 없어요."
+   },
+   {
+    "sentence": "話に夢中で、乗り場の案内を___ようだ。",
+    "answer": "見逃した",
+    "accepted_answers": [
+     "見逃した",
+     "見落とした",
+     "みおとした",
+     "みのがした",
+     "聞き逃した",
+     "ききのがした"
+    ],
+    "translation": "이야기에 정신이 팔려 승강장 안내를 놓친 모양이다."
+   }
+  ],
+  "compose": {
+   "prompt": "여행지에서 밤에만 하는 공연을 친구에게 추천하는 상황입니다. '見逃す'를 넣어 한 문장을 써 보세요.",
+   "model_answer": "このショーは夜しかやらないから、見逃さないでね。"
+  }
+ },
+ {
+  "level": "B1",
+  "expression": "手荷物",
+  "sentences": [
+   {
+    "sentence": "機内に持ち込める___は一つだけです。",
+    "answer": "手荷物",
+    "accepted_answers": [
+     "手荷物",
+     "荷物",
+     "にもつ"
+    ],
+    "translation": "기내에 가지고 들어갈 수 있는 수하물은 한 개뿐입니다."
+   },
+   {
+    "sentence": "___カウンターはどちらですか。",
+    "answer": "手荷物",
+    "accepted_answers": [
+     "手荷物",
+     "荷物",
+     "にもつ"
+    ],
+    "translation": "수하물 카운터는 어느 쪽인가요?"
+   },
+   {
+    "sentence": "___が十キロを超えると、追加料金がかかります。",
+    "answer": "手荷物",
+    "accepted_answers": [
+     "手荷物",
+     "荷物",
+     "にもつ"
+    ],
+    "translation": "수하물이 10킬로그램을 넘으면 추가 요금이 듭니다."
+   },
+   {
+    "sentence": "___の検査に時間がかかって、搭乗口まで走った。",
+    "answer": "手荷物",
+    "accepted_answers": [
+     "手荷物",
+     "荷物",
+     "にもつ"
+    ],
+    "translation": "수하물 검사에 시간이 걸려서 탑승구까지 뛰었다."
+   },
+   {
+    "sentence": "大きい荷物は預けて、___だけ機内に持ち込んだ。",
+    "answer": "手荷物",
+    "accepted_answers": [
+     "手荷物"
+    ],
+    "translation": "큰 짐은 부치고, 손에 드는 수하물만 기내에 가지고 들어갔다."
+   },
+   {
+    "sentence": "お___は足元か上の棚に置いてください。",
+    "answer": "手荷物",
+    "accepted_answers": [
+     "手荷物",
+     "荷物",
+     "にもつ"
+    ],
+    "translation": "수하물은 발밑이나 위쪽 선반에 놓아 주세요."
+   }
+  ],
+  "compose": {
+   "prompt": "공항 직원에게 가방을 기내에 가지고 들어가도 되는지 묻는 상황입니다. '手荷物'를 넣어 한 문장을 써 보세요.",
+   "model_answer": "このかばんは手荷物として機内に持ち込めますか。"
+  }
+ },
+ {
+  "level": "B1",
+  "expression": "荷物を預ける",
+  "sentences": [
+   {
+    "sentence": "ホテルのフロントに___、観光に出かけた。",
+    "answer": "荷物を預けて",
+    "accepted_answers": [
+     "荷物を預けて",
+     "にもつをあずけて",
+     "荷物をあずけて"
+    ],
+    "translation": "호텔 프런트에 짐을 맡기고 관광하러 나갔다."
+   },
+   {
+    "sentence": "チェックインの前でも___ことはできますか。",
+    "answer": "荷物を預ける",
+    "accepted_answers": [
+     "荷物を預ける",
+     "荷物をあずける"
+    ],
+    "translation": "체크인 전에도 짐을 맡길 수 있나요?"
+   },
+   {
+    "sentence": "駅に___場所があるか調べておいて。",
+    "answer": "荷物を預けられる",
+    "accepted_answers": [
+     "荷物を預けられる",
+     "荷物を預ける",
+     "にもつをあずけられる",
+     "にもつをあずける",
+     "荷物をあずけられる",
+     "荷物をあずける"
+    ],
+    "translation": "역에 짐을 맡길 수 있는 곳이 있는지 알아봐 둬."
+   },
+   {
+    "sentence": "カウンターで___とき、重さを量られた。",
+    "answer": "荷物を預ける",
+    "accepted_answers": [
+     "荷物を預ける",
+     "荷物を預けた",
+     "にもつをあずけた",
+     "荷物をあずける",
+     "荷物をあずけた"
+    ],
+    "translation": "카운터에서 짐을 맡길 때 무게를 쟀다."
+   },
+   {
+    "sentence": "ここに___方は、五時までに取りに来てください。",
+    "answer": "荷物を預けた",
+    "accepted_answers": [
+     "荷物を預けた",
+     "荷物を預けている",
+     "にもつをあずけた",
+     "にもつをあずけている",
+     "荷物をあずけた",
+     "荷物をあずけている"
+    ],
+    "translation": "여기에 짐을 맡긴 분은 다섯 시까지 찾으러 와 주세요."
+   },
+   {
+    "sentence": "今回は___、機内に持って入るつもりだ。",
+    "answer": "荷物を預けないで",
+    "accepted_answers": [
+     "荷物を預けないで",
+     "荷物を預けずに",
+     "にもつをあずけないで",
+     "にもつをあずけずに",
+     "荷物をあずけないで",
+     "荷物をあずけずに"
+    ],
+    "translation": "이번에는 짐을 맡기지 않고 기내에 가지고 들어갈 생각이다."
+   }
+  ],
+  "compose": {
+   "prompt": "미술관 입구에서 큰 가방 때문에 직원에게 묻는 상황입니다. '荷物を預ける'를 넣어 한 문장을 써 보세요.",
+   "model_answer": "中に入る前に、荷物を預けたほうがいいですか。"
+  }
+ },
+ {
+  "level": "B1",
+  "expression": "払い戻す",
+  "sentences": [
+   {
+    "sentence": "使わなかった切符は駅で___ことができます。",
+    "answer": "払い戻す",
+    "accepted_answers": [
+     "払い戻す",
+     "返金する",
+     "へんきんする",
+     "払いもどす"
+    ],
+    "translation": "사용하지 않은 표는 역에서 환불할 수 있습니다."
+   },
+   {
+    "sentence": "この割引チケットは___。",
+    "answer": "払い戻せません",
+    "accepted_answers": [
+     "払い戻せません",
+     "払い戻せない",
+     "払い戻しできません",
+     "払い戻すことができません",
+     "返金できません",
+     "へんきんできません",
+     "はらいもどせません",
+     "はらいもどせない",
+     "はらいもどしできません",
+     "はらいもどすことができません",
+     "払いもどせません",
+     "払いもどせない",
+     "払いもどしできません",
+     "払いもどすことができません"
+    ],
+    "translation": "이 할인 티켓은 환불할 수 없습니다."
+   },
+   {
+    "sentence": "電車が止まったので、特急料金を___もらった。",
+    "answer": "払い戻して",
+    "accepted_answers": [
+     "払い戻して",
+     "返金して",
+     "へんきんして",
+     "はらいもどして",
+     "払いもどして"
+    ],
+    "translation": "전철이 멈춰서 특급 요금을 환불받았다."
+   },
+   {
+    "sentence": "切符を___場合は、手数料が三百円かかります。",
+    "answer": "払い戻す",
+    "accepted_answers": [
+     "払い戻す",
+     "払いもどす"
+    ],
+    "translation": "표를 환불할 경우 수수료가 300엔 듭니다."
+   },
+   {
+    "sentence": "予定が変わって、指定席の券を___。",
+    "answer": "払い戻した",
+    "accepted_answers": [
+     "払い戻した",
+     "払い戻しました",
+     "はらいもどした",
+     "はらいもどしました",
+     "払いもどした",
+     "払いもどしました"
+    ],
+    "translation": "일정이 바뀌어서 지정석 표를 환불했다."
+   },
+   {
+    "sentence": "コンサートが中止になれば、代金は全部___か。",
+    "answer": "払い戻されます",
+    "accepted_answers": [
+     "払い戻されます",
+     "払い戻します",
+     "返金されます",
+     "へんきんされます",
+     "返金します",
+     "へんきんします",
+     "はらいもどされます",
+     "はらいもどします",
+     "払いもどされます",
+     "払いもどします"
+    ],
+    "translation": "콘서트가 취소되면 대금은 전부 환불되나요?"
+   }
+  ],
+  "compose": {
+   "prompt": "비행기가 취소되어 항공사 창구에 간 상황입니다. '払い戻す'를 넣어 한 문장을 써 보세요.",
+   "model_answer": "乗れなかった便の料金を払い戻してください。"
+  }
+ },
+ {
+  "level": "B1",
+  "expression": "見どころ",
+  "sentences": [
+   {
+    "sentence": "この町の___を教えてください。",
+    "answer": "見どころ",
+    "accepted_answers": [
+     "見どころ",
+     "見所",
+     "名所",
+     "めいしょ"
+    ],
+    "translation": "이 동네의 볼거리를 알려 주세요."
+   },
+   {
+    "sentence": "___が多くて、一日では回りきれない。",
+    "answer": "見どころ",
+    "accepted_answers": [
+     "見どころ",
+     "見所",
+     "名所",
+     "めいしょ"
+    ],
+    "translation": "볼거리가 많아서 하루로는 다 돌아볼 수 없다."
+   },
+   {
+    "sentence": "この祭りの一番の___は、夜の花火だ。",
+    "answer": "見どころ",
+    "accepted_answers": [
+     "見どころ",
+     "見所",
+     "ハイライト"
+    ],
+    "translation": "이 축제의 가장 큰 볼거리는 밤에 하는 불꽃놀이다."
+   },
+   {
+    "sentence": "古い城のほかに、どんな___がありますか。",
+    "answer": "見どころ",
+    "accepted_answers": [
+     "見どころ",
+     "見所",
+     "名所",
+     "めいしょ"
+    ],
+    "translation": "오래된 성 외에 어떤 볼거리가 있나요?"
+   },
+   {
+    "sentence": "この庭の___は、秋に赤くなる木々です。",
+    "answer": "見どころ",
+    "accepted_answers": [
+     "見どころ",
+     "見所"
+    ],
+    "translation": "이 정원의 볼거리는 가을에 붉어지는 나무들입니다."
+   },
+   {
+    "sentence": "今日の試合は___がたくさんあって、面白かった。",
+    "answer": "見どころ",
+    "accepted_answers": [
+     "見どころ",
+     "見所"
+    ],
+    "translation": "오늘 경기는 볼거리가 많아서 재미있었다."
+   }
+  ],
+  "compose": {
+   "prompt": "외국인 친구에게 경주를 소개하는 상황입니다. '見どころ'를 넣어 한 문장을 써 보세요.",
+   "model_answer": "慶州の見どころは古いお寺とお城の跡です。"
+  }
+ },
+ {
+  "level": "B1",
+  "expression": "贅沢",
+  "sentences": [
+   {
+    "sentence": "海が見える部屋に泊まるなんて、___ですね。",
+    "answer": "贅沢",
+    "accepted_answers": [
+     "贅沢"
+    ],
+    "translation": "바다가 보이는 방에 묵다니 사치스럽네요."
+   },
+   {
+    "sentence": "旅行の最後の夜に、___な夕食を楽しんだ。",
+    "answer": "贅沢",
+    "accepted_answers": [
+     "贅沢",
+     "豪華",
+     "ごうか"
+    ],
+    "translation": "여행 마지막 날 밤에 호화로운 저녁 식사를 즐겼다."
+   },
+   {
+    "sentence": "だれもいない温泉に一人で入る、___な時間だった。",
+    "answer": "贅沢",
+    "accepted_answers": [
+     "贅沢"
+    ],
+    "translation": "아무도 없는 온천에 혼자 들어가는 사치스러운 시간이었다."
+   },
+   {
+    "sentence": "たまには___をしてもいいんじゃない？",
+    "answer": "贅沢",
+    "accepted_answers": [
+     "贅沢"
+    ],
+    "translation": "가끔은 사치를 부려도 되지 않아?"
+   },
+   {
+    "sentence": "毎日タクシーで会社に行くのは___だと思う。",
+    "answer": "贅沢",
+    "accepted_answers": [
+     "贅沢"
+    ],
+    "translation": "매일 택시로 회사에 가는 건 사치스럽다고 생각한다."
+   },
+   {
+    "sentence": "彼女は給料が高いのに、___な生活はしていない。",
+    "answer": "贅沢",
+    "accepted_answers": [
+     "贅沢"
+    ],
+    "translation": "그녀는 월급이 많은데도 사치스러운 생활은 하지 않는다."
+   }
+  ],
+  "compose": {
+   "prompt": "생일에 친구와 좋은 호텔에 가기로 한 상황입니다. '贅沢'를 넣어 한 문장을 써 보세요.",
+   "model_answer": "誕生日だから、少し贅沢なホテルに泊まろう。"
+  }
+ },
+ {
+  "level": "B1",
+  "expression": "席を譲る",
+  "sentences": [
+   {
+    "sentence": "バスでお年寄りに___。",
+    "answer": "席を譲りました",
+    "accepted_answers": [
+     "席を譲りました",
+     "席を譲った",
+     "せきをゆずりました",
+     "せきをゆずった",
+     "席をゆずりました",
+     "席をゆずった"
+    ],
+    "translation": "버스에서 어르신에게 자리를 양보했어요."
+   },
+   {
+    "sentence": "高校生が___くれて、とても助かった。",
+    "answer": "席を譲って",
+    "accepted_answers": [
+     "席を譲って",
+     "せきをゆずって",
+     "席をゆずって"
+    ],
+    "translation": "고등학생이 자리를 양보해 줘서 정말 도움이 됐다."
+   },
+   {
+    "sentence": "体の不自由な方には___。",
+    "answer": "席を譲りましょう",
+    "accepted_answers": [
+     "席を譲りましょう",
+     "席を譲ろう",
+     "お席を譲りましょう",
+     "せきをゆずりましょう",
+     "せきをゆずろう",
+     "おせきをゆずりましょう",
+     "席をゆずりましょう",
+     "席をゆずろう",
+     "お席をゆずりましょう"
+    ],
+    "translation": "몸이 불편하신 분께는 자리를 양보합시다."
+   },
+   {
+    "sentence": "この国では、子どもに___のが普通なんですか。",
+    "answer": "席を譲る",
+    "accepted_answers": [
+     "席を譲る",
+     "席をゆずる"
+    ],
+    "translation": "이 나라에서는 아이에게 자리를 양보하는 게 보통인가요?"
+   },
+   {
+    "sentence": "___としたら、「次で降りますから」と断られた。",
+    "answer": "席を譲ろう",
+    "accepted_answers": [
+     "席を譲ろう",
+     "せきをゆずろう",
+     "席をゆずろう"
+    ],
+    "translation": "자리를 양보하려고 했더니 \"다음에 내리니까요\"라며 사양했다."
+   },
+   {
+    "sentence": "疲れていて___ことを、あとで後悔した。",
+    "answer": "席を譲らなかった",
+    "accepted_answers": [
+     "席を譲らなかった",
+     "席を譲れなかった",
+     "せきをゆずらなかった",
+     "せきをゆずれなかった",
+     "席をゆずらなかった",
+     "席をゆずれなかった"
+    ],
+    "translation": "피곤해서 자리를 양보하지 않은 것을 나중에 후회했다."
+   }
+  ],
+  "compose": {
+   "prompt": "전철에서 임신부가 서 있는 것을 보고 친구에게 말하는 상황입니다. '席を譲る'를 넣어 한 문장을 써 보세요.",
+   "model_answer": "あの人に席を譲ったほうがいいと思う。"
+  }
+ },
+ {
+  "level": "B1",
+  "expression": "通り過ぎる",
+  "sentences": [
+   {
+    "sentence": "話していたら、ホテルの前を___しまった。",
+    "answer": "通り過ぎて",
+    "accepted_answers": [
+     "通り過ぎて",
+     "とおりすぎて",
+     "過ぎて",
+     "すぎて"
+    ],
+    "translation": "이야기하다 보니 호텔 앞을 지나쳐 버렸다."
+   },
+   {
+    "sentence": "この電車は小さい駅を止まらずに___。",
+    "answer": "通り過ぎます",
+    "accepted_answers": [
+     "通り過ぎます",
+     "通り過ぎる",
+     "通過します",
+     "つうかします",
+     "とおりすぎます",
+     "とおりすぎる"
+    ],
+    "translation": "이 전철은 작은 역을 서지 않고 지나쳐요."
+   },
+   {
+    "sentence": "郵便局を___、右に曲がってください。",
+    "answer": "通り過ぎたら",
+    "accepted_answers": [
+     "通り過ぎたら",
+     "通り過ぎると",
+     "通り過ぎて",
+     "過ぎたら",
+     "すぎたら",
+     "とおりすぎたら",
+     "とおりすぎると",
+     "とおりすぎて"
+    ],
+    "translation": "우체국을 지나치면 오른쪽으로 꺾으세요."
+   },
+   {
+    "sentence": "看板が小さいので、店に気づかずに___人が多い。",
+    "answer": "通り過ぎる",
+    "accepted_answers": [
+     "通り過ぎる",
+     "素通りする",
+     "すどおりする"
+    ],
+    "translation": "간판이 작아서 가게를 알아차리지 못하고 지나치는 사람이 많다."
+   },
+   {
+    "sentence": "手を上げたのに、バスは目の前を___いった。",
+    "answer": "通り過ぎて",
+    "accepted_answers": [
+     "通り過ぎて",
+     "とおりすぎて",
+     "過ぎて",
+     "すぎて"
+    ],
+    "translation": "손을 들었는데도 버스는 눈앞을 지나쳐 갔다."
+   },
+   {
+    "sentence": "どうして昨日、あいさつもしないで___の？",
+    "answer": "通り過ぎた",
+    "accepted_answers": [
+     "通り過ぎた",
+     "通り過ぎて行った",
+     "とおりすぎた",
+     "素通りした",
+     "とおりすぎていった",
+     "すどおりした"
+    ],
+    "translation": "어제 왜 인사도 안 하고 지나쳤어?"
+   }
+  ],
+  "compose": {
+   "prompt": "길을 잘못 들어 친구에게 전화하는 상황입니다. '通り過ぎる'를 넣어 한 문장을 써 보세요.",
+   "model_answer": "駅をもう通り過ぎたみたいだから、少し戻るね。"
+  }
+ },
+ {
+  "level": "B1",
+  "expression": "運賃",
+  "sentences": [
+   {
+    "sentence": "バスの___は降りるときに払います。",
+    "answer": "運賃",
+    "accepted_answers": [
+     "運賃",
+     "料金",
+     "りょうきん"
+    ],
+    "translation": "버스 운임은 내릴 때 내요."
+   },
+   {
+    "sentence": "空港までの___はいくらですか。",
+    "answer": "運賃",
+    "accepted_answers": [
+     "運賃",
+     "料金",
+     "りょうきん"
+    ],
+    "translation": "공항까지의 운임은 얼마예요?"
+   },
+   {
+    "sentence": "子どもの___は大人の半額です。",
+    "answer": "運賃",
+    "accepted_answers": [
+     "運賃",
+     "料金",
+     "りょうきん"
+    ],
+    "translation": "어린이 운임은 어른의 절반입니다."
+   },
+   {
+    "sentence": "来月から電車の___が上がるそうだ。",
+    "answer": "運賃",
+    "accepted_answers": [
+     "運賃",
+     "料金",
+     "りょうきん"
+    ],
+    "translation": "다음 달부터 전철 운임이 오른다고 한다."
+   },
+   {
+    "sentence": "___が足りないときは、改札の横の機械で払ってください。",
+    "answer": "運賃",
+    "accepted_answers": [
+     "運賃",
+     "料金",
+     "りょうきん"
+    ],
+    "translation": "운임이 모자랄 때는 개찰구 옆 기계에서 내 주세요."
+   },
+   {
+    "sentence": "新幹線は速いが、___のほかに特急料金がかかる。",
+    "answer": "運賃",
+    "accepted_answers": [
+     "運賃"
+    ],
+    "translation": "신칸센은 빠르지만 운임 외에 특급 요금이 든다."
+   }
+  ],
+  "compose": {
+   "prompt": "버스와 전철 중 무엇을 탈지 정하는 상황입니다. '運賃'을 넣어 한 문장을 써 보세요.",
+   "model_answer": "バスのほうが運賃が安いから、バスで行こう。"
+  }
+ },
+ {
+  "level": "B1",
+  "expression": "快適",
+  "sentences": [
+   {
+    "sentence": "この座席は広くて、とても___です。",
+    "answer": "快適",
+    "accepted_answers": [
+     "快適"
+    ],
+    "translation": "이 좌석은 넓어서 아주 쾌적해요."
+   },
+   {
+    "sentence": "船の中では___に過ごせましたか。",
+    "answer": "快適",
+    "accepted_answers": [
+     "快適"
+    ],
+    "translation": "배 안에서는 쾌적하게 지낼 수 있었나요?"
+   },
+   {
+    "sentence": "冷房のおかげで、夏の旅行も___だった。",
+    "answer": "快適",
+    "accepted_answers": [
+     "快適"
+    ],
+    "translation": "냉방 덕분에 여름 여행도 쾌적했다."
+   },
+   {
+    "sentence": "一人でも___に泊まれる宿を探しています。",
+    "answer": "快適",
+    "accepted_answers": [
+     "快適"
+    ],
+    "translation": "혼자서도 쾌적하게 묵을 수 있는 숙소를 찾고 있어요."
+   },
+   {
+    "sentence": "新しいバスは、前のバスよりずっと___になった。",
+    "answer": "快適",
+    "accepted_answers": [
+     "快適"
+    ],
+    "translation": "새 버스는 예전 버스보다 훨씬 쾌적해졌다."
+   },
+   {
+    "sentence": "部屋を片づけるだけで、毎日の生活が___になりますよ。",
+    "answer": "快適",
+    "accepted_answers": [
+     "快適"
+    ],
+    "translation": "방을 정리하기만 해도 매일의 생활이 쾌적해져요."
+   }
+  ],
+  "compose": {
+   "prompt": "묵은 호텔에 대한 후기를 쓰는 상황입니다. '快適'를 넣어 한 문장을 써 보세요.",
+   "model_answer": "部屋が静かで、三日間快適に過ごせました。"
+  }
+ },
+ {
+  "level": "B1",
+  "expression": "あいにく",
+  "sentences": [
+   {
+    "sentence": "___、その日は部屋がいっぱいです。",
+    "answer": "あいにく",
+    "accepted_answers": [
+     "あいにく",
+     "生憎",
+     "残念ながら",
+     "ざんねんながら"
+    ],
+    "translation": "공교롭게도 그날은 방이 다 찼습니다."
+   },
+   {
+    "sentence": "楽しみにしていた旅行なのに、___の雨だった。",
+    "answer": "あいにく",
+    "accepted_answers": [
+     "あいにく",
+     "生憎"
+    ],
+    "translation": "기대하던 여행인데 공교롭게도 비가 왔다."
+   },
+   {
+    "sentence": "有名な店に行ったが、___休みだった。",
+    "answer": "あいにく",
+    "accepted_answers": [
+     "あいにく",
+     "生憎",
+     "残念ながら",
+     "ざんねんながら",
+     "運悪く",
+     "うんわるく"
+    ],
+    "translation": "유명한 가게에 갔지만 공교롭게도 쉬는 날이었다."
+   },
+   {
+    "sentence": "山の上まで登ったのに、___雲で何も見えなかった。",
+    "answer": "あいにく",
+    "accepted_answers": [
+     "あいにく",
+     "生憎",
+     "残念ながら",
+     "ざんねんながら",
+     "運悪く",
+     "うんわるく"
+    ],
+    "translation": "산 위까지 올라갔는데 공교롭게도 구름 때문에 아무것도 보이지 않았다."
+   },
+   {
+    "sentence": "___田中は今、出かけております。",
+    "answer": "あいにく",
+    "accepted_answers": [
+     "あいにく",
+     "生憎",
+     "残念ながら",
+     "ざんねんながら"
+    ],
+    "translation": "공교롭게도 다나카는 지금 외출 중입니다."
+   },
+   {
+    "sentence": "誘ってくれてありがとう。でも、___明日は予定があるんだ。",
+    "answer": "あいにく",
+    "accepted_answers": [
+     "あいにく",
+     "生憎",
+     "残念ながら",
+     "ざんねんながら"
+    ],
+    "translation": "불러 줘서 고마워. 그런데 공교롭게도 내일은 일정이 있어."
+   }
+  ],
+  "compose": {
+   "prompt": "가게 점원이 손님에게 물건이 다 팔렸다고 말하는 상황입니다. 'あいにく'를 넣어 한 문장을 써 보세요.",
+   "model_answer": "あいにく、その色は売り切れてしまいました。"
+  }
+ },
+ {
+  "level": "B1",
+  "expression": "引き返す",
+  "sentences": [
+   {
+    "sentence": "雪がひどくて、途中で___。",
+    "answer": "引き返しました",
+    "accepted_answers": [
+     "引き返しました",
+     "引き返した",
+     "戻りました",
+     "もどりました",
+     "ひきかえしました",
+     "ひきかえした",
+     "引きかえしました",
+     "引きかえした"
+    ],
+    "translation": "눈이 심해서 도중에 되돌아갔어요."
+   },
+   {
+    "sentence": "この先は行けませんから、___ください。",
+    "answer": "引き返して",
+    "accepted_answers": [
+     "引き返して",
+     "戻って",
+     "もどって",
+     "ひきかえして",
+     "引きかえして"
+    ],
+    "translation": "이 앞으로는 갈 수 없으니 되돌아가 주세요."
+   },
+   {
+    "sentence": "パスポートを忘れたことに気づいて、急いで家に___。",
+    "answer": "引き返した",
+    "accepted_answers": [
+     "引き返した",
+     "引き返しました",
+     "戻った",
+     "もどった",
+     "ひきかえした",
+     "ひきかえしました",
+     "引きかえした",
+     "引きかえしました"
+    ],
+    "translation": "여권을 두고 온 것을 깨닫고 급히 집으로 되돌아갔다."
+   },
+   {
+    "sentence": "暗くなる前に___ほうがいいですよ。",
+    "answer": "引き返した",
+    "accepted_answers": [
+     "引き返した",
+     "引き返す",
+     "戻った",
+     "もどった",
+     "ひきかえした",
+     "ひきかえす",
+     "引きかえした",
+     "引きかえす"
+    ],
+    "translation": "어두워지기 전에 되돌아가는 게 좋아요."
+   },
+   {
+    "sentence": "エンジンの故障で、飛行機は空港に___ことになった。",
+    "answer": "引き返す",
+    "accepted_answers": [
+     "引き返す",
+     "戻る",
+     "もどる",
+     "引きかえす"
+    ],
+    "translation": "엔진 고장으로 비행기는 공항으로 되돌아가게 됐다."
+   },
+   {
+    "sentence": "ここまで来たら、もう___。",
+    "answer": "引き返せない",
+    "accepted_answers": [
+     "引き返せない",
+     "引き返せません",
+     "戻れない",
+     "もどれない",
+     "ひきかえせない",
+     "ひきかえせません",
+     "引きかえせない",
+     "引きかえせません"
+    ],
+    "translation": "여기까지 왔으면 이제 되돌아갈 수 없다."
+   }
+  ],
+  "compose": {
+   "prompt": "등산 중에 비가 내리기 시작한 상황입니다. '引き返す'를 넣어 한 문장을 써 보세요.",
+   "model_answer": "雨が強くなってきたから、ここで引き返そう。"
+  }
+ },
+ {
+  "level": "B1",
+  "expression": "欠航になる",
+  "sentences": [
+   {
+    "sentence": "台風で飛行機が___。",
+    "answer": "欠航になりました",
+    "accepted_answers": [
+     "欠航になりました",
+     "欠航になった",
+     "欠航しました",
+     "けっこうしました",
+     "けっこうになりました",
+     "けっこうになった"
+    ],
+    "translation": "태풍으로 비행기가 결항됐어요."
+   },
+   {
+    "sentence": "風が強いので、午後の船は___そうです。",
+    "answer": "欠航になる",
+    "accepted_answers": [
+     "欠航になる",
+     "欠航する",
+     "けっこうする"
+    ],
+    "translation": "바람이 강해서 오후 배는 결항된다고 해요."
+   },
+   {
+    "sentence": "もし___、もう一泊するつもりです。",
+    "answer": "欠航になったら",
+    "accepted_answers": [
+     "欠航になったら",
+     "欠航になれば",
+     "欠航したら",
+     "けっこうしたら",
+     "けっこうになったら",
+     "けっこうになれば"
+    ],
+    "translation": "만약 결항되면 하룻밤 더 묵을 생각이에요."
+   },
+   {
+    "sentence": "帰りの便が___、空港で一晩過ごした。",
+    "answer": "欠航になって",
+    "accepted_answers": [
+     "欠航になって",
+     "欠航して",
+     "けっこうして",
+     "けっこうになって"
+    ],
+    "translation": "돌아가는 편이 결항돼서 공항에서 하룻밤을 보냈다."
+   },
+   {
+    "sentence": "___便の切符は、無料で変更できます。",
+    "answer": "欠航になった",
+    "accepted_answers": [
+     "欠航になった",
+     "欠航した",
+     "けっこうした",
+     "けっこうになった"
+    ],
+    "translation": "결항된 편의 표는 무료로 변경할 수 있습니다."
+   },
+   {
+    "sentence": "明日の便が___かどうか、いつ分かりますか。",
+    "answer": "欠航になる",
+    "accepted_answers": [
+     "欠航になる",
+     "欠航する",
+     "けっこうする"
+    ],
+    "translation": "내일 편이 결항되는지 언제 알 수 있나요?"
+   }
+  ],
+  "compose": {
+   "prompt": "섬에서 하루 늦게 돌아온 이유를 회사에 설명하는 상황입니다. '欠航になる'를 넣어 한 문장을 써 보세요.",
+   "model_answer": "船が欠航になったため、昨日帰れませんでした。"
+  }
+ },
+ {
+  "level": "B1",
+  "expression": "名物",
+  "sentences": [
+   {
+    "sentence": "この町の___は何ですか。",
+    "answer": "名物",
+    "accepted_answers": [
+     "名物",
+     "名産",
+     "めいさん"
+    ],
+    "translation": "이 고장의 명물은 뭐예요?"
+   },
+   {
+    "sentence": "広島の___といえば、お好み焼きだ。",
+    "answer": "名物",
+    "accepted_answers": [
+     "名物"
+    ],
+    "translation": "히로시마의 명물이라고 하면 오코노미야키다."
+   },
+   {
+    "sentence": "駅の近くで、この土地の___を食べました。",
+    "answer": "名物",
+    "accepted_answers": [
+     "名物"
+    ],
+    "translation": "역 근처에서 이 지역의 명물을 먹었어요."
+   },
+   {
+    "sentence": "___だと聞いて並んだが、味は普通だった。",
+    "answer": "名物",
+    "accepted_answers": [
+     "名物"
+    ],
+    "translation": "명물이라고 해서 줄을 섰는데 맛은 평범했다."
+   },
+   {
+    "sentence": "お土産には、___の甘いお菓子がおすすめです。",
+    "answer": "名物",
+    "accepted_answers": [
+     "名物"
+    ],
+    "translation": "여행 선물로는 명물인 달콤한 과자를 추천해요."
+   },
+   {
+    "sentence": "あの元気なおばあさんは、今では町の___になっている。",
+    "answer": "名物",
+    "accepted_answers": [
+     "名物"
+    ],
+    "translation": "저 기운 넘치는 할머니는 이제 동네의 명물이 되었다."
+   }
+  ],
+  "compose": {
+   "prompt": "부산에 처음 온 친구에게 먹을 것을 추천하는 상황입니다. '名物'를 넣어 한 문장을 써 보세요.",
+   "model_answer": "プサンの名物のデジクッパを食べてみて。"
+  }
+ },
+ {
+  "level": "B1",
+  "expression": "はぐれる",
+  "sentences": [
+   {
+    "sentence": "人が多いから、___ように手をつなごう。",
+    "answer": "はぐれない",
+    "accepted_answers": [
+     "はぐれない",
+     "離れない",
+     "はなれない",
+     "迷子にならない",
+     "まいごにならない"
+    ],
+    "translation": "사람이 많으니까 서로 놓치지 않게 손을 잡자."
+   },
+   {
+    "sentence": "祭りで友だちと___しまった。",
+    "answer": "はぐれて",
+    "accepted_answers": [
+     "はぐれて"
+    ],
+    "translation": "축제에서 일행인 친구를 놓쳐 버렸다."
+   },
+   {
+    "sentence": "もし___、駅の改札で会いましょう。",
+    "answer": "はぐれたら",
+    "accepted_answers": [
+     "はぐれたら",
+     "迷子になったら",
+     "まいごになったら"
+    ],
+    "translation": "혹시 서로 놓치면 역 개찰구에서 만나요."
+   },
+   {
+    "sentence": "母親と___子どもが、交番で泣いていた。",
+    "answer": "はぐれた",
+    "accepted_answers": [
+     "はぐれた"
+    ],
+    "translation": "엄마를 놓친 아이가 파출소에서 울고 있었다."
+   },
+   {
+    "sentence": "市場で一人だけ___、三十分もみんなを探した。",
+    "answer": "はぐれて",
+    "accepted_answers": [
+     "はぐれて",
+     "迷子になって",
+     "まいごになって"
+    ],
+    "translation": "시장에서 혼자만 일행을 놓쳐서 30분이나 모두를 찾아다녔다."
+   },
+   {
+    "sentence": "登山中にグループから___場合は、動かずに待ってください。",
+    "answer": "はぐれた",
+    "accepted_answers": [
+     "はぐれた",
+     "離れた",
+     "はなれた"
+    ],
+    "translation": "등산 중에 일행을 놓친 경우에는 움직이지 말고 기다리세요."
+   }
+  ],
+  "compose": {
+   "prompt": "놀이공원에서 일행을 찾지 못해 전화하는 상황입니다. 'はぐれる'를 넣어 한 문장을 써 보세요.",
+   "model_answer": "みんなとはぐれたみたいだけど、今どこにいる？"
+  }
+ },
+ {
+  "level": "B1",
+  "expression": "蒸し暑い",
+  "sentences": [
+   {
+    "sentence": "日本の夏は___ので、水をたくさん飲んでください。",
+    "answer": "蒸し暑い",
+    "accepted_answers": [
+     "蒸し暑い"
+    ],
+    "translation": "일본의 여름은 무더우니까 물을 많이 드세요."
+   },
+   {
+    "sentence": "昨夜は___、よく眠れませんでした。",
+    "answer": "蒸し暑くて",
+    "accepted_answers": [
+     "蒸し暑くて",
+     "むしあつくて"
+    ],
+    "translation": "어젯밤에는 무더워서 잘 못 잤어요."
+   },
+   {
+    "sentence": "雨がやんだら、急に___なった。",
+    "answer": "蒸し暑く",
+    "accepted_answers": [
+     "蒸し暑く",
+     "むしあつく"
+    ],
+    "translation": "비가 그치자 갑자기 무더워졌다."
+   },
+   {
+    "sentence": "地下鉄のホームは風がなくて___ですね。",
+    "answer": "蒸し暑い",
+    "accepted_answers": [
+     "蒸し暑い"
+    ],
+    "translation": "지하철 승강장은 바람이 없어서 무덥네요."
+   },
+   {
+    "sentence": "バンコクは十一月でも___ですか。",
+    "answer": "蒸し暑かった",
+    "accepted_answers": [
+     "蒸し暑かった",
+     "蒸し暑い",
+     "むしあつかった",
+     "むしあつい"
+    ],
+    "translation": "방콕은 11월에도 무더웠어요?"
+   },
+   {
+    "sentence": "こんなに___日は、どこにも出かけたくない。",
+    "answer": "蒸し暑い",
+    "accepted_answers": [
+     "蒸し暑い"
+    ],
+    "translation": "이렇게 무더운 날에는 아무 데도 나가고 싶지 않다."
+   }
+  ],
+  "compose": {
+   "prompt": "8월에 도쿄에 오는 친구에게 날씨를 알려 주는 상황입니다. '蒸し暑い'를 넣어 한 문장을 써 보세요.",
+   "model_answer": "八月の東京は蒸し暑いから、薄い服を持ってきて。"
+  }
+ },
+ {
+  "level": "B1",
+  "expression": "時間をつぶす",
+  "sentences": [
+   {
+    "sentence": "電車が来るまで、喫茶店で___。",
+    "answer": "時間をつぶした",
+    "accepted_answers": [
+     "時間をつぶした",
+     "時間をつぶしました",
+     "じかんをつぶした",
+     "じかんをつぶしました",
+     "時間を潰した",
+     "時間を潰しました",
+     "暇をつぶした",
+     "暇をつぶしました",
+     "暇を潰した",
+     "暇を潰しました",
+     "ひまをつぶした",
+     "ひまをつぶしました"
+    ],
+    "translation": "전철이 올 때까지 찻집에서 시간을 때웠다."
+   },
+   {
+    "sentence": "本屋は___のにちょうどいい。",
+    "answer": "時間をつぶす",
+    "accepted_answers": [
+     "時間をつぶす",
+     "時間を潰す",
+     "暇をつぶす",
+     "暇を潰す",
+     "ひまをつぶす"
+    ],
+    "translation": "서점은 시간을 때우기에 딱 좋다."
+   },
+   {
+    "sentence": "空港で___場所を知っていますか。",
+    "answer": "時間をつぶせる",
+    "accepted_answers": [
+     "時間をつぶせる",
+     "時間をつぶす",
+     "じかんをつぶせる",
+     "じかんをつぶす",
+     "時間を潰せる",
+     "時間を潰す",
+     "暇をつぶせる",
+     "暇をつぶす",
+     "暇を潰せる",
+     "暇を潰す",
+     "ひまをつぶせる",
+     "ひまをつぶす"
+    ],
+    "translation": "공항에서 시간을 때울 수 있는 곳을 알아요?"
+   },
+   {
+    "sentence": "早く着きすぎたので、駅の周りを歩いて___。",
+    "answer": "時間をつぶそう",
+    "accepted_answers": [
+     "時間をつぶそう",
+     "時間をつぶしましょう",
+     "じかんをつぶそう",
+     "じかんをつぶしましょう",
+     "時間を潰そう",
+     "時間を潰しましょう",
+     "暇をつぶそう",
+     "暇をつぶしましょう",
+     "暇を潰そう",
+     "暇を潰しましょう",
+     "ひまをつぶそう",
+     "ひまをつぶしましょう"
+    ],
+    "translation": "너무 일찍 도착했으니 역 주변을 걸으며 시간을 때우자."
+   },
+   {
+    "sentence": "次の船まで三時間もあるけど、どうやって___？",
+    "answer": "時間をつぶす",
+    "accepted_answers": [
+     "時間をつぶす",
+     "時間をつぶそうか",
+     "じかんをつぶそうか",
+     "時間を潰す",
+     "時間を潰そうか",
+     "暇をつぶす",
+     "暇をつぶそうか",
+     "暇を潰す",
+     "暇を潰そうか",
+     "ひまをつぶす",
+     "ひまをつぶそうか"
+    ],
+    "translation": "다음 배까지 세 시간이나 있는데 어떻게 시간을 때울까?"
+   },
+   {
+    "sentence": "病院ではいつもスマホのゲームで___います。",
+    "answer": "時間をつぶして",
+    "accepted_answers": [
+     "時間をつぶして",
+     "じかんをつぶして",
+     "時間を潰して",
+     "暇をつぶして",
+     "暇を潰して",
+     "ひまをつぶして"
+    ],
+    "translation": "병원에서는 항상 스마트폰 게임으로 시간을 때우고 있어요."
+   }
+  ],
+  "compose": {
+   "prompt": "체크인 시간보다 일찍 호텔에 도착한 상황입니다. '時間をつぶす'를 넣어 한 문장을 써 보세요.",
+   "model_answer": "三時まで近くのカフェで時間をつぶしませんか。"
+  }
+ },
+ {
+  "level": "B1",
+  "expression": "終電",
+  "sentences": [
+   {
+    "sentence": "___は何時ですか。",
+    "answer": "終電",
+    "accepted_answers": [
+     "終電",
+     "最終電車",
+     "さいしゅうでんしゃ",
+     "最後の電車",
+     "さいごのでんしゃ"
+    ],
+    "translation": "막차는 몇 시예요?"
+   },
+   {
+    "sentence": "___に間に合わなくて、タクシーで帰った。",
+    "answer": "終電",
+    "accepted_answers": [
+     "終電",
+     "最終電車",
+     "さいしゅうでんしゃ",
+     "最後の電車",
+     "さいごのでんしゃ"
+    ],
+    "translation": "막차 시간에 못 맞춰서 택시로 돌아갔다."
+   },
+   {
+    "sentence": "もう遅いから、___がなくなる前に帰ろう。",
+    "answer": "終電",
+    "accepted_answers": [
+     "終電",
+     "最終電車",
+     "さいしゅうでんしゃ",
+     "最後の電車",
+     "さいごのでんしゃ"
+    ],
+    "translation": "벌써 늦었으니까 막차가 끊기기 전에 돌아가자."
+   },
+   {
+    "sentence": "週末の___は平日より早いので、注意してください。",
+    "answer": "終電",
+    "accepted_answers": [
+     "終電",
+     "最終電車",
+     "さいしゅうでんしゃ",
+     "最後の電車",
+     "さいごのでんしゃ"
+    ],
+    "translation": "주말 막차는 평일보다 이르니 주의하세요."
+   },
+   {
+    "sentence": "___を逃した人たちが、駅前でタクシーを待っている。",
+    "answer": "終電",
+    "accepted_answers": [
+     "終電",
+     "最終電車",
+     "さいしゅうでんしゃ",
+     "最後の電車",
+     "さいごのでんしゃ"
+    ],
+    "translation": "막차를 놓친 사람들이 역 앞에서 택시를 기다리고 있다."
+   },
+   {
+    "sentence": "話が楽しくて、___の時間をすっかり忘れていました。",
+    "answer": "終電",
+    "accepted_answers": [
+     "終電",
+     "最終電車",
+     "さいしゅうでんしゃ",
+     "最後の電車",
+     "さいごのでんしゃ"
+    ],
+    "translation": "이야기가 즐거워서 막차 시간을 까맣게 잊고 있었어요."
+   }
+  ],
+  "compose": {
+   "prompt": "술자리에서 먼저 일어나는 상황입니다. '終電'을 넣어 한 문장을 써 보세요.",
+   "model_answer": "終電の時間なので、お先に失礼します。"
+  }
+ },
+ {
+  "level": "B1",
+  "expression": "立ち寄る",
+  "sentences": [
+   {
+    "sentence": "帰りに市場に___、果物を買った。",
+    "answer": "立ち寄って",
+    "accepted_answers": [
+     "立ち寄って",
+     "寄って",
+     "よって",
+     "たちよって"
+    ],
+    "translation": "돌아오는 길에 시장에 들러 과일을 샀다."
+   },
+   {
+    "sentence": "京都に来たら、ぜひ私の店に___ください。",
+    "answer": "立ち寄って",
+    "accepted_answers": [
+     "立ち寄って",
+     "寄って",
+     "よって",
+     "たちよって"
+    ],
+    "translation": "교토에 오시면 꼭 저희 가게에 들러 주세요."
+   },
+   {
+    "sentence": "このバスは途中で湖に___予定です。",
+    "answer": "立ち寄る",
+    "accepted_answers": [
+     "立ち寄る",
+     "寄る",
+     "よる"
+    ],
+    "translation": "이 버스는 도중에 호수에 들를 예정입니다."
+   },
+   {
+    "sentence": "ホテルに戻る前に、どこか___所はありますか。",
+    "answer": "立ち寄りたい",
+    "accepted_answers": [
+     "立ち寄りたい",
+     "寄りたい",
+     "よりたい",
+     "たちよりたい"
+    ],
+    "translation": "호텔로 돌아가기 전에 어디 들르고 싶은 곳 있어요?"
+   },
+   {
+    "sentence": "昨日___カフェに、傘を忘れたかもしれない。",
+    "answer": "立ち寄った",
+    "accepted_answers": [
+     "立ち寄った",
+     "寄った",
+     "よった",
+     "たちよった"
+    ],
+    "translation": "어제 들른 카페에 우산을 두고 왔을지도 모른다."
+   },
+   {
+    "sentence": "仕事の帰りに本屋に___のが、私の楽しみです。",
+    "answer": "立ち寄る",
+    "accepted_answers": [
+     "立ち寄る",
+     "寄る",
+     "よる"
+    ],
+    "translation": "퇴근길에 서점에 들르는 것이 제 낙이에요."
+   }
+  ],
+  "compose": {
+   "prompt": "운전해서 여행을 가다가 휴게소를 본 상황입니다. '立ち寄る'를 넣어 한 문장을 써 보세요.",
+   "model_answer": "あの店に立ち寄って、少し休みましょう。"
+  }
+ },
+ {
+  "level": "B1",
+  "expression": "乗り物に酔う",
+  "sentences": [
+   {
+    "sentence": "私はすぐ___ので、いつも薬を持っています。",
+    "answer": "乗り物に酔う",
+    "accepted_answers": [
+     "乗り物に酔う",
+     "乗り物酔いする",
+     "車酔いする",
+     "のりものよいする",
+     "くるまよいする",
+     "車に酔う",
+     "乗り物酔いをする",
+     "車酔いをする",
+     "くるまによう",
+     "のりものよいをする",
+     "くるまよいをする"
+    ],
+    "translation": "저는 금방 차멀미를 해서 늘 약을 가지고 다녀요."
+   },
+   {
+    "sentence": "___ように、バスの前の席に座った。",
+    "answer": "乗り物に酔わない",
+    "accepted_answers": [
+     "乗り物に酔わない",
+     "乗り物酔いしない",
+     "車酔いしない",
+     "のりものによわない",
+     "のりものよいしない",
+     "くるまよいしない",
+     "車に酔わない",
+     "くるまによわない",
+     "乗り物酔いをしない",
+     "車酔いをしない",
+     "酔わない",
+     "のりものよいをしない",
+     "くるまよいをしない",
+     "よわない"
+    ],
+    "translation": "차멀미를 하지 않으려고 버스 앞자리에 앉았다."
+   },
+   {
+    "sentence": "___ときは、遠くの景色を見るといい。",
+    "answer": "乗り物に酔った",
+    "accepted_answers": [
+     "乗り物に酔った",
+     "乗り物酔いした",
+     "車酔いした",
+     "のりものによった",
+     "のりものよいした",
+     "くるまよいした",
+     "車に酔った",
+     "くるまによった",
+     "乗り物酔いをした",
+     "車酔いをした",
+     "のりものよいをした",
+     "くるまよいをした"
+    ],
+    "translation": "차멀미를 할 때는 먼 경치를 보는 게 좋다."
+   },
+   {
+    "sentence": "子どものころは、よく___ものだ。",
+    "answer": "乗り物に酔った",
+    "accepted_answers": [
+     "乗り物に酔った",
+     "乗り物酔いした",
+     "車酔いした",
+     "のりものによった",
+     "のりものよいした",
+     "くるまよいした",
+     "車に酔った",
+     "くるまによった",
+     "乗り物酔いをした",
+     "車酔いをした",
+     "のりものよいをした",
+     "くるまよいをした"
+    ],
+    "translation": "어릴 때는 자주 차멀미를 하곤 했다."
+   },
+   {
+    "sentence": "山道が続いて、とうとう___しまった。",
+    "answer": "乗り物に酔って",
+    "accepted_answers": [
+     "乗り物に酔って",
+     "乗り物酔いして",
+     "車酔いして",
+     "のりものによって",
+     "のりものよいして",
+     "くるまよいして",
+     "車に酔って",
+     "くるまによって",
+     "乗り物酔いをして",
+     "車酔いをして",
+     "酔って",
+     "のりものよいをして",
+     "くるまよいをして",
+     "よって"
+    ],
+    "translation": "산길이 계속돼서 결국 차멀미를 하고 말았다."
+   },
+   {
+    "sentence": "___方は、早めに教えてください。",
+    "answer": "乗り物に酔いやすい",
+    "accepted_answers": [
+     "乗り物に酔いやすい",
+     "乗り物酔いしやすい",
+     "車酔いしやすい",
+     "のりものによいやすい",
+     "のりものよいしやすい",
+     "くるまよいしやすい",
+     "車に酔いやすい",
+     "くるまによいやすい"
+    ],
+    "translation": "차멀미를 자주 하시는 분은 미리 알려 주세요."
+   }
+  ],
+  "compose": {
+   "prompt": "배를 타기 전에 약국에 간 상황입니다. '乗り物に酔う'를 넣어 한 문장을 써 보세요.",
+   "model_answer": "乗り物に酔いやすいんですが、いい薬はありますか。"
+  }
+ },
+ {
+  "level": "B1",
+  "expression": "定休日",
+  "sentences": [
+   {
+    "sentence": "あの店は水曜日が___です。",
+    "answer": "定休日",
+    "accepted_answers": [
+     "定休日",
+     "休業日",
+     "きゅうぎょうび",
+     "休み",
+     "やすみ"
+    ],
+    "translation": "저 가게는 수요일이 정기 휴일이에요."
+   },
+   {
+    "sentence": "このレストランの___はいつですか。",
+    "answer": "定休日",
+    "accepted_answers": [
+     "定休日",
+     "休業日",
+     "きゅうぎょうび",
+     "休み",
+     "やすみ"
+    ],
+    "translation": "이 레스토랑의 정기 휴일은 언제예요?"
+   },
+   {
+    "sentence": "___を調べないで行ったら、店が閉まっていた。",
+    "answer": "定休日",
+    "accepted_answers": [
+     "定休日",
+     "休業日",
+     "きゅうぎょうび"
+    ],
+    "translation": "정기 휴일을 알아보지 않고 갔더니 가게가 닫혀 있었다."
+   },
+   {
+    "sentence": "月曜は___なので、市場には人がほとんどいない。",
+    "answer": "定休日",
+    "accepted_answers": [
+     "定休日",
+     "休業日",
+     "きゅうぎょうび",
+     "休み",
+     "やすみ"
+    ],
+    "translation": "월요일은 정기 휴일이라서 시장에는 사람이 거의 없다."
+   },
+   {
+    "sentence": "祝日のため、今週は___を火曜日に変更します。",
+    "answer": "定休日",
+    "accepted_answers": [
+     "定休日",
+     "休業日",
+     "きゅうぎょうび"
+    ],
+    "translation": "공휴일이라서 이번 주는 정기 휴일을 화요일로 변경합니다."
+   },
+   {
+    "sentence": "父はパン屋の___にしか、ゆっくり休めない。",
+    "answer": "定休日",
+    "accepted_answers": [
+     "定休日",
+     "休業日",
+     "きゅうぎょうび"
+    ],
+    "translation": "아버지는 빵집 정기 휴일에만 느긋하게 쉴 수 있다."
+   }
+  ],
+  "compose": {
+   "prompt": "가고 싶던 식당이 닫혀 있는 것을 본 상황입니다. '定休日'를 넣어 한 문장을 써 보세요.",
+   "model_answer": "今日は定休日だから、別の店を探そう。"
+  }
+ },
+ {
+  "level": "B1",
+  "expression": "騒がしい",
+  "sentences": [
+   {
+    "sentence": "隣の部屋が___、眠れなかった。",
+    "answer": "騒がしくて",
+    "accepted_answers": [
+     "騒がしくて",
+     "うるさくて",
+     "さわがしくて"
+    ],
+    "translation": "옆방이 떠들썩해서 잠을 못 잤다."
+   },
+   {
+    "sentence": "外が___けど、何かあったの？",
+    "answer": "騒がしい",
+    "accepted_answers": [
+     "騒がしい",
+     "うるさい"
+    ],
+    "translation": "밖이 떠들썩한데 무슨 일 있었어?"
+   },
+   {
+    "sentence": "学生の団体が乗ってきて、車内が急に___なった。",
+    "answer": "騒がしく",
+    "accepted_answers": [
+     "騒がしく",
+     "うるさく",
+     "さわがしく",
+     "にぎやかに",
+     "賑やかに"
+    ],
+    "translation": "학생 단체가 타자 차 안이 갑자기 떠들썩해졌다."
+   },
+   {
+    "sentence": "この店は___ですから、別の所で話しませんか。",
+    "answer": "騒がしい",
+    "accepted_answers": [
+     "騒がしい",
+     "うるさい"
+    ],
+    "translation": "이 가게는 떠들썩하니까 다른 데서 이야기하지 않을래요?"
+   },
+   {
+    "sentence": "___町を離れて、静かな島で休みたい。",
+    "answer": "騒がしい",
+    "accepted_answers": [
+     "騒がしい",
+     "うるさい"
+    ],
+    "translation": "떠들썩한 도시를 떠나 조용한 섬에서 쉬고 싶다."
+   },
+   {
+    "sentence": "朝の教室はいつも___が、今日は静かだ。",
+    "answer": "騒がしい",
+    "accepted_answers": [
+     "騒がしい",
+     "うるさい",
+     "にぎやかだ"
+    ],
+    "translation": "아침 교실은 늘 떠들썩한데 오늘은 조용하다."
+   }
+  ],
+  "compose": {
+   "prompt": "호텔 프런트에 전화해 옆방 일을 말하는 상황입니다. '騒がしい'를 넣어 한 문장을 써 보세요.",
+   "model_answer": "隣の部屋が騒がしいので、注意してもらえますか。"
+  }
+ },
+ {
+  "level": "B1",
+  "expression": "財布をすられる",
+  "sentences": [
+   {
+    "sentence": "電車の中で___。",
+    "answer": "財布をすられました",
+    "accepted_answers": [
+     "財布をすられました",
+     "財布をすられた",
+     "さいふをすられました",
+     "さいふをすられた",
+     "財布を盗まれました",
+     "財布を盗まれた",
+     "さいふをぬすまれました",
+     "さいふをぬすまれた"
+    ],
+    "translation": "전철 안에서 지갑을 소매치기당했어요."
+   },
+   {
+    "sentence": "___ように、かばんを前に持ってください。",
+    "answer": "財布をすられない",
+    "accepted_answers": [
+     "財布をすられない",
+     "さいふをすられない",
+     "財布を盗まれない",
+     "さいふをぬすまれない"
+    ],
+    "translation": "지갑을 소매치기당하지 않도록 가방을 앞으로 드세요."
+   },
+   {
+    "sentence": "旅行中に___ことがありますか。",
+    "answer": "財布をすられた",
+    "accepted_answers": [
+     "財布をすられた",
+     "さいふをすられた",
+     "財布を盗まれた",
+     "さいふをぬすまれた"
+    ],
+    "translation": "여행 중에 지갑을 소매치기당한 적이 있어요?"
+   },
+   {
+    "sentence": "市場で___、警察に行きました。",
+    "answer": "財布をすられて",
+    "accepted_answers": [
+     "財布をすられて",
+     "さいふをすられて",
+     "財布を盗まれて",
+     "さいふをぬすまれて"
+    ],
+    "translation": "시장에서 지갑을 소매치기당해서 경찰서에 갔어요."
+   },
+   {
+    "sentence": "もし___、すぐカード会社に電話しよう。",
+    "answer": "財布をすられたら",
+    "accepted_answers": [
+     "財布をすられたら",
+     "さいふをすられたら",
+     "財布を盗まれたら",
+     "さいふをぬすまれたら"
+    ],
+    "translation": "만약 지갑을 소매치기당하면 바로 카드 회사에 전화하자."
+   },
+   {
+    "sentence": "___ことに、ホテルに着くまで気づかなかった。",
+    "answer": "財布をすられた",
+    "accepted_answers": [
+     "財布をすられた",
+     "さいふをすられた",
+     "財布を盗まれた",
+     "さいふをぬすまれた"
+    ],
+    "translation": "지갑을 소매치기당한 것을 호텔에 도착할 때까지 알아차리지 못했다."
+   }
+  ],
+  "compose": {
+   "prompt": "여행지에서 친구에게 돈을 빌리는 상황입니다. '財布をすられる'를 넣어 한 문장을 써 보세요.",
+   "model_answer": "駅で財布をすられたから、少しお金を貸してくれない？"
+  }
+ },
+ {
+  "level": "B1",
+  "expression": "あちこち",
+  "sentences": [
+   {
+    "sentence": "一日中___歩いて、足が痛い。",
+    "answer": "あちこち",
+    "accepted_answers": [
+     "あちこち",
+     "あちらこちら",
+     "あっちこっち"
+    ],
+    "translation": "하루 종일 여기저기 걸어 다녀서 다리가 아프다."
+   },
+   {
+    "sentence": "町の___で桜が咲き始めました。",
+    "answer": "あちこち",
+    "accepted_answers": [
+     "あちこち",
+     "あちらこちら",
+     "あっちこっち"
+    ],
+    "translation": "마을 여기저기에서 벚꽃이 피기 시작했어요."
+   },
+   {
+    "sentence": "財布を___探したが、見つからなかった。",
+    "answer": "あちこち",
+    "accepted_answers": [
+     "あちこち",
+     "あちらこちら",
+     "あっちこっち"
+    ],
+    "translation": "지갑을 여기저기 찾아봤지만 찾지 못했다."
+   },
+   {
+    "sentence": "若いころは、日本の___を旅行したものです。",
+    "answer": "あちこち",
+    "accepted_answers": [
+     "あちこち",
+     "あちらこちら",
+     "あっちこっち"
+    ],
+    "translation": "젊었을 때는 일본 여기저기를 여행하곤 했어요."
+   },
+   {
+    "sentence": "昨日は___の店を見て回ったけど、何も買わなかったよ。",
+    "answer": "あちこち",
+    "accepted_answers": [
+     "あちこち",
+     "あちらこちら",
+     "あっちこっち"
+    ],
+    "translation": "어제는 여기저기 가게를 둘러봤지만 아무것도 안 샀어."
+   },
+   {
+    "sentence": "転んだせいで、体の___が痛いんです。",
+    "answer": "あちこち",
+    "accepted_answers": [
+     "あちこち",
+     "あちらこちら",
+     "あっちこっち"
+    ],
+    "translation": "넘어진 탓에 몸 여기저기가 아파요."
+   }
+  ],
+  "compose": {
+   "prompt": "휴가 때 무엇을 했는지 동료에게 말하는 상황입니다. 'あちこち'를 넣어 한 문장을 써 보세요.",
+   "model_answer": "車を借りて、島のあちこちを見て回りました。"
+  }
+ },
+ {
+  "level": "B1",
+  "expression": "迷子",
+  "sentences": [
+   {
+    "sentence": "広い駅の中で___になってしまった。",
+    "answer": "迷子",
+    "accepted_answers": [
+     "迷子"
+    ],
+    "translation": "넓은 역 안에서 길을 잃고 말았다."
+   },
+   {
+    "sentence": "遊園地で___の女の子を見つけて、係の人に伝えた。",
+    "answer": "迷子",
+    "accepted_answers": [
+     "迷子"
+    ],
+    "translation": "놀이공원에서 길 잃은 여자아이를 발견해 직원에게 알렸다."
+   },
+   {
+    "sentence": "お客様に___のお知らせをいたします。",
+    "answer": "迷子",
+    "accepted_answers": [
+     "迷子"
+    ],
+    "translation": "손님 여러분께 미아 안내 말씀을 드립니다."
+   },
+   {
+    "sentence": "___にならないように、お母さんのそばにいてね。",
+    "answer": "迷子",
+    "accepted_answers": [
+     "迷子"
+    ],
+    "translation": "길을 잃지 않게 엄마 곁에 있어."
+   },
+   {
+    "sentence": "地図を見ながら歩いても、私はすぐ___になる。",
+    "answer": "迷子",
+    "accepted_answers": [
+     "迷子"
+    ],
+    "translation": "지도를 보면서 걸어도 나는 금방 길을 잃는다."
+   },
+   {
+    "sentence": "___の猫を探しています。見た方は電話をください。",
+    "answer": "迷子",
+    "accepted_answers": [
+     "迷子"
+    ],
+    "translation": "길 잃은 고양이를 찾고 있습니다. 보신 분은 전화 주세요."
+   }
+  ],
+  "compose": {
+   "prompt": "백화점에서 혼자 울고 있는 아이를 본 상황입니다. '迷子'를 넣어 한 문장을 써 보세요.",
+   "model_answer": "あの子、迷子かもしれないから、声をかけてみよう。"
+  }
+ },
+ {
+  "level": "B1",
+  "expression": "眺める",
+  "sentences": [
+   {
+    "sentence": "窓から町を___、コーヒーを飲んだ。",
+    "answer": "眺めながら",
+    "accepted_answers": [
+     "眺めながら",
+     "見ながら",
+     "みながら",
+     "ながめながら"
+    ],
+    "translation": "창문으로 시내를 바라보며 커피를 마셨다."
+   },
+   {
+    "sentence": "海を___いると、嫌なことを忘れられる。",
+    "answer": "眺めて",
+    "accepted_answers": [
+     "眺めて",
+     "見て",
+     "みて",
+     "ながめて"
+    ],
+    "translation": "바다를 바라보고 있으면 싫은 일을 잊을 수 있다."
+   },
+   {
+    "sentence": "ここは夕日を___のに一番いい場所です。",
+    "answer": "眺める",
+    "accepted_answers": [
+     "眺める",
+     "見る",
+     "みる"
+    ],
+    "translation": "여기는 석양을 바라보기에 가장 좋은 곳이에요."
+   },
+   {
+    "sentence": "橋の上から花火を___。",
+    "answer": "眺めました",
+    "accepted_answers": [
+     "眺めました",
+     "眺めた",
+     "見ました",
+     "みました",
+     "ながめました",
+     "ながめた"
+    ],
+    "translation": "다리 위에서 불꽃놀이를 바라봤어요."
+   },
+   {
+    "sentence": "彼は何も言わずに、古い写真を___いた。",
+    "answer": "眺めて",
+    "accepted_answers": [
+     "眺めて",
+     "見て",
+     "みて",
+     "見つめて",
+     "みつめて",
+     "ながめて"
+    ],
+    "translation": "그는 아무 말 없이 오래된 사진을 바라보고 있었다."
+   },
+   {
+    "sentence": "ぼんやり外を___、早く準備しなさい。",
+    "answer": "眺めていないで",
+    "accepted_answers": [
+     "眺めていないで",
+     "眺めてないで",
+     "眺めないで",
+     "見ていないで",
+     "みていないで",
+     "ながめていないで",
+     "ながめてないで",
+     "ながめないで"
+    ],
+    "translation": "멍하니 밖을 바라보고 있지 말고 빨리 준비해라."
+   }
+  ],
+  "compose": {
+   "prompt": "전망대에 올라간 상황입니다. '眺める'를 넣어 한 문장을 써 보세요.",
+   "model_answer": "ここから町全体を眺めることができます。"
+  }
+ },
+ {
+  "level": "B1",
+  "expression": "日が暮れる",
+  "sentences": [
+   {
+    "sentence": "___前に山を下りましょう。",
+    "answer": "日が暮れる",
+    "accepted_answers": [
+     "日が暮れる",
+     "日が沈む",
+     "ひがしずむ",
+     "日が落ちる",
+     "ひがおちる"
+    ],
+    "translation": "날이 저물기 전에 산을 내려갑시다."
+   },
+   {
+    "sentence": "冬は五時ごろには___。",
+    "answer": "日が暮れます",
+    "accepted_answers": [
+     "日が暮れます",
+     "日が暮れる",
+     "日が沈みます",
+     "ひがしずみます",
+     "日が落ちます",
+     "ひがおちます",
+     "ひがくれます",
+     "ひがくれる"
+    ],
+    "translation": "겨울에는 다섯 시쯤이면 날이 저물어요."
+   },
+   {
+    "sentence": "道に迷っているうちに、___しまった。",
+    "answer": "日が暮れて",
+    "accepted_answers": [
+     "日が暮れて",
+     "日が沈んで",
+     "ひがしずんで",
+     "日が落ちて",
+     "ひがおちて",
+     "ひがくれて"
+    ],
+    "translation": "길을 헤매는 사이에 날이 저물어 버렸다."
+   },
+   {
+    "sentence": "宿に着いたとき、もう___いましたか。",
+    "answer": "日が暮れて",
+    "accepted_answers": [
+     "日が暮れて",
+     "日が沈んで",
+     "ひがしずんで",
+     "日が落ちて",
+     "ひがおちて",
+     "ひがくれて"
+    ],
+    "translation": "숙소에 도착했을 때 이미 날이 저물어 있었나요?"
+   },
+   {
+    "sentence": "___と、この通りは急に静かになる。",
+    "answer": "日が暮れる",
+    "accepted_answers": [
+     "日が暮れる",
+     "日が沈む",
+     "ひがしずむ",
+     "日が落ちる",
+     "ひがおちる"
+    ],
+    "translation": "날이 저물면 이 거리는 갑자기 조용해진다."
+   },
+   {
+    "sentence": "子どもたちは___まで公園で遊んでいた。",
+    "answer": "日が暮れる",
+    "accepted_answers": [
+     "日が暮れる",
+     "日が沈む",
+     "ひがしずむ",
+     "日が落ちる",
+     "ひがおちる"
+    ],
+    "translation": "아이들은 날이 저물 때까지 공원에서 놀았다."
+   }
+  ],
+  "compose": {
+   "prompt": "바닷가에서 놀다가 친구에게 돌아가자고 하는 상황입니다. '日が暮れる'를 넣어 한 문장을 써 보세요.",
+   "model_answer": "もうすぐ日が暮れるから、そろそろ帰ろう。"
+  }
+ },
+ {
+  "level": "B1",
+  "expression": "相席",
+  "sentences": [
+   {
+    "sentence": "込んでおりますので、___でもよろしいですか。",
+    "answer": "相席",
+    "accepted_answers": [
+     "相席"
+    ],
+    "translation": "붐벼서 그런데 합석도 괜찮으신가요?"
+   },
+   {
+    "sentence": "___になった人と、旅行の話をして楽しかった。",
+    "answer": "相席",
+    "accepted_answers": [
+     "相席"
+    ],
+    "translation": "합석하게 된 사람과 여행 이야기를 해서 즐거웠다."
+   },
+   {
+    "sentence": "食堂の人に___を頼まれました。",
+    "answer": "相席",
+    "accepted_answers": [
+     "相席"
+    ],
+    "translation": "식당 직원이 합석을 부탁했어요."
+   },
+   {
+    "sentence": "知らない人との___は、少し緊張しますね。",
+    "answer": "相席",
+    "accepted_answers": [
+     "相席"
+    ],
+    "translation": "모르는 사람과 하는 합석은 조금 긴장되네요."
+   },
+   {
+    "sentence": "昼の市場の食堂では、___が普通だ。",
+    "answer": "相席",
+    "accepted_answers": [
+     "相席"
+    ],
+    "translation": "점심때 시장 식당에서는 합석이 보통이다."
+   },
+   {
+    "sentence": "___が嫌なら、席が空くまで外で待つしかないよ。",
+    "answer": "相席",
+    "accepted_answers": [
+     "相席"
+    ],
+    "translation": "합석이 싫으면 자리가 빌 때까지 밖에서 기다리는 수밖에 없어."
+   }
+  ],
+  "compose": {
+   "prompt": "붐비는 식당에서 점원의 부탁에 대답하는 상황입니다. '相席'를 넣어 한 문장을 써 보세요.",
+   "model_answer": "相席でもかまいませんから、入れてください。"
+  }
+ },
+ {
+  "level": "B1",
+  "expression": "お金を下ろす",
+  "sentences": [
+   {
+    "sentence": "コンビニで___から、市場に行った。",
+    "answer": "お金を下ろして",
+    "accepted_answers": [
+     "お金を下ろして",
+     "おかねをおろして",
+     "お金を引き出して",
+     "おかねをひきだして",
+     "お金をおろして"
+    ],
+    "translation": "편의점에서 돈을 찾은 다음 시장에 갔다."
+   },
+   {
+    "sentence": "この近くに___所はありますか。",
+    "answer": "お金を下ろせる",
+    "accepted_answers": [
+     "お金を下ろせる",
+     "お金を下ろす",
+     "おかねをおろせる",
+     "おかねをおろす",
+     "お金を引き出せる",
+     "お金を引き出す",
+     "おかねをひきだせる",
+     "おかねをひきだす",
+     "お金をおろせる",
+     "お金をおろす"
+    ],
+    "translation": "이 근처에 돈을 찾을 수 있는 곳 있어요?"
+   },
+   {
+    "sentence": "あの店は現金だけなので、先に___。",
+    "answer": "お金を下ろしましょう",
+    "accepted_answers": [
+     "お金を下ろしましょう",
+     "お金を下ろそう",
+     "おかねをおろしましょう",
+     "おかねをおろそう",
+     "お金を引き出しましょう",
+     "お金を引き出そう",
+     "おかねをひきだしましょう",
+     "おかねをひきだそう",
+     "お金をおろしましょう",
+     "お金をおろそう"
+    ],
+    "translation": "저 가게는 현금만 받으니까 먼저 돈을 찾읍시다."
+   },
+   {
+    "sentence": "外国のカードでは___でした。",
+    "answer": "お金を下ろせません",
+    "accepted_answers": [
+     "お金を下ろせません",
+     "お金を下ろすことができません",
+     "おかねをおろせません",
+     "おかねをおろすことができません",
+     "お金を引き出せません",
+     "お金を引き出すことができません",
+     "おかねをひきだせません",
+     "おかねをひきだすことができません",
+     "お金をおろせません",
+     "お金をおろすことができません"
+    ],
+    "translation": "외국 카드로는 돈을 찾을 수 없었어요."
+   },
+   {
+    "sentence": "夜遅く___と、手数料がかかりますよ。",
+    "answer": "お金を下ろす",
+    "accepted_answers": [
+     "お金を下ろす",
+     "お金を引き出す",
+     "お金をおろす",
+     "おかねをひきだす"
+    ],
+    "translation": "밤늦게 돈을 찾으면 수수료가 들어요."
+   },
+   {
+    "sentence": "給料日の昼は、___人で銀行が込む。",
+    "answer": "お金を下ろす",
+    "accepted_answers": [
+     "お金を下ろす",
+     "お金を引き出す",
+     "お金をおろす",
+     "おかねをひきだす"
+    ],
+    "translation": "월급날 점심때는 돈을 찾는 사람들로 은행이 붐빈다."
+   }
+  ],
+  "compose": {
+   "prompt": "시장에서 현금이 다 떨어진 상황입니다. 'お金を下ろす'를 넣어 한 문장을 써 보세요.",
+   "model_answer": "お金を下ろしてくるから、ここで待っていて。"
+  }
+ },
+ {
+  "level": "B1",
+  "expression": "身軽",
+  "sentences": [
+   {
+    "sentence": "荷物をホテルに置いて、___な格好で観光に出かけた。",
+    "answer": "身軽",
+    "accepted_answers": [
+     "身軽"
+    ],
+    "translation": "짐을 호텔에 두고 홀가분한 차림으로 관광하러 나갔다."
+   },
+   {
+    "sentence": "大きい荷物を先に送ったら、ずいぶん___になった。",
+    "answer": "身軽",
+    "accepted_answers": [
+     "身軽"
+    ],
+    "translation": "큰 짐을 먼저 보냈더니 꽤 홀가분해졌다."
+   },
+   {
+    "sentence": "リュック一つの___な旅が好きです。",
+    "answer": "身軽",
+    "accepted_answers": [
+     "身軽"
+    ],
+    "translation": "배낭 하나만 메는 홀가분한 여행을 좋아해요."
+   },
+   {
+    "sentence": "もっと___に旅行するには、どうしたらいいですか。",
+    "answer": "身軽",
+    "accepted_answers": [
+     "身軽"
+    ],
+    "translation": "더 홀가분하게 여행하려면 어떻게 하면 되나요?"
+   },
+   {
+    "sentence": "長い距離を歩く日は、できるだけ___なほうがいい。",
+    "answer": "身軽",
+    "accepted_answers": [
+     "身軽"
+    ],
+    "translation": "먼 거리를 걷는 날은 되도록 몸이 홀가분한 편이 좋다."
+   },
+   {
+    "sentence": "私は一人暮らしで___だから、いつでも引っ越せます。",
+    "answer": "身軽",
+    "accepted_answers": [
+     "身軽"
+    ],
+    "translation": "저는 혼자 살아서 홀가분하니까 언제든지 이사할 수 있어요."
+   }
+  ],
+  "compose": {
+   "prompt": "짐을 너무 많이 싼 친구에게 말하는 상황입니다. '身軽'를 넣어 한 문장을 써 보세요.",
+   "model_answer": "三日だけの旅行だから、もっと身軽に行こうよ。"
+  }
+ },
+ {
+  "level": "B2",
+  "expression": "足を延ばす",
+  "sentences": [
+   {
+    "sentence": "せっかく来たのだから、少し___隣の島にも行こう。",
+    "answer": "足を延ばして",
+    "accepted_answers": [
+     "足を延ばして",
+     "足を伸ばして",
+     "足をのばして",
+     "あしをのばして",
+     "遠出して",
+     "とおでして"
+    ],
+    "translation": "모처럼 왔으니 조금 더 멀리 옆 섬에도 가 보자."
+   },
+   {
+    "sentence": "京都に行くなら、もう少し___奈良の寺も見てくるといいですよ。",
+    "answer": "足を延ばして",
+    "accepted_answers": [
+     "足を延ばして",
+     "足を伸ばして",
+     "足をのばして",
+     "あしをのばして",
+     "遠出して",
+     "とおでして"
+    ],
+    "translation": "교토에 갈 거면 조금 더 멀리까지 가서 나라의 절도 보고 오면 좋아요."
+   },
+   {
+    "sentence": "駅から少し___と、静かな漁村が広がっている。",
+    "answer": "足を延ばす",
+    "accepted_answers": [
+     "足を延ばす",
+     "足を伸ばす",
+     "足をのばす",
+     "行く",
+     "いく"
+    ],
+    "translation": "역에서 조금 더 멀리까지 가 보면 조용한 어촌이 펼쳐진다."
+   },
+   {
+    "sentence": "仕事が早く終わったので、いつもの公園ではなく海まで___。",
+    "answer": "足を延ばした",
+    "accepted_answers": [
+     "足を延ばした",
+     "足を延ばしました",
+     "行った",
+     "いった",
+     "あしをのばした",
+     "あしをのばしました",
+     "足を伸ばした",
+     "足を伸ばしました",
+     "足をのばした",
+     "足をのばしました"
+    ],
+    "translation": "일이 일찍 끝나서 늘 가던 공원이 아니라 더 멀리 바다까지 가 봤다."
+   },
+   {
+    "sentence": "時間に余裕があれば、山の向こうの温泉まで___よ。",
+    "answer": "足を延ばせます",
+    "accepted_answers": [
+     "足を延ばせます",
+     "足を延ばせる",
+     "行けます",
+     "いけます",
+     "あしをのばせます",
+     "あしをのばせる",
+     "足を伸ばせます",
+     "足を伸ばせる",
+     "足をのばせます",
+     "足をのばせる"
+    ],
+    "translation": "시간에 여유가 있으면 좀 더 멀리 산 너머 온천까지 가 볼 수 있어요."
+   },
+   {
+    "sentence": "今回は日程が短くて、北海道まで___余裕がなかった。",
+    "answer": "足を延ばす",
+    "accepted_answers": [
+     "足を延ばす",
+     "行く",
+     "いく",
+     "足を伸ばす",
+     "足をのばす"
+    ],
+    "translation": "이번에는 일정이 짧아서 더 멀리 홋카이도까지 가 볼 여유가 없었다."
+   }
+  ],
+  "compose": {
+   "prompt": "부산 출장을 마치고 하루가 남은 상황입니다. '足を延ばす'를 넣어 한 문장을 써 보세요.",
+   "model_answer": "一日空いたので、慶州まで足を延ばすことにしました。"
+  }
+ },
+ {
+  "level": "B2",
+  "expression": "穴場",
+  "sentences": [
+   {
+    "sentence": "地元の人しか知らない___を教えてもらった。",
+    "answer": "穴場",
+    "accepted_answers": [
+     "穴場",
+     "隠れた名所",
+     "かくれためいしょ"
+    ],
+    "translation": "그 지역 사람만 아는 숨은 명소를 소개받았다."
+   },
+   {
+    "sentence": "ここは観光客が少ない___のビーチなんです。",
+    "answer": "穴場",
+    "accepted_answers": [
+     "穴場"
+    ],
+    "translation": "여기는 관광객이 적은, 아는 사람만 아는 해변이에요."
+   },
+   {
+    "sentence": "花火を見るなら、___を知っているから案内するよ。",
+    "answer": "穴場",
+    "accepted_answers": [
+     "穴場"
+    ],
+    "translation": "불꽃놀이를 볼 거면 아는 사람만 아는 좋은 자리를 알고 있으니까 안내할게."
+   },
+   {
+    "sentence": "雑誌に載った途端、あの___も人であふれるようになった。",
+    "answer": "穴場",
+    "accepted_answers": [
+     "穴場"
+    ],
+    "translation": "잡지에 실리자마자 아는 사람만 알던 그곳도 사람들로 넘쳐나게 됐다."
+   },
+   {
+    "sentence": "駅から離れているので、週末でも座れる___のカフェだ。",
+    "answer": "穴場",
+    "accepted_answers": [
+     "穴場"
+    ],
+    "translation": "역에서 떨어져 있어서 주말에도 앉을 수 있는, 아는 사람만 아는 카페다."
+   },
+   {
+    "sentence": "SNSで紹介されていない___を探すのが彼の趣味だ。",
+    "answer": "穴場",
+    "accepted_answers": [
+     "穴場",
+     "隠れた名所",
+     "かくれためいしょ"
+    ],
+    "translation": "SNS에 소개되지 않은 숨은 명소를 찾는 것이 그의 취미다."
+   }
+  ],
+  "compose": {
+   "prompt": "현지 친구에게 관광객이 없는 곳을 묻는 상황입니다. '穴場'를 넣어 한 문장을 써 보세요.",
+   "model_answer": "この辺りで、観光客があまり来ない穴場はある？"
+  }
+ },
+ {
+  "level": "B2",
+  "expression": "満喫する",
+  "sentences": [
+   {
+    "sentence": "沖縄で夏の海を思いきり___。",
+    "answer": "満喫した",
+    "accepted_answers": [
+     "満喫した",
+     "満喫しました",
+     "楽しんだ",
+     "たのしんだ",
+     "まんきつした",
+     "まんきつしました",
+     "堪能した",
+     "堪能しました",
+     "たんのうした",
+     "たんのうしました"
+    ],
+    "translation": "오키나와에서 여름 바다를 마음껏 만끽했다."
+   },
+   {
+    "sentence": "一週間の休みを___、すっかり元気になりました。",
+    "answer": "満喫して",
+    "accepted_answers": [
+     "満喫して",
+     "楽しんで",
+     "たのしんで",
+     "まんきつして",
+     "堪能して",
+     "たんのうして"
+    ],
+    "translation": "일주일간의 휴가를 만끽하고 기운을 완전히 되찾았어요."
+   },
+   {
+    "sentence": "温泉も料理も___、一泊二日のツアーです。",
+    "answer": "満喫できる",
+    "accepted_answers": [
+     "満喫できる",
+     "楽しめる",
+     "たのしめる",
+     "まんきつできる",
+     "堪能できる",
+     "たんのうできる",
+     "満喫出来る"
+    ],
+    "translation": "온천도 요리도 만끽할 수 있는 1박 2일 투어입니다."
+   },
+   {
+    "sentence": "せっかくの一人旅なんだから、自由を___。",
+    "answer": "満喫しなきゃ",
+    "accepted_answers": [
+     "満喫しなきゃ",
+     "満喫しなくちゃ",
+     "満喫しないと",
+     "楽しまなきゃ",
+     "たのしまなきゃ",
+     "まんきつしなきゃ",
+     "まんきつしなくちゃ",
+     "まんきつしないと",
+     "堪能しなきゃ",
+     "堪能しなくちゃ",
+     "堪能しないと",
+     "たんのうしなきゃ",
+     "たんのうしなくちゃ",
+     "たんのうしないと"
+    ],
+    "translation": "모처럼 혼자 하는 여행이니까 자유를 만끽해야지."
+   },
+   {
+    "sentence": "短い滞在だったが、地元の祭りを___ことができた。",
+    "answer": "満喫する",
+    "accepted_answers": [
+     "満喫する",
+     "楽しむ",
+     "たのしむ",
+     "堪能する",
+     "たんのうする"
+    ],
+    "translation": "짧은 체류였지만 그 고장의 축제를 만끽할 수 있었다."
+   },
+   {
+    "sentence": "退職した父は、畑仕事をしながら田舎暮らしを___いる。",
+    "answer": "満喫して",
+    "accepted_answers": [
+     "満喫して",
+     "楽しんで",
+     "たのしんで",
+     "まんきつして",
+     "堪能して",
+     "たんのうして"
+    ],
+    "translation": "퇴직한 아버지는 밭일을 하면서 시골 생활을 만끽하고 있다."
+   }
+  ],
+  "compose": {
+   "prompt": "여행에서 돌아와 숙소 주인에게 감사 메시지를 쓰는 상황입니다. '満喫する'를 넣어 한 문장을 써 보세요.",
+   "model_answer": "おかげさまで、京都の秋を満喫することができました。"
+  }
+ },
+ {
+  "level": "B2",
+  "expression": "のどか",
+  "sentences": [
+   {
+    "sentence": "窓の外には___な田園風景が広がっている。",
+    "answer": "のどか",
+    "accepted_answers": [
+     "のどか",
+     "長閑",
+     "穏やか",
+     "おだやか"
+    ],
+    "translation": "창밖에는 한가롭고 평온한 전원 풍경이 펼쳐져 있다."
+   },
+   {
+    "sentence": "牛が草を食べている、___な村だった。",
+    "answer": "のどか",
+    "accepted_answers": [
+     "のどか",
+     "長閑",
+     "穏やか",
+     "おだやか"
+    ],
+    "translation": "소가 풀을 뜯고 있는 한가롭고 평온한 마을이었다."
+   },
+   {
+    "sentence": "この島では、時間が___に流れていますね。",
+    "answer": "のどか",
+    "accepted_answers": [
+     "のどか",
+     "長閑",
+     "穏やか",
+     "おだやか",
+     "ゆるやか",
+     "緩やか"
+    ],
+    "translation": "이 섬에서는 시간이 한가롭고 평온하게 흐르네요."
+   },
+   {
+    "sentence": "都会の暮らしに疲れて、___な田舎に引っ越しました。",
+    "answer": "のどか",
+    "accepted_answers": [
+     "のどか",
+     "長閑",
+     "穏やか",
+     "おだやか"
+    ],
+    "translation": "도시 생활에 지쳐 한가롭고 평온한 시골로 이사했어요."
+   },
+   {
+    "sentence": "春の公園で弁当を広げると、なんとも___な気分になる。",
+    "answer": "のどか",
+    "accepted_answers": [
+     "のどか",
+     "長閑",
+     "穏やか",
+     "おだやか"
+    ],
+    "translation": "봄날 공원에서 도시락을 펼치면 참으로 한가롭고 평온한 기분이 든다."
+   },
+   {
+    "sentence": "開発が進み、___だった村はすっかり変わってしまった。",
+    "answer": "のどか",
+    "accepted_answers": [
+     "のどか",
+     "長閑",
+     "穏やか",
+     "おだやか"
+    ],
+    "translation": "개발이 진행되어 한가롭고 평온하던 마을은 완전히 변해 버렸다."
+   }
+  ],
+  "compose": {
+   "prompt": "시골 마을에 온 느낌을 가족에게 전하는 상황입니다. 'のどか'를 넣어 한 문장을 써 보세요.",
+   "model_answer": "鳥の声しか聞こえない、とてものどかな所です。"
+  }
+ },
+ {
+  "level": "B2",
+  "expression": "老舗",
+  "sentences": [
+   {
+    "sentence": "創業二百年の___で和菓子を買った。",
+    "answer": "老舗",
+    "accepted_answers": [
+     "老舗"
+    ],
+    "translation": "창업한 지 200년 된 노포에서 화과자를 샀다."
+   },
+   {
+    "sentence": "京都でも指折りの___旅館に泊まりました。",
+    "answer": "老舗",
+    "accepted_answers": [
+     "老舗"
+    ],
+    "translation": "교토에서도 손꼽히는 노포 여관에 묵었어요."
+   },
+   {
+    "sentence": "___ならではの味を、ぜひ一度お試しください。",
+    "answer": "老舗",
+    "accepted_answers": [
+     "老舗"
+    ],
+    "translation": "노포만의 맛을 꼭 한번 맛보세요."
+   },
+   {
+    "sentence": "この通りには、江戸時代から続く___が何軒も並んでいる。",
+    "answer": "老舗",
+    "accepted_answers": [
+     "老舗"
+    ],
+    "translation": "이 거리에는 에도 시대부터 이어진 노포가 여러 집 늘어서 있다."
+   },
+   {
+    "sentence": "___だからといって、必ずしも値段が高いわけではない。",
+    "answer": "老舗",
+    "accepted_answers": [
+     "老舗"
+    ],
+    "translation": "노포라고 해서 반드시 가격이 비싼 것은 아니다."
+   },
+   {
+    "sentence": "百年続いた___が、後継ぎがいないために店を閉じた。",
+    "answer": "老舗",
+    "accepted_answers": [
+     "老舗"
+    ],
+    "translation": "100년 이어진 노포가 후계자가 없어서 문을 닫았다."
+   }
+  ],
+  "compose": {
+   "prompt": "친구에게 오래된 장어 가게를 추천하는 상황입니다. '老舗'를 넣어 한 문장을 써 보세요.",
+   "model_answer": "うなぎを食べるなら、駅前の老舗がおすすめだよ。"
+  }
+ },
+ {
+  "level": "B2",
+  "expression": "ふらりと",
+  "sentences": [
+   {
+    "sentence": "週末、___電車に乗って海を見に行った。",
+    "answer": "ふらりと",
+    "accepted_answers": [
+     "ふらりと",
+     "ふらっと",
+     "ぶらりと",
+     "ぶらっと"
+    ],
+    "translation": "주말에 훌쩍 전철을 타고 바다를 보러 갔다."
+   },
+   {
+    "sentence": "兄は行き先も告げず、___旅に出てしまった。",
+    "answer": "ふらりと",
+    "accepted_answers": [
+     "ふらりと",
+     "ふらっと",
+     "ぶらりと",
+     "ぶらっと"
+    ],
+    "translation": "형은 행선지도 알리지 않고 훌쩍 여행을 떠나 버렸다."
+   },
+   {
+    "sentence": "予約がなくても___立ち寄れるのが、この宿の魅力です。",
+    "answer": "ふらりと",
+    "accepted_answers": [
+     "ふらりと",
+     "ふらっと",
+     "ぶらりと",
+     "ぶらっと",
+     "気軽に",
+     "きがるに"
+    ],
+    "translation": "예약이 없어도 훌쩍 들를 수 있는 것이 이 숙소의 매력입니다."
+   },
+   {
+    "sentence": "旅先で___入った店が、思いのほかおいしかった。",
+    "answer": "ふらりと",
+    "accepted_answers": [
+     "ふらりと",
+     "ふらっと",
+     "ぶらりと",
+     "ぶらっと"
+    ],
+    "translation": "여행지에서 훌쩍 들어간 가게가 뜻밖에 맛있었다."
+   },
+   {
+    "sentence": "疲れたときは、___どこかへ出かけてみたら？",
+    "answer": "ふらりと",
+    "accepted_answers": [
+     "ふらりと",
+     "ふらっと",
+     "ぶらりと",
+     "ぶらっと"
+    ],
+    "translation": "지쳤을 때는 훌쩍 어딘가로 떠나 보는 게 어때?"
+   },
+   {
+    "sentence": "十年も会っていなかった友人が、ある日___訪ねてきた。",
+    "answer": "ふらりと",
+    "accepted_answers": [
+     "ふらりと",
+     "ふらっと",
+     "ぶらりと",
+     "ぶらっと"
+    ],
+    "translation": "10년이나 만나지 못했던 친구가 어느 날 훌쩍 찾아왔다."
+   }
+  ],
+  "compose": {
+   "prompt": "계획 없이 혼자 다녀온 여행을 말하는 상황입니다. 'ふらりと'를 넣어 한 문장을 써 보세요.",
+   "model_answer": "何も決めずに、ふらりと金沢まで行ってきました。"
+  }
+ },
+ {
+  "level": "B2",
+  "expression": "風情がある",
+  "sentences": [
+   {
+    "sentence": "雨の日の古い寺も、なかなか___ものだ。",
+    "answer": "風情がある",
+    "accepted_answers": [
+     "風情がある",
+     "趣がある",
+     "情緒がある",
+     "おもむきがある",
+     "じょうちょがある"
+    ],
+    "translation": "비 오는 날의 오래된 절도 꽤 운치가 있는 법이다."
+   },
+   {
+    "sentence": "___町並みを、着物でゆっくり歩いた。",
+    "answer": "風情がある",
+    "accepted_answers": [
+     "風情がある",
+     "風情のある",
+     "趣のある",
+     "おもむきのある",
+     "ふぜいのある",
+     "趣がある",
+     "風情ある",
+     "趣ある",
+     "情緒のある",
+     "情緒がある",
+     "おもむきがある",
+     "ふぜいある",
+     "おもむきある",
+     "じょうちょのある",
+     "じょうちょがある"
+    ],
+    "translation": "운치가 있는 거리를 기모노 차림으로 천천히 걸었다."
+   },
+   {
+    "sentence": "この石畳の坂は、夜になるといっそう___。",
+    "answer": "風情があります",
+    "accepted_answers": [
+     "風情があります",
+     "風情がある",
+     "ふぜいがあります",
+     "ふぜいがある",
+     "趣があります",
+     "趣がある",
+     "おもむきがあります",
+     "おもむきがある",
+     "情緒があります",
+     "じょうちょがあります"
+    ],
+    "translation": "이 돌길 언덕은 밤이 되면 한층 더 운치가 있어요."
+   },
+   {
+    "sentence": "宿の建物は古いが、庭に___落ち着く。",
+    "answer": "風情があって",
+    "accepted_answers": [
+     "風情があって",
+     "風情があり",
+     "ふぜいがあって",
+     "ふぜいがあり",
+     "趣があって",
+     "趣があり",
+     "おもむきがあって",
+     "おもむきがあり",
+     "情緒があって",
+     "じょうちょがあって"
+    ],
+    "translation": "숙소 건물은 오래됐지만 정원에 운치가 있어서 마음이 편안하다."
+   },
+   {
+    "sentence": "新しい駅は便利だけど、前の駅のほうが___よね。",
+    "answer": "風情があった",
+    "accepted_answers": [
+     "風情があった",
+     "ふぜいがあった",
+     "趣があった",
+     "おもむきがあった",
+     "情緒があった",
+     "じょうちょがあった"
+    ],
+    "translation": "새 역은 편리하지만 예전 역이 더 운치가 있었지."
+   },
+   {
+    "sentence": "虫の声を聞きながらお茶を飲むのも、___と思いませんか。",
+    "answer": "風情がある",
+    "accepted_answers": [
+     "風情がある",
+     "趣がある",
+     "情緒がある",
+     "おもむきがある",
+     "じょうちょがある"
+    ],
+    "translation": "벌레 소리를 들으며 차를 마시는 것도 운치가 있다고 생각하지 않아요?"
+   }
+  ],
+  "compose": {
+   "prompt": "눈 내린 온천 마을의 사진을 친구에게 보내는 상황입니다. '風情がある'를 넣어 한 문장을 써 보세요.",
+   "model_answer": "雪の温泉街は静かで、とても風情があるよ。"
+  }
+ },
+ {
+  "level": "B2",
+  "expression": "巡る",
+  "sentences": [
+   {
+    "sentence": "四国の寺を___旅に出ることにした。",
+    "answer": "巡る",
+    "accepted_answers": [
+     "巡る",
+     "回る",
+     "まわる"
+    ],
+    "translation": "시코쿠의 절을 돌아보는 여행을 떠나기로 했다."
+   },
+   {
+    "sentence": "三日間で世界遺産を五か所も___。",
+    "answer": "巡った",
+    "accepted_answers": [
+     "巡った",
+     "巡りました",
+     "めぐった",
+     "めぐりました",
+     "回った",
+     "回りました",
+     "まわった",
+     "まわりました"
+    ],
+    "translation": "사흘 동안 세계 유산을 다섯 곳이나 돌아봤다."
+   },
+   {
+    "sentence": "スタンプを集めながら、各地の温泉を___。",
+    "answer": "巡りませんか",
+    "accepted_answers": [
+     "巡りませんか",
+     "巡ってみませんか",
+     "めぐりませんか",
+     "めぐってみませんか",
+     "回りませんか",
+     "回ってみませんか",
+     "まわりませんか",
+     "まわってみませんか"
+    ],
+    "translation": "스탬프를 모으면서 각지의 온천을 돌아보지 않으시겠어요?"
+   },
+   {
+    "sentence": "島を自転車で___なら、半日あれば十分ですよ。",
+    "answer": "巡る",
+    "accepted_answers": [
+     "巡る",
+     "回る",
+     "まわる"
+    ],
+    "translation": "섬을 자전거로 돌아볼 거라면 반나절이면 충분해요."
+   },
+   {
+    "sentence": "古本屋を一軒ずつ___、ようやく探していた本を見つけた。",
+    "answer": "巡って",
+    "accepted_answers": [
+     "巡って",
+     "めぐって",
+     "回って",
+     "まわって"
+    ],
+    "translation": "헌책방을 한 집씩 돌아보고 마침내 찾던 책을 발견했다."
+   },
+   {
+    "sentence": "作家ゆかりの地を___ツアーは、すぐに満席になった。",
+    "answer": "巡る",
+    "accepted_answers": [
+     "巡る",
+     "回る",
+     "まわる"
+    ],
+    "translation": "작가와 인연이 있는 곳을 돌아보는 투어는 금세 만석이 됐다."
+   }
+  ],
+  "compose": {
+   "prompt": "여름휴가 계획을 동료에게 말하는 상황입니다. '巡る'를 넣어 한 문장을 써 보세요.",
+   "model_answer": "夏休みは、車で九州の温泉を巡るつもりです。"
+  }
+ },
+ {
+  "level": "B2",
+  "expression": "土砂降り",
+  "sentences": [
+   {
+    "sentence": "___の中を、駅まで走った。",
+    "answer": "土砂降り",
+    "accepted_answers": [
+     "土砂降り",
+     "どしゃ降り",
+     "大雨",
+     "おおあめ",
+     "豪雨",
+     "ごうう"
+    ],
+    "translation": "억수같이 쏟아지는 빗속을 역까지 뛰었다."
+   },
+   {
+    "sentence": "山頂に着いたとたん、___になった。",
+    "answer": "土砂降り",
+    "accepted_answers": [
+     "土砂降り",
+     "どしゃ降り",
+     "大雨",
+     "おおあめ",
+     "豪雨",
+     "ごうう"
+    ],
+    "translation": "산꼭대기에 도착하자마자 비가 억수같이 쏟아졌다."
+   },
+   {
+    "sentence": "外は___だから、もう少しここで待とう。",
+    "answer": "土砂降り",
+    "accepted_answers": [
+     "土砂降り",
+     "どしゃ降り",
+     "大雨",
+     "おおあめ",
+     "豪雨",
+     "ごうう"
+    ],
+    "translation": "밖은 비가 억수같이 쏟아지니까 조금 더 여기서 기다리자."
+   },
+   {
+    "sentence": "天気予報は晴れだったのに、どうしてこんな___なの？",
+    "answer": "土砂降り",
+    "accepted_answers": [
+     "土砂降り",
+     "どしゃ降り",
+     "大雨",
+     "おおあめ",
+     "豪雨",
+     "ごうう"
+    ],
+    "translation": "일기예보는 맑음이었는데 왜 이렇게 비가 억수같이 쏟아지는 거야?"
+   },
+   {
+    "sentence": "___にもかかわらず、祭りは予定どおり行われた。",
+    "answer": "土砂降り",
+    "accepted_answers": [
+     "土砂降り",
+     "どしゃ降り",
+     "大雨",
+     "おおあめ",
+     "豪雨",
+     "ごうう"
+    ],
+    "translation": "비가 억수같이 쏟아지는데도 축제는 예정대로 열렸다."
+   },
+   {
+    "sentence": "傘が役に立たないほどの___で、靴の中までぬれました。",
+    "answer": "土砂降り",
+    "accepted_answers": [
+     "土砂降り",
+     "どしゃ降り",
+     "大雨",
+     "おおあめ",
+     "豪雨",
+     "ごうう"
+    ],
+    "translation": "우산이 소용없을 만큼 비가 억수같이 쏟아져서 신발 속까지 젖었어요."
+   }
+  ],
+  "compose": {
+   "prompt": "여행 첫날의 날씨가 나빴던 일을 말하는 상황입니다. '土砂降り'를 넣어 한 문장을 써 보세요.",
+   "model_answer": "初日は土砂降りで、ホテルから一歩も出られませんでした。"
+  }
+ },
+ {
+  "level": "B2",
+  "expression": "名残惜しい",
+  "sentences": [
+   {
+    "sentence": "明日で旅が終わると思うと、___。",
+    "answer": "名残惜しい",
+    "accepted_answers": [
+     "名残惜しい",
+     "名残惜しくなる",
+     "なごりおしくなる",
+     "なごり惜しい",
+     "なごり惜しくなる"
+    ],
+    "translation": "내일이면 여행이 끝난다고 생각하니 떠나기 아쉽다."
+   },
+   {
+    "sentence": "___ですが、そろそろお別れの時間です。",
+    "answer": "名残惜しい",
+    "accepted_answers": [
+     "名残惜しい",
+     "なごり惜しい"
+    ],
+    "translation": "헤어지기 아쉽지만 이제 작별할 시간입니다."
+   },
+   {
+    "sentence": "___、帰りの船から何度も島を振り返った。",
+    "answer": "名残惜しくて",
+    "accepted_answers": [
+     "名残惜しくて",
+     "なごりおしくて",
+     "なごり惜しくて"
+    ],
+    "translation": "떠나기 아쉬워서 돌아가는 배에서 몇 번이고 섬을 돌아봤다."
+   },
+   {
+    "sentence": "二人は___、いつまでもホームで手を振っていた。",
+    "answer": "名残惜しそうに",
+    "accepted_answers": [
+     "名残惜しそうに",
+     "なごりおしそうに",
+     "なごり惜しそうに"
+    ],
+    "translation": "두 사람은 헤어지기 아쉬운 듯 언제까지고 승강장에서 손을 흔들고 있었다."
+   },
+   {
+    "sentence": "親切にしてくれた宿の人たちと別れるのは、本当に___。",
+    "answer": "名残惜しかった",
+    "accepted_answers": [
+     "名残惜しかった",
+     "名残惜しかったです",
+     "なごりおしかった",
+     "なごりおしかったです",
+     "なごり惜しかった",
+     "なごり惜しかったです"
+    ],
+    "translation": "친절하게 대해 준 숙소 사람들과 헤어지는 것이 정말 아쉬웠다."
+   },
+   {
+    "sentence": "卒業式のあと、___気持ちで教室を出た。",
+    "answer": "名残惜しい",
+    "accepted_answers": [
+     "名残惜しい",
+     "なごり惜しい"
+    ],
+    "translation": "졸업식이 끝난 뒤 헤어지기 아쉬운 마음으로 교실을 나섰다."
+   }
+  ],
+  "compose": {
+   "prompt": "홈스테이 마지막 날 가족에게 인사하는 상황입니다. '名残惜しい'를 넣어 한 문장을 써 보세요.",
+   "model_answer": "名残惜しいですが、また必ず遊びに来ます。"
+  }
+ },
+ {
+  "level": "B2",
+  "expression": "旅の恥はかき捨て",
+  "sentences": [
+   {
+    "sentence": "___と言うけれど、最低限のマナーは守るべきだ。",
+    "answer": "旅の恥はかき捨て",
+    "accepted_answers": [
+     "旅の恥はかき捨て",
+     "旅の恥はかきすて",
+     "旅の恥かき捨て",
+     "旅の恥かきすて",
+     "たびのはじかきすて"
+    ],
+    "translation": "여행지에서는 창피한 짓도 개의치 않는다고들 하지만 최소한의 예절은 지켜야 한다."
+   },
+   {
+    "sentence": "どうせ知らない人ばかりだし、___だよ。",
+    "answer": "旅の恥はかき捨て",
+    "accepted_answers": [
+     "旅の恥はかき捨て",
+     "旅の恥はかきすて",
+     "旅の恥かき捨て",
+     "旅の恥かきすて",
+     "たびのはじかきすて"
+    ],
+    "translation": "어차피 모르는 사람뿐이고, 여행지에서는 창피한 짓도 개의치 않는 거야."
+   },
+   {
+    "sentence": "___と思って、下手な英語で話しかけてみた。",
+    "answer": "旅の恥はかき捨て",
+    "accepted_answers": [
+     "旅の恥はかき捨て",
+     "旅の恥はかきすて",
+     "旅の恥かき捨て",
+     "旅の恥かきすて",
+     "たびのはじかきすて"
+    ],
+    "translation": "여행지에서는 창피한 짓도 개의치 않는다는 생각으로 서툰 영어로 말을 걸어 봤다."
+   },
+   {
+    "sentence": "彼は「___」とばかりに、人前で大声で歌った。",
+    "answer": "旅の恥はかき捨て",
+    "accepted_answers": [
+     "旅の恥はかき捨て",
+     "旅の恥はかきすて",
+     "旅の恥かき捨て",
+     "旅の恥かきすて",
+     "たびのはじかきすて"
+    ],
+    "translation": "그는 '여행지에서는 창피한 짓도 개의치 않는다'는 듯이 사람들 앞에서 큰 소리로 노래했다."
+   },
+   {
+    "sentence": "___という考え方は、SNSの時代には通用しない。",
+    "answer": "旅の恥はかき捨て",
+    "accepted_answers": [
+     "旅の恥はかき捨て",
+     "旅の恥はかきすて",
+     "旅の恥かき捨て",
+     "旅の恥かきすて",
+     "たびのはじかきすて"
+    ],
+    "translation": "여행지에서는 창피한 짓도 개의치 않는다는 사고방식은 SNS 시대에는 통하지 않는다."
+   },
+   {
+    "sentence": "寺で騒いでおいて、___では済まされませんよ。",
+    "answer": "旅の恥はかき捨て",
+    "accepted_answers": [
+     "旅の恥はかき捨て",
+     "旅の恥はかきすて",
+     "旅の恥かき捨て",
+     "旅の恥かきすて",
+     "たびのはじかきすて"
+    ],
+    "translation": "절에서 떠들어 놓고 여행지에서는 창피한 짓도 개의치 않는다는 말로 넘어갈 수는 없어요."
+   }
+  ],
+  "compose": {
+   "prompt": "여행지 축제에서 춤추기를 망설이는 친구에게 말하는 상황입니다. '旅の恥はかき捨て'를 넣어 한 문장을 써 보세요.",
+   "model_answer": "旅の恥はかき捨てだから、一緒に踊ろうよ。"
+  }
+ },
+ {
+  "level": "B2",
+  "expression": "見合わせる",
+  "sentences": [
+   {
+    "sentence": "大雪のため、新幹線は運転を___います。",
+    "answer": "見合わせて",
+    "accepted_answers": [
+     "見合わせて",
+     "中止して",
+     "ちゅうしして",
+     "停止して",
+     "ていしして",
+     "みあわせて",
+     "中断して",
+     "ちゅうだんして"
+    ],
+    "translation": "폭설 때문에 신칸센은 운행을 중단하고 있습니다."
+   },
+   {
+    "sentence": "強風で、ロープウェイは運行を___ことになった。",
+    "answer": "見合わせる",
+    "accepted_answers": [
+     "見合わせる",
+     "中止する",
+     "ちゅうしする",
+     "停止する",
+     "ていしする",
+     "中断する",
+     "ちゅうだんする"
+    ],
+    "translation": "강풍으로 로프웨이는 운행을 중단하게 됐다."
+   },
+   {
+    "sentence": "電車はいつまで運転を___予定ですか。",
+    "answer": "見合わせる",
+    "accepted_answers": [
+     "見合わせる",
+     "中止する",
+     "ちゅうしする",
+     "停止する",
+     "ていしする",
+     "中断する",
+     "ちゅうだんする"
+    ],
+    "translation": "전철은 언제까지 운행을 중단할 예정인가요?"
+   },
+   {
+    "sentence": "天候が悪化してきたので、出発を___。",
+    "answer": "見合わせましょう",
+    "accepted_answers": [
+     "見合わせましょう",
+     "見合わせよう",
+     "見送りましょう",
+     "みおくりましょう",
+     "延期しましょう",
+     "えんきしましょう",
+     "みあわせましょう",
+     "みあわせよう"
+    ],
+    "translation": "날씨가 나빠지고 있으니 출발을 보류합시다."
+   },
+   {
+    "sentence": "費用がかかりすぎるため、海外旅行を___人が増えている。",
+    "answer": "見合わせる",
+    "accepted_answers": [
+     "見合わせる",
+     "見送る",
+     "みおくる",
+     "控える",
+     "ひかえる"
+    ],
+    "translation": "비용이 너무 많이 들어서 해외여행을 보류하는 사람이 늘고 있다."
+   },
+   {
+    "sentence": "会社は売り上げの減少を理由に、新しい店の開店を___。",
+    "answer": "見合わせた",
+    "accepted_answers": [
+     "見合わせた",
+     "見合わせました",
+     "見送った",
+     "みおくった",
+     "延期した",
+     "えんきした",
+     "みあわせた",
+     "みあわせました"
+    ],
+    "translation": "회사는 매출 감소를 이유로 새 매장의 개점을 보류했다."
+   }
+  ],
+  "compose": {
+   "prompt": "태풍 때문에 전철이 멈춘 역에서 친구에게 전화하는 상황입니다. '見合わせる'를 넣어 한 문장을 써 보세요.",
+   "model_answer": "電車が運転を見合わせているから、かなり遅れそう。"
+  }
+ },
+ {
+  "level": "B2",
+  "expression": "振替輸送",
+  "sentences": [
+   {
+    "sentence": "ただいま、地下鉄で___を行っております。",
+    "answer": "振替輸送",
+    "accepted_answers": [
+     "振替輸送",
+     "振り替え輸送",
+     "代替輸送",
+     "だいたいゆそう"
+    ],
+    "translation": "현재 지하철로 대체 수송을 하고 있습니다."
+   },
+   {
+    "sentence": "電車が止まったため、バスによる___が始まった。",
+    "answer": "振替輸送",
+    "accepted_answers": [
+     "振替輸送",
+     "振り替え輸送",
+     "代替輸送",
+     "だいたいゆそう",
+     "代行輸送",
+     "だいこうゆそう"
+    ],
+    "translation": "전철이 멈춰서 버스를 이용한 대체 수송이 시작됐다."
+   },
+   {
+    "sentence": "___を利用する場合、追加の運賃はかかりますか。",
+    "answer": "振替輸送",
+    "accepted_answers": [
+     "振替輸送",
+     "振り替え輸送",
+     "代替輸送",
+     "だいたいゆそう"
+    ],
+    "translation": "대체 수송을 이용할 경우 추가 운임이 드나요?"
+   },
+   {
+    "sentence": "___のおかげで、何とか会議に間に合いました。",
+    "answer": "振替輸送",
+    "accepted_answers": [
+     "振替輸送",
+     "振り替え輸送",
+     "代替輸送",
+     "だいたいゆそう"
+    ],
+    "translation": "대체 수송 덕분에 간신히 회의 시간에 맞췄어요."
+   },
+   {
+    "sentence": "事故の影響で、___のバスには長い列ができていた。",
+    "answer": "振替輸送",
+    "accepted_answers": [
+     "振替輸送",
+     "振り替え輸送",
+     "代替輸送",
+     "だいたいゆそう",
+     "代行輸送",
+     "だいこうゆそう"
+    ],
+    "translation": "사고의 영향으로 대체 수송 버스에는 긴 줄이 생겨 있었다."
+   },
+   {
+    "sentence": "この切符が___の対象になるかどうか、駅員に確認した。",
+    "answer": "振替輸送",
+    "accepted_answers": [
+     "振替輸送",
+     "振り替え輸送",
+     "代替輸送",
+     "だいたいゆそう"
+    ],
+    "translation": "이 표가 대체 수송 대상이 되는지 역무원에게 확인했다."
+   }
+  ],
+  "compose": {
+   "prompt": "전철이 멈춰 역무원에게 다른 방법을 묻는 상황입니다. '振替輸送'를 넣어 한 문장을 써 보세요.",
+   "model_answer": "空港に行きたいんですが、振替輸送はありますか。"
+  }
+ },
+ {
+  "level": "B2",
+  "expression": "足が出る",
+  "sentences": [
+   {
+    "sentence": "お土産を買いすぎて、___しまった。",
+    "answer": "足が出て",
+    "accepted_answers": [
+     "足が出て",
+     "予算オーバーして",
+     "あしがでて",
+     "よさんオーバーして",
+     "予算を超えて",
+     "よさんをこえて",
+     "予算をオーバーして",
+     "予算を超過して",
+     "よさんをオーバーして",
+     "よさんをちょうかして"
+    ],
+    "translation": "기념품을 너무 많이 사서 예산을 초과해 버렸다."
+   },
+   {
+    "sentence": "タクシーばかり使っていると、すぐに___よ。",
+    "answer": "足が出ます",
+    "accepted_answers": [
+     "足が出ます",
+     "足が出る",
+     "予算オーバーします",
+     "あしがでます",
+     "あしがでる",
+     "よさんオーバーします",
+     "予算を超えます",
+     "予算を超える",
+     "よさんをこえます",
+     "よさんをこえる",
+     "予算をオーバーします",
+     "予算を超過します",
+     "よさんをオーバーします",
+     "よさんをちょうかします"
+    ],
+    "translation": "택시만 타다 보면 금방 예산을 초과해요."
+   },
+   {
+    "sentence": "___ように、旅行中は毎晩支出を記録した。",
+    "answer": "足が出ない",
+    "accepted_answers": [
+     "足が出ない",
+     "予算オーバーしない",
+     "あしがでない",
+     "よさんオーバーしない",
+     "予算を超えない",
+     "よさんをこえない",
+     "予算をオーバーしない",
+     "予算を超過しない",
+     "よさんをオーバーしない",
+     "よさんをちょうかしない"
+    ],
+    "translation": "예산을 초과하지 않도록 여행 중에는 매일 밤 지출을 기록했다."
+   },
+   {
+    "sentence": "安い宿に泊まったのに、結局三万円も___。",
+    "answer": "足が出た",
+    "accepted_answers": [
+     "足が出た",
+     "足が出ました",
+     "オーバーした",
+     "あしがでた",
+     "あしがでました",
+     "予算を超えた",
+     "予算を超えました",
+     "よさんをこえた",
+     "よさんをこえました",
+     "予算をオーバーした",
+     "予算を超過した",
+     "よさんをオーバーした",
+     "よさんをちょうかした"
+    ],
+    "translation": "싼 숙소에 묵었는데도 결국 3만 엔이나 예산을 초과했다."
+   },
+   {
+    "sentence": "会費が一人五千円では、___かもしれない。",
+    "answer": "足が出る",
+    "accepted_answers": [
+     "足が出る",
+     "予算オーバーする",
+     "赤字になる",
+     "あかじになる",
+     "よさんオーバーする",
+     "予算を超える",
+     "予算をオーバーする",
+     "予算を超過する",
+     "よさんをこえる",
+     "よさんをオーバーする",
+     "よさんをちょうかする"
+    ],
+    "translation": "회비가 1인당 5천 엔이면 예산을 초과할지도 모른다."
+   },
+   {
+    "sentence": "___分は、私が払っておきました。",
+    "answer": "足が出た",
+    "accepted_answers": [
+     "足が出た",
+     "オーバーした",
+     "あしがでた",
+     "予算を超えた",
+     "よさんをこえた",
+     "予算をオーバーした",
+     "予算を超過した",
+     "よさんをオーバーした",
+     "よさんをちょうかした"
+    ],
+    "translation": "예산을 초과한 금액은 제가 내 두었어요."
+   }
+  ],
+  "compose": {
+   "prompt": "여행 계획을 짜며 비싼 호텔을 고르려는 친구에게 말하는 상황입니다. '足が出る'를 넣어 한 문장을 써 보세요.",
+   "model_answer": "このホテルにすると、かなり足が出ると思うよ。"
+  }
+ },
+ {
+  "level": "B2",
+  "expression": "しのぐ",
+  "sentences": [
+   {
+    "sentence": "木の陰で、昼の暑さを___。",
+    "answer": "しのいだ",
+    "accepted_answers": [
+     "しのいだ",
+     "しのぎました",
+     "避けた",
+     "さけた",
+     "凌いだ",
+     "凌ぎました"
+    ],
+    "translation": "나무 그늘에서 한낮의 더위를 피했다."
+   },
+   {
+    "sentence": "突然の雨を、寺の屋根の下で___。",
+    "answer": "しのぎました",
+    "accepted_answers": [
+     "しのぎました",
+     "しのいだ",
+     "避けました",
+     "さけました",
+     "凌ぎました",
+     "凌いだ"
+    ],
+    "translation": "갑작스러운 비를 절 지붕 밑에서 피했어요."
+   },
+   {
+    "sentence": "この薄い上着で、山の寒さを___と思いますか。",
+    "answer": "しのげる",
+    "accepted_answers": [
+     "しのげる",
+     "防げる",
+     "ふせげる",
+     "凌げる"
+    ],
+    "translation": "이 얇은 겉옷으로 산의 추위를 견딜 수 있을 것 같아요?"
+   },
+   {
+    "sentence": "京都の厳しい夏を___には、早朝の散歩がおすすめだ。",
+    "answer": "しのぐ",
+    "accepted_answers": [
+     "しのぐ",
+     "乗り切る",
+     "のりきる",
+     "凌ぐ"
+    ],
+    "translation": "교토의 혹독한 여름을 견디는 데는 이른 아침 산책을 추천한다."
+   },
+   {
+    "sentence": "エアコンが壊れて、扇風機だけで一晩を___。",
+    "answer": "しのいだ",
+    "accepted_answers": [
+     "しのいだ",
+     "しのぎました",
+     "過ごした",
+     "すごした",
+     "乗り切った",
+     "のりきった",
+     "凌いだ",
+     "凌ぎました",
+     "耐えた",
+     "たえた"
+    ],
+    "translation": "에어컨이 고장 나서 선풍기만으로 하룻밤을 견뎠다."
+   },
+   {
+    "sentence": "遭難した二人は、チョコレート一枚で飢えを___いた。",
+    "answer": "しのいで",
+    "accepted_answers": [
+     "しのいで",
+     "凌いで"
+    ],
+    "translation": "조난당한 두 사람은 초콜릿 하나로 굶주림을 견디고 있었다."
+   }
+  ],
+  "compose": {
+   "prompt": "한여름 관광 중에 친구에게 쉬자고 하는 상황입니다. 'しのぐ'를 넣어 한 문장을 써 보세요.",
+   "model_answer": "あの喫茶店に入って、暑さをしのごう。"
+  }
+ },
+ {
+  "level": "B2",
+  "expression": "肌寒い",
+  "sentences": [
+   {
+    "sentence": "春とはいえ、朝晩はまだ___。",
+    "answer": "肌寒い",
+    "accepted_answers": [
+     "肌寒い",
+     "肌寒いです",
+     "はださむいです",
+     "はだざむいです",
+     "寒い",
+     "寒いです",
+     "冷える",
+     "冷えます",
+     "はださむい",
+     "さむい",
+     "さむいです",
+     "ひえる",
+     "ひえます"
+    ],
+    "translation": "봄이라고는 해도 아침저녁은 아직 쌀쌀하다."
+   },
+   {
+    "sentence": "高原は夏でも___ので、上着を持ってきてください。",
+    "answer": "肌寒い",
+    "accepted_answers": [
+     "肌寒い",
+     "寒い",
+     "はださむい",
+     "さむい"
+    ],
+    "translation": "고원은 여름에도 쌀쌀하니 겉옷을 가져오세요."
+   },
+   {
+    "sentence": "日が落ちると急に___なって、宿に引き返した。",
+    "answer": "肌寒く",
+    "accepted_answers": [
+     "肌寒く",
+     "はださむく",
+     "はだざむく",
+     "寒く",
+     "さむく"
+    ],
+    "translation": "해가 지자 갑자기 쌀쌀해져서 숙소로 되돌아갔다."
+   },
+   {
+    "sentence": "寒いというほどではないが、半袖では少し___。",
+    "answer": "肌寒い",
+    "accepted_answers": [
+     "肌寒い",
+     "肌寒いです",
+     "はださむい",
+     "はださむいです",
+     "はだざむいです"
+    ],
+    "translation": "춥다고 할 정도는 아니지만 반소매로는 조금 쌀쌀하다."
+   },
+   {
+    "sentence": "___秋の夜には、温かいスープが恋しくなる。",
+    "answer": "肌寒い",
+    "accepted_answers": [
+     "肌寒い",
+     "寒い",
+     "はださむい",
+     "さむい"
+    ],
+    "translation": "쌀쌀한 가을밤에는 따뜻한 수프가 그리워진다."
+   },
+   {
+    "sentence": "冷房が強くて___んですが、温度を上げてもらえますか。",
+    "answer": "肌寒い",
+    "accepted_answers": [
+     "肌寒い",
+     "寒い",
+     "はださむい",
+     "さむい"
+    ],
+    "translation": "냉방이 세서 쌀쌀한데 온도를 올려 주시겠어요?"
+   }
+  ],
+  "compose": {
+   "prompt": "10월에 삿포로로 여행 가는 친구에게 조언하는 상황입니다. '肌寒い'를 넣어 한 문장을 써 보세요.",
+   "model_answer": "十月の札幌は肌寒いから、セーターを持っていって。"
+  }
+ },
+ {
+  "level": "B2",
+  "expression": "絶景",
+  "sentences": [
+   {
+    "sentence": "展望台からの___に、思わず声を上げた。",
+    "answer": "絶景",
+    "accepted_answers": [
+     "絶景"
+    ],
+    "translation": "전망대에서 본 절경에 나도 모르게 소리를 질렀다."
+   },
+   {
+    "sentence": "この路線は、海沿いの___が楽しめることで人気だ。",
+    "answer": "絶景",
+    "accepted_answers": [
+     "絶景"
+    ],
+    "translation": "이 노선은 바닷가의 절경을 즐길 수 있어서 인기다."
+   },
+   {
+    "sentence": "露天風呂から、雪山の___を独り占めできますよ。",
+    "answer": "絶景",
+    "accepted_answers": [
+     "絶景"
+    ],
+    "translation": "노천탕에서 설산의 절경을 독차지할 수 있어요."
+   },
+   {
+    "sentence": "二時間かけて登ると、息をのむような___が待っていた。",
+    "answer": "絶景",
+    "accepted_answers": [
+     "絶景"
+    ],
+    "translation": "두 시간 걸려 올라가니 숨이 멎을 듯한 절경이 기다리고 있었다."
+   },
+   {
+    "sentence": "___を求めて、世界中から写真家がこの谷を訪れる。",
+    "answer": "絶景",
+    "accepted_answers": [
+     "絶景"
+    ],
+    "translation": "절경을 찾아 전 세계에서 사진가들이 이 계곡을 방문한다."
+   },
+   {
+    "sentence": "写真では、この___のすごさは半分も伝わらないと思う。",
+    "answer": "絶景",
+    "accepted_answers": [
+     "絶景"
+    ],
+    "translation": "사진으로는 이 절경의 대단함이 절반도 전해지지 않을 것 같다."
+   }
+  ],
+  "compose": {
+   "prompt": "산 정상에서 찍은 사진을 SNS에 올리는 상황입니다. '絶景'를 넣어 한 문장을 써 보세요.",
+   "model_answer": "早起きして登ったかいのある絶景でした。"
+  }
+ },
+ {
+  "level": "B2",
+  "expression": "はるばる",
+  "sentences": [
+   {
+    "sentence": "一枚の絵を見るために、___パリまで出かけた。",
+    "answer": "はるばる",
+    "accepted_answers": [
+     "はるばる",
+     "わざわざ",
+     "遥々"
+    ],
+    "translation": "그림 한 점을 보려고 먼 길을 마다 않고 파리까지 갔다."
+   },
+   {
+    "sentence": "___韓国から会いに来てくれて、ありがとう。",
+    "answer": "はるばる",
+    "accepted_answers": [
+     "はるばる",
+     "わざわざ",
+     "遥々"
+    ],
+    "translation": "멀리 한국에서 만나러 와 줘서 고마워."
+   },
+   {
+    "sentence": "遠路___お越しいただき、ありがとうございます。",
+    "answer": "はるばる",
+    "accepted_answers": [
+     "はるばる",
+     "遥々"
+    ],
+    "translation": "먼 길을 마다 않고 와 주셔서 감사합니다."
+   },
+   {
+    "sentence": "___やって来たのに、城は工事中で入れなかった。",
+    "answer": "はるばる",
+    "accepted_answers": [
+     "はるばる",
+     "わざわざ",
+     "遥々"
+    ],
+    "translation": "먼 길을 마다 않고 찾아왔는데 성은 공사 중이라 들어갈 수 없었다."
+   },
+   {
+    "sentence": "この鳥は、冬になるとシベリアから___飛んでくるんです。",
+    "answer": "はるばる",
+    "accepted_answers": [
+     "はるばる",
+     "遥々"
+    ],
+    "translation": "이 새는 겨울이 되면 멀리 시베리아에서 날아와요."
+   },
+   {
+    "sentence": "祖母は孫の結婚式のために、九州から___出てきた。",
+    "answer": "はるばる",
+    "accepted_answers": [
+     "はるばる",
+     "わざわざ",
+     "遥々"
+    ],
+    "translation": "할머니는 손주 결혼식을 위해 멀리 규슈에서 올라왔다."
+   }
+  ],
+  "compose": {
+   "prompt": "해외에서 온 손님을 공항에서 맞이하는 상황입니다. 'はるばる'를 넣어 한 문장을 써 보세요.",
+   "model_answer": "はるばるブラジルから来てくださって、うれしいです。"
+  }
+ },
+ {
+  "level": "B2",
+  "expression": "羽目を外す",
+  "sentences": [
+   {
+    "sentence": "旅行先で___、朝まで飲んでしまった。",
+    "answer": "羽目を外して",
+    "accepted_answers": [
+     "羽目を外して",
+     "羽目を外し",
+     "はめをはずして",
+     "はめをはずし",
+     "はめを外して",
+     "はめを外し",
+     "羽目をはずして",
+     "羽目をはずし"
+    ],
+    "translation": "여행지에서 도가 지나치게 신나게 놀며 아침까지 마시고 말았다."
+   },
+   {
+    "sentence": "社員旅行でも、___ように気をつけてください。",
+    "answer": "羽目を外さない",
+    "accepted_answers": [
+     "羽目を外さない",
+     "はめをはずさない",
+     "はめを外さない",
+     "羽目をはずさない"
+    ],
+    "translation": "회사 여행이라도 도가 지나치게 놀지 않도록 조심하세요."
+   },
+   {
+    "sentence": "たまには___のも、いい気分転換になる。",
+    "answer": "羽目を外す",
+    "accepted_answers": [
+     "羽目を外す",
+     "はめを外す",
+     "羽目をはずす"
+    ],
+    "translation": "가끔은 도가 지나칠 만큼 신나게 노는 것도 좋은 기분 전환이 된다."
+   },
+   {
+    "sentence": "あの真面目な彼が___ところなんて、見たことある？",
+    "answer": "羽目を外す",
+    "accepted_answers": [
+     "羽目を外す",
+     "はめを外す",
+     "羽目をはずす"
+    ],
+    "translation": "그 성실한 사람이 도가 지나치게 신나게 노는 모습 본 적 있어?"
+   },
+   {
+    "sentence": "優勝した夜、選手たちは___騒いだ。",
+    "answer": "羽目を外して",
+    "accepted_answers": [
+     "羽目を外して",
+     "はめをはずして",
+     "はめを外して",
+     "羽目をはずして"
+    ],
+    "translation": "우승한 날 밤, 선수들은 도가 지나치게 신나게 놀며 떠들었다."
+   },
+   {
+    "sentence": "___観光客が川に飛び込み、警察に注意された。",
+    "answer": "羽目を外した",
+    "accepted_answers": [
+     "羽目を外した",
+     "はめをはずした",
+     "はめを外した",
+     "羽目をはずした"
+    ],
+    "translation": "도가 지나치게 신나게 놀던 관광객이 강에 뛰어들어 경찰에게 주의를 받았다."
+   }
+  ],
+  "compose": {
+   "prompt": "여행지에서 늦게까지 마시려는 친구를 말리는 상황입니다. '羽目を外す'를 넣어 한 문장을 써 보세요.",
+   "model_answer": "明日も早いんだから、あまり羽目を外さないでね。"
+  }
+ },
+ {
+  "level": "B2",
+  "expression": "食べ歩き",
+  "sentences": [
+   {
+    "sentence": "市場での___が、この旅の一番の目的だ。",
+    "answer": "食べ歩き",
+    "accepted_answers": [
+     "食べ歩き"
+    ],
+    "translation": "시장에서 이곳저곳 다니며 먹는 것이 이 여행의 가장 큰 목적이다."
+   },
+   {
+    "sentence": "週末は友人とラーメンの___をしている。",
+    "answer": "食べ歩き",
+    "accepted_answers": [
+     "食べ歩き"
+    ],
+    "translation": "주말에는 친구와 이곳저곳 라멘집을 다니며 먹고 있다."
+   },
+   {
+    "sentence": "___に夢中で、晩ご飯が入らなくなった。",
+    "answer": "食べ歩き",
+    "accepted_answers": [
+     "食べ歩き"
+    ],
+    "translation": "이곳저곳 다니며 먹는 데 정신이 팔려 저녁밥이 안 들어가게 됐다."
+   },
+   {
+    "sentence": "この商店街は、コロッケや団子の___で有名です。",
+    "answer": "食べ歩き",
+    "accepted_answers": [
+     "食べ歩き"
+    ],
+    "translation": "이 상점가는 크로켓이나 경단을 이곳저곳 다니며 먹는 것으로 유명해요."
+   },
+   {
+    "sentence": "___の記録を、写真と一緒にブログに載せています。",
+    "answer": "食べ歩き",
+    "accepted_answers": [
+     "食べ歩き"
+    ],
+    "translation": "이곳저곳 다니며 먹은 기록을 사진과 함께 블로그에 올리고 있어요."
+   },
+   {
+    "sentence": "___が趣味の彼女なら、いい店を知っているはずだ。",
+    "answer": "食べ歩き",
+    "accepted_answers": [
+     "食べ歩き"
+    ],
+    "translation": "이곳저곳 다니며 먹는 게 취미인 그녀라면 좋은 가게를 알고 있을 것이다."
+   }
+  ],
+  "compose": {
+   "prompt": "친구에게 오사카에서 하고 싶은 일을 말하는 상황입니다. '食べ歩き'를 넣어 한 문장을 써 보세요.",
+   "model_answer": "大阪に着いたら、まずたこ焼きの食べ歩きをしたいな。"
+  }
+ },
+ {
+  "level": "B2",
+  "expression": "くたびれる",
+  "sentences": [
+   {
+    "sentence": "一日中観光して、すっかり___。",
+    "answer": "くたびれた",
+    "accepted_answers": [
+     "くたびれた",
+     "くたびれました",
+     "くたびれてしまった",
+     "疲れた",
+     "疲れました",
+     "疲れてしまった",
+     "つかれた",
+     "つかれました",
+     "つかれてしまった",
+     "くたくたになった",
+     "へとへとになった"
+    ],
+    "translation": "하루 종일 관광하고 완전히 녹초가 됐다."
+   },
+   {
+    "sentence": "___足を、温泉でゆっくり休めた。",
+    "answer": "くたびれた",
+    "accepted_answers": [
+     "くたびれた",
+     "疲れた",
+     "つかれた"
+    ],
+    "translation": "지친 다리를 온천에서 푹 쉬게 했다."
+   },
+   {
+    "sentence": "まだ半分しか歩いていないのに、もう___の？",
+    "answer": "くたびれた",
+    "accepted_answers": [
+     "くたびれた",
+     "疲れた",
+     "つかれた"
+    ],
+    "translation": "아직 절반밖에 안 걸었는데 벌써 지쳤어?"
+   },
+   {
+    "sentence": "長い階段を上って___、途中で座り込んでしまった。",
+    "answer": "くたびれて",
+    "accepted_answers": [
+     "くたびれて",
+     "疲れて",
+     "つかれて"
+    ],
+    "translation": "긴 계단을 오르다 지쳐서 도중에 주저앉고 말았다."
+   },
+   {
+    "sentence": "父は___まで歩き回らないと、旅行した気がしないそうだ。",
+    "answer": "くたびれる",
+    "accepted_answers": [
+     "くたびれる",
+     "疲れる",
+     "つかれる",
+     "くたくたになる",
+     "へとへとになる"
+    ],
+    "translation": "아버지는 녹초가 될 때까지 돌아다니지 않으면 여행한 기분이 안 든다고 한다."
+   },
+   {
+    "sentence": "待ち___、子どもは空港の椅子で眠ってしまいました。",
+    "answer": "くたびれて",
+    "accepted_answers": [
+     "くたびれて",
+     "疲れて",
+     "つかれて"
+    ],
+    "translation": "기다리다 지쳐서 아이는 공항 의자에서 잠들어 버렸어요."
+   }
+  ],
+  "compose": {
+   "prompt": "많이 걸은 날 저녁에 호텔에서 쉬자고 하는 상황입니다. 'くたびれる'를 넣어 한 문장을 써 보세요.",
+   "model_answer": "今日はくたびれたから、夕食はホテルで済ませよう。"
+  }
+ },
+ {
+  "level": "B2",
+  "expression": "辺鄙",
+  "sentences": [
+   {
+    "sentence": "こんな___な村に、本当に宿があるのだろうか。",
+    "answer": "辺鄙",
+    "accepted_answers": [
+     "辺鄙",
+     "辺ぴ"
+    ],
+    "translation": "이런 외진 마을에 정말 숙소가 있을까?"
+   },
+   {
+    "sentence": "___な場所だが、その滝を見に来る人は多い。",
+    "answer": "辺鄙",
+    "accepted_answers": [
+     "辺鄙",
+     "辺ぴ"
+    ],
+    "translation": "외진 곳이지만 그 폭포를 보러 오는 사람은 많다."
+   },
+   {
+    "sentence": "バスが一日に二本しか来ないほど___な所です。",
+    "answer": "辺鄙",
+    "accepted_answers": [
+     "辺鄙",
+     "辺ぴ"
+    ],
+    "translation": "버스가 하루에 두 번밖에 오지 않을 만큼 외진 곳이에요."
+   },
+   {
+    "sentence": "どうしてわざわざこんな___な土地に店を出したんですか。",
+    "answer": "辺鄙",
+    "accepted_answers": [
+     "辺鄙",
+     "辺ぴ"
+    ],
+    "translation": "왜 굳이 이런 외진 땅에 가게를 냈어요?"
+   },
+   {
+    "sentence": "宿は駅から遠く___だが、静かに過ごしたい人には向いている。",
+    "answer": "辺鄙",
+    "accepted_answers": [
+     "辺鄙",
+     "辺ぴ"
+    ],
+    "translation": "숙소는 역에서 멀고 외지지만 조용히 지내고 싶은 사람에게는 알맞다."
+   },
+   {
+    "sentence": "作家は都会を離れ、___な島で小説を書き続けた。",
+    "answer": "辺鄙",
+    "accepted_answers": [
+     "辺鄙",
+     "辺ぴ"
+    ],
+    "translation": "작가는 도시를 떠나 외진 섬에서 소설을 계속 썼다."
+   }
+  ],
+  "compose": {
+   "prompt": "산속 숙소를 예약하려는 친구에게 말하는 상황입니다. '辺鄙'를 넣어 한 문장을 써 보세요.",
+   "model_answer": "そこは辺鄙な所だから、車がないと行けないよ。"
+  }
+ },
+ {
+  "level": "B2",
+  "expression": "予約が埋まる",
+  "sentences": [
+   {
+    "sentence": "人気の宿なので、すぐに___よ。",
+    "answer": "予約が埋まります",
+    "accepted_answers": [
+     "予約が埋まります",
+     "予約が埋まる",
+     "予約がいっぱいになります",
+     "よやくがいっぱいになります",
+     "よやくがうまります",
+     "よやくがうまる",
+     "予約でいっぱいになります",
+     "よやくでいっぱいになります",
+     "予約で埋まります",
+     "予約で埋まる",
+     "よやくでうまります",
+     "よやくでうまる"
+    ],
+    "translation": "인기 있는 숙소라서 금방 예약이 꽉 차요."
+   },
+   {
+    "sentence": "___前に、早めに席を取っておこう。",
+    "answer": "予約が埋まる",
+    "accepted_answers": [
+     "予約が埋まる",
+     "予約がいっぱいになる",
+     "よやくがいっぱいになる",
+     "予約でいっぱいになる",
+     "よやくでいっぱいになる",
+     "予約で埋まる",
+     "よやくでうまる"
+    ],
+    "translation": "예약이 꽉 차기 전에 일찌감치 자리를 잡아 두자."
+   },
+   {
+    "sentence": "連休の宿は、三か月前に___しまった。",
+    "answer": "予約が埋まって",
+    "accepted_answers": [
+     "予約が埋まって",
+     "予約がいっぱいになって",
+     "よやくがいっぱいになって",
+     "よやくがうまって",
+     "予約でいっぱいになって",
+     "よやくでいっぱいになって",
+     "予約で埋まって",
+     "よやくでうまって"
+    ],
+    "translation": "연휴 숙소는 석 달 전에 예약이 꽉 차 버렸다."
+   },
+   {
+    "sentence": "申し訳ございませんが、土曜の夜はすでに___おります。",
+    "answer": "予約が埋まって",
+    "accepted_answers": [
+     "予約が埋まって",
+     "予約がいっぱいになって",
+     "よやくがいっぱいになって",
+     "よやくがうまって",
+     "予約でいっぱいになって",
+     "よやくでいっぱいになって",
+     "予約で埋まって",
+     "よやくでうまって"
+    ],
+    "translation": "죄송하지만 토요일 저녁은 이미 예약이 꽉 차 있습니다."
+   },
+   {
+    "sentence": "もし___いたら、別の日にしてもいいですか。",
+    "answer": "予約が埋まって",
+    "accepted_answers": [
+     "予約が埋まって",
+     "予約がいっぱいになって",
+     "よやくがいっぱいになって",
+     "よやくがうまって",
+     "予約でいっぱいになって",
+     "よやくでいっぱいになって",
+     "予約で埋まって",
+     "よやくでうまって"
+    ],
+    "translation": "만약 예약이 꽉 차 있으면 다른 날로 해도 괜찮아요?"
+   },
+   {
+    "sentence": "あの歯医者はいつも___いて、なかなか診てもらえない。",
+    "answer": "予約が埋まって",
+    "accepted_answers": [
+     "予約が埋まって",
+     "予約がいっぱいになって",
+     "よやくがいっぱいになって",
+     "よやくがうまって",
+     "予約でいっぱいになって",
+     "よやくでいっぱいになって",
+     "予約で埋まって",
+     "よやくでうまって"
+    ],
+    "translation": "그 치과는 항상 예약이 꽉 차 있어서 좀처럼 진료를 받을 수 없다."
+   }
+  ],
+  "compose": {
+   "prompt": "여름휴가 숙소를 아직 정하지 않은 친구에게 말하는 상황입니다. '予約が埋まる'를 넣어 한 문장을 써 보세요.",
+   "model_answer": "八月はすぐ予約が埋まるから、早く決めたほうがいいよ。"
+  }
+ },
+ {
+  "level": "B2",
+  "expression": "雑魚寝",
+  "sentences": [
+   {
+    "sentence": "山小屋では、十人が一部屋で___をした。",
+    "answer": "雑魚寝",
+    "accepted_answers": [
+     "雑魚寝",
+     "ざこ寝"
+    ],
+    "translation": "산장에서는 열 명이 한방에서 뒤섞여 잤다."
+   },
+   {
+    "sentence": "夜行フェリーの一番安い部屋は___です。",
+    "answer": "雑魚寝",
+    "accepted_answers": [
+     "雑魚寝",
+     "ざこ寝"
+    ],
+    "translation": "야간 페리의 가장 싼 방은 여럿이 한데 뒤섞여 자는 곳이에요."
+   },
+   {
+    "sentence": "宿が取れなかったら、友達の部屋で___させてもらおう。",
+    "answer": "雑魚寝",
+    "accepted_answers": [
+     "雑魚寝",
+     "ざこ寝"
+    ],
+    "translation": "숙소를 못 잡으면 친구 방에서 다 같이 뒤섞여 자게 해 달라고 하자."
+   },
+   {
+    "sentence": "___が苦手な方には、個室をおすすめします。",
+    "answer": "雑魚寝",
+    "accepted_answers": [
+     "雑魚寝",
+     "ざこ寝"
+    ],
+    "translation": "여럿이 한데 뒤섞여 자는 것이 불편하신 분께는 개인실을 추천합니다."
+   },
+   {
+    "sentence": "正月に親戚が集まると、みんなで居間に___したものだ。",
+    "answer": "雑魚寝",
+    "accepted_answers": [
+     "雑魚寝",
+     "ざこ寝"
+    ],
+    "translation": "설에 친척이 모이면 다 같이 거실에서 한데 뒤섞여 자곤 했다."
+   },
+   {
+    "sentence": "合宿の夜は、畳の部屋で___だと聞いたけど、本当？",
+    "answer": "雑魚寝",
+    "accepted_answers": [
+     "雑魚寝",
+     "ざこ寝"
+    ],
+    "translation": "합숙하는 밤에는 다다미방에서 한데 뒤섞여 잔다고 들었는데 정말이야?"
+   }
+  ],
+  "compose": {
+   "prompt": "산장에 처음 묵는 친구에게 잠자리를 설명하는 상황입니다. '雑魚寝'를 넣어 한 문장을 써 보세요.",
+   "model_answer": "山小屋は雑魚寝だから、耳栓を持っていくといいよ。"
+  }
+ },
+ {
+  "level": "B2",
+  "expression": "たたずむ",
+  "sentences": [
+   {
+    "sentence": "湖のほとりに、小さな宿がひっそりと___いる。",
+    "answer": "たたずんで",
+    "accepted_answers": [
+     "たたずんで",
+     "建って",
+     "たって",
+     "佇んで"
+    ],
+    "translation": "호숫가에 작은 숙소가 고즈넉이 자리하고 있다."
+   },
+   {
+    "sentence": "夕暮れの橋に___人影が見えた。",
+    "answer": "たたずむ",
+    "accepted_answers": [
+     "たたずむ",
+     "立つ",
+     "たつ",
+     "佇む"
+    ],
+    "translation": "해 질 녘 다리에 가만히 서 있는 사람 그림자가 보였다."
+   },
+   {
+    "sentence": "竹林の奥に___古い寺を訪ねました。",
+    "answer": "たたずむ",
+    "accepted_answers": [
+     "たたずむ",
+     "建つ",
+     "たつ",
+     "佇む"
+    ],
+    "translation": "대나무 숲 안쪽에 고즈넉이 자리한 오래된 절을 찾아갔어요."
+   },
+   {
+    "sentence": "しばらく海辺に___、波の音を聞いていた。",
+    "answer": "たたずんで",
+    "accepted_answers": [
+     "たたずんで",
+     "たたずみ",
+     "立って",
+     "たって",
+     "佇んで",
+     "佇み"
+    ],
+    "translation": "한동안 바닷가에 가만히 서서 파도 소리를 들었다."
+   },
+   {
+    "sentence": "路地裏に___喫茶店で、雨がやむのを待った。",
+    "answer": "たたずむ",
+    "accepted_answers": [
+     "たたずむ",
+     "ある",
+     "佇む"
+    ],
+    "translation": "뒷골목에 고즈넉이 자리한 찻집에서 비가 그치기를 기다렸다."
+   },
+   {
+    "sentence": "彼女はなぜ、雨の中に一人で___いたのだろう。",
+    "answer": "たたずんで",
+    "accepted_answers": [
+     "たたずんで",
+     "立って",
+     "たって",
+     "佇んで"
+    ],
+    "translation": "그녀는 왜 빗속에 혼자 가만히 서 있었을까?"
+   }
+  ],
+  "compose": {
+   "prompt": "여행 잡지에 산속 여관을 소개하는 상황입니다. 'たたずむ'를 넣어 한 문장을 써 보세요.",
+   "model_answer": "山あいに静かにたたずむ、創業百年の旅館です。"
+  }
+ },
+ {
+  "level": "B2",
+  "expression": "後ろ髪を引かれる",
+  "sentences": [
+   {
+    "sentence": "___思いで、生まれ育った町をあとにした。",
+    "answer": "後ろ髪を引かれる",
+    "accepted_answers": [
+     "後ろ髪を引かれる",
+     "後ろ髪をひかれる"
+    ],
+    "translation": "미련이 남아 떠나기 힘든 마음으로 나고 자란 동네를 떠났다."
+   },
+   {
+    "sentence": "もう一泊したかったので、___。",
+    "answer": "後ろ髪を引かれました",
+    "accepted_answers": [
+     "後ろ髪を引かれました",
+     "後ろ髪を引かれた",
+     "うしろがみをひかれました",
+     "うしろがみをひかれた",
+     "後ろ髪をひかれました",
+     "後ろ髪をひかれた"
+    ],
+    "translation": "하룻밤 더 묵고 싶어서 미련이 남아 떠나기 힘들었어요."
+   },
+   {
+    "sentence": "___、帰りの飛行機に乗り込んだ。",
+    "answer": "後ろ髪を引かれながら",
+    "accepted_answers": [
+     "後ろ髪を引かれながら",
+     "後ろ髪を引かれつつ",
+     "後ろ髪を引かれる思いで",
+     "うしろがみをひかれるおもいで",
+     "うしろがみをひかれながら",
+     "うしろがみをひかれつつ",
+     "後ろ髪をひかれながら",
+     "後ろ髪をひかれつつ",
+     "後ろ髪をひかれる思いで"
+    ],
+    "translation": "미련이 남아 떠나기 힘든 채로 돌아가는 비행기에 올랐다."
+   },
+   {
+    "sentence": "泣いている子を預けて出勤するたびに、___。",
+    "answer": "後ろ髪を引かれる",
+    "accepted_answers": [
+     "後ろ髪を引かれる",
+     "後ろ髪を引かれます",
+     "うしろがみをひかれます",
+     "後ろ髪をひかれる",
+     "後ろ髪をひかれます"
+    ],
+    "translation": "우는 아이를 맡기고 출근할 때마다 발길이 떨어지지 않는다."
+   },
+   {
+    "sentence": "帰国の日、___ような気持ちになりませんでしたか。",
+    "answer": "後ろ髪を引かれる",
+    "accepted_answers": [
+     "後ろ髪を引かれる",
+     "後ろ髪をひかれる"
+    ],
+    "translation": "귀국하는 날, 미련이 남아 떠나기 힘든 마음이 들지 않았어요?"
+   },
+   {
+    "sentence": "会社を辞めるとき、___と言えばうそになる。",
+    "answer": "後ろ髪を引かれなかった",
+    "accepted_answers": [
+     "後ろ髪を引かれなかった",
+     "うしろがみをひかれなかった",
+     "後ろ髪をひかれなかった"
+    ],
+    "translation": "회사를 그만둘 때 미련이 남아 떠나기 힘들지 않았다고 하면 거짓말이다."
+   }
+  ],
+  "compose": {
+   "prompt": "즐거웠던 여행의 마지막 날을 일기에 쓰는 상황입니다. '後ろ髪を引かれる'를 넣어 한 문장을 써 보세요.",
+   "model_answer": "友人たちと別れ、後ろ髪を引かれる思いで駅に向かった。"
+  }
+ },
+ {
+  "level": "B2",
+  "expression": "土地勘",
+  "sentences": [
+   {
+    "sentence": "この辺りは___がないので、地図が手放せない。",
+    "answer": "土地勘",
+    "accepted_answers": [
+     "土地勘",
+     "土地鑑"
+    ],
+    "translation": "이 근처 지리를 잘 몰라서 지도를 손에서 놓을 수 없다."
+   },
+   {
+    "sentence": "___のある人に案内してもらったほうが早いですよ。",
+    "answer": "土地勘",
+    "accepted_answers": [
+     "土地勘",
+     "土地鑑"
+    ],
+    "translation": "그 동네 지리를 잘 아는 사람에게 안내받는 편이 빨라요."
+   },
+   {
+    "sentence": "学生時代に住んでいたので、京都には___がある。",
+    "answer": "土地勘",
+    "accepted_answers": [
+     "土地勘",
+     "土地鑑"
+    ],
+    "translation": "학창 시절에 살아서 교토 지리를 잘 안다."
+   },
+   {
+    "sentence": "___のない町で、夜道を一人で歩くのは不安だ。",
+    "answer": "土地勘",
+    "accepted_answers": [
+     "土地勘",
+     "土地鑑"
+    ],
+    "translation": "지리를 잘 모르는 동네에서 밤길을 혼자 걷는 것은 불안하다."
+   },
+   {
+    "sentence": "引っ越して半年、ようやく___がついてきました。",
+    "answer": "土地勘",
+    "accepted_answers": [
+     "土地勘",
+     "土地鑑"
+    ],
+    "translation": "이사한 지 반년, 드디어 이 동네 지리에 익숙해졌어요."
+   },
+   {
+    "sentence": "警察は、犯人がこの町に___のある人物だと見ている。",
+    "answer": "土地勘",
+    "accepted_answers": [
+     "土地勘",
+     "土地鑑"
+    ],
+    "translation": "경찰은 범인이 이 동네 지리를 잘 아는 인물이라고 보고 있다."
+   }
+  ],
+  "compose": {
+   "prompt": "처음 온 도시에서 운전을 부탁받은 상황입니다. '土地勘'을 넣어 한 문장을 써 보세요.",
+   "model_answer": "この町は土地勘がないから、道を教えてくれる？"
+  }
+ },
+ {
+  "level": "B2",
+  "expression": "手頃",
+  "sentences": [
+   {
+    "sentence": "駅の近くで、___な値段の宿を見つけた。",
+    "answer": "手頃",
+    "accepted_answers": [
+     "手頃",
+     "手ごろ",
+     "お手頃",
+     "おてごろ",
+     "リーズナブル"
+    ],
+    "translation": "역 근처에서 적당한 가격의 숙소를 찾았다."
+   },
+   {
+    "sentence": "この店は味もいいし、値段も___ですね。",
+    "answer": "手頃",
+    "accepted_answers": [
+     "手頃",
+     "手ごろ",
+     "お手頃",
+     "おてごろ",
+     "リーズナブル"
+    ],
+    "translation": "이 가게는 맛도 좋고 가격도 적당하네요."
+   },
+   {
+    "sentence": "機内に持ち込むのに___な大きさのかばんを探している。",
+    "answer": "手頃",
+    "accepted_answers": [
+     "手頃",
+     "手ごろ",
+     "適当",
+     "てきとう",
+     "最適",
+     "さいてき"
+    ],
+    "translation": "기내에 가지고 들어가기에 적당한 크기의 가방을 찾고 있다."
+   },
+   {
+    "sentence": "大勢に配るお土産には、値段が___な物を選びましょう。",
+    "answer": "手頃",
+    "accepted_answers": [
+     "手頃",
+     "手ごろ",
+     "お手頃",
+     "おてごろ",
+     "リーズナブル"
+    ],
+    "translation": "여러 사람에게 돌릴 여행 선물로는 가격이 적당한 물건을 고릅시다."
+   },
+   {
+    "sentence": "昼のコースなら、有名な店でも___な価格で楽しめる。",
+    "answer": "手頃",
+    "accepted_answers": [
+     "手頃",
+     "手ごろ",
+     "お手頃",
+     "おてごろ",
+     "リーズナブル"
+    ],
+    "translation": "점심 코스라면 유명한 가게라도 적당한 가격에 즐길 수 있다."
+   },
+   {
+    "sentence": "家から川までは散歩に___な距離だ。",
+    "answer": "手頃",
+    "accepted_answers": [
+     "手頃",
+     "手ごろ",
+     "適当",
+     "てきとう",
+     "適度",
+     "てきど"
+    ],
+    "translation": "집에서 강까지는 산책하기에 적당한 거리다."
+   }
+  ],
+  "compose": {
+   "prompt": "관광 안내소에서 숙소를 소개받는 상황입니다. '手頃'를 넣어 한 문장을 써 보세요.",
+   "model_answer": "一人で泊まれる手頃なホテルを紹介してください。"
+  }
+ },
+ {
+  "level": "B2",
+  "expression": "郷に入っては郷に従え",
+  "sentences": [
+   {
+    "sentence": "___と言うから、こちらの習慣に合わせよう。",
+    "answer": "郷に入っては郷に従え",
+    "accepted_answers": [
+     "郷に入っては郷に従え",
+     "郷に入れば郷に従え",
+     "ごうにいればごうにしたがえ",
+     "郷に入りては郷に従え",
+     "ごうにいりてはごうにしたがえ"
+    ],
+    "translation": "로마에 가면 로마법을 따르라고 하니 이곳의 관습에 맞추자."
+   },
+   {
+    "sentence": "「ここでは手で食べるの？」「___だよ。」",
+    "answer": "郷に入っては郷に従え",
+    "accepted_answers": [
+     "郷に入っては郷に従え",
+     "郷に入れば郷に従え",
+     "ごうにいればごうにしたがえ",
+     "郷に入りては郷に従え",
+     "ごうにいりてはごうにしたがえ"
+    ],
+    "translation": "\"여기서는 손으로 먹어?\" \"로마에 가면 로마법을 따르라잖아.\""
+   },
+   {
+    "sentence": "___とはいえ、この辛さにはなかなか慣れない。",
+    "answer": "郷に入っては郷に従え",
+    "accepted_answers": [
+     "郷に入っては郷に従え",
+     "郷に入れば郷に従え",
+     "ごうにいればごうにしたがえ",
+     "郷に入りては郷に従え",
+     "ごうにいりてはごうにしたがえ"
+    ],
+    "translation": "로마에 가면 로마법을 따르라지만 이 매운맛에는 좀처럼 익숙해지지 않는다."
+   },
+   {
+    "sentence": "祖父は「___」と言って、旅先では必ず土地の料理を食べた。",
+    "answer": "郷に入っては郷に従え",
+    "accepted_answers": [
+     "郷に入っては郷に従え",
+     "郷に入れば郷に従え",
+     "ごうにいればごうにしたがえ",
+     "郷に入りては郷に従え",
+     "ごうにいりてはごうにしたがえ"
+    ],
+    "translation": "할아버지는 \"로마에 가면 로마법을 따르라\"라며 여행지에서는 반드시 그 고장 음식을 드셨다."
+   },
+   {
+    "sentence": "海外で暮らすなら、___の精神が大切です。",
+    "answer": "郷に入っては郷に従え",
+    "accepted_answers": [
+     "郷に入っては郷に従え",
+     "郷に入れば郷に従え",
+     "ごうにいればごうにしたがえ",
+     "郷に入りては郷に従え",
+     "ごうにいりてはごうにしたがえ"
+    ],
+    "translation": "해외에서 살 거라면 로마에 가면 로마법을 따르라는 정신이 중요합니다."
+   },
+   {
+    "sentence": "転職した当初は、___と自分に言い聞かせた。",
+    "answer": "郷に入っては郷に従え",
+    "accepted_answers": [
+     "郷に入っては郷に従え",
+     "郷に入れば郷に従え",
+     "ごうにいればごうにしたがえ",
+     "郷に入りては郷に従え",
+     "ごうにいりてはごうにしたがえ"
+    ],
+    "translation": "이직한 지 얼마 안 됐을 때는 로마에 가면 로마법을 따르라고 스스로를 타일렀다."
+   }
+  ],
+  "compose": {
+   "prompt": "외국 온천의 규칙에 놀란 친구에게 말하는 상황입니다. '郷に入っては郷に従え'를 넣어 한 문장을 써 보세요.",
+   "model_answer": "郷に入っては郷に従えで、水着は着ずに入ろう。"
+  }
+ },
+ {
+  "level": "B2",
+  "expression": "行き当たりばったり",
+  "sentences": [
+   {
+    "sentence": "___の旅も、案外楽しいものだ。",
+    "answer": "行き当たりばったり",
+    "accepted_answers": [
+     "行き当たりばったり",
+     "行きあたりばったり",
+     "無計画",
+     "むけいかく"
+    ],
+    "translation": "계획 없이 되는대로 하는 여행도 의외로 즐거운 법이다."
+   },
+   {
+    "sentence": "宿も決めずに___で出かけて、大丈夫？",
+    "answer": "行き当たりばったり",
+    "accepted_answers": [
+     "行き当たりばったり",
+     "行きあたりばったり",
+     "無計画",
+     "むけいかく"
+    ],
+    "translation": "숙소도 정하지 않고 계획 없이 되는대로 떠나도 괜찮아?"
+   },
+   {
+    "sentence": "___に歩いていたら、すてきな路地に出た。",
+    "answer": "行き当たりばったり",
+    "accepted_answers": [
+     "行き当たりばったり",
+     "行きあたりばったり",
+     "無計画",
+     "適当",
+     "むけいかく",
+     "てきとう"
+    ],
+    "translation": "계획 없이 되는대로 걷다 보니 멋진 골목이 나왔다."
+   },
+   {
+    "sentence": "___では、三日で主な名所を回るのは無理だろう。",
+    "answer": "行き当たりばったり",
+    "accepted_answers": [
+     "行き当たりばったり",
+     "行きあたりばったり",
+     "無計画",
+     "むけいかく"
+    ],
+    "translation": "계획 없이 되는대로 해서는 사흘 만에 주요 명소를 도는 건 무리일 것이다."
+   },
+   {
+    "sentence": "弟は何をするにも___だ。",
+    "answer": "行き当たりばったり",
+    "accepted_answers": [
+     "行き当たりばったり",
+     "行きあたりばったり",
+     "無計画",
+     "むけいかく",
+     "適当",
+     "てきとう"
+    ],
+    "translation": "남동생은 무엇을 하든 계획 없이 되는대로 한다."
+   },
+   {
+    "sentence": "そんな___なやり方では、仕事は進みませんよ。",
+    "answer": "行き当たりばったり",
+    "accepted_answers": [
+     "行き当たりばったり",
+     "行きあたりばったり",
+     "無計画",
+     "むけいかく",
+     "適当",
+     "てきとう"
+    ],
+    "translation": "그렇게 계획 없이 되는대로 하는 방식으로는 일이 진행되지 않아요."
+   }
+  ],
+  "compose": {
+   "prompt": "계획을 꼼꼼히 세우는 친구와 여행 방식을 비교하는 상황입니다. '行き当たりばったり'를 넣어 한 문장을 써 보세요.",
+   "model_answer": "私はいつも行き当たりばったりで、宿も当日に探すよ。"
+  }
+ }
+]

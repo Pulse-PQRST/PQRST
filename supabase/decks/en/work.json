@@ -1,0 +1,7532 @@
+[
+ {
+  "level": "A1",
+  "expression": "homework",
+  "sentences": [
+   {
+    "sentence": "I do my ___ after dinner.",
+    "answer": "homework",
+    "accepted_answers": [
+     "homework"
+    ],
+    "translation": "저는 저녁 먹고 숙제를 해요."
+   },
+   {
+    "sentence": "Is there any math ___ today?",
+    "answer": "homework",
+    "accepted_answers": [
+     "homework"
+    ],
+    "translation": "오늘 수학 숙제 있어요?"
+   },
+   {
+    "sentence": "My dog ate my ___!",
+    "answer": "homework",
+    "accepted_answers": [
+     "homework"
+    ],
+    "translation": "우리 개가 제 숙제를 먹었어요!"
+   },
+   {
+    "sentence": "The teacher gave us a lot of ___.",
+    "answer": "homework",
+    "accepted_answers": [
+     "homework"
+    ],
+    "translation": "선생님이 숙제를 많이 내 주셨어요."
+   },
+   {
+    "sentence": "Can you help me with my ___?",
+    "answer": "homework",
+    "accepted_answers": [
+     "homework"
+    ],
+    "translation": "제 숙제 좀 도와줄 수 있어요?"
+   },
+   {
+    "sentence": "We have no ___ this weekend.",
+    "answer": "homework",
+    "accepted_answers": [
+     "homework"
+    ],
+    "translation": "이번 주말에는 숙제가 없어요."
+   }
+  ],
+  "compose": {
+   "prompt": "친구에게 숙제를 다 했는지 묻는 상황입니다. 'homework'를 넣어 한 문장을 써 보세요.",
+   "model_answer": "Did you finish your English homework?"
+  }
+ },
+ {
+  "level": "A1",
+  "expression": "study",
+  "sentences": [
+   {
+    "sentence": "I ___ at the library on Sundays.",
+    "answer": "study",
+    "accepted_answers": [
+     "study"
+    ],
+    "translation": "저는 일요일마다 도서관에서 공부해요."
+   },
+   {
+    "sentence": "Did you ___ for the test?",
+    "answer": "study",
+    "accepted_answers": [
+     "study"
+    ],
+    "translation": "시험공부 했어요?"
+   },
+   {
+    "sentence": "I can't ___ with loud music.",
+    "answer": "study",
+    "accepted_answers": [
+     "study"
+    ],
+    "translation": "저는 음악을 크게 틀어 놓으면 공부를 못 해요."
+   },
+   {
+    "sentence": "She ___ in her room every night.",
+    "answer": "studies",
+    "accepted_answers": [
+     "studies"
+    ],
+    "translation": "그녀는 매일 밤 자기 방에서 공부해요."
+   },
+   {
+    "sentence": "Let's ___ together after school.",
+    "answer": "study",
+    "accepted_answers": [
+     "study"
+    ],
+    "translation": "학교 끝나고 같이 공부해요."
+   },
+   {
+    "sentence": "He ___ all day and went to bed.",
+    "answer": "studied",
+    "accepted_answers": [
+     "studied"
+    ],
+    "translation": "그는 하루 종일 공부하고 잠자리에 들었어요."
+   }
+  ],
+  "compose": {
+   "prompt": "놀러 가자는 친구에게 공부해야 한다고 말하는 상황입니다. 'study'를 넣어 한 문장을 써 보세요.",
+   "model_answer": "Sorry, I have to study tonight."
+  }
+ },
+ {
+  "level": "A1",
+  "expression": "ask a question",
+  "sentences": [
+   {
+    "sentence": "May I ___?",
+    "answer": "ask a question",
+    "accepted_answers": [
+     "ask a question",
+     "ask you a question"
+    ],
+    "translation": "질문 하나 해도 돼요?"
+   },
+   {
+    "sentence": "Tom wants to ___ about homework.",
+    "answer": "ask a question",
+    "accepted_answers": [
+     "ask a question"
+    ],
+    "translation": "톰이 숙제에 대해 질문을 하나 하고 싶어 해요."
+   },
+   {
+    "sentence": "Did someone ___ just now?",
+    "answer": "ask a question",
+    "accepted_answers": [
+     "ask a question"
+    ],
+    "translation": "방금 누가 질문했어요?"
+   },
+   {
+    "sentence": "Don't be shy. Just ___.",
+    "answer": "ask a question",
+    "accepted_answers": [
+     "ask a question",
+     "ask questions",
+     "ask"
+    ],
+    "translation": "부끄러워하지 말고 그냥 질문하세요."
+   },
+   {
+    "sentence": "She ___, but nobody answered.",
+    "answer": "asked a question",
+    "accepted_answers": [
+     "asked a question",
+     "asked"
+    ],
+    "translation": "그녀가 질문을 했지만 아무도 대답하지 않았어요."
+   },
+   {
+    "sentence": "Who wants to ___ first?",
+    "answer": "ask a question",
+    "accepted_answers": [
+     "ask a question",
+     "ask"
+    ],
+    "translation": "누가 먼저 질문할래요?"
+   }
+  ],
+  "compose": {
+   "prompt": "수업이 끝나고 선생님께 질문이 있다고 말하는 상황입니다. 'ask a question'을 넣어 한 문장을 써 보세요.",
+   "model_answer": "Can I ask a question about today's class?"
+  }
+ },
+ {
+  "level": "A1",
+  "expression": "easy",
+  "sentences": [
+   {
+    "sentence": "The math test was very ___.",
+    "answer": "easy",
+    "accepted_answers": [
+     "easy",
+     "simple"
+    ],
+    "translation": "수학 시험이 아주 쉬웠어요."
+   },
+   {
+    "sentence": "Give me an ___ question, please.",
+    "answer": "easy",
+    "accepted_answers": [
+     "easy"
+    ],
+    "translation": "쉬운 문제로 내 주세요."
+   },
+   {
+    "sentence": "Is your new job ___?",
+    "answer": "easy",
+    "accepted_answers": [
+     "easy"
+    ],
+    "translation": "새로 시작한 일은 쉬워요?"
+   },
+   {
+    "sentence": "This book is ___ to read.",
+    "answer": "easy",
+    "accepted_answers": [
+     "easy",
+     "simple"
+    ],
+    "translation": "이 책은 읽기 쉬워요."
+   },
+   {
+    "sentence": "English is ___ for my sister.",
+    "answer": "easy",
+    "accepted_answers": [
+     "easy"
+    ],
+    "translation": "우리 언니에게는 영어가 쉬워요."
+   },
+   {
+    "sentence": "My first day at work wasn't ___.",
+    "answer": "easy",
+    "accepted_answers": [
+     "easy"
+    ],
+    "translation": "출근 첫날은 쉽지 않았어요."
+   }
+  ],
+  "compose": {
+   "prompt": "숙제가 걱정되는 친구에게 어렵지 않다고 말해 주는 상황입니다. 'easy'를 넣어 한 문장을 써 보세요.",
+   "model_answer": "Don't worry, today's homework is easy."
+  }
+ },
+ {
+  "level": "A1",
+  "expression": "office",
+  "sentences": [
+   {
+    "sentence": "My ___ is on the fifth floor.",
+    "answer": "office",
+    "accepted_answers": [
+     "office"
+    ],
+    "translation": "제 사무실은 5층이에요."
+   },
+   {
+    "sentence": "Is Ms. Park in her ___?",
+    "answer": "office",
+    "accepted_answers": [
+     "office"
+    ],
+    "translation": "박 선생님은 사무실에 계세요?"
+   },
+   {
+    "sentence": "We have a big table in our ___.",
+    "answer": "office",
+    "accepted_answers": [
+     "office"
+    ],
+    "translation": "우리 사무실에는 큰 테이블이 있어요."
+   },
+   {
+    "sentence": "He leaves the ___ at six.",
+    "answer": "office",
+    "accepted_answers": [
+     "office"
+    ],
+    "translation": "그는 6시에 사무실에서 나가요."
+   },
+   {
+    "sentence": "Please bring the letter to my ___.",
+    "answer": "office",
+    "accepted_answers": [
+     "office"
+    ],
+    "translation": "그 편지를 제 사무실로 가져다주세요."
+   },
+   {
+    "sentence": "It's too cold in this ___.",
+    "answer": "office",
+    "accepted_answers": [
+     "office"
+    ],
+    "translation": "이 사무실은 너무 추워요."
+   }
+  ],
+  "compose": {
+   "prompt": "회사로 찾아온 손님에게 사무실 위치를 알려 주는 상황입니다. 'office'를 넣어 한 문장을 써 보세요.",
+   "model_answer": "Our office is next to the elevator."
+  }
+ },
+ {
+  "level": "A1",
+  "expression": "go to work",
+  "sentences": [
+   {
+    "sentence": "I ___ by subway.",
+    "answer": "go to work",
+    "accepted_answers": [
+     "go to work",
+     "get to work",
+     "commute",
+     "go to the office"
+    ],
+    "translation": "저는 지하철로 출근해요."
+   },
+   {
+    "sentence": "Do you ___ on Saturdays?",
+    "answer": "go to work",
+    "accepted_answers": [
+     "go to work",
+     "go to the office",
+     "work"
+    ],
+    "translation": "토요일에 출근하세요?"
+   },
+   {
+    "sentence": "My dad ___ before six.",
+    "answer": "goes to work",
+    "accepted_answers": [
+     "goes to work",
+     "leaves for work"
+    ],
+    "translation": "아빠는 6시 전에 출근하세요."
+   },
+   {
+    "sentence": "She ___ with a bad cold.",
+    "answer": "went to work",
+    "accepted_answers": [
+     "went to work",
+     "came to work",
+     "went to the office"
+    ],
+    "translation": "그녀는 심한 감기에 걸린 채로 출근했어요."
+   },
+   {
+    "sentence": "Eat something before you ___.",
+    "answer": "go to work",
+    "accepted_answers": [
+     "go to work",
+     "leave for work"
+    ],
+    "translation": "출근하기 전에 뭐 좀 드세요."
+   },
+   {
+    "sentence": "I don't want to ___ today.",
+    "answer": "go to work",
+    "accepted_answers": [
+     "go to work",
+     "go to the office"
+    ],
+    "translation": "오늘은 출근하기 싫어요."
+   }
+  ],
+  "compose": {
+   "prompt": "회사가 가까워서 걸어 다닌다고 이야기하는 상황입니다. 'go to work'를 넣어 한 문장을 써 보세요.",
+   "model_answer": "I go to work on foot every day."
+  }
+ },
+ {
+  "level": "A1",
+  "expression": "finish",
+  "sentences": [
+   {
+    "sentence": "We ___ work at five.",
+    "answer": "finish",
+    "accepted_answers": [
+     "finish"
+    ],
+    "translation": "우리는 5시에 일을 끝내요."
+   },
+   {
+    "sentence": "Did you ___ your homework?",
+    "answer": "finish",
+    "accepted_answers": [
+     "finish",
+     "complete"
+    ],
+    "translation": "숙제 다 끝냈어요?"
+   },
+   {
+    "sentence": "I must ___ this report today.",
+    "answer": "finish",
+    "accepted_answers": [
+     "finish",
+     "complete"
+    ],
+    "translation": "오늘 이 보고서를 끝내야 해요."
+   },
+   {
+    "sentence": "Let's ___ this and go home.",
+    "answer": "finish",
+    "accepted_answers": [
+     "finish"
+    ],
+    "translation": "이거 끝내고 집에 가요."
+   },
+   {
+    "sentence": "He ___ the test in ten minutes.",
+    "answer": "finished",
+    "accepted_answers": [
+     "finished",
+     "completed"
+    ],
+    "translation": "그는 10분 만에 시험을 끝냈어요."
+   },
+   {
+    "sentence": "Please ___ your lunch before class.",
+    "answer": "finish",
+    "accepted_answers": [
+     "finish"
+    ],
+    "translation": "수업 전에 점심을 다 드세요."
+   }
+  ],
+  "compose": {
+   "prompt": "같이 퇴근하려는 동료에게 일을 먼저 끝내야 한다고 말하는 상황입니다. 'finish'를 넣어 한 문장을 써 보세요.",
+   "model_answer": "Wait, I have to finish this email first."
+  }
+ },
+ {
+  "level": "A1",
+  "expression": "class",
+  "sentences": [
+   {
+    "sentence": "My first ___ starts at nine.",
+    "answer": "class",
+    "accepted_answers": [
+     "class",
+     "lesson"
+    ],
+    "translation": "제 첫 수업은 9시에 시작해요."
+   },
+   {
+    "sentence": "Please don't eat in ___.",
+    "answer": "class",
+    "accepted_answers": [
+     "class"
+    ],
+    "translation": "수업 중에는 음식을 먹지 마세요."
+   },
+   {
+    "sentence": "How was your art ___?",
+    "answer": "class",
+    "accepted_answers": [
+     "class",
+     "lesson"
+    ],
+    "translation": "미술 수업 어땠어요?"
+   },
+   {
+    "sentence": "We don't have ___ on Fridays.",
+    "answer": "class",
+    "accepted_answers": [
+     "class",
+     "classes",
+     "lessons"
+    ],
+    "translation": "우리는 금요일에 수업이 없어요."
+   },
+   {
+    "sentence": "He was sleeping during ___.",
+    "answer": "class",
+    "accepted_answers": [
+     "class"
+    ],
+    "translation": "그는 수업 시간에 자고 있었어요."
+   },
+   {
+    "sentence": "Let's have lunch after ___.",
+    "answer": "class",
+    "accepted_answers": [
+     "class"
+    ],
+    "translation": "수업 끝나고 점심 먹어요."
+   }
+  ],
+  "compose": {
+   "prompt": "오늘 수업이 재미있었다고 친구에게 말하는 상황입니다. 'class'를 넣어 한 문장을 써 보세요.",
+   "model_answer": "Our history class was fun today."
+  }
+ },
+ {
+  "level": "A1",
+  "expression": "difficult",
+  "sentences": [
+   {
+    "sentence": "Math is ___ for me.",
+    "answer": "difficult",
+    "accepted_answers": [
+     "difficult",
+     "hard"
+    ],
+    "translation": "저에게는 수학이 어려워요."
+   },
+   {
+    "sentence": "This word is ___ to say.",
+    "answer": "difficult",
+    "accepted_answers": [
+     "difficult",
+     "hard"
+    ],
+    "translation": "이 단어는 발음하기 어려워요."
+   },
+   {
+    "sentence": "Was the test ___?",
+    "answer": "difficult",
+    "accepted_answers": [
+     "difficult",
+     "hard",
+     "tough"
+    ],
+    "translation": "시험 어려웠어요?"
+   },
+   {
+    "sentence": "My new job isn't ___.",
+    "answer": "difficult",
+    "accepted_answers": [
+     "difficult",
+     "hard"
+    ],
+    "translation": "제 새 일은 어렵지 않아요."
+   },
+   {
+    "sentence": "She likes ___ questions.",
+    "answer": "difficult",
+    "accepted_answers": [
+     "difficult",
+     "hard",
+     "tough"
+    ],
+    "translation": "그녀는 어려운 문제를 좋아해요."
+   },
+   {
+    "sentence": "This book is too ___ for children.",
+    "answer": "difficult",
+    "accepted_answers": [
+     "difficult",
+     "hard"
+    ],
+    "translation": "이 책은 아이들에게 너무 어려워요."
+   }
+  ],
+  "compose": {
+   "prompt": "숙제를 하다가 친구에게 도와 달라고 하는 상황입니다. 'difficult'를 넣어 한 문장을 써 보세요.",
+   "model_answer": "Can you help me with this difficult question?"
+  }
+ },
+ {
+  "level": "A1",
+  "expression": "be late for",
+  "sentences": [
+   {
+    "sentence": "Don't ___ class.",
+    "answer": "be late for",
+    "accepted_answers": [
+     "be late for",
+     "be late to"
+    ],
+    "translation": "수업에 늦지 마세요."
+   },
+   {
+    "sentence": "I ___ school today.",
+    "answer": "was late for",
+    "accepted_answers": [
+     "was late for",
+     "was late to"
+    ],
+    "translation": "저는 오늘 학교에 늦었어요."
+   },
+   {
+    "sentence": "Hurry up! You'll ___ work.",
+    "answer": "be late for",
+    "accepted_answers": [
+     "be late for",
+     "be late to"
+    ],
+    "translation": "서둘러요! 회사에 늦겠어요."
+   },
+   {
+    "sentence": "She ___ her job interview.",
+    "answer": "was late for",
+    "accepted_answers": [
+     "was late for",
+     "was late to"
+    ],
+    "translation": "그녀는 면접에 늦었어요."
+   },
+   {
+    "sentence": "Run! We ___ the meeting!",
+    "answer": "are late for",
+    "accepted_answers": [
+     "are late for",
+     "are late to"
+    ],
+    "translation": "뛰어요! 우리 회의에 늦었어요!"
+   },
+   {
+    "sentence": "Students can't ___ this test.",
+    "answer": "be late for",
+    "accepted_answers": [
+     "be late for",
+     "be late to"
+    ],
+    "translation": "학생들은 이 시험에 늦으면 안 돼요."
+   }
+  ],
+  "compose": {
+   "prompt": "버스가 안 와서 회의에 늦을 것 같다고 동료에게 말하는 상황입니다. 'be late for'를 넣어 한 문장을 써 보세요.",
+   "model_answer": "The bus isn't here, so I'll be late for the meeting."
+  }
+ },
+ {
+  "level": "A1",
+  "expression": "read",
+  "sentences": [
+   {
+    "sentence": "Open your books and ___ page ten.",
+    "answer": "read",
+    "accepted_answers": [
+     "read"
+    ],
+    "translation": "책을 펴고 10쪽을 읽으세요."
+   },
+   {
+    "sentence": "Can you ___ this word?",
+    "answer": "read",
+    "accepted_answers": [
+     "read"
+    ],
+    "translation": "이 단어 읽을 수 있어요?"
+   },
+   {
+    "sentence": "I ___ your email this morning.",
+    "answer": "read",
+    "accepted_answers": [
+     "read"
+    ],
+    "translation": "오늘 아침에 보내신 이메일을 읽었어요."
+   },
+   {
+    "sentence": "She ___ the news before work.",
+    "answer": "reads",
+    "accepted_answers": [
+     "reads"
+    ],
+    "translation": "그녀는 출근 전에 뉴스를 읽어요."
+   },
+   {
+    "sentence": "My son can't ___ yet.",
+    "answer": "read",
+    "accepted_answers": [
+     "read"
+    ],
+    "translation": "우리 아들은 아직 글을 못 읽어요."
+   },
+   {
+    "sentence": "We ___ two books in English class.",
+    "answer": "read",
+    "accepted_answers": [
+     "read"
+    ],
+    "translation": "우리는 영어 수업에서 책 두 권을 읽었어요."
+   }
+  ],
+  "compose": {
+   "prompt": "자기 전에 무엇을 하는지 이야기하는 상황입니다. 'read'를 넣어 한 문장을 써 보세요.",
+   "model_answer": "I read a book in bed every night."
+  }
+ },
+ {
+  "level": "A1",
+  "expression": "company",
+  "sentences": [
+   {
+    "sentence": "What does your ___ do?",
+    "answer": "company",
+    "accepted_answers": [
+     "company"
+    ],
+    "translation": "다니시는 회사는 무슨 일을 해요?"
+   },
+   {
+    "sentence": "My ___ makes toys.",
+    "answer": "company",
+    "accepted_answers": [
+     "company"
+    ],
+    "translation": "우리 회사는 장난감을 만들어요."
+   },
+   {
+    "sentence": "Fifty people work at this ___.",
+    "answer": "company",
+    "accepted_answers": [
+     "company",
+     "firm"
+    ],
+    "translation": "이 회사에서는 50명이 일해요."
+   },
+   {
+    "sentence": "He has his own ___.",
+    "answer": "company",
+    "accepted_answers": [
+     "company",
+     "business",
+     "firm"
+    ],
+    "translation": "그는 자기 회사가 있어요."
+   },
+   {
+    "sentence": "I want to join a big ___.",
+    "answer": "company",
+    "accepted_answers": [
+     "company",
+     "firm"
+    ],
+    "translation": "저는 큰 회사에 들어가고 싶어요."
+   },
+   {
+    "sentence": "Our ___ has a free gym.",
+    "answer": "company",
+    "accepted_answers": [
+     "company"
+    ],
+    "translation": "우리 회사에는 무료 헬스장이 있어요."
+   }
+  ],
+  "compose": {
+   "prompt": "새로 만난 사람에게 자기 회사를 소개하는 상황입니다. 'company'를 넣어 한 문장을 써 보세요.",
+   "model_answer": "My company sells coffee machines."
+  }
+ },
+ {
+  "level": "A1",
+  "expression": "again",
+  "sentences": [
+   {
+    "sentence": "Please say that ___.",
+    "answer": "again",
+    "accepted_answers": [
+     "again",
+     "once more",
+     "one more time"
+    ],
+    "translation": "다시 말해 주세요."
+   },
+   {
+    "sentence": "Let's meet ___ next Monday.",
+    "answer": "again",
+    "accepted_answers": [
+     "again"
+    ],
+    "translation": "다음 주 월요일에 다시 만나요."
+   },
+   {
+    "sentence": "You forgot your homework ___!",
+    "answer": "again",
+    "accepted_answers": [
+     "again"
+    ],
+    "translation": "숙제를 또 잊었군요!"
+   },
+   {
+    "sentence": "I want to work with you ___.",
+    "answer": "again",
+    "accepted_answers": [
+     "again"
+    ],
+    "translation": "당신과 다시 일하고 싶어요."
+   },
+   {
+    "sentence": "Is the printer broken ___?",
+    "answer": "again",
+    "accepted_answers": [
+     "again"
+    ],
+    "translation": "프린터 또 고장 났어요?"
+   },
+   {
+    "sentence": "Never be late ___.",
+    "answer": "again",
+    "accepted_answers": [
+     "again"
+    ],
+    "translation": "다시는 늦지 마세요."
+   }
+  ],
+  "compose": {
+   "prompt": "전화 소리가 잘 안 들려서 이름을 다시 묻는 상황입니다. 'again'을 넣어 한 문장을 써 보세요.",
+   "model_answer": "Can you tell me your name again?"
+  }
+ },
+ {
+  "level": "A1",
+  "expression": "write down",
+  "sentences": [
+   {
+    "sentence": "___ this number, please.",
+    "answer": "Write down",
+    "accepted_answers": [
+     "Write down",
+     "Note down"
+    ],
+    "translation": "이 번호를 적어 두세요."
+   },
+   {
+    "sentence": "Did you ___ the homework?",
+    "answer": "write down",
+    "accepted_answers": [
+     "write down",
+     "note down"
+    ],
+    "translation": "숙제 적어 뒀어요?"
+   },
+   {
+    "sentence": "I ___ new words every day.",
+    "answer": "write down",
+    "accepted_answers": [
+     "write down",
+     "note down"
+    ],
+    "translation": "저는 매일 새 단어를 적어 둬요."
+   },
+   {
+    "sentence": "She ___ the time of the meeting.",
+    "answer": "wrote down",
+    "accepted_answers": [
+     "wrote down",
+     "noted down"
+    ],
+    "translation": "그녀는 회의 시간을 적어 뒀어요."
+   },
+   {
+    "sentence": "Let me ___ your email address.",
+    "answer": "write down",
+    "accepted_answers": [
+     "write down",
+     "note down"
+    ],
+    "translation": "이메일 주소를 적어 둘게요."
+   },
+   {
+    "sentence": "Students, ___ these three rules.",
+    "answer": "write down",
+    "accepted_answers": [
+     "write down",
+     "note down"
+    ],
+    "translation": "학생 여러분, 이 세 가지 규칙을 적어 두세요."
+   }
+  ],
+  "compose": {
+   "prompt": "전화로 주소를 듣다가 적을 펜을 찾는 상황입니다. 'write down'을 넣어 한 문장을 써 보세요.",
+   "model_answer": "I need a pen to write down the address."
+  }
+ },
+ {
+  "level": "A1",
+  "expression": "classmate",
+  "sentences": [
+   {
+    "sentence": "Jimin is my ___.",
+    "answer": "classmate",
+    "accepted_answers": [
+     "classmate"
+    ],
+    "translation": "지민이는 저와 같은 반 친구예요."
+   },
+   {
+    "sentence": "I study with two ___.",
+    "answer": "classmates",
+    "accepted_answers": [
+     "classmates"
+    ],
+    "translation": "저는 반 친구 두 명과 공부해요."
+   },
+   {
+    "sentence": "Do your ___ like the new teacher?",
+    "answer": "classmates",
+    "accepted_answers": [
+     "classmates"
+    ],
+    "translation": "반 친구들이 새 선생님을 좋아해요?"
+   },
+   {
+    "sentence": "A ___ gave me his notebook.",
+    "answer": "classmate",
+    "accepted_answers": [
+     "classmate"
+    ],
+    "translation": "반 친구가 저에게 자기 공책을 줬어요."
+   },
+   {
+    "sentence": "My old ___ works at this bank.",
+    "answer": "classmate",
+    "accepted_answers": [
+     "classmate"
+    ],
+    "translation": "예전 반 친구가 이 은행에서 일해요."
+   },
+   {
+    "sentence": "She never talks to her ___.",
+    "answer": "classmates",
+    "accepted_answers": [
+     "classmates"
+    ],
+    "translation": "그녀는 반 친구들과 말을 전혀 안 해요."
+   }
+  ],
+  "compose": {
+   "prompt": "주말에 반 친구와 한 일을 이야기하는 상황입니다. 'classmate'를 넣어 한 문장을 써 보세요.",
+   "model_answer": "I played tennis with a classmate on Saturday."
+  }
+ },
+ {
+  "level": "A1",
+  "expression": "start",
+  "sentences": [
+   {
+    "sentence": "School ___ at eight thirty.",
+    "answer": "starts",
+    "accepted_answers": [
+     "starts",
+     "begins"
+    ],
+    "translation": "학교는 8시 30분에 시작해요."
+   },
+   {
+    "sentence": "I ___ my new job on Monday.",
+    "answer": "start",
+    "accepted_answers": [
+     "start",
+     "begin"
+    ],
+    "translation": "저는 월요일에 새 일을 시작해요."
+   },
+   {
+    "sentence": "When did you ___ learning English?",
+    "answer": "start",
+    "accepted_answers": [
+     "start",
+     "begin"
+    ],
+    "translation": "영어는 언제 배우기 시작했어요?"
+   },
+   {
+    "sentence": "Please ___ the test now.",
+    "answer": "start",
+    "accepted_answers": [
+     "start",
+     "begin"
+    ],
+    "translation": "이제 시험을 시작하세요."
+   },
+   {
+    "sentence": "The meeting didn't ___ on time.",
+    "answer": "start",
+    "accepted_answers": [
+     "start",
+     "begin"
+    ],
+    "translation": "회의가 제시간에 시작하지 않았어요."
+   },
+   {
+    "sentence": "We can't ___ without the boss.",
+    "answer": "start",
+    "accepted_answers": [
+     "start",
+     "begin"
+    ],
+    "translation": "사장님 없이는 시작할 수 없어요."
+   }
+  ],
+  "compose": {
+   "prompt": "동료에게 회의가 몇 시에 시작하는지 묻는 상황입니다. 'start'를 넣어 한 문장을 써 보세요.",
+   "model_answer": "What time does the meeting start?"
+  }
+ },
+ {
+  "level": "A1",
+  "expression": "important",
+  "sentences": [
+   {
+    "sentence": "This is an ___ test.",
+    "answer": "important",
+    "accepted_answers": [
+     "important"
+    ],
+    "translation": "이건 중요한 시험이에요."
+   },
+   {
+    "sentence": "Is this meeting ___ to you?",
+    "answer": "important",
+    "accepted_answers": [
+     "important"
+    ],
+    "translation": "이 회의가 당신에게 중요해요?"
+   },
+   {
+    "sentence": "Listen! The teacher is saying something ___.",
+    "answer": "important",
+    "accepted_answers": [
+     "important"
+    ],
+    "translation": "들어 봐요! 선생님이 중요한 말씀을 하고 계세요."
+   },
+   {
+    "sentence": "Don't lose these ___ papers.",
+    "answer": "important",
+    "accepted_answers": [
+     "important"
+    ],
+    "translation": "이 중요한 서류들을 잃어버리지 마세요."
+   },
+   {
+    "sentence": "Your health is more ___ than work.",
+    "answer": "important",
+    "accepted_answers": [
+     "important"
+    ],
+    "translation": "당신 건강이 일보다 더 중요해요."
+   },
+   {
+    "sentence": "Good sleep is ___ for students.",
+    "answer": "important",
+    "accepted_answers": [
+     "important"
+    ],
+    "translation": "학생들에게는 잘 자는 것이 중요해요."
+   }
+  ],
+  "compose": {
+   "prompt": "내일 중요한 회의가 있어서 일찍 자겠다고 말하는 상황입니다. 'important'를 넣어 한 문장을 써 보세요.",
+   "model_answer": "I have an important meeting tomorrow, so good night."
+  }
+ },
+ {
+  "level": "A1",
+  "expression": "take a test",
+  "sentences": [
+   {
+    "sentence": "I have to ___ tomorrow.",
+    "answer": "take a test",
+    "accepted_answers": [
+     "take a test",
+     "take an exam",
+     "take the test",
+     "take the exam"
+    ],
+    "translation": "저는 내일 시험을 봐야 해요."
+   },
+   {
+    "sentence": "Be quiet. They're ___.",
+    "answer": "taking a test",
+    "accepted_answers": [
+     "taking a test",
+     "taking an exam",
+     "taking the test",
+     "taking the exam"
+    ],
+    "translation": "조용히 하세요. 시험을 보고 있어요."
+   },
+   {
+    "sentence": "You must ___ for this job.",
+    "answer": "take a test",
+    "accepted_answers": [
+     "take a test",
+     "take an exam"
+    ],
+    "translation": "이 일을 하려면 시험을 봐야 해요."
+   },
+   {
+    "sentence": "I can't ___ with this headache.",
+    "answer": "take a test",
+    "accepted_answers": [
+     "take a test",
+     "take an exam",
+     "take the test",
+     "take the exam"
+    ],
+    "translation": "이렇게 머리가 아프면 시험을 못 봐요."
+   },
+   {
+    "sentence": "She ___ without her glasses.",
+    "answer": "took a test",
+    "accepted_answers": [
+     "took a test",
+     "took an exam",
+     "took the test",
+     "took the exam"
+    ],
+    "translation": "그녀는 안경 없이 시험을 봤어요."
+   },
+   {
+    "sentence": "Nobody wants to ___ on Monday.",
+    "answer": "take a test",
+    "accepted_answers": [
+     "take a test",
+     "take an exam",
+     "have a test"
+    ],
+    "translation": "월요일에 시험을 보고 싶어 하는 사람은 없어요."
+   }
+  ],
+  "compose": {
+   "prompt": "학교에서 오늘 한 일을 부모님께 말하는 상황입니다. 'take a test'를 넣어 한 문장을 써 보세요.",
+   "model_answer": "We took a test in science class today."
+  }
+ },
+ {
+  "level": "A1",
+  "expression": "library",
+  "sentences": [
+   {
+    "sentence": "I often read books at the ___.",
+    "answer": "library",
+    "accepted_answers": [
+     "library"
+    ],
+    "translation": "저는 도서관에서 자주 책을 읽어요."
+   },
+   {
+    "sentence": "Please be quiet in the ___.",
+    "answer": "library",
+    "accepted_answers": [
+     "library"
+    ],
+    "translation": "도서관에서는 조용히 해 주세요."
+   },
+   {
+    "sentence": "What time does the ___ close?",
+    "answer": "library",
+    "accepted_answers": [
+     "library"
+    ],
+    "translation": "도서관은 몇 시에 문을 닫아요?"
+   },
+   {
+    "sentence": "This book is from the school ___.",
+    "answer": "library",
+    "accepted_answers": [
+     "library"
+    ],
+    "translation": "이건 학교 도서관 책이에요."
+   },
+   {
+    "sentence": "Our ___ has many English books.",
+    "answer": "library",
+    "accepted_answers": [
+     "library"
+    ],
+    "translation": "우리 도서관에는 영어 책이 많아요."
+   },
+   {
+    "sentence": "She works at a ___ on weekends.",
+    "answer": "library",
+    "accepted_answers": [
+     "library"
+    ],
+    "translation": "그녀는 주말에 도서관에서 일해요."
+   }
+  ],
+  "compose": {
+   "prompt": "친구와 만날 곳을 정하는 상황입니다. 'library'를 넣어 한 문장을 써 보세요.",
+   "model_answer": "Let's meet in front of the library."
+  }
+ },
+ {
+  "level": "A1",
+  "expression": "understand",
+  "sentences": [
+   {
+    "sentence": "I don't ___ this question.",
+    "answer": "understand",
+    "accepted_answers": [
+     "understand",
+     "get"
+    ],
+    "translation": "저는 이 문제가 이해가 안 돼요."
+   },
+   {
+    "sentence": "Does your boss ___ Korean?",
+    "answer": "understand",
+    "accepted_answers": [
+     "understand"
+    ],
+    "translation": "상사분이 한국어를 이해하세요?"
+   },
+   {
+    "sentence": "She speaks fast, but I ___ her.",
+    "answer": "understand",
+    "accepted_answers": [
+     "understand",
+     "can understand"
+    ],
+    "translation": "그녀는 말이 빠르지만 저는 이해해요."
+   },
+   {
+    "sentence": "Read it again, and you'll ___.",
+    "answer": "understand",
+    "accepted_answers": [
+     "understand"
+    ],
+    "translation": "다시 읽어 보면 이해할 거예요."
+   },
+   {
+    "sentence": "Nobody ___ the teacher's joke.",
+    "answer": "understood",
+    "accepted_answers": [
+     "understood",
+     "got"
+    ],
+    "translation": "아무도 선생님의 농담을 이해하지 못했어요."
+   },
+   {
+    "sentence": "Do you ___ today's homework?",
+    "answer": "understand",
+    "accepted_answers": [
+     "understand"
+    ],
+    "translation": "오늘 숙제 이해했어요?"
+   }
+  ],
+  "compose": {
+   "prompt": "영어로 전화를 받았는데 상대방의 말을 못 알아들은 상황입니다. 'understand'를 넣어 한 문장을 써 보세요.",
+   "model_answer": "Sorry, I don't understand you."
+  }
+ },
+ {
+  "level": "A1",
+  "expression": "work for",
+  "sentences": [
+   {
+    "sentence": "Who do you ___?",
+    "answer": "work for",
+    "accepted_answers": [
+     "work for"
+    ],
+    "translation": "어느 회사에서 일하세요?"
+   },
+   {
+    "sentence": "I ___ a small company.",
+    "answer": "work for",
+    "accepted_answers": [
+     "work for",
+     "work at",
+     "work in"
+    ],
+    "translation": "저는 작은 회사에서 일해요."
+   },
+   {
+    "sentence": "My aunt ___ an airline.",
+    "answer": "works for",
+    "accepted_answers": [
+     "works for",
+     "works at"
+    ],
+    "translation": "우리 이모는 항공사에서 일해요."
+   },
+   {
+    "sentence": "Do you want to ___ me?",
+    "answer": "work for",
+    "accepted_answers": [
+     "work for"
+    ],
+    "translation": "제 밑에서 일할래요?"
+   },
+   {
+    "sentence": "He ___ this newspaper in 2010.",
+    "answer": "worked for",
+    "accepted_answers": [
+     "worked for",
+     "worked at"
+    ],
+    "translation": "그는 2010년에 이 신문사에서 일했어요."
+   },
+   {
+    "sentence": "They both ___ the city.",
+    "answer": "work for",
+    "accepted_answers": [
+     "work for"
+    ],
+    "translation": "그 두 사람은 모두 시청에서 일해요."
+   }
+  ],
+  "compose": {
+   "prompt": "파티에서 만난 사람에게 자신이 다니는 회사를 말하는 상황입니다. 'work for'를 넣어 한 문장을 써 보세요.",
+   "model_answer": "I work for a computer company in Seoul."
+  }
+ },
+ {
+  "level": "A1",
+  "expression": "answer",
+  "sentences": [
+   {
+    "sentence": "Your ___ is right!",
+    "answer": "answer",
+    "accepted_answers": [
+     "answer"
+    ],
+    "translation": "답이 맞았어요!"
+   },
+   {
+    "sentence": "Do you know the ___ to number three?",
+    "answer": "answer",
+    "accepted_answers": [
+     "answer"
+    ],
+    "translation": "3번 문제 답 알아요?"
+   },
+   {
+    "sentence": "Write your ___ here in pencil.",
+    "answer": "answers",
+    "accepted_answers": [
+     "answers",
+     "answer"
+    ],
+    "translation": "답은 여기에 연필로 쓰세요."
+   },
+   {
+    "sentence": "The ___ are on page twenty.",
+    "answer": "answers",
+    "accepted_answers": [
+     "answers"
+    ],
+    "translation": "답은 20쪽에 있어요."
+   },
+   {
+    "sentence": "Nobody gave the right ___.",
+    "answer": "answer",
+    "accepted_answers": [
+     "answer"
+    ],
+    "translation": "아무도 맞는 답을 말하지 못했어요."
+   },
+   {
+    "sentence": "I need an ___ by Friday.",
+    "answer": "answer",
+    "accepted_answers": [
+     "answer"
+    ],
+    "translation": "금요일까지 답이 필요해요."
+   }
+  ],
+  "compose": {
+   "prompt": "선생님께 자기 답이 맞는지 묻는 상황입니다. 'answer'를 넣어 한 문장을 써 보세요.",
+   "model_answer": "Is my answer right, Ms. Park?"
+  }
+ },
+ {
+  "level": "A1",
+  "expression": "teach",
+  "sentences": [
+   {
+    "sentence": "My mother ___ math.",
+    "answer": "teaches",
+    "accepted_answers": [
+     "teaches"
+    ],
+    "translation": "우리 어머니는 수학을 가르치세요."
+   },
+   {
+    "sentence": "Can you ___ me Korean?",
+    "answer": "teach",
+    "accepted_answers": [
+     "teach"
+    ],
+    "translation": "저에게 한국어를 가르쳐 줄 수 있어요?"
+   },
+   {
+    "sentence": "Who ___ your English class?",
+    "answer": "teaches",
+    "accepted_answers": [
+     "teaches"
+    ],
+    "translation": "영어 수업은 누가 가르쳐요?"
+   },
+   {
+    "sentence": "Mr. Park ___ us science last year.",
+    "answer": "taught",
+    "accepted_answers": [
+     "taught"
+    ],
+    "translation": "박 선생님은 작년에 우리에게 과학을 가르치셨어요."
+   },
+   {
+    "sentence": "I want to ___ young children.",
+    "answer": "teach",
+    "accepted_answers": [
+     "teach"
+    ],
+    "translation": "저는 어린아이들을 가르치고 싶어요."
+   },
+   {
+    "sentence": "She is ___ the new worker.",
+    "answer": "teaching",
+    "accepted_answers": [
+     "teaching",
+     "training"
+    ],
+    "translation": "그녀는 새 직원을 가르치고 있어요."
+   }
+  ],
+  "compose": {
+   "prompt": "이웃에게 자신의 직업이 교사라고 소개하는 상황입니다. 'teach'를 넣어 한 문장을 써 보세요.",
+   "model_answer": "I teach music at a middle school."
+  }
+ },
+ {
+  "level": "A1",
+  "expression": "hard",
+  "sentences": [
+   {
+    "sentence": "She studies ___ every night.",
+    "answer": "hard",
+    "accepted_answers": [
+     "hard"
+    ],
+    "translation": "그녀는 매일 밤 열심히 공부해요."
+   },
+   {
+    "sentence": "You work too ___. Get some rest.",
+    "answer": "hard",
+    "accepted_answers": [
+     "hard"
+    ],
+    "translation": "너무 열심히 일하시네요. 좀 쉬세요."
+   },
+   {
+    "sentence": "Do you always study this ___?",
+    "answer": "hard",
+    "accepted_answers": [
+     "hard"
+    ],
+    "translation": "항상 이렇게 열심히 공부해요?"
+   },
+   {
+    "sentence": "We all worked ___ this week.",
+    "answer": "hard",
+    "accepted_answers": [
+     "hard"
+    ],
+    "translation": "우리 모두 이번 주에 열심히 일했어요."
+   },
+   {
+    "sentence": "Try ___, and you can do it.",
+    "answer": "hard",
+    "accepted_answers": [
+     "hard"
+    ],
+    "translation": "열심히 노력하면 할 수 있어요."
+   },
+   {
+    "sentence": "He practices ___ before every game.",
+    "answer": "hard",
+    "accepted_answers": [
+     "hard"
+    ],
+    "translation": "그는 경기 전마다 열심히 연습해요."
+   }
+  ],
+  "compose": {
+   "prompt": "새해를 맞아 영어 공부 다짐을 말하는 상황입니다. 'hard'를 넣어 한 문장을 써 보세요.",
+   "model_answer": "I'm going to study English hard this year."
+  }
+ },
+ {
+  "level": "A1",
+  "expression": "raise one's hand",
+  "sentences": [
+   {
+    "sentence": "___ before you speak.",
+    "answer": "Raise your hand",
+    "accepted_answers": [
+     "Raise your hand",
+     "Put up your hand",
+     "Put your hand up"
+    ],
+    "translation": "말하기 전에 손을 드세요."
+   },
+   {
+    "sentence": "Tom ___ and asked a question.",
+    "answer": "raised his hand",
+    "accepted_answers": [
+     "raised his hand",
+     "put up his hand",
+     "put his hand up"
+    ],
+    "translation": "톰은 손을 들고 질문했어요."
+   },
+   {
+    "sentence": "Why did you ___?",
+    "answer": "raise your hand",
+    "accepted_answers": [
+     "raise your hand",
+     "put up your hand",
+     "put your hand up"
+    ],
+    "translation": "왜 손을 들었어요?"
+   },
+   {
+    "sentence": "I ___, but nobody saw me.",
+    "answer": "raised my hand",
+    "accepted_answers": [
+     "raised my hand",
+     "put up my hand",
+     "put my hand up"
+    ],
+    "translation": "제가 손을 들었는데 아무도 저를 못 봤어요."
+   },
+   {
+    "sentence": "She never ___ in class.",
+    "answer": "raises her hand",
+    "accepted_answers": [
+     "raises her hand",
+     "puts up her hand",
+     "puts her hand up"
+    ],
+    "translation": "그녀는 수업 시간에 절대 손을 안 들어요."
+   },
+   {
+    "sentence": "All the students ___.",
+    "answer": "raised their hands",
+    "accepted_answers": [
+     "raised their hands",
+     "put up their hands",
+     "put their hands up"
+    ],
+    "translation": "모든 학생이 손을 들었어요."
+   }
+  ],
+  "compose": {
+   "prompt": "선생님이 학생들에게 답을 알면 손을 들라고 하는 상황입니다. 'raise one's hand'를 넣어 한 문장을 써 보세요.",
+   "model_answer": "Raise your hand if you know the answer."
+  }
+ },
+ {
+  "level": "A1",
+  "expression": "send",
+  "sentences": [
+   {
+    "sentence": "Please ___ me an email.",
+    "answer": "send",
+    "accepted_answers": [
+     "send"
+    ],
+    "translation": "저에게 이메일을 보내 주세요."
+   },
+   {
+    "sentence": "I ___ the file this morning.",
+    "answer": "sent",
+    "accepted_answers": [
+     "sent"
+    ],
+    "translation": "오늘 아침에 파일을 보냈어요."
+   },
+   {
+    "sentence": "Can you ___ me the homework page?",
+    "answer": "send",
+    "accepted_answers": [
+     "send"
+    ],
+    "translation": "숙제 페이지 좀 보내 줄 수 있어요?"
+   },
+   {
+    "sentence": "Don't ___ this to the boss yet.",
+    "answer": "send",
+    "accepted_answers": [
+     "send"
+    ],
+    "translation": "이거 아직 상사에게 보내지 마세요."
+   },
+   {
+    "sentence": "He ___ fifty emails a day.",
+    "answer": "sends",
+    "accepted_answers": [
+     "sends"
+    ],
+    "translation": "그는 하루에 이메일을 50통 보내요."
+   },
+   {
+    "sentence": "My company is ___ me to Japan.",
+    "answer": "sending",
+    "accepted_answers": [
+     "sending"
+    ],
+    "translation": "회사에서 저를 일본으로 보내요."
+   }
+  ],
+  "compose": {
+   "prompt": "동료에게 회의 때 찍은 사진을 보내 달라고 하는 상황입니다. 'send'를 넣어 한 문장을 써 보세요.",
+   "model_answer": "Can you send me the photos from the meeting?"
+  }
+ },
+ {
+  "level": "A1",
+  "expression": "new",
+  "sentences": [
+   {
+    "sentence": "We have a ___ English teacher.",
+    "answer": "new",
+    "accepted_answers": [
+     "new"
+    ],
+    "translation": "새로운 영어 선생님이 오셨어요."
+   },
+   {
+    "sentence": "I learn ten ___ words a day.",
+    "answer": "new",
+    "accepted_answers": [
+     "new"
+    ],
+    "translation": "저는 하루에 새로운 단어를 열 개씩 배워요."
+   },
+   {
+    "sentence": "Is this your ___ office?",
+    "answer": "new",
+    "accepted_answers": [
+     "new"
+    ],
+    "translation": "여기가 새 사무실이에요?"
+   },
+   {
+    "sentence": "This printer is old. Buy a ___ one.",
+    "answer": "new",
+    "accepted_answers": [
+     "new"
+    ],
+    "translation": "이 프린터는 오래됐어요. 새것을 사세요."
+   },
+   {
+    "sentence": "She likes her ___ job.",
+    "answer": "new",
+    "accepted_answers": [
+     "new"
+    ],
+    "translation": "그녀는 새 직장을 좋아해요."
+   },
+   {
+    "sentence": "Do you have any ___ ideas?",
+    "answer": "new",
+    "accepted_answers": [
+     "new"
+    ],
+    "translation": "새로운 아이디어 있어요?"
+   }
+  ],
+  "compose": {
+   "prompt": "첫 출근 날 동료들에게 인사하는 상황입니다. 'new'를 넣어 한 문장을 써 보세요.",
+   "model_answer": "Hi, I'm Minho, the new designer."
+  }
+ },
+ {
+  "level": "A1",
+  "expression": "desk",
+  "sentences": [
+   {
+    "sentence": "My ___ is next to the window.",
+    "answer": "desk",
+    "accepted_answers": [
+     "desk"
+    ],
+    "translation": "제 책상은 창문 옆에 있어요."
+   },
+   {
+    "sentence": "Put the report on my ___, please.",
+    "answer": "desk",
+    "accepted_answers": [
+     "desk"
+    ],
+    "translation": "보고서는 제 책상 위에 놓아 주세요."
+   },
+   {
+    "sentence": "Is this your pen under the ___?",
+    "answer": "desk",
+    "accepted_answers": [
+     "desk"
+    ],
+    "translation": "책상 밑에 있는 이 펜 당신 거예요?"
+   },
+   {
+    "sentence": "I clean my ___ every Friday.",
+    "answer": "desk",
+    "accepted_answers": [
+     "desk"
+    ],
+    "translation": "저는 금요일마다 책상을 정리해요."
+   },
+   {
+    "sentence": "He eats lunch at his ___.",
+    "answer": "desk",
+    "accepted_answers": [
+     "desk"
+    ],
+    "translation": "그는 책상에서 점심을 먹어요."
+   },
+   {
+    "sentence": "This ___ is too small for two computers.",
+    "answer": "desk",
+    "accepted_answers": [
+     "desk"
+    ],
+    "translation": "이 책상은 컴퓨터 두 대를 놓기에는 너무 작아요."
+   }
+  ],
+  "compose": {
+   "prompt": "동료에게 책상 위에 있는 책이 누구 것인지 묻는 상황입니다. 'desk'를 넣어 한 문장을 써 보세요.",
+   "model_answer": "Whose book is on my desk?"
+  }
+ },
+ {
+  "level": "A1",
+  "expression": "get a job",
+  "sentences": [
+   {
+    "sentence": "I want to ___ in Seoul.",
+    "answer": "get a job",
+    "accepted_answers": [
+     "get a job",
+     "find a job"
+    ],
+    "translation": "저는 서울에서 취직하고 싶어요."
+   },
+   {
+    "sentence": "My brother ___ at a bank.",
+    "answer": "got a job",
+    "accepted_answers": [
+     "got a job",
+     "found a job"
+    ],
+    "translation": "우리 형은 은행에 취직했어요."
+   },
+   {
+    "sentence": "Did she ___?",
+    "answer": "get a job",
+    "accepted_answers": [
+     "get a job",
+     "find a job"
+    ],
+    "translation": "그녀는 취직했어요?"
+   },
+   {
+    "sentence": "Good news! I ___!",
+    "answer": "got a job",
+    "accepted_answers": [
+     "got a job",
+     "found a job"
+    ],
+    "translation": "좋은 소식이에요! 저 취직했어요!"
+   },
+   {
+    "sentence": "It isn't easy to ___ here.",
+    "answer": "get a job",
+    "accepted_answers": [
+     "get a job",
+     "find a job"
+    ],
+    "translation": "여기서는 취직하기가 쉽지 않아요."
+   },
+   {
+    "sentence": "He came to Korea to ___.",
+    "answer": "get a job",
+    "accepted_answers": [
+     "get a job",
+     "find a job"
+    ],
+    "translation": "그는 취직하려고 한국에 왔어요."
+   }
+  ],
+  "compose": {
+   "prompt": "학교를 졸업한 뒤의 계획을 말하는 상황입니다. 'get a job'을 넣어 한 문장을 써 보세요.",
+   "model_answer": "I want to get a job at a hospital."
+  }
+ },
+ {
+  "level": "A1",
+  "expression": "practice",
+  "sentences": [
+   {
+    "sentence": "I ___ English every morning.",
+    "answer": "practice",
+    "accepted_answers": [
+     "practice",
+     "practise"
+    ],
+    "translation": "저는 매일 아침 영어를 연습해요."
+   },
+   {
+    "sentence": "You have to ___ more.",
+    "answer": "practice",
+    "accepted_answers": [
+     "practice",
+     "practise"
+    ],
+    "translation": "더 연습해야 해요."
+   },
+   {
+    "sentence": "She ___ her speech at home.",
+    "answer": "practiced",
+    "accepted_answers": [
+     "practiced",
+     "practised"
+    ],
+    "translation": "그녀는 집에서 연설을 연습했어요."
+   },
+   {
+    "sentence": "Can we ___ speaking together?",
+    "answer": "practice",
+    "accepted_answers": [
+     "practice",
+     "practise"
+    ],
+    "translation": "같이 말하기 연습할 수 있어요?"
+   },
+   {
+    "sentence": "Don't ___ the piano at night.",
+    "answer": "practice",
+    "accepted_answers": [
+     "practice",
+     "practise"
+    ],
+    "translation": "밤에는 피아노 연습하지 마세요."
+   },
+   {
+    "sentence": "They're ___ for the school show.",
+    "answer": "practicing",
+    "accepted_answers": [
+     "practicing",
+     "practising"
+    ],
+    "translation": "그들은 학교 공연을 위해 연습하고 있어요."
+   }
+  ],
+  "compose": {
+   "prompt": "영어를 잘하는 방법을 묻는 친구에게 대답하는 상황입니다. 'practice'를 넣어 한 문장을 써 보세요.",
+   "model_answer": "I practice with my friends every day."
+  }
+ },
+ {
+  "level": "A2",
+  "expression": "meeting",
+  "sentences": [
+   {
+    "sentence": "The ___ starts at ten in Room 3.",
+    "answer": "meeting",
+    "accepted_answers": [
+     "meeting"
+    ],
+    "translation": "회의는 10시에 3호실에서 시작해요."
+   },
+   {
+    "sentence": "She can't talk now. She's in a ___.",
+    "answer": "meeting",
+    "accepted_answers": [
+     "meeting"
+    ],
+    "translation": "그녀는 지금 통화할 수 없어요. 회의 중이에요."
+   },
+   {
+    "sentence": "Please turn off your phone during the ___.",
+    "answer": "meeting",
+    "accepted_answers": [
+     "meeting"
+    ],
+    "translation": "회의 중에는 휴대폰을 꺼 주세요."
+   },
+   {
+    "sentence": "How long was the ___ with the new customer?",
+    "answer": "meeting",
+    "accepted_answers": [
+     "meeting"
+    ],
+    "translation": "새 고객과의 회의는 얼마나 걸렸어요?"
+   },
+   {
+    "sentence": "We have a staff ___ every Monday morning.",
+    "answer": "meeting",
+    "accepted_answers": [
+     "meeting"
+    ],
+    "translation": "우리는 매주 월요일 아침에 직원회의를 해요."
+   },
+   {
+    "sentence": "The ___ was canceled because the manager was sick.",
+    "answer": "meeting",
+    "accepted_answers": [
+     "meeting"
+    ],
+    "translation": "부장님이 아프셔서 회의가 취소됐어요."
+   }
+  ],
+  "compose": {
+   "prompt": "회의 시간을 오후로 옮기자고 동료에게 말하는 상황입니다. 'meeting'을 넣어 한 문장을 써 보세요.",
+   "model_answer": "Can we move the meeting to three o'clock?"
+  }
+ },
+ {
+  "level": "A2",
+  "expression": "prepare",
+  "sentences": [
+   {
+    "sentence": "I need two days to ___ this report.",
+    "answer": "prepare",
+    "accepted_answers": [
+     "prepare"
+    ],
+    "translation": "이 보고서를 준비하는 데 이틀이 필요해요."
+   },
+   {
+    "sentence": "Did you ___ anything for tomorrow's class?",
+    "answer": "prepare",
+    "accepted_answers": [
+     "prepare"
+    ],
+    "translation": "내일 수업을 위해 준비한 거 있어요?"
+   },
+   {
+    "sentence": "We're ___ for the final exam next week.",
+    "answer": "preparing",
+    "accepted_answers": [
+     "preparing",
+     "getting ready"
+    ],
+    "translation": "우리는 다음 주 기말시험을 준비하고 있어요."
+   },
+   {
+    "sentence": "Teachers ___ their lessons before school starts.",
+    "answer": "prepare",
+    "accepted_answers": [
+     "prepare"
+    ],
+    "translation": "선생님들은 학교가 시작하기 전에 수업을 준비해요."
+   },
+   {
+    "sentence": "She ___ for the interview with her brother's help.",
+    "answer": "prepared",
+    "accepted_answers": [
+     "prepared",
+     "got ready"
+    ],
+    "translation": "그녀는 오빠의 도움을 받아 면접을 준비했어요."
+   },
+   {
+    "sentence": "Always ___ a few questions before you meet a customer.",
+    "answer": "prepare",
+    "accepted_answers": [
+     "prepare"
+    ],
+    "translation": "고객을 만나기 전에는 항상 질문을 몇 개 준비하세요."
+   }
+  ],
+  "compose": {
+   "prompt": "발표를 준비하느라 바쁘다고 친구에게 말하는 상황입니다. 'prepare'를 넣어 한 문장을 써 보세요.",
+   "model_answer": "I'm busy because I have to prepare a presentation."
+  }
+ },
+ {
+  "level": "A2",
+  "expression": "take notes",
+  "sentences": [
+   {
+    "sentence": "I always ___ in history class.",
+    "answer": "take notes",
+    "accepted_answers": [
+     "take notes",
+     "make notes"
+    ],
+    "translation": "저는 역사 수업 시간에 항상 필기를 해요."
+   },
+   {
+    "sentence": "Can someone ___ during the meeting?",
+    "answer": "take notes",
+    "accepted_answers": [
+     "take notes",
+     "make notes"
+    ],
+    "translation": "회의하는 동안 누가 메모 좀 해 줄 수 있어요?"
+   },
+   {
+    "sentence": "Don't just listen. ___, too.",
+    "answer": "Take notes",
+    "accepted_answers": [
+     "Take notes",
+     "Make notes"
+    ],
+    "translation": "듣기만 하지 말고 필기도 하세요."
+   },
+   {
+    "sentence": "She ___ while the doctor was speaking.",
+    "answer": "took notes",
+    "accepted_answers": [
+     "took notes",
+     "made notes"
+    ],
+    "translation": "그녀는 의사가 말하는 동안 메모를 했어요."
+   },
+   {
+    "sentence": "My hand hurts because I ___ for three hours.",
+    "answer": "took notes",
+    "accepted_answers": [
+     "took notes",
+     "made notes"
+    ],
+    "translation": "세 시간 동안 필기를 했더니 손이 아파요."
+   },
+   {
+    "sentence": "He ___ on his laptop, not on paper.",
+    "answer": "takes notes",
+    "accepted_answers": [
+     "takes notes",
+     "makes notes"
+    ],
+    "translation": "그는 종이가 아니라 노트북에 필기해요."
+   }
+  ],
+  "compose": {
+   "prompt": "수업에 못 온 친구에게 필기한 것을 보여 주겠다고 하는 상황입니다. 'take notes'를 넣어 한 문장을 써 보세요.",
+   "model_answer": "I took notes in class, so you can borrow my notebook."
+  }
+ },
+ {
+  "level": "A2",
+  "expression": "absent",
+  "sentences": [
+   {
+    "sentence": "Two students are ___ today.",
+    "answer": "absent",
+    "accepted_answers": [
+     "absent",
+     "away"
+    ],
+    "translation": "오늘 학생 두 명이 결석했어요."
+   },
+   {
+    "sentence": "Why were you ___ from school yesterday?",
+    "answer": "absent",
+    "accepted_answers": [
+     "absent",
+     "away"
+    ],
+    "translation": "어제 왜 학교에 결석했어요?"
+   },
+   {
+    "sentence": "She was ___ from class for a week.",
+    "answer": "absent",
+    "accepted_answers": [
+     "absent",
+     "away"
+    ],
+    "translation": "그녀는 일주일 동안 수업에 결석했어요."
+   },
+   {
+    "sentence": "If your child is ___, please call the school office.",
+    "answer": "absent",
+    "accepted_answers": [
+     "absent",
+     "away"
+    ],
+    "translation": "자녀가 결석하면 학교 사무실로 전화해 주세요."
+   },
+   {
+    "sentence": "He was ___ on the day of the test.",
+    "answer": "absent",
+    "accepted_answers": [
+     "absent",
+     "away"
+    ],
+    "translation": "그는 시험 날에 결석했어요."
+   },
+   {
+    "sentence": "She wasn't ___ a single day last year.",
+    "answer": "absent",
+    "accepted_answers": [
+     "absent"
+    ],
+    "translation": "그녀는 작년에 하루도 결석하지 않았어요."
+   }
+  ],
+  "compose": {
+   "prompt": "아파서 내일 결석할 것 같다고 선생님께 말씀드리는 상황입니다. 'absent'를 넣어 한 문장을 써 보세요.",
+   "model_answer": "I'm sick, so I'll be absent from class tomorrow."
+  }
+ },
+ {
+  "level": "A2",
+  "expression": "presentation",
+  "sentences": [
+   {
+    "sentence": "I'm nervous about my ___ in science class.",
+    "answer": "presentation",
+    "accepted_answers": [
+     "presentation"
+    ],
+    "translation": "과학 수업 발표 때문에 긴장돼요."
+   },
+   {
+    "sentence": "How long is your ___?",
+    "answer": "presentation",
+    "accepted_answers": [
+     "presentation",
+     "talk"
+    ],
+    "translation": "발표 시간이 얼마나 돼요?"
+   },
+   {
+    "sentence": "Your ___ had too many pictures and not enough words.",
+    "answer": "presentation",
+    "accepted_answers": [
+     "presentation"
+    ],
+    "translation": "당신 발표에는 사진이 너무 많고 글이 부족했어요."
+   },
+   {
+    "sentence": "We practiced our group ___ three times last night.",
+    "answer": "presentation",
+    "accepted_answers": [
+     "presentation"
+    ],
+    "translation": "우리는 어젯밤에 조별 발표를 세 번 연습했어요."
+   },
+   {
+    "sentence": "Please ask your questions at the end of the ___.",
+    "answer": "presentation",
+    "accepted_answers": [
+     "presentation",
+     "talk"
+    ],
+    "translation": "질문은 발표가 끝날 때 해 주세요."
+   },
+   {
+    "sentence": "Everyone clapped after her ___ on the new product.",
+    "answer": "presentation",
+    "accepted_answers": [
+     "presentation"
+    ],
+    "translation": "신제품에 대한 그녀의 발표가 끝나자 모두 박수를 쳤어요."
+   }
+  ],
+  "compose": {
+   "prompt": "발표를 마친 동료를 칭찬하는 상황입니다. 'presentation'을 넣어 한 문장을 써 보세요.",
+   "model_answer": "Your presentation was clear and very interesting."
+  }
+ },
+ {
+  "level": "A2",
+  "expression": "take a day off",
+  "sentences": [
+   {
+    "sentence": "You look tired. Why don't you ___?",
+    "answer": "take a day off",
+    "accepted_answers": [
+     "take a day off",
+     "take the day off"
+    ],
+    "translation": "피곤해 보여요. 하루 쉬는 게 어때요?"
+   },
+   {
+    "sentence": "She ___ last week to see the doctor.",
+    "answer": "took a day off",
+    "accepted_answers": [
+     "took a day off"
+    ],
+    "translation": "그녀는 지난주에 병원에 가려고 하루 휴가를 냈어요."
+   },
+   {
+    "sentence": "Can I ___ next month?",
+    "answer": "take a day off",
+    "accepted_answers": [
+     "take a day off"
+    ],
+    "translation": "다음 달에 하루 휴가를 내도 될까요?"
+   },
+   {
+    "sentence": "He hasn't ___ since January.",
+    "answer": "taken a day off",
+    "accepted_answers": [
+     "taken a day off",
+     "had a day off"
+    ],
+    "translation": "그는 1월부터 하루도 안 쉬었어요."
+   },
+   {
+    "sentence": "It's hard to ___ when the office is busy.",
+    "answer": "take a day off",
+    "accepted_answers": [
+     "take a day off"
+    ],
+    "translation": "사무실이 바쁠 때는 하루 쉬기가 어려워요."
+   },
+   {
+    "sentence": "I ___ and slept until noon.",
+    "answer": "took a day off",
+    "accepted_answers": [
+     "took a day off"
+    ],
+    "translation": "저는 하루 휴가를 내고 정오까지 잤어요."
+   }
+  ],
+  "compose": {
+   "prompt": "이사 때문에 상사에게 휴가를 부탁하는 상황입니다. 'take a day off'를 넣어 한 문장을 써 보세요.",
+   "model_answer": "I'm moving on Friday, so may I take a day off?"
+  }
+ },
+ {
+  "level": "A2",
+  "expression": "attend",
+  "sentences": [
+   {
+    "sentence": "My sister ___ a high school in Busan.",
+    "answer": "attends",
+    "accepted_answers": [
+     "attends",
+     "goes to"
+    ],
+    "translation": "제 여동생은 부산에 있는 고등학교에 다녀요."
+   },
+   {
+    "sentence": "He can't ___ the meeting this afternoon.",
+    "answer": "attend",
+    "accepted_answers": [
+     "attend",
+     "go to",
+     "join"
+    ],
+    "translation": "그는 오늘 오후 회의에 참석할 수 없어요."
+   },
+   {
+    "sentence": "How many people ___ the event?",
+    "answer": "attended",
+    "accepted_answers": [
+     "attended",
+     "came to",
+     "went to"
+    ],
+    "translation": "그 행사에 몇 명이 참석했어요?"
+   },
+   {
+    "sentence": "All new students must ___ the first class.",
+    "answer": "attend",
+    "accepted_answers": [
+     "attend",
+     "go to",
+     "come to"
+    ],
+    "translation": "모든 신입생은 첫 수업에 참석해야 해요."
+   },
+   {
+    "sentence": "I ___ a two-day course for new teachers.",
+    "answer": "attended",
+    "accepted_answers": [
+     "attended",
+     "went to"
+    ],
+    "translation": "저는 새로 온 교사들을 위한 이틀짜리 교육에 참석했어요."
+   },
+   {
+    "sentence": "She was too sick to ___ her own graduation.",
+    "answer": "attend",
+    "accepted_answers": [
+     "attend",
+     "go to"
+    ],
+    "translation": "그녀는 너무 아파서 자기 졸업식에 참석하지 못했어요."
+   }
+  ],
+  "compose": {
+   "prompt": "상사에게 내일 회의에 참석할 수 있다고 답하는 상황입니다. 'attend'를 넣어 한 문장을 써 보세요.",
+   "model_answer": "Yes, I can attend tomorrow's meeting."
+  }
+ },
+ {
+  "level": "A2",
+  "expression": "coworker",
+  "sentences": [
+   {
+    "sentence": "This is Dana, my ___ from the sales team.",
+    "answer": "coworker",
+    "accepted_answers": [
+     "coworker",
+     "colleague"
+    ],
+    "translation": "이쪽은 영업팀에 있는 제 직장 동료 데이나예요."
+   },
+   {
+    "sentence": "I often eat lunch with my ___.",
+    "answer": "coworkers",
+    "accepted_answers": [
+     "coworkers",
+     "colleagues"
+    ],
+    "translation": "저는 직장 동료들과 자주 점심을 먹어요."
+   },
+   {
+    "sentence": "One of my ___ is leaving the company this month.",
+    "answer": "coworkers",
+    "accepted_answers": [
+     "coworkers",
+     "colleagues"
+    ],
+    "translation": "제 직장 동료 한 명이 이번 달에 회사를 떠나요."
+   },
+   {
+    "sentence": "Is your new ___ easy to talk to?",
+    "answer": "coworker",
+    "accepted_answers": [
+     "coworker",
+     "colleague"
+    ],
+    "translation": "새 직장 동료는 편하게 말을 걸 수 있는 사람이에요?"
+   },
+   {
+    "sentence": "He asked a ___ to check his report.",
+    "answer": "coworker",
+    "accepted_answers": [
+     "coworker",
+     "colleague"
+    ],
+    "translation": "그는 직장 동료에게 보고서를 확인해 달라고 부탁했어요."
+   },
+   {
+    "sentence": "My ___ gave me a cake on my birthday.",
+    "answer": "coworkers",
+    "accepted_answers": [
+     "coworkers",
+     "colleagues"
+    ],
+    "translation": "제 생일에 직장 동료들이 케이크를 줬어요."
+   }
+  ],
+  "compose": {
+   "prompt": "가족에게 친한 직장 동료를 소개하는 상황입니다. 'coworker'를 넣어 한 문장을 써 보세요.",
+   "model_answer": "Mom, this is my coworker Jisu from the office."
+  }
+ },
+ {
+  "level": "A2",
+  "expression": "work on",
+  "sentences": [
+   {
+    "sentence": "What are you ___ these days?",
+    "answer": "working on",
+    "accepted_answers": [
+     "working on"
+    ],
+    "translation": "요즘 무슨 작업을 하고 있어요?"
+   },
+   {
+    "sentence": "We ___ this project for six months.",
+    "answer": "worked on",
+    "accepted_answers": [
+     "worked on"
+    ],
+    "translation": "우리는 이 프로젝트를 여섯 달 동안 작업했어요."
+   },
+   {
+    "sentence": "She needs to ___ her writing skills.",
+    "answer": "work on",
+    "accepted_answers": [
+     "work on"
+    ],
+    "translation": "그녀는 글쓰기 실력을 키우는 데 공을 들여야 해요."
+   },
+   {
+    "sentence": "He ___ his speech until two in the morning.",
+    "answer": "worked on",
+    "accepted_answers": [
+     "worked on"
+    ],
+    "translation": "그는 새벽 2시까지 연설문을 작업했어요."
+   },
+   {
+    "sentence": "Let's ___ the design together tomorrow.",
+    "answer": "work on",
+    "accepted_answers": [
+     "work on"
+    ],
+    "translation": "내일 같이 디자인을 작업해요."
+   },
+   {
+    "sentence": "I'm still ___ the last part of my report.",
+    "answer": "working on",
+    "accepted_answers": [
+     "working on"
+    ],
+    "translation": "저는 아직 보고서 마지막 부분을 작업하고 있어요."
+   }
+  ],
+  "compose": {
+   "prompt": "전화한 친구에게 지금 조별 과제를 하는 중이라고 말하는 상황입니다. 'work on'을 넣어 한 문장을 써 보세요.",
+   "model_answer": "I can't go out because I'm working on a group project."
+  }
+ },
+ {
+  "level": "A2",
+  "expression": "correct",
+  "sentences": [
+   {
+    "sentence": "Is this the ___ answer?",
+    "answer": "correct",
+    "accepted_answers": [
+     "correct",
+     "right"
+    ],
+    "translation": "이게 맞는 답이에요?"
+   },
+   {
+    "sentence": "Your spelling isn't ___.",
+    "answer": "correct",
+    "accepted_answers": [
+     "correct",
+     "right"
+    ],
+    "translation": "철자가 맞지 않아요."
+   },
+   {
+    "sentence": "Please check that your email address is ___.",
+    "answer": "correct",
+    "accepted_answers": [
+     "correct",
+     "right"
+    ],
+    "translation": "이메일 주소가 맞는지 확인해 주세요."
+   },
+   {
+    "sentence": "Circle the ___ word in each sentence.",
+    "answer": "correct",
+    "accepted_answers": [
+     "correct",
+     "right"
+    ],
+    "translation": "각 문장에서 맞는 단어에 동그라미를 치세요."
+   },
+   {
+    "sentence": "The numbers in this report are not ___.",
+    "answer": "correct",
+    "accepted_answers": [
+     "correct",
+     "right",
+     "accurate"
+    ],
+    "translation": "이 보고서에 있는 숫자들은 정확하지 않아요."
+   },
+   {
+    "sentence": "That's ___! You win ten points.",
+    "answer": "correct",
+    "accepted_answers": [
+     "correct",
+     "right"
+    ],
+    "translation": "맞아요! 10점을 얻었어요."
+   }
+  ],
+  "compose": {
+   "prompt": "동료가 적은 회의 시간이 맞는지 확인해 주는 상황입니다. 'correct'를 넣어 한 문장을 써 보세요.",
+   "model_answer": "Yes, the time and the date are correct."
+  }
+ },
+ {
+  "level": "A2",
+  "expression": "graduate",
+  "sentences": [
+   {
+    "sentence": "When will you ___?",
+    "answer": "graduate",
+    "accepted_answers": [
+     "graduate"
+    ],
+    "translation": "언제 졸업해요?"
+   },
+   {
+    "sentence": "I ___ from college last year.",
+    "answer": "graduated",
+    "accepted_answers": [
+     "graduated"
+    ],
+    "translation": "저는 작년에 대학을 졸업했어요."
+   },
+   {
+    "sentence": "She wants to travel for a year after she ___.",
+    "answer": "graduates",
+    "accepted_answers": [
+     "graduates"
+    ],
+    "translation": "그녀는 졸업한 뒤에 1년 동안 여행하고 싶어 해요."
+   },
+   {
+    "sentence": "You can't ___ without this class.",
+    "answer": "graduate",
+    "accepted_answers": [
+     "graduate"
+    ],
+    "translation": "이 수업을 듣지 않으면 졸업할 수 없어요."
+   },
+   {
+    "sentence": "My brother and I ___ from the same high school.",
+    "answer": "graduated",
+    "accepted_answers": [
+     "graduated"
+    ],
+    "translation": "형과 저는 같은 고등학교를 졸업했어요."
+   },
+   {
+    "sentence": "He got a job two months before he ___.",
+    "answer": "graduated",
+    "accepted_answers": [
+     "graduated"
+    ],
+    "translation": "그는 졸업하기 두 달 전에 취직했어요."
+   }
+  ],
+  "compose": {
+   "prompt": "졸업한 뒤에 하고 싶은 일을 말하는 상황입니다. 'graduate'를 넣어 한 문장을 써 보세요.",
+   "model_answer": "I want to be a nurse when I graduate."
+  }
+ },
+ {
+  "level": "A2",
+  "expression": "grade",
+  "sentences": [
+   {
+    "sentence": "I got a good ___ in math.",
+    "answer": "grade",
+    "accepted_answers": [
+     "grade",
+     "mark"
+    ],
+    "translation": "저는 수학에서 좋은 성적을 받았어요."
+   },
+   {
+    "sentence": "Her ___ are better than mine.",
+    "answer": "grades",
+    "accepted_answers": [
+     "grades",
+     "marks"
+    ],
+    "translation": "그녀의 성적이 제 성적보다 더 좋아요."
+   },
+   {
+    "sentence": "What ___ did you get in English?",
+    "answer": "grade",
+    "accepted_answers": [
+     "grade",
+     "mark"
+    ],
+    "translation": "영어 성적은 어떻게 받았어요?"
+   },
+   {
+    "sentence": "He studied hard, but his ___ didn't go up.",
+    "answer": "grades",
+    "accepted_answers": [
+     "grades",
+     "marks"
+    ],
+    "translation": "그는 열심히 공부했지만 성적이 오르지 않았어요."
+   },
+   {
+    "sentence": "The school will send our ___ by email.",
+    "answer": "grades",
+    "accepted_answers": [
+     "grades",
+     "marks"
+    ],
+    "translation": "학교에서 우리 성적을 이메일로 보내 줄 거예요."
+   },
+   {
+    "sentence": "If you want better ___, come to every class.",
+    "answer": "grades",
+    "accepted_answers": [
+     "grades",
+     "marks"
+    ],
+    "translation": "더 좋은 성적을 받고 싶으면 수업에 빠지지 말고 오세요."
+   }
+  ],
+  "compose": {
+   "prompt": "성적이 올라서 기쁘다고 부모님께 말하는 상황입니다. 'grade'를 넣어 한 문장을 써 보세요.",
+   "model_answer": "Look, my grades are much better this time!"
+  }
+ },
+ {
+  "level": "A2",
+  "expression": "make a mistake",
+  "sentences": [
+   {
+    "sentence": "Don't worry. Everyone ___.",
+    "answer": "makes mistakes",
+    "accepted_answers": [
+     "makes mistakes"
+    ],
+    "translation": "걱정하지 마세요. 누구나 실수해요."
+   },
+   {
+    "sentence": "Did I ___ in this email?",
+    "answer": "make a mistake",
+    "accepted_answers": [
+     "make a mistake",
+     "make any mistakes"
+    ],
+    "translation": "제가 이 이메일에서 실수했나요?"
+   },
+   {
+    "sentence": "I ___ on the last question.",
+    "answer": "made a mistake",
+    "accepted_answers": [
+     "made a mistake",
+     "made an error"
+    ],
+    "translation": "저는 마지막 문제에서 실수를 했어요."
+   },
+   {
+    "sentence": "Check the numbers again so you don't ___.",
+    "answer": "make a mistake",
+    "accepted_answers": [
+     "make a mistake",
+     "make mistakes",
+     "make any mistakes"
+    ],
+    "translation": "실수하지 않게 숫자를 다시 확인하세요."
+   },
+   {
+    "sentence": "She ___ and sent the wrong file.",
+    "answer": "made a mistake",
+    "accepted_answers": [
+     "made a mistake",
+     "made an error"
+    ],
+    "translation": "그녀는 실수를 해서 잘못된 파일을 보냈어요."
+   },
+   {
+    "sentence": "He was so nervous that he ___ during his speech.",
+    "answer": "made a mistake",
+    "accepted_answers": [
+     "made a mistake",
+     "made mistakes"
+    ],
+    "translation": "그는 너무 긴장해서 연설 중에 실수했어요."
+   }
+  ],
+  "compose": {
+   "prompt": "주문 날짜를 잘못 적은 일을 상사에게 사과하는 상황입니다. 'make a mistake'를 넣어 한 문장을 써 보세요.",
+   "model_answer": "I'm sorry, I made a mistake with the order date."
+  }
+ },
+ {
+  "level": "A2",
+  "expression": "carefully",
+  "sentences": [
+   {
+    "sentence": "Read the question ___ before you answer.",
+    "answer": "carefully",
+    "accepted_answers": [
+     "carefully"
+    ],
+    "translation": "답하기 전에 문제를 주의 깊게 읽으세요."
+   },
+   {
+    "sentence": "Did you check the report ___?",
+    "answer": "carefully",
+    "accepted_answers": [
+     "carefully"
+    ],
+    "translation": "보고서를 주의 깊게 확인했어요?"
+   },
+   {
+    "sentence": "She listened ___ to every word in the interview.",
+    "answer": "carefully",
+    "accepted_answers": [
+     "carefully",
+     "closely"
+    ],
+    "translation": "그녀는 면접에서 모든 말을 주의 깊게 들었어요."
+   },
+   {
+    "sentence": "We moved the new computers very ___.",
+    "answer": "carefully",
+    "accepted_answers": [
+     "carefully"
+    ],
+    "translation": "우리는 새 컴퓨터들을 아주 조심스럽게 옮겼어요."
+   },
+   {
+    "sentence": "Look ___ at the picture and write three sentences.",
+    "answer": "carefully",
+    "accepted_answers": [
+     "carefully",
+     "closely"
+    ],
+    "translation": "그림을 주의 깊게 보고 세 문장을 쓰세요."
+   },
+   {
+    "sentence": "He chose his words ___ when he spoke to his boss.",
+    "answer": "carefully",
+    "accepted_answers": [
+     "carefully"
+    ],
+    "translation": "그는 상사에게 말할 때 신중하게 말을 골랐어요."
+   }
+  ],
+  "compose": {
+   "prompt": "시험을 보러 가는 동생에게 조언하는 상황입니다. 'carefully'를 넣어 한 문장을 써 보세요.",
+   "model_answer": "Read everything carefully and take your time."
+  }
+ },
+ {
+  "level": "A2",
+  "expression": "pass",
+  "sentences": [
+   {
+    "sentence": "You need sixty points to ___.",
+    "answer": "pass",
+    "accepted_answers": [
+     "pass"
+    ],
+    "translation": "합격하려면 60점이 필요해요."
+   },
+   {
+    "sentence": "I ___ the driving test on my third try.",
+    "answer": "passed",
+    "accepted_answers": [
+     "passed"
+    ],
+    "translation": "저는 세 번째 도전에서 운전면허 시험에 합격했어요."
+   },
+   {
+    "sentence": "Did your sister ___ the exam?",
+    "answer": "pass",
+    "accepted_answers": [
+     "pass"
+    ],
+    "translation": "여동생은 시험에 합격했어요?"
+   },
+   {
+    "sentence": "If I ___ the interview, I'll start work in May.",
+    "answer": "pass",
+    "accepted_answers": [
+     "pass"
+    ],
+    "translation": "면접에 합격하면 5월에 일을 시작할 거예요."
+   },
+   {
+    "sentence": "Only ten students ___ the math test last year.",
+    "answer": "passed",
+    "accepted_answers": [
+     "passed"
+    ],
+    "translation": "작년에는 수학 시험에 학생 열 명만 합격했어요."
+   },
+   {
+    "sentence": "He studied for just a week, but he ___.",
+    "answer": "passed",
+    "accepted_answers": [
+     "passed"
+    ],
+    "translation": "그는 딱 일주일 공부했지만 합격했어요."
+   }
+  ],
+  "compose": {
+   "prompt": "시험에 합격했다는 소식을 친구에게 알리는 상황입니다. 'pass'를 넣어 한 문장을 써 보세요.",
+   "model_answer": "I finally passed my English exam!"
+  }
+ },
+ {
+  "level": "A2",
+  "expression": "sign up for",
+  "sentences": [
+   {
+    "sentence": "I ___ an evening class.",
+    "answer": "signed up for",
+    "accepted_answers": [
+     "signed up for",
+     "registered for",
+     "enrolled in"
+    ],
+    "translation": "저는 저녁 수업에 등록했어요."
+   },
+   {
+    "sentence": "Did you ___ the school trip?",
+    "answer": "sign up for",
+    "accepted_answers": [
+     "sign up for",
+     "register for"
+    ],
+    "translation": "수학여행 신청했어요?"
+   },
+   {
+    "sentence": "You can ___ the test on our website.",
+    "answer": "sign up for",
+    "accepted_answers": [
+     "sign up for",
+     "register for",
+     "apply for"
+    ],
+    "translation": "시험은 저희 웹사이트에서 신청할 수 있어요."
+   },
+   {
+    "sentence": "Only five people ___ the morning tour.",
+    "answer": "signed up for",
+    "accepted_answers": [
+     "signed up for",
+     "registered for"
+    ],
+    "translation": "오전 견학에는 다섯 명만 신청했어요."
+   },
+   {
+    "sentence": "It's too late to ___ this course.",
+    "answer": "sign up for",
+    "accepted_answers": [
+     "sign up for",
+     "register for",
+     "apply for"
+    ],
+    "translation": "이 강좌를 신청하기에는 너무 늦었어요."
+   },
+   {
+    "sentence": "Why don't we ___ the company soccer game?",
+    "answer": "sign up for",
+    "accepted_answers": [
+     "sign up for",
+     "register for"
+    ],
+    "translation": "우리도 회사 축구 경기에 참가 신청하는 게 어때요?"
+   }
+  ],
+  "compose": {
+   "prompt": "친구에게 같이 요가 수업을 신청하자고 하는 상황입니다. 'sign up for'를 넣어 한 문장을 써 보세요.",
+   "model_answer": "Let's sign up for the free yoga class together."
+  }
+ },
+ {
+  "level": "A2",
+  "expression": "schedule",
+  "sentences": [
+   {
+    "sentence": "What's your ___ for next week?",
+    "answer": "schedule",
+    "accepted_answers": [
+     "schedule"
+    ],
+    "translation": "다음 주 일정이 어떻게 돼요?"
+   },
+   {
+    "sentence": "I can't meet you today. My ___ is full.",
+    "answer": "schedule",
+    "accepted_answers": [
+     "schedule"
+    ],
+    "translation": "오늘은 만날 수 없어요. 일정이 꽉 찼어요."
+   },
+   {
+    "sentence": "My class ___ changed again.",
+    "answer": "schedule",
+    "accepted_answers": [
+     "schedule",
+     "timetable"
+    ],
+    "translation": "제 수업 일정이 또 바뀌었어요."
+   },
+   {
+    "sentence": "Please send me the ___ for the training day.",
+    "answer": "schedule",
+    "accepted_answers": [
+     "schedule",
+     "timetable"
+    ],
+    "translation": "교육 날 일정을 저에게 보내 주세요."
+   },
+   {
+    "sentence": "The manager makes our work ___ every Sunday.",
+    "answer": "schedule",
+    "accepted_answers": [
+     "schedule"
+    ],
+    "translation": "매니저가 일요일마다 우리 근무 일정을 짜요."
+   },
+   {
+    "sentence": "We finished the project two days ahead of ___.",
+    "answer": "schedule",
+    "accepted_answers": [
+     "schedule"
+    ],
+    "translation": "우리는 프로젝트를 일정보다 이틀 일찍 끝냈어요."
+   }
+  ],
+  "compose": {
+   "prompt": "만날 날을 정하려고 일정을 확인해 보겠다고 말하는 상황입니다. 'schedule'을 넣어 한 문장을 써 보세요.",
+   "model_answer": "Let me check my schedule and call you back."
+  }
+ },
+ {
+  "level": "A2",
+  "expression": "part-time",
+  "sentences": [
+   {
+    "sentence": "I have a ___ job at a café.",
+    "answer": "part-time",
+    "accepted_answers": [
+     "part-time"
+    ],
+    "translation": "저는 카페에서 아르바이트를 해요."
+   },
+   {
+    "sentence": "Are you looking for ___ or full-time work?",
+    "answer": "part-time",
+    "accepted_answers": [
+     "part-time"
+    ],
+    "translation": "시간제 일을 찾으세요, 아니면 전일제 일을 찾으세요?"
+   },
+   {
+    "sentence": "The store needs two ___ workers for the summer.",
+    "answer": "part-time",
+    "accepted_answers": [
+     "part-time"
+    ],
+    "translation": "그 가게는 여름 동안 일할 시간제 직원 두 명이 필요해요."
+   },
+   {
+    "sentence": "Several ___ teachers work at our school.",
+    "answer": "part-time",
+    "accepted_answers": [
+     "part-time"
+    ],
+    "translation": "우리 학교에는 시간제 교사가 몇 명 있어요."
+   },
+   {
+    "sentence": "My ___ job doesn't pay much, but it's fun.",
+    "answer": "part-time",
+    "accepted_answers": [
+     "part-time"
+    ],
+    "translation": "제 아르바이트는 돈을 많이 주지는 않지만 재미있어요."
+   },
+   {
+    "sentence": "She changed to a ___ position after she had a baby.",
+    "answer": "part-time",
+    "accepted_answers": [
+     "part-time"
+    ],
+    "translation": "그녀는 아이를 낳은 뒤에 시간제 일자리로 바꿨어요."
+   }
+  ],
+  "compose": {
+   "prompt": "방학 때 아르바이트를 구하고 있다고 말하는 상황입니다. 'part-time'을 넣어 한 문장을 써 보세요.",
+   "model_answer": "I'm looking for a part-time job this summer."
+  }
+ },
+ {
+  "level": "A2",
+  "expression": "look up",
+  "sentences": [
+   {
+    "sentence": "___ this word in the dictionary.",
+    "answer": "Look up",
+    "accepted_answers": [
+     "Look up",
+     "Check",
+     "Find"
+    ],
+    "translation": "이 단어를 사전에서 찾아보세요."
+   },
+   {
+    "sentence": "I ___ the company on the internet.",
+    "answer": "looked up",
+    "accepted_answers": [
+     "looked up",
+     "searched for"
+    ],
+    "translation": "저는 인터넷에서 그 회사를 찾아봤어요."
+   },
+   {
+    "sentence": "Can you ___ her phone number for me?",
+    "answer": "look up",
+    "accepted_answers": [
+     "look up",
+     "find"
+    ],
+    "translation": "그녀의 전화번호 좀 찾아봐 줄래요?"
+   },
+   {
+    "sentence": "Don't ___ every new word when you read.",
+    "answer": "look up",
+    "accepted_answers": [
+     "look up",
+     "check"
+    ],
+    "translation": "읽을 때 새로운 단어를 전부 찾아보지는 마세요."
+   },
+   {
+    "sentence": "He ___ the answer on his phone.",
+    "answer": "looked up",
+    "accepted_answers": [
+     "looked up",
+     "searched for"
+    ],
+    "translation": "그는 휴대폰으로 답을 찾아봤어요."
+   },
+   {
+    "sentence": "Let's ___ the bus times before we leave.",
+    "answer": "look up",
+    "accepted_answers": [
+     "look up",
+     "check"
+    ],
+    "translation": "출발하기 전에 버스 시간을 찾아봐요."
+   }
+  ],
+  "compose": {
+   "prompt": "모르는 단어가 나왔을 때 어떻게 하는지 말하는 상황입니다. 'look up'을 넣어 한 문장을 써 보세요.",
+   "model_answer": "I look up new words on my phone."
+  }
+ },
+ {
+  "level": "A2",
+  "expression": "memorize",
+  "sentences": [
+   {
+    "sentence": "I ___ twenty English words every day.",
+    "answer": "memorize",
+    "accepted_answers": [
+     "memorize",
+     "memorise",
+     "learn"
+    ],
+    "translation": "저는 매일 영어 단어를 스무 개씩 외워요."
+   },
+   {
+    "sentence": "Do we have to ___ this whole page?",
+    "answer": "memorize",
+    "accepted_answers": [
+     "memorize",
+     "memorise"
+    ],
+    "translation": "이 페이지를 전부 외워야 해요?"
+   },
+   {
+    "sentence": "She ___ her speech in one evening.",
+    "answer": "memorized",
+    "accepted_answers": [
+     "memorized",
+     "memorised",
+     "learned",
+     "learnt"
+    ],
+    "translation": "그녀는 하룻저녁 만에 연설문을 외웠어요."
+   },
+   {
+    "sentence": "Don't just ___ the rules. Try to understand them.",
+    "answer": "memorize",
+    "accepted_answers": [
+     "memorize",
+     "memorise"
+    ],
+    "translation": "규칙을 그냥 외우지만 말고 이해하려고 해 보세요."
+   },
+   {
+    "sentence": "It took me a week to ___ this poem.",
+    "answer": "memorize",
+    "accepted_answers": [
+     "memorize",
+     "memorise",
+     "learn"
+    ],
+    "translation": "저는 이 시를 외우는 데 일주일이 걸렸어요."
+   },
+   {
+    "sentence": "He ___ the names of all his students.",
+    "answer": "memorized",
+    "accepted_answers": [
+     "memorized",
+     "memorised",
+     "learned",
+     "learnt"
+    ],
+    "translation": "그는 자기 학생들 이름을 모두 외웠어요."
+   }
+  ],
+  "compose": {
+   "prompt": "역사 시험 공부가 힘들다고 이야기하는 상황입니다. 'memorize'를 넣어 한 문장을 써 보세요.",
+   "model_answer": "I have to memorize too many dates for the history test."
+  }
+ },
+ {
+  "level": "A2",
+  "expression": "salary",
+  "sentences": [
+   {
+    "sentence": "My ___ goes up a little every year.",
+    "answer": "salary",
+    "accepted_answers": [
+     "salary",
+     "pay",
+     "wage"
+    ],
+    "translation": "제 급여는 매년 조금씩 올라요."
+   },
+   {
+    "sentence": "She gets a good ___ at her new job.",
+    "answer": "salary",
+    "accepted_answers": [
+     "salary",
+     "wage"
+    ],
+    "translation": "그녀는 새 직장에서 좋은 급여를 받아요."
+   },
+   {
+    "sentence": "Can I ask about the ___ for this position?",
+    "answer": "salary",
+    "accepted_answers": [
+     "salary",
+     "pay"
+    ],
+    "translation": "이 자리의 급여에 대해 여쭤봐도 될까요?"
+   },
+   {
+    "sentence": "He spends half of his ___ on rent.",
+    "answer": "salary",
+    "accepted_answers": [
+     "salary",
+     "pay",
+     "income"
+    ],
+    "translation": "그는 급여의 절반을 월세로 써요."
+   },
+   {
+    "sentence": "We get our ___ on the 25th of every month.",
+    "answer": "salary",
+    "accepted_answers": [
+     "salary",
+     "pay",
+     "paycheck"
+    ],
+    "translation": "우리는 매달 25일에 급여를 받아요."
+   },
+   {
+    "sentence": "I like the work, but the ___ is too low.",
+    "answer": "salary",
+    "accepted_answers": [
+     "salary",
+     "pay",
+     "wage"
+    ],
+    "translation": "일은 마음에 들지만 급여가 너무 적어요."
+   }
+  ],
+  "compose": {
+   "prompt": "첫 급여로 무엇을 샀는지 이야기하는 상황입니다. 'salary'를 넣어 한 문장을 써 보세요.",
+   "model_answer": "I bought my parents a present with my first salary."
+  }
+ },
+ {
+  "level": "A2",
+  "expression": "do one's best",
+  "sentences": [
+   {
+    "sentence": "Don't worry. Just ___.",
+    "answer": "do your best",
+    "accepted_answers": [
+     "do your best",
+     "try your best"
+    ],
+    "translation": "걱정하지 말고 그냥 최선을 다하세요."
+   },
+   {
+    "sentence": "I'll ___ on the exam.",
+    "answer": "do my best",
+    "accepted_answers": [
+     "do my best",
+     "try my best"
+    ],
+    "translation": "시험에서 최선을 다할게요."
+   },
+   {
+    "sentence": "She always ___ at work.",
+    "answer": "does her best",
+    "accepted_answers": [
+     "does her best",
+     "tries her best"
+    ],
+    "translation": "그녀는 직장에서 항상 최선을 다해요."
+   },
+   {
+    "sentence": "We ___, but we lost the game.",
+    "answer": "did our best",
+    "accepted_answers": [
+     "did our best",
+     "tried our best"
+    ],
+    "translation": "우리는 최선을 다했지만 경기에서 졌어요."
+   },
+   {
+    "sentence": "He ___ in the interview and got the job.",
+    "answer": "did his best",
+    "accepted_answers": [
+     "did his best",
+     "tried his best"
+    ],
+    "translation": "그는 면접에서 최선을 다했고 그 일자리를 얻었어요."
+   },
+   {
+    "sentence": "Did you really ___ on this report?",
+    "answer": "do your best",
+    "accepted_answers": [
+     "do your best",
+     "try your best"
+    ],
+    "translation": "이 보고서에 정말 최선을 다했어요?"
+   }
+  ],
+  "compose": {
+   "prompt": "새로 맡은 일을 잘해 보겠다고 상사에게 말하는 상황입니다. 'do one's best'를 넣어 한 문장을 써 보세요.",
+   "model_answer": "Thank you, I'll do my best on this project."
+  }
+ },
+ {
+  "level": "A2",
+  "expression": "strict",
+  "sentences": [
+   {
+    "sentence": "Our math teacher is very ___.",
+    "answer": "strict",
+    "accepted_answers": [
+     "strict"
+    ],
+    "translation": "우리 수학 선생님은 아주 엄격하세요."
+   },
+   {
+    "sentence": "The school has ___ rules about phones.",
+    "answer": "strict",
+    "accepted_answers": [
+     "strict"
+    ],
+    "translation": "그 학교에는 휴대폰에 대한 엄격한 규칙이 있어요."
+   },
+   {
+    "sentence": "Is your new boss ___?",
+    "answer": "strict",
+    "accepted_answers": [
+     "strict"
+    ],
+    "translation": "새 상사는 엄격해요?"
+   },
+   {
+    "sentence": "He looks ___, but he's kind to his students.",
+    "answer": "strict",
+    "accepted_answers": [
+     "strict"
+    ],
+    "translation": "그는 엄격해 보이지만 학생들에게 친절해요."
+   },
+   {
+    "sentence": "My parents were ___ about bedtime when I was young.",
+    "answer": "strict",
+    "accepted_answers": [
+     "strict"
+    ],
+    "translation": "제가 어렸을 때 부모님은 취침 시간에 엄격하셨어요."
+   },
+   {
+    "sentence": "We aren't ___ about clothes at this office.",
+    "answer": "strict",
+    "accepted_answers": [
+     "strict"
+    ],
+    "translation": "우리 사무실은 옷차림에 엄격하지 않아요."
+   }
+  ],
+  "compose": {
+   "prompt": "고등학교 때 선생님이 어떤 분이었는지 말하는 상황입니다. 'strict'를 넣어 한 문장을 써 보세요.",
+   "model_answer": "My teacher was strict, but I learned a lot from her."
+  }
+ },
+ {
+  "level": "A2",
+  "expression": "repeat",
+  "sentences": [
+   {
+    "sentence": "Listen and ___ after me.",
+    "answer": "repeat",
+    "accepted_answers": [
+     "repeat"
+    ],
+    "translation": "잘 듣고 저를 따라 말하세요."
+   },
+   {
+    "sentence": "Could you ___ the question, please?",
+    "answer": "repeat",
+    "accepted_answers": [
+     "repeat"
+    ],
+    "translation": "질문을 다시 말씀해 주시겠어요?"
+   },
+   {
+    "sentence": "He doesn't want to ___ the same mistake.",
+    "answer": "repeat",
+    "accepted_answers": [
+     "repeat"
+    ],
+    "translation": "그는 같은 실수를 되풀이하고 싶어 하지 않아요."
+   },
+   {
+    "sentence": "The teacher ___ the answer slowly.",
+    "answer": "repeated",
+    "accepted_answers": [
+     "repeated"
+    ],
+    "translation": "선생님은 답을 천천히 다시 말해 주셨어요."
+   },
+   {
+    "sentence": "I had to ___ my name three times on the phone.",
+    "answer": "repeat",
+    "accepted_answers": [
+     "repeat",
+     "say"
+    ],
+    "translation": "전화로 제 이름을 세 번이나 되풀이해야 했어요."
+   },
+   {
+    "sentence": "She ___ each new word five times.",
+    "answer": "repeats",
+    "accepted_answers": [
+     "repeats"
+    ],
+    "translation": "그녀는 새로운 단어를 하나씩 다섯 번 되풀이해서 말해요."
+   }
+  ],
+  "compose": {
+   "prompt": "전화 통화 중에 주소를 다시 말해 달라고 하는 상황입니다. 'repeat'를 넣어 한 문장을 써 보세요.",
+   "model_answer": "Sorry, could you repeat the address?"
+  }
+ },
+ {
+  "level": "A2",
+  "expression": "work overtime",
+  "sentences": [
+   {
+    "sentence": "I have to ___ tonight.",
+    "answer": "work overtime",
+    "accepted_answers": [
+     "work overtime",
+     "work late",
+     "do overtime"
+    ],
+    "translation": "저는 오늘 밤에 야근해야 해요."
+   },
+   {
+    "sentence": "Do you get extra money when you ___?",
+    "answer": "work overtime",
+    "accepted_answers": [
+     "work overtime",
+     "do overtime"
+    ],
+    "translation": "초과 근무를 하면 돈을 더 받아요?"
+   },
+   {
+    "sentence": "He ___, so he missed dinner with his family.",
+    "answer": "worked overtime",
+    "accepted_answers": [
+     "worked overtime",
+     "worked late",
+     "did overtime"
+    ],
+    "translation": "그는 야근을 해서 가족과의 저녁 식사를 놓쳤어요."
+   },
+   {
+    "sentence": "Nobody likes to ___ on Fridays.",
+    "answer": "work overtime",
+    "accepted_answers": [
+     "work overtime",
+     "work late",
+     "do overtime"
+    ],
+    "translation": "금요일에 야근하는 걸 좋아하는 사람은 없어요."
+   },
+   {
+    "sentence": "They ___ for ten hours last week.",
+    "answer": "worked overtime",
+    "accepted_answers": [
+     "worked overtime",
+     "did overtime"
+    ],
+    "translation": "그들은 지난주에 열 시간 초과 근무를 했어요."
+   },
+   {
+    "sentence": "Our boss never asks us to ___.",
+    "answer": "work overtime",
+    "accepted_answers": [
+     "work overtime",
+     "do overtime"
+    ],
+    "translation": "우리 상사는 초과 근무를 하라고 하는 일이 절대 없어요."
+   }
+  ],
+  "compose": {
+   "prompt": "야근 때문에 약속에 못 간다고 친구에게 말하는 상황입니다. 'work overtime'을 넣어 한 문장을 써 보세요.",
+   "model_answer": "Sorry, I can't come because I'm working overtime."
+  }
+ },
+ {
+  "level": "A2",
+  "expression": "semester",
+  "sentences": [
+   {
+    "sentence": "The new ___ starts in March.",
+    "answer": "semester",
+    "accepted_answers": [
+     "semester",
+     "term"
+    ],
+    "translation": "새 학기는 3월에 시작해요."
+   },
+   {
+    "sentence": "How many classes are you taking this ___?",
+    "answer": "semester",
+    "accepted_answers": [
+     "semester",
+     "term"
+    ],
+    "translation": "이번 학기에 수업을 몇 개 들어요?"
+   },
+   {
+    "sentence": "I studied in Canada for one ___.",
+    "answer": "semester",
+    "accepted_answers": [
+     "semester",
+     "term"
+    ],
+    "translation": "저는 캐나다에서 한 학기 동안 공부했어요."
+   },
+   {
+    "sentence": "My grades were better last ___.",
+    "answer": "semester",
+    "accepted_answers": [
+     "semester",
+     "term"
+    ],
+    "translation": "지난 학기에는 제 성적이 더 좋았어요."
+   },
+   {
+    "sentence": "He took a ___ off to work at his uncle's company.",
+    "answer": "semester",
+    "accepted_answers": [
+     "semester",
+     "term"
+    ],
+    "translation": "그는 삼촌 회사에서 일하려고 한 학기를 쉬었어요."
+   },
+   {
+    "sentence": "We have two big tests every ___.",
+    "answer": "semester",
+    "accepted_answers": [
+     "semester",
+     "term"
+    ],
+    "translation": "우리는 학기마다 큰 시험이 두 번 있어요."
+   }
+  ],
+  "compose": {
+   "prompt": "이번 학기에 가장 재미있는 수업을 말하는 상황입니다. 'semester'를 넣어 한 문장을 써 보세요.",
+   "model_answer": "My favorite class this semester is art history."
+  }
+ },
+ {
+  "level": "A2",
+  "expression": "major in",
+  "sentences": [
+   {
+    "sentence": "What did you ___ at college?",
+    "answer": "major in",
+    "accepted_answers": [
+     "major in",
+     "study"
+    ],
+    "translation": "대학에서 무엇을 전공했어요?"
+   },
+   {
+    "sentence": "I ___ music, but now I work at a bank.",
+    "answer": "majored in",
+    "accepted_answers": [
+     "majored in",
+     "studied"
+    ],
+    "translation": "저는 음악을 전공했지만 지금은 은행에서 일해요."
+   },
+   {
+    "sentence": "She wants to ___ computer science.",
+    "answer": "major in",
+    "accepted_answers": [
+     "major in",
+     "study"
+    ],
+    "translation": "그녀는 컴퓨터 공학을 전공하고 싶어 해요."
+   },
+   {
+    "sentence": "Many students ___ business at this university.",
+    "answer": "major in",
+    "accepted_answers": [
+     "major in",
+     "study"
+    ],
+    "translation": "이 대학에서는 많은 학생이 경영학을 전공해요."
+   },
+   {
+    "sentence": "You don't have to ___ English to be a writer.",
+    "answer": "major in",
+    "accepted_answers": [
+     "major in"
+    ],
+    "translation": "작가가 되려고 영어를 전공할 필요는 없어요."
+   },
+   {
+    "sentence": "Both of my parents ___ history.",
+    "answer": "majored in",
+    "accepted_answers": [
+     "majored in",
+     "studied"
+    ],
+    "translation": "우리 부모님은 두 분 다 역사를 전공하셨어요."
+   }
+  ],
+  "compose": {
+   "prompt": "처음 만난 대학 친구에게 전공을 소개하는 상황입니다. 'major in'을 넣어 한 문장을 써 보세요.",
+   "model_answer": "Hi, I'm Yuna, and I major in design."
+  }
+ },
+ {
+  "level": "A2",
+  "expression": "online",
+  "sentences": [
+   {
+    "sentence": "You can sign up ___ or at the office.",
+    "answer": "online",
+    "accepted_answers": [
+     "online"
+    ],
+    "translation": "신청은 온라인으로 하거나 사무실에서 할 수 있어요."
+   },
+   {
+    "sentence": "I take an English class ___ twice a week.",
+    "answer": "online",
+    "accepted_answers": [
+     "online"
+    ],
+    "translation": "저는 일주일에 두 번 온라인으로 영어 수업을 들어요."
+   },
+   {
+    "sentence": "Can we take the test ___?",
+    "answer": "online",
+    "accepted_answers": [
+     "online"
+    ],
+    "translation": "시험을 온라인으로 볼 수 있어요?"
+   },
+   {
+    "sentence": "We had the meeting ___ because of the snow.",
+    "answer": "online",
+    "accepted_answers": [
+     "online"
+    ],
+    "translation": "우리는 눈 때문에 회의를 온라인으로 했어요."
+   },
+   {
+    "sentence": "Send in your homework ___ by midnight.",
+    "answer": "online",
+    "accepted_answers": [
+     "online"
+    ],
+    "translation": "숙제는 자정까지 온라인으로 내세요."
+   },
+   {
+    "sentence": "She found her first job ___.",
+    "answer": "online",
+    "accepted_answers": [
+     "online",
+     "on the internet"
+    ],
+    "translation": "그녀는 첫 직장을 온라인으로 찾았어요."
+   }
+  ],
+  "compose": {
+   "prompt": "교과서를 싸게 사는 방법을 친구에게 알려 주는 상황입니다. 'online'을 넣어 한 문장을 써 보세요.",
+   "model_answer": "You can buy used textbooks online."
+  }
+ },
+ {
+  "level": "A2",
+  "expression": "fail",
+  "sentences": [
+   {
+    "sentence": "He ___ the test, so he has to take it again.",
+    "answer": "failed",
+    "accepted_answers": [
+     "failed",
+     "flunked"
+    ],
+    "translation": "그는 시험에 떨어져서 다시 봐야 해요."
+   },
+   {
+    "sentence": "Don't be afraid to ___.",
+    "answer": "fail",
+    "accepted_answers": [
+     "fail"
+    ],
+    "translation": "실패하는 것을 두려워하지 마세요."
+   },
+   {
+    "sentence": "What will you do if you ___ the exam?",
+    "answer": "fail",
+    "accepted_answers": [
+     "fail",
+     "flunk"
+    ],
+    "translation": "시험에 떨어지면 어떻게 할 거예요?"
+   },
+   {
+    "sentence": "I ___ my driving test twice.",
+    "answer": "failed",
+    "accepted_answers": [
+     "failed",
+     "flunked"
+    ],
+    "translation": "저는 운전면허 시험에 두 번 떨어졌어요."
+   },
+   {
+    "sentence": "She ___ the interview, but she didn't give up.",
+    "answer": "failed",
+    "accepted_answers": [
+     "failed"
+    ],
+    "translation": "그녀는 면접에 떨어졌지만 포기하지 않았어요."
+   },
+   {
+    "sentence": "Half of the class ___ the last exam.",
+    "answer": "failed",
+    "accepted_answers": [
+     "failed",
+     "flunked"
+    ],
+    "translation": "반 학생의 절반이 지난 시험에 떨어졌어요."
+   }
+  ],
+  "compose": {
+   "prompt": "시험에 떨어질까 봐 걱정된다고 말하는 상황입니다. 'fail'을 넣어 한 문장을 써 보세요.",
+   "model_answer": "I didn't study, so I think I'll fail the test."
+  }
+ },
+ {
+  "level": "A2",
+  "expression": "hand out",
+  "sentences": [
+   {
+    "sentence": "The teacher ___ the test papers.",
+    "answer": "handed out",
+    "accepted_answers": [
+     "handed out",
+     "gave out",
+     "passed out",
+     "distributed"
+    ],
+    "translation": "선생님이 시험지를 나눠 주셨어요."
+   },
+   {
+    "sentence": "Could you ___ these books to the class?",
+    "answer": "hand out",
+    "accepted_answers": [
+     "hand out",
+     "give out",
+     "pass out",
+     "distribute"
+    ],
+    "translation": "이 책들을 반 학생들에게 나눠 줄래요?"
+   },
+   {
+    "sentence": "We ___ free pens at the job fair.",
+    "answer": "handed out",
+    "accepted_answers": [
+     "handed out",
+     "gave out",
+     "passed out",
+     "distributed"
+    ],
+    "translation": "우리는 취업 박람회에서 무료 펜을 나눠 줬어요."
+   },
+   {
+    "sentence": "I'll ___ the schedule before the meeting starts.",
+    "answer": "hand out",
+    "accepted_answers": [
+     "hand out",
+     "give out",
+     "pass out",
+     "distribute"
+    ],
+    "translation": "회의가 시작하기 전에 제가 일정표를 나눠 드릴게요."
+   },
+   {
+    "sentence": "She is ___ name tags to the new students.",
+    "answer": "handing out",
+    "accepted_answers": [
+     "handing out",
+     "giving out",
+     "passing out",
+     "distributing"
+    ],
+    "translation": "그녀는 신입생들에게 이름표를 나눠 주고 있어요."
+   },
+   {
+    "sentence": "Don't ___ the answers yet.",
+    "answer": "hand out",
+    "accepted_answers": [
+     "hand out",
+     "give out",
+     "pass out",
+     "distribute"
+    ],
+    "translation": "답안은 아직 나눠 주지 마세요."
+   }
+  ],
+  "compose": {
+   "prompt": "발표를 시작하면서 자료를 나눠 주겠다고 말하는 상황입니다. 'hand out'을 넣어 한 문장을 써 보세요.",
+   "model_answer": "First, I'm going to hand out some papers."
+  }
+ },
+ {
+  "level": "B1",
+  "expression": "get back to",
+  "sentences": [
+   {
+    "sentence": "I'll ___ you by Friday.",
+    "answer": "get back to",
+    "accepted_answers": [
+     "get back to"
+    ],
+    "translation": "금요일까지 다시 연락드릴게요."
+   },
+   {
+    "sentence": "Has the client ___ you yet?",
+    "answer": "gotten back to",
+    "accepted_answers": [
+     "gotten back to",
+     "got back to"
+    ],
+    "translation": "고객이 다시 연락해 왔나요?"
+   },
+   {
+    "sentence": "Let me check the numbers and ___ you.",
+    "answer": "get back to",
+    "accepted_answers": [
+     "get back to"
+    ],
+    "translation": "숫자를 확인해 보고 다시 연락드릴게요."
+   },
+   {
+    "sentence": "She never ___ me about the interview.",
+    "answer": "got back to",
+    "accepted_answers": [
+     "got back to"
+    ],
+    "translation": "그녀는 면접에 대해 저에게 끝내 다시 연락하지 않았어요."
+   },
+   {
+    "sentence": "Someone from our team will ___ you within 24 hours.",
+    "answer": "get back to",
+    "accepted_answers": [
+     "get back to"
+    ],
+    "translation": "저희 팀 직원이 24시간 안에 다시 연락드리겠습니다."
+   },
+   {
+    "sentence": "I'm in a meeting right now, so can I ___ you later?",
+    "answer": "get back to",
+    "accepted_answers": [
+     "get back to"
+    ],
+    "translation": "지금 회의 중인데, 나중에 다시 연락드려도 될까요?"
+   }
+  ],
+  "compose": {
+   "prompt": "바로 답할 수 없는 질문을 받고 나중에 연락하겠다고 하는 상황입니다. 'get back to'를 넣어 한 문장을 써 보세요.",
+   "model_answer": "I'm not sure right now, but I'll get back to you tomorrow."
+  }
+ },
+ {
+  "level": "B1",
+  "expression": "assignment",
+  "sentences": [
+   {
+    "sentence": "When is the history ___ due?",
+    "answer": "assignment",
+    "accepted_answers": [
+     "assignment",
+     "homework"
+    ],
+    "translation": "역사 과제는 언제까지예요?"
+   },
+   {
+    "sentence": "I turned in my ___ an hour late.",
+    "answer": "assignment",
+    "accepted_answers": [
+     "assignment",
+     "homework"
+    ],
+    "translation": "저는 과제를 한 시간 늦게 냈어요."
+   },
+   {
+    "sentence": "Each ___ is worth ten percent of your final grade.",
+    "answer": "assignment",
+    "accepted_answers": [
+     "assignment"
+    ],
+    "translation": "과제 하나가 최종 성적의 10퍼센트를 차지합니다."
+   },
+   {
+    "sentence": "The professor gave us a group ___ on climate change.",
+    "answer": "assignment",
+    "accepted_answers": [
+     "assignment",
+     "project"
+    ],
+    "translation": "교수님이 기후 변화에 대한 조별 과제를 내 주셨어요."
+   },
+   {
+    "sentence": "She finished two writing ___ over the weekend.",
+    "answer": "assignments",
+    "accepted_answers": [
+     "assignments"
+    ],
+    "translation": "그녀는 주말 동안 글쓰기 과제 두 개를 끝냈어요."
+   },
+   {
+    "sentence": "If you don't understand the ___, come to my office after class.",
+    "answer": "assignment",
+    "accepted_answers": [
+     "assignment",
+     "homework"
+    ],
+    "translation": "과제가 이해되지 않으면 수업 후에 제 연구실로 오세요."
+   }
+  ],
+  "compose": {
+   "prompt": "과제 때문에 주말에 놀 수 없다고 친구에게 말하는 상황입니다. 'assignment'를 넣어 한 문장을 써 보세요.",
+   "model_answer": "I can't go out this weekend because I have three assignments."
+  }
+ },
+ {
+  "level": "B1",
+  "expression": "summarize",
+  "sentences": [
+   {
+    "sentence": "Can you ___ the article in three sentences?",
+    "answer": "summarize",
+    "accepted_answers": [
+     "summarize",
+     "summarise",
+     "sum up"
+    ],
+    "translation": "그 기사를 세 문장으로 요약해 줄 수 있어요?"
+   },
+   {
+    "sentence": "I usually ___ each chapter after I read it.",
+    "answer": "summarize",
+    "accepted_answers": [
+     "summarize",
+     "summarise",
+     "sum up"
+    ],
+    "translation": "저는 보통 한 장을 읽고 나면 내용을 요약해요."
+   },
+   {
+    "sentence": "Please ___ what we discussed today.",
+    "answer": "summarize",
+    "accepted_answers": [
+     "summarize",
+     "summarise",
+     "sum up"
+    ],
+    "translation": "오늘 논의한 내용을 요약해 주세요."
+   },
+   {
+    "sentence": "He ___ a fifty-page report on a single slide.",
+    "answer": "summarized",
+    "accepted_answers": [
+     "summarized",
+     "summarised",
+     "summed up"
+    ],
+    "translation": "그는 50쪽짜리 보고서를 슬라이드 한 장에 요약했어요."
+   },
+   {
+    "sentence": "It's not easy to ___ two years of research in five minutes.",
+    "answer": "summarize",
+    "accepted_answers": [
+     "summarize",
+     "summarise",
+     "sum up"
+    ],
+    "translation": "2년간의 연구를 5분 안에 요약하기는 쉽지 않아요."
+   },
+   {
+    "sentence": "The last paragraph ___ the writer's main points.",
+    "answer": "summarizes",
+    "accepted_answers": [
+     "summarizes",
+     "summarises",
+     "sums up"
+    ],
+    "translation": "마지막 단락은 글쓴이의 주요 주장을 요약해요."
+   }
+  ],
+  "compose": {
+   "prompt": "회의에 빠진 동료에게 내용을 짧게 알려 주겠다고 하는 상황입니다. 'summarize'를 넣어 한 문장을 써 보세요.",
+   "model_answer": "Let me summarize the main points of the meeting for you."
+  }
+ },
+ {
+  "level": "B1",
+  "expression": "urgent",
+  "sentences": [
+   {
+    "sentence": "Is it ___, or can it wait until tomorrow?",
+    "answer": "urgent",
+    "accepted_answers": [
+     "urgent"
+    ],
+    "translation": "급한 일인가요, 아니면 내일까지 기다려도 되나요?"
+   },
+   {
+    "sentence": "I have to answer this ___ email first.",
+    "answer": "urgent",
+    "accepted_answers": [
+     "urgent"
+    ],
+    "translation": "저는 이 긴급한 이메일에 먼저 답해야 해요."
+   },
+   {
+    "sentence": "We have an ___ problem with the website.",
+    "answer": "urgent",
+    "accepted_answers": [
+     "urgent"
+    ],
+    "translation": "웹사이트에 긴급한 문제가 생겼어요."
+   },
+   {
+    "sentence": "Please call me on my day off only if it's something ___.",
+    "answer": "urgent",
+    "accepted_answers": [
+     "urgent"
+    ],
+    "translation": "쉬는 날에는 긴급한 일일 때만 전화해 주세요."
+   },
+   {
+    "sentence": "She left the office early because of an ___ family matter.",
+    "answer": "urgent",
+    "accepted_answers": [
+     "urgent"
+    ],
+    "translation": "그녀는 급한 집안일 때문에 일찍 퇴근했어요."
+   },
+   {
+    "sentence": "The email was marked \"___,\" so I opened it right away.",
+    "answer": "urgent",
+    "accepted_answers": [
+     "urgent"
+    ],
+    "translation": "이메일에 '긴급'이라고 표시되어 있어서 바로 열어 봤어요."
+   }
+  ],
+  "compose": {
+   "prompt": "회의 중인 상사를 급한 전화 때문에 불러야 하는 상황입니다. 'urgent'를 넣어 한 문장을 써 보세요.",
+   "model_answer": "Sorry, but there's an urgent call for you."
+  }
+ },
+ {
+  "level": "B1",
+  "expression": "meet the deadline",
+  "sentences": [
+   {
+    "sentence": "We worked all weekend to ___.",
+    "answer": "meet the deadline",
+    "accepted_answers": [
+     "meet the deadline",
+     "make the deadline",
+     "meet our deadline",
+     "meet a deadline"
+    ],
+    "translation": "우리는 마감을 지키려고 주말 내내 일했어요."
+   },
+   {
+    "sentence": "Can you ___ without extra help?",
+    "answer": "meet the deadline",
+    "accepted_answers": [
+     "meet the deadline",
+     "make the deadline"
+    ],
+    "translation": "추가 도움 없이 마감을 지킬 수 있겠어요?"
+   },
+   {
+    "sentence": "If we don't ___, we'll lose the client.",
+    "answer": "meet the deadline",
+    "accepted_answers": [
+     "meet the deadline",
+     "make the deadline",
+     "meet our deadline"
+    ],
+    "translation": "마감을 지키지 못하면 우리는 그 고객을 잃을 거예요."
+   },
+   {
+    "sentence": "She has never failed to ___.",
+    "answer": "meet a deadline",
+    "accepted_answers": [
+     "meet a deadline",
+     "meet the deadline"
+    ],
+    "translation": "그녀는 마감을 지키지 못한 적이 한 번도 없어요."
+   },
+   {
+    "sentence": "The team ___ with only an hour to spare.",
+    "answer": "met the deadline",
+    "accepted_answers": [
+     "met the deadline",
+     "made the deadline"
+    ],
+    "translation": "그 팀은 겨우 한 시간을 남기고 마감을 지켰어요."
+   },
+   {
+    "sentence": "I couldn't ___, so my professor gave me two more days.",
+    "answer": "meet the deadline",
+    "accepted_answers": [
+     "meet the deadline",
+     "make the deadline"
+    ],
+    "translation": "제가 마감을 지키지 못해서 교수님이 이틀을 더 주셨어요."
+   }
+  ],
+  "compose": {
+   "prompt": "팀원들에게 서두르자고 말하는 상황입니다. 'meet the deadline'을 넣어 한 문장을 써 보세요.",
+   "model_answer": "We have to hurry if we want to meet the deadline."
+  }
+ },
+ {
+  "level": "B1",
+  "expression": "agenda",
+  "sentences": [
+   {
+    "sentence": "What's on the ___ for today's meeting?",
+    "answer": "agenda",
+    "accepted_answers": [
+     "agenda"
+    ],
+    "translation": "오늘 회의 안건은 뭐예요?"
+   },
+   {
+    "sentence": "I'll email everyone the ___ by noon.",
+    "answer": "agenda",
+    "accepted_answers": [
+     "agenda"
+    ],
+    "translation": "정오까지 모두에게 회의 안건을 이메일로 보낼게요."
+   },
+   {
+    "sentence": "Could you add one more topic to the ___?",
+    "answer": "agenda",
+    "accepted_answers": [
+     "agenda"
+    ],
+    "translation": "안건에 주제를 하나 더 추가해 주시겠어요?"
+   },
+   {
+    "sentence": "The first item on the ___ is next year's budget.",
+    "answer": "agenda",
+    "accepted_answers": [
+     "agenda"
+    ],
+    "translation": "안건의 첫 번째 항목은 내년 예산입니다."
+   },
+   {
+    "sentence": "We didn't have time to cover everything on the ___.",
+    "answer": "agenda",
+    "accepted_answers": [
+     "agenda"
+    ],
+    "translation": "우리는 안건을 전부 다룰 시간이 없었어요."
+   },
+   {
+    "sentence": "A meeting without a clear ___ usually runs too long.",
+    "answer": "agenda",
+    "accepted_answers": [
+     "agenda"
+    ],
+    "translation": "명확한 안건이 없는 회의는 보통 너무 길어져요."
+   }
+  ],
+  "compose": {
+   "prompt": "회의를 시작하며 참석자들에게 안건을 봐 달라고 하는 상황입니다. 'agenda'를 넣어 한 문장을 써 보세요.",
+   "model_answer": "Please take a look at the agenda in front of you."
+  }
+ },
+ {
+  "level": "B1",
+  "expression": "go over",
+  "sentences": [
+   {
+    "sentence": "Let's ___ the plan one more time.",
+    "answer": "go over",
+    "accepted_answers": [
+     "go over",
+     "review",
+     "look over",
+     "go through"
+    ],
+    "translation": "계획을 한 번 더 검토해 봐요."
+   },
+   {
+    "sentence": "Could you ___ my report before I send it?",
+    "answer": "go over",
+    "accepted_answers": [
+     "go over",
+     "review",
+     "look over",
+     "check"
+    ],
+    "translation": "보내기 전에 제 보고서 좀 검토해 주시겠어요?"
+   },
+   {
+    "sentence": "The teacher ___ the answers after the quiz.",
+    "answer": "went over",
+    "accepted_answers": [
+     "went over",
+     "reviewed",
+     "went through"
+    ],
+    "translation": "선생님은 쪽지 시험이 끝난 뒤 답을 함께 검토하셨어요."
+   },
+   {
+    "sentence": "I ___ my notes on the bus this morning.",
+    "answer": "went over",
+    "accepted_answers": [
+     "went over",
+     "reviewed",
+     "looked over",
+     "went through"
+    ],
+    "translation": "저는 오늘 아침 버스에서 필기한 것을 다시 검토했어요."
+   },
+   {
+    "sentence": "We'll ___ the contract with a lawyer next week.",
+    "answer": "go over",
+    "accepted_answers": [
+     "go over",
+     "review",
+     "go through"
+    ],
+    "translation": "우리는 다음 주에 변호사와 함께 계약서를 검토할 거예요."
+   },
+   {
+    "sentence": "My manager and I ___ the schedule every Monday.",
+    "answer": "go over",
+    "accepted_answers": [
+     "go over",
+     "review",
+     "go through"
+    ],
+    "translation": "매니저와 저는 매주 월요일에 일정을 검토해요."
+   }
+  ],
+  "compose": {
+   "prompt": "발표 전에 동료에게 슬라이드를 같이 보자고 하는 상황입니다. 'go over'를 넣어 한 문장을 써 보세요.",
+   "model_answer": "Do you have time to go over the slides with me?"
+  }
+ },
+ {
+  "level": "B1",
+  "expression": "interrupt",
+  "sentences": [
+   {
+    "sentence": "Sorry to ___, but you have a phone call.",
+    "answer": "interrupt",
+    "accepted_answers": [
+     "interrupt"
+    ],
+    "translation": "말씀 중에 죄송하지만 전화가 왔어요."
+   },
+   {
+    "sentence": "Please don't ___ me while I'm speaking.",
+    "answer": "interrupt",
+    "accepted_answers": [
+     "interrupt"
+    ],
+    "translation": "제가 말하는 동안에는 말을 끊지 마세요."
+   },
+   {
+    "sentence": "He ___ the presentation to ask a question.",
+    "answer": "interrupted",
+    "accepted_answers": [
+     "interrupted",
+     "stopped"
+    ],
+    "translation": "그는 질문을 하려고 발표를 끊었어요."
+   },
+   {
+    "sentence": "A fire alarm ___ our final exam.",
+    "answer": "interrupted",
+    "accepted_answers": [
+     "interrupted",
+     "stopped",
+     "disrupted"
+    ],
+    "translation": "화재 경보가 울려서 기말시험이 중간에 끊겼어요."
+   },
+   {
+    "sentence": "I can't focus when messages keep ___ me.",
+    "answer": "interrupting",
+    "accepted_answers": [
+     "interrupting",
+     "disturbing",
+     "distracting",
+     "bothering"
+    ],
+    "translation": "메시지가 계속 저를 방해하면 집중할 수가 없어요."
+   },
+   {
+    "sentence": "She gets upset when people ___ her in meetings.",
+    "answer": "interrupt",
+    "accepted_answers": [
+     "interrupt"
+    ],
+    "translation": "그녀는 회의에서 사람들이 자기 말을 끊으면 화를 내요."
+   }
+  ],
+  "compose": {
+   "prompt": "일하는 동료에게 잠깐 방해해도 되는지 묻는 상황입니다. 'interrupt'를 넣어 한 문장을 써 보세요.",
+   "model_answer": "Can I interrupt you for a minute?"
+  }
+ },
+ {
+  "level": "B1",
+  "expression": "productive",
+  "sentences": [
+   {
+    "sentence": "I'm most ___ in the morning.",
+    "answer": "productive",
+    "accepted_answers": [
+     "productive"
+    ],
+    "translation": "저는 아침에 가장 생산적으로 일해요."
+   },
+   {
+    "sentence": "That was a short but ___ meeting.",
+    "answer": "productive",
+    "accepted_answers": [
+     "productive"
+    ],
+    "translation": "짧지만 생산적인 회의였어요."
+   },
+   {
+    "sentence": "How do you stay ___ when you work from home?",
+    "answer": "productive",
+    "accepted_answers": [
+     "productive"
+    ],
+    "translation": "재택근무를 할 때 어떻게 생산적으로 일하세요?"
+   },
+   {
+    "sentence": "Taking short breaks can make you more ___.",
+    "answer": "productive",
+    "accepted_answers": [
+     "productive"
+    ],
+    "translation": "짧은 휴식을 취하면 더 생산적으로 일할 수 있어요."
+   },
+   {
+    "sentence": "We had a very ___ discussion with the new client.",
+    "answer": "productive",
+    "accepted_answers": [
+     "productive"
+    ],
+    "translation": "우리는 새 고객과 아주 생산적인 논의를 했어요."
+   },
+   {
+    "sentence": "It wasn't a ___ day because the internet kept going down.",
+    "answer": "productive",
+    "accepted_answers": [
+     "productive"
+    ],
+    "translation": "인터넷이 계속 끊겨서 생산적인 하루는 아니었어요."
+   }
+  ],
+  "compose": {
+   "prompt": "도서관에서 공부가 잘된 하루를 이야기하는 상황입니다. 'productive'를 넣어 한 문장을 써 보세요.",
+   "model_answer": "I had a really productive day at the library."
+  }
+ },
+ {
+  "level": "B1",
+  "expression": "call in sick",
+  "sentences": [
+   {
+    "sentence": "I ___ this morning.",
+    "answer": "called in sick",
+    "accepted_answers": [
+     "called in sick",
+     "phoned in sick"
+    ],
+    "translation": "저는 오늘 아침에 전화로 병가를 냈어요."
+   },
+   {
+    "sentence": "If you feel that bad, just ___.",
+    "answer": "call in sick",
+    "accepted_answers": [
+     "call in sick",
+     "phone in sick"
+    ],
+    "translation": "그렇게 아프면 그냥 전화로 병가를 내세요."
+   },
+   {
+    "sentence": "Two people ___, so we're really busy today.",
+    "answer": "called in sick",
+    "accepted_answers": [
+     "called in sick",
+     "phoned in sick"
+    ],
+    "translation": "두 명이 전화로 병가를 내서 오늘 정말 바빠요."
+   },
+   {
+    "sentence": "Do I have to talk to my manager when I ___?",
+    "answer": "call in sick",
+    "accepted_answers": [
+     "call in sick",
+     "phone in sick"
+    ],
+    "translation": "전화로 병가를 낼 때 매니저와 직접 얘기해야 하나요?"
+   },
+   {
+    "sentence": "He ___, but I saw him at the mall.",
+    "answer": "called in sick",
+    "accepted_answers": [
+     "called in sick",
+     "phoned in sick"
+    ],
+    "translation": "그는 전화로 병가를 냈는데, 저는 쇼핑몰에서 그를 봤어요."
+   },
+   {
+    "sentence": "She has never ___ in ten years.",
+    "answer": "called in sick",
+    "accepted_answers": [
+     "called in sick",
+     "phoned in sick"
+    ],
+    "translation": "그녀는 10년 동안 한 번도 전화로 병가를 낸 적이 없어요."
+   }
+  ],
+  "compose": {
+   "prompt": "동료가 오늘 왜 안 나왔는지 설명하는 상황입니다. 'call in sick'을 넣어 한 문장을 써 보세요.",
+   "model_answer": "Jun called in sick because he has a fever."
+  }
+ },
+ {
+  "level": "B1",
+  "expression": "workload",
+  "sentences": [
+   {
+    "sentence": "My ___ has doubled since Kate left.",
+    "answer": "workload",
+    "accepted_answers": [
+     "workload"
+    ],
+    "translation": "케이트가 떠난 뒤로 제 업무량이 두 배가 됐어요."
+   },
+   {
+    "sentence": "How do you manage such a heavy ___?",
+    "answer": "workload",
+    "accepted_answers": [
+     "workload"
+    ],
+    "translation": "그렇게 많은 업무량을 어떻게 감당하세요?"
+   },
+   {
+    "sentence": "The company hired two more people to reduce our ___.",
+    "answer": "workload",
+    "accepted_answers": [
+     "workload"
+    ],
+    "translation": "회사는 우리 업무량을 줄이려고 두 명을 더 뽑았어요."
+   },
+   {
+    "sentence": "We need to share the ___ more fairly.",
+    "answer": "workload",
+    "accepted_answers": [
+     "workload",
+     "work"
+    ],
+    "translation": "우리는 업무량을 더 공평하게 나눠야 해요."
+   },
+   {
+    "sentence": "She quit because the ___ was too much for one person.",
+    "answer": "workload",
+    "accepted_answers": [
+     "workload",
+     "work"
+    ],
+    "translation": "그녀는 업무량이 혼자 감당하기에 너무 많아서 그만뒀어요."
+   },
+   {
+    "sentence": "Teachers have a lighter ___ during the summer.",
+    "answer": "workload",
+    "accepted_answers": [
+     "workload"
+    ],
+    "translation": "교사들은 여름 동안 업무량이 더 적어요."
+   }
+  ],
+  "compose": {
+   "prompt": "상사에게 일이 너무 많다고 조심스럽게 말하는 상황입니다. 'workload'를 넣어 한 문장을 써 보세요.",
+   "model_answer": "My workload is so heavy that I'm having trouble finishing everything."
+  }
+ },
+ {
+  "level": "B1",
+  "expression": "efficiently",
+  "sentences": [
+   {
+    "sentence": "How can we use our time more ___?",
+    "answer": "efficiently",
+    "accepted_answers": [
+     "efficiently",
+     "effectively"
+    ],
+    "translation": "어떻게 하면 시간을 더 효율적으로 쓸 수 있을까요?"
+   },
+   {
+    "sentence": "Our team finished the job quickly and ___.",
+    "answer": "efficiently",
+    "accepted_answers": [
+     "efficiently"
+    ],
+    "translation": "우리 팀은 그 일을 빠르고 효율적으로 끝냈어요."
+   },
+   {
+    "sentence": "If you study ___, two hours a day is enough.",
+    "answer": "efficiently",
+    "accepted_answers": [
+     "efficiently"
+    ],
+    "translation": "효율적으로 공부하면 하루 두 시간으로 충분해요."
+   },
+   {
+    "sentence": "She runs the office so ___ that we never have any problems.",
+    "answer": "efficiently",
+    "accepted_answers": [
+     "efficiently"
+    ],
+    "translation": "그녀가 사무실을 아주 효율적으로 운영해서 문제가 전혀 없어요."
+   },
+   {
+    "sentence": "The new system helps us handle orders more ___.",
+    "answer": "efficiently",
+    "accepted_answers": [
+     "efficiently"
+    ],
+    "translation": "새 시스템은 우리가 주문을 더 효율적으로 처리하도록 도와줘요."
+   },
+   {
+    "sentence": "Not everyone works ___ from home.",
+    "answer": "efficiently",
+    "accepted_answers": [
+     "efficiently"
+    ],
+    "translation": "모든 사람이 집에서 효율적으로 일하는 것은 아니에요."
+   }
+  ],
+  "compose": {
+   "prompt": "일을 빨리 끝내는 비결을 묻는 동료에게 대답하는 상황입니다. 'efficiently'를 넣어 한 문장을 써 보세요.",
+   "model_answer": "I make a list every morning so I can work more efficiently."
+  }
+ },
+ {
+  "level": "B1",
+  "expression": "keep up with",
+  "sentences": [
+   {
+    "sentence": "The professor talks so fast that I can't ___ her.",
+    "answer": "keep up with",
+    "accepted_answers": [
+     "keep up with",
+     "follow"
+    ],
+    "translation": "교수님 말씀이 너무 빨라서 따라갈 수가 없어요."
+   },
+   {
+    "sentence": "I'm having trouble ___ the reading for this class.",
+    "answer": "keeping up with",
+    "accepted_answers": [
+     "keeping up with"
+    ],
+    "translation": "이 수업의 읽기 과제를 따라가기가 힘들어요."
+   },
+   {
+    "sentence": "Can you ___ the rest of the team?",
+    "answer": "keep up with",
+    "accepted_answers": [
+     "keep up with",
+     "keep pace with"
+    ],
+    "translation": "나머지 팀원들을 따라갈 수 있겠어요?"
+   },
+   {
+    "sentence": "It's hard to ___ my emails when I'm traveling.",
+    "answer": "keep up with",
+    "accepted_answers": [
+     "keep up with"
+    ],
+    "translation": "출장 중에는 밀리지 않고 이메일에 답하기가 어려워요."
+   },
+   {
+    "sentence": "She took extra lessons to ___ her classmates.",
+    "answer": "keep up with",
+    "accepted_answers": [
+     "keep up with"
+    ],
+    "translation": "그녀는 반 친구들에게 뒤처지지 않으려고 추가 수업을 들었어요."
+   },
+   {
+    "sentence": "Small companies often struggle to ___ new technology.",
+    "answer": "keep up with",
+    "accepted_answers": [
+     "keep up with",
+     "keep pace with"
+    ],
+    "translation": "작은 회사들은 새로운 기술을 따라가는 데 어려움을 겪을 때가 많아요."
+   }
+  ],
+  "compose": {
+   "prompt": "새로 들어간 고급반 수업이 어렵다고 친구에게 말하는 상황입니다. 'keep up with'를 넣어 한 문장을 써 보세요.",
+   "model_answer": "This class is so hard that I can barely keep up with everyone."
+  }
+ },
+ {
+  "level": "B1",
+  "expression": "resume",
+  "sentences": [
+   {
+    "sentence": "Please attach your ___ to the email.",
+    "answer": "resume",
+    "accepted_answers": [
+     "resume",
+     "CV"
+    ],
+    "translation": "이메일에 이력서를 첨부해 주세요."
+   },
+   {
+    "sentence": "I updated my ___ over the weekend.",
+    "answer": "resume",
+    "accepted_answers": [
+     "resume",
+     "CV"
+    ],
+    "translation": "저는 주말에 이력서를 새로 고쳤어요."
+   },
+   {
+    "sentence": "How long should a ___ be?",
+    "answer": "resume",
+    "accepted_answers": [
+     "resume",
+     "CV"
+    ],
+    "translation": "이력서 길이는 어느 정도가 좋아요?"
+   },
+   {
+    "sentence": "She sent her ___ to ten companies and got two interviews.",
+    "answer": "resume",
+    "accepted_answers": [
+     "resume",
+     "CV"
+    ],
+    "translation": "그녀는 열 군데 회사에 이력서를 보내서 면접 기회를 두 번 얻었어요."
+   },
+   {
+    "sentence": "Your ___ says you worked in Japan for a year.",
+    "answer": "resume",
+    "accepted_answers": [
+     "resume",
+     "CV"
+    ],
+    "translation": "이력서를 보니 일본에서 1년간 일하셨네요."
+   },
+   {
+    "sentence": "A summer internship will look good on your ___.",
+    "answer": "resume",
+    "accepted_answers": [
+     "resume",
+     "CV"
+    ],
+    "translation": "여름 인턴 경험은 이력서에 쓰면 좋아 보일 거예요."
+   }
+  ],
+  "compose": {
+   "prompt": "친구에게 이력서를 한번 봐 달라고 부탁하는 상황입니다. 'resume'를 넣어 한 문장을 써 보세요.",
+   "model_answer": "Could you check my resume before I apply for the job?"
+  }
+ },
+ {
+  "level": "B1",
+  "expression": "clarify",
+  "sentences": [
+   {
+    "sentence": "Could you ___ what you mean by \"soon\"?",
+    "answer": "clarify",
+    "accepted_answers": [
+     "clarify",
+     "explain"
+    ],
+    "translation": "'곧'이라는 게 무슨 뜻인지 명확하게 말씀해 주시겠어요?"
+   },
+   {
+    "sentence": "Let me ___ one thing before we start.",
+    "answer": "clarify",
+    "accepted_answers": [
+     "clarify"
+    ],
+    "translation": "시작하기 전에 한 가지를 명확히 할게요."
+   },
+   {
+    "sentence": "The professor ___ the rules for the group project.",
+    "answer": "clarified",
+    "accepted_answers": [
+     "clarified",
+     "explained"
+    ],
+    "translation": "교수님이 조별 과제의 규칙을 명확하게 설명해 주셨어요."
+   },
+   {
+    "sentence": "I asked my boss to ___ my role on the new team.",
+    "answer": "clarify",
+    "accepted_answers": [
+     "clarify",
+     "define"
+    ],
+    "translation": "저는 상사에게 새 팀에서 제가 맡을 역할을 명확히 해 달라고 했어요."
+   },
+   {
+    "sentence": "We need to ___ a few points in the contract.",
+    "answer": "clarify",
+    "accepted_answers": [
+     "clarify",
+     "clear up"
+    ],
+    "translation": "우리는 계약서의 몇 가지 사항을 명확히 해야 해요."
+   },
+   {
+    "sentence": "The company sent a second email to ___ its new vacation policy.",
+    "answer": "clarify",
+    "accepted_answers": [
+     "clarify",
+     "explain"
+    ],
+    "translation": "회사는 새 휴가 정책을 명확히 하려고 두 번째 이메일을 보냈어요."
+   }
+  ],
+  "compose": {
+   "prompt": "과제 설명이 헷갈려서 선생님께 이메일을 쓰는 상황입니다. 'clarify'를 넣어 한 문장을 써 보세요.",
+   "model_answer": "Could you clarify the second question on the assignment?"
+  }
+ },
+ {
+  "level": "B1",
+  "expression": "call it a day",
+  "sentences": [
+   {
+    "sentence": "It's five o'clock. Let's ___.",
+    "answer": "call it a day",
+    "accepted_answers": [
+     "call it a day"
+    ],
+    "translation": "5시네요. 오늘은 이만 끝내요."
+   },
+   {
+    "sentence": "I'm exhausted, so I'm going to ___.",
+    "answer": "call it a day",
+    "accepted_answers": [
+     "call it a day",
+     "call it a night"
+    ],
+    "translation": "너무 지쳐서 저는 오늘 일을 이만 끝낼게요."
+   },
+   {
+    "sentence": "Do you want to keep going or ___?",
+    "answer": "call it a day",
+    "accepted_answers": [
+     "call it a day"
+    ],
+    "translation": "계속할래요, 아니면 오늘은 이만 끝낼래요?"
+   },
+   {
+    "sentence": "We ___ after fixing the last problem.",
+    "answer": "called it a day",
+    "accepted_answers": [
+     "called it a day"
+    ],
+    "translation": "우리는 마지막 문제를 해결하고 그날 일을 끝냈어요."
+   },
+   {
+    "sentence": "Once the report was finished, everyone ___.",
+    "answer": "called it a day",
+    "accepted_answers": [
+     "called it a day"
+    ],
+    "translation": "보고서가 완성되자 모두 그날 일을 끝냈어요."
+   },
+   {
+    "sentence": "After six hours of studying, she closed her books and ___.",
+    "answer": "called it a day",
+    "accepted_answers": [
+     "called it a day",
+     "called it a night"
+    ],
+    "translation": "여섯 시간을 공부한 뒤 그녀는 책을 덮고 그날 공부를 끝냈어요."
+   }
+  ],
+  "compose": {
+   "prompt": "늦게까지 일한 팀원들에게 그만하고 집에 가자고 하는 상황입니다. 'call it a day'를 넣어 한 문장을 써 보세요.",
+   "model_answer": "It's getting late, so let's call it a day and go home."
+  }
+ },
+ {
+  "level": "B1",
+  "expression": "stressful",
+  "sentences": [
+   {
+    "sentence": "My job is ___, but it pays well.",
+    "answer": "stressful",
+    "accepted_answers": [
+     "stressful"
+    ],
+    "translation": "제 일은 스트레스가 많지만 급여가 좋아요."
+   },
+   {
+    "sentence": "Was your first week at work ___?",
+    "answer": "stressful",
+    "accepted_answers": [
+     "stressful"
+    ],
+    "translation": "출근 첫 주에 스트레스가 많았어요?"
+   },
+   {
+    "sentence": "He quit his ___ job and opened a small bakery.",
+    "answer": "stressful",
+    "accepted_answers": [
+     "stressful"
+    ],
+    "translation": "그는 스트레스가 많은 직장을 그만두고 작은 빵집을 열었어요."
+   },
+   {
+    "sentence": "Working with angry customers can be really ___.",
+    "answer": "stressful",
+    "accepted_answers": [
+     "stressful"
+    ],
+    "translation": "화난 고객을 상대하는 일은 정말 스트레스가 될 수 있어요."
+   },
+   {
+    "sentence": "Exam week is always the most ___ time of the year.",
+    "answer": "stressful",
+    "accepted_answers": [
+     "stressful"
+    ],
+    "translation": "시험 주간은 항상 일 년 중 가장 스트레스가 많은 때예요."
+   },
+   {
+    "sentence": "Moving to a new office was more ___ than I expected.",
+    "answer": "stressful",
+    "accepted_answers": [
+     "stressful"
+    ],
+    "translation": "새 사무실로 옮기는 일은 예상보다 스트레스가 많았어요."
+   }
+  ],
+  "compose": {
+   "prompt": "요즘 회사 생활이 어떤지 친구에게 말하는 상황입니다. 'stressful'을 넣어 한 문장을 써 보세요.",
+   "model_answer": "Work has been stressful lately because we're short of staff."
+  }
+ },
+ {
+  "level": "B1",
+  "expression": "feedback",
+  "sentences": [
+   {
+    "sentence": "Thanks for your ___ on my essay.",
+    "answer": "feedback",
+    "accepted_answers": [
+     "feedback",
+     "comments"
+    ],
+    "translation": "제 에세이에 의견을 주셔서 감사해요."
+   },
+   {
+    "sentence": "Could you give me some ___ on this design?",
+    "answer": "feedback",
+    "accepted_answers": [
+     "feedback"
+    ],
+    "translation": "이 디자인에 대해 피드백 좀 주시겠어요?"
+   },
+   {
+    "sentence": "We got a lot of positive ___ from customers.",
+    "answer": "feedback",
+    "accepted_answers": [
+     "feedback"
+    ],
+    "translation": "우리는 고객들에게 긍정적인 피드백을 많이 받았어요."
+   },
+   {
+    "sentence": "My manager gives me ___ once a month.",
+    "answer": "feedback",
+    "accepted_answers": [
+     "feedback"
+    ],
+    "translation": "매니저는 한 달에 한 번 저에게 피드백을 줘요."
+   },
+   {
+    "sentence": "The professor's ___ helped me improve my paper.",
+    "answer": "feedback",
+    "accepted_answers": [
+     "feedback",
+     "comments"
+    ],
+    "translation": "교수님의 의견이 제 리포트를 개선하는 데 도움이 됐어요."
+   },
+   {
+    "sentence": "I'd rather hear honest ___ now than after the presentation.",
+    "answer": "feedback",
+    "accepted_answers": [
+     "feedback"
+    ],
+    "translation": "발표가 끝난 뒤보다 지금 솔직한 피드백을 듣는 게 좋겠어요."
+   }
+  ],
+  "compose": {
+   "prompt": "발표 연습을 본 동료에게 의견을 부탁하는 상황입니다. 'feedback'을 넣어 한 문장을 써 보세요.",
+   "model_answer": "I'd love to get your feedback on my presentation."
+  }
+ },
+ {
+  "level": "B1",
+  "expression": "take part in",
+  "sentences": [
+   {
+    "sentence": "Over 200 students ___ the speech contest.",
+    "answer": "took part in",
+    "accepted_answers": [
+     "took part in",
+     "participated in",
+     "entered"
+    ],
+    "translation": "200명이 넘는 학생이 말하기 대회에 참여했어요."
+   },
+   {
+    "sentence": "Would you like to ___ our survey?",
+    "answer": "take part in",
+    "accepted_answers": [
+     "take part in",
+     "participate in"
+    ],
+    "translation": "저희 설문 조사에 참여하시겠어요?"
+   },
+   {
+    "sentence": "Everyone is expected to ___ class discussions.",
+    "answer": "take part in",
+    "accepted_answers": [
+     "take part in",
+     "participate in",
+     "join"
+    ],
+    "translation": "모두 수업 토론에 참여해야 해요."
+   },
+   {
+    "sentence": "She ___ an exchange program last year.",
+    "answer": "took part in",
+    "accepted_answers": [
+     "took part in",
+     "participated in",
+     "joined"
+    ],
+    "translation": "그녀는 작년에 교환 학생 프로그램에 참여했어요."
+   },
+   {
+    "sentence": "I'm too busy to ___ this project.",
+    "answer": "take part in",
+    "accepted_answers": [
+     "take part in",
+     "participate in",
+     "join"
+    ],
+    "translation": "저는 너무 바빠서 이 프로젝트에 참여할 수 없어요."
+   },
+   {
+    "sentence": "Our company ___ a job fair every fall.",
+    "answer": "takes part in",
+    "accepted_answers": [
+     "takes part in",
+     "participates in"
+    ],
+    "translation": "우리 회사는 매년 가을 취업 박람회에 참여해요."
+   }
+  ],
+  "compose": {
+   "prompt": "회사 봉사 활동에 참여하자고 동료를 설득하는 상황입니다. 'take part in'을 넣어 한 문장을 써 보세요.",
+   "model_answer": "You should take part in the volunteer day with us."
+  }
+ },
+ {
+  "level": "B1",
+  "expression": "motivate",
+  "sentences": [
+   {
+    "sentence": "What ___ you to study every day?",
+    "answer": "motivates",
+    "accepted_answers": [
+     "motivates",
+     "inspires",
+     "encourages"
+    ],
+    "translation": "무엇이 당신에게 매일 공부하도록 동기를 부여하나요?"
+   },
+   {
+    "sentence": "A good leader knows how to ___ people.",
+    "answer": "motivate",
+    "accepted_answers": [
+     "motivate",
+     "inspire"
+    ],
+    "translation": "좋은 리더는 사람들에게 동기를 부여하는 법을 알아요."
+   },
+   {
+    "sentence": "It's hard to ___ myself on Monday mornings.",
+    "answer": "motivate",
+    "accepted_answers": [
+     "motivate"
+    ],
+    "translation": "월요일 아침에는 스스로 동기를 부여하기가 힘들어요."
+   },
+   {
+    "sentence": "Money isn't the only thing that ___ our staff.",
+    "answer": "motivates",
+    "accepted_answers": [
+     "motivates"
+    ],
+    "translation": "우리 직원들에게 동기를 부여하는 것은 돈만이 아니에요."
+   },
+   {
+    "sentence": "Her success ___ me to start my own business.",
+    "answer": "motivated",
+    "accepted_answers": [
+     "motivated",
+     "inspired"
+    ],
+    "translation": "그녀의 성공이 저에게 창업할 동기를 부여했어요."
+   },
+   {
+    "sentence": "The teacher uses games to ___ his students.",
+    "answer": "motivate",
+    "accepted_answers": [
+     "motivate"
+    ],
+    "translation": "그 선생님은 학생들에게 동기를 부여하려고 게임을 활용해요."
+   }
+  ],
+  "compose": {
+   "prompt": "좋은 상사가 어떤 사람인지 이야기하는 상황입니다. 'motivate'를 넣어 한 문장을 써 보세요.",
+   "model_answer": "A good boss motivates the team with kind words."
+  }
+ },
+ {
+  "level": "B1",
+  "expression": "fall behind",
+  "sentences": [
+   {
+    "sentence": "I missed a week of school and ___.",
+    "answer": "fell behind",
+    "accepted_answers": [
+     "fell behind",
+     "got behind"
+    ],
+    "translation": "저는 학교를 일주일 빠져서 뒤처졌어요."
+   },
+   {
+    "sentence": "Don't ___ on your reading.",
+    "answer": "fall behind",
+    "accepted_answers": [
+     "fall behind",
+     "get behind"
+    ],
+    "translation": "읽기 과제가 밀리지 않게 하세요."
+   },
+   {
+    "sentence": "The project has ___ schedule again.",
+    "answer": "fallen behind",
+    "accepted_answers": [
+     "fallen behind"
+    ],
+    "translation": "프로젝트가 또 일정보다 뒤처졌어요."
+   },
+   {
+    "sentence": "She was worried about ___ her classmates.",
+    "answer": "falling behind",
+    "accepted_answers": [
+     "falling behind"
+    ],
+    "translation": "그녀는 반 친구들보다 뒤처질까 봐 걱정했어요."
+   },
+   {
+    "sentence": "If we ___, we'll have to work on weekends.",
+    "answer": "fall behind",
+    "accepted_answers": [
+     "fall behind",
+     "get behind"
+    ],
+    "translation": "일이 밀리면 우리는 주말에도 일해야 할 거예요."
+   },
+   {
+    "sentence": "Some students ___ because they're afraid to ask for help.",
+    "answer": "fall behind",
+    "accepted_answers": [
+     "fall behind",
+     "get behind"
+    ],
+    "translation": "어떤 학생들은 도움을 청하기를 두려워해서 뒤처져요."
+   }
+  ],
+  "compose": {
+   "prompt": "아파서 며칠 쉬는 바람에 일이 밀렸다고 말하는 상황입니다. 'fall behind'를 넣어 한 문장을 써 보세요.",
+   "model_answer": "I was sick last week, so I fell behind at work."
+  }
+ },
+ {
+  "level": "B1",
+  "expression": "flexible",
+  "sentences": [
+   {
+    "sentence": "My working hours are ___.",
+    "answer": "flexible",
+    "accepted_answers": [
+     "flexible"
+    ],
+    "translation": "제 근무 시간은 유연해요."
+   },
+   {
+    "sentence": "Is the deadline ___, or do you need it by Friday?",
+    "answer": "flexible",
+    "accepted_answers": [
+     "flexible"
+    ],
+    "translation": "마감에 융통성이 있나요, 아니면 금요일까지 꼭 필요하신가요?"
+   },
+   {
+    "sentence": "We're looking for someone who is ___ and works well with others.",
+    "answer": "flexible",
+    "accepted_answers": [
+     "flexible"
+    ],
+    "translation": "저희는 융통성 있고 다른 사람들과 잘 협력하는 분을 찾고 있습니다."
+   },
+   {
+    "sentence": "Our boss is ___ about where we work.",
+    "answer": "flexible",
+    "accepted_answers": [
+     "flexible"
+    ],
+    "translation": "우리 상사는 일하는 장소에 대해 융통성이 있어요."
+   },
+   {
+    "sentence": "A good study plan should be ___ enough to change.",
+    "answer": "flexible",
+    "accepted_answers": [
+     "flexible"
+    ],
+    "translation": "좋은 공부 계획은 바꿀 수 있을 만큼 유연해야 해요."
+   },
+   {
+    "sentence": "She chose this job because it offers a ___ schedule.",
+    "answer": "flexible",
+    "accepted_answers": [
+     "flexible"
+    ],
+    "translation": "그녀는 일정이 유연해서 이 직장을 선택했어요."
+   }
+  ],
+  "compose": {
+   "prompt": "회의 시간을 상대방에게 맞출 수 있다고 말하는 상황입니다. 'flexible'을 넣어 한 문장을 써 보세요.",
+   "model_answer": "I'm flexible, so we can meet any time this week."
+  }
+ },
+ {
+  "level": "B1",
+  "expression": "scholarship",
+  "sentences": [
+   {
+    "sentence": "I applied for a ___ last month.",
+    "answer": "scholarship",
+    "accepted_answers": [
+     "scholarship"
+    ],
+    "translation": "저는 지난달에 장학금을 신청했어요."
+   },
+   {
+    "sentence": "She got a full ___ to a university in London.",
+    "answer": "scholarship",
+    "accepted_answers": [
+     "scholarship"
+    ],
+    "translation": "그녀는 전액 장학금을 받고 런던에 있는 대학에 들어갔어요."
+   },
+   {
+    "sentence": "How many students receive a ___ each year?",
+    "answer": "scholarship",
+    "accepted_answers": [
+     "scholarship"
+    ],
+    "translation": "매년 몇 명의 학생이 장학금을 받나요?"
+   },
+   {
+    "sentence": "Without a ___, I couldn't have gone to college.",
+    "answer": "scholarship",
+    "accepted_answers": [
+     "scholarship"
+    ],
+    "translation": "장학금이 없었다면 저는 대학에 갈 수 없었을 거예요."
+   },
+   {
+    "sentence": "He lost his ___ because his grades dropped.",
+    "answer": "scholarship",
+    "accepted_answers": [
+     "scholarship"
+    ],
+    "translation": "그는 성적이 떨어져서 장학금을 못 받게 됐어요."
+   },
+   {
+    "sentence": "The ___ pays for classes but not for housing.",
+    "answer": "scholarship",
+    "accepted_answers": [
+     "scholarship"
+    ],
+    "translation": "그 장학금은 수업료는 지원하지만 주거비는 지원하지 않아요."
+   }
+  ],
+  "compose": {
+   "prompt": "장학금을 받게 된 친구를 축하하는 상황입니다. 'scholarship'을 넣어 한 문장을 써 보세요.",
+   "model_answer": "Congratulations on winning the scholarship!"
+  }
+ },
+ {
+  "level": "B1",
+  "expression": "point out",
+  "sentences": [
+   {
+    "sentence": "She ___ two mistakes in my report.",
+    "answer": "pointed out",
+    "accepted_answers": [
+     "pointed out"
+    ],
+    "translation": "그녀는 제 보고서에서 실수 두 개를 지적했어요."
+   },
+   {
+    "sentence": "Thanks for ___ the problem before the meeting.",
+    "answer": "pointing out",
+    "accepted_answers": [
+     "pointing out"
+    ],
+    "translation": "회의 전에 문제를 지적해 주셔서 감사해요."
+   },
+   {
+    "sentence": "My professor ___ that my examples were too old.",
+    "answer": "pointed out",
+    "accepted_answers": [
+     "pointed out"
+    ],
+    "translation": "교수님은 제가 든 예가 너무 오래됐다고 지적하셨어요."
+   },
+   {
+    "sentence": "Nobody ___ the wrong date until the poster was printed.",
+    "answer": "pointed out",
+    "accepted_answers": [
+     "pointed out"
+    ],
+    "translation": "포스터가 인쇄될 때까지 아무도 잘못된 날짜를 지적하지 않았어요."
+   },
+   {
+    "sentence": "May I ___ one thing about this chart?",
+    "answer": "point out",
+    "accepted_answers": [
+     "point out"
+    ],
+    "translation": "이 도표에 대해 한 가지 지적해도 될까요?"
+   },
+   {
+    "sentence": "It's easier to ___ what's wrong than to fix it.",
+    "answer": "point out",
+    "accepted_answers": [
+     "point out"
+    ],
+    "translation": "잘못된 점을 지적하는 것이 고치는 것보다 쉬워요."
+   }
+  ],
+  "compose": {
+   "prompt": "동료의 이메일에서 틀린 전화번호를 발견한 상황입니다. 'point out'을 넣어 한 문장을 써 보세요.",
+   "model_answer": "I just want to point out that the phone number is wrong."
+  }
+ },
+ {
+  "level": "B1",
+  "expression": "concentrate",
+  "sentences": [
+   {
+    "sentence": "I can't ___ with all this noise.",
+    "answer": "concentrate",
+    "accepted_answers": [
+     "concentrate",
+     "focus"
+    ],
+    "translation": "이렇게 시끄러우면 집중할 수가 없어요."
+   },
+   {
+    "sentence": "Turn off your phone and ___ on your work.",
+    "answer": "concentrate",
+    "accepted_answers": [
+     "concentrate",
+     "focus"
+    ],
+    "translation": "휴대폰을 끄고 일에 집중하세요."
+   },
+   {
+    "sentence": "How do you ___ in such a busy office?",
+    "answer": "concentrate",
+    "accepted_answers": [
+     "concentrate",
+     "focus"
+    ],
+    "translation": "이렇게 정신없는 사무실에서 어떻게 집중해요?"
+   },
+   {
+    "sentence": "She finds it hard to ___ after lunch.",
+    "answer": "concentrate",
+    "accepted_answers": [
+     "concentrate",
+     "focus"
+    ],
+    "translation": "그녀는 점심을 먹고 나면 집중하기 힘들어해요."
+   },
+   {
+    "sentence": "He quit his part-time job to ___ on his studies.",
+    "answer": "concentrate",
+    "accepted_answers": [
+     "concentrate",
+     "focus"
+    ],
+    "translation": "그는 학업에 집중하려고 아르바이트를 그만뒀어요."
+   },
+   {
+    "sentence": "I was so hungry that I couldn't ___ during the last class.",
+    "answer": "concentrate",
+    "accepted_answers": [
+     "concentrate",
+     "focus"
+    ],
+    "translation": "저는 너무 배고파서 마지막 수업 시간에 집중할 수 없었어요."
+   }
+  ],
+  "compose": {
+   "prompt": "옆에서 떠드는 친구에게 조용히 해 달라고 하는 상황입니다. 'concentrate'를 넣어 한 문장을 써 보세요.",
+   "model_answer": "Could you please be quiet while I'm trying to concentrate?"
+  }
+ },
+ {
+  "level": "B1",
+  "expression": "get promoted",
+  "sentences": [
+   {
+    "sentence": "Did you hear that Mina ___?",
+    "answer": "got promoted",
+    "accepted_answers": [
+     "got promoted",
+     "was promoted",
+     "got a promotion"
+    ],
+    "translation": "미나가 승진했다는 얘기 들었어요?"
+   },
+   {
+    "sentence": "He ___ to team leader last month.",
+    "answer": "got promoted",
+    "accepted_answers": [
+     "got promoted",
+     "was promoted"
+    ],
+    "translation": "그는 지난달에 팀장으로 승진했어요."
+   },
+   {
+    "sentence": "I hope I ___ this year.",
+    "answer": "get promoted",
+    "accepted_answers": [
+     "get promoted",
+     "get a promotion"
+    ],
+    "translation": "저는 올해 승진했으면 좋겠어요."
+   },
+   {
+    "sentence": "How long does it take to ___ at this company?",
+    "answer": "get promoted",
+    "accepted_answers": [
+     "get promoted",
+     "get a promotion",
+     "be promoted"
+    ],
+    "translation": "이 회사에서는 승진하는 데 얼마나 걸려요?"
+   },
+   {
+    "sentence": "She worked hard for five years before she ___.",
+    "answer": "got promoted",
+    "accepted_answers": [
+     "got promoted",
+     "was promoted",
+     "got a promotion"
+    ],
+    "translation": "그녀는 승진하기까지 5년 동안 열심히 일했어요."
+   },
+   {
+    "sentence": "If you ___, you'll have to move to Busan.",
+    "answer": "get promoted",
+    "accepted_answers": [
+     "get promoted",
+     "get a promotion",
+     "are promoted"
+    ],
+    "translation": "승진하면 부산으로 이사해야 할 거예요."
+   }
+  ],
+  "compose": {
+   "prompt": "승진한 소식을 가족에게 전하는 상황입니다. 'get promoted'를 넣어 한 문장을 써 보세요.",
+   "model_answer": "I finally got promoted, so let's go out for dinner!"
+  }
+ },
+ {
+  "level": "B1",
+  "expression": "required",
+  "sentences": [
+   {
+    "sentence": "This is a ___ course for all first-year students.",
+    "answer": "required",
+    "accepted_answers": [
+     "required",
+     "mandatory",
+     "compulsory"
+    ],
+    "translation": "이 과목은 모든 1학년 학생의 필수 과목입니다."
+   },
+   {
+    "sentence": "The ___ reading is listed on the class website.",
+    "answer": "required",
+    "accepted_answers": [
+     "required"
+    ],
+    "translation": "필수 읽기 자료는 수업 웹사이트에 나와 있어요."
+   },
+   {
+    "sentence": "Please fill in all the ___ fields on the form.",
+    "answer": "required",
+    "accepted_answers": [
+     "required",
+     "mandatory"
+    ],
+    "translation": "양식의 필수 항목을 모두 채워 주세요."
+   },
+   {
+    "sentence": "No experience is ___ for this job.",
+    "answer": "required",
+    "accepted_answers": [
+     "required",
+     "needed",
+     "necessary"
+    ],
+    "translation": "이 일은 경력이 필요하지 않아요."
+   },
+   {
+    "sentence": "Are these safety classes ___ for office workers, too?",
+    "answer": "required",
+    "accepted_answers": [
+     "required",
+     "mandatory",
+     "compulsory"
+    ],
+    "translation": "이 안전 교육은 사무직 직원에게도 필수인가요?"
+   },
+   {
+    "sentence": "He doesn't have the ___ skills for this position.",
+    "answer": "required",
+    "accepted_answers": [
+     "required",
+     "necessary"
+    ],
+    "translation": "그는 이 자리의 필수 기술을 갖추지 못했어요."
+   }
+  ],
+  "compose": {
+   "prompt": "새 직원에게 교육이 필수라고 알려 주는 상황입니다. 'required'를 넣어 한 문장을 써 보세요.",
+   "model_answer": "The training on Monday is required for all new staff."
+  }
+ },
+ {
+  "level": "B1",
+  "expression": "tuition",
+  "sentences": [
+   {
+    "sentence": "___ went up again this year.",
+    "answer": "Tuition",
+    "accepted_answers": [
+     "Tuition",
+     "Tuition fees"
+    ],
+    "translation": "올해 등록금이 또 올랐어요."
+   },
+   {
+    "sentence": "I work part-time to pay my ___.",
+    "answer": "tuition",
+    "accepted_answers": [
+     "tuition",
+     "tuition fees"
+    ],
+    "translation": "저는 등록금을 내려고 아르바이트를 해요."
+   },
+   {
+    "sentence": "How much is the ___ for this program?",
+    "answer": "tuition",
+    "accepted_answers": [
+     "tuition",
+     "tuition fee"
+    ],
+    "translation": "이 과정의 수업료는 얼마예요?"
+   },
+   {
+    "sentence": "Her parents paid her ___ for the first two years.",
+    "answer": "tuition",
+    "accepted_answers": [
+     "tuition",
+     "tuition fees"
+    ],
+    "translation": "처음 2년 동안은 부모님이 그녀의 등록금을 내 주셨어요."
+   },
+   {
+    "sentence": "The company covers ___ for employees who take evening classes.",
+    "answer": "tuition",
+    "accepted_answers": [
+     "tuition",
+     "tuition fees"
+    ],
+    "translation": "회사는 야간 수업을 듣는 직원들의 수업료를 지원해요."
+   },
+   {
+    "sentence": "He chose a public university because of the low ___.",
+    "answer": "tuition",
+    "accepted_answers": [
+     "tuition",
+     "tuition fees"
+    ],
+    "translation": "그는 등록금이 싸서 국공립 대학을 선택했어요."
+   }
+  ],
+  "compose": {
+   "prompt": "대학 생활에서 가장 큰 걱정이 무엇인지 말하는 상황입니다. 'tuition'을 넣어 한 문장을 써 보세요.",
+   "model_answer": "My biggest worry is how to pay for tuition next year."
+  }
+ },
+ {
+  "level": "B1",
+  "expression": "pull an all-nighter",
+  "sentences": [
+   {
+    "sentence": "I ___ before the final exam.",
+    "answer": "pulled an all-nighter",
+    "accepted_answers": [
+     "pulled an all-nighter",
+     "stayed up all night"
+    ],
+    "translation": "저는 기말시험 전날 밤을 새웠어요."
+   },
+   {
+    "sentence": "You look terrible. Did you ___?",
+    "answer": "pull an all-nighter",
+    "accepted_answers": [
+     "pull an all-nighter",
+     "stay up all night"
+    ],
+    "translation": "얼굴이 말이 아니네요. 밤새웠어요?"
+   },
+   {
+    "sentence": "We had to ___ to finish the presentation.",
+    "answer": "pull an all-nighter",
+    "accepted_answers": [
+     "pull an all-nighter",
+     "stay up all night",
+     "work all night"
+    ],
+    "translation": "우리는 발표 준비를 끝내려고 밤을 새워야 했어요."
+   },
+   {
+    "sentence": "Have you ever ___ at the office?",
+    "answer": "pulled an all-nighter",
+    "accepted_answers": [
+     "pulled an all-nighter",
+     "stayed up all night",
+     "worked all night"
+    ],
+    "translation": "사무실에서 밤을 새운 적이 있어요?"
+   },
+   {
+    "sentence": "___ won't help you remember more.",
+    "answer": "Pulling an all-nighter",
+    "accepted_answers": [
+     "Pulling an all-nighter",
+     "Staying up all night"
+    ],
+    "translation": "밤을 새운다고 더 많이 기억하게 되지는 않아요."
+   },
+   {
+    "sentence": "I'm too old to ___ these days.",
+    "answer": "pull an all-nighter",
+    "accepted_answers": [
+     "pull an all-nighter",
+     "stay up all night"
+    ],
+    "translation": "저는 이제 나이가 들어서 밤을 못 새우겠어요."
+   }
+  ],
+  "compose": {
+   "prompt": "과제 때문에 잠을 못 잤다고 친구에게 말하는 상황입니다. 'pull an all-nighter'를 넣어 한 문장을 써 보세요.",
+   "model_answer": "I pulled an all-nighter because my essay was due this morning."
+  }
+ },
+ {
+  "level": "B1",
+  "expression": "as soon as possible",
+  "sentences": [
+   {
+    "sentence": "Please reply ___.",
+    "answer": "as soon as possible",
+    "accepted_answers": [
+     "as soon as possible",
+     "ASAP",
+     "as soon as you can",
+     "as quickly as possible"
+    ],
+    "translation": "가능한 한 빨리 답장해 주세요."
+   },
+   {
+    "sentence": "I need the signed contract ___.",
+    "answer": "as soon as possible",
+    "accepted_answers": [
+     "as soon as possible",
+     "ASAP"
+    ],
+    "translation": "서명된 계약서가 가능한 한 빨리 필요해요."
+   },
+   {
+    "sentence": "We'll fix the problem ___.",
+    "answer": "as soon as possible",
+    "accepted_answers": [
+     "as soon as possible",
+     "ASAP",
+     "as soon as we can",
+     "as quickly as possible"
+    ],
+    "translation": "가능한 한 빨리 문제를 해결하겠습니다."
+   },
+   {
+    "sentence": "The position has to be filled ___.",
+    "answer": "as soon as possible",
+    "accepted_answers": [
+     "as soon as possible",
+     "ASAP",
+     "as quickly as possible"
+    ],
+    "translation": "그 자리는 가능한 한 빨리 채워야 해요."
+   },
+   {
+    "sentence": "He wants to find a new job ___.",
+    "answer": "as soon as possible",
+    "accepted_answers": [
+     "as soon as possible",
+     "ASAP",
+     "as soon as he can",
+     "as quickly as possible"
+    ],
+    "translation": "그는 가능한 한 빨리 새 직장을 구하고 싶어 해요."
+   },
+   {
+    "sentence": "If you can't come to class, let me know ___.",
+    "answer": "as soon as possible",
+    "accepted_answers": [
+     "as soon as possible",
+     "ASAP",
+     "as soon as you can"
+    ],
+    "translation": "수업에 못 오면 가능한 한 빨리 알려 주세요."
+   }
+  ],
+  "compose": {
+   "prompt": "급하게 필요한 파일을 동료에게 부탁하는 상황입니다. 'as soon as possible'을 넣어 한 문장을 써 보세요.",
+   "model_answer": "Can you send me the sales file as soon as possible?"
+  }
+ },
+ {
+  "level": "B2",
+  "expression": "follow up on",
+  "sentences": [
+   {
+    "sentence": "I'm emailing to ___ our conversation last week.",
+    "answer": "follow up on",
+    "accepted_answers": [
+     "follow up on"
+    ],
+    "translation": "지난주에 나눈 대화의 후속으로 이메일을 드립니다."
+   },
+   {
+    "sentence": "Did anyone ___ the customer's complaint?",
+    "answer": "follow up on",
+    "accepted_answers": [
+     "follow up on"
+    ],
+    "translation": "그 고객 불만에 대해 누가 후속 조치를 했나요?"
+   },
+   {
+    "sentence": "Please ___ the unpaid bills by Thursday.",
+    "answer": "follow up on",
+    "accepted_answers": [
+     "follow up on"
+    ],
+    "translation": "목요일까지 미납 청구서에 대해 후속 조치를 해 주세요."
+   },
+   {
+    "sentence": "Nobody ___ the idea, so it was quickly forgotten.",
+    "answer": "followed up on",
+    "accepted_answers": [
+     "followed up on"
+    ],
+    "translation": "아무도 그 아이디어에 대해 후속 조치를 하지 않아서 금방 잊혔어요."
+   },
+   {
+    "sentence": "The researchers ___ their first study with a larger survey.",
+    "answer": "followed up on",
+    "accepted_answers": [
+     "followed up on",
+     "followed up"
+    ],
+    "translation": "연구자들은 첫 연구의 후속으로 더 큰 규모의 설문 조사를 했어요."
+   },
+   {
+    "sentence": "A good nurse ___ every patient's test results.",
+    "answer": "follows up on",
+    "accepted_answers": [
+     "follows up on"
+    ],
+    "translation": "좋은 간호사는 모든 환자의 검사 결과를 끝까지 챙겨 후속 조치를 해요."
+   }
+  ],
+  "compose": {
+   "prompt": "지원한 회사에서 연락이 없어 이메일로 문의하는 상황입니다. 'follow up on'을 넣어 한 문장을 써 보세요.",
+   "model_answer": "I'd like to follow up on the application I sent two weeks ago."
+  }
+ },
+ {
+  "level": "B2",
+  "expression": "prioritize",
+  "sentences": [
+   {
+    "sentence": "If everything is urgent, how do we ___?",
+    "answer": "prioritize",
+    "accepted_answers": [
+     "prioritize",
+     "prioritise"
+    ],
+    "translation": "모든 일이 긴급하면 우선순위를 어떻게 정하죠?"
+   },
+   {
+    "sentence": "You need to ___ your health over your job.",
+    "answer": "prioritize",
+    "accepted_answers": [
+     "prioritize",
+     "prioritise"
+    ],
+    "translation": "일보다 건강을 우선시해야 해요."
+   },
+   {
+    "sentence": "Make a list and ___ your assignments by due date.",
+    "answer": "prioritize",
+    "accepted_answers": [
+     "prioritize",
+     "prioritise"
+    ],
+    "translation": "목록을 만들어 마감일에 따라 과제의 우선순위를 정하세요."
+   },
+   {
+    "sentence": "Our team ___ customer requests over new features.",
+    "answer": "prioritizes",
+    "accepted_answers": [
+     "prioritizes",
+     "prioritises"
+    ],
+    "translation": "우리 팀은 새로운 기능보다 고객 요청을 우선시해요."
+   },
+   {
+    "sentence": "The school decided to ___ student safety this year.",
+    "answer": "prioritize",
+    "accepted_answers": [
+     "prioritize",
+     "prioritise"
+    ],
+    "translation": "학교는 올해 학생 안전을 우선시하기로 했어요."
+   },
+   {
+    "sentence": "Managers who can't ___ tend to waste their team's time.",
+    "answer": "prioritize",
+    "accepted_answers": [
+     "prioritize",
+     "prioritise"
+    ],
+    "translation": "우선순위를 정하지 못하는 관리자는 팀의 시간을 낭비하는 경향이 있어요."
+   }
+  ],
+  "compose": {
+   "prompt": "할 일이 너무 많은 후배에게 조언하는 상황입니다. 'prioritize'를 넣어 한 문장을 써 보세요.",
+   "model_answer": "You can't do it all today, so prioritize the tasks that affect clients."
+  }
+ },
+ {
+  "level": "B2",
+  "expression": "concise",
+  "sentences": [
+   {
+    "sentence": "Keep your emails clear and ___.",
+    "answer": "concise",
+    "accepted_answers": [
+     "concise",
+     "brief",
+     "short",
+     "succinct"
+    ],
+    "translation": "이메일은 명확하고 간결하게 쓰세요."
+   },
+   {
+    "sentence": "Can you make this paragraph more ___?",
+    "answer": "concise",
+    "accepted_answers": [
+     "concise",
+     "succinct"
+    ],
+    "translation": "이 단락을 더 간결하게 만들 수 있어요?"
+   },
+   {
+    "sentence": "His ___ writing style is perfect for business reports.",
+    "answer": "concise",
+    "accepted_answers": [
+     "concise",
+     "succinct"
+    ],
+    "translation": "그의 간결한 문체는 업무 보고서에 딱 맞아요."
+   },
+   {
+    "sentence": "She gave a ___ summary of a very complicated case.",
+    "answer": "concise",
+    "accepted_answers": [
+     "concise",
+     "brief",
+     "succinct"
+    ],
+    "translation": "그녀는 아주 복잡한 사건을 간결하게 요약해 주었어요."
+   },
+   {
+    "sentence": "The more ___ your slides are, the more people will remember.",
+    "answer": "concise",
+    "accepted_answers": [
+     "concise",
+     "succinct"
+    ],
+    "translation": "슬라이드가 간결할수록 사람들이 더 많이 기억할 거예요."
+   },
+   {
+    "sentence": "The handbook offers ___ instructions for every step of the process.",
+    "answer": "concise",
+    "accepted_answers": [
+     "concise",
+     "succinct"
+    ],
+    "translation": "그 안내서는 과정의 모든 단계에 대해 간결한 설명을 제공해요."
+   }
+  ],
+  "compose": {
+   "prompt": "후배가 쓴 긴 보고서에 의견을 주는 상황입니다. 'concise'를 넣어 한 문장을 써 보세요.",
+   "model_answer": "Your report is good, but the introduction should be more concise."
+  }
+ },
+ {
+  "level": "B2",
+  "expression": "touch base",
+  "sentences": [
+   {
+    "sentence": "Let's ___ again next week.",
+    "answer": "touch base",
+    "accepted_answers": [
+     "touch base",
+     "check in",
+     "catch up"
+    ],
+    "translation": "다음 주에 다시 잠깐 연락해서 상황을 공유해요."
+   },
+   {
+    "sentence": "I just wanted to ___ before tomorrow's presentation.",
+    "answer": "touch base",
+    "accepted_answers": [
+     "touch base",
+     "check in"
+    ],
+    "translation": "내일 발표 전에 잠깐 상황을 확인하려고 연락드렸어요."
+   },
+   {
+    "sentence": "Can we ___ about the budget this afternoon?",
+    "answer": "touch base",
+    "accepted_answers": [
+     "touch base",
+     "check in"
+    ],
+    "translation": "오늘 오후에 예산 관련해서 잠깐 상황을 공유할 수 있을까요?"
+   },
+   {
+    "sentence": "The two teams ___ every morning for ten minutes.",
+    "answer": "touch base",
+    "accepted_answers": [
+     "touch base",
+     "check in",
+     "catch up"
+    ],
+    "translation": "두 팀은 매일 아침 10분씩 잠깐 상황을 공유해요."
+   },
+   {
+    "sentence": "She called to ___ with a client she hadn't seen in months.",
+    "answer": "touch base",
+    "accepted_answers": [
+     "touch base",
+     "catch up",
+     "check in"
+    ],
+    "translation": "그녀는 몇 달 동안 못 본 고객에게 잠깐 안부 겸 연락했어요."
+   },
+   {
+    "sentence": "I'll ___ with the legal team and let you know what they say.",
+    "answer": "touch base",
+    "accepted_answers": [
+     "touch base",
+     "check in",
+     "check"
+    ],
+    "translation": "법무팀에 잠깐 연락해 보고 뭐라고 하는지 알려 드릴게요."
+   }
+  ],
+  "compose": {
+   "prompt": "출장 중인 동료에게 수요일에 통화하자고 하는 상황입니다. 'touch base'를 넣어 한 문장을 써 보세요.",
+   "model_answer": "Could we touch base on Wednesday to see how things are going?"
+  }
+ },
+ {
+  "level": "B2",
+  "expression": "milestone",
+  "sentences": [
+   {
+    "sentence": "Finishing the first draft was a major ___.",
+    "answer": "milestone",
+    "accepted_answers": [
+     "milestone"
+    ],
+    "translation": "초고를 완성한 것은 중요한 이정표였어요."
+   },
+   {
+    "sentence": "What's the next ___ on the project schedule?",
+    "answer": "milestone",
+    "accepted_answers": [
+     "milestone"
+    ],
+    "translation": "프로젝트 일정에서 다음 중요한 단계는 뭐예요?"
+   },
+   {
+    "sentence": "We reached an important ___ when we signed our hundredth customer.",
+    "answer": "milestone",
+    "accepted_answers": [
+     "milestone",
+     "landmark"
+    ],
+    "translation": "우리는 백 번째 고객과 계약하면서 중요한 이정표에 도달했어요."
+   },
+   {
+    "sentence": "Passing the bar exam is a ___ in any lawyer's career.",
+    "answer": "milestone",
+    "accepted_answers": [
+     "milestone",
+     "landmark"
+    ],
+    "translation": "변호사 시험 합격은 어느 변호사의 경력에서나 이정표가 되는 일이에요."
+   },
+   {
+    "sentence": "The team celebrates every ___, no matter how small it is.",
+    "answer": "milestone",
+    "accepted_answers": [
+     "milestone"
+    ],
+    "translation": "그 팀은 아무리 작아도 중요한 단계를 넘길 때마다 축하해요."
+   },
+   {
+    "sentence": "To stay on track, break your research into monthly ___.",
+    "answer": "milestones",
+    "accepted_answers": [
+     "milestones"
+    ],
+    "translation": "계획대로 진행하려면 연구를 월별 주요 단계로 나누세요."
+   }
+  ],
+  "compose": {
+   "prompt": "팀이 사용자 만 명을 달성한 일을 발표하는 상황입니다. 'milestone'을 넣어 한 문장을 써 보세요.",
+   "model_answer": "Reaching ten thousand users is a huge milestone for our team."
+  }
+ },
+ {
+  "level": "B2",
+  "expression": "proactively",
+  "sentences": [
+   {
+    "sentence": "Good managers ___ solve problems before they grow.",
+    "answer": "proactively",
+    "accepted_answers": [
+     "proactively"
+    ],
+    "translation": "좋은 관리자는 문제가 커지기 전에 먼저 나서서 해결해요."
+   },
+   {
+    "sentence": "Instead of waiting for complaints, we ___ contacted every customer.",
+    "answer": "proactively",
+    "accepted_answers": [
+     "proactively"
+    ],
+    "translation": "우리는 불만이 들어오기를 기다리지 않고 먼저 나서서 모든 고객에게 연락했어요."
+   },
+   {
+    "sentence": "How can students look for research opportunities more ___?",
+    "answer": "proactively",
+    "accepted_answers": [
+     "proactively"
+    ],
+    "translation": "학생들이 어떻게 하면 더 주도적으로 연구 기회를 찾을 수 있을까요?"
+   },
+   {
+    "sentence": "She ___ warned the whole team about the risks.",
+    "answer": "proactively",
+    "accepted_answers": [
+     "proactively"
+    ],
+    "translation": "그녀는 먼저 나서서 팀 전체에 위험을 경고했어요."
+   },
+   {
+    "sentence": "The IT team updates the servers ___ rather than after a crash.",
+    "answer": "proactively",
+    "accepted_answers": [
+     "proactively",
+     "preemptively"
+    ],
+    "translation": "IT팀은 서버가 멈춘 뒤가 아니라 그 전에 선제적으로 서버를 업데이트해요."
+   },
+   {
+    "sentence": "He was praised for ___ learning the new software on his own.",
+    "answer": "proactively",
+    "accepted_answers": [
+     "proactively"
+    ],
+    "translation": "그는 새 소프트웨어를 먼저 나서서 혼자 익힌 일로 칭찬을 받았어요."
+   }
+  ],
+  "compose": {
+   "prompt": "면접에서 자신이 일하는 방식을 설명하는 상황입니다. 'proactively'를 넣어 한 문장을 써 보세요.",
+   "model_answer": "I proactively share updates so that my manager never has to ask."
+  }
+ },
+ {
+  "level": "B2",
+  "expression": "wrap up",
+  "sentences": [
+   {
+    "sentence": "Let's ___ this meeting by four.",
+    "answer": "wrap up",
+    "accepted_answers": [
+     "wrap up",
+     "finish",
+     "end",
+     "conclude"
+    ],
+    "translation": "4시까지 이 회의를 마무리합시다."
+   },
+   {
+    "sentence": "We're ___ the project this week.",
+    "answer": "wrapping up",
+    "accepted_answers": [
+     "wrapping up",
+     "finishing",
+     "finishing up"
+    ],
+    "translation": "우리는 이번 주에 프로젝트를 마무리하고 있어요."
+   },
+   {
+    "sentence": "I need to ___ a few things before I leave.",
+    "answer": "wrap up",
+    "accepted_answers": [
+     "wrap up",
+     "finish",
+     "finish up"
+    ],
+    "translation": "저는 퇴근하기 전에 몇 가지를 마무리해야 해요."
+   },
+   {
+    "sentence": "She ___ her speech with a joke.",
+    "answer": "wrapped up",
+    "accepted_answers": [
+     "wrapped up",
+     "ended",
+     "finished",
+     "concluded"
+    ],
+    "translation": "그녀는 농담으로 연설을 마무리했어요."
+   },
+   {
+    "sentence": "It's time to ___, so are there any final questions?",
+    "answer": "wrap up",
+    "accepted_answers": [
+     "wrap up",
+     "finish",
+     "finish up"
+    ],
+    "translation": "이제 마무리할 시간인데, 마지막으로 질문 있으신가요?"
+   },
+   {
+    "sentence": "The course ___ with a group presentation in December.",
+    "answer": "wraps up",
+    "accepted_answers": [
+     "wraps up",
+     "ends",
+     "finishes",
+     "concludes"
+    ],
+    "translation": "그 강좌는 12월에 조별 발표로 마무리돼요."
+   }
+  ],
+  "compose": {
+   "prompt": "온라인 회의가 길어져서 끝내자고 제안하는 상황입니다. 'wrap up'을 넣어 한 문장을 써 보세요.",
+   "model_answer": "We're almost out of time, so let's wrap up the discussion here."
+  }
+ },
+ {
+  "level": "B2",
+  "expression": "delegate",
+  "sentences": [
+   {
+    "sentence": "You don't have to do everything yourself. Learn to ___.",
+    "answer": "delegate",
+    "accepted_answers": [
+     "delegate"
+    ],
+    "translation": "모든 일을 직접 할 필요는 없어요. 위임하는 법을 배우세요."
+   },
+   {
+    "sentence": "He ___ the research to two interns.",
+    "answer": "delegated",
+    "accepted_answers": [
+     "delegated",
+     "assigned"
+    ],
+    "translation": "그는 자료 조사를 인턴 두 명에게 위임했어요."
+   },
+   {
+    "sentence": "Our manager rarely ___ important decisions.",
+    "answer": "delegates",
+    "accepted_answers": [
+     "delegates"
+    ],
+    "translation": "우리 매니저는 중요한 결정을 위임하는 일이 거의 없어요."
+   },
+   {
+    "sentence": "Which of these tasks could you ___ to someone else?",
+    "answer": "delegate",
+    "accepted_answers": [
+     "delegate",
+     "assign"
+    ],
+    "translation": "이 업무들 중에서 다른 사람에게 위임할 수 있는 것은 뭐예요?"
+   },
+   {
+    "sentence": "She's a perfectionist who finds it hard to ___ work.",
+    "answer": "delegate",
+    "accepted_answers": [
+     "delegate"
+    ],
+    "translation": "그녀는 완벽주의자라 일을 위임하기 힘들어해요."
+   },
+   {
+    "sentence": "By ___ routine tasks, she freed up time for planning.",
+    "answer": "delegating",
+    "accepted_answers": [
+     "delegating"
+    ],
+    "translation": "그녀는 일상적인 업무를 위임해서 계획을 세울 시간을 확보했어요."
+   }
+  ],
+  "compose": {
+   "prompt": "일이 많은 팀장에게 팀원들과 일을 나누라고 조언하는 상황입니다. 'delegate'를 넣어 한 문장을 써 보세요.",
+   "model_answer": "You should delegate more, since your team is ready for bigger tasks."
+  }
+ },
+ {
+  "level": "B2",
+  "expression": "bottleneck",
+  "sentences": [
+   {
+    "sentence": "The approval process is our biggest ___.",
+    "answer": "bottleneck",
+    "accepted_answers": [
+     "bottleneck"
+    ],
+    "translation": "승인 절차가 우리의 가장 큰 병목이에요."
+   },
+   {
+    "sentence": "Where exactly is the ___ in our production line?",
+    "answer": "bottleneck",
+    "accepted_answers": [
+     "bottleneck"
+    ],
+    "translation": "우리 생산 라인에서 정확히 어디가 병목이에요?"
+   },
+   {
+    "sentence": "Hiring another designer should remove the ___.",
+    "answer": "bottleneck",
+    "accepted_answers": [
+     "bottleneck"
+    ],
+    "translation": "디자이너를 한 명 더 뽑으면 병목이 사라질 거예요."
+   },
+   {
+    "sentence": "Because only he can sign contracts, he has become a ___.",
+    "answer": "bottleneck",
+    "accepted_answers": [
+     "bottleneck"
+    ],
+    "translation": "계약서에 서명할 수 있는 사람이 그뿐이라 그가 병목이 됐어요."
+   },
+   {
+    "sentence": "The old server created a ___ that slowed down the entire team.",
+    "answer": "bottleneck",
+    "accepted_answers": [
+     "bottleneck"
+    ],
+    "translation": "낡은 서버가 병목을 만들어 팀 전체의 속도를 늦췄어요."
+   },
+   {
+    "sentence": "We can't release products faster until we fix this ___ in testing.",
+    "answer": "bottleneck",
+    "accepted_answers": [
+     "bottleneck"
+    ],
+    "translation": "테스트 단계의 이 병목을 해결해야 제품을 더 빨리 출시할 수 있어요."
+   }
+  ],
+  "compose": {
+   "prompt": "회의에서 프로젝트가 늦어지는 원인을 설명하는 상황입니다. 'bottleneck'을 넣어 한 문장을 써 보세요.",
+   "model_answer": "The bottleneck is the design review, which takes two weeks every time."
+  }
+ },
+ {
+  "level": "B2",
+  "expression": "feasible",
+  "sentences": [
+   {
+    "sentence": "Is it ___ to finish this by Friday?",
+    "answer": "feasible",
+    "accepted_answers": [
+     "feasible",
+     "possible",
+     "doable"
+    ],
+    "translation": "이걸 금요일까지 끝내는 게 실현 가능한가요?"
+   },
+   {
+    "sentence": "The plan sounds great, but it isn't ___ with our budget.",
+    "answer": "feasible",
+    "accepted_answers": [
+     "feasible",
+     "viable",
+     "doable",
+     "possible"
+    ],
+    "translation": "계획은 훌륭하게 들리지만 우리 예산으로는 실현 가능하지 않아요."
+   },
+   {
+    "sentence": "Engineers are studying whether building a new bridge is ___.",
+    "answer": "feasible",
+    "accepted_answers": [
+     "feasible",
+     "viable",
+     "possible"
+    ],
+    "translation": "기술자들이 새 다리를 짓는 것이 실현 가능한지 연구하고 있어요."
+   },
+   {
+    "sentence": "We need a ___ solution, not a perfect one.",
+    "answer": "feasible",
+    "accepted_answers": [
+     "feasible",
+     "viable",
+     "workable"
+    ],
+    "translation": "우리에게는 완벽한 해결책이 아니라 실현 가능한 해결책이 필요해요."
+   },
+   {
+    "sentence": "Her research topic is interesting but not ___ within one semester.",
+    "answer": "feasible",
+    "accepted_answers": [
+     "feasible",
+     "doable",
+     "possible"
+    ],
+    "translation": "그녀의 연구 주제는 흥미롭지만 한 학기 안에 실현 가능하지는 않아요."
+   },
+   {
+    "sentence": "Of the three proposals, only the second one seems ___.",
+    "answer": "feasible",
+    "accepted_answers": [
+     "feasible",
+     "viable",
+     "doable",
+     "possible"
+    ],
+    "translation": "세 가지 제안 가운데 두 번째만 실현 가능해 보여요."
+   }
+  ],
+  "compose": {
+   "prompt": "상사가 제안한 일정이 무리라고 말하는 상황입니다. 'feasible'을 넣어 한 문장을 써 보세요.",
+   "model_answer": "I don't think it's feasible to launch the product before March."
+  }
+ },
+ {
+  "level": "B2",
+  "expression": "learn the ropes",
+  "sentences": [
+   {
+    "sentence": "It took me a month to ___.",
+    "answer": "learn the ropes",
+    "accepted_answers": [
+     "learn the ropes"
+    ],
+    "translation": "저는 일의 요령을 익히는 데 한 달이 걸렸어요."
+   },
+   {
+    "sentence": "New interns ___ by following senior staff around.",
+    "answer": "learn the ropes",
+    "accepted_answers": [
+     "learn the ropes"
+    ],
+    "translation": "새 인턴들은 선배 직원들을 따라다니며 일의 요령을 익혀요."
+   },
+   {
+    "sentence": "Don't worry about mistakes while you're still ___.",
+    "answer": "learning the ropes",
+    "accepted_answers": [
+     "learning the ropes"
+    ],
+    "translation": "아직 일의 요령을 익히는 동안에는 실수를 걱정하지 마세요."
+   },
+   {
+    "sentence": "She started as an assistant and quickly ___.",
+    "answer": "learned the ropes",
+    "accepted_answers": [
+     "learned the ropes",
+     "learnt the ropes"
+    ],
+    "translation": "그녀는 보조로 시작해서 금방 일의 요령을 익혔어요."
+   },
+   {
+    "sentence": "Who helped you ___ when you joined the company?",
+    "answer": "learn the ropes",
+    "accepted_answers": [
+     "learn the ropes"
+    ],
+    "translation": "회사에 들어왔을 때 누가 일의 요령을 익히도록 도와줬어요?"
+   },
+   {
+    "sentence": "Give him some time to ___ before you judge his work.",
+    "answer": "learn the ropes",
+    "accepted_answers": [
+     "learn the ropes"
+    ],
+    "translation": "그의 업무를 평가하기 전에 일의 요령을 익힐 시간을 좀 주세요."
+   }
+  ],
+  "compose": {
+   "prompt": "새 직장이 어떠냐는 친구의 질문에 답하는 상황입니다. 'learn the ropes'를 넣어 한 문장을 써 보세요.",
+   "model_answer": "It's going well, but I'm still learning the ropes."
+  }
+ },
+ {
+  "level": "B2",
+  "expression": "cite",
+  "sentences": [
+   {
+    "sentence": "You must ___ at least five sources in your essay.",
+    "answer": "cite",
+    "accepted_answers": [
+     "cite",
+     "reference",
+     "quote"
+    ],
+    "translation": "에세이에 최소 다섯 개의 자료를 인용해야 합니다."
+   },
+   {
+    "sentence": "This paper has been ___ more than a thousand times.",
+    "answer": "cited",
+    "accepted_answers": [
+     "cited",
+     "quoted"
+    ],
+    "translation": "이 논문은 천 번 넘게 인용됐어요."
+   },
+   {
+    "sentence": "Which style should we use to ___ websites?",
+    "answer": "cite",
+    "accepted_answers": [
+     "cite",
+     "reference"
+    ],
+    "translation": "웹사이트를 인용할 때는 어떤 양식을 써야 하나요?"
+   },
+   {
+    "sentence": "He forgot to ___ the article he got the data from.",
+    "answer": "cite",
+    "accepted_answers": [
+     "cite",
+     "reference"
+    ],
+    "translation": "그는 데이터를 가져온 기사를 인용하는 것을 잊었어요."
+   },
+   {
+    "sentence": "She ___ three recent studies to support her argument.",
+    "answer": "cited",
+    "accepted_answers": [
+     "cited",
+     "referenced",
+     "quoted"
+    ],
+    "translation": "그녀는 주장을 뒷받침하려고 최근 연구 세 편을 인용했어요."
+   },
+   {
+    "sentence": "Lawyers often ___ earlier cases in court.",
+    "answer": "cite",
+    "accepted_answers": [
+     "cite",
+     "reference",
+     "quote"
+    ],
+    "translation": "변호사들은 법정에서 이전 사건들을 자주 인용해요."
+   }
+  ],
+  "compose": {
+   "prompt": "보고서를 쓰는 친구에게 출처를 밝히라고 조언하는 상황입니다. 'cite'를 넣어 한 문장을 써 보세요.",
+   "model_answer": "Don't forget to cite your sources on the last page."
+  }
+ },
+ {
+  "level": "B2",
+  "expression": "on short notice",
+  "sentences": [
+   {
+    "sentence": "Thank you for coming ___.",
+    "answer": "on short notice",
+    "accepted_answers": [
+     "on short notice",
+     "at short notice"
+    ],
+    "translation": "갑작스러운 통보에도 와 주셔서 감사합니다."
+   },
+   {
+    "sentence": "Can you travel ___ if a client needs you?",
+    "answer": "on short notice",
+    "accepted_answers": [
+     "on short notice",
+     "at short notice"
+    ],
+    "translation": "고객이 필요로 하면 갑작스러운 통보에도 출장을 갈 수 있나요?"
+   },
+   {
+    "sentence": "She had to give a presentation ___ when her boss got sick.",
+    "answer": "on short notice",
+    "accepted_answers": [
+     "on short notice",
+     "at short notice"
+    ],
+    "translation": "상사가 아파서 그녀는 갑작스러운 통보를 받고 발표를 해야 했어요."
+   },
+   {
+    "sentence": "Meeting rooms are nearly impossible to book ___.",
+    "answer": "on short notice",
+    "accepted_answers": [
+     "on short notice",
+     "at short notice",
+     "at the last minute"
+    ],
+    "translation": "회의실은 임박해서 예약하기가 거의 불가능해요."
+   },
+   {
+    "sentence": "The lecture was moved ___, so half the students missed it.",
+    "answer": "on short notice",
+    "accepted_answers": [
+     "on short notice",
+     "at short notice"
+    ],
+    "translation": "강의가 갑작스러운 통보와 함께 변경돼서 학생 절반이 못 들었어요."
+   },
+   {
+    "sentence": "We can't find a qualified replacement ___.",
+    "answer": "on short notice",
+    "accepted_answers": [
+     "on short notice",
+     "at short notice",
+     "at the last minute"
+    ],
+    "translation": "우리는 자격을 갖춘 후임자를 이렇게 촉박하게는 구할 수 없어요."
+   }
+  ],
+  "compose": {
+   "prompt": "내일 회의에 와 달라고 급하게 부탁하는 상황입니다. 'on short notice'를 넣어 한 문장을 써 보세요.",
+   "model_answer": "I'm sorry to ask on short notice, but could you join us tomorrow?"
+  }
+ },
+ {
+  "level": "B2",
+  "expression": "plagiarism",
+  "sentences": [
+   {
+    "sentence": "The university takes ___ very seriously.",
+    "answer": "plagiarism",
+    "accepted_answers": [
+     "plagiarism"
+    ],
+    "translation": "그 대학은 표절을 매우 심각하게 여겨요."
+   },
+   {
+    "sentence": "Using someone's ideas without credit is ___.",
+    "answer": "plagiarism",
+    "accepted_answers": [
+     "plagiarism"
+    ],
+    "translation": "출처를 밝히지 않고 다른 사람의 아이디어를 쓰는 것은 표절이에요."
+   },
+   {
+    "sentence": "This software checks student essays for ___.",
+    "answer": "plagiarism",
+    "accepted_answers": [
+     "plagiarism"
+    ],
+    "translation": "이 소프트웨어는 학생들의 에세이에 표절이 있는지 검사해요."
+   },
+   {
+    "sentence": "He failed the course because of ___ in his final paper.",
+    "answer": "plagiarism",
+    "accepted_answers": [
+     "plagiarism"
+    ],
+    "translation": "그는 기말 보고서의 표절 때문에 그 과목에서 낙제했어요."
+   },
+   {
+    "sentence": "How can I avoid ___ when I use online sources?",
+    "answer": "plagiarism",
+    "accepted_answers": [
+     "plagiarism"
+    ],
+    "translation": "온라인 자료를 쓸 때 어떻게 하면 표절을 피할 수 있나요?"
+   },
+   {
+    "sentence": "The author was accused of ___ after readers compared the two novels.",
+    "answer": "plagiarism",
+    "accepted_answers": [
+     "plagiarism"
+    ],
+    "translation": "독자들이 두 소설을 비교한 뒤 그 작가는 표절했다는 비난을 받았어요."
+   }
+  ],
+  "compose": {
+   "prompt": "과제를 베끼려는 친구를 말리는 상황입니다. 'plagiarism'을 넣어 한 문장을 써 보세요.",
+   "model_answer": "You could get expelled for plagiarism, so write it yourself."
+  }
+ },
+ {
+  "level": "B2",
+  "expression": "tedious",
+  "sentences": [
+   {
+    "sentence": "Data entry is ___, but someone has to do it.",
+    "answer": "tedious",
+    "accepted_answers": [
+     "tedious",
+     "boring",
+     "dull"
+    ],
+    "translation": "데이터 입력은 지루하지만 누군가는 해야 해요."
+   },
+   {
+    "sentence": "Filling out expense reports is the most ___ part of my job.",
+    "answer": "tedious",
+    "accepted_answers": [
+     "tedious",
+     "boring"
+    ],
+    "translation": "경비 보고서 작성은 제 업무에서 가장 지루한 부분이에요."
+   },
+   {
+    "sentence": "The app saves us hours of ___ paperwork.",
+    "answer": "tedious",
+    "accepted_answers": [
+     "tedious",
+     "boring"
+    ],
+    "translation": "그 앱 덕분에 우리는 지루한 서류 작업에 드는 몇 시간을 아껴요."
+   },
+   {
+    "sentence": "Isn't it ___ to check every number by hand?",
+    "answer": "tedious",
+    "accepted_answers": [
+     "tedious",
+     "boring"
+    ],
+    "translation": "모든 숫자를 손으로 확인하는 게 지겹지 않아요?"
+   },
+   {
+    "sentence": "After a long and ___ application process, she finally got her visa.",
+    "answer": "tedious",
+    "accepted_answers": [
+     "tedious",
+     "boring"
+    ],
+    "translation": "길고 지겨운 신청 절차 끝에 그녀는 마침내 비자를 받았어요."
+   },
+   {
+    "sentence": "His lecture was so ___ that half the class fell asleep.",
+    "answer": "tedious",
+    "accepted_answers": [
+     "tedious",
+     "boring",
+     "dull"
+    ],
+    "translation": "그의 강의가 너무 지루해서 수강생 절반이 잠들었어요."
+   }
+  ],
+  "compose": {
+   "prompt": "반복 작업을 자동으로 처리하자고 제안하는 상황입니다. 'tedious'를 넣어 한 문장을 써 보세요.",
+   "model_answer": "Copying these files is tedious, so why don't we automate it?"
+  }
+ },
+ {
+  "level": "B2",
+  "expression": "bring up",
+  "sentences": [
+   {
+    "sentence": "I didn't want to ___ money at the first interview.",
+    "answer": "bring up",
+    "accepted_answers": [
+     "bring up",
+     "mention"
+    ],
+    "translation": "저는 첫 면접에서 돈 이야기를 꺼내고 싶지 않았어요."
+   },
+   {
+    "sentence": "Who ___ the idea of moving the office?",
+    "answer": "brought up",
+    "accepted_answers": [
+     "brought up",
+     "raised"
+    ],
+    "translation": "사무실을 옮기자는 이야기는 누가 꺼냈어요?"
+   },
+   {
+    "sentence": "You should ___ this issue at the next meeting.",
+    "answer": "bring up",
+    "accepted_answers": [
+     "bring up",
+     "raise",
+     "mention"
+    ],
+    "translation": "다음 회의에서 이 문제를 꺼내 보세요."
+   },
+   {
+    "sentence": "Every time I ___ vacation, my boss changes the subject.",
+    "answer": "bring up",
+    "accepted_answers": [
+     "bring up",
+     "mention"
+    ],
+    "translation": "제가 휴가 이야기를 꺼낼 때마다 상사는 화제를 돌려요."
+   },
+   {
+    "sentence": "Please don't ___ the failed project in front of the client.",
+    "answer": "bring up",
+    "accepted_answers": [
+     "bring up",
+     "mention"
+    ],
+    "translation": "고객 앞에서 실패한 프로젝트 이야기는 꺼내지 말아 주세요."
+   },
+   {
+    "sentence": "A student ___ an interesting point during the seminar.",
+    "answer": "brought up",
+    "accepted_answers": [
+     "brought up",
+     "raised",
+     "made"
+    ],
+    "translation": "한 학생이 세미나 중에 흥미로운 이야기를 꺼냈어요."
+   }
+  ],
+  "compose": {
+   "prompt": "회의에서 다들 피하던 문제를 이야기하려는 상황입니다. 'bring up'을 넣어 한 문장을 써 보세요.",
+   "model_answer": "I hate to bring up bad news, but we're over budget."
+  }
+ },
+ {
+  "level": "B2",
+  "expression": "collaborate",
+  "sentences": [
+   {
+    "sentence": "The two departments rarely ___.",
+    "answer": "collaborate",
+    "accepted_answers": [
+     "collaborate",
+     "cooperate",
+     "work together"
+    ],
+    "translation": "그 두 부서는 거의 협력하지 않아요."
+   },
+   {
+    "sentence": "We're ___ with a design studio in Berlin.",
+    "answer": "collaborating",
+    "accepted_answers": [
+     "collaborating",
+     "working",
+     "cooperating",
+     "partnering"
+    ],
+    "translation": "우리는 베를린의 한 디자인 스튜디오와 협력하고 있어요."
+   },
+   {
+    "sentence": "Would you be interested in ___ on this research?",
+    "answer": "collaborating",
+    "accepted_answers": [
+     "collaborating",
+     "working together",
+     "cooperating"
+    ],
+    "translation": "이 연구를 함께 협력해서 하는 데 관심이 있으신가요?"
+   },
+   {
+    "sentence": "This tool lets teams ___ on documents in real time.",
+    "answer": "collaborate",
+    "accepted_answers": [
+     "collaborate",
+     "work together"
+    ],
+    "translation": "이 도구를 쓰면 팀이 실시간으로 협력해서 문서 작업을 할 수 있어요."
+   },
+   {
+    "sentence": "They have ___ on three papers since graduate school.",
+    "answer": "collaborated",
+    "accepted_answers": [
+     "collaborated",
+     "worked together"
+    ],
+    "translation": "그들은 대학원 시절부터 논문 세 편을 함께 협력해서 썼어요."
+   },
+   {
+    "sentence": "Students ___ to build a website for the local library.",
+    "answer": "collaborated",
+    "accepted_answers": [
+     "collaborated",
+     "worked together",
+     "cooperated"
+    ],
+    "translation": "학생들은 협력해서 지역 도서관 웹사이트를 만들었어요."
+   }
+  ],
+  "compose": {
+   "prompt": "다른 회사에 공동 작업을 제안하는 이메일을 쓰는 상황입니다. 'collaborate'를 넣어 한 문장을 써 보세요.",
+   "model_answer": "We would love to collaborate with your company on this event."
+  }
+ },
+ {
+  "level": "B2",
+  "expression": "go the extra mile",
+  "sentences": [
+   {
+    "sentence": "Our staff always ___ for customers.",
+    "answer": "go the extra mile",
+    "accepted_answers": [
+     "go the extra mile",
+     "goes the extra mile",
+     "go above and beyond",
+     "goes above and beyond"
+    ],
+    "translation": "우리 직원들은 항상 고객을 위해 기대 이상으로 애써요."
+   },
+   {
+    "sentence": "She ___ and translated the whole document for us.",
+    "answer": "went the extra mile",
+    "accepted_answers": [
+     "went the extra mile",
+     "went above and beyond"
+    ],
+    "translation": "그녀는 기대 이상으로 애써서 문서 전체를 번역해 주었어요."
+   },
+   {
+    "sentence": "If you want to stand out at work, ___.",
+    "answer": "go the extra mile",
+    "accepted_answers": [
+     "go the extra mile",
+     "go above and beyond"
+    ],
+    "translation": "직장에서 돋보이고 싶다면 기대 이상으로 애쓰세요."
+   },
+   {
+    "sentence": "Thank you for ___ to finish this on time.",
+    "answer": "going the extra mile",
+    "accepted_answers": [
+     "going the extra mile",
+     "going above and beyond"
+    ],
+    "translation": "이 일을 제때 끝내려고 기대 이상으로 애써 주셔서 감사합니다."
+   },
+   {
+    "sentence": "Few teachers ___ the way Mr. Kim does.",
+    "answer": "go the extra mile",
+    "accepted_answers": [
+     "go the extra mile",
+     "go above and beyond"
+    ],
+    "translation": "김 선생님처럼 기대 이상으로 애쓰는 선생님은 거의 없어요."
+   },
+   {
+    "sentence": "Why should I ___ for a company that doesn't value me?",
+    "answer": "go the extra mile",
+    "accepted_answers": [
+     "go the extra mile",
+     "go above and beyond"
+    ],
+    "translation": "저를 소중히 여기지 않는 회사를 위해 왜 제가 기대 이상으로 애써야 하죠?"
+   }
+  ],
+  "compose": {
+   "prompt": "추천서에서 함께 일한 동료를 칭찬하는 상황입니다. 'go the extra mile'을 넣어 한 문장을 써 보세요.",
+   "model_answer": "Mina is someone who goes the extra mile on every project."
+  }
+ },
+ {
+  "level": "B2",
+  "expression": "hypothesis",
+  "sentences": [
+   {
+    "sentence": "The experiment proved that our ___ was wrong.",
+    "answer": "hypothesis",
+    "accepted_answers": [
+     "hypothesis",
+     "theory"
+    ],
+    "translation": "그 실험은 우리의 가설이 틀렸다는 것을 증명했어요."
+   },
+   {
+    "sentence": "What is the main ___ of your study?",
+    "answer": "hypothesis",
+    "accepted_answers": [
+     "hypothesis"
+    ],
+    "translation": "당신 연구의 주요 가설은 무엇인가요?"
+   },
+   {
+    "sentence": "She collected data for a year to test her ___.",
+    "answer": "hypothesis",
+    "accepted_answers": [
+     "hypothesis",
+     "theory"
+    ],
+    "translation": "그녀는 자신의 가설을 검증하려고 1년 동안 데이터를 모았어요."
+   },
+   {
+    "sentence": "Before you design the survey, write down your ___.",
+    "answer": "hypothesis",
+    "accepted_answers": [
+     "hypothesis"
+    ],
+    "translation": "설문 조사를 설계하기 전에 가설을 적어 두세요."
+   },
+   {
+    "sentence": "The results support the ___ that sleep improves memory.",
+    "answer": "hypothesis",
+    "accepted_answers": [
+     "hypothesis",
+     "theory"
+    ],
+    "translation": "그 결과는 잠이 기억력을 높인다는 가설을 뒷받침해요."
+   },
+   {
+    "sentence": "A scientific ___ must be something you can actually test.",
+    "answer": "hypothesis",
+    "accepted_answers": [
+     "hypothesis"
+    ],
+    "translation": "과학적 가설은 실제로 검증할 수 있는 것이어야 해요."
+   }
+  ],
+  "compose": {
+   "prompt": "과학 수업에서 자기 조의 실험을 소개하는 상황입니다. 'hypothesis'를 넣어 한 문장을 써 보세요.",
+   "model_answer": "Our hypothesis is that plants grow faster with classical music."
+  }
+ },
+ {
+  "level": "B2",
+  "expression": "elaborate on",
+  "sentences": [
+   {
+    "sentence": "Could you ___ that last point?",
+    "answer": "elaborate on",
+    "accepted_answers": [
+     "elaborate on",
+     "expand on"
+    ],
+    "translation": "마지막에 말씀하신 점에 대해 자세히 설명해 주시겠어요?"
+   },
+   {
+    "sentence": "He mentioned some changes but didn't ___ them.",
+    "answer": "elaborate on",
+    "accepted_answers": [
+     "elaborate on",
+     "expand on"
+    ],
+    "translation": "그는 몇 가지 변화를 언급했지만 그에 대해 자세히 설명하지는 않았어요."
+   },
+   {
+    "sentence": "The interviewer asked me to ___ my experience abroad.",
+    "answer": "elaborate on",
+    "accepted_answers": [
+     "elaborate on",
+     "expand on"
+    ],
+    "translation": "면접관은 저에게 해외 경험에 대해 자세히 설명해 달라고 했어요."
+   },
+   {
+    "sentence": "In the next chapter, the author ___ this theory.",
+    "answer": "elaborates on",
+    "accepted_answers": [
+     "elaborates on",
+     "expands on"
+    ],
+    "translation": "다음 장에서 저자는 이 이론에 대해 자세히 설명해요."
+   },
+   {
+    "sentence": "The spokesperson refused to ___ the reasons for the decision.",
+    "answer": "elaborate on",
+    "accepted_answers": [
+     "elaborate on",
+     "expand on"
+    ],
+    "translation": "대변인은 그 결정의 이유에 대해 자세히 설명하기를 거부했어요."
+   },
+   {
+    "sentence": "Your essay would be stronger if you ___ your second argument.",
+    "answer": "elaborated on",
+    "accepted_answers": [
+     "elaborated on",
+     "expanded on"
+    ],
+    "translation": "두 번째 주장에 대해 자세히 설명하면 에세이가 더 탄탄해질 거예요."
+   }
+  ],
+  "compose": {
+   "prompt": "발표를 듣고 예산에 대해 더 설명해 달라고 하는 상황입니다. 'elaborate on'을 넣어 한 문장을 써 보세요.",
+   "model_answer": "I'd like you to elaborate on how the budget will be used."
+  }
+ },
+ {
+  "level": "B2",
+  "expression": "hands-on",
+  "sentences": [
+   {
+    "sentence": "The internship gave me ___ experience in marketing.",
+    "answer": "hands-on",
+    "accepted_answers": [
+     "hands-on",
+     "practical"
+    ],
+    "translation": "그 인턴십으로 저는 마케팅 실무 경험을 쌓았어요."
+   },
+   {
+    "sentence": "We learn best through ___ activities, not lectures.",
+    "answer": "hands-on",
+    "accepted_answers": [
+     "hands-on",
+     "practical"
+    ],
+    "translation": "우리는 강의가 아니라 직접 해 보는 활동을 통해 가장 잘 배워요."
+   },
+   {
+    "sentence": "Is this a lecture course or a ___ workshop?",
+    "answer": "hands-on",
+    "accepted_answers": [
+     "hands-on",
+     "practical"
+    ],
+    "translation": "이건 강의식 수업인가요, 아니면 직접 해 보는 워크숍인가요?"
+   },
+   {
+    "sentence": "She's a ___ manager who gets involved in every project.",
+    "answer": "hands-on",
+    "accepted_answers": [
+     "hands-on"
+    ],
+    "translation": "그녀는 모든 프로젝트에 참여하며 직접 나서서 일하는 관리자예요."
+   },
+   {
+    "sentence": "I'd rather have a ___ role than sit in meetings all day.",
+    "answer": "hands-on",
+    "accepted_answers": [
+     "hands-on"
+    ],
+    "translation": "저는 하루 종일 회의에 앉아 있기보다 직접 실무를 하는 역할을 맡고 싶어요."
+   },
+   {
+    "sentence": "New nurses get two weeks of ___ training before they start.",
+    "answer": "hands-on",
+    "accepted_answers": [
+     "hands-on",
+     "practical"
+    ],
+    "translation": "신입 간호사들은 일을 시작하기 전에 2주간 실습 위주의 교육을 받아요."
+   }
+  ],
+  "compose": {
+   "prompt": "어떤 수업을 좋아하는지 이야기하는 상황입니다. 'hands-on'을 넣어 한 문장을 써 보세요.",
+   "model_answer": "I prefer hands-on classes where we can build things ourselves."
+  }
+ },
+ {
+  "level": "B2",
+  "expression": "get down to business",
+  "sentences": [
+   {
+    "sentence": "We don't have much time, so let's ___.",
+    "answer": "get down to business",
+    "accepted_answers": [
+     "get down to business",
+     "get to the point"
+    ],
+    "translation": "시간이 많지 않으니 본론으로 들어갑시다."
+   },
+   {
+    "sentence": "After a few minutes of small talk, they ___.",
+    "answer": "got down to business",
+    "accepted_answers": [
+     "got down to business",
+     "got to the point"
+    ],
+    "translation": "몇 분간 가벼운 이야기를 나눈 뒤 그들은 본론으로 들어갔어요."
+   },
+   {
+    "sentence": "Shall we order coffee first and then ___?",
+    "answer": "get down to business",
+    "accepted_answers": [
+     "get down to business"
+    ],
+    "translation": "먼저 커피를 주문하고 나서 본론으로 들어갈까요?"
+   },
+   {
+    "sentence": "She skipped the introductions and ___ right away.",
+    "answer": "got down to business",
+    "accepted_answers": [
+     "got down to business",
+     "got to the point"
+    ],
+    "translation": "그녀는 소개를 건너뛰고 바로 본론으로 들어갔어요."
+   },
+   {
+    "sentence": "The client likes to chat a little before ___.",
+    "answer": "getting down to business",
+    "accepted_answers": [
+     "getting down to business",
+     "getting to the point"
+    ],
+    "translation": "그 고객은 본론으로 들어가기 전에 잠깐 수다 떠는 걸 좋아해요."
+   },
+   {
+    "sentence": "Now that everyone's here, we can finally ___.",
+    "answer": "get down to business",
+    "accepted_answers": [
+     "get down to business"
+    ],
+    "translation": "이제 모두 모였으니 드디어 본론으로 들어갈 수 있겠네요."
+   }
+  ],
+  "compose": {
+   "prompt": "인사를 마치고 회의를 본격적으로 시작하는 상황입니다. 'get down to business'를 넣어 한 문장을 써 보세요.",
+   "model_answer": "Now that we've all met, let's get down to business and look at the sales figures."
+  }
+ },
+ {
+  "level": "B2",
+  "expression": "dissertation",
+  "sentences": [
+   {
+    "sentence": "He's writing his ___ on urban housing.",
+    "answer": "dissertation",
+    "accepted_answers": [
+     "dissertation",
+     "thesis"
+    ],
+    "translation": "그는 도시 주거에 관한 학위 논문을 쓰고 있어요."
+   },
+   {
+    "sentence": "How long did it take you to finish your ___?",
+    "answer": "dissertation",
+    "accepted_answers": [
+     "dissertation",
+     "thesis"
+    ],
+    "translation": "학위 논문을 끝내는 데 얼마나 걸렸어요?"
+   },
+   {
+    "sentence": "Her doctoral ___ was later published as a book.",
+    "answer": "dissertation",
+    "accepted_answers": [
+     "dissertation",
+     "thesis"
+    ],
+    "translation": "그녀의 박사 학위 논문은 나중에 책으로 출판됐어요."
+   },
+   {
+    "sentence": "I meet my advisor every two weeks to discuss my ___.",
+    "answer": "dissertation",
+    "accepted_answers": [
+     "dissertation",
+     "thesis"
+    ],
+    "translation": "저는 학위 논문을 논의하려고 2주마다 지도 교수님을 만나요."
+   },
+   {
+    "sentence": "You must defend your ___ in front of five professors.",
+    "answer": "dissertation",
+    "accepted_answers": [
+     "dissertation",
+     "thesis"
+    ],
+    "translation": "교수 다섯 명 앞에서 학위 논문을 심사받아야 합니다."
+   },
+   {
+    "sentence": "She interviewed over sixty teachers for her ___.",
+    "answer": "dissertation",
+    "accepted_answers": [
+     "dissertation",
+     "thesis"
+    ],
+    "translation": "그녀는 학위 논문을 위해 예순 명이 넘는 교사를 인터뷰했어요."
+   }
+  ],
+  "compose": {
+   "prompt": "박사 과정인 사람에게 논문 주제를 묻는 상황입니다. 'dissertation'을 넣어 한 문장을 써 보세요.",
+   "model_answer": "What topic did you choose for your dissertation?"
+  }
+ },
+ {
+  "level": "B2",
+  "expression": "take the initiative",
+  "sentences": [
+   {
+    "sentence": "If you see a problem, ___ and fix it.",
+    "answer": "take the initiative",
+    "accepted_answers": [
+     "take the initiative",
+     "take initiative"
+    ],
+    "translation": "문제를 발견하면 솔선해서 나서서 해결하세요."
+   },
+   {
+    "sentence": "Nobody was organizing the farewell party, so Jia ___.",
+    "answer": "took the initiative",
+    "accepted_answers": [
+     "took the initiative",
+     "took initiative",
+     "took the lead"
+    ],
+    "translation": "아무도 송별회를 준비하지 않아서 지아가 솔선해서 나섰어요."
+   },
+   {
+    "sentence": "Employers want people who ___ without being told.",
+    "answer": "take the initiative",
+    "accepted_answers": [
+     "take the initiative",
+     "take initiative"
+    ],
+    "translation": "고용주들은 시키지 않아도 솔선해서 나서는 사람을 원해요."
+   },
+   {
+    "sentence": "She ___ in setting up a study group.",
+    "answer": "took the initiative",
+    "accepted_answers": [
+     "took the initiative",
+     "took initiative",
+     "took the lead"
+    ],
+    "translation": "그녀는 스터디 모임을 만드는 데 솔선해서 나섰어요."
+   },
+   {
+    "sentence": "Why do you always wait for me to ___?",
+    "answer": "take the initiative",
+    "accepted_answers": [
+     "take the initiative",
+     "take initiative",
+     "take the lead"
+    ],
+    "translation": "왜 항상 제가 먼저 나서기를 기다리세요?"
+   },
+   {
+    "sentence": "My boss encourages everyone to ___ on new projects.",
+    "answer": "take the initiative",
+    "accepted_answers": [
+     "take the initiative",
+     "take initiative"
+    ],
+    "translation": "제 상사는 모두에게 새 프로젝트에서 솔선해서 나서라고 격려해요."
+   }
+  ],
+  "compose": {
+   "prompt": "면접에서 스스로 나서서 문제를 해결한 경험을 말하는 상황입니다. 'take the initiative'를 넣어 한 문장을 써 보세요.",
+   "model_answer": "I took the initiative and created a guide for new employees."
+  }
+ },
+ {
+  "level": "B2",
+  "expression": "paraphrase",
+  "sentences": [
+   {
+    "sentence": "Try to ___ the sentence without looking at the original.",
+    "answer": "paraphrase",
+    "accepted_answers": [
+     "paraphrase",
+     "rephrase",
+     "reword"
+    ],
+    "translation": "원문을 보지 말고 그 문장을 다른 말로 바꾸어 표현해 보세요."
+   },
+   {
+    "sentence": "Don't copy the passage directly. ___ it instead.",
+    "answer": "Paraphrase",
+    "accepted_answers": [
+     "Paraphrase",
+     "Rephrase",
+     "Reword"
+    ],
+    "translation": "구절을 그대로 베끼지 말고 다른 말로 바꾸어 표현하세요."
+   },
+   {
+    "sentence": "Even if you ___ a source, you still need to credit the author.",
+    "answer": "paraphrase",
+    "accepted_answers": [
+     "paraphrase",
+     "rephrase",
+     "reword"
+    ],
+    "translation": "자료를 다른 말로 바꾸어 표현하더라도 저자를 밝혀야 해요."
+   },
+   {
+    "sentence": "She ___ the quote because it was too long for her slide.",
+    "answer": "paraphrased",
+    "accepted_answers": [
+     "paraphrased",
+     "rephrased",
+     "reworded"
+    ],
+    "translation": "그 인용문이 슬라이드에 넣기에 너무 길어서 그녀는 다른 말로 바꾸어 표현했어요."
+   },
+   {
+    "sentence": "Could you ___ what the client just said?",
+    "answer": "paraphrase",
+    "accepted_answers": [
+     "paraphrase",
+     "rephrase"
+    ],
+    "translation": "고객이 방금 한 말을 다른 말로 바꾸어 표현해 주시겠어요?"
+   },
+   {
+    "sentence": "To show you're listening, ___ what the other person has told you.",
+    "answer": "paraphrase",
+    "accepted_answers": [
+     "paraphrase",
+     "rephrase",
+     "restate"
+    ],
+    "translation": "듣고 있다는 것을 보여 주려면 상대방이 한 말을 다른 말로 바꾸어 표현해 보세요."
+   }
+  ],
+  "compose": {
+   "prompt": "글쓰기 수업에서 인용이 너무 많은 친구에게 조언하는 상황입니다. 'paraphrase'를 넣어 한 문장을 써 보세요.",
+   "model_answer": "You have too many quotes, so try to paraphrase some of them."
+  }
+ },
+ {
+  "level": "B2",
+  "expression": "back to the drawing board",
+  "sentences": [
+   {
+    "sentence": "The client hated our design, so it's ___.",
+    "answer": "back to the drawing board",
+    "accepted_answers": [
+     "back to the drawing board",
+     "back to square one"
+    ],
+    "translation": "고객이 우리 디자인을 아주 싫어해서 처음부터 다시 해야 해요."
+   },
+   {
+    "sentence": "The test failed again, so we had to go ___.",
+    "answer": "back to the drawing board",
+    "accepted_answers": [
+     "back to the drawing board",
+     "back to square one"
+    ],
+    "translation": "테스트가 또 실패해서 우리는 처음부터 다시 해야 했어요."
+   },
+   {
+    "sentence": "If they reject this proposal, we're ___.",
+    "answer": "back to the drawing board",
+    "accepted_answers": [
+     "back to the drawing board",
+     "back to square one"
+    ],
+    "translation": "그들이 이 제안을 거절하면 우리는 처음부터 다시 시작해야 해요."
+   },
+   {
+    "sentence": "Our experiment gave no clear results, which sent us ___.",
+    "answer": "back to the drawing board",
+    "accepted_answers": [
+     "back to the drawing board",
+     "back to square one"
+    ],
+    "translation": "실험에서 뚜렷한 결과가 나오지 않아 우리는 처음부터 다시 하게 됐어요."
+   },
+   {
+    "sentence": "Do we really have to go ___ over one small error?",
+    "answer": "back to the drawing board",
+    "accepted_answers": [
+     "back to the drawing board",
+     "back to square one"
+    ],
+    "translation": "작은 오류 하나 때문에 정말 처음부터 다시 해야 하나요?"
+   },
+   {
+    "sentence": "After the disastrous launch, the marketing team went ___.",
+    "answer": "back to the drawing board",
+    "accepted_answers": [
+     "back to the drawing board",
+     "back to square one"
+    ],
+    "translation": "출시가 처참하게 실패한 뒤 마케팅팀은 처음부터 다시 시작했어요."
+   }
+  ],
+  "compose": {
+   "prompt": "교수님이 연구 계획을 받아 주지 않은 상황입니다. 'back to the drawing board'를 넣어 한 문장을 써 보세요.",
+   "model_answer": "My professor rejected my topic, so I'm back to the drawing board."
+  }
+ },
+ {
+  "level": "B2",
+  "expression": "burnout",
+  "sentences": [
+   {
+    "sentence": "___ is common among new teachers.",
+    "answer": "Burnout",
+    "accepted_answers": [
+     "Burnout"
+    ],
+    "translation": "번아웃은 신입 교사들 사이에서 흔해요."
+   },
+   {
+    "sentence": "What are the early signs of ___?",
+    "answer": "burnout",
+    "accepted_answers": [
+     "burnout"
+    ],
+    "translation": "번아웃의 초기 징후는 무엇인가요?"
+   },
+   {
+    "sentence": "She took three months off to recover from ___.",
+    "answer": "burnout",
+    "accepted_answers": [
+     "burnout"
+    ],
+    "translation": "그녀는 번아웃에서 회복하려고 석 달을 쉬었어요."
+   },
+   {
+    "sentence": "Long hours with no breaks often lead to ___.",
+    "answer": "burnout",
+    "accepted_answers": [
+     "burnout"
+    ],
+    "translation": "휴식 없이 오래 일하면 번아웃으로 이어지는 경우가 많아요."
+   },
+   {
+    "sentence": "The company introduced a four-day week to prevent ___.",
+    "answer": "burnout",
+    "accepted_answers": [
+     "burnout"
+    ],
+    "translation": "회사는 번아웃을 막으려고 주 4일제를 도입했어요."
+   },
+   {
+    "sentence": "He ignored his ___ until he couldn't get out of bed.",
+    "answer": "burnout",
+    "accepted_answers": [
+     "burnout"
+    ],
+    "translation": "그는 침대에서 일어나지 못할 지경이 될 때까지 자신의 번아웃을 무시했어요."
+   }
+  ],
+  "compose": {
+   "prompt": "쉬지 않고 일하는 동료를 걱정하는 상황입니다. 'burnout'을 넣어 한 문장을 써 보세요.",
+   "model_answer": "You need a vacation soon, or you're headed for burnout."
+  }
+ },
+ {
+  "level": "B2",
+  "expression": "fall through",
+  "sentences": [
+   {
+    "sentence": "Our deal with the supplier ___ at the last minute.",
+    "answer": "fell through",
+    "accepted_answers": [
+     "fell through",
+     "fell apart"
+    ],
+    "translation": "공급업체와의 거래가 막판에 무산됐어요."
+   },
+   {
+    "sentence": "What will we do if the funding ___?",
+    "answer": "falls through",
+    "accepted_answers": [
+     "falls through"
+    ],
+    "translation": "자금 지원이 무산되면 우리는 어떻게 하죠?"
+   },
+   {
+    "sentence": "Her job offer ___ because the company stopped hiring.",
+    "answer": "fell through",
+    "accepted_answers": [
+     "fell through"
+    ],
+    "translation": "회사가 채용을 중단해서 그녀의 입사 제안이 무산됐어요."
+   },
+   {
+    "sentence": "My plan to study abroad ___ when I lost the scholarship.",
+    "answer": "fell through",
+    "accepted_answers": [
+     "fell through"
+    ],
+    "translation": "장학금을 못 받게 되면서 제 유학 계획이 무산됐어요."
+   },
+   {
+    "sentence": "They found a buyer for the business, but the sale ___.",
+    "answer": "fell through",
+    "accepted_answers": [
+     "fell through",
+     "fell apart"
+    ],
+    "translation": "그들은 사업체를 살 사람을 찾았지만 매각이 무산됐어요."
+   },
+   {
+    "sentence": "I'm afraid the partnership might ___ over a few legal details.",
+    "answer": "fall through",
+    "accepted_answers": [
+     "fall through",
+     "fall apart"
+    ],
+    "translation": "몇 가지 법적 세부 사항 때문에 제휴가 무산될까 봐 걱정이에요."
+   }
+  ],
+  "compose": {
+   "prompt": "계획했던 회사 행사가 취소된 이유를 설명하는 상황입니다. 'fall through'를 넣어 한 문장을 써 보세요.",
+   "model_answer": "The company trip fell through because we couldn't find a hotel."
+  }
+ },
+ {
+  "level": "B2",
+  "expression": "competent",
+  "sentences": [
+   {
+    "sentence": "She's a highly ___ engineer.",
+    "answer": "competent",
+    "accepted_answers": [
+     "competent",
+     "skilled",
+     "capable"
+    ],
+    "translation": "그녀는 매우 유능한 엔지니어예요."
+   },
+   {
+    "sentence": "We need a ___ project manager, not just a friendly one.",
+    "answer": "competent",
+    "accepted_answers": [
+     "competent",
+     "capable"
+    ],
+    "translation": "우리는 그저 친절한 사람이 아니라 유능한 프로젝트 관리자가 필요해요."
+   },
+   {
+    "sentence": "My assistant is so ___ that the office runs itself.",
+    "answer": "competent",
+    "accepted_answers": [
+     "competent",
+     "capable"
+    ],
+    "translation": "제 비서가 아주 유능해서 사무실이 저절로 돌아가요."
+   },
+   {
+    "sentence": "Are you sure he's ___ enough to run a department?",
+    "answer": "competent",
+    "accepted_answers": [
+     "competent",
+     "capable"
+    ],
+    "translation": "그가 부서를 이끌 만큼 유능하다고 확신하세요?"
+   },
+   {
+    "sentence": "It's a relief to work with ___ people.",
+    "answer": "competent",
+    "accepted_answers": [
+     "competent",
+     "capable"
+    ],
+    "translation": "유능한 사람들과 일하면 마음이 놓여요."
+   },
+   {
+    "sentence": "A ___ teacher can explain difficult ideas in simple words.",
+    "answer": "competent",
+    "accepted_answers": [
+     "competent",
+     "capable"
+    ],
+    "translation": "유능한 교사는 어려운 개념을 쉬운 말로 설명할 수 있어요."
+   }
+  ],
+  "compose": {
+   "prompt": "팀장 자리에 동료를 추천하는 상황입니다. 'competent'를 넣어 한 문장을 써 보세요.",
+   "model_answer": "Hana is competent and calm, so she would make a great team leader."
+  }
+ },
+ {
+  "level": "B2",
+  "expression": "the bottom line",
+  "sentences": [
+   {
+    "sentence": "___ is that we can't afford this project.",
+    "answer": "The bottom line",
+    "accepted_answers": [
+     "The bottom line",
+     "The point",
+     "The main point"
+    ],
+    "translation": "핵심은 우리가 이 프로젝트를 감당할 돈이 없다는 거예요."
+   },
+   {
+    "sentence": "I don't have time for details. Just give me ___.",
+    "answer": "the bottom line",
+    "accepted_answers": [
+     "the bottom line",
+     "the main point"
+    ],
+    "translation": "세부 사항을 들을 시간이 없어요. 핵심만 말해 주세요."
+   },
+   {
+    "sentence": "So what's ___? Did we get the contract or not?",
+    "answer": "the bottom line",
+    "accepted_answers": [
+     "the bottom line",
+     "the main point"
+    ],
+    "translation": "그래서 핵심이 뭐예요? 계약을 땄어요, 못 땄어요?"
+   },
+   {
+    "sentence": "We can argue all day, but ___ is that sales are down.",
+    "answer": "the bottom line",
+    "accepted_answers": [
+     "the bottom line",
+     "the point",
+     "the fact"
+    ],
+    "translation": "하루 종일 논쟁할 수도 있지만, 핵심은 매출이 떨어졌다는 거예요."
+   },
+   {
+    "sentence": "Here's ___: if we don't cut costs, we'll close by spring.",
+    "answer": "the bottom line",
+    "accepted_answers": [
+     "the bottom line",
+     "the main point"
+    ],
+    "translation": "핵심은 이거예요. 비용을 줄이지 않으면 우리는 봄이 되기 전에 문을 닫게 될 거예요."
+   },
+   {
+    "sentence": "You need a degree for this job, and that's ___.",
+    "answer": "the bottom line",
+    "accepted_answers": [
+     "the bottom line"
+    ],
+    "translation": "이 일을 하려면 학위가 필요하고, 그게 핵심이에요."
+   }
+  ],
+  "compose": {
+   "prompt": "긴 회의 끝에 가장 중요한 점을 정리하는 상황입니다. 'the bottom line'을 넣어 한 문장을 써 보세요.",
+   "model_answer": "The bottom line is that we need more time and more people."
+  }
+ }
+]
