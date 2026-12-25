@@ -213,7 +213,7 @@ export default function ShareSheet(props: ShareProps) {
               ))}
             </ScrollView>
             <View style={styles.counterRow}>
-              <Text maxFontSizeMultiplier={1.3} style={[styles.small, { color: c.sub, flex: 1 }]}>
+              <Text lineBreakStrategyIOS="hangul-word" maxFontSizeMultiplier={1.3} style={[styles.small, { color: c.sub, flex: 1 }]}>
                 {t.share.pickTitle}
               </Text>
               <Text maxFontSizeMultiplier={1.3} style={[styles.counter, { color: c.text }]} accessibilityLiveRegion="polite">
@@ -282,7 +282,7 @@ export default function ShareSheet(props: ShareProps) {
               </Text>
             )}
             <View style={styles.counterRow}>
-              <Text maxFontSizeMultiplier={1.3} style={[styles.small, { color: c.sub, flex: 1 }]}>
+              <Text lineBreakStrategyIOS="hangul-word" maxFontSizeMultiplier={1.3} style={[styles.small, { color: c.sub, flex: 1 }]}>
                 {t.share.ios.maxHint(TEXT_MAX_CHARS)}
               </Text>
               <Text
@@ -304,10 +304,10 @@ export default function ShareSheet(props: ShareProps) {
 
         {phase.kind === 'needs_app' && (
           <View style={styles.center}>
-            <Text maxFontSizeMultiplier={1.3} style={[styles.title, { color: c.text }]}>
+            <Text lineBreakStrategyIOS="hangul-word" maxFontSizeMultiplier={1.3} style={[styles.title, { color: c.text }]}>
               {phase.message}
             </Text>
-            <Text maxFontSizeMultiplier={1.3} style={[styles.body, { color: c.sub }]}>
+            <Text lineBreakStrategyIOS="hangul-word" maxFontSizeMultiplier={1.3} style={[styles.body, { color: c.sub }]}>
               {t.share.ios.openAppHint}
             </Text>
             <Pressable
@@ -324,7 +324,7 @@ export default function ShareSheet(props: ShareProps) {
 
         {phase.kind === 'error' && (
           <View style={styles.center}>
-            <Text maxFontSizeMultiplier={1.3} style={[styles.title, { color: c.text }]}>
+            <Text lineBreakStrategyIOS="hangul-word" maxFontSizeMultiplier={1.3} style={[styles.title, { color: c.text }]}>
               {phase.message}
             </Text>
             <Pressable style={[styles.button, { backgroundColor: c.inverse }]} onPress={phase.retry}>

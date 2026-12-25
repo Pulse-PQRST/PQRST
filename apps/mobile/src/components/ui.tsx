@@ -78,10 +78,11 @@ const VARIANTS: Record<Variant, TextStyle & { tone: 'text' | 'sub' | 'hint' }> =
   tiny: { fontSize: 11, fontWeight: '400', lineHeight: 14, tone: 'hint' },
 };
 
+// iOS는 한글을 글자 사이에서도 줄바꿈한다('있/어요'). hangul-word로 띄어쓰기에서만 바꾼다. RN에는 Android용 설정이 없다
 export function T({ v = 'text', style, ...props }: TextProps & { v?: Variant }) {
   const c = useColors();
   const { tone, ...base } = VARIANTS[v];
-  return <Text {...props} style={[base, { color: c[tone] }, style]} />;
+  return <Text lineBreakStrategyIOS="hangul-word" {...props} style={[base, { color: c[tone] }, style]} />;
 }
 
 // ---------------------------------------------------------------------------
@@ -852,7 +853,9 @@ function ToastView({
     <Animated.View pointerEvents={onAction ? 'box-none' : 'none'} style={[styles.toastWrap, { bottom, opacity: anim, transform: [{ translateY }] }]}>
       <View style={[styles.toast, { backgroundColor: c.inverse }]} accessibilityLiveRegion="polite" accessibilityRole="alert">
         <View style={[styles.toastDot, { backgroundColor: toast.kind === 'error' ? c.error : c.success }]} />
-        <Text style={{ flex: 1, color: c.inverseText, fontSize: 14, fontWeight: '700' }}>{toast.message}</Text>
+        <Text lineBreakStrategyIOS="hangul-word" style={{ flex: 1, color: c.inverseText, fontSize: 14, fontWeight: '700' }}>
+          {toast.message}
+        </Text>
         {onAction && toast.action && (
           <Pressable onPress={onAction} accessibilityRole="button" hitSlop={12} style={{ paddingHorizontal: 4 }}>
             <Text style={{ color: c.inverseText, fontSize: 14, fontWeight: '700', textDecorationLine: 'underline' }}>

@@ -128,7 +128,7 @@ export default function ShareScreen() {
             <>
               <Icon name="check" size={40} color={c.success} />
               <T v="heading">{t.common.sent}</T>
-              <T v="sub">{t.share.sentSub}</T>
+              <T v="sub" style={{ textAlign: 'center' }}>{t.share.sentSub}</T>
             </>
           )}
         </Center>

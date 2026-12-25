@@ -140,7 +140,9 @@ function ErrorView({ message, onRetry }: { message: string; onRetry: () => void 
   return (
     <View style={[styles.center, { backgroundColor: c.bg }]}>
       <Text style={[styles.title, { color: c.text }]}>{t.errors.serverUnreachable}</Text>
-      <Text style={[styles.sub, { color: c.sub }]}>{message}</Text>
+      <Text lineBreakStrategyIOS="hangul-word" style={[styles.sub, { color: c.sub }]}>
+        {message}
+      </Text>
       <Button title={t.common.retry} onPress={onRetry} />
     </View>
   );
