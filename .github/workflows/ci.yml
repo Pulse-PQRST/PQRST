@@ -7,7 +7,8 @@ on:
 
 concurrency:
   group: ci-${{ github.ref }}
-  cancel-in-progress: true
+  # main은 취소하지 않는다. 연달아 머지할 때 진행 중인 배포가 끊기지 않게
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
 
 env:
   SUPABASE_CLI_VERSION: 3.6.0
@@ -96,7 +97,6 @@ jobs:
     runs-on: ubuntu-latest
     env:
       SUPABASE_ACCESS_TOKEN: ${{ secrets.SUPABASE_ACCESS_TOKEN }}
-      SUPABASE_DB_PASSWORD: ${{ secrets.SUPABASE_DB_PASSWORD }}
       PROJECT_REF: ${{ vars.SUPABASE_PROJECT_REF }}
     steps:
       - uses: actions/checkout@v4
