@@ -10,7 +10,7 @@ export const lang = {
     B1: { label: '중급', sub: '일상 대화를 이어가고, 쉬운 글과 영상을 이해할 수 있어요' },
     B2: { label: '고급', sub: '뉴스나 드라마를 대부분 이해할 수 있어요' },
   } as Record<string, { label: string; sub: string }>,
-  levelUnknown: { label: '잘 모르겠어요', sub: '입문부터 시작하고, 퀴즈 결과에 맞춰 난이도를 조절해요' },
+  levelUnknown: { label: '잘 모르겠어요', sub: '입문부터 시작하고, 학습 결과를 보고 난이도를 맞춰가요' },
   /** C1·C2도 화면에는 '고급' */
   levelAdvanced: '고급',
 
@@ -39,5 +39,5 @@ export const lang = {
 
   /** 레벨을 앱이 자동으로 바꿨을 때 (level-notice) */
   levelChanged: (name: string, from: string, to: string) =>
-    `${name} 레벨을 ${from} → ${to}으로 변경했어요 · 설정에서 바꿀 수 있어요`,
+    `${name} 난이도를 ${from} → ${to}으로 변경했어요 · 설정에서 바꿀 수 있어요`,
 };

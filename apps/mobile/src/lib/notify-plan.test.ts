@@ -105,7 +105,7 @@ test('streak: 21:00 · 22:30 · 23:30; if quiet hits any, only one 30 min before
   // 방해 금지 22:00 → 21:30 한 번만 (피드백 문서 예시)
   assert.deepEqual(streakSlots(['22:00', '08:00'], 5).map((s) => s.time), ['21:30']);
   assert.equal(inQuiet('21:30', ['22:00', '08:00']), false);
-  assert.match(streakSlots(['00:00', '08:00'], 7)[1].title, /7일 Streak/);
+  assert.match(streakSlots(['00:00', '08:00'], 7)[1].title, /7일 연속학습/);
 });
 
 test('streak: only ≥3 days, today only if not studied and at risk; tomorrow if studied; toggle off → none', () => {

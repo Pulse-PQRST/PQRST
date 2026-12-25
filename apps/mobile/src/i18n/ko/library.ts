@@ -20,9 +20,9 @@ export const library = {
   /** 표현을 어디서 저장했는지 (sourceLabel) */
   sources: {
     share_text: '텍스트 공유',
-    share_image: '이미지 공유',
+    share_image: '사진 공유',
     in_app_text: '텍스트 입력',
-    in_app_image: '이미지 입력',
+    in_app_image: '사진 입력',
     /** DB 값만 있고 이 출처로 저장하는 기능은 아직 없음 */
     ask: '물어보기',
     /** Claude 연결(MCP) — source_app이 있으면 그 이름이 대신 나옴 */

@@ -1,4 +1,4 @@
-// 설정 탭 (app/(tabs)/settings.tsx) · 알림 설정 부품 (NotificationSheets) · 이메일 연결·불러오기 (EmailLink)
+// 설정 탭 (app/(tabs)/settings.tsx) · 알림 설정 부품 (NotificationSheets) · 이메일 연동·불러오기 (EmailLink)
 export const settings = {
   title: '설정',
 
@@ -24,7 +24,7 @@ export const settings = {
       '지금은 이메일 연동 없이 쓰고 있어서 앱을 지우면 기록이 사라져요. 이메일과 PW를 정해두면 학습 기록이 백업되고, 앱을 지우거나 기기를 바꿔도 다시 불러올 수 있어요.',
     linkedTitle: '이메일을 연동했어요',
     linkedBody: (email: string) => `${email}로 학습 기록을 백업해요.`,
-    /** 시트 — 연결됐을 때 */
+    /** 시트 — 연동됐을 때 */
     backedUp: (email: string) => `${email} 계정에 학습 기록을 백업하고 있어요.`,
     restoreHint: '앱을 다시 깔거나 기기를 바꾸면 처음 화면의 “로그인”으로 들어오세요.',
     /** 내부 계정 번호(user id) 앞 8자리 — 로그인 ID(이메일)와 헷갈리지 않게 'ID'라고 쓰지 않는다 */
@@ -45,17 +45,17 @@ export const settings = {
     /** '하루 문제 개수' 아래 */
     quizSizeSub: '오늘 이만큼 풀면 연속학습이 이어져요',
     langs: '학습 언어',
-    langsHint: '1개 이상 선택해주세요. ≡를 끌어 순서를 바꿀 수 있어요',
-    level: '레벨',
+    langsHint: '1개 이상 골라 주세요. ≡를 끌어 순서를 바꿀 수 있어요',
+    level: '난이도',
     /** '영어 중급' */
     langLevel: (name: string, level: string) => `${name} ${level}`,
     /** '영어 자동(입문)' */
     langLevelAuto: (name: string, level: string) => `${name} 자동(${level})`,
     levelAuto: '자동으로 맞춰가기',
-    levelAutoSub: '퀴즈 결과를 보고 한 단계씩 맞춰요',
-    /** 자동일 때 지금 레벨 줄 — '인사·기본 단어 · 지금 (자동)' */
+    levelAutoSub: '학습 결과를 보고 한 단계씩 맞춰요',
+    /** 자동일 때 지금 레벨 줄 — '인사와 짧은 자기소개를 할 수 있어요 · 지금 (자동)' */
     levelCurrentAuto: (sub: string) => `${sub} · 지금 (자동)`,
-    levelManualHint: '레벨을 직접 고르면 자동으로 맞춰가기 기능은 꺼져요',
+    levelManualHint: '난이도를 직접 고르면 자동으로 맞춰가기 기능은 꺼져요',
   },
 
   /** 알림 — 설정 탭의 알림 묶음과 NotificationSheets(온보딩 알림 단계도 씀) */
@@ -63,7 +63,7 @@ export const settings = {
     review: '복습 알림',
     off: '꺼짐',
     /** '복습 알림' 아래 — 켜져 있을 때 */
-    dailyMax: (n: number) => `하루 최대 ${n}번 · 원하는 시간에, 잊지 않게 알려드려요`,
+    dailyMax: (n: number) => `하루 최대 ${n}번 · 평소 공부하는 시간에 맞춰 알려드려요`,
     /** 기기 알림이 꺼져 있을 때 — 플랫폼마다 설정 앱 이름 */
     osOffAndroid: '휴대폰 설정에서 알림이 꺼져 있어요',
     osOffIos: '아이폰 설정에서 알림이 꺼져 있어요',
@@ -110,13 +110,13 @@ export const settings = {
     failed: '보내지 못했어요. 잠시 뒤 다시 시도해 주세요.',
   },
 
-  /** ID(이메일)·PW 입력 (EmailLink) — 설정의 이메일 연결, 온보딩의 회원가입·로그인 */
+  /** ID(이메일)·PW 입력 (EmailLink) — 설정의 이메일 연동, 온보딩의 회원가입·로그인 */
   email: {
     id: 'ID (이메일)',
     password: 'PW',
-    /** 새로 정하는 PW 칸 (연결·회원가입) */
+    /** 새로 정하는 PW 칸 (연동·회원가입) */
     newPassword: (min: number) => `PW (${min}자 이상)`,
-    link: '연결하기',
+    link: '연동하기',
     login: '로그인',
     signUp: '가입하기',
     /** ID 칸을 벗어났을 때·제출할 때 — 입력 검사는 이메일 형식만 */
@@ -125,10 +125,10 @@ export const settings = {
     emailTaken: '이미 사용 중인 ID예요. 기존 계정을 사용하려면 처음 화면에서 로그인해 주세요.',
     alreadyLinked: '이미 이메일이 연동된 계정이에요.',
     invalidPassword: (min: number) => `PW는 ${min}자 이상으로 정해 주세요.`,
-    linkFailed: '연결하지 못했어요. 잠시 뒤 다시 시도해 주세요.',
+    linkFailed: '연동하지 못했어요. 잠시 뒤 다시 시도해 주세요.',
     signUpFailed: '가입하지 못했어요. 잠시 뒤 다시 시도해 주세요.',
-    /** 연결·가입은 됐는데 다시 로그인이 안 됐을 때 */
-    relogin: '연결은 됐지만 로그인에는 실패했어요. ID와 PW로 다시 로그인해 주세요.',
+    /** 연동·가입은 됐는데 다시 로그인이 안 됐을 때 */
+    relogin: '연동은 됐지만 로그인에는 실패했어요. ID와 PW로 다시 로그인해 주세요.',
     signUpRelogin: '가입은 됐지만 로그인에는 실패했어요. 다시 로그인 화면에서 시도해 주세요.',
     loginFailed: 'ID 또는 PW가 맞지 않아요.',
   },

@@ -10,9 +10,9 @@ export const decks = {
   added: '추가했어요',
   /** 뱃지 아래 한 줄. 고른 주제가 없으면 주제 없는 덱(general)을 넣는다 */
   picked: '고른 주제에서 아직 없는 표현을 추가해요',
-  none: '선택하지 않으면 균형 있게 추천해 드려요',
-  pickedAllAdded: '모두 추가했어요. 다른 주제나 난이도를 골라 보세요',
-  noneAllAdded: '추천 표현은 모두 추가했어요. 주제를 골라 보세요',
+  none: '주제를 고르지 않으면 자주 쓰는 표현을 추가해요',
+  pickedAllAdded: '모두 추가했어요. 다른 난이도나 주제를 골라 보세요',
+  noneAllAdded: '자주 쓰는 표현은 모두 추가했어요. 주제를 골라 보세요',
   addedToast: (n: number) => `표현 ${n}개를 추가했어요`,
   /** 온보딩에서 못 넣었을 때 홈에서 한 번 (deck-notice) */
   failedToast: (langs: string) => `${langs} 기본 덱을 추가하지 못했어요. 저장 목록에서 다시 추가할 수 있어요`,

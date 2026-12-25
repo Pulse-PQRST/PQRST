@@ -1,21 +1,21 @@
-// 홈 탭 (app/(tabs)/index.tsx) — 학습 언어 칩 · 연속 · 오늘의 퀴즈 · 앱에서 바로 저장 · 최근 저장
+// 홈 탭 (app/(tabs)/index.tsx) — 학습 언어 칩 · 연속 · 오늘의 학습 · 앱에서 바로 저장 · 최근 저장
 export const home = {
   /** 우상단 학습 언어 버튼 — 화면 읽기 */
   changeLang: (label: string) => `학습 언어 ${label} 바꾸기`,
   langSheetTitle: '학습 언어',
   langSheetCaption: '학습 언어 추가·삭제는 설정에서 할 수 있어요',
 
-  /** 연속 학습 카드 */
+  /** 연속학습 카드 */
   streakDays: (n: number) => `연속 ${n}일`,
   studiedToday: '오늘 학습 완료!',
   keepGoing: '오늘도 이어가요',
 
-  /** 오늘의 퀴즈 카드 */
+  /** 오늘의 학습 카드 */
   quiz: {
     title: '오늘의 학습',
     breakdown: (review: number, fresh: number) => `복습 ${review} · 새 카드 ${fresh}`,
     /** 저장한 표현이 하나도 없는 처음 쓰는 사람 */
-    firstTitle: '표현을 저장하면 퀴즈가 생겨요',
+    firstTitle: '표현을 저장하고 학습을 시작해요',
     howToSave: '저장하는 법 보기',
     doneTitle: '오늘 학습 끝!',
     restTitle: '오늘은 쉬어요',
