@@ -3,17 +3,19 @@
 //     다시(1)=FSRS Again: 기록하고 이번 세트 맨 뒤에 같은 카드를 다시 붙인다 (quiz.tsx) → 오늘 한 번 더 봄
 //     어려움(2)=Hard · 쉬움(3)=Good: 다음 날짜는 FSRS가 정함
 //   빈칸: 바로 채점(/grade) → 정답 초록·오답 빨강. 문장 아래에 한국어 번역
-//   작문: 제출하면 AI 채점을 기다리지 않고 '다음'. 채점 결과는 결과 화면에 붙는다
+//   작문: 저장한 문장의 번역(d)이나 상황(e)과 뜻을 보고 쓴다. 써야 할 표현은 힌트를 열어야 나온다
+//     제출하면 AI 채점을 기다리지 않고 '다음'. 채점 결과는 결과 화면에 붙는다
 import { useRef, useState } from 'react';
-import { type StyleProp, StyleSheet, Text, type TextStyle, View } from 'react-native';
+import { Pressable, type StyleProp, StyleSheet, Text, type TextStyle, View } from 'react-native';
 
 import { Button, Card, ErrorText, Icon, Input, Page, T, Toggle, useColors } from '@/components/ui';
 import { t } from '@/i18n';
 import { rubyUnits, type RubyUnit, sizedSentence, targetRanges } from '@/lib/cloze';
+import { composeSituation } from '@/lib/compose';
 import { errorMessage } from '@/lib/errors';
 import { flashcardSentence, useFurigana } from '@/lib/furigana';
 import { withArticle } from '@/lib/lang';
-import { clozeTranslation, grade, type GradeResult } from '@/lib/quiz';
+import { clozeTranslation, composeTranslation, grade, type GradeResult } from '@/lib/quiz';
 import { findExpression } from '@/lib/sentences';
 
 import { type Outcome, type QProps, since, isCompose, useStartTime } from './model';
@@ -297,11 +299,17 @@ function Compose({ item, sessionId, top, onNext }: QProps) {
   const started = useStartTime();
   // 결과 화면에서 채점이 끝난 값을 읽도록 같은 객체를 넘긴다
   const outcome = useRef<Outcome | null>(null);
+  const [hintOpen, setHintOpen] = useState(false);
+  const [hintUsed, setHintUsed] = useState(false);
+  const saved = item.type === 'compose_saved';
+  const translation = saved ? composeTranslation(item) : null;
+  const situation = saved ? null : composeSituation(item.prompt.instruction ?? '', item.expression);
+  const reading = item.reading && item.reading !== item.expression ? ` (${item.reading})` : '';
 
   const submit = () => {
     setSubmitted(true);
     const o: Outcome = { item, answer, result: null };
-    o.pending = grade({ item, sessionId, answer, latencyMs: since(started.current) })
+    o.pending = grade({ item, sessionId, answer, hintUsed, latencyMs: since(started.current) })
       .then((r) => {
         o.result = r;
         setResult(r);
@@ -327,12 +335,33 @@ function Compose({ item, sessionId, top, onNext }: QProps) {
     >
       <View style={{ gap: 8 }}>
         <T v="meta" style={{ fontSize: 13 }}>
-          {t.quiz.compose.instruction}
+          {translation ? t.quiz.compose.instruction : situation ? t.quiz.compose.situation : t.quiz.compose.free}
         </T>
-        <T v="heading" style={{ fontSize: 16 }}>
-          {item.prompt.instruction}
-        </T>
-        {item.prompt.context ? <T v="caption">{t.quiz.compose.context(item.prompt.context)}</T> : null}
+        {translation || situation ? (
+          <T v="heading" style={{ fontSize: 16 }}>
+            {translation ? t.quiz.compose.quote(translation) : situation}
+          </T>
+        ) : null}
+        <T v="sub">{t.quiz.compose.meaning(item.meaning)}</T>
+        {/* 제출한 뒤에는 아래에 '연습할 표현'이 나온다 */}
+        {!submitted && (
+          <>
+            <Pressable
+              onPress={() => {
+                setHintOpen(!hintOpen);
+                setHintUsed(true);
+              }}
+              accessibilityRole="button"
+              accessibilityState={{ expanded: hintOpen }}
+              hitSlop={12} // 보이는 높이는 20, 누르는 높이는 44
+              style={styles.hintButton}
+            >
+              <T v="sub">{hintOpen ? t.quiz.compose.hideHint : t.quiz.compose.hint}</T>
+              <Icon name={hintOpen ? 'up' : 'down'} size={16} color={c.sub} />
+            </Pressable>
+            {hintOpen && <T v="sub" style={{ color: c.text, marginTop: -4 }}>{`${item.expression}${reading}`}</T>}
+          </>
+        )}
       </View>
       {!submitted ? (
         <Input
@@ -386,6 +415,7 @@ const styles = StyleSheet.create({
   clozeSentence: { fontSize: 17, fontWeight: '700', lineHeight: 24 },
   example: { fontSize: 14, lineHeight: 20, textAlign: 'center' },
   furiganaRow: { flexDirection: 'row', alignItems: 'center', gap: 8 },
+  hintButton: { minHeight: 20, flexDirection: 'row', alignItems: 'center', alignSelf: 'flex-start', gap: 4 },
   gradeRow: { flexDirection: 'row', alignItems: 'center', gap: 8 },
   quizCard: { flex: 1, alignItems: 'center', justifyContent: 'center', gap: 16, padding: 24, marginBottom: 8 },
   quizCardBody: { flex: 1, alignSelf: 'stretch', alignItems: 'center', justifyContent: 'center', gap: 16 },

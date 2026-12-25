@@ -70,6 +70,11 @@ export function clozeTranslation(item: QuizItem): string | null {
   return filled && filled === item.context ? item.context_translation : null;
 }
 
+/** 작문 문제에 보일 저장한 문장의 번역. 원문은 모범 답안이라 제출하기 전에는 보이지 않는다. 다른 문장의 번역이면 null */
+export function composeTranslation(item: QuizItem): string | null {
+  return item.prompt.context && item.prompt.context === item.context ? item.context_translation || null : null;
+}
+
 /** 기기 기준 오늘 날짜 (streak는 사용자 날짜로 — quiz_sessions.local_date) */
 export function localDate(d = new Date()): string {
   const p = (n: number) => String(n).padStart(2, '0');
@@ -91,6 +96,8 @@ export async function grade(input: {
   sessionId: string;
   answer?: string;
   selfRating?: 1 | 2 | 3 | 4;
+  /** 작문에서 힌트(써야 할 표현)를 열어 봤는지. 맞혀도 '어려움'으로 기록된다 */
+  hintUsed?: boolean;
   latencyMs: number;
 }): Promise<GradeResult> {
   const { data, error } = await supabase.functions.invoke('grade', {
@@ -101,6 +108,7 @@ export async function grade(input: {
       answer_text: input.answer ?? null,
       self_rating: input.selfRating ?? null,
       latency_ms: Math.round(input.latencyMs),
+      hint_used: input.hintUsed ?? false,
     },
   });
   if (error) throw error;
