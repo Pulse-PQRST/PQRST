@@ -21,7 +21,19 @@ export type Grammar = Partial<
 
 const GRAMMAR_KEYS = ["gender", "article", "plural", "verb_class", "adj_class", "measure_word"] as const;
 
-/** 아는 키의 빈칸 아닌 글자만 남긴다. gender는 m·f·n만, 값은 40자까지 */
+const INDEFINITE = new Set(["un", "una", "une", "unos", "unas", "des"]);
+
+/** 모델이 관사를 여러 개 준 것 정리 (le/un → le, l'/un/le → l'). 남녀 모두 쓰는 el/la는 그대로 */
+function cleanArticle(article: string): string {
+  if (!article.includes("/")) return article;
+  const all = article.split("/").map((a) => a.trim()).filter(Boolean);
+  const elided = all.find((a) => /['’]$/.test(a));
+  if (elided) return elided;
+  const definite = all.filter((a) => !INDEFINITE.has(a.toLowerCase()));
+  return (definite.length ? definite : all).join("/");
+}
+
+/** 아는 키의 빈칸 아닌 글자만 남긴다. gender는 m·f·n만, 관사는 정관사만, 값은 40자까지 */
 export function cleanGrammar(v: unknown): Grammar {
   const out: Grammar = {};
   if (!v || typeof v !== "object" || Array.isArray(v)) return out;
@@ -30,5 +42,6 @@ export function cleanGrammar(v: unknown): Grammar {
     if (typeof x === "string" && x.trim()) out[k] = x.trim().slice(0, 40);
   }
   if (out.gender && !["m", "f", "n"].includes(out.gender)) delete out.gender;
+  if (out.article) out.article = cleanArticle(out.article);
   return out;
 }

@@ -1,6 +1,15 @@
 // text.ts — NFKC·글자 n-gram·looseKey(일본어 탁점)·가나·병음
 import { deepStrictEqual as assertEquals, notDeepStrictEqual as assertNotEquals, ok as assert } from "node:assert";
-import { answerKey, kataToHira, looseKey, ngrams, normalizeExpression } from "./text.ts";
+import {
+  answerKey,
+  blankOut,
+  kataToHira,
+  looseKey,
+  ngrams,
+  normalizeExpression,
+  straightQuotes,
+  withArticle,
+} from "./text.ts";
 import { ruleMatch } from "./grade.ts";
 
 Deno.test("normalizeExpression: NFKC — full/half width same, accents kept", () => {
@@ -61,4 +70,60 @@ Deno.test("ngrams: limit keeps 2-char grams first for long CJK text", () => {
   const g = ngrams(long, 4, 400, "zh");
   assert(g.length <= 400);
   assertEquals(g[0].length, 2);
+});
+
+Deno.test("withArticle: article ending in an apostrophe joins without a space", () => {
+  assertEquals(withArticle("l'", "eau"), "l'eau");
+  assertEquals(withArticle("l’", "eau"), "l’eau");
+  assertEquals(withArticle("la", "maison"), "la maison");
+  assertEquals(withArticle(null, "eau"), "eau");
+  assertEquals(withArticle(undefined, "eau"), "eau");
+  assertEquals(withArticle("", "eau"), "eau");
+});
+
+Deno.test("looseKey: œ = oe, æ = ae", () => {
+  assertEquals(looseKey("cœur"), looseKey("coeur"));
+  assertEquals(looseKey("Œuvre"), looseKey("oeuvre"));
+  assertEquals(looseKey("ex æquo"), looseKey("ex aequo"));
+});
+
+Deno.test("ngrams: French elided words also give the word after the apostrophe", () => {
+  const g = ngrams("J'aime l'eau.", 4, 400);
+  for (const k of ["eau", "aime", "l'eau", "j'aime", "aime l'eau"]) assert(g.includes(k), k);
+  const h = ngrams("Jusqu’à ce qu’il ait envie d’aller à l’école aujourd’hui.");
+  for (const k of ["à ce", "il", "envie", "aller", "école", "aujourd’hui"]) assert(h.includes(k), k);
+  // aujourd'hui 안쪽은 나누지 않음
+  assert(!h.includes("hui"));
+  // 영어 축약은 그대로
+  const e = ngrams("I don't know, it's what they'd say.");
+  for (const k of ["t", "s", "d"]) assert(!e.includes(k), k);
+});
+
+Deno.test("curly apostrophe: ngrams finds both spellings, straightQuotes makes them one", () => {
+  const g = ngrams("Aujourd’hui il pleut.", 4, 400, "fr");
+  assert(g.includes("aujourd'hui") && g.includes("aujourd’hui"));
+  assert(ngrams("L’eau est froide.", 4, 400, "fr").includes("eau"));
+  assertEquals(straightQuotes("s’il vous plaît"), "s'il vous plaît");
+});
+
+Deno.test("blankOut: whole word first, not inside another word", () => {
+  assertEquals(blankOut("Le bateau est sur l'eau.", "eau"), { text: "Le bateau est sur l'___.", answer: "eau" });
+  assertEquals(blankOut("Dans un an, je pars.", "an"), { text: "Dans un ___, je pars.", answer: "an" });
+  assertEquals(blankOut("Está en su casa.", "está"), { text: "___ en su casa.", answer: "Está" });
+});
+
+Deno.test("blankOut: falls back to part of a word, CJK has no word edges", () => {
+  assertEquals(blankOut("Two cats.", "cat"), { text: "Two ___s.", answer: "cat" });
+  assertEquals(blankOut("昨日映画を見た。", "映画"), { text: "昨日___を見た。", answer: "映画" });
+  assertEquals(blankOut("Hello.", "bye"), null);
+});
+
+Deno.test("blankOut: straight and curly apostrophes match, answer keeps the sentence's own", () => {
+  assertEquals(blankOut("Il a changé d’avis.", "d'avis"), { text: "Il a changé ___.", answer: "d’avis" });
+});
+
+Deno.test("withArticle: does not repeat an article the text already has", () => {
+  assertEquals(withArticle("l'", "l'eau"), "l'eau");
+  assertEquals(withArticle("la", "La maison"), "La maison");
+  assertEquals(withArticle("la", "lampe"), "la lampe");
 });

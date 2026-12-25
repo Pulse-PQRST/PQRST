@@ -5,7 +5,7 @@
 import type { SupabaseClient } from "@supabase/supabase-js";
 import type { CallClaude } from "./anthropic.ts";
 import { type CardRow, Rating, review } from "./fsrs.ts";
-import { acceptedWithReading, blankOut } from "./text.ts";
+import { acceptedWithReading, blankOut, straightQuotes, withArticle } from "./text.ts";
 import { cleanGrammar, type Grammar, LEVELS } from "./prompts/common.ts";
 import { generateSentences } from "./quiz_items.ts";
 
@@ -84,7 +84,7 @@ export function parseSelections(body: unknown): Selection[] {
   const s = (v: unknown, max = MAX_TEXT) => (typeof v === "string" ? v.trim().slice(0, max) : "");
   // deno-lint-ignore no-explicit-any
   return items.map((it: any) => {
-    const expression = s(it?.expression);
+    const expression = straightQuotes(s(it?.expression));
     if (!expression) throw new ConfirmError(400, "empty_expression");
     const senses: SelectionSense[] = (Array.isArray(it?.senses) ? it.senses : [])
       // deno-lint-ignore no-explicit-any
@@ -99,7 +99,7 @@ export function parseSelections(body: unknown): Selection[] {
     return {
       candidate_id: typeof it?.candidate_id === "string" ? it.candidate_id : null,
       expression,
-      base_form: s(it?.base_form) || null,
+      base_form: straightQuotes(s(it?.base_form)) || null,
       context_sentence: s(it?.context_sentence, 500) || null,
       senses: senses.slice(0, 5),
       edited: it?.edited === true,
@@ -143,11 +143,10 @@ export function buildQuizItems(
   /** 문장 번역. 퀴즈에서 빈칸 문장 아래에 보인다 */
   translation: string | null = null,
 ): QuizItemDraft[] {
-  const article = grammar?.article ?? null;
   const items: QuizItemDraft[] = [{
     type: "flashcard",
     prompt: {
-      front: article ? `${article} ${displayForm}` : displayForm,
+      front: withArticle(grammar?.article, displayForm),
       back: meaning,
       hint: sentence,
       ...(reading ? { reading } : {}),

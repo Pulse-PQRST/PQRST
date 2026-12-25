@@ -189,7 +189,7 @@ Deno.test("get_learner: native language, levels, supported languages", async () 
   assertEquals(r.native_language, "ko");
   assertEquals(r.current_language, "es");
   assertEquals(r.languages, [{ language: "es", cefr_level: "B1" }]);
-  assertEquals(r.supported_languages, ["en", "es", "ja", "zh"]);
+  assertEquals(r.supported_languages, ["en", "es", "fr", "ja", "zh"]);
 });
 
 Deno.test("get_today_review: language passes through, limit clamped, note added", async () => {

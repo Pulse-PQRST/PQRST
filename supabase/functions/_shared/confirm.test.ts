@@ -10,7 +10,8 @@ import {
 import { acceptedWithReading, blankOut, looseKey, ngrams, normalizeExpression } from "./text.ts";
 import { emptyCardRow, Rating, review } from "./fsrs.ts";
 import { callClaude } from "./anthropic.ts";
-import { SCHEMA } from "./prompts/extract_v4.ts";
+import { cleanGrammar } from "./prompts/common.ts";
+import { SCHEMA } from "./prompts/extract_v5.ts";
 import { buildAiRows } from "./quiz_items.ts";
 import * as qi from "./prompts/quiz_items_v2.ts";
 
@@ -98,6 +99,7 @@ Deno.test("quiz items at save: flashcard + cloze_saved + compose_saved only (AI 
   // 문맥 없는 직접 입력: 플래시카드만. 관사는 grammar.article
   assertEquals(buildQuizItems("x", "x", "뜻", { article: "el" }, null, null).map((i) => i.type), ["flashcard"]);
   assertEquals(buildQuizItems("x", "x", "뜻", { article: "el" }, null, null)[0].prompt.front, "el x");
+  assertEquals(buildQuizItems("eau", "eau", "물", { article: "l'" }, null, null)[0].prompt.front, "l'eau");
   // 잘린 문장: 플래시카드만 (힌트로는 보여줌)
   const tr = buildQuizItems("capital", "capital", "수도", {}, null, "…la capital del", true);
   assertEquals(tr.map((i) => i.type), ["flashcard"]);
@@ -320,4 +322,24 @@ Deno.test("정답이 빈칸 옆에 한 번 더 나오면 버린다", () => {
   assertEquals(rep("Use a pen ___ a pencil.", "instead of"), false);
   assertEquals(rep("___ frío, sale a correr.", "A pesar del"), false);
   assertEquals(rep("I ___.", "give up"), false);
+});
+
+Deno.test("cleanGrammar: indefinite articles are dropped, el/la is kept", () => {
+  assertEquals(cleanGrammar({ article: "le/un" }).article, "le");
+  assertEquals(cleanGrammar({ article: "un/l'" }).article, "l'");
+  assertEquals(cleanGrammar({ article: "l'/un/le" }).article, "l'");
+  assertEquals(cleanGrammar({ article: "el/la" }).article, "el/la");
+  assertEquals(cleanGrammar({ article: "la" }).article, "la");
+});
+
+Deno.test("parseSelections: curly apostrophe in the expression becomes straight, sentence untouched", () => {
+  const [s] = parseSelections({
+    items: [{
+      expression: "d’accord",
+      base_form: "d’accord",
+      context_sentence: "D’accord, on y va.",
+      senses: [{ meaning: "좋아요" }],
+    }],
+  });
+  assertEquals([s.expression, s.base_form, s.context_sentence], ["d'accord", "d'accord", "D’accord, on y va."]);
 });
