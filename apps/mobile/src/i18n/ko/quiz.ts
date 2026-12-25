@@ -57,9 +57,17 @@ export const quiz = {
   },
 
   compose: {
+    /** 저장한 문장의 번역을 줄 때. 원문은 답이라 제출한 뒤에만 보인다 */
     instruction: '이 뜻이 되도록 문장을 써 보세요',
-    /** 참고할 문맥 — 따옴표 포함 */
-    context: (ctx: string) => `참고: “${ctx}”`,
+    /** 상황을 줄 때 */
+    situation: '상황에 맞는 문장을 써 보세요',
+    /** 번역도 상황도 없을 때 */
+    free: '아래 뜻이 들어간 문장을 써 보세요',
+    quote: (translation: string) => `“${translation}”`,
+    meaning: (meaning: string) => `연습할 뜻: ${meaning}`,
+    /** 누르면 써야 할 표현이 나온다 */
+    hint: '힌트 보기',
+    hideHint: '힌트 닫기',
     placeholder: '내 문장',
     submit: '제출',
     /** 작문 채점 결과가 오답일 때 */

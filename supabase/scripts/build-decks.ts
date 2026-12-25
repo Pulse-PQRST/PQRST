@@ -12,7 +12,7 @@
 import { fileURLToPath } from "node:url";
 import { annotate, blankFurigana } from "../functions/_shared/furigana.ts";
 import { acceptedWithReading, hasHan, looseKey, normalizeExpression } from "../functions/_shared/text.ts";
-import * as qi from "../functions/_shared/prompts/quiz_items_v3.ts";
+import * as qi from "../functions/_shared/prompts/quiz_items_v4.ts";
 
 const LANGS = ["en", "es", "fr", "ja", "zh"];
 const TOPICS = ["daily", "travel", "work", "media", "exam"];
