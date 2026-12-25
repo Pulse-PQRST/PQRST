@@ -5,11 +5,13 @@
 //   빈칸: 바로 채점(/grade) → 정답 초록·오답 빨강. 문장 아래에 한국어 번역
 //   작문: 제출하면 AI 채점을 기다리지 않고 '다음'. 채점 결과는 결과 화면에 붙는다
 import { useRef, useState } from 'react';
-import { StyleSheet, Text, View } from 'react-native';
+import { type StyleProp, StyleSheet, Text, type TextStyle, View } from 'react-native';
 
-import { Button, Card, ErrorText, Icon, Input, Page, T, useColors } from '@/components/ui';
+import { Button, Card, ErrorText, Icon, Input, Page, T, Toggle, useColors } from '@/components/ui';
 import { t } from '@/i18n';
+import { rubyUnits, type RubyUnit, sizedSentence, targetRanges } from '@/lib/cloze';
 import { errorMessage } from '@/lib/errors';
+import { flashcardSentence, useFurigana } from '@/lib/furigana';
 import { withArticle } from '@/lib/lang';
 import { clozeTranslation, grade, type GradeResult } from '@/lib/quiz';
 import { findExpression } from '@/lib/sentences';
@@ -39,7 +41,7 @@ function Highlighted({ sentence, target, style }: { sentence: string; target: st
 }
 
 // 6-1 · 6-2
-function Flashcard({ item, reps, sessionId, onNext }: QProps) {
+function Flashcard({ item, reps, sessionId, top, onNext }: QProps) {
   const c = useColors();
   const [flipped, setFlipped] = useState(false);
   const [busy, setBusy] = useState(false);
@@ -47,8 +49,10 @@ function Flashcard({ item, reps, sessionId, onNext }: QProps) {
   const started = useStartTime();
   const front = item.prompt.front ?? withArticle(item.expression, item.grammar ?? (item.article ? { article: item.article } : null));
   const reading = item.prompt.reading ?? item.reading ?? null;
-  // 앞면 예문: 저장 문맥이 있으면 그것, 없으면 저장 뒤 만든 AI 예문
-  const frontSentence = item.context ?? item.prompt.example ?? null;
+  const frontSentence = flashcardSentence(item);
+  const furigana = useFurigana(item);
+  // 예문 속 문제 단어: 앞면에서는 읽기를 가리고(읽기도 떠올려야 함), 뒷면에서는 모두 보여 준다
+  const target = frontSentence ? targetRanges(frontSentence, item.expression) : [];
   const sentenceTranslation = item.context ? item.context_translation : item.prompt.example_translation;
 
   // 어느 버튼이든 채점(review_logs)은 보낸다. '다시'를 세트 뒤에 붙이는 건 onNext를 받은 quiz.tsx
@@ -65,6 +69,7 @@ function Flashcard({ item, reps, sessionId, onNext }: QProps) {
 
   return (
     <Page
+      top={top}
       scroll={false}
       footer={
         <>
@@ -88,39 +93,59 @@ function Flashcard({ item, reps, sessionId, onNext }: QProps) {
       }
     >
       <Card style={styles.quizCard}>
-        {!flipped ? (
-          <>
-            <T v="meta">{t.quiz.flashcard.direction(reps + 1)}</T>
-            <T style={[styles.big, { color: c.text }]}>{front}</T>
-            {frontSentence && (
-              <Highlighted
-                sentence={frontSentence}
-                target={item.expression}
-                style={[styles.sentence, { color: c.sub }]}
-              />
-            )}
-          </>
-        ) : (
-          <>
-            <T v="heading" style={{ color: c.sub, fontSize: 20 }}>
-              {front}
-            </T>
-            {reading && <T v="sub">{reading}</T>}
-            <T style={[styles.big, { color: c.text }]}>{item.prompt.back ?? item.meaning}</T>
-            {frontSentence && (
-              <Highlighted sentence={frontSentence} target={item.expression} style={[styles.example, { color: c.text }]} />
-            )}
-            {sentenceTranslation && <T v="caption">{sentenceTranslation}</T>}
-            {item.tip && <T v="caption">{item.tip}</T>}
-          </>
-        )}
+        <View style={styles.quizCardBody}>
+          {!flipped ? (
+            <>
+              <T v="meta">{t.quiz.flashcard.direction(reps + 1)}</T>
+              <T style={[styles.big, { color: c.text }]}>{front}</T>
+              {frontSentence &&
+                (furigana.parts ? (
+                  <RubySentence
+                    units={rubyUnits(furigana.parts, { mark: target, hide: target })}
+                    label={frontSentence}
+                    center
+                    style={[styles.sentence, { color: c.sub }]}
+                  />
+                ) : (
+                  <Highlighted
+                    sentence={frontSentence}
+                    target={item.expression}
+                    style={[styles.sentence, { color: c.sub }]}
+                  />
+                ))}
+            </>
+          ) : (
+            <>
+              <T v="heading" style={{ color: c.sub, fontSize: 20 }}>
+                {front}
+              </T>
+              {reading && <T v="sub">{reading}</T>}
+              <T style={[styles.big, { color: c.text }]}>{item.prompt.back ?? item.meaning}</T>
+              {frontSentence &&
+                (furigana.parts ? (
+                  <RubySentence
+                    units={rubyUnits(furigana.parts, { mark: target })}
+                    label={frontSentence}
+                    center
+                    style={[styles.example, { color: c.text }]}
+                  />
+                ) : (
+                  <Highlighted sentence={frontSentence} target={item.expression} style={[styles.example, { color: c.text }]} />
+                ))}
+              {sentenceTranslation && <T v="caption">{sentenceTranslation}</T>}
+              {item.tip && <T v="caption">{item.tip}</T>}
+            </>
+          )}
+        </View>
+        {/* 앞뒤 모두 카드 맨 아래 같은 자리 */}
+        <FuriganaToggle furigana={furigana} />
       </Card>
     </Page>
   );
 }
 
 // 6-3 빈칸 단답형 · 즉시 채점
-function Cloze({ item, sessionId, onNext }: QProps) {
+function Cloze({ item, sessionId, top, onNext }: QProps) {
   const c = useColors();
   const [answer, setAnswer] = useState('');
   const [checking, setChecking] = useState(false);
@@ -142,8 +167,11 @@ function Cloze({ item, sessionId, onNext }: QProps) {
 
   const ok = result?.is_correct === true;
   const translation = clozeTranslation(item);
+  const sentence = item.prompt.sentence ?? '';
+  const furigana = useFurigana(item);
   return (
     <Page
+      top={top}
       footer={
         <>
           {error && <ErrorText>{error}</ErrorText>}
@@ -168,7 +196,15 @@ function Cloze({ item, sessionId, onNext }: QProps) {
         <T v="meta" style={{ fontSize: 13 }}>
           {t.quiz.cloze.instruction}
         </T>
-        <T style={[styles.clozeSentence, { color: c.text }]}>{item.prompt.sentence}</T>
+        {furigana.parts ? (
+          <RubySentence
+            units={rubyUnits(furigana.parts, { answer: item.model_answer })}
+            label={sentence}
+            style={[styles.clozeSentence, { color: c.text }]}
+          />
+        ) : (
+          <T style={[styles.clozeSentence, { color: c.text }]}>{sizedSentence(sentence, item.model_answer)}</T>
+        )}
         {/* 문장의 한국어 번역을 빈칸 아래에 작게 */}
         {translation ? <T v="sub">{translation}</T> : null}
         {/* 어느 뜻을 묻는지 (D2) */}
@@ -190,6 +226,7 @@ function Cloze({ item, sessionId, onNext }: QProps) {
           <Icon name={ok ? 'check' : 'close'} size={20} color={ok ? c.success : c.error} />
         </View> : undefined}
       />
+      <FuriganaToggle furigana={furigana} />
       {result && (
         <View
           style={[
@@ -210,8 +247,48 @@ function Cloze({ item, sessionId, onNext }: QProps) {
   );
 }
 
+/** 한자 위에 읽기를 작게 단 문장. RN Text에는 루비가 없어서 조각을 줄바꿈되는 줄에 늘어놓는다 */
+function RubySentence({
+  units,
+  label,
+  style,
+  center = false,
+}: {
+  units: RubyUnit[];
+  label: string;
+  style: StyleProp<TextStyle>;
+  center?: boolean;
+}) {
+  const c = useColors();
+  const marked = [styles.mark, { color: c.text }];
+  return (
+    <View style={[styles.ruby, center && { justifyContent: 'center' }]} accessible accessibilityLabel={label}>
+      {units.map((u, i) => (
+        <View key={i} style={styles.rubyUnit}>
+          <View style={{ alignItems: 'center' }}>
+            <T v="tiny" style={styles.rubyReading}>{u.reading ?? ' '}</T>
+            <Text style={[style, u.mark && marked]}>{u.text}</Text>
+          </View>
+          {u.tail ? <Text style={[style, u.tailMark && marked]}>{u.tail}</Text> : null}
+        </View>
+      ))}
+    </View>
+  );
+}
+
+/** 요미가나 켜고 끄기. 켜짐 상태는 빈칸과 플래시카드가 같이 쓴다 */
+function FuriganaToggle({ furigana }: { furigana: ReturnType<typeof useFurigana> }) {
+  if (!furigana.available) return null;
+  return (
+    <View style={styles.furiganaRow}>
+      <T v="sub">{t.quiz.furigana}</T>
+      <Toggle small label={t.quiz.furigana} value={furigana.on} onChange={furigana.toggle} />
+    </View>
+  );
+}
+
 // 6-4 작문 · 제출 후 AI 채점 중에도 다음으로
-function Compose({ item, sessionId, onNext }: QProps) {
+function Compose({ item, sessionId, top, onNext }: QProps) {
   const c = useColors();
   const [answer, setAnswer] = useState('');
   const [submitted, setSubmitted] = useState(false);
@@ -239,6 +316,7 @@ function Compose({ item, sessionId, onNext }: QProps) {
 
   return (
     <Page
+      top={top}
       footer={
         submitted ? (
           <Button title={t.common.next} onPress={() => outcome.current && onNext(outcome.current)} />
@@ -307,9 +385,15 @@ const styles = StyleSheet.create({
   big: { fontSize: 36, fontWeight: '700', lineHeight: 44, textAlign: 'center' },
   clozeSentence: { fontSize: 17, fontWeight: '700', lineHeight: 24 },
   example: { fontSize: 14, lineHeight: 20, textAlign: 'center' },
+  furiganaRow: { flexDirection: 'row', alignItems: 'center', gap: 8 },
   gradeRow: { flexDirection: 'row', alignItems: 'center', gap: 8 },
   quizCard: { flex: 1, alignItems: 'center', justifyContent: 'center', gap: 16, padding: 24, marginBottom: 8 },
+  quizCardBody: { flex: 1, alignSelf: 'stretch', alignItems: 'center', justifyContent: 'center', gap: 16 },
   rateRow: { flexDirection: 'row', gap: 8 },
+  mark: { fontWeight: '700', textDecorationLine: 'underline' },
+  ruby: { flexDirection: 'row', flexWrap: 'wrap', rowGap: 4 },
+  rubyReading: { fontSize: 10, lineHeight: 12 },
+  rubyUnit: { flexDirection: 'row', alignItems: 'flex-end' },
   sentence: { fontSize: 15, lineHeight: 21, textAlign: 'center' },
   verdict: { borderWidth: 1, borderRadius: 12, padding: 16, gap: 4 },
 });

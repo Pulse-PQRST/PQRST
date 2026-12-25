@@ -134,23 +134,26 @@ export default function Quiz() {
 
   return (
     <View style={{ flex: 1, backgroundColor: c.bg }}>
-      {top}
+      {!running && top}
       {running ? (
-        <>
-          <View style={styles.progress}>
-            <ProgressBar value={(index + 1) / queue.length} />
-            <T v="meta" style={{ fontVariant: ['tabular-nums'] }}>
-              {index + 1} / {queue.length}
-            </T>
-          </View>
-          <QuestionView
-            key={queue[index].key}
-            item={queue[index].item}
-            reps={reps[queue[index].item.card_id] ?? 0}
-            sessionId={sessionId!}
-            onNext={next}
-          />
-        </>
+        <QuestionView
+          key={queue[index].key}
+          item={queue[index].item}
+          reps={reps[queue[index].item.card_id] ?? 0}
+          sessionId={sessionId!}
+          onNext={next}
+          top={
+            <>
+              {top}
+              <View style={styles.progress}>
+                <ProgressBar value={(index + 1) / queue.length} />
+                <T v="meta" style={{ fontVariant: ['tabular-nums'] }}>
+                  {index + 1} / {queue.length}
+                </T>
+              </View>
+            </>
+          }
+        />
       ) : (
         <Center>
           {(phase.kind === 'loading' || phase.kind === 'finishing') && <ActivityIndicator />}

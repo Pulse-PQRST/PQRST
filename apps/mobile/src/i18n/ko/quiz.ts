@@ -42,6 +42,9 @@ export const quiz = {
     direction: (n: number) => `외국어 → 한국어 · ${n}번째 학습`,
   },
 
+  /** 일본어 문장의 한자 읽기 켜고 끄기 — 빈칸 문장과 플래시카드 예문 */
+  furigana: '요미가나',
+
   cloze: {
     instruction: '빈칸을 채워 보세요',
     hint: (hint: string) => `힌트: ${hint}`,

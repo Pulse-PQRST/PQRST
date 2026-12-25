@@ -212,7 +212,7 @@ export function OnboardingFlow({
       body: (
         <>
           <Heading title={t.guide.title} />
-          <SaveGuide />
+          <SaveGuide inOrder />
         </>
       ),
       footer: <Button title={t.common.next} onPress={next} />,
