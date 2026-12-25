@@ -156,7 +156,7 @@
 | --- | --- |
 | type | `flashcard`(a), `cloze_saved`(b), `cloze_ai`(c), `compose_saved`(d), `compose_ai`(e) |
 | context_id | b·d일 때 |
-| prompt jsonb | 문장, 빈칸 위치, 힌트, 플래시카드 예문(`example`), cloze_ai의 순서(`n`). 빈칸 문제에는 문장 번역 `translation`이 있어 퀴즈 빈칸 아래에 보조로 보여 준다. cloze_ai는 처음부터 있었고, cloze_saved는 12/17 이후 만든 문제에만 있다. 일본어 빈칸 문제와 플래시카드에는 요미가나 `furigana`(`[{text, reading?}]`, 이어 붙이면 화면의 문장)가 있을 수 있다. 문장을 만들 때 같이 넣고, 없으면 앱이 버튼을 숨긴다. |
+| prompt jsonb | 문장, 빈칸 위치, 힌트, 플래시카드 예문(`example`), cloze_ai의 순서(`n`). 빈칸 문제에는 문장 번역 `translation`이 있어 퀴즈 빈칸 아래에 보조로 보여 준다. cloze_ai는 처음부터 있었고, cloze_saved는 12/17 이후 만든 문제에만 있다. 번역에서 정답에 해당하는 자리는 `translation_marks`(`[[시작, 끝], …]`, 번역 문자열의 인덱스)에 있고 앱이 굵게 보여 준다. 문장을 만들 때 같이 넣고(`quiz_items_v5`), 없으면 굵은 곳 없이 나온다. 일본어 빈칸 문제와 플래시카드에는 요미가나 `furigana`(`[{text, reading?}]`, 이어 붙이면 화면의 문장)가 있을 수 있다. 문장을 만들 때 같이 넣고, 없으면 앱이 버튼을 숨긴다. |
 | accepted_answers | 규칙 채점 정답 후보. ja·zh는 읽기도 넣는다. |
 | model_answer | 작문 모범 답안. 저장한 문장 작문(d)은 원문이 모범 답안이라, 앱은 제출 전에 그 번역만 보여 준다. 두 작문 모두 써야 할 표현은 앱이 힌트로 숨기고, 힌트를 열고 맞히면 `/grade`가 Good 대신 Hard로 기록한다. |
 | status | `ready`, `used`, `retired`. AI 작문(e)은 한 번 쓰면 `used`. AI 빈칸(c)은 뜻마다 5개를 돌려 쓰므로 계속 `ready`다. |
@@ -172,6 +172,7 @@
 
 `lang, level, topic, position`(PK), `expression, meaning, pos, kind, reading, grammar, sentences(6개), compose`
 - 일본어 `sentences`에는 `furigana`(빈칸 문장)와 첫 문장의 `furigana_full`(채운 문장)이 있다. `add_deck`이 문제의 `prompt.furigana`로 옮긴다.
+- `sentences[].translation_marks`는 번역에서 정답에 해당하는 자리다. `add_deck`이 빈칸 문제의 `prompt.translation_marks`로 옮긴다. json에는 번역 안에 `**`로 적는다.
 - 첫 문장은 저장한 문장 자리에, 나머지 5개는 새 문장 문제로 들어간다.
 - 앱은 직접 읽지 못하고 `list_topic_decks`, `add_deck`으로만 쓴다. `list_decks`는 옛 앱용이다.
 - 단어를 고칠 때는 `supabase/decks/`의 txt와 json을 고치고(기준은 `supabase/decks/GUIDE.md`) `build-decks.ts`로 새 마이그레이션을 만든다. 이미 추가한 사용자의 표현은 바뀌지 않는다.

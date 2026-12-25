@@ -2,12 +2,13 @@
 //   - 저장·뜻 추가 뒤 백그라운드로 한 번 (generateSentences)
 //   - 5개가 안 되는 뜻은 문제를 풀 때 /grade가 채운다 (전에 저장한 표현, 생성이 실패한 뜻)
 //   - 일본어는 같은 호출에서 요미가나도 받아 새 문장과 저장한 문장의 문제(prompt.furigana)에 붙인다
+//   - 번역에서 정답에 해당하는 자리도 같은 호출에서 받아 빈칸 문제(prompt.translation_marks)에 붙인다. 앱이 굵게 보여 준다
 //   언제 새 문장을 내는지는 DB가 정한다 (pick_quiz_item). 실패해도 a·b·d는 저장 때 이미 있다
 import type { SupabaseClient } from "@supabase/supabase-js";
 import type { CallClaude } from "./anthropic.ts";
 import { blankFurigana, type FuriganaPart } from "./furigana.ts";
 import { acceptedWithReading, hasHan } from "./text.ts";
-import * as qi from "./prompts/quiz_items_v4.ts";
+import * as qi from "./prompts/quiz_items_v5.ts";
 
 /** 뜻마다 갖고 있을 새 문장 수 */
 export const SENTENCES_PER_SENSE = 5;
@@ -23,6 +24,8 @@ export interface SenseForItems {
   previous: string[];
   /** 요미가나를 붙일 저장한 문장. 일본어가 아니거나 한자가 없으면 null */
   saved: string | null;
+  /** 저장한 문장 빈칸 문제의 번역. 없으면 null */
+  savedTranslation: string | null;
   /** 지금까지 만든 새 문장 수 (prompt.n을 이어 붙임) */
   made: number;
   /** 더 만들 수 */
@@ -59,6 +62,7 @@ export function buildAiRows(senses: SenseForItems[], out: qi.QuizItemsOut[]): Ai
         prompt: {
           sentence: c.sentence,
           translation: c.translation,
+          ...(c.translation_marks ? { translation_marks: c.translation_marks } : {}),
           hint: s.meaning,
           n: s.made + i,
           ...(furigana ? { furigana } : {}),
@@ -114,7 +118,8 @@ export async function generateSentences(
     if (need <= 0) continue;
     const fc = items.find((q) => q.type === "flashcard");
     if (fc) flashcards.set(r.id, fc);
-    savedClozes.set(r.id, items.filter((q) => q.type === "cloze_saved"));
+    const saves = items.filter((q) => q.type === "cloze_saved");
+    savedClozes.set(r.id, saves);
     const saved = lang === "ja" ? savedSentence(r.contexts) : null;
     senses.push({
       sense_id: r.id,
@@ -127,6 +132,7 @@ export async function generateSentences(
         ...clozes.map((q) => qi.filled({ sentence: String(q.prompt?.sentence ?? ""), answer: q.model_answer ?? "" })),
       ].slice(0, 12),
       saved: saved && hasHan(saved) ? saved : null,
+      savedTranslation: saves.map((q) => q.prompt?.translation).find((x) => typeof x === "string" && x.trim()) ?? null,
       made: clozes.length,
       need,
       needCompose: !items.some((q) => q.type === "compose_ai"),
@@ -159,6 +165,7 @@ export async function generateSentences(
         reading: s.reading,
         count: s.need,
         previous: s.previous,
+        savedTranslation: s.savedTranslation,
       })),
       saved,
     };
@@ -182,7 +189,8 @@ export async function generateSentences(
     for (const [k, s] of part.entries()) {
       // 플래시카드 앞면 예문 = 첫 새 문장 (저장한 문장이 없을 때만 앱이 쓴다)
       const fc = flashcards.get(s.sense_id);
-      const first = out.find((o) => o.key === `s${k}`)?.clozes[0];
+      const made = out.find((o) => o.key === `s${k}`);
+      const first = made?.clozes[0];
       const reading: FuriganaPart[] | undefined = s.saved ? readings.get(s.saved) : undefined;
       const add: Record<string, unknown> = {};
       if (fc && first && !fc.prompt?.example) {
@@ -196,7 +204,14 @@ export async function generateSentences(
       // 저장한 문장의 빈칸 문제. 다른 문장으로 만든 문제면 blankFurigana가 null
       for (const q of savedClozes.get(s.sense_id) ?? []) {
         const furigana = blankFurigana(reading, String(q.prompt?.sentence ?? ""));
-        if (furigana) await update(q.id, { ...q.prompt, furigana });
+        // 번역이 다른 저장 문제에는 자리가 맞지 않는다
+        const marks = q.prompt?.translation === s.savedTranslation ? made?.savedMarks : null;
+        if (!furigana && !marks) continue;
+        await update(q.id, {
+          ...q.prompt,
+          ...(furigana ? { furigana } : {}),
+          ...(marks ? { translation_marks: marks } : {}),
+        });
       }
     }
   };

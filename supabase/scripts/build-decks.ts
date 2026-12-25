@@ -7,12 +7,14 @@
 //   txt 한 줄: 품사|표현|뜻|(ja·zh 읽기, es·fr 명사 성)|(ja 활용, fr 관사를 직접 정할 때)
 //   json: [{level, expression, sentences: 6개, compose}]. 뜻과 품사는 txt에서 읽는다
 //   ja 요미가나: <덱>.readings.json = {"난이도|표현": 문장 6개의 [[낱말, 읽기], …]}. 빈칸을 채운 문장의 한자 낱말을 모두 적는다
+//   translation 안의 **는 정답에 해당하는 자리다: "부산 가는 **표**가 필요해요." 위치만 translation_marks로 넣는다
 //   표현마다 문장 6개: 첫 문장은 '저장한 문장' 자리, 나머지 5개는 익숙해진 뒤 나오는 새 문장
 //   내용은 Claude Code 세션에서 만들고 다른 에이전트가 검토했다 (docs/onboarding-topics.md §4.4)
 import { fileURLToPath } from "node:url";
 import { annotate, blankFurigana } from "../functions/_shared/furigana.ts";
+import { parseMarks } from "../functions/_shared/marks.ts";
 import { acceptedWithReading, hasHan, looseKey, normalizeExpression } from "../functions/_shared/text.ts";
-import * as qi from "../functions/_shared/prompts/quiz_items_v4.ts";
+import * as qi from "../functions/_shared/prompts/quiz_items_v5.ts";
 
 const LANGS = ["en", "es", "fr", "ja", "zh"];
 const TOPICS = ["daily", "travel", "work", "media", "exam"];
@@ -103,6 +105,7 @@ function problem(w: Word, c: qi.Cloze): string | null {
   if (/[가-힣]/.test(full)) return "문장에 한글";
   if (!/[가-힣]/.test(c.translation)) return "번역에 한글 없음";
   if (/___/.test(c.translation)) return "번역에 빈칸";
+  if (c.translation.includes("*")) return "번역의 ** 표시가 잘못됨";
   if (qi.repeatsAtBlank(c)) return "정답이 빈칸 옆에 겹침";
   const answer = looseKey(c.answer);
   const rest = looseKey(c.sentence);
@@ -146,7 +149,10 @@ function cards(lang: string, topic: string): Card[] {
   const none = { sentences: [], compose: { prompt: "", model_answer: "" } };
   return parse(lang, topic).map((w) => {
     const c = have.get(id(w)) ?? none;
-    const sentences = c.sentences.map((s, i) => {
+    const sentences = c.sentences.map((raw, i) => {
+      // 짝이 안 맞으면 **를 그대로 두어 검사에서 잡는다
+      const t = parseMarks(raw.translation);
+      const s = t.ok ? { ...raw, translation: t.text, ...(t.marks.length ? { translation_marks: t.marks } : {}) } : raw;
       const words = readings[id(w)]?.[i];
       if (!words) return s;
       const furigana = annotate(qi.filled(s), words.map(([text, reading]) => ({ text, reading })));
@@ -271,6 +277,10 @@ function sql(lang: string, out: string) {
       if (none) bad.push(`ja/${topic}: 요미가나 없는 문장 ${none}개`);
     }
   }
+  for (const topic of decks) {
+    const none = cards(lang, topic).flatMap((c) => c.sentences).filter((s) => !s.translation_marks).length;
+    if (none) bad.push(`${lang}/${topic}: 번역에 ** 표시가 없는 문장 ${none}개`);
+  }
   if (bad.length) return report(bad);
   const rows = decks.flatMap((topic) => cards(lang, topic)).map((c) => ({
     lang: c.lang,
@@ -290,6 +300,7 @@ function sql(lang: string, out: string) {
         ...new Set([...acceptedWithReading(s.answer, [c.expression], c.reading), ...s.accepted_answers]),
       ],
       translation: s.translation,
+      translation_marks: s.translation_marks,
       ...furiganaColumns(s, i),
     })),
     compose: c.compose,
