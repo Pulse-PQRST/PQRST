@@ -389,23 +389,34 @@ export function Radio({ selected }: { selected: boolean }) {
 }
 
 /** 켜고 끄기. 체크박스·칩과 같은 납작한 모양으로 직접 그린다 (iOS 기본 스위치의 Liquid Glass 대신). 두 플랫폼 같음 */
-export function Toggle({ value, onChange, label }: { value: boolean; onChange: (v: boolean) => void; label?: string }) {
+export function Toggle({
+  value,
+  onChange,
+  label,
+  small = false,
+}: {
+  value: boolean;
+  onChange: (v: boolean) => void;
+  label?: string;
+  /** 문제 화면처럼 보조로 두는 곳 — 32×18 */
+  small?: boolean;
+}) {
   const c = useColors();
   const [anim] = useState(() => new Animated.Value(value ? 1 : 0));
   useEffect(() => {
     Animated.timing(anim, { toValue: value ? 1 : 0, duration: 160, easing: Easing.out(Easing.cubic), useNativeDriver: true }).start();
   }, [value, anim]);
-  const x = anim.interpolate({ inputRange: [0, 1], outputRange: [0, TOGGLE_W - TOGGLE_KNOB - 6] });
+  const x = anim.interpolate({ inputRange: [0, 1], outputRange: [0, small ? 14 : TOGGLE_W - TOGGLE_KNOB - 6] });
   return (
     <Pressable
       onPress={() => onChange(!value)}
-      hitSlop={8}
+      hitSlop={small ? 14 : 8}
       accessibilityRole="switch"
       accessibilityLabel={label}
       accessibilityState={{ checked: value }}
-      style={[styles.toggle, { backgroundColor: value ? c.inverse : c.line }]}
+      style={[styles.toggle, small && styles.toggleSmall, { backgroundColor: value ? c.inverse : c.line }]}
     >
-      <Animated.View style={[styles.toggleKnob, { backgroundColor: c.bg, transform: [{ translateX: x }] }]} />
+      <Animated.View style={[styles.toggleKnob, small && styles.toggleKnobSmall, { backgroundColor: c.bg, transform: [{ translateX: x }] }]} />
     </Pressable>
   );
 }
@@ -960,6 +971,8 @@ const styles = StyleSheet.create({
   radioDot: { width: 10, height: 10, borderRadius: 5 },
   toggle: { width: TOGGLE_W, height: 28, borderRadius: 999, padding: 3, justifyContent: 'center' },
   toggleKnob: { width: TOGGLE_KNOB, height: TOGGLE_KNOB, borderRadius: TOGGLE_KNOB / 2 },
+  toggleKnobSmall: { width: 14, height: 14, borderRadius: 7 },
+  toggleSmall: { width: 32, height: 18, borderRadius: 9, padding: 2, paddingHorizontal: 2 },
   listItem: { minHeight: 68, flexDirection: 'row', alignItems: 'center', gap: 12, paddingVertical: 12 },
   card: { borderRadius: 12, padding: 16, gap: 8 },
   chip: {

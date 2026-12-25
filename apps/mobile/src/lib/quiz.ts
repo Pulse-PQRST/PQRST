@@ -1,4 +1,5 @@
 // 오늘의 퀴즈 (F6) — today_quiz RPC → 문제마다 /grade → complete_quiz_session RPC
+import type { FuriganaPart } from './cloze';
 import type { Grammar } from './lang';
 import { supabase } from './supabase';
 
@@ -15,6 +16,8 @@ export interface QuizItem {
     hint?: string | null;
     sentence?: string;
     translation?: string;
+    /** 일본어 빈칸 문장·플래시카드 예문의 요미가나 — 문장을 만들 때 서버가 붙임 (lib/furigana.ts) */
+    furigana?: FuriganaPart[];
     instruction?: string;
     context?: string;
     reading?: string;

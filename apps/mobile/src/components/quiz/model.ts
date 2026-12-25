@@ -1,5 +1,5 @@
 // 퀴즈 화면이 같이 쓰는 타입·작은 함수 — 푼 결과(Outcome), 세트 종류(Mode), 문제 화면 props
-import { useEffect, useRef } from 'react';
+import { type ReactNode, useEffect, useRef } from 'react';
 
 import type { GradeResult, QuizItem } from '@/lib/quiz';
 
@@ -13,7 +13,14 @@ export type Outcome = {
 
 export type Mode = 'today' | 'extra';
 
-export type QProps = { item: QuizItem; reps: number; sessionId: string; onNext: (o: Outcome) => void };
+export type QProps = {
+  item: QuizItem;
+  reps: number;
+  sessionId: string;
+  /** 제목·진행 막대. Page 안에 넣어야 키보드가 가린 높이를 맞게 잰다 (밖에 두면 그 높이만큼 버튼이 가려짐) */
+  top: ReactNode;
+  onNext: (o: Outcome) => void;
+};
 
 export const since = (t: number) => Date.now() - t;
 

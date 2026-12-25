@@ -10,13 +10,15 @@ import { t } from '@/i18n';
 export const HAS_SHARE_SHEET = Platform.OS === 'ios' || Platform.OS === 'android';
 const ANDROID = Platform.OS === 'android';
 
-export function SaveGuide() {
-  const [open, setOpen] = useState(0);
+/** inOrder(온보딩): 1을 펼친 채 시작하고, 접으면 다음 것이 펼쳐진다. 마지막을 접으면 모두 접힌다 */
+export function SaveGuide({ inOrder = false }: { inOrder?: boolean }) {
+  const [open, setOpen] = useState(inOrder ? 1 : 0);
+  const toggle = (n: number) => setOpen(open !== n ? n : inOrder && n < 3 ? n + 1 : 0);
   return (
     <>
       {HAS_SHARE_SHEET && (
       <>
-      <Guide n={1} title={t.guide.text.title} open={open === 1} onToggle={() => setOpen(open === 1 ? 0 : 1)}>
+      <Guide n={1} title={t.guide.text.title} open={open === 1} onToggle={() => toggle(1)}>
         <T v="caption">{t.guide.text.limit}</T>
         <Steps
           items={
@@ -27,7 +29,7 @@ export function SaveGuide() {
         />
         <GuideVideo kind="text" />
       </Guide>
-      <Guide n={2} title={t.guide.screenshot.title} open={open === 2} onToggle={() => setOpen(open === 2 ? 0 : 2)}>
+      <Guide n={2} title={t.guide.screenshot.title} open={open === 2} onToggle={() => toggle(2)}>
         <Steps
           items={[
             t.guide.screenshot.capture,
@@ -43,7 +45,7 @@ export function SaveGuide() {
         n={HAS_SHARE_SHEET ? 3 : 1}
         title={t.guide.inApp.title}
         open={open === 3 || !HAS_SHARE_SHEET}
-        onToggle={() => setOpen(open === 3 ? 0 : 3)}
+        onToggle={() => toggle(3)}
       >
         <Steps items={[t.guide.inApp.paste, t.guide.inApp.photo]} />
         <GuideVideo kind="in_app" />
