@@ -3,7 +3,7 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
 
-import { joinSentences, needsSelection, splitSentences, stripSharedUrls } from './sentences.ts';
+import { findExpression, joinSentences, needsSelection, splitSentences, stripSharedUrls } from './sentences.ts';
 
 test('splits on . ! ? … followed by space and on newlines', () => {
   assert.deepEqual(splitSentences('I froze. Then I laughed! Why? Well…  Ok'), [
@@ -35,6 +35,14 @@ test('does not split after abbreviations, initials and dotted acronyms', () => {
   // 대명사 I, 숫자 앞이 아닌 No.는 문장 끝으로 본다
   assert.deepEqual(splitSentences('So did I. Then we left.'), ['So did I.', 'Then we left.']);
   assert.deepEqual(splitSentences('See No. 5 please. No. I refuse.'), ['See No. 5 please.', 'No.', 'I refuse.']);
+});
+
+test('French abbreviations and elisions', () => {
+  assert.deepEqual(splitSentences('M. Dupont est là. Mme Roy arrive.'), ['M. Dupont est là.', 'Mme Roy arrive.']);
+  for (const s of ["J'ai vu Mme. Roy hier.", 'Mlle. Petit et MM. Roy et Blanc sont là.', 'César meurt en 44 av. J.-C. à Rome.']) {
+    assert.deepEqual(splitSentences(s), [s]);
+  }
+  assert.deepEqual(splitSentences("Ça va ? L'eau est froide !"), ['Ça va ?', "L'eau est froide !"]);
 });
 
 test('does not split when the next word starts lowercase', () => {
@@ -88,4 +96,19 @@ test('stripSharedUrls: drops the source link Android apps append', () => {
   // 문장 중간 링크와 링크 없는 글은 그대로
   assert.equal(stripSharedUrls('Open https://x.com now.'), 'Open https://x.com now.');
   assert.equal(stripSharedUrls('line one\nline two'), 'line one\nline two');
+});
+
+test('mm is a unit, not an abbreviation; MM. is', () => {
+  assert.deepEqual(splitSentences('The gap is 5 mm. Next we cut it.'), ['The gap is 5 mm.', 'Next we cut it.']);
+  assert.equal(splitSentences('Voici MM. Roy et Blanc.').length, 1);
+});
+
+test('findExpression: whole word first, curly apostrophe matches, else part of a word', () => {
+  assert.equal(findExpression("Le bateau est sur l'eau.", 'eau'), 20);
+  assert.equal(findExpression('Dans un an, je pars.', 'AN'), 8);
+  assert.equal(findExpression('Il a changé d’avis.', "d'avis"), 12);
+  assert.equal(findExpression('Two cats.', 'cat'), 4);
+  assert.equal(findExpression('昨日映画を見た。', '映画'), 2);
+  assert.equal(findExpression('Hello.', 'bye'), -1);
+  assert.equal(findExpression('Hello.', ''), -1);
 });

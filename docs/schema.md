@@ -25,6 +25,8 @@
 | `20261222130000_starter_decks.sql` | 기본 덱 `deck_cards`, `list_decks`, `add_deck`. 덱에서 넣은 것은 저장 통계에서 뺀다. |
 | `20261222130100_starter_deck_content.sql` | 기본 덱 내용 480개. `supabase/scripts/build-decks.ts`가 만든 파일이다. |
 | `20261222150000_feedback.sql` | 의견 보내기 `feedback` |
+| `20261223100000_deck_topics.sql` | 주제별 덱. `deck_cards.topic`, `add_deck`의 `p_topics`, `list_topic_decks` |
+| `20261223100101`~`100105` `_deck_content_<언어>.sql` | 주제 덱 내용 3,000개와 프랑스어 기본 덱 120개. `build-decks.ts`가 만든 파일이다. |
 
 테스트는 `supabase/tests/db/`에 있다.
 
@@ -84,7 +86,7 @@
 **user_languages**: PK `(user_id, lang)`
 | 칸 | 비고 |
 | --- | --- |
-| lang | 'en', 'es', 'ja', 'zh' |
+| lang | 'en', 'es', 'fr', 'ja', 'zh' |
 | level | CEFR A1~C2. 화면에는 A1~B2만 나온다. |
 | level_auto | 적응형 레벨. '잘 모르겠어요'면 켜고, 직접 고르면 끈다. |
 | level_changed_at | 쿨다운 기준 |
@@ -165,11 +167,13 @@
 - 틀리면 `stability`가 떨어져서 저장한 문장으로 돌아간다.
 - 저장한 문장이 없는 뜻은 처음에 새 문장 중 첫 번째만 쓴다.
 
-**deck_cards**: 기본 덱 내용. 언어 4개, 레벨 A1~B2, 30개씩
-`lang, level, position`(PK), `expression, meaning, pos, kind, reading, grammar, sentences(6개), compose`
+**deck_cards**: 기본 덱 내용. 언어 5개 × 레벨 A1~B2 × 덱 6개, 30개씩
+- `topic`: `general`(주제 없는 덱), `daily`, `travel`, `work`, `media`, `exam`. 한 언어의 주제 덱끼리는 표현이 겹치지 않는다.
+
+`lang, level, topic, position`(PK), `expression, meaning, pos, kind, reading, grammar, sentences(6개), compose`
 - 첫 문장은 저장한 문장 자리에, 나머지 5개는 새 문장 문제로 들어간다.
-- 앱은 직접 읽지 못하고 `list_decks`, `add_deck`으로만 쓴다.
-- 단어를 고칠 때는 `supabase/decks/*.txt`를 고치고 `build-decks.ts`로 새 마이그레이션을 만든다. 이미 추가한 사용자의 표현은 바뀌지 않는다.
+- 앱은 직접 읽지 못하고 `list_topic_decks`, `add_deck`으로만 쓴다. `list_decks`는 옛 앱용이다.
+- 단어를 고칠 때는 `supabase/decks/`의 txt와 json을 고치고(기준은 `supabase/decks/GUIDE.md`) `build-decks.ts`로 새 마이그레이션을 만든다. 이미 추가한 사용자의 표현은 바뀌지 않는다.
 
 **quiz_sessions**
 `id, user_id, local_date, started_at, completed_at, seen_count, composed_count, correct_count`
@@ -249,7 +253,7 @@ CHECK는 없다. 앱은 아는 키만 읽고, 성 표기는 `gender`만 본다.
 | `evaluate_level(user, lang)` | service_role | 적응형 레벨을 한 단계 조정한다. 수치는 `plan.md` §7에 있다. |
 | `create_capture_token(label)` | 앱 | 원문 토큰을 한 번만 돌려준다. |
 | `llm_budget_status()` | service_role | 오늘(서울 기준) 지출과 상한 |
-| `list_decks(lang)`, `add_deck(lang, level)` | 앱 | 기본 덱 목록과 추가. 이미 있는 표현은 건너뛴다. 카드는 하루 10개씩 나오게 `due`를 나눈다. |
+| `list_topic_decks(lang, level)`, `list_decks(lang)`, `add_deck(lang, level, topics?, skip_owned?)` | 앱 | 기본 덱 목록과 추가. topics가 없으면 `general`, 있으면 고른 주제를 고정 순서로 번갈아 30개. 하나라도 없는 주제면 `deck_not_found`. 이미 있는 표현은 건너뛰고 채우지 않는다. `skip_owned`가 true면(기본 덱 화면) 아직 없는 표현으로만 30개까지 채운다. 카드는 하루 10개씩 나오게 `due`를 나눈다. |
 | `log_install_events(install_id, events)` | 앱 (로그인 전에도) | 계정 전 로그를 `install_events`에 남긴다. 한 번에 20개, 설치마다 300행까지. 정해진 이름과 props 칸만 받는다. 로그인한 상태로 부르면 그 설치의 주인 없는 행에 user_id를 채운다. |
 | `auth_email_taken(email)` | service_role (`/link-email`) | 그 이메일을 쓰는 계정이 이미 있는지 |
 | `review_due(lang, limit)` | MCP (사용자 토큰) | 기한이 된 카드를 언어별로 준다. lang이 null이면 지금 언어다. 문제가 없는 카드도 주고, 언어별 기한 카드 수(`due_by_lang`)를 같이 준다. 채점이나 FSRS는 건드리지 않는다. `docs/mcp.md` |
@@ -280,7 +284,7 @@ RPC는 `user_id`를 인자로 받지 않고 부모 행에서 꺼내 쓴다. 앱�
 | --- | --- | --- |
 | `app_opened` | `from: notification·share·direct`, `platform` | 활성 사용자, H1 |
 | `onboarding_step` | `step, action(next·back·skip), lang?` | 온보딩 퍼널. 익명 계정을 온보딩 끝에 만들게 되면서 지금은 남기지 않는다. 12/17 이전 데이터만 있다. |
-| `onboarding_completed` | `langs, levels, decks, auto_save, notifications, daily_count` | 온보딩 끝에 한 번 |
+| `onboarding_completed` | `langs, levels, decks, topics, auto_save, notifications, daily_count` | 온보딩 끝에 한 번 |
 | `share_opened`, `share_over_limit`, `share_cancelled` | | H1. 확장이 모아 두었다가 앱을 열 때 보낸다. |
 | `share_selection` | `sentences_total, sentences_selected, chars, edited` | 1-3 |
 | `share_sent` | | H1. `/capture`가 서버에서 기록한다. |
@@ -289,11 +293,11 @@ RPC는 `user_id`를 인자로 받지 않고 부모 행에서 꺼내 쓴다. 앱�
 | `sense_deleted` | `sense_id` | 9-4 뜻 삭제 |
 | `resave_detected` | | H4 |
 | `quiz_completed` | `seen, composed, correct, first_today, solved_today, goal, goal_met` | H4 |
-| `deck_added` | `lang, level, added` | 기본 덱 추가 |
+| `deck_added` | `lang, level, topics, added` | 기본 덱 추가. topics가 `[]`면 주제 없는 덱 |
 | `setting_changed` | `key, from, to` | 알림, 설정 |
 | `level_changed` | `lang, from, to, reason(auto·manual)` | 적응형 레벨 |
 
-계정이 생기기 전에는 `events`에 쓸 수 없어서 `install_events`에 남긴다(§2). 이름은 `install_opened`, `onboarding_view`(`step, index, lang?`), `account_submit`(`mode, result`), `onboarding_done`(`account`)이고, 모두 `platform`이 붙는다. 개발 빌드는 `dev: true`가 붙는다.
+계정이 생기기 전에는 `events`에 쓸 수 없어서 `install_events`에 남긴다(§2). 이름은 `install_opened`, `onboarding_view`(`step, index`. 12/23에 `topics` 단계가 3번으로 들어가 뒤 번호가 밀렸으니 `step`으로 비교한다), `account_submit`(`mode, result`), `onboarding_done`(`account`)이고, 모두 `platform`이 붙는다. 개발 빌드는 `dev: true`가 붙는다.
 
 ---
 
@@ -309,7 +313,7 @@ RPC는 `user_id`를 인자로 받지 않고 부모 행에서 꺼내 쓴다. 앱�
 | `user_activity_days` | 사용자별로 활동한 날. 앱 열기, 공유 전송, 검토 확정, 퀴즈 완료, 캡처 중 하나가 있으면 활동으로 본다. |
 | `daily_overview` | 최근 90일의 신규, DAU, WAU, 캡처, 실패, 확정, 퀴즈 완료, 비용. 신규는 계정 생성 수다. 12/17부터 계정은 온보딩을 끝낼 때 만들어서 '온보딩을 끝낸 사람'과 같다. |
 | `retention_cohort` | 가입일 묶음별 D1·D3·D7 활동, q1·q3·q7 퀴즈 세션 완료(H4) |
-| `installs`, `install_funnel` | 설치마다 처음 연 날, 마지막으로 본 온보딩 단계, 끝냈는지, 가입 방식(`email`·`anonymous`). 퍼널은 처음 연 날·단계별 설치 수(step_no 0 앱 열기, 1~6 온보딩 단계, 9 완료). 개발 빌드는 뺀다. |
+| `installs`, `install_funnel` | 설치마다 처음 연 날, 마지막으로 본 온보딩 단계, 끝냈는지, 가입 방식(`email`·`anonymous`). 퍼널은 처음 연 날·단계별 설치 수(step_no 0 앱 열기, 1~7 온보딩 단계, 9 완료. 12/23 전 기록은 1~6). 개발 빌드는 뺀다. |
 | `retention_weekly` | 가입한 주(월요일 시작) 묶음별 0주차부터의 활동 사용자(`active_users`), 퀴즈 완료 사용자(`quiz_users`)와 비율. 진행 중인 주는 `is_complete = false`다. |
 | `onboarding_funnel` | 단계·행동별 수. onboarding_step을 남기지 않아서 12/17부터 새 데이터가 없다. 관리자 웹이 읽고 있어서 view는 남겨 둔다. |
 | `share_funnel` | 공유 열기, 초과, 선택, 전송, 취소, 실패. 공유·알림으로 앱 열기. 1-3에서 고른 문장 수와 전체 문장 수 합, 직접 고침. 날짜는 `client_ts` 기준이다(서버가 7일 안에 받았을 때). 공유 시트 이벤트는 앱을 열 때 늦게 올라오기 때문이다. |

@@ -192,11 +192,12 @@ export function useProfile() {
   return { profile: state.profile, languages: state.languages, refresh, update, saveLanguages, setLevel };
 }
 
-// 0-1 학습 언어 (Figma: 영·서·일·중). short = 홈 우상단 언어 칩
-// flag: MVP는 언어마다 하나로 고정 (영어 🇺🇸 · 스페인어 🇪🇸)
+// 0-1 학습 언어 (Figma: 영·서·일·중에 프랑스어를 더함). short = 홈 우상단 언어 칩
+// flag: MVP는 언어마다 하나로 고정 (영어 🇺🇸 · 스페인어 🇪🇸 · 프랑스어 🇫🇷)
 export const LANGUAGES: { code: string; label: string; native: string; short: string; flag: string }[] = [
   { code: 'en', label: t.lang.names.en, native: 'English', short: 'EN', flag: '🇺🇸' },
   { code: 'es', label: t.lang.names.es, native: 'Español', short: 'ES', flag: '🇪🇸' },
+  { code: 'fr', label: t.lang.names.fr, native: 'Français', short: 'FR', flag: '🇫🇷' },
   { code: 'ja', label: t.lang.names.ja, native: '日本語', short: 'JA', flag: '🇯🇵' },
   { code: 'zh', label: t.lang.names.zh, native: '中文', short: 'ZH', flag: '🇨🇳' },
 ];

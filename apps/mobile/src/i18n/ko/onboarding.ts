@@ -1,4 +1,4 @@
-// 첫 실행 온보딩 (components/OnboardingFlow.tsx) — 학습 언어 · 레벨 · 저장하는 법 · 자동 저장 · 알림 · 회원가입
+// 첫 실행 온보딩 (components/OnboardingFlow.tsx) — 학습 언어 · 난이도 · 관심사 · 저장하는 법 · 자동 저장 · 알림 · 회원가입
 export const onboarding = {
   startFailed: (err: string) => `오류, 잠시 뒤 다시 눌러 주세요. (${err})`,
 
@@ -8,7 +8,7 @@ export const onboarding = {
     sub: '1개 이상 골라 주세요',
   },
 
-  /** 첫 화면 아래 로그인 · 6. 회원가입. skip은 가입 없이 시작하기를 켠 빌드에서만 보인다 (lib/guest.ts) */
+  /** 첫 화면 아래 로그인 · 7. 회원가입. skip은 가입 없이 시작하기를 켠 빌드에서만 보인다 (lib/guest.ts) */
   account: {
     loginLink: '이미 계정이 있나요? 로그인',
     title: '계정 만들기',
@@ -18,16 +18,25 @@ export const onboarding = {
     loginBody: '이메일과 PW를 입력해 주세요.',
   },
 
-  /** 2. 언어별 레벨 */
+  /** 2. 언어별 난이도 (한 페이지) */
   level: {
-    title: (lang: string) => `${lang} 수준은 어느 정도인가요?`,
+    title: '언어별 난이도를 골라 주세요',
     sub: '앞으로의 학습에 적용돼요. 설정에서 바꿀 수 있어요.',
-    /** 기본 덱 체크박스 (기본 선택) */
-    deck: '기본 덱 추가하기',
-    deckSub: '고른 수준의 단어와 숙어 30개. 하루 10개씩 나와요',
   },
 
-  /** 4. 자동 저장 */
+  /** 3. 언어별 관심사 (한 페이지). 주제 이름은 decks.topics */
+  topics: {
+    title: '어떤 표현으로 시작할까요?',
+    sub: '언어마다 기본 표현 30개를 추가할 수 있어요(선택)',
+    langLevel: (lang: string, level: string) => `${lang} · ${level}`,
+    /** 언어마다 있는 토글 (기본 켜짐). 끄면 주제 뱃지가 사라진다 */
+    deck: '기본 덱 추가',
+    deckOf: (lang: string) => `${lang} 기본 덱 추가`,
+    picked: '고른 주제에서 30개를 준비해 드려요',
+    none: '선택하지 않으면 균형 있게 추천해 드려요',
+  },
+
+  /** 5. 자동 저장 */
   autosave: {
     title: '공유한 표현,\n어떻게 저장할까요?',
     autoTitle: '자동 저장',
@@ -37,7 +46,7 @@ export const onboarding = {
     changeLater: '설정에서 언제든 바꿀 수 있어요',
   },
 
-  /** 5. 알림 */
+  /** 6. 알림 */
   notify: {
     webTitle: '복습 알림은\n앱에서만 돼요',
     webSub: '웹에서는 홈의 오늘의 퀴즈로 복습해요',

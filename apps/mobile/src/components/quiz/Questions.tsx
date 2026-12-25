@@ -12,6 +12,7 @@ import { t } from '@/i18n';
 import { errorMessage } from '@/lib/errors';
 import { withArticle } from '@/lib/lang';
 import { clozeTranslation, grade, type GradeResult } from '@/lib/quiz';
+import { findExpression } from '@/lib/sentences';
 
 import { type Outcome, type QProps, since, isCompose, useStartTime } from './model';
 
@@ -24,7 +25,7 @@ export function QuestionView(props: QProps) {
 /** 예문 속 대상 표현을 굵게 + 밑줄 (D2) */
 function Highlighted({ sentence, target, style }: { sentence: string; target: string; style?: object }) {
   const c = useColors();
-  const i = target ? sentence.toLowerCase().indexOf(target.toLowerCase()) : -1;
+  const i = findExpression(sentence, target);
   if (i < 0) return <Text style={style}>{sentence}</Text>;
   return (
     <Text style={style}>

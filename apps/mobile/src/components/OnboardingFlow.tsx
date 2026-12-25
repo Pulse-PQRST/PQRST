@@ -1,4 +1,5 @@
-// F0 온보딩 화면 흐름: 학습 언어, 언어별 레벨, 저장하는 법, 자동 저장, 알림, 회원가입 순서
+// F0 온보딩 화면 흐름: 학습 언어, 난이도, 관심사, 저장하는 법, 자동 저장, 알림, 회원가입 순서
+//   난이도와 관심사는 언어를 몇 개 골라도 한 페이지씩이다 (docs/onboarding-topics.md)
 //   계정 없이 그린다: 고른 값은 화면 상태에만 두고 마지막 회원가입(ID·PW, 확인 메일 없음)에서 계정을 만들고 저장한다
 //   '가입 없이 시작하기'(익명 계정)는 기본으로 꺼 둔다 (lib/guest.ts). 켜면 나중에 설정에서 이메일을 연결할 수 있다
 //   첫 화면 아래 '로그인'은 ID·PW를 정해 둔 기록으로 들어간다
@@ -15,6 +16,7 @@ import {
   Button,
   Card,
   Checkbox,
+  Chip,
   ErrorText,
   ListItem,
   Logo,
@@ -22,21 +24,27 @@ import {
   Radio,
   Sheet,
   T,
+  Toggle,
   TopBar,
   useColors,
 } from '@/components/ui';
 import { t } from '@/i18n';
 import { useBack } from '@/lib/back';
+import { TOPICS, type Topic } from '@/lib/decks';
 import { ALLOW_GUEST } from '@/lib/guest';
 import { logInstall } from '@/lib/install-log';
 import { requestPermission } from '@/lib/notifications';
 import { DAILY_MIN } from '@/lib/notify-plan';
 import { applyOnboarding, type OnboardingResult } from '@/lib/onboarding';
-import { LANGUAGES, LEVEL_UNKNOWN, LEVELS, languageOf } from '@/lib/profile';
+import { LANGUAGES, LEVEL_UNKNOWN, LEVELS, languageOf, levelLabel } from '@/lib/profile';
 import { useSessionState } from '@/lib/session';
 
-type StepName = 'lang' | 'level' | 'guide' | 'autosave' | 'notify' | 'account';
-const STEP_NO: Record<StepName, number> = { lang: 1, level: 2, guide: 3, autosave: 4, notify: 5, account: 6 };
+const LEVEL_CHOICES = [...LEVELS, LEVEL_UNKNOWN];
+const levelOf = (code: string | undefined) => LEVEL_CHOICES.find((l) => l.code === code);
+const flagName = (lang: string) => `${languageOf(lang)?.flag ?? ''} ${languageOf(lang)?.label ?? lang}`;
+
+const STEPS = ['lang', 'level', 'topics', 'guide', 'autosave', 'notify', 'account'] as const;
+type StepName = (typeof STEPS)[number];
 const IS_WEB = Platform.OS === 'web';
 
 export function OnboardingFlow({
@@ -58,6 +66,8 @@ export function OnboardingFlow({
   const [levels, setLevels] = useState<Record<string, string>>({});
   /** 기본 덱을 뺀 언어. 기본은 모두 추가 */
   const [noDeck, setNoDeck] = useState<string[]>([]);
+  /** 언어별로 고른 주제. 토글을 껐다 켜거나 뒤로 갔다 와도 남는다 */
+  const [topics, setTopics] = useState<Record<string, Topic[]>>({});
   const [autoSave, setAutoSave] = useState(true);
   const [dailyCount, setDailyCount] = useState(DAILY_MIN);
   const [saving, setSaving] = useState(false);
@@ -68,19 +78,11 @@ export function OnboardingFlow({
 
   // 고른 순서가 아니라 목록 순서 — 첫 언어가 지금 언어 (홈 우상단에서 바꿀 수 있음, 설정에서 순서 바꿈)
   const ordered = LANGUAGES.map((l) => l.code).filter((c) => langs.includes(c));
-  const flow: { name: StepName; lang?: string }[] = [
-    { name: 'lang' },
-    ...ordered.map((lang) => ({ name: 'level' as const, lang })),
-    { name: 'guide' },
-    { name: 'autosave' },
-    { name: 'notify' },
-    ...(newAccount ? [{ name: 'account' as const }] : []),
-  ];
+  const flow: readonly StepName[] = newAccount ? STEPS : STEPS.filter((x) => x !== 'account');
   const cur = flow[Math.min(step, flow.length - 1)];
-  const stepCount = newAccount ? 6 : 5;
   useEffect(() => {
-    logInstall({ name: 'onboarding_view', step: cur.name, index: STEP_NO[cur.name], lang: cur.lang });
-  }, [cur.name, cur.lang]);
+    logInstall({ name: 'onboarding_view', step: cur, index: STEPS.indexOf(cur) + 1 });
+  }, [cur]);
   const next = () => setStep((s) => Math.min(flow.length - 1, s + 1));
   const back = () => setStep((s) => Math.max(0, s - 1));
   // Android 뒤로 버튼은 이전 단계로 (첫 단계에서만 앱을 나간다). 계정 전이라 내비게이터 밖일 수 있어 useBack
@@ -95,6 +97,7 @@ export function OnboardingFlow({
     langs: ordered,
     levels,
     deckLangs: ordered.filter((x) => !noDeck.includes(x)),
+    topics,
     autoSave,
     notify: allowed,
     dailyCount,
@@ -116,10 +119,12 @@ export function OnboardingFlow({
     next();
   };
 
-  const top = step === 0 ? <FirstTop /> : <TopBar title={`${STEP_NO[cur.name]}/${stepCount}`} onBack={() => !saving && back()} />;
-  const curLang = cur.lang ? languageOf(cur.lang) : null;
-  const curLevel = cur.lang ? (levels[cur.lang] ?? null) : null;
-  const curDeck = !!cur.lang && !noDeck.includes(cur.lang);
+  const top = step === 0 ? <FirstTop /> : <TopBar title={`${step + 1}/${flow.length}`} onBack={() => !saving && back()} />;
+  const toggleTopic = (lang: string, topic: Topic) =>
+    setTopics((m) => {
+      const x = m[lang] ?? [];
+      return { ...m, [lang]: x.includes(topic) ? x.filter((y) => y !== topic) : [...x, topic] };
+    });
 
   const notifyNext = newAccount ? t.common.next : t.onboarding.notify.start;
   const pages: Record<StepName, { body: ReactNode; footer: ReactNode }> = {
@@ -135,30 +140,72 @@ export function OnboardingFlow({
     level: {
       body: (
         <>
-          <Heading title={t.onboarding.level.title(curLang?.label ?? '')} sub={t.onboarding.level.sub} />
-          <View>
-            {[...LEVELS, LEVEL_UNKNOWN].map((l) => (
-              <ListItem
-                key={l.code}
-                title={l.label}
-                sub={l.sub}
-                selected={curLevel === l.code}
-                onPress={() => cur.lang && setLevels((m) => ({ ...m, [cur.lang!]: l.code }))}
-                right={<Radio selected={curLevel === l.code} />}
-              />
-            ))}
-          </View>
-          <ListItem
-            title={t.onboarding.level.deck}
-            sub={t.onboarding.level.deckSub}
-            divider={false}
-            selected={curDeck}
-            onPress={() => cur.lang && setNoDeck((x) => (curDeck ? [...x, cur.lang!] : x.filter((y) => y !== cur.lang)))}
-            right={<Checkbox checked={curDeck} />}
-          />
+          <Heading title={t.onboarding.level.title} sub={t.onboarding.level.sub} />
+          {ordered.map((lang) => {
+            const picked = levelOf(levels[lang]);
+            return (
+              <View key={lang} style={{ gap: 12 }}>
+                <T v="heading">{flagName(lang)}</T>
+                <View style={styles.chips} accessibilityRole="radiogroup">
+                  {LEVEL_CHOICES.map((l) => (
+                    <Chip
+                      key={l.code}
+                      label={l.label}
+                      selected={picked?.code === l.code}
+                      onPress={() => setLevels((m) => ({ ...m, [lang]: l.code }))}
+                    />
+                  ))}
+                </View>
+                {picked && <T v="sub">{picked.sub}</T>}
+              </View>
+            );
+          })}
         </>
       ),
-      footer: <Button title={t.common.next} disabled={!curLevel} onPress={next} />,
+      footer: <Button title={t.common.next} disabled={ordered.some((lang) => !levels[lang])} onPress={next} />,
+    },
+    topics: {
+      body: (
+        <>
+          <Heading title={t.onboarding.topics.title} sub={t.onboarding.topics.sub} />
+          {ordered.map((lang) => {
+            const on = !noDeck.includes(lang);
+            const picked = topics[lang] ?? [];
+            return (
+              <View key={lang} style={{ gap: 12 }}>
+                <View style={styles.topicHead}>
+                  <T v="heading" style={{ flex: 1 }}>
+                    {/* '잘 모르겠어요'는 입문 덱으로 시작한다 */}
+                    {t.onboarding.topics.langLevel(flagName(lang), levelLabel(levels[lang] === LEVEL_UNKNOWN.code ? 'A1' : levels[lang]))}
+                  </T>
+                  <T v="sub">{t.onboarding.topics.deck}</T>
+                  <Toggle
+                    label={t.onboarding.topics.deckOf(languageOf(lang)?.label ?? '')}
+                    value={on}
+                    onChange={(v) => setNoDeck((x) => (v ? x.filter((y) => y !== lang) : [...x, lang]))}
+                  />
+                </View>
+                {on && (
+                  <>
+                    <View style={styles.chips}>
+                      {TOPICS.map((topic) => (
+                        <Chip
+                          key={topic}
+                          label={t.decks.topics[topic]}
+                          selected={picked.includes(topic)}
+                          onPress={() => toggleTopic(lang, topic)}
+                        />
+                      ))}
+                    </View>
+                    <T v="sub">{picked.length ? t.onboarding.topics.picked : t.onboarding.topics.none}</T>
+                  </>
+                )}
+              </View>
+            );
+          })}
+        </>
+      ),
+      footer: <Button title={t.common.next} onPress={next} />,
     },
     // 저장하는 법을 자동 저장 고르기보다 먼저 보여 준다
     guide: {
@@ -248,11 +295,12 @@ export function OnboardingFlow({
       ) : undefined,
     },
   };
-  const page = pages[cur.name];
+  const page = pages[cur];
 
   return (
     <>
-      <Page top={top} footer={page.footer} contentStyle={{ gap: 24 }}>
+      {/* key: 단계마다 스크롤을 맨 위에서 시작 */}
+      <Page key={cur} top={top} footer={page.footer} contentStyle={{ gap: 24 }}>
         {page.body}
       </Page>
       {newAccount && (
@@ -370,6 +418,8 @@ function NotificationPreview() {
 }
 
 const styles = StyleSheet.create({
+  chips: { flexDirection: 'row', flexWrap: 'wrap', gap: 8 },
+  topicHead: { flexDirection: 'row', alignItems: 'center', gap: 8 },
   preview: { borderRadius: 12, padding: 16, gap: 8 },
   previewCard: { borderWidth: 1, borderRadius: 18, padding: 15, flexDirection: 'row', gap: 10, alignItems: 'flex-start' },
   appIcon: { width: 32, height: 32, borderRadius: 8 },

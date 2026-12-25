@@ -1,7 +1,8 @@
 // 온보딩 결과 저장. 계정이 생긴 직후(계정은 온보딩 마지막 회원가입 단계에서 만든다) 한 번에 DB로
 //   user_languages(언어·순서·레벨) → 기본 덱 → profiles(지금 언어·자동 저장·알림·onboarded_at) 순서
 //   (profiles.target_lang 트리거가 기본 user_languages 행을 만들기 전에 언어별 레벨을 먼저 넣는다)
-import { addDeck } from './decks';
+import { saveDeckFailure } from './deck-notice';
+import { addDeck, type Topic } from './decks';
 import { logEvent } from './events';
 import { logInstall } from './install-log';
 import { DEFAULT_QUIET } from './notify-plan';
@@ -15,6 +16,8 @@ export interface OnboardingResult {
   levels: Record<string, string>;
   /** 기본 덱을 추가할 언어 */
   deckLangs: string[];
+  /** 언어 → 고른 주제. 없거나 비면 주제 없는 기본 덱 */
+  topics: Record<string, Topic[]>;
   autoSave: boolean;
   notify: boolean;
   dailyCount: number;
@@ -40,10 +43,18 @@ export async function applyOnboarding(userId: string, r: OnboardingResult): Prom
     .eq('user_id', userId)
     .not('lang', 'in', `(${r.langs.join(',')})`);
   if (del.error) return del.error.message;
-  // 기본 덱. 실패해도 시작은 막지 않는다 (홈·저장 목록에서 다시 추가할 수 있음). 두 번 불러도 겹치지 않는다
+  // 기본 덱. 실패해도 시작은 막지 않고 홈에서 한 번 알린다 (저장 목록에서 다시 추가할 수 있음). 같은 선택으로 다시 불러도 겹치지 않는다
+  //   아래 profiles 저장보다 먼저 한다. 반대로 하면 그 사이 앱이 꺼졌을 때 덱도 알림도 없이 끝난다
+  const failed: string[] = [];
   await Promise.all(
-    r.deckLangs.map((lang) => addDeck(lang, rows.find((x) => x.lang === lang)?.level ?? 'A1').catch(() => 0)),
+    r.deckLangs.map((lang) =>
+      addDeck(lang, rows.find((x) => x.lang === lang)?.level ?? 'A1', r.topics[lang]).catch((e) => {
+        console.warn('add deck', lang, String(e));
+        failed.push(lang);
+      }),
+    ),
   );
+  await saveDeckFailure(failed).catch(() => {});
   const settings: NotificationSettings = {
     enabled: r.notify,
     skipped: !r.notify,
@@ -65,6 +76,7 @@ export async function applyOnboarding(userId: string, r: OnboardingResult): Prom
     langs: r.langs,
     levels: r.levels,
     decks: r.deckLangs,
+    topics: Object.fromEntries(r.deckLangs.map((lang) => [lang, r.topics[lang] ?? []])),
     auto_save: r.autoSave,
     notifications: r.notify,
     daily_count: r.dailyCount,

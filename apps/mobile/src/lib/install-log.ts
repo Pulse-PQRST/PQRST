@@ -16,8 +16,8 @@ const QUEUE_MAX = 60;
 
 type InstallEvent =
   | { name: 'install_opened' }
-  /** 온보딩 화면을 봄. index는 언어를 여러 개 골라도 같은 단계면 같은 번호 */
-  | { name: 'onboarding_view'; step: string; index: number; lang?: string }
+  /** 온보딩 화면을 봄. index는 단계 번호 (단계가 바뀔 수 있어 비교할 때는 step 이름으로) */
+  | { name: 'onboarding_view'; step: string; index: number }
   /** 회원가입·로그인 시도와 결과 ('ok' 또는 오류 코드) */
   | { name: 'account_submit'; mode: 'signup' | 'login'; result: string }
   | { name: 'onboarding_done'; account: 'email' | 'anonymous' };
