@@ -27,6 +27,7 @@ const req = (over: Partial<GradeRequest> = {}): GradeRequest => ({
   answer_text: null,
   self_rating: null,
   latency_ms: null,
+  hint_used: false,
   ...over,
 });
 function fakeClaude(json: unknown, calls: ClaudeRequest[] = []): CallClaude {
@@ -90,6 +91,19 @@ Deno.test("compose: LLM verdict + feedback; LLM failure falls back to expression
   assertEquals([ok.is_correct, ok.judged_by], [true, "rule"]);
   const bad = await judge(ctx("compose_saved"), req({ answer_text: "Hola" }), null);
   assertEquals(bad.is_correct, false);
+});
+
+Deno.test("compose with the hint opened: correct is Hard, wrong stays Again, cloze unaffected", async () => {
+  const says = (correct: boolean): CallClaude => async () =>
+    ({ json: { correct, feedback: "", corrected: "" } }) as Awaited<ReturnType<CallClaude>>;
+  const rate = async (type: GradeContext["item"]["type"], correct: boolean, hint_used: boolean) =>
+    (await judge(ctx(type, ["x"]), req({ answer_text: "x", hint_used }), says(correct))).rating;
+  assertEquals(await rate("compose_ai", true, true), Rating.Hard);
+  assertEquals(await rate("compose_saved", true, true), Rating.Hard);
+  assertEquals(await rate("compose_ai", true, false), Rating.Good);
+  assertEquals(await rate("compose_ai", false, true), Rating.Again);
+  assertEquals(await rate("cloze_ai", true, true), Rating.Good);
+  assertEquals(parseGradeRequest({ quiz_item_id: ID, card_id: ID }).hint_used, false);
 });
 
 Deno.test("parseGradeRequest validates ids and clamps answer", () => {

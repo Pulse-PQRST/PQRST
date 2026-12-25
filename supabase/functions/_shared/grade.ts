@@ -2,14 +2,14 @@
 //   플래시카드: 사용자 자가 평가 그대로 (judged_by self)
 //   빈칸: 규칙(looseKey) → 안 맞으면 Haiku low (judged_by llm)
 //   작문: Haiku low (정답 여부 + 피드백 + 고친 문장). LLM 실패 시 표현이 들어 있으면 정답으로 (judged_by rule)
-//   정답 → Good, 오답 → Again → ts-fsrs → apply_review. 풀고 나면 모자란 새 문장·다음 작문을 백그라운드로 만든다.
+//   정답 → Good(작문에서 힌트를 열었으면 Hard), 오답 → Again → ts-fsrs → apply_review. 풀고 나면 모자란 새 문장·다음 작문을 백그라운드로 만든다.
 import type { SupabaseClient } from "@supabase/supabase-js";
 import type { CallClaude } from "./anthropic.ts";
 import { type CardRow, type Grade, Rating, review } from "./fsrs.ts";
 import { answerKey, hasHan, looseKey } from "./text.ts";
 import { generateSentences } from "./quiz_items.ts";
 import * as gradeP from "./prompts/grade_v1.ts";
-import * as nextP from "./prompts/next_item_v1.ts";
+import * as nextP from "./prompts/next_item_v2.ts";
 
 export type QuizType = "flashcard" | "cloze_saved" | "cloze_ai" | "compose_saved" | "compose_ai";
 
@@ -20,6 +20,8 @@ export interface GradeRequest {
   answer_text: string | null;
   self_rating: number | null;
   latency_ms: number | null;
+  /** 작문에서 써야 할 표현(힌트)을 열어 봤는지. 옛 앱은 보내지 않는다 */
+  hint_used: boolean;
 }
 
 export interface QuizItemRow {
@@ -72,6 +74,7 @@ export function parseGradeRequest(body: unknown): GradeRequest {
     answer_text: typeof b?.answer_text === "string" ? b.answer_text.trim().slice(0, 500) : null,
     self_rating: Number.isInteger(b?.self_rating) ? b.self_rating : null,
     latency_ms: Number.isInteger(b?.latency_ms) && b.latency_ms >= 0 ? b.latency_ms : null,
+    hint_used: b?.hint_used === true,
   };
 }
 
@@ -109,6 +112,8 @@ export async function judge(ctx: GradeContext, req: GradeRequest, claude: CallCl
   }
 
   const answer = req.answer_text ?? "";
+  // 힌트를 보고 쓴 작문은 표현을 떠올린 것이 아니라서 조금 일찍 다시 낸다
+  const good = req.hint_used && item.type.startsWith("compose") ? Rating.Hard : Rating.Good;
   const ask = async (input: gradeP.GradeInput, schema: Record<string, unknown>, maxTokens: number) => {
     const res = await claude!({
       system: gradeP.buildSystem(input),
@@ -123,7 +128,7 @@ export async function judge(ctx: GradeContext, req: GradeRequest, claude: CallCl
   };
   const verdict = (ok: boolean, by: Verdict["judged_by"], extra: Partial<Verdict> = {}): Verdict => ({
     is_correct: ok,
-    rating: ok ? Rating.Good : Rating.Again,
+    rating: ok ? good : Rating.Again,
     judged_by: by,
     correct_answer: item.model_answer ?? item.accepted_answers[0] ?? null,
     spelling_note: null,

@@ -7,7 +7,7 @@ import type { SupabaseClient } from "@supabase/supabase-js";
 import type { CallClaude } from "./anthropic.ts";
 import { blankFurigana, type FuriganaPart } from "./furigana.ts";
 import { acceptedWithReading, hasHan } from "./text.ts";
-import * as qi from "./prompts/quiz_items_v3.ts";
+import * as qi from "./prompts/quiz_items_v4.ts";
 
 /** 뜻마다 갖고 있을 새 문장 수 */
 export const SENTENCES_PER_SENSE = 5;

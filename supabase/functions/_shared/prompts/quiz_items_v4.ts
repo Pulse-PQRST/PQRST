@@ -1,11 +1,12 @@
-// 뜻마다 새 문장 문제 v3 (effort low)
+// 뜻마다 새 문장 문제 v4 (effort low)
 //   Haiku 1회에 뜻 여러 개: 뜻마다 새 문장 빈칸(c) count개 + (필요하면) 작문(e) 1개
 //   v1은 빈칸을 1개만 만들어 같은 문장이 계속 나왔다. 플래시카드 앞면 예문은 첫 문장을 그대로 쓴다
 //   v3에서 바뀐 것: 일본어는 새 문장과 저장한 문장의 요미가나도 같이 받는다. 호출 수는 그대로다. 다른 언어는 v2와 같다
+//   v4에서 바뀐 것: 작문 지시문은 상황만 쓴다. 써야 할 표현은 앱이 힌트로, 뜻은 따로 보여 준다
 import { annotate, type FuriganaPart } from "../furigana.ts";
 import { LANG_NAMES } from "./common.ts";
 
-export const PROMPT_VERSION = "quiz-items-v3";
+export const PROMPT_VERSION = "quiz-items-v4";
 
 export interface QuizItemsSense {
   key: string; // "s0", "s1", …
@@ -44,7 +45,7 @@ For every listed expression meaning (by "key"), write:
   The rest of the sentence must give enough context to guess the expression. Order them from easiest to hardest.${
     i.compose
       ? `
-- "compose": "prompt" is a short ${native} instruction describing an everyday situation where the learner should write one ${lang} sentence using the expression; "model_answer" is a good ${lang} answer, different from the cloze sentences.`
+- "compose": "prompt" is one short ${native} sentence that only describes an everyday situation in which someone would naturally say the expression (like "기차 안에서 직원에게 도착 시간을 묻는 상황입니다."). Never write the expression in it, say which word to use or tell the learner to write; the app shows those separately. "model_answer" is a good ${lang} answer, different from the cloze sentences.`
       : ""
   }${needsFurigana(i) ? FURIGANA : ""}
 Keep sentences short and at about the learner's level.`;

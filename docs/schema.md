@@ -158,7 +158,7 @@
 | context_id | b·d일 때 |
 | prompt jsonb | 문장, 빈칸 위치, 힌트, 플래시카드 예문(`example`), cloze_ai의 순서(`n`). 빈칸 문제에는 문장 번역 `translation`이 있어 퀴즈 빈칸 아래에 보조로 보여 준다. cloze_ai는 처음부터 있었고, cloze_saved는 12/17 이후 만든 문제에만 있다. 일본어 빈칸 문제와 플래시카드에는 요미가나 `furigana`(`[{text, reading?}]`, 이어 붙이면 화면의 문장)가 있을 수 있다. 문장을 만들 때 같이 넣고, 없으면 앱이 버튼을 숨긴다. |
 | accepted_answers | 규칙 채점 정답 후보. ja·zh는 읽기도 넣는다. |
-| model_answer | 작문 모범 답안 |
+| model_answer | 작문 모범 답안. 저장한 문장 작문(d)은 원문이 모범 답안이라, 앱은 제출 전에 그 번역만 보여 준다. 두 작문 모두 써야 할 표현은 앱이 힌트로 숨기고, 힌트를 열고 맞히면 `/grade`가 Good 대신 Hard로 기록한다. |
 | status | `ready`, `used`, `retired`. AI 작문(e)은 한 번 쓰면 `used`. AI 빈칸(c)은 뜻마다 5개를 돌려 쓰므로 계속 `ready`다. |
 
 출제 순서(`pick_quiz_item`)

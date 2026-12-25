@@ -13,7 +13,7 @@ import { callClaude } from "./anthropic.ts";
 import { cleanGrammar } from "./prompts/common.ts";
 import { SCHEMA } from "./prompts/extract_v5.ts";
 import { buildAiRows } from "./quiz_items.ts";
-import * as qi from "./prompts/quiz_items_v3.ts";
+import * as qi from "./prompts/quiz_items_v4.ts";
 
 const capture = { id: "cap", user_id: "u", lang: "es", source: "share_text", source_app: "Safari" };
 const cand: CandidateRow = {
