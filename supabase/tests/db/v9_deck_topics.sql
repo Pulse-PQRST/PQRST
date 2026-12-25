@@ -110,6 +110,17 @@ select pg_temp.check('add the deck with furigana', public.add_deck('xx', 'A2') =
 reset role;
 select pg_temp.check('furigana goes to the flashcard and the saved cloze only', (select jsonb_object_agg(q.type, q.prompt -> 'furigana' -> 1 ->> 'text')
     from public.quiz_items q where q.prompt ? 'furigana') = '{"flashcard":"x","cloze_saved":"___"}');
+-- ---------------- 번역에서 굵게 할 자리 ----------------
+select pg_temp.check('no translation marks in the deck: no key in the items', not exists (select 1 from public.quiz_items where prompt ? 'translation_marks'));
+delete from public.expressions where lang = 'xx';
+update public.deck_cards set sentences = jsonb_set(jsonb_set(sentences, '{0,translation_marks}', '[[0,1]]'), '{2,translation_marks}', '[[0,2]]')
+ where lang = 'xx' and level = 'A2' and position = 0;
+set local role authenticated;
+select pg_temp.act_as('aaaaaaaa-0000-0000-0000-000000000001');
+select pg_temp.check('add the deck with translation marks', public.add_deck('xx', 'A2') = 30);
+reset role;
+select pg_temp.check('each cloze keeps the marks of its own sentence', (select jsonb_object_agg(q.prompt ->> 'sentence', q.prompt -> 'translation_marks')
+    from public.quiz_items q where q.prompt ? 'translation_marks') = '{"a1 ___ b":[[0,1]],"a3 ___ b":[[0,2]]}');
 select pg_temp.check('event keeps the topics in fixed order', (select count(*) from public.events
    where name = 'deck_added' and props ->> 'level' = 'A1' and props -> 'topics' = '["daily","travel"]') = 2);
 select pg_temp.check('event for general has no topics', (select props -> 'topics' from public.events

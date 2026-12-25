@@ -1,12 +1,14 @@
-// 뜻마다 새 문장 문제 v4 (effort low)
+// 뜻마다 새 문장 문제 v5 (effort low)
 //   Haiku 1회에 뜻 여러 개: 뜻마다 새 문장 빈칸(c) count개 + (필요하면) 작문(e) 1개
 //   v1은 빈칸을 1개만 만들어 같은 문장이 계속 나왔다. 플래시카드 앞면 예문은 첫 문장을 그대로 쓴다
 //   v3에서 바뀐 것: 일본어는 새 문장과 저장한 문장의 요미가나도 같이 받는다. 호출 수는 그대로다. 다른 언어는 v2와 같다
 //   v4에서 바뀐 것: 작문 지시문은 상황만 쓴다. 써야 할 표현은 앱이 힌트로, 뜻은 따로 보여 준다
+//   v5에서 바뀐 것: 번역에서 정답에 해당하는 말을 **로 표시하게 한다(새 문장과 저장한 문장). 앱이 굵게 보여 준다
 import { annotate, type FuriganaPart } from "../furigana.ts";
+import { type Mark, marksFor, parseMarks } from "../marks.ts";
 import { LANG_NAMES } from "./common.ts";
 
-export const PROMPT_VERSION = "quiz-items-v4";
+export const PROMPT_VERSION = "quiz-items-v5";
 
 export interface QuizItemsSense {
   key: string; // "s0", "s1", …
@@ -17,6 +19,8 @@ export interface QuizItemsSense {
   count: number;
   /** 이미 있는 문장 (저장한 문장, 전에 만든 문장) — 겹치지 않게 */
   previous: string[];
+  /** 저장한 문장의 번역. 정답에 해당하는 말을 표시하게 한다. 없으면 null */
+  savedTranslation: string | null;
 }
 
 export interface QuizItemsInput {
@@ -41,11 +45,16 @@ export function buildSystem(i: QuizItemsInput): string {
   const native = LANG_NAMES[i.nativeLang] ?? i.nativeLang;
   return `You write practice items for a ${native}-speaking learner of ${lang} (CEFR ${i.level}).
 For every listed expression meaning (by "key"), write:
-- "clozes": exactly the requested number of NEW natural ${lang} sentences, each using the expression in that meaning. Give every sentence a different everyday situation and subject, and make none of them similar to the existing sentences. In each, replace the expression with "___" exactly once. "answer" is the exact text for the blank, so that putting it back gives a correct sentence: never repeat any part of the answer next to the blank. "accepted_answers" lists other fillings that are also correct there (no need for accent-less spellings; grading ignores accents). "translation" is the ${native} translation of the full sentence.
+- "clozes": exactly the requested number of NEW natural ${lang} sentences, each using the expression in that meaning. Give every sentence a different everyday situation and subject, and make none of them similar to the existing sentences. In each, replace the expression with "___" exactly once. "answer" is the exact text for the blank, so that putting it back gives a correct sentence: never repeat any part of the answer next to the blank. "accepted_answers" lists other fillings that are also correct there (no need for accent-less spellings; grading ignores accents). "translation" is the ${native} translation of the full sentence, with ** before and after the part that stands for the answer (신발을 **벗어** 주세요.): the shortest stretch that carries the meaning, a verb or adjective with its ending, a noun without its particle. If that meaning is split into two parts, mark each part. Mark only the occurrence that matches the blank. No marks if the translation has no such part.
   The rest of the sentence must give enough context to guess the expression. Order them from easiest to hardest.${
     i.compose
       ? `
 - "compose": "prompt" is one short ${native} sentence that only describes an everyday situation in which someone would naturally say the expression (like "기차 안에서 직원에게 도착 시간을 묻는 상황입니다."). Never write the expression in it, say which word to use or tell the learner to write; the app shows those separately. "model_answer" is a good ${lang} answer, different from the cloze sentences.`
+      : ""
+  }${
+    i.senses.some((s) => s.savedTranslation)
+      ? `
+- "saved_marked": where a saved translation is given, the same text copied exactly, with ** added by the same rule around the part that stands for the expression; otherwise "".`
       : ""
   }${needsFurigana(i) ? FURIGANA : ""}
 Keep sentences short and at about the learner's level.`;
@@ -56,7 +65,7 @@ export function buildUserText(i: QuizItemsInput): string {
     i.senses.map((s) =>
       `- key=${s.key} | ${s.expression}${s.reading ? ` (${s.reading})` : ""} | ${s.meaning} | ${s.count} sentences${
         s.previous.length ? ` | existing sentences: ${s.previous.join(" / ")}` : ""
-      }`
+      }${s.savedTranslation ? ` | saved translation: ${JSON.stringify(s.savedTranslation)}` : ""}`
     ).join("\n")
   }${
     i.saved.length
@@ -106,8 +115,9 @@ const COMPOSE = {
   additionalProperties: false,
 };
 
-export function buildSchema(i: Pick<QuizItemsInput, "targetLang" | "compose">) {
+export function buildSchema(i: Pick<QuizItemsInput, "targetLang" | "compose" | "senses">) {
   const { compose } = i;
+  const marked = i.senses.some((s) => s.savedTranslation);
   const ja = needsFurigana(i);
   return {
     type: "object",
@@ -120,8 +130,9 @@ export function buildSchema(i: Pick<QuizItemsInput, "targetLang" | "compose">) {
             key: { type: "string" },
             clozes: { type: "array", items: ja ? CLOZE_JA : CLOZE },
             ...(compose ? { compose: COMPOSE } : {}),
+            ...(marked ? { saved_marked: { type: "string" } } : {}),
           },
-          required: ["key", "clozes", ...(compose ? ["compose"] : [])],
+          required: ["key", "clozes", ...(compose ? ["compose"] : []), ...(marked ? ["saved_marked"] : [])],
           additionalProperties: false,
         },
       },
@@ -137,6 +148,8 @@ export interface Cloze {
   answer: string;
   accepted_answers: string[];
   translation: string;
+  /** 번역에서 정답에 해당하는 자리. 표시가 없으면 없다 */
+  translation_marks?: Mark[];
   /** 빈칸을 채운 문장의 요미가나 (일본어, 한자가 있을 때) */
   furigana?: FuriganaPart[];
 }
@@ -144,6 +157,8 @@ export interface QuizItemsOut {
   key: string;
   clozes: Cloze[];
   compose: { prompt: string; model_answer: string } | null;
+  /** 저장한 문장의 번역에서 표현에 해당하는 자리 */
+  savedMarks: Mark[] | null;
 }
 
 const str = (v: unknown): string => (typeof v === "string" ? v.trim() : "");
@@ -175,7 +190,7 @@ export function repeatsAtBlank(c: { sentence: string; answer: string }): boolean
 /** 아는 key만. 빈칸이 정확히 하나가 아니거나, 정답이 빈칸 옆에 겹치거나, 이미 있는 문장과 같거나, 달라고 한 수를 넘는 문장은 버림 */
 export function cleanOutput(
   raw: unknown,
-  senses: Pick<QuizItemsSense, "key" | "count" | "previous">[],
+  senses: Pick<QuizItemsSense, "key" | "count" | "previous" | "savedTranslation">[],
 ): QuizItemsOut[] {
   // deno-lint-ignore no-explicit-any
   const items = (raw as any)?.items;
@@ -188,11 +203,13 @@ export function cleanOutput(
     const seen = new Set(s.previous.map(same));
     const clozes: Cloze[] = [];
     for (const c of Array.isArray(it?.clozes) ? it.clozes : []) {
+      const translation = parseMarks(str(c?.translation));
       const x: Cloze = {
         sentence: str(c?.sentence),
         answer: str(c?.answer),
         accepted_answers: Array.isArray(c?.accepted_answers) ? c.accepted_answers.map(str).filter(Boolean) : [],
-        translation: str(c?.translation),
+        translation: translation.text,
+        ...(translation.marks.length ? { translation_marks: translation.marks } : {}),
       };
       if (clozes.length >= s.count || !x.answer || x.answer.includes("___")) continue;
       if (x.sentence.split("___").length !== 2 || repeatsAtBlank(x) || seen.has(same(filled(x)))) continue;
@@ -208,6 +225,7 @@ export function cleanOutput(
       compose: str(p?.prompt) && str(p?.model_answer)
         ? { prompt: str(p.prompt), model_answer: str(p.model_answer) }
         : null,
+      savedMarks: s.savedTranslation ? marksFor(s.savedTranslation, str(it?.saved_marked)) : null,
     });
   }
   return out;
