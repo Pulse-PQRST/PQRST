@@ -75,7 +75,7 @@ export const quiz = {
     stats: (solved: number, written: number) => `오늘 푼 문제 ${solved}개 · 쓴 문장 ${written}개`,
     goalMet: (streak: number) => `오늘 목표 달성! 연속 ${streak}일째`,
     goalLeft: (goal: number, left: number) =>
-      `오늘 목표(${goal}문제)까지 ${left}문제 남았어요. 마저 풀어야 연속 학습이 이어져요.`,
+      `오늘 목표(${goal}문제)까지 ${left}문제 남았어요. 마저 풀어야 연속학습이 이어져요.`,
     /** 다음 세트 버튼 — 오늘 남은 문제가 있을 때 / 기한 전 카드만 있을 때 */
     again: '남은 복습 계속하기',
     extra: '미리 복습하기',

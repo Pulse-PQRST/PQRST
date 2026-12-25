@@ -1,71 +1,118 @@
-// 기본 덱 고르기 — 지금 학습 언어의 레벨별 덱 (단어·숙어 30개씩). 추가하면 저장 목록에 들어가고 퀴즈가 생긴다
+// 기본 덱 추가 — 지금 학습 언어. 온보딩처럼 난이도와 주제를 뱃지로 고르고 버튼 하나로 추가한다
+//   아직 없는 표현만 한 번에 30개까지. 추가하면 저장 목록에 들어가고 퀴즈가 생긴다
 //   들어오는 곳: 홈(저장한 표현이 없을 때) '기본 덱으로 시작하기', 저장 목록 오른쪽 위 '기본 덱'
 import { router } from 'expo-router';
-import { useCallback, useEffect, useState } from 'react';
-import { View } from 'react-native';
+import { useCallback, useEffect, useRef, useState } from 'react';
+import { StyleSheet, View } from 'react-native';
 
-import { Button, Card, ErrorText, LoadingBlock, Page, T, TopBar, useToast } from '@/components/ui';
+import { Button, Chip, ErrorText, LoadingBlock, Page, T, TopBar, useToast } from '@/components/ui';
 import { t } from '@/i18n';
-import { addDeck, type Deck, fetchDecks } from '@/lib/decks';
+import { addDeck, DECK_SIZE, fetchTopicDecks, type Topic, type TopicDeck, TOPICS } from '@/lib/decks';
 import { errorMessage } from '@/lib/errors';
-import { languageOf, levelLabel, useProfile } from '@/lib/profile';
+import { languageOf, LEVELS, useProfile } from '@/lib/profile';
 
 export default function Decks() {
   const { profile, languages } = useProfile();
   const lang = profile.target_lang ?? 'en';
-  const mine = languages.find((l) => l.lang === lang)?.level;
+  const mine = languages.find((l) => l.lang === lang)?.level ?? 'A1';
   const toast = useToast();
-  const [decks, setDecks] = useState<Deck[] | null>(null);
-  const [adding, setAdding] = useState<string | null>(null);
+  // 덱은 B2까지 있다. C1·C2로 올라간 사람은 가장 높은 덱부터
+  const [level, setLevel] = useState(LEVELS.some((l) => l.code === mine) ? mine : 'B2');
+  const [decks, setDecks] = useState<TopicDeck[] | null>(null);
+  const [topics, setTopics] = useState<Topic[]>([]);
+  const [adding, setAdding] = useState(false);
   const [error, setError] = useState<string | null>(null);
 
-  const load = useCallback(
-    () =>
-      fetchDecks(lang)
-        .then(setDecks)
-        .catch((e) => setError(errorMessage(e))),
-    [lang],
-  );
+  // 레벨을 빨리 바꾸면 먼저 부른 응답이 늦게 올 수 있다 → 마지막에 부른 것만 쓴다
+  const latest = useRef(0);
+  const load = useCallback(() => {
+    const n = ++latest.current;
+    return fetchTopicDecks(lang, level)
+      .then((r) => n === latest.current && setDecks(r))
+      .catch((e) => n === latest.current && setError(errorMessage(e)));
+  }, [lang, level]);
   useEffect(() => {
     load();
   }, [load]);
 
-  const add = async (level: string) => {
-    setAdding(level);
+  const pickLevel = (code: string) => {
+    // 목록을 못 불러왔으면 같은 난이도를 다시 눌러 재시도
+    if (code === level) {
+      if (error && !decks) {
+        setError(null);
+        load();
+      }
+      return;
+    }
+    setDecks(null);
+    setError(null);
+    setLevel(code);
+  };
+
+  const toggleTopic = (topic: Topic) =>
+    setTopics((x) => (x.includes(topic) ? x.filter((y) => y !== topic) : [...x, topic]));
+
+  // 고른 덱(없으면 general)에서 아직 없는 표현 수
+  const left = decks
+    ?.filter((d) => (topics.length ? topics.some((x) => x === d.topic) : d.topic === 'general'))
+    .reduce((n, d) => n + d.total - d.have, 0);
+  const allAdded = left === 0;
+  const note = topics.length
+    ? allAdded ? t.decks.pickedAllAdded : t.decks.picked
+    : allAdded ? t.decks.noneAllAdded : t.decks.none;
+
+  const add = async () => {
+    setAdding(true);
     setError(null);
     try {
-      toast.show(t.decks.addedToast(await addDeck(lang, level)));
+      toast.show(t.decks.addedToast(await addDeck(lang, level, topics, true)));
       await load();
     } catch (e) {
       setError(errorMessage(e));
     } finally {
-      setAdding(null);
+      setAdding(false);
     }
   };
 
   return (
-    <Page top={<TopBar title={t.decks.title(languageOf(lang)?.label ?? '')} onBack={() => router.back()} />}>
+    <Page
+      top={<TopBar title={t.decks.title(languageOf(lang)?.label ?? '')} onBack={() => router.back()} />}
+      footer={
+        left !== undefined && (
+          <Button title={allAdded ? t.decks.added : t.decks.add(Math.min(left, DECK_SIZE))} disabled={allAdded} loading={adding} onPress={add} />
+        )
+      }
+    >
       <T v="sub">{t.decks.sub}</T>
+      <View style={styles.section}>
+        <T v="heading">{t.decks.level}</T>
+        <View style={styles.chips} accessibilityRole="radiogroup">
+          {LEVELS.map((l) => (
+            <Chip key={l.code} label={l.label} selected={l.code === level} onPress={adding ? undefined : () => pickLevel(l.code)} />
+          ))}
+        </View>
+      </View>
+      <View style={styles.section}>
+        <T v="heading">{t.decks.topic}</T>
+        <View style={styles.chips}>
+          {TOPICS.map((topic) => (
+            <Chip
+              key={topic}
+              label={t.decks.topics[topic]}
+              selected={topics.includes(topic)}
+              onPress={adding ? undefined : () => toggleTopic(topic)}
+            />
+          ))}
+        </View>
+        {decks && <T v="sub">{note}</T>}
+      </View>
       {error && <ErrorText>{error}</ErrorText>}
       {!decks && !error && <LoadingBlock />}
-      {decks?.map((d) => (
-        <Card key={d.level} style={{ padding: 20, gap: 12 }}>
-          <View style={{ gap: 4 }}>
-            <View style={{ flexDirection: 'row', alignItems: 'center', gap: 8 }}>
-              <T v="heading">{levelLabel(d.level)}</T>
-              {d.level === mine && <T v="meta">{t.decks.myLevel}</T>}
-            </View>
-            <T v="sub">{`${d.preview.join(' · ')} …`}</T>
-          </View>
-          <Button
-            title={d.have >= d.total ? t.decks.added : t.decks.add(d.total - d.have)}
-            kind={d.level === mine ? 'primary' : 'secondary'}
-            disabled={d.have >= d.total || (adding !== null && adding !== d.level)}
-            loading={adding === d.level}
-            onPress={() => add(d.level)}
-          />
-        </Card>
-      ))}
     </Page>
   );
 }
+
+const styles = StyleSheet.create({
+  section: { gap: 12 },
+  chips: { flexDirection: 'row', flexWrap: 'wrap', gap: 8 },
+});

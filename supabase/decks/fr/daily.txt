@@ -1,0 +1,125 @@
+# 프랑스어 일상 회화 덱. 형식: 품사|표현|뜻|성(명사만 m·f)|관사(자동 규칙과 다를 때만)
+## A1
+p|bonne journée|좋은 하루 보내세요
+v|s'appeler|이름이 ~이다
+n|pain|빵|m
+a|fatigué|피곤한
+n|sœur|여자 형제(언니, 누나, 여동생)|f
+p|ça va|잘 지내다, 괜찮다
+v|se lever|일어나다
+n|petit déjeuner|아침 식사|m
+p|à bientôt|곧 또 봐요
+a|cher|비싼
+n|vêtement|옷|m
+v|boire|마시다
+p|faire les courses|장을 보다
+n|fromage|치즈|m
+a|gentil|친절한, 착한
+v|dormir|자다
+r|ensemble|함께
+n|cuisine|부엌, 요리|f
+p|avoir froid|춥다, 추위를 느끼다
+v|préparer|준비하다, (음식을) 만들다
+n|anniversaire|생일|m
+a|joli|예쁜
+p|bon appétit|맛있게 드세요
+n|légume|채소|m
+v|porter|(옷을) 입고 있다
+p|de rien|천만에요
+n|enfant|아이|m
+a|délicieux|아주 맛있는
+p|ce soir|오늘 저녁에
+p|bonne nuit|잘 자요
+## A2
+p|avoir envie de|~하고 싶다, ~을 원하다
+n|rendez-vous|약속, 예약|m
+v|inviter|초대하다
+a|occupé|바쁜
+p|tu me manques|네가 보고 싶어
+n|cadeau|선물|m
+v|plaire|마음에 들다
+p|faire le ménage|집 안을 청소하다
+n|voisin|이웃|m
+a|inquiet|걱정하는, 불안한
+r|volontiers|기꺼이, 좋아요
+n|goût|맛, 취향|m
+v|se dépêcher|서두르다
+p|ça dépend|그때그때 다르다, 상황에 따라 다르다
+n|taille|(옷의) 치수, 키|f
+a|sympa|호감 가는, 좋은
+v|prêter|빌려주다
+p|mettre la table|상을 차리다
+n|recette|요리법|f
+p|ce n'est pas grave|괜찮아요, 별일 아니에요
+a|fâché|화난
+v|se reposer|쉬다
+n|quartier|동네|m
+p|en espèces|현금으로
+v|essayer|입어 보다, 해 보다
+n|clé|열쇠|f
+p|tant pis|할 수 없지, 아쉽지만 됐어
+a|épicé|매운, 양념이 강한
+p|passer un bon moment|즐거운 시간을 보내다
+i|avoir un petit creux|출출하다
+## B1
+i|donner un coup de main|도와주다, 거들어 주다
+v|s'entendre|사이좋게 지내다
+n|ambiance|분위기|f
+a|déçu|실망한
+i|en avoir marre|지긋지긋하다, 질리다
+n|loyer|집세, 월세|m
+v|déménager|이사하다
+p|faire connaissance|서로 알게 되다, 인사를 나누다
+n|habitude|습관|f
+r|franchement|솔직히
+a|gêné|난처한, 쑥스러운
+v|partager|나누다, 함께 쓰다
+p|ça m'est égal|난 상관없어
+n|colocataire|룸메이트, 하우스메이트|m
+v|se débrouiller|알아서 해내다
+a|bavard|수다스러운
+i|poser un lapin|바람맞히다
+n|réduction|할인|f
+p|faire exprès|일부러 그러다
+v|ranger|정리하다, 치우다
+n|dispute|말다툼|f
+a|jaloux|질투하는, 샘내는
+p|faire confiance à|~을 믿다, 신뢰하다
+v|regretter|후회하다, 아쉬워하다
+p|avoir honte|부끄럽다, 창피하다
+v|tutoyer|말을 놓다, tu로 부르다
+i|faire la grasse matinée|늦잠을 자다
+a|têtu|고집 센
+n|caractère|성격|m
+p|prendre des nouvelles de|~의 안부를 묻다
+## B2
+n|malentendu|오해|m
+p|en vouloir à|~에게 화가 나 있다, ~을 원망하다
+v|se réconcilier|화해하다
+a|susceptible|예민한, 잘 삐치는
+i|avoir la flemme|귀찮다, 하기 싫다
+n|corvée|귀찮은 일, 하기 싫은 집안일|f
+i|faire la tête|토라지다, 삐치다
+v|se confier|속마음을 털어놓다
+n|entourage|주변 사람들, 측근|m
+a|chaleureux|따뜻한, 정다운
+p|à contrecœur|마지못해
+v|râler|투덜거리다
+a|épanoui|삶이 충만하고 행복한
+i|mettre les pieds dans le plat|눈치 없이 곤란한 말을 꺼내다
+n|complicité|서로 마음이 잘 통함|f
+v|rompre|헤어지다, 관계를 끊다
+p|prendre sur soi|꾹 참다, 자제하다
+n|caprice|변덕, 생떼|m
+v|froisser|기분을 상하게 하다
+i|avoir le cafard|우울하다, 울적하다
+a|maladroit|서투른, 어설픈
+n|gaspillage|낭비|m
+v|mijoter|약한 불에 뭉근히 끓이다
+i|passer l'éponge|(잘못을) 없던 일로 해 주다
+p|avoir un faible pour|~에 약하다, ~을 유난히 좋아하다
+a|douillet|포근한, 아늑한
+v|culpabiliser|죄책감을 느끼다
+n|ragot|뒷말, 험담|m
+i|se mettre en quatre|온 힘을 다해 애쓰다
+a|radin|인색한, 짠돌이인

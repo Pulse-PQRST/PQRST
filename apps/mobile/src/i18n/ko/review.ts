@@ -10,11 +10,12 @@ export const review = {
   emptyCaption: '문장이나 스크린샷을 공유하면\n여기에서 확인할 수 있어요.',
   swipeHint: '왼쪽으로 밀어서 삭제',
 
-  /** 항목 오른쪽 상태 칩 — 저장됨은 t.common.saved */
+  /** 항목 오른쪽 상태 칩 */
   status: {
     analyzing: '분석 중…',
     failed: '실패',
     pending: '고르기',
+    saved: '저장됨',
   },
 
   /** 원문이 없고 이미지만 있을 때 원문 줄 */

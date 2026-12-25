@@ -1,0 +1,125 @@
+# 영어 여행 덱. 형식: 품사|표현|뜻  (품사 n 명사 v 동사 a 형용사 r 부사 c 접속사 p 어구 i 숙어)
+## A1
+n|airport|공항
+p|excuse me|실례합니다
+v|stay|머무르다, 묵다
+n|passport|여권
+p|go straight|곧장 가다
+a|far|먼
+n|trip|여행
+v|visit|방문하다
+p|take a picture|사진을 찍다
+n|subway|지하철
+a|famous|유명한
+v|leave|떠나다, 출발하다
+p|get on|(버스·기차 등에) 타다
+n|map|지도
+v|order|주문하다
+p|how long|얼마나 오래
+a|beautiful|아름다운
+n|beach|해변
+p|turn left|왼쪽으로 돌다
+v|fly|비행기를 타고 가다
+n|museum|박물관
+a|closed|문을 닫은
+p|get off|(버스·기차 등에서) 내리다
+v|pay|(돈을) 내다
+n|suitcase|여행 가방
+p|next to|~ 옆에
+a|free|무료의
+v|swim|수영하다
+p|on foot|걸어서
+n|seat|자리, 좌석
+## A2
+p|check in|(호텔·공항에서) 체크인하다
+n|reservation|예약
+v|pack|(짐을) 싸다
+a|delayed|지연된
+p|get lost|길을 잃다
+n|souvenir|기념품
+v|miss|(기차·비행기를) 놓치다
+p|ask for directions|길을 묻다
+a|local|현지의, 지역의
+n|boarding pass|탑승권
+r|abroad|해외로, 해외에서
+p|take off|이륙하다
+v|rent|(돈을 내고) 빌리다
+n|platform|승강장
+p|go sightseeing|관광하러 가다
+a|foreign|외국의
+v|transfer|갈아타다
+n|view|전망, 경치
+p|get to|~에 도착하다, ~까지 가다
+n|passenger|승객
+a|round-trip|왕복의
+p|pay in cash|현금으로 내다
+v|exchange|환전하다, 교환하다
+r|downtown|시내로, 시내에
+n|entrance|입구
+p|around the corner|모퉁이를 돌면 바로, 아주 가까이에
+a|traditional|전통적인
+v|land|착륙하다
+p|be allowed to|~해도 되다
+n|tap water|수돗물
+## B1
+n|destination|목적지
+p|get stuck in traffic|교통 체증에 갇히다
+p|fully booked|예약이 꽉 찬
+v|explore|탐험하다, 둘러보다
+n|accommodation|숙소
+a|scenic|경치가 좋은
+p|go through security|보안 검색을 통과하다
+n|layover|(비행기) 경유 대기 시간
+v|declare|(세관에) 신고하다
+p|break down|고장 나다
+a|valid|유효한
+r|nearby|근처에
+p|split the bill|(식사비 등을) 나눠서 내다
+n|jet lag|시차로 인한 피로
+v|wander|이리저리 돌아다니다
+i|hit the road|길을 나서다, 출발하다
+a|steep|가파른
+n|currency|통화, 화폐
+p|in time for|~에 늦지 않게
+v|hike|하이킹하다, 등산하다
+a|carsick|차멀미를 하는
+p|head for|~로 향하다
+n|aisle seat|통로 쪽 좌석
+p|pull over|(차를) 길가에 대다
+a|touristy|관광객이 많은, 관광지 티가 나는
+n|lost and found|분실물 보관소
+p|fill up|(기름을) 가득 채우다
+v|upgrade|(좌석·객실 등급을) 올려 주다
+p|well worth|~할 가치가 충분한
+i|travel light|짐을 가볍게 하고 여행하다
+## B2
+n|itinerary|여행 일정표
+i|off the beaten path|사람들의 발길이 잘 닿지 않는
+a|stranded|발이 묶인, 오도 가도 못하는
+v|haggle|(값을) 흥정하다
+n|hospitality|환대
+p|soak up|(분위기·햇볕을) 만끽하다
+a|picturesque|그림처럼 아름다운
+n|turbulence|난기류
+p|be bound for|~행이다
+v|overcharge|바가지를 씌우다
+r|en route|가는 도중에
+i|play it by ear|상황을 봐 가며 정하다
+n|detour|우회로
+a|secluded|외딴, 한적한
+p|immerse oneself in|~에 푹 빠져들다
+v|confiscate|압수하다
+n|delicacy|별미, 진미
+i|live out of a suitcase|짐도 못 풀고 떠돌아다니며 지내다
+a|rugged|(지형이) 험한, 바위투성이의
+p|get away from it all|일상에서 벗어나 쉬다
+n|outskirts|(도시의) 변두리, 외곽
+v|venture|(위험하거나 낯선 곳으로) 과감히 가다
+i|tourist trap|관광객에게 바가지를 씌우는 곳
+a|exotic|이국적인
+p|set foot in|~에 발을 들여놓다
+n|surcharge|추가 요금
+i|on a shoestring|아주 적은 돈으로
+a|pristine|자연 그대로의, 훼손되지 않은
+p|be steeped in|(역사·전통이) 깊이 배어 있다
+v|disembark|(배·비행기에서) 내리다

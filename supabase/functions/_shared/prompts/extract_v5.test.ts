@@ -1,7 +1,7 @@
-// 추출 출력 검사(extract_v4 cleanOutput): 개수 제한, 중복, 추천·쉬운 단어, ja·zh 읽기
+// 추출 출력 검사(extract_v5 cleanOutput): 개수 제한, 중복, 추천·쉬운 단어, ja·zh 읽기
 //   deno test --config capture/deno.json _shared/
 import { deepStrictEqual as assertEquals, ok as assert } from "node:assert";
-import { cleanOutput, MAX_CANDIDATES } from "./extract_v4.ts";
+import { buildSystem, cleanOutput, MAX_CANDIDATES, SUPPORTED_LANGS } from "./extract_v5.ts";
 
 Deno.test("cleanOutput caps to MAX_CANDIDATES (20), dedupes by base form, never recommended+easy", () => {
   const many = Array.from({ length: 30 }, (_, i) => ({
@@ -139,4 +139,55 @@ Deno.test("cleanOutput: lone word input — no contexts, context_id '' → no se
   assertEquals(out.candidates[0].expression, "sycophantic");
   assertEquals(out.candidates[0].context_sentence, null);
   assertEquals(out.warnings, []);
+});
+
+Deno.test("fr: supported language — noun keeps gender, article, plural; reading null; L'eau → l'eau", () => {
+  assertEquals([...SUPPORTED_LANGS], ["en", "es", "fr", "ja", "zh"]);
+  const grammar = { gender: "f", article: "l'", plural: "eaux" };
+  const out = cleanOutput(
+    {
+      language: "fr",
+      source_text: "L'eau est froide.",
+      contexts: [{ id: "c1", text: "L'eau est froide.", translation: "물이 차갑다.", is_truncated: false }],
+      candidates: ["Eau", "L'eau de vie"].map((expression) => ({
+        context_id: "c1",
+        expression,
+        proper_noun: false,
+        base_form: null,
+        kind: "word",
+        pos: "noun",
+        recommended: true,
+        is_easy: false,
+        senses: [{
+          meaning: "물",
+          reading: "o",
+          cefr: "A1",
+          grammar: { ...grammar, verb_class: null, adj_class: null, measure_word: null },
+          tip: null,
+          in_context: true,
+          matched_sense_id: null,
+        }],
+      })),
+    },
+    new Map(),
+    "en",
+  );
+  assertEquals(out.language, "fr");
+  assertEquals(out.warnings, []);
+  assertEquals(out.candidates.map((c) => c.expression), ["eau", "l'eau de vie"]);
+  assertEquals(out.candidates[0].senses[0].grammar, grammar);
+  assertEquals(out.candidates[0].senses[0].reading, null);
+});
+
+Deno.test("prompt lists every supported language", () => {
+  const system = buildSystem({
+    targetLang: "fr",
+    nativeLang: "ko",
+    levels: { fr: "A2" },
+    text: "x",
+    hasImage: false,
+    existing: [],
+  });
+  assert(system.includes(`(${SUPPORTED_LANGS.join(", ")})`));
+  assert(system.includes("French (fr) at CEFR A2"));
 });

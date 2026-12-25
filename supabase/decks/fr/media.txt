@@ -1,0 +1,125 @@
+# 프랑스어 미디어 덱. 형식: 품사|표현|뜻|성(명사만 m·f)|관사(자동 규칙과 다를 때만)
+## A1
+n|film|영화|m
+v|regarder|보다, 시청하다
+p|à la télé|텔레비전에서
+n|chanson|노래|f
+a|célèbre|유명한
+v|écouter|듣다
+n|histoire|이야기|f
+p|tout le monde|모두, 모든 사람
+v|chanter|노래하다
+n|photo|사진|f
+a|préféré|가장 좋아하는
+p|c'est parti|자, 시작하자
+n|acteur|배우|m
+v|jouer|연기하다, 연주하다
+a|triste|슬픈
+p|à la fin|마지막에, 끝에
+n|journal|신문, 뉴스|m
+v|adorer|아주 좋아하다
+n|amour|사랑|m
+p|au secours|살려 주세요
+a|intéressant|흥미로운
+v|voir|보다, 보이다
+n|voix|목소리|f
+r|vraiment|정말로
+p|bonne chance|행운을 빌어요
+n|héros|주인공, 영웅|m|le
+v|danser|춤추다
+a|jeune|젊은, 어린
+n|portable|휴대폰|m
+p|pas mal|꽤 괜찮은
+## A2
+n|émission|방송 프로그램|f
+v|raconter|이야기하다, 들려주다
+p|en direct|생방송으로
+n|scène|장면, 무대|f
+a|génial|굉장한, 최고인
+p|tomber amoureux|사랑에 빠지다
+v|télécharger|내려받다
+n|chaîne|채널|f
+p|en ligne|온라인으로
+a|ennuyeux|지루한
+n|épisode|(드라마) 회, 에피소드|m
+v|pleurer|울다
+p|faire peur à|~을 무섭게 하다
+n|personnage|등장인물|m
+v|s'abonner|구독하다
+n|sous-titre|자막|m
+p|tout à coup|갑자기
+a|bizarre|이상한
+v|publier|게시하다, 출판하다
+n|publicité|광고|f
+p|à suivre|다음 회에 계속
+v|gagner|이기다, (상을) 타다
+n|écran|화면|m
+p|ça y est|드디어 됐다, 다 됐다
+p|il était une fois|옛날 옛적에
+v|allumer|켜다
+n|nouvelle|소식, 뉴스|f
+a|faux|가짜의, 거짓의
+n|réseau social|소셜 미디어, SNS|m
+v|cacher|숨기다
+## B1
+n|actualité|시사, 최신 소식|f
+v|diffuser|방송하다, 퍼뜨리다
+p|à la une|1면에, 톱뉴스로
+a|émouvant|감동적인
+n|enquête|수사, 조사|f
+i|laisser tomber|그만두다, 포기하다
+v|avouer|자백하다, 털어놓다
+n|intrigue|줄거리|f
+p|d'après|~에 따르면
+a|coupable|죄를 지은, 유죄의
+n|rumeur|소문|f
+v|enregistrer|녹음하다, 녹화하다
+p|faire semblant de|~하는 척하다
+n|bande-annonce|예고편|f
+v|soupçonner|의심하다
+r|apparemment|보아하니, 듣자 하니
+p|n'importe quoi|말도 안 되는 소리, 아무거나
+n|réalisateur|영화감독|m
+v|trahir|배신하다
+p|tiré d'une histoire vraie|실화를 바탕으로 한
+n|hausse|상승, 인상|f|la
+a|captivant|마음을 사로잡는
+v|commenter|댓글을 달다, 해설하다
+n|grève|파업|f
+i|avoir la chair de poule|소름이 돋다
+n|tube|히트곡|m
+v|menacer|위협하다, 협박하다
+p|faire le buzz|(온라인에서) 화제가 되다
+n|incendie|화재|m
+p|mettre fin à|~을 끝내다
+## B2
+n|polémique|논란, 논쟁|f
+v|dévoiler|공개하다, 밝히다
+i|crever l'écran|화면에서 존재감이 압도적이다
+n|rebondissement|반전, 새로운 전개|m
+a|poignant|가슴을 저미는
+p|à l'affiche|상영 중인, 공연 중인
+v|démentir|부인하다, 사실이 아니라고 하다
+n|désinformation|허위 정보 유포|f
+i|faire couler beaucoup d'encre|언론에 크게 오르내리다
+a|haletant|숨 막히게 긴박한
+v|dénoncer|고발하다, 비판하다
+n|dénouement|결말, 대단원|m
+p|mettre en scène|연출하다
+n|fuite|(정보, 기밀의) 유출|f
+v|censurer|검열하다
+i|vendre la mèche|비밀을 누설하다
+a|truqué|조작된
+n|internaute|네티즌|m
+i|tirer les ficelles|뒤에서 조종하다
+v|fredonner|흥얼거리다
+n|parti pris|편향, 편견|m
+p|porter plainte|고소하다, 신고하다
+a|entraînant|흥겨운, 신나는
+n|refrain|후렴|m
+p|en boucle|반복해서 계속
+n|garde à vue|(경찰의) 유치, 구금|f
+i|jeter de l'huile sur le feu|불난 집에 부채질하다
+v|s'insurger|거세게 반발하다
+n|navet|졸작, 형편없는 영화|m
+p|en exclusivité|독점으로

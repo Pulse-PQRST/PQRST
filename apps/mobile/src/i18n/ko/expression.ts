@@ -10,7 +10,7 @@ export const expression = {
   /** 9-3 상세 */
   detail: {
     deleteTitle: '이 표현을 삭제할까요?',
-    deleteMessage: '저장한 뜻과 문맥, 퀴즈 기록이 함께 사라지고 되돌릴 수 없어요.',
+    deleteMessage: '저장한 뜻과 문맥, 학습 기록이 함께 사라지고 되돌릴 수 없어요.',
     /** 학습 기록 칸 — 값 `3회` + 이름 '저장 횟수' */
     savedTimes: (n: number) => `${n}회`,
     savedLabel: '저장 횟수',

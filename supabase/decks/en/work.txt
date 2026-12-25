@@ -1,0 +1,125 @@
+# 영어 업무·학업 덱. 형식: 품사|표현|뜻  (품사 n 명사 v 동사 a 형용사 r 부사 c 접속사 p 어구 i 숙어)
+## A1
+n|homework|숙제
+v|study|공부하다
+p|ask a question|질문하다
+a|easy|쉬운
+n|office|사무실
+p|go to work|출근하다
+v|finish|끝내다
+n|class|수업
+a|difficult|어려운
+p|be late for|~에 늦다
+v|read|읽다
+n|company|회사
+r|again|다시
+p|write down|적어 두다
+n|classmate|반 친구
+v|start|시작하다
+a|important|중요한
+p|take a test|시험을 보다
+n|library|도서관
+v|understand|이해하다
+p|work for|~에서 일하다
+n|answer|답
+v|teach|가르치다
+r|hard|열심히
+p|raise one's hand|손을 들다
+v|send|보내다
+a|new|새로운
+n|desk|책상
+p|get a job|취직하다
+v|practice|연습하다
+## A2
+n|meeting|회의
+v|prepare|준비하다
+p|take notes|필기하다, 메모하다
+a|absent|결석한
+n|presentation|발표
+p|take a day off|하루 쉬다, 하루 휴가를 내다
+v|attend|참석하다, (학교에) 다니다
+n|coworker|직장 동료
+p|work on|~을 작업하다, ~에 공을 들이다
+a|correct|맞는, 정확한
+v|graduate|졸업하다
+n|grade|성적
+p|make a mistake|실수하다
+r|carefully|주의 깊게
+v|pass|합격하다
+p|sign up for|~을 신청하다, ~에 등록하다
+n|schedule|일정
+a|part-time|시간제의, 아르바이트의
+p|look up|(사전·인터넷에서) 찾아보다
+v|memorize|외우다
+n|salary|급여
+p|do one's best|최선을 다하다
+a|strict|엄격한
+v|repeat|되풀이하다, 다시 말하다
+p|work overtime|야근하다, 초과 근무를 하다
+n|semester|학기
+p|major in|~을 전공하다
+r|online|온라인으로
+v|fail|(시험에) 떨어지다, 실패하다
+p|hand out|나눠 주다
+## B1
+p|get back to|~에게 나중에 다시 연락하다
+n|assignment|과제
+v|summarize|요약하다
+a|urgent|긴급한
+p|meet the deadline|마감을 지키다
+n|agenda|회의 안건
+p|go over|~을 검토하다
+v|interrupt|(말·일을) 방해하다, 끊다
+a|productive|생산적인
+p|call in sick|전화로 병가를 내다
+n|workload|업무량
+r|efficiently|효율적으로
+p|keep up with|~에 뒤처지지 않고 따라가다
+n|resume|이력서
+v|clarify|명확하게 하다
+i|call it a day|그날 일을 끝내다
+a|stressful|스트레스가 많은
+n|feedback|피드백, 의견
+p|take part in|~에 참여하다
+v|motivate|동기를 부여하다
+p|fall behind|뒤처지다, 밀리다
+a|flexible|유연한, 융통성 있는
+n|scholarship|장학금
+p|point out|지적하다
+v|concentrate|집중하다
+p|get promoted|승진하다
+a|required|필수의
+n|tuition|등록금, 수업료
+i|pull an all-nighter|(공부·일로) 밤을 새우다
+p|as soon as possible|가능한 한 빨리
+## B2
+p|follow up on|~에 대해 후속 조치를 하다
+v|prioritize|우선순위를 정하다, 우선시하다
+a|concise|간결한
+i|touch base|잠깐 연락해 상황을 공유하다
+n|milestone|중요한 단계, 이정표
+r|proactively|먼저 나서서, 주도적으로
+p|wrap up|마무리하다
+v|delegate|(업무를) 위임하다
+n|bottleneck|병목, 일이 막히는 지점
+a|feasible|실현 가능한
+i|learn the ropes|일의 요령을 익히다
+v|cite|인용하다
+p|on short notice|갑작스러운 통보에도, 촉박하게
+n|plagiarism|표절
+a|tedious|지루한, 지겨운
+p|bring up|(화제를) 꺼내다
+v|collaborate|협력하다
+i|go the extra mile|기대 이상으로 애쓰다
+n|hypothesis|가설
+p|elaborate on|~에 대해 자세히 설명하다
+a|hands-on|직접 해 보는, 실무 중심의
+i|get down to business|본론으로 들어가다
+n|dissertation|학위 논문
+p|take the initiative|솔선해서 나서다
+v|paraphrase|다른 말로 바꾸어 표현하다
+i|back to the drawing board|처음부터 다시
+n|burnout|번아웃, 극도의 피로
+p|fall through|(계획·거래가) 무산되다
+a|competent|유능한
+i|the bottom line|핵심, 가장 중요한 점

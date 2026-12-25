@@ -1,0 +1,7645 @@
+[
+ {
+  "level": "A1",
+  "expression": "prénom",
+  "sentences": [
+   {
+    "sentence": "Écrivez votre nom et votre ___.",
+    "answer": "prénom",
+    "accepted_answers": [
+     "prénom"
+    ],
+    "translation": "성과 이름을 쓰세요."
+   },
+   {
+    "sentence": "Mon ___ est Léa, mon nom est Petit.",
+    "answer": "prénom",
+    "accepted_answers": [
+     "prénom"
+    ],
+    "translation": "제 이름은 레아이고, 성은 프티예요."
+   },
+   {
+    "sentence": "Son ___, c'est Anna ou Emma ?",
+    "answer": "prénom",
+    "accepted_answers": [
+     "prénom",
+     "nom"
+    ],
+    "translation": "그 애 이름이 안나야, 에마야?"
+   },
+   {
+    "sentence": "Mettez le ___ avant le nom de famille.",
+    "answer": "prénom",
+    "accepted_answers": [
+     "prénom"
+    ],
+    "translation": "성 앞에 이름을 쓰세요."
+   },
+   {
+    "sentence": "Le professeur connaît tous nos ___.",
+    "answer": "prénoms",
+    "accepted_answers": [
+     "prénoms",
+     "noms"
+    ],
+    "translation": "선생님은 우리 이름을 다 아세요."
+   },
+   {
+    "sentence": "\"Camille\" est un ___ de fille ?",
+    "answer": "prénom",
+    "accepted_answers": [
+     "prénom",
+     "nom"
+    ],
+    "translation": "'카미유'는 여자 이름이에요?"
+   }
+  ],
+  "compose": {
+   "prompt": "새로 만난 반 친구에게 여동생의 이름을 묻는 상황입니다. 'prénom'을 넣어 한 문장을 써 보세요.",
+   "model_answer": "Quel est le prénom de ta petite sœur ?"
+  }
+ },
+ {
+  "level": "A1",
+  "expression": "il faut",
+  "sentences": [
+   {
+    "sentence": "Pour l'examen, ___ un stylo noir.",
+    "answer": "il faut",
+    "accepted_answers": [
+     "il faut"
+    ],
+    "translation": "시험에는 검은색 펜이 필요해요."
+   },
+   {
+    "sentence": "___ deux photos pour la carte d'étudiant.",
+    "answer": "Il faut",
+    "accepted_answers": [
+     "Il faut"
+    ],
+    "translation": "학생증을 만들려면 사진 두 장이 필요해요."
+   },
+   {
+    "sentence": "Qu'est-ce qu'___ apporter ?",
+    "answer": "il faut",
+    "accepted_answers": [
+     "il faut",
+     "on doit"
+    ],
+    "translation": "뭘 가져와야 해요?"
+   },
+   {
+    "sentence": "Avant un examen, ___ bien dormir.",
+    "answer": "il faut",
+    "accepted_answers": [
+     "il faut",
+     "on doit",
+     "vous devez",
+     "tu dois"
+    ],
+    "translation": "시험 전에는 잘 자야 해요."
+   },
+   {
+    "sentence": "Pour ce gâteau, ___ trois œufs.",
+    "answer": "il faut",
+    "accepted_answers": [
+     "il faut"
+    ],
+    "translation": "이 케이크에는 달걀 세 개가 필요해요."
+   },
+   {
+    "sentence": "___ remplir cette fiche en français.",
+    "answer": "Il faut",
+    "accepted_answers": [
+     "Il faut",
+     "On doit",
+     "Vous devez",
+     "Tu dois"
+    ],
+    "translation": "이 양식은 프랑스어로 작성해야 해요."
+   }
+  ],
+  "compose": {
+   "prompt": "친구에게 수영장에 갈 때 필요한 물건을 알려 주는 상황입니다. 'il faut'를 넣어 한 문장을 써 보세요.",
+   "model_answer": "Pour la piscine, il faut un bonnet."
+  }
+ },
+ {
+  "level": "A1",
+  "expression": "adresse",
+  "sentences": [
+   {
+    "sentence": "Quelle est l'___ de l'école ?",
+    "answer": "adresse",
+    "accepted_answers": [
+     "adresse"
+    ],
+    "translation": "학교 주소가 어떻게 돼요?"
+   },
+   {
+    "sentence": "Écrivez votre ___ sur l'enveloppe.",
+    "answer": "adresse",
+    "accepted_answers": [
+     "adresse"
+    ],
+    "translation": "봉투에 주소를 쓰세요."
+   },
+   {
+    "sentence": "Voici l'___ du restaurant pour samedi.",
+    "answer": "adresse",
+    "accepted_answers": [
+     "adresse"
+    ],
+    "translation": "이건 토요일에 갈 식당 주소예요."
+   },
+   {
+    "sentence": "Mon ___ ? C'est 12, rue des Fleurs.",
+    "answer": "adresse",
+    "accepted_answers": [
+     "adresse"
+    ],
+    "translation": "제 주소요? 플뢰르가 12번지예요."
+   },
+   {
+    "sentence": "Tu as l'___ mail de Marc ?",
+    "answer": "adresse",
+    "accepted_answers": [
+     "adresse"
+    ],
+    "translation": "마르크 이메일 주소 있어?"
+   },
+   {
+    "sentence": "Nous avons une nouvelle ___ à Lyon.",
+    "answer": "adresse",
+    "accepted_answers": [
+     "adresse"
+    ],
+    "translation": "저희는 리옹에 새 주소가 생겼어요."
+   }
+  ],
+  "compose": {
+   "prompt": "친구를 집에 초대하면서 주소를 메시지로 보내겠다고 하는 상황입니다. 'adresse'를 넣어 한 문장을 써 보세요.",
+   "model_answer": "Je t'envoie mon adresse par message."
+  }
+ },
+ {
+  "level": "A1",
+  "expression": "rencontrer",
+  "sentences": [
+   {
+    "sentence": "Je voudrais ___ de nouveaux amis.",
+    "answer": "rencontrer",
+    "accepted_answers": [
+     "rencontrer"
+    ],
+    "translation": "새 친구들을 만나고 싶어요."
+   },
+   {
+    "sentence": "J'ai ___ Paul dans le train.",
+    "answer": "rencontré",
+    "accepted_answers": [
+     "rencontré",
+     "croisé"
+    ],
+    "translation": "저는 기차에서 폴을 우연히 만났어요."
+   },
+   {
+    "sentence": "Où avez-vous ___ votre mari ?",
+    "answer": "rencontré",
+    "accepted_answers": [
+     "rencontré",
+     "connu"
+    ],
+    "translation": "남편분을 어디서 만나셨어요?"
+   },
+   {
+    "sentence": "Vous allez ___ le directeur demain.",
+    "answer": "rencontrer",
+    "accepted_answers": [
+     "rencontrer",
+     "voir"
+    ],
+    "translation": "내일 교장 선생님을 만나실 거예요."
+   },
+   {
+    "sentence": "En voyage, on ___ beaucoup de gens.",
+    "answer": "rencontre",
+    "accepted_answers": [
+     "rencontre",
+     "croise"
+    ],
+    "translation": "여행을 하면 많은 사람을 만나요."
+   },
+   {
+    "sentence": "Les deux chanteurs se sont ___ à Paris.",
+    "answer": "rencontrés",
+    "accepted_answers": [
+     "rencontrés",
+     "connus"
+    ],
+    "translation": "두 가수는 파리에서 처음 만났어요."
+   }
+  ],
+  "compose": {
+   "prompt": "엽서에 여행지에서 친절한 사람들을 만났다고 쓰는 상황입니다. 'rencontrer'를 넣어 한 문장을 써 보세요.",
+   "model_answer": "J'ai rencontré des gens très gentils ici."
+  }
+ },
+ {
+  "level": "A1",
+  "expression": "parce que",
+  "sentences": [
+   {
+    "sentence": "Elle pleure ___ son chat est malade.",
+    "answer": "parce que",
+    "accepted_answers": [
+     "parce que",
+     "car"
+    ],
+    "translation": "고양이가 아파서 그녀가 울어요."
+   },
+   {
+    "sentence": "Pourquoi tu ris ? ___ c'est drôle !",
+    "answer": "Parce que",
+    "accepted_answers": [
+     "Parce que"
+    ],
+    "translation": "왜 웃어? 웃기니까!"
+   },
+   {
+    "sentence": "J'aime l'été ___ la mer est chaude.",
+    "answer": "parce que",
+    "accepted_answers": [
+     "parce que",
+     "car"
+    ],
+    "translation": "바다가 따뜻해서 여름을 좋아해요."
+   },
+   {
+    "sentence": "Le magasin est fermé ___ c'est dimanche.",
+    "answer": "parce que",
+    "accepted_answers": [
+     "parce que",
+     "car",
+     "puisque"
+    ],
+    "translation": "일요일이라서 가게가 문을 닫았어요."
+   },
+   {
+    "sentence": "Je t'aide ___ tu es mon ami.",
+    "answer": "parce que",
+    "accepted_answers": [
+     "parce que",
+     "car",
+     "puisque"
+    ],
+    "translation": "네가 내 친구니까 도와주는 거야."
+   },
+   {
+    "sentence": "J'apprends le français ___ j'habite ici.",
+    "answer": "parce que",
+    "accepted_answers": [
+     "parce que",
+     "car"
+    ],
+    "translation": "저는 여기 살아서 프랑스어를 배워요."
+   }
+  ],
+  "compose": {
+   "prompt": "친구의 생일 파티에 왜 못 가는지 설명하는 상황입니다. 'parce que'를 넣어 한 문장을 써 보세요.",
+   "model_answer": "Je ne peux pas venir parce que je travaille samedi."
+  }
+ },
+ {
+  "level": "A1",
+  "expression": "en face de",
+  "sentences": [
+   {
+    "sentence": "La banque est ___ la gare.",
+    "answer": "en face de",
+    "accepted_answers": [
+     "en face de",
+     "face à"
+    ],
+    "translation": "은행은 역 맞은편에 있어요."
+   },
+   {
+    "sentence": "Rendez-vous ___ cinéma à midi !",
+    "answer": "en face du",
+    "accepted_answers": [
+     "en face du",
+     "face au"
+    ],
+    "translation": "열두 시에 영화관 맞은편에서 만나요!"
+   },
+   {
+    "sentence": "Qui est assis ___ toi ?",
+    "answer": "en face de",
+    "accepted_answers": [
+     "en face de",
+     "face à"
+    ],
+    "translation": "네 맞은편에 누가 앉아 있어?"
+   },
+   {
+    "sentence": "Les toilettes sont ___ ascenseurs.",
+    "answer": "en face des",
+    "accepted_answers": [
+     "en face des",
+     "face aux"
+    ],
+    "translation": "화장실은 엘리베이터 맞은편에 있어요."
+   },
+   {
+    "sentence": "Attends-moi ___ la pharmacie !",
+    "answer": "en face de",
+    "accepted_answers": [
+     "en face de",
+     "face à"
+    ],
+    "translation": "약국 맞은편에서 나를 기다려!"
+   },
+   {
+    "sentence": "J'habite ___ l'école de ma fille.",
+    "answer": "en face de",
+    "accepted_answers": [
+     "en face de",
+     "face à"
+    ],
+    "translation": "저는 딸 학교 맞은편에 살아요."
+   }
+  ],
+  "compose": {
+   "prompt": "길을 묻는 관광객에게 우체국 위치를 알려 주는 상황입니다. 'en face de'를 넣어 한 문장을 써 보세요.",
+   "model_answer": "La poste est en face de la mairie."
+  }
+ },
+ {
+  "level": "A1",
+  "expression": "sortir",
+  "sentences": [
+   {
+    "sentence": "Je ne peux pas ___ ce soir.",
+    "answer": "sortir",
+    "accepted_answers": [
+     "sortir"
+    ],
+    "translation": "저는 오늘 저녁에 못 나가요."
+   },
+   {
+    "sentence": "Ne ___ pas sans ton manteau !",
+    "answer": "sors",
+    "accepted_answers": [
+     "sors",
+     "pars"
+    ],
+    "translation": "외투 없이 나가지 마!"
+   },
+   {
+    "sentence": "Le samedi, nous ___ avec des amis.",
+    "answer": "sortons",
+    "accepted_answers": [
+     "sortons"
+    ],
+    "translation": "토요일이면 우리는 친구들과 놀러 나가요."
+   },
+   {
+    "sentence": "Les enfants ___ de l'école à quatre heures.",
+    "answer": "sortent",
+    "accepted_answers": [
+     "sortent"
+    ],
+    "translation": "아이들은 네 시에 학교에서 나와요."
+   },
+   {
+    "sentence": "___ par la porte de gauche.",
+    "answer": "Sortez",
+    "accepted_answers": [
+     "Sortez"
+    ],
+    "translation": "왼쪽 문으로 나가세요."
+   },
+   {
+    "sentence": "Léa est ___ il y a dix minutes.",
+    "answer": "sortie",
+    "accepted_answers": [
+     "sortie",
+     "partie"
+    ],
+    "translation": "레아는 10분 전에 나갔어요."
+   }
+  ],
+  "compose": {
+   "prompt": "비가 그친 뒤 친구에게 밖에 나가자고 하는 상황입니다. 'sortir'를 넣어 한 문장을 써 보세요.",
+   "model_answer": "Il ne pleut plus, on peut sortir !"
+  }
+ },
+ {
+  "level": "A1",
+  "expression": "date de naissance",
+  "sentences": [
+   {
+    "sentence": "Quelle est votre ___ ?",
+    "answer": "date de naissance",
+    "accepted_answers": [
+     "date de naissance"
+    ],
+    "translation": "생년월일이 어떻게 되세요?"
+   },
+   {
+    "sentence": "Ma ___ ? Le 3 mai 2001.",
+    "answer": "date de naissance",
+    "accepted_answers": [
+     "date de naissance"
+    ],
+    "translation": "제 생년월일요? 2001년 5월 3일이에요."
+   },
+   {
+    "sentence": "Notez bien votre ___ ici.",
+    "answer": "date de naissance",
+    "accepted_answers": [
+     "date de naissance"
+    ],
+    "translation": "여기에 생년월일을 정확히 쓰세요."
+   },
+   {
+    "sentence": "La ___ est sur le passeport.",
+    "answer": "date de naissance",
+    "accepted_answers": [
+     "date de naissance"
+    ],
+    "translation": "생년월일은 여권에 있어요."
+   },
+   {
+    "sentence": "Donnez-moi la ___ de l'enfant.",
+    "answer": "date de naissance",
+    "accepted_answers": [
+     "date de naissance"
+    ],
+    "translation": "아이의 생년월일을 알려 주세요."
+   },
+   {
+    "sentence": "Cette ___ n'est pas correcte.",
+    "answer": "date de naissance",
+    "accepted_answers": [
+     "date de naissance"
+    ],
+    "translation": "이 생년월일은 맞지 않아요."
+   }
+  ],
+  "compose": {
+   "prompt": "등록 양식을 쓰다가 생년월일을 어디에 적는지 묻는 상황입니다. 'date de naissance'를 넣어 한 문장을 써 보세요.",
+   "model_answer": "Où est-ce que j'écris ma date de naissance ?"
+  }
+ },
+ {
+  "level": "A1",
+  "expression": "il fait beau",
+  "sentences": [
+   {
+    "sentence": "___ aujourd'hui, mais un peu froid.",
+    "answer": "Il fait beau",
+    "accepted_answers": [
+     "Il fait beau"
+    ],
+    "translation": "오늘은 날씨가 좋지만 조금 추워요."
+   },
+   {
+    "sentence": "Est-ce qu'___ chez vous ?",
+    "answer": "il fait beau",
+    "accepted_answers": [
+     "il fait beau"
+    ],
+    "translation": "거기는 날씨가 좋아요?"
+   },
+   {
+    "sentence": "Quand ___, nous mangeons dehors.",
+    "answer": "il fait beau",
+    "accepted_answers": [
+     "il fait beau"
+    ],
+    "translation": "날씨가 좋으면 우리는 밖에서 먹어요."
+   },
+   {
+    "sentence": "À Nice, ___ toute l'année.",
+    "answer": "il fait beau",
+    "accepted_answers": [
+     "il fait beau"
+    ],
+    "translation": "니스는 일 년 내내 날씨가 좋아요."
+   },
+   {
+    "sentence": "Demain, ___ partout en France.",
+    "answer": "il va faire beau",
+    "accepted_answers": [
+     "il va faire beau",
+     "il fera beau",
+     "il fait beau"
+    ],
+    "translation": "내일은 프랑스 전역의 날씨가 좋겠습니다."
+   },
+   {
+    "sentence": "___ pendant toutes nos vacances.",
+    "answer": "Il a fait beau",
+    "accepted_answers": [
+     "Il a fait beau",
+     "Il faisait beau"
+    ],
+    "translation": "우리 휴가 내내 날씨가 좋았어요."
+   }
+  ],
+  "compose": {
+   "prompt": "휴가지에서 엽서를 쓰며 날씨를 전하는 상황입니다. 'il fait beau'를 넣어 한 문장을 써 보세요.",
+   "model_answer": "Il fait beau et la mer est bleue."
+  }
+ },
+ {
+  "level": "A1",
+  "expression": "prochain",
+  "sentences": [
+   {
+    "sentence": "Le ___ bus est à dix heures.",
+    "answer": "prochain",
+    "accepted_answers": [
+     "prochain"
+    ],
+    "translation": "다음 버스는 열 시에 있어요."
+   },
+   {
+    "sentence": "L'examen est lundi ___.",
+    "answer": "prochain",
+    "accepted_answers": [
+     "prochain"
+    ],
+    "translation": "시험은 다음 주 월요일이에요."
+   },
+   {
+    "sentence": "Je pars en Italie le mois ___.",
+    "answer": "prochain",
+    "accepted_answers": [
+     "prochain"
+    ],
+    "translation": "저는 다음 달에 이탈리아로 떠나요."
+   },
+   {
+    "sentence": "Au revoir, et à la semaine ___ !",
+    "answer": "prochaine",
+    "accepted_answers": [
+     "prochaine"
+    ],
+    "translation": "안녕히 가세요, 다음 주에 만나요!"
+   },
+   {
+    "sentence": "La ___ fois, venez avec vos enfants !",
+    "answer": "prochaine",
+    "accepted_answers": [
+     "prochaine"
+    ],
+    "translation": "다음번에는 아이들과 함께 오세요!"
+   },
+   {
+    "sentence": "Quel est le ___ arrêt, s'il vous plaît ?",
+    "answer": "prochain",
+    "accepted_answers": [
+     "prochain"
+    ],
+    "translation": "다음 정류장이 어디예요?"
+   }
+  ],
+  "compose": {
+   "prompt": "창구에서 파리로 가는 다음 기차가 언제인지 묻는 상황입니다. 'prochain'을 넣어 한 문장을 써 보세요.",
+   "model_answer": "À quelle heure part le prochain train pour Paris ?"
+  }
+ },
+ {
+  "level": "A1",
+  "expression": "souvent",
+  "sentences": [
+   {
+    "sentence": "Vous allez ___ au cinéma ?",
+    "answer": "souvent",
+    "accepted_answers": [
+     "souvent",
+     "fréquemment"
+    ],
+    "translation": "영화관에 자주 가세요?"
+   },
+   {
+    "sentence": "Je mange ___ à la cantine.",
+    "answer": "souvent",
+    "accepted_answers": [
+     "souvent",
+     "fréquemment"
+    ],
+    "translation": "저는 구내식당에서 자주 먹어요."
+   },
+   {
+    "sentence": "Il ne pleut pas ___ ici.",
+    "answer": "souvent",
+    "accepted_answers": [
+     "souvent",
+     "fréquemment"
+    ],
+    "translation": "여기는 비가 자주 안 와요."
+   },
+   {
+    "sentence": "Mon père voyage ___ pour son travail.",
+    "answer": "souvent",
+    "accepted_answers": [
+     "souvent",
+     "fréquemment"
+    ],
+    "translation": "아버지는 일 때문에 자주 출장을 가세요."
+   },
+   {
+    "sentence": "Elle m'écrit ___ des messages très drôles.",
+    "answer": "souvent",
+    "accepted_answers": [
+     "souvent",
+     "fréquemment"
+    ],
+    "translation": "그녀는 저에게 아주 웃긴 메시지를 자주 보내요."
+   },
+   {
+    "sentence": "Nos voisins sont ___ absents le week-end.",
+    "answer": "souvent",
+    "accepted_answers": [
+     "souvent",
+     "fréquemment"
+    ],
+    "translation": "이웃들은 주말에 자주 집을 비워요."
+   }
+  ],
+  "compose": {
+   "prompt": "자기소개에서 자주 하는 취미를 말하는 상황입니다. 'souvent'을 넣어 한 문장을 써 보세요.",
+   "model_answer": "Je joue souvent au tennis avec mon frère."
+  }
+ },
+ {
+  "level": "A1",
+  "expression": "réponse",
+  "sentences": [
+   {
+    "sentence": "Cochez la bonne ___.",
+    "answer": "réponse",
+    "accepted_answers": [
+     "réponse"
+    ],
+    "translation": "맞는 답에 체크하세요."
+   },
+   {
+    "sentence": "Désolé, cette ___ est fausse.",
+    "answer": "réponse",
+    "accepted_answers": [
+     "réponse"
+    ],
+    "translation": "죄송하지만 그 답은 틀렸어요."
+   },
+   {
+    "sentence": "Merci pour votre ___ rapide.",
+    "answer": "réponse",
+    "accepted_answers": [
+     "réponse"
+    ],
+    "translation": "빠른 답변 감사합니다."
+   },
+   {
+    "sentence": "Tu connais la ___ à la question 5 ?",
+    "answer": "réponse",
+    "accepted_answers": [
+     "réponse"
+    ],
+    "translation": "5번 문제 답 알아?"
+   },
+   {
+    "sentence": "J'attends ta ___ avant vendredi.",
+    "answer": "réponse",
+    "accepted_answers": [
+     "réponse"
+    ],
+    "translation": "금요일 전까지 네 답을 기다릴게."
+   },
+   {
+    "sentence": "Écoutez bien et choisissez une ___.",
+    "answer": "réponse",
+    "accepted_answers": [
+     "réponse"
+    ],
+    "translation": "잘 듣고 답을 하나 고르세요."
+   }
+  ],
+  "compose": {
+   "prompt": "시험이 끝난 뒤 친구에게 답을 전부 썼다고 말하는 상황입니다. 'réponse'를 넣어 한 문장을 써 보세요.",
+   "model_answer": "J'ai écrit toutes les réponses."
+  }
+ },
+ {
+  "level": "A1",
+  "expression": "et demie",
+  "sentences": [
+   {
+    "sentence": "Il est trois heures ___.",
+    "answer": "et demie",
+    "accepted_answers": [
+     "et demie",
+     "trente"
+    ],
+    "translation": "세 시 반이에요."
+   },
+   {
+    "sentence": "Le cours commence à neuf heures ___.",
+    "answer": "et demie",
+    "accepted_answers": [
+     "et demie",
+     "trente"
+    ],
+    "translation": "수업은 아홉 시 반에 시작해요."
+   },
+   {
+    "sentence": "Quatre heures ___ ? C'est trop tard !",
+    "answer": "et demie",
+    "accepted_answers": [
+     "et demie",
+     "trente"
+    ],
+    "translation": "네 시 반이요? 너무 늦어요!"
+   },
+   {
+    "sentence": "On se voit à sept heures ___ ?",
+    "answer": "et demie",
+    "accepted_answers": [
+     "et demie",
+     "trente"
+    ],
+    "translation": "우리 일곱 시 반에 볼까?"
+   },
+   {
+    "sentence": "Prenez le bus de six heures ___.",
+    "answer": "et demie",
+    "accepted_answers": [
+     "et demie",
+     "trente"
+    ],
+    "translation": "여섯 시 반 버스를 타세요."
+   },
+   {
+    "sentence": "Je déjeune toujours à une heure ___.",
+    "answer": "et demie",
+    "accepted_answers": [
+     "et demie",
+     "trente"
+    ],
+    "translation": "저는 항상 한 시 반에 점심을 먹어요."
+   }
+  ],
+  "compose": {
+   "prompt": "친구에게 저녁 파티가 여덟 시 반에 시작한다고 알리는 상황입니다. 'et demie'를 넣어 한 문장을 써 보세요.",
+   "model_answer": "La fête commence à huit heures et demie."
+  }
+ },
+ {
+  "level": "A1",
+  "expression": "téléphoner",
+  "sentences": [
+   {
+    "sentence": "Je dois ___ à ma mère.",
+    "answer": "téléphoner",
+    "accepted_answers": [
+     "téléphoner"
+    ],
+    "translation": "저는 엄마에게 전화해야 해요."
+   },
+   {
+    "sentence": "Tu as ___ au médecin ?",
+    "answer": "téléphoné",
+    "accepted_answers": [
+     "téléphoné"
+    ],
+    "translation": "의사한테 전화했어?"
+   },
+   {
+    "sentence": "Il ___ à ses parents le dimanche.",
+    "answer": "téléphone",
+    "accepted_answers": [
+     "téléphone"
+    ],
+    "translation": "그는 일요일마다 부모님께 전화해요."
+   },
+   {
+    "sentence": "___ au secrétariat avant midi.",
+    "answer": "Téléphonez",
+    "accepted_answers": [
+     "Téléphonez"
+    ],
+    "translation": "정오 전에 사무실로 전화하세요."
+   },
+   {
+    "sentence": "Nous ___ à l'hôtel pour réserver.",
+    "answer": "téléphonons",
+    "accepted_answers": [
+     "téléphonons"
+    ],
+    "translation": "우리는 예약하려고 호텔에 전화해요."
+   },
+   {
+    "sentence": "Ne ___ pas après dix heures du soir.",
+    "answer": "téléphonez",
+    "accepted_answers": [
+     "téléphonez"
+    ],
+    "translation": "밤 열 시 이후에는 전화하지 마세요."
+   }
+  ],
+  "compose": {
+   "prompt": "동료에게 오후에 고객에게 전화하겠다고 말하는 상황입니다. 'téléphoner'를 넣어 한 문장을 써 보세요.",
+   "model_answer": "Je vais téléphoner au client cet après-midi."
+  }
+ },
+ {
+  "level": "A1",
+  "expression": "ville",
+  "sentences": [
+   {
+    "sentence": "Paris est une grande ___.",
+    "answer": "ville",
+    "accepted_answers": [
+     "ville"
+    ],
+    "translation": "파리는 큰 도시예요."
+   },
+   {
+    "sentence": "Dans quelle ___ habitez-vous ?",
+    "answer": "ville",
+    "accepted_answers": [
+     "ville"
+    ],
+    "translation": "어느 도시에 사세요?"
+   },
+   {
+    "sentence": "Voici un plan de la ___.",
+    "answer": "ville",
+    "accepted_answers": [
+     "ville"
+    ],
+    "translation": "여기 도시 지도가 있어요."
+   },
+   {
+    "sentence": "C'est une petite ___ avec un château.",
+    "answer": "ville",
+    "accepted_answers": [
+     "ville"
+    ],
+    "translation": "성이 있는 작은 도시예요."
+   },
+   {
+    "sentence": "J'aime la ___, mais pas le bruit.",
+    "answer": "ville",
+    "accepted_answers": [
+     "ville"
+    ],
+    "translation": "저는 도시는 좋아하지만 소음은 싫어요."
+   },
+   {
+    "sentence": "Beaucoup de touristes visitent notre ___ en été.",
+    "answer": "ville",
+    "accepted_answers": [
+     "ville"
+    ],
+    "translation": "여름에는 많은 관광객이 우리 도시를 찾아요."
+   }
+  ],
+  "compose": {
+   "prompt": "펜팔 친구에게 자기가 사는 도시를 소개하는 상황입니다. 'ville'을 넣어 한 문장을 써 보세요.",
+   "model_answer": "Ma ville est belle et il y a beaucoup de parcs."
+  }
+ },
+ {
+  "level": "A1",
+  "expression": "mais",
+  "sentences": [
+   {
+    "sentence": "J'aime le café, ___ pas le thé.",
+    "answer": "mais",
+    "accepted_answers": [
+     "mais"
+    ],
+    "translation": "저는 커피는 좋아하지만 차는 안 좋아해요."
+   },
+   {
+    "sentence": "Il est petit, ___ très fort.",
+    "answer": "mais",
+    "accepted_answers": [
+     "mais"
+    ],
+    "translation": "그는 작지만 힘이 아주 세요."
+   },
+   {
+    "sentence": "Désolé, ___ je ne suis pas libre.",
+    "answer": "mais",
+    "accepted_answers": [
+     "mais"
+    ],
+    "translation": "미안하지만 저는 시간이 안 돼요."
+   },
+   {
+    "sentence": "La chambre est belle, ___ trop chère.",
+    "answer": "mais",
+    "accepted_answers": [
+     "mais"
+    ],
+    "translation": "방은 예쁘지만 너무 비싸요."
+   },
+   {
+    "sentence": "Elle a une voiture, ___ elle marche beaucoup.",
+    "answer": "mais",
+    "accepted_answers": [
+     "mais"
+    ],
+    "translation": "그녀는 차가 있지만 많이 걸어요."
+   },
+   {
+    "sentence": "On voudrait venir, ___ on travaille dimanche.",
+    "answer": "mais",
+    "accepted_answers": [
+     "mais"
+    ],
+    "translation": "우리도 가고 싶지만 일요일에 일해요."
+   }
+  ],
+  "compose": {
+   "prompt": "친구의 초대를 받았지만 시간이 없다고 답하는 상황입니다. 'mais'를 넣어 한 문장을 써 보세요.",
+   "model_answer": "Merci pour l'invitation, mais je n'ai pas le temps."
+  }
+ },
+ {
+  "level": "A1",
+  "expression": "carte postale",
+  "sentences": [
+   {
+    "sentence": "Merci pour ta jolie ___ !",
+    "answer": "carte postale",
+    "accepted_answers": [
+     "carte postale",
+     "carte"
+    ],
+    "translation": "예쁜 엽서 고마워!"
+   },
+   {
+    "sentence": "J'envoie une ___ à mes parents.",
+    "answer": "carte postale",
+    "accepted_answers": [
+     "carte postale",
+     "carte"
+    ],
+    "translation": "저는 부모님께 엽서를 보내요."
+   },
+   {
+    "sentence": "Combien coûte cette ___ de Paris ?",
+    "answer": "carte postale",
+    "accepted_answers": [
+     "carte postale",
+     "carte"
+    ],
+    "translation": "이 파리 엽서는 얼마예요?"
+   },
+   {
+    "sentence": "Il achète des ___ et des timbres.",
+    "answer": "cartes postales",
+    "accepted_answers": [
+     "cartes postales",
+     "cartes"
+    ],
+    "translation": "그는 엽서와 우표를 사요."
+   },
+   {
+    "sentence": "Écrivez une ___ à un ami français.",
+    "answer": "carte postale",
+    "accepted_answers": [
+     "carte postale",
+     "carte"
+    ],
+    "translation": "프랑스인 친구에게 엽서를 쓰세요."
+   },
+   {
+    "sentence": "Sur la ___, on voit la mer.",
+    "answer": "carte postale",
+    "accepted_answers": [
+     "carte postale",
+     "carte"
+    ],
+    "translation": "엽서에 바다가 보여요."
+   }
+  ],
+  "compose": {
+   "prompt": "여행을 떠나는 친구에게 엽서를 보내 달라고 하는 상황입니다. 'carte postale'을 넣어 한 문장을 써 보세요.",
+   "model_answer": "Envoie-moi une carte postale de Rome !"
+  }
+ },
+ {
+  "level": "A1",
+  "expression": "faire du sport",
+  "sentences": [
+   {
+    "sentence": "Je vais ___ ce soir.",
+    "answer": "faire du sport",
+    "accepted_answers": [
+     "faire du sport",
+     "faire de l'exercice"
+    ],
+    "translation": "저는 오늘 저녁에 운동할 거예요."
+   },
+   {
+    "sentence": "Vous ___ le week-end ?",
+    "answer": "faites du sport",
+    "accepted_answers": [
+     "faites du sport",
+     "faites de l'exercice"
+    ],
+    "translation": "주말에 운동하세요?"
+   },
+   {
+    "sentence": "J'aime ___ avec mes amis.",
+    "answer": "faire du sport",
+    "accepted_answers": [
+     "faire du sport",
+     "faire de l'exercice"
+    ],
+    "translation": "저는 친구들과 운동하는 걸 좋아해요."
+   },
+   {
+    "sentence": "Mon frère ___ tous les jours.",
+    "answer": "fait du sport",
+    "accepted_answers": [
+     "fait du sport",
+     "fait de l'exercice"
+    ],
+    "translation": "형은 매일 운동해요."
+   },
+   {
+    "sentence": "Les élèves ___ le mercredi.",
+    "answer": "font du sport",
+    "accepted_answers": [
+     "font du sport",
+     "font de l'exercice"
+    ],
+    "translation": "학생들은 수요일에 운동해요."
+   },
+   {
+    "sentence": "___, c'est bon pour le cœur !",
+    "answer": "Faites du sport",
+    "accepted_answers": [
+     "Faites du sport",
+     "Faites de l'exercice"
+    ],
+    "translation": "운동하세요, 심장에 좋아요!"
+   }
+  ],
+  "compose": {
+   "prompt": "여가 시간에 무엇을 하는지 묻는 시험관에게 대답하는 상황입니다. 'faire du sport'를 넣어 한 문장을 써 보세요.",
+   "model_answer": "Je fais du sport deux fois par semaine."
+  }
+ },
+ {
+  "level": "A1",
+  "expression": "marié",
+  "sentences": [
+   {
+    "sentence": "Vous êtes ___ ou célibataire ?",
+    "answer": "marié",
+    "accepted_answers": [
+     "marié",
+     "mariée"
+    ],
+    "translation": "결혼하셨어요, 아니면 미혼이세요?"
+   },
+   {
+    "sentence": "Ma sœur est ___ avec un Espagnol.",
+    "answer": "mariée",
+    "accepted_answers": [
+     "mariée"
+    ],
+    "translation": "언니는 스페인 사람과 결혼했어요."
+   },
+   {
+    "sentence": "Ils sont ___ depuis dix ans.",
+    "answer": "mariés",
+    "accepted_answers": [
+     "mariés"
+    ],
+    "translation": "그들은 결혼한 지 10년 됐어요."
+   },
+   {
+    "sentence": "Es-tu déjà ___, Thomas ?",
+    "answer": "marié",
+    "accepted_answers": [
+     "marié"
+    ],
+    "translation": "토마, 너 벌써 결혼했어?"
+   },
+   {
+    "sentence": "Mes deux fils sont ___ maintenant.",
+    "answer": "mariés",
+    "accepted_answers": [
+     "mariés"
+    ],
+    "translation": "제 두 아들은 이제 결혼했어요."
+   },
+   {
+    "sentence": "Elle n'est pas ___, elle vit seule.",
+    "answer": "mariée",
+    "accepted_answers": [
+     "mariée"
+    ],
+    "translation": "그녀는 결혼하지 않았고 혼자 살아요."
+   }
+  ],
+  "compose": {
+   "prompt": "자기소개에서 결혼했고 아이가 하나 있다고 말하는 상황입니다. 'marié'를 넣어 한 문장을 써 보세요.",
+   "model_answer": "Je suis marié et j'ai un enfant."
+  }
+ },
+ {
+  "level": "A1",
+  "expression": "nationalité",
+  "sentences": [
+   {
+    "sentence": "De quelle ___ êtes-vous ?",
+    "answer": "nationalité",
+    "accepted_answers": [
+     "nationalité"
+    ],
+    "translation": "국적이 어떻게 되세요?"
+   },
+   {
+    "sentence": "Marco est de ___ italienne.",
+    "answer": "nationalité",
+    "accepted_answers": [
+     "nationalité"
+    ],
+    "translation": "마르코는 이탈리아 국적이에요."
+   },
+   {
+    "sentence": "Ma fille a la ___ belge.",
+    "answer": "nationalité",
+    "accepted_answers": [
+     "nationalité"
+    ],
+    "translation": "제 딸은 벨기에 국적이에요."
+   },
+   {
+    "sentence": "Elle demande la ___ française.",
+    "answer": "nationalité",
+    "accepted_answers": [
+     "nationalité"
+    ],
+    "translation": "그녀는 프랑스 국적을 신청해요."
+   },
+   {
+    "sentence": "Il a deux ___, française et suisse.",
+    "answer": "nationalités",
+    "accepted_answers": [
+     "nationalités"
+    ],
+    "translation": "그는 프랑스와 스위스, 두 개의 국적이 있어요."
+   },
+   {
+    "sentence": "Il y a dix ___ dans ma classe.",
+    "answer": "nationalités",
+    "accepted_answers": [
+     "nationalités"
+    ],
+    "translation": "우리 반에는 열 가지 국적이 있어요."
+   }
+  ],
+  "compose": {
+   "prompt": "등록 창구에서 자기 국적을 말하는 상황입니다. 'nationalité'를 넣어 한 문장을 써 보세요.",
+   "model_answer": "Je suis de nationalité coréenne."
+  }
+ },
+ {
+  "level": "A1",
+  "expression": "cocher",
+  "sentences": [
+   {
+    "sentence": "___ la bonne case.",
+    "answer": "Cochez",
+    "accepted_answers": [
+     "Cochez"
+    ],
+    "translation": "알맞은 칸에 체크하세요."
+   },
+   {
+    "sentence": "Je ___ \"oui\" ou \"non\" ?",
+    "answer": "coche",
+    "accepted_answers": [
+     "coche"
+    ],
+    "translation": "'예'에 체크해요, '아니요'에 체크해요?"
+   },
+   {
+    "sentence": "Il faut ___ une seule réponse.",
+    "answer": "cocher",
+    "accepted_answers": [
+     "cocher"
+    ],
+    "translation": "답 하나에만 체크해야 해요."
+   },
+   {
+    "sentence": "Tu as ___ la mauvaise case !",
+    "answer": "coché",
+    "accepted_answers": [
+     "coché"
+    ],
+    "translation": "너 틀린 칸에 체크했어!"
+   },
+   {
+    "sentence": "N'oubliez pas de ___ la case \"étudiant\".",
+    "answer": "cocher",
+    "accepted_answers": [
+     "cocher"
+    ],
+    "translation": "'학생' 칸에 체크하는 것을 잊지 마세요."
+   },
+   {
+    "sentence": "Elle ___ les jours sur le calendrier.",
+    "answer": "coche",
+    "accepted_answers": [
+     "coche"
+    ],
+    "translation": "그녀는 달력의 날짜에 체크해요."
+   }
+  ],
+  "compose": {
+   "prompt": "처음 시험을 보는 친구에게 답을 표시하는 방법을 알려 주는 상황입니다. 'cocher'를 넣어 한 문장을 써 보세요.",
+   "model_answer": "Tu dois cocher une case pour chaque question."
+  }
+ },
+ {
+  "level": "A1",
+  "expression": "une fois par semaine",
+  "sentences": [
+   {
+    "sentence": "Je nage ___.",
+    "answer": "une fois par semaine",
+    "accepted_answers": [
+     "une fois par semaine"
+    ],
+    "translation": "저는 일주일에 한 번 수영해요."
+   },
+   {
+    "sentence": "Mamie nous appelle ___.",
+    "answer": "une fois par semaine",
+    "accepted_answers": [
+     "une fois par semaine"
+    ],
+    "translation": "할머니는 일주일에 한 번 우리에게 전화하세요."
+   },
+   {
+    "sentence": "Le cours, c'est ___ ?",
+    "answer": "une fois par semaine",
+    "accepted_answers": [
+     "une fois par semaine"
+    ],
+    "translation": "수업은 일주일에 한 번이에요?"
+   },
+   {
+    "sentence": "Prenez ce médicament ___.",
+    "answer": "une fois par semaine",
+    "accepted_answers": [
+     "une fois par semaine"
+    ],
+    "translation": "이 약은 일주일에 한 번 드세요."
+   },
+   {
+    "sentence": "___, on mange du poisson.",
+    "answer": "Une fois par semaine",
+    "accepted_answers": [
+     "Une fois par semaine"
+    ],
+    "translation": "일주일에 한 번 우리는 생선을 먹어요."
+   },
+   {
+    "sentence": "Nous dînons au restaurant ___.",
+    "answer": "une fois par semaine",
+    "accepted_answers": [
+     "une fois par semaine"
+    ],
+    "translation": "우리는 일주일에 한 번 식당에서 저녁을 먹어요."
+   }
+  ],
+  "compose": {
+   "prompt": "친구에게 집 청소를 얼마나 자주 하는지 말하는 상황입니다. 'une fois par semaine'을 넣어 한 문장을 써 보세요.",
+   "model_answer": "Je fais le ménage une fois par semaine."
+  }
+ },
+ {
+  "level": "A1",
+  "expression": "repas",
+  "sentences": [
+   {
+    "sentence": "On prend trois ___ par jour.",
+    "answer": "repas",
+    "accepted_answers": [
+     "repas"
+    ],
+    "translation": "하루에 세 끼 식사를 해요."
+   },
+   {
+    "sentence": "Merci pour ce bon ___ !",
+    "answer": "repas",
+    "accepted_answers": [
+     "repas",
+     "dîner",
+     "déjeuner"
+    ],
+    "translation": "맛있는 식사 감사합니다!"
+   },
+   {
+    "sentence": "Après le ___, il fait une sieste.",
+    "answer": "repas",
+    "accepted_answers": [
+     "repas",
+     "déjeuner"
+    ],
+    "translation": "식사 후에 그는 낮잠을 자요."
+   },
+   {
+    "sentence": "Combien coûte un ___ à la cantine ?",
+    "answer": "repas",
+    "accepted_answers": [
+     "repas"
+    ],
+    "translation": "구내식당 식사 한 끼가 얼마예요?"
+   },
+   {
+    "sentence": "Le prix comprend la chambre et les ___.",
+    "answer": "repas",
+    "accepted_answers": [
+     "repas"
+    ],
+    "translation": "가격에는 방과 식사가 포함돼요."
+   },
+   {
+    "sentence": "Un café après chaque ___, c'est trop !",
+    "answer": "repas",
+    "accepted_answers": [
+     "repas"
+    ],
+    "translation": "식사 때마다 커피를 마시는 건 너무 많아요!"
+   }
+  ],
+  "compose": {
+   "prompt": "여행사에 식사가 포함되는지 묻는 상황입니다. 'repas'를 넣어 한 문장을 써 보세요.",
+   "model_answer": "Est-ce que les repas sont compris ?"
+  }
+ },
+ {
+  "level": "A1",
+  "expression": "hier",
+  "sentences": [
+   {
+    "sentence": "___, j'ai vu un bon film.",
+    "answer": "Hier",
+    "accepted_answers": [
+     "Hier"
+    ],
+    "translation": "어제 저는 좋은 영화를 봤어요."
+   },
+   {
+    "sentence": "Tu étais où ___ soir ?",
+    "answer": "hier",
+    "accepted_answers": [
+     "hier"
+    ],
+    "translation": "너 어제저녁에 어디 있었어?"
+   },
+   {
+    "sentence": "Le magasin était fermé ___.",
+    "answer": "hier",
+    "accepted_answers": [
+     "hier"
+    ],
+    "translation": "가게는 어제 닫혀 있었어요."
+   },
+   {
+    "sentence": "C'était ___, pas aujourd'hui !",
+    "answer": "hier",
+    "accepted_answers": [
+     "hier"
+    ],
+    "translation": "그건 오늘이 아니라 어제였어요!"
+   },
+   {
+    "sentence": "Merci pour ton message d'___.",
+    "answer": "hier",
+    "accepted_answers": [
+     "hier"
+    ],
+    "translation": "어제 보내 준 메시지 고마워."
+   },
+   {
+    "sentence": "Nous sommes arrivés ___ matin à Bruxelles.",
+    "answer": "hier",
+    "accepted_answers": [
+     "hier"
+    ],
+    "translation": "우리는 어제 아침 브뤼셀에 도착했어요."
+   }
+  ],
+  "compose": {
+   "prompt": "친구에게 어제 한 일을 이야기하는 상황입니다. 'hier'를 넣어 한 문장을 써 보세요.",
+   "model_answer": "Hier, je suis allé à la piscine."
+  }
+ },
+ {
+  "level": "A1",
+  "expression": "merci d'avance",
+  "sentences": [
+   {
+    "sentence": "___ pour votre aide !",
+    "answer": "Merci d'avance",
+    "accepted_answers": [
+     "Merci d'avance",
+     "Merci par avance"
+    ],
+    "translation": "도움에 미리 감사드려요!"
+   },
+   {
+    "sentence": "J'attends votre réponse. ___.",
+    "answer": "Merci d'avance",
+    "accepted_answers": [
+     "Merci d'avance",
+     "Merci par avance"
+    ],
+    "translation": "답장 기다리겠습니다. 미리 감사드려요."
+   },
+   {
+    "sentence": "Vous pouvez m'aider ? ___ !",
+    "answer": "Merci d'avance",
+    "accepted_answers": [
+     "Merci d'avance",
+     "Merci par avance"
+    ],
+    "translation": "저를 도와주실 수 있나요? 미리 감사드려요!"
+   },
+   {
+    "sentence": "___, et à lundi !",
+    "answer": "Merci d'avance",
+    "accepted_answers": [
+     "Merci d'avance",
+     "Merci par avance"
+    ],
+    "translation": "미리 감사드려요, 월요일에 만나요!"
+   },
+   {
+    "sentence": "Envoyez-moi les photos, ___.",
+    "answer": "merci d'avance",
+    "accepted_answers": [
+     "merci d'avance",
+     "merci par avance"
+    ],
+    "translation": "저에게 사진을 보내 주세요, 미리 감사드려요."
+   },
+   {
+    "sentence": "Peux-tu garder mon chat ? ___ !",
+    "answer": "Merci d'avance",
+    "accepted_answers": [
+     "Merci d'avance",
+     "Merci par avance"
+    ],
+    "translation": "내 고양이 좀 봐 줄래? 미리 고마워!"
+   }
+  ],
+  "compose": {
+   "prompt": "학교에 수업 시간표를 보내 달라고 이메일을 쓰는 상황입니다. 'merci d'avance'를 넣어 한 문장을 써 보세요.",
+   "model_answer": "Pouvez-vous m'envoyer les horaires ? Merci d'avance !"
+  }
+ },
+ {
+  "level": "A1",
+  "expression": "profession",
+  "sentences": [
+   {
+    "sentence": "Quelle est la ___ de votre père ?",
+    "answer": "profession",
+    "accepted_answers": [
+     "profession"
+    ],
+    "translation": "아버지 직업이 무엇인가요?"
+   },
+   {
+    "sentence": "Elle aime beaucoup sa ___.",
+    "answer": "profession",
+    "accepted_answers": [
+     "profession"
+    ],
+    "translation": "그녀는 자기 직업을 아주 좋아해요."
+   },
+   {
+    "sentence": "Médecin, c'est une ___ difficile.",
+    "answer": "profession",
+    "accepted_answers": [
+     "profession"
+    ],
+    "translation": "의사는 힘든 직업이에요."
+   },
+   {
+    "sentence": "Nom : Dupont. ___ : boulanger.",
+    "answer": "Profession",
+    "accepted_answers": [
+     "Profession",
+     "Métier"
+    ],
+    "translation": "성: 뒤퐁. 직업: 제빵사."
+   },
+   {
+    "sentence": "Ma tante a changé de ___.",
+    "answer": "profession",
+    "accepted_answers": [
+     "profession",
+     "métier"
+    ],
+    "translation": "이모는 직업을 바꾸셨어요."
+   },
+   {
+    "sentence": "Il y a cent ___ dans ce livre.",
+    "answer": "professions",
+    "accepted_answers": [
+     "professions",
+     "métiers"
+    ],
+    "translation": "이 책에는 백 가지 직업이 나와요."
+   }
+  ],
+  "compose": {
+   "prompt": "등록 창구에서 어머니의 직업을 말하는 상황입니다. 'profession'을 넣어 한 문장을 써 보세요.",
+   "model_answer": "Ma mère est infirmière, c'est une belle profession."
+  }
+ },
+ {
+  "level": "A1",
+  "expression": "donner",
+  "sentences": [
+   {
+    "sentence": "___-moi votre numéro, s'il vous plaît.",
+    "answer": "Donnez",
+    "accepted_answers": [
+     "Donnez",
+     "Laissez"
+    ],
+    "translation": "전화번호 좀 주세요."
+   },
+   {
+    "sentence": "Elle ___ du pain aux oiseaux.",
+    "answer": "donne",
+    "accepted_answers": [
+     "donne"
+    ],
+    "translation": "그녀는 새들에게 빵을 줘요."
+   },
+   {
+    "sentence": "Je peux te ___ mon adresse mail ?",
+    "answer": "donner",
+    "accepted_answers": [
+     "donner",
+     "laisser"
+    ],
+    "translation": "내 이메일 주소를 줘도 돼?"
+   },
+   {
+    "sentence": "Mon oncle m'a ___ son vieux vélo.",
+    "answer": "donné",
+    "accepted_answers": [
+     "donné",
+     "offert"
+    ],
+    "translation": "삼촌이 자신의 낡은 자전거를 저에게 주셨어요."
+   },
+   {
+    "sentence": "Nous ___ ces livres à l'école.",
+    "answer": "donnons",
+    "accepted_answers": [
+     "donnons",
+     "offrons"
+    ],
+    "translation": "우리는 이 책들을 학교에 줘요."
+   },
+   {
+    "sentence": "Le professeur ___ un exercice aux élèves.",
+    "answer": "donne",
+    "accepted_answers": [
+     "donne"
+    ],
+    "translation": "선생님이 학생들에게 연습 문제를 줘요."
+   }
+  ],
+  "compose": {
+   "prompt": "직원에게 신청서를 달라고 부탁하는 상황입니다. 'donner'를 넣어 한 문장을 써 보세요.",
+   "model_answer": "Pouvez-vous me donner une fiche d'inscription ?"
+  }
+ },
+ {
+  "level": "A1",
+  "expression": "grand",
+  "sentences": [
+   {
+    "sentence": "Mon frère est ___ et brun.",
+    "answer": "grand",
+    "accepted_answers": [
+     "grand"
+    ],
+    "translation": "형은 키가 크고 머리가 갈색이에요."
+   },
+   {
+    "sentence": "Ils cherchent un ___ appartement.",
+    "answer": "grand",
+    "accepted_answers": [
+     "grand"
+    ],
+    "translation": "그들은 큰 아파트를 찾고 있어요."
+   },
+   {
+    "sentence": "La classe a deux ___ fenêtres.",
+    "answer": "grandes",
+    "accepted_answers": [
+     "grandes"
+    ],
+    "translation": "교실에는 큰 창문이 두 개 있어요."
+   },
+   {
+    "sentence": "Il y a un ___ parc près d'ici.",
+    "answer": "grand",
+    "accepted_answers": [
+     "grand"
+    ],
+    "translation": "이 근처에 큰 공원이 있어요."
+   },
+   {
+    "sentence": "Ma valise est trop ___ pour l'avion.",
+    "answer": "grande",
+    "accepted_answers": [
+     "grande",
+     "grosse"
+    ],
+    "translation": "제 여행 가방은 비행기에 싣기에 너무 커요."
+   },
+   {
+    "sentence": "Tu es ___ pour ton âge !",
+    "answer": "grand",
+    "accepted_answers": [
+     "grand",
+     "grande"
+    ],
+    "translation": "너는 나이에 비해 키가 크구나!"
+   }
+  ],
+  "compose": {
+   "prompt": "역으로 마중 나올 사람에게 자기 모습을 설명하는 상황입니다. 'grand'을 넣어 한 문장을 써 보세요.",
+   "model_answer": "Je suis grand et j'ai un sac rouge."
+  }
+ },
+ {
+  "level": "A1",
+  "expression": "mois",
+  "sentences": [
+   {
+    "sentence": "Le bébé a six ___.",
+    "answer": "mois",
+    "accepted_answers": [
+     "mois"
+    ],
+    "translation": "아기는 6개월이에요."
+   },
+   {
+    "sentence": "Je reste un ___ à Paris.",
+    "answer": "mois",
+    "accepted_answers": [
+     "mois"
+    ],
+    "translation": "저는 파리에 한 달 있어요."
+   },
+   {
+    "sentence": "En quel ___ es-tu né ?",
+    "answer": "mois",
+    "accepted_answers": [
+     "mois"
+    ],
+    "translation": "너는 몇 월에 태어났어?"
+   },
+   {
+    "sentence": "Janvier est le premier ___ de l'année.",
+    "answer": "mois",
+    "accepted_answers": [
+     "mois"
+    ],
+    "translation": "1월은 한 해의 첫 달이에요."
+   },
+   {
+    "sentence": "Je paie 600 euros par ___.",
+    "answer": "mois",
+    "accepted_answers": [
+     "mois"
+    ],
+    "translation": "저는 한 달에 600유로를 내요."
+   },
+   {
+    "sentence": "L'examen est à la fin du ___.",
+    "answer": "mois",
+    "accepted_answers": [
+     "mois"
+    ],
+    "translation": "시험은 이달 말이에요."
+   }
+  ],
+  "compose": {
+   "prompt": "프랑스어를 배운 지 얼마나 됐는지 말하는 상황입니다. 'mois'를 넣어 한 문장을 써 보세요.",
+   "model_answer": "J'apprends le français depuis trois mois."
+  }
+ },
+ {
+  "level": "A1",
+  "expression": "moins le quart",
+  "sentences": [
+   {
+    "sentence": "Il est dix heures ___.",
+    "answer": "moins le quart",
+    "accepted_answers": [
+     "moins le quart",
+     "moins quinze"
+    ],
+    "translation": "열 시 십오 분 전이에요."
+   },
+   {
+    "sentence": "Rendez-vous à huit heures ___ !",
+    "answer": "moins le quart",
+    "accepted_answers": [
+     "moins le quart",
+     "moins quinze"
+    ],
+    "translation": "여덟 시 십오 분 전에 만나요!"
+   },
+   {
+    "sentence": "Midi ___ ? J'ai déjà faim !",
+    "answer": "moins le quart",
+    "accepted_answers": [
+     "moins le quart",
+     "moins quinze"
+    ],
+    "translation": "정오 십오 분 전이라고요? 벌써 배고파요!"
+   },
+   {
+    "sentence": "Je dîne à sept heures ___.",
+    "answer": "moins le quart",
+    "accepted_answers": [
+     "moins le quart",
+     "moins quinze"
+    ],
+    "translation": "저는 일곱 시 십오 분 전에 저녁을 먹어요."
+   },
+   {
+    "sentence": "Le bus d'une heure ___ arrive.",
+    "answer": "moins le quart",
+    "accepted_answers": [
+     "moins le quart",
+     "moins quinze"
+    ],
+    "translation": "한 시 십오 분 전 버스가 와요."
+   },
+   {
+    "sentence": "Viens à six heures ___, d'accord ?",
+    "answer": "moins le quart",
+    "accepted_answers": [
+     "moins le quart",
+     "moins quinze"
+    ],
+    "translation": "여섯 시 십오 분 전에 와, 알았지?"
+   }
+  ],
+  "compose": {
+   "prompt": "친구에게 기차가 아홉 시 십오 분 전에 떠난다고 알리는 상황입니다. 'moins le quart'를 넣어 한 문장을 써 보세요.",
+   "model_answer": "Notre train part à neuf heures moins le quart."
+  }
+ },
+ {
+  "level": "A2",
+  "expression": "accepter",
+  "sentences": [
+   {
+    "sentence": "Il a ___ mon invitation à dîner.",
+    "answer": "accepté",
+    "accepted_answers": [
+     "accepté"
+    ],
+    "translation": "그는 제 저녁 초대를 받아들였어요."
+   },
+   {
+    "sentence": "J'___ avec plaisir, merci beaucoup !",
+    "answer": "accepte",
+    "accepted_answers": [
+     "accepte"
+    ],
+    "translation": "기꺼이 수락할게요, 정말 고마워요!"
+   },
+   {
+    "sentence": "Ce restaurant n'___ pas les cartes bancaires.",
+    "answer": "accepte",
+    "accepted_answers": [
+     "accepte"
+    ],
+    "translation": "이 식당은 은행 카드를 받지 않아요."
+   },
+   {
+    "sentence": "Est-ce que votre école ___ les élèves étrangers ?",
+    "answer": "accepte",
+    "accepted_answers": [
+     "accepte",
+     "prend",
+     "accueille"
+    ],
+    "translation": "선생님 학교는 외국인 학생을 받나요?"
+   },
+   {
+    "sentence": "Pourquoi as-tu ___ ce travail si loin de chez toi ?",
+    "answer": "accepté",
+    "accepted_answers": [
+     "accepté",
+     "pris"
+    ],
+    "translation": "집에서 그렇게 먼 일을 왜 수락했어?"
+   },
+   {
+    "sentence": "Nous ne pouvons pas ___ votre demande après le 30 juin.",
+    "answer": "accepter",
+    "accepted_answers": [
+     "accepter"
+    ],
+    "translation": "6월 30일 이후에는 신청을 받아들일 수 없습니다."
+   }
+  ],
+  "compose": {
+   "prompt": "친구가 보낸 주말 여행 초대에 기쁘게 답하는 상황입니다. 'accepter'를 넣어 한 문장을 써 보세요.",
+   "model_answer": "J'accepte ton invitation et j'apporte le dessert !"
+  }
+ },
+ {
+  "level": "A2",
+  "expression": "à cause de",
+  "sentences": [
+   {
+    "sentence": "Le train est en retard ___ la neige.",
+    "answer": "à cause de",
+    "accepted_answers": [
+     "à cause de",
+     "en raison de"
+    ],
+    "translation": "눈 때문에 기차가 늦고 있어요."
+   },
+   {
+    "sentence": "Je n'ai pas dormi ___ bruit.",
+    "answer": "à cause du",
+    "accepted_answers": [
+     "à cause du",
+     "en raison du"
+    ],
+    "translation": "저는 소음 때문에 잠을 못 잤어요."
+   },
+   {
+    "sentence": "On s'est perdus ___ toi !",
+    "answer": "à cause de",
+    "accepted_answers": [
+     "à cause de"
+    ],
+    "translation": "너 때문에 우리 길을 잃었잖아!"
+   },
+   {
+    "sentence": "Le match est annulé ___ l'orage.",
+    "answer": "à cause de",
+    "accepted_answers": [
+     "à cause de",
+     "en raison de"
+    ],
+    "translation": "폭풍우 때문에 경기가 취소됐어요."
+   },
+   {
+    "sentence": "La rue est fermée ___ travaux jusqu'à lundi.",
+    "answer": "à cause des",
+    "accepted_answers": [
+     "à cause des",
+     "en raison des"
+    ],
+    "translation": "공사 때문에 월요일까지 길이 막혀 있어요."
+   },
+   {
+    "sentence": "C'est ___ moi que Julie est triste ?",
+    "answer": "à cause de",
+    "accepted_answers": [
+     "à cause de"
+    ],
+    "translation": "쥘리가 슬픈 게 나 때문이야?"
+   }
+  ],
+  "compose": {
+   "prompt": "회의에 늦은 이유를 상사에게 설명하는 상황입니다. 'à cause de'를 넣어 한 문장을 써 보세요.",
+   "model_answer": "Je suis en retard à cause de la grève des bus."
+  }
+ },
+ {
+  "level": "A2",
+  "expression": "événement",
+  "sentences": [
+   {
+    "sentence": "La Fête de la musique est un grand ___.",
+    "answer": "événement",
+    "accepted_answers": [
+     "événement"
+    ],
+    "translation": "음악 축제는 큰 행사예요."
+   },
+   {
+    "sentence": "L'___ aura lieu samedi au parc.",
+    "answer": "événement",
+    "accepted_answers": [
+     "événement"
+    ],
+    "translation": "행사는 토요일에 공원에서 열립니다."
+   },
+   {
+    "sentence": "Quel ___ a changé ta vie ?",
+    "answer": "événement",
+    "accepted_answers": [
+     "événement"
+    ],
+    "translation": "어떤 사건이 네 인생을 바꿨어?"
+   },
+   {
+    "sentence": "La mairie organise plusieurs ___ pour Noël.",
+    "answer": "événements",
+    "accepted_answers": [
+     "événements",
+     "manifestations"
+    ],
+    "translation": "시청은 크리스마스를 맞아 여러 행사를 열어요."
+   },
+   {
+    "sentence": "Le journal raconte les ___ de la semaine.",
+    "answer": "événements",
+    "accepted_answers": [
+     "événements"
+    ],
+    "translation": "신문은 한 주 동안의 사건들을 전해요."
+   },
+   {
+    "sentence": "Pour venir à cet ___, inscrivez-vous sur notre site.",
+    "answer": "événement",
+    "accepted_answers": [
+     "événement"
+    ],
+    "translation": "이 행사에 오시려면 저희 사이트에서 신청하세요."
+   }
+  ],
+  "compose": {
+   "prompt": "동네에서 열리는 행사에 친구를 초대하는 상황입니다. 'événement'을 넣어 한 문장을 써 보세요.",
+   "model_answer": "Il y a un événement sportif dans mon quartier dimanche, tu viens ?"
+  }
+ },
+ {
+  "level": "A2",
+  "expression": "ensuite",
+  "sentences": [
+   {
+    "sentence": "On mange d'abord, et ___ on joue !",
+    "answer": "ensuite",
+    "accepted_answers": [
+     "ensuite",
+     "puis",
+     "après"
+    ],
+    "translation": "먼저 먹고 그다음에 놀자!"
+   },
+   {
+    "sentence": "Vous devez ___ signer en bas de la page.",
+    "answer": "ensuite",
+    "accepted_answers": [
+     "ensuite"
+    ],
+    "translation": "그다음에 페이지 아래에 서명하셔야 해요."
+   },
+   {
+    "sentence": "Et ___, qu'est-ce que tu as dit au directeur ?",
+    "answer": "ensuite",
+    "accepted_answers": [
+     "ensuite",
+     "après",
+     "puis"
+    ],
+    "translation": "그다음에 교장 선생님께 뭐라고 했어?"
+   },
+   {
+    "sentence": "Le groupe visitera ___ le marché aux fleurs.",
+    "answer": "ensuite",
+    "accepted_answers": [
+     "ensuite"
+    ],
+    "translation": "그다음에 단체는 꽃 시장을 방문할 거예요."
+   },
+   {
+    "sentence": "Il a ___ travaillé trois ans dans une banque.",
+    "answer": "ensuite",
+    "accepted_answers": [
+     "ensuite"
+    ],
+    "translation": "그다음에 그는 은행에서 3년 동안 일했어요."
+   },
+   {
+    "sentence": "Lavez les légumes, coupez-les ___ en petits morceaux.",
+    "answer": "ensuite",
+    "accepted_answers": [
+     "ensuite"
+    ],
+    "translation": "채소를 씻고, 그다음에 작게 써세요."
+   }
+  ],
+  "compose": {
+   "prompt": "주말에 한 일을 순서대로 이야기하는 상황입니다. 'ensuite'를 넣어 한 문장을 써 보세요.",
+   "model_answer": "Samedi, j'ai fait les courses, ensuite j'ai vu un ami."
+  }
+ },
+ {
+  "level": "A2",
+  "expression": "avoir l'intention de",
+  "sentences": [
+   {
+    "sentence": "J'___ m'inscrire au club de théâtre.",
+    "answer": "ai l'intention de",
+    "accepted_answers": [
+     "ai l'intention de",
+     "ai prévu de"
+    ],
+    "translation": "저는 연극 동아리에 가입할 생각이에요."
+   },
+   {
+    "sentence": "Qu'est-ce que tu ___ faire samedi ?",
+    "answer": "as l'intention de",
+    "accepted_answers": [
+     "as l'intention de",
+     "comptes",
+     "penses",
+     "as prévu de"
+    ],
+    "translation": "토요일에 뭐 할 생각이야?"
+   },
+   {
+    "sentence": "Ma sœur ___ passer le permis cet été.",
+    "answer": "a l'intention de",
+    "accepted_answers": [
+     "a l'intention de",
+     "compte",
+     "pense",
+     "a prévu de"
+    ],
+    "translation": "여동생은 올여름에 운전면허 시험을 볼 생각이에요."
+   },
+   {
+    "sentence": "Nous n'___ changer les règles.",
+    "answer": "avons pas l'intention de",
+    "accepted_answers": [
+     "avons pas l'intention de",
+     "avons pas prévu de"
+    ],
+    "translation": "저희는 규칙을 바꿀 생각이 없습니다."
+   },
+   {
+    "sentence": "Ils n'___ vendre leur maison.",
+    "answer": "ont pas l'intention de",
+    "accepted_answers": [
+     "ont pas l'intention de",
+     "ont pas prévu de"
+    ],
+    "translation": "그들은 집을 팔 생각이 없어요."
+   },
+   {
+    "sentence": "Je n'___ vous déranger, excusez-moi !",
+    "answer": "avais pas l'intention de",
+    "accepted_answers": [
+     "avais pas l'intention de"
+    ],
+    "translation": "방해할 생각은 없었어요, 죄송해요!"
+   }
+  ],
+  "compose": {
+   "prompt": "시험관에게 내년 계획을 말하는 상황입니다. 'avoir l'intention de'를 넣어 한 문장을 써 보세요.",
+   "model_answer": "J'ai l'intention de voyager en Afrique l'année prochaine."
+  }
+ },
+ {
+  "level": "A2",
+  "expression": "avantage",
+  "sentences": [
+   {
+    "sentence": "Le vélo a beaucoup d'___ en ville.",
+    "answer": "avantages",
+    "accepted_answers": [
+     "avantages",
+     "atouts"
+    ],
+    "translation": "도시에서 자전거는 장점이 많아요."
+   },
+   {
+    "sentence": "Quel est le principal ___ de ce quartier ?",
+    "answer": "avantage",
+    "accepted_answers": [
+     "avantage",
+     "atout"
+    ],
+    "translation": "이 동네의 가장 큰 장점은 뭐예요?"
+   },
+   {
+    "sentence": "Habiter près du bureau, c'est un vrai ___.",
+    "answer": "avantage",
+    "accepted_answers": [
+     "avantage",
+     "atout",
+     "plus"
+    ],
+    "translation": "사무실 근처에 사는 건 정말 장점이에요."
+   },
+   {
+    "sentence": "Donnez un ___ et un problème du travail à la maison.",
+    "answer": "avantage",
+    "accepted_answers": [
+     "avantage"
+    ],
+    "translation": "재택근무의 장점 하나와 문제점 하나를 말해 보세요."
+   },
+   {
+    "sentence": "Pour moi, le train a un ___ : on peut dormir.",
+    "answer": "avantage",
+    "accepted_answers": [
+     "avantage",
+     "atout"
+    ],
+    "translation": "저에게 기차는 장점이 하나 있어요. 잠을 잘 수 있다는 거예요."
+   },
+   {
+    "sentence": "Ce petit hôtel a l'___ d'être près de la plage.",
+    "answer": "avantage",
+    "accepted_answers": [
+     "avantage"
+    ],
+    "translation": "이 작은 호텔은 해변에서 가깝다는 장점이 있어요."
+   }
+  ],
+  "compose": {
+   "prompt": "친구에게 새로 이사한 집의 좋은 점을 말하는 상황입니다. 'avantage'를 넣어 한 문장을 써 보세요.",
+   "model_answer": "L'avantage de mon appartement, c'est le grand balcon."
+  }
+ },
+ {
+  "level": "A2",
+  "expression": "proposer",
+  "sentences": [
+   {
+    "sentence": "Je vous ___ un rendez-vous mardi à dix heures.",
+    "answer": "propose",
+    "accepted_answers": [
+     "propose"
+    ],
+    "translation": "화요일 열 시에 만날 것을 제안드립니다."
+   },
+   {
+    "sentence": "Marc a ___ une sortie à la mer.",
+    "answer": "proposé",
+    "accepted_answers": [
+     "proposé",
+     "suggéré"
+    ],
+    "translation": "마르크가 바다로 놀러 가자고 제안했어요."
+   },
+   {
+    "sentence": "Qui veut ___ une idée pour la fête ?",
+    "answer": "proposer",
+    "accepted_answers": [
+     "proposer",
+     "donner",
+     "suggérer"
+    ],
+    "translation": "파티 아이디어를 제안할 사람 있나요?"
+   },
+   {
+    "sentence": "Elle m'a ___ de travailler avec elle.",
+    "answer": "proposé",
+    "accepted_answers": [
+     "proposé",
+     "suggéré"
+    ],
+    "translation": "그녀는 저에게 함께 일하자고 제안했어요."
+   },
+   {
+    "sentence": "Les élèves ___ de créer un jardin à l'école.",
+    "answer": "proposent",
+    "accepted_answers": [
+     "proposent",
+     "suggèrent"
+    ],
+    "translation": "학생들은 학교에 정원을 만들자고 제안해요."
+   },
+   {
+    "sentence": "Que ___ pour le repas de fin d'année ?",
+    "answer": "proposez-vous",
+    "accepted_answers": [
+     "proposez-vous",
+     "suggérez-vous"
+    ],
+    "translation": "연말 식사로 무엇을 제안하시나요?"
+   }
+  ],
+  "compose": {
+   "prompt": "약속에 못 가게 되어 이메일로 다른 날을 제안하는 상황입니다. 'proposer'를 넣어 한 문장을 써 보세요.",
+   "model_answer": "Je ne suis pas libre jeudi, alors je te propose samedi."
+  }
+ },
+ {
+  "level": "A2",
+  "expression": "venir de",
+  "sentences": [
+   {
+    "sentence": "Le film ___ commencer.",
+    "answer": "vient de",
+    "accepted_answers": [
+     "vient de"
+    ],
+    "translation": "영화가 방금 시작했어요."
+   },
+   {
+    "sentence": "Je ___ recevoir ton message.",
+    "answer": "viens de",
+    "accepted_answers": [
+     "viens de"
+    ],
+    "translation": "방금 네 메시지를 받았어."
+   },
+   {
+    "sentence": "Attention, on ___ laver le sol !",
+    "answer": "vient de",
+    "accepted_answers": [
+     "vient de"
+    ],
+    "translation": "조심하세요, 방금 바닥을 닦았어요!"
+   },
+   {
+    "sentence": "Tu ___ manger et tu as encore faim ?",
+    "answer": "viens de",
+    "accepted_answers": [
+     "viens de"
+    ],
+    "translation": "방금 먹었는데 또 배고파?"
+   },
+   {
+    "sentence": "Mes parents ___ partir en vacances.",
+    "answer": "viennent de",
+    "accepted_answers": [
+     "viennent de"
+    ],
+    "translation": "부모님은 방금 휴가를 떠나셨어요."
+   },
+   {
+    "sentence": "Quand je suis arrivé, le bus ___ partir.",
+    "answer": "venait de",
+    "accepted_answers": [
+     "venait de"
+    ],
+    "translation": "제가 도착했을 때 버스가 방금 떠난 참이었어요."
+   }
+  ],
+  "compose": {
+   "prompt": "전화로 친구에게 막 집에 도착했다고 말하는 상황입니다. 'venir de'를 넣어 한 문장을 써 보세요.",
+   "model_answer": "Je viens de rentrer chez moi."
+  }
+ },
+ {
+  "level": "A2",
+  "expression": "souvenir",
+  "sentences": [
+   {
+    "sentence": "J'ai un très bon ___ de ces vacances.",
+    "answer": "souvenir",
+    "accepted_answers": [
+     "souvenir"
+    ],
+    "translation": "그 휴가는 저에게 아주 좋은 추억이에요."
+   },
+   {
+    "sentence": "Où est le magasin de ___, s'il vous plaît ?",
+    "answer": "souvenirs",
+    "accepted_answers": [
+     "souvenirs"
+    ],
+    "translation": "기념품 가게가 어디예요?"
+   },
+   {
+    "sentence": "Elle a acheté des ___ pour ses collègues.",
+    "answer": "souvenirs",
+    "accepted_answers": [
+     "souvenirs"
+    ],
+    "translation": "그녀는 동료들에게 줄 기념품을 샀어요."
+   },
+   {
+    "sentence": "Racontez votre plus beau ___ d'enfance.",
+    "answer": "souvenir",
+    "accepted_answers": [
+     "souvenir"
+    ],
+    "translation": "어린 시절의 가장 아름다운 추억을 이야기해 보세요."
+   },
+   {
+    "sentence": "Cette vieille photo me rappelle de bons ___.",
+    "answer": "souvenirs",
+    "accepted_answers": [
+     "souvenirs"
+    ],
+    "translation": "이 오래된 사진을 보면 좋은 추억이 떠올라요."
+   },
+   {
+    "sentence": "Ce voyage restera un ___ magnifique pour toute la famille.",
+    "answer": "souvenir",
+    "accepted_answers": [
+     "souvenir"
+    ],
+    "translation": "이 여행은 온 가족에게 멋진 추억으로 남을 거예요."
+   }
+  ],
+  "compose": {
+   "prompt": "여행에서 돌아와 친구에게 줄 선물이 있다고 말하는 상황입니다. 'souvenir'를 넣어 한 문장을 써 보세요.",
+   "model_answer": "Je t'ai rapporté un petit souvenir du Maroc."
+  }
+ },
+ {
+  "level": "A2",
+  "expression": "obligatoire",
+  "sentences": [
+   {
+    "sentence": "Est-ce que le cours de sport est ___ ?",
+    "answer": "obligatoire",
+    "accepted_answers": [
+     "obligatoire"
+    ],
+    "translation": "체육 수업은 필수예요?"
+   },
+   {
+    "sentence": "La visite du musée n'est pas ___.",
+    "answer": "obligatoire",
+    "accepted_answers": [
+     "obligatoire"
+    ],
+    "translation": "박물관 견학은 의무가 아니에요."
+   },
+   {
+    "sentence": "À vélo, le casque est ___ pour les enfants.",
+    "answer": "obligatoire",
+    "accepted_answers": [
+     "obligatoire"
+    ],
+    "translation": "아이들은 자전거를 탈 때 헬멧이 필수예요."
+   },
+   {
+    "sentence": "Les questions ___ ont une étoile rouge.",
+    "answer": "obligatoires",
+    "accepted_answers": [
+     "obligatoires"
+    ],
+    "translation": "필수 질문에는 빨간 별표가 있어요."
+   },
+   {
+    "sentence": "En France, l'école est ___ à partir de trois ans.",
+    "answer": "obligatoire",
+    "accepted_answers": [
+     "obligatoire"
+    ],
+    "translation": "프랑스에서는 만 세 살부터 학교 교육이 의무예요."
+   },
+   {
+    "sentence": "L'inscription est gratuite, mais ___ avant le 10 mars.",
+    "answer": "obligatoire",
+    "accepted_answers": [
+     "obligatoire"
+    ],
+    "translation": "등록은 무료지만 3월 10일 전에 의무적으로 해야 합니다."
+   }
+  ],
+  "compose": {
+   "prompt": "새로 온 동료에게 회의 참석이 의무라고 알려 주는 상황입니다. 'obligatoire'를 넣어 한 문장을 써 보세요.",
+   "model_answer": "La réunion du lundi est obligatoire pour tout le monde."
+  }
+ },
+ {
+  "level": "A2",
+  "expression": "donc",
+  "sentences": [
+   {
+    "sentence": "Il pleut, ___ on reste à la maison.",
+    "answer": "donc",
+    "accepted_answers": [
+     "donc",
+     "alors",
+     "c'est pourquoi"
+    ],
+    "translation": "비가 와서 우리는 집에 있어요."
+   },
+   {
+    "sentence": "Je n'ai plus d'argent, ___ je ne sors pas.",
+    "answer": "donc",
+    "accepted_answers": [
+     "donc",
+     "alors",
+     "c'est pourquoi"
+    ],
+    "translation": "돈이 다 떨어져서 저는 안 나가요."
+   },
+   {
+    "sentence": "La salle est petite, ___ il faut réserver tôt.",
+    "answer": "donc",
+    "accepted_answers": [
+     "donc",
+     "alors",
+     "c'est pourquoi"
+    ],
+    "translation": "공연장이 작으니까 일찍 예약해야 해요."
+   },
+   {
+    "sentence": "C'est férié mardi : la bibliothèque sera ___ fermée.",
+    "answer": "donc",
+    "accepted_answers": [
+     "donc",
+     "par conséquent"
+    ],
+    "translation": "화요일은 공휴일입니다. 따라서 도서관은 문을 닫습니다."
+   },
+   {
+    "sentence": "Vous avez seize ans, vous ne pouvez ___ pas voter.",
+    "answer": "donc",
+    "accepted_answers": [
+     "donc"
+    ],
+    "translation": "열여섯 살이니까 투표할 수 없어요."
+   },
+   {
+    "sentence": "Tu ne travailles pas demain ? Tu peux ___ venir !",
+    "answer": "donc",
+    "accepted_answers": [
+     "donc",
+     "alors"
+    ],
+    "translation": "내일 일 안 해? 그럼 올 수 있겠네!"
+   }
+  ],
+  "compose": {
+   "prompt": "버스를 놓쳐서 걸어왔다고 말하는 상황입니다. 'donc'를 넣어 한 문장을 써 보세요.",
+   "model_answer": "J'ai raté le bus, donc je suis venu à pied."
+  }
+ },
+ {
+  "level": "A2",
+  "expression": "participer",
+  "sentences": [
+   {
+    "sentence": "Je voudrais ___ au concours de photo.",
+    "answer": "participer",
+    "accepted_answers": [
+     "participer",
+     "prendre part"
+    ],
+    "translation": "저는 사진 대회에 참가하고 싶어요."
+   },
+   {
+    "sentence": "___ à notre grand jeu et gagnez un voyage !",
+    "answer": "Participez",
+    "accepted_answers": [
+     "Participez",
+     "Jouez"
+    ],
+    "translation": "저희 게임 행사에 참가하고 여행 상품을 받으세요!"
+   },
+   {
+    "sentence": "Pour ___, envoyez un mail avant vendredi.",
+    "answer": "participer",
+    "accepted_answers": [
+     "participer"
+    ],
+    "translation": "참가하려면 금요일 전에 이메일을 보내세요."
+   },
+   {
+    "sentence": "Cent personnes ont ___ à la course dimanche.",
+    "answer": "participé",
+    "accepted_answers": [
+     "participé",
+     "pris part"
+    ],
+    "translation": "일요일 달리기 대회에 백 명이 참가했어요."
+   },
+   {
+    "sentence": "Est-ce que vous ___ à l'atelier de cuisine ?",
+    "answer": "participez",
+    "accepted_answers": [
+     "participez"
+    ],
+    "translation": "요리 교실에 참가하세요?"
+   },
+   {
+    "sentence": "Chez nous, tout le monde ___ au ménage.",
+    "answer": "participe",
+    "accepted_answers": [
+     "participe"
+    ],
+    "translation": "우리 집은 모두가 집안일에 참여해요."
+   }
+  ],
+  "compose": {
+   "prompt": "동네 축제를 준비하는 모임에 함께하고 싶다고 이메일을 쓰는 상황입니다. 'participer'를 넣어 한 문장을 써 보세요.",
+   "model_answer": "J'aimerais participer à la préparation de la fête."
+  }
+ },
+ {
+  "level": "A2",
+  "expression": "rendre visite à",
+  "sentences": [
+   {
+    "sentence": "Je vais ___ ma grand-mère dimanche.",
+    "answer": "rendre visite à",
+    "accepted_answers": [
+     "rendre visite à",
+     "voir",
+     "aller voir"
+    ],
+    "translation": "저는 일요일에 할머니를 방문할 거예요."
+   },
+   {
+    "sentence": "Nous ___ nos cousins chaque été.",
+    "answer": "rendons visite à",
+    "accepted_answers": [
+     "rendons visite à",
+     "allons voir"
+    ],
+    "translation": "우리는 매년 여름 사촌들을 방문해요."
+   },
+   {
+    "sentence": "As-tu ___ Paul à l'hôpital ?",
+    "answer": "rendu visite à",
+    "accepted_answers": [
+     "rendu visite à"
+    ],
+    "translation": "병원에 있는 폴을 찾아가 봤어?"
+   },
+   {
+    "sentence": "Personne ne ___ ce vieux monsieur.",
+    "answer": "rend visite à",
+    "accepted_answers": [
+     "rend visite à",
+     "va voir"
+    ],
+    "translation": "아무도 그 할아버지를 찾아가지 않아요."
+   },
+   {
+    "sentence": "Les élèves ___ personnes âgées du village.",
+    "answer": "rendent visite aux",
+    "accepted_answers": [
+     "rendent visite aux",
+     "vont voir les"
+    ],
+    "translation": "학생들은 마을 어르신들을 찾아뵈어요."
+   },
+   {
+    "sentence": "Elle est partie ___ une amie au Canada.",
+    "answer": "rendre visite à",
+    "accepted_answers": [
+     "rendre visite à",
+     "voir"
+    ],
+    "translation": "그녀는 캐나다에 있는 친구를 방문하러 떠났어요."
+   }
+  ],
+  "compose": {
+   "prompt": "친구에게 여름에 보르도로 찾아가겠다고 쓰는 상황입니다. 'rendre visite à'를 넣어 한 문장을 써 보세요.",
+   "model_answer": "Je veux rendre visite à ta famille à Bordeaux cet été."
+  }
+ },
+ {
+  "level": "A2",
+  "expression": "annonce",
+  "sentences": [
+   {
+    "sentence": "J'ai lu votre ___ sur Internet.",
+    "answer": "annonce",
+    "accepted_answers": [
+     "annonce"
+    ],
+    "translation": "인터넷에서 귀하의 공고를 읽었습니다."
+   },
+   {
+    "sentence": "Écoutez l'___ et répondez aux questions.",
+    "answer": "annonce",
+    "accepted_answers": [
+     "annonce"
+    ],
+    "translation": "안내 방송을 듣고 질문에 답하세요."
+   },
+   {
+    "sentence": "Il y a une ___ pour un appartement à louer.",
+    "answer": "annonce",
+    "accepted_answers": [
+     "annonce"
+    ],
+    "translation": "아파트를 세놓는다는 공고가 있어요."
+   },
+   {
+    "sentence": "Vous avez entendu l'___ ? Notre train a du retard.",
+    "answer": "annonce",
+    "accepted_answers": [
+     "annonce"
+    ],
+    "translation": "안내 방송 들으셨어요? 우리 기차가 늦는대요."
+   },
+   {
+    "sentence": "Mettez une ___ à la boulangerie pour vendre votre vélo.",
+    "answer": "annonce",
+    "accepted_answers": [
+     "annonce",
+     "affiche"
+    ],
+    "translation": "자전거를 팔려면 빵집에 공고를 붙이세요."
+   },
+   {
+    "sentence": "Cette ___ d'emploi date du mois dernier.",
+    "answer": "annonce",
+    "accepted_answers": [
+     "annonce",
+     "offre"
+    ],
+    "translation": "이 구인 공고는 지난달 거예요."
+   }
+  ],
+  "compose": {
+   "prompt": "인터넷에 올라온 중고 책상 광고를 보고 판매자에게 연락하는 상황입니다. 'annonce'를 넣어 한 문장을 써 보세요.",
+   "model_answer": "Bonjour, je vous écris pour votre annonce : le bureau est-il encore libre ?"
+  }
+ },
+ {
+  "level": "A2",
+  "expression": "refuser",
+  "sentences": [
+   {
+    "sentence": "Désolée, je dois ___ : je travaille ce jour-là.",
+    "answer": "refuser",
+    "accepted_answers": [
+     "refuser",
+     "décliner"
+    ],
+    "translation": "미안하지만 거절해야겠어요. 그날 일하거든요."
+   },
+   {
+    "sentence": "Mon fils ___ de manger des légumes.",
+    "answer": "refuse",
+    "accepted_answers": [
+     "refuse"
+    ],
+    "translation": "제 아들은 채소를 먹는 것을 거부해요."
+   },
+   {
+    "sentence": "Comment ___ une invitation sans être impoli ?",
+    "answer": "refuser",
+    "accepted_answers": [
+     "refuser",
+     "décliner"
+    ],
+    "translation": "어떻게 하면 무례하지 않게 초대를 거절할 수 있을까요?"
+   },
+   {
+    "sentence": "Léa a ___ le poste, car le salaire était trop bas.",
+    "answer": "refusé",
+    "accepted_answers": [
+     "refusé",
+     "décliné"
+    ],
+    "translation": "레아는 월급이 너무 적어서 그 자리를 거절했어요."
+   },
+   {
+    "sentence": "Ne ___ pas son aide, il est très gentil.",
+    "answer": "refuse",
+    "accepted_answers": [
+     "refuse",
+     "rejette"
+    ],
+    "translation": "그의 도움을 거절하지 마, 정말 친절한 사람이야."
+   },
+   {
+    "sentence": "Les voisins ___ de signer notre lettre.",
+    "answer": "refusent",
+    "accepted_answers": [
+     "refusent"
+    ],
+    "translation": "이웃들은 우리 편지에 서명하기를 거절하고 있어요."
+   }
+  ],
+  "compose": {
+   "prompt": "동료의 저녁 초대를 정중하게 거절하는 상황입니다. 'refuser'를 넣어 한 문장을 써 보세요.",
+   "model_answer": "Je suis obligé de refuser ton invitation, je suis malade."
+  }
+ },
+ {
+  "level": "A2",
+  "expression": "surpris",
+  "sentences": [
+   {
+    "sentence": "Je suis ___ de te voir ici !",
+    "answer": "surpris",
+    "accepted_answers": [
+     "surpris",
+     "surprise",
+     "étonné",
+     "étonnée"
+    ],
+    "translation": "여기서 널 보다니 놀랐어!"
+   },
+   {
+    "sentence": "Paul a été très ___ par son cadeau d'anniversaire.",
+    "answer": "surpris",
+    "accepted_answers": [
+     "surpris",
+     "étonné"
+    ],
+    "translation": "폴은 생일 선물에 매우 놀랐어요."
+   },
+   {
+    "sentence": "Les clients étaient ___ par le prix du menu.",
+    "answer": "surpris",
+    "accepted_answers": [
+     "surpris",
+     "étonnés"
+    ],
+    "translation": "손님들은 메뉴 가격에 놀랐어요."
+   },
+   {
+    "sentence": "Mes filles sont ___ de la réponse du professeur.",
+    "answer": "surprises",
+    "accepted_answers": [
+     "surprises",
+     "étonnées"
+    ],
+    "translation": "제 딸들은 선생님의 대답에 놀랐어요."
+   },
+   {
+    "sentence": "Mon père, ___, a relu la lettre deux fois.",
+    "answer": "surpris",
+    "accepted_answers": [
+     "surpris",
+     "étonné"
+    ],
+    "translation": "아버지는 놀라서 편지를 두 번 다시 읽으셨어요."
+   },
+   {
+    "sentence": "Pourquoi as-tu l'air si ___, Hugo ?",
+    "answer": "surpris",
+    "accepted_answers": [
+     "surpris",
+     "étonné"
+    ],
+    "translation": "위고, 왜 그렇게 놀란 표정이야?"
+   }
+  ],
+  "compose": {
+   "prompt": "친구가 갑자기 회사를 그만뒀다는 소식을 들은 상황입니다. 'surpris'를 넣어 한 문장을 써 보세요.",
+   "model_answer": "Je suis surpris, tu aimais beaucoup ton travail !"
+  }
+ },
+ {
+  "level": "A2",
+  "expression": "avant de",
+  "sentences": [
+   {
+    "sentence": "___ partir, vérifiez vos billets.",
+    "answer": "Avant de",
+    "accepted_answers": [
+     "Avant de"
+    ],
+    "translation": "떠나기 전에 표를 확인하세요."
+   },
+   {
+    "sentence": "On se lave les mains ___ cuisiner.",
+    "answer": "avant de",
+    "accepted_answers": [
+     "avant de"
+    ],
+    "translation": "요리하기 전에 손을 씻어요."
+   },
+   {
+    "sentence": "Il boit toujours un thé ___ dormir.",
+    "answer": "avant de",
+    "accepted_answers": [
+     "avant de"
+    ],
+    "translation": "그는 자기 전에 항상 차를 마셔요."
+   },
+   {
+    "sentence": "J'ai bien réfléchi ___ répondre à cette question.",
+    "answer": "avant de",
+    "accepted_answers": [
+     "avant de"
+    ],
+    "translation": "저는 그 질문에 답하기 전에 곰곰이 생각했어요."
+   },
+   {
+    "sentence": "Qu'est-ce que tu faisais ___ travailler ici ?",
+    "answer": "avant de",
+    "accepted_answers": [
+     "avant de"
+    ],
+    "translation": "여기서 일하기 전에는 뭘 했어?"
+   },
+   {
+    "sentence": "Lisez toute la page ___ commencer l'exercice.",
+    "answer": "avant de",
+    "accepted_answers": [
+     "avant de"
+    ],
+    "translation": "연습 문제를 시작하기 전에 페이지 전체를 읽으세요."
+   }
+  ],
+  "compose": {
+   "prompt": "집을 빌려준 손님에게 나가기 전에 할 일을 메모로 남기는 상황입니다. 'avant de'를 넣어 한 문장을 써 보세요.",
+   "model_answer": "Fermez les fenêtres avant de quitter l'appartement, s'il vous plaît."
+  }
+ },
+ {
+  "level": "A2",
+  "expression": "lieu",
+  "sentences": [
+   {
+    "sentence": "C'est un ___ calme, parfait pour lire.",
+    "answer": "lieu",
+    "accepted_answers": [
+     "lieu",
+     "endroit",
+     "coin"
+    ],
+    "translation": "책 읽기에 딱 좋은 조용한 장소예요."
+   },
+   {
+    "sentence": "Quel est votre ___ de naissance ?",
+    "answer": "lieu",
+    "accepted_answers": [
+     "lieu"
+    ],
+    "translation": "태어난 장소가 어디예요?"
+   },
+   {
+    "sentence": "Indiquez la date et le ___ du rendez-vous.",
+    "answer": "lieu",
+    "accepted_answers": [
+     "lieu"
+    ],
+    "translation": "약속 날짜와 장소를 적으세요."
+   },
+   {
+    "sentence": "Le ___ de la fête a changé : c'est chez Tom.",
+    "answer": "lieu",
+    "accepted_answers": [
+     "lieu"
+    ],
+    "translation": "파티 장소가 바뀌었어요. 톰의 집이에요."
+   },
+   {
+    "sentence": "Ce café est un ___ de rencontre pour les étudiants.",
+    "answer": "lieu",
+    "accepted_answers": [
+     "lieu",
+     "point"
+    ],
+    "translation": "이 카페는 학생들의 만남의 장소예요."
+   },
+   {
+    "sentence": "Les plus beaux ___ de la ville sont sur cette carte.",
+    "answer": "lieux",
+    "accepted_answers": [
+     "lieux",
+     "endroits",
+     "sites",
+     "coins"
+    ],
+    "translation": "이 도시에서 가장 아름다운 장소들이 이 지도에 있어요."
+   }
+  ],
+  "compose": {
+   "prompt": "친구들에게 소풍 장소가 어디인지 알리는 상황입니다. 'lieu'를 넣어 한 문장을 써 보세요.",
+   "model_answer": "Le lieu du pique-nique, c'est le jardin près du lac."
+  }
+ },
+ {
+  "level": "A2",
+  "expression": "conseiller",
+  "sentences": [
+   {
+    "sentence": "Je te ___ ce livre, il est super.",
+    "answer": "conseille",
+    "accepted_answers": [
+     "conseille",
+     "recommande"
+    ],
+    "translation": "이 책을 권할게, 정말 좋아."
+   },
+   {
+    "sentence": "Le médecin m'a ___ de marcher tous les jours.",
+    "answer": "conseillé",
+    "accepted_answers": [
+     "conseillé",
+     "recommandé"
+    ],
+    "translation": "의사가 저에게 매일 걸으라고 권했어요."
+   },
+   {
+    "sentence": "Nos vendeurs sont là pour vous ___.",
+    "answer": "conseiller",
+    "accepted_answers": [
+     "conseiller"
+    ],
+    "translation": "저희 판매원들이 여러분께 조언해 드립니다."
+   },
+   {
+    "sentence": "Que me ___ pour apprendre plus vite ?",
+    "answer": "conseillez-vous",
+    "accepted_answers": [
+     "conseillez-vous",
+     "recommandez-vous",
+     "suggérez-vous"
+    ],
+    "translation": "더 빨리 배우려면 무엇을 권하시겠어요?"
+   },
+   {
+    "sentence": "Nous vous ___ d'arriver avant 19 heures.",
+    "answer": "conseillons",
+    "accepted_answers": [
+     "conseillons",
+     "recommandons"
+    ],
+    "translation": "저녁 7시 전에 도착하실 것을 권해 드립니다."
+   },
+   {
+    "sentence": "Demande à Nina, elle ___ bien ses amis.",
+    "answer": "conseille",
+    "accepted_answers": [
+     "conseille"
+    ],
+    "translation": "니나에게 물어봐, 친구들에게 조언을 잘해 주거든."
+   }
+  ],
+  "compose": {
+   "prompt": "프랑스 여행을 오는 친구에게 좋은 계절을 알려 주는 상황입니다. 'conseiller'를 넣어 한 문장을 써 보세요.",
+   "model_answer": "Je te conseille de venir au printemps, il fait doux."
+  }
+ },
+ {
+  "level": "A2",
+  "expression": "grâce à",
+  "sentences": [
+   {
+    "sentence": "Nous avons gagné ___ toi !",
+    "answer": "grâce à",
+    "accepted_answers": [
+     "grâce à"
+    ],
+    "translation": "네 덕분에 우리가 이겼어!"
+   },
+   {
+    "sentence": "J'ai trouvé un travail ___ mon amie Sophie.",
+    "answer": "grâce à",
+    "accepted_answers": [
+     "grâce à"
+    ],
+    "translation": "저는 친구 소피 덕분에 일자리를 찾았어요."
+   },
+   {
+    "sentence": "___ cette application, j'apprends dix mots par jour.",
+    "answer": "Grâce à",
+    "accepted_answers": [
+     "Grâce à",
+     "Avec"
+    ],
+    "translation": "이 앱 덕분에 하루에 단어 열 개를 배워요."
+   },
+   {
+    "sentence": "___ parents, la fête de l'école était magnifique.",
+    "answer": "Grâce aux",
+    "accepted_answers": [
+     "Grâce aux"
+    ],
+    "translation": "부모님들 덕분에 학교 축제는 정말 멋졌어요."
+   },
+   {
+    "sentence": "C'est ___ sport que je dors mieux.",
+    "answer": "grâce au",
+    "accepted_answers": [
+     "grâce au"
+    ],
+    "translation": "제가 잠을 더 잘 자는 건 운동 덕분이에요."
+   },
+   {
+    "sentence": "Il parle bien italien ___ ses voisins.",
+    "answer": "grâce à",
+    "accepted_answers": [
+     "grâce à"
+    ],
+    "translation": "그는 이웃들 덕분에 이탈리아어를 잘해요."
+   }
+  ],
+  "compose": {
+   "prompt": "시험에 합격한 뒤 도와준 선생님께 감사 이메일을 쓰는 상황입니다. 'grâce à'를 넣어 한 문장을 써 보세요.",
+   "model_answer": "J'ai réussi mon examen grâce à vos conseils."
+  }
+ },
+ {
+  "level": "A2",
+  "expression": "santé",
+  "sentences": [
+   {
+    "sentence": "Le sport est bon pour la ___.",
+    "answer": "santé",
+    "accepted_answers": [
+     "santé"
+    ],
+    "translation": "운동은 건강에 좋아요."
+   },
+   {
+    "sentence": "Mon grand-père est en bonne ___.",
+    "answer": "santé",
+    "accepted_answers": [
+     "santé",
+     "forme"
+    ],
+    "translation": "할아버지는 건강이 좋으세요."
+   },
+   {
+    "sentence": "Bonne année et bonne ___ à tous !",
+    "answer": "santé",
+    "accepted_answers": [
+     "santé"
+    ],
+    "translation": "모두 새해 복 많이 받으시고 건강하세요!"
+   },
+   {
+    "sentence": "Tu as quitté ton travail pour des raisons de ___ ?",
+    "answer": "santé",
+    "accepted_answers": [
+     "santé"
+    ],
+    "translation": "건강상의 이유로 일을 그만뒀어?"
+   },
+   {
+    "sentence": "Fumer est très dangereux pour votre ___.",
+    "answer": "santé",
+    "accepted_answers": [
+     "santé"
+    ],
+    "translation": "흡연은 건강에 매우 위험합니다."
+   },
+   {
+    "sentence": "Dormir peu peut causer des problèmes de ___.",
+    "answer": "santé",
+    "accepted_answers": [
+     "santé"
+    ],
+    "translation": "잠을 적게 자면 건강 문제가 생길 수 있어요."
+   }
+  ],
+  "compose": {
+   "prompt": "오랜만에 편지를 쓰며 할머니의 건강을 묻는 상황입니다. 'santé'를 넣어 한 문장을 써 보세요.",
+   "model_answer": "Comment va la santé de ta grand-mère ?"
+  }
+ },
+ {
+  "level": "A2",
+  "expression": "utile",
+  "sentences": [
+   {
+    "sentence": "Ce petit dictionnaire est ___ en voyage.",
+    "answer": "utile",
+    "accepted_answers": [
+     "utile",
+     "pratique"
+    ],
+    "translation": "이 작은 사전은 여행할 때 유용해요."
+   },
+   {
+    "sentence": "Merci pour vos conseils, ils sont très ___.",
+    "answer": "utiles",
+    "accepted_answers": [
+     "utiles"
+    ],
+    "translation": "조언 감사합니다, 아주 유용해요."
+   },
+   {
+    "sentence": "As-tu trouvé des informations ___ sur ce site ?",
+    "answer": "utiles",
+    "accepted_answers": [
+     "utiles"
+    ],
+    "translation": "이 사이트에서 유용한 정보를 찾았어?"
+   },
+   {
+    "sentence": "C'est ___ de parler plusieurs langues.",
+    "answer": "utile",
+    "accepted_answers": [
+     "utile",
+     "pratique"
+    ],
+    "translation": "여러 언어를 할 줄 알면 유용해요."
+   },
+   {
+    "sentence": "Voici quelques numéros ___ pour votre séjour.",
+    "answer": "utiles",
+    "accepted_answers": [
+     "utiles"
+    ],
+    "translation": "머무시는 동안 유용한 전화번호 몇 개입니다."
+   },
+   {
+    "sentence": "Je garde cette boîte, elle peut être ___ un jour.",
+    "answer": "utile",
+    "accepted_answers": [
+     "utile"
+    ],
+    "translation": "이 상자는 언젠가 유용할 수 있으니까 가지고 있을래요."
+   }
+  ],
+  "compose": {
+   "prompt": "새로 온 학생에게 도서관 앱을 추천하는 상황입니다. 'utile'을 넣어 한 문장을 써 보세요.",
+   "model_answer": "L'application de la bibliothèque est très utile pour les étudiants."
+  }
+ },
+ {
+  "level": "A2",
+  "expression": "remercier",
+  "sentences": [
+   {
+    "sentence": "Je vous ___ pour votre aide.",
+    "answer": "remercie",
+    "accepted_answers": [
+     "remercie"
+    ],
+    "translation": "도와주셔서 감사합니다."
+   },
+   {
+    "sentence": "N'oublie pas de ___ ta tante pour le cadeau.",
+    "answer": "remercier",
+    "accepted_answers": [
+     "remercier"
+    ],
+    "translation": "선물 주신 이모께 감사하다고 말하는 거 잊지 마."
+   },
+   {
+    "sentence": "Il m'a ___ avec un grand sourire.",
+    "answer": "remercié",
+    "accepted_answers": [
+     "remercié",
+     "remerciée"
+    ],
+    "translation": "그는 활짝 웃으며 저에게 고마움을 전했어요."
+   },
+   {
+    "sentence": "Nous ___ toutes les personnes qui sont venues.",
+    "answer": "remercions",
+    "accepted_answers": [
+     "remercions"
+    ],
+    "translation": "와 주신 모든 분께 감사드립니다."
+   },
+   {
+    "sentence": "Comment ___ un ami qui vous a beaucoup aidé ?",
+    "answer": "remercier",
+    "accepted_answers": [
+     "remercier"
+    ],
+    "translation": "많이 도와준 친구에게 어떻게 고마움을 전할까요?"
+   },
+   {
+    "sentence": "Les voisins nous ont ___ avec une jolie carte.",
+    "answer": "remerciés",
+    "accepted_answers": [
+     "remerciés",
+     "remerciées"
+    ],
+    "translation": "이웃들이 예쁜 카드로 우리에게 고마움을 전했어요."
+   }
+  ],
+  "compose": {
+   "prompt": "일주일 동안 재워 준 가족에게 편지를 쓰는 상황입니다. 'remercier'를 넣어 한 문장을 써 보세요.",
+   "model_answer": "Je vous remercie de votre accueil, j'ai passé une semaine super."
+  }
+ },
+ {
+  "level": "A2",
+  "expression": "faire partie de",
+  "sentences": [
+   {
+    "sentence": "Tu ___ la famille maintenant !",
+    "answer": "fais partie de",
+    "accepted_answers": [
+     "fais partie de"
+    ],
+    "translation": "넌 이제 우리 가족의 일원이야!"
+   },
+   {
+    "sentence": "La Corse ___ la France.",
+    "answer": "fait partie de",
+    "accepted_answers": [
+     "fait partie de",
+     "appartient à"
+    ],
+    "translation": "코르시카는 프랑스에 속해요."
+   },
+   {
+    "sentence": "Elle ___ notre équipe depuis janvier.",
+    "answer": "fait partie de",
+    "accepted_answers": [
+     "fait partie de",
+     "est membre de",
+     "est dans"
+    ],
+    "translation": "그녀는 1월부터 우리 팀의 일원이에요."
+   },
+   {
+    "sentence": "Est-ce que vous ___ club de lecture ?",
+    "answer": "faites partie du",
+    "accepted_answers": [
+     "faites partie du",
+     "êtes membre du",
+     "êtes dans le"
+    ],
+    "translation": "독서 모임의 일원이세요?"
+   },
+   {
+    "sentence": "J'aimerais ___ votre groupe de musique.",
+    "answer": "faire partie de",
+    "accepted_answers": [
+     "faire partie de",
+     "être membre de",
+     "devenir membre de",
+     "rejoindre"
+    ],
+    "translation": "저는 여러분 음악 그룹의 일원이 되고 싶어요."
+   },
+   {
+    "sentence": "Ces deux villages ___ la même région.",
+    "answer": "font partie de",
+    "accepted_answers": [
+     "font partie de",
+     "appartiennent à"
+    ],
+    "translation": "이 두 마을은 같은 지역에 속해요."
+   }
+  ],
+  "compose": {
+   "prompt": "자기소개에서 학교 농구팀에 속해 있다고 말하는 상황입니다. 'faire partie de'를 넣어 한 문장을 써 보세요.",
+   "model_answer": "Je fais partie de l'équipe de basket de mon lycée."
+  }
+ },
+ {
+  "level": "A2",
+  "expression": "pendant que",
+  "sentences": [
+   {
+    "sentence": "Je cuisine ___ tu mets la table.",
+    "answer": "pendant que",
+    "accepted_answers": [
+     "pendant que",
+     "tandis que"
+    ],
+    "translation": "네가 상을 차리는 동안 나는 요리할게."
+   },
+   {
+    "sentence": "___ le bébé dort, je lis un peu.",
+    "answer": "Pendant que",
+    "accepted_answers": [
+     "Pendant que",
+     "Quand"
+    ],
+    "translation": "아기가 자는 동안 저는 책을 조금 읽어요."
+   },
+   {
+    "sentence": "Ne parle pas ___ je téléphone !",
+    "answer": "pendant que",
+    "accepted_answers": [
+     "pendant que",
+     "quand"
+    ],
+    "translation": "내가 전화하는 동안 말하지 마!"
+   },
+   {
+    "sentence": "Prenez des notes ___ le guide parle.",
+    "answer": "pendant que",
+    "accepted_answers": [
+     "pendant que",
+     "quand"
+    ],
+    "translation": "가이드가 말하는 동안 메모하세요."
+   },
+   {
+    "sentence": "Qui garde ton chien ___ tu es en vacances ?",
+    "answer": "pendant que",
+    "accepted_answers": [
+     "pendant que",
+     "quand"
+    ],
+    "translation": "네가 휴가 가 있는 동안 누가 개를 돌봐?"
+   },
+   {
+    "sentence": "Quelqu'un a volé mon sac ___ je dormais.",
+    "answer": "pendant que",
+    "accepted_answers": [
+     "pendant que",
+     "quand",
+     "alors que"
+    ],
+    "translation": "제가 자는 동안 누군가 제 가방을 훔쳐 갔어요."
+   }
+  ],
+  "compose": {
+   "prompt": "룸메이트에게 집안일을 나눠 하자고 하는 상황입니다. 'pendant que'를 넣어 한 문장을 써 보세요.",
+   "model_answer": "Je fais la vaisselle pendant que tu ranges le salon, d'accord ?"
+  }
+ },
+ {
+  "level": "A2",
+  "expression": "association",
+  "sentences": [
+   {
+    "sentence": "Cette ___ aide les familles pauvres.",
+    "answer": "association",
+    "accepted_answers": [
+     "association",
+     "organisation"
+    ],
+    "translation": "이 단체는 가난한 가족들을 도와요."
+   },
+   {
+    "sentence": "Comment s'appelle ton ___ ?",
+    "answer": "association",
+    "accepted_answers": [
+     "association",
+     "organisation"
+    ],
+    "translation": "네 단체 이름이 뭐야?"
+   },
+   {
+    "sentence": "Donnez vos vieux vêtements à une ___ !",
+    "answer": "association",
+    "accepted_answers": [
+     "association",
+     "organisation"
+    ],
+    "translation": "헌 옷을 단체에 기부하세요!"
+   },
+   {
+    "sentence": "Je suis membre d'une ___ de quartier.",
+    "answer": "association",
+    "accepted_answers": [
+     "association"
+    ],
+    "translation": "저는 동네 단체의 회원이에요."
+   },
+   {
+    "sentence": "L'___ cherche des personnes pour servir les repas.",
+    "answer": "association",
+    "accepted_answers": [
+     "association",
+     "organisation"
+    ],
+    "translation": "협회에서 식사를 나눠 줄 사람을 찾고 있어요."
+   },
+   {
+    "sentence": "Trois ___ préparent ensemble le marché de Noël.",
+    "answer": "associations",
+    "accepted_answers": [
+     "associations",
+     "organisations"
+    ],
+    "translation": "세 단체가 함께 크리스마스 마켓을 준비해요."
+   }
+  ],
+  "compose": {
+   "prompt": "동물을 돕는 단체에서 일한다고 친구에게 말하는 상황입니다. 'association'을 넣어 한 문장을 써 보세요.",
+   "model_answer": "Le samedi, je travaille pour une association qui aide les animaux."
+  }
+ },
+ {
+  "level": "A2",
+  "expression": "à mon avis",
+  "sentences": [
+   {
+    "sentence": "___, ce film est trop long.",
+    "answer": "À mon avis",
+    "accepted_answers": [
+     "À mon avis",
+     "Pour moi",
+     "Selon moi",
+     "D'après moi"
+    ],
+    "translation": "제 생각에는 이 영화가 너무 길어요."
+   },
+   {
+    "sentence": "C'est une bonne idée, ___.",
+    "answer": "à mon avis",
+    "accepted_answers": [
+     "à mon avis",
+     "pour moi",
+     "selon moi",
+     "d'après moi"
+    ],
+    "translation": "제 생각에는 좋은 아이디어예요."
+   },
+   {
+    "sentence": "___, Léa viendra ce soir ?",
+    "answer": "À ton avis",
+    "accepted_answers": [
+     "À ton avis",
+     "Selon toi",
+     "D'après toi",
+     "Pour toi"
+    ],
+    "translation": "네 생각에는 레아가 오늘 저녁에 올 것 같아?"
+   },
+   {
+    "sentence": "Ce n'est pas très grave, ___.",
+    "answer": "à mon avis",
+    "accepted_answers": [
+     "à mon avis",
+     "pour moi",
+     "selon moi",
+     "d'après moi"
+    ],
+    "translation": "제 생각에는 별로 심각하지 않아요."
+   },
+   {
+    "sentence": "Quel est, ___, le plus gros problème de la ville ?",
+    "answer": "à votre avis",
+    "accepted_answers": [
+     "à votre avis",
+     "selon vous",
+     "d'après vous",
+     "pour vous"
+    ],
+    "translation": "선생님 생각에는 이 도시의 가장 큰 문제가 뭐예요?"
+   },
+   {
+    "sentence": "Le train est, ___, plus agréable que l'avion.",
+    "answer": "à mon avis",
+    "accepted_answers": [
+     "à mon avis",
+     "pour moi",
+     "selon moi",
+     "d'après moi"
+    ],
+    "translation": "제 생각에는 기차가 비행기보다 더 쾌적해요."
+   }
+  ],
+  "compose": {
+   "prompt": "학교 교복에 대한 의견을 말하는 상황입니다. 'à mon avis'를 넣어 한 문장을 써 보세요.",
+   "model_answer": "À mon avis, l'uniforme est une bonne chose pour les élèves."
+  }
+ },
+ {
+  "level": "A2",
+  "expression": "féliciter",
+  "sentences": [
+   {
+    "sentence": "Je te ___ pour ton diplôme !",
+    "answer": "félicite",
+    "accepted_answers": [
+     "félicite"
+    ],
+    "translation": "학위 받은 거 축하해!"
+   },
+   {
+    "sentence": "Le directeur a ___ les élèves pour leurs résultats.",
+    "answer": "félicité",
+    "accepted_answers": [
+     "félicité"
+    ],
+    "translation": "교장 선생님이 학생들의 성적을 축하해 주셨어요."
+   },
+   {
+    "sentence": "Toute l'équipe vous ___ pour votre mariage.",
+    "answer": "félicite",
+    "accepted_answers": [
+     "félicite"
+    ],
+    "translation": "팀 전체가 두 분의 결혼을 축하드립니다."
+   },
+   {
+    "sentence": "Est-ce que tu as ___ Julie pour son nouveau travail ?",
+    "answer": "félicité",
+    "accepted_answers": [
+     "félicité"
+    ],
+    "translation": "쥘리가 새 직장 구한 거 축하해 줬어?"
+   },
+   {
+    "sentence": "Nous voulons ___ les gagnants du concours.",
+    "answer": "féliciter",
+    "accepted_answers": [
+     "féliciter"
+    ],
+    "translation": "저희는 대회 우승자들을 축하하고 싶습니다."
+   },
+   {
+    "sentence": "Après le match, tout le monde m'a ___.",
+    "answer": "félicité",
+    "accepted_answers": [
+     "félicité",
+     "félicitée"
+    ],
+    "translation": "경기가 끝난 뒤 모두가 저를 축하해 줬어요."
+   }
+  ],
+  "compose": {
+   "prompt": "아이가 태어난 친구 부부에게 카드를 쓰는 상황입니다. 'féliciter'를 넣어 한 문장을 써 보세요.",
+   "model_answer": "Je vous félicite pour la naissance de votre petite fille !"
+  }
+ },
+ {
+  "level": "A2",
+  "expression": "à partir de",
+  "sentences": [
+   {
+    "sentence": "Le magasin est ouvert ___ neuf heures.",
+    "answer": "à partir de",
+    "accepted_answers": [
+     "à partir de",
+     "dès"
+    ],
+    "translation": "가게는 아홉 시부터 열어요."
+   },
+   {
+    "sentence": "On peut entrer ___ quelle heure ?",
+    "answer": "à partir de",
+    "accepted_answers": [
+     "à partir de",
+     "dès"
+    ],
+    "translation": "몇 시부터 들어갈 수 있어요?"
+   },
+   {
+    "sentence": "___ lundi, la piscine ferme à 18 heures.",
+    "answer": "À partir de",
+    "accepted_answers": [
+     "À partir de",
+     "Dès"
+    ],
+    "translation": "월요일부터 수영장은 저녁 6시에 닫습니다."
+   },
+   {
+    "sentence": "Ce jeu est pour les enfants ___ six ans.",
+    "answer": "à partir de",
+    "accepted_answers": [
+     "à partir de",
+     "dès"
+    ],
+    "translation": "이 게임은 여섯 살부터 할 수 있는 어린이용이에요."
+   },
+   {
+    "sentence": "Inscrivez-vous sur notre site ___ 2 septembre.",
+    "answer": "à partir du",
+    "accepted_answers": [
+     "à partir du",
+     "dès le"
+    ],
+    "translation": "9월 2일부터 저희 사이트에서 등록하세요."
+   },
+   {
+    "sentence": "Je serai libre ___ mardi prochain.",
+    "answer": "à partir de",
+    "accepted_answers": [
+     "à partir de",
+     "dès"
+    ],
+    "translation": "저는 다음 주 화요일부터 시간이 있어요."
+   }
+  ],
+  "compose": {
+   "prompt": "집주인에게 언제부터 방을 쓸 수 있는지 묻는 상황입니다. 'à partir de'를 넣어 한 문장을 써 보세요.",
+   "model_answer": "Est-ce que la chambre est libre à partir du 1er octobre ?"
+  }
+ },
+ {
+  "level": "A2",
+  "expression": "règle",
+  "sentences": [
+   {
+    "sentence": "Quelles sont les ___ du jeu ?",
+    "answer": "règles",
+    "accepted_answers": [
+     "règles"
+    ],
+    "translation": "게임 규칙이 뭐예요?"
+   },
+   {
+    "sentence": "Cette ___ de grammaire est difficile.",
+    "answer": "règle",
+    "accepted_answers": [
+     "règle"
+    ],
+    "translation": "이 문법 규칙은 어려워요."
+   },
+   {
+    "sentence": "C'est la ___ : pas de téléphone en classe.",
+    "answer": "règle",
+    "accepted_answers": [
+     "règle"
+    ],
+    "translation": "그게 규칙이에요. 수업 중에는 휴대폰 금지예요."
+   },
+   {
+    "sentence": "Il faut respecter les ___ de la bibliothèque.",
+    "answer": "règles",
+    "accepted_answers": [
+     "règles"
+    ],
+    "translation": "도서관 규칙을 지켜야 해요."
+   },
+   {
+    "sentence": "Mes parents ont une ___ simple : on mange ensemble.",
+    "answer": "règle",
+    "accepted_answers": [
+     "règle"
+    ],
+    "translation": "부모님께는 간단한 규칙이 하나 있어요. 다 함께 먹는다는 거예요."
+   },
+   {
+    "sentence": "Avant de nager, lisez bien les ___ de sécurité.",
+    "answer": "règles",
+    "accepted_answers": [
+     "règles",
+     "consignes"
+    ],
+    "translation": "수영하기 전에 안전 규칙을 잘 읽으세요."
+   }
+  ],
+  "compose": {
+   "prompt": "새 룸메이트에게 집의 규칙을 설명하는 상황입니다. 'règle'을 넣어 한 문장을 써 보세요.",
+   "model_answer": "Il y a une règle importante ici : pas de bruit après 22 heures."
+  }
+ },
+ {
+  "level": "B1",
+  "expression": "bien que",
+  "sentences": [
+   {
+    "sentence": "___ le quartier soit très central, les loyers restent raisonnables.",
+    "answer": "Bien que",
+    "accepted_answers": [
+     "Bien que",
+     "Quoique"
+    ],
+    "translation": "동네가 아주 중심가인데도 집세는 여전히 적당해요."
+   },
+   {
+    "sentence": "Je continue à courir, ___ mon genou me fasse mal.",
+    "answer": "bien que",
+    "accepted_answers": [
+     "bien que",
+     "quoique"
+    ],
+    "translation": "무릎이 아픈데도 저는 계속 달려요."
+   },
+   {
+    "sentence": "___ nous soyons voisins, nous ne nous parlons presque jamais.",
+    "answer": "Bien que",
+    "accepted_answers": [
+     "Bien que",
+     "Quoique"
+    ],
+    "translation": "우리는 이웃인데도 거의 말을 하지 않아요."
+   },
+   {
+    "sentence": "Le concert aura lieu, ___ le chanteur soit malade.",
+    "answer": "bien que",
+    "accepted_answers": [
+     "bien que",
+     "quoique"
+    ],
+    "translation": "가수가 아프지만 콘서트는 열릴 거예요."
+   },
+   {
+    "sentence": "___ ce stage ne soit pas payé, beaucoup d'étudiants postulent.",
+    "answer": "Bien que",
+    "accepted_answers": [
+     "Bien que",
+     "Quoique"
+    ],
+    "translation": "이 인턴십은 무급인데도 많은 학생이 지원해요."
+   },
+   {
+    "sentence": "Certains prennent encore leur voiture, ___ les bus soient gratuits.",
+    "answer": "bien que",
+    "accepted_answers": [
+     "bien que",
+     "quoique"
+    ],
+    "translation": "버스가 무료인데도 어떤 사람들은 여전히 자기 차를 타요."
+   }
+  ],
+  "compose": {
+   "prompt": "피곤하지만 친구의 공연에 가겠다고 말하는 상황입니다. 'bien que'를 넣어 한 문장을 써 보세요.",
+   "model_answer": "Bien que je sois fatigué, je viendrai à ton spectacle."
+  }
+ },
+ {
+  "level": "B1",
+  "expression": "inconvénient",
+  "sentences": [
+   {
+    "sentence": "Cet appartement n'a qu'un seul ___ : il n'y a pas d'ascenseur.",
+    "answer": "inconvénient",
+    "accepted_answers": [
+     "inconvénient",
+     "défaut",
+     "désavantage"
+    ],
+    "translation": "이 아파트의 단점은 딱 하나, 엘리베이터가 없다는 거예요."
+   },
+   {
+    "sentence": "Travailler chez soi présente des avantages et des ___.",
+    "answer": "inconvénients",
+    "accepted_answers": [
+     "inconvénients",
+     "désavantages"
+    ],
+    "translation": "재택근무에는 장점과 단점이 있어요."
+   },
+   {
+    "sentence": "Quels ___ voyez-vous à ce projet ?",
+    "answer": "inconvénients",
+    "accepted_answers": [
+     "inconvénients",
+     "désavantages",
+     "défauts"
+    ],
+    "translation": "이 계획의 단점은 무엇이라고 보세요?"
+   },
+   {
+    "sentence": "Le principal ___ de la campagne, c'est le manque de bus.",
+    "answer": "inconvénient",
+    "accepted_answers": [
+     "inconvénient",
+     "désavantage",
+     "défaut"
+    ],
+    "translation": "시골의 가장 큰 단점은 버스가 부족하다는 거예요."
+   },
+   {
+    "sentence": "Malgré quelques ___, les clients aiment la nouvelle application.",
+    "answer": "inconvénients",
+    "accepted_answers": [
+     "inconvénients",
+     "défauts",
+     "désavantages"
+    ],
+    "translation": "몇 가지 단점이 있지만 고객들은 새 앱을 좋아해요."
+   },
+   {
+    "sentence": "L'article oublie un ___ important : le prix des produits bio.",
+    "answer": "inconvénient",
+    "accepted_answers": [
+     "inconvénient",
+     "désavantage"
+    ],
+    "translation": "그 기사는 중요한 단점 하나를 빠뜨렸어요. 바로 유기농 제품의 가격이에요."
+   }
+  ],
+  "compose": {
+   "prompt": "도심에 사는 것의 나쁜 점을 말하는 상황입니다. 'inconvénient'을 넣어 한 문장을 써 보세요.",
+   "model_answer": "Le bruit est le plus gros inconvénient du centre-ville."
+  }
+ },
+ {
+  "level": "B1",
+  "expression": "convaincre",
+  "sentences": [
+   {
+    "sentence": "J'ai ___ mes parents de me laisser partir seul.",
+    "answer": "convaincu",
+    "accepted_answers": [
+     "convaincu",
+     "persuadé"
+    ],
+    "translation": "저는 혼자 떠나게 해 달라고 부모님을 설득했어요."
+   },
+   {
+    "sentence": "Ton argument ne me ___ pas du tout.",
+    "answer": "convainc",
+    "accepted_answers": [
+     "convainc",
+     "persuade"
+    ],
+    "translation": "네 주장은 나를 전혀 설득하지 못해."
+   },
+   {
+    "sentence": "Comment ___ les jeunes de lire davantage ?",
+    "answer": "convaincre",
+    "accepted_answers": [
+     "convaincre",
+     "persuader"
+    ],
+    "translation": "젊은이들이 책을 더 읽도록 어떻게 설득할까요?"
+   },
+   {
+    "sentence": "Le maire n'a pas réussi à ___ les habitants.",
+    "answer": "convaincre",
+    "accepted_answers": [
+     "convaincre",
+     "persuader"
+    ],
+    "translation": "시장은 주민들을 설득하는 데 실패했어요."
+   },
+   {
+    "sentence": "Soyez clair et précis si vous voulez ___ le jury.",
+    "answer": "convaincre",
+    "accepted_answers": [
+     "convaincre",
+     "persuader"
+    ],
+    "translation": "심사위원을 설득하고 싶다면 명확하고 정확하게 말하세요."
+   },
+   {
+    "sentence": "Ses explications nous ont ___ : nous allons nous inscrire.",
+    "answer": "convaincus",
+    "accepted_answers": [
+     "convaincus",
+     "convaincues",
+     "persuadés",
+     "persuadées"
+    ],
+    "translation": "그 사람의 설명에 설득돼서 우리는 등록하려고 해요."
+   }
+  ],
+  "compose": {
+   "prompt": "친구가 마침내 설득되어 함께 여행을 가기로 했다고 알리는 상황입니다. 'convaincre'를 넣어 한 문장을 써 보세요.",
+   "model_answer": "J'ai enfin convaincu Lucas de venir avec nous en Corse."
+  }
+ },
+ {
+  "level": "B1",
+  "expression": "en ce qui concerne",
+  "sentences": [
+   {
+    "sentence": "___ le logement, nous pouvons vous aider.",
+    "answer": "En ce qui concerne",
+    "accepted_answers": [
+     "En ce qui concerne",
+     "Concernant",
+     "Pour"
+    ],
+    "translation": "숙소에 관해서는 저희가 도와드릴 수 있습니다."
+   },
+   {
+    "sentence": "Avez-vous des questions ___ le voyage ?",
+    "answer": "en ce qui concerne",
+    "accepted_answers": [
+     "en ce qui concerne",
+     "concernant",
+     "sur"
+    ],
+    "translation": "여행에 관해서 질문이 있으신가요?"
+   },
+   {
+    "sentence": "Il est très strict ___ les retards.",
+    "answer": "en ce qui concerne",
+    "accepted_answers": [
+     "en ce qui concerne",
+     "concernant",
+     "sur"
+    ],
+    "translation": "그는 지각에 관해서는 아주 엄격해요."
+   },
+   {
+    "sentence": "Rien n'a encore été décidé ___ le budget.",
+    "answer": "en ce qui concerne",
+    "accepted_answers": [
+     "en ce qui concerne",
+     "concernant",
+     "sur",
+     "pour"
+    ],
+    "translation": "예산에 관해서는 아직 아무것도 결정되지 않았어요."
+   },
+   {
+    "sentence": "Je partage votre opinion, sauf ___ les devoirs.",
+    "answer": "en ce qui concerne",
+    "accepted_answers": [
+     "en ce qui concerne",
+     "concernant",
+     "sur",
+     "pour"
+    ],
+    "translation": "숙제에 관해서만 빼면 저도 같은 의견이에요."
+   },
+   {
+    "sentence": "___ les horaires, consultez le tableau à l'entrée.",
+    "answer": "En ce qui concerne",
+    "accepted_answers": [
+     "En ce qui concerne",
+     "Concernant",
+     "Pour"
+    ],
+    "translation": "시간표에 관해서는 입구의 게시판을 확인하세요."
+   }
+  ],
+  "compose": {
+   "prompt": "지원 이메일에서 월급에 관해 이야기하고 싶다고 쓰는 상황입니다. 'en ce qui concerne'을 넣어 한 문장을 써 보세요.",
+   "model_answer": "En ce qui concerne le salaire, je préfère en parler avec vous."
+  }
+ },
+ {
+  "level": "B1",
+  "expression": "indispensable",
+  "sentences": [
+   {
+    "sentence": "L'eau est ___ à la vie.",
+    "answer": "indispensable",
+    "accepted_answers": [
+     "indispensable",
+     "nécessaire",
+     "essentielle"
+    ],
+    "translation": "물은 생명에 꼭 필요해요."
+   },
+   {
+    "sentence": "Emportez seulement les objets ___.",
+    "answer": "indispensables",
+    "accepted_answers": [
+     "indispensables",
+     "nécessaires",
+     "essentiels"
+    ],
+    "translation": "꼭 필요한 물건만 가져가세요."
+   },
+   {
+    "sentence": "Personne n'est ___ dans une entreprise.",
+    "answer": "indispensable",
+    "accepted_answers": [
+     "indispensable",
+     "irremplaçable"
+    ],
+    "translation": "회사에 꼭 필요한 사람이란 없어요."
+   },
+   {
+    "sentence": "Elle s'est rendue ___ à toute l'équipe.",
+    "answer": "indispensable",
+    "accepted_answers": [
+     "indispensable"
+    ],
+    "translation": "그녀는 팀 전체에 꼭 필요한 사람이 되었어요."
+   },
+   {
+    "sentence": "Le téléphone portable est-il devenu ___ ?",
+    "answer": "indispensable",
+    "accepted_answers": [
+     "indispensable",
+     "nécessaire",
+     "essentiel"
+    ],
+    "translation": "휴대폰은 꼭 필요한 것이 되었을까요?"
+   },
+   {
+    "sentence": "Un permis de conduire est utile, mais pas ___.",
+    "answer": "indispensable",
+    "accepted_answers": [
+     "indispensable",
+     "nécessaire",
+     "obligatoire",
+     "essentiel"
+    ],
+    "translation": "운전면허는 있으면 유용하지만 꼭 필요하지는 않습니다."
+   }
+  ],
+  "compose": {
+   "prompt": "산으로 떠나는 친구에게 꼭 챙길 것을 알려 주는 상황입니다. 'indispensable'을 넣어 한 문장을 써 보세요.",
+   "model_answer": "De bonnes chaussures sont indispensables pour marcher en montagne."
+  }
+ },
+ {
+  "level": "B1",
+  "expression": "témoignage",
+  "sentences": [
+   {
+    "sentence": "Merci pour votre ___, il m'a beaucoup touché.",
+    "answer": "témoignage",
+    "accepted_answers": [
+     "témoignage",
+     "récit"
+    ],
+    "translation": "경험담 감사합니다, 정말 감동받았어요."
+   },
+   {
+    "sentence": "Le ___ d'un voisin a aidé la police.",
+    "answer": "témoignage",
+    "accepted_answers": [
+     "témoignage"
+    ],
+    "translation": "한 이웃의 증언이 경찰에 도움이 됐어요."
+   },
+   {
+    "sentence": "Lisez ces quatre ___ et répondez aux questions.",
+    "answer": "témoignages",
+    "accepted_answers": [
+     "témoignages",
+     "récits"
+    ],
+    "translation": "다음 네 편의 경험담을 읽고 질문에 답하세요."
+   },
+   {
+    "sentence": "Nous cherchons des ___ de jeunes qui ont étudié à l'étranger.",
+    "answer": "témoignages",
+    "accepted_answers": [
+     "témoignages",
+     "récits"
+    ],
+    "translation": "저희는 외국에서 공부한 젊은이들의 경험담을 찾고 있습니다."
+   },
+   {
+    "sentence": "Dans son ___, Nadia raconte sa première année au Québec.",
+    "answer": "témoignage",
+    "accepted_answers": [
+     "témoignage",
+     "récit"
+    ],
+    "translation": "나디아는 경험담에서 퀘벡에서 보낸 첫해를 이야기해요."
+   },
+   {
+    "sentence": "Le juge a-t-il entendu tous les ___ ?",
+    "answer": "témoignages",
+    "accepted_answers": [
+     "témoignages"
+    ],
+    "translation": "판사는 모든 증언을 들었나요?"
+   }
+  ],
+  "compose": {
+   "prompt": "잡지사에 자신의 유학 경험담을 보내는 상황입니다. 'témoignage'를 넣어 한 문장을 써 보세요.",
+   "model_answer": "Je vous envoie mon témoignage sur mon année d'études à Lyon."
+  }
+ },
+ {
+  "level": "B1",
+  "expression": "cependant",
+  "sentences": [
+   {
+    "sentence": "Le film est long ; ___, on ne s'ennuie pas.",
+    "answer": "cependant",
+    "accepted_answers": [
+     "cependant",
+     "pourtant",
+     "toutefois",
+     "néanmoins"
+    ],
+    "translation": "영화는 길어요. 그러나 지루하지 않아요."
+   },
+   {
+    "sentence": "L'entrée est gratuite. Il faut ___ réserver sa place.",
+    "answer": "cependant",
+    "accepted_answers": [
+     "cependant",
+     "toutefois",
+     "néanmoins"
+    ],
+    "translation": "입장은 무료입니다. 그러나 자리를 예약해야 합니다."
+   },
+   {
+    "sentence": "J'aime mon travail. ___, je voudrais avoir plus de temps libre.",
+    "answer": "Cependant",
+    "accepted_answers": [
+     "Cependant",
+     "Toutefois",
+     "Néanmoins",
+     "Pourtant"
+    ],
+    "translation": "저는 제 일을 좋아해요. 그러나 자유 시간이 더 많았으면 좋겠어요."
+   },
+   {
+    "sentence": "Votre dossier est presque prêt ; il manque ___ une signature.",
+    "answer": "cependant",
+    "accepted_answers": [
+     "cependant",
+     "toutefois",
+     "néanmoins"
+    ],
+    "translation": "서류는 거의 준비됐습니다. 그러나 서명 하나가 빠져 있습니다."
+   },
+   {
+    "sentence": "La ville a planté mille arbres ; ___, l'air reste pollué.",
+    "answer": "cependant",
+    "accepted_answers": [
+     "cependant",
+     "pourtant",
+     "toutefois",
+     "néanmoins"
+    ],
+    "translation": "시는 나무 천 그루를 심었어요. 그러나 공기는 여전히 오염돼 있어요."
+   },
+   {
+    "sentence": "Les résultats sont bons. Certains élèves, ___, ont encore des difficultés.",
+    "answer": "cependant",
+    "accepted_answers": [
+     "cependant",
+     "toutefois",
+     "néanmoins",
+     "pourtant"
+    ],
+    "translation": "결과는 좋아요. 그러나 일부 학생들은 아직 어려움을 겪고 있어요."
+   }
+  ],
+  "compose": {
+   "prompt": "호텔 이용 후기에 좋은 점과 아쉬운 점을 함께 쓰는 상황입니다. 'cependant'을 넣어 한 문장을 써 보세요.",
+   "model_answer": "La chambre était propre. Cependant, le petit-déjeuner m'a déçu."
+  }
+ },
+ {
+  "level": "B1",
+  "expression": "afin de",
+  "sentences": [
+   {
+    "sentence": "Elle économise ___ faire le tour du monde.",
+    "answer": "afin de",
+    "accepted_answers": [
+     "afin de",
+     "pour",
+     "dans le but de"
+    ],
+    "translation": "그녀는 세계 일주를 하기 위해 돈을 모으고 있어요."
+   },
+   {
+    "sentence": "___ réduire le bruit, la vitesse est limitée à 30 km/h.",
+    "answer": "Afin de",
+    "accepted_answers": [
+     "Afin de",
+     "Pour",
+     "Dans le but de"
+    ],
+    "translation": "소음을 줄이기 위해 속도가 시속 30km로 제한됩니다."
+   },
+   {
+    "sentence": "Arrivez en avance ___ trouver une place.",
+    "answer": "afin de",
+    "accepted_answers": [
+     "afin de",
+     "pour"
+    ],
+    "translation": "자리를 잡기 위해 미리 도착하세요."
+   },
+   {
+    "sentence": "Nous avons créé ce groupe ___ partager nos idées.",
+    "answer": "afin de",
+    "accepted_answers": [
+     "afin de",
+     "pour",
+     "dans le but de"
+    ],
+    "translation": "우리는 생각을 나누기 위해 이 모임을 만들었어요."
+   },
+   {
+    "sentence": "Quelles mesures faut-il prendre ___ protéger les océans ?",
+    "answer": "afin de",
+    "accepted_answers": [
+     "afin de",
+     "pour",
+     "dans le but de"
+    ],
+    "translation": "바다를 보호하기 위해 어떤 조치를 취해야 할까요?"
+   },
+   {
+    "sentence": "___ mieux vous connaître, nous vous proposons un court questionnaire.",
+    "answer": "Afin de",
+    "accepted_answers": [
+     "Afin de",
+     "Pour",
+     "Dans le but de"
+    ],
+    "translation": "여러분을 더 잘 알기 위해 짧은 설문을 준비했습니다."
+   }
+  ],
+  "compose": {
+   "prompt": "학원에 수업 정보를 요청하는 이메일을 쓰는 상황입니다. 'afin de'를 넣어 한 문장을 써 보세요.",
+   "model_answer": "Je vous écris afin de recevoir des informations sur vos cours."
+  }
+ },
+ {
+  "level": "B1",
+  "expression": "améliorer",
+  "sentences": [
+   {
+    "sentence": "Je voudrais ___ mon français avant l'été.",
+    "answer": "améliorer",
+    "accepted_answers": [
+     "améliorer",
+     "perfectionner"
+    ],
+    "translation": "여름 전에 프랑스어 실력을 개선하고 싶어요."
+   },
+   {
+    "sentence": "La mairie veut ___ les transports en commun.",
+    "answer": "améliorer",
+    "accepted_answers": [
+     "améliorer"
+    ],
+    "translation": "시청은 대중교통을 개선하려고 해요."
+   },
+   {
+    "sentence": "Vos idées nous aideront à ___ notre service.",
+    "answer": "améliorer",
+    "accepted_answers": [
+     "améliorer"
+    ],
+    "translation": "여러분의 의견은 저희 서비스를 개선하는 데 도움이 될 것입니다."
+   },
+   {
+    "sentence": "Comment peut-on ___ les conditions de travail des infirmières ?",
+    "answer": "améliorer",
+    "accepted_answers": [
+     "améliorer"
+    ],
+    "translation": "간호사들의 근무 환경을 어떻게 개선할 수 있을까요?"
+   },
+   {
+    "sentence": "Les travaux ont vraiment ___ la circulation dans le centre.",
+    "answer": "amélioré",
+    "accepted_answers": [
+     "amélioré"
+    ],
+    "translation": "공사로 도심 교통이 정말 개선됐어요."
+   },
+   {
+    "sentence": "Un peu de citron ___ le goût de cette soupe.",
+    "answer": "améliore",
+    "accepted_answers": [
+     "améliore",
+     "relève"
+    ],
+    "translation": "레몬을 조금 넣으면 이 수프의 맛이 더 좋아져요."
+   }
+  ],
+  "compose": {
+   "prompt": "학교 식당에 대한 의견을 설문지에 쓰는 상황입니다. 'améliorer'를 넣어 한 문장을 써 보세요.",
+   "model_answer": "Il faudrait améliorer la qualité des repas à la cantine."
+  }
+ },
+ {
+  "level": "B1",
+  "expression": "comportement",
+  "sentences": [
+   {
+    "sentence": "Son ___ en classe a beaucoup changé.",
+    "answer": "comportement",
+    "accepted_answers": [
+     "comportement",
+     "attitude"
+    ],
+    "translation": "수업 시간에 그 아이의 태도가 많이 달라졌어요."
+   },
+   {
+    "sentence": "Ce chien a un ___ étrange depuis hier.",
+    "answer": "comportement",
+    "accepted_answers": [
+     "comportement"
+    ],
+    "translation": "이 개는 어제부터 이상한 행동을 보여요."
+   },
+   {
+    "sentence": "Un tel ___ est inacceptable dans notre école.",
+    "answer": "comportement",
+    "accepted_answers": [
+     "comportement",
+     "acte"
+    ],
+    "translation": "그런 행동은 우리 학교에서 용납될 수 없습니다."
+   },
+   {
+    "sentence": "Les parents doivent-ils surveiller le ___ de leurs enfants sur Internet ?",
+    "answer": "comportement",
+    "accepted_answers": [
+     "comportement"
+    ],
+    "translation": "부모는 자녀가 인터넷에서 하는 행동을 감독해야 할까요?"
+   },
+   {
+    "sentence": "L'étude compare les ___ des clients en ligne et en magasin.",
+    "answer": "comportements",
+    "accepted_answers": [
+     "comportements"
+    ],
+    "translation": "이 연구는 온라인과 매장에서의 고객 행동을 비교해요."
+   },
+   {
+    "sentence": "Pour protéger la planète, il faut changer nos ___.",
+    "answer": "comportements",
+    "accepted_answers": [
+     "comportements"
+    ],
+    "translation": "지구를 보호하려면 우리의 행동을 바꿔야 해요."
+   }
+  ],
+  "compose": {
+   "prompt": "선생님이 학부모에게 아이의 좋은 태도를 칭찬하는 상황입니다. 'comportement'을 넣어 한 문장을 써 보세요.",
+   "model_answer": "Votre fils a un très bon comportement avec ses camarades."
+  }
+ },
+ {
+  "level": "B1",
+  "expression": "il vaut mieux",
+  "sentences": [
+   {
+    "sentence": "___ partir tôt pour éviter les bouchons.",
+    "answer": "Il vaut mieux",
+    "accepted_answers": [
+     "Il vaut mieux",
+     "Mieux vaut",
+     "Il est préférable de"
+    ],
+    "translation": "교통 체증을 피하려면 일찍 출발하는 편이 나아요."
+   },
+   {
+    "sentence": "Si tu es malade, ___ rester au lit.",
+    "answer": "il vaut mieux",
+    "accepted_answers": [
+     "il vaut mieux",
+     "mieux vaut",
+     "il est préférable de",
+     "tu ferais mieux de"
+    ],
+    "translation": "아프면 침대에 누워 있는 편이 나아."
+   },
+   {
+    "sentence": "À Paris, ___ prendre le métro que la voiture.",
+    "answer": "il vaut mieux",
+    "accepted_answers": [
+     "il vaut mieux",
+     "mieux vaut"
+    ],
+    "translation": "파리에서는 차보다 지하철을 타는 편이 나아요."
+   },
+   {
+    "sentence": "Est-ce qu'___ réserver par téléphone ou en ligne ?",
+    "answer": "il vaut mieux",
+    "accepted_answers": [
+     "il vaut mieux",
+     "il est préférable de"
+    ],
+    "translation": "전화로 예약하는 편이 나을까요, 아니면 온라인이 나을까요?"
+   },
+   {
+    "sentence": "___ que tu lui dises la vérité.",
+    "answer": "Il vaut mieux",
+    "accepted_answers": [
+     "Il vaut mieux",
+     "Il est préférable"
+    ],
+    "translation": "네가 그에게 사실을 말하는 편이 나아."
+   },
+   {
+    "sentence": "Pour ce poste, ___ bien parler anglais.",
+    "answer": "il vaut mieux",
+    "accepted_answers": [
+     "il vaut mieux",
+     "mieux vaut",
+     "il est préférable de"
+    ],
+    "translation": "이 자리에는 영어를 잘하는 편이 나아요."
+   }
+  ],
+  "compose": {
+   "prompt": "친구에게 시험 전날 밤에는 공부하지 말라고 조언하는 상황입니다. 'il vaut mieux'를 넣어 한 문장을 써 보세요.",
+   "model_answer": "Il vaut mieux ne pas travailler la veille de l'examen."
+  }
+ },
+ {
+  "level": "B1",
+  "expression": "empêcher",
+  "sentences": [
+   {
+    "sentence": "Le bruit m'___ de dormir.",
+    "answer": "empêche",
+    "accepted_answers": [
+     "empêche"
+    ],
+    "translation": "소음이 저를 잠 못 들게 해요."
+   },
+   {
+    "sentence": "Une barrière ___ les voitures d'entrer dans le parc.",
+    "answer": "empêche",
+    "accepted_answers": [
+     "empêche"
+    ],
+    "translation": "차단기가 차들이 공원에 들어가지 못하게 막아요."
+   },
+   {
+    "sentence": "Qu'est-ce qui vous ___ de changer de métier ?",
+    "answer": "empêche",
+    "accepted_answers": [
+     "empêche",
+     "retient"
+    ],
+    "translation": "무엇이 직업을 바꾸지 못하게 막고 있나요?"
+   },
+   {
+    "sentence": "La pluie n'a pas ___ les gens de danser.",
+    "answer": "empêché",
+    "accepted_answers": [
+     "empêché"
+    ],
+    "translation": "비도 사람들이 춤추는 것을 막지 못했어요."
+   },
+   {
+    "sentence": "Mes parents ne peuvent pas m'___ de voyager.",
+    "answer": "empêcher",
+    "accepted_answers": [
+     "empêcher",
+     "interdire"
+    ],
+    "translation": "부모님은 제가 여행하는 것을 막을 수 없어요."
+   },
+   {
+    "sentence": "Ces filets ___ le plastique d'arriver jusqu'à la mer.",
+    "answer": "empêchent",
+    "accepted_answers": [
+     "empêchent"
+    ],
+    "translation": "이 그물은 플라스틱이 바다까지 가는 것을 막아요."
+   }
+  ],
+  "compose": {
+   "prompt": "다친 다리 때문에 경기를 못 한다고 말하는 상황입니다. 'empêcher'를 넣어 한 문장을 써 보세요.",
+   "model_answer": "Ma blessure à la jambe m'empêche de jouer ce week-end."
+  }
+ },
+ {
+  "level": "B1",
+  "expression": "bienfait",
+  "sentences": [
+   {
+    "sentence": "Cet article présente les ___ de la lecture.",
+    "answer": "bienfaits",
+    "accepted_answers": [
+     "bienfaits",
+     "bénéfices",
+     "avantages",
+     "vertus"
+    ],
+    "translation": "이 기사는 독서의 이로운 점을 소개해요."
+   },
+   {
+    "sentence": "Quels sont les ___ d'une courte sieste ?",
+    "answer": "bienfaits",
+    "accepted_answers": [
+     "bienfaits",
+     "bénéfices",
+     "avantages",
+     "vertus"
+    ],
+    "translation": "짧은 낮잠의 이로운 점은 무엇일까요?"
+   },
+   {
+    "sentence": "Les ___ du sport sur le moral sont connus.",
+    "answer": "bienfaits",
+    "accepted_answers": [
+     "bienfaits",
+     "bénéfices",
+     "effets"
+    ],
+    "translation": "운동이 기분에 주는 좋은 효과는 잘 알려져 있어요."
+   },
+   {
+    "sentence": "Beaucoup de citadins découvrent aujourd'hui les ___ du jardinage.",
+    "answer": "bienfaits",
+    "accepted_answers": [
+     "bienfaits",
+     "bénéfices",
+     "vertus"
+    ],
+    "translation": "오늘날 많은 도시 사람들이 정원 가꾸기의 좋은 효과를 알아 가고 있어요."
+   },
+   {
+    "sentence": "On oublie trop souvent les ___ du silence.",
+    "answer": "bienfaits",
+    "accepted_answers": [
+     "bienfaits",
+     "bénéfices",
+     "vertus",
+     "avantages"
+    ],
+    "translation": "우리는 고요함의 이로운 점을 너무 자주 잊어요."
+   },
+   {
+    "sentence": "Mon médecin croit beaucoup aux ___ de l'eau de mer.",
+    "answer": "bienfaits",
+    "accepted_answers": [
+     "bienfaits",
+     "bénéfices",
+     "vertus"
+    ],
+    "translation": "제 주치의는 바닷물의 좋은 효과를 굳게 믿어요."
+   }
+  ],
+  "compose": {
+   "prompt": "걷기가 건강에 좋다는 글을 쓰는 상황입니다. 'bienfait'를 넣어 한 문장을 써 보세요.",
+   "model_answer": "La marche a de nombreux bienfaits pour le cœur."
+  }
+ },
+ {
+  "level": "B1",
+  "expression": "avoir tendance à",
+  "sentences": [
+   {
+    "sentence": "J'___ oublier les noms.",
+    "answer": "ai tendance à",
+    "accepted_answers": [
+     "ai tendance à"
+    ],
+    "translation": "저는 이름을 잘 잊어버리는 경향이 있어요."
+   },
+   {
+    "sentence": "Tu ___ parler trop vite quand tu es stressé.",
+    "answer": "as tendance à",
+    "accepted_answers": [
+     "as tendance à"
+    ],
+    "translation": "너는 스트레스를 받으면 말을 너무 빨리 하는 경향이 있어."
+   },
+   {
+    "sentence": "Les prix ___ monter avant les fêtes.",
+    "answer": "ont tendance à",
+    "accepted_answers": [
+     "ont tendance à",
+     "tendent à"
+    ],
+    "translation": "명절 전에는 물가가 오르는 경향이 있어요."
+   },
+   {
+    "sentence": "On ___ croire tout ce qu'on lit en ligne.",
+    "answer": "a tendance à",
+    "accepted_answers": [
+     "a tendance à",
+     "tend à"
+    ],
+    "translation": "사람들은 온라인에서 읽은 것을 다 믿는 경향이 있어요."
+   },
+   {
+    "sentence": "Est-ce que vous ___ tout faire au dernier moment ?",
+    "answer": "avez tendance à",
+    "accepted_answers": [
+     "avez tendance à"
+    ],
+    "translation": "모든 일을 마지막 순간에 하는 경향이 있으세요?"
+   },
+   {
+    "sentence": "Mon fils ___ mentir quand il était petit.",
+    "answer": "avait tendance à",
+    "accepted_answers": [
+     "avait tendance à"
+    ],
+    "translation": "제 아들은 어렸을 때 거짓말을 하는 경향이 있었어요."
+   }
+  ],
+  "compose": {
+   "prompt": "면접에서 자신의 단점을 말하는 상황입니다. 'avoir tendance à'를 넣어 한 문장을 써 보세요.",
+   "model_answer": "J'ai tendance à travailler trop lentement."
+  }
+ },
+ {
+  "level": "B1",
+  "expression": "quotidien",
+  "sentences": [
+   {
+    "sentence": "La lecture fait partie de ma vie ___.",
+    "answer": "quotidienne",
+    "accepted_answers": [
+     "quotidienne",
+     "de tous les jours"
+    ],
+    "translation": "독서는 제 일상생활의 일부예요."
+   },
+   {
+    "sentence": "Une promenade ___ de vingt minutes suffit.",
+    "answer": "quotidienne",
+    "accepted_answers": [
+     "quotidienne",
+     "journalière"
+    ],
+    "translation": "매일 20분 산책이면 충분해요."
+   },
+   {
+    "sentence": "Comment réduire notre consommation ___ de sucre ?",
+    "answer": "quotidienne",
+    "accepted_answers": [
+     "quotidienne",
+     "journalière"
+    ],
+    "translation": "우리가 매일 먹는 설탕의 양을 어떻게 줄일까요?"
+   },
+   {
+    "sentence": "Parlez de vos activités ___ dans votre lettre.",
+    "answer": "quotidiennes",
+    "accepted_answers": [
+     "quotidiennes",
+     "journalières",
+     "de tous les jours"
+    ],
+    "translation": "편지에서 일상 활동에 대해 이야기하세요."
+   },
+   {
+    "sentence": "Pour les habitants de cette rue, le bruit est un problème ___.",
+    "answer": "quotidien",
+    "accepted_answers": [
+     "quotidien",
+     "journalier"
+    ],
+    "translation": "이 거리 주민들에게 소음은 매일 겪는 문제예요."
+   },
+   {
+    "sentence": "Ces petits gestes ___ aident à protéger l'environnement.",
+    "answer": "quotidiens",
+    "accepted_answers": [
+     "quotidiens",
+     "de tous les jours"
+    ],
+    "translation": "이런 일상의 작은 행동들이 환경을 보호하는 데 도움이 돼요."
+   }
+  ],
+  "compose": {
+   "prompt": "프랑스에서 보내는 하루하루에 대해 블로그에 쓰는 상황입니다. 'quotidien'을 넣어 한 문장을 써 보세요.",
+   "model_answer": "Dans ce blog, je raconte ma vie quotidienne à Marseille."
+  }
+ },
+ {
+  "level": "B1",
+  "expression": "constater",
+  "sentences": [
+   {
+    "sentence": "J'ai ___ une erreur sur ma facture.",
+    "answer": "constaté",
+    "accepted_answers": [
+     "constaté",
+     "remarqué",
+     "trouvé",
+     "découvert"
+    ],
+    "translation": "제 청구서에서 오류를 하나 확인했습니다."
+   },
+   {
+    "sentence": "Comme vous pouvez le ___, la salle est pleine.",
+    "answer": "constater",
+    "accepted_answers": [
+     "constater",
+     "voir"
+    ],
+    "translation": "확인하실 수 있듯이 행사장이 꽉 찼습니다."
+   },
+   {
+    "sentence": "La police est venue ___ les dégâts.",
+    "answer": "constater",
+    "accepted_answers": [
+     "constater"
+    ],
+    "translation": "경찰이 와서 피해를 확인했어요."
+   },
+   {
+    "sentence": "En rentrant, elle a ___ que la porte était ouverte.",
+    "answer": "constaté",
+    "accepted_answers": [
+     "constaté",
+     "remarqué",
+     "vu",
+     "découvert"
+    ],
+    "translation": "집에 돌아온 그녀는 문이 열려 있는 것을 알아차렸어요."
+   },
+   {
+    "sentence": "On ne peut que ___ l'échec de ce projet.",
+    "answer": "constater",
+    "accepted_answers": [
+     "constater"
+    ],
+    "translation": "이 계획의 실패를 확인할 수밖에 없어요."
+   },
+   {
+    "sentence": "Avez-vous ___ une différence entre les deux documents ?",
+    "answer": "constaté",
+    "accepted_answers": [
+     "constaté",
+     "remarqué",
+     "vu",
+     "trouvé"
+    ],
+    "translation": "두 자료 사이의 차이를 알아차리셨나요?"
+   }
+  ],
+  "compose": {
+   "prompt": "가게에 산 물건이 고장 났다고 항의 이메일을 쓰는 상황입니다. 'constater'를 넣어 한 문장을 써 보세요.",
+   "model_answer": "En ouvrant le colis, j'ai constaté que la lampe était cassée."
+  }
+ },
+ {
+  "level": "B1",
+  "expression": "tandis que",
+  "sentences": [
+   {
+    "sentence": "Mon frère adore le sport, ___ moi, je préfère lire.",
+    "answer": "tandis que",
+    "accepted_answers": [
+     "tandis que",
+     "alors que"
+    ],
+    "translation": "형은 운동을 아주 좋아하는 반면에 저는 책 읽는 것을 더 좋아해요."
+   },
+   {
+    "sentence": "Les loyers augmentent, ___ les salaires ne bougent pas.",
+    "answer": "tandis que",
+    "accepted_answers": [
+     "tandis que",
+     "alors que"
+    ],
+    "translation": "집세는 오르는 반면에 월급은 그대로예요."
+   },
+   {
+    "sentence": "L'école publique est gratuite, ___ l'école privée est payante.",
+    "answer": "tandis que",
+    "accepted_answers": [
+     "tandis que",
+     "alors que"
+    ],
+    "translation": "공립 학교는 무료인 반면에 사립 학교는 돈을 내야 해요."
+   },
+   {
+    "sentence": "___ le nord manque de soleil, le sud manque d'eau.",
+    "answer": "Tandis que",
+    "accepted_answers": [
+     "Tandis que",
+     "Alors que"
+    ],
+    "translation": "북부는 햇빛이 부족한 반면에 남부는 물이 부족해요."
+   },
+   {
+    "sentence": "Le premier document défend le projet, ___ le second le critique.",
+    "answer": "tandis que",
+    "accepted_answers": [
+     "tandis que",
+     "alors que"
+    ],
+    "translation": "첫 번째 자료는 그 계획을 옹호하는 반면에 두 번째 자료는 비판해요."
+   },
+   {
+    "sentence": "Les ventes de livres baissent, ___ celles de jeux vidéo progressent.",
+    "answer": "tandis que",
+    "accepted_answers": [
+     "tandis que",
+     "alors que"
+    ],
+    "translation": "책 판매는 줄어드는 반면에 비디오 게임 판매는 늘고 있어요."
+   }
+  ],
+  "compose": {
+   "prompt": "도시와 시골의 생활을 비교하는 상황입니다. 'tandis que'를 넣어 한 문장을 써 보세요.",
+   "model_answer": "En ville, tout va vite, tandis qu'à la campagne on prend son temps."
+  }
+ },
+ {
+  "level": "B1",
+  "expression": "déchet",
+  "sentences": [
+   {
+    "sentence": "Ne jetez pas vos ___ dans la nature.",
+    "answer": "déchets",
+    "accepted_answers": [
+     "déchets",
+     "ordures",
+     "détritus"
+    ],
+    "translation": "자연에 쓰레기를 버리지 마세요."
+   },
+   {
+    "sentence": "Chaque famille produit trop de ___.",
+    "answer": "déchets",
+    "accepted_answers": [
+     "déchets"
+    ],
+    "translation": "가정마다 쓰레기를 너무 많이 배출해요."
+   },
+   {
+    "sentence": "Où faut-il mettre les ___ en plastique ?",
+    "answer": "déchets",
+    "accepted_answers": [
+     "déchets"
+    ],
+    "translation": "플라스틱 쓰레기는 어디에 버려야 해요?"
+   },
+   {
+    "sentence": "Une pile usée est un ___ dangereux.",
+    "answer": "déchet",
+    "accepted_answers": [
+     "déchet"
+    ],
+    "translation": "다 쓴 건전지는 위험한 폐기물이에요."
+   },
+   {
+    "sentence": "L'usine transforme les ___ de la ville en énergie.",
+    "answer": "déchets",
+    "accepted_answers": [
+     "déchets",
+     "ordures"
+    ],
+    "translation": "그 공장은 도시의 쓰레기를 에너지로 바꿔요."
+   },
+   {
+    "sentence": "Les élèves ont ramassé trente kilos de ___ sur la plage.",
+    "answer": "déchets",
+    "accepted_answers": [
+     "déchets",
+     "détritus"
+    ],
+    "translation": "학생들은 해변에서 쓰레기 30kg을 주웠어요."
+   }
+  ],
+  "compose": {
+   "prompt": "이웃들에게 재활용을 부탁하는 안내문을 쓰는 상황입니다. 'déchet'를 넣어 한 문장을 써 보세요.",
+   "model_answer": "Merci de trier vos déchets avant de les jeter."
+  }
+ },
+ {
+  "level": "B1",
+  "expression": "prendre conscience de",
+  "sentences": [
+   {
+    "sentence": "Les gens ___ problème trop tard.",
+    "answer": "prennent conscience du",
+    "accepted_answers": [
+     "prennent conscience du",
+     "se rendent compte du"
+    ],
+    "translation": "사람들은 문제를 너무 늦게 자각해요."
+   },
+   {
+    "sentence": "Ce film m'a fait ___ la situation des réfugiés.",
+    "answer": "prendre conscience de",
+    "accepted_answers": [
+     "prendre conscience de",
+     "réaliser"
+    ],
+    "translation": "이 영화를 보고 저는 난민들의 상황을 자각하게 됐어요."
+   },
+   {
+    "sentence": "J'___ mes erreurs.",
+    "answer": "ai pris conscience de",
+    "accepted_answers": [
+     "ai pris conscience de",
+     "ai réalisé"
+    ],
+    "translation": "저는 제 실수를 자각했어요."
+   },
+   {
+    "sentence": "Il faut d'abord ___ nos mauvaises habitudes.",
+    "answer": "prendre conscience de",
+    "accepted_answers": [
+     "prendre conscience de",
+     "se rendre compte de"
+    ],
+    "translation": "우리는 먼저 자신의 나쁜 습관을 자각해야 해요."
+   },
+   {
+    "sentence": "Quand ___ votre passion pour la musique ?",
+    "answer": "avez-vous pris conscience de",
+    "accepted_answers": [
+     "avez-vous pris conscience de",
+     "vous êtes-vous rendu compte de"
+    ],
+    "translation": "음악에 대한 열정을 언제 자각하셨나요?"
+   },
+   {
+    "sentence": "En voyageant, elle ___ sa chance.",
+    "answer": "a pris conscience de",
+    "accepted_answers": [
+     "a pris conscience de",
+     "s'est rendu compte de",
+     "a réalisé"
+    ],
+    "translation": "여행을 하면서 그녀는 자신이 운이 좋다는 것을 자각했어요."
+   }
+  ],
+  "compose": {
+   "prompt": "환경에 관한 다큐멘터리를 본 뒤의 변화를 말하는 상황입니다. 'prendre conscience de'를 넣어 한 문장을 써 보세요.",
+   "model_answer": "Ce documentaire m'a aidé à prendre conscience de la pollution des mers."
+  }
+ },
+ {
+  "level": "B1",
+  "expression": "bénévolat",
+  "sentences": [
+   {
+    "sentence": "Avez-vous déjà fait du ___ ?",
+    "answer": "bénévolat",
+    "accepted_answers": [
+     "bénévolat",
+     "volontariat"
+    ],
+    "translation": "자원봉사를 해 보신 적이 있나요?"
+   },
+   {
+    "sentence": "Le ___ permet de rencontrer des gens différents.",
+    "answer": "bénévolat",
+    "accepted_answers": [
+     "bénévolat",
+     "volontariat"
+    ],
+    "translation": "자원봉사를 하면 다양한 사람들을 만날 수 있어요."
+   },
+   {
+    "sentence": "Je fais du ___ dans une maison de retraite.",
+    "answer": "bénévolat",
+    "accepted_answers": [
+     "bénévolat",
+     "volontariat"
+    ],
+    "translation": "저는 양로원에서 자원봉사를 해요."
+   },
+   {
+    "sentence": "Deux heures de ___ par semaine, ce n'est pas beaucoup.",
+    "answer": "bénévolat",
+    "accepted_answers": [
+     "bénévolat",
+     "volontariat"
+    ],
+    "translation": "일주일에 두 시간 자원봉사는 많은 게 아니에요."
+   },
+   {
+    "sentence": "Sans le ___, notre association ne pourrait pas exister.",
+    "answer": "bénévolat",
+    "accepted_answers": [
+     "bénévolat",
+     "volontariat"
+    ],
+    "translation": "자원봉사가 없으면 저희 단체는 존재할 수 없을 거예요."
+   },
+   {
+    "sentence": "Son expérience du ___ a beaucoup plu au directeur.",
+    "answer": "bénévolat",
+    "accepted_answers": [
+     "bénévolat",
+     "volontariat"
+    ],
+    "translation": "그녀의 자원봉사 경험이 책임자의 마음에 쏙 들었어요."
+   }
+  ],
+  "compose": {
+   "prompt": "이력서와 함께 보내는 편지에서 자원봉사 경험을 말하는 상황입니다. 'bénévolat'를 넣어 한 문장을 써 보세요.",
+   "model_answer": "J'ai fait six mois de bénévolat dans une bibliothèque."
+  }
+ },
+ {
+  "level": "B1",
+  "expression": "s'habituer",
+  "sentences": [
+   {
+    "sentence": "Je ___ peu à peu au froid canadien.",
+    "answer": "m'habitue",
+    "accepted_answers": [
+     "m'habitue",
+     "m'adapte",
+     "m'accoutume"
+    ],
+    "translation": "저는 캐나다의 추위에 조금씩 익숙해지고 있어요."
+   },
+   {
+    "sentence": "On ___ vite au confort.",
+    "answer": "s'habitue",
+    "accepted_answers": [
+     "s'habitue",
+     "s'accoutume",
+     "s'adapte"
+    ],
+    "translation": "사람은 편안함에 금방 익숙해져요."
+   },
+   {
+    "sentence": "Elle n'arrive pas à ___ à la vie en ville.",
+    "answer": "s'habituer",
+    "accepted_answers": [
+     "s'habituer",
+     "s'adapter",
+     "s'accoutumer"
+    ],
+    "translation": "그녀는 도시 생활에 좀처럼 익숙해지지 못해요."
+   },
+   {
+    "sentence": "Mes yeux ___ à l'obscurité.",
+    "answer": "se sont habitués",
+    "accepted_answers": [
+     "se sont habitués",
+     "se sont accoutumés",
+     "se sont adaptés"
+    ],
+    "translation": "제 눈이 어둠에 익숙해졌어요."
+   },
+   {
+    "sentence": "Tu ___ à tes nouveaux horaires, Karim ?",
+    "answer": "t'es habitué",
+    "accepted_answers": [
+     "t'es habitué",
+     "t'es fait",
+     "t'es adapté"
+    ],
+    "translation": "카림, 새 근무 시간에 익숙해졌어?"
+   },
+   {
+    "sentence": "Laissez aux enfants le temps de ___ à l'école.",
+    "answer": "s'habituer",
+    "accepted_answers": [
+     "s'habituer",
+     "s'adapter"
+    ],
+    "translation": "아이들에게 학교에 익숙해질 시간을 주세요."
+   }
+  ],
+  "compose": {
+   "prompt": "해외에서 지내는 친구에게 현지 음식에 관해 말하는 상황입니다. 's'habituer'를 넣어 한 문장을 써 보세요.",
+   "model_answer": "Je me suis vite habitué à la cuisine marocaine."
+  }
+ },
+ {
+  "level": "B1",
+  "expression": "notamment",
+  "sentences": [
+   {
+    "sentence": "J'aime les fruits, ___ les fraises.",
+    "answer": "notamment",
+    "accepted_answers": [
+     "notamment",
+     "surtout",
+     "en particulier",
+     "particulièrement"
+    ],
+    "translation": "저는 과일, 특히 딸기를 좋아해요."
+   },
+   {
+    "sentence": "Le rapport parle ___ du prix de l'énergie.",
+    "answer": "notamment",
+    "accepted_answers": [
+     "notamment",
+     "surtout",
+     "en particulier"
+    ],
+    "translation": "보고서는 특히 에너지 가격을 다뤄요."
+   },
+   {
+    "sentence": "Ce métier demande des qualités, ___ de la patience.",
+    "answer": "notamment",
+    "accepted_answers": [
+     "notamment",
+     "surtout",
+     "en particulier"
+    ],
+    "translation": "이 직업에는 여러 자질, 특히 인내심이 필요해요."
+   },
+   {
+    "sentence": "C'est ___ grâce à vous que le projet a réussi.",
+    "answer": "notamment",
+    "accepted_answers": [
+     "notamment",
+     "surtout",
+     "en particulier"
+    ],
+    "translation": "이 프로젝트가 성공한 것은 특히 여러분 덕분이에요."
+   },
+   {
+    "sentence": "Plusieurs pays, ___ la Suède, ont réduit le temps de travail.",
+    "answer": "notamment",
+    "accepted_answers": [
+     "notamment",
+     "en particulier",
+     "surtout"
+    ],
+    "translation": "여러 나라, 특히 스웨덴이 노동 시간을 줄였어요."
+   },
+   {
+    "sentence": "Elle a exercé plusieurs métiers ; elle a ___ été guide à Rome.",
+    "answer": "notamment",
+    "accepted_answers": [
+     "notamment",
+     "en particulier",
+     "entre autres"
+    ],
+    "translation": "그녀는 여러 직업을 가졌는데, 그중에서도 로마에서 가이드로 일한 적이 있어요."
+   }
+  ],
+  "compose": {
+   "prompt": "관심 있는 문화 활동을 구체적으로 소개하는 상황입니다. 'notamment'을 넣어 한 문장을 써 보세요.",
+   "model_answer": "Je m'intéresse à l'art, notamment à la photographie."
+  }
+ },
+ {
+  "level": "B1",
+  "expression": "tenir à",
+  "sentences": [
+   {
+    "sentence": "Je ___ cette vieille montre : c'est un cadeau de mon père.",
+    "answer": "tiens à",
+    "accepted_answers": [
+     "tiens à"
+    ],
+    "translation": "저는 이 낡은 손목시계를 소중히 여겨요. 아버지의 선물이거든요."
+   },
+   {
+    "sentence": "Nous ___ vous remercier de votre accueil.",
+    "answer": "tenons à",
+    "accepted_answers": [
+     "tenons à",
+     "voulons absolument",
+     "voulons vraiment"
+    ],
+    "translation": "환대해 주신 것에 꼭 감사드리고 싶습니다."
+   },
+   {
+    "sentence": "Si vous ___ votre santé, arrêtez de fumer !",
+    "answer": "tenez à",
+    "accepted_answers": [
+     "tenez à"
+    ],
+    "translation": "건강을 소중히 여기신다면 담배를 끊으세요!"
+   },
+   {
+    "sentence": "Elle ___ payer le repas elle-même.",
+    "answer": "tient à",
+    "accepted_answers": [
+     "tient à",
+     "veut absolument",
+     "veut vraiment",
+     "insiste pour"
+    ],
+    "translation": "그녀는 식사비를 꼭 자기가 내고 싶어 해요."
+   },
+   {
+    "sentence": "On peut ___ ses amis sans les voir chaque semaine.",
+    "answer": "tenir à",
+    "accepted_answers": [
+     "tenir à"
+    ],
+    "translation": "매주 만나지 않아도 친구를 소중히 여길 수 있어요."
+   },
+   {
+    "sentence": "Vous ___ assister au débat ? Inscrivez-vous dès maintenant.",
+    "answer": "tenez à",
+    "accepted_answers": [
+     "tenez à",
+     "voulez absolument",
+     "voulez vraiment"
+    ],
+    "translation": "토론회에 꼭 참석하고 싶으세요? 지금 바로 신청하세요."
+   }
+  ],
+  "compose": {
+   "prompt": "행사를 도와준 사람들 앞에서 꼭 감사 인사를 하고 싶다고 말하는 상황입니다. 'tenir à'를 넣어 한 문장을 써 보세요.",
+   "model_answer": "Je tiens à féliciter toute l'équipe pour son travail."
+  }
+ },
+ {
+  "level": "B1",
+  "expression": "lien",
+  "sentences": [
+   {
+    "sentence": "Elle garde un ___ très fort avec sa sœur.",
+    "answer": "lien",
+    "accepted_answers": [
+     "lien"
+    ],
+    "translation": "그녀는 언니와 아주 끈끈한 유대를 이어 가고 있어요."
+   },
+   {
+    "sentence": "Quel est le ___ entre le sommeil et la mémoire ?",
+    "answer": "lien",
+    "accepted_answers": [
+     "lien",
+     "rapport"
+    ],
+    "translation": "수면과 기억력은 어떤 관계가 있나요?"
+   },
+   {
+    "sentence": "Les repas de quartier créent des ___ entre les voisins.",
+    "answer": "liens",
+    "accepted_answers": [
+     "liens",
+     "relations"
+    ],
+    "translation": "동네 식사 모임은 이웃 사이에 유대를 만들어 줘요."
+   },
+   {
+    "sentence": "Les ___ familiaux ont beaucoup changé en cinquante ans.",
+    "answer": "liens",
+    "accepted_answers": [
+     "liens",
+     "rapports"
+    ],
+    "translation": "가족 관계는 50년 사이에 많이 변했어요."
+   },
+   {
+    "sentence": "Il n'y a aucun ___ entre ces deux événements.",
+    "answer": "lien",
+    "accepted_answers": [
+     "lien",
+     "rapport"
+    ],
+    "translation": "이 두 사건 사이에는 아무 관계도 없어요."
+   },
+   {
+    "sentence": "Écrire à mes cousins m'aide à garder le ___.",
+    "answer": "lien",
+    "accepted_answers": [
+     "lien",
+     "contact"
+    ],
+    "translation": "사촌들에게 편지를 쓰는 것이 유대를 이어 가는 데 도움이 돼요."
+   }
+  ],
+  "compose": {
+   "prompt": "할머니와의 특별한 사이에 대해 쓰는 상황입니다. 'lien'을 넣어 한 문장을 써 보세요.",
+   "model_answer": "J'ai un lien spécial avec ma grand-mère, qui m'a élevé."
+  }
+ },
+ {
+  "level": "B1",
+  "expression": "soutenir",
+  "sentences": [
+   {
+    "sentence": "Mes amis m'ont ___ pendant ma maladie.",
+    "answer": "soutenu",
+    "accepted_answers": [
+     "soutenu",
+     "soutenue"
+    ],
+    "translation": "친구들은 제가 아픈 동안 저를 지지해 줬어요."
+   },
+   {
+    "sentence": "La région ___ les petites entreprises depuis dix ans.",
+    "answer": "soutient",
+    "accepted_answers": [
+     "soutient",
+     "aide"
+    ],
+    "translation": "이 지역은 10년 전부터 소기업을 지원하고 있어요."
+   },
+   {
+    "sentence": "___ le projet de nouveau stade ?",
+    "answer": "Soutenez-vous",
+    "accepted_answers": [
+     "Soutenez-vous",
+     "Appuyez-vous"
+    ],
+    "translation": "새 경기장 계획을 지지하세요?"
+   },
+   {
+    "sentence": "Deux habitants sur trois ___ la décision du maire.",
+    "answer": "soutiennent",
+    "accepted_answers": [
+     "soutiennent",
+     "appuient"
+    ],
+    "translation": "주민 세 명 중 두 명이 시장의 결정을 지지해요."
+   },
+   {
+    "sentence": "Signez cette lettre pour ___ nos professeurs !",
+    "answer": "soutenir",
+    "accepted_answers": [
+     "soutenir"
+    ],
+    "translation": "우리 선생님들을 지지하는 이 편지에 서명해 주세요!"
+   },
+   {
+    "sentence": "Ses parents ont toujours ___ Emma dans ses choix.",
+    "answer": "soutenu",
+    "accepted_answers": [
+     "soutenu"
+    ],
+    "translation": "부모님은 에마의 선택을 언제나 지지해 주셨어요."
+   }
+  ],
+  "compose": {
+   "prompt": "동네 도서관이 문을 닫지 않도록 서명을 부탁하는 상황입니다. 'soutenir'를 넣어 한 문장을 써 보세요.",
+   "model_answer": "Venez soutenir notre bibliothèque samedi devant la mairie !"
+  }
+ },
+ {
+  "level": "B1",
+  "expression": "au lieu de",
+  "sentences": [
+   {
+    "sentence": "___ te plaindre, propose une solution !",
+    "answer": "Au lieu de",
+    "accepted_answers": [
+     "Au lieu de",
+     "Plutôt que de"
+    ],
+    "translation": "불평하는 대신에 해결책을 제안해 봐!"
+   },
+   {
+    "sentence": "Il a pris le train ___ la voiture.",
+    "answer": "au lieu de",
+    "accepted_answers": [
+     "au lieu de",
+     "plutôt que",
+     "à la place de"
+    ],
+    "translation": "그는 차 대신에 기차를 탔어요."
+   },
+   {
+    "sentence": "Pourquoi ne pas réparer ton vélo ___ le jeter ?",
+    "answer": "au lieu de",
+    "accepted_answers": [
+     "au lieu de",
+     "plutôt que de"
+    ],
+    "translation": "자전거를 버리는 대신에 고치는 게 어때?"
+   },
+   {
+    "sentence": "___ répondre, elle a quitté la salle sans un mot.",
+    "answer": "Au lieu de",
+    "accepted_answers": [
+     "Au lieu de",
+     "Plutôt que de"
+    ],
+    "translation": "대답하는 대신에 그녀는 한마디도 없이 방을 나갔어요."
+   },
+   {
+    "sentence": "Les élèves pourraient cultiver un jardin ___ rester assis.",
+    "answer": "au lieu de",
+    "accepted_answers": [
+     "au lieu de",
+     "plutôt que de"
+    ],
+    "translation": "학생들은 앉아 있는 대신에 텃밭을 가꿀 수도 있을 거예요."
+   },
+   {
+    "sentence": "Je t'ai envoyé la photo d'hier ___ celle d'aujourd'hui.",
+    "answer": "au lieu de",
+    "accepted_answers": [
+     "au lieu de",
+     "à la place de"
+    ],
+    "translation": "오늘 사진 대신에 어제 사진을 너한테 보냈어."
+   }
+  ],
+  "compose": {
+   "prompt": "주말 내내 게임만 하는 친구에게 밖에 나가자고 하는 상황입니다. 'au lieu de'를 넣어 한 문장을 써 보세요.",
+   "model_answer": "Viens marcher avec nous au lieu de jouer sur ton ordinateur."
+  }
+ },
+ {
+  "level": "B1",
+  "expression": "manque",
+  "sentences": [
+   {
+    "sentence": "Le ___ de sommeil est mauvais pour le cœur.",
+    "answer": "manque",
+    "accepted_answers": [
+     "manque"
+    ],
+    "translation": "수면 부족은 심장에 해로워요."
+   },
+   {
+    "sentence": "Les habitants se plaignent du ___ de places de parking.",
+    "answer": "manque",
+    "accepted_answers": [
+     "manque"
+    ],
+    "translation": "주민들은 주차 공간 부족에 대해 불평해요."
+   },
+   {
+    "sentence": "Le projet a échoué par ___ d'argent.",
+    "answer": "manque",
+    "accepted_answers": [
+     "manque"
+    ],
+    "translation": "그 계획은 자금 부족으로 실패했어요."
+   },
+   {
+    "sentence": "Son ___ de confiance l'empêche de parler en public.",
+    "answer": "manque",
+    "accepted_answers": [
+     "manque"
+    ],
+    "translation": "자신감 부족이 그가 사람들 앞에서 말하는 것을 막고 있어요."
+   },
+   {
+    "sentence": "Comment lutter contre le ___ de médecins à la campagne ?",
+    "answer": "manque",
+    "accepted_answers": [
+     "manque"
+    ],
+    "translation": "시골의 의사 부족에 어떻게 맞서야 할까요?"
+   },
+   {
+    "sentence": "Face au ___ d'eau, il est interdit d'arroser les jardins.",
+    "answer": "manque",
+    "accepted_answers": [
+     "manque"
+    ],
+    "translation": "물 부족에 대응하기 위해 정원에 물을 주는 것이 금지됩니다."
+   }
+  ],
+  "compose": {
+   "prompt": "동네에 녹지가 모자란다고 시청에 편지를 쓰는 상황입니다. 'manque'를 넣어 한 문장을 써 보세요.",
+   "model_answer": "Le manque d'espaces verts est un vrai problème dans notre quartier."
+  }
+ },
+ {
+  "level": "B1",
+  "expression": "favorable",
+  "sentences": [
+   {
+    "sentence": "Je suis ___ à ce projet.",
+    "answer": "favorable",
+    "accepted_answers": [
+     "favorable"
+    ],
+    "translation": "저는 이 계획에 찬성해요."
+   },
+   {
+    "sentence": "Êtes-vous ___ à l'uniforme à l'école ?",
+    "answer": "favorable",
+    "accepted_answers": [
+     "favorable"
+    ],
+    "translation": "학교에서 교복을 입는 것에 찬성하세요?"
+   },
+   {
+    "sentence": "Notre demande a reçu une réponse ___.",
+    "answer": "favorable",
+    "accepted_answers": [
+     "favorable",
+     "positive"
+    ],
+    "translation": "저희 요청에 호의적인 답변을 받았어요."
+   },
+   {
+    "sentence": "Mes parents ne sont pas très ___ à mon départ.",
+    "answer": "favorables",
+    "accepted_answers": [
+     "favorables"
+    ],
+    "translation": "부모님은 제가 떠나는 것에 별로 찬성하지 않으세요."
+   },
+   {
+    "sentence": "La majorité des habitants est ___ à la création d'un parc.",
+    "answer": "favorable",
+    "accepted_answers": [
+     "favorable"
+    ],
+    "translation": "주민 대다수가 공원 조성에 찬성해요."
+   },
+   {
+    "sentence": "Les critiques ont été ___ au jeune réalisateur.",
+    "answer": "favorables",
+    "accepted_answers": [
+     "favorables"
+    ],
+    "translation": "평론가들은 그 젊은 감독에게 호의적이었어요."
+   }
+  ],
+  "compose": {
+   "prompt": "주 4일제에 대한 의견을 말하는 상황입니다. 'favorable'을 넣어 한 문장을 써 보세요.",
+   "model_answer": "Je suis favorable à la semaine de quatre jours."
+  }
+ },
+ {
+  "level": "B1",
+  "expression": "par conséquent",
+  "sentences": [
+   {
+    "sentence": "Il a beaucoup neigé ; ___, les écoles sont fermées.",
+    "answer": "par conséquent",
+    "accepted_answers": [
+     "par conséquent",
+     "en conséquence",
+     "donc"
+    ],
+    "translation": "눈이 많이 왔습니다. 따라서 학교는 문을 닫습니다."
+   },
+   {
+    "sentence": "Je n'ai pas reçu ma commande. ___, je demande un remboursement.",
+    "answer": "Par conséquent",
+    "accepted_answers": [
+     "Par conséquent",
+     "En conséquence",
+     "Donc"
+    ],
+    "translation": "주문한 물건을 받지 못했습니다. 따라서 환불을 요청합니다."
+   },
+   {
+    "sentence": "Les abeilles disparaissent et, ___, les fruits aussi.",
+    "answer": "par conséquent",
+    "accepted_answers": [
+     "par conséquent",
+     "en conséquence",
+     "donc"
+    ],
+    "translation": "벌이 사라지고, 그 결과 과일도 사라지고 있어요."
+   },
+   {
+    "sentence": "Le vol est annulé. Devons-nous, ___, changer d'hôtel ?",
+    "answer": "par conséquent",
+    "accepted_answers": [
+     "par conséquent",
+     "en conséquence",
+     "donc"
+    ],
+    "translation": "항공편이 취소됐습니다. 따라서 저희가 호텔도 바꿔야 하나요?"
+   },
+   {
+    "sentence": "L'essence coûte cher ; ___, beaucoup de gens se déplacent à vélo.",
+    "answer": "par conséquent",
+    "accepted_answers": [
+     "par conséquent",
+     "en conséquence",
+     "donc"
+    ],
+    "translation": "휘발유가 비싸요. 그 결과 많은 사람이 자전거로 다녀요."
+   },
+   {
+    "sentence": "La date limite est passée ; votre dossier est ___ refusé.",
+    "answer": "par conséquent",
+    "accepted_answers": [
+     "par conséquent",
+     "en conséquence",
+     "donc"
+    ],
+    "translation": "마감일이 지났습니다. 따라서 귀하의 서류는 거절되었습니다."
+   }
+  ],
+  "compose": {
+   "prompt": "수업 신청자가 너무 적어서 수업이 취소됐다고 알리는 상황입니다. 'par conséquent'을 넣어 한 문장을 써 보세요.",
+   "model_answer": "Il y a trop peu d'inscrits ; par conséquent, le cours est annulé."
+  }
+ },
+ {
+  "level": "B1",
+  "expression": "peser le pour et le contre",
+  "sentences": [
+   {
+    "sentence": "J'ai longtemps ___.",
+    "answer": "pesé le pour et le contre",
+    "accepted_answers": [
+     "pesé le pour et le contre",
+     "pesé les avantages et les inconvénients"
+    ],
+    "translation": "저는 오랫동안 장단점을 따져 봤어요."
+   },
+   {
+    "sentence": "Avant de signer, il faut ___.",
+    "answer": "peser le pour et le contre",
+    "accepted_answers": [
+     "peser le pour et le contre",
+     "peser les avantages et les inconvénients"
+    ],
+    "translation": "서명하기 전에 장단점을 따져 봐야 해요."
+   },
+   {
+    "sentence": "Prenez le temps de ___.",
+    "answer": "peser le pour et le contre",
+    "accepted_answers": [
+     "peser le pour et le contre",
+     "peser les avantages et les inconvénients"
+    ],
+    "translation": "시간을 갖고 장단점을 따져 보세요."
+   },
+   {
+    "sentence": "As-tu bien ___ avant de quitter ton travail ?",
+    "answer": "pesé le pour et le contre",
+    "accepted_answers": [
+     "pesé le pour et le contre",
+     "pesé les avantages et les inconvénients"
+    ],
+    "translation": "일을 그만두기 전에 장단점을 잘 따져 봤어?"
+   },
+   {
+    "sentence": "Nous ___ avant chaque achat important.",
+    "answer": "pesons le pour et le contre",
+    "accepted_answers": [
+     "pesons le pour et le contre",
+     "pesons les avantages et les inconvénients"
+    ],
+    "translation": "우리는 중요한 물건을 살 때마다 먼저 장단점을 따져 봐요."
+   },
+   {
+    "sentence": "Elle ___, puis elle a refusé l'offre.",
+    "answer": "a pesé le pour et le contre",
+    "accepted_answers": [
+     "a pesé le pour et le contre",
+     "a pesé les avantages et les inconvénients"
+    ],
+    "translation": "그녀는 장단점을 따져 본 다음 그 제안을 거절했어요."
+   }
+  ],
+  "compose": {
+   "prompt": "외국에서 일할지 고민하는 친구에게 조언하는 상황입니다. 'peser le pour et le contre'를 넣어 한 문장을 써 보세요.",
+   "model_answer": "Pèse le pour et le contre avant de partir travailler à l'étranger."
+  }
+ },
+ {
+  "level": "B2",
+  "expression": "enjeu",
+  "sentences": [
+   {
+    "sentence": "Quels sont les ___ de cette élection ?",
+    "answer": "enjeux",
+    "accepted_answers": [
+     "enjeux"
+    ],
+    "translation": "이번 선거의 쟁점은 무엇인가요?"
+   },
+   {
+    "sentence": "La protection de l'eau est un ___ majeur pour la région.",
+    "answer": "enjeu",
+    "accepted_answers": [
+     "enjeu",
+     "défi",
+     "problème"
+    ],
+    "translation": "물 보호는 이 지역의 중대한 문제예요."
+   },
+   {
+    "sentence": "Le candidat n'a pas compris les véritables ___ du débat.",
+    "answer": "enjeux",
+    "accepted_answers": [
+     "enjeux"
+    ],
+    "translation": "그 후보는 토론의 진짜 쟁점을 이해하지 못했어요."
+   },
+   {
+    "sentence": "Derrière cette polémique se cache un ___ de santé publique.",
+    "answer": "enjeu",
+    "accepted_answers": [
+     "enjeu",
+     "problème"
+    ],
+    "translation": "이 논란 뒤에는 공중 보건이라는 중요한 문제가 숨어 있어요."
+   },
+   {
+    "sentence": "Ce reportage explique clairement les ___ économiques du tourisme de masse.",
+    "answer": "enjeux",
+    "accepted_answers": [
+     "enjeux"
+    ],
+    "translation": "이 르포는 대중 관광의 경제적 쟁점을 명확하게 설명해요."
+   },
+   {
+    "sentence": "Au-delà du prix, le principal ___ reste la qualité des soins.",
+    "answer": "enjeu",
+    "accepted_answers": [
+     "enjeu",
+     "défi",
+     "problème"
+    ],
+    "translation": "가격을 넘어서 가장 중요한 쟁점은 여전히 의료의 질이에요."
+   }
+  ],
+  "compose": {
+   "prompt": "발표에서 에너지 문제가 왜 중요한지 소개하는 상황입니다. 'enjeu'를 넣어 한 문장을 써 보세요.",
+   "model_answer": "L'énergie est l'un des grands enjeux de notre siècle."
+  }
+ },
+ {
+  "level": "B2",
+  "expression": "néanmoins",
+  "sentences": [
+   {
+    "sentence": "Le traitement est efficace ; il présente ___ quelques risques.",
+    "answer": "néanmoins",
+    "accepted_answers": [
+     "néanmoins",
+     "toutefois",
+     "cependant",
+     "pourtant"
+    ],
+    "translation": "그 치료법은 효과적이에요. 그럼에도 불구하고 몇 가지 위험이 있어요."
+   },
+   {
+    "sentence": "La loi a été votée. ___, son application pose de sérieux problèmes.",
+    "answer": "Néanmoins",
+    "accepted_answers": [
+     "Néanmoins",
+     "Toutefois",
+     "Cependant",
+     "Pourtant"
+    ],
+    "translation": "법은 통과됐습니다. 그럼에도 불구하고 그 시행에는 심각한 문제가 있습니다."
+   },
+   {
+    "sentence": "Les critiques sont sévères ; le public vient ___ en nombre.",
+    "answer": "néanmoins",
+    "accepted_answers": [
+     "néanmoins",
+     "pourtant",
+     "cependant",
+     "toutefois"
+    ],
+    "translation": "평은 혹독해요. 그럼에도 불구하고 관객은 많이 와요."
+   },
+   {
+    "sentence": "Son discours était brillant. Personne, ___, n'a été convaincu.",
+    "answer": "néanmoins",
+    "accepted_answers": [
+     "néanmoins",
+     "cependant",
+     "toutefois",
+     "pourtant"
+    ],
+    "translation": "그의 연설은 훌륭했어요. 그럼에도 불구하고 아무도 설득되지 않았어요."
+   },
+   {
+    "sentence": "Épuisée, elle a ___ répondu à toutes les questions des journalistes.",
+    "answer": "néanmoins",
+    "accepted_answers": [
+     "néanmoins",
+     "cependant",
+     "toutefois",
+     "quand même"
+    ],
+    "translation": "녹초가 됐음에도 불구하고 그녀는 기자들의 모든 질문에 답했어요."
+   },
+   {
+    "sentence": "Votre projet est risqué. Nous avons ___ décidé de le financer.",
+    "answer": "néanmoins",
+    "accepted_answers": [
+     "néanmoins",
+     "toutefois",
+     "cependant",
+     "quand même"
+    ],
+    "translation": "귀하의 프로젝트는 위험 부담이 있습니다. 그럼에도 불구하고 저희는 자금을 지원하기로 했습니다."
+   }
+  ],
+  "compose": {
+   "prompt": "비싸지만 살 만한 제품에 대해 후기를 쓰는 상황입니다. 'néanmoins'을 넣어 한 문장을 써 보세요.",
+   "model_answer": "Le prix est élevé ; je recommande néanmoins cet appareil."
+  }
+ },
+ {
+  "level": "B2",
+  "expression": "remettre en cause",
+  "sentences": [
+   {
+    "sentence": "Personne n'ose ___ la décision du directeur.",
+    "answer": "remettre en cause",
+    "accepted_answers": [
+     "remettre en cause",
+     "remettre en question",
+     "contester"
+    ],
+    "translation": "아무도 감히 책임자의 결정을 문제 삼지 못해요."
+   },
+   {
+    "sentence": "Faut-il ___ le système des notes à l'école ?",
+    "answer": "remettre en cause",
+    "accepted_answers": [
+     "remettre en cause",
+     "remettre en question"
+    ],
+    "translation": "학교의 성적 제도를 재검토해야 할까요?"
+   },
+   {
+    "sentence": "Cette découverte ___ tout ce que nous savions sur cette maladie.",
+    "answer": "remet en cause",
+    "accepted_answers": [
+     "remet en cause",
+     "remet en question"
+    ],
+    "translation": "이 발견은 우리가 그 병에 대해 알던 모든 것을 재검토하게 해요."
+   },
+   {
+    "sentence": "Les syndicats ___ la fiabilité des chiffres officiels.",
+    "answer": "remettent en cause",
+    "accepted_answers": [
+     "remettent en cause",
+     "remettent en question",
+     "contestent"
+    ],
+    "translation": "노조는 공식 수치의 신뢰성을 문제 삼고 있어요."
+   },
+   {
+    "sentence": "Après cet échec, l'entraîneur a ___ toute sa méthode.",
+    "answer": "remis en cause",
+    "accepted_answers": [
+     "remis en cause",
+     "remis en question"
+    ],
+    "translation": "그 실패 뒤에 감독은 자신의 훈련 방식 전체를 재검토했어요."
+   },
+   {
+    "sentence": "Vos compétences ne sont nullement ___.",
+    "answer": "remises en cause",
+    "accepted_answers": [
+     "remises en cause",
+     "remises en question",
+     "contestées"
+    ],
+    "translation": "귀하의 역량을 문제 삼는 것은 결코 아닙니다."
+   }
+  ],
+  "compose": {
+   "prompt": "친구가 내린 결정을 의심하려는 게 아니라고 말하는 상황입니다. 'remettre en cause'를 넣어 한 문장을 써 보세요.",
+   "model_answer": "Je ne veux pas remettre en cause ton choix, mais réfléchis encore."
+  }
+ },
+ {
+  "level": "B2",
+  "expression": "inciter",
+  "sentences": [
+   {
+    "sentence": "La publicité nous ___ à acheter des choses inutiles.",
+    "answer": "incite",
+    "accepted_answers": [
+     "incite",
+     "pousse",
+     "encourage"
+    ],
+    "translation": "광고는 우리가 쓸데없는 물건을 사도록 부추겨요."
+   },
+   {
+    "sentence": "Est-ce à l'école d'___ les élèves à trier leurs déchets ?",
+    "answer": "inciter",
+    "accepted_answers": [
+     "inciter",
+     "encourager"
+    ],
+    "translation": "학생들이 쓰레기를 분리배출하도록 유도하는 것이 학교의 몫일까요?"
+   },
+   {
+    "sentence": "Rien ne m'___ à rester dans cette entreprise.",
+    "answer": "incite",
+    "accepted_answers": [
+     "incite",
+     "encourage"
+    ],
+    "translation": "이 회사에 남도록 저를 유도하는 것은 아무것도 없어요."
+   },
+   {
+    "sentence": "La baisse des prix ___ les voyageurs à partir hors saison.",
+    "answer": "incite",
+    "accepted_answers": [
+     "incite",
+     "encourage",
+     "pousse"
+    ],
+    "translation": "가격 인하는 여행객들이 비수기에 떠나도록 유도해요."
+   },
+   {
+    "sentence": "Cette aide a pour but d'___ les ménages à rénover leur logement.",
+    "answer": "inciter",
+    "accepted_answers": [
+     "inciter",
+     "encourager"
+    ],
+    "translation": "이 지원금은 가정이 집을 개보수하도록 유도하는 것이 목적이에요."
+   },
+   {
+    "sentence": "L'article a ___ de nombreux lecteurs à changer d'alimentation.",
+    "answer": "incité",
+    "accepted_answers": [
+     "incité",
+     "encouragé",
+     "poussé"
+    ],
+    "translation": "그 기사는 많은 독자가 식생활을 바꾸도록 유도했어요."
+   }
+  ],
+  "compose": {
+   "prompt": "자전거 이용을 늘리기 위한 방안을 시장에게 제안하는 상황입니다. 'inciter'를 넣어 한 문장을 써 보세요.",
+   "model_answer": "Des pistes sûres inciteraient les habitants à circuler à vélo."
+  }
+ },
+ {
+  "level": "B2",
+  "expression": "pertinent",
+  "sentences": [
+   {
+    "sentence": "Votre remarque est tout à fait ___.",
+    "answer": "pertinente",
+    "accepted_answers": [
+     "pertinente",
+     "juste",
+     "judicieuse"
+    ],
+    "translation": "지적하신 내용이 아주 타당합니다."
+   },
+   {
+    "sentence": "L'exemple choisi par l'auteur ne me semble pas très ___.",
+    "answer": "pertinent",
+    "accepted_answers": [
+     "pertinent",
+     "approprié",
+     "judicieux"
+    ],
+    "translation": "저자가 고른 예시는 저에게는 그다지 적절해 보이지 않아요."
+   },
+   {
+    "sentence": "Est-il vraiment ___ de comparer ces deux pays ?",
+    "answer": "pertinent",
+    "accepted_answers": [
+     "pertinent",
+     "approprié",
+     "judicieux"
+    ],
+    "translation": "이 두 나라를 비교하는 것이 정말 적절할까요?"
+   },
+   {
+    "sentence": "Merci de poser des questions ___ et de rester brefs.",
+    "answer": "pertinentes",
+    "accepted_answers": [
+     "pertinentes",
+     "appropriées"
+    ],
+    "translation": "적절한 질문을 짧게 해 주시기 바랍니다."
+   },
+   {
+    "sentence": "Le jury apprécie les candidats qui avancent des arguments ___.",
+    "answer": "pertinents",
+    "accepted_answers": [
+     "pertinents",
+     "valables"
+    ],
+    "translation": "심사위원은 타당한 논거를 제시하는 지원자를 좋게 평가해요."
+   },
+   {
+    "sentence": "Sa critique du système scolaire reste ___ trente ans plus tard.",
+    "answer": "pertinente",
+    "accepted_answers": [
+     "pertinente",
+     "valable",
+     "juste"
+    ],
+    "translation": "학교 제도에 대한 그의 비판은 30년이 지나도 여전히 타당해요."
+   }
+  ],
+  "compose": {
+   "prompt": "토론에서 상대방의 질문을 칭찬하며 답하는 상황입니다. 'pertinent'을 넣어 한 문장을 써 보세요.",
+   "model_answer": "C'est une question pertinente, à laquelle je vais répondre en deux points."
+  }
+ },
+ {
+  "level": "B2",
+  "expression": "en revanche",
+  "sentences": [
+   {
+    "sentence": "Il parle peu ; ___, il écoute très bien.",
+    "answer": "en revanche",
+    "accepted_answers": [
+     "en revanche",
+     "par contre"
+    ],
+    "translation": "그는 말수가 적어요. 반면에 남의 말을 아주 잘 들어요."
+   },
+   {
+    "sentence": "Je ne mange pas de viande ; j'adore, ___, le poisson.",
+    "answer": "en revanche",
+    "accepted_answers": [
+     "en revanche",
+     "par contre"
+    ],
+    "translation": "저는 고기를 안 먹어요. 반면에 생선은 아주 좋아해요."
+   },
+   {
+    "sentence": "Cette solution coûte cher ; elle est, ___, très durable.",
+    "answer": "en revanche",
+    "accepted_answers": [
+     "en revanche",
+     "par contre"
+    ],
+    "translation": "이 해결책은 비용이 많이 듭니다. 반면에 아주 오래갑니다."
+   },
+   {
+    "sentence": "Le centre-ville se vide. ___, la banlieue attire de nombreuses familles.",
+    "answer": "En revanche",
+    "accepted_answers": [
+     "En revanche",
+     "Par contre",
+     "À l'inverse"
+    ],
+    "translation": "도심은 비어 가고 있어요. 반면에 교외는 많은 가족을 끌어들이고 있어요."
+   },
+   {
+    "sentence": "Les ventes de voitures diminuent. Celles de vélos, ___, ne cessent d'augmenter.",
+    "answer": "en revanche",
+    "accepted_answers": [
+     "en revanche",
+     "par contre",
+     "à l'inverse"
+    ],
+    "translation": "자동차 판매는 줄고 있어요. 반면에 자전거 판매는 계속 늘고 있어요."
+   },
+   {
+    "sentence": "Votre expérience est solide ; votre lettre, ___, mérite d'être retravaillée.",
+    "answer": "en revanche",
+    "accepted_answers": [
+     "en revanche",
+     "par contre"
+    ],
+    "translation": "귀하의 경력은 탄탄합니다. 반면에 편지는 다시 다듬을 필요가 있습니다."
+   }
+  ],
+  "compose": {
+   "prompt": "식당 후기에서 음식과 서비스를 대비해 쓰는 상황입니다. 'en revanche'를 넣어 한 문장을 써 보세요.",
+   "model_answer": "Le service était lent. En revanche, les plats étaient délicieux."
+  }
+ },
+ {
+  "level": "B2",
+  "expression": "engendrer",
+  "sentences": [
+   {
+    "sentence": "La violence ___ la violence.",
+    "answer": "engendre",
+    "accepted_answers": [
+     "engendre",
+     "entraîne",
+     "appelle"
+    ],
+    "translation": "폭력은 폭력을 낳아요."
+   },
+   {
+    "sentence": "Le stress ___ souvent des problèmes de sommeil.",
+    "answer": "engendre",
+    "accepted_answers": [
+     "engendre",
+     "provoque",
+     "cause",
+     "entraîne"
+    ],
+    "translation": "스트레스는 흔히 수면 문제를 초래해요."
+   },
+   {
+    "sentence": "Cette réforme risque d'___ de nouvelles inégalités.",
+    "answer": "engendrer",
+    "accepted_answers": [
+     "engendrer",
+     "entraîner"
+    ],
+    "translation": "이 개혁은 새로운 불평등을 초래할 위험이 있어요."
+   },
+   {
+    "sentence": "Le chômage n'___ pas toujours la pauvreté.",
+    "answer": "engendre",
+    "accepted_answers": [
+     "engendre",
+     "entraîne"
+    ],
+    "translation": "실업이 항상 빈곤을 낳는 것은 아니에요."
+   },
+   {
+    "sentence": "Quelles conséquences pourrait ___ une telle décision ?",
+    "answer": "engendrer",
+    "accepted_answers": [
+     "engendrer",
+     "entraîner",
+     "avoir",
+     "provoquer"
+    ],
+    "translation": "그런 결정은 어떤 결과를 초래할 수 있을까요?"
+   },
+   {
+    "sentence": "Les frais qu'___ ce procès inquiètent toute la famille.",
+    "answer": "engendre",
+    "accepted_answers": [
+     "engendre",
+     "entraîne",
+     "occasionne"
+    ],
+    "translation": "이 소송이 초래하는 비용은 온 가족을 걱정하게 해요."
+   }
+  ],
+  "compose": {
+   "prompt": "대형 쇼핑센터 건설이 가져올 문제를 지적하는 상황입니다. 'engendrer'를 넣어 한 문장을 써 보세요.",
+   "model_answer": "Ce centre commercial engendrerait une forte hausse de la circulation."
+  }
+ },
+ {
+  "level": "B2",
+  "expression": "essor",
+  "sentences": [
+   {
+    "sentence": "Le cinéma coréen est en plein ___.",
+    "answer": "essor",
+    "accepted_answers": [
+     "essor",
+     "développement",
+     "boom"
+    ],
+    "translation": "한국 영화는 한창 급성장하고 있어요."
+   },
+   {
+    "sentence": "L'___ du commerce en ligne menace les petites boutiques.",
+    "answer": "essor",
+    "accepted_answers": [
+     "essor",
+     "expansion"
+    ],
+    "translation": "온라인 상거래의 급성장이 작은 가게들을 위협하고 있어요."
+   },
+   {
+    "sentence": "Comment expliquer l'___ des voitures électriques ?",
+    "answer": "essor",
+    "accepted_answers": [
+     "essor",
+     "expansion"
+    ],
+    "translation": "전기차의 급성장을 어떻게 설명할 수 있을까요?"
+   },
+   {
+    "sentence": "Le télétravail connaît un ___ spectaculaire depuis quelques années.",
+    "answer": "essor",
+    "accepted_answers": [
+     "essor",
+     "développement",
+     "boom"
+    ],
+    "translation": "재택근무는 몇 년 전부터 눈부신 급성장을 보이고 있어요."
+   },
+   {
+    "sentence": "Cette région doit son ___ à l'industrie textile.",
+    "answer": "essor",
+    "accepted_answers": [
+     "essor",
+     "développement",
+     "expansion"
+    ],
+    "translation": "이 지역의 비약적인 발전은 섬유 산업 덕분이에요."
+   },
+   {
+    "sentence": "L'arrivée du train a favorisé l'___ du tourisme dans la vallée.",
+    "answer": "essor",
+    "accepted_answers": [
+     "essor",
+     "expansion"
+    ],
+    "translation": "철도 개통이 이 계곡 관광업의 급성장을 촉진했어요."
+   }
+  ],
+  "compose": {
+   "prompt": "전자책 시장이 빠르게 커지는 현상을 설명하는 상황입니다. 'essor'를 넣어 한 문장을 써 보세요.",
+   "model_answer": "Le livre numérique connaît un essor important chez les jeunes."
+  }
+ },
+ {
+  "level": "B2",
+  "expression": "d'autant plus que",
+  "sentences": [
+   {
+    "sentence": "Je suis déçu, ___ j'avais tout préparé.",
+    "answer": "d'autant plus que",
+    "accepted_answers": [
+     "d'autant plus que",
+     "d'autant que",
+     "surtout que"
+    ],
+    "translation": "모든 것을 준비해 두었기 때문에 더욱더 실망스러워요."
+   },
+   {
+    "sentence": "Cette victoire est belle, ___ personne n'y croyait.",
+    "answer": "d'autant plus que",
+    "accepted_answers": [
+     "d'autant plus que",
+     "d'autant que",
+     "surtout que"
+    ],
+    "translation": "아무도 기대하지 않았기 때문에 이 승리는 더욱더 멋져요."
+   },
+   {
+    "sentence": "Il faut agir vite, ___ la situation s'aggrave.",
+    "answer": "d'autant plus que",
+    "accepted_answers": [
+     "d'autant plus que",
+     "d'autant que",
+     "surtout que"
+    ],
+    "translation": "상황이 악화되고 있기 때문에 더욱더 빨리 행동해야 해요."
+   },
+   {
+    "sentence": "Soyez prudents sur la route, ___ la nuit tombe tôt.",
+    "answer": "d'autant plus que",
+    "accepted_answers": [
+     "d'autant plus que",
+     "d'autant que",
+     "surtout que"
+    ],
+    "translation": "해가 일찍 지기 때문에 더욱더 조심해서 운전하세요."
+   },
+   {
+    "sentence": "Le choix est difficile, ___ les deux candidats sont excellents.",
+    "answer": "d'autant plus que",
+    "accepted_answers": [
+     "d'autant plus que",
+     "d'autant que",
+     "surtout que"
+    ],
+    "translation": "두 지원자가 모두 뛰어나기 때문에 선택이 더욱더 어려워요."
+   },
+   {
+    "sentence": "Son silence m'inquiète, ___ ce n'est pas dans ses habitudes.",
+    "answer": "d'autant plus que",
+    "accepted_answers": [
+     "d'autant plus que",
+     "d'autant que",
+     "surtout que"
+    ],
+    "translation": "평소에 그러는 사람이 아니기 때문에 그의 침묵이 더욱더 걱정돼요."
+   }
+  ],
+  "compose": {
+   "prompt": "곧 이사해야 해서 빨리 답을 받고 싶다고 쓰는 상황입니다. 'd'autant plus que'를 넣어 한 문장을 써 보세요.",
+   "model_answer": "Votre réponse est urgente, d'autant plus que je déménage dans une semaine."
+  }
+ },
+ {
+  "level": "B2",
+  "expression": "faire preuve de",
+  "sentences": [
+   {
+    "sentence": "Il faut ___ patience avec les enfants.",
+    "answer": "faire preuve de",
+    "accepted_answers": [
+     "faire preuve de",
+     "avoir de la",
+     "montrer de la"
+    ],
+    "translation": "아이들에게는 인내심을 보여야 해요."
+   },
+   {
+    "sentence": "Avez-vous déjà ___ courage au travail ?",
+    "answer": "fait preuve de",
+    "accepted_answers": [
+     "fait preuve de",
+     "montré du"
+    ],
+    "translation": "직장에서 용기를 보인 적이 있으신가요?"
+   },
+   {
+    "sentence": "Le gouvernement ___ fermeté face aux manifestants.",
+    "answer": "a fait preuve de",
+    "accepted_answers": [
+     "a fait preuve de",
+     "a montré de la"
+    ],
+    "translation": "정부는 시위대에 단호함을 보였어요."
+   },
+   {
+    "sentence": "Dans ce métier, il faut ___ rigueur et de créativité.",
+    "answer": "faire preuve de",
+    "accepted_answers": [
+     "faire preuve de"
+    ],
+    "translation": "이 직업에서는 꼼꼼함과 창의성을 보여야 해요."
+   },
+   {
+    "sentence": "___ solidarité envers les victimes des inondations.",
+    "answer": "Faisons preuve de",
+    "accepted_answers": [
+     "Faisons preuve de",
+     "Montrons de la"
+    ],
+    "translation": "홍수 피해자들에게 연대 의식을 보입시다."
+   },
+   {
+    "sentence": "Les juges ___ sévérité, mais aussi de bon sens.",
+    "answer": "ont fait preuve de",
+    "accepted_answers": [
+     "ont fait preuve de"
+    ],
+    "translation": "판사들은 엄격함뿐 아니라 분별력도 보여 주었어요."
+   }
+  ],
+  "compose": {
+   "prompt": "면접에서 어려운 고객을 대할 때의 태도를 말하는 상황입니다. 'faire preuve de'를 넣어 한 문장을 써 보세요.",
+   "model_answer": "Je fais toujours preuve de calme face aux clients mécontents."
+  }
+ },
+ {
+  "level": "B2",
+  "expression": "atout",
+  "sentences": [
+   {
+    "sentence": "Son principal ___, c'est son calme.",
+    "answer": "atout",
+    "accepted_answers": [
+     "atout",
+     "avantage",
+     "point fort"
+    ],
+    "translation": "그의 가장 큰 강점은 침착함이에요."
+   },
+   {
+    "sentence": "Parler trois langues est un véritable ___ sur le marché du travail.",
+    "answer": "atout",
+    "accepted_answers": [
+     "atout",
+     "avantage",
+     "plus"
+    ],
+    "translation": "3개 국어를 하는 것은 취업 시장에서 진정한 강점이에요."
+   },
+   {
+    "sentence": "Quels ___ pensez-vous apporter à notre équipe ?",
+    "answer": "atouts",
+    "accepted_answers": [
+     "atouts",
+     "avantages"
+    ],
+    "translation": "저희 팀에 어떤 강점을 가져다줄 수 있다고 생각하시나요?"
+   },
+   {
+    "sentence": "La ville mise sur ses ___ naturels pour attirer les touristes.",
+    "answer": "atouts",
+    "accepted_answers": [
+     "atouts",
+     "avantages"
+    ],
+    "translation": "그 도시는 관광객을 끌어들이기 위해 자연이라는 강점에 승부를 걸고 있어요."
+   },
+   {
+    "sentence": "Ce quartier ne manque pas d'___, mais les transports y sont rares.",
+    "answer": "atouts",
+    "accepted_answers": [
+     "atouts",
+     "avantages"
+    ],
+    "translation": "이 동네는 강점이 부족하지 않지만 교통편이 드물어요."
+   },
+   {
+    "sentence": "L'équipe aborde la finale avec un ___ de taille : son public.",
+    "answer": "atout",
+    "accepted_answers": [
+     "atout",
+     "avantage"
+    ],
+    "translation": "그 팀은 관중이라는 큰 강점을 안고 결승전에 나서요."
+   }
+  ],
+  "compose": {
+   "prompt": "지원서에 자신의 강점을 쓰는 상황입니다. 'atout'를 넣어 한 문장을 써 보세요.",
+   "model_answer": "Mon expérience à l'étranger est un atout pour ce poste."
+  }
+ },
+ {
+  "level": "B2",
+  "expression": "s'avérer",
+  "sentences": [
+   {
+    "sentence": "Cette méthode ___ très efficace.",
+    "answer": "s'est avérée",
+    "accepted_answers": [
+     "s'est avérée",
+     "s'est révélée",
+     "s'est montrée"
+    ],
+    "translation": "이 방법은 아주 효과적인 것으로 드러났어요."
+   },
+   {
+    "sentence": "Ces informations ___ exactes.",
+    "answer": "se sont avérées",
+    "accepted_answers": [
+     "se sont avérées",
+     "se sont révélées"
+    ],
+    "translation": "그 정보는 사실로 드러났어요."
+   },
+   {
+    "sentence": "Que faire si le moteur ___ impossible à réparer ?",
+    "answer": "s'avère",
+    "accepted_answers": [
+     "s'avère",
+     "se révèle"
+    ],
+    "translation": "엔진을 고칠 수 없는 것으로 드러나면 어떻게 해야 할까요?"
+   },
+   {
+    "sentence": "Le chantier pourrait ___ plus long que prévu.",
+    "answer": "s'avérer",
+    "accepted_answers": [
+     "s'avérer",
+     "se révéler"
+    ],
+    "translation": "공사가 예상보다 오래 걸리는 것으로 드러날 수도 있어요."
+   },
+   {
+    "sentence": "Les travaux ___ plus coûteux que nous ne le pensions.",
+    "answer": "s'avèrent",
+    "accepted_answers": [
+     "s'avèrent",
+     "se révèlent"
+    ],
+    "translation": "공사에 우리가 생각했던 것보다 비용이 더 많이 드는 것으로 드러나고 있어요."
+   },
+   {
+    "sentence": "Il ___ que le témoin avait menti dès le début.",
+    "answer": "s'avère",
+    "accepted_answers": [
+     "s'avère",
+     "apparaît"
+    ],
+    "translation": "증인이 처음부터 거짓말을 했던 것으로 드러났어요."
+   }
+  ],
+  "compose": {
+   "prompt": "추천받은 앱을 써 본 뒤 유용했다고 알리는 상황입니다. 's'avérer'를 넣어 한 문장을 써 보세요.",
+   "model_answer": "L'application que tu m'as conseillée s'est avérée très utile."
+  }
+ },
+ {
+  "level": "B2",
+  "expression": "indéniable",
+  "sentences": [
+   {
+    "sentence": "Son talent est ___.",
+    "answer": "indéniable",
+    "accepted_answers": [
+     "indéniable",
+     "incontestable",
+     "indiscutable"
+    ],
+    "translation": "그의 재능은 부인할 수 없어요."
+   },
+   {
+    "sentence": "Le réchauffement climatique est désormais un fait ___.",
+    "answer": "indéniable",
+    "accepted_answers": [
+     "indéniable",
+     "incontestable",
+     "indiscutable"
+    ],
+    "translation": "지구 온난화는 이제 부인할 수 없는 사실이에요."
+   },
+   {
+    "sentence": "Il est ___ que le téléphone a changé nos relations.",
+    "answer": "indéniable",
+    "accepted_answers": [
+     "indéniable",
+     "incontestable",
+     "indiscutable"
+    ],
+    "translation": "휴대폰이 우리의 인간관계를 바꾼 것은 부인할 수 없어요."
+   },
+   {
+    "sentence": "Malgré ses défauts, ce roman possède un charme ___.",
+    "answer": "indéniable",
+    "accepted_answers": [
+     "indéniable",
+     "incontestable",
+     "indiscutable"
+    ],
+    "translation": "단점이 있지만 이 소설에는 부인할 수 없는 매력이 있어요."
+   },
+   {
+    "sentence": "Cette réforme a eu des effets ___ sur la qualité de l'air.",
+    "answer": "indéniables",
+    "accepted_answers": [
+     "indéniables",
+     "incontestables",
+     "indiscutables"
+    ],
+    "translation": "이 개혁은 대기 질에 부인할 수 없는 영향을 주었어요."
+   },
+   {
+    "sentence": "Samir hésite encore, mais ses progrès à l'oral sont ___.",
+    "answer": "indéniables",
+    "accepted_answers": [
+     "indéniables",
+     "incontestables",
+     "indiscutables"
+    ],
+    "translation": "사미르는 아직 머뭇거리지만 말하기 실력이 늘었다는 것은 부인할 수 없어요."
+   }
+  ],
+  "compose": {
+   "prompt": "대중교통 무료화의 장점을 인정하는 상황입니다. 'indéniable'을 넣어 한 문장을 써 보세요.",
+   "model_answer": "Les avantages des transports gratuits sont indéniables."
+  }
+ },
+ {
+  "level": "B2",
+  "expression": "tirer parti de",
+  "sentences": [
+   {
+    "sentence": "Il faut ___ chaque erreur pour progresser.",
+    "answer": "tirer parti de",
+    "accepted_answers": [
+     "tirer parti de",
+     "tirer profit de",
+     "profiter de",
+     "mettre à profit"
+    ],
+    "translation": "발전하려면 모든 실수를 잘 활용해야 해요."
+   },
+   {
+    "sentence": "Comment ___ nouvelles technologies en classe ?",
+    "answer": "tirer parti des",
+    "accepted_answers": [
+     "tirer parti des",
+     "tirer profit des",
+     "profiter des",
+     "exploiter les"
+    ],
+    "translation": "수업에서 신기술을 어떻게 잘 활용할까요?"
+   },
+   {
+    "sentence": "Nous n'avons pas assez ___ votre expérience.",
+    "answer": "tiré parti de",
+    "accepted_answers": [
+     "tiré parti de",
+     "tiré profit de",
+     "profité de",
+     "exploité"
+    ],
+    "translation": "저희는 귀하의 경험을 충분히 활용하지 못했습니다."
+   },
+   {
+    "sentence": "L'architecte ___ la lumière naturelle du lieu.",
+    "answer": "a tiré parti de",
+    "accepted_answers": [
+     "a tiré parti de",
+     "a tiré profit de",
+     "a profité de",
+     "a exploité"
+    ],
+    "translation": "건축가는 그 장소의 자연광을 잘 활용했어요."
+   },
+   {
+    "sentence": "Les agriculteurs ___ la pluie grâce à de grands réservoirs.",
+    "answer": "tirent parti de",
+    "accepted_answers": [
+     "tirent parti de",
+     "tirent profit de",
+     "profitent de",
+     "exploitent"
+    ],
+    "translation": "농부들은 커다란 저수조로 빗물을 잘 활용해요."
+   },
+   {
+    "sentence": "Elle a su ___ son séjour à Berlin pour perfectionner son allemand.",
+    "answer": "tirer parti de",
+    "accepted_answers": [
+     "tirer parti de",
+     "tirer profit de",
+     "profiter de",
+     "mettre à profit"
+    ],
+    "translation": "그녀는 베를린 체류를 잘 활용해 독일어 실력을 갈고닦았어요."
+   }
+  ],
+  "compose": {
+   "prompt": "작은 아파트의 공간을 잘 쓰는 방법을 소개하는 상황입니다. 'tirer parti de'를 넣어 한 문장을 써 보세요.",
+   "model_answer": "Des étagères hautes permettent de tirer parti de tout l'espace."
+  }
+ },
+ {
+  "level": "B2",
+  "expression": "remédier",
+  "sentences": [
+   {
+    "sentence": "Comment ___ à ce problème ?",
+    "answer": "remédier",
+    "accepted_answers": [
+     "remédier"
+    ],
+    "translation": "이 문제를 어떻게 해결할까요?"
+   },
+   {
+    "sentence": "Nous avons ___ à la panne dès ce matin.",
+    "answer": "remédié",
+    "accepted_answers": [
+     "remédié"
+    ],
+    "translation": "저희는 오늘 아침에 곧바로 고장을 해결했습니다."
+   },
+   {
+    "sentence": "La mairie a promis de ___ au manque de crèches.",
+    "answer": "remédier",
+    "accepted_answers": [
+     "remédier"
+    ],
+    "translation": "시청은 어린이집 부족 문제를 해결하겠다고 약속했어요."
+   },
+   {
+    "sentence": "Veuillez ___ à ces erreurs avant la publication du rapport.",
+    "answer": "remédier",
+    "accepted_answers": [
+     "remédier"
+    ],
+    "translation": "보고서가 발간되기 전에 이 오류들을 바로잡아 주시기 바랍니다."
+   },
+   {
+    "sentence": "Si personne ne ___ à cette injustice, la colère grandira.",
+    "answer": "remédie",
+    "accepted_answers": [
+     "remédie"
+    ],
+    "translation": "아무도 이 불의를 바로잡지 않으면 분노가 커질 거예요."
+   },
+   {
+    "sentence": "Des cours de soutien ___ en partie aux difficultés de ces élèves.",
+    "answer": "remédient",
+    "accepted_answers": [
+     "remédient"
+    ],
+    "translation": "보충 수업이 이 학생들의 어려움을 일부 해결해 줘요."
+   }
+  ],
+  "compose": {
+   "prompt": "건물 관리인에게 계속되는 소음 문제를 해결해 달라고 쓰는 상황입니다. 'remédier'를 넣어 한 문장을 써 보세요.",
+   "model_answer": "Je vous demande de remédier rapidement à ces nuisances sonores."
+  }
+ },
+ {
+  "level": "B2",
+  "expression": "fléau",
+  "sentences": [
+   {
+    "sentence": "Le moustique est devenu un véritable ___ dans le sud.",
+    "answer": "fléau",
+    "accepted_answers": [
+     "fléau",
+     "cauchemar",
+     "problème"
+    ],
+    "translation": "모기는 남부에서 정말 큰 골칫거리가 됐어요."
+   },
+   {
+    "sentence": "Les fausses informations sont un ___ de notre époque.",
+    "answer": "fléau",
+    "accepted_answers": [
+     "fléau",
+     "mal",
+     "problème"
+    ],
+    "translation": "허위 정보는 우리 시대의 큰 골칫거리예요."
+   },
+   {
+    "sentence": "Comment mettre fin au ___ du harcèlement scolaire ?",
+    "answer": "fléau",
+    "accepted_answers": [
+     "fléau"
+    ],
+    "translation": "학교 내 괴롭힘이라는 사회악을 어떻게 끝낼 수 있을까요?"
+   },
+   {
+    "sentence": "Chaque été, le ___ des incendies détruit des milliers d'hectares.",
+    "answer": "fléau",
+    "accepted_answers": [
+     "fléau"
+    ],
+    "translation": "매년 여름 산불이라는 재앙이 수천 헥타르를 파괴해요."
+   },
+   {
+    "sentence": "Les médecins considèrent le tabac comme un ___ mondial.",
+    "answer": "fléau",
+    "accepted_answers": [
+     "fléau"
+    ],
+    "translation": "의사들은 담배를 전 세계적인 재앙으로 여겨요."
+   },
+   {
+    "sentence": "Contre ce ___ qui ruine les récoltes, les agriculteurs demandent de l'aide.",
+    "answer": "fléau",
+    "accepted_answers": [
+     "fléau",
+     "problème"
+    ],
+    "translation": "수확을 망치는 이 골칫거리에 맞서 농민들이 도움을 요청하고 있어요."
+   }
+  ],
+  "compose": {
+   "prompt": "플라스틱 오염의 심각성을 알리는 글을 쓰는 상황입니다. 'fléau'를 넣어 한 문장을 써 보세요.",
+   "model_answer": "Le plastique est un fléau pour les océans."
+  }
+ },
+ {
+  "level": "B2",
+  "expression": "à moins que",
+  "sentences": [
+   {
+    "sentence": "Nous irons à la plage, ___ le temps ne change.",
+    "answer": "à moins que",
+    "accepted_answers": [
+     "à moins que"
+    ],
+    "translation": "날씨가 바뀌지 않는 한 우리는 해변에 갈 거예요."
+   },
+   {
+    "sentence": "Je ne dirai rien, ___ tu me le demandes.",
+    "answer": "à moins que",
+    "accepted_answers": [
+     "à moins que",
+     "sauf si"
+    ],
+    "translation": "네가 부탁하지 않는 한 나는 아무 말도 하지 않을 거야."
+   },
+   {
+    "sentence": "___ vous ne soyez malade, votre présence est obligatoire.",
+    "answer": "À moins que",
+    "accepted_answers": [
+     "À moins que"
+    ],
+    "translation": "아프지 않은 한 반드시 참석하셔야 합니다."
+   },
+   {
+    "sentence": "Le musée fermera, ___ la ville ne trouve de l'argent.",
+    "answer": "à moins que",
+    "accepted_answers": [
+     "à moins que"
+    ],
+    "translation": "시가 돈을 마련하지 않는 한 박물관은 문을 닫을 거예요."
+   },
+   {
+    "sentence": "On se voit jeudi, ___ ça ne te dérange ?",
+    "answer": "à moins que",
+    "accepted_answers": [
+     "à moins que"
+    ],
+    "translation": "네가 불편하지만 않으면 목요일에 볼까?"
+   },
+   {
+    "sentence": "___ le propriétaire ne donne son accord, les animaux sont interdits.",
+    "answer": "À moins que",
+    "accepted_answers": [
+     "À moins que"
+    ],
+    "translation": "집주인이 동의하지 않는 한 동물은 금지됩니다."
+   }
+  ],
+  "compose": {
+   "prompt": "기차가 늦지 않으면 제시간에 도착한다고 알리는 상황입니다. 'à moins que'를 넣어 한 문장을 써 보세요.",
+   "model_answer": "Je serai là à midi, à moins que mon train ne soit en retard."
+  }
+ },
+ {
+  "level": "B2",
+  "expression": "en dépit de",
+  "sentences": [
+   {
+    "sentence": "___ la pluie, le marathon a eu lieu.",
+    "answer": "En dépit de",
+    "accepted_answers": [
+     "En dépit de",
+     "Malgré"
+    ],
+    "translation": "비가 왔음에도 불구하고 마라톤은 열렸어요."
+   },
+   {
+    "sentence": "Le projet avance ___ critiques.",
+    "answer": "en dépit des",
+    "accepted_answers": [
+     "en dépit des",
+     "malgré les"
+    ],
+    "translation": "비판에도 불구하고 그 계획은 진행되고 있어요."
+   },
+   {
+    "sentence": "Mon grand-père skie encore ___ son âge.",
+    "answer": "en dépit de",
+    "accepted_answers": [
+     "en dépit de",
+     "malgré"
+    ],
+    "translation": "할아버지는 연세에도 불구하고 아직 스키를 타세요."
+   },
+   {
+    "sentence": "Elle a obtenu son diplôme ___ nombreuses difficultés.",
+    "answer": "en dépit de",
+    "accepted_answers": [
+     "en dépit de",
+     "malgré de"
+    ],
+    "translation": "그녀는 많은 어려움에도 불구하고 학위를 땄어요."
+   },
+   {
+    "sentence": "Pourquoi ce film plaît-il autant, ___ ses défauts ?",
+    "answer": "en dépit de",
+    "accepted_answers": [
+     "en dépit de",
+     "malgré"
+    ],
+    "translation": "이 영화는 단점에도 불구하고 왜 그렇게 인기가 있을까요?"
+   },
+   {
+    "sentence": "___ mes demandes répétées, je n'ai reçu aucun remboursement.",
+    "answer": "En dépit de",
+    "accepted_answers": [
+     "En dépit de",
+     "Malgré"
+    ],
+    "translation": "거듭된 요청에도 불구하고 저는 환불을 전혀 받지 못했습니다."
+   }
+  ],
+  "compose": {
+   "prompt": "파업에도 불구하고 회의가 열린다고 공지하는 상황입니다. 'en dépit de'를 넣어 한 문장을 써 보세요.",
+   "model_answer": "La réunion aura lieu en dépit de la grève des transports."
+  }
+ },
+ {
+  "level": "B2",
+  "expression": "démarche",
+  "sentences": [
+   {
+    "sentence": "Quelles ___ faut-il faire pour obtenir un visa ?",
+    "answer": "démarches",
+    "accepted_answers": [
+     "démarches",
+     "formalités"
+    ],
+    "translation": "비자를 받으려면 어떤 절차를 밟아야 하나요?"
+   },
+   {
+    "sentence": "Nous vous accompagnons dans toutes vos ___.",
+    "answer": "démarches",
+    "accepted_answers": [
+     "démarches",
+     "formalités"
+    ],
+    "translation": "저희가 모든 절차를 도와드립니다."
+   },
+   {
+    "sentence": "L'artiste explique sa ___ dans un court documentaire.",
+    "answer": "démarche",
+    "accepted_answers": [
+     "démarche",
+     "méthode"
+    ],
+    "translation": "예술가는 짧은 다큐멘터리에서 자신의 접근 방식을 설명해요."
+   },
+   {
+    "sentence": "Les ___ administratives prennent souvent plusieurs semaines.",
+    "answer": "démarches",
+    "accepted_answers": [
+     "démarches",
+     "formalités",
+     "procédures"
+    ],
+    "translation": "행정 절차는 흔히 몇 주가 걸려요."
+   },
+   {
+    "sentence": "Cette ___ scientifique repose avant tout sur l'observation.",
+    "answer": "démarche",
+    "accepted_answers": [
+     "démarche",
+     "approche",
+     "méthode"
+    ],
+    "translation": "이 과학적 접근 방식은 무엇보다도 관찰에 바탕을 두고 있어요."
+   },
+   {
+    "sentence": "Associer les habitants dès le départ : voilà une ___ originale.",
+    "answer": "démarche",
+    "accepted_answers": [
+     "démarche",
+     "approche",
+     "méthode"
+    ],
+    "translation": "처음부터 주민을 참여시키는 것, 이것이야말로 독창적인 접근 방식이에요."
+   }
+  ],
+  "compose": {
+   "prompt": "유학생 친구에게 은행 계좌를 여는 절차에 대해 말하는 상황입니다. 'démarche'를 넣어 한 문장을 써 보세요.",
+   "model_answer": "Les démarches pour ouvrir un compte sont assez simples."
+  }
+ },
+ {
+  "level": "B2",
+  "expression": "sensibiliser",
+  "sentences": [
+   {
+    "sentence": "Comment ___ les enfants à la protection des animaux ?",
+    "answer": "sensibiliser",
+    "accepted_answers": [
+     "sensibiliser"
+    ],
+    "translation": "동물 보호에 대한 아이들의 인식을 어떻게 높일 수 있을까요?"
+   },
+   {
+    "sentence": "Le film a ___ le grand public à cette maladie rare.",
+    "answer": "sensibilisé",
+    "accepted_answers": [
+     "sensibilisé"
+    ],
+    "translation": "그 영화는 이 희귀병에 대한 대중의 인식을 높였어요."
+   },
+   {
+    "sentence": "Cette campagne vise à ___ les jeunes aux dangers de l'alcool.",
+    "answer": "sensibiliser",
+    "accepted_answers": [
+     "sensibiliser"
+    ],
+    "translation": "이 캠페인은 술의 위험에 대한 젊은이들의 인식을 높이는 것이 목적이에요."
+   },
+   {
+    "sentence": "Des bénévoles ___ les vacanciers au tri des déchets.",
+    "answer": "sensibilisent",
+    "accepted_answers": [
+     "sensibilisent"
+    ],
+    "translation": "자원봉사자들이 쓰레기 분리배출에 대한 휴가객들의 인식을 높이고 있어요."
+   },
+   {
+    "sentence": "Avant de punir les conducteurs, essayons de les ___.",
+    "answer": "sensibiliser",
+    "accepted_answers": [
+     "sensibiliser"
+    ],
+    "translation": "운전자들을 처벌하기 전에 그들의 인식을 높여 봅시다."
+   },
+   {
+    "sentence": "Une exposition ___ les visiteurs à la fonte des glaciers.",
+    "answer": "sensibilisera",
+    "accepted_answers": [
+     "sensibilisera"
+    ],
+    "translation": "한 전시회가 빙하가 녹는 현상에 대한 관람객들의 인식을 높일 거예요."
+   }
+  ],
+  "compose": {
+   "prompt": "학교에서 음식 낭비를 줄이는 행사를 제안하는 상황입니다. 'sensibiliser'를 넣어 한 문장을 써 보세요.",
+   "model_answer": "Je propose une journée pour sensibiliser les élèves au gaspillage alimentaire."
+  }
+ },
+ {
+  "level": "B2",
+  "expression": "sous prétexte de",
+  "sentences": [
+   {
+    "sentence": "Il est parti plus tôt ___ voir un client.",
+    "answer": "sous prétexte de",
+    "accepted_answers": [
+     "sous prétexte de",
+     "sous le prétexte de",
+     "au prétexte de"
+    ],
+    "translation": "그는 고객을 만난다는 핑계로 일찍 나갔어요."
+   },
+   {
+    "sentence": "___ nous aider, il a fouillé dans nos affaires.",
+    "answer": "Sous prétexte de",
+    "accepted_answers": [
+     "Sous prétexte de",
+     "Sous le prétexte de",
+     "Au prétexte de"
+    ],
+    "translation": "우리를 돕는다는 핑계로 그는 우리 물건을 뒤졌어요."
+   },
+   {
+    "sentence": "Peut-on tout dire ___ liberté d'expression ?",
+    "answer": "sous prétexte de",
+    "accepted_answers": [
+     "sous prétexte de",
+     "sous le prétexte de",
+     "au prétexte de"
+    ],
+    "translation": "표현의 자유를 핑계로 무슨 말이든 해도 될까요?"
+   },
+   {
+    "sentence": "Ne renoncez pas au sport ___ manquer de temps.",
+    "answer": "sous prétexte de",
+    "accepted_answers": [
+     "sous prétexte de",
+     "sous le prétexte de",
+     "au prétexte de"
+    ],
+    "translation": "시간이 없다는 핑계로 운동을 포기하지 마세요."
+   },
+   {
+    "sentence": "Certains employeurs baissent les salaires ___ crise économique.",
+    "answer": "sous prétexte de",
+    "accepted_answers": [
+     "sous prétexte de",
+     "sous le prétexte de",
+     "au prétexte de"
+    ],
+    "translation": "어떤 고용주들은 경제 위기를 핑계로 임금을 깎아요."
+   },
+   {
+    "sentence": "Elle a évité la réunion ___ devoir garder son fils.",
+    "answer": "sous prétexte de",
+    "accepted_answers": [
+     "sous prétexte de",
+     "sous le prétexte de",
+     "au prétexte de"
+    ],
+    "translation": "그녀는 아들을 돌봐야 한다는 핑계로 회의를 피했어요."
+   }
+  ],
+  "compose": {
+   "prompt": "절약한다는 핑계로 난방을 끄는 집주인에 대해 불평하는 상황입니다. 'sous prétexte de'를 넣어 한 문장을 써 보세요.",
+   "model_answer": "Il coupe le chauffage sous prétexte de faire des économies."
+  }
+ },
+ {
+  "level": "B2",
+  "expression": "certes",
+  "sentences": [
+   {
+    "sentence": "___, il a raison, mais son ton est désagréable.",
+    "answer": "Certes",
+    "accepted_answers": [
+     "Certes",
+     "Bien sûr",
+     "Évidemment"
+    ],
+    "translation": "물론 그의 말이 맞지만 말투가 불쾌해요."
+   },
+   {
+    "sentence": "Le prix est ___ élevé, mais la qualité est excellente.",
+    "answer": "certes",
+    "accepted_answers": [
+     "certes",
+     "bien sûr",
+     "évidemment"
+    ],
+    "translation": "물론 가격은 비싸지만 품질은 훌륭해요."
+   },
+   {
+    "sentence": "L'équipe a obtenu des résultats ___ modestes, mais encourageants.",
+    "answer": "certes",
+    "accepted_answers": [
+     "certes",
+     "bien sûr"
+    ],
+    "translation": "그 팀은 물론 소박하지만 고무적인 성과를 거뒀어요."
+   },
+   {
+    "sentence": "C'est ___ une bonne nouvelle, mais restons prudents.",
+    "answer": "certes",
+    "accepted_answers": [
+     "certes",
+     "bien sûr",
+     "évidemment"
+    ],
+    "translation": "물론 좋은 소식이지만 계속 신중합시다."
+   },
+   {
+    "sentence": "___, les trains sont rapides ; encore faut-il pouvoir payer le billet.",
+    "answer": "Certes",
+    "accepted_answers": [
+     "Certes",
+     "Bien sûr",
+     "Évidemment"
+    ],
+    "translation": "물론 기차는 빨라요. 그래도 표를 살 돈이 있어야죠."
+   },
+   {
+    "sentence": "Vous manquez ___ d'expérience, mais votre motivation nous a séduits.",
+    "answer": "certes",
+    "accepted_answers": [
+     "certes",
+     "bien sûr",
+     "évidemment"
+    ],
+    "translation": "물론 경험은 부족하시지만 저희는 귀하의 열의에 끌렸습니다."
+   }
+  ],
+  "compose": {
+   "prompt": "재택근무의 장단점을 균형 있게 쓰는 상황입니다. 'certes'를 넣어 한 문장을 써 보세요.",
+   "model_answer": "Certes, le télétravail est pratique, mais on y perd le contact humain."
+  }
+ },
+ {
+  "level": "B2",
+  "expression": "nuire",
+  "sentences": [
+   {
+    "sentence": "Le tabac ___ gravement à la santé.",
+    "answer": "nuit",
+    "accepted_answers": [
+     "nuit"
+    ],
+    "translation": "담배는 건강에 심각한 해를 끼칩니다."
+   },
+   {
+    "sentence": "Je n'ai jamais voulu vous ___.",
+    "answer": "nuire",
+    "accepted_answers": [
+     "nuire",
+     "faire du mal"
+    ],
+    "translation": "저는 당신에게 해를 끼치려고 한 적이 전혀 없어요."
+   },
+   {
+    "sentence": "Le bruit des bateaux ___ aux baleines.",
+    "answer": "nuit",
+    "accepted_answers": [
+     "nuit",
+     "fait du mal"
+    ],
+    "translation": "선박 소음은 고래에게 해를 끼쳐요."
+   },
+   {
+    "sentence": "Ces rumeurs pourraient ___ à la carrière du ministre.",
+    "answer": "nuire",
+    "accepted_answers": [
+     "nuire",
+     "porter préjudice"
+    ],
+    "translation": "이런 소문은 장관의 경력에 해를 끼칠 수 있어요."
+   },
+   {
+    "sentence": "En quoi les écrans ___ au sommeil ?",
+    "answer": "nuisent-ils",
+    "accepted_answers": [
+     "nuisent-ils"
+    ],
+    "translation": "화면은 어떤 점에서 수면에 해를 끼치나요?"
+   },
+   {
+    "sentence": "Ce scandale a ___ à l'image de toute l'entreprise.",
+    "answer": "nui",
+    "accepted_answers": [
+     "nui",
+     "porté atteinte",
+     "porté préjudice"
+    ],
+    "translation": "이 스캔들은 회사 전체의 이미지에 해를 끼쳤어요."
+   }
+  ],
+  "compose": {
+   "prompt": "농약 사용에 반대하는 의견을 쓰는 상황입니다. 'nuire'를 넣어 한 문장을 써 보세요.",
+   "model_answer": "Ces produits nuisent aux abeilles et à notre santé."
+  }
+ },
+ {
+  "level": "B2",
+  "expression": "précarité",
+  "sentences": [
+   {
+    "sentence": "La ___ de l'emploi touche surtout les jeunes.",
+    "answer": "précarité",
+    "accepted_answers": [
+     "précarité"
+    ],
+    "translation": "고용 불안정은 특히 젊은이들에게 영향을 미쳐요."
+   },
+   {
+    "sentence": "De plus en plus d'étudiants vivent dans la ___.",
+    "answer": "précarité",
+    "accepted_answers": [
+     "précarité"
+    ],
+    "translation": "점점 더 많은 학생이 불안정한 생활을 하고 있어요."
+   },
+   {
+    "sentence": "Que fait l'État pour lutter contre la ___ ?",
+    "answer": "précarité",
+    "accepted_answers": [
+     "précarité"
+    ],
+    "translation": "국가는 생활 불안정에 맞서 무엇을 하고 있나요?"
+   },
+   {
+    "sentence": "Sortir de la ___ demande du temps et un vrai soutien.",
+    "answer": "précarité",
+    "accepted_answers": [
+     "précarité"
+    ],
+    "translation": "불안정한 생활에서 벗어나려면 시간과 진정한 지원이 필요해요."
+   },
+   {
+    "sentence": "Ces contrats très courts maintiennent les salariés dans une grande ___.",
+    "answer": "précarité",
+    "accepted_answers": [
+     "précarité",
+     "instabilité",
+     "insécurité"
+    ],
+    "translation": "이런 초단기 계약은 직원들을 매우 불안정한 상태에 묶어 둬요."
+   },
+   {
+    "sentence": "Après son licenciement, elle a connu des années de ___.",
+    "answer": "précarité",
+    "accepted_answers": [
+     "précarité"
+    ],
+    "translation": "해고된 뒤 그녀는 몇 년 동안 불안정한 생활을 겪었어요."
+   }
+  ],
+  "compose": {
+   "prompt": "단기 계약직 노동자들의 어려움에 대해 기사를 쓰는 상황입니다. 'précarité'를 넣어 한 문장을 써 보세요.",
+   "model_answer": "La précarité empêche ces travailleurs de faire des projets."
+  }
+ },
+ {
+  "level": "B2",
+  "expression": "porter atteinte à",
+  "sentences": [
+   {
+    "sentence": "Cette loi ___ la liberté de la presse.",
+    "answer": "porte atteinte à",
+    "accepted_answers": [
+     "porte atteinte à",
+     "nuit à",
+     "viole"
+    ],
+    "translation": "이 법은 언론의 자유를 침해해요."
+   },
+   {
+    "sentence": "Publier ces photos ___ leur vie privée.",
+    "answer": "porterait atteinte à",
+    "accepted_answers": [
+     "porterait atteinte à",
+     "nuirait à",
+     "violerait"
+    ],
+    "translation": "이 사진을 공개하면 그들의 사생활을 침해하게 될 거예요."
+   },
+   {
+    "sentence": "Les caméras dans la rue ___ nos libertés ?",
+    "answer": "portent-elles atteinte à",
+    "accepted_answers": [
+     "portent-elles atteinte à",
+     "nuisent-elles à",
+     "violent-elles"
+    ],
+    "translation": "거리의 카메라는 우리의 자유를 침해하나요?"
+   },
+   {
+    "sentence": "L'article ___ la réputation du médecin.",
+    "answer": "a porté atteinte à",
+    "accepted_answers": [
+     "a porté atteinte à",
+     "a nui à"
+    ],
+    "translation": "그 기사는 그 의사의 평판을 해쳤어요."
+   },
+   {
+    "sentence": "Ce projet immobilier risque de ___ paysage de la côte.",
+    "answer": "porter atteinte au",
+    "accepted_answers": [
+     "porter atteinte au",
+     "nuire au"
+    ],
+    "translation": "이 부동산 개발 계획은 해안 경관을 해칠 우려가 있어요."
+   },
+   {
+    "sentence": "Nul n'a le droit de ___ la dignité d'autrui.",
+    "answer": "porter atteinte à",
+    "accepted_answers": [
+     "porter atteinte à",
+     "nuire à",
+     "violer"
+    ],
+    "translation": "누구도 타인의 존엄성을 침해할 권리는 없습니다."
+   }
+  ],
+  "compose": {
+   "prompt": "회사가 직원의 이메일을 읽는 것에 반대하는 상황입니다. 'porter atteinte à'를 넣어 한 문장을 써 보세요.",
+   "model_answer": "Lire nos messages porte atteinte à notre vie privée."
+  }
+ },
+ {
+  "level": "B2",
+  "expression": "dans la mesure où",
+  "sentences": [
+   {
+    "sentence": "Je vous aiderai ___ j'en aurai le temps.",
+    "answer": "dans la mesure où",
+    "accepted_answers": [
+     "dans la mesure où",
+     "tant que"
+    ],
+    "translation": "시간이 있는 한 도와드릴게요."
+   },
+   {
+    "sentence": "Le télétravail est possible ___ le poste le permet.",
+    "answer": "dans la mesure où",
+    "accepted_answers": [
+     "dans la mesure où",
+     "si",
+     "tant que"
+    ],
+    "translation": "직무가 허용하는 한 재택근무가 가능합니다."
+   },
+   {
+    "sentence": "Les chiens sont admis ___ leur maître les surveille.",
+    "answer": "dans la mesure où",
+    "accepted_answers": [
+     "dans la mesure où",
+     "si",
+     "tant que",
+     "à condition que"
+    ],
+    "translation": "주인이 지켜보는 한 개의 출입이 허용됩니다."
+   },
+   {
+    "sentence": "Une telle solution est acceptable seulement ___ personne n'en souffre.",
+    "answer": "dans la mesure où",
+    "accepted_answers": [
+     "dans la mesure où",
+     "si",
+     "tant que",
+     "à condition que"
+    ],
+    "translation": "그런 해결책은 아무도 피해를 입지 않는 한에서만 받아들일 수 있어요."
+   },
+   {
+    "sentence": "___ le contrat est signé, nous ne pouvons plus reculer.",
+    "answer": "Dans la mesure où",
+    "accepted_answers": [
+     "Dans la mesure où",
+     "Puisque",
+     "Étant donné que",
+     "Comme"
+    ],
+    "translation": "계약이 체결되었으므로 우리는 더 이상 물러설 수 없어요."
+   },
+   {
+    "sentence": "Cette règle est juste ___ elle s'applique à tous.",
+    "answer": "dans la mesure où",
+    "accepted_answers": [
+     "dans la mesure où",
+     "car"
+    ],
+    "translation": "이 규칙은 모두에게 적용되므로 공정해요."
+   }
+  ],
+  "compose": {
+   "prompt": "예산이 허락하면 새 컴퓨터를 사겠다고 직원들에게 알리는 상황입니다. 'dans la mesure où'를 넣어 한 문장을 써 보세요.",
+   "model_answer": "Nous achèterons de nouveaux ordinateurs dans la mesure où le budget le permet."
+  }
+ },
+ {
+  "level": "B2",
+  "expression": "atténuer",
+  "sentences": [
+   {
+    "sentence": "Ce médicament permet d'___ la douleur sans la supprimer.",
+    "answer": "atténuer",
+    "accepted_answers": [
+     "atténuer",
+     "apaiser",
+     "adoucir"
+    ],
+    "translation": "이 약은 통증을 없애지는 않지만 완화해 줘요."
+   },
+   {
+    "sentence": "Comment l'État peut-il ___ les effets de la crise ?",
+    "answer": "atténuer",
+    "accepted_answers": [
+     "atténuer",
+     "réduire",
+     "diminuer",
+     "limiter"
+    ],
+    "translation": "국가는 어떻게 위기의 영향을 완화할 수 있을까요?"
+   },
+   {
+    "sentence": "Des arbres ont été plantés afin d'___ le bruit de l'autoroute.",
+    "answer": "atténuer",
+    "accepted_answers": [
+     "atténuer",
+     "amortir"
+    ],
+    "translation": "고속도로의 소음을 줄이기 위해 나무를 심었어요."
+   },
+   {
+    "sentence": "Le temps n'a pas ___ sa colère.",
+    "answer": "atténué",
+    "accepted_answers": [
+     "atténué",
+     "apaisé",
+     "calmé",
+     "diminué"
+    ],
+    "translation": "시간이 지나도 그의 분노는 줄지 않았어요."
+   },
+   {
+    "sentence": "Les excuses du ministre n'___ pas la gravité de ses propos.",
+    "answer": "atténuent",
+    "accepted_answers": [
+     "atténuent"
+    ],
+    "translation": "장관의 사과가 그가 한 발언의 심각성을 줄여 주지는 않아요."
+   },
+   {
+    "sentence": "Le journaliste a ___ ses critiques après l'appel du directeur.",
+    "answer": "atténué",
+    "accepted_answers": [
+     "atténué",
+     "adouci",
+     "modéré"
+    ],
+    "translation": "국장의 전화를 받은 뒤 기자는 비판의 수위를 줄였어요."
+   }
+  ],
+  "compose": {
+   "prompt": "폭염의 피해를 줄이기 위해 도시에 나무를 심자고 제안하는 상황입니다. 'atténuer'를 넣어 한 문장을 써 보세요.",
+   "model_answer": "Planter des arbres permettrait d'atténuer la chaleur en ville."
+  }
+ },
+ {
+  "level": "B2",
+  "expression": "accru",
+  "sentences": [
+   {
+    "sentence": "Face à une demande ___, l'usine embauche cent personnes.",
+    "answer": "accrue",
+    "accepted_answers": [
+     "accrue",
+     "croissante",
+     "plus forte"
+    ],
+    "translation": "늘어난 수요에 대응해 공장은 백 명을 채용해요."
+   },
+   {
+    "sentence": "Les fumeurs courent un risque ___ de maladies cardiaques.",
+    "answer": "accru",
+    "accepted_answers": [
+     "accru",
+     "plus élevé",
+     "plus grand"
+    ],
+    "translation": "흡연자는 심장병에 걸릴 위험이 더 커요."
+   },
+   {
+    "sentence": "Cette crise exige une coopération ___ entre les pays.",
+    "answer": "accrue",
+    "accepted_answers": [
+     "accrue",
+     "renforcée",
+     "plus grande"
+    ],
+    "translation": "이 위기에는 국가 간에 한층 더 큰 협력이 필요해요."
+   },
+   {
+    "sentence": "Pourquoi les hôpitaux ont-ils besoin de moyens ___ ?",
+    "answer": "accrus",
+    "accepted_answers": [
+     "accrus",
+     "supplémentaires",
+     "renforcés"
+    ],
+    "translation": "왜 병원에는 더 늘어난 재원이 필요한가요?"
+   },
+   {
+    "sentence": "La concurrence ___ entre les compagnies aériennes fait baisser les prix.",
+    "answer": "accrue",
+    "accepted_answers": [
+     "accrue",
+     "croissante"
+    ],
+    "translation": "항공사 간의 경쟁이 커져서 가격이 내려가고 있어요."
+   },
+   {
+    "sentence": "L'attention ___ des médias a mis l'équipe sous pression.",
+    "answer": "accrue",
+    "accepted_answers": [
+     "accrue",
+     "croissante"
+    ],
+    "translation": "언론의 커진 관심이 팀에 압박을 주었어요."
+   }
+  ],
+  "compose": {
+   "prompt": "시험 기간에 도서관 이용자가 늘어 안내문을 쓰는 상황입니다. 'accru'를 넣어 한 문장을 써 보세요.",
+   "model_answer": "En raison d'une fréquentation accrue, la bibliothèque ouvrira le dimanche."
+  }
+ },
+ {
+  "level": "B2",
+  "expression": "il n'en demeure pas moins que",
+  "sentences": [
+   {
+    "sentence": "Le témoin a hésité ; ___ son récit est crédible.",
+    "answer": "il n'en demeure pas moins que",
+    "accepted_answers": [
+     "il n'en demeure pas moins que",
+     "il n'en reste pas moins que"
+    ],
+    "translation": "증인은 머뭇거렸어요. 그렇다 해도 그의 이야기가 믿을 만하다는 것은 변함없어요."
+   },
+   {
+    "sentence": "Les salaires ont augmenté ; ___ la vie est chère.",
+    "answer": "il n'en demeure pas moins que",
+    "accepted_answers": [
+     "il n'en demeure pas moins que",
+     "il n'en reste pas moins que"
+    ],
+    "translation": "임금이 올랐어요. 그렇다 해도 생활비가 비싸다는 것은 변함없어요."
+   },
+   {
+    "sentence": "Tu étais fatigué, mais ___ tu as menti.",
+    "answer": "il n'en demeure pas moins que",
+    "accepted_answers": [
+     "il n'en demeure pas moins que",
+     "il n'en reste pas moins que"
+    ],
+    "translation": "네가 피곤했다 해도 거짓말을 했다는 것은 변함없어."
+   },
+   {
+    "sentence": "Personne n'a été blessé. ___ la sécurité doit être revue.",
+    "answer": "Il n'en demeure pas moins que",
+    "accepted_answers": [
+     "Il n'en demeure pas moins que",
+     "Il n'en reste pas moins que"
+    ],
+    "translation": "아무도 다치지 않았습니다. 그렇다 해도 안전 대책을 재검토해야 한다는 것은 변함없습니다."
+   },
+   {
+    "sentence": "L'avion pollue moins qu'avant ; ___ le train est préférable.",
+    "answer": "il n'en demeure pas moins que",
+    "accepted_answers": [
+     "il n'en demeure pas moins que",
+     "il n'en reste pas moins que"
+    ],
+    "translation": "비행기는 예전보다 오염을 덜 일으켜요. 그렇다 해도 기차가 더 낫다는 것은 변함없어요."
+   },
+   {
+    "sentence": "Quel que soit le vainqueur, ___ le pays reste divisé.",
+    "answer": "il n'en demeure pas moins que",
+    "accepted_answers": [
+     "il n'en demeure pas moins que",
+     "il n'en reste pas moins que"
+    ],
+    "translation": "승자가 누구든 나라가 여전히 분열되어 있다는 것은 변함없어요."
+   }
+  ],
+  "compose": {
+   "prompt": "온라인 수업이 편리해도 교사가 필요하다고 주장하는 상황입니다. 'il n'en demeure pas moins que'를 넣어 한 문장을 써 보세요.",
+   "model_answer": "Ces cours sont pratiques ; il n'en demeure pas moins que le professeur est irremplaçable."
+  }
+ },
+ {
+  "level": "B2",
+  "expression": "prôner",
+  "sentences": [
+   {
+    "sentence": "Ce médecin ___ une alimentation sans sucre.",
+    "answer": "prône",
+    "accepted_answers": [
+     "prône",
+     "préconise",
+     "recommande"
+    ],
+    "translation": "이 의사는 설탕 없는 식생활을 권장해요."
+   },
+   {
+    "sentence": "L'auteur ___ un tourisme plus lent et plus respectueux de la nature.",
+    "answer": "prône",
+    "accepted_answers": [
+     "prône",
+     "préconise",
+     "défend"
+    ],
+    "translation": "저자는 더 느리고 자연을 더 존중하는 관광을 주장해요."
+   },
+   {
+    "sentence": "Certains économistes ___ la semaine de quatre jours.",
+    "answer": "prônent",
+    "accepted_answers": [
+     "prônent",
+     "préconisent",
+     "défendent",
+     "recommandent"
+    ],
+    "translation": "일부 경제학자는 주 4일제를 주장해요."
+   },
+   {
+    "sentence": "Comment peut-on ___ la tolérance et insulter ses adversaires ?",
+    "answer": "prôner",
+    "accepted_answers": [
+     "prôner",
+     "prêcher",
+     "défendre"
+    ],
+    "translation": "어떻게 관용을 주장하면서 상대를 모욕할 수 있을까요?"
+   },
+   {
+    "sentence": "Longtemps, les manuels scolaires ont ___ une discipline très stricte.",
+    "answer": "prôné",
+    "accepted_answers": [
+     "prôné",
+     "préconisé",
+     "recommandé"
+    ],
+    "translation": "오랫동안 교과서들은 아주 엄격한 규율을 권장했어요."
+   },
+   {
+    "sentence": "Cette philosophie ___ le respect de toutes les formes de vie.",
+    "answer": "prône",
+    "accepted_answers": [
+     "prône",
+     "défend",
+     "prêche"
+    ],
+    "translation": "이 철학은 모든 형태의 생명에 대한 존중을 주장해요."
+   }
+  ],
+  "compose": {
+   "prompt": "소비를 줄이자는 단체의 주장을 소개하는 상황입니다. 'prôner'를 넣어 한 문장을 써 보세요.",
+   "model_answer": "Cette association prône un mode de vie plus simple."
+  }
+ }
+]

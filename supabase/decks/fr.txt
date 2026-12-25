@@ -1,0 +1,125 @@
+# 프랑스어 기본 덱. 형식: 품사|표현|뜻|성(명사만 m·f)|관사(자동 규칙과 다를 때만)
+## A1
+v|aimer|좋아하다, 사랑하다
+n|maison|집|f
+p|s'il vous plaît|부탁합니다, ~해 주세요
+n|eau|물|f
+r|aujourd'hui|오늘
+v|vouloir|원하다
+n|ami|친구|m
+p|avoir faim|배고프다
+v|manger|먹다
+a|petit|작은
+n|argent|돈|m
+r|toujours|항상
+v|parler|말하다
+p|il y a|~이 있다
+n|rue|거리|f
+a|content|기쁜, 만족한
+v|habiter|살다, 거주하다
+p|d'accord|좋아요, 알겠어요
+p|tous les jours|매일
+v|acheter|사다
+n|temps|시간, 날씨|m
+r|maintenant|지금
+a|bon|좋은, 맛있는
+p|bien sûr|물론이죠
+v|comprendre|이해하다
+p|au revoir|안녕히 가세요, 안녕히 계세요
+p|à côté de|~ 옆에
+r|beaucoup|많이
+a|nouveau|새로운
+v|attendre|기다리다
+## A2
+p|avoir besoin de|~이 필요하다
+v|oublier|잊다
+n|vie|삶, 생활|f
+r|peut-être|아마
+a|malade|아픈, 병든
+v|choisir|고르다
+n|rêve|꿈|m
+v|aider|돕다
+a|propre|깨끗한
+p|avoir raison|(말이) 맞다, 옳다
+r|surtout|특히, 무엇보다
+v|décider|결정하다
+p|en train de|~하는 중인
+n|bruit|소리, 소음|m
+v|croire|믿다, 생각하다
+a|même|같은
+p|à l'heure|제시간에
+r|presque|거의
+v|devenir|~이 되다
+n|chose|것, 물건|f
+p|de temps en temps|가끔
+a|seul|혼자인, 유일한
+p|avoir mal à|~이 아프다
+v|changer|바꾸다, 바뀌다
+n|corps|몸|m
+p|avoir de la chance|운이 좋다
+r|jamais|한 번도 ~ 않다
+v|trouver|찾아내다, 발견하다
+p|tout de suite|곧바로, 당장
+i|c'est du gâteau|식은 죽 먹기다
+## B1
+v|éviter|피하다
+p|se rendre compte de|~을 깨닫다
+n|avenir|미래, 장래|m
+a|fier|자랑스러워하는
+r|pourtant|그렇지만, 그런데도
+v|supporter|참다, 견디다
+n|moyen|수단, 방법|m
+p|en fait|사실은
+v|deviner|짐작하다, 알아맞히다
+a|capable|~할 능력이 있는
+c|puisque|~이니까
+n|défaut|결점, 흠|m
+p|au cas où|~할 경우에 대비해서
+v|ignorer|모르다
+n|souci|걱정거리, 문제|m
+r|plutôt|차라리, 오히려
+i|coûter les yeux de la tête|눈이 튀어나올 만큼 비싸다
+v|renoncer|포기하다, 단념하다
+n|étape|단계|f
+p|de plus en plus|점점 더
+a|fiable|믿을 만한
+p|profiter de|~을 누리다, 기회로 삼다
+p|avoir l'air|~해 보이다
+n|colère|분노, 화|f
+i|jeter un coup d'œil|훑어보다, 힐끗 보다
+v|se méfier|경계하다, 믿지 않고 조심하다
+p|à peine|겨우, 거의 ~ 않다
+a|prudent|조심스러운, 신중한
+p|s'occuper de|~을 돌보다, 맡아 처리하다
+i|tourner autour du pot|빙빙 돌려 말하다
+## B2
+n|défi|도전, 과제|m
+v|surmonter|극복하다
+p|avoir beau|아무리 ~해도 소용없다
+a|réticent|내키지 않아 하는
+r|d'emblée|처음부터, 단번에
+n|lacune|빈틈, 부족한 부분|f
+v|envisager|고려하다, ~할 생각을 하다
+p|au fur et à mesure|차차, 그때그때
+n|ampleur|규모, 정도|f
+i|jeter l'éponge|포기하다, 손들다
+a|flagrant|명백한
+v|négliger|소홀히 하다
+p|faute de|~이 없어서
+n|tournant|전환점|m
+v|bouleverser|뒤흔들다, 크게 바꿔 놓다
+r|délibérément|고의로, 일부러
+i|appeler un chat un chat|돌려 말하지 않고 사실대로 말하다
+a|éphémère|일시적인, 덧없는
+c|si bien que|그래서, 그 결과
+v|se contenter|만족하다, ~하는 데 그치다
+n|piège|함정, 덫|m
+p|à l'insu de|~ 모르게
+a|astucieux|기발한, 영리한
+i|prendre le taureau par les cornes|문제에 정면으로 맞서다
+v|empirer|악화되다
+p|coûte que coûte|무슨 일이 있어도
+n|repère|기준점, 지표|m
+p|quitte à|~하는 한이 있더라도
+a|tenace|끈질긴, 잘 없어지지 않는
+i|la goutte d'eau qui fait déborder le vase|더는 참을 수 없게 만드는 마지막 일

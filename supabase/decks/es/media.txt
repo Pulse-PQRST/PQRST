@@ -1,0 +1,125 @@
+# 스페인어 미디어 덱. 형식: 품사|표현|뜻|성(명사만 m·f)
+## A1
+n|película|영화|f
+v|ver|보다
+p|te quiero|사랑해
+a|famoso|유명한
+n|canción|노래|f
+p|qué pasa|무슨 일이야?
+v|escuchar|듣다
+n|foto|사진|f
+p|en línea|온라인으로
+a|divertido|재미있는
+n|noticia|뉴스, 소식|f
+v|cantar|노래하다
+p|no lo sé|모르겠어
+n|actor|배우|m
+v|bailar|춤추다
+a|favorito|가장 좋아하는
+n|teléfono|전화, 전화기|m
+r|mucho|많이
+p|vamos a|(우리) ~하자
+v|buscar|찾다, 검색하다
+n|cine|영화관|m
+a|malo|나쁜
+p|jugar a|(게임·운동을) 하다
+r|nunca|절대 ~않다
+n|voz|목소리|f
+p|tocar la guitarra|기타를 치다
+v|llorar|울다
+n|amor|사랑|m
+a|joven|젊은
+n|cámara|카메라|f
+## A2
+n|serie|드라마, 시리즈|f
+v|subir|(사진·영상을) 올리다
+p|de moda|유행하는
+a|gracioso|웃긴
+n|red social|소셜 미디어|f
+v|compartir|공유하다
+p|en vivo|생방송으로, 라이브로
+n|personaje|등장인물|m
+v|descargar|내려받다
+a|emocionante|흥미진진한, 감동적인
+n|cantante|가수|m
+p|no me digas|설마, 정말이야?
+v|seguir|팔로우하다, 따라가다
+n|escena|장면|f
+p|tener miedo|무서워하다
+a|increíble|믿을 수 없는, 굉장한
+v|grabar|녹화하다, 녹음하다
+n|contraseña|비밀번호|f
+p|estar enamorado de|~을 사랑하고 있다
+n|pantalla|화면|f
+v|morir|죽다
+a|extraño|이상한
+p|de verdad|정말로, 진짜로
+n|periódico|신문|m
+p|tener éxito|성공하다, 인기를 끌다
+v|apagar|(전원을) 끄다
+n|papel|배역, 역할|m
+a|último|마지막의, 최신의
+p|déjame en paz|날 좀 내버려 둬
+n|concierto|콘서트|m
+## B1
+n|protagonista|주인공|m
+v|enterarse|알게 되다, 소식을 듣다
+p|tratarse de|~에 관한 일이다, ~의 문제다
+a|polémico|논란이 되는
+n|titular|(기사) 헤드라인|m
+v|emitir|방송하다
+p|al parecer|듣자 하니, ~인 모양이다
+n|argumento|줄거리|m
+v|traicionar|배신하다
+a|sospechoso|수상한
+p|hacerse viral|인터넷에서 확 퍼지다
+n|letra|가사|f
+p|te lo juro|맹세해, 진짜야
+v|sorprender|놀라게 하다
+n|testigo|증인, 목격자|m
+a|gratuito|무료의
+p|basado en|~을 바탕으로 한
+v|borrar|지우다, 삭제하다
+n|guion|대본, 시나리오|m
+p|ni hablar|말도 안 돼, 절대 안 돼
+v|detener|체포하다
+n|usuario|사용자|m
+a|entretenido|볼 만한, 지루하지 않은
+v|vengarse|복수하다
+p|volverse loco|미치다
+n|encuesta|설문 조사|f
+v|perseguir|쫓다, 추적하다
+p|hacer trampa|속임수를 쓰다
+n|banda sonora|영화 음악, 사운드트랙|f
+n|huelga|파업|f
+## B2
+v|difundir|퍼뜨리다, 유포하다
+n|desenlace|결말|m
+i|salir a la luz|(사실이) 드러나다
+a|sesgado|편향된
+n|portada|(신문) 1면, 표지|f
+i|dar que hablar|화제에 오르다, 말이 나오게 하다
+v|desmentir|(보도·소문을) 부인하다
+n|giro|반전, 전환|m
+p|a escondidas|몰래
+a|conmovedor|감동적인, 뭉클한
+v|tergiversar|왜곡하다
+n|primicia|특종|f
+i|pasar página|지난 일을 잊고 새로 시작하다
+v|encubrir|은폐하다, (범인을) 숨겨 주다
+n|trasfondo|배경, 속사정|m
+a|verosímil|그럴듯한, 개연성 있는
+p|hacerse eco de|(언론이) ~을 전하다
+n|censura|검열|f
+v|rodar|촬영하다
+i|echar leña al fuego|불난 집에 부채질하다
+a|pegadizo|(노래가) 귀에 착 붙는
+n|taquilla|흥행 수입, 매표소|f
+p|en exclusiva|단독으로, 독점으로
+v|chantajear|(약점을 잡아) 협박하다
+i|a bombo y platillo|떠들썩하게, 대대적으로
+a|trepidante|숨 가쁘게 전개되는
+n|rehén|인질|m
+p|a puerta cerrada|비공개로
+v|acosar|괴롭히다, 집요하게 따라다니다
+i|no tener desperdicio|하나도 버릴 것 없이 훌륭하다

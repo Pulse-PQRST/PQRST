@@ -1,0 +1,125 @@
+# 스페인어 업무·학업 덱. 형식: 품사|표현|뜻|성(명사만 m·f)
+## A1
+v|estudiar|공부하다
+n|clase|수업|f
+p|hacer la tarea|숙제하다
+a|difícil|어려운
+n|oficina|사무실|f
+v|escribir|쓰다
+p|cómo se dice|~을 뭐라고 하나요?
+n|profesor|선생님, 교수|m
+v|aprender|배우다
+n|correo electrónico|이메일|m
+r|tarde|늦게
+p|en punto|정각에
+n|empresa|회사|f
+v|leer|읽다
+a|fácil|쉬운
+p|trabajar de|~(직업)으로 일하다
+n|compañero|동료, 반 친구|m
+v|terminar|끝나다, 끝내다
+p|qué significa|무슨 뜻이에요?
+n|pregunta|질문|f
+a|importante|중요한
+v|enseñar|가르치다
+n|libro|책|m
+p|a qué hora|몇 시에
+v|repetir|반복하다, 다시 말하다
+n|horario|시간표, 근무 시간|m
+p|más despacio|더 천천히
+n|palabra|단어|f
+a|nuevo|새로운
+n|escuela|학교|f
+## A2
+n|reunión|회의|f
+v|enviar|보내다
+p|a tiempo|제때에
+a|listo|준비된
+n|jefe|상사|m
+p|tomar apuntes|필기하다
+v|aprobar|합격하다
+n|entrevista|면접|f
+p|un saludo|(이메일 끝에) 안부를 전하며
+a|urgente|급한
+v|contestar|답하다
+n|sueldo|월급|m
+p|sacar buenas notas|좋은 성적을 받다
+v|presentar|발표하다, 소개하다
+n|informe|보고서|m
+r|enseguida|즉시, 금방
+a|puntual|시간을 잘 지키는
+n|error|실수, 오류|m
+p|en equipo|팀으로, 함께
+v|equivocarse|틀리다, 착각하다
+n|archivo|파일|m
+v|imprimir|인쇄하다
+p|pedir permiso|허락을 구하다
+n|biblioteca|도서관|f
+a|responsable|책임감 있는
+p|ganar dinero|돈을 벌다
+n|asignatura|과목|f
+v|organizar|준비하다, 조직하다
+p|hacer una pausa|잠깐 쉬다
+n|cliente|고객|m
+## B1
+v|entregar|제출하다
+n|puesto|직책, 일자리|m
+p|ponerse en contacto con|~에게 연락하다
+a|pendiente|아직 처리되지 않은
+v|adjuntar|첨부하다
+n|currículum|이력서|m
+p|cuanto antes|가능한 한 빨리
+v|solicitar|신청하다, 지원하다
+n|requisito|자격 요건|m
+a|capaz|~할 능력이 있는
+p|estar a cargo de|~을 담당하다
+n|beca|장학금|f
+v|aplazar|미루다, 연기하다
+p|ponerse al día|밀린 것을 따라잡다
+n|carrera|전공, 경력|f
+a|exigente|요구가 많은, 까다로운
+v|contratar|고용하다
+p|a más tardar|늦어도
+n|borrador|초안|m
+v|resumir|요약하다
+p|hacer horas extras|초과 근무를 하다
+a|eficaz|효과적인
+n|presupuesto|예산, 견적|m
+v|matricularse|수강 신청하다, 등록하다
+p|perder el tiempo|시간을 낭비하다
+n|jornada|하루 근무 시간|f
+v|despedir|해고하다
+a|laboral|노동의, 근무의
+p|tener en mente|염두에 두다, 구상하다
+n|ascenso|승진|m
+## B2
+v|gestionar|관리하다, 처리하다
+n|rendimiento|성과, 성적|m
+p|a corto plazo|단기적으로
+a|riguroso|엄격한, 엄밀한
+n|trámite|절차, 수속|m
+p|estar al tanto de|~을 알고 있다
+v|redactar|(글을) 작성하다
+i|quedarse en blanco|머릿속이 하얘지다
+n|orden del día|(회의) 안건 목록|m
+a|minucioso|꼼꼼한
+p|dar el visto bueno|승인하다
+v|rescindir|(계약을) 해지하다
+n|ponencia|(학회) 발표|f
+p|tomar la palabra|발언하다
+v|recopilar|(자료를) 수집하다
+a|rentable|수익성 있는
+n|convocatoria|모집 공고|f
+i|al pie de la letra|글자 그대로, 곧이곧대로
+v|agilizar|(절차를) 빠르게 하다
+n|tesis|학위 논문|f
+p|por escrito|서면으로
+a|vigente|현행의, 유효한
+v|renunciar|사직하다, 포기하다
+i|codo con codo|긴밀히 협력하여
+n|sede|본사, 본부|f
+v|subsanar|(오류를) 바로잡다
+a|arduo|몹시 힘든
+i|tener la sartén por el mango|주도권을 쥐다
+n|subvención|보조금|f
+v|ceñirse|(주제·규정에서) 벗어나지 않다

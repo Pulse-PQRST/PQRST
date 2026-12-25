@@ -36,6 +36,7 @@ import {
   sendCaptureText,
   TEXT_MAX_CHARS,
 } from '@/lib/capture-client';
+import { useDeckNotice } from '@/lib/deck-notice';
 import { useInbox } from '@/lib/inbox';
 import { dueLabel, fetchRecent, type LibraryExpression, meaningsLine, RECENT_LIMIT } from '@/lib/library';
 import { useLevelNotice } from '@/lib/level-notice';
@@ -65,6 +66,7 @@ export default function Home() {
   const [guideSheet, setGuideSheet] = useState(false);
   const toast = useToast();
   useLevelNotice();
+  useDeckNotice();
   const lang = languageOf(profile.target_lang);
   const langs = learningLangs(prefs.learningLangs, profile.target_lang);
 

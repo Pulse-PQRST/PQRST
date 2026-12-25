@@ -1,6 +1,6 @@
 // 공유 시트 1-3 문장 고르기 — 확장 JS 엔진의 Intl.Segmenter·\p{} 지원이 불확실해서 직접 나눈다
 //   나누는 곳: 줄바꿈 · 문장 부호(. ! ? …) 뒤 공백 · 。！？ 뒤(공백 없어도)
-//   안 나누는 곳: 따옴표·괄호 안, 약자(Mr. Dr. Sra.), 이니셜(J. K.), 점 약어(U.S. e.g. p.m.), 목록 번호(1.),
+//   안 나누는 곳: 따옴표·괄호 안, 약자(Mr. Dr. Sra. Mme.), 이니셜(J. K.), 점 약어(U.S. e.g. p.m.), 목록 번호(1.),
 //     다음 글자가 소문자일 때(approx. five). 그래도 틀리면 이어서 고르면 된다. 덜 끊는 쪽으로 틀리게 둔다
 //   메모리 때문에 앞 300문장만
 export const MAX_SENTENCES = 300;
@@ -23,8 +23,8 @@ const PAIRS: Record<string, string> = {
 // 문장 부호 바로 뒤에 붙으면 앞 문장에 넣는 것 (' ’는 아포스트로피와 같아서 안쪽 판단엔 안 씀)
 const CLOSERS = new Set([...Object.values(PAIRS), "'", '’']);
 const OPENERS = new Set([...Object.keys(PAIRS), '"']);
-// 뒤에 점이 와도 문장이 안 끝나는 약자 (영어·스페인어, 소문자로 비교)
-const ABBREVIATIONS = new Set(['mr', 'mrs', 'ms', 'dr', 'prof', 'jr', 'sr', 'st', 'vs', 'approx', 'sra', 'srta', 'dra', 'ud', 'uds', 'lic', 'ing', 'pág']);
+// 뒤에 점이 와도 문장이 안 끝나는 약자 (영어·스페인어·프랑스어, 소문자로 비교). 프랑스어 M.은 이니셜 규칙으로 걸린다
+const ABBREVIATIONS = new Set(['mr', 'mrs', 'ms', 'dr', 'prof', 'jr', 'sr', 'st', 'vs', 'approx', 'sra', 'srta', 'dra', 'ud', 'uds', 'lic', 'ing', 'pág', 'mme', 'mmes', 'mlle', 'mlles', 'av', 'apr']);
 // 숫자 앞에서만 약자 (No. 5 · p. 12 · vol. 3) — "No. I refuse."는 끊는다
 const NUMBER_ABBREVIATIONS = new Set(['no', 'nº', 'p', 'pp', 'vol']);
 
@@ -48,7 +48,8 @@ function abbreviationContinues(buf: string, after: string): boolean {
   // U.S. · e.g. · p.m. — 글자 하나와 점이 번갈아
   if (/^[^.](\.[^.])+$/.test(word) && letters.every((ch) => ch === '.' || !isDigit(ch))) return true;
   const lower = word.toLowerCase();
-  if (ABBREVIATIONS.has(lower)) return true;
+  // 프랑스어 MM. (Messieurs) — 소문자 mm은 밀리미터
+  if (ABBREVIATIONS.has(lower) || word === 'MM') return true;
   if (NUMBER_ABBREVIATIONS.has(lower) && isDigit(after)) return true;
   // 목록 번호 "1." — 문장 맨 앞에 숫자만 있으면 뒤 문장에 붙인다
   if (letters.every(isDigit) && buf.trim() === `${word}.`) return true;
@@ -110,7 +111,7 @@ function splitLine(line: string, quotes: boolean, max: number): { parts: string[
     while (isSpace(chars[k])) k++;
     const after = chars[k];
     if (after !== undefined) {
-      if (isLower(after)) continue; // 영어·스페인어 문장은 소문자로 시작하지 않음 (approx. five · Well… ok)
+      if (isLower(after)) continue; // 영어·스페인어·프랑스어 문장은 소문자로 시작하지 않음 (approx. five · Well… ok)
       if (run === '.' && !closed && abbreviationContinues(buf, after)) continue;
     }
     push();
@@ -157,4 +158,21 @@ export function joinSentences(list: string[]): string {
 /** 1-3을 보여줄지: 2문장 이상이거나 300자 초과 */
 export function needsSelection(text: string, maxChars: number): boolean {
   return [...text].length > maxChars || splitSentences(text).length >= 2;
+}
+
+/**
+ * 문장에서 표현이 나오는 첫 자리. 낱말로 나온 자리를 먼저 찾고(l'eau의 eau), 없으면 다른 낱말 안이라도(cats의 cat). 없으면 -1
+ *   서버 _shared/text.ts의 빈칸 만들기와 같은 규칙. 한자·가나는 isWordChar가 아니라서 경계를 따지지 않는다
+ */
+export function findExpression(sentence: string, expression: string): number {
+  const fold = (x: string) => x.replace(/’/g, "'").toLowerCase();
+  const s = fold(sentence);
+  const e = fold(expression);
+  if (!e) return -1;
+  const edge = (ch: string | undefined) => ch !== undefined && isWordChar(ch);
+  const first = s.indexOf(e);
+  for (let i = first; i >= 0; i = s.indexOf(e, i + 1)) {
+    if (!(edge(s[i - 1]) && edge(e[0])) && !(edge(s[i + e.length]) && edge(e[e.length - 1]))) return i;
+  }
+  return first;
 }

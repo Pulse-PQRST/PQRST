@@ -1,24 +1,34 @@
-// 기본 덱 — 언어·레벨별 표현 30개 (deck_cards). 추가하면 내 표현으로 복사된다 (add_deck RPC)
+// 기본 덱 — 언어·레벨마다 주제 없는 덱(general)과 주제 덱 5개, 30개씩 (deck_cards). 추가하면 내 표현으로 복사된다 (add_deck RPC)
 import { supabase } from './supabase';
 
-export interface Deck {
-  level: string;
+/** 한 번에 추가하는 수 (add_deck의 limit) */
+export const DECK_SIZE = 30;
+
+/** 관심사 주제. 순서는 서버(add_deck)가 섞는 순서와 같다 */
+export const TOPICS = ['daily', 'travel', 'work', 'media', 'exam'] as const;
+export type Topic = (typeof TOPICS)[number];
+
+export interface TopicDeck {
+  topic: 'general' | Topic;
   total: number;
   /** 이미 내 목록에 있는 표현 수 */
   have: number;
-  /** 앞쪽 표현 몇 개 */
-  preview: string[];
 }
 
-export async function fetchDecks(lang: string): Promise<Deck[]> {
-  const { data, error } = await supabase.rpc('list_decks', { p_lang: lang });
+/** 한 레벨의 덱 6개. general이 맨 앞 */
+export async function fetchTopicDecks(lang: string, level: string): Promise<TopicDeck[]> {
+  const { data, error } = await supabase.rpc('list_topic_decks', { p_lang: lang, p_level: level });
   if (error) throw error;
-  return (data ?? []) as Deck[];
+  return (data ?? []) as TopicDeck[];
 }
 
-/** 새로 넣은 표현 수를 돌려준다. 이미 있는 표현은 건너뜀 */
-export async function addDeck(lang: string, level: string): Promise<number> {
-  const { data, error } = await supabase.rpc('add_deck', { p_lang: lang, p_level: level });
+/**
+ * 새로 넣은 표현 수를 돌려준다. 이미 있는 표현은 건너뜀.
+ * topics가 비면 general 30개, 있으면 그 주제들을 번갈아 30개
+ * skipOwned: 아직 없는 표현으로만 30개까지 채운다 (기본 덱 화면). 온보딩은 다시 불러도 늘지 않게 끈다
+ */
+export async function addDeck(lang: string, level: string, topics: Topic[] = [], skipOwned = false): Promise<number> {
+  const { data, error } = await supabase.rpc('add_deck', { p_lang: lang, p_level: level, p_topics: topics, p_skip_owned: skipOwned });
   if (error) throw error;
   return data as number;
 }

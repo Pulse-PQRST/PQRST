@@ -33,7 +33,9 @@ export function grammarExtras(g?: Grammar | null): string[] {
   return out;
 }
 
-/** 관사 + 표현 ("la capital") — 관사는 grammar.article */
+/** 관사 + 표현 ("la capital", "l'eau") — 관사는 grammar.article. 아포스트로피로 끝나면 띄지 않고, 이미 붙어 있으면 다시 붙이지 않는다 (서버 text.ts와 같은 규칙) */
 export function withArticle(text: string, g?: Grammar | null): string {
-  return g?.article ? `${g.article} ${text}` : text;
+  if (!g?.article) return text;
+  const lead = /['’]$/.test(g.article) ? g.article : `${g.article} `;
+  return text.toLowerCase().startsWith(lead.toLowerCase()) ? text : lead + text;
 }

@@ -4,14 +4,34 @@ export function normalizeExpression(s: string): string {
   return s.normalize("NFKC").toLowerCase().trim().replace(/\s+/g, " ");
 }
 
+/** 둥근 아포스트로피를 곧은 것으로 (aujourd’hui → aujourd'hui). 저장하는 표현은 곧은 것 하나로 통일한다 */
+export function straightQuotes(s: string): string {
+  return s.replace(/’/g, "'");
+}
+
+/**
+ * 관사 + 표현. 아포스트로피로 끝나는 관사(l')는 띄지 않는다 (l'eau). 앱 lib/lang.ts와 add_deck도 같은 규칙
+ * 표현에 그 관사가 이미 있으면 다시 붙이지 않는다
+ */
+export function withArticle(article: string | null | undefined, text: string): string {
+  if (!article) return text;
+  const lead = /['’]$/.test(article) ? article : `${article} `;
+  return text.toLowerCase().startsWith(lead.toLowerCase()) ? text : lead + text;
+}
+
 /** 띄어쓰기 없이 쓰는 언어 — 뜻 매칭 n-gram을 글자 단위로 */
 const NO_SPACE_LANGS = new Set(["ja", "zh"]);
 
 const CJK_CHAR = /[\p{Script=Han}\p{Script=Hiragana}\p{Script=Katakana}ー々〆]/u;
 
+/** 프랑스어처럼 앞말이 줄어 붙은 낱말의 앞부분 (l'eau의 l', j'aime의 j'). 영어 don't·it's는 걸리지 않는다 */
+const ELISION = /^(?:[cdjlmnst]|qu|jusqu|lorsqu|puisqu)['’](?=\p{L})/u;
+
 /**
  * 문장에서 기존 뜻 조회용 묶음을 정규화해서 돌려준다.
  *   - 띄어 쓰는 언어: 1~maxN 단어 묶음. 단어 경계는 글자·숫자·아포스트로피·하이픈 이외
+ *     앞말이 줄어 붙은 낱말로 시작하는 묶음은 앞말을 뗀 것도 넣는다 (l'eau → l'eau, eau)
+ *     둥근 아포스트로피가 있으면 곧은 것도 넣는다. 전에 저장한 표현에는 둥근 것이 남아 있을 수 있어서 둘 다
  *   - ja·zh(또는 한자·가나 덩어리): 덩어리 안에서 1~maxN 글자 묶음. 2글자 → 1글자 → 3글자 → 4글자 순으로
  *     채워서 개수 상한(limit)에 걸려도 흔한 길이부터 남김
  */
@@ -39,8 +59,11 @@ export function ngrams(text: string, maxN = 4, limit = 400, lang?: string): stri
   }
   for (let n = 1; n <= maxN; n++) {
     for (let i = 0; i + n <= words.length; i++) {
-      out.add(words.slice(i, i + n).join(" "));
-      if (out.size >= limit) return [...out];
+      const gram = words.slice(i, i + n).join(" ");
+      for (const g of [straightQuotes(gram), straightQuotes(gram).replace(ELISION, ""), gram]) {
+        out.add(g);
+        if (out.size >= limit) return [...out];
+      }
     }
   }
   return [...out];
@@ -54,6 +77,7 @@ export function kataToHira(s: string): string {
 /**
  * 채점용: 악센트·대소문자·문장부호·띄어쓰기·전각/반각 차이를 무시
  *   - 결합 문자 제거는 라틴·그리스·키릴 글자에 붙은 것만 — 일본어 탁점·반탁점(U+3099·U+309A)은 남김 (が ≠ か)
+ *   - œ는 oe로, æ는 ae로 (fr: cœur = coeur)
  *   - 가타카나는 히라가나로 (ja: 가나로만 쓴 답도 정답)
  */
 export function looseKey(s: string): string {
@@ -64,6 +88,8 @@ export function looseKey(s: string): string {
       .normalize("NFC"),
   )
     .toLowerCase()
+    .replace(/œ/g, "oe")
+    .replace(/æ/g, "ae")
     .replace(/[^\p{L}\p{N}]+/gu, "");
 }
 
@@ -77,15 +103,36 @@ export function answerKey(s: string, _lang?: string): string {
   return looseKey(s);
 }
 
+const WORD_CHAR = /[\p{L}\p{N}]/u;
+
+/** 띄어 쓰는 언어의 글자나 숫자인지. 한자·가나는 낱말 경계를 따지지 않는다 */
+const isWordChar = (ch: string | undefined) => !!ch && WORD_CHAR.test(ch) && !CJK_CHAR.test(ch);
+
+/**
+ * 문장에서 표현이 나오는 첫 자리. 낱말로 나온 자리를 먼저 찾고(l'eau의 eau), 없으면 다른 낱말 안이라도(cats의 cat).
+ * 앱 lib/sentences.ts의 findExpression도 같은 규칙
+ */
+function findExpression(sentence: string, expression: string): number {
+  const s = straightQuotes(sentence).toLowerCase();
+  const e = straightQuotes(expression).toLowerCase();
+  const first = s.indexOf(e);
+  for (let i = first; i >= 0; i = s.indexOf(e, i + 1)) {
+    const cutsStart = isWordChar(s[i - 1]) && isWordChar(e[0]);
+    const cutsEnd = isWordChar(s[i + e.length]) && isWordChar(e[e.length - 1]);
+    if (!cutsStart && !cutsEnd) return i;
+  }
+  return first;
+}
+
 /**
  * 문장 속 표현을 빈칸으로 바꾼다 (저장 문맥 빈칸 cloze_saved).
- * 대소문자·NFC 차이는 무시하고 처음 나온 자리 하나만. 못 찾으면 null.
+ * 대소문자·NFC·아포스트로피 모양 차이는 무시하고 한 자리만. 못 찾으면 null.
  */
 export function blankOut(sentence: string, expression: string): { text: string; answer: string } | null {
   const s = sentence.normalize("NFC");
   const e = expression.normalize("NFC").trim();
   if (!e) return null;
-  const idx = s.toLowerCase().indexOf(e.toLowerCase());
+  const idx = findExpression(s, e);
   if (idx < 0) return null;
   return { text: s.slice(0, idx) + "___" + s.slice(idx + e.length), answer: s.slice(idx, idx + e.length) };
 }

@@ -2,14 +2,14 @@
 //   4·5차 피드백 사례(숙어 아닌 묶음, 적게 뽑기, 팁, 기본형, 줄임말, 난이도 일관성)를 넣어 두었다
 //   set -a; . supabase/functions/.env; set +a
 //   deno run --allow-net --allow-env --allow-read supabase/scripts/eval-extract.ts [프롬프트 모듈 경로] [이미지 …]
-//     프롬프트 모듈 기본값: functions/_shared/prompts/extract_v4.ts (buildSystem·buildUserText·SCHEMA·cleanOutput을 내보내는 파일)
+//     프롬프트 모듈 기본값: functions/_shared/prompts/extract_v5.ts (buildSystem·buildUserText·SCHEMA·cleanOutput을 내보내는 파일)
 //     이미지(.png·.jpg)를 주면 스크린샷 사례로 같이 돌린다
 //   환경변수: ANTHROPIC_API_KEY(필수), EVAL_EFFORT(기본 high), EVAL_LEVEL(기본 B1), EVAL_ONLY(사례 이름 일부)
 import { callClaude, type ContentBlock, type Effort } from "../functions/_shared/anthropic.ts";
 
 const modPath = Deno.args[0] && !/\.(png|jpe?g|webp)$/i.test(Deno.args[0])
   ? new URL(Deno.args[0], `file://${Deno.cwd()}/`).href
-  : new URL("../functions/_shared/prompts/extract_v4.ts", import.meta.url).href;
+  : new URL("../functions/_shared/prompts/extract_v5.ts", import.meta.url).href;
 const images = Deno.args.filter((a) => /\.(png|jpe?g|webp)$/i.test(a));
 const mod = await import(modPath);
 const key = Deno.env.get("ANTHROPIC_API_KEY");
@@ -39,6 +39,8 @@ const TEXTS: [string, string][] = [
   ["es-desidia", "A pesar de su aparente desidia, logró sacar adelante el proyecto a trancas y barrancas."],
   ["es-rodeos", "No te andes con rodeos y dime de una vez qué pasó con el presupuesto."],
   ["es-slang", "jaja q risa, tq mucho amiga, nos vemos finde 😘"],
+  ["fr-idiom", "J'ai fini par changer d'avis."],
+  ["fr-elision", "L'eau de la mer était glaciale."],
   ["ja-slang", "昨日友達と映画を見に行ったけど、マジで草生えた。めっちゃエモかった。"],
   ["zh-slang", "这家店的奶茶真的yyds，我已经连续喝了三天了，绝绝子！"],
 ];
@@ -65,7 +67,7 @@ async function run(c: Case): Promise<string> {
   const input = {
     targetLang: "en",
     nativeLang: "ko",
-    levels: { en: level, es: level, ja: level, zh: level },
+    levels: { en: level, es: level, fr: level, ja: level, zh: level },
     text: c.text,
     hasImage: !!c.image,
     existing: [],
@@ -98,8 +100,8 @@ async function run(c: Case): Promise<string> {
       // deno-lint-ignore no-explicit-any
       const senses = k.senses.map((s: any) =>
         `${s.in_context ? "*" : ""}${s.meaning} ${s.cefr ?? "?"}${s.reading ? ` (${s.reading})` : ""}${
-          s.tip ? ` | tip: ${s.tip}` : ""
-        }`
+          Object.keys(s.grammar).length ? ` ${JSON.stringify(s.grammar)}` : ""
+        }${s.tip ? ` | tip: ${s.tip}` : ""}`
       ).join(" ; ");
       lines.push(`  ${flag} ${head} <${k.kind}/${k.pos}> ${senses}`);
     }

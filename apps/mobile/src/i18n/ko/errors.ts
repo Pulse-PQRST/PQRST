@@ -22,7 +22,7 @@ export const errors = {
   analysis: {
     other: '분석하지 못했어요.',
     noExpressions: '저장할 표현을 찾지 못했어요.',
-    unsupportedLanguage: '영어·스페인어·일본어·중국어 문장만 분석할 수 있어요.',
+    unsupportedLanguage: '영어·스페인어·프랑스어·일본어·중국어 문장만 분석할 수 있어요.',
     imageUnreadable: '이 사진은 읽을 수 없어요.',
     serverConfig: '서버 설정 문제로 분석하지 못했어요.',
     tryLater: '잠시 뒤 다시 시도해 주세요.',

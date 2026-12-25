@@ -1,0 +1,125 @@
+# 스페인어 시험 덱 (DELE, 난이도별 같은 급수). 형식: 품사|표현|뜻|성(명사만 m·f)
+## A1
+n|apellido|성(姓)|m
+v|haber|(hay로 써서) ~이 있다
+p|ser de|~ 출신이다
+a|simpático|호감 가는, 상냥한
+n|dirección|주소|f
+v|completar|(빈칸을) 채우다, 완성하다
+p|cuántos años tienes|몇 살이에요?
+n|fecha|날짜|f
+v|preferir|더 좋아하다
+a|alto|키가 큰, 높은
+c|porque|왜냐하면
+p|delante de|~ 앞에
+n|fin de semana|주말|m
+v|necesitar|필요하다
+p|antes de|~ 전에
+a|delgado|마른, 날씬한
+n|anuncio|광고, 공고|m
+c|pero|하지만
+p|hacer deporte|운동하다
+n|ciudad|도시|f
+v|llover|비가 오다
+a|moreno|머리색이나 피부색이 짙은
+p|después de|~ 후에
+n|médico|의사|m
+v|venir|오다
+n|tiempo libre|여가 시간|m
+p|a veces|때때로
+a|pequeño|작은
+n|zapato|신발|m
+n|invierno|겨울|m
+## A2
+v|elegir|고르다
+n|aviso|안내문, 알림|m
+p|por eso|그래서
+c|cuando|~할 때
+n|mensaje|메시지|m
+p|tener razón|(말이) 맞다, 옳다
+v|recordar|기억하다
+a|obligatorio|의무적인
+p|sobre todo|특히
+n|descuento|할인|m
+r|ya|이미, 벌써
+v|nacer|태어나다
+p|hace poco|얼마 전에
+n|costumbre|습관, 관습|f
+c|si|만약 ~라면
+v|parecerse|닮다
+a|mismo|같은
+n|salud|건강|f
+p|desde hace|~ 전부터 (계속)
+v|permitir|허용하다
+r|demasiado|지나치게, 너무
+n|curso|강좌, 과정|m
+a|mayor|나이가 더 많은, 더 큰
+p|al final|결국, 끝에
+v|cuidar|돌보다
+n|precio|가격|m
+a|próximo|다음의
+p|estar seguro de|~을 확신하다
+v|crecer|자라다
+a|tímido|수줍은
+## B1
+v|soler|~하곤 하다
+n|medio ambiente|환경|m
+p|en cambio|반면에
+c|para que|~하도록
+a|adecuado|알맞은, 적절한
+v|asistir|참석하다
+p|por lo tanto|따라서
+n|consecuencia|결과|f
+v|influir|영향을 미치다
+r|incluso|심지어
+p|a partir de|~부터
+a|propio|자기 자신의
+v|depender|~에 달려 있다
+n|fracaso|실패|m
+p|de hecho|사실은, 실제로
+c|siempre que|~할 때마다, ~하기만 하면
+v|proponer|제안하다
+a|cotidiano|일상의
+p|estar a favor de|~에 찬성하다
+n|población|인구, 주민|f
+v|arrepentirse|후회하다
+c|mientras|~하는 동안
+p|hoy en día|오늘날
+n|consumo|소비|m
+v|fijarse|주의해서 보다
+a|equilibrado|균형 잡힌
+p|por un lado|한편으로는
+v|reducir|줄이다
+p|tener que ver con|~와 관련이 있다
+n|bienestar|행복, 복지|m
+## B2
+v|conllevar|수반하다, 초래하다
+p|ahora bien|그렇지만, 그런데
+n|auge|급성장, 전성기|m
+c|a medida que|~함에 따라
+a|perjudicial|해로운
+p|cabe señalar|~을 언급할 만하다
+v|carecer|~이 없다, 부족하다
+n|brecha|격차, 틈|f
+c|de ahí que|그래서 ~하는 것이다
+a|idóneo|적합한
+p|en definitiva|결국, 요컨대
+n|postura|입장, 태도|f
+v|paliar|완화하다
+c|a no ser que|~하지 않는 한
+n|hallazgo|발견, 발견물|m
+p|en detrimento de|~을 해치면서, ~을 희생하여
+a|arraigado|뿌리 깊은
+v|repercutir|파급되다, 여파를 미치다
+p|no cabe duda de|~은 의심할 여지가 없다
+n|envejecimiento|고령화, 노화|m
+v|cuestionar|의문을 제기하다
+c|por mucho que|아무리 ~해도
+a|ineludible|피할 수 없는
+p|a grandes rasgos|대략적으로
+n|índole|성격, 종류|f
+v|erradicar|근절하다
+a|creciente|증가하는
+p|de por sí|그 자체로, 원래
+v|atribuir|~의 덕분·탓으로 돌리다
+n|sostenibilidad|지속 가능성|f

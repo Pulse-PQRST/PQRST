@@ -154,8 +154,8 @@ const CHIP: Record<Exclude<InboxState, 'done'>, string> = {
   stuck: t.review.status.analyzing,
   failed: t.review.status.failed,
   pending: t.review.status.pending,
-  duplicate: t.common.saved,
-  auto_saved: t.common.saved,
+  duplicate: t.review.status.saved,
+  auto_saved: t.review.status.saved,
 };
 
 function Item({ capture, onChanged }: { capture: Capture; onChanged: () => void }) {
