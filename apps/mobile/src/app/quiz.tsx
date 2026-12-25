@@ -160,12 +160,12 @@ export default function Quiz() {
             (mode === 'extra' ? (
               <>
                 <T v="heading">{t.quiz.empty.extraTitle}</T>
-                <T v="sub">{t.quiz.empty.extraSub}</T>
+                <T v="sub" style={{ textAlign: 'center' }}>{t.quiz.empty.extraSub}</T>
               </>
             ) : (
               <>
                 <T v="heading">{t.quiz.empty.title}</T>
-                <T v="sub">{t.quiz.empty.sub}</T>
+                <T v="sub" style={{ textAlign: 'center' }}>{t.quiz.empty.sub}</T>
               </>
             ))}
         </Center>

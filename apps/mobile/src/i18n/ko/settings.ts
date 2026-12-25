@@ -21,18 +21,18 @@ export const settings = {
     backingUp: (email: string) => `${email} · 백업 중`,
     /** 시트 — 익명일 때 설명 */
     anonymousInfo:
-      '지금은 이메일 연동 없이 쓰고 있어서 앱을 지우면 기록이 사라져요. 이메일과 PW를 정해두면 학습 기록이 백업되고, 앱을 지우거나 기기를 바꿔도 다시 불러올 수 있어요.',
+      '지금은 이메일 연동 없이 쓰고 있어서\n앱을 지우면 기록이 사라져요.\n이메일과 PW를 정해두면 학습 기록이 백업되고,\n앱을 지우거나 기기를 바꿔도 다시 불러올 수 있어요.',
     linkedTitle: '이메일을 연동했어요',
-    linkedBody: (email: string) => `${email}로 학습 기록을 백업해요.`,
+    linkedBody: (email: string) => `${email}로\n학습 기록을 백업해요.`,
     /** 시트 — 연동됐을 때 */
-    backedUp: (email: string) => `${email} 계정에 학습 기록을 백업하고 있어요.`,
-    restoreHint: '앱을 다시 깔거나 기기를 바꾸면 처음 화면의 “로그인”으로 들어오세요.',
+    backedUp: (email: string) => `${email} 계정에\n학습 기록을 백업하고 있어요.`,
+    restoreHint: '앱을 다시 깔거나 기기를 바꾸면\n처음 화면의 “로그인”으로 들어오세요.',
     /** 내부 계정 번호(user id) 앞 8자리 — 로그인 ID(이메일)와 헷갈리지 않게 'ID'라고 쓰지 않는다 */
     userId: (id: string) => `계정 번호 ${id}…`,
     /** 시트 맨 아래 — 계정 삭제 (빨간 글씨)와 확인 창 */
     remove: '계정 삭제',
     removeTitle: '계정을 삭제할까요?',
-    removeBody: '저장한 표현과 학습 기록이 모두 지워지고, 되돌릴 수 없어요.',
+    removeBody: '저장한 표현과 학습 기록이 모두 지워지고,\n되돌릴 수 없어요.',
     removeFailed: '계정을 삭제하지 못했어요. 잠시 뒤 다시 시도해 주세요.',
   },
 
@@ -53,8 +53,8 @@ export const settings = {
     langLevelAuto: (name: string, level: string) => `${name} 자동(${level})`,
     levelAuto: '자동으로 맞춰가기',
     levelAutoSub: '학습 결과를 보고 한 단계씩 맞춰요',
-    /** 자동일 때 지금 레벨 줄 — '인사와 짧은 자기소개를 할 수 있어요 · 지금 (자동)' */
-    levelCurrentAuto: (sub: string) => `${sub} · 지금 (자동)`,
+    /** 자동일 때 지금 레벨 줄 — '인사와 짧은 자기소개를 할 수 있어요' 아래 줄에 '지금 (자동)' */
+    levelCurrentAuto: (sub: string) => `${sub}\n지금 (자동)`,
     levelManualHint: '난이도를 직접 고르면 자동으로 맞춰가기 기능은 꺼져요',
   },
 
@@ -83,7 +83,7 @@ export const settings = {
     quiet: '방해 금지 시간',
     quietStart: '시작',
     quietEnd: '끝',
-    quietHint: '이 시간에는 알림을 보내지 않아요. 복습 알림은 방해 금지 시간을 제외하고 21시 이전에 보내요',
+    quietHint: '이 시간에는 알림을 보내지 않아요.\n복습 알림은 방해 금지 시간을 제외하고 21시 이전에 보내요',
 
     streakNudge: '연속학습 지키기 알림',
     streakNudgeSub: '3일 이상 이어 온 날, 아직 학습 전이면 밤에 알려드려요',
@@ -120,16 +120,16 @@ export const settings = {
     login: '로그인',
     signUp: '가입하기',
     /** ID 칸을 벗어났을 때·제출할 때 — 입력 검사는 이메일 형식만 */
-    invalidId: 'ID는 이메일 주소 형식(예: example@domain.com)으로 입력해 주세요.',
+    invalidId: 'ID는 이메일 주소 형식(예: example@domain.com)으로\n입력해 주세요.',
     /** 서버 오류 코드별 (link-email) */
-    emailTaken: '이미 사용 중인 ID예요. 기존 계정을 사용하려면 처음 화면에서 로그인해 주세요.',
+    emailTaken: '이미 사용 중인 ID예요.\n기존 계정을 사용하려면 처음 화면에서 로그인해 주세요.',
     alreadyLinked: '이미 이메일이 연동된 계정이에요.',
     invalidPassword: (min: number) => `PW는 ${min}자 이상으로 정해 주세요.`,
     linkFailed: '연동하지 못했어요. 잠시 뒤 다시 시도해 주세요.',
     signUpFailed: '가입하지 못했어요. 잠시 뒤 다시 시도해 주세요.',
     /** 연동·가입은 됐는데 다시 로그인이 안 됐을 때 */
-    relogin: '연동은 됐지만 로그인에는 실패했어요. ID와 PW로 다시 로그인해 주세요.',
-    signUpRelogin: '가입은 됐지만 로그인에는 실패했어요. 다시 로그인 화면에서 시도해 주세요.',
+    relogin: '연동은 됐지만 로그인에는 실패했어요.\nID와 PW로 다시 로그인해 주세요.',
+    signUpRelogin: '가입은 됐지만 로그인에는 실패했어요.\n다시 로그인 화면에서 시도해 주세요.',
     loginFailed: 'ID 또는 PW가 맞지 않아요.',
   },
 };

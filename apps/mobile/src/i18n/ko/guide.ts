@@ -7,7 +7,7 @@ export const guide = {
     title: '텍스트: 선택 → 공유 → 앱 선택',
     limit: '1~2문장, 300자까지',
     select: '다른 앱에서 궁금한 문장을 길게 눌러 선택',
-    androidMenu: "뜨는 메뉴에서 'PQRST에 저장' 선택 (안 보이면 ⋮ 더보기)",
+    androidMenu: "뜨는 메뉴에서 'PQRST에 저장' 선택\n(안 보이면 ⋮ 더보기)",
     androidShare: "또는 '공유'를 누르고 앱 목록에서 PQRST 선택",
     iosShare: "'공유…'를 누르고 앱 목록에서 PQRST 선택",
     iosEnable: "처음엔 목록 끝 '더보기'에서 PQRST를 켜 주세요",

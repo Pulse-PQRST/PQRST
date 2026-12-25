@@ -20,7 +20,7 @@ export const capture = {
     /** 쉬운 단어 가리기 켜기/끄기 — '쉬운 단어 가리기 ●' */
     hideEasy: (on: boolean) => `쉬운 단어 가리기 ${on ? '●' : '○'}`,
     candidatesLabel: '후보 표현 · 난이도순',
-    onlyEasy: '쉬운 단어라서 모두 가려졌어요. ‘쉬운 단어 가리기’를 꺼 보세요.',
+    onlyEasy: '쉬운 단어라서 모두 가려졌어요.\n‘쉬운 단어 가리기’를 꺼 보세요.',
     addManual: '+ 후보에 없으면 직접 입력',
     /** 다의어 행 오른쪽 '뜻 3개' */
     senseCount: (n: number) => `뜻 ${n}개`,
@@ -46,7 +46,7 @@ export const capture = {
   /** 분석 실패·멈춤 (Outcomes.Failed) */
   failed: {
     stuck: '분석이 오래 걸리고 있어요',
-    hintImage: '다시 시도하거나, 인식 영역을 다시 지정하거나, 저장할 표현을 직접 입력할 수 있어요',
+    hintImage: '다시 시도하거나, 인식 영역을 다시 지정하거나,\n저장할 표현을 직접 입력할 수 있어요',
     hint: '다시 시도하거나, 저장할 표현을 직접 입력할 수 있어요',
     /** 직접 입력한 표현 빼기 — 화면 읽기 */
     remove: '빼기',

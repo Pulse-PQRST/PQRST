@@ -188,7 +188,9 @@ export function CropScreen({
       <GestureHandlerRootView style={[styles.crop, { paddingTop: insets.top, paddingBottom: Math.max(insets.bottom, 12) }]}>
         <View style={styles.cropBar}>
           <Text style={styles.cropTitle}>{t.capture.image.cropTitle}</Text>
-          <Text style={styles.cropHint}>{t.capture.image.cropHint}</Text>
+          <Text lineBreakStrategyIOS="hangul-word" style={styles.cropHint}>
+            {t.capture.image.cropHint}
+          </Text>
         </View>
         <View style={{ flex: 1 }} onLayout={(e) => setBox({ w: e.nativeEvent.layout.width, h: e.nativeEvent.layout.height })}>
           <Image

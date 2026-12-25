@@ -17,7 +17,7 @@ export const quiz = {
   /** 풀 문제가 없을 때 */
   empty: {
     title: '오늘은 복습할 표현이 없어요',
-    sub: '다른 앱에서 문장을 공유하면 표현이 저장돼요.',
+    sub: '다른 앱에서 문장을 공유하면\n표현이 저장돼요.',
     extraTitle: '더 학습할 표현이 없어요',
     extraSub: '새로운 표현을 저장하는 건 어떠신가요?',
   },
@@ -63,7 +63,7 @@ export const quiz = {
     notQuite: '아쉬워요',
     gradeFailed: '채점 오류: 모범 답안을 참고해 주세요.',
     grading: 'AI 채점 중…',
-    canSkip: '기다리지 않고 다음 문제로 넘어가도 돼요. 채점 결과는 마지막에 보여 드려요.',
+    canSkip: '기다리지 않고 다음 문제로 넘어가도 돼요.\n채점 결과는 마지막에 보여 드려요.',
     modelAnswer: '모범 답안',
     /** 이 문제가 연습시키려는 표현 */
     target: (expression: string) => `연습할 표현: ${expression}`,
@@ -75,7 +75,7 @@ export const quiz = {
     stats: (solved: number, written: number) => `오늘 푼 문제 ${solved}개 · 쓴 문장 ${written}개`,
     goalMet: (streak: number) => `오늘 목표 달성! 연속 ${streak}일째`,
     goalLeft: (goal: number, left: number) =>
-      `오늘 목표(${goal}문제)까지 ${left}문제 남았어요. 마저 풀어야 연속학습이 이어져요.`,
+      `오늘 목표(${goal}문제)까지 ${left}문제 남았어요.\n마저 풀어야 연속학습이 이어져요.`,
     /** 다음 세트 버튼 — 오늘 남은 문제가 있을 때 / 기한 전 카드만 있을 때 */
     again: '남은 복습 계속하기',
     extra: '미리 복습하기',

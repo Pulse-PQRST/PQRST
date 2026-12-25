@@ -12,7 +12,7 @@ export const onboarding = {
   account: {
     loginLink: '이미 계정이 있나요? 로그인',
     title: '계정 만들기',
-    sub: '앱을 다시 깔거나 기기를 바꿔도 학습 기록이 남아요',
+    sub: '앱을 다시 깔거나 기기를 바꿔도\n학습 기록이 남아요',
     skip: '가입 없이 시작하기',
     loginTitle: '로그인',
     loginBody: '이메일과 PW를 입력해 주세요.',
@@ -27,7 +27,7 @@ export const onboarding = {
   /** 3. 언어별 관심사 (한 페이지). 주제 이름은 decks.topics */
   topics: {
     title: '어떤 표현으로 시작할까요?',
-    sub: '언어마다 기본 덱 표현 30개를 추가해요. 원하지 않으면 꺼 주세요',
+    sub: '언어마다 기본 덱 표현 30개를 추가해요.\n원하지 않으면 꺼 주세요',
     langLevel: (lang: string, level: string) => `${lang} · ${level}`,
     /** 언어마다 있는 토글 (기본 켜짐). 끄면 주제 뱃지가 사라진다 */
     deck: '기본 덱 추가',
