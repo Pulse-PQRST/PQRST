@@ -13,7 +13,7 @@ import { callClaude } from "./anthropic.ts";
 import { cleanGrammar } from "./prompts/common.ts";
 import { SCHEMA } from "./prompts/extract_v5.ts";
 import { buildAiRows } from "./quiz_items.ts";
-import * as qi from "./prompts/quiz_items_v2.ts";
+import * as qi from "./prompts/quiz_items_v3.ts";
 
 const capture = { id: "cap", user_id: "u", lang: "es", source: "share_text", source_app: "Safari" };
 const cand: CandidateRow = {
@@ -200,8 +200,8 @@ Deno.test("manual item uses define details (reading, cefr, grammar)", () => {
   assertEquals(s.quiz_items[1].accepted_answers, ["走", "zǒu"]);
 });
 
-Deno.test("AI items v2: up to 5 new sentences per sense, bad or repeated sentences dropped", () => {
-  const base = { reading: null, made: 0, need: 5, needCompose: true, previous: [] as string[] };
+Deno.test("AI items: up to 5 new sentences per sense, bad or repeated sentences dropped", () => {
+  const base = { reading: null, saved: null, made: 0, need: 5, needCompose: true, previous: [] as string[] };
   const senses = [
     { ...base, sense_id: "s-a", expression: "食べる", meaning: "먹다", reading: "たべる" },
     {

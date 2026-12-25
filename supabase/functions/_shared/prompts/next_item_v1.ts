@@ -1,5 +1,5 @@
 // 다음 작문 문제 생성 v1 (effort low) — AI 작문(e)을 풀고 나면 다음 문제를 미리 만든다
-//   새 문장 빈칸(c)은 quiz_items_v2가 5개씩 만든다
+//   새 문장 빈칸(c)은 quiz_items_v3가 5개씩 만든다
 import { LANG_NAMES } from "./common.ts";
 
 export const PROMPT_VERSION = "next-item-v1";

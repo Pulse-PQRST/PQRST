@@ -1,0 +1,84 @@
+// 요미가나 — 문장을 만들 때 받은 낱말별 읽기를 문장 조각에 맞춘다 (quiz_items_v3, scripts/build-decks.ts)
+import { hasHan } from "./text.ts";
+
+/** 문장 조각. 이어 붙이면 원래 문장이고, 한자 조각에만 reading이 있다. quiz_items.prompt.furigana에 이 모양으로 남는다 */
+export interface FuriganaPart {
+  text: string;
+  reading?: string;
+}
+
+const KANA = /^[\p{Script=Hiragana}\p{Script=Katakana}ー]+$/u;
+const toHiragana = (s: string) => s.replace(/[\u30a1-\u30f6]/g, (ch) => String.fromCharCode(ch.charCodeAt(0) - 0x60));
+
+/** 앞뒤에 겹치는 가나를 뗀다: 食べた/たべた → 食/た, お茶/おちゃ → 茶/ちゃ. start는 text에서 떼어낸 앞 글자 수 */
+function trimKana(text: string, reading: string): { start: number; text: string; reading: string } {
+  const t = toHiragana(text);
+  const r = toHiragana(reading);
+  let a = 0;
+  while (a < t.length - 1 && a < r.length - 1 && !hasHan(t[a]) && t[a] === r[a]) a++;
+  let b = 0;
+  while (b < t.length - a - 1 && b < r.length - a - 1 && !hasHan(t.at(-1 - b)!) && t.at(-1 - b) === r.at(-1 - b)) b++;
+  return { start: a, text: text.slice(a, text.length - b), reading: r.slice(a, r.length - b) };
+}
+
+/**
+ * 낱말별 읽기를 문장 앞에서부터 차례로 찾아 붙인다.
+ * 문장에 없는 낱말, 한자가 없는 낱말, 가나가 아닌 읽기는 버린다. 붙은 것이 하나도 없으면 null
+ */
+export function annotate(sentence: string, words: unknown): FuriganaPart[] | null {
+  const out: FuriganaPart[] = [];
+  let at = 0;
+  const plain = (end: number) => {
+    if (end > at) out.push({ text: sentence.slice(at, end) });
+  };
+  for (const w of Array.isArray(words) ? words : []) {
+    const text = typeof w?.text === "string" ? w.text.trim() : "";
+    const reading = typeof w?.reading === "string" ? w.reading.trim() : "";
+    if (!hasHan(text) || !KANA.test(reading)) continue;
+    const i = sentence.indexOf(text, at);
+    if (i < 0) continue;
+    const x = trimKana(text, reading);
+    plain(i + x.start);
+    out.push({ text: x.text, reading: x.reading });
+    at = i + x.start + x.text.length;
+  }
+  if (!out.length) return null;
+  plain(sentence.length);
+  return out;
+}
+
+/**
+ * 채운 문장의 조각 → 빈칸 문장의 조각. 정답 자리는 읽기까지 빼고 "___"로 바꾼다.
+ * 문장이 서로 맞지 않거나 빈칸 밖에 읽기가 없으면 null
+ */
+export function blankFurigana(full: FuriganaPart[] | null | undefined, sentence: string): FuriganaPart[] | null {
+  if (!full) return null;
+  const text = full.map((p) => p.text).join("");
+  const [before, after, more] = sentence.split("___");
+  if (after === undefined || more !== undefined) return null;
+  const end = text.length - after.length;
+  if (end <= before.length || !text.startsWith(before) || !text.endsWith(after)) return null;
+
+  const out: FuriganaPart[] = [];
+  const add = (p: FuriganaPart) => {
+    const last = out.at(-1);
+    if (!p.text) return;
+    if (last && !last.reading && !p.reading) last.text += p.text;
+    else out.push({ ...p });
+  };
+  let at = 0;
+  let blank = false;
+  for (const p of full) {
+    const to = at + p.text.length;
+    if (to <= before.length || at >= end) add(p);
+    else {
+      // 정답과 걸친 조각은 밖의 글자만 남기고 읽기는 버린다
+      add({ text: p.text.slice(0, Math.max(0, before.length - at)) });
+      if (!blank) add({ text: "___" });
+      blank = true;
+      add({ text: p.text.slice(Math.max(0, end - at)) });
+    }
+    at = to;
+  }
+  return out.some((p) => p.reading) ? out : null;
+}

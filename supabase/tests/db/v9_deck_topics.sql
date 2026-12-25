@@ -98,6 +98,18 @@ reset role;
 select pg_temp.check('article: l'' joins, la keeps the space', (select array_agg(q.prompt ->> 'front' order by e.text)
     from public.quiz_items q join public.senses s on s.id = q.sense_id join public.expressions e on e.id = s.expression_id
    where e.text in ('daily-0', 'daily-1') and q.type = 'flashcard') = array['l''daily-0', 'la daily-1']);
+-- ---------------- 요미가나 ----------------
+select pg_temp.check('no furigana in the deck: no key in the items', not exists (select 1 from public.quiz_items where prompt ? 'furigana'));
+delete from public.expressions where lang = 'xx';
+update public.deck_cards set sentences = jsonb_set(jsonb_set(sentences, '{0,furigana}', '[{"text":"水","reading":"みず"},{"text":"___"}]'),
+    '{0,furigana_full}', '[{"text":"水","reading":"みず"},{"text":"x"}]')
+ where lang = 'xx' and level = 'A2' and position = 0;
+set local role authenticated;
+select pg_temp.act_as('aaaaaaaa-0000-0000-0000-000000000001');
+select pg_temp.check('add the deck with furigana', public.add_deck('xx', 'A2') = 30);
+reset role;
+select pg_temp.check('furigana goes to the flashcard and the saved cloze only', (select jsonb_object_agg(q.type, q.prompt -> 'furigana' -> 1 ->> 'text')
+    from public.quiz_items q where q.prompt ? 'furigana') = '{"flashcard":"x","cloze_saved":"___"}');
 select pg_temp.check('event keeps the topics in fixed order', (select count(*) from public.events
    where name = 'deck_added' and props ->> 'level' = 'A1' and props -> 'topics' = '["daily","travel"]') = 2);
 select pg_temp.check('event for general has no topics', (select props -> 'topics' from public.events

@@ -6,16 +6,19 @@
 //   파일: 주제 없는 덱은 decks/<언어>.txt·json, 주제 덱은 decks/<언어>/<주제>.txt·json
 //   txt 한 줄: 품사|표현|뜻|(ja·zh 읽기, es·fr 명사 성)|(ja 활용, fr 관사를 직접 정할 때)
 //   json: [{level, expression, sentences: 6개, compose}]. 뜻과 품사는 txt에서 읽는다
+//   ja 요미가나: <덱>.readings.json = {"난이도|표현": 문장 6개의 [[낱말, 읽기], …]}. 빈칸을 채운 문장의 한자 낱말을 모두 적는다
 //   표현마다 문장 6개: 첫 문장은 '저장한 문장' 자리, 나머지 5개는 익숙해진 뒤 나오는 새 문장
 //   내용은 Claude Code 세션에서 만들고 다른 에이전트가 검토했다 (docs/onboarding-topics.md §4.4)
+import { fileURLToPath } from "node:url";
+import { annotate, blankFurigana } from "../functions/_shared/furigana.ts";
 import { acceptedWithReading, hasHan, looseKey, normalizeExpression } from "../functions/_shared/text.ts";
-import * as qi from "../functions/_shared/prompts/quiz_items_v2.ts";
+import * as qi from "../functions/_shared/prompts/quiz_items_v3.ts";
 
 const LANGS = ["en", "es", "fr", "ja", "zh"];
 const TOPICS = ["daily", "travel", "work", "media", "exam"];
 const LEVELS = ["A1", "A2", "B1", "B2"];
 const SENTENCES = 6;
-const DIR = new URL("../decks/", import.meta.url).pathname;
+const DIR = fileURLToPath(new URL("../decks/", import.meta.url));
 const POS: Record<string, string> = {
   n: "noun",
   v: "verb",
@@ -124,16 +127,32 @@ function problem(w: Word, c: qi.Cloze): string | null {
 
 const id = (w: { level: string; expression: string }) => `${w.level}|${w.expression}`;
 
+function readReadings(topic: string): Record<string, [string, string][][]> {
+  try {
+    return JSON.parse(Deno.readTextFileSync(`${path("ja", topic)}.readings.json`));
+  } catch (e) {
+    if (e instanceof Deno.errors.NotFound) return {};
+    throw e;
+  }
+}
+
 /** txt의 순서·뜻에 json의 문장을 붙인다. 문장이 없는 표현은 빈 채로 */
 function cards(lang: string, topic: string): Card[] {
   const json: Pick<Card, "level" | "expression" | "sentences" | "compose">[] = JSON.parse(
     Deno.readTextFileSync(`${path(lang, topic)}.json`),
   );
+  const readings = lang === "ja" ? readReadings(topic) : {};
   const have = new Map(json.map((c) => [id(c), c]));
   const none = { sentences: [], compose: { prompt: "", model_answer: "" } };
   return parse(lang, topic).map((w) => {
     const c = have.get(id(w)) ?? none;
-    return { ...w, sentences: c.sentences, compose: c.compose };
+    const sentences = c.sentences.map((s, i) => {
+      const words = readings[id(w)]?.[i];
+      if (!words) return s;
+      const furigana = annotate(qi.filled(s), words.map(([text, reading]) => ({ text, reading })));
+      return { ...s, furigana: furigana ?? [{ text: qi.filled(s) }] };
+    });
+    return { ...w, sentences, compose: c.compose };
   });
 }
 
@@ -198,6 +217,9 @@ function cardProblems(all: Card[]): string[] {
     }
     if (!c.compose?.prompt || !c.compose?.model_answer) out.push(`${at}: 작문 문제 없음`);
     for (const s of c.sentences) {
+      // 아직 만들지 않은 덱은 넘어가고, 만든 것은 한자를 빠짐없이 덮어야 한다 (sql은 모두 있어야 함)
+      const missed = s.furigana?.filter((x) => !x.reading && hasHan(x.text)).map((x) => x.text);
+      if (missed?.length) out.push(`${at}: 읽기 없는 한자 ${missed.join(" ")} — ${qi.filled(s)}`);
       const p = s.sentence.split("___").length !== 2
         ? "빈칸이 하나가 아님"
         : problem(c, s) ?? (c.topic === "general" && c.lang !== "fr" ? null : styleProblem(c, s));
@@ -229,13 +251,26 @@ function check(langs: string[], decks: string[]): string[] {
   });
 }
 
+/** 첫 문장은 플래시카드 예문으로도 나와서 채운 문장의 것도 넣는다 (add_deck) */
+function furiganaColumns(s: qi.Cloze, i: number) {
+  const furigana = blankFurigana(s.furigana, s.sentence);
+  const full = i === 0 && s.furigana?.some((x) => x.reading) ? s.furigana : null;
+  return { ...(furigana ? { furigana } : {}), ...(full ? { furigana_full: full } : {}) };
+}
+
 /** 프랑스어 문장부호 앞의 공백은 줄이 바뀌지 않는 공백으로 (? 하나만 다음 줄로 넘어가지 않게) */
 const frenchSpaces = (s: string) => s.replace(/ ([?!:;»])/g, "\u00a0$1").replace(/« /g, "«\u00a0");
 
-/** general은 en·es·ja·zh가 20261222130100에 이미 있어서 fr만 같이 넣는다 */
+/** general은 en·es·zh가 20261222130100에 이미 있어서 빼고, fr과 ja(요미가나를 붙여 다시)는 같이 넣는다 */
 function sql(lang: string, out: string) {
-  const decks = lang === "fr" ? ["general", ...TOPICS] : TOPICS;
+  const decks = lang === "fr" || lang === "ja" ? ["general", ...TOPICS] : TOPICS;
   const bad = check([lang], decks);
+  if (lang === "ja") {
+    for (const topic of decks) {
+      const none = cards(lang, topic).flatMap((c) => c.sentences).filter((s) => !s.furigana).length;
+      if (none) bad.push(`ja/${topic}: 요미가나 없는 문장 ${none}개`);
+    }
+  }
   if (bad.length) return report(bad);
   const rows = decks.flatMap((topic) => cards(lang, topic)).map((c) => ({
     lang: c.lang,
@@ -248,13 +283,14 @@ function sql(lang: string, out: string) {
     kind: c.kind,
     reading: c.reading,
     grammar: c.grammar,
-    sentences: c.sentences.map((s) => ({
+    sentences: c.sentences.map((s, i) => ({
       sentence: c.lang === "fr" ? frenchSpaces(s.sentence) : s.sentence,
       answer: s.answer,
       accepted: [
         ...new Set([...acceptedWithReading(s.answer, [c.expression], c.reading), ...s.accepted_answers]),
       ],
       translation: s.translation,
+      ...furiganaColumns(s, i),
     })),
     compose: c.compose,
   }));

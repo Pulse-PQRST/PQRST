@@ -1,9 +1,11 @@
-// 뜻마다 새 문장 문제 v2 (effort low)
+// 뜻마다 새 문장 문제 v3 (effort low)
 //   Haiku 1회에 뜻 여러 개: 뜻마다 새 문장 빈칸(c) count개 + (필요하면) 작문(e) 1개
 //   v1은 빈칸을 1개만 만들어 같은 문장이 계속 나왔다. 플래시카드 앞면 예문은 첫 문장을 그대로 쓴다
+//   v3에서 바뀐 것: 일본어는 새 문장과 저장한 문장의 요미가나도 같이 받는다. 호출 수는 그대로다. 다른 언어는 v2와 같다
+import { annotate, type FuriganaPart } from "../furigana.ts";
 import { LANG_NAMES } from "./common.ts";
 
-export const PROMPT_VERSION = "quiz-items-v2";
+export const PROMPT_VERSION = "quiz-items-v3";
 
 export interface QuizItemsSense {
   key: string; // "s0", "s1", …
@@ -23,7 +25,15 @@ export interface QuizItemsInput {
   /** 작문 문제도 만들지 */
   compose: boolean;
   senses: QuizItemsSense[];
+  /** 요미가나만 붙일 저장한 문장. 일본어가 아니면 빈 배열 */
+  saved: string[];
 }
+
+const needsFurigana = (i: { targetLang: string }) => i.targetLang === "ja";
+
+const FURIGANA = `
+- "furigana" (in each cloze): the readings for the full sentence, with the blank filled in. List every word written with kanji in the order it appears, again each time it appears. "text" is the word exactly as written, okurigana included; "reading" is how it is read in that sentence, in hiragana, okurigana included. Leave out words without kanji.
+Also return "saved": for every sentence under SAVED SENTENCES (by "key"), its "furigana" in the same form. Do not change those sentences.`;
 
 export function buildSystem(i: QuizItemsInput): string {
   const lang = LANG_NAMES[i.targetLang] ?? i.targetLang;
@@ -36,7 +46,7 @@ For every listed expression meaning (by "key"), write:
       ? `
 - "compose": "prompt" is a short ${native} instruction describing an everyday situation where the learner should write one ${lang} sentence using the expression; "model_answer" is a good ${lang} answer, different from the cloze sentences.`
       : ""
-  }
+  }${needsFurigana(i) ? FURIGANA : ""}
 Keep sentences short and at about the learner's level.`;
 }
 
@@ -47,6 +57,10 @@ export function buildUserText(i: QuizItemsInput): string {
         s.previous.length ? ` | existing sentences: ${s.previous.join(" / ")}` : ""
       }`
     ).join("\n")
+  }${
+    i.saved.length
+      ? `\n\nSAVED SENTENCES\n${i.saved.map((s, k) => `- key=c${k} | ${JSON.stringify(s)}`).join("\n")}`
+      : ""
   }`;
 }
 
@@ -61,6 +75,29 @@ const CLOZE = {
   required: ["sentence", "answer", "accepted_answers", "translation"],
   additionalProperties: false,
 };
+const WORDS = {
+  type: "array",
+  items: {
+    type: "object",
+    properties: { text: { type: "string" }, reading: { type: "string" } },
+    required: ["text", "reading"],
+    additionalProperties: false,
+  },
+};
+const CLOZE_JA = {
+  ...CLOZE,
+  properties: { ...CLOZE.properties, furigana: WORDS },
+  required: [...CLOZE.required, "furigana"],
+};
+const SAVED = {
+  type: "array",
+  items: {
+    type: "object",
+    properties: { key: { type: "string" }, furigana: WORDS },
+    required: ["key", "furigana"],
+    additionalProperties: false,
+  },
+};
 const COMPOSE = {
   type: "object",
   properties: { prompt: { type: "string" }, model_answer: { type: "string" } },
@@ -68,7 +105,9 @@ const COMPOSE = {
   additionalProperties: false,
 };
 
-export function buildSchema(compose: boolean) {
+export function buildSchema(i: Pick<QuizItemsInput, "targetLang" | "compose">) {
+  const { compose } = i;
+  const ja = needsFurigana(i);
   return {
     type: "object",
     properties: {
@@ -78,15 +117,16 @@ export function buildSchema(compose: boolean) {
           type: "object",
           properties: {
             key: { type: "string" },
-            clozes: { type: "array", items: CLOZE },
+            clozes: { type: "array", items: ja ? CLOZE_JA : CLOZE },
             ...(compose ? { compose: COMPOSE } : {}),
           },
           required: ["key", "clozes", ...(compose ? ["compose"] : [])],
           additionalProperties: false,
         },
       },
+      ...(ja ? { saved: SAVED } : {}),
     },
-    required: ["items"],
+    required: ["items", ...(ja ? ["saved"] : [])],
     additionalProperties: false,
   };
 }
@@ -96,6 +136,8 @@ export interface Cloze {
   answer: string;
   accepted_answers: string[];
   translation: string;
+  /** 빈칸을 채운 문장의 요미가나 (일본어, 한자가 있을 때) */
+  furigana?: FuriganaPart[];
 }
 export interface QuizItemsOut {
   key: string;
@@ -154,6 +196,8 @@ export function cleanOutput(
       if (clozes.length >= s.count || !x.answer || x.answer.includes("___")) continue;
       if (x.sentence.split("___").length !== 2 || repeatsAtBlank(x) || seen.has(same(filled(x)))) continue;
       seen.add(same(filled(x)));
+      const furigana = annotate(filled(x), c?.furigana);
+      if (furigana) x.furigana = furigana;
       clozes.push(x);
     }
     const p = it?.compose;
@@ -164,6 +208,19 @@ export function cleanOutput(
         ? { prompt: str(p.prompt), model_answer: str(p.model_answer) }
         : null,
     });
+  }
+  return out;
+}
+
+/** 저장한 문장 → 요미가나. 받지 못한 문장은 빠진다 */
+export function cleanSaved(raw: unknown, saved: string[]): Map<string, FuriganaPart[]> {
+  // deno-lint-ignore no-explicit-any
+  const list = (raw as any)?.saved;
+  const out = new Map<string, FuriganaPart[]>();
+  for (const x of Array.isArray(list) ? list : []) {
+    const sentence = saved.find((_, k) => x?.key === `c${k}`);
+    const parts = sentence ? annotate(sentence, x?.furigana) : null;
+    if (sentence && parts) out.set(sentence, parts);
   }
   return out;
 }
