@@ -1,4 +1,4 @@
-// F9 9-3 표현 상세 — TopBar(뒤로 · '편집') · 단어 카드(표현 28 · 품사·성 · 뜻별 최신 문맥 1개 · '+ 뜻 추가')
+// F9 9-3 표현 상세 — TopBar(뒤로 · '편집') · 단어 카드(표현 28 · 품사·성 · 태그 · 뜻별 최신 문맥 1개 · '+ 뜻 추가')
 //   · 학습 기록(n번 저장함 · 다음 복습 · 저장일) · 아래 '삭제'
 //   문맥은 잘라서 한 줄, 누르면 전체 · '+k 이전 ›'을 누르면 지난 문맥까지
 import { router, useFocusEffect, useLocalSearchParams } from 'expo-router';
@@ -6,7 +6,8 @@ import { useCallback, useState } from 'react';
 import { Pressable, StyleSheet, View } from 'react-native';
 
 import { ask } from '@/lib/ask';
-import { AddRow, Button, Card, ErrorText, Loading, Page, T, TopBar, useColors } from '@/components/ui';
+import { TagPicker } from '@/components/Tags';
+import { AddRow, Button, Card, Chip, ErrorText, Loading, Page, T, TopBar, useColors } from '@/components/ui';
 import { t } from '@/i18n';
 import {
   type DetailContext,
@@ -21,6 +22,7 @@ import {
 } from '@/lib/library';
 import { errorMessage } from '@/lib/errors';
 import { grammarExtras } from '@/lib/lang';
+import { tagLabel } from '@/lib/tags';
 
 export default function ExpressionScreen() {
   const { id } = useLocalSearchParams<{ id: string }>();
@@ -28,6 +30,7 @@ export default function ExpressionScreen() {
   const [data, setData] = useState<ExpressionDetail | null | undefined>(undefined);
   const [error, setError] = useState<string | null>(null);
   const [deleting, setDeleting] = useState(false);
+  const [tagging, setTagging] = useState(false);
 
   const load = useCallback(
     () =>
@@ -93,6 +96,12 @@ export default function ExpressionScreen() {
             {readings.length === 1 && <T v="sub">{readings[0]}</T>}
             {(pos || extras.length > 0) && <T v="sub">{[pos, ...extras].filter(Boolean).join(' · ')}</T>}
           </View>
+          <View style={styles.tags}>
+            {data.tags.map((x) => (
+              <Chip key={x.id} label={tagLabel(x)} onPress={() => setTagging(true)} />
+            ))}
+            <Chip tone="add" label={t.tags.add} accessibilityLabel={t.tags.edit} onPress={() => setTagging(true)} />
+          </View>
           {data.senses.map((s, i) => (
             <SenseBlock
               key={s.id}
@@ -112,6 +121,16 @@ export default function ExpressionScreen() {
         </Card>
         {error && <ErrorText>{error}</ErrorText>}
       </Page>
+      <TagPicker
+        visible={tagging}
+        onClose={() => setTagging(false)}
+        expressionId={data.id}
+        selected={data.tags.map((x) => x.id)}
+        onSaved={() => {
+          setTagging(false);
+          load();
+        }}
+      />
     </>
   );
 }
@@ -189,6 +208,7 @@ function Stat({ value, label }: { value: string; label: string }) {
 
 const styles = StyleSheet.create({
   word: { fontSize: 28, fontWeight: '700', lineHeight: 34 },
+  tags: { flexDirection: 'row', flexWrap: 'wrap', gap: 8 },
   context: { borderRadius: 8, paddingHorizontal: 10, paddingVertical: 8 },
   stats: { flexDirection: 'row', paddingVertical: 12, paddingHorizontal: 8 },
   statValue: { fontSize: 22, fontWeight: '700', lineHeight: 26 },

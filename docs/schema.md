@@ -27,6 +27,8 @@
 | `20261222150000_feedback.sql` | 의견 보내기 `feedback` |
 | `20261223100000_deck_topics.sql` | 주제별 덱. `deck_cards.topic`, `add_deck`의 `p_topics`, `list_topic_decks` |
 | `20261223100101`~`100105` `_deck_content_<언어>.sql` | 주제 덱 내용 3,000개와 프랑스어 기본 덱 120개. `build-decks.ts`가 만든 파일이다. |
+| `20261226120000_tags.sql` | 태그. `tags`, `expression_tags`, `save_tag`, `set_expression_tags`, `apply_auto_tags`, `deck_cards.tags`. `list_decks`를 지움 |
+| `20261226130000_deck_cleanup.sql`, `130001`~`130005` `_deck_content_<언어>.sql` | 시험 덱과 주제 없는 덱을 지우고, 주제 덱 2,400개에 번역의 굵은 표시, 요미가나, 태그를 넣음 |
 
 테스트는 `supabase/tests/db/`에 있다.
 
@@ -53,7 +55,7 @@
 
 ## 2. 테이블
 
-모든 테이블에 `user_id`가 있고, RLS는 `user_id = auth.uid()` 한 줄이다.
+모든 테이블에 `user_id`가 있고, RLS는 `user_id = auth.uid()` 한 줄이다. `tags`만 기본 태그(`user_id`가 null)도 읽을 수 있다.
 
 ### 사용자·설정
 
@@ -128,8 +130,22 @@
 ### 학습 데이터
 
 **expressions**
-`id, user_id, lang, text, base_form, norm_key, kind, created_at, updated_at, deleted_at`
+`id, user_id, lang, text, base_form, norm_key, kind, created_at, updated_at, deleted_at, auto_tagged_at`
+- `auto_tagged_at`: 자동 태그를 끝낸 때. null인 표현만 AI가 태그를 고른다. 덱 표현과 2026-12-26 태그 기능 전에 저장한 표현은 처음부터 채워져 있다.
+
 유일 인덱스는 `(user_id, lang, norm_key) where deleted_at is null`이다.
+
+**tags**: 기본 태그 7개와 사용자가 만든 태그
+`id, user_id, key, name, position, created_at`
+- 기본 태그는 `user_id`가 null이고 `key`가 있다: `daily` 회화, `travel` 여행, `work` 업무·학업, `media` 콘텐츠·미디어, `news` 뉴스·시사, `slang` 슬랭·줄임말, `deck` 기본 덱. 모두 같은 행을 쓰고 고치거나 지울 수 없다. 화면 이름은 앱 `i18n/ko/tags.ts`에 있고, `name`은 이름이 겹치는지 볼 때 쓴다.
+- 사용자 태그는 한 사람 30개, 이름 20자까지다. 기본 태그나 다른 내 태그와 이름이 같을 수 없다(대소문자 무시).
+
+**expression_tags**: 표현에 붙은 태그. PK `(expression_id, tag_id)`
+`expression_id, tag_id, user_id, source(ai·user·deck), created_at`
+- 새 표현은 새 문장을 만드는 호출(`quiz_items_v6`)이 기본 태그를 표현마다 한 번 고른다. 주제는 하나까지, 슬랭이면 `slang`도 붙는다. 애매하면 붙이지 않는다. 사용자가 뗀 태그를 다시 붙이지 않는다.
+- 덱 표현에는 `deck`(기본 덱)과 `deck_cards.tags`에 정해 둔 태그가 붙는다. 덱 주제가 곧 태그는 아니다.
+- `deck`은 자동으로만 붙고 뗄 수만 있다. 그 표현을 다른 글에서 다시 저장하면(contexts의 source가 `deck`·`manual`이 아니면) 트리거 `contexts_untag_deck`이 뗀다.
+- 태그를 지우면 붙은 줄만 지워지고 표현은 남는다.
 
 **senses**
 | 칸 | 비고 |
@@ -156,7 +172,7 @@
 | --- | --- |
 | type | `flashcard`(a), `cloze_saved`(b), `cloze_ai`(c), `compose_saved`(d), `compose_ai`(e) |
 | context_id | b·d일 때 |
-| prompt jsonb | 문장, 빈칸 위치, 힌트, 플래시카드 예문(`example`), cloze_ai의 순서(`n`). 빈칸 문제에는 문장 번역 `translation`이 있어 퀴즈 빈칸 아래에 보조로 보여 준다. cloze_ai는 처음부터 있었고, cloze_saved는 12/17 이후 만든 문제에만 있다. 번역에서 정답에 해당하는 자리는 `translation_marks`(`[[시작, 끝], …]`, 번역 문자열의 인덱스)에 있고 앱이 굵게 보여 준다. 문장을 만들 때 같이 넣고(`quiz_items_v5`), 없으면 굵은 곳 없이 나온다. 일본어 빈칸 문제와 플래시카드에는 요미가나 `furigana`(`[{text, reading?}]`, 이어 붙이면 화면의 문장)가 있을 수 있다. 문장을 만들 때 같이 넣고, 없으면 앱이 버튼을 숨긴다. |
+| prompt jsonb | 문장, 빈칸 위치, 힌트, 플래시카드 예문(`example`), cloze_ai의 순서(`n`). 빈칸 문제에는 문장 번역 `translation`이 있어 퀴즈 빈칸 아래에 보조로 보여 준다. cloze_ai는 처음부터 있었고, cloze_saved는 12/17 이후 만든 문제에만 있다. 번역에서 정답에 해당하는 자리는 `translation_marks`(`[[시작, 끝], …]`, 번역 문자열의 인덱스)에 있고 앱이 굵게 보여 준다. 문장을 만들 때 같이 넣고(`quiz_items_v6`), 없으면 굵은 곳 없이 나온다. 일본어 빈칸 문제와 플래시카드에는 요미가나 `furigana`(`[{text, reading?}]`, 이어 붙이면 화면의 문장)가 있을 수 있다. 문장을 만들 때 같이 넣고, 없으면 앱이 버튼을 숨긴다. |
 | accepted_answers | 규칙 채점 정답 후보. ja·zh는 읽기도 넣는다. |
 | model_answer | 작문 모범 답안. 저장한 문장 작문(d)은 원문이 모범 답안이라, 앱은 제출 전에 그 번역만 보여 준다. 두 작문 모두 써야 할 표현은 앱이 힌트로 숨기고, 힌트를 열고 맞히면 `/grade`가 Good 대신 Hard로 기록한다. |
 | status | `ready`, `used`, `retired`. AI 작문(e)은 한 번 쓰면 `used`. AI 빈칸(c)은 뜻마다 5개를 돌려 쓰므로 계속 `ready`다. |
@@ -167,14 +183,15 @@
 - 틀리면 `stability`가 떨어져서 저장한 문장으로 돌아간다.
 - 저장한 문장이 없는 뜻은 처음에 새 문장 중 첫 번째만 쓴다.
 
-**deck_cards**: 기본 덱 내용. 언어 5개 × 레벨 A1~B2 × 덱 6개, 30개씩
-- `topic`: `general`(주제 없는 덱), `daily`, `travel`, `work`, `media`, `exam`. 한 언어의 주제 덱끼리는 표현이 겹치지 않는다.
+**deck_cards**: 기본 덱 내용. 언어 5개 × 레벨 A1~B2 × 덱 4개, 30개씩
+- `topic`: `daily`, `travel`, `work`, `media`. `general`(주제 없는 덱)과 `exam`은 2026-12-26에 지웠다.
+- `tags`: 표현에 붙일 기본 태그의 key. 주제와 상관없이 표현마다 정하고, 애매하면 비운다. 한 언어의 주제 덱끼리는 표현이 겹치지 않는다.
 
 `lang, level, topic, position`(PK), `expression, meaning, pos, kind, reading, grammar, sentences(6개), compose`
 - 일본어 `sentences`에는 `furigana`(빈칸 문장)와 첫 문장의 `furigana_full`(채운 문장)이 있다. `add_deck`이 문제의 `prompt.furigana`로 옮긴다.
 - `sentences[].translation_marks`는 번역에서 정답에 해당하는 자리다. `add_deck`이 빈칸 문제의 `prompt.translation_marks`로 옮긴다. json에는 번역 안에 `**`로 적는다.
 - 첫 문장은 저장한 문장 자리에, 나머지 5개는 새 문장 문제로 들어간다.
-- 앱은 직접 읽지 못하고 `list_topic_decks`, `add_deck`으로만 쓴다. `list_decks`는 옛 앱용이다.
+- 앱은 직접 읽지 못하고 `list_topic_decks`, `add_deck`으로만 쓴다.
 - 단어를 고칠 때는 `supabase/decks/`의 txt와 json을 고치고(기준은 `supabase/decks/GUIDE.md`) `build-decks.ts`로 새 마이그레이션을 만든다. 이미 추가한 사용자의 표현은 바뀌지 않는다.
 
 **quiz_sessions**
@@ -255,7 +272,10 @@ CHECK는 없다. 앱은 아는 키만 읽고, 성 표기는 `gender`만 본다.
 | `evaluate_level(user, lang)` | service_role | 적응형 레벨을 한 단계 조정한다. 수치는 `plan.md` §7에 있다. |
 | `create_capture_token(label)` | 앱 | 원문 토큰을 한 번만 돌려준다. |
 | `llm_budget_status()` | service_role | 오늘(서울 기준) 지출과 상한 |
-| `list_topic_decks(lang, level)`, `list_decks(lang)`, `add_deck(lang, level, topics?, skip_owned?)` | 앱 | 기본 덱 목록과 추가. topics가 없으면 `general`, 있으면 고른 주제를 고정 순서로 번갈아 30개. 하나라도 없는 주제면 `deck_not_found`. 이미 있는 표현은 건너뛰고 채우지 않는다. `skip_owned`가 true면(기본 덱 화면) 아직 없는 표현으로만 30개까지 채운다. 카드는 하루 10개씩 나오게 `due`를 나눈다. |
+| `list_topic_decks(lang, level)`, `add_deck(lang, level, topics?, skip_owned?)` | 앱 | 기본 덱 목록과 추가. topics가 없으면 모든 주제를, 있으면 고른 주제를 고정 순서로 번갈아 30개. 하나라도 없는 주제면 `deck_not_found`. 이미 있는 표현은 건너뛰고 채우지 않는다. `skip_owned`가 true면(기본 덱 화면) 아직 없는 표현으로만 30개까지 채운다. 카드는 하루 10개씩 나오게 `due`를 나눈다. |
+| `save_tag(name, id?)` | 앱 (definer) | 태그를 만들거나(id 없음) 이름을 바꾼다. 오류는 `tag_exists`, `tag_limit`, `tag_name_invalid`, `tag_not_found` |
+| `set_expression_tags(expression, tag_ids)` | 앱 (definer) | 표현의 태그를 목록대로 맞춘다. AI보다 먼저 부르면 AI는 붙이지 않는다. |
+| `apply_auto_tags(user, items)` | service_role (새 문장 생성) | AI가 고른 기본 태그를 붙인다. `auto_tagged_at`이 null인 표현만 |
 | `log_install_events(install_id, events)` | 앱 (로그인 전에도) | 계정 전 로그를 `install_events`에 남긴다. 한 번에 20개, 설치마다 300행까지. 정해진 이름과 props 칸만 받는다. 로그인한 상태로 부르면 그 설치의 주인 없는 행에 user_id를 채운다. |
 | `auth_email_taken(email)` | service_role (`/link-email`) | 그 이메일을 쓰는 계정이 이미 있는지 |
 | `review_due(lang, limit)` | MCP (사용자 토큰) | 기한이 된 카드를 언어별로 준다. lang이 null이면 지금 언어다. 문제가 없는 카드도 주고, 언어별 기한 카드 수(`due_by_lang`)를 같이 준다. 채점이나 FSRS는 건드리지 않는다. `docs/mcp.md` |
@@ -269,7 +289,7 @@ RPC는 `user_id`를 인자로 받지 않고 부모 행에서 꺼내 쓴다. 앱�
 - anon은 `log_install_events` RPC 하나만 부를 수 있다(계정 전 로그 쓰기). 표는 읽지도 쓰지도 못한다. service_role(Edge Function)은 RLS를 우회한다.
 - authenticated(앱)
   - 읽기: 자기 행 전부. llm 테이블, app_settings, feedback은 제외한다.
-  - 쓰기: `profiles` update, `user_languages` 전부, `events` insert, `quiz_sessions` insert, `feedback(body, platform, app_version)` insert, 그리고 칸 단위 update인 `expressions(deleted_at)`, `senses(meaning, tip, deleted_at)`, `captures(reviewed_at, dismissed_at)`
+  - 쓰기: `profiles` update, `user_languages` 전부, `events` insert, `quiz_sessions` insert, `feedback(body, platform, app_version)` insert, 그리고 칸 단위 update인 `expressions(deleted_at)`, `senses(meaning, tip, deleted_at)`, `captures(reviewed_at, dismissed_at)`. `tags`는 내 태그 delete만
   - 나머지(카드, 채점, 뜻, 문맥, 문제, 후보 insert 등)는 Edge Function과 RPC로만 쓴다.
 - `admin` 스키마 view는 service_role만 읽는다. 클라우드는 대시보드 Exposed schemas에 `admin`을 추가해야 한다.
 - Storage `captures` 버킷은 비공개다. 경로의 첫 폴더가 user_id다.
@@ -295,7 +315,7 @@ RPC는 `user_id`를 인자로 받지 않고 부모 행에서 꺼내 쓴다. 앱�
 | `sense_deleted` | `sense_id` | 9-4 뜻 삭제 |
 | `resave_detected` | | H4 |
 | `quiz_completed` | `seen, composed, correct, first_today, solved_today, goal, goal_met` | H4 |
-| `deck_added` | `lang, level, topics, added` | 기본 덱 추가. topics가 `[]`면 주제 없는 덱 |
+| `deck_added` | `lang, level, topics, added` | 기본 덱 추가. topics가 `[]`면 고르지 않아서 모든 주제를 섞은 것(12/26 전에는 주제 없는 덱) |
 | `setting_changed` | `key, from, to` | 알림, 설정 |
 | `level_changed` | `lang, from, to, reason(auto·manual)` | 적응형 레벨 |
 

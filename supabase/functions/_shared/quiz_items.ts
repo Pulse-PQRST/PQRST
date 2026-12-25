@@ -3,12 +3,13 @@
 //   - 5개가 안 되는 뜻은 문제를 풀 때 /grade가 채운다 (전에 저장한 표현, 생성이 실패한 뜻)
 //   - 일본어는 같은 호출에서 요미가나도 받아 새 문장과 저장한 문장의 문제(prompt.furigana)에 붙인다
 //   - 번역에서 정답에 해당하는 자리도 같은 호출에서 받아 빈칸 문제(prompt.translation_marks)에 붙인다. 앱이 굵게 보여 준다
+//   - 새 표현이면 기본 태그도 같은 호출에서 받아 붙인다 (apply_auto_tags). 표현마다 한 번뿐이다
 //   언제 새 문장을 내는지는 DB가 정한다 (pick_quiz_item). 실패해도 a·b·d는 저장 때 이미 있다
 import type { SupabaseClient } from "@supabase/supabase-js";
 import type { CallClaude } from "./anthropic.ts";
 import { blankFurigana, type FuriganaPart } from "./furigana.ts";
 import { acceptedWithReading, hasHan } from "./text.ts";
-import * as qi from "./prompts/quiz_items_v5.ts";
+import * as qi from "./prompts/quiz_items_v6.ts";
 
 /** 뜻마다 갖고 있을 새 문장 수 */
 export const SENTENCES_PER_SENSE = 5;
@@ -17,6 +18,7 @@ const CHUNK = 4;
 
 export interface SenseForItems {
   sense_id: string;
+  expression_id: string;
   expression: string; // 기본형 우선
   meaning: string;
   reading: string | null;
@@ -32,6 +34,8 @@ export interface SenseForItems {
   need: number;
   /** 작문 문제가 하나도 없음 */
   needCompose: boolean;
+  /** 자동 태그를 아직 안 붙인 표현 */
+  needTags: boolean;
 }
 
 export interface AiItemRow {
@@ -46,6 +50,19 @@ export interface AiItemRow {
 export function savedSentence(contexts: { sentence: string | null; saved_at: string }[] | null): string | null {
   return (contexts ?? []).filter((c) => c.sentence)
     .sort((a, b) => Date.parse(b.saved_at) - Date.parse(a.saved_at))[0]?.sentence ?? null;
+}
+
+/** 표현마다 붙일 기본 태그. 뜻이 여럿이면 주제는 먼저 나온 하나만. AI가 답하지 않은 표현은 뺀다 */
+export function autoTags(senses: SenseForItems[], out: qi.QuizItemsOut[]): { expression_id: string; keys: string[] }[] {
+  const byExpression = new Map<string, string[]>();
+  for (const o of out) {
+    const s = senses[Number(o.key.slice(1))];
+    if (!s?.needTags || !o.tags) continue;
+    const all = [...(byExpression.get(s.expression_id) ?? []), ...o.tags];
+    const topic = all.find((k) => k !== "slang");
+    byExpression.set(s.expression_id, [...(topic ? [topic] : []), ...(all.includes("slang") ? ["slang"] : [])]);
+  }
+  return [...byExpression].map(([expression_id, keys]) => ({ expression_id, keys }));
 }
 
 /** LLM 출력 → quiz_items 행 */
@@ -97,7 +114,7 @@ export async function generateSentences(
   if (!senseIds.length) return;
   const { data, error } = await admin.from("senses")
     .select(
-      "id, meaning, reading, expressions(text, base_form, lang), contexts(sentence, saved_at), quiz_items(id, type, status, prompt, model_answer)",
+      "id, meaning, reading, expressions(id, text, base_form, lang, auto_tagged_at), contexts(sentence, saved_at), quiz_items(id, type, status, prompt, model_answer)",
     )
     .eq("user_id", userId).in("id", senseIds);
   if (error) throw error;
@@ -123,6 +140,7 @@ export async function generateSentences(
     const saved = lang === "ja" ? savedSentence(r.contexts) : null;
     senses.push({
       sense_id: r.id,
+      expression_id: r.expressions.id,
       expression: r.expressions.base_form ?? r.expressions.text,
       meaning: r.meaning,
       reading: r.reading ?? null,
@@ -136,6 +154,7 @@ export async function generateSentences(
       made: clozes.length,
       need,
       needCompose: !items.some((q) => q.type === "compose_ai"),
+      needTags: !r.expressions.auto_tagged_at,
     });
   }
   if (!senses.length) return;
@@ -158,6 +177,7 @@ export async function generateSentences(
       nativeLang: prof?.native_lang ?? "ko",
       level: ul?.level ?? prof?.level ?? "A1",
       compose: part.some((s) => s.needCompose),
+      tags: part.some((s) => s.needTags),
       senses: part.map((s, k) => ({
         key: `s${k}`,
         expression: s.expression,
@@ -184,6 +204,11 @@ export async function generateSentences(
     if (items.length) {
       const { error: e2 } = await admin.from("quiz_items").insert(items.map((r) => ({ ...r, user_id: userId })));
       if (e2) throw e2;
+    }
+    const tags = autoTags(part, out);
+    if (tags.length) {
+      const { error: e3 } = await admin.rpc("apply_auto_tags", { p_user_id: userId, p_items: tags });
+      if (e3) console.error(JSON.stringify({ fn: "auto_tags", error: e3.message }));
     }
     const readings = qi.cleanSaved(res.json, saved);
     for (const [k, s] of part.entries()) {

@@ -35,16 +35,16 @@ begin
 end $$;
 grant execute on all functions in schema pg_temp to authenticated, anon, service_role;
 
--- 실제 내용에 기대지 않게 가짜 언어로 만든다. A2에는 기본 덱만 있다
+-- 실제 내용에 기대지 않게 가짜 언어로 만든다. A2에는 여행 덱만 있다
 insert into public.deck_cards (lang, level, topic, position, expression, meaning, pos, kind, grammar, sentences, compose)
 select 'xx', 'A1', tp, i, tp || '-' || i, '뜻', 'noun', 'word',
        case when i = 0 then '{"article":"l''"}'::jsonb when i = 1 then '{"article":"la"}'::jsonb else '{}'::jsonb end,
        (select jsonb_agg(jsonb_build_object('sentence', 'a' || k || ' ___ b', 'answer', tp || '-' || i, 'accepted', jsonb_build_array(tp || '-' || i), 'translation', '번역')) from generate_series(1, 6) k),
        '{"prompt":"써 보세요","model_answer":"x"}'
-  from unnest(array['general','daily','travel','work','media','exam']) tp, generate_series(0, 29) i;
+  from unnest(array['daily','travel','work','media']) tp, generate_series(0, 29) i;
 insert into public.deck_cards (lang, level, topic, position, expression, meaning, pos, kind, grammar, sentences, compose)
-select 'xx', 'A2', 'general', position, 'a2-' || position, meaning, pos, kind, grammar, sentences, compose
-  from public.deck_cards where lang = 'xx' and topic = 'general';
+select 'xx', 'A2', 'travel', position, 'a2-' || position, meaning, pos, kind, grammar, sentences, compose
+  from public.deck_cards where lang = 'xx' and topic = 'travel';
 
 insert into auth.users (id) values ('aaaaaaaa-0000-0000-0000-000000000001');
 update public.profiles set target_lang = 'xx', quiz_size = 30 where id = 'aaaaaaaa-0000-0000-0000-000000000001';
@@ -58,11 +58,12 @@ select pg_temp.act_as('aaaaaaaa-0000-0000-0000-000000000001');
 
 -- ---------------- 나누는 수 ----------------
 select pg_temp.check('1 topic: 30', pg_temp.split('{travel}') = '{"travel":30,"n":30}');
-select pg_temp.check('2 topics: 15 15', pg_temp.split('{travel,exam}') = '{"travel":15,"exam":15,"n":30}');
+select pg_temp.check('2 topics: 15 15', pg_temp.split('{travel,media}') = '{"travel":15,"media":15,"n":30}');
 select pg_temp.check('3 topics: 10 10 10', pg_temp.split('{daily,work,media}') = '{"daily":10,"work":10,"media":10,"n":30}');
-select pg_temp.check('4 topics: 8 8 7 7, earlier topics first', pg_temp.split('{exam,media,travel,daily}') = '{"daily":8,"travel":8,"media":7,"exam":7,"n":30}');
-select pg_temp.check('5 topics: 6 each', pg_temp.split('{daily,travel,work,media,exam}') = '{"daily":6,"travel":6,"work":6,"media":6,"exam":6,"n":30}');
-select pg_temp.check('no topic: general', pg_temp.split(null) = '{"general":30,"n":30}' and pg_temp.split('{}') = '{"general":30,"n":30}');
+select pg_temp.check('4 topics: 8 8 7 7, earlier topics first', pg_temp.split('{media,work,travel,daily}') = '{"daily":8,"travel":8,"work":7,"media":7,"n":30}');
+select pg_temp.expect_fail('exam is gone', $$select public.add_deck('xx', 'A1', '{exam}')$$, 'deck_not_found');
+select pg_temp.expect_fail('general is gone', $$select public.add_deck('xx', 'A1', '{general}')$$, 'deck_not_found');
+select pg_temp.check('no topic: all 4 mixed', pg_temp.split(null) = '{"daily":8,"travel":8,"work":7,"media":7,"n":30}' and pg_temp.split('{}') = pg_temp.split(null));
 
 -- ---------------- 다시 부르기, 오류 ----------------
 select pg_temp.expect_fail('unknown topic', $$select public.add_deck('xx', 'A1', array['daily','nope'])$$, 'deck_not_found');
@@ -74,25 +75,21 @@ select pg_temp.check('same topics in another order, repeated: adds nothing', pub
 select pg_temp.check('today has both topics', (select count(*) = 10 and count(distinct split_part(e.text, '-', 1)) = 2
   from public.cards c join public.senses s on s.id = c.sense_id join public.expressions e on e.id = s.expression_id
  where e.lang = 'xx' and c.due <= now()));
-select pg_temp.check('topic list: general first, counts', (select
-    jsonb_path_query_array(l, '$[*].topic') = '["general","daily","travel","work","media","exam"]'
-    and jsonb_path_query_array(l, '$[*].have') = '[0,15,15,0,0,0]'
-    and jsonb_path_query_array(l, '$[*].total') = '[30,30,30,30,30,30]'
+select pg_temp.check('topic list: fixed order, counts', (select
+    jsonb_path_query_array(l, '$[*].topic') = '["daily","travel","work","media"]'
+    and jsonb_path_query_array(l, '$[*].have') = '[15,15,0,0]'
+    and jsonb_path_query_array(l, '$[*].total') = '[30,30,30,30]'
   from public.list_topic_decks('xx', 'A1') l));
 select pg_temp.check('rest of one topic', public.add_deck('xx', 'A1', '{daily}') = 15);
 
 -- ---------------- 기본 덱 화면: 이미 있는 표현은 빼고 30개까지 ----------------
 -- 지금 daily 30, travel 15
 select pg_temp.check('skip owned: travel 15 + work 15', public.add_deck('xx', 'A1', '{daily,travel,work}', true) = 30);
-select pg_temp.check('skip owned: alternates the topics that are left', (select jsonb_path_query_array(l, '$[*].have') = '[0,30,30,15,0,0]'
+select pg_temp.check('skip owned: alternates the topics that are left', (select jsonb_path_query_array(l, '$[*].have') = '[30,30,15,0]'
   from public.list_topic_decks('xx', 'A1') l));
 select pg_temp.check('skip owned: fewer than 30 left', public.add_deck('xx', 'A1', '{daily,travel,work}', true) = 15);
 select pg_temp.check('skip owned: nothing left', public.add_deck('xx', 'A1', '{daily,travel,work}', true) = 0);
 
--- ---------------- 옛 앱 ----------------
-select pg_temp.check('list_decks counts general only', public.list_decks('xx') =
-  '[{"level":"A1","total":30,"have":0,"preview":["general-0","general-1","general-2","general-3"]},{"level":"A2","total":30,"have":0,"preview":["a2-0","a2-1","a2-2","a2-3"]}]');
-select pg_temp.check('two named arguments still work', public.add_deck(p_lang => 'xx', p_level => 'A2') = 30);
 reset role;
 
 select pg_temp.check('article: l'' joins, la keeps the space', (select array_agg(q.prompt ->> 'front' order by e.text)
@@ -106,7 +103,7 @@ update public.deck_cards set sentences = jsonb_set(jsonb_set(sentences, '{0,furi
  where lang = 'xx' and level = 'A2' and position = 0;
 set local role authenticated;
 select pg_temp.act_as('aaaaaaaa-0000-0000-0000-000000000001');
-select pg_temp.check('add the deck with furigana', public.add_deck('xx', 'A2') = 30);
+select pg_temp.check('add the deck with furigana', public.add_deck('xx', 'A2', '{travel}') = 30);
 reset role;
 select pg_temp.check('furigana goes to the flashcard and the saved cloze only', (select jsonb_object_agg(q.type, q.prompt -> 'furigana' -> 1 ->> 'text')
     from public.quiz_items q where q.prompt ? 'furigana') = '{"flashcard":"x","cloze_saved":"___"}');
@@ -117,14 +114,14 @@ update public.deck_cards set sentences = jsonb_set(jsonb_set(sentences, '{0,tran
  where lang = 'xx' and level = 'A2' and position = 0;
 set local role authenticated;
 select pg_temp.act_as('aaaaaaaa-0000-0000-0000-000000000001');
-select pg_temp.check('add the deck with translation marks', public.add_deck('xx', 'A2') = 30);
+select pg_temp.check('add the deck with translation marks', public.add_deck('xx', 'A2', '{travel}') = 30);
 reset role;
 select pg_temp.check('each cloze keeps the marks of its own sentence', (select jsonb_object_agg(q.prompt ->> 'sentence', q.prompt -> 'translation_marks')
     from public.quiz_items q where q.prompt ? 'translation_marks') = '{"a1 ___ b":[[0,1]],"a3 ___ b":[[0,2]]}');
 select pg_temp.check('event keeps the topics in fixed order', (select count(*) from public.events
    where name = 'deck_added' and props ->> 'level' = 'A1' and props -> 'topics' = '["daily","travel"]') = 2);
-select pg_temp.check('event for general has no topics', (select props -> 'topics' from public.events
-   where name = 'deck_added' and props ->> 'level' = 'A2' order by id desc limit 1) = '[]');
+select pg_temp.check('event keeps [] when no topic was picked', exists (select 1 from public.events
+   where name = 'deck_added' and props ->> 'level' = 'A1' and props -> 'topics' = '[]'));
 \o
 \echo 'v9 deck topics ok'
 rollback;

@@ -13,6 +13,7 @@ import { EmailPasswordForm } from '@/components/EmailLink';
 import { FeedbackSheet } from '@/components/FeedbackSheet';
 import { DailyCountSlider, QuietSheet } from '@/components/NotificationSheets';
 import { QuizSizeSlider } from '@/components/StepSlider';
+import { TagManager } from '@/components/Tags';
 import { Button, Checkbox, Chip, ErrorText, Icon, ListItem, Radio, Sheet, T, Toggle, TopBar, useColors } from '@/components/ui';
 import { t } from '@/i18n';
 import { deleteAccount } from '@/lib/account';
@@ -33,7 +34,7 @@ import {
 } from '@/lib/profile';
 import { useSession } from '@/lib/session';
 
-type SheetKind = 'account' | 'langs' | 'level' | 'quiet' | 'appLang' | 'feedback' | null;
+type SheetKind = 'account' | 'langs' | 'level' | 'quiet' | 'appLang' | 'feedback' | 'tags' | null;
 
 /** 기기 알림이 꺼져 있을 때 — 플랫폼마다 설정 앱 이름 */
 const OS_OFF = Platform.OS === 'android' ? t.settings.notifications.osOffAndroid : t.settings.notifications.osOffIos;
@@ -198,6 +199,7 @@ export default function Settings() {
               setSheet('level');
             }}
           />
+          <Row title={t.tags.manage} sub={t.tags.manageSub} onPress={() => setSheet('tags')} />
         </Group>
 
         {/* 웹은 로컬 알림 없음 */}
@@ -266,6 +268,8 @@ export default function Settings() {
         {removeError && <ErrorText>{t.settings.account.removeFailed}</ErrorText>}
         <Button title={t.settings.account.remove} kind="danger" loading={removing} disabled={linking} onPress={removeAccount} />
       </Sheet>
+
+      <TagManager visible={sheet === 'tags'} onClose={() => setSheet(null)} />
 
       <FeedbackSheet visible={sheet === 'feedback'} onClose={() => setSheet(null)} />
 

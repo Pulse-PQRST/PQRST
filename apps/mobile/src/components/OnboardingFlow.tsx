@@ -191,7 +191,7 @@ export function OnboardingFlow({
                       {TOPICS.map((topic) => (
                         <Chip
                           key={topic}
-                          label={t.decks.topics[topic]}
+                          label={t.tags.names[topic]}
                           selected={picked.includes(topic)}
                           onPress={() => toggleTopic(lang, topic)}
                         />

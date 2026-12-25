@@ -52,9 +52,9 @@ export default function Decks() {
   const toggleTopic = (topic: Topic) =>
     setTopics((x) => (x.includes(topic) ? x.filter((y) => y !== topic) : [...x, topic]));
 
-  // 고른 덱(없으면 general)에서 아직 없는 표현 수
+  // 고른 덱(없으면 모든 덱)에서 아직 없는 표현 수
   const left = decks
-    ?.filter((d) => (topics.length ? topics.some((x) => x === d.topic) : d.topic === 'general'))
+    ?.filter((d) => !topics.length || topics.includes(d.topic))
     .reduce((n, d) => n + d.total - d.have, 0);
   const allAdded = left === 0;
   const note = topics.length
@@ -98,7 +98,7 @@ export default function Decks() {
           {TOPICS.map((topic) => (
             <Chip
               key={topic}
-              label={t.decks.topics[topic]}
+              label={t.tags.names[topic]}
               selected={topics.includes(topic)}
               onPress={adding ? undefined : () => toggleTopic(topic)}
             />

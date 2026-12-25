@@ -3,9 +3,9 @@
 //     words <언어>              표현만 검사 (개수, 품사 섞기, 주제끼리 중복, 읽기, 성)
 //     check [언어] [덱]         표현과 예문을 모두 검사. 문제가 있으면 종료 코드 1
 //     sql <언어> <출력 파일>    마이그레이션 만들기. 검사를 통과해야 쓴다
-//   파일: 주제 없는 덱은 decks/<언어>.txt·json, 주제 덱은 decks/<언어>/<주제>.txt·json
+//   파일: decks/<언어>/<주제>.txt·json
 //   txt 한 줄: 품사|표현|뜻|(ja·zh 읽기, es·fr 명사 성)|(ja 활용, fr 관사를 직접 정할 때)
-//   json: [{level, expression, sentences: 6개, compose}]. 뜻과 품사는 txt에서 읽는다
+//   json: [{level, expression, tags, sentences: 6개, compose}]. 뜻과 품사는 txt에서 읽는다
 //   ja 요미가나: <덱>.readings.json = {"난이도|표현": 문장 6개의 [[낱말, 읽기], …]}. 빈칸을 채운 문장의 한자 낱말을 모두 적는다
 //   translation 안의 **는 정답에 해당하는 자리다: "부산 가는 **표**가 필요해요." 위치만 translation_marks로 넣는다
 //   표현마다 문장 6개: 첫 문장은 '저장한 문장' 자리, 나머지 5개는 익숙해진 뒤 나오는 새 문장
@@ -14,10 +14,12 @@ import { fileURLToPath } from "node:url";
 import { annotate, blankFurigana } from "../functions/_shared/furigana.ts";
 import { parseMarks } from "../functions/_shared/marks.ts";
 import { acceptedWithReading, hasHan, looseKey, normalizeExpression } from "../functions/_shared/text.ts";
-import * as qi from "../functions/_shared/prompts/quiz_items_v5.ts";
+import * as qi from "../functions/_shared/prompts/quiz_items_v6.ts";
 
 const LANGS = ["en", "es", "fr", "ja", "zh"];
-const TOPICS = ["daily", "travel", "work", "media", "exam"];
+const TOPICS = ["daily", "travel", "work", "media"];
+/** 표현에 붙일 수 있는 기본 태그. 덱 주제와 상관없이 표현마다 정하고, 대부분은 비운다 */
+const TAGS = [...TOPICS, "news", "slang"];
 const LEVELS = ["A1", "A2", "B1", "B2"];
 const SENTENCES = 6;
 const DIR = fileURLToPath(new URL("../decks/", import.meta.url));
@@ -44,11 +46,12 @@ interface Word {
   grammar: Record<string, string>;
 }
 interface Card extends Word {
+  tags: string[];
   sentences: qi.Cloze[];
   compose: { prompt: string; model_answer: string };
 }
 
-const path = (lang: string, topic: string) => `${DIR}${topic === "general" ? lang : `${lang}/${topic}`}`;
+const path = (lang: string, topic: string) => `${DIR}${lang}/${topic}`;
 
 /** 프랑스어 관사: 모음과 묵음 h 앞은 l'. 유음 h(le héros)는 txt에 직접 적는다 */
 function frenchArticle(expression: string, gender: string): string {
@@ -141,12 +144,12 @@ function readReadings(topic: string): Record<string, [string, string][][]> {
 
 /** txt의 순서·뜻에 json의 문장을 붙인다. 문장이 없는 표현은 빈 채로 */
 function cards(lang: string, topic: string): Card[] {
-  const json: Pick<Card, "level" | "expression" | "sentences" | "compose">[] = JSON.parse(
+  const json: Pick<Card, "level" | "expression" | "tags" | "sentences" | "compose">[] = JSON.parse(
     Deno.readTextFileSync(`${path(lang, topic)}.json`),
   );
   const readings = lang === "ja" ? readReadings(topic) : {};
   const have = new Map(json.map((c) => [id(c), c]));
-  const none = { sentences: [], compose: { prompt: "", model_answer: "" } };
+  const none = { tags: [], sentences: [], compose: { prompt: "", model_answer: "" } };
   return parse(lang, topic).map((w) => {
     const c = have.get(id(w)) ?? none;
     const sentences = c.sentences.map((raw, i) => {
@@ -158,7 +161,7 @@ function cards(lang: string, topic: string): Card[] {
       const furigana = annotate(qi.filled(s), words.map(([text, reading]) => ({ text, reading })));
       return { ...s, furigana: furigana ?? [{ text: qi.filled(s) }] };
     });
-    return { ...w, sentences, compose: c.compose };
+    return { ...w, tags: c.tags, sentences, compose: c.compose };
   });
 }
 
@@ -176,10 +179,8 @@ function wordProblems(words: Word[], seen: Map<string, string>): string[] {
     if (deck.length - single < 5) out.push(`${name}: 어구·숙어 ${deck.length - single}개 (5개 이상)`);
     // 주제를 여러 개 고르면 앞쪽만 뽑히니 앞 6개에 품사를 섞는다
     const head = deck.slice(0, 6);
-    if (topic !== "general") {
-      if (head.filter((w) => w.pos === "noun").length > 3) out.push(`${name}: 앞 6개에 명사가 3개를 넘음`);
-      if (!head.some((w) => w.kind !== "word")) out.push(`${name}: 앞 6개에 어구·숙어가 없음`);
-    }
+    if (head.filter((w) => w.pos === "noun").length > 3) out.push(`${name}: 앞 6개에 명사가 3개를 넘음`);
+    if (!head.some((w) => w.kind !== "word")) out.push(`${name}: 앞 6개에 어구·숙어가 없음`);
   }
   for (const w of words) {
     const key = normalizeExpression(w.expression);
@@ -198,7 +199,7 @@ function wordProblems(words: Word[], seen: Map<string, string>): string[] {
 const MAX_WORDS: Record<string, number> = { A1: 9, A2: 14, B1: 18, B2: 22 };
 const MAX_CHARS: Record<string, number> = { A1: 18, A2: 28, B1: 38, B2: 48 };
 
-/** 길이와 관사 — GUIDE.md §2의 기준보다 조금 넉넉하게 본다. 기준이 생기기 전에 만든 덱에는 쓰지 않는다 */
+/** 길이와 관사 — GUIDE.md §2의 기준보다 조금 넉넉하게 본다 */
 function styleProblem(c: Card, s: { sentence: string; answer: string; accepted_answers: string[] }): string | null {
   const full = s.sentence.replace("___", s.answer);
   const long = c.lang === "ja" || c.lang === "zh"
@@ -222,13 +223,21 @@ function cardProblems(all: Card[]): string[] {
       out.push(`${at}: 같은 문장`);
     }
     if (!c.compose?.prompt || !c.compose?.model_answer) out.push(`${at}: 작문 문제 없음`);
+    if (/써 ?보세요|넣어 한/.test(c.compose?.prompt ?? "")) out.push(`${at}: 작문 문제는 상황만 적는다`);
+    // 주제는 하나까지, 슬랭은 따로
+    if (
+      !Array.isArray(c.tags) || c.tags.some((x) => !TAGS.includes(x)) || c.tags.filter((x) => x !== "slang").length > 1
+    ) {
+      out.push(`${at}: 태그가 이상함 ${JSON.stringify(c.tags)}`);
+    }
     for (const s of c.sentences) {
-      // 아직 만들지 않은 덱은 넘어가고, 만든 것은 한자를 빠짐없이 덮어야 한다 (sql은 모두 있어야 함)
-      const missed = s.furigana?.filter((x) => !x.reading && hasHan(x.text)).map((x) => x.text);
-      if (missed?.length) out.push(`${at}: 읽기 없는 한자 ${missed.join(" ")} — ${qi.filled(s)}`);
-      const p = s.sentence.split("___").length !== 2
-        ? "빈칸이 하나가 아님"
-        : problem(c, s) ?? (c.topic === "general" && c.lang !== "fr" ? null : styleProblem(c, s));
+      if (!s.translation_marks) out.push(`${at}: 번역에 ** 표시 없음 — ${s.translation}`);
+      // 한자를 빠짐없이 덮어야 한다
+      const missed = c.lang === "ja"
+        ? (s.furigana ?? [{ text: qi.filled(s) }]).filter((x) => !x.reading && hasHan(x.text))
+        : [];
+      if (missed.length) out.push(`${at}: 읽기 없는 한자 ${missed.map((x) => x.text).join(" ")} — ${qi.filled(s)}`);
+      const p = s.sentence.split("___").length !== 2 ? "빈칸이 하나가 아님" : problem(c, s) ?? styleProblem(c, s);
       if (p) out.push(`${at}: ${p} — ${s.sentence} [${s.answer}]`);
     }
   }
@@ -241,7 +250,7 @@ function report(problems: string[]) {
   if (problems.length) Deno.exit(1);
 }
 
-/** 주제 덱끼리만 중복을 막는다. general과는 겹쳐도 된다 */
+/** 한 언어의 주제 덱끼리 표현이 겹치면 안 된다 */
 function words(lang: string): string[] {
   const seen = new Map<string, string>();
   return TOPICS.flatMap((topic) => wordProblems(parse(lang, topic), seen));
@@ -252,7 +261,7 @@ function check(langs: string[], decks: string[]): string[] {
     const seen = new Map<string, string>();
     return decks.flatMap((topic) => {
       const all = cards(lang, topic);
-      return [...wordProblems(all, topic === "general" ? new Map() : seen), ...cardProblems(all)];
+      return [...wordProblems(all, seen), ...cardProblems(all)];
     });
   });
 }
@@ -267,22 +276,10 @@ function furiganaColumns(s: qi.Cloze, i: number) {
 /** 프랑스어 문장부호 앞의 공백은 줄이 바뀌지 않는 공백으로 (? 하나만 다음 줄로 넘어가지 않게) */
 const frenchSpaces = (s: string) => s.replace(/ ([?!:;»])/g, "\u00a0$1").replace(/« /g, "«\u00a0");
 
-/** general은 en·es·zh가 20261222130100에 이미 있어서 빼고, fr과 ja(요미가나를 붙여 다시)는 같이 넣는다 */
 function sql(lang: string, out: string) {
-  const decks = lang === "fr" || lang === "ja" ? ["general", ...TOPICS] : TOPICS;
-  const bad = check([lang], decks);
-  if (lang === "ja") {
-    for (const topic of decks) {
-      const none = cards(lang, topic).flatMap((c) => c.sentences).filter((s) => !s.furigana).length;
-      if (none) bad.push(`ja/${topic}: 요미가나 없는 문장 ${none}개`);
-    }
-  }
-  for (const topic of decks) {
-    const none = cards(lang, topic).flatMap((c) => c.sentences).filter((s) => !s.translation_marks).length;
-    if (none) bad.push(`${lang}/${topic}: 번역에 ** 표시가 없는 문장 ${none}개`);
-  }
+  const bad = check([lang], TOPICS);
   if (bad.length) return report(bad);
-  const rows = decks.flatMap((topic) => cards(lang, topic)).map((c) => ({
+  const rows = TOPICS.flatMap((topic) => cards(lang, topic)).map((c) => ({
     lang: c.lang,
     level: c.level,
     topic: c.topic,
@@ -304,21 +301,22 @@ function sql(lang: string, out: string) {
       ...furiganaColumns(s, i),
     })),
     compose: c.compose,
+    tags: c.tags,
   }));
   const lines = rows.map((r) => JSON.stringify(r)).join(",\n");
   if (lines.includes("$deck$")) throw new Error("$deck$");
   Deno.writeTextFileSync(
     out,
     `-- 주제별 덱 내용 (${lang}, ${rows.length}개). supabase/scripts/build-decks.ts가 supabase/decks에서 만든 파일이라 손으로 고치지 않는다
-insert into public.deck_cards (lang, level, topic, position, expression, meaning, pos, kind, reading, grammar, sentences, compose)
-select lang, level, topic, position, expression, meaning, pos, kind, reading, grammar, sentences, compose
+insert into public.deck_cards (lang, level, topic, position, expression, meaning, pos, kind, reading, grammar, sentences, compose, tags)
+select lang, level, topic, position, expression, meaning, pos, kind, reading, grammar, sentences, compose, tags
   from jsonb_to_recordset($deck$[
 ${lines}
 ]$deck$::jsonb) as x(lang text, level text, topic text, position smallint, expression text, meaning text, pos text, kind text,
-                     reading text, grammar jsonb, sentences jsonb, compose jsonb)
+                     reading text, grammar jsonb, sentences jsonb, compose jsonb, tags text[])
 on conflict (lang, level, topic, position) do update set
   expression = excluded.expression, meaning = excluded.meaning, pos = excluded.pos, kind = excluded.kind,
-  reading = excluded.reading, grammar = excluded.grammar, sentences = excluded.sentences, compose = excluded.compose;
+  reading = excluded.reading, grammar = excluded.grammar, sentences = excluded.sentences, compose = excluded.compose, tags = excluded.tags;
 `,
   );
   console.log(`${out} ${rows.length}개`);
@@ -326,6 +324,6 @@ on conflict (lang, level, topic, position) do update set
 
 const [cmd, lang, arg] = Deno.args;
 if (cmd === "words" && lang) report(words(lang));
-else if (cmd === "check") report(check(lang ? [lang] : LANGS, arg ? [arg] : ["general", ...TOPICS]));
+else if (cmd === "check") report(check(lang ? [lang] : LANGS, arg ? [arg] : TOPICS));
 else if (cmd === "sql" && lang && arg) sql(lang, arg);
 else console.log("words <언어> | check [언어] [덱] | sql <언어> <파일>");

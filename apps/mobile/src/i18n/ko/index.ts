@@ -15,6 +15,7 @@ import { review } from './review.ts';
 import { settings } from './settings.ts';
 import { share } from './share.ts';
 import { tabs } from './tabs.ts';
+import { tags } from './tags.ts';
 import { time } from './time.ts';
 
 export const ko = {
@@ -35,4 +36,5 @@ export const ko = {
   capture,
   expression,
   decks,
+  tags,
 };

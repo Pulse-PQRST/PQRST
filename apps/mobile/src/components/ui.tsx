@@ -509,29 +509,32 @@ export function Card({
   return <View style={[styles.card, look, style]}>{children}</View>;
 }
 
-/** WF/Chip — 높이 32 pill. selected면 검정 채움 */
+/** WF/Chip — 높이 32 pill. selected면 검정 채움. tone add는 '+ 태그'처럼 더하는 자리라 옅게 */
 export function Chip({
   label,
   selected,
   onPress,
   tone = 'default',
   right,
+  accessibilityLabel,
 }: {
   label: string;
   selected?: boolean;
   onPress?: () => void;
-  tone?: 'default' | 'error';
+  tone?: 'default' | 'error' | 'add';
   right?: ReactNode;
+  accessibilityLabel?: string;
 }) {
   const c = useColors();
-  const border = tone === 'error' ? c.error : selected ? c.inverse : c.hint;
-  const color = tone === 'error' ? c.error : selected ? c.inverseText : c.text;
+  const border = tone === 'error' ? c.error : tone === 'add' ? c.line : selected ? c.inverse : c.hint;
+  const color = tone === 'error' ? c.error : tone === 'add' ? c.sub : selected ? c.inverseText : c.text;
   return (
     <Pressable
       onPress={onPress}
       disabled={!onPress}
       accessibilityRole={onPress ? 'button' : undefined}
       accessibilityState={selected === undefined ? undefined : { selected }}
+      accessibilityLabel={accessibilityLabel}
       style={[styles.chip, { borderColor: border, backgroundColor: selected ? c.inverse : c.bg }]}
     >
       <Text style={{ fontSize: 13, fontWeight: '500', color }}>{label}</Text>
