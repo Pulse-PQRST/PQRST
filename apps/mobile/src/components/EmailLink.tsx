@@ -45,6 +45,8 @@ export function EmailPasswordForm({
   onDone,
   afterCreate,
   onBusy,
+  initialEmail = '',
+  onLogin,
 }: {
   mode: Mode;
   onDone: (email: string) => void;
@@ -52,9 +54,12 @@ export function EmailPasswordForm({
   afterCreate?: (userId: string) => Promise<string | null>;
   /** 처리 중에 화면의 다른 버튼을 막을 때 */
   onBusy?: (busy: boolean) => void;
+  initialEmail?: string;
+  /** signup에서 이미 있는 이메일일 때 [로그인하기]. 적은 이메일을 넘긴다 */
+  onLogin?: (email: string) => void;
 }) {
   const { signUp } = useSessionState();
-  const [email, setEmail] = useState('');
+  const [email, setEmail] = useState(initialEmail);
   const [password, setPassword] = useState('');
   const [busy, setBusyState] = useState(false);
   const setBusy = (b: boolean) => {
@@ -62,6 +67,8 @@ export function EmailPasswordForm({
     onBusy?.(b);
   };
   const [error, setError] = useState<string | null>(null);
+  /** 이미 있어서 가입하지 못한 이메일 */
+  const [taken, setTaken] = useState<string | null>(null);
   // ID 형식 안내는 칸을 벗어난 뒤부터 — 치는 도중에 빨간 글씨가 뜨지 않게
   const [idTouched, setIdTouched] = useState(false);
   const e = email.trim().toLowerCase();
@@ -76,12 +83,17 @@ export function EmailPasswordForm({
     if (isNew && password.length < PASSWORD_MIN) return setError(t.settings.email.invalidPassword(PASSWORD_MIN));
     setBusy(true);
     setError(null);
+    setTaken(null);
     if (mode === 'signup') {
       const err = await signUp(e, password, afterCreate);
       logInstall({ name: 'account_submit', mode, result: err?.code ?? 'ok' });
       setBusy(false);
       if (err?.code === 'relogin') return setError(t.settings.email.signUpRelogin);
       if (err?.code === 'save_failed') return setError(t.onboarding.startFailed(err.detail ?? ''));
+      if (err?.code === 'email_taken' && onLogin) {
+        setTaken(e);
+        return setError(t.settings.email.emailTakenLogin);
+      }
       if (err) return setError(LINK_ERRORS[err.code] ?? t.settings.email.signUpFailed);
       // 성공하면 세션이 'ready'가 되어 루트가 탭으로 바꾼다
       return onDone(e);
@@ -138,6 +150,9 @@ export function EmailPasswordForm({
         onSubmitEditing={submit}
       />
       {error && <ErrorText>{error}</ErrorText>}
+      {taken && taken === e && onLogin && (
+        <Button title={t.settings.email.goLogin} kind="secondary" disabled={busy} onPress={() => onLogin(taken)} />
+      )}
       <Button title={title} loading={busy} disabled={!valid} onPress={submit} />
     </View>
   );

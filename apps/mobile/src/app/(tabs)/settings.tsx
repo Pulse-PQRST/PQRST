@@ -116,6 +116,13 @@ export default function Settings() {
     setError(await saveLanguages(next.map((lang) => ({ lang }))));
   };
 
+  /** 빼면 그 언어의 난이도 설정이 지워진다 → 확인 */
+  const removeLang = async (code: string) => {
+    const s = t.settings.learning;
+    const ok = await ask(s.removeLangTitle(languageOf(code)?.label ?? code), s.removeLangBody, s.removeLang, { destructive: true });
+    if (ok) setLangs(langs.filter((x) => x !== code));
+  };
+
   const pickLevel = async (lang: string, code: string) => {
     const unknown = code === LEVEL_UNKNOWN.code;
     const before = languages.find((l) => l.lang === lang);
@@ -359,7 +366,7 @@ export default function Settings() {
                   sub={l?.native}
                   selected
                   divider={i < langs.length - 1 || unpicked.length > 0}
-                  onPress={last ? undefined : () => setLangs(langs.filter((x) => x !== code))}
+                  onPress={last ? undefined : () => removeLang(code)}
                   right={<Checkbox checked />}
                 />
               );
@@ -473,6 +480,7 @@ function Row({
     <Pressable
       onPress={onPress}
       disabled={!onPress}
+      accessible={!!onPress} // 누를 수 없는 줄이 하나로 묶이면 VoiceOver가 안의 스위치를 못 누른다
       accessibilityRole={onPress ? 'button' : undefined}
       style={({ pressed }) => [
         styles.row,

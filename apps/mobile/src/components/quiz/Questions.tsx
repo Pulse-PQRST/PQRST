@@ -6,7 +6,7 @@
 //   작문: 저장한 문장의 번역(d)이나 상황(e)과 뜻을 보고 쓴다. 써야 할 표현은 힌트를 열어야 나온다
 //     제출하면 AI 채점을 기다리지 않고 '다음'. 채점 결과는 결과 화면에 붙는다
 import { useRef, useState } from 'react';
-import { Pressable, type StyleProp, StyleSheet, Text, type TextStyle, View } from 'react-native';
+import { Pressable, ScrollView, type StyleProp, StyleSheet, Text, type TextStyle, View } from 'react-native';
 
 import { highlightStyle, Marked } from '@/components/Marked';
 import { Button, Card, ErrorText, Icon, Input, Page, T, Toggle, useColors } from '@/components/ui';
@@ -85,7 +85,8 @@ function Flashcard({ item, reps, sessionId, top, onNext, onLock }: QProps) {
       }
     >
       <Card style={styles.quizCard}>
-        <View style={styles.quizCardBody}>
+        {/* 뜻이나 예문이 길면 카드 안에서 스크롤 (버튼을 덮지 않게) */}
+        <ScrollView style={styles.quizCardScroll} contentContainerStyle={styles.quizCardBody}>
           {!flipped ? (
             <>
               <T v="meta">{t.quiz.flashcard.round(reps + 1)}</T>
@@ -128,7 +129,7 @@ function Flashcard({ item, reps, sessionId, top, onNext, onLock }: QProps) {
               {item.tip && <T v="caption">{item.tip}</T>}
             </>
           )}
-        </View>
+        </ScrollView>
         {/* 앞뒤 모두 카드 맨 아래 같은 자리 */}
         <FuriganaToggle furigana={furigana} />
       </Card>
@@ -440,7 +441,8 @@ const styles = StyleSheet.create({
   hintButton: { minHeight: 20, flexDirection: 'row', alignItems: 'center', alignSelf: 'flex-start', gap: 4 },
   gradeRow: { flexDirection: 'row', alignItems: 'center', gap: 8 },
   quizCard: { flex: 1, alignItems: 'center', justifyContent: 'center', gap: 16, padding: 24, marginBottom: 8 },
-  quizCardBody: { flex: 1, alignSelf: 'stretch', alignItems: 'center', justifyContent: 'center', gap: 16 },
+  quizCardScroll: { flex: 1, alignSelf: 'stretch' },
+  quizCardBody: { flexGrow: 1, alignItems: 'center', justifyContent: 'center', gap: 16 },
   rateRow: { flexDirection: 'row', gap: 8 },
   ruby: { flexDirection: 'row', flexWrap: 'wrap', rowGap: 4 },
   rubyReading: { fontSize: 10, lineHeight: 12 },

@@ -49,6 +49,10 @@ export const settings = {
     /** '하루 문제 개수' 아래 */
     quizSizeSub: '오늘 이만큼 풀면 연속학습이 이어져요',
     langs: '학습 언어',
+    /** 학습 언어 빼기 확인. 언어 이름은 모두 '어'로 끝난다 */
+    removeLangTitle: (label: string) => `${label}를 뺄까요?`,
+    removeLangBody: '저장한 표현은 그대로 남아요.\n난이도 설정은 지워져서, 다시 추가하면 새로 정해야 해요.',
+    removeLang: '빼기',
     langsHint: '1개 이상 골라 주세요. ≡를 끌어 순서를 바꿀 수 있어요',
     level: '난이도',
     /** '영어 중급' */
@@ -137,6 +141,9 @@ export const settings = {
     invalidId: 'ID는 이메일 주소 형식(예: example@domain.com)으로\n입력해 주세요.',
     /** 서버 오류 코드별 (link-email) */
     emailTaken: '이미 사용 중인 ID예요.\n기존 계정을 사용하려면 처음 화면에서 로그인해 주세요.',
+    /** 회원가입에서 — 아래에 [로그인하기] */
+    emailTakenLogin: '이미 가입한 ID예요. 로그인해 주세요.',
+    goLogin: '로그인하기',
     alreadyLinked: '이미 이메일이 연동된 계정이에요.',
     invalidPassword: (min: number) => `PW는 ${min}자 이상으로 정해 주세요.`,
     linkFailed: '연동하지 못했어요. 잠시 뒤 다시 시도해 주세요.',

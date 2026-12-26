@@ -40,6 +40,14 @@ export default ({ config }: ConfigContext): ExpoConfig => ({
     predictiveBackGestureEnabled: false,
     // 구글 백업이 로그인 세션까지 되살리지 않게 — 새로 설치하면 로그인 안 한 상태로 시작
     allowBackup: false,
+    // 라이브러리가 넣지만 안 쓰는 권한은 뺀다. 저장소: 사진은 시스템 선택창과 공유로만 받는다
+    blockedPermissions: [
+      'android.permission.READ_EXTERNAL_STORAGE',
+      'android.permission.WRITE_EXTERNAL_STORAGE',
+      'android.permission.POST_PROMOTED_NOTIFICATIONS',
+      // 개발 앱에서만 쓴다 (React Native 오류 창, 같은 와이파이의 Metro 연결)
+      ...(isProd ? ['android.permission.SYSTEM_ALERT_WINDOW', 'android.permission.ACCESS_LOCAL_NETWORK'] : []),
+    ],
   },
   plugins: [
     'expo-router',

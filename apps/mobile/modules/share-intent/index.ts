@@ -3,8 +3,11 @@
 import { type NativeModule, requireOptionalNativeModule } from 'expo';
 
 export type SharePayload =
-  | { kind: 'text'; text: string; via: 'send' | 'process_text' }
-  | { kind: 'image'; uri: string; mimeType: string | null; via: 'send' };
+  /** truncated: 너무 길어 앞부분만 받았는지. 다시 빌드하지 않은 옛 앱에는 없다 */
+  | { kind: 'text'; text: string; via: 'send' | 'process_text'; truncated?: boolean }
+  | { kind: 'image'; uri: string; mimeType: string | null; via: 'send' }
+  /** 사진을 받지 못함 — 50MB 초과, 또는 읽을 수 없음 */
+  | { kind: 'error'; code: 'image_too_large' | 'image_unreadable'; via: 'send' };
 
 type ShareIntentEvents = { onShare: (payload: SharePayload) => void };
 

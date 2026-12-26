@@ -40,6 +40,8 @@ export const capture = {
   /** 자동 저장됨 (Outcomes.AlreadySaved) */
   autoSaved: {
     title: '자동 저장된 표현',
+    /** 추천하지 않아 저장하지 않은 후보 위 */
+    more: '더 저장할 표현이 있나요?',
   },
 
   /** 분석 실패·멈춤 (Outcomes.Failed) */

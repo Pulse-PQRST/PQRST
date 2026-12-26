@@ -1,5 +1,6 @@
 // 5-2 표현 고르기 · 5-3 뜻 펼치기 · 뜻 고치기 시트
 //   후보 행(왼쪽 체크, 오른쪽 CEFR) · 다의어는 눌러서 펼침, 문맥 뜻만 기본 체크 · '쉬운 단어 가리기' · '+ 직접 입력'(ManualSheet)
+//   자동 저장된 것이 있으면 위에 보여 주고, 남은 후보는 골라도 되고 [확인]만 눌러도 된다
 //   체크한 표현 아래에 제안한 태그 — 누르면 고치는 시트. 이미 저장한 표현인지는 검토에서 알려 주지 않는다 (잊었는지 스스로 판단하게)
 import { type ReactNode, useState } from 'react';
 import { Pressable, StyleSheet, View } from 'react-native';
@@ -22,8 +23,12 @@ import { type Draft, POS_KO, toDraft, toSelection, manualDraft, type CloseFn, us
 export function Picker({ capture, top, onClose }: { capture: Capture; top: ReactNode; onClose: CloseFn }) {
   const c = useColors();
   const { prefs, setPrefs } = usePrefs();
+  const saved = capture.candidates.filter((x) => x.state === 'saved');
   const [drafts, setDrafts] = useState<Draft[]>(() =>
-    capture.candidates.filter((x) => x.state === 'pending').map(toDraft),
+    capture.candidates
+      .filter((x) => x.state === 'pending')
+      .map(toDraft)
+      .map((d) => (saved.length ? { ...d, checked: false } : d)),
   );
   const [revealed, setRevealed] = useState<string[]>([]);
   const [manualOpen, setManualOpen] = useState(false);
@@ -48,18 +53,36 @@ export function Picker({ capture, top, onClose }: { capture: Capture; top: React
         footer={
           <>
             {saveError && <ErrorText>{saveError}</ErrorText>}
-            <Button
-              title={selections.length ? t.capture.saveSelected(selections.length) : t.capture.picker.pickPrompt}
-              onPress={() => save(selections)}
-              disabled={!selections.length}
-              loading={saving}
-            />
+            {saved.length > 0 && !selections.length ? (
+              <Button title={t.common.confirm} onPress={() => onClose({ reviewed: true })} />
+            ) : (
+              <Button
+                title={selections.length ? t.capture.saveSelected(selections.length) : t.capture.picker.pickPrompt}
+                onPress={() => save(selections)}
+                disabled={!selections.length}
+                loading={saving}
+              />
+            )}
           </>
         }
         contentStyle={{ gap: 32 }}
       >
-        {/* 형광은 지금 체크한 표현을 따라간다 */}
-        <SourceCard capture={capture} highlight={drafts.filter((d) => d.checked).map((d) => d.expression)} />
+        {/* 형광은 저장된 것과 지금 체크한 표현을 따라간다 */}
+        <SourceCard capture={capture} highlight={[...saved, ...drafts.filter((d) => d.checked)].map((x) => x.expression)} />
+        {saved.length > 0 && (
+          <View>
+            <SectionLabel>{t.capture.autoSaved.title}</SectionLabel>
+            {saved.map((x) => (
+              <View key={x.id} style={styles.candidate}>
+                <View style={{ flex: 1, gap: 2 }}>
+                  <T v="item">{x.base_form ?? x.expression}</T>
+                  <T v="caption">{(x.senses.find((s) => s.in_context) ?? x.senses[0])?.meaning}</T>
+                </View>
+                <T v="meta">✓</T>
+              </View>
+            ))}
+          </View>
+        )}
         <View style={{ gap: 12 }}>
           <SectionLabel
             right={
@@ -75,7 +98,7 @@ export function Picker({ capture, top, onClose }: { capture: Capture; top: React
               </Pressable>
             }
           >
-            {t.capture.picker.candidatesLabel}
+            {saved.length ? t.capture.autoSaved.more : t.capture.picker.candidatesLabel}
           </SectionLabel>
           <View>
             {visible.map((d) => (

@@ -16,6 +16,8 @@ export const review = {
     failed: '실패',
     pending: '고르기',
     saved: '저장됨',
+    /** 자동 저장 — 고를 필요 없음 */
+    savedCount: (n: number) => `저장됨 · ${n}개`,
   },
 
   /** 원문이 없고 이미지만 있을 때 원문 줄 */

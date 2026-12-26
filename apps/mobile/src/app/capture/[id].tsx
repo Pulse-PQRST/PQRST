@@ -1,5 +1,5 @@
 // F5 검토 상세 — 캡처 상태에 따라 화면을 고른다
-//   고르기(Picker) · 실패·멈춤(Failed) · 분석 중 · 이미 저장됨(AlreadySaved). 스크린샷은 '인식 영역 다시 지정' → 잘라서 다시 분석
+//   고르기(Picker, 자동 저장 뒤 남은 후보도) · 실패·멈춤(Failed) · 분석 중 · 이미 저장됨(AlreadySaved). 스크린샷은 '인식 영역 다시 지정' → 잘라서 다시 분석
 //   화면 부품은 src/components/capture/
 import { router, useLocalSearchParams } from 'expo-router';
 import { useCallback, useEffect, useState } from 'react';
@@ -128,7 +128,7 @@ export default function CaptureDetail() {
     );
 
   const body =
-    state === 'pending' ? (
+    state === 'pending' || (state === 'auto_saved' && capture.candidates.some((x) => x.state === 'pending')) ? (
       <Picker capture={capture} top={top} onClose={close} />
     ) : state === 'failed' || state === 'stuck' ? (
       <Failed capture={capture} top={top} stuck={state === 'stuck'} onClose={close} onRetried={() => close()} />
