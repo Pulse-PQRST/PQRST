@@ -3,6 +3,8 @@ import { createContext, type ReactNode, useCallback, useContext, useEffect, useR
 
 import { t } from '@/i18n';
 
+import { isNetworkError } from './connection';
+import { errorMessage } from './errors';
 import { canReuseAccount, sessionStatus } from './session-state';
 import { forgetRefreshFailure, supabase } from './supabase';
 
@@ -128,7 +130,7 @@ export function SessionProvider({ children }: { children: ReactNode }) {
       }
       if (!session) {
         const { data, error } = await supabase.auth.signInAnonymously();
-        if (error || !data.session) return error?.message ?? t.errors.sessionFailed;
+        if (error || !data.session) return errorMessage(error, t.errors.sessionFailed);
         session = data.session;
       }
       const err = afterCreate ? await afterCreate(session.user.id) : null;
@@ -157,13 +159,14 @@ export function SessionProvider({ children }: { children: ReactNode }) {
         }
         if (!session) {
           const { data, error } = await supabase.auth.signInAnonymously();
-          if (error || !data.session) return { code: 'internal' };
+          if (error || !data.session) return { code: isNetworkError(error) ? 'network' : 'internal' };
           session = data.session;
         }
         // 가입은 끝났고 온보딩 저장만 실패했던 경우에는 다시 붙이지 않음
         if (session.user.email?.toLowerCase() !== email) {
           const { error: err } = await supabase.functions.invoke('link-email', { body: { email, password } });
           if (err) {
+            if (isNetworkError(err)) return { code: 'network' };
             // 서버가 준 오류 코드 (FunctionsHttpError.context는 응답)
             const body = await (err as { context?: Response }).context?.json?.().catch(() => null);
             return { code: typeof body?.error === 'string' ? body.error : 'internal' };

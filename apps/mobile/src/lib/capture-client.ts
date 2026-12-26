@@ -6,6 +6,7 @@ import { Platform } from 'react-native';
 import { t } from '@/i18n';
 
 import { base64ToBytes } from './base64';
+import { trackedFetch } from './connection';
 
 export const SUPABASE_URL = process.env.EXPO_PUBLIC_SUPABASE_URL ?? '';
 export const PUBLISHABLE_KEY = process.env.EXPO_PUBLIC_SUPABASE_PUBLISHABLE_KEY ?? '';
@@ -42,7 +43,7 @@ function headers(auth: CaptureAuth): Record<string, string> {
 
 async function post(auth: CaptureAuth, body: BodyInit, extra: Record<string, string> = {}): Promise<CaptureResult> {
   try {
-    const res = await fetch(`${SUPABASE_URL}/functions/v1/capture`, {
+    const res = await trackedFetch(`${SUPABASE_URL}/functions/v1/capture`, {
       method: 'POST',
       headers: { ...headers(auth), ...extra },
       body,
@@ -159,7 +160,7 @@ export async function reanalyzeWithCrop(
   form.append('capture_id', input.captureId);
   form.append('image', { name: 'crop.jpg', type: 'image/jpeg', size: bytes.length, bytes: async () => bytes } as unknown as Blob);
   try {
-    const res = await fetch(`${SUPABASE_URL}/functions/v1/analyze`, {
+    const res = await trackedFetch(`${SUPABASE_URL}/functions/v1/analyze`, {
       method: 'POST',
       headers: headers({ kind: 'jwt', jwt }),
       body: form,

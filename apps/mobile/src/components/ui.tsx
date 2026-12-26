@@ -29,6 +29,7 @@ import {
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 import { t } from '@/i18n';
+import { useOffline } from '@/lib/use-connection';
 
 import { type Colors, DARK, inSheet, LIGHT } from './palette';
 
@@ -189,6 +190,7 @@ export function TopBar({
     );
   return (
     <View style={{ paddingTop: insets.top, backgroundColor: c.bg }}>
+      <OfflineBand />
       <View style={[styles.topBar, { borderBottomColor: c.divider }]}>
         <View style={styles.topSide}>
           {onBack ? <IconButton name="back" label={t.common.back} onPress={onBack} /> : left ? <BarText action={left} /> : null}
@@ -198,6 +200,19 @@ export function TopBar({
         </T>
         <View style={[styles.topSide, { alignItems: 'flex-end' }]}>{rightNode}</View>
       </View>
+    </View>
+  );
+}
+
+/** 연결이 끊긴 동안 화면 맨 위에 보이는 얇은 띠. TopBar와 홈 머리에 들어간다 (루트에 하나만 두면 iOS 네이티브 모달에 가려짐) */
+export function OfflineBand() {
+  const c = useColors();
+  if (!useOffline()) return null;
+  return (
+    <View style={[styles.offlineBand, { backgroundColor: c.inverse }]} accessibilityLiveRegion="polite" accessibilityRole="alert">
+      <Text lineBreakStrategyIOS="hangul-word" style={[styles.offlineText, { color: c.inverseText }]}>
+        {t.errors.offlineBand}
+      </Text>
     </View>
   );
 }
@@ -993,6 +1008,8 @@ export function ErrorText({ children }: { children: ReactNode }) {
 }
 
 const styles = StyleSheet.create({
+  offlineBand: { paddingHorizontal: 20, paddingVertical: 6 },
+  offlineText: { fontSize: 12, lineHeight: 16, fontWeight: '700', textAlign: 'center' },
   topBar: {
     height: 52,
     flexDirection: 'row',

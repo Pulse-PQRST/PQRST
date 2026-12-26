@@ -1,6 +1,7 @@
 // 검토 탭 (F5) 데이터 — captures + candidates를 읽고 화면 상태를 계산한다
 import { t } from '@/i18n';
 
+import { isNetworkError } from './connection';
 import type { Grammar } from './lang';
 import { supabase } from './supabase';
 
@@ -118,7 +119,8 @@ export const dismiss = (id: string) => stamp(id, 'dismissed_at');
 
 export async function retryAnalysis(id: string): Promise<string | null> {
   const { error } = await supabase.functions.invoke('analyze', { body: { capture_id: id } });
-  return error ? error.message : null;
+  if (!error) return null;
+  return isNetworkError(error) ? t.errors.network : t.errors.retryFailed;
 }
 
 // /confirm (supabase/functions/_shared/confirm.ts Selection과 같은 모양)

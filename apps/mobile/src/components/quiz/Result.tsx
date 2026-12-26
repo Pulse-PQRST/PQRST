@@ -8,7 +8,7 @@ import { Button, ErrorText, Icon, ListItem, Page, SectionLabel, T, useColors } f
 import { t } from '@/i18n';
 import { expressionIdsBySense, fetchTodayStatus, type SessionSummary } from '@/lib/quiz';
 
-import { type Outcome, type Mode, isCompose, isUngraded } from './model';
+import { type Outcome, type Mode, isCompose, isUngraded, modelAnswer } from './model';
 import { firstAttempts } from './queue';
 
 // 6-5 퀴즈 완료 · 결과
@@ -49,7 +49,7 @@ export function Result({
   // 정답·오답 수 대신 '오늘 푼 문제 N개 · 만든 문장 N개'. 푼 문제는 오늘 모든 세션의 합(서버 값), 없으면 이번 세트
   const seen = outcomes.filter((o, i) => outcomes.findIndex((x) => x.item.sense_id === o.item.sense_id) === i);
   const written = outcomes.filter((o) => isCompose(o.item) && (o.answer ?? '').trim()).length;
-  const solvedHere = outcomes.filter((o) => o.rating || o.result || o.pending).length;
+  const solvedHere = outcomes.filter((o) => o.rating || o.result).length;
   const solved = summary?.solved_today ?? solvedHere;
   // 남은 문제는 서버 값 (목표까지 남은 수와 풀 카드 수 중 작은 것). 옛 서버면 목표에서 뺀다
   const left = summary?.remaining ?? Math.max(0, (summary?.goal ?? 0) - solved);
@@ -160,7 +160,8 @@ function ReviewRow({ o, wrong, rateLabel, divider }: { o: Outcome; wrong: boolea
     : compose
       ? [
           { label: t.quiz.result.mySentence, value: o.answer?.trim() || t.quiz.result.blank, tone: 'sub' },
-          { label: t.quiz.feedback, value: o.result?.feedback?.text ?? (o.result ? '' : t.quiz.result.noGrade) },
+          { label: t.quiz.feedback, value: o.result ? (o.result.feedback?.text ?? '') : t.quiz.result.noGrade },
+          { label: t.quiz.compose.modelAnswer, value: modelAnswer(o) ?? '', tone: 'success' },
         ]
       : [
           { label: t.quiz.result.myAnswer, value: o.answer?.trim() || t.quiz.result.unknown, tone: 'error' },
@@ -186,7 +187,7 @@ function ReviewRow({ o, wrong, rateLabel, divider }: { o: Outcome; wrong: boolea
         </View>
         <View style={{ flex: 1 }} />
         <T v="meta" style={{ color: wrong ? c.error : c.sub }}>
-          {wrong ? t.quiz.wrong : t.quiz.feedback}
+          {wrong ? t.quiz.wrong : isUngraded(o) ? t.quiz.compose.ungraded : t.quiz.feedback}
         </T>
       </View>
       {o.item.meaning ? <T v="sub">{o.item.meaning}</T> : null}
@@ -212,7 +213,7 @@ function ReviewRow({ o, wrong, rateLabel, divider }: { o: Outcome; wrong: boolea
 const styles = StyleSheet.create({
   celebrate: { height: 140, borderRadius: 12, alignItems: 'center', justifyContent: 'center' },
   reviewHead: { flexDirection: 'row', alignItems: 'center', gap: 8 },
-  reviewLabel: { width: 44, lineHeight: 19 },
+  reviewLabel: { width: 58, lineHeight: 19 },
   reviewLine: { flexDirection: 'row', alignItems: 'flex-start', gap: 12 },
   reviewRow: { paddingVertical: 14, gap: 6 },
   typeTag: { borderRadius: 4, paddingHorizontal: 6, paddingVertical: 2 },

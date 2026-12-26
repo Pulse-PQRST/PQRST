@@ -176,7 +176,7 @@ export default function ShareScreen() {
                 kind="secondary"
                 style={{ flex: 1 }}
                 onPress={() => {
-                  setDraft(pickedText || shared.text.slice(0, TEXT_MAX_CHARS));
+                  setDraft(pickedText || shared.text);
                   setPhase({ kind: 'edit' });
                 }}
               />

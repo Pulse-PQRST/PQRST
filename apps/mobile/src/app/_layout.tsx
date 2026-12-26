@@ -7,6 +7,7 @@ import { GestureHandlerRootView } from 'react-native-gesture-handler';
 import { AskHost } from '@/components/AskHost';
 import { OnboardingStart } from '@/components/OnboardingFlow';
 import { ToastProvider, useColors } from '@/components/ui';
+import { forgetAccount } from '@/lib/account';
 import { useAndroidShare } from '@/lib/android-share';
 import { AppOpenedTracker } from '@/lib/app-opened';
 import { InboxProvider } from '@/lib/inbox';
@@ -44,13 +45,19 @@ function Gate() {
     if (state.status === 'none' || state.status === 'offline') SplashScreen.hideAsync();
   }, [state.status]);
 
+  // 로그아웃·계정 삭제 뒤 (처음 켰을 때도 한 번. 그때는 지울 게 없다)
+  useEffect(() => {
+    if (state.status === 'none') forgetAccount();
+  }, [state.status]);
+
   if (state.status === 'loading') return <Loading />;
   if (state.status === 'offline') return <ErrorView message={t.errors.offline} onRetry={retry} />;
   // 아직 계정 없음 → 온보딩. 마지막 회원가입 단계에서 계정을 만든다 (session.tsx)
   if (state.status === 'none') return <OnboardingStart />;
 
   return (
-    <ProfileProvider userId={state.session.user.id}>
+    // key: 계정이 바뀌면 전 계정의 프로필·검토 목록을 비우고 처음부터 불러온다
+    <ProfileProvider key={state.session.user.id} userId={state.session.user.id}>
       <ShareBridge userId={state.session.user.id} />
       <AppStack />
     </ProfileProvider>

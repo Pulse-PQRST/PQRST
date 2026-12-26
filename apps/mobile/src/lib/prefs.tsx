@@ -48,7 +48,7 @@ export function usePrefs() {
   return { prefs, setPrefs };
 }
 
-const LEGACY_KEY = 'prefs.v1';
+export const LEGACY_KEY = 'prefs.v1';
 
 /** 옛 기기 설정 → DB 한 번. DB 값이 기본값일 때만 덮어씀 (다른 기기에서 바꾼 값을 지우지 않게) */
 export function useLegacyPrefsUpload() {

@@ -4,7 +4,7 @@ import { router, useFocusEffect } from 'expo-router';
 import { type ComponentRef, useCallback, useMemo, useRef, useState } from 'react';
 import { Modal, Pressable, RefreshControl, ScrollView, StyleSheet, View } from 'react-native';
 
-import { Chip, EmptyState, ErrorText, Icon, Input, ListItem, LoadingBlock, T, TopBar, useColors } from '@/components/ui';
+import { Button, Chip, EmptyState, ErrorText, Icon, Input, ListItem, LoadingBlock, T, TopBar, useColors } from '@/components/ui';
 import {
   dueLabel,
   fetchLibrary,
@@ -19,6 +19,7 @@ import { usePrefs } from '@/lib/prefs';
 import { languageOf, learningLangs, useProfile } from '@/lib/profile';
 import { errorMessage } from '@/lib/errors';
 import { type Tag, tagLabel } from '@/lib/tags';
+import { useReconnected } from '@/lib/use-connection';
 import { t } from '@/i18n';
 
 export default function Library() {
@@ -52,18 +53,21 @@ export default function Library() {
       setMenu({ top: y + h, right: 20 });
     });
 
-  const load = useCallback(
-    () =>
-      lang
-        ? fetchLibrary(lang)
-            .then((l) => {
-              setList(l);
-              setError(null);
-            })
-            .catch((e) => setError(errorMessage(e)))
-        : Promise.resolve(),
-    [lang],
-  );
+  // 언어를 빨리 바꾸면 먼저 부른 응답이 늦게 올 수 있다 → 마지막에 부른 것만 쓴다
+  const latest = useRef(0);
+  const load = useCallback(async () => {
+    const n = ++latest.current;
+    if (!lang) return;
+    try {
+      const l = await fetchLibrary(lang);
+      if (n !== latest.current) return;
+      setList(l);
+      setError(null);
+    } catch (e) {
+      if (n === latest.current) setError(errorMessage(e));
+    }
+  }, [lang]);
+  useReconnected(load);
 
   useFocusEffect(
     useCallback(() => {
@@ -115,6 +119,7 @@ export default function Library() {
                 onPress={() => {
                   if (code === lang) return;
                   setList(null);
+                  setError(null);
                   setLang(code);
                 }}
               />
@@ -187,6 +192,14 @@ export default function Library() {
 
         <View style={{ zIndex: 0 }}>
           {error && <ErrorText>{error}</ErrorText>}
+          {error && !list && (
+            <Button
+              title={t.common.retry}
+              kind="secondary"
+              style={{ marginTop: 12 }}
+              onPress={load}
+            />
+          )}
           {!list && !error && <LoadingBlock />}
           {list && !shown.length && (
             query.trim() ? (

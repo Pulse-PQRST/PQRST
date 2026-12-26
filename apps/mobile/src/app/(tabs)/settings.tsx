@@ -2,11 +2,13 @@
 //   학습 설정은 계정(DB)에 저장: 출제량·쉬운 단어 가리기·학습 전 검토 안내 → profiles, 학습 언어·순서·레벨 → user_languages
 //   토글: 자동 저장 · 학습 전 검토 안내 · 복습 알림 · Streak 지키기 / 슬라이더: 출제량 5~30 · 하루 알림 2~5 / 세부 메뉴는 바텀시트
 //   알림: 하루 알림 횟수(상한), 방해 금지 시간(기본 23:00~08:00), Streak 지키기 알림. 보내는 시각은 앱이 계산한다
-//   계정: 익명 계정에 이메일을 연결하면 같은 기록이 이메일 계정으로 백업된다. 시트 맨 아래에 계정 삭제(확인 창 한 번)
+//   계정: 익명 계정에 이메일을 연결하면 같은 기록이 이메일 계정으로 백업된다. 시트에 로그아웃(이메일 계정만), 맨 아래에 계정 삭제(확인 창 한 번)
+//   연결된 앱: Claude에서 허용한 것. 하나도 없으면 줄이 안 보인다
 import Constants from 'expo-constants';
 import * as Notifications from 'expo-notifications';
 import * as WebBrowser from 'expo-web-browser';
-import { type ReactNode, useEffect, useState } from 'react';
+import { useFocusEffect } from 'expo-router';
+import { type ReactNode, useCallback, useEffect, useState } from 'react';
 import { AppState, Linking, Platform, Pressable, ScrollView, StyleSheet, View } from 'react-native';
 
 import { DragList, moveItem } from '@/components/DragList';
@@ -17,10 +19,13 @@ import { QuizSizeSlider } from '@/components/StepSlider';
 import { TagManager } from '@/components/Tags';
 import { Button, Checkbox, Chip, ErrorText, Icon, ListItem, Radio, Sheet, T, Toggle, TopBar, useColors } from '@/components/ui';
 import { t } from '@/i18n';
-import { deleteAccount } from '@/lib/account';
+import { deleteAccount, logout } from '@/lib/account';
 import { ask, tell } from '@/lib/ask';
+import { type ConnectedApp, disconnectApp, fetchConnectedApps } from '@/lib/connected-apps';
+import { isNetworkError } from '@/lib/connection';
 import { logEvent, logSettingChanged } from '@/lib/events';
 import { PRIVACY_URL } from '@/lib/legal';
+import { shortDate } from '@/lib/library';
 import { requestPermission } from '@/lib/notifications';
 import { usePrefs } from '@/lib/prefs';
 import {
@@ -36,7 +41,7 @@ import {
 } from '@/lib/profile';
 import { useSession } from '@/lib/session';
 
-type SheetKind = 'account' | 'langs' | 'level' | 'quiet' | 'appLang' | 'feedback' | 'tags' | null;
+type SheetKind = 'account' | 'apps' | 'langs' | 'level' | 'quiet' | 'appLang' | 'feedback' | 'tags' | null;
 
 /** 기기 알림이 꺼져 있을 때 — 플랫폼마다 설정 앱 이름 */
 const OS_OFF = Platform.OS === 'android' ? t.settings.notifications.osOffAndroid : t.settings.notifications.osOffIos;
@@ -57,6 +62,9 @@ export default function Settings() {
   const [removing, setRemoving] = useState(false);
   const [linking, setLinking] = useState(false);
   const [removeError, setRemoveError] = useState(false);
+  const [apps, setApps] = useState<ConnectedApp[]>([]);
+  const [disconnecting, setDisconnecting] = useState<string | null>(null);
+  const [appsError, setAppsError] = useState<string | null>(null);
   const [levelLang, setLevelLang] = useState<string | null>(profile.target_lang);
   const ns = profile.notification_settings;
   const langs = learningLangs(languages, profile.target_lang);
@@ -75,6 +83,14 @@ export default function Settings() {
     const sub = AppState.addEventListener('change', (st) => st === 'active' && check());
     return () => sub.remove();
   }, []);
+  // 연결된 앱 — 못 불러오면 전 목록을 그대로 둔다. 익명 계정은 연결할 수 없다
+  const hasEmail = !session.user.is_anonymous;
+  useFocusEffect(
+    useCallback(() => {
+      if (hasEmail) fetchConnectedApps().then(setApps).catch((e) => console.warn('connected apps', String(e)));
+    }, [hasEmail]),
+  );
+
   const save = async (patch: Parameters<typeof update>[0]) => setError(await update(patch));
   const saveNs = (p: Partial<NotificationSettings>) => {
     for (const [k, v] of Object.entries(p)) logSettingChanged(`notification.${k}`, ns[k as keyof NotificationSettings], v);
@@ -117,6 +133,26 @@ export default function Settings() {
     setSheet('account');
   };
 
+  const signOut = async () => {
+    if (await ask(t.settings.account.logoutTitle, t.settings.account.logoutBody, t.settings.account.logout)) await logout();
+  };
+
+  const disconnect = async (app: ConnectedApp) => {
+    const s = t.settings.apps;
+    if (disconnecting || !(await ask(s.disconnectTitle(app.name), s.disconnectBody, s.disconnect, { destructive: true }))) return;
+    setDisconnecting(app.id);
+    setAppsError(null);
+    try {
+      await disconnectApp(app.id);
+      setApps((list) => list.filter((x) => x.id !== app.id));
+      if (apps.length === 1) setSheet(null);
+    } catch (e) {
+      setAppsError(isNetworkError(e) ? t.errors.network : s.disconnectFailed);
+    } finally {
+      setDisconnecting(null);
+    }
+  };
+
   const removeAccount = async () => {
     if (removing) return;
     const ok = await ask(t.settings.account.removeTitle, t.settings.account.removeBody, t.common.delete, { destructive: true });
@@ -150,8 +186,19 @@ export default function Settings() {
                 : t.settings.account.backingUp(session.user.email ?? '')
             }
             onPress={openAccount}
-            last
+            last={!apps.length}
           />
+          {apps.length > 0 && (
+            <Row
+              title={t.settings.apps.title}
+              sub={apps.map((a) => a.name).join(' · ')}
+              onPress={() => {
+                setAppsError(null);
+                setSheet('apps');
+              }}
+              last
+            />
+          )}
         </Group>
 
         <Group title={t.settings.groups.learning}>
@@ -264,12 +311,31 @@ export default function Settings() {
           <>
             <T v="text">{t.settings.account.backedUp(session.user.email ?? '')}</T>
             <T v="caption">{t.settings.account.restoreHint}</T>
+            <Button title={t.settings.account.logout} kind="secondary" disabled={removing} onPress={signOut} />
             <Button title={t.common.close} kind="ghost" disabled={removing} onPress={() => setSheet(null)} />
           </>
         )}
         <T v="caption">{t.settings.account.userId(session.user.id.slice(0, 8))}</T>
         {removeError && <ErrorText>{t.settings.account.removeFailed}</ErrorText>}
         <Button title={t.settings.account.remove} kind="danger" loading={removing} disabled={linking} onPress={removeAccount} />
+      </Sheet>
+
+      <Sheet visible={sheet === 'apps'} onClose={() => setSheet(null)} title={t.settings.apps.title}>
+        <T v="text">{t.settings.apps.info}</T>
+        <View>
+          {apps.map((a, i) => (
+            <ListItem
+              key={a.id}
+              title={a.name}
+              sub={t.settings.apps.connectedAt(shortDate(a.connectedAt))}
+              divider={i < apps.length - 1}
+              right={
+                <Button title={t.settings.apps.disconnect} kind="ghost" loading={disconnecting === a.id} onPress={() => disconnect(a)} />
+              }
+            />
+          ))}
+        </View>
+        {appsError && <ErrorText>{appsError}</ErrorText>}
       </Sheet>
 
       <TagManager visible={sheet === 'tags'} onClose={() => setSheet(null)} />

@@ -10,6 +10,7 @@ import { ActivityIndicator, StyleSheet, View } from 'react-native';
 
 import { Button, Center, ErrorText, ProgressBar, T, TopBar, useColors } from '@/components/ui';
 import { t } from '@/i18n';
+import { useQuizOpen } from '@/lib/app-opened';
 import { ask } from '@/lib/ask';
 import { useScreenBack } from '@/lib/back';
 import { errorMessage } from '@/lib/errors';
@@ -50,6 +51,7 @@ async function prepare(size: number, mode: Mode): Promise<Prepared> {
 }
 
 export default function Quiz() {
+  useQuizOpen();
   const c = useColors();
   const { prefs } = usePrefs();
   const { refresh: refreshProfile } = useProfile();
@@ -93,6 +95,8 @@ export default function Quiz() {
   //   닫지 못해도 푼 결과는 보여 준다. 결과 화면의 '다시 저장'이 다시 부른다
   const finish = async () => {
     await Promise.allSettled(outcomes.current.map((o) => o.pending));
+    // 보내지 못한 작문은 한 번 더 보낸다. 같은 요청 번호라 두 번 기록되지 않는다
+    await Promise.allSettled(outcomes.current.map((o) => o.resend && !o.result && o.resend()));
     let summary: SessionSummary | null = null;
     let unsaved = false;
     try {
