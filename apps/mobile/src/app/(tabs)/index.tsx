@@ -6,7 +6,7 @@ import { Image } from 'expo-image';
 import * as ImagePicker from 'expo-image-picker';
 import { router, useFocusEffect } from 'expo-router';
 import { useCallback, useEffect, useRef, useState } from 'react';
-import { ActivityIndicator, Pressable, ScrollView, StyleSheet, View } from 'react-native';
+import { ActivityIndicator, AppState, Pressable, ScrollView, StyleSheet, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 import {
@@ -19,6 +19,7 @@ import {
   Input,
   ListItem,
   Logo,
+  OfflineBand,
   Page,
   Radio,
   Sheet,
@@ -48,6 +49,7 @@ import { ask } from '@/lib/ask';
 import { inboxState } from '@/lib/review';
 import { currentStreak } from '@/lib/streak';
 import { supabase } from '@/lib/supabase';
+import { useReconnected } from '@/lib/use-connection';
 
 export default function Home() {
   const c = useColors();
@@ -57,6 +59,8 @@ export default function Home() {
   const { attentionCount, captures, refresh: refreshInbox } = useInbox();
   const [quiz, setQuiz] = useState<TodayStatus | null>(null);
   const [recent, setRecent] = useState<LibraryExpression[] | null>(null);
+  /** 처음부터 불러오지 못한 것이 있음 → [다시 시도]. 전에 불러온 것이 있으면 그대로 둔다 */
+  const [failed, setFailed] = useState({ quiz: false, recent: false });
   const [langSheet, setLangSheet] = useState(false);
   const [guideSheet, setGuideSheet] = useState(false);
   const toast = useToast();
@@ -65,17 +69,23 @@ export default function Home() {
   const lang = languageOf(profile.target_lang);
   const langs = learningLangs(prefs.learningLangs, profile.target_lang);
 
+  // 언어를 빨리 바꾸면 먼저 부른 응답이 늦게 올 수 있다 → 마지막에 부른 것만 쓴다
+  const latest = useRef(0);
   const load = useCallback(() => {
+    const n = ++latest.current;
+    const mine = () => n === latest.current;
     refreshProfile();
     refreshInbox();
+    setFailed({ quiz: false, recent: false });
     fetchTodayStatus(prefs.quizSize)
-      .then(setQuiz)
-      .catch(() => setQuiz(null));
+      .then((s) => mine() && setQuiz(s))
+      .catch(() => mine() && setFailed((f) => ({ ...f, quiz: true })));
     if (profile.target_lang)
       fetchRecent(profile.target_lang)
-        .then(setRecent)
-        .catch(() => setRecent([]));
+        .then((r) => mine() && setRecent(r))
+        .catch(() => mine() && setFailed((f) => ({ ...f, recent: true })));
   }, [refreshProfile, refreshInbox, prefs.quizSize, profile.target_lang]);
+  useReconnected(load);
 
   // 온보딩을 마치고 탭으로 바뀐 직후엔 홈이 포커스 이벤트를 못 받음 → 마운트 때 아직 안 불렀으면 한 번 더
   const loadedOnce = useRef(false);
@@ -83,7 +93,14 @@ export default function Home() {
     loadedOnce.current = true;
     load();
   }, [load]);
-  useFocusEffect(loadOnFocus);
+  // 켜 둔 채 하루가 지나면 어제 숫자가 남는다 → 앱으로 돌아올 때도 새로 불러온다
+  useFocusEffect(
+    useCallback(() => {
+      loadOnFocus();
+      const sub = AppState.addEventListener('change', (s) => s === 'active' && load());
+      return () => sub.remove();
+    }, [loadOnFocus, load]),
+  );
   useEffect(() => {
     if (!loadedOnce.current) loadOnFocus();
     // eslint-disable-next-line react-hooks/exhaustive-deps
@@ -111,19 +128,22 @@ export default function Home() {
       inTab
       contentStyle={{ gap: 32 }}
       top={
-        <View style={[styles.header, { paddingTop: insets.top + 8 }]}>
-          <Logo />
-          <Pressable
-            onPress={() => setLangSheet(true)}
-            accessibilityRole="button"
-            accessibilityLabel={t.home.changeLang(lang?.label ?? '')}
-            style={[styles.langButton, { borderColor: c.line }]}
-          >
-            <T v="meta" style={{ color: c.text, fontWeight: '700' }}>
-              {lang ? `${lang.flag} ${lang.short}` : '—'}
-            </T>
-            <Icon name="down" size={16} />
-          </Pressable>
+        <View style={{ paddingTop: insets.top }}>
+          <OfflineBand />
+          <View style={styles.header}>
+            <Logo />
+            <Pressable
+              onPress={() => setLangSheet(true)}
+              accessibilityRole="button"
+              accessibilityLabel={t.home.changeLang(lang?.label ?? '')}
+              style={[styles.langButton, { borderColor: c.line }]}
+            >
+              <T v="meta" style={{ color: c.text, fontWeight: '700' }}>
+                {lang ? `${lang.flag} ${lang.short}` : '—'}
+              </T>
+              <Icon name="down" size={16} />
+            </Pressable>
+          </View>
         </View>
       }
     >
@@ -141,7 +161,11 @@ export default function Home() {
           </T>
           {/* 로딩·숫자·빈 상태가 같은 두 줄 틀 — 언어를 바꿀 때 블럭 높이가 안 바뀌어 아래가 안 움직임 */}
           <View style={styles.quizLines}>
-            {quiz === null ? (
+            {quiz === null && failed.quiz ? (
+              <T v="title" style={styles.quizEmptyTitle}>
+                {t.errors.loadFailed}
+              </T>
+            ) : quiz === null ? (
               <View style={{ gap: 4 }} accessibilityLabel={t.common.loading}>
                 <View style={styles.skeletonLine34}>
                   <Skeleton width={96} height={24} />
@@ -180,7 +204,9 @@ export default function Home() {
             )}
           </View>
           <View style={{ gap: 8, marginTop: 16 }}>
-            {quiz && !quiz.remaining && recent !== null && recent.length > 0 ? (
+            {quiz === null && failed.quiz ? (
+              <Button title={t.common.retry} onPress={load} />
+            ) : quiz && !quiz.remaining && recent !== null && recent.length > 0 ? (
               // 오늘 남은 문제가 없어도 더 풀 수 있게 (Anki 맞춤 공부처럼)
               <Button
                 title={t.home.quiz.extra}
@@ -209,7 +235,12 @@ export default function Home() {
 
       <View style={{ gap: 8 }}>
         <T v="item">{t.home.recent.title}</T>
-        {recent === null ? (
+        {recent === null && failed.recent ? (
+          <View style={styles.loadFailed}>
+            <T v="sub">{t.errors.loadFailed}</T>
+            <Button title={t.common.retry} kind="secondary" onPress={load} />
+          </View>
+        ) : recent === null ? (
           <ActivityIndicator style={{ alignSelf: 'flex-start', marginTop: 8 }} />
         ) : recent.length ? (
           <>
@@ -264,7 +295,12 @@ export default function Home() {
                   if (code !== profile.target_lang) {
                     setRecent(null);
                     setQuiz(null);
-                    await update({ target_lang: code });
+                    const err = await update({ target_lang: code });
+                    // 바꾸지 못했으면 비운 자리를 지금 언어로 다시 채운다
+                    if (err) {
+                      toast.show(err, 'error');
+                      load();
+                    }
                   }
                 }}
               />
@@ -307,8 +343,9 @@ function QuickAdd({ onSent }: { onSent: () => void }) {
     setBusy(false);
     if (r.ok) {
       sending.current = null;
-      setText('');
-      setImage(null);
+      // 사진과 글은 한 번에 하나씩 보낸다. 사진을 보냈으면 쓰던 글은 남긴다
+      if (image) setImage(null);
+      else setText('');
       onSent();
     } else setError(captureErrorMessage(r.code));
   };
@@ -340,7 +377,7 @@ function QuickAdd({ onSent }: { onSent: () => void }) {
               <Icon name="close" size={14} color={c.inverseText} />
             </Pressable>
           </View>
-          <T v="caption">{t.home.quickAdd.imageHint}</T>
+          <T v="caption">{count ? t.home.quickAdd.imageFirstHint : t.home.quickAdd.imageHint}</T>
         </View>
       )}
       <View style={styles.inputRow}>
@@ -385,6 +422,7 @@ const styles = StyleSheet.create({
     alignItems: 'center',
     justifyContent: 'space-between',
     paddingHorizontal: 20,
+    paddingTop: 8,
     paddingBottom: 8,
   },
   langButton: {
@@ -416,6 +454,7 @@ const styles = StyleSheet.create({
     alignItems: 'center',
     justifyContent: 'center',
   },
+  loadFailed: { gap: 8 },
   seeAll: { minHeight: 44, justifyContent: 'center', alignSelf: 'flex-end' },
   send: { width: 46, height: 44, borderRadius: 999, alignItems: 'center', justifyContent: 'center' },
 });

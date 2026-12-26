@@ -81,6 +81,7 @@ export function Failed({
 }) {
   const c = useColors();
   const [retrying, setRetrying] = useState(false);
+  const [retryError, setRetryError] = useState<string | null>(null);
   const [manual, setManual] = useState<Draft[]>([]);
   const [sheet, setSheet] = useState(false);
   const { save, saving, saveError, result } = useConfirmSave(capture.id, onClose);
@@ -96,16 +97,21 @@ export function Failed({
               <Button title={t.capture.saveSelected(manual.length)} loading={saving} onPress={() => save(manual.map(toSelection))} />
             </>
           ) : (
-            <Button
-              title={t.common.retry}
-              loading={retrying}
-              onPress={async () => {
-                setRetrying(true);
-                await retryAnalysis(capture.id);
-                setRetrying(false);
-                onRetried();
-              }}
-            />
+            <>
+              {retryError && <ErrorText>{retryError}</ErrorText>}
+              <Button
+                title={t.common.retry}
+                loading={retrying}
+                onPress={async () => {
+                  setRetrying(true);
+                  setRetryError(null);
+                  const err = await retryAnalysis(capture.id);
+                  setRetrying(false);
+                  if (err) setRetryError(err);
+                  else onRetried();
+                }}
+              />
+            </>
           )
         }
       >

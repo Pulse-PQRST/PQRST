@@ -29,9 +29,21 @@ function lastResponse(): Notifications.NotificationResponse | null {
   }
 }
 
+let openQuizzes = 0;
+/** 퀴즈 화면이 떠 있는 동안. 그때 알림을 누르면 하던 퀴즈로 돌아가기만 한다 (또 열면 같은 문제를 두 번 푼다) */
+export function useQuizOpen() {
+  useEffect(() => {
+    openQuizzes += 1;
+    return () => {
+      openQuizzes -= 1;
+    };
+  }, []);
+}
+
 function openUrlFrom(response: Notifications.NotificationResponse | null) {
   const url = response?.notification.request.content.data?.url;
-  if (typeof url === 'string' && url.startsWith('/')) router.push(url as '/quiz');
+  if (typeof url !== 'string' || !url.startsWith('/')) return;
+  if (!(url.startsWith('/quiz') && openQuizzes)) router.push(url as '/quiz');
 }
 
 export function AppOpenedTracker() {

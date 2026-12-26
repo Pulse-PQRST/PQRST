@@ -8,8 +8,10 @@ import { ActivityIndicator, StyleSheet, View } from 'react-native';
 import { CropScreen } from '@/components/ImageTools';
 import { Card, Center, ErrorText, Loading, Page, T, TopBar } from '@/components/ui';
 import { t } from '@/i18n';
-import { ask } from '@/lib/ask';
+import { ask, tell } from '@/lib/ask';
+import { useClose } from '@/lib/back';
 import { captureErrorMessage, type CropRect, reanalyzeWithCrop } from '@/lib/capture-client';
+import { isNetworkError } from '@/lib/connection';
 import { errorMessage } from '@/lib/errors';
 import { useInbox } from '@/lib/inbox';
 import { type Capture, dismiss, fetchCapture, inboxState, markReviewed } from '@/lib/review';
@@ -45,12 +47,21 @@ export default function CaptureDetail() {
     return () => clearInterval(timer);
   }, [state, load]);
 
-  /** 목록으로 — saved가 있으면 5-5 토스트 */
+  const leave = useClose();
+  const tellFailed = (title: string, e: unknown) =>
+    tell(title, isNetworkError(e) ? t.errors.network : t.errors.generic, t.common.confirm);
+  /** 목록으로 — saved가 있으면 5-5 토스트. 확인 표시를 남기지 못하면 알리고 화면에 남는다 */
   const close: CloseFn = async (opts = {}) => {
-    if (opts.reviewed && capture) await markReviewed(capture.id).catch(() => {});
+    if (opts.reviewed && capture) {
+      try {
+        await markReviewed(capture.id);
+      } catch (e) {
+        return tellFailed(t.errors.saveFailed, e);
+      }
+    }
     refreshInbox();
-    if (opts.saved) router.dismissTo({ pathname: '/review', params: { saved: String(opts.saved) } });
-    else router.back();
+    const { saved } = opts;
+    leave(saved ? () => router.dismissTo({ pathname: '/review', params: { saved: String(saved) } }) : undefined);
   };
 
   const remove = async () => {
@@ -58,7 +69,11 @@ export default function CaptureDetail() {
       destructive: true,
     });
     if (!ok) return;
-    if (capture) await dismiss(capture.id).catch(() => {});
+    try {
+      if (capture) await dismiss(capture.id);
+    } catch (e) {
+      return tellFailed(t.errors.deleteFailed, e);
+    }
     close();
   };
 

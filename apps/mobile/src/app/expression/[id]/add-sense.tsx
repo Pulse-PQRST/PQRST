@@ -7,6 +7,7 @@ import { useState } from 'react';
 
 import { ErrorText, Field, Input, Page, T, TopBar } from '@/components/ui';
 import { t } from '@/i18n';
+import { useClose } from '@/lib/back';
 import { addSense, requestSenseItems } from '@/lib/library';
 import { addDraftSense } from '@/lib/sense-draft';
 import { errorMessage } from '@/lib/errors';
@@ -17,6 +18,8 @@ export default function AddSense() {
   const [example, setExample] = useState('');
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState<string | null>(null);
+
+  const close = useClose();
 
   const submit = async () => {
     if (!meaning.trim() || busy) return;
@@ -29,7 +32,7 @@ export default function AddSense() {
     try {
       const senseId = await addSense(id, meaning.trim(), example);
       requestSenseItems(senseId);
-      router.back();
+      close();
     } catch (e) {
       setError(errorMessage(e, t.expression.addSense.addFailed));
       setBusy(false);

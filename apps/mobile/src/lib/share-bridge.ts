@@ -12,9 +12,14 @@ export async function syncShareBridge(userId: string, consented: boolean): Promi
 
   const stored = readToken();
   if (!stored || stored.userId !== userId) {
+    // 새로 받지 못해도 전 계정의 토큰이 남지 않게 먼저 지운다 (남으면 공유한 글이 전 계정으로 간다)
+    writeToken(null);
     const { data, error } = await supabase.rpc('create_capture_token', { p_label: 'ios-share' });
-    if (!error && typeof data === 'string') writeToken({ token: data, userId });
-    else console.warn('capture token', error?.message);
+    // 받는 사이 로그아웃했으면 쓰지 않는다
+    const now = (await supabase.auth.getSession()).data.session?.user.id;
+    if (!error && typeof data === 'string') {
+      if (now === userId) writeToken({ token: data, userId });
+    } else console.warn('capture token', error?.message);
   }
 
   const events = readEvents();

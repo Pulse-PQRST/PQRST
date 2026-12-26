@@ -19,7 +19,7 @@ import { withArticle } from '@/lib/lang';
 import { markedParts } from '@/lib/marks';
 import { clozeTranslation, composeTranslation, grade, type GradeResult } from '@/lib/quiz';
 
-import { type Outcome, type QProps, since, isCompose, useStartTime, useRequestId } from './model';
+import { type Outcome, type QProps, since, isCompose, modelAnswer, useStartTime, useRequestId } from './model';
 
 export function QuestionView(props: QProps) {
   if (props.item.type === 'flashcard') return <Flashcard {...props} />;
@@ -247,6 +247,7 @@ function Cloze({ item, sessionId, top, onNext, onLock }: QProps) {
             {ok ? t.quiz.correct : t.quiz.wrong}
           </T>
           {!ok && result.correct_answer && <T v="sub" style={{ color: c.text }}>{t.quiz.cloze.correctAnswer(result.correct_answer)}</T>}
+          {!ok && answer.trim() && result.feedback?.text ? <T v="sub">{result.feedback.text}</T> : null}
           {result.spelling_note && <T v="sub" style={{ color: c.text }}>{t.quiz.cloze.spelling(result.spelling_note)}</T>}
         </View>
       )}
@@ -312,21 +313,30 @@ function Compose({ item, sessionId, top, onNext, onLock }: QProps) {
   const situation = saved ? null : composeSituation(item.prompt.instruction ?? '', item.expression);
   const reading = item.reading && item.reading !== item.expression ? ` (${item.reading})` : '';
 
+  const answerText = modelAnswer({ item, result });
+
   const submit = () => {
     setSubmitted(true);
     onLock(true);
+    const latencyMs = since(started.current);
     const o: Outcome = { item, answer, result: null };
-    o.pending = grade({ item, sessionId, requestId, answer, hintUsed, latencyMs: since(started.current) })
-      .then((r) => {
-        o.result = r;
-        setResult(r);
-        return r;
-      })
-      .catch(() => {
-        setFailed(true);
-        return null;
-      });
+    const send = () => {
+      setFailed(false);
+      o.pending = grade({ item, sessionId, requestId, answer, hintUsed, latencyMs })
+        .then((r) => {
+          o.result = r;
+          setResult(r);
+          return r;
+        })
+        .catch(() => {
+          setFailed(true);
+          return null;
+        });
+      return o.pending;
+    };
+    o.resend = send;
     outcome.current = o;
+    send();
   };
 
   return (
@@ -334,7 +344,12 @@ function Compose({ item, sessionId, top, onNext, onLock }: QProps) {
       top={top}
       footer={
         submitted ? (
-          <Button title={t.common.next} onPress={() => outcome.current && onNext(outcome.current)} />
+          <View style={styles.rateRow}>
+            {failed && (
+              <Button title={t.common.resend} kind="secondary" style={{ flex: 1 }} onPress={() => outcome.current?.resend?.()} />
+            )}
+            <Button title={t.common.next} style={{ flex: 1 }} onPress={() => outcome.current && onNext(outcome.current)} />
+          </View>
         ) : (
           <Button title={t.quiz.compose.submit} disabled={!answer.trim()} onPress={submit} />
         )
@@ -402,12 +417,12 @@ function Compose({ item, sessionId, top, onNext, onLock }: QProps) {
           </View>
           {result?.feedback?.text ? <T v="sub">{result.feedback.text}</T> : null}
           {!result && !failed && <T v="caption">{t.quiz.compose.canSkip}</T>}
-          {(item.model_answer || result?.correct_answer) && (
+          {answerText && (
             <View style={{ gap: 8 }}>
               <T v="caption" style={{ fontWeight: '700' }}>
                 {t.quiz.compose.modelAnswer}
               </T>
-              <T v="body">{result?.feedback?.corrected ?? item.model_answer ?? result?.correct_answer}</T>
+              <T v="body">{answerText}</T>
             </View>
           )}
           <T v="sub">{t.quiz.compose.target(item.expression)}</T>

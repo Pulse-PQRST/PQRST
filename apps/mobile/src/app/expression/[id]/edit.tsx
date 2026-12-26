@@ -21,7 +21,7 @@ import {
   updateSense,
 } from '@/lib/library';
 import { ask } from '@/lib/ask';
-import { useScreenBack } from '@/lib/back';
+import { useClose, useScreenBack } from '@/lib/back';
 import { errorMessage } from '@/lib/errors';
 import { logEvent } from '@/lib/events';
 import { genderLabel } from '@/lib/lang';
@@ -89,6 +89,7 @@ export default function EditExpression() {
     return true;
   });
 
+  const close = useClose();
   const save = async () => {
     setSaving(true);
     setError(null);
@@ -113,7 +114,7 @@ export default function EditExpression() {
       });
       for (const sid of deleted) logEvent('sense_deleted', { sense_id: sid });
       clearDraftSenses(id);
-      router.back();
+      close();
     } catch (e) {
       setError(errorMessage(e, t.errors.saveFailed));
       setSaving(false);

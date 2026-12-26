@@ -160,6 +160,7 @@ const CHIP: Record<Exclude<InboxState, 'done'>, string> = {
 
 function Item({ capture, onChanged }: { capture: Capture; onChanged: () => void }) {
   const c = useColors();
+  const toast = useToast();
   const state = inboxState(capture) as Exclude<InboxState, 'done'>;
   const [retrying, setRetrying] = useState(false);
   const pending = capture.candidates.filter((x) => x.state === 'pending').length;
@@ -171,8 +172,9 @@ function Item({ capture, onChanged }: { capture: Capture; onChanged: () => void 
 
   const retry = async () => {
     setRetrying(true);
-    await retryAnalysis(capture.id);
+    const err = await retryAnalysis(capture.id);
     setRetrying(false);
+    if (err) toast.show(err, 'error');
     onChanged();
   };
 

@@ -10,6 +10,8 @@ export type Outcome = {
   rating?: 1 | 2 | 3 | 4;
   result: GradeResult | null; // 작문은 채점이 끝나면 채워짐
   pending?: Promise<GradeResult | null>;
+  /** 작문만: 같은 요청 번호로 다시 보낸다 (두 번 기록되지 않음) */
+  resend?: () => Promise<GradeResult | null>;
 };
 
 export type Mode = 'today' | 'extra';
@@ -29,8 +31,12 @@ export const since = (t: number) => Date.now() - t;
 
 export const isCompose = (item: QuizItem) => item.type === 'compose_saved' || item.type === 'compose_ai';
 
-/** AI가 채점하지 못한 작문. 틀린 것이 아니다 */
-export const isUngraded = (o: Outcome) => isCompose(o.item) && !!o.result && o.result.is_correct === null;
+/** 채점하지 못한 작문 (AI 오류, 또는 연결이 끊겨 보내지 못함). 틀린 것이 아니다 */
+export const isUngraded = (o: Outcome) => isCompose(o.item) && (o.result?.is_correct ?? null) === null;
+
+/** 작문의 모범 답안 — 내 문장을 고친 것이 있으면 그것, 없으면 문제의 답 */
+export const modelAnswer = (o: Pick<Outcome, 'item' | 'result'>) =>
+  o.result?.feedback?.corrected ?? o.item.model_answer ?? o.result?.correct_answer ?? null;
 
 /** 채점 요청 번호. 문제 화면은 칸마다 새로 만들어지므로 '다시'로 또 나온 카드는 새 번호가 된다 */
 export const useRequestId = () => useState(newClientId)[0];

@@ -6,6 +6,7 @@ import { useCallback, useState } from 'react';
 import { Pressable, StyleSheet, View } from 'react-native';
 
 import { ask } from '@/lib/ask';
+import { useClose } from '@/lib/back';
 import { Marked } from '@/components/Marked';
 import { TagPicker } from '@/components/Tags';
 import { AddRow, Button, Card, Chip, ErrorText, Loading, Page, T, TopBar, useColors } from '@/components/ui';
@@ -47,6 +48,7 @@ export default function ExpressionScreen() {
     }, [load]),
   );
 
+  const close = useClose();
   const top = (
     <TopBar
       onBack={() => router.back()}
@@ -81,7 +83,7 @@ export default function ExpressionScreen() {
     setDeleting(true);
     try {
       await deleteExpression(data.id);
-      router.back();
+      close();
     } catch (e) {
       setError(errorMessage(e));
       setDeleting(false);

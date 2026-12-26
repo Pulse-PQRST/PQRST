@@ -3,7 +3,10 @@
 //   `e instanceof Error ? e.message : String(e)`가 '[object Object]'를 만든다 → .message를 직접 꺼낸다
 import { t } from '@/i18n';
 
+import { isNetworkError } from './connection';
+
 export function errorMessage(e: unknown, fallback: string = t.errors.generic): string {
+  if (isNetworkError(e)) return t.errors.network;
   if (typeof e === 'string') return e || fallback;
   if (e && typeof e === 'object') {
     const m = (e as { message?: unknown }).message;

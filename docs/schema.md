@@ -39,6 +39,7 @@
 | `20261227120000_oauth_token_scope.sql` | Claude 연동(OAuth) 토큰을 MCP 도구에만 쓰게 한다. `check_request`(PostgREST가 요청마다 먼저 부름), Storage 제한 정책. `docs/mcp.md` 참고 |
 | `20261227130000_ai_limit_security.sql` | 한 사람 하루 AI 한도(`llm_reserve`, `llm_holds`), 앱이 쓰는 칸의 크기 제한과 쓰기 권한 정리(`profiles`, `events`, `senses`), `log_install_events` 하루 상한, 이상한 값에도 열리는 `share_funnel`·`retention_weekly` |
 | `20261227140000_daily_deck.sql` | 하루 덱. `quiz_sessions.mode`, 남은 문제를 세는 공통 함수(`study_cards`, `study_goal`), `today_status`, 덱 고르기(`pick_today`, `pick_extra`), 채점할 때마다 연속학습 갱신(`mark_study_day`) |
+| `20261227150000_oauth_disconnect.sql` | 앱에서 Claude 연결을 끊으면 만료 전 토큰도 바로 막는다. `oauth_session_active`(service_role만), `check_request`가 `review_due`에서도 확인 |
 
 테스트는 `supabase/tests/db/`에 있다.
 

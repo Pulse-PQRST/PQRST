@@ -29,6 +29,10 @@ export const settings = {
     restoreHint: '앱을 다시 깔거나 기기를 바꾸면\n처음 화면의 “로그인”으로 들어오세요.',
     /** 내부 계정 번호(user id) 앞 8자리 — 로그인 ID(이메일)와 헷갈리지 않게 'ID'라고 쓰지 않는다 */
     userId: (id: string) => `계정 번호 ${id}…`,
+    /** 시트 — 로그아웃 (이메일이 있는 계정만) */
+    logout: '로그아웃',
+    logoutTitle: '로그아웃할까요?',
+    logoutBody: '학습 기록은 계정에 남아 있어요.\n다시 쓰려면 ID와 PW로 로그인해 주세요.',
     /** 시트 맨 아래 — 계정 삭제 (빨간 글씨)와 확인 창 */
     remove: '계정 삭제',
     removeTitle: '계정을 삭제할까요?',
@@ -111,6 +115,16 @@ export const settings = {
   },
 
   /** ID(이메일)·PW 입력 (EmailLink) — 설정의 이메일 연동, 온보딩의 회원가입·로그인 */
+  /** 계정 → 연결된 앱 (Claude에서 허용한 것). 하나도 없으면 메뉴가 안 보인다 */
+  apps: {
+    title: '연결된 앱',
+    info: '이 계정의 표현을 보고 저장할 수 있는 앱이에요.',
+    connectedAt: (date: string) => `${date}에 연결`,
+    disconnect: '연결 끊기',
+    disconnectTitle: (name: string) => `${name} 연결을 끊을까요?`,
+    disconnectBody: '바로 쓸 수 없게 돼요.\n다시 쓰려면 그 앱에서 새로 연결해 주세요.',
+    disconnectFailed: '연결을 끊지 못했어요. 잠시 뒤 다시 시도해 주세요.',
+  },
   email: {
     id: 'ID (이메일)',
     password: 'PW',
@@ -131,5 +145,7 @@ export const settings = {
     relogin: '연동은 됐지만 로그인에는 실패했어요.\nID와 PW로 다시 로그인해 주세요.',
     signUpRelogin: '가입은 됐지만 로그인에는 실패했어요.\n다시 로그인 화면에서 시도해 주세요.',
     loginFailed: 'ID 또는 PW가 맞지 않아요.',
+    /** ID·PW와 상관없는 서버 문제 */
+    loginUnavailable: '지금은 로그인하지 못했어요. 잠시 뒤 다시 시도해 주세요.',
   },
 };

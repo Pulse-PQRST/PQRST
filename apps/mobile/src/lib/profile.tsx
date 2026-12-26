@@ -5,9 +5,11 @@ import { createContext, type ReactNode, useCallback, useContext, useEffect, useS
 
 import { t } from '@/i18n';
 
+import { errorMessage } from './errors';
 import { DAILY_MAX, DAILY_MIN, DEFAULT_QUIET } from './notify-plan';
 import { keepReady } from './profile-state';
 import { supabase } from './supabase';
+import { useReconnected } from './use-connection';
 
 /** profiles.notification_settings. 보내는 시각은 앱이 계산한다 (notify-plan.ts) */
 export interface NotificationSettings {
@@ -100,7 +102,7 @@ export function ProfileProvider({ userId, children }: { userId: string; children
         supabase.from('user_languages').select(LANG_COLUMNS).order('position').order('created_at'),
       ]).then(([p, l]) => {
         const failed = p.error ?? l.error;
-        if (failed) return setState((s) => keepReady(s, { status: 'error', message: failed.message || t.errors.offline }));
+        if (failed) return setState((s) => keepReady(s, { status: 'error', message: errorMessage(failed, t.errors.offline) }));
         if (!p.data) return setState({ status: 'error', message: 'profiles 행이 없어요 (가입 트리거 확인).' }); // i18n-ignore 개발자용
         const profile = p.data as Profile;
         setState({
@@ -114,7 +116,7 @@ export function ProfileProvider({ userId, children }: { userId: string; children
 
   const reloadLanguages = useCallback(async () => {
     const { data, error } = await supabase.from('user_languages').select(LANG_COLUMNS).order('position');
-    if (error) return error.message;
+    if (error) return errorMessage(error);
     setState((s) => (s.status === 'ready' ? { ...s, languages: (data ?? []) as UserLanguage[] } : s));
     return null;
   }, []);
@@ -122,7 +124,7 @@ export function ProfileProvider({ userId, children }: { userId: string; children
   const update = useCallback(
     async (patch: Partial<Omit<Profile, 'id'>>) => {
       const { data, error } = await supabase.from('profiles').update(patch).eq('id', userId).select(COLUMNS).single();
-      if (error) return error.message;
+      if (error) return errorMessage(error);
       const profile = data as Profile;
       setState((s) => ({
         status: 'ready',
@@ -149,11 +151,11 @@ export function ProfileProvider({ userId, children }: { userId: string; children
         };
       });
       const up = await supabase.from('user_languages').upsert(rows, { onConflict: 'user_id,lang' });
-      if (up.error) return up.error.message;
+      if (up.error) return errorMessage(up.error);
       const removed = current.map((c) => c.lang).filter((c) => !list.some((x) => x.lang === c));
       if (removed.length) {
         const del = await supabase.from('user_languages').delete().in('lang', removed);
-        if (del.error) return del.error.message;
+        if (del.error) return errorMessage(del.error);
       }
       const target = state.status === 'ready' ? state.profile.target_lang : null;
       if (!target || !list.some((x) => x.lang === target)) {
@@ -173,7 +175,7 @@ export function ProfileProvider({ userId, children }: { userId: string; children
           { user_id: userId, lang, level, level_auto: auto, level_changed_at: new Date().toISOString() },
           { onConflict: 'user_id,lang' },
         );
-      if (error) return error.message;
+      if (error) return errorMessage(error);
       return reloadLanguages();
     },
     [userId, reloadLanguages],
@@ -190,6 +192,7 @@ export function ProfileProvider({ userId, children }: { userId: string; children
     const timer = setInterval(refresh, RETRY_MS);
     return () => clearInterval(timer);
   }, [failed, refresh]);
+  useReconnected(refresh);
 
   return <Ctx.Provider value={{ state, refresh, update, saveLanguages, setLevel }}>{children}</Ctx.Provider>;
 }

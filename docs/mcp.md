@@ -40,6 +40,12 @@ RLS만으로는 이 토큰도 앱과 똑같은 권한을 가진다. 그래서 `c
 | 앱용 Edge Function | `_shared/claims.ts`의 `appUser`. 403 `oauth_token_not_allowed` |
 | 비밀번호·이메일 변경 | Supabase Auth가 막는다. 이메일을 포함한 사용자 정보 읽기(`GET /user`, `/oauth/userinfo`)는 된다 |
 
+### 연결 끊기
+
+앱의 설정 → 계정 → 연결된 앱에서 끊는다(`apps/mobile/src/lib/connected-apps.ts`, Supabase Auth의 `GET`·`DELETE /user/oauth/grants`). 끊으면 그 앱의 로그인 세션이 지워져 토큰을 갱신하지 못한다. 이미 받은 토큰은 만료될 때까지 서명이 맞으므로, 요청마다 `public.oauth_session_active`로 세션이 남아 있는지 본다. 없으면 MCP 서버는 401, `review_due`는 403이다. 다시 쓰려면 Claude에서 새로 연결한다.
+
+### 새 RPC를 더할 때
+
 MCP 도구가 새 RPC를 사용자 토큰으로 부르게 되면 `check_request`에도 추가해야 한다. 실제 로그인으로 받은 토큰은 `supabase/scripts/smoke-oauth.sh`가 CI에서 확인한다.
 
 ## 도구

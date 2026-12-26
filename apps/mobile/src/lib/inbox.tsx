@@ -5,6 +5,7 @@ import { AppState } from 'react-native';
 
 import { type Capture, fetchInbox, inboxState, needsAttention } from './review';
 import { errorMessage } from './errors';
+import { useReconnected } from './use-connection';
 
 interface InboxValue {
   captures: Capture[];
@@ -50,6 +51,8 @@ export function InboxProvider({ children }: { children: ReactNode }) {
     const sub = AppState.addEventListener('change', (s) => s === 'active' && refresh());
     return () => sub.remove();
   }, [refresh]);
+
+  useReconnected(refresh);
 
   const analyzing = captures.some((c) => inboxState(c) === 'analyzing');
   useEffect(() => {
