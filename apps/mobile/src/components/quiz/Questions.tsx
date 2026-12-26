@@ -110,7 +110,7 @@ function Flashcard({ item, reps, sessionId, top, onNext, onLock }: QProps) {
                 {front}
               </T>
               {reading && <T v="sub">{reading}</T>}
-              <T style={[styles.big, { color: c.text }]}>{item.prompt.back ?? item.meaning}</T>
+              <T style={[styles.big, { color: c.text }]}>{item.meaning}</T>
               {frontSentence &&
                 (furigana.parts ? (
                   <RubySentence
@@ -212,7 +212,7 @@ function Cloze({ item, sessionId, top, onNext, onLock }: QProps) {
           </T>
         ) : null}
         {/* 어느 뜻을 묻는지 (D2) */}
-        <T v="caption">{t.quiz.cloze.meaning(item.prompt.hint ?? item.meaning)}</T>
+        <T v="caption">{t.quiz.cloze.meaning(item.meaning)}</T>
       </View>
       <Input
         value={answer}

@@ -1,10 +1,18 @@
 // 퀴즈 문장 그리기 — 빈칸 길이를 정답에 맞추고, 요미가나를 붙일 조각으로 나눈다
 const BLANK = '___';
+const KANA = /[\u3041-\u3096\u30a1-\u30fa]/;
 const HAN = /[\u3400-\u4dbf\u4e00-\u9fff\uf900-\ufaff々〆]/;
 // 전각으로 그려지는 글자 (한자·가나·전각 기호)
 const WIDE = /[\u3000-\u30ff\u3400-\u4dbf\u4e00-\u9fff\uf900-\ufaff\uff01-\uff60]/;
 
 export const hasKanji = (s: string) => HAN.test(s);
+
+/** 일본어 문장의 [start, end)가 앞뒤 한자와 붙어 다른 낱말의 일부로 보이는지 (日本의 本). 중국어는 늘 붙어 있어 따지지 않는다 */
+export function cutsKanji(sentence: string, start: number, end: number): boolean {
+  if (!KANA.test(sentence)) return false;
+  const han = (i: number) => HAN.test(sentence[i] ?? '');
+  return (han(start - 1) && han(start)) || (han(end) && han(end - 1));
+}
 
 /** 정답과 글자 수가 같은 밑줄. 띄어쓰기는 그대로 두어 몇 낱말인지 보인다 */
 export function blankFor(answer: string | null | undefined): string {
@@ -26,12 +34,13 @@ export interface FuriganaPart {
 
 type Range = [start: number, end: number];
 
-/** 문장에서 needle이 나오는 모든 자리 */
+/** 문장에서 needle이 나오는 모든 자리. 다른 한자에 붙지 않은 자리가 있으면 그것만 */
 function occurrences(sentence: string, needle: string): Range[] {
   const out: Range[] = [];
   if (!needle) return out;
   for (let i = sentence.indexOf(needle); i >= 0; i = sentence.indexOf(needle, i + needle.length)) out.push([i, i + needle.length]);
-  return out;
+  const free = out.filter(([a, b]) => !cutsKanji(sentence, a, b));
+  return free.length ? free : out;
 }
 
 /**

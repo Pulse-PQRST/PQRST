@@ -32,6 +32,7 @@ test('target word: exact form first, else the kanji stem of a conjugated form', 
   assert.deepEqual(targetRanges('寿司を食べた。', '食べる'), [[3, 4]]);
   assert.deepEqual(targetRanges('すしをたべた。', '食べる'), []);
   assert.deepEqual(targetRanges('かわいい猫', 'かわいい'), [[0, 4]]);
+  assert.deepEqual(targetRanges('日本でこの本を買った。', '本'), [[5, 6]]);
 });
 
 test('toggle only when there is kanji besides the target', () => {

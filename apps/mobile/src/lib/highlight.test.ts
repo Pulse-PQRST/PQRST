@@ -36,6 +36,13 @@ test('일본어 활용형은 한자 줄기를 칠한다 (요미가나를 켰을 
   assert.equal(show('もうした。', ['する']), 'もうした。');
 });
 
+test('다른 낱말 속 한자는 건너뛴다. 거기밖에 없으면 그 자리', () => {
+  assert.equal(show('日本でこの本を買った。', ['本']), '日本でこの[本]を買った。');
+  assert.equal(show('食事の前に食べた。', ['食べる']), '食事の前に[食]べた。');
+  assert.equal(show('日本に行く。', ['本']), '日[本]に行く。');
+  assert.equal(show('吃饭以前吃药', ['吃']), '[吃]饭以前吃药');
+});
+
 test('못 찾거나 비어 있으면 문장 그대로', () => {
   assert.deepEqual(highlightParts('Hola.', ['adiós', '', null, undefined, '…']), [{ text: 'Hola.', mark: false }]);
   assert.deepEqual(highlightParts('', ['a']), []);

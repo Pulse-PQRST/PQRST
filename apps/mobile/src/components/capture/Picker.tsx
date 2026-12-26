@@ -13,6 +13,7 @@ import { usePrefs } from '@/lib/prefs';
 import type { Capture } from '@/lib/review';
 import { tagLabel, tagRef } from '@/lib/tags';
 
+import { setChecked } from './check';
 import { DuplicateDialog } from './DuplicateDialog';
 import { ManualSheet } from './ManualSheet';
 import { SourceCard } from './SourceCard';
@@ -100,7 +101,7 @@ export function Picker({ capture, top, onClose }: { capture: Capture; top: React
         lang={capture.lang}
         onReveal={(key) => {
           setRevealed((r) => [...r, key]);
-          patch(key, (d) => ({ ...d, checked: true }));
+          patch(key, (d) => setChecked(d, true));
           setManualOpen(false);
         }}
         onAdd={(expr, meaning, details, baseForm) => {
@@ -168,7 +169,7 @@ function CandidateRow({
     .filter(Boolean)
     .join(' · ');
   const cefr = main?.cefr ?? null;
-  const toggle = () => onChange((x) => ({ ...x, checked: !x.checked }));
+  const toggle = () => onChange((x) => setChecked(x, !x.checked));
 
   return (
     <View>

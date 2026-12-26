@@ -24,11 +24,11 @@
 
 ## PR 2. 뜻과 카드 편집 (앱 위주)
 
-- [ ] 뜻을 고쳐도 퀴즈에 옛 뜻이 나온다 (`components/quiz/Questions.tsx:111`, `:211`). `prompt.back`·`prompt.hint`보다 지금 뜻(`item.meaning`)을 먼저 쓴다. 저장한 카드에도 바로 적용된다
-- [ ] 뜻을 지우고 겹치는 뜻을 추가하면 `sense_exists`로 실패한다 (`app/expression/[id]/edit.tsx:99`). 삭제를 먼저 하고, 추가가 실패하면 되살린다
-- [ ] 직접 입력에서 AI가 뜻을 찾는 동안 표현을 바꾸면 옛 표현의 뜻이 붙는다 (`components/capture/ManualSheet.tsx:53`)
-- [ ] 검토에서 체크됐지만 고른 뜻이 없는 후보가 저장할 때 버려진다 (`components/capture/Picker.tsx:171`)
-- [ ] 짧은 한자가 다른 단어 속에서 잡힌다: `日本でこの本を`의 `本` (앱 `lib/highlight.ts`, `lib/cloze.ts`, 서버 `_shared/text.ts`의 `blankOut`). 다른 한자에 붙지 않은 자리를 먼저 쓴다. 이미 만든 문제는 그대로 둔다
+- [x] 뜻을 고쳐도 퀴즈에 옛 뜻이 나온다 (`components/quiz/Questions.tsx:111`, `:211`). `prompt.back`·`prompt.hint`보다 지금 뜻(`item.meaning`)을 먼저 쓴다. 저장한 카드에도 바로 적용된다
+- [x] 뜻을 지우고 겹치는 뜻을 추가하면 `sense_exists`로 실패한다 (`app/expression/[id]/edit.tsx:99`). 추가를 먼저 하고, 겹쳐서 막힐 때만 먼저 지운다. 그래도 추가하지 못하면 되살린다
+- [x] 직접 입력에서 AI가 뜻을 찾는 동안 표현을 바꾸면 옛 표현의 뜻이 붙는다 (`components/capture/ManualSheet.tsx:53`)
+- [x] 검토에서 체크됐지만 고른 뜻이 없는 후보가 저장할 때 버려진다 (`components/capture/Picker.tsx:171`)
+- [x] 짧은 한자가 다른 단어 속에서 잡힌다: `日本でこの本を`의 `本` (앱 `lib/highlight.ts`, `lib/cloze.ts`, 서버 `_shared/text.ts`의 `blankOut`). 다른 한자에 붙지 않은 자리를 먼저 쓴다. 중국어는 한자가 늘 붙어 있어서 뺐다. 이미 만든 문제는 그대로 둔다
 
 ## PR 3. 채점과 복습 날짜 (서버 + 앱)
 

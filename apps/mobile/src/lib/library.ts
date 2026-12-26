@@ -3,6 +3,7 @@
 import { t } from '@/i18n';
 
 import { genderLabel, type Grammar } from './lang';
+import { SenseExistsError } from './sense-save';
 import { supabase } from './supabase';
 import type { Tag } from './tags';
 
@@ -272,7 +273,7 @@ export async function addSense(expressionId: string, meaning: string, example?: 
     p_meaning: meaning,
     p_example: example?.trim() || null,
   });
-  if (error) throw error.message === 'sense_exists' ? t.expression.addSense.exists(meaning) : error;
+  if (error) throw error.message === 'sense_exists' ? new SenseExistsError(t.expression.addSense.exists(meaning)) : error;
   return data as string;
 }
 
@@ -291,6 +292,12 @@ export async function deleteSense(id: string) {
 /** 직접 추가한 뜻의 문제 만들기 (/sense-items) — 예문 문제 + AI 문제. 기다리지 않음, 실패해도 플래시카드는 있음 */
 export function requestSenseItems(senseId: string) {
   supabase.functions.invoke('sense-items', { body: { sense_id: senseId } }).catch(() => {});
+}
+
+/** 지운 뜻 되살리기 (편집 저장이 중간에 실패했을 때) */
+export async function restoreSense(id: string) {
+  const { error } = await supabase.from('senses').update({ deleted_at: null }).eq('id', id);
+  if (error) throw error;
 }
 
 /** soft delete — 퀴즈 조회에서 빠진다 */

@@ -1,5 +1,5 @@
 // 5-4 직접 입력 — 숨긴 쉬운 단어에서 먼저 찾고, 없으면 /define이 뜻을 채운다(고칠 수 있음). 실패하면 뜻을 직접 적는다
-import { useState } from 'react';
+import { useRef, useState } from 'react';
 
 import { Button, Input, Sheet, T } from '@/components/ui';
 import { t } from '@/i18n';
@@ -30,7 +30,11 @@ export function ManualSheet({
   const [phase, setPhase] = useState<'input' | 'defining' | 'defined' | 'manual'>('input');
   const [defined, setDefined] = useState<{ meaning: string; details: SenseDetails; baseForm: string | null } | null>(null);
 
+  /** 마지막 요청 번호. 찾는 동안 표현을 바꾸거나 닫으면 늦게 온 뜻을 버린다 */
+  const request = useRef(0);
+
   const reset = () => {
+    request.current++;
     setExpr('');
     setMeaning('');
     setPhase('input');
@@ -39,7 +43,7 @@ export function ManualSheet({
 
   const submit = async () => {
     const q = expr.trim();
-    if (!q) return;
+    if (!q || phase === 'defining') return;
     if (phase === 'input') {
       const lq = q.toLowerCase();
       const hit = hidden.find((d) => d.expression.toLowerCase() === lq || (d.baseForm ?? '').toLowerCase() === lq);
@@ -48,7 +52,9 @@ export function ManualSheet({
         return reset();
       }
       setPhase('defining');
+      const mine = ++request.current;
       const r = await defineExpression(q, sentence, lang).catch(() => null);
+      if (mine !== request.current) return;
       if (r) {
         setDefined({ meaning: r.meaning, details: r.details, baseForm: r.base_form });
         setMeaning(r.meaning);
@@ -78,7 +84,9 @@ export function ManualSheet({
       <Input
         value={expr}
         onChangeText={(v) => {
+          request.current++;
           setExpr(v);
+          if (defined) setMeaning(''); // 앞 표현에서 찾은 뜻
           setPhase('input');
           setDefined(null);
         }}
