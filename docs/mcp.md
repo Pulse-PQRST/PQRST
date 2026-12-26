@@ -21,13 +21,26 @@ Claude(claude.ai, 데스크톱, 모바일, Claude Code)에서 PQRST를 쓸 수 �
 3. Claude가 그 메타데이터(RFC 9728)에서 로그인 서버 `https://<ref>.supabase.co/auth/v1`를 찾고, `/.well-known/oauth-authorization-server/auth/v1`을 읽는다.
 4. Claude가 DCR로 자신을 등록한다. 리다이렉트는 `https://claude.ai/api/mcp/auth_callback`이고, Claude Code는 localhost다.
 5. Supabase가 브라우저를 `Site URL + /oauth/consent?authorization_id=…`로 보낸다 → 동의 페이지에서 로그인하고 허용한다 → Claude가 토큰을 받는다.
-6. 이후 요청은 `Authorization: Bearer <사용자 access token>`으로 온다. 토큰은 일반 Supabase JWT라서 RLS(`auth.uid()`)가 그대로 적용된다. Claude는 만료 전에 refresh token으로 갱신한다.
+6. 이후 요청은 `Authorization: Bearer <사용자 access token>`으로 온다. 토큰은 일반 Supabase JWT에 `client_id`를 더한 것이고, MCP 도구에만 쓸 수 있다(아래 '토큰으로 할 수 있는 일'). Claude는 만료 전에 refresh token으로 갱신한다.
 
 - 메타데이터 응답과 401 헤더는 `@supabase/server`의 `withOAuthProtectedResource`가 맡는다.
 - 토큰 확인은 다른 함수처럼 `getClaims`로 한다(`@supabase/server`의 `user` 모드는 로컬 HS256 토큰을 거절한다).
 - `verify_jwt = false`: 로그인 전 메타데이터 요청도 받아야 한다. 호출자는 코드에서 확인한다.
 - 익명 계정은 받지 않는다(403). 동의 페이지는 이메일·비밀번호 로그인만 있으니, 앱 설정에서 이메일을 먼저 연결해야 한다.
 - scope는 Supabase가 정한 것(`openid email profile phone`)뿐이고 직접 만들 수 없다. 그래서 "읽기만" 같은 권한 구분은 없다.
+
+### 토큰으로 할 수 있는 일
+
+RLS만으로는 이 토큰도 앱과 똑같은 권한을 가진다. 그래서 `client_id`가 있는 토큰은 MCP 서버 말고는 받지 않는다.
+
+| 통로 | 막는 곳 |
+| --- | --- |
+| 표와 RPC | `public.check_request()`. PostgREST가 요청마다 먼저 부른다(`pgrst.db_pre_request`). MCP가 사용자 토큰으로 부르는 `review_due`만 통과한다 |
+| 사진(Storage) | `storage.objects`의 restrictive 정책 `no_oauth_clients` |
+| 앱용 Edge Function | `_shared/claims.ts`의 `appUser`. 403 `oauth_token_not_allowed` |
+| 비밀번호·이메일 변경 | Supabase Auth가 막는다. 이메일을 포함한 사용자 정보 읽기(`GET /user`, `/oauth/userinfo`)는 된다 |
+
+MCP 도구가 새 RPC를 사용자 토큰으로 부르게 되면 `check_request`에도 추가해야 한다. 실제 로그인으로 받은 토큰은 `supabase/scripts/smoke-oauth.sh`가 CI에서 확인한다.
 
 ## 도구
 
@@ -70,7 +83,8 @@ Claude(claude.ai, 데스크톱, 모바일, Claude Code)에서 PQRST를 쓸 수 �
 ## 테스트
 
 - 단위: `deno test --config capture/deno.json mcp/` (가짜 의존성)
-- DB: `supabase/tests/db/mcp.sql` (`review_due`)
+- DB: `supabase/tests/db/mcp.sql` (`review_due`), `v17_oauth_token_scope.sql`
+- OAuth 토큰 권한: `supabase/scripts/smoke-oauth.sh` (로컬 스택, CI에서도 돈다)
 - 끝까지 해 보기: 배포 뒤 MCP Inspector(`npx @modelcontextprotocol/inspector`)나 `claude mcp add --transport http pqrst <URL>`, 그다음 claude.ai 커스텀 커넥터
 
 ## 하지 않는 것

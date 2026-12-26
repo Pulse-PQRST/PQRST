@@ -2,6 +2,7 @@
 import { createSupabaseContext } from "@supabase/server";
 import { type Auth, handleCapture } from "./handler.ts";
 import { createDeps } from "./deps.ts";
+import { appUser } from "../_shared/claims.ts";
 import { withCors } from "../_shared/cors.ts";
 
 export default withCors({
@@ -20,10 +21,9 @@ export default withCors({
       const claims = await ctx.supabaseAdmin.auth.getClaims(bearer)
         .then(({ data, error }) => (error ? null : data?.claims))
         .catch(() => null);
-      if (!claims?.sub || claims.role !== "authenticated") {
-        return Response.json({ error: "invalid_jwt" }, { status: 401 });
-      }
-      auth = { mode: "user", userId: claims.sub };
+      const user = appUser(claims);
+      if (!user.ok) return Response.json({ error: user.error }, { status: user.status });
+      auth = { mode: "user", userId: user.userId };
     }
 
     return handleCapture(req, auth, createDeps(ctx.supabaseAdmin));
