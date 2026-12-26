@@ -267,12 +267,12 @@ PQRST/
 
 #### 내부 테스트
 1. `apps/mobile`에서 `eas build -p ios --profile production`을 돌린 뒤 `eas submit -p ios`로 올린다.
-2. App Store Connect에서 암호화 질문이 나오면 답한다.
-3. 테스터를 App Store Connect 사용자로 초대하고, TestFlight 내부 그룹을 만들어 추가한다.
-4. 테스터는 TestFlight 앱에서 설치한다.
+2. 테스터를 App Store Connect 사용자로 초대하고, TestFlight 내부 그룹을 만들어 추가한다.
+3. 테스터는 TestFlight 앱에서 설치한다.
 
 - 끝났다는 기준: TestFlight로 설치한 앱에서 온보딩, Safari 공유, 복습, 알림까지 한 바퀴 돌린다.
-- 다시 올릴 때는 빌드 번호가 달라야 한다. 자동으로 올리는 설정은 넣지 않았으므로 빌드 전에 `eas build:version:set -p ios`로 번호를 올린다.
+- 다시 올릴 때는 빌드 번호가 달라야 한다. `eas.json`의 `production`에 `autoIncrement`가 있어서 EAS가 빌드마다 자동으로 올린다.
+- 암호화 질문은 `app.config.ts`의 `ITSAppUsesNonExemptEncryption: false`로 미리 답했다. 앱이 HTTPS 통신만 쓰기 때문이다. 자체 암호화를 넣으면 이 값을 다시 확인한다.
 - 빌드는 90일 동안 쓸 수 있다.
 
 #### 외부 테스트 (열어 둠)
