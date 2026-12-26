@@ -22,6 +22,11 @@ export const supabase = createClient(url, publishableKey, {
   },
 });
 
+/** 토큰 갱신이 실패하면 auth-js는 60초 동안 다시 해 보지 않고 같은 오류를 준다. '다시 시도'가 바로 되게 그 기록을 지운다 */
+export function forgetRefreshFailure() {
+  (supabase.auth as unknown as { lastRefreshFailure: unknown }).lastRefreshFailure = null;
+}
+
 // 앱이 앞에 있을 때만 토큰 자동 갱신 (Supabase RN 권장 패턴)
 AppState.addEventListener('change', (state) => {
   if (state === 'active') supabase.auth.startAutoRefresh();

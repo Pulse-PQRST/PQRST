@@ -3,12 +3,15 @@ import { createContext, type ReactNode, useCallback, useContext, useEffect, useR
 
 import { t } from '@/i18n';
 
-import { supabase } from './supabase';
+import { canReuseAccount, sessionStatus } from './session-state';
+import { forgetRefreshFailure, supabase } from './supabase';
 
 type SessionState =
   | { status: 'loading' }
   /** 저장된 세션 없음 — 아직 계정을 만들지 않음. 온보딩 끝 '시작하기'에서 start()로 익명 계정을 만든다 */
   | { status: 'none' }
+  /** 저장된 세션은 있는데 연결이 안 돼 토큰을 갱신하지 못함. 연결되면 저절로 'ready'가 된다 */
+  | { status: 'offline' }
   | { status: 'ready'; session: Session };
 
 export interface SignUpError {
@@ -16,8 +19,14 @@ export interface SignUpError {
   detail?: string;
 }
 
+/** 처음 확인이 이보다 오래 걸리면 연결 안 됨 화면을 먼저 보인다 (auth-js는 30초 가까이 다시 해 본다) */
+const SLOW_MS = 6000;
+const RETRY_MS = 5000;
+
 const SessionContext = createContext<{
   state: SessionState;
+  /** 'offline'에서 바로 다시 확인 */
+  retry: () => void;
   /**
    * 익명 계정 만들기 (status 'none'에서). afterCreate(온보딩 결과 저장)까지 끝난 뒤 state가 'ready'로 바뀐다.
    * 실패하면 오류 문구, 성공하면 null
@@ -36,6 +45,7 @@ const SessionContext = createContext<{
   ) => Promise<SignUpError | null>;
 }>({
   state: { status: 'loading' },
+  retry: () => {},
   start: async () => null,
   signUp: async () => null,
 });
@@ -48,16 +58,49 @@ const SessionContext = createContext<{
 export function SessionProvider({ children }: { children: ReactNode }) {
   const [state, setState] = useState<SessionState>({ status: 'loading' });
   const creating = useRef(false);
+  /** 이번 가입에서 이메일을 붙인 계정 */
+  const createdId = useRef<string | null>(null);
+  const checking = useRef(false);
+
+  const check = useCallback(async () => {
+    if (checking.current) return;
+    checking.current = true;
+    try {
+      const { data, error } = await supabase.auth.getSession();
+      if (error) console.warn('getSession', error.message);
+      const status = sessionStatus(data.session, error);
+      // 확인하는 사이 로그인·가입으로 이미 들어왔으면 그대로 둔다
+      setState((s) => {
+        if (s.status !== 'loading' && s.status !== 'offline') return s;
+        if (data.session) return { status: 'ready', session: data.session };
+        return { status: status === 'offline' ? 'offline' : 'none' };
+      });
+    } catch (e) {
+      console.warn('getSession', String(e));
+      setState((s) => (s.status === 'loading' ? { status: 'offline' } : s));
+    } finally {
+      checking.current = false;
+    }
+  }, []);
+
+  const retry = useCallback(() => {
+    if (checking.current) return;
+    forgetRefreshFailure();
+    check();
+  }, [check]);
+
+  const offline = state.status === 'offline';
+  useEffect(() => {
+    if (!offline) return;
+    const timer = setInterval(retry, RETRY_MS);
+    return () => clearInterval(timer);
+  }, [offline, retry]);
 
   useEffect(() => {
-    let cancelled = false;
-
     (async () => {
-      const { data, error } = await supabase.auth.getSession();
-      if (cancelled) return;
-      if (error) console.warn('getSession', error.message);
-      setState(data.session ? { status: 'ready', session: data.session } : { status: 'none' });
+      await check();
     })();
+    const slow = setTimeout(() => setState((s) => (s.status === 'loading' ? { status: 'offline' } : s)), SLOW_MS);
 
     const { data: sub } = supabase.auth.onAuthStateChange((event, session) => {
       // 온보딩 결과를 저장하는 동안(start)은 세션을 넘기지 않음 — 다 저장한 뒤 start가 넘김
@@ -69,17 +112,20 @@ export function SessionProvider({ children }: { children: ReactNode }) {
       else if (event === 'SIGNED_OUT') setState({ status: 'none' });
     });
     return () => {
-      cancelled = true;
+      clearTimeout(slow);
       sub.subscription.unsubscribe();
     };
-  }, []);
+  }, [check]);
 
   const start = useCallback(async (afterCreate?: (userId: string) => Promise<string | null>) => {
     creating.current = true;
     try {
       // 다시 누른 경우(저장 실패 뒤): 이미 만든 계정을 그대로 씀
-      const existing = (await supabase.auth.getSession()).data.session;
-      let session = existing;
+      let session = (await supabase.auth.getSession()).data.session;
+      if (session && !canReuseAccount(session.user, createdId.current)) {
+        setState({ status: 'ready', session });
+        return null;
+      }
       if (!session) {
         const { data, error } = await supabase.auth.signInAnonymously();
         if (error || !data.session) return error?.message ?? t.errors.sessionFailed;
@@ -105,6 +151,10 @@ export function SessionProvider({ children }: { children: ReactNode }) {
       try {
         // 저장 실패 뒤나 가입 실패 뒤(중복 ID 등) 다시 누르면 이미 만든 계정을 그대로 씀 — 빈 계정이 쌓이지 않게
         let session = (await supabase.auth.getSession()).data.session;
+        if (session && !canReuseAccount(session.user, createdId.current)) {
+          setState({ status: 'ready', session });
+          return null;
+        }
         if (!session) {
           const { data, error } = await supabase.auth.signInAnonymously();
           if (error || !data.session) return { code: 'internal' };
@@ -122,6 +172,7 @@ export function SessionProvider({ children }: { children: ReactNode }) {
           const signIn = await supabase.auth.signInWithPassword({ email, password });
           if (signIn.error || !signIn.data.session) return { code: 'relogin' };
           session = signIn.data.session;
+          createdId.current = session.user.id;
         }
         const err = afterCreate ? await afterCreate(session.user.id) : null;
         if (err) return { code: 'save_failed', detail: err };
@@ -134,7 +185,7 @@ export function SessionProvider({ children }: { children: ReactNode }) {
     [],
   );
 
-  return <SessionContext.Provider value={{ state, start, signUp }}>{children}</SessionContext.Provider>;
+  return <SessionContext.Provider value={{ state, retry, start, signUp }}>{children}</SessionContext.Provider>;
 }
 
 export function useSessionState() {

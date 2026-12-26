@@ -6,6 +6,8 @@ export const errors = {
   notFound: '찾을 수 없어요.',
   sessionFailed: '세션을 만들지 못했어요.',
   serverUnreachable: '서버에 연결하지 못했어요',
+  /** 토큰이 만료된 채 인터넷 없이 앱을 열었을 때 */
+  offline: '인터넷 연결을 확인해 주세요.\n연결되면 바로 들어가요.',
   needOneLanguage: '1개 이상의 학습 언어를 설정해야 해요.',
 
   /** 보내기(capture) 실패 — capture-client.captureErrorMessage */

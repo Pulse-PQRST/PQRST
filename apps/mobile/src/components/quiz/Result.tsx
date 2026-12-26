@@ -4,7 +4,7 @@ import { router } from 'expo-router';
 import { type ReactNode, useEffect, useState } from 'react';
 import { StyleSheet, View } from 'react-native';
 
-import { Button, Icon, ListItem, Page, SectionLabel, T, useColors } from '@/components/ui';
+import { Button, ErrorText, Icon, ListItem, Page, SectionLabel, T, useColors } from '@/components/ui';
 import { t } from '@/i18n';
 import { fetchExtraQuiz, fetchTodayQuiz, expressionIdsBySense, type SessionSummary } from '@/lib/quiz';
 
@@ -15,12 +15,15 @@ import { firstAttempts } from './queue';
 export function Result({
   outcomes,
   summary,
+  onSaveAgain,
   mode,
   top,
   onAgain,
 }: {
   outcomes: Outcome[];
   summary: SessionSummary | null;
+  /** 세션을 닫지 못했을 때만: 다시 저장 */
+  onSaveAgain?: () => Promise<void>;
   mode: Mode;
   top: ReactNode;
   onAgain: (mode: Mode) => void;
@@ -28,13 +31,15 @@ export function Result({
   const c = useColors();
   // 다음 세트: 오늘 남은 문제가 있으면 '한 세트 더 풀기', 없으면 기한 전 카드라도 있을 때 '추가 학습하기'. 확인 전·실패면 숨김
   const [next, setNext] = useState<Mode | null>(null);
+  const unsaved = !!onSaveAgain;
+  const [saving, setSaving] = useState(false);
   useEffect(() => {
     (async () => {
       if ((await fetchTodayQuiz(1)).length) return setNext('today');
       if ((await fetchExtraQuiz(1)).length) return setNext('extra');
       setNext(null);
     })().catch(() => setNext(null));
-  }, []);
+  }, [unsaved]);
   // 플래시카드는 '다시'(1)만 틀린 문제. '어려움'은 기억은 한 것
   const correct = (o: Outcome) => (o.rating ? o.rating >= 2 : o.result?.is_correct === true);
   const rateLabel: Record<number, string> = {
@@ -66,8 +71,22 @@ export function Result({
       contentStyle={{ gap: 32 }}
       footer={
         <>
-          {next && <Button title={next === 'today' ? t.quiz.result.again : t.quiz.result.extra} onPress={() => onAgain(next)} />}
-          <Button title={t.quiz.result.home} kind={next ? 'secondary' : 'primary'} onPress={() => router.back()} />
+          {onSaveAgain && (
+            <>
+              <ErrorText>{t.quiz.result.unsaved}</ErrorText>
+              <Button
+                title={t.quiz.result.saveAgain}
+                loading={saving}
+                onPress={async () => {
+                  setSaving(true);
+                  await onSaveAgain();
+                  setSaving(false);
+                }}
+              />
+            </>
+          )}
+          {!onSaveAgain && next && <Button title={next === 'today' ? t.quiz.result.again : t.quiz.result.extra} onPress={() => onAgain(next)} />}
+          <Button title={t.quiz.result.home} kind={onSaveAgain || next ? 'secondary' : 'primary'} onPress={() => router.back()} />
         </>
       }
     >
