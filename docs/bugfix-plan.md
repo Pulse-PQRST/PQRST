@@ -39,10 +39,10 @@
 - [x] 끊긴 streak이 홈에 그대로 보인다 (`app/(tabs)/index.tsx:141`)
 - [x] 복습을 날짜 기준으로 낸다. `today_quiz`, `extra_quiz`, `complete_quiz_session`의 남은 복습, `review_due`(MCP), 앱 알림의 `dueCount`를 같이 바꾼다. `profiles.timezone`이 잘못된 값이어도 오류가 나지 않게 한다
 
-## 폰 테스트에서 새로 찾은 것 (2026-12-27)
+## 폰 테스트에서 새로 찾은 것 (2026-12-27, PR 3에서 고침)
 
-- [ ] 키보드가 열린 채 '건너뛰기'를 누르면 다음 문제의 '확인'과 '모르겠어요'가 키보드에 가려진다 (Android, `components/ui.tsx`의 `KeyboardAvoidingView`). 화면을 새로 만들 때 이미 열린 키보드를 모른다. 키보드의 '완료'로는 낼 수 있다
-- [ ] 로그인이 유효한 채 오프라인으로 켜면 연결된 뒤에도 '다시 시도'를 눌러야 들어간다 (`lib/profile.tsx`). 토큰이 만료된 경우처럼 저절로 다시 불러온다
+- [x] 키보드가 열린 채 '건너뛰기'를 누르면 다음 문제의 '확인'과 '모르겠어요'가 키보드에 가려진다 (Android, `components/ui.tsx`의 `KeyboardAvoidingView`). 화면을 새로 만들 때 이미 열린 키보드를 모른다. 키보드의 '완료'로는 낼 수 있다
+- [x] 로그인이 유효한 채 오프라인으로 켜면 연결된 뒤에도 '다시 시도'를 눌러야 들어간다 (`lib/profile.tsx`). 토큰이 만료된 경우처럼 저절로 다시 불러온다
 
 ## PR 4. 저장과 Claude 연동 (서버)
 

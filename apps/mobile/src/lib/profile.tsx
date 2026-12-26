@@ -73,6 +73,7 @@ const Ctx = createContext<{
 
 const COLUMNS =
   'id, native_lang, target_lang, level, auto_save, quiz_size, hide_easy, notification_settings, timezone, streak_days, freeze_available, last_study_date, onboarded_at, review_reminder, ai_consent_at';
+const RETRY_MS = 5000;
 const LANG_COLUMNS = 'lang, level, level_auto, level_changed_at, position';
 
 /** DB에 예전 모양(auto_time·times·nudge_time, quiet null)이 남아 있어도 지금 모양으로 읽는다 */
@@ -99,7 +100,7 @@ export function ProfileProvider({ userId, children }: { userId: string; children
         supabase.from('user_languages').select(LANG_COLUMNS).order('position').order('created_at'),
       ]).then(([p, l]) => {
         const failed = p.error ?? l.error;
-        if (failed) return setState((s) => keepReady(s, { status: 'error', message: failed.message }));
+        if (failed) return setState((s) => keepReady(s, { status: 'error', message: failed.message || t.errors.offline }));
         if (!p.data) return setState({ status: 'error', message: 'profiles 행이 없어요 (가입 트리거 확인).' }); // i18n-ignore 개발자용
         const profile = p.data as Profile;
         setState({
@@ -181,6 +182,14 @@ export function ProfileProvider({ userId, children }: { userId: string; children
   useEffect(() => {
     refresh();
   }, [refresh]);
+
+  // 처음부터 불러오지 못했으면(오프라인으로 켬) 연결될 때 저절로 들어가게
+  const failed = state.status === 'error';
+  useEffect(() => {
+    if (!failed) return;
+    const timer = setInterval(refresh, RETRY_MS);
+    return () => clearInterval(timer);
+  }, [failed, refresh]);
 
   return <Ctx.Provider value={{ state, refresh, update, saveLanguages, setLevel }}>{children}</Ctx.Provider>;
 }
