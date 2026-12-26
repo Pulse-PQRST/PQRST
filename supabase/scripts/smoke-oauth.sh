@@ -78,6 +78,14 @@ call "$OAUTH" POST /functions/v1/capture "${JSON[@]}" -d '{"source":"in_app_text
 call "$OAUTH" POST /functions/v1/delete-account "${JSON[@]}" -d '{}'; expect 403 "계정 삭제"
 call "$OAUTH" PUT /auth/v1/user "${JSON[@]}" -d '{"password":"changed-by-oauth"}'; expect '401|403' "비밀번호 바꾸기"
 
+step "앱에서 연결 끊기 → 만료 전 토큰도 바로 막힘"
+call "$APP" GET /auth/v1/user/oauth/grants; expect 200 "연결 목록"
+[[ "$(jq -r '.[0].client.name' "$OUT")" == smoke && "$(jq -r '.[0].granted_at' "$OUT")" == 20* ]] || { echo "FAIL: $(cat "$OUT")"; exit 1; }
+call "$APP" DELETE "/auth/v1/user/oauth/grants?client_id=$CLIENT"; expect '200|204' "연결 끊기"
+call "$OAUTH" POST /functions/v1/mcp "${JSON[@]}" -H 'accept: application/json, text/event-stream' \
+  -d '{"jsonrpc":"2.0","id":1,"method":"tools/call","params":{"name":"get_learner","arguments":{}}}'; expect 401 "끊은 뒤 MCP"
+call "$OAUTH" POST /rest/v1/rpc/review_due "${JSON[@]}" -d '{}'; expect 403 "끊은 뒤 복습 조회"
+
 step "앱 토큰은 그대로"
 call "$APP" GET "/rest/v1/captures?select=id"; expect 200 "표 읽기"
 [[ "$(jq length "$OUT")" == 1 ]] || { echo "FAIL: MCP로 저장한 캡처가 1개여야 함: $(cat "$OUT")"; exit 1; }
