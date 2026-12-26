@@ -9,7 +9,7 @@ const CAP = "c0000000-0000-0000-0000-000000000001";
 const USER = "aaaaaaaa-0000-0000-0000-000000000001";
 const SAVED_SENSE = "50000000-0000-0000-0000-000000000001";
 
-// extract_v5 출력 모양 (v3와 같음: v2 + language·proper_noun)
+// extract_v6 출력 모양 (v3와 같음: v2 + language·proper_noun)
 const NULL_GRAMMAR = {
   gender: null,
   article: null,
@@ -131,7 +131,10 @@ Deno.test("text capture → candidates + done (effort high, schema, existing sen
   const t = setup({
     output: {
       source_text: "Me quedé en blanco.",
-      candidates: [cand("quedé en blanco", { base_form: "quedarse en blanco" })],
+      candidates: [
+        cand("quedé en blanco", { base_form: "quedarse en blanco", topic: "none", slang: true }),
+        cand("sin tags"),
+      ],
     },
     saved: [{ norm_key: "blanco", senseId: SAVED_SENSE, meaning: "하얀" }],
   });
@@ -142,14 +145,14 @@ Deno.test("text capture → candidates + done (effort high, schema, existing sen
   assertEquals(t.calls[0].log?.captureId, CAP);
   assert(JSON.stringify(t.calls[0].content).includes(`sense_id=${SAVED_SENSE}`), "existing sense listed");
   assert(t.lookups[0].includes("me quedé en blanco"), "4-gram lookup, accent kept");
-  assertEquals(t.inserted.length, 1);
+  assertEquals(t.inserted.map((x) => x.tags), [["slang"], null], "제안한 태그, 답이 없으면 null");
   assertEquals(t.inserted[0].base_form, "quedarse en blanco");
   assertEquals(t.inserted[0].kind, "phrase");
   assertEquals(t.inserted[0].context_sentence, "Me quedé en blanco.");
   assertEquals(t.inserted[0].context_translation, "머리가 하얘졌어.");
   assert(!("quiz_seed" in t.inserted[0]), "#28: no quiz seeds from analyze");
   assertEquals(t.finished[0].status, "done");
-  assertEquals(t.finished[0].prompt_version, "extract-v5+match-v1");
+  assertEquals(t.finished[0].prompt_version, "extract-v6+match-v1");
   assertEquals(t.lookupLangs[0], null, "pre-lookup across all languages (language not known yet)");
   assertEquals(t.languageSet, [], "same language → capture.lang unchanged");
   assertEquals(t.confirmed.length, 0);
@@ -327,7 +330,7 @@ Deno.test("not analyzing (already done / retried twice) → skipped", async () =
   assertEquals(t.calls.length, 0);
 });
 
-Deno.test("extract_v5: per-sense grammar/reading/tip kept, truncated context, unknown context_id falls back", async () => {
+Deno.test("extract_v6: per-sense grammar/reading/tip kept, truncated context, unknown context_id falls back", async () => {
   const t = setup({
     output: {
       source_text: "…la capital del",

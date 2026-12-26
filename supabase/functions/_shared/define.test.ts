@@ -29,6 +29,8 @@ Deno.test("define: low effort, logged as define, details cleaned", async () => {
         cefr: "B1",
         grammar: { ...NULLG, gender: "m", article: "el" },
         tip: "jugar un papel",
+        topic: "media",
+        slang: false,
       },
       model: "m",
       stopReason: null,
@@ -45,6 +47,7 @@ Deno.test("define: low effort, logged as define, details cleaned", async () => {
     grammar: { gender: "m", article: "el" },
     tip: "jugar un papel",
     pos: "noun",
+    tags: ["media"],
   });
 });
 
@@ -65,6 +68,7 @@ Deno.test("define: zh keeps reading; empty meaning → 422 no_meaning", async ()
     }),
   );
   assertEquals(r.details.reading, "zǒu");
+  assertEquals(r.details.tags, null);
   await rejects(
     define({ expression: "asdf", sentence: null, lang: "es" }, ctx, mk({ meaning: "" })),
     (e) => e instanceof DefineError && e.status === 422,

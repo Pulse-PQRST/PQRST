@@ -6,6 +6,7 @@ import { t } from '@/i18n';
 import { errorMessage } from '@/lib/errors';
 import type { Grammar } from '@/lib/lang';
 import { type Candidate, type ConfirmItem, confirm, type Selection, type SenseDetails } from '@/lib/review';
+import { suggestedTag, type Tag, tagRef } from '@/lib/tags';
 
 export interface SenseDraft {
   key: string;
@@ -35,6 +36,8 @@ export interface Draft {
   isEasy: boolean;
   contextSentence: string | null;
   senses: SenseDraft[];
+  /** 붙일 태그. 제안이 없고 손대지 않았으면 null (서버가 저장 뒤에 고른다) */
+  tags: Tag[] | null;
 }
 
 /** 후보 편집에서 고를 수 있는 품사 — 이름은 t.lang.pos */
@@ -65,6 +68,7 @@ export function toDraft(c: Candidate): Draft {
       reading: s.reading ?? null,
       tip: s.tip ?? null,
     })),
+    tags: c.tags?.map(suggestedTag) ?? null,
   };
 }
 
@@ -75,6 +79,7 @@ export function toSelection(d: Draft): Selection {
     base_form: d.baseForm,
     context_sentence: d.contextSentence,
     edited: d.senses.some((s) => s.checked && s.edited),
+    tags: d.tags?.map(tagRef) ?? null,
     senses: d.senses
       .filter((s) => s.checked)
       .map((s) => ({ meaning: s.meaning, index: s.index, matched_sense_id: s.matched, details: s.details ?? null })),
@@ -115,6 +120,7 @@ export function manualDraft(
         details,
       },
     ],
+    tags: details?.tags?.map(suggestedTag) ?? null,
   };
 }
 

@@ -1,6 +1,6 @@
 import { deepStrictEqual as assertEquals } from "node:assert";
 import { autoTags, type SenseForItems } from "./quiz_items.ts";
-import * as qi from "./prompts/quiz_items_v6.ts";
+import * as qi from "./prompts/quiz_items_v7.ts";
 
 const sense = (expression_id: string, needTags = true): SenseForItems => ({
   sense_id: "s",
@@ -50,7 +50,7 @@ Deno.test("autoTags: 표현마다 주제 하나와 슬랭, 이미 붙인 표현�
   ]);
 });
 
-Deno.test("quiz_items_v6: 새 표현이 있을 때만 태그를 묻는다", () => {
+Deno.test("quiz_items_v7: 새 표현이 있을 때만 태그를 묻는다", () => {
   const input = (tags: boolean): qi.QuizItemsInput => ({
     targetLang: "en",
     nativeLang: "ko",

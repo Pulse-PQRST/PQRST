@@ -13,7 +13,7 @@ import {
   straightQuotes,
   withArticle,
 } from "./text.ts";
-import { cleanGrammar, type Grammar, LEVELS } from "./prompts/common.ts";
+import { cleanGrammar, type Grammar, LEVELS, TOPICS } from "./prompts/common.ts";
 import { generateSentences } from "./quiz_items.ts";
 
 // --- 입력 (앱 → /confirm) ---
@@ -24,6 +24,8 @@ export interface SenseDetails {
   grammar?: Grammar;
   tip?: string | null;
   pos?: string | null;
+  /** define이 제안한 기본 태그. 답이 없으면 null */
+  tags?: string[] | null;
 }
 
 export interface SelectionSense {
@@ -41,6 +43,8 @@ export interface Selection {
   context_sentence?: string | null;
   senses: SelectionSense[];
   edited?: boolean;
+  /** 검토에서 정한 태그 전부. 기본 태그는 key, 내 태그는 id. 없으면(옛 앱, 자동 저장) 제안한 태그를 그대로 쓴다 */
+  tags?: string[] | null;
 }
 
 export interface CandidateSense {
@@ -63,6 +67,7 @@ export interface CandidateRow {
   context_translation: string | null;
   context_truncated: boolean;
   senses: CandidateSense[];
+  tags: string[] | null;
   state: string;
 }
 
@@ -82,6 +87,8 @@ export class ConfirmError extends Error {
 
 const MAX_ITEMS = 20;
 const MAX_TEXT = 200;
+/** 기본 태그 6개와 내 태그 30개 */
+const MAX_TAGS = 36;
 
 export function parseSelections(body: unknown): Selection[] {
   // deno-lint-ignore no-explicit-any
@@ -110,6 +117,9 @@ export function parseSelections(body: unknown): Selection[] {
       context_sentence: s(it?.context_sentence, 500) || null,
       senses: senses.slice(0, 5),
       edited: it?.edited === true,
+      tags: Array.isArray(it?.tags)
+        ? [...new Set<string>(it.tags.map((x: unknown) => s(x, 40)).filter(Boolean))].slice(0, MAX_TAGS)
+        : null,
     };
   });
 }
@@ -127,6 +137,7 @@ function parseDetails(v: unknown): SenseDetails | null {
     grammar: cleanGrammar(d.grammar),
     tip: opt(d.tip),
     pos: opt(d.pos, 20),
+    tags: Array.isArray(d.tags) ? [...TOPICS, "slang"].filter((k) => d.tags.includes(k)) : null,
   };
 }
 
@@ -202,6 +213,8 @@ export interface ConfirmPayload {
     is_truncated: boolean;
     edited: boolean;
     manual: boolean;
+    /** null이면 새 문장을 만들 때 고른다. ai는 제안을 그대로 둔 것, user는 직접 붙인 것 */
+    tags: { ref: string; source: "ai" | "user" }[] | null;
     senses: {
       matched_sense_id: string | null;
       meaning: string;
@@ -216,6 +229,13 @@ export interface ConfirmPayload {
       quiz_items: QuizItemDraft[];
     }[];
   }[];
+}
+
+/** 저장할 태그. 이미 있던 표현에는 DB가 user만 더한다 (confirm_with_tags) */
+function tagsOf(sel: Selection, cand: CandidateRow | undefined): ConfirmPayload["items"][number]["tags"] {
+  const suggested = cand ? cand.tags : sel.senses.find((s) => s.details?.tags)?.details?.tags;
+  const refs = sel.tags ?? suggested;
+  return refs?.map((ref) => ({ ref, source: suggested?.includes(ref) ? "ai" : "user" })) ?? null;
 }
 
 export function buildPayload(
@@ -252,6 +272,7 @@ export function buildPayload(
         is_truncated: truncated,
         edited: sel.edited === true,
         manual: !cand,
+        tags: tagsOf(sel, cand),
         senses: sel.senses.map((s) => {
           const cs = cand && s.index != null ? cand.senses[s.index] : undefined;
           const d = s.details ?? null;
@@ -405,7 +426,7 @@ export async function confirmCandidates(
 
   const { data: cands, error: e2 } = await admin.from("candidates")
     .select(
-      "id, expression, base_form, kind, pos, context_sentence, context_translation, context_truncated, senses, state",
+      "id, expression, base_form, kind, pos, context_sentence, context_translation, context_truncated, senses, tags, state",
     )
     .eq("capture_id", captureId).eq("user_id", userId).order("position");
   if (e2) throw e2;
@@ -443,7 +464,7 @@ export async function confirmCandidates(
   }
 
   const payload = buildPayload(capture as CaptureInfo, sels, candidates, cardsBySense, opts);
-  const { data, error } = await admin.rpc("apply_confirm", { p_user_id: userId, p_payload: payload });
+  const { data, error } = await admin.rpc("confirm_with_tags", { p_user_id: userId, p_payload: payload });
   if (error) throw error;
   const result = data as { items: ConfirmSummaryItem[] };
 

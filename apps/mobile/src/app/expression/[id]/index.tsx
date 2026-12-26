@@ -23,7 +23,7 @@ import {
 } from '@/lib/library';
 import { errorMessage } from '@/lib/errors';
 import { grammarExtras } from '@/lib/lang';
-import { tagLabel } from '@/lib/tags';
+import { setExpressionTags, tagLabel } from '@/lib/tags';
 
 export default function ExpressionScreen() {
   const { id } = useLocalSearchParams<{ id: string }>();
@@ -126,9 +126,12 @@ export default function ExpressionScreen() {
       <TagPicker
         visible={tagging}
         onClose={() => setTagging(false)}
-        expressionId={data.id}
-        selected={data.tags.map((x) => x.id)}
-        onSaved={() => {
+        selected={data.tags}
+        onSave={async (tags) => {
+          await setExpressionTags(
+            data.id,
+            tags.map((x) => x.id),
+          );
           setTagging(false);
           load();
         }}

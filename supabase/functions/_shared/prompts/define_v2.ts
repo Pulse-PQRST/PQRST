@@ -1,9 +1,10 @@
-// 직접 입력 뜻 만들기 v1 (effort low) — 후보에 없는 표현을 넣으면 뜻 하나를 채운다
+// 직접 입력 뜻 만들기 v2 (effort low) — 후보에 없는 표현을 넣으면 뜻 하나를 채운다
 //   추출 프롬프트의 뜻 모양(cefr·grammar·reading·tip)을 그대로 써서 저장 경로가 같다
+//   v2에서 바뀐 것: 기본 태그도 제안한다
 import { nullable } from "../anthropic.ts";
-import { LANG_NAMES } from "./common.ts";
+import { LANG_NAMES, TAG_RULES, TAG_SCHEMA } from "./common.ts";
 
-export const PROMPT_VERSION = "define-v1";
+export const PROMPT_VERSION = "define-v2";
 
 export interface DefineInput {
   targetLang: string;
@@ -28,7 +29,7 @@ Give the one meaning it has in the sentence (or its most common meaning if there
 - ${reading}
 - "cefr": your estimate of its level in this meaning.
 - "grammar": for nouns in languages with gender "gender" (m/f/n) and "article"; zh nouns "measure_word"; ja verbs "verb_class" (godan/ichidan/irregular); other keys null.
-- "tip": one short ${native} note if it helps, otherwise null.
+- "tip": one short ${native} note if it helps, otherwise null.${TAG_RULES}
 - If it is not ${lang} or not a real expression, set "meaning" to an empty string.`;
 }
 
@@ -59,7 +60,8 @@ export const SCHEMA = {
       additionalProperties: false,
     },
     tip: nullable({ type: "string" }),
+    ...TAG_SCHEMA,
   },
-  required: ["meaning", "base_form", "pos", "kind", "reading", "cefr", "grammar", "tip"],
+  required: ["meaning", "base_form", "pos", "kind", "reading", "cefr", "grammar", "tip", "topic", "slang"],
   additionalProperties: false,
 };

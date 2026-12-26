@@ -1,17 +1,18 @@
-// 추출 프롬프트 v5. analyze가 캡처마다 한 번 호출한다
+// 추출 프롬프트 v6. analyze가 캡처마다 한 번 호출한다
 //   4·5차 피드백을 기준으로 처음부터 다시 썼다. 길게 늘이지 말고 짧은 원칙으로 유지한다.
 //   출력 모양(SCHEMA)과 검사(cleanOutput)는 v3와 같고, 후보 상한만 8 → 20이다.
 //   v5에서 바뀐 것: 프랑스어(지원 언어, 명사의 성·관사·복수), expression은 문장 속 형태 그대로.
 //   v4는 일본어 활용형을 가끔 기본형으로 내서(潰れてて → 潰れる) 저장한 문장으로 빈칸 문제를 못 만들었다
+//   v6에서 바뀐 것: 후보마다 기본 태그(주제 하나와 슬랭)도 제안한다. 검토 화면에서 보고 고친다
 //   비교는 supabase/scripts/eval-extract.ts
 // 프롬프트를 바꾸면 버전을 올리고 새 파일로 (captures.prompt_version·llm_calls.prompt_version에 남음)
 import { nullable } from "../anthropic.ts";
 import { straightQuotes } from "../text.ts";
-import { cleanGrammar, type Grammar, LANG_NAMES, LEVELS } from "./common.ts";
+import { cleanGrammar, cleanTags, type Grammar, LANG_NAMES, LEVELS, TAG_SCHEMA, TOPIC_HELP } from "./common.ts";
 
 export type { Grammar };
 
-export const PROMPT_VERSION = "extract-v5";
+export const PROMPT_VERSION = "extract-v6";
 
 /** 앱이 지원하는 학습 언어 — 이 밖의 언어는 "other" */
 export const SUPPORTED_LANGS = ["en", "es", "fr", "ja", "zh"] as const;
@@ -75,7 +76,10 @@ Fields
   - cefr: the level of the word in this meaning on its own, the same whatever the sentence or the learner.
   - grammar: Spanish and French nouns gender, article (French le, la, or l' before a vowel sound) and plural (per meaning); Japanese verb_class or adj_class; Chinese nouns measure_word; everything else null.
   - tip: usually null. Only a specific fact the meaning does not already give: a false friend, a fixed preposition, an irregular form, that it is rude. Never restate the meaning or say something general; being slang or informal is not a tip. Null for easy words.
-  - matched_sense_id: if this is the same meaning as one under SAVED MEANINGS (same expression, any form, same language), its sense_id; otherwise null. When unsure, null.`;
+  - matched_sense_id: if this is the same meaning as one under SAVED MEANINGS (same expression, any form, same language), its sense_id; otherwise null. When unsure, null.
+- topic: the one topic this expression belongs to, or "none". "none" is a normal answer and the right one for most everyday words. Choose a topic only if the expression itself, in the meaning used here, clearly belongs to it wherever it appears. Judge the expression, not the text it came from: a general word from an airport or office text is still "none" (make, important, busy, although). If you hesitate, answer "none".
+  ${TOPIC_HELP}
+- slang: true only if the expression is slang, an internet abbreviation or a very informal word that would look wrong in formal writing. It is separate from topic.`;
 }
 
 export function buildUserText(i: ExtractInput): string {
@@ -148,6 +152,7 @@ export const SCHEMA = {
               additionalProperties: false,
             },
           },
+          ...TAG_SCHEMA,
         },
         required: [
           "context_id",
@@ -159,6 +164,8 @@ export const SCHEMA = {
           "recommended",
           "is_easy",
           "senses",
+          "topic",
+          "slang",
         ],
         additionalProperties: false,
       },
@@ -192,6 +199,8 @@ export interface CandidateOut {
   context_translation: string | null;
   context_truncated: boolean;
   senses: SenseOut[];
+  /** 제안하는 기본 태그의 key. 맞는 것이 없으면 [], 답이 없으면 null (MCP) */
+  tags: string[] | null;
 }
 
 export interface ExtractOutput {
@@ -322,6 +331,7 @@ export function cleanOutput(raw: unknown, knownSenseIds: Map<string, string>, fa
       context_translation: ctx?.translation ?? null,
       context_truncated: ctx?.is_truncated ?? false,
       senses,
+      tags: cleanTags(c),
     });
     if (candidates.length >= MAX_CANDIDATES) break;
   }
