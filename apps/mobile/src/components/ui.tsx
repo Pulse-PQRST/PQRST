@@ -14,6 +14,7 @@ import {
   Platform,
   Pressable,
   ScrollView,
+  type ScrollViewInstance,
   StyleSheet,
   Text,
   TextInput,
@@ -257,13 +258,30 @@ export function Page({
   // 탭 화면: 탭 막대만큼의 아래 inset은 iOS가 넣는다(automatic) → 여기서 더 주면 끝에 빈 공간이 생김.
   //   react-native-screens는 '첫 자식 줄'의 ScrollView만 automatic으로 바꿔서 위에 top이 있으면 못 찾음 → 직접 켠다
   const scrollBottom = inTab ? 16 : bottom + 16;
+  // iOS + footer: KeyboardAvoidingView가 본문을 이미 줄이므로 automaticallyAdjustKeyboardInsets까지 켜면 두 번 밀려 위쪽 글이 가려진다.
+  //   대신 본문이 줄어든 뒤에 입력칸이 가려졌을 때만 그만큼 올린다
+  const scrollRef = useRef<ScrollViewInstance>(null);
+  const scrollY = useRef(0);
+  const keepInputVisible = (height: number) => {
+    const content = scrollRef.current?.getInnerViewRef();
+    if (!content) return;
+    TextInput.State.currentlyFocusedInput()?.measureLayout(content, (_x, y, _w, h) => {
+      const hidden = y + h + 24 - (scrollY.current + height);
+      if (hidden > 0) scrollRef.current?.scrollTo({ y: scrollY.current + hidden });
+    });
+  };
+  const fitToKeyboard = !!footer && Platform.OS === 'ios';
   const body = scroll ? (
     <ScrollView
+      ref={scrollRef}
       style={{ flex: 1 }}
+      onLayout={fitToKeyboard ? (e) => keepInputVisible(e.nativeEvent.layout.height) : undefined}
+      onScroll={fitToKeyboard ? (e) => (scrollY.current = e.nativeEvent.contentOffset.y) : undefined}
+      scrollEventThrottle={16}
       contentInsetAdjustmentBehavior={inTab ? 'automatic' : undefined}
       contentContainerStyle={[styles.content, !footer && { paddingBottom: scrollBottom }, contentStyle]}
       keyboardShouldPersistTaps="handled"
-      automaticallyAdjustKeyboardInsets
+      automaticallyAdjustKeyboardInsets={!fitToKeyboard}
     >
       {children}
     </ScrollView>
