@@ -27,6 +27,15 @@ for (const [name, p] of [
     assert.ok(contrast(p.inverseText, p.inverse) >= 4.5);
     assert.ok(contrast(p.onPrimary, p.primary) >= 7, `onPrimary: ${contrast(p.onPrimary, p.primary).toFixed(2)}`);
   });
+  test(`${name}: 형광 위 글자 7:1, 밑줄 3:1, 정답·오답 글자 4.5:1`, () => {
+    assert.ok(contrast(p.onHighlight, p.highlight) >= 7);
+    for (const bg of [p.bg, p.fill, sheet.bg]) assert.ok(contrast(p.pen, bg) >= 3);
+    for (const [fg, tint] of [
+      [p.success, p.successBg],
+      [p.error, p.errorBg],
+    ])
+      for (const bg of [p.bg, tint]) assert.ok(contrast(fg, bg) >= 4.5, `${fg} on ${bg}: ${contrast(fg, bg).toFixed(2)}`);
+  });
   test(`${name}: 비활성 메인 버튼 글자가 읽힘 (3:1)`, () => {
     assert.ok(contrast(p.hint, p.disabledBg) >= 3, `hint on disabledBg: ${contrast(p.hint, p.disabledBg).toFixed(2)}`);
   });

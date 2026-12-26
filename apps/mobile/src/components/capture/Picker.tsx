@@ -52,7 +52,8 @@ export function Picker({ capture, top, onClose }: { capture: Capture; top: React
         }
         contentStyle={{ gap: 32 }}
       >
-        <SourceCard capture={capture} />
+        {/* 형광은 지금 체크한 표현을 따라간다 */}
+        <SourceCard capture={capture} highlight={drafts.filter((d) => d.checked).map((d) => d.expression)} />
         <View style={{ gap: 12 }}>
           <SectionLabel
             right={

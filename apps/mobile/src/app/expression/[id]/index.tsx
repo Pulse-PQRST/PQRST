@@ -6,6 +6,7 @@ import { useCallback, useState } from 'react';
 import { Pressable, StyleSheet, View } from 'react-native';
 
 import { ask } from '@/lib/ask';
+import { Marked } from '@/components/Marked';
 import { TagPicker } from '@/components/Tags';
 import { AddRow, Button, Card, Chip, ErrorText, Loading, Page, T, TopBar, useColors } from '@/components/ui';
 import { t } from '@/i18n';
@@ -108,6 +109,7 @@ export default function ExpressionScreen() {
               n={i + 1}
               meaning={readings.length > 1 && s.reading ? `${s.meaning} (${s.reading})` : s.meaning}
               tip={s.tip}
+              expression={data.text}
               contexts={data.contexts.filter((x) => x.sense_id === s.id)}
             />
           ))}
@@ -139,11 +141,14 @@ function SenseBlock({
   n,
   meaning,
   tip,
+  expression,
   contexts,
 }: {
   n: number;
   meaning: string;
   tip: string | null;
+  /** 예문에서 형광으로 칠할 표현 */
+  expression: string;
   contexts: DetailContext[];
 }) {
   const c = useColors();
@@ -168,7 +173,7 @@ function SenseBlock({
               style={{ gap: 2, paddingTop: i ? 8 : 0 }}
             >
               <T v="sub" style={{ color: c.text }} numberOfLines={full ? undefined : 1}>
-                {x.sentence ?? t.common.noContext}
+                {x.sentence ? <Marked sentence={x.sentence} expressions={[expression]} /> : t.common.noContext}
                 {full ? '' : ' ›'}
               </T>
               {full && x.translation && <T v="caption">{x.translation}</T>}
