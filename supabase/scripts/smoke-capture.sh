@@ -134,11 +134,21 @@ expect 200 "$code" "$(jq -c '.items[0] | {expression, outcome}' /tmp/smoke.out)"
 outcome=$(jq -r '.items[0].outcome' /tmp/smoke.out)
 [[ "$outcome" == new || "$outcome" == new_sense || "$outcome" == resaved ]] || { echo "FAIL outcome=$outcome"; exit 1; }
 
-step "/confirm 같은 뜻 다시 → resaved (F7)"
 SENSE=$(jq -r '.items[0].senses[0].sense_id' /tmp/smoke.out)
+step "/confirm 같은 글에서 같은 저장이 또 옴 (응답을 못 받고 다시 누름) → 복습을 기록하지 않음"
 code=$(curl -sS -o /tmp/smoke.out -w '%{http_code}' -X POST "$API/functions/v1/confirm" \
   -H "apikey: $KEY" -H "authorization: Bearer $JWT" -H 'content-type: application/json' \
-  -d "{\"capture_id\":\"$INAPP_ID\",\"items\":[{\"expression\":\"papá\",\"senses\":[{\"meaning\":\"아빠\",\"matched_sense_id\":\"$SENSE\"}]}]}")
+  -d "{\"capture_id\":\"$INAPP_ID\",\"items\":[{\"expression\":\"papá\",\"context_sentence\":\"¿Me pasas la papa, papá?\",\"senses\":[{\"meaning\":\"아빠\"}]}]}")
+expect 200 "$code" "$(jq -c '.items[0] | {expression, outcome}' /tmp/smoke.out)"
+n=$(curl -sS "$API/rest/v1/review_logs?select=id,cards!inner(sense_id)&cards.sense_id=eq.$SENSE" \
+  -H "apikey: $KEY" -H "authorization: Bearer $JWT" | jq length)
+[[ "$n" == 0 ]] || { echo "FAIL: 다시 보낸 저장이 복습으로 기록됨 ($n)"; exit 1; }
+
+step "/confirm 다른 글에서 같은 뜻 → resaved (F7)"
+SHARE_ID=$(curl -sS "$API/rest/v1/captures?select=id&source=eq.share_text" -H "apikey: $KEY" -H "authorization: Bearer $JWT" | jq -r '.[0].id')
+code=$(curl -sS -o /tmp/smoke.out -w '%{http_code}' -X POST "$API/functions/v1/confirm" \
+  -H "apikey: $KEY" -H "authorization: Bearer $JWT" -H 'content-type: application/json' \
+  -d "{\"capture_id\":\"$SHARE_ID\",\"items\":[{\"expression\":\"papá\",\"senses\":[{\"meaning\":\"아빠\",\"matched_sense_id\":\"$SENSE\"}]}]}")
 expect 200 "$code" "$(jq -c '.items[0] | {expression, outcome}' /tmp/smoke.out)"
 [[ "$(jq -r '.items[0].outcome' /tmp/smoke.out)" == resaved ]] || { echo "FAIL: not resaved"; exit 1; }
 
