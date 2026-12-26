@@ -39,7 +39,6 @@ Must 범위 코드는 모두 들어갔고, 시뮬레이터와 실기기(iPhone 1
 설치
 - iPhone: `APP_VARIANT=<이름> npx expo run:ios --device <UDID> --configuration Release`
 - Android: `APP_VARIANT=<이름> npx expo run:android --variant release`
-- `.env.local`에 `EXPO_PUBLIC_DEV_EMAIL`, `EXPO_PUBLIC_DEV_PASSWORD`가 있으면 온보딩 없이 개발용 계정으로 들어가 버린다. 온보딩을 볼 때는 비우고 빌드한다.
 - 이때 만든 계정도 테스터로 세니까 관리자 웹에서 '통계에서 빼기'를 눌러 둔다.
 
 둘 다
@@ -84,7 +83,7 @@ Android
   - DB: `supabase db push --remote=ckddkgjnajlcccfidyok` (먼저 `--dry-run`). CLI 3부터 `--remote`를 빼면 로컬 DB에 적용된다.
   - 함수: `supabase functions deploy --remote=ckddkgjnajlcccfidyok`
 - 원격 스모크: `set -a; source apps/mobile/.env; set +a` 뒤 `SUPABASE_URL=$EXPO_PUBLIC_SUPABASE_URL SUPABASE_PUBLISHABLE_KEY=$EXPO_PUBLIC_SUPABASE_PUBLISHABLE_KEY SMOKE_EXPECT_LLM=1 ./supabase/scripts/smoke-capture.sh`. URL을 주지 않으면 로컬 `supabase status`를 읽는다.
-- 개발용 고정 계정과 실기기 설치 방법은 `apps/mobile/README.md`에 있다.
+- 테스트 계정과 실기기 설치 방법은 `apps/mobile/README.md`에 있다.
 
 ---
 
@@ -356,7 +355,7 @@ PQRST/
 | 무료 Supabase 프로젝트 일시정지 | 테스트를 한동안 쉰 뒤와 발표 전에 대시보드 확인 |
 | 로컬에서는 백그라운드 분석이 끝까지 안 돎 | `analyzing`에서 멈추면 클라우드에서 확인 |
 | 개발 빌드 프로비저닝 프로필 만료(7일) | 발표와 시연은 TestFlight 설치본으로 |
-| 익명 계정이라 배포본 앱을 지우면 기록이 사라짐 | 팀원은 개발용 고정 계정을 쓴다. 배포본은 그대로 |
+| 익명 계정이라 배포본 앱을 지우면 기록이 사라짐 | 팀원은 테스트 계정으로 로그인한다. 배포본은 그대로 |
 
 ---
 

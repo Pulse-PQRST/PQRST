@@ -5,14 +5,13 @@
 cd apps/mobile
 npm install
 cp .env.example .env               # 팀 공통 값(클라우드 dev Supabase URL, publishable 키)이 이미 들어 있음
-cp .env.local.example .env.local   # 선택. 사람마다 다른 값(개발용 고정 계정)
+cp .env.local.example .env.local   # 선택. 사람마다 다른 값(iOS 서명 팀)
 ```
 
 | 파일 | 커밋 | 키 | 누가 채우나 |
 | --- | --- | --- | --- |
 | `apps/mobile/.env` | ✗ (example은 ✓) | `EXPO_PUBLIC_SUPABASE_URL`, `EXPO_PUBLIC_SUPABASE_PUBLISHABLE_KEY`. 앱이 붙을 Supabase, 공개값 | 공통. example 그대로 쓰고, 로컬 Supabase면 `write-local-env.sh` |
-| `apps/mobile/.env.local` | ✗ (example은 ✓) | `EXPO_PUBLIC_DEV_EMAIL`, `EXPO_PUBLIC_DEV_PASSWORD`. 개발용 고정 계정(선택) | 사람마다 |
-| 〃 | 〃 | `APPLE_TEAM_ID`. iOS 서명 팀(Xcode → Settings → Accounts의 Team ID). prebuild 뒤에도 서명 팀이 유지된다(선택) | 사람마다 |
+| `apps/mobile/.env.local` | ✗ (example은 ✓) | `APPLE_TEAM_ID`. iOS 서명 팀(Xcode → Settings → Accounts의 Team ID). prebuild 뒤에도 서명 팀이 유지된다(선택) | 사람마다 |
 | `supabase/functions/.env` | ✗ (example은 ✓) | `ANTHROPIC_API_KEY`. 로컬 함수의 분석과 채점 | 공통 비밀값, 팀 안에서 전달 |
 | 실행할 때 | | `APP_VARIANT=<이름>`. 번들 ID 접미사 | 사람마다 |
 
@@ -85,16 +84,8 @@ APP_VARIANT=hyeonu npx expo run:ios --device <UDID> --configuration Release   # 
 - 로컬 알림이 있다. Android 13 이상은 온보딩 알림 단계에서 권한을 요청한다.
 - 로컬 빌드: JDK 17과 Android SDK(compileSdk 37)를 준비하고 `npx expo prebuild -p android` 뒤 `cd android && ./gradlew :app:assembleDebug`
 
-## 개발용 고정 계정
-시뮬레이터를 지우거나 다시 설치할 때마다 새 익명 사용자가 생기지 않게 하려고 쓴다.
-1. 이메일 인증 없이 계정을 만든다. 사람마다 하나씩, 아래 둘 중 하나로 한다.
-   - 레포 루트에서 `./supabase/scripts/create-dev-user.sh <이메일>`. 비밀번호는 실행 중에 묻는다. secret 키는 환경변수나 관리자 레포의 `.env.local`에서 읽는다(스크립트 주석 참고). 관리자 웹 계정이면 뒤에 `--admin`을 붙인다.
-   - Supabase 대시보드 → Authentication → Users → Add user → Create new user. Auto Confirm User를 체크한다.
-2. `apps/mobile/.env.local`에 넣는다. 이 파일은 커밋되지 않는다(`cp .env.local.example .env.local`).
-   ```
-   EXPO_PUBLIC_DEV_EMAIL=...
-   EXPO_PUBLIC_DEV_PASSWORD=...
-   ```
-3. Metro를 다시 켠다(`npx expo start --clear` 또는 `npx expo run:ios`). 앱을 열면 그 계정으로 로그인된다. 설정 탭 '계정'의 '이메일 연결'에 그 이메일이 보이면 된다.
-- 예전 익명 세션이 남아 있어도 개발 계정으로 바꿔 들어간다. 값을 빼면 다시 익명이 된다.
-- EAS 빌드에는 넣지 않는다. `.env.local`은 git과 EAS 업로드에서 빠진다. 다만 로컬에서 `expo export`로 직접 배포하면 번들에 들어가니 주의한다.
+## 테스트 계정
+시뮬레이터를 지우거나 다시 설치해도 같은 사용자로 테스트하고 싶을 때 쓴다. 앱이 알아서 로그인하지는 않는다. 온보딩 첫 화면의 로그인에서 직접 들어간다.
+- 레포 루트에서 `./supabase/scripts/create-dev-user.sh <이메일>`로 만든다. 비밀번호는 실행 중에 묻는다. secret 키는 환경변수나 관리자 레포의 `.env.local`에서 읽는다(스크립트 주석 참고). 관리자 웹 계정이면 뒤에 `--admin`을 붙인다.
+- Supabase 대시보드 → Authentication → Users → Add user → Create new user에서 만들어도 된다. Auto Confirm User를 체크한다.
+- 앱에서 회원가입한 계정과 달리 이렇게 만든 계정은 관리자 통계에서 저절로 빠진다.
