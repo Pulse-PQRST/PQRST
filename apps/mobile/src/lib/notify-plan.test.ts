@@ -133,16 +133,34 @@ test('streak: only ≥3 days, today only if not studied and at risk; tomorrow if
   assert.equal(p({ settings: { ...base, streak_nudge: false } }).length, 0);
 });
 
-test('no regular notifications on days without cards; streak ones stay', () => {
-  const p = (dueCount: number, nextDue: Date | null) =>
+test('days without cards: one streak notification replaces the regular ones', () => {
+  const p = (dueCount: number, nextDue: Date | null, over: Partial<Parameters<typeof planNotifications>[0]> = {}) =>
     planNotifications({
-      now, settings: base, dailyStarts: [], studiedToday: false, streakAtRisk: true, streak: 5, dueCount, nextDue, expressions: ['papel'],
+      now, settings: base, dailyStarts: [], studiedToday: false, streakAtRisk: true, streak: 5, dueCount, nextDue, expressions: ['papel'], ...over,
     });
   const days = (x: ReturnType<typeof p>) => [...new Set(x.filter((n) => n.kind === 'expression').map((n) => n.date.getDate()))];
   // 3일 뒤(16일)가 첫 기한 → 16일부터
   const plan = p(0, new Date(2026, 11, 16, 15, 0));
   assert.deepEqual(days(plan), [16, 17, 18, 19]);
-  assert.equal(plan.filter((n) => n.kind === 'streak').length, 1);
+  // 13~15일은 기준 시각(19:30)에 한 번씩, 13일은 밤의 Streak 지키기(22:30)도 그대로
+  const streak = (x: ReturnType<typeof p>) =>
+    x.filter((n) => n.kind === 'streak').map((n) => `${n.date.getDate()} ${toHHMM(n.date.getHours() * 60 + n.date.getMinutes())} ${n.title}`);
+  assert.deepEqual(streak(plan), [
+    '13 19:30 연속 5일째, 오늘도 이어가요',
+    '13 22:30 5일 연속학습이 곧 끊겨요',
+    '14 19:30 오늘은 한 문제면 충분해요',
+    '15 19:30 오늘은 한 문제면 충분해요',
+  ]);
+  const later = new Date(2026, 11, 16, 15, 0);
+  // 오늘 이미 학습했으면 내일부터
+  assert.deepEqual(streak(p(0, later, { studiedToday: true, streakAtRisk: false })), [
+    '14 19:30 연속 5일째, 오늘도 이어가요',
+    '14 22:30 5일 연속학습이 곧 끊겨요',
+    '15 19:30 오늘은 한 문제면 충분해요',
+  ]);
+  // Streak 알림을 껐거나 저장한 카드가 없으면 없음
+  assert.deepEqual(streak(p(0, later, { settings: { ...base, streak_nudge: false } })), []);
+  assert.equal(streak(p(0, null)).length, 1);
   assert.deepEqual(days(p(0, null)), []);
   // 오늘 끝낸 카드만 기한이 지났으면 내일부터
   assert.deepEqual(days(p(0, now))[0], 14);
