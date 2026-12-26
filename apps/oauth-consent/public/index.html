@@ -22,11 +22,14 @@
     </form>
 
     <section id="consent" hidden>
-      <p><strong id="client"></strong>이(가) 내 PQRST 계정을 쓰려고 해요.</p>
+      <p id="who"></p>
+      <p id="warning" class="warning" hidden></p>
       <ul>
         <li>대화에서 나온 표현을 검토 목록에 저장</li>
         <li>학습 언어·난이도와 오늘 복습할 표현 보기</li>
+        <li>내 이메일 주소 보기</li>
       </ul>
+      <p class="hint">허용하면 이동하는 곳: <span id="target"></span></p>
       <p class="hint">로그인: <span id="email"></span> · <a href="#" id="switch">다른 계정</a></p>
       <div class="row">
         <button id="deny" type="button" class="secondary">거절</button>
@@ -37,6 +40,7 @@
     <p id="error" class="error" hidden></p>
   </main>
   <script src="/config.js"></script>
+  <script src="/vendor/supabase-2.120.0.js"></script>
   <script type="module" src="/app.js"></script>
 </body>
 </html>

@@ -1,8 +1,10 @@
 #!/usr/bin/env bash
 # 이메일 인증 없이 테스트 계정 만들기 (Auth Admin API, email_confirm: true) — 앱 테스트 계정·관리자 계정용
 #
-#   ./supabase/scripts/create-dev-user.sh <이메일>            # 앱 테스트 계정 (온보딩 첫 화면의 로그인으로 들어감)
+#   ./supabase/scripts/create-dev-user.sh <이메일>            # 앱 테스트 계정 (app_metadata.role = dev, 온보딩 첫 화면의 로그인으로 들어감)
 #   ./supabase/scripts/create-dev-user.sh <이메일> --admin    # 관리자 웹 계정 (app_metadata.role = admin)
+#
+# role이 dev나 admin이면 한 사람 하루 AI 한도를 받지 않는다 (전체 예산은 받는다). 이미 admin인 계정은 --admin 없이 돌려도 admin으로 둔다.
 #
 # 비밀번호는 실행 중에 묻는다 (화면·셸 기록에 안 남게). 이미 있는 이메일이면 비밀번호·인증·role만 맞춘다.
 # 필요한 값: SUPABASE_URL, SUPABASE_SECRET_KEY(sb_secret_…, 서버 전용 — 커밋 금지)
@@ -27,7 +29,7 @@ H=(-H "apikey: $SUPABASE_SECRET_KEY" -H "authorization: Bearer $SUPABASE_SECRET_
 read -rsp "비밀번호 (8자 이상): " PW; echo
 [[ ${#PW} -ge 8 ]] || { echo "8자 이상이어야 해요"; exit 1; }
 
-META='{}'; [[ "$FLAG" == --admin ]] && META='{"role":"admin"}'
+META='{"role":"dev"}'; [[ "$FLAG" == --admin ]] && META='{"role":"admin"}'
 BODY=$(jq -n --arg e "$EMAIL" --arg p "$PW" --argjson m "$META" '{email:$e, password:$p, email_confirm:true, app_metadata:$m}')
 OUT="$(mktemp)"; trap 'rm -f "$OUT"' EXIT
 show() { jq -r '.email + "  id=" + .id + "  role=" + (.app_metadata.role // "-")' "$OUT"; }
@@ -44,6 +46,9 @@ if jq -e '.error_code == "email_exists" or ((.msg // .message // "") | test("alr
     [[ -n "$ID" ]] && break
   done
   [[ -n "$ID" ]] || { echo "이미 있는 이메일인데 찾지 못했어요"; exit 1; }
+  if [[ "$(curl -sS "$API/users/$ID" "${H[@]}" | jq -r '.app_metadata.role // empty')" == admin ]]; then
+    BODY=$(jq '.app_metadata.role = "admin"' <<<"$BODY")
+  fi
   code=$(curl -sS -o "$OUT" -w '%{http_code}' -X PUT "$API/users/$ID" "${H[@]}" -d "$BODY")
   [[ "$code" == 200 ]] || { echo "FAIL ($code): $(cat "$OUT")"; exit 1; }
   echo "고침(이미 있던 계정): $(show)"; exit 0

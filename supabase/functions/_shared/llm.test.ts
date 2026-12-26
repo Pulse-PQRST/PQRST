@@ -1,21 +1,26 @@
 import { deepStrictEqual as assertEquals, ok as assert, rejects } from "node:assert";
-import { type LlmCallRow, type LlmLedger, metered, usageTokens } from "./llm.ts";
+import { type LlmCallRow, type LlmLedger, metered, type Reservation, usageTokens } from "./llm.ts";
 import { type CallClaude, LlmError } from "./anthropic.ts";
 
-function fakeLedger(spent = 0, budget: number | null = 1) {
+function fakeLedger(blocked: Reservation["blocked"] = null) {
   const rows: LlmCallRow[] = [];
-  let checks = 0;
+  const reserved: { userId: string | null; inputTokens: number; outputTokens: number }[] = [];
+  const released: string[] = [];
   const ledger: LlmLedger = {
-    budgetStatus: () => {
-      checks++;
-      return Promise.resolve({ spent, budget });
+    reserve: (r) => {
+      reserved.push(r);
+      return Promise.resolve({ hold: blocked ? null : `h${reserved.length}`, blocked });
     },
     record: (r) => {
       rows.push(r);
       return Promise.resolve();
     },
+    release: (h) => {
+      released.push(h);
+      return Promise.resolve();
+    },
   };
-  return { ledger, rows, checks: () => checks };
+  return { ledger, rows, reserved, released };
 }
 
 const req = {
@@ -57,7 +62,7 @@ Deno.test("metered: success records tokens, latency, meta", async () => {
 });
 
 Deno.test("metered: failure is recorded with error code (and usage if the API answered)", async () => {
-  const { ledger, rows } = fakeLedger();
+  const { ledger, rows, released } = fakeLedger();
   const err = new LlmError("max_tokens");
   err.usage = { input_tokens: 50, output_tokens: 100 };
   err.model = "claude-haiku-5-5";
@@ -65,29 +70,46 @@ Deno.test("metered: failure is recorded with error code (and usage if the API an
   await rejects(metered(base, ledger)(req), (e) => e === err);
   assertEquals(rows.length, 1);
   assert(!rows[0].ok && rows[0].error_code === "max_tokens" && rows[0].output_tokens === 100);
+  assertEquals(released, ["h1"]);
 });
 
-Deno.test("metered: over budget → budget_exceeded, LLM not called", async () => {
-  const { ledger, rows } = fakeLedger(1.2, 1);
+Deno.test("metered: over budget → LLM not called, 전체와 한 사람을 다른 코드로", async () => {
+  for (const [blocked, code] of [["total", "budget_exceeded"], ["user", "user_budget_exceeded"]] as const) {
+    const { ledger, rows } = fakeLedger(blocked);
+    let called = false;
+    const base: CallClaude = () => {
+      called = true;
+      return Promise.reject(new Error("should not be called"));
+    };
+    await rejects(metered(base, ledger)(req), (e) => e instanceof LlmError && e.code === code);
+    assert(!called && rows.length === 0);
+  }
+});
+
+const ok: CallClaude = () => Promise.resolve({ json: { a: 1 }, model: "m", stopReason: null, usage: null });
+
+Deno.test("metered: 가장 비쌀 때의 금액을 사용자 앞으로 잡고, 기록한 뒤 푼다", async () => {
+  const { ledger, reserved, released } = fakeLedger();
+  const image = { type: "image" as const, source: { type: "base64" as const, media_type: "image/png", data: "x" } };
+  await metered(ok, ledger)({ ...req, system: "가나", content: [{ type: "text", text: "abc" }, image] });
+  // 가나 4 + abc 3 + 스키마 "{}" 2 + 사진 5000
+  assertEquals([reserved[0].userId, reserved[0].inputTokens, reserved[0].outputTokens], ["u1", 5009, 100]);
+  assertEquals(released, ["h1"]);
+});
+
+Deno.test("metered: 한도를 확인하지 못하면 부르지 않고, 기록만 실패하면 결과는 준다", async () => {
+  const down = () => Promise.reject(new Error("db down"));
   let called = false;
-  const base: CallClaude = () => {
+  const base: CallClaude = (r) => {
     called = true;
-    return Promise.reject(new Error("should not be called"));
+    return ok(r);
   };
-  await rejects(metered(base, ledger)(req), (e) => e instanceof LlmError && e.code === "budget_exceeded");
-  assert(!called && rows.length === 0);
-});
-
-Deno.test("metered: budget 0 blocks; null budget means no cap; ledger errors don't block calls", async () => {
   await rejects(
-    metered(() => Promise.reject(new Error("x")), fakeLedger(0, 0).ledger)(req),
-    (e) => e instanceof LlmError && e.code === "budget_exceeded",
+    metered(base, { ...fakeLedger().ledger, reserve: down })(req),
+    (e) => e instanceof LlmError && e.code === "budget_unavailable",
   );
-  const ok: CallClaude = () => Promise.resolve({ json: { a: 1 }, model: "m", stopReason: null, usage: null });
-  assertEquals((await metered(ok, fakeLedger(999, null).ledger)(req)).json, { a: 1 });
-  const broken: LlmLedger = {
-    budgetStatus: () => Promise.reject(new Error("db down")),
-    record: () => Promise.reject(new Error("db down")),
-  };
-  assertEquals((await metered(ok, broken)(req)).json, { a: 1 });
+  assert(!called);
+  const { ledger, released } = fakeLedger();
+  assertEquals((await metered(base, { ...ledger, record: down })(req)).json, { a: 1 });
+  assertEquals(released, []); // 비용을 남기지 못했으니 잡아 둔 금액은 그대로 둔다
 });

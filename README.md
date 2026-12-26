@@ -79,6 +79,13 @@ cp .env.local.example .env.local   # 선택. 사람마다 다른 값
 
 Supabase 대시보드 → Authentication → Users → Add user에서 만들어도 된다. 이때 Auto Confirm User를 체크한다.
 
+스크립트로 만든 계정은 `app_metadata.role`이 `dev`라서 한 사람 하루 AI 한도를 받지 않는다. 이미 있는 계정은 대시보드 SQL Editor에서 붙인다. 관리자 계정(`role = admin`)은 그대로 둔다.
+
+```sql
+update auth.users set raw_app_meta_data = coalesce(raw_app_meta_data, '{}') || '{"role":"dev"}'
+ where email = '<이메일>' and raw_app_meta_data ->> 'role' is distinct from 'admin';
+```
+
 ### `supabase/functions/.env`: 로컬 Edge Functions (팀 공통 비밀값)
 
 ```bash

@@ -222,10 +222,13 @@ export function errorText(code: string | null): string {
   // 키가 없거나 거절됨(401·403) → 사용자가 할 수 있는 게 없음
   if (code === 'llm_missing_api_key' || code === 'llm_http_401' || code === 'llm_http_403')
     return t.errors.analysis.serverConfig;
+  // 한 사람의 하루 AI 한도 → 내일 다시 됨
+  if (code === 'llm_user_budget_exceeded') return t.errors.analysis.dailyLimit;
   // 시간 초과·네트워크·과부하·하루 예산 상한 → 다시 시도하면 될 수 있음
   if (
     code === 'llm_network' ||
     code === 'llm_budget_exceeded' ||
+    code === 'llm_budget_unavailable' ||
     code === 'llm_http_408' ||
     code === 'llm_http_429' ||
     /^llm_http_5\d\d$/.test(code) ||

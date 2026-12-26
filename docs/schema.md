@@ -37,6 +37,7 @@
 | `20261227100000_due_by_date.sql` | 복습을 날짜 기준으로(`local_day_end`), 채점 요청 번호 `review_logs.request_id`·`result` |
 | `20261227110000_exclude_smoke.sql` | 스모크 테스트 계정을 통계에서 뺀다(`admin.excluded_users`의 `smoke`) |
 | `20261227120000_oauth_token_scope.sql` | Claude 연동(OAuth) 토큰을 MCP 도구에만 쓰게 한다. `check_request`(PostgREST가 요청마다 먼저 부름), Storage 제한 정책. `docs/mcp.md` 참고 |
+| `20261227130000_ai_limit_security.sql` | 한 사람 하루 AI 한도(`llm_reserve`, `llm_holds`), 앱이 쓰는 칸의 크기 제한과 쓰기 권한 정리(`profiles`, `events`, `senses`), `log_install_events` 하루 상한, 이상한 값에도 열리는 `share_funnel`·`retention_weekly` |
 
 테스트는 `supabase/tests/db/`에 있다.
 
@@ -71,7 +72,7 @@
 | 칸 | 타입 | 비고 |
 | --- | --- | --- |
 | id | uuid PK | = auth.users.id |
-| native_lang | text | 뜻 풀이 언어. 기본 'ko' |
+| native_lang | text | 뜻 풀이 언어. 기본 'ko'. 'ko', 'en', 'ja', 'zh', 'es', 'fr'만 된다 |
 | target_lang | text | 지금 보고 있는 언어. 온보딩 전에는 null |
 | auto_save | bool | 기본 false. 온보딩 0-3에서 미리 고른다. |
 | quiz_size | smallint | 5~30, 5 단위, 기본 20 |
@@ -117,7 +118,7 @@
 | image_path | Storage `captures/{user_id}/{id}.jpg` (비공개, 10MB, jpeg·png·heic·webp). '인식 영역 다시 지정'을 하면 `{id}-r{시각}.jpg`로 바뀌고 원본은 지운다. |
 | source_app | 공유한 앱. 알 때만 채운다. |
 | status | `analyzing`, `done`, `failed`, `duplicate` |
-| error | 실패 코드 (`llm_http_401`, `no_expressions`, `unsupported_language`, `llm_budget_exceeded` 등) |
+| error | 실패 코드 (`llm_http_401`, `no_expressions`, `unsupported_language`, `llm_budget_exceeded`, `llm_user_budget_exceeded` 등) |
 | model, prompt_version, llm_output | D8 |
 | created_at, analyzed_at, reviewed_at, dismissed_at | 검토 목록 상태 |
 | analysis_started_at | 마지막 분석 시작 시각. 기본 now()이고, 다시 시도나 영역 다시 지정 때 /analyze가 갱신한다. 2분 넘게 분석 중이면 멈춘 것으로 보는 기준이다. 분석마다의 표시로도 쓴다. 끝났을 때 값이 달라져 있으면 늦게 끝난 옛 분석이라 후보를 남기지 않는다. |
@@ -228,9 +229,9 @@
 
 ### 기록·운영
 
-**events**: `id(bigint), user_id, name, props jsonb, client_ts, created_at`. 이벤트 목록은 §6에 있다.
+**events**: `id(bigint), user_id, name, props jsonb, client_ts, created_at`. 이벤트 목록은 §6에 있다. 앱은 `name`(64자), `props`(8,000바이트), `client_ts`만 넣을 수 있다.
 
-**install_events**: `id(bigint), install_id, user_id, name, props jsonb, client_ts, created_at`. 계정이 생기기 전(온보딩) 로그다. `install_id`는 앱이 설치마다 만든 임의의 값이고, 계정이 생기면 `user_id`가 채워진다. service_role만 읽고, 쓰기는 `log_install_events` RPC로만 한다.
+**install_events**: `id(bigint), install_id, user_id, name, props jsonb, client_ts, created_at`. 계정이 생기기 전(온보딩) 로그다. `install_id`는 앱이 설치마다 만든 임의의 값이고, 계정이 생기면 `user_id`가 채워진다. service_role만 읽고, 쓰기는 `log_install_events` RPC로만 한다. 설치마다 300행, 하루에 전체 20,000행까지다.
 
 **feedback**: `id(bigint), user_id, body, platform, app_version, created_at`. 설정의 '의견 보내기'다. 1000자까지. 앱은 쓰기만 하고 읽지 못한다. 관리자 웹 `/feedback`에서 본다. 계정을 지우면 같이 지워진다.
 
@@ -242,7 +243,9 @@
 
 **llm_prices**: PK `(model, effective_from)`, 단위는 USD/100만 토큰. 시드는 `claude-haiku-5-5` 입력 0.10, 출력 0.50(캐시 읽기 0.01, 쓰기 0.125)이고, 10만 토큰을 넘으면 0.50, 2.50이다.
 
-**app_settings**: `key, value jsonb`. `llm_daily_budget_usd`(1.0), `usd_krw`, `adaptive_level`(수치)
+**app_settings**: `key, value jsonb`. `llm_daily_budget_usd`(1.0, 전체), `llm_user_daily_budget_usd`(0.2, 한 사람), `usd_krw`, `adaptive_level`(수치). 두 한도는 null이면 제한이 없다.
+
+**llm_holds**: `id, user_id, amount_usd, created_at`. 부르는 중인 LLM 호출이 쓸 수 있는 가장 큰 금액이다. `llm_reserve`가 넣고, 호출이 끝나 `llm_calls`에 남기면 지운다. 5분이 지난 것은 세지 않는다. service_role만 접근한다.
 
 ### grammar 키
 
@@ -295,6 +298,7 @@ CHECK는 없다. 앱은 아는 키만 읽고, 성 표기는 `gender`만 본다.
 | `evaluate_level(user, lang)` | service_role | 적응형 레벨을 한 단계 조정한다. 수치는 `plan.md` §7에 있다. |
 | `create_capture_token(label)` | 앱 | 원문 토큰을 한 번만 돌려준다. |
 | `llm_budget_status()` | service_role | 오늘(서울 기준) 지출과 상한 |
+| `llm_reserve(user, model, input_tokens, output_tokens)` | service_role | LLM을 부르기 전에 예상 비용을 잡는다. 오늘(서울 기준) 쓴 돈과 잡아 둔 돈을 합쳐 전체나 한 사람 한도를 넘으면 `blocked`가 `total`이나 `user`다. 한 번에 하나씩 처리해서 동시에 불러도 넘지 않는다. `app_metadata.role`이 `admin`이나 `dev`면 한 사람 한도는 보지 않는다(`llm_limit_exempt`) |
 | `list_topic_decks(lang, level)`, `add_deck(lang, level, topics?, skip_owned?)` | 앱 | 기본 덱 목록과 추가. topics가 없으면 모든 주제를, 있으면 고른 주제를 고정 순서로 번갈아 30개. 하나라도 없는 주제면 `deck_not_found`. 이미 있는 표현은 건너뛰고 채우지 않는다. `skip_owned`가 true면(기본 덱 화면) 아직 없는 표현으로만 30개까지 채운다. 카드는 하루 10개씩 나오게 `due`를 나눈다. |
 | `save_tag(name, id?)` | 앱 (definer) | 태그를 만들거나(id 없음) 이름을 바꾼다. 오류는 `tag_exists`, `tag_limit`, `tag_name_invalid`, `tag_not_found` |
 | `set_expression_tags(expression, tag_ids)` | 앱 (definer) | 표현의 태그를 목록대로 맞춘다. AI보다 먼저 부르면 AI는 붙이지 않는다. |
@@ -312,7 +316,7 @@ RPC는 `user_id`를 인자로 받지 않고 부모 행에서 꺼내 쓴다. 앱�
 - anon은 `log_install_events` RPC 하나만 부를 수 있다(계정 전 로그 쓰기). 표는 읽지도 쓰지도 못한다. service_role(Edge Function)은 RLS를 우회한다.
 - authenticated(앱)
   - 읽기: 자기 행 전부. llm 테이블, app_settings, feedback은 제외한다.
-  - 쓰기: `profiles` update, `user_languages` 전부, `events` insert, `quiz_sessions` insert, `feedback(body, platform, app_version)` insert, 그리고 칸 단위 update인 `expressions(deleted_at)`, `senses(meaning, tip, deleted_at)`, `captures(reviewed_at, dismissed_at)`. `tags`는 내 태그 delete만
+  - 쓰기: `profiles` update(streak, 마지막 학습일, 가입 시각은 빼고), `user_languages` 전부, `events(name, props, client_ts)` insert, `quiz_sessions` insert, `feedback(body, platform, app_version)` insert, 그리고 칸 단위 update인 `expressions(deleted_at)`, `senses(meaning, tip, deleted_at)`, `captures(reviewed_at, dismissed_at)`. `tags`는 내 태그 delete만
   - 나머지(카드, 채점, 뜻, 문맥, 문제, 후보 insert 등)는 Edge Function과 RPC로만 쓴다.
 - `admin` 스키마 view는 service_role만 읽는다. 클라우드는 대시보드 Exposed schemas에 `admin`을 추가해야 한다.
 - Storage `captures` 버킷은 비공개다. 경로의 첫 폴더가 user_id다.
