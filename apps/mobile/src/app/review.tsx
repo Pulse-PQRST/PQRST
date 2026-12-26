@@ -189,7 +189,7 @@ function Item({ capture, onChanged }: { capture: Capture; onChanged: () => void 
         <T v="meta" style={{ flex: 1 }}>
           {source} · {relativeTime(capture.created_at)}
         </T>
-        <Chip label={CHIP[state]} tone={failed && state === 'failed' ? 'error' : 'default'} />
+        <Chip label={state === 'auto_saved' ? t.review.status.savedCount(saved.length) : CHIP[state]} tone={failed && state === 'failed' ? 'error' : 'default'} />
       </View>
       <T v="text" numberOfLines={1} style={state === 'analyzing' ? { color: c.hint } : undefined}>
         {text}

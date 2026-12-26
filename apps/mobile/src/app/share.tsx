@@ -1,6 +1,7 @@
 // Android 공유 받기 화면 (F1·F2). 규칙은 iOS 공유 시트(targets/share/ShareSheet.tsx)와 같다
 //   텍스트 1문장·300자 이하 → 바로 보냄 → "보냈어요" → 원래 앱으로
 //   2문장 이상이거나 300자 초과 → 문장 고르기(눌러서 선택, 300자 이하면 전체 선택) · '직접 고치기' → 편집창
+//   10,000자가 넘는 글은 앞부분만, 50MB가 넘는 사진은 받지 않는다 (modules/share-intent)
 //   사진 한 장 → 줄여서 바로 보냄 (2-4 '문질러 선택' 없음)
 //   앱 세션(JWT)으로 보내지만 source는 share_* (H1 공유 지표). 보낸 뒤 returnToSourceApp
 import { router, useIsFocused } from 'expo-router';
@@ -31,7 +32,8 @@ type Phase =
   | { kind: 'edit' }
   | { kind: 'sending' }
   | { kind: 'sent' }
-  | { kind: 'error'; message: string; retry: () => void };
+  /** retry가 없으면 다시 보내도 안 되는 것 */
+  | { kind: 'error'; message: string; retry?: () => void };
 
 export default function ShareScreen() {
   const c = useColors();
@@ -41,13 +43,15 @@ export default function ShareScreen() {
     // 공유 시트로 온 글에는 출처 링크가 붙어 와서 뗀다 (링크뿐이면 빈 문자열 → 직접 붙여넣기)
     const text = p?.kind === 'text' ? stripSharedUrls(p.text) : '';
     const select = !!text && needsSelection(text, TEXT_MAX_CHARS);
-    return { payload: p, text, select, over: charCount(text) > TEXT_MAX_CHARS, sentences: select ? splitSentences(text) : [] };
+    return { payload: p, text, truncated: p?.kind === 'text' && !!p.truncated, select, over: charCount(text) > TEXT_MAX_CHARS, sentences: select ? splitSentences(text) : [] };
   });
   const clientId = useRef(newClientId());
   const [picked, setPicked] = useState<boolean[]>(() => shared.sentences.map(() => !shared.over));
   const [draft, setDraft] = useState('');
   const [phase, setPhase] = useState<Phase>(() =>
-    // 공유된 게 없거나 링크뿐이었으면 직접 붙여넣기
+    shared.payload?.kind === 'error'
+      ? { kind: 'error', message: shared.payload.code === 'image_too_large' ? t.share.imageTooLarge : t.errors.capture.imageUnsupported }
+      : // 공유된 게 없거나 링크뿐이었으면 직접 붙여넣기
     !shared.payload || (shared.payload.kind === 'text' && !shared.text)
       ? { kind: 'edit' }
       : shared.select
@@ -153,7 +157,7 @@ export default function ShareScreen() {
 
   if (phase.kind === 'error')
     return (
-      <Page top={top} footer={<Button title={t.common.resend} onPress={phase.retry} />}>
+      <Page top={top} footer={phase.retry && <Button title={t.common.resend} onPress={phase.retry} />}>
         <ErrorText>{phase.message}</ErrorText>
       </Page>
     );
@@ -200,6 +204,7 @@ export default function ShareScreen() {
       >
         <T v="heading">{t.share.pickTitle}</T>
         <T v="sub">{t.share.pickSub(TEXT_MAX_CHARS)}</T>
+        {shared.truncated && <T v="caption">{t.share.truncated}</T>}
         <View style={{ gap: 8 }}>
           {shared.sentences.map((s, i) => (
             <Pressable

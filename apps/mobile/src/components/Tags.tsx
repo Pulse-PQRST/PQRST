@@ -1,7 +1,7 @@
 // 태그 시트 두 개 — 붙이고 떼기(TagPicker — 표현 상세, 검토), 내가 만든 태그 관리(TagManager)
 //   Modal은 닫히면 안쪽을 없애므로 열 때마다 새로 불러오고 처음 상태에서 시작한다
 import { useEffect, useState } from 'react';
-import { StyleSheet, View } from 'react-native';
+import { ScrollView, StyleSheet, View } from 'react-native';
 
 import { t } from '@/i18n';
 import { ask } from '@/lib/ask';
@@ -79,7 +79,7 @@ function PickerBody({ selected, onSave }: { selected: Tag[]; onSave: (tags: Tag[
   if (!tags) return error ? <ErrorText>{error}</ErrorText> : <LoadingBlock />;
   return (
     <>
-      <View style={styles.chips}>
+      <ScrollView style={styles.chipArea} contentContainerStyle={styles.chips} keyboardShouldPersistTaps="handled">
         {choices.map((x) => (
           <Chip
             key={x.id}
@@ -88,7 +88,7 @@ function PickerBody({ selected, onSave }: { selected: Tag[]; onSave: (tags: Tag[
             onPress={() => setPicked((p) => (p.includes(tagRef(x)) ? p.filter((r) => r !== tagRef(x)) : [...p, tagRef(x)]))}
           />
         ))}
-      </View>
+      </ScrollView>
       <Input
         value={name}
         onChangeText={setName}
@@ -154,7 +154,7 @@ function ManagerBody() {
     <>
       <T v="caption">{mine.length ? t.tags.manageHint : t.tags.manageEmpty}</T>
       {mine.length > 0 && (
-        <View style={styles.chips}>
+        <ScrollView style={styles.chipArea} contentContainerStyle={styles.chips} keyboardShouldPersistTaps="handled">
           {mine.map((x) => (
             <Chip
               key={x.id}
@@ -163,7 +163,7 @@ function ManagerBody() {
               onPress={busy ? undefined : () => edit(x.id === editing?.id ? null : x)}
             />
           ))}
-        </View>
+        </ScrollView>
       )}
       <Input
         value={name}
@@ -189,6 +189,8 @@ function ManagerBody() {
 }
 
 const styles = StyleSheet.create({
+  // 태그가 많아도 입력칸과 저장 버튼이 화면 안에 남게. 다섯 줄 반이 보여서 더 있는 것을 알 수 있다
+  chipArea: { flexGrow: 0, maxHeight: 212 },
   chips: { flexDirection: 'row', flexWrap: 'wrap', gap: 8 },
   buttons: { flexDirection: 'row', gap: 8 },
 });

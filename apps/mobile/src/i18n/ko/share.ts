@@ -3,6 +3,9 @@ export const share = {
   sentSub: '분석이 끝나면 홈에서 볼 수 있어요',
   pickTitle: '저장할 문장을 골라 주세요',
   pickSub: (max: number) => `${max}자까지 보낼 수 있어요. 눌러서 선택·해제`,
+  /** 공유한 글이 10,000자를 넘을 때 */
+  truncated: '글이 길어서 앞부분 10,000자만 가져왔어요.',
+  imageTooLarge: '사진이 너무 커요.\n50MB 이하로 공유해 주세요.',
   shorten: ' · 줄여 주세요',
   editTitle: '보낼 문장을 고쳐 주세요',
   pasteTitle: '공유할 문장을 붙여넣어 주세요',

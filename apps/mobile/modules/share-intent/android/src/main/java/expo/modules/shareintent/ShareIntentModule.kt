@@ -9,12 +9,17 @@ import android.webkit.MimeTypeMap
 import expo.modules.kotlin.modules.Module
 import expo.modules.kotlin.modules.ModuleDefinition
 import java.io.File
+import java.io.InputStream
+import java.io.OutputStream
 import java.util.UUID
 
 private const val TAG = "ShareIntent"
 private const val EVENT_SHARE = "onShare"
 private const val CACHE_SUBDIR = "share-intent"
 private const val CACHE_TTL_MS = 24L * 60 * 60 * 1000
+/** 받아들이는 크기. 더 길면 글은 앞부분만 쓰고, 사진은 받지 않는다 (아주 큰 공유에 앱이 멈추지 않게) */
+internal const val MAX_TEXT_CHARS = 10_000
+private const val MAX_IMAGE_BYTES = 50L * 1024 * 1024
 
 /**
  * 다른 앱의 공유 시트(ACTION_SEND: text/plain, 이미지 한 장)와
@@ -95,35 +100,28 @@ class ShareIntentModule : Module() {
   private fun parseSend(intent: Intent): Map<String, Any?>? {
     val type = intent.type ?: ""
     if (type.startsWith("image/")) {
-      val uri = streamUri(intent) ?: return null
-      return copyImage(uri, type)
+      return copyImage(streamUri(intent), type)
     }
     return textPayload(intent.getCharSequenceExtra(Intent.EXTRA_TEXT), "send")
   }
 
   private fun textPayload(text: CharSequence?, via: String): Map<String, Any?>? {
-    val s = text?.toString() ?: return null
+    if (text == null) return null
+    val truncated = text.length > MAX_TEXT_CHARS
+    val s = head(text, MAX_TEXT_CHARS)
     if (s.isBlank()) return null
-    return mapOf("kind" to "text", "text" to s, "via" to via)
+    return mapOf("kind" to "text", "text" to s, "via" to via, "truncated" to truncated)
   }
 
-  private fun streamUri(intent: Intent): Uri? {
-    val uri = if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {
-      intent.getParcelableExtra(Intent.EXTRA_STREAM, Uri::class.java)
-    } else {
-      @Suppress("DEPRECATION")
-      intent.getParcelableExtra(Intent.EXTRA_STREAM) as? Uri
-    }
-    // 일부 앱은 EXTRA_STREAM 없이 ClipData에만 넣는다
-    return uri ?: intent.clipData?.takeIf { it.itemCount > 0 }?.getItemAt(0)?.uri
-  }
+  private fun imageError(code: String): Map<String, Any?> = mapOf("kind" to "error", "code" to code, "via" to "send")
 
   /**
    * content:// 읽기 권한은 받은 activity가 살아 있는 동안만 유효해서 바로 캐시에 복사한다.
    * expo-image-manipulator가 읽을 수 있는 file:// 경로를 돌려준다.
    */
-  private fun copyImage(uri: Uri, intentType: String): Map<String, Any?>? {
+  private fun copyImage(uri: Uri?, intentType: String): Map<String, Any?>? {
     val context = appContext.reactContext ?: return null
+    if (uri == null || !isForeignContent(uri, context.packageName)) return imageError("image_unreadable")
     val resolver: ContentResolver = context.contentResolver
     val resolvedType = runCatching { resolver.getType(uri) }.getOrNull()
     val mimeType = resolvedType?.takeIf { it.startsWith("image/") }
@@ -131,17 +129,34 @@ class ShareIntentModule : Module() {
     val ext = mimeType?.let { MimeTypeMap.getSingleton().getExtensionFromMimeType(it) } ?: "jpg"
 
     val dir = File(context.cacheDir, CACHE_SUBDIR)
-    if (!dir.exists() && !dir.mkdirs()) return null
+    if (!dir.exists() && !dir.mkdirs()) return imageError("image_unreadable")
     cleanOldFiles(dir)
     val file = File(dir, "${UUID.randomUUID()}.$ext")
     return try {
-      val input = resolver.openInputStream(uri) ?: return null
-      input.use { src -> file.outputStream().use { dst -> src.copyTo(dst) } }
+      val input = resolver.openInputStream(uri) ?: return imageError("image_unreadable")
+      val fits = input.use { src -> file.outputStream().use { dst -> copyUpTo(src, dst, MAX_IMAGE_BYTES) } }
+      if (!fits) {
+        file.delete()
+        return imageError("image_too_large")
+      }
       mapOf("kind" to "image", "uri" to Uri.fromFile(file).toString(), "mimeType" to mimeType, "via" to "send")
     } catch (e: Exception) {
       Log.w(TAG, "공유 이미지 복사 실패: $uri", e)
       file.delete()
-      null
+      imageError("image_unreadable")
+    }
+  }
+
+  /** 다 복사했으면 true. 한도를 넘으면 멈추고 false. 보낸 앱이 알려 주는 크기는 틀릴 수 있어서 읽으면서 센다 */
+  private fun copyUpTo(src: InputStream, dst: OutputStream, max: Long): Boolean {
+    val buffer = ByteArray(64 * 1024)
+    var total = 0L
+    while (true) {
+      val n = src.read(buffer)
+      if (n < 0) return true
+      total += n
+      if (total > max) return false
+      dst.write(buffer, 0, n)
     }
   }
 
@@ -153,6 +168,30 @@ class ShareIntentModule : Module() {
   companion object {
     internal fun isShareAction(action: String?) =
       action == Intent.ACTION_SEND || action == Intent.ACTION_PROCESS_TEXT
+
+    /** 앞 max자. 이모지처럼 두 칸짜리 글자의 가운데는 자르지 않는다 */
+    internal fun head(text: CharSequence, max: Int): String {
+      if (text.length <= max) return text.toString()
+      val end = if (Character.isHighSurrogate(text[max - 1])) max - 1 else max
+      return text.subSequence(0, end).toString()
+    }
+
+    /** 다른 앱이 준 content://인지. file://이나 우리 앱의 provider 주소를 받으면 우리 앱만 볼 수 있는 파일을 대신 읽어 줄 수 있다 */
+    internal fun isForeignContent(uri: Uri, packageName: String): Boolean {
+      val authority = uri.authority?.substringAfterLast('@') ?: return false
+      return uri.scheme == ContentResolver.SCHEME_CONTENT && authority != packageName && !authority.startsWith("$packageName.")
+    }
+
+    internal fun streamUri(intent: Intent): Uri? {
+      val uri = if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {
+        intent.getParcelableExtra(Intent.EXTRA_STREAM, Uri::class.java)
+      } else {
+        @Suppress("DEPRECATION")
+        intent.getParcelableExtra(Intent.EXTRA_STREAM) as? Uri
+      }
+      // 일부 앱은 EXTRA_STREAM 없이 ClipData에만 넣는다
+      return uri ?: intent.clipData?.takeIf { it.itemCount > 0 }?.getItemAt(0)?.uri
+    }
 
     /** 읽은(또는 버릴) 공유 intent를 평범한 실행 intent처럼 만든다. */
     internal fun clear(intent: Intent) {

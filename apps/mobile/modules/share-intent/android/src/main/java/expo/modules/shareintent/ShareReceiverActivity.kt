@@ -1,6 +1,7 @@
 package expo.modules.shareintent
 
 import android.app.Activity
+import android.content.ClipData
 import android.content.Intent
 import android.os.Bundle
 
@@ -24,10 +25,18 @@ class ShareReceiverActivity : Activity() {
     if (source != null && ShareIntentModule.isShareAction(source.action) && launch != null) {
       launch.action = source.action
       launch.setDataAndType(null, source.type)
-      source.extras?.let { launch.putExtras(it) }
+      // 쓰는 것만 옮긴다. 긴 글을 통째로 넘기면 intent 크기 한도에 걸려 앱이 꺼진다.
+      // 한 글자 더 넘겨서 ShareIntentModule이 잘렸는지 알게 한다
+      for (key in listOf(Intent.EXTRA_TEXT, Intent.EXTRA_PROCESS_TEXT)) {
+        source.getCharSequenceExtra(key)?.let { launch.putExtra(key, it.take(MAX_TEXT_CHARS + 1).toString()) }
+      }
       // 공유 이미지(content://) 읽기 권한은 받은 activity에만 있다 → clipData와 함께 MainActivity에 넘긴다
-      launch.clipData = source.clipData
-      launch.addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION)
+      val image = if (source.type?.startsWith("image/") == true) ShareIntentModule.streamUri(source) else null
+      if (image != null && ShareIntentModule.isForeignContent(image, packageName)) {
+        launch.putExtra(Intent.EXTRA_STREAM, image)
+        launch.clipData = ClipData.newRawUri(null, image)
+        launch.addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION)
+      }
       launch.removeCategory(Intent.CATEGORY_LAUNCHER)
       launch.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
       startActivity(launch)

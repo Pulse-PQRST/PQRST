@@ -59,7 +59,7 @@ export type InboxState =
   | 'failed' // 실패 → 다시 시도
   | 'pending' // 검토할 표현 N개
   | 'duplicate' // 이미 저장된 표현이에요 (F7)
-  | 'auto_saved' // 자동 저장됨
+  | 'auto_saved' // 자동 저장됨 (추천하지 않아 안 고른 후보가 남아 있을 수 있다)
   | 'done'; // 검토 끝 (목록에서 숨김)
 
 const STUCK_MS = 2 * 60 * 1000;
@@ -70,14 +70,15 @@ export function inboxState(c: Capture, now = Date.now()): InboxState {
     return now - new Date(c.analysis_started_at ?? c.created_at).getTime() > STUCK_MS ? 'stuck' : 'analyzing';
   if (c.status === 'failed') return 'failed';
   if (c.status === 'duplicate') return 'duplicate';
-  if (c.candidates.some((x) => x.state === 'pending')) return 'pending';
+  // 하나라도 자동 저장됐으면 할 일이 아니다. 나머지는 원할 때만 고른다
   if (c.candidates.some((x) => x.state === 'saved')) return 'auto_saved';
+  if (c.candidates.some((x) => x.state === 'pending')) return 'pending';
   return 'done';
 }
 
-/** 배지·홈 버튼: 사용자가 봐야 하는 것 (분석 중은 제외) */
+/** 배지·홈 버튼: 사용자가 봐야 하는 것 (분석 중과 자동 저장된 것은 제외) */
 export function needsAttention(s: InboxState): boolean {
-  return s === 'pending' || s === 'failed' || s === 'stuck' || s === 'duplicate' || s === 'auto_saved';
+  return s === 'pending' || s === 'failed' || s === 'stuck' || s === 'duplicate';
 }
 
 const CAPTURE_COLUMNS =

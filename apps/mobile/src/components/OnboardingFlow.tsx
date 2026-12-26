@@ -72,7 +72,8 @@ export function OnboardingFlow({
   const [dailyCount, setDailyCount] = useState(DAILY_MIN);
   const [saving, setSaving] = useState(false);
   const [error, setError] = useState<string | null>(null);
-  const [login, setLogin] = useState(false);
+  /** 로그인 시트에 미리 넣을 이메일. null이면 닫힘 */
+  const [login, setLogin] = useState<string | null>(null);
   /** 알림 단계에서 고른 것 — 회원가입 단계가 뒤에 있어서 기억해 둔다 */
   const [notify, setNotify] = useState(false);
 
@@ -132,7 +133,7 @@ export function OnboardingFlow({
       body: (
         <>
           <LanguageStep langs={langs} onChange={setLangs} />
-          {newAccount && <TextLink label={t.onboarding.account.loginLink} onPress={() => setLogin(true)} />}
+          {newAccount && <TextLink label={t.onboarding.account.loginLink} onPress={() => setLogin('')} />}
         </>
       ),
       footer: <Button title={t.common.next} disabled={!langs.length} onPress={next} />,
@@ -286,6 +287,7 @@ export function OnboardingFlow({
             }}
             onBusy={setSaving}
             onDone={() => {}}
+            onLogin={setLogin}
           />
           {error && <ErrorText>{error}</ErrorText>}
         </>
@@ -304,10 +306,10 @@ export function OnboardingFlow({
         {page.body}
       </Page>
       {newAccount && (
-        <Sheet visible={login} onClose={() => setLogin(false)} title={t.onboarding.account.loginTitle}>
+        <Sheet visible={login !== null} onClose={() => setLogin(null)} title={t.onboarding.account.loginTitle}>
           <T v="text">{t.onboarding.account.loginBody}</T>
           {/* 성공하면 세션이 바뀌어 루트가 그 계정의 화면으로 바꾼다 */}
-          <EmailPasswordForm mode="login" onDone={() => setLogin(false)} />
+          <EmailPasswordForm mode="login" initialEmail={login ?? ''} onDone={() => setLogin(null)} />
         </Sheet>
       )}
     </>

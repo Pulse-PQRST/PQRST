@@ -510,6 +510,7 @@ export function ListItem({
     <Pressable
       onPress={onPress}
       disabled={!onPress}
+      accessible={!!onPress || selected !== undefined} // 누를 수 없는 줄이 하나로 묶이면 VoiceOver가 right의 스위치·버튼을 못 누른다
       accessibilityRole={onPress ? 'button' : undefined}
       accessibilityState={selected === undefined ? undefined : { selected }}
       style={({ pressed }) => [
