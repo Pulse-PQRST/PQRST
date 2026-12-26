@@ -28,7 +28,7 @@ type Phase =
   | { kind: 'error'; message: string }
   | { kind: 'running' }
   | { kind: 'finishing' }
-  | { kind: 'done'; outcomes: Outcome[]; summary: SessionSummary | null };
+  | { kind: 'done'; outcomes: Outcome[]; summary: SessionSummary | null; unsaved: boolean };
 
 type Prepared =
   | { kind: 'ready'; items: QuizItem[]; reps: Record<string, number>; sessionId: string }
@@ -61,6 +61,9 @@ export default function Quiz() {
   const [index, setIndex] = useState(0);
   const [sessionId, setSessionId] = useState<string | null>(null);
   const outcomes = useRef<Outcome[]>([]);
+  const [locked, setLocked] = useState(false);
+  /** 이미 넘어간 칸. 같은 문제에서 두 번 넘어가지 않게 */
+  const passed = useRef(-1);
 
   const apply = useCallback((p: Prepared) => {
     if (p.kind !== 'ready') return setPhase(p);
@@ -78,13 +81,34 @@ export default function Quiz() {
 
   const again = (next: Mode) => {
     outcomes.current = [];
+    passed.current = -1;
+    setLocked(false);
     setIndex(0);
     setMode(next);
     setPhase({ kind: 'loading' });
     prepare(prefs.quizSize, next).then(apply);
   };
 
+  // 작문 채점이 다 끝난 뒤 세션을 닫는다 (review_logs가 있어야 집계됨)
+  //   닫지 못해도 푼 결과는 보여 준다. 결과 화면의 '다시 저장'이 다시 부른다
+  const finish = async () => {
+    await Promise.allSettled(outcomes.current.map((o) => o.pending));
+    let summary: SessionSummary | null = null;
+    let unsaved = false;
+    try {
+      summary = sessionId ? await completeSession(sessionId) : null;
+      refreshProfile(); // streak·마지막 학습일 → 알림 다시 예약 (오늘 목표를 채웠으면 남은 알림 취소)
+    } catch (e) {
+      console.warn('complete session', errorMessage(e));
+      unsaved = true;
+    }
+    setPhase({ kind: 'done', outcomes: [...outcomes.current], summary, unsaved });
+  };
+
   const next = async (outcome?: Outcome) => {
+    if (index <= passed.current) return;
+    passed.current = index;
+    setLocked(false);
     if (outcome) outcomes.current.push(outcome);
     // 플래시카드 '다시'(1) → 같은 카드를 세트 맨 뒤에 한 번 더. 빈칸·작문은 그대로
     const q = requeue(queue, outcome);
@@ -96,15 +120,7 @@ export default function Quiz() {
     }
     if (index + 1 < q.length) return setIndex(index + 1);
     setPhase({ kind: 'finishing' });
-    try {
-      // 작문 채점이 다 끝난 뒤 세션을 닫는다 (review_logs가 있어야 집계됨)
-      await Promise.allSettled(outcomes.current.map((o) => o.pending));
-      const summary = sessionId ? await completeSession(sessionId) : null;
-      refreshProfile(); // streak·마지막 학습일 → 알림 다시 예약 (오늘 목표를 채웠으면 남은 알림 취소)
-      setPhase({ kind: 'done', outcomes: [...outcomes.current], summary });
-    } catch (e) {
-      setPhase({ kind: 'error', message: errorMessage(e) });
-    }
+    await finish();
   };
 
   const running = phase.kind === 'running' && queue[index] && sessionId;
@@ -125,12 +141,14 @@ export default function Quiz() {
     <TopBar
       title={mode === 'extra' ? t.quiz.extraTitle : t.quiz.title}
       onBack={leave}
-      right={running ? { label: t.quiz.skip, onPress: () => next() } : undefined}
+      right={running ? { label: t.quiz.skip, onPress: () => next(), disabled: locked } : undefined}
     />
   );
 
   if (phase.kind === 'done')
-    return <Result outcomes={phase.outcomes} summary={phase.summary} mode={mode} top={top} onAgain={again} />;
+    return (
+      <Result outcomes={phase.outcomes} summary={phase.summary} onSaveAgain={phase.unsaved ? finish : undefined} mode={mode} top={top} onAgain={again} />
+    );
 
   return (
     <View style={{ flex: 1, backgroundColor: c.bg }}>
@@ -142,6 +160,7 @@ export default function Quiz() {
           reps={reps[queue[index].item.card_id] ?? 0}
           sessionId={sessionId!}
           onNext={next}
+          onLock={setLocked}
           top={
             <>
               {top}

@@ -28,11 +28,12 @@ Notifications.setNotificationHandler({
 const STUDY_LOOKBACK_DAYS = 14;
 
 async function upcomingExpressions(): Promise<string[]> {
-  const { data } = await supabase
+  const { data, error } = await supabase
     .from('cards')
     .select('due, senses!inner(deleted_at, expressions!inner(text, base_form, deleted_at))')
     .order('due')
     .limit(DAYS_AHEAD * 6);
+  if (error) throw error;
   const rows = (data ?? []) as unknown as {
     senses: {
       deleted_at: string | null;
@@ -51,12 +52,13 @@ async function upcomingExpressions(): Promise<string[]> {
 /** 최근 14일, 날마다 첫 퀴즈 시작 시각 (분, 기기 시계) — 기준 알림 계산용 */
 export async function recentStudyStarts(): Promise<number[]> {
   const since = new Date(Date.now() - STUDY_LOOKBACK_DAYS * 86400000).toISOString();
-  const { data } = await supabase
+  const { data, error } = await supabase
     .from('quiz_sessions')
     .select('started_at')
     .gte('started_at', since)
     .order('started_at')
     .limit(500);
+  if (error) throw error;
   const first = new Map<string, number>();
   for (const r of data ?? []) {
     const d = new Date(r.started_at as string);
@@ -69,18 +71,20 @@ export async function recentStudyStarts(): Promise<number[]> {
 /** 지금 언어에서 기한이 지난 카드 수 (밀린 복습 30장 이상이면 학습한 날에도 한 번) — today_quiz와 같은 범위, 지운 뜻·표현은 빼고 */
 async function dueCount(lang: string | null): Promise<number> {
   if (!lang) return 0;
-  const { count } = await supabase
+  const { count, error } = await supabase
     .from('cards')
     .select('id, senses!inner(deleted_at, expressions!inner(deleted_at, lang))', { count: 'exact', head: true })
     .lte('due', new Date().toISOString())
     .is('senses.deleted_at', null)
     .is('senses.expressions.deleted_at', null)
     .eq('senses.expressions.lang', lang);
+  if (error) throw error;
   return count ?? 0;
 }
 
 // 다시 예약이 겹치지 않게 (권한 창이 떴다 닫히며 앱이 다시 active가 되거나, 설정을 연달아 바꿀 때)
-//   새 예약이 시작되면 앞선 예약은 다음 await 뒤에 멈춘다. 예약 직전에 한 번 더 비움
+//   새 예약이 시작되면 앞선 예약은 다음 await 뒤에 멈춘다
+//   필요한 값을 다 불러온 뒤에만 옛 예약을 지운다. 연결이 안 돼 불러오지 못하면(throw) 옛 예약이 그대로 남는다
 let generation = 0;
 
 function yesterday(): string {
@@ -97,8 +101,10 @@ export async function reschedule(p: {
 }): Promise<number> {
   const mine = ++generation;
   const stale = () => mine !== generation;
-  await Notifications.cancelAllScheduledNotificationsAsync();
-  if (!p.settings.enabled) return 0;
+  if (!p.settings.enabled) {
+    await Notifications.cancelAllScheduledNotificationsAsync();
+    return 0;
+  }
   // 권한은 온보딩에서 묻는데, 온보딩한 계정으로 새 기기·재설치에 들어오면 안 물은 상태 → 여기서 묻는다
   let perm = await Notifications.getPermissionsAsync();
   if (!perm.granted && perm.status === 'undetermined') {

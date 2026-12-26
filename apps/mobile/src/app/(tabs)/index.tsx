@@ -300,16 +300,21 @@ function QuickAdd({ onSent }: { onSent: () => void }) {
   const [error, setError] = useState<string | null>(null);
   const count = charCount(text);
   const over = count > TEXT_MAX_CHARS;
+  // 같은 내용을 다시 보내면 같은 번호 → 앞서 보낸 것이 서버에 남았어도 1건만 생긴다. 내용이 바뀌면 새 번호
+  const sending = useRef<{ content: string; clientId: string } | null>(null);
 
   const send = async () => {
     if (!image && (!count || over)) return;
     setBusy(true);
     setError(null);
     const auth = { kind: 'jwt' as const, jwt: (await supabase.auth.getSession()).data.session?.access_token ?? '' };
-    const clientId = newClientId();
+    const content = image ?? text.trim();
+    if (sending.current?.content !== content) sending.current = { content, clientId: newClientId() };
+    const { clientId } = sending.current;
     const r = image ? await sendCaptureImage(auth, { uri: image, clientId }) : await sendCaptureText(auth, { text, clientId });
     setBusy(false);
     if (r.ok) {
+      sending.current = null;
       setText('');
       setImage(null);
       onSent();

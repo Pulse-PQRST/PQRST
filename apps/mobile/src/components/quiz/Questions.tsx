@@ -1,5 +1,5 @@
 // 문제 한 개 화면 (Figma 6-1 ~ 6-4)
-//   플래시카드: 앞(외국어 → 한국어 · n회째 학습, 예문 속 표현에 형광) → 뒤집기 → 다시·어려움·쉬움
+//   플래시카드: 앞(n번째 학습, 예문 속 표현에 형광) → 뒤집기 → 다시·어려움·쉬움
 //     다시(1)=FSRS Again: 기록하고 이번 세트 맨 뒤에 같은 카드를 다시 붙인다 (quiz.tsx) → 오늘 한 번 더 봄
 //     어려움(2)=Hard · 쉬움(3)=Good: 다음 날짜는 FSRS가 정함
 //   빈칸: 바로 채점(/grade) → 정답 초록·오답 빨강. 문장 아래에 한국어 번역(정답에 해당하는 말은 굵게)과 뜻
@@ -28,7 +28,7 @@ export function QuestionView(props: QProps) {
 }
 
 // 6-1 · 6-2
-function Flashcard({ item, reps, sessionId, top, onNext }: QProps) {
+function Flashcard({ item, reps, sessionId, top, onNext, onLock }: QProps) {
   const c = useColors();
   const [flipped, setFlipped] = useState(false);
   const [busy, setBusy] = useState(false);
@@ -46,12 +46,14 @@ function Flashcard({ item, reps, sessionId, top, onNext }: QProps) {
   // 어느 버튼이든 채점(review_logs)은 보낸다. '다시'를 세트 뒤에 붙이는 건 onNext를 받은 quiz.tsx
   const rate = async (r: 1 | 2 | 3) => {
     setBusy(true);
+    onLock(true);
     try {
       const result = await grade({ item, sessionId, selfRating: r, latencyMs: since(started.current) });
       onNext({ item, answer: null, rating: r, result });
     } catch (e) {
       setError(errorMessage(e, t.errors.saveFailed));
       setBusy(false);
+      onLock(false);
     }
   };
 
@@ -84,7 +86,7 @@ function Flashcard({ item, reps, sessionId, top, onNext }: QProps) {
         <View style={styles.quizCardBody}>
           {!flipped ? (
             <>
-              <T v="meta">{t.quiz.flashcard.direction(reps + 1)}</T>
+              <T v="meta">{t.quiz.flashcard.round(reps + 1)}</T>
               <T style={[styles.big, { color: c.text }]}>{front}</T>
               {frontSentence &&
                 (furigana.parts ? (
@@ -133,7 +135,7 @@ function Flashcard({ item, reps, sessionId, top, onNext }: QProps) {
 }
 
 // 6-3 빈칸 단답형 · 즉시 채점
-function Cloze({ item, sessionId, top, onNext }: QProps) {
+function Cloze({ item, sessionId, top, onNext, onLock }: QProps) {
   const c = useColors();
   const [answer, setAnswer] = useState('');
   const [checking, setChecking] = useState(false);
@@ -143,11 +145,13 @@ function Cloze({ item, sessionId, top, onNext }: QProps) {
 
   const submit = async (value: string) => {
     setChecking(true);
+    onLock(true);
     setError(null);
     try {
       setResult(await grade({ item, sessionId, answer: value, latencyMs: since(started.current) }));
     } catch (e) {
       setError(errorMessage(e, t.quiz.gradeFailed));
+      onLock(false);
     } finally {
       setChecking(false);
     }
@@ -288,7 +292,7 @@ function FuriganaToggle({ furigana }: { furigana: ReturnType<typeof useFurigana>
 }
 
 // 6-4 작문 · 제출 후 AI 채점 중에도 다음으로
-function Compose({ item, sessionId, top, onNext }: QProps) {
+function Compose({ item, sessionId, top, onNext, onLock }: QProps) {
   const c = useColors();
   const [answer, setAnswer] = useState('');
   const [submitted, setSubmitted] = useState(false);
@@ -306,6 +310,7 @@ function Compose({ item, sessionId, top, onNext }: QProps) {
 
   const submit = () => {
     setSubmitted(true);
+    onLock(true);
     const o: Outcome = { item, answer, result: null };
     o.pending = grade({ item, sessionId, answer, hintUsed, latencyMs: since(started.current) })
       .then((r) => {

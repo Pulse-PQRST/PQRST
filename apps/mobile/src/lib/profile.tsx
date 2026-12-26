@@ -6,6 +6,7 @@ import { createContext, type ReactNode, useCallback, useContext, useEffect, useS
 import { t } from '@/i18n';
 
 import { DAILY_MAX, DAILY_MIN, DEFAULT_QUIET } from './notify-plan';
+import { keepReady } from './profile-state';
 import { supabase } from './supabase';
 
 /** profiles.notification_settings. 보내는 시각은 앱이 계산한다 (notify-plan.ts) */
@@ -97,7 +98,8 @@ export function ProfileProvider({ userId, children }: { userId: string; children
         supabase.from('profiles').select(COLUMNS).eq('id', userId).maybeSingle(),
         supabase.from('user_languages').select(LANG_COLUMNS).order('position').order('created_at'),
       ]).then(([p, l]) => {
-        if (p.error) return setState({ status: 'error', message: p.error.message });
+        const failed = p.error ?? l.error;
+        if (failed) return setState((s) => keepReady(s, { status: 'error', message: failed.message }));
         if (!p.data) return setState({ status: 'error', message: 'profiles 행이 없어요 (가입 트리거 확인).' }); // i18n-ignore 개발자용
         const profile = p.data as Profile;
         setState({

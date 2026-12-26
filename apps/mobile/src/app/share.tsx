@@ -3,7 +3,7 @@
 //   2문장 이상이거나 300자 초과 → 문장 고르기(눌러서 선택, 300자 이하면 전체 선택) · '직접 고치기' → 편집창
 //   사진 한 장 → 줄여서 바로 보냄 (2-4 '문질러 선택' 없음)
 //   앱 세션(JWT)으로 보내지만 source는 share_* (H1 공유 지표). 보낸 뒤 returnToSourceApp
-import { router } from 'expo-router';
+import { router, useIsFocused } from 'expo-router';
 import { useEffect, useRef, useState } from 'react';
 import { ActivityIndicator, Pressable, StyleSheet, View } from 'react-native';
 
@@ -65,16 +65,32 @@ export default function ShareScreen() {
     [],
   );
 
+  // 보내는 사이 다른 공유가 와서 그 화면이 위에 있으면 기다렸다가, 맨 위가 됐을 때 이 화면만 닫는다
+  //   (바로 닫으면 router.back()이 위의 공유를 닫는다. 원래 앱으로는 위의 공유가 돌려보낸다)
+  const focused = useIsFocused();
+  const wasFocused = useRef(false);
+  /** 한 번이라도 다른 화면에 가려졌는지 */
+  const covered = useRef(false);
+  useEffect(() => {
+    if (focused) wasFocused.current = true;
+    else if (wasFocused.current) covered.current = true;
+    if (phase.kind !== 'sent' || !focused) return;
+    const timer = setTimeout(
+      () => {
+        if (gone.current) return;
+        gone.current = true;
+        router.back();
+        if (!covered.current) returnToSourceApp();
+      },
+      covered.current ? 0 : AUTO_CLOSE_MS,
+    );
+    return () => clearTimeout(timer);
+  }, [phase.kind, focused]);
+
   const done = (r: CaptureResult, resend: () => void) => {
     if (gone.current) return;
     if (r.ok) {
       setPhase({ kind: 'sent' });
-      setTimeout(() => {
-        if (gone.current) return;
-        gone.current = true;
-        router.back();
-        returnToSourceApp();
-      }, AUTO_CLOSE_MS);
       return;
     }
     logEvent('share_failed', { code: r.code, status: r.status, platform_share: 'android' });

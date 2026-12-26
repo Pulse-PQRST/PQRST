@@ -38,13 +38,14 @@ export default function RootLayout() {
 }
 
 function Gate() {
-  const { state } = useSessionState();
+  const { state, retry } = useSessionState();
 
   useEffect(() => {
-    if (state.status === 'none') SplashScreen.hideAsync();
+    if (state.status === 'none' || state.status === 'offline') SplashScreen.hideAsync();
   }, [state.status]);
 
   if (state.status === 'loading') return <Loading />;
+  if (state.status === 'offline') return <ErrorView message={t.errors.offline} onRetry={retry} />;
   // 아직 계정 없음 → 온보딩. 마지막 회원가입 단계에서 계정을 만든다 (session.tsx)
   if (state.status === 'none') return <OnboardingStart />;
 
