@@ -5,7 +5,14 @@
 import type { SupabaseClient } from "@supabase/supabase-js";
 import type { CallClaude } from "./anthropic.ts";
 import { type CardRow, Rating, review } from "./fsrs.ts";
-import { acceptedWithReading, blankOut, straightQuotes, withArticle } from "./text.ts";
+import {
+  acceptedWithReading,
+  blankOut,
+  normalizeExpression,
+  sameMeaning,
+  straightQuotes,
+  withArticle,
+} from "./text.ts";
 import { cleanGrammar, type Grammar, LEVELS } from "./prompts/common.ts";
 import { generateSentences } from "./quiz_items.ts";
 
@@ -301,6 +308,71 @@ export function defaultSelection(c: CandidateRow): Selection {
   };
 }
 
+// --- 저장 직전 중복 확인 ---
+/** 내 목록에서 찾은 같은 표현 (find_owned_senses). owned는 같은 표기, 표기만 다른 것, 일본어 가나·한자 순서 */
+export interface OwnedMatch {
+  key: string;
+  owned: { id: string; senses: { id: string; meaning: string }[] }[];
+}
+
+const formOf = (s: Selection) => s.base_form ?? s.expression;
+
+/** 뜻의 읽기 (일본어 가나·한자를 맞출 때). 후보의 것이 먼저, 직접 입력은 define이 채운 것 */
+function readingsOf(s: Selection, candidates: Map<string, CandidateRow>): string[] {
+  const cand = s.candidate_id ? candidates.get(s.candidate_id) : undefined;
+  return s.senses.map((x) => (x.index != null ? cand?.senses[x.index]?.reading : null) ?? x.details?.reading ?? "")
+    .filter(Boolean);
+}
+
+/**
+ * 짝을 못 찾은 뜻을 지금 내 목록과 한 번 더 맞춰 본다 (AI 없이 글자로만). matches는 selections와 같은 순서
+ *   직접 입력은 분석을 거치지 않고, 검토를 기다리는 동안 다른 캡처에서 같은 뜻을 저장했을 수도 있다
+ *   - 같은 표현에 같은 뜻이 있으면 그 뜻의 재저장으로 바꾼다
+ *   - 한 번에 저장하는 것끼리 같은 뜻이면 앞의 것만 남긴다
+ *   - 검토에서 뜻을 고쳤으면 고친 글이 사라지지 않게 전체가 같을 때만 같은 뜻으로 본다
+ */
+export function matchOwnedSenses(
+  selections: Selection[],
+  matches: OwnedMatch[],
+  candidates: Map<string, CandidateRow>,
+): Selection[] {
+  const taken = new Map<string, SelectionSense[]>();
+  return selections.map((sel, i) => {
+    const { key, owned } = matches[i];
+    const before = taken.get(key) ?? [];
+    taken.set(key, before);
+    const cand = sel.candidate_id ? candidates.get(sel.candidate_id) : undefined;
+    const same = (s: SelectionSense, meaning: string) => {
+      const original = cand && s.index != null ? cand.senses[s.index]?.meaning : undefined;
+      const edited = original !== undefined && original !== s.meaning;
+      return edited ? normalizeExpression(meaning) === normalizeExpression(s.meaning) : sameMeaning(meaning, s.meaning);
+    };
+    // 저장은 한 표현으로만 들어간다. AI가 짝지은 뜻이 있으면 그 표현, 없으면 같은 뜻이 있는 첫 표현
+    const aiMatched = sel.senses.map((s) => s.matched_sense_id).filter(Boolean);
+    const home = aiMatched.length
+      ? owned.find((e) => e.senses.some((m) => aiMatched.includes(m.id)))
+      : owned.find((e) => e.senses.some((m) => sel.senses.some((s) => same(s, m.meaning))));
+    const mine = home?.senses ?? [];
+    // AI가 짝지은 뜻이 먼저 자리를 차지한다
+    const usedIds = new Set([...before.map((s) => s.matched_sense_id), ...aiMatched].filter(Boolean));
+    const senses: SelectionSense[] = [];
+    for (const s of sel.senses) {
+      if (s.matched_sense_id) {
+        if (!before.some((b) => b.matched_sense_id === s.matched_sense_id)) senses.push(s);
+        continue;
+      }
+      if ([...before, ...senses].some((b) => same(s, b.meaning))) continue;
+      const hit = mine.find((m) => normalizeExpression(m.meaning) === normalizeExpression(s.meaning)) ??
+        mine.find((m) => same(s, m.meaning));
+      if (hit && usedIds.has(hit.id)) continue;
+      if (hit) usedIds.add(hit.id);
+      senses.push(hit ? { ...s, matched_sense_id: hit.id } : s);
+    }
+    before.push(...senses);
+    return { ...sel, senses };
+  }).filter((sel) => sel.senses.length);
+}
+
 // --- DB 연결 (service role) ---
 export interface ConfirmSummaryItem {
   expression_id: string;
@@ -342,12 +414,20 @@ export async function confirmCandidates(
     if (candidates.get(id!)?.state === "saved") throw new ConfirmError(409, "already_saved");
   }
 
-  const sels = selections === "default"
+  const picked = selections === "default"
     ? (cands as CandidateRow[])
       .filter((c) => c.state === "pending" && (!opts.onlyCandidateIds || opts.onlyCandidateIds.includes(c.id)))
       .map(defaultSelection)
     : selections;
-  if (!sels.length) return { items: [] };
+  if (!picked.length) return { items: [] };
+
+  const { data: matches, error: eOwned } = await admin.rpc("find_owned_senses", {
+    p_user_id: userId,
+    p_lang: capture.lang,
+    p_items: picked.map((s) => ({ text: formOf(s), readings: readingsOf(s, candidates) })),
+  });
+  if (eOwned) throw eOwned;
+  const sels = matchOwnedSenses(picked, matches as OwnedMatch[], candidates);
 
   const matched = sels.flatMap((s) => s.senses.map((x) => x.matched_sense_id).filter(Boolean)) as string[];
   const cardsBySense = new Map<string, CardRow & { id: string }>();

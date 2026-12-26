@@ -57,6 +57,8 @@ export const expression = {
     title: '뜻 추가',
     adding: '추가 중…',
     addFailed: '뜻을 추가하지 못했어요. 다시 시도해 주세요.',
+    /** 같은 뜻이 이미 있어서 넣지 않음 */
+    exists: (meaning: string) => `이미 있는 뜻이에요: ${meaning}`,
     meaningPlaceholder: '이 표현의 다른 뜻',
     exampleLabel: '예문 (선택)',
     examplePlaceholder: '이 뜻으로 쓰인 문장',

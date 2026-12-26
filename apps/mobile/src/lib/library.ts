@@ -272,7 +272,7 @@ export async function addSense(expressionId: string, meaning: string, example?: 
     p_meaning: meaning,
     p_example: example?.trim() || null,
   });
-  if (error) throw error;
+  if (error) throw error.message === 'sense_exists' ? t.expression.addSense.exists(meaning) : error;
   return data as string;
 }
 
