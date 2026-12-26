@@ -59,10 +59,10 @@ Android
 - [ ] 긴 문구가 단어 중간에서 끊기지 않는지, 뒤로 버튼
 
 ### 남은 일
-- [ ] iOS TestFlight 내부 테스트(§9). Apple 계정 주인이 EAS 연결과 첫 빌드를 한다
-- [ ] iOS TestFlight 외부 테스트(§9). 내부 테스트를 하면서 베타 심사를 준비한다
+- [ ] iOS 첫 빌드를 올려 팀원끼리 써 보기(TestFlight 내부, §9). EAS 연결과 빌드는 Apple 계정 주인이 한다
+- [ ] 바로 베타 심사를 넣고, 통과하면 테스터에게 공개 링크 보내기(TestFlight 외부, §9). 7일을 지켜보고 1/9에 발표하려면 테스터가 1/2까지는 깔아야 한다
 - [ ] Android APK 빌드와 설치 확인(§9)
-- [ ] 설치 안내(`install-guide/install-guide.html`)에 APK 링크와 문의처를 넣고 `build.sh`로 PDF를 다시 만들어 테스터에게 보내기
+- [ ] 설치 안내(`install-guide/install-guide.html`)에 TestFlight 링크, APK 링크, 문의처를 넣고 `build.sh`로 PDF를 다시 만들어 테스터에게 보내기
 - [ ] 가설 2 기준과 Key Result 3 정하기(§6.1). 정하면 관리자 웹 설정에서 바꾼다
 - [x] 온보딩 중간 이탈 기록(`install_events`), 리텐션 주 단위 집계(`admin.retention_weekly`), 온보딩 끝에서 회원가입
 - [x] 관리자 웹에 온보딩 퍼널, 주 단위 리텐션, 받은 의견(`feedback`) 화면 추가
@@ -291,12 +291,12 @@ PQRST/
 ## 9. 배포 (EAS Build)
 
 ### iOS TestFlight
-내부 테스트로 먼저 시작하고, 외부 테스트는 같은 `production` 빌드로 이어서 연다. 유료 Apple 계정을 가진 사람의 팀으로 올리고, 번들 ID는 접미사 없는 `com.pqrst.app`이다.
+팀원은 내부 테스트로, 테스터는 외부 테스트의 공개 링크로 받는다(12/26 결정). 모르는 사람을 한 명씩 App Store Connect 사용자로 초대하기는 번거롭고, 초대가 3일이면 만료돼서다. 둘 다 같은 `production` 빌드를 쓴다. 유료 Apple 계정을 가진 사람의 팀으로 올리고, 번들 ID는 접미사 없는 `com.pqrst.app`이다.
 
-| | 내부 테스트 (먼저) | 외부 테스트 (이어서) |
+| | 내부 테스트 | 외부 테스트 |
 | --- | --- | --- |
-| 대상 | 팀원, 가까운 지인 | 그 외 iPhone 사용자 |
-| 초대 | App Store Connect 사용자로 한 명씩 등록 | 이메일 또는 공개 링크 |
+| 대상 | 팀원 | 테스터 |
+| 초대 | App Store Connect 사용자로 한 명씩 등록 | 공개 링크 하나 |
 | 인원 | 100명까지. 개인 계정은 추가할 수 있는 사용자가 50명까지 | 10,000명까지 |
 | Apple 베타 심사 | 없음 | 첫 빌드는 필요. 같은 버전의 다음 빌드는 생략될 수 있음 |
 
@@ -306,18 +306,22 @@ PQRST/
 - [ ] EAS 환경변수 `EXPO_PUBLIC_SUPABASE_URL`, `EXPO_PUBLIC_SUPABASE_PUBLISHABLE_KEY`를 production 환경에 넣는다. 방법은 루트 `README.md`의 Android 절과 같고 `--environment production`만 다르다.
 - [ ] 앱과 공유 확장의 번들 ID, App Group을 그 Apple 팀에 등록한다.
 
-#### 내부 테스트
+#### 내부 테스트 (팀원)
 1. `apps/mobile`에서 `eas build -p ios --profile production`을 돌린 뒤 `eas submit -p ios`로 올린다.
-2. 테스터를 App Store Connect 사용자로 초대하고, TestFlight 내부 그룹을 만들어 추가한다.
-3. 테스터는 TestFlight 앱에서 설치한다.
+2. 팀원을 App Store Connect 사용자로 초대하고, TestFlight 내부 그룹을 만들어 추가한다. 역할은 Marketing이면 된다. 초대 메일은 3일 안에 수락해야 한다.
+3. 팀원은 TestFlight 초대 메일을 iPhone에서 열어 설치한다.
 
 - 끝났다는 기준: TestFlight로 설치한 앱에서 온보딩, Safari 공유, 복습, 알림까지 한 바퀴 돌린다.
 - 다시 올릴 때는 빌드 번호가 달라야 한다. `eas.json`의 `production`에 `autoIncrement`가 있어서 EAS가 빌드마다 자동으로 올린다.
 - 암호화 질문은 `app.config.ts`의 `ITSAppUsesNonExemptEncryption: false`로 미리 답했다. 앱이 HTTPS 통신만 쓰기 때문이다. 자체 암호화를 넣으면 이 값을 다시 확인한다.
 - 빌드는 90일 동안 쓸 수 있다.
 
-#### 외부 테스트 (열어 둠)
-- 외부 그룹은 내부 그룹을 만든 뒤에 만들 수 있다. 내부 테스트에서 큰 문제가 없으면 바로 심사를 넣는다.
+#### 외부 테스트 (테스터)
+1. 내부 그룹을 만든 뒤에야 외부 그룹을 만들 수 있다. 팀원이 써 보고 큰 문제가 없으면 외부 그룹에 빌드를 넣어 바로 심사를 받는다. 심사가 며칠 걸릴지는 Apple이 알려 주지 않는다.
+2. 통과하면 공개 링크를 만든다. 링크를 아는 사람은 누구나 깔 수 있으니 인원 제한을 걸어 둔다.
+3. 설치 안내에 링크를 넣어 테스터에게 보낸다. 심사를 기다리는 동안 Android 테스터는 APK로 먼저 시작한다.
+
+- 링크로 들어온 사람은 TestFlight에 이름이 나오지 않는다. 누가 쓰는지는 관리자 웹에서 본다.
 - Xcode의 'TestFlight Internal Only'로 올린 빌드는 외부 테스트에 쓸 수 없다. 이 방식으로 올리지 않는다.
 - 심사 전에 준비할 것
   - [ ] 저장한 글과 사진이 외부 AI로 간다는 안내와 동의(온보딩)
