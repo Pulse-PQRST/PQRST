@@ -33,6 +33,7 @@
 | `20261226150000_spelling_variants.sql` | 표기만 다른 표현을 한 표현으로. `expressions.match_key`, `kana_key`, `expression_match_key`, `owned_expressions`, `find_owned_senses`, `owns_deck_card`. `apply_confirm`, `add_deck`, `list_topic_decks`도 이 기준을 쓴다 |
 | `20261226160000_review_tags.sql` | 검토에서 태그. `candidates.tags`, `confirm_with_tags` |
 | `20261226170000_sentence_form.sql` | 플래시카드 예문에 나온 형태. `sentence_form`, `today_quiz`·`extra_quiz`의 `form` |
+| `20261226180000_ai_consent.sql` | AI 전송 동의 시각 `profiles.ai_consent_at` |
 
 테스트는 `supabase/tests/db/`에 있다.
 
@@ -72,6 +73,7 @@
 | auto_save | bool | 기본 false. 온보딩 0-3에서 미리 고른다. |
 | quiz_size | smallint | 5~30, 5 단위, 기본 20 |
 | hide_easy | bool | 쉬운 단어 가리기. 기본 true |
+| ai_consent_at | timestamptz | 외부 AI로 보내는 것에 동의한 시각. null이면 앱이 동의 화면을 먼저 보이고 공유 저장을 막는다. 보내는 정보나 받는 곳이 바뀌면 null로 되돌려 다시 받는다. |
 | review_reminder | bool | 검토할 표현이 남았는데 '학습 시작'을 누르면 먼저 안내한다. 기본 true |
 | notification_settings | jsonb | 아래 참고 |
 | timezone | text | 앱을 열 때 기기 값으로 갱신 |

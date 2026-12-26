@@ -348,7 +348,7 @@ export function LanguageStep({ langs, onChange }: { langs: string[]; onChange: (
   );
 }
 
-function TextLink({ label, onPress }: { label: string; onPress: () => void }) {
+export function TextLink({ label, onPress }: { label: string; onPress: () => void }) {
   return (
     <Pressable onPress={onPress} accessibilityRole="button" hitSlop={8} style={{ alignSelf: 'center' }}>
       <T v="sub" style={{ textDecorationLine: 'underline' }}>
