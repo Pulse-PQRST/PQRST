@@ -77,18 +77,20 @@ export default withCors({
       return json(409, { error: "not_retryable", status: cap.status });
     }
 
-    // 지난 시도의 후보(검토 전)는 지우고 처음부터
-    const del = await admin.from("candidates").delete().eq("capture_id", captureId).eq("state", "pending");
-    if (del.error) {
-      if (patch.image_path) await admin.storage.from("captures").remove([patch.image_path as string]).catch(() => {});
-      return json(500, { error: "internal" });
-    }
     // 같은 캡처를 두 번 동시에 다시 분석하지 않게 — 읽은 상태 그대로일 때만 바꿈
     const upd = await admin.from("captures").update(patch).eq("id", captureId).eq("user_id", userId)
-      .eq("status", cap.status).select("id");
+      .eq("status", cap.status).eq("analysis_started_at", cap.analysis_started_at).select("id");
     if (upd.error || !upd.data?.length) {
       if (patch.image_path) await admin.storage.from("captures").remove([patch.image_path as string]).catch(() => {});
       return upd.error ? json(500, { error: "internal" }) : json(409, { error: "not_retryable" });
+    }
+    // 지난 시도의 후보(검토 전)는 지우고 처음부터. analysis_started_at을 바꾼 뒤에 지워야
+    //   늦게 끝난 옛 분석이 넣은 후보가 남지 않는다 (_shared/analyze.ts insertCandidates)
+    const del = await admin.from("candidates").delete().eq("capture_id", captureId).eq("state", "pending");
+    if (del.error) {
+      await admin.from("captures").update({ status: "failed", error: "internal" }).eq("id", captureId)
+        .eq("analysis_started_at", patch.analysis_started_at as string);
+      return json(500, { error: "internal" });
     }
     // 원래 이미지는 지움 (관리자 웹은 지금 image_path만 봄)
     if (oldImage) background(admin.storage.from("captures").remove([oldImage]), "analyze_old_image");

@@ -25,7 +25,12 @@ export interface CaptureForAnalysis {
   raw_text: string | null;
   image_path: string | null;
   status: string;
+  /** 이번 분석의 표시. 다시 시도하면 /analyze가 새 시각으로 바꾸므로, 값이 달라졌으면 늦게 끝난 옛 분석이다 */
+  analysis_started_at: string;
 }
+
+/** 분석하는 사이 다시 시도가 시작됨. 이 분석은 아무것도 남기지 않는다 */
+export class SupersededError extends Error {}
 
 export interface SavedExpression {
   expression_id: string;
@@ -75,8 +80,10 @@ export interface AnalyzeDeps {
   setLanguage(userId: string, captureId: string, lang: string): Promise<void>;
   loadImage(path: string): Promise<{ data: string; mediaType: string }>;
   claude: CallClaude;
-  insertCandidates(rows: CandidateInsert[]): Promise<string[]>;
-  finish(captureId: string, patch: FinishPatch): Promise<void>;
+  /** run(analysis_started_at)을 주면 그 분석이 아직 유효할 때만 넣는다. 아니면 SupersededError */
+  insertCandidates(rows: CandidateInsert[], run?: string): Promise<string[]>;
+  /** run을 주면 그 분석이 아직 유효할 때만 바꾼다 */
+  finish(captureId: string, patch: FinishPatch, run?: string): Promise<void>;
   /** 기본 선택(원문에서 쓰인 뜻)으로 저장 — 재저장(나머지 후보는 버림)·자동 저장(나머지는 검토 탭에) */
   autoConfirm(userId: string, captureId: string, candidateIds: string[], discardOthers: boolean): Promise<void>;
 }
@@ -102,7 +109,7 @@ export async function runAnalysis(deps: AnalyzeDeps, captureId: string): Promise
       prompt_version: PROMPT_VERSION,
       llm_output,
       analyzed_at: new Date().toISOString(),
-    });
+    }, capture.analysis_started_at);
   const fail = async (error: string) => {
     await finish("failed", error, Object.keys(llmOutput).length ? llmOutput : null);
     return "failed" as const;
@@ -166,11 +173,13 @@ export async function runAnalysis(deps: AnalyzeDeps, captureId: string): Promise
       autoSave: profile.auto_save,
       llmOutput,
       log,
+      run: capture.analysis_started_at,
     });
 
     await finish(status, null, llmOutput);
     return status;
   } catch (e) {
+    if (e instanceof SupersededError) return "skipped";
     console.error(JSON.stringify({ fn: "analyze", capture_id: captureId, error: String(e) }));
     return await fail(e instanceof LlmError ? `llm_${e.code}` : "internal");
   }
@@ -187,6 +196,8 @@ export interface StoreInput {
   /** match 결과를 여기에 남긴다 (captures.llm_output) */
   llmOutput: Record<string, unknown>;
   log: { userId: string; captureId: string };
+  /** captures.analysis_started_at. 다시 시도할 수 있는 분석(analyze)만 준다 */
+  run?: string;
 }
 
 /**
@@ -255,7 +266,7 @@ export async function storeCandidates(deps: AnalyzeDeps, input: StoreInput): Pro
     context_truncated: c.context_truncated,
     origin: "ai",
   }));
-  const ids = await deps.insertCandidates(rows);
+  const ids = await deps.insertCandidates(rows, input.run);
 
   const recommended = ids.filter((_, i) => rows[i].recommended);
   const target = recommended.length ? recommended : ids;
@@ -287,8 +298,10 @@ export function createAnalyzeDeps(admin: SupabaseClient, claude: CallClaude = me
   return {
     async loadCapture(id) {
       return must(
-        await admin.from("captures").select("id, user_id, lang, source, raw_text, image_path, status").eq("id", id)
-          .maybeSingle(),
+        await admin.from("captures").select(
+          "id, user_id, lang, source, raw_text, image_path, status, analysis_started_at",
+        )
+          .eq("id", id).maybeSingle(),
       );
     },
     async loadProfile(userId) {
@@ -348,15 +361,27 @@ export function createAnalyzeDeps(admin: SupabaseClient, claude: CallClaude = me
       return { data: toBase64(new Uint8Array(await blob.arrayBuffer())), mediaType: blob.type || "image/jpeg" };
     },
     claude,
-    async insertCandidates(rows) {
+    async insertCandidates(rows, run) {
       const data = must(await admin.from("candidates").insert(rows).select("id, position")) as {
         id: string;
         position: number;
       }[];
+      if (run) {
+        // 다시 시도(/analyze)는 analysis_started_at을 바꾼 다음 검토 전 후보를 지운다. 넣은 뒤에 확인하므로 어느 쪽이 먼저여도 하나만 남는다
+        const cap = must(
+          await admin.from("captures").select("status, analysis_started_at").eq("id", rows[0].capture_id).maybeSingle(),
+        ) as { status: string; analysis_started_at: string } | null;
+        if (cap?.status !== "analyzing" || cap.analysis_started_at !== run) {
+          must(await admin.from("candidates").delete().in("id", data.map((d) => d.id)));
+          throw new SupersededError();
+        }
+      }
       return rows.map((r) => data.find((d) => d.position === r.position)!.id);
     },
-    async finish(captureId, patch) {
-      must(await admin.from("captures").update(patch).eq("id", captureId).eq("status", "analyzing"));
+    async finish(captureId, patch, run) {
+      let q = admin.from("captures").update(patch).eq("id", captureId).eq("status", "analyzing");
+      if (run) q = q.eq("analysis_started_at", run);
+      must(await q);
     },
     async autoConfirm(userId, captureId, candidateIds, discardOthers) {
       await confirmCandidates(admin, userId, captureId, "default", {

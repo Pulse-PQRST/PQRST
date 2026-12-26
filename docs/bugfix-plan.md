@@ -46,9 +46,9 @@
 
 ## PR 4. 저장과 Claude 연동 (서버)
 
-- [ ] Claude가 문맥 없이 보낸 표현에 다른 표현의 문장이 붙는다 (`_shared/prompts/extract_v6.ts`의 `cleanOutput`)
-- [ ] 멈춘 분석을 다시 시도하면 두 분석이 겹쳐 후보가 중복된다 (`analyze/index.ts:87`). 늦게 끝난 옛 분석은 저장하지 않는다
-- [ ] 배포할 때마다 스모크 테스트 계정이 지표에 섞인다. `admin.excluded_users`에 `user_metadata.smoke`를 넣는다. 관리자 레포도 확인한다
+- [x] Claude가 문맥 없이 보낸 표현에 다른 표현의 문장이 붙는다 (`_shared/prompts/extract_v6.ts`의 `cleanOutput`)
+- [x] 멈춘 분석을 다시 시도하면 두 분석이 겹쳐 후보가 중복된다 (`analyze/index.ts:87`). 늦게 끝난 옛 분석은 저장하지 않는다
+- [x] 배포할 때마다 스모크 테스트 계정이 지표에 섞인다. `admin.excluded_users`에 `user_metadata.smoke`를 넣는다. 관리자 레포는 권한이 없어 확인하지 못했다. 제외 이유에 `smoke`가 늘어난 것을 화면이 받아들이는지 봐야 한다
 
 ## PR 5. Claude 연동 권한 (서버)
 

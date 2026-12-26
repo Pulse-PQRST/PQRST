@@ -148,7 +148,7 @@ export async function saveExpressions(deps: ToolDeps, userId: string, input: Sav
   }
 
   const raw = toExtractShape(input);
-  const out = cleanOutput(raw, new Map(), input.language);
+  const out = cleanOutput(raw, new Map(), input.language, false);
   if (!out.candidates.length) throw new ToolError("no_expressions", "No usable expressions (each needs a meaning).");
 
   // 검토 목록에 보일 원문: 준 원문, 없으면 문맥 문장들

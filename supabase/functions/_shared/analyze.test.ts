@@ -1,11 +1,19 @@
 // analyze 단위 테스트 — DB·Anthropic 없이 가짜 의존성으로
 //   deno test --config capture/deno.json _shared/
 import { deepStrictEqual as assertEquals, ok as assert } from "node:assert";
-import { type AnalyzeDeps, type CandidateInsert, type FinishPatch, runAnalysis } from "./analyze.ts";
+import {
+  type AnalyzeDeps,
+  type CandidateInsert,
+  createAnalyzeDeps,
+  type FinishPatch,
+  runAnalysis,
+  SupersededError,
+} from "./analyze.ts";
 import type { ClaudeRequest } from "./anthropic.ts";
 import { LlmError } from "./anthropic.ts";
 
 const CAP = "c0000000-0000-0000-0000-000000000001";
+const RUN = "2026-12-27T00:00:00.123456+00:00";
 const USER = "aaaaaaaa-0000-0000-0000-000000000001";
 const SAVED_SENSE = "50000000-0000-0000-0000-000000000001";
 
@@ -81,6 +89,7 @@ function setup(over: {
       raw_text: over.text === undefined ? "Me quedé en blanco." : over.text,
       image_path: over.image ?? null,
       status: over.status ?? "analyzing",
+      analysis_started_at: RUN,
     }),
     loadProfile: async () => ({
       level: "C1",
@@ -322,6 +331,74 @@ Deno.test("image capture: image block first, no pre-lookup; heic is refused", as
   assertEquals(await runAnalysis(h.deps, CAP), "failed");
   assertEquals(h.finished[0].error, "unsupported_image_type");
   assertEquals(h.calls.length, 0);
+});
+
+Deno.test("superseded while analyzing → skipped, nothing finished or confirmed", async () => {
+  const t = setup({ output: { source_text: "x", candidates: [cand("quedé en blanco")] }, autoSave: true });
+  const runs: (string | undefined)[] = [];
+  t.deps.insertCandidates = async (_rows, run) => {
+    runs.push(run);
+    throw new SupersededError();
+  };
+  assertEquals(await runAnalysis(t.deps, CAP), "skipped");
+  assertEquals([runs, t.finished.length, t.confirmed.length], [[RUN], 0, 0]);
+});
+
+/** captures 1행과 candidates를 메모리에 둔 가짜 클라이언트. beforeCheck: 후보를 넣은 뒤 확인하기 전에 끼어드는 일 */
+function memoryDb(startedAt: string, beforeCheck = () => {}) {
+  const cap = { status: "analyzing", analysis_started_at: startedAt } as Record<string, unknown>;
+  let cands: { id: string; position: number }[] = [];
+  const from = (table: string) => {
+    let op = "select", body: unknown;
+    const eq: Record<string, unknown> = {};
+    const q = {
+      select: () => q,
+      insert: (b: unknown) => (op = "insert", body = b, q),
+      update: (b: unknown) => (op = "update", body = b, q),
+      delete: () => (op = "delete", q),
+      eq: (k: string, v: unknown) => (eq[k] = v, q),
+      in: (k: string, v: unknown) => (eq[k] = v, q),
+      maybeSingle: () => q,
+      then: (ok: (r: unknown) => void) => {
+        let data: unknown = null;
+        if (table === "candidates" && op === "insert") {
+          data = (body as CandidateInsert[]).map((r) => ({
+            id: `n${cands.length + r.position}`,
+            position: r.position,
+          }));
+          cands = cands.concat(data as typeof cands);
+        } else if (table === "candidates") {
+          cands = cands.filter((c) => !(eq.id as string[]).includes(c.id));
+        } else if (op === "select") {
+          beforeCheck();
+          data = { ...cap };
+        } else if (Object.entries(eq).every(([k, v]) => k === "id" || cap[k] === v)) Object.assign(cap, body);
+        ok({ data, error: null });
+      },
+    };
+    return q;
+  };
+  const deps = createAnalyzeDeps({ from } as unknown as Parameters<typeof createAnalyzeDeps>[0], async () => {
+    throw new Error("unused");
+  });
+  return { deps, cap, count: () => cands.length };
+}
+
+Deno.test("a late analysis leaves no candidates and cannot finish the new one", async () => {
+  const rows = [0, 1].map((position) => ({ capture_id: CAP, position }) as CandidateInsert);
+  const done = { status: "done", error: null } as FinishPatch;
+
+  const ok = memoryDb(RUN);
+  assertEquals((await ok.deps.insertCandidates(rows, RUN)).length, 2);
+  await ok.deps.finish(CAP, done, RUN);
+  assertEquals([ok.count(), ok.cap.status], [2, "done"]);
+
+  const late = memoryDb(RUN, () => late.cap.analysis_started_at = "2026-12-27T00:03:00+00:00");
+  let error: unknown;
+  await late.deps.insertCandidates(rows, RUN).catch((e) => error = e);
+  await late.deps.finish(CAP, done, RUN);
+  assert(error instanceof SupersededError);
+  assertEquals([late.count(), late.cap.status], [0, "analyzing"]);
 });
 
 Deno.test("not analyzing (already done / retried twice) → skipped", async () => {

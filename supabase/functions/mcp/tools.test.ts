@@ -132,6 +132,15 @@ Deno.test("save: llm_import capture → cleaned candidates → done (no LLM call
   assertEquals(r.expressions.map((e) => e.already_saved), [false, false]);
 });
 
+Deno.test("save: an expression sent without a sentence does not get another expression's sentence", async () => {
+  const { deps, calls } = fake();
+  const [first, second] = INPUT.expressions;
+  const r = await saveExpressions(deps, USER, { ...INPUT, expressions: [first, { ...second, context: undefined }] });
+  assertEquals(calls.candidates.map((c) => c.context_sentence), ["Me quedé en blanco en el examen.", null]);
+  assertEquals(calls.candidates[1].context_translation, null);
+  assertEquals(r.warnings, []);
+});
+
 Deno.test("save: auto_save on → recommended ones confirmed right away", async () => {
   const { deps, calls } = fake({
     learner: { native_lang: "ko", target_lang: "es", auto_save: true, languages: [] },
