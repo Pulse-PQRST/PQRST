@@ -22,6 +22,8 @@ export const capture = {
     candidatesLabel: '후보 표현 · 난이도순',
     onlyEasy: '쉬운 단어라서 모두 가려졌어요.\n‘쉬운 단어 가리기’를 꺼 보세요.',
     addManual: '+ 후보에 없으면 직접 입력',
+    /** 화면 읽기 동작: 펼치지 않고 고르기 */
+    check: '고르기',
     /** 다의어 행 오른쪽 '뜻 3개' */
     senseCount: (n: number) => `뜻 ${n}개`,
     /** 펼친 뜻 아래 상태 */

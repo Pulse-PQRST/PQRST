@@ -100,12 +100,13 @@ export async function reschedule(p: {
   }
   if (!perm.granted || stale()) return 0;
 
-  const studiedToday = p.lastStudyDate === localDate();
-  const [dailyStarts, due, { expressions, nextDue }] = await Promise.all([
+  const [dailyStarts, status, { expressions, nextDue }] = await Promise.all([
     recentStudyStarts(),
-    p.targetLang ? fetchTodayStatus(50).then((s) => s.overdue) : 0,
+    p.targetLang ? fetchTodayStatus(50) : null,
     p.targetLang ? upcoming(p.targetLang) : { expressions: [], nextDue: null },
   ]);
+  // 프로필은 조금 옛것일 수 있다 (마지막 문제를 풀고 바로 앱을 내림) → 서버의 달성 여부도 본다
+  const studiedToday = p.lastStudyDate === localDate() || status?.goal_met === true;
   const plan = planNotifications({
     now: new Date(),
     settings: p.settings,
@@ -113,7 +114,7 @@ export async function reschedule(p: {
     studiedToday,
     streakAtRisk: p.lastStudyDate === yesterday(),
     streak: p.streak,
-    dueCount: due,
+    dueCount: status?.overdue ?? 0,
     nextDue,
     expressions,
   });
@@ -129,10 +130,13 @@ export async function reschedule(p: {
   return plan.length;
 }
 
-/** 예약한 알림을 모두 취소하고, 진행 중인 예약도 멈춘다 (계정 삭제) */
+/** 예약한 알림과 이미 온 알림을 모두 지우고, 진행 중인 예약도 멈춘다 (로그아웃·계정 삭제) */
 export async function clearNotifications(): Promise<void> {
   generation++;
   await Notifications.cancelAllScheduledNotificationsAsync();
+  await Notifications.dismissAllNotificationsAsync();
+  // 로그아웃한 채 누른 알림이 다음 계정에서 퀴즈를 열지 않게
+  await Notifications.clearLastNotificationResponseAsync();
 }
 
 /** 온보딩 알림 단계·설정에서 */

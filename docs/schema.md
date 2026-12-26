@@ -40,6 +40,7 @@
 | `20261227130000_ai_limit_security.sql` | 한 사람 하루 AI 한도(`llm_reserve`, `llm_holds`), 앱이 쓰는 칸의 크기 제한과 쓰기 권한 정리(`profiles`, `events`, `senses`), `log_install_events` 하루 상한, 이상한 값에도 열리는 `share_funnel`·`retention_weekly` |
 | `20261227140000_daily_deck.sql` | 하루 덱. `quiz_sessions.mode`, 남은 문제를 세는 공통 함수(`study_cards`, `study_goal`), `today_status`, 덱 고르기(`pick_today`, `pick_extra`), 채점할 때마다 연속학습 갱신(`mark_study_day`) |
 | `20261227150000_oauth_disconnect.sql` | 앱에서 Claude 연결을 끊으면 만료 전 토큰도 바로 막는다. `oauth_session_active`(service_role만), `check_request`가 `review_due`에서도 확인 |
+| `20261227160000_session_date.sql` | 앱이 만드는 세션의 날짜를 서버와 하루 안으로 맞춤(`quiz_session_date`), 날짜가 틀린 세션은 연속학습에 쓰지 않음, `retention_weekly`가 이상한 세션 날짜에도 열림 |
 
 테스트는 `supabase/tests/db/`에 있다.
 
@@ -213,6 +214,8 @@
 
 **quiz_sessions**
 `id, user_id, local_date, mode, started_at, completed_at, seen_count, composed_count, correct_count`
+
+앱이 넣는 `local_date`는 서버의 오늘과 하루 넘게 다르면 서버 날짜로 바뀐다(트리거 `quiz_session_date`).
 `mode`는 `today`(하루 덱, 기본)나 `extra`(추가 학습)
 
 **review_logs**: 문제 하나 풀 때마다 1행
@@ -298,7 +301,7 @@ CHECK는 없다. 앱은 아는 키만 읽고, 성 표기는 `gender`만 본다.
 | `today_quiz(limit, date?)` | 앱 | 하루 덱의 남은 문제. '오늘 다시'로 미룬 카드 → 기한 순 복습, 그 사이에 새 카드(목표의 20% 이상, 오늘 푼 새 카드는 뺀다). date는 기기 날짜이고 서버 날짜와 하루 넘게 다르면 쓰지 않는다. 카드마다 문제 1개. New는 플래시카드, Learning은 빈칸, Review는 빈칸과 작문을 번갈아 낸다. 플래시카드에는 예문에 나온 형태 `form`(寝る → 寝ます)이 붙고, 앱이 그 자리를 형광으로 칠한다. |
 | `extra_quiz(limit, date?)` | 앱 | '추가 학습하기'. 오늘 틀린 카드 → 밀린 카드 → 기한이 안 된 카드 90%와 새 카드 10%(최소 1장). 모자라면 서로 채운다. 오늘 맞힌 카드는 뺀다. 문제 모양은 today_quiz와 같고, 채점도 같은 /grade로 해서 FSRS를 갱신한다. |
 | `sentence_form(sense, sentence)` | 앱 (`today_quiz`, `extra_quiz`) | 뜻의 예문에 나온 형태. 그 문장으로 만든 빈칸 문제의 정답, 없으면 그 문장을 저장한 캡처에서 추출한 표현. 둘 다 없으면 null |
-| `mark_study_day(user, date)` | service_role (`apply_review`, `complete_quiz_session`) | 그날 목표를 채웠으면 streak을 갱신한다. 이미 채운 날이거나 날짜가 뒤로 갔으면 그대로, 전날 채웠으면 +1, 아니면 1. 서버 날짜보다 하루 넘게 앞선 날짜는 받지 않는다. 홈은 어제도 오늘도 채우지 않았으면 0으로 보인다 |
+| `mark_study_day(user, date)` | service_role (`apply_review`, `complete_quiz_session`) | 그날 목표를 채웠으면 streak을 갱신한다. 이미 채운 날이거나 날짜가 뒤로 갔으면 그대로, 전날 채웠으면 +1, 아니면 1. 서버 날짜와 하루 넘게 다른 날짜는 받지 않는다. 홈은 어제도 오늘도 채우지 않았으면 0으로 보인다 |
 | `complete_quiz_session(session)` | 앱 (definer) | 완료 시각, 이벤트, 레벨 평가를 맡는다. `solved_today`(오늘 끝낸 카드 수. 12/27 전에는 채점 횟수), `goal`, `goal_met`, `remaining`, `streak_days`, `evaluate_level` 결과를 돌려준다. |
 | `add_sense(expression, meaning, example)` | 앱 (definer) | 9-4 뜻 추가. 뜻풀이가 하나라도 겹치는 뜻이 이미 있으면 `sense_exists`로 거절한다. 카드와 플래시카드를 만들고, 예문이 있으면 contexts도 만든다. 이어서 앱이 `/sense-items`를 불러 예문 문제(b·d)와 AI 문제(c·e)를 만든다. |
 | `evaluate_level(user, lang)` | service_role | 적응형 레벨을 한 단계 조정한다. 수치는 `plan.md` §7에 있다. |

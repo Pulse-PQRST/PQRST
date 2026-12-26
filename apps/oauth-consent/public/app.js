@@ -19,6 +19,8 @@ function fail(msg) {
   $("error").textContent = msg;
   $("error").hidden = false;
 }
+const OFFLINE = "연결하지 못했어요. 인터넷 연결을 확인하고 다시 시도하세요.";
+const isOffline = (e) => e?.name === "AuthRetryableFetchError";
 function busy(on) {
   for (const b of document.querySelectorAll("button")) b.disabled = on;
 }
@@ -36,17 +38,23 @@ if (!cfg.supabaseUrl || !cfg.publishableKey) {
     auth: { persistSession: false, autoRefreshToken: false, detectSessionInUrl: false },
   });
 
+  /** 이미 허용한 클라이언트가 돌아갈 주소 (연결 코드가 들어 있다) */
+  let granted = null;
+
   async function load() {
     $("error").hidden = true;
-    const { data: { user } } = await supabase.auth.getUser();
+    const { data: { user }, error: userError } = await supabase.auth.getUser();
+    if (isOffline(userError)) return fail(OFFLINE);
     if (!user || user.is_anonymous) return show("login");
 
     const { data, error } = await supabase.auth.oauth.getAuthorizationDetails(authorizationId);
+    if (isOffline(error)) return fail(OFFLINE);
     if (error) return fail("연결 요청을 찾을 수 없어요. 만료됐을 수 있으니 Claude에서 다시 시작하세요.");
-    // 이미 허용한 클라이언트면 바로 돌아감
-    if (!data.authorization_id && data.redirect_url) return location.assign(data.redirect_url);
+    // 이미 허용한 클라이언트면 바로 돌아간다. 허용은 주소가 아니라 클라이언트마다 기억되므로, Claude가 아닌 주소면 다시 묻는다
+    granted = !data.authorization_id && data.redirect_url ? data.redirect_url : null;
+    const who = describeClient(granted ?? data.redirect_uri, data.client?.name);
+    if (granted && !who.warning) return location.assign(granted);
 
-    const who = describeClient(data.redirect_uri, data.client?.name);
     $("who").textContent = who.title;
     $("warning").textContent = who.warning ?? "";
     $("warning").hidden = !who.warning;
@@ -75,6 +83,11 @@ if (!cfg.supabaseUrl || !cfg.publishableKey) {
   });
 
   async function decide(approve) {
+    if (granted) {
+      if (approve) return location.assign(granted);
+      $("consent").hidden = true;
+      return fail("연결하지 않았어요. 이 창을 닫으세요.");
+    }
     busy(true);
     const { data, error } = approve
       ? await supabase.auth.oauth.approveAuthorization(authorizationId, { skipBrowserRedirect: true })

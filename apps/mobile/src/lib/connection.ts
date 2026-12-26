@@ -9,6 +9,8 @@ const PROBE_TIMEOUT_MS = 8000;
 
 let offline = false;
 let probing = false;
+/** 지금까지 받은 응답 수. 확인하는 사이 다른 요청이 성공했으면 늦은 확인 실패는 무시한다 */
+let answered = 0;
 let timer: ReturnType<typeof setInterval> | null = null;
 let probe: ((signal: AbortSignal) => Promise<unknown>) | null = null;
 const listeners = new Set<() => void>();
@@ -25,13 +27,14 @@ function set(next: boolean) {
 async function check() {
   if (!probe || probing) return;
   probing = true;
+  const before = answered;
   const abort = new AbortController();
   const timeout = setTimeout(() => abort.abort(), PROBE_TIMEOUT_MS);
   try {
     await probe(abort.signal);
     set(false);
   } catch {
-    set(true);
+    if (answered === before) set(true);
   } finally {
     clearTimeout(timeout);
     probing = false;
@@ -51,6 +54,7 @@ export function trackFetch(base: typeof fetch): typeof fetch {
   return async (input, init) => {
     try {
       const res = await base(input, init);
+      answered += 1;
       set(false);
       return res;
     } catch (e) {

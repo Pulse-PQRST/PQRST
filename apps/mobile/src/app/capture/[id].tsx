@@ -6,7 +6,7 @@ import { useCallback, useEffect, useState } from 'react';
 import { ActivityIndicator, StyleSheet, View } from 'react-native';
 
 import { CropScreen } from '@/components/ImageTools';
-import { Card, Center, ErrorText, Loading, Page, T, TopBar } from '@/components/ui';
+import { Button, Card, Center, ErrorText, Loading, Page, T, TopBar } from '@/components/ui';
 import { t } from '@/i18n';
 import { ask, tell } from '@/lib/ask';
 import { useClose } from '@/lib/back';
@@ -16,6 +16,7 @@ import { errorMessage } from '@/lib/errors';
 import { useInbox } from '@/lib/inbox';
 import { type Capture, dismiss, fetchCapture, inboxState, markReviewed } from '@/lib/review';
 import { supabase } from '@/lib/supabase';
+import { useReconnected } from '@/lib/use-connection';
 
 import { AlreadySaved, Failed } from '@/components/capture/Outcomes';
 import { Picker } from '@/components/capture/Picker';
@@ -31,7 +32,10 @@ export default function CaptureDetail() {
   const load = useCallback(
     () =>
       fetchCapture(id)
-        .then(setCapture)
+        .then((x) => {
+          setCapture(x);
+          setError(null);
+        })
         .catch((e) => setError(errorMessage(e))),
     [id],
   );
@@ -39,6 +43,7 @@ export default function CaptureDetail() {
   useEffect(() => {
     load();
   }, [load]);
+  useReconnected(load);
 
   const state = capture ? inboxState(capture) : null;
   useEffect(() => {
@@ -111,10 +116,12 @@ export default function CaptureDetail() {
     capture?.status !== 'duplicate' &&
     !capture?.candidates.some((x) => x.state === 'saved');
 
-  if (error)
+  // 한 번 불러온 뒤에 확인이 실패한 것은 다음 확인을 기다린다
+  if (error && !capture)
     return (
       <Page top={top}>
         <ErrorText>{error}</ErrorText>
+        <Button title={t.common.retry} kind="secondary" onPress={load} />
       </Page>
     );
   if (capture === undefined) return <Loading />;

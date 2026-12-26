@@ -93,16 +93,18 @@ export function ruleMatch(
   answer: string,
   accepted: string[],
   lang?: string,
+  /** 모범 답안. 없으면 첫 정답 */
+  model?: string | null,
 ): { ok: boolean; exact: boolean; match: string | null } {
   const a = answerKey(answer, lang);
   if (!a) return { ok: false, exact: false, match: null };
-  const pool = needsHan(accepted, lang) ? accepted.filter(hasHan) : accepted;
+  const pool = needsHan(model ?? accepted[0], lang) ? accepted.filter(hasHan) : accepted;
   const hit = pool.find((x) => looseKey(x) === a) ?? null;
   return { ok: !!hit, exact: !!hit && hit.normalize("NFC").trim() === answer.normalize("NFC").trim(), match: hit };
 }
 
-/** 한자로 써야 하는 중국어 문제인지. 정답에 한자가 하나도 없으면 아니다 */
-const needsHan = (accepted: string[], lang?: string) => lang === "zh" && accepted.some(hasHan);
+/** 한자로 써야 하는 중국어 문제인지. 모범 답안으로 정한다 (yyds의 다른 정답에 한자가 섞일 수 있다) */
+const needsHan = (model: string | undefined, lang?: string) => lang === "zh" && !!model && hasHan(model);
 
 export async function judge(ctx: GradeContext, req: GradeRequest, claude: CallClaude | null): Promise<Verdict> {
   const { item } = ctx;
@@ -148,10 +150,10 @@ export async function judge(ctx: GradeContext, req: GradeRequest, claude: CallCl
 
   if (item.type === "cloze_saved" || item.type === "cloze_ai") {
     // zh: 병음으로 쓴 답은 LLM에 묻지 않고 오답 + 한자 정답
-    if (needsHan(item.accepted_answers, ctx.lang) && !hasHan(answer)) {
+    if (needsHan(item.model_answer ?? item.accepted_answers[0], ctx.lang) && !hasHan(answer)) {
       return verdict(false, "rule", { feedback: { text: "한자로 입력해 주세요." } });
     }
-    const m = ruleMatch(answer, item.accepted_answers, ctx.lang);
+    const m = ruleMatch(answer, item.accepted_answers, ctx.lang, item.model_answer);
     if (m.ok) {
       // 읽기(가나·병음)로 맞혔으면 원래 표기(漢字)를 같이 보여줌: "食べる (たべる)"
       const model = item.model_answer ?? item.accepted_answers[0] ?? m.match;
@@ -271,16 +273,18 @@ export async function findGraded(
 /** 학습 단계 카드가 앞선 날에도, 이번에도 '어려움'인지 (fsrs.ts review의 graduate) */
 async function hardAgain(admin: SupabaseClient, ctx: GradeContext, req: GradeRequest, v: Verdict): Promise<boolean> {
   if (v.rating !== Rating.Hard || (ctx.card.state !== 1 && ctx.card.state !== 3) || !req.session_id) return false;
-  const [last, session] = await Promise.all([
-    admin.from("review_logs").select("rating, quiz_sessions(local_date)").eq("card_id", ctx.card.id)
-      .order("created_at", { ascending: false }).limit(1).maybeSingle(),
-    admin.from("quiz_sessions").select("local_date").eq("id", req.session_id).maybeSingle(),
-  ]);
-  if (last.error) throw last.error;
+  const session = await admin.from("quiz_sessions").select("local_date").eq("id", req.session_id).maybeSingle();
   if (session.error) throw session.error;
-  // deno-lint-ignore no-explicit-any
-  const before = (last.data as any)?.quiz_sessions?.local_date;
-  return last.data?.rating === Rating.Hard && !!before && !!session.data && before < session.data.local_date;
+  if (!session.data) return false;
+  // 오늘 '오늘 다시'를 먼저 눌렀어도 앞선 날의 마지막 평가와 비교한다
+  const last = await admin.from("review_logs").select("rating, quiz_sessions!inner(local_date)").eq(
+    "card_id",
+    ctx.card.id,
+  )
+    .lt("quiz_sessions.local_date", session.data.local_date)
+    .order("created_at", { ascending: false }).limit(1).maybeSingle();
+  if (last.error) throw last.error;
+  return last.data?.rating === Rating.Hard;
 }
 
 export async function applyVerdict(

@@ -85,16 +85,24 @@ const CAPTURE_COLUMNS =
   'id, lang, source, raw_text, image_path, source_app, status, error, created_at, analysis_started_at, analyzed_at, reviewed_at, dismissed_at, ' +
   'candidates(id, position, expression, base_form, kind, pos, recommended, is_easy, senses, tags, context_sentence, context_translation, context_truncated, state)';
 
+/**
+ * 자동 저장된 글은 확인하지 않아도 되어 계속 쌓인다. 한 번에 부르면 할 일(고르기·실패)이 50개 밖으로 밀리므로 따로 부르고, 할 일을 위에 둔다.
+ * saved는 저장된 후보가 있는 글인지 가르는 데만 쓴다
+ */
 export async function fetchInbox(): Promise<Capture[]> {
-  const { data, error } = await supabase
-    .from('captures')
-    .select(CAPTURE_COLUMNS)
-    .is('reviewed_at', null)
-    .is('dismissed_at', null)
-    .order('created_at', { ascending: false })
-    .limit(50);
-  if (error) throw error;
-  return (data as unknown as Capture[]).map(sortCandidates);
+  const open = (saved: string) =>
+    supabase
+      .from('captures')
+      .select(`${CAPTURE_COLUMNS}, ${saved}`)
+      .eq('saved.state', 'saved')
+      .is('reviewed_at', null)
+      .is('dismissed_at', null)
+      .order('created_at', { ascending: false })
+      .limit(50);
+  const [todo, saved] = await Promise.all([open('saved:candidates(id)').is('saved', null), open('saved:candidates!inner(id)')]);
+  if (todo.error) throw todo.error;
+  if (saved.error) throw saved.error;
+  return [...todo.data, ...saved.data].map((x) => sortCandidates(x as unknown as Capture));
 }
 
 export async function fetchCapture(id: string): Promise<Capture | null> {

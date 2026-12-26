@@ -162,7 +162,9 @@ select pg_temp.check('quiz_type_rank: Review card not familiar yet stays on save
   public.quiz_type_rank(2::smallint, 3, 'cloze_saved', false) = 0 and public.quiz_type_rank(2::smallint, 4, 'compose_saved', false) = 0);
 
 -- 세션 시작 (앱이 직접 insert)
-insert into quiz_sessions (id, local_date) values ('5e550000-0000-0000-0000-000000000001', date '2026-12-13');
+-- 날짜는 서버의 오늘과 하루까지만 다를 수 있다: d1 어제, d2 오늘, d3 내일
+select d - 1 as d1, d as d2, d + 1 as d3 from (select public.study_date(timezone, null) as d from public.profiles where id = 'aaaaaaaa-0000-0000-0000-000000000001') t \gset
+insert into quiz_sessions (id, local_date) values ('5e550000-0000-0000-0000-000000000001', :'d1');
 reset role;
 
 -- ---------------- apply_review ----------------
@@ -186,29 +188,33 @@ select pg_temp.check('apply_review: session counters',
 
 -- ---------------- complete_quiz_session · streak ----------------
 -- v4: streak은 오늘 목표를 채워야 — 기한 지난 카드가 남지 않게 해서 '목표 달성'으로 (목표 규칙 자체는 v4.sql)
-update public.cards set due = now() + interval '1 day';
+update public.cards set due = now() + interval '10 days';
 set local role authenticated;
 select pg_temp.act_as('aaaaaaaa-0000-0000-0000-000000000001');
 select public.complete_quiz_session('5e550000-0000-0000-0000-000000000001') as done1 \gset
 select pg_temp.check('complete: counts + streak 1', (:'done1'::jsonb ->> 'seen_count')::int = 1
   and (:'done1'::jsonb ->> 'streak_days')::int = 1);
-insert into quiz_sessions (id, local_date) values ('5e550000-0000-0000-0000-000000000002', date '2026-12-13');
+insert into quiz_sessions (id, local_date) values ('5e550000-0000-0000-0000-000000000002', :'d1');
 select (public.complete_quiz_session('5e550000-0000-0000-0000-000000000002') ->> 'streak_days')::int as s_same \gset
-insert into quiz_sessions (id, local_date) values ('5e550000-0000-0000-0000-000000000003', date '2026-12-14');
-insert into quiz_sessions (id, local_date) values ('5e550000-0000-0000-0000-000000000004', date '2026-12-17');
--- 그날 한 문제는 풀어야 달성 (20261218140000_streak_needs_solve) — 12/14 · 12/17 세션에 하나씩
+insert into quiz_sessions (id, local_date) values ('5e550000-0000-0000-0000-000000000003', :'d2');
+insert into quiz_sessions (id, local_date) values ('5e550000-0000-0000-0000-000000000004', :'d3');
+-- 그날 한 문제는 풀어야 달성 (20261218140000_streak_needs_solve) — 오늘 · 내일 세션에 하나씩
 reset role;
 insert into public.review_logs (card_id, user_id, session_id, rating, judged_by)
 select :'card1', 'aaaaaaaa-0000-0000-0000-000000000001', s, 3, 'self'
   from unnest(array['5e550000-0000-0000-0000-000000000003', '5e550000-0000-0000-0000-000000000004']::uuid[]) s;
 set local role authenticated;
 select (public.complete_quiz_session('5e550000-0000-0000-0000-000000000003') ->> 'streak_days')::int as s_next \gset
+-- 사흘 전에 마지막으로 했던 것으로 바꿔 하루를 비운다
+reset role;
+update public.profiles set last_study_date = :'d1'::date - 1 where id = 'aaaaaaaa-0000-0000-0000-000000000001';
+set local role authenticated;
 select (public.complete_quiz_session('5e550000-0000-0000-0000-000000000004') ->> 'streak_days')::int as s_gap \gset
 select pg_temp.check('streak: same day stays 1, next day 2, after a gap back to 1',
   :s_same = 1 and :s_next = 2 and :s_gap = 1);
-select pg_temp.check('quiz_completed events (4), first_today only once on 12/13',
+select pg_temp.check('quiz_completed events (4), first_today only once on the first day',
   (select count(*) from events where name = 'quiz_completed') = 4
-  and (select count(*) from events where name = 'quiz_completed' and props ->> 'local_date' = '2026-12-13'
+  and (select count(*) from events where name = 'quiz_completed' and props ->> 'local_date' = :'d1'
          and (props ->> 'first_today')::boolean) = 1);
 select pg_temp.expect_fail('complete: other user''s session refused', $q$select public.complete_quiz_session('00000000-0000-0000-0000-000000000000')$q$);
 

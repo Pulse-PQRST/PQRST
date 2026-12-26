@@ -194,6 +194,16 @@ code=$(curl -sS -o /dev/null -w '%{http_code}' -X POST "$API/rest/v1/contexts" \
   -d "{\"sense_id\":\"$SENSE\",\"source\":\"manual\"}")
 [[ "$code" == 401 || "$code" == 403 ]] || { echo "FAIL: 앱 토큰으로 contexts insert가 $code (v3: 막혀야)"; exit 1; }; echo "ok    app cannot insert contexts ($code)"
 
+step "검토 목록: 저장된 후보가 없는 글과 있는 글을 따로 (apps/mobile/src/lib/review.ts fetchInbox)"
+total=$(curl -sS "$API/rest/v1/captures?select=id" -H "apikey: $KEY" -H "authorization: Bearer $JWT" | jq length)
+sum=0
+for q in 'select=id,saved:candidates(id)&saved=is.null' 'select=id,saved:candidates!inner(id)'; do
+  code=$(curl -sS -o /tmp/smoke.out -w '%{http_code}' "$API/rest/v1/captures?$q&saved.state=eq.saved" -H "apikey: $KEY" -H "authorization: Bearer $JWT")
+  expect 200 "$code" "$(jq -c 'map(.saved | length)' /tmp/smoke.out)"
+  sum=$((sum + $(jq length /tmp/smoke.out)))
+done
+[[ "$sum" == "$total" ]] || { echo "FAIL: 두 목록의 합 $sum, 전체 $total"; exit 1; }
+
 step "today_quiz (저장한 표현이 문제로)"
 Q=$(curl -sS -X POST "$API/rest/v1/rpc/today_quiz" -H "apikey: $KEY" -H "authorization: Bearer $JWT" \
   -H 'content-type: application/json' -d '{"p_limit":20}')

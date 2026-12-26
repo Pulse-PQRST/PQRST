@@ -70,6 +70,7 @@ function setup(over: {
   saved?: { norm_key: string; senseId: string; meaning: string }[];
   autoSave?: boolean;
   throwLlm?: Error;
+  throwMatch?: Error;
   /** 분석하는 동안 지웠거나 검토를 끝냄 */
   closed?: boolean;
   /** 학습 언어별 레벨 (기본 es A2) */
@@ -114,6 +115,7 @@ function setup(over: {
     claude: async (req) => {
       calls.push(req);
       if (over.throwLlm) throw over.throwLlm;
+      if (over.throwMatch && req.effort === "low") throw over.throwMatch;
       const raw = req.effort === "low" ? over.matchOutput : over.output;
       const json = req.effort !== "low" && raw
         // deno-lint-ignore no-explicit-any
@@ -299,6 +301,16 @@ Deno.test("inflected form missed by n-gram → second low-effort match call", as
   assertEquals(t.calls.map((c) => c.effort), ["high", "low"]);
   assertEquals(t.calls.map((c) => c.log?.fn), ["analyze", "sense_match"]);
   assertEquals(t.inserted[0].senses[0].matched_sense_id, SAVED_SENSE);
+});
+
+Deno.test("over the daily AI limit, the extracted expressions are kept without matching", async () => {
+  const t = setup({
+    output: { source_text: "x", candidates: [cand("quedé en blanco", { base_form: "quedarse en blanco" })] },
+    saved: [{ norm_key: "quedarse en blanco", senseId: SAVED_SENSE, meaning: "머리가 하얘지다" }],
+    throwMatch: new LlmError("user_budget_exceeded", "x"),
+  });
+  assertEquals(await runAnalysis(t.deps, CAP), "done");
+  assertEquals(t.inserted.length, 1);
 });
 
 Deno.test("match call cannot invent a sense id", async () => {

@@ -10,6 +10,7 @@ import { t } from '@/i18n';
 import { addDeck, DECK_SIZE, fetchTopicDecks, type Topic, type TopicDeck, TOPICS } from '@/lib/decks';
 import { errorMessage } from '@/lib/errors';
 import { languageOf, LEVELS, useProfile } from '@/lib/profile';
+import { useReconnected } from '@/lib/use-connection';
 
 export default function Decks() {
   const { profile, languages } = useProfile();
@@ -34,6 +35,12 @@ export default function Decks() {
   useEffect(() => {
     load();
   }, [load]);
+
+  useReconnected(() => {
+    if (decks) return;
+    setError(null);
+    load();
+  });
 
   const pickLevel = (code: string) => {
     // 목록을 못 불러왔으면 같은 난이도를 다시 눌러 재시도

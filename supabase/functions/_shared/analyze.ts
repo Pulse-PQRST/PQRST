@@ -237,10 +237,14 @@ export async function storeCandidates(deps: AnalyzeDeps, input: StoreInput): Pro
         effort: "low",
         maxTokens: 4000,
         log: { fn: "sense_match", promptVersion: match.PROMPT_VERSION, ...input.log },
+      }).catch((e) => {
+        // 오늘 한도를 넘었다고 새 표현까지 버리지 않는다. 글자가 같은 뜻은 저장할 때 다시 맞춘다
+        if (e instanceof LlmError && e.code.endsWith("budget_exceeded")) return null;
+        throw e;
       });
-      input.llmOutput.match = m.json;
+      if (m) input.llmOutput.match = m.json;
       // deno-lint-ignore no-explicit-any
-      for (const r of ((m.json as any)?.matches ?? []) as { key: string; sense_id: string | null }[]) {
+      for (const r of ((m?.json as any)?.matches ?? []) as { key: string; sense_id: string | null }[]) {
         const item = items.find((i) => i.key === r.key);
         if (!item || !r.sense_id || !item.saved.some((s) => s.sense_id === r.sense_id)) continue;
         const [ci, si] = r.key.split(":").map(Number);

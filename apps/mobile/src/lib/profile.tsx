@@ -8,7 +8,7 @@ import { t } from '@/i18n';
 import { errorMessage } from './errors';
 import { DAILY_MAX, DAILY_MIN, DEFAULT_QUIET } from './notify-plan';
 import { keepReady } from './profile-state';
-import { supabase } from './supabase';
+import { forgetRefreshFailure, supabase } from './supabase';
 import { useReconnected } from './use-connection';
 
 /** profiles.notification_settings. 보내는 시각은 앱이 계산한다 (notify-plan.ts) */
@@ -189,7 +189,10 @@ export function ProfileProvider({ userId, children }: { userId: string; children
   const failed = state.status === 'error';
   useEffect(() => {
     if (!failed) return;
-    const timer = setInterval(refresh, RETRY_MS);
+    const timer = setInterval(() => {
+      forgetRefreshFailure();
+      refresh();
+    }, RETRY_MS);
     return () => clearInterval(timer);
   }, [failed, refresh]);
   useReconnected(refresh);
