@@ -1,6 +1,6 @@
 // capture 1건 분석: 추출 1회(medium) + 필요할 때만 뜻 매칭 보조 1회(low)
 //   1. 원문의 1~4단어(한자·가나는 글자) 묶음 ↔ 기존 norm_key(모든 학습 언어) → 이미 저장한 뜻 목록
-//   2. 추출(prompts/extract_v5.ts) → 언어 자동 인식 + 문맥·후보·뜻. 첫 AI 문제는 저장 뒤 백그라운드(quiz_items.ts)
+//   2. 추출(prompts/extract_v6.ts) → 언어 자동 인식 + 문맥·후보·뜻. 첫 AI 문제는 저장 뒤 백그라운드(quiz_items.ts)
 //      인식한 언어가 보낼 때 고른 학습 언어와 다르면 captures.lang을 바꾸고, 학습 언어에 없으면 추가(A1·자동 레벨)
 //   3. norm_key가 기존 표현과 겹치는데 1에서 못 찾았던 후보만 match_v1로 다시 매칭
 //   4. candidates 저장 → status
@@ -11,7 +11,7 @@
 import type { SupabaseClient } from "@supabase/supabase-js";
 import { type CallClaude, type ContentBlock, type Effort, LlmError } from "./anthropic.ts";
 import { meteredClaude } from "./llm.ts";
-import * as extract from "./prompts/extract_v5.ts";
+import * as extract from "./prompts/extract_v6.ts";
 import * as match from "./prompts/match_v1.ts";
 import { ngrams, normalizeExpression } from "./text.ts";
 import { confirmCandidates } from "./confirm.ts";
@@ -46,6 +46,8 @@ export interface CandidateInsert {
   recommended: boolean;
   is_easy: boolean;
   senses: extract.SenseOut[];
+  /** 제안하는 기본 태그의 key. null이면 저장 뒤 새 문장을 만들 때 고른다 */
+  tags: string[] | null;
   context_sentence: string | null;
   context_translation: string | null;
   context_truncated: boolean;
@@ -247,6 +249,7 @@ export async function storeCandidates(deps: AnalyzeDeps, input: StoreInput): Pro
     recommended: c.recommended,
     is_easy: c.is_easy,
     senses: c.senses,
+    tags: c.tags,
     context_sentence: c.context_sentence || null,
     context_translation: c.context_translation,
     context_truncated: c.context_truncated,

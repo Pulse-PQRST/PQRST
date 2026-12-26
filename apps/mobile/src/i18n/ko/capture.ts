@@ -25,7 +25,6 @@ export const capture = {
     /** 다의어 행 오른쪽 '뜻 3개' */
     senseCount: (n: number) => `뜻 ${n}개`,
     /** 펼친 뜻 아래 상태 */
-    senseSaved: '이미 저장된 뜻',
     senseInContext: '이 문장에서 쓰인 뜻',
   },
 

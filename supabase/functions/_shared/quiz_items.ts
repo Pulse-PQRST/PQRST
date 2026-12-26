@@ -3,13 +3,13 @@
 //   - 5개가 안 되는 뜻은 문제를 풀 때 /grade가 채운다 (전에 저장한 표현, 생성이 실패한 뜻)
 //   - 일본어는 같은 호출에서 요미가나도 받아 새 문장과 저장한 문장의 문제(prompt.furigana)에 붙인다
 //   - 번역에서 정답에 해당하는 자리도 같은 호출에서 받아 빈칸 문제(prompt.translation_marks)에 붙인다. 앱이 굵게 보여 준다
-//   - 새 표현이면 기본 태그도 같은 호출에서 받아 붙인다 (apply_auto_tags). 표현마다 한 번뿐이다
+//   - 태그 제안 없이 저장된 새 표현이면 기본 태그도 같은 호출에서 받아 붙인다 (apply_auto_tags). 표현마다 한 번뿐이다
 //   언제 새 문장을 내는지는 DB가 정한다 (pick_quiz_item). 실패해도 a·b·d는 저장 때 이미 있다
 import type { SupabaseClient } from "@supabase/supabase-js";
 import type { CallClaude } from "./anthropic.ts";
 import { blankFurigana, type FuriganaPart } from "./furigana.ts";
 import { acceptedWithReading, hasHan } from "./text.ts";
-import * as qi from "./prompts/quiz_items_v6.ts";
+import * as qi from "./prompts/quiz_items_v7.ts";
 
 /** 뜻마다 갖고 있을 새 문장 수 */
 export const SENTENCES_PER_SENSE = 5;
