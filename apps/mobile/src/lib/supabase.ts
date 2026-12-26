@@ -2,7 +2,7 @@ import AsyncStorage from '@react-native-async-storage/async-storage';
 import { createClient } from '@supabase/supabase-js';
 import { AppState } from 'react-native';
 
-import { setProbe, trackedFetch } from './connection';
+import { isOffline, setProbe, subscribeConnection, trackedFetch } from './connection';
 
 const url = process.env.EXPO_PUBLIC_SUPABASE_URL;
 const publishableKey = process.env.EXPO_PUBLIC_SUPABASE_PUBLISHABLE_KEY;
@@ -32,6 +32,11 @@ export const supabase = createClient(url, publishableKey, {
 export function forgetRefreshFailure() {
   (supabase.auth as unknown as { lastRefreshFailure: unknown }).lastRefreshFailure = null;
 }
+
+// 다시 연결되면 화면들이 새로 불러오기 전에 지운다. 안 그러면 요청이 로그인 없이 나가 실패한다
+subscribeConnection(() => {
+  if (!isOffline()) forgetRefreshFailure();
+});
 
 // 앱이 앞에 있을 때만 토큰 자동 갱신 (Supabase RN 권장 패턴)
 AppState.addEventListener('change', (state) => {

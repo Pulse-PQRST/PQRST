@@ -85,6 +85,7 @@ reset role;
 
 -- 관리자 view --------------------------------------------------------------------
 update public.profiles set created_at = '-infinity' where id = 'aaaaaaaa-0000-0000-0000-000000000001';
+insert into public.quiz_sessions (user_id, local_date, completed_at) select id, '5874897-12-31', now() from public.profiles;
 do $$
 declare v text; n bigint;
 begin

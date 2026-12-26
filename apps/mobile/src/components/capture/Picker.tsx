@@ -200,6 +200,9 @@ function CandidateRow({
         onPress={multi ? () => onChange((x) => ({ ...x, expanded: !x.expanded })) : toggle}
         accessibilityRole={multi ? 'button' : 'checkbox'}
         accessibilityState={multi ? { expanded: d.expanded } : { checked: d.checked }}
+        // 줄 전체가 하나로 묶여 안의 버튼을 따로 누를 수 없다 (VoiceOver) → 동작으로 준다
+        accessibilityActions={multi ? [{ name: 'check', label: t.capture.picker.check }] : [{ name: 'edit', label: t.capture.editMeaning.title }]}
+        onAccessibilityAction={() => (multi ? toggle() : main && onEditSense(main.key))}
         style={styles.candidate}
       >
         <Pressable onPress={toggle} hitSlop={12} accessibilityRole="checkbox" accessibilityState={{ checked: d.checked }}>

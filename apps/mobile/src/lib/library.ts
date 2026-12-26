@@ -2,10 +2,17 @@
 //   9-1 오른쪽 '내일·3일 후' = 뜻 카드 중 가장 빠른 다음 복습(cards.due)
 import { t } from '@/i18n';
 
+import { shownDue } from './due';
 import { genderLabel, type Grammar } from './lang';
 import { SenseExistsError } from './sense-save';
 import { supabase } from './supabase';
 import type { Tag } from './tags';
+
+interface CardRow {
+  due: string;
+  reps: number;
+  last_review: string | null;
+}
 
 interface SenseRow {
   id: string;
@@ -14,7 +21,7 @@ interface SenseRow {
   reading: string | null;
   pos: string | null;
   deleted_at: string | null;
-  cards: { due: string; reps: number } | { due: string; reps: number }[] | null;
+  cards: CardRow | CardRow[] | null;
   contexts: { id: string; capture_id: string | null; sentence: string | null; saved_at: string }[] | null;
 }
 
@@ -48,7 +55,7 @@ function cardsOf(s: SenseRow) {
 // contexts는 senses 아래에서 가져온다 — contexts에는 expression_id가 없고 뜻을 거쳐 찾음
 //   앱에서 표현 단위로 펼침. 이 select는 supabase/scripts/smoke-capture.sh의 '앱 select' 단계가 그대로 읽어 호출한다
 export const LIST_COLUMNS =
-  'id, text, base_form, created_at, updated_at, senses(id, meaning, grammar, reading, pos, deleted_at, cards(due, reps), contexts(id, capture_id, sentence, saved_at)), expression_tags(tags(id, key, name))';
+  'id, text, base_form, created_at, updated_at, senses(id, meaning, grammar, reading, pos, deleted_at, cards(due, reps, last_review), contexts(id, capture_id, sentence, saved_at)), expression_tags(tags(id, key, name))';
 
 /** 뜻별 문맥을 표현 단위로 — 최근 저장이 먼저. 지운 뜻의 문맥도 'N번 저장함'에 들어간다 */
 function flattenContexts<C extends { saved_at: string }>(senses: { contexts: C[] | null }[]): C[] {
@@ -66,7 +73,7 @@ function toLibrary(rows: unknown[]): LibraryExpression[] {
     expression_tags: { tags: Tag }[];
   })[]).map(({ expression_tags, ...e }) => {
     const senses = e.senses.filter((s) => !s.deleted_at);
-    const dues = senses.flatMap((s) => cardsOf(s).map((c) => c.due)).sort();
+    const dues = senses.flatMap((s) => cardsOf(s).map((c) => shownDue(c.due, c.last_review))).sort();
     return {
       ...e,
       tags: tagsOf(expression_tags),
@@ -220,7 +227,7 @@ export interface ExpressionDetail {
 // 목록과 같은 이유로 contexts는 senses 아래에서
 export const DETAIL_COLUMNS =
   'id, text, base_form, kind, lang, created_at, ' +
-  'senses(id, meaning, grammar, reading, tip, pos, cefr_level, created_by, created_at, deleted_at, cards(due, reps), ' +
+  'senses(id, meaning, grammar, reading, tip, pos, cefr_level, created_by, created_at, deleted_at, cards(due, reps, last_review), ' +
   'contexts(id, sense_id, capture_id, sentence, translation, is_truncated, source, source_app, saved_at)), expression_tags(tags(id, key, name))';
 
 export async function fetchExpression(id: string): Promise<ExpressionDetail | null> {
@@ -258,7 +265,7 @@ export async function fetchExpression(id: string): Promise<ExpressionDetail | nu
           pos: s.pos,
           cefr_level: s.cefr_level,
           created_by: s.created_by,
-          due: card?.due ?? null,
+          due: card ? shownDue(card.due, card.last_review) : null,
           reps: card?.reps ?? 0,
         };
       }),

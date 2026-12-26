@@ -152,7 +152,8 @@ export default function Settings() {
     try {
       await disconnectApp(app.id);
       setApps((list) => list.filter((x) => x.id !== app.id));
-      if (apps.length === 1) setSheet(null);
+      // 기다리는 사이 다른 시트를 열었으면 그대로 둔다
+      if (apps.length === 1) setSheet((s) => (s === 'apps' ? null : s));
     } catch (e) {
       setAppsError(isNetworkError(e) ? t.errors.network : s.disconnectFailed);
     } finally {
@@ -308,7 +309,7 @@ export default function Settings() {
               onBusy={setLinking}
               onDone={(email) => {
                 logEvent('setting_changed', { key: 'email_linked', from: null, to: 'linked' });
-                setSheet(null);
+                setSheet((s) => (s === 'account' ? null : s));
                 setError(null);
                 tell(t.settings.account.linkedTitle, t.settings.account.linkedBody(email), t.common.confirm);
               }}

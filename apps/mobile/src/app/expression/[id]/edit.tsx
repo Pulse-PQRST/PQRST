@@ -26,6 +26,7 @@ import { errorMessage } from '@/lib/errors';
 import { logEvent } from '@/lib/events';
 import { genderLabel } from '@/lib/lang';
 import { saveSenses } from '@/lib/sense-save';
+import { useReconnected } from '@/lib/use-connection';
 import { clearDraftSenses, type DraftSense, getDraftSenses, removeDraftSense } from '@/lib/sense-draft';
 
 export default function EditExpression() {
@@ -64,6 +65,13 @@ export default function EditExpression() {
       setAdded(getDraftSenses(id));
     }, [id, data, load]),
   );
+
+  // 처음부터 못 불러온 경우만. 고치던 것은 건드리지 않는다
+  useReconnected(() => {
+    if (data !== undefined) return;
+    setError(null);
+    load();
+  });
 
   const meaningOf = (s: { id: string; meaning: string }) => meanings[s.id] ?? s.meaning;
   const tipOf = (s: { id: string; tip: string | null }) => tips[s.id] ?? s.tip ?? '';

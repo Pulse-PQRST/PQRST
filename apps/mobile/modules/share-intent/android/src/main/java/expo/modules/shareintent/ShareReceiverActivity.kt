@@ -39,7 +39,15 @@ class ShareReceiverActivity : Activity() {
       }
       launch.removeCategory(Intent.CATEGORY_LAUNCHER)
       launch.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
-      startActivity(launch)
+      try {
+        startActivity(launch)
+      } catch (e: SecurityException) {
+        // 보낸 앱이 읽기 권한을 주지 않은 사진. 사진 없이 열어 '보낼 수 없어요'를 보인다
+        launch.removeExtra(Intent.EXTRA_STREAM)
+        launch.clipData = null
+        launch.flags = launch.flags and Intent.FLAG_GRANT_READ_URI_PERMISSION.inv()
+        startActivity(launch)
+      }
     }
     finish()
   }

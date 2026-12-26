@@ -16,7 +16,8 @@ import { useScreenBack } from '@/lib/back';
 import { errorMessage } from '@/lib/errors';
 import { usePrefs } from '@/lib/prefs';
 import { useProfile } from '@/lib/profile';
-import { completeSession, fetchExtraQuiz, fetchReps, fetchTodayQuiz, type QuizItem, type SessionSummary, startSession } from '@/lib/quiz';
+import { completeSession, fetchExtraQuiz, fetchReps, fetchTodayQuiz, localDate, type QuizItem, type SessionSummary, startSession, subscribeGraded } from '@/lib/quiz';
+import { useReconnected } from '@/lib/use-connection';
 
 import { QuestionView } from '@/components/quiz/Questions';
 import { Result } from '@/components/quiz/Result';
@@ -51,10 +52,9 @@ async function prepare(size: number, mode: Mode): Promise<Prepared> {
 }
 
 export default function Quiz() {
-  useQuizOpen();
   const c = useColors();
   const { prefs } = usePrefs();
-  const { refresh: refreshProfile } = useProfile();
+  const { profile, refresh: refreshProfile } = useProfile();
   const params = useLocalSearchParams<{ mode?: string }>();
   const [mode, setMode] = useState<Mode>(params.mode === 'extra' ? 'extra' : 'today');
   const [phase, setPhase] = useState<Phase>({ kind: 'loading' });
@@ -90,6 +90,20 @@ export default function Quiz() {
     setPhase({ kind: 'loading' });
     prepare(prefs.quizSize, next).then(apply);
   };
+
+  const broken = phase.kind === 'error';
+  useReconnected(() => broken && again(mode));
+  // 알림을 누르면: 끝난 화면에서는 오늘 덱을 새로 받는다. 저장하지 못한 결과는 그대로 둔다
+  const over = phase.kind === 'empty' || phase.kind === 'error' || (phase.kind === 'done' && !phase.unsaved);
+  useQuizOpen(() => {
+    if (over) again('today');
+  });
+
+  // 목표는 채점하는 순간 채워진다. 마지막 문제를 풀고 바로 앱을 내려도 오늘 알림이 취소되게 프로필을 새로 부른다
+  const mayMeet = profile.last_study_date !== localDate() && (mode === 'extra' || index + 1 >= queue.length);
+  useEffect(() => {
+    if (mayMeet) return subscribeGraded(refreshProfile);
+  }, [mayMeet, refreshProfile]);
 
   // 작문 채점이 다 끝난 뒤 세션을 닫는다 (review_logs가 있어야 집계됨)
   //   닫지 못해도 푼 결과는 보여 준다. 결과 화면의 '다시 저장'이 다시 부른다
@@ -183,7 +197,12 @@ export default function Quiz() {
         <Center>
           {(phase.kind === 'loading' || phase.kind === 'finishing') && <ActivityIndicator />}
           {phase.kind === 'finishing' && <T v="sub">{t.quiz.finishing}</T>}
-          {phase.kind === 'error' && <ErrorText>{phase.message}</ErrorText>}
+          {phase.kind === 'error' && (
+            <>
+              <ErrorText>{phase.message}</ErrorText>
+              <Button title={t.common.retry} kind="secondary" onPress={() => again(mode)} />
+            </>
+          )}
           {phase.kind === 'empty' &&
             (mode === 'extra' ? (
               <>

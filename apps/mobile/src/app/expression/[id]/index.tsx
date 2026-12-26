@@ -25,6 +25,7 @@ import {
 import { errorMessage } from '@/lib/errors';
 import { grammarExtras } from '@/lib/lang';
 import { setExpressionTags, tagLabel } from '@/lib/tags';
+import { useReconnected } from '@/lib/use-connection';
 
 export default function ExpressionScreen() {
   const { id } = useLocalSearchParams<{ id: string }>();
@@ -37,7 +38,10 @@ export default function ExpressionScreen() {
   const load = useCallback(
     () =>
       fetchExpression(id)
-        .then(setData)
+        .then((x) => {
+          setData(x);
+          setError(null);
+        })
         .catch((e) => setError(errorMessage(e))),
     [id],
   );
@@ -47,6 +51,8 @@ export default function ExpressionScreen() {
       load();
     }, [load]),
   );
+
+  useReconnected(load);
 
   const close = useClose();
   const top = (

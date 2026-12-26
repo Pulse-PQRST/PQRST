@@ -2,7 +2,7 @@
 import * as Linking from 'expo-linking';
 import * as Notifications from 'expo-notifications';
 import { router } from 'expo-router';
-import { useEffect } from 'react';
+import { useEffect, useRef } from 'react';
 import { AppState } from 'react-native';
 
 import { logEvent } from './events';
@@ -29,13 +29,22 @@ function lastResponse(): Notifications.NotificationResponse | null {
   }
 }
 
-let openQuizzes = 0;
-/** 퀴즈 화면이 떠 있는 동안. 그때 알림을 누르면 하던 퀴즈로 돌아가기만 한다 (또 열면 같은 문제를 두 번 푼다) */
-export function useQuizOpen() {
+/** 떠 있는 퀴즈 화면이 알림을 받는 곳 */
+let openQuiz: (() => void) | null = null;
+/**
+ * 퀴즈 화면이 떠 있는 동안 알림을 누르면 새 화면을 열지 않고 onTap을 부른다 (또 열면 같은 문제를 두 번 푼다).
+ * 푸는 중이면 아무것도 안 하고, 끝난 화면이면 새 세트를 시작한다 (어제 결과가 남아 있을 수 있다)
+ */
+export function useQuizOpen(onTap: () => void) {
+  const latest = useRef(onTap);
   useEffect(() => {
-    openQuizzes += 1;
+    latest.current = onTap;
+  });
+  useEffect(() => {
+    const mine = () => latest.current();
+    openQuiz = mine;
     return () => {
-      openQuizzes -= 1;
+      if (openQuiz === mine) openQuiz = null;
     };
   }, []);
 }
@@ -43,7 +52,9 @@ export function useQuizOpen() {
 function openUrlFrom(response: Notifications.NotificationResponse | null) {
   const url = response?.notification.request.content.data?.url;
   if (typeof url !== 'string' || !url.startsWith('/')) return;
-  if (!(url.startsWith('/quiz') && openQuizzes)) router.push(url as '/quiz');
+  if (!url.startsWith('/quiz') || !openQuiz) return router.push(url as '/quiz');
+  router.dismissTo('/quiz'); // 결과에서 표현 상세를 열어 뒀으면 퀴즈까지 돌아간다
+  openQuiz();
 }
 
 export function AppOpenedTracker() {

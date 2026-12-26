@@ -43,7 +43,7 @@ import { dueLabel, fetchRecent, type LibraryExpression, meaningsLine, RECENT_LIM
 import { useLevelNotice } from '@/lib/level-notice';
 import { usePrefs } from '@/lib/prefs';
 import { languageOf, learningLangs, useProfile } from '@/lib/profile';
-import { fetchTodayStatus, localDate, type TodayStatus } from '@/lib/quiz';
+import { fetchTodayStatus, localDate, subscribeGraded, type TodayStatus } from '@/lib/quiz';
 import { SaveGuide } from '@/components/SaveGuide';
 import { ask } from '@/lib/ask';
 import { inboxState } from '@/lib/review';
@@ -98,7 +98,12 @@ export default function Home() {
     useCallback(() => {
       loadOnFocus();
       const sub = AppState.addEventListener('change', (s) => s === 'active' && load());
-      return () => sub.remove();
+      // 퀴즈에서 나온 뒤 끝난 작문 채점
+      const graded = subscribeGraded(load);
+      return () => {
+        sub.remove();
+        graded();
+      };
     }, [loadOnFocus, load]),
   );
   useEffect(() => {
@@ -293,6 +298,7 @@ export default function Home() {
                 onPress={async () => {
                   setLangSheet(false);
                   if (code !== profile.target_lang) {
+                    latest.current++; // 앞서 부른 응답이 새 언어 아래에 채워지지 않게
                     setRecent(null);
                     setQuiz(null);
                     const err = await update({ target_lang: code });
@@ -328,8 +334,8 @@ function QuickAdd({ onSent }: { onSent: () => void }) {
   const [error, setError] = useState<string | null>(null);
   const count = charCount(text);
   const over = count > TEXT_MAX_CHARS;
-  // 같은 내용을 다시 보내면 같은 번호 → 앞서 보낸 것이 서버에 남았어도 1건만 생긴다. 내용이 바뀌면 새 번호
-  const sending = useRef<{ content: string; clientId: string } | null>(null);
+  // 같은 내용을 다시 보내면 같은 번호 → 앞서 보낸 것이 서버에 남았어도 1건만 생긴다. 내용마다 번호를 기억하고 성공하면 지운다
+  const sending = useRef(new Map<string, string>());
 
   const send = async () => {
     if (!image && (!count || over)) return;
@@ -337,12 +343,12 @@ function QuickAdd({ onSent }: { onSent: () => void }) {
     setError(null);
     const auth = { kind: 'jwt' as const, jwt: (await supabase.auth.getSession()).data.session?.access_token ?? '' };
     const content = image ?? text.trim();
-    if (sending.current?.content !== content) sending.current = { content, clientId: newClientId() };
-    const { clientId } = sending.current;
+    const clientId = sending.current.get(content) ?? newClientId();
+    sending.current.set(content, clientId);
     const r = image ? await sendCaptureImage(auth, { uri: image, clientId }) : await sendCaptureText(auth, { text, clientId });
     setBusy(false);
     if (r.ok) {
-      sending.current = null;
+      sending.current.delete(content);
       // 사진과 글은 한 번에 하나씩 보낸다. 사진을 보냈으면 쓰던 글은 남긴다
       if (image) setImage(null);
       else setText('');

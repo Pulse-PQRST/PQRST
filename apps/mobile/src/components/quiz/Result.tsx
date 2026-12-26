@@ -2,7 +2,7 @@
 //   다음 세트: 오늘 남은 문제가 있으면 '이어서 학습', 없으면 더 풀 카드가 있을 때 '추가 학습하기'
 import { router } from 'expo-router';
 import { type ReactNode, useEffect, useState } from 'react';
-import { StyleSheet, View } from 'react-native';
+import { AppState, StyleSheet, View } from 'react-native';
 
 import { Button, ErrorText, Icon, ListItem, Page, SectionLabel, T, useColors } from '@/components/ui';
 import { t } from '@/i18n';
@@ -34,9 +34,14 @@ export function Result({
   const unsaved = !!onSaveAgain;
   const [saving, setSaving] = useState(false);
   useEffect(() => {
-    fetchTodayStatus()
-      .then((s) => setNext(s.remaining ? 'today' : s.extra ? 'extra' : null))
-      .catch(() => setNext(null));
+    const load = () =>
+      fetchTodayStatus()
+        .then((s) => setNext(s.remaining ? 'today' : s.extra ? 'extra' : null))
+        .catch(() => setNext(null));
+    load();
+    // 결과를 켜 둔 채 날이 바뀌면 오늘 덱이 새로 생긴다
+    const sub = AppState.addEventListener('change', (s) => s === 'active' && load());
+    return () => sub.remove();
   }, [unsaved]);
   // 플래시카드는 '다시'(1)만 틀린 문제. '어려움'은 기억은 한 것
   const correct = (o: Outcome) => (o.rating ? o.rating >= 2 : o.result?.is_correct === true);

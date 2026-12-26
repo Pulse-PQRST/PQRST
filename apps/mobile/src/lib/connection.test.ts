@@ -36,6 +36,16 @@ test('offline only when the check also fails, and back online with any response'
   off();
 });
 
+test('a late failed check does not hide a response that came meanwhile', async () => {
+  let fail = () => {};
+  setProbe(() => new Promise((_, no) => (fail = () => no(new TypeError('Network request failed')))));
+  await rejects(trackFetch((async () => Promise.reject(new TypeError('Network request failed'))) as typeof fetch)('x'));
+  await trackFetch((async () => new Response(null)) as typeof fetch)('x');
+  fail();
+  await settle();
+  strictEqual(isOffline(), false);
+});
+
 test('a request we cancelled ourselves is not a connection problem', async () => {
   let checked = 0;
   setProbe(async () => {

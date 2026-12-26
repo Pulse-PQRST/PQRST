@@ -154,7 +154,17 @@ export async function grade(input: {
     },
   });
   if (error) throw error;
+  gradedListeners.forEach((l) => l());
   return data as GradeResult;
+}
+
+const gradedListeners = new Set<() => void>();
+/** 채점이 하나 끝날 때마다. 목표는 채점하는 순간 채워진다 (퀴즈에서 나간 뒤 끝난 작문도) */
+export function subscribeGraded(listener: () => void): () => void {
+  gradedListeners.add(listener);
+  return () => {
+    gradedListeners.delete(listener);
+  };
 }
 
 export interface SessionSummary {

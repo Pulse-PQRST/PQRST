@@ -6,7 +6,7 @@
 //   앱 세션(JWT)으로 보내지만 source는 share_* (H1 공유 지표). 보낸 뒤 returnToSourceApp
 import { router, useIsFocused } from 'expo-router';
 import { useEffect, useRef, useState } from 'react';
-import { ActivityIndicator, Pressable, StyleSheet, View } from 'react-native';
+import { ActivityIndicator, AppState, Pressable, StyleSheet, View } from 'react-native';
 
 import { Button, Center, ErrorText, Icon, Input, Page, T, TopBar, useColors } from '@/components/ui';
 import { returnToSourceApp, type SharePayload, takePendingShare } from '@/lib/android-share';
@@ -73,8 +73,14 @@ export default function ShareScreen() {
   //   (바로 닫으면 router.back()이 위의 공유를 닫는다. 원래 앱으로는 위의 공유가 돌려보낸다)
   const focused = useIsFocused();
   const wasFocused = useRef(false);
-  /** 한 번이라도 다른 화면에 가려졌는지 */
+  /** 한 번이라도 다른 화면에 가려졌거나 앱이 뒤로 갔는지. 그러면 원래 앱으로 돌려보내지 않는다 (이미 떠났고, 그사이 새 공유가 왔을 수 있다) */
   const covered = useRef(false);
+  useEffect(() => {
+    const sub = AppState.addEventListener('change', (s) => {
+      if (s === 'background') covered.current = true;
+    });
+    return () => sub.remove();
+  }, []);
   useEffect(() => {
     if (focused) wasFocused.current = true;
     else if (wasFocused.current) covered.current = true;

@@ -150,4 +150,17 @@ select pg_temp.check('엉뚱한 날짜는 서버의 오늘로', public.study_dat
 
 \o
 select 'v19_daily_deck: all checks passed' as result;
+-- ---------------- 기기 날짜가 틀린 세션 ----------------
+select pg_temp.reset(); update public.profiles set last_study_date = pg_temp.today() - 5, streak_days = 9;
+select pg_temp.add('r', 1); select pg_temp.session(90, 'today', pg_temp.today() - 4); select pg_temp.solve(90, 'r', 1, 3);
+select pg_temp.check('나흘 전 날짜로는 연속학습이 늘지 않음',
+  (select streak_days = 9 and last_study_date = pg_temp.today() - 5 from public.profiles where id = 'aaaaaaaa-0000-0000-0000-000000000001'));
+set local role authenticated;
+insert into public.quiz_sessions (id, local_date) values (md5('session91')::uuid, pg_temp.today() - 4), (md5('session92')::uuid, pg_temp.today() - 1),
+  (md5('session93')::uuid, '5874897-12-31');
+reset role;
+select pg_temp.check('앱이 만든 세션의 날짜는 하루까지만 다를 수 있음',
+  (select array_agg(local_date order by id = md5('session92')::uuid) from public.quiz_sessions where id in (md5('session91')::uuid, md5('session92')::uuid, md5('session93')::uuid))
+  = array[pg_temp.today(), pg_temp.today(), pg_temp.today() - 1]);
+
 rollback;

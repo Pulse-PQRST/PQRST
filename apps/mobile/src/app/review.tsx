@@ -8,7 +8,7 @@ import { useCallback, useEffect, useRef, useState } from 'react';
 import { Pressable, RefreshControl, ScrollView, StyleSheet, Text, View } from 'react-native';
 import Swipeable from 'react-native-gesture-handler/ReanimatedSwipeable';
 
-import { Card, Chip, EmptyState, ErrorText, T, TOAST_ACTION_MS, TopBar, useColors, useToast } from '@/components/ui';
+import { Button, Card, Chip, EmptyState, ErrorText, T, TOAST_ACTION_MS, TopBar, useColors, useToast } from '@/components/ui';
 import { t } from '@/i18n';
 import { useInbox } from '@/lib/inbox';
 import { sourceLabel } from '@/lib/library';
@@ -112,7 +112,8 @@ export default function Review() {
             })}
           </ScrollView>
         )}
-        {!loading && !list.length && (
+        {error && !list.length && <Button title={t.common.retry} kind="secondary" onPress={refresh} />}
+        {!loading && !error && !list.length && (
           <EmptyState
             symbol="tray"
             title={t.review.emptyTitle}

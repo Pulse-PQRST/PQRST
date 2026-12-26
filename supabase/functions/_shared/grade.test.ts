@@ -187,6 +187,9 @@ Deno.test("zh: an expression without Han (KTV) is answered as typed; pinyin for 
   const c = (accepted: string[]) => ({ ...ctx("cloze_saved", accepted), lang: "zh" });
   assertEquals((await judge(c(["KTV"]), req({ answer_text: "ktv" }), null)).is_correct, true);
   assertEquals((await judge(c(["KTV"]), req({ answer_text: "abc" }), null)).is_correct, false);
+  // 다른 정답에 한자가 섞여도 모범 답안대로 쓰면 정답
+  assertEquals((await judge(c(["yyds", "永远的神"]), req({ answer_text: "yyds" }), null)).is_correct, true);
+  assertEquals((await judge(c(["yyds", "永远的神"]), req({ answer_text: "永远的神" }), null)).is_correct, true);
   assertEquals((await judge(c(["学习", "xuéxí"]), req({ answer_text: "xuexi" }), null)).is_correct, false);
   assertEquals((await judge(c(["学习"]), req({ answer_text: "学习" }), null)).is_correct, true);
 });
@@ -194,7 +197,8 @@ Deno.test("zh: an expression without Han (KTV) is answered as typed; pinyin for 
 /** 지난 복습 한 줄과 지금 세션 날짜를 주는 가짜. 기록된 카드 값을 돌려준다 */
 async function gradeHard(
   state: number,
-  last: { rating: number; date: string } | null,
+  /** 오래된 것부터 */
+  logs: { rating: number; date: string }[],
   today = "2026-12-27",
   rating: 1 | 2 | 3 = 2,
 ) {
@@ -202,15 +206,15 @@ async function gradeHard(
   let card: any;
   const admin = {
     from: (table: string) => {
+      let before = "9999";
       const q = {
         select: () => q,
         eq: () => q,
+        lt: (_: string, date: string) => (before = date, q),
         order: () => q,
         limit: () => q,
         maybeSingle: async () => ({
-          data: table === "quiz_sessions"
-            ? { local_date: today }
-            : last && { rating: last.rating, quiz_sessions: { local_date: last.date } },
+          data: table === "quiz_sessions" ? { local_date: today } : logs.findLast((x) => x.date < before) ?? null,
           error: null,
         }),
       };
@@ -238,11 +242,17 @@ async function gradeHard(
 }
 
 Deno.test("Hard on two days in a row leaves the learning steps; the same day or another rating does not", async () => {
-  const again = await gradeHard(1, { rating: 2, date: "2026-12-26" });
+  const again = await gradeHard(1, [{ rating: 2, date: "2026-12-26" }]);
   assertEquals(again.state, 2);
   assert(again.days >= 2 && again.days <= 3, String(again.days));
-  assertEquals((await gradeHard(1, { rating: 2, date: "2026-12-27" })).state, 1);
-  assertEquals((await gradeHard(1, { rating: 1, date: "2026-12-26" })).state, 1);
-  assertEquals((await gradeHard(1, null)).state, 1);
-  assertEquals((await gradeHard(0, null)).state, 1);
+  assertEquals((await gradeHard(1, [{ rating: 2, date: "2026-12-27" }])).state, 1);
+  assertEquals((await gradeHard(1, [{ rating: 1, date: "2026-12-26" }])).state, 1);
+  assertEquals((await gradeHard(1, [])).state, 1);
+  // 날마다 '오늘 다시' 뒤에 '어려움'
+  const daily = [{ rating: 1, date: "2026-12-26" }, { rating: 2, date: "2026-12-26" }, {
+    rating: 1,
+    date: "2026-12-27",
+  }];
+  assertEquals((await gradeHard(1, daily)).state, 2);
+  assertEquals((await gradeHard(0, [])).state, 1);
 });
