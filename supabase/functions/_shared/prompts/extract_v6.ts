@@ -237,7 +237,13 @@ export function lowerInitial(s: string, lang: string, properNoun: boolean): stri
  * knownSenseIds: 기존 뜻 id → 그 언어. 알아낸 언어의 것이 아닌 matched_sense_id는 null로 (환각·다른 언어 방지)
  * fallbackLang: 모델이 언어를 안 줬을 때 (지금 학습 언어)
  */
-export function cleanOutput(raw: unknown, knownSenseIds: Map<string, string>, fallbackLang: string): ExtractOutput {
+export function cleanOutput(
+  raw: unknown,
+  knownSenseIds: Map<string, string>,
+  fallbackLang: string,
+  /** 문맥을 못 찾은 후보에 첫 문맥을 붙일지. MCP는 문맥 없이 보낸 표현이 있어서 끈다 */
+  guessContext = true,
+): ExtractOutput {
   // deno-lint-ignore no-explicit-any
   const r = raw as any;
   const warnings: string[] = [];
@@ -312,9 +318,9 @@ export function cleanOutput(raw: unknown, knownSenseIds: Map<string, string>, fa
     const isEasy = !recommended && c?.is_easy === true;
     if (isEasy) senses = senses.map((s) => ({ ...s, tip: null }));
 
-    // 문맥: context_id가 없으면 첫 문맥으로 (경고)
+    // 문맥: 추출에서 context_id가 틀렸으면 첫 문맥으로 (경고)
     let ctx = contexts.get(str(c?.context_id));
-    if (!ctx && contexts.size) {
+    if (!ctx && contexts.size && guessContext) {
       warnings.push(`unknown_context_id:${str(c?.context_id) || "(empty)"}`);
       ctx = contexts.values().next().value;
     }

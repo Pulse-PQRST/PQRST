@@ -35,6 +35,7 @@
 | `20261226170000_sentence_form.sql` | 플래시카드 예문에 나온 형태. `sentence_form`, `today_quiz`·`extra_quiz`의 `form` |
 | `20261226180000_ai_consent.sql` | AI 전송 동의 시각 `profiles.ai_consent_at` |
 | `20261227100000_due_by_date.sql` | 복습을 날짜 기준으로(`local_day_end`), 채점 요청 번호 `review_logs.request_id`·`result` |
+| `20261227110000_exclude_smoke.sql` | 스모크 테스트 계정을 통계에서 뺀다(`admin.excluded_users`의 `smoke`) |
 
 테스트는 `supabase/tests/db/`에 있다.
 
@@ -118,7 +119,7 @@
 | error | 실패 코드 (`llm_http_401`, `no_expressions`, `unsupported_language`, `llm_budget_exceeded` 등) |
 | model, prompt_version, llm_output | D8 |
 | created_at, analyzed_at, reviewed_at, dismissed_at | 검토 목록 상태 |
-| analysis_started_at | 마지막 분석 시작 시각. 기본 now()이고, 다시 시도나 영역 다시 지정 때 /analyze가 갱신한다. 2분 넘게 분석 중이면 멈춘 것으로 보는 기준이다. |
+| analysis_started_at | 마지막 분석 시작 시각. 기본 now()이고, 다시 시도나 영역 다시 지정 때 /analyze가 갱신한다. 2분 넘게 분석 중이면 멈춘 것으로 보는 기준이다. 분석마다의 표시로도 쓴다. 끝났을 때 값이 달라져 있으면 늦게 끝난 옛 분석이라 후보를 남기지 않는다. |
 
 **candidates**: AI가 제안한 표현
 | 칸 | 비고 |
@@ -346,13 +347,13 @@ RPC는 `user_id`를 인자로 받지 않고 부모 행에서 꺼내 쓴다. 앱�
 
 ## 7. 관리자 view (`admin` 스키마, 날짜는 Asia/Seoul)
 
-아래 view는 `excluded_users`에 든 사용자를 통계에서 뺀다. 개발 계정(이메일이 있는 계정 중 설정에서 이메일을 연결한 사용자는 뺀다, `app_settings.stats_exclude_dev` 기본 true)과 관리자가 고른 사용자(`stats_excluded_user_ids`)가 여기에 든다.
+아래 view는 `excluded_users`에 든 사용자를 통계에서 뺀다. 개발 계정(이메일이 있는 계정 중 설정에서 이메일을 연결한 사용자는 뺀다, `app_settings.stats_exclude_dev` 기본 true)과 관리자가 고른 사용자(`stats_excluded_user_ids`), 배포할 때 도는 스모크 테스트의 익명 계정(`user_metadata.smoke`)이 여기에 든다.
 
 빼지 않는 것도 있다. `llm_cost_daily`와 `daily_overview.llm_cost_usd`는 실제 지출이라 모두 센다. `users`, `user_timeline`은 모두 보여 주고 `users.excluded`에 이유를 적는다.
 
 | view | 내용 |
 | --- | --- |
-| `excluded_users` | 통계에서 뺄 사용자와 이유(`dev`, `manual`) |
+| `excluded_users` | 통계에서 뺄 사용자와 이유(`dev`, `smoke`, `manual`) |
 | `user_activity_days` | 사용자별로 활동한 날. 앱 열기, 공유 전송, 검토 확정, 퀴즈 완료, 캡처 중 하나가 있으면 활동으로 본다. |
 | `daily_overview` | 최근 90일의 신규, DAU, WAU, 캡처, 실패, 확정, 퀴즈 완료, 비용. 신규는 계정 생성 수다. 12/17부터 계정은 온보딩을 끝낼 때 만들어서 '온보딩을 끝낸 사람'과 같다. |
 | `retention_cohort` | 가입일 묶음별 D1·D3·D7 활동, q1·q3·q7 퀴즈 세션 완료(H4) |

@@ -130,6 +130,14 @@ select pg_temp.check('email-linked real user is not excluded, dev account still 
   not exists (select 1 from admin.excluded_users where user_id = 'eeeeeeee-0000-0000-0000-000000000005')
   and exists (select 1 from admin.excluded_users where user_id = 'dddddddd-0000-0000-0000-000000000004'));
 
+-- 스모크 테스트의 익명 계정은 늘 빠진다. 표시가 없는 익명 사용자는 그대로
+insert into auth.users (id, raw_user_meta_data) values
+  ('55555555-0000-0000-0000-000000000006', '{"smoke":true}'), ('55555555-0000-0000-0000-000000000007', '{}');
+update public.app_settings set value = 'false' where key = 'stats_exclude_dev';
+select pg_temp.check('smoke test accounts are excluded even when dev accounts are not',
+  (select string_agg(user_id::text || reason, ',') from admin.excluded_users where user_id::text like '55555555%')
+    = '55555555-0000-0000-0000-000000000006smoke');
+
 -- auth_email_taken: 서버(service_role)만 부른다. 앱은 다른 사람 이메일이 있는지 알아볼 수 없다
 set local role service_role;
 select pg_temp.check('auth_email_taken finds an existing email (case-insensitive)', public.auth_email_taken(' Linked@Example.com '));
