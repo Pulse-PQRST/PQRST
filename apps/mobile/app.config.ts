@@ -38,6 +38,8 @@ export default ({ config }: ConfigContext): ExpoConfig => ({
       monochromeImage: './assets/images/android-icon-monochrome.png',
     },
     predictiveBackGestureEnabled: false,
+    // 구글 백업이 로그인 세션까지 되살리지 않게 — 새로 설치하면 로그인 안 한 상태로 시작
+    allowBackup: false,
   },
   plugins: [
     'expo-router',
