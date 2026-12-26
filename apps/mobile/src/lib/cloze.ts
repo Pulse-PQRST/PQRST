@@ -60,7 +60,7 @@ export function hasOtherKanji(sentence: string, expression: string): boolean {
 export interface RubyUnit {
   text: string;
   reading?: string;
-  /** 굵게 + 밑줄 (플래시카드의 문제 단어) */
+  /** 형광 (플래시카드의 문제 단어) */
   mark: boolean;
   tail: string;
   tailMark: boolean;

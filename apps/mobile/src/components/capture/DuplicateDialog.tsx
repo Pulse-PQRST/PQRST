@@ -2,6 +2,7 @@
 import { useEffect, useState } from 'react';
 import { ActivityIndicator, Pressable, StyleSheet, View } from 'react-native';
 
+import { Marked } from '@/components/Marked';
 import { Button, Card, Dialog, Icon, T, useColors } from '@/components/ui';
 import { t } from '@/i18n';
 import { shortDate, sourceLabel } from '@/lib/library';
@@ -53,7 +54,7 @@ export function DuplicateDialog({ items, onOk }: { items: ConfirmItem[]; onOk: (
               {shortDate(r.saved_at)} · {r.source_app && r.source === 'llm_import' ? r.source_app : sourceLabel(r.source)}
             </T>
             <T v="sub" style={{ color: c.text }} numberOfLines={1}>
-              {r.sentence ?? t.common.noContext}
+              {r.sentence ? <Marked sentence={r.sentence} expressions={[dup[0]?.expression]} /> : t.common.noContext}
             </T>
           </Card>
         ))}

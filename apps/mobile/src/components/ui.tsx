@@ -1,5 +1,5 @@
 // Figma Wireframe Kit을 옮긴 공통 컴포넌트
-//   흑백 + 상태색(정답·완료 = success, 오답·실패 = error)만. 간격 단위 4, 화면 좌우 20
+//   먹색 + 상태색(정답·완료 = success, 오답·실패 = error)만. 형광은 문장 속 표현에만(Marked.tsx). 간격 단위 4, 화면 좌우 20
 //   버튼 52 · 입력창 48 · 칩 32 · 리스트 행 68 · radius 4/8/12/999 · 카드 안쪽 16
 import { useFocusEffect } from 'expo-router';
 import { SymbolView, type SymbolViewProps } from 'expo-symbols';
