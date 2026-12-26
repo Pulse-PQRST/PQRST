@@ -4,7 +4,7 @@
 //     · 기본 선택: 300자 이하면 전체, 넘으면 없음 · '직접 고치기' → 1-3b(선택한 문장을 넣은 편집창)
 //   URL만 (선택 없이 Safari 공유 버튼) → 빈 입력창 + "공유할 문장을 붙여넣어 주세요"
 //   이미지 → 축소(JPEG) → 바로 전송 (2-4 '문질러 선택' 없음, 크롭·마크업은 OS 2-2에서)
-//   모양은 Figma 1-3b·1-4: 흑백, 가운데 로고, '취소'(회색), 아래 '보내기' 버튼, 완료는 검정 토스트 '보냈어요'
+//   모양은 Figma 1-3b·1-4: 먹색, 가운데 로고, '취소'(회색), 아래 '보내기' 버튼, 완료는 검정 토스트 '보냈어요'
 // 확장은 메모리 한도가 있어서 supabase-js 없이 fetch만 쓴다 (src/lib/capture-client.ts).
 import { close, getSharedData, openHostApp, type SharedData } from 'expo-targets';
 import { useEffect, useRef, useState } from 'react';
@@ -194,7 +194,14 @@ export default function ShareSheet(props: ShareProps) {
                     { borderColor: picked[i] ? c.inverse : c.border, borderWidth: picked[i] ? 2 : 1 },
                   ]}
                 >
-                  <Text maxFontSizeMultiplier={1.3} style={[styles.blockText, { color: c.text }]}>
+                  {/* 고른 문장에는 밑줄 (밑줄 = 내가 고른 것) */}
+                  <Text
+                    maxFontSizeMultiplier={1.3}
+                    style={[
+                      styles.blockText,
+                      picked[i] ? { color: c.text, textDecorationLine: 'underline', textDecorationColor: c.pen } : { color: c.sub },
+                    ]}
+                  >
                     {sentence}
                   </Text>
                   <View
@@ -358,6 +365,7 @@ function SendButton({ c, disabled, onPress }: { c: SheetColors; disabled: boolea
 // 색은 앱과 같은 팔레트 (src/components/palette.ts) — 시트 바탕은 sheet, 입력창 바탕은 fill2
 const toSheet = (p: Colors) => ({
   bg: p.sheet,
+  pen: p.pen,
   text: p.text,
   sub: p.sub,
   hint: p.hint,
