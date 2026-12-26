@@ -36,6 +36,8 @@ export interface QuizItem {
   tip?: string | null;
   context: string | null;
   context_translation?: string | null;
+  /** 플래시카드 예문에 나온 형태 (寝る → 寝ます). 서버가 모르면 null */
+  form?: string | null;
   card_state: number;
 }
 

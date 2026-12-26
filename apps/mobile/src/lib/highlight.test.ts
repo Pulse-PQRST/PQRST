@@ -29,6 +29,13 @@ test('떨어진 문형(连…都)은 조각마다 칠한다. 한 조각이라도
   assert.equal(show('都说他连饭都没吃', ['连...都']), '都说他[连]饭[都]没吃');
 });
 
+test('일본어 활용형은 한자 줄기를 칠한다 (요미가나를 켰을 때와 같은 자리)', () => {
+  assert.equal(show('昨日すしを食べた。', ['食べる']), '昨日すしを[食]べた。');
+  assert.equal(show('毎朝、電車に乗り換えます。', ['乗り換える']), '毎朝、電車に[乗り換]えます。');
+  assert.equal(show('食べる前に食べた。', ['食べる']), '[食べる]前に食べた。');
+  assert.equal(show('もうした。', ['する']), 'もうした。');
+});
+
 test('못 찾거나 비어 있으면 문장 그대로', () => {
   assert.deepEqual(highlightParts('Hola.', ['adiós', '', null, undefined, '…']), [{ text: 'Hola.', mark: false }]);
   assert.deepEqual(highlightParts('', ['a']), []);

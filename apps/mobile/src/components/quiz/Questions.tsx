@@ -14,7 +14,7 @@ import { t } from '@/i18n';
 import { rubyUnits, type RubyUnit, sizedSentence, targetRanges } from '@/lib/cloze';
 import { composeSituation } from '@/lib/compose';
 import { errorMessage } from '@/lib/errors';
-import { flashcardSentence, useFurigana } from '@/lib/furigana';
+import { flashcardSentence, flashcardWord, useFurigana } from '@/lib/furigana';
 import { withArticle } from '@/lib/lang';
 import { markedParts } from '@/lib/marks';
 import { clozeTranslation, composeTranslation, grade, type GradeResult } from '@/lib/quiz';
@@ -39,7 +39,8 @@ function Flashcard({ item, reps, sessionId, top, onNext }: QProps) {
   const frontSentence = flashcardSentence(item);
   const furigana = useFurigana(item);
   // 예문 속 문제 단어: 앞면에서는 읽기를 가리고(읽기도 떠올려야 함), 뒷면에서는 모두 보여 준다
-  const target = frontSentence ? targetRanges(frontSentence, item.expression) : [];
+  const word = flashcardWord(item);
+  const target = frontSentence ? targetRanges(frontSentence, word) : [];
   const sentenceTranslation = item.context ? item.context_translation : item.prompt.example_translation;
 
   // 어느 버튼이든 채점(review_logs)은 보낸다. '다시'를 세트 뒤에 붙이는 건 onNext를 받은 quiz.tsx
@@ -96,7 +97,7 @@ function Flashcard({ item, reps, sessionId, top, onNext }: QProps) {
                 ) : (
                   <Marked
                     sentence={frontSentence}
-                    expressions={[item.expression]}
+                    expressions={[word]}
                     style={[styles.sentence, { color: c.sub }]}
                   />
                 ))}
@@ -117,7 +118,7 @@ function Flashcard({ item, reps, sessionId, top, onNext }: QProps) {
                     style={[styles.example, { color: c.text }]}
                   />
                 ) : (
-                  <Marked sentence={frontSentence} expressions={[item.expression]} style={[styles.example, { color: c.text }]} />
+                  <Marked sentence={frontSentence} expressions={[word]} style={[styles.example, { color: c.text }]} />
                 ))}
               {sentenceTranslation && <T v="caption">{sentenceTranslation}</T>}
               {item.tip && <T v="caption">{item.tip}</T>}
