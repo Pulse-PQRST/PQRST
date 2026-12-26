@@ -3,6 +3,8 @@
 //   안 나누는 곳: 따옴표·괄호 안, 약자(Mr. Dr. Sra. Mme.), 이니셜(J. K.), 점 약어(U.S. e.g. p.m.), 목록 번호(1.),
 //     다음 글자가 소문자일 때(approx. five). 그래도 틀리면 이어서 고르면 된다. 덜 끊는 쪽으로 틀리게 둔다
 //   메모리 때문에 앞 300문장만
+import { cutsKanji } from './cloze.ts';
+
 export const MAX_SENTENCES = 300;
 
 const CJK_END = '。！？';
@@ -162,7 +164,7 @@ export function needsSelection(text: string, maxChars: number): boolean {
 
 /**
  * 문장에서 표현이 나오는 첫 자리. 낱말로 나온 자리를 먼저 찾고(l'eau의 eau), 없으면 다른 낱말 안이라도(cats의 cat). 없으면 -1
- *   서버 _shared/text.ts의 빈칸 만들기와 같은 규칙. 한자·가나는 isWordChar가 아니라서 경계를 따지지 않는다
+ *   일본어 한자는 다른 한자에 붙지 않은 자리를 먼저 찾는다 (日本でこの本を의 本). 서버 _shared/text.ts의 빈칸 만들기와 같은 규칙
  */
 export function findExpression(sentence: string, expression: string): number {
   const fold = (x: string) => x.replace(/’/g, "'").toLowerCase();
@@ -172,6 +174,7 @@ export function findExpression(sentence: string, expression: string): number {
   const edge = (ch: string | undefined) => ch !== undefined && isWordChar(ch);
   const first = s.indexOf(e);
   for (let i = first; i >= 0; i = s.indexOf(e, i + 1)) {
+    if (cutsKanji(s, i, i + e.length)) continue;
     if (!(edge(s[i - 1]) && edge(e[0])) && !(edge(s[i + e.length]) && edge(e[e.length - 1]))) return i;
   }
   return first;

@@ -15,6 +15,7 @@ import {
   fetchExpression,
   posLabel,
   requestSenseItems,
+  restoreSense,
   shortDate,
   sourceLabel,
   updateSense,
@@ -24,6 +25,7 @@ import { useScreenBack } from '@/lib/back';
 import { errorMessage } from '@/lib/errors';
 import { logEvent } from '@/lib/events';
 import { genderLabel } from '@/lib/lang';
+import { saveSenses } from '@/lib/sense-save';
 import { clearDraftSenses, type DraftSense, getDraftSenses, removeDraftSense } from '@/lib/sense-draft';
 
 export default function EditExpression() {
@@ -47,6 +49,8 @@ export default function EditExpression() {
       fetchExpression(id)
         .then((d) => {
           setData(d);
+          // 저장하다 실패했을 때 이미 지워진 뜻은 지울 목록에서 뺀다
+          if (d) setDeleted((x) => x.filter((sid) => d.senses.some((s) => s.id === sid)));
           if (d) setOpen((o) => o ?? d.senses[0]?.id ?? null);
         })
         .catch((e) => setError(errorMessage(e))),
@@ -96,17 +100,18 @@ export default function EditExpression() {
         await updateSense(s.id, patch);
         logEvent('sense_edited', { sense_id: s.id, where: 'detail', fields: Object.keys(patch) }); // H2
       }
-      for (const n of added) {
-        const senseId = await addSense(id, n.meaning, n.example);
-        // 하나씩 초안에서 뺌 — 중간에 실패해 다시 저장해도 이미 들어간 뜻을 또 넣지 않게
-        removeDraftSense(id, n.key);
-        setAdded(getDraftSenses(id));
-        requestSenseItems(senseId); // 예문·AI 문제 (기다리지 않음)
-      }
-      for (const sid of deleted) {
-        await deleteSense(sid);
-        logEvent('sense_deleted', { sense_id: sid });
-      }
+      await saveSenses(added, deleted, {
+        add: async (n) => {
+          const senseId = await addSense(id, n.meaning, n.example);
+          // 하나씩 초안에서 뺌 — 중간에 실패해 다시 저장해도 이미 들어간 뜻을 또 넣지 않게
+          removeDraftSense(id, n.key);
+          setAdded(getDraftSenses(id));
+          requestSenseItems(senseId); // 예문·AI 문제 (기다리지 않음)
+        },
+        remove: deleteSense,
+        restore: restoreSense,
+      });
+      for (const sid of deleted) logEvent('sense_deleted', { sense_id: sid });
       clearDraftSenses(id);
       router.back();
     } catch (e) {

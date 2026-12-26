@@ -118,6 +118,12 @@ Deno.test("blankOut: falls back to part of a word, CJK has no word edges", () =>
   assertEquals(blankOut("Hello.", "bye"), null);
 });
 
+Deno.test("blankOut: Japanese kanji inside another word comes last", () => {
+  assertEquals(blankOut("日本でこの本を買った。", "本"), { text: "日本でこの___を買った。", answer: "本" });
+  assertEquals(blankOut("日本に行く。", "本"), { text: "日___に行く。", answer: "本" });
+  assertEquals(blankOut("吃饭以前吃药", "吃"), { text: "___饭以前吃药", answer: "吃" });
+});
+
 Deno.test("blankOut: straight and curly apostrophes match, answer keeps the sentence's own", () => {
   assertEquals(blankOut("Il a changé d’avis.", "d'avis"), { text: "Il a changé ___.", answer: "d’avis" });
 });

@@ -116,21 +116,27 @@ export function answerKey(s: string, _lang?: string): string {
 
 const WORD_CHAR = /[\p{L}\p{N}]/u;
 
+const KANA = /[\u3041-\u3096\u30a1-\u30fa]/;
+const HAN = /[\u3400-\u4dbf\u4e00-\u9fff\uf900-\ufaff々〆]/;
+
 /** 띄어 쓰는 언어의 글자나 숫자인지. 한자·가나는 낱말 경계를 따지지 않는다 */
 const isWordChar = (ch: string | undefined) => !!ch && WORD_CHAR.test(ch) && !CJK_CHAR.test(ch);
 
 /**
  * 문장에서 표현이 나오는 첫 자리. 낱말로 나온 자리를 먼저 찾고(l'eau의 eau), 없으면 다른 낱말 안이라도(cats의 cat).
+ * 일본어 한자는 다른 한자에 붙지 않은 자리를 먼저 찾는다 (日本でこの本を의 本). 중국어는 늘 붙어 있어 따지지 않는다.
  * 앱 lib/sentences.ts의 findExpression도 같은 규칙
  */
 function findExpression(sentence: string, expression: string): number {
   const s = straightQuotes(sentence).toLowerCase();
   const e = straightQuotes(expression).toLowerCase();
   const first = s.indexOf(e);
+  const han = (i: number) => KANA.test(s) && HAN.test(s[i] ?? "");
   for (let i = first; i >= 0; i = s.indexOf(e, i + 1)) {
     const cutsStart = isWordChar(s[i - 1]) && isWordChar(e[0]);
     const cutsEnd = isWordChar(s[i + e.length]) && isWordChar(e[e.length - 1]);
-    if (!cutsStart && !cutsEnd) return i;
+    const cutsKanji = (han(i - 1) && han(i)) || (han(i + e.length) && han(i + e.length - 1));
+    if (!cutsStart && !cutsEnd && !cutsKanji) return i;
   }
   return first;
 }

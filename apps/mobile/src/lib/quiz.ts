@@ -12,6 +12,7 @@ export interface QuizItem {
   type: QuizType;
   prompt: {
     front?: string;
+    /** back·hint에는 문제를 만들 때의 뜻이 들어 있다. 뜻을 고쳤을 수 있으니 화면에는 meaning을 쓴다 */
     back?: string;
     hint?: string | null;
     sentence?: string;
