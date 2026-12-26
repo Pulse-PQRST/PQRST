@@ -18,35 +18,59 @@
 
 ---
 
-## 0. 지금 상태 (12/22 기준)
+## 0. 지금 상태 (12/26 기준)
 
 Must 범위 코드는 모두 들어갔고, 시뮬레이터와 실기기(iPhone 16 Pro)에서 주요 흐름을 확인했다.
 
 | 영역 | 상태 |
 | --- | --- |
-| DB | 마이그레이션 19개(`schema.md` 표). 클라우드에도 모두 반영됐다(12/22 확인). |
-| Edge Functions | `capture`, `analyze`, `confirm`, `grade`, `define`, `sense-items`, `link-email`, `delete-account`, `mcp` 모두 클라우드에 배포됨(12/22 확인) |
-| 앱 (Expo SDK 58) | F0, F1, F2, F5~F9, 앱 안 추가. 시뮬레이터와 실기기에서 확인. 실기기 QA 수정(`fix/device-qa`) 머지 |
-| 관리자 웹 | 별도 개인 레포 `HYE0NU/PQRST_admin` (Next.js 16, 개인 Vercel Hobby) |
+| DB | 마이그레이션 36개(`schema.md` 표). 클라우드에도 모두 반영됐다(12/26 확인). |
+| Edge Functions | `capture`, `analyze`, `confirm`, `grade`, `define`, `sense-items`, `link-email`, `delete-account`, `mcp`. `main`에 머지하면 CI가 DB와 함께 배포한다(12/25부터) |
+| 앱 (Expo SDK 58) | F0, F1, F2, F5~F9, 앱 안 추가, 태그(12/26). 12/25~26 변경은 Android 폰에서만 봤고 iOS는 아직이다 |
+| 앱 배포 | 아직 없음. EAS 프로젝트도 연결 전이다(`app.config.ts`에 `projectId` 없음) |
+| 관리자 웹 | 별도 개인 레포 `HYE0NU/PQRST_admin`. 가설 판정, 온보딩 퍼널, 주 단위 리텐션, 받은 의견 |
 | 사용자 웹 | 배포 안 함. 임시 버전은 보관 레포 `HYE0NU/PQRST_web_legacy`에만 |
 | Claude 연동 (F3) | JSON 가져오기 대신 MCP 서버로 구현, 배포함. 연결 테스트 남음(`mcp.md`) |
 | 안 함 (Should) | F4 즉석 질문, Android 분석 완료 푸시, 관리자 '다시 분석' |
 
+### 최우선: 배포 전에 개인 기기에서 확인
+테스터에게 보내기 전에 우리 폰에 먼저 깔아 본다. EAS나 유료 Apple 계정이 없어도 된다.
+
+설치
+- iPhone: `APP_VARIANT=<이름> npx expo run:ios --device <UDID> --configuration Release`
+- Android: `APP_VARIANT=<이름> npx expo run:android --variant release`
+- `.env.local`에 `EXPO_PUBLIC_DEV_EMAIL`, `EXPO_PUBLIC_DEV_PASSWORD`가 있으면 온보딩 없이 개발용 계정으로 들어가 버린다. 온보딩을 볼 때는 비우고 빌드한다.
+- 이때 만든 계정도 테스터로 세니까 관리자 웹에서 '통계에서 빼기'를 눌러 둔다.
+
+둘 다
+- [ ] 온보딩부터 회원가입까지. 기본 덱이 들어오는지, 앱을 껐다 켜도 로그인이 유지되는지
+- [ ] 문장을 저장해서 검토하고 퀴즈까지 풀기. 작문 힌트, 번역의 굵은 글씨, 요미가나는 12/25~26에 바뀌었다
+- [ ] 태그가 자동으로 붙는지. 내 태그를 만들어 붙였다 떼고, 저장 목록에서 그 태그로 골라 보기
+- [ ] 같은 단어를 또 저장해도 하나로 남는지. `low-key`와 `lowkey`처럼 표기만 다른 것도
+- [ ] 의견 보내기, 계정 삭제
+- [ ] 알림이 정말 오는지, 방해 금지 시간을 휠로 바꿀 수 있는지, 스크린샷이 두 손가락으로 확대되는지
+
+iPhone
+- [ ] Safari에서 글 공유, 용량 큰 사진 공유, 글자 크기를 키운 채 공유 시트 열기
+- [ ] 12/25~26에 바뀐 화면 전부. Android 폰에서만 봤다
+
+Android
+- [ ] 글과 사진 공유, 글자 선택 메뉴의 'PQRST에 저장'. 보낸 뒤 원래 앱으로 돌아오는지
+- [ ] 긴 문구가 단어 중간에서 끊기지 않는지, 뒤로 버튼
+
 ### 남은 일
-- [ ] iOS TestFlight 내부 테스트(§9). 유료 Apple 계정 확인부터
-- [ ] iOS TestFlight 외부 테스트(§9). 내부 테스트를 하면서 베타 심사를 준비한다
+- [ ] iOS 첫 빌드를 올려 팀원끼리 써 보기(TestFlight 내부, §9). EAS 연결과 빌드는 Apple 계정 주인이 한다
+- [ ] 바로 베타 심사를 넣고, 통과하면 테스터에게 공개 링크 보내기(TestFlight 외부, §9). 7일을 지켜보고 1/9에 발표하려면 테스터가 1/2까지는 깔아야 한다
 - [ ] Android APK 빌드와 설치 확인(§9)
+- [ ] 설치 안내(`install-guide/install-guide.html`)에 TestFlight 링크, APK 링크, 문의처를 넣고 `build.sh`로 PDF를 다시 만들어 테스터에게 보내기
+- [ ] 가설 2 기준과 Key Result 3 정하기(§6.1). 정하면 관리자 웹 설정에서 바꾼다
 - [x] 온보딩 중간 이탈 기록(`install_events`), 리텐션 주 단위 집계(`admin.retention_weekly`), 온보딩 끝에서 회원가입
-- [ ] 관리자 웹에 온보딩 퍼널, 주 단위 리텐션, 받은 의견(`feedback`) 화면 추가
+- [x] 관리자 웹에 온보딩 퍼널, 주 단위 리텐션, 받은 의견(`feedback`) 화면 추가
 - [ ] 팀원 계정 통계 제외
 - [ ] MCP 연결 테스트
 - [ ] 앱 다시 빌드(expo-haptics, Android share-intent)
-- [ ] 4차 피드백 손으로 확인
-  - 시뮬레이터: 온보딩, 설정 알림, 편집, 영역 다시 지정, 추가 학습
-  - Android 실기기: 공유, 텍스트 선택 메뉴
-- [ ] 실기기에서 남은 확인: 알림 실제 도착, 스크린샷 핀치 확대, 큰 글자에서 공유 시트, 큰 사진일 때 공유 확장 메모리, 알림 시간 휠로 시간 바꾸기
-- [ ] 시뮬레이터에서 더 볼 화면: 0-2 언어별, 5-4 뜻 자동 채움, 검토 연필, 6-5 간격, 공유 시트 1-3, 플래시카드 예문·읽기, 라이트·다크
-- [ ] GitHub 비밀 `SUPABASE_ACCESS_TOKEN`을 넣고, 변수 `SUPABASE_PROJECT_REF`, `SUPABASE_PUBLISHABLE_KEY`를 넣은 뒤 CI deploy 잡 첫 실행. DB 비밀번호는 필요 없다(CLI가 토큰으로 임시 로그인한다)
+- [ ] 시뮬레이터에서 더 볼 화면: 설정 알림, 편집, 영역 다시 지정, 추가 학습, 5-4 뜻 자동 채움, 검토 연필, 6-5 간격, 공유 시트 1-3, 플래시카드 예문·읽기, 라이트·다크
+- [ ] 스토어에 정식으로 올릴 때: 가입을 강제하면 심사에서 걸릴 수 있다(`EXPO_PUBLIC_ALLOW_GUEST=1`로 풀 수 있음). Play 스토어는 계정 삭제를 요청하는 웹 페이지도 있어야 한다
 - [ ] 추출 품질(H2). 12/14 결정대로 지금 구현을 두고, 프롬프트 개선은 팀원 담당
   - 평가 문장 30개, ja·zh 몇 개, `questions.md`의 품질 문제를 같이 본다.
   - 목표: 문장 하나에 5초 이하(`llm_calls.latency_ms`)
@@ -56,7 +80,7 @@ Must 범위 코드는 모두 들어갔고, 시뮬레이터와 실기기(iPhone 1
 ### 클라우드
 - Supabase 프로젝트는 `ckddkgjnajlcccfidyok`(서울, Postgres 17)이다. 익명 로그인을 켰다(IP당 150/h). `apps/mobile/.env`가 이 프로젝트를 가리킨다.
 - `ANTHROPIC_API_KEY`는 프로젝트 Secrets에만 있다. 로컬 `supabase/functions/.env`는 로컬 serve 전용이다.
-- `main`에 머지하면 CI deploy 잡이 DB와 함수를 올리고 클라우드 스모크를 돌린다. GitHub 변수 `SUPABASE_PROJECT_REF`를 넣기 전까지는 건너뛰므로 손으로 한다.
+- `main`에 머지하면 CI deploy 잡이 DB와 함수를 올리고 클라우드 스모크를 돌린다. 자동 배포를 끄려면 GitHub 변수 `SUPABASE_PROJECT_REF`를 지운다. 손으로 할 때는 아래를 쓴다.
   - DB: `supabase db push --remote=ckddkgjnajlcccfidyok` (먼저 `--dry-run`). CLI 3부터 `--remote`를 빼면 로컬 DB에 적용된다.
   - 함수: `supabase functions deploy --remote=ckddkgjnajlcccfidyok`
 - 원격 스모크: `set -a; source apps/mobile/.env; set +a` 뒤 `SUPABASE_URL=$EXPO_PUBLIC_SUPABASE_URL SUPABASE_PUBLISHABLE_KEY=$EXPO_PUBLIC_SUPABASE_PUBLISHABLE_KEY SMOKE_EXPECT_LLM=1 ./supabase/scripts/smoke-capture.sh`. URL을 주지 않으면 로컬 `supabase status`를 읽는다.
@@ -70,8 +94,8 @@ Must 범위 코드는 모두 들어갔고, 시뮬레이터와 실기기(iPhone 1
 | --- | --- | --- |
 | 1~6 | 뼈대, DB, 공유 확장, analyze, 검토, 퀴즈, 알림, 목록, 설정, 온보딩, 3차 피드백, 언어별 처리 | ✅ |
 | 7 | 관리자 웹 | ✅ (별도 레포) |
-| 8 | 기능 동결 뒤 시뮬레이터·실기기 QA, 버그 수정 | 지금 여기 |
-| 9 | Android APK | ⏳ |
+| 8 | 개인 기기에 빌드해서 QA, 버그 수정 | 지금 여기 |
+| 9 | iOS TestFlight, Android APK | ⏳ |
 | 10 | 마무리, 발표 준비, 제출 | |
 
 - 늦어지면 F3, F4, 앱 안 사진 추가, F2 순서로 뺀다. F1, F5, F6, F7, F8은 끝까지 지킨다.
@@ -158,6 +182,7 @@ F 번호는 Notion User Flow를 묶은 순서라 사용 순서와 다르다. Fig
 | 사람 | 역할 |
 | --- | --- |
 | 정현우 (Mac) | 구현 대부분 (Claude Code). PR을 셀프 머지하기 전에 팀원 한 명이 훑어본다. |
+| 프로젝트 보조 개발자 | 유료 Apple 계정 주인(12/25 확정). iOS 빌드와 TestFlight 업로드도 맡을 예정 |
 | Mac 팀원 | 시뮬레이터 QA, 화면·문구 검토, 실기기 확인 |
 | Windows 팀원 | 추출 평가 세트(H2) 30문장과 기대 결과, Supabase 대시보드로 데이터 확인, Android QA |
 
@@ -197,7 +222,23 @@ PQRST/
 
 ---
 
-## 6. 가설 지표
+## 6. 지표
+
+### 6.1 Cycle 3 목표
+
+| 항목 | 내용 |
+| --- | --- |
+| North Star Metric | 1주 동안 직접 저장한 표현 중 다른 날 복습까지 이어진 표현 수 |
+| 활성화 | 저장한 표현을 다른 날에 처음 복습 |
+| 가설 1 저장 | 온보딩을 끝낸 사람이 7일 안에 서로 다른 3일 이상, 표현 5개 이상 저장한 비율. 성공 30% 이상, 실패 15% 미만 |
+| 가설 2 복습 | 5개 이상 저장한 사람 중 3개 이상을 다른 날 복습한 비율. 성공 40% 이상, 실패 20% 미만. 12/26 보고 초안은 50%, 25%라 맞춰야 한다 |
+| Key Result 3 | 아직 못 정했다. 다른 날 복습할 때 그날 처음 푼 빈칸·작문의 정답률(개인별 중앙값)을 후보로 보고 있다 |
+
+- 성공과 실패 사이는 보류다. 기본 덱 표현은 세지 않고, 같은 표현은 하나로 센다.
+- 관리자 웹 첫 화면이 이 기준으로 판정한다. 기준값은 관리자 웹 설정에서 바꾼다.
+- 배포 대상, 채널, 되돌아가기 규칙은 노션 '출시 준비하기'에 있다.
+
+### 6.2 MVP 때 세운 가설
 
 | 가설 | 지표 | 이벤트·데이터 |
 | --- | --- | --- |
@@ -250,33 +291,37 @@ PQRST/
 ## 9. 배포 (EAS Build)
 
 ### iOS TestFlight
-내부 테스트로 먼저 시작하고, 외부 테스트는 같은 `production` 빌드로 이어서 연다. 유료 Apple 계정을 가진 사람의 팀으로 올리고, 번들 ID는 접미사 없는 `com.pqrst.app`이다.
+팀원은 내부 테스트로, 테스터는 외부 테스트의 공개 링크로 받는다(12/26 결정). 모르는 사람을 한 명씩 App Store Connect 사용자로 초대하기는 번거롭고, 초대가 3일이면 만료돼서다. 둘 다 같은 `production` 빌드를 쓴다. 유료 Apple 계정을 가진 사람의 팀으로 올리고, 번들 ID는 접미사 없는 `com.pqrst.app`이다.
 
-| | 내부 테스트 (먼저) | 외부 테스트 (이어서) |
+| | 내부 테스트 | 외부 테스트 |
 | --- | --- | --- |
-| 대상 | 팀원, 가까운 지인 | 그 외 iPhone 사용자 |
-| 초대 | App Store Connect 사용자로 한 명씩 등록 | 이메일 또는 공개 링크 |
+| 대상 | 팀원 | 테스터 |
+| 초대 | App Store Connect 사용자로 한 명씩 등록 | 공개 링크 하나 |
 | 인원 | 100명까지. 개인 계정은 추가할 수 있는 사용자가 50명까지 | 10,000명까지 |
 | Apple 베타 심사 | 없음 | 첫 빌드는 필요. 같은 버전의 다음 빌드는 생략될 수 있음 |
 
 #### 처음 한 번 준비할 것
-- [ ] 유료 Apple 계정 주인과 계정 종류(개인, 조직)를 확인한다. 개인 계정이면 추가한 사용자는 인증서와 번들 ID를 다룰 수 없어서([Apple 역할 안내](https://developer.apple.com/support/roles/)) 첫 빌드의 Apple 로그인은 계정 주인이 한다.
-- [ ] EAS 프로젝트를 둘 Expo 계정을 정하고 `eas init`으로 연결한다. `app.config.ts`에 아직 `projectId`가 없다. 나온 값을 `extra.eas.projectId`에 넣는다.
+- [ ] 계정 종류(개인, 조직)를 확인한다. 주인은 프로젝트 보조 개발자다(12/25 확정). 개인 계정이면 추가한 사용자는 인증서와 번들 ID를 다룰 수 없어서([Apple 역할 안내](https://developer.apple.com/support/roles/)) 첫 빌드의 Apple 로그인은 계정 주인이 한다.
+- [ ] EAS 프로젝트를 둘 Expo 계정을 정하고 `eas init`으로 연결한다. 빌드할 사람의 계정을 권한다. `app.config.ts`에 아직 `projectId`가 없고, 자동으로 적히지도 않는다. 나온 값을 `extra.eas.projectId`에 손으로 넣고 커밋한다(공개해도 되는 값).
 - [ ] EAS 환경변수 `EXPO_PUBLIC_SUPABASE_URL`, `EXPO_PUBLIC_SUPABASE_PUBLISHABLE_KEY`를 production 환경에 넣는다. 방법은 루트 `README.md`의 Android 절과 같고 `--environment production`만 다르다.
 - [ ] 앱과 공유 확장의 번들 ID, App Group을 그 Apple 팀에 등록한다.
 
-#### 내부 테스트
+#### 내부 테스트 (팀원)
 1. `apps/mobile`에서 `eas build -p ios --profile production`을 돌린 뒤 `eas submit -p ios`로 올린다.
-2. 테스터를 App Store Connect 사용자로 초대하고, TestFlight 내부 그룹을 만들어 추가한다.
-3. 테스터는 TestFlight 앱에서 설치한다.
+2. 팀원을 App Store Connect 사용자로 초대하고, TestFlight 내부 그룹을 만들어 추가한다. 역할은 Marketing이면 된다. 초대 메일은 3일 안에 수락해야 한다.
+3. 팀원은 TestFlight 초대 메일을 iPhone에서 열어 설치한다.
 
 - 끝났다는 기준: TestFlight로 설치한 앱에서 온보딩, Safari 공유, 복습, 알림까지 한 바퀴 돌린다.
 - 다시 올릴 때는 빌드 번호가 달라야 한다. `eas.json`의 `production`에 `autoIncrement`가 있어서 EAS가 빌드마다 자동으로 올린다.
 - 암호화 질문은 `app.config.ts`의 `ITSAppUsesNonExemptEncryption: false`로 미리 답했다. 앱이 HTTPS 통신만 쓰기 때문이다. 자체 암호화를 넣으면 이 값을 다시 확인한다.
 - 빌드는 90일 동안 쓸 수 있다.
 
-#### 외부 테스트 (열어 둠)
-- 외부 그룹은 내부 그룹을 만든 뒤에 만들 수 있다. 내부 테스트에서 큰 문제가 없으면 바로 심사를 넣는다.
+#### 외부 테스트 (테스터)
+1. 내부 그룹을 만든 뒤에야 외부 그룹을 만들 수 있다. 팀원이 써 보고 큰 문제가 없으면 외부 그룹에 빌드를 넣어 바로 심사를 받는다. 심사가 며칠 걸릴지는 Apple이 알려 주지 않는다.
+2. 통과하면 공개 링크를 만든다. 링크를 아는 사람은 누구나 깔 수 있으니 인원 제한을 걸어 둔다.
+3. 설치 안내에 링크를 넣어 테스터에게 보낸다. 심사를 기다리는 동안 Android 테스터는 APK로 먼저 시작한다.
+
+- 링크로 들어온 사람은 TestFlight에 이름이 나오지 않는다. 누가 쓰는지는 관리자 웹에서 본다.
 - Xcode의 'TestFlight Internal Only'로 올린 빌드는 외부 테스트에 쓸 수 없다. 이 방식으로 올리지 않는다.
 - 심사 전에 준비할 것
   - [ ] 저장한 글과 사진이 외부 AI로 간다는 안내와 동의(온보딩)
