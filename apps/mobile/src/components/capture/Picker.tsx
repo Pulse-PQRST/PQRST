@@ -1,14 +1,17 @@
 // 5-2 표현 고르기 · 5-3 뜻 펼치기 · 뜻 고치기 시트
 //   후보 행(왼쪽 체크, 오른쪽 CEFR) · 다의어는 눌러서 펼침, 문맥 뜻만 기본 체크 · '쉬운 단어 가리기' · '+ 직접 입력'(ManualSheet)
+//   체크한 표현 아래에 제안한 태그 — 누르면 고치는 시트. 이미 저장한 표현인지는 검토에서 알려 주지 않는다 (잊었는지 스스로 판단하게)
 import { type ReactNode, useState } from 'react';
 import { Pressable, StyleSheet, View } from 'react-native';
 
-import { AddRow, Button, Card, Checkbox, ErrorText, Icon, IconButton, Input, Page, SectionLabel, Sheet, T, useColors } from '@/components/ui';
+import { TagPicker } from '@/components/Tags';
+import { AddRow, Button, Card, Checkbox, Chip, ErrorText, Icon, IconButton, Input, Page, SectionLabel, Sheet, T, useColors } from '@/components/ui';
 import { t } from '@/i18n';
 import { logEvent } from '@/lib/events';
 import { genderLabel } from '@/lib/lang';
 import { usePrefs } from '@/lib/prefs';
 import type { Capture } from '@/lib/review';
+import { tagLabel, tagRef } from '@/lib/tags';
 
 import { DuplicateDialog } from './DuplicateDialog';
 import { ManualSheet } from './ManualSheet';
@@ -24,6 +27,8 @@ export function Picker({ capture, top, onClose }: { capture: Capture; top: React
   const [revealed, setRevealed] = useState<string[]>([]);
   const [manualOpen, setManualOpen] = useState(false);
   const { save, saving, saveError, result } = useConfirmSave(capture.id, onClose);
+  /** 태그를 고치는 후보의 key */
+  const [tagging, setTagging] = useState<string | null>(null);
   const [editing, setEditing] = useState<{ draftKey: string; senseKey: string } | null>(null);
 
   const patch = (key: string, f: (d: Draft) => Draft) => setDrafts((ds) => ds.map((d) => (d.key === key ? f(d) : d)));
@@ -52,7 +57,8 @@ export function Picker({ capture, top, onClose }: { capture: Capture; top: React
         }
         contentStyle={{ gap: 32 }}
       >
-        <SourceCard capture={capture} />
+        {/* 형광은 지금 체크한 표현을 따라간다 */}
+        <SourceCard capture={capture} highlight={drafts.filter((d) => d.checked).map((d) => d.expression)} />
         <View style={{ gap: 12 }}>
           <SectionLabel
             right={
@@ -76,6 +82,7 @@ export function Picker({ capture, top, onClose }: { capture: Capture; top: React
                 key={d.key}
                 draft={d}
                 onChange={(f) => patch(d.key, f)}
+                onEditTags={() => setTagging(d.key)}
                 onEditSense={(senseKey) => setEditing({ draftKey: d.key, senseKey })}
               />
             ))}
@@ -121,6 +128,16 @@ export function Picker({ capture, top, onClose }: { capture: Capture; top: React
         }}
       />
 
+      <TagPicker
+        visible={tagging !== null}
+        onClose={() => setTagging(null)}
+        selected={drafts.find((d) => d.key === tagging)?.tags ?? []}
+        onSave={(tags) => {
+          if (tagging) patch(tagging, (d) => ({ ...d, tags }));
+          setTagging(null);
+        }}
+      />
+
       {result && <DuplicateDialog items={result} onOk={() => onClose({ saved: result.length })} />}
     </>
   );
@@ -129,10 +146,12 @@ export function Picker({ capture, top, onClose }: { capture: Capture; top: React
 function CandidateRow({
   draft: d,
   onChange,
+  onEditTags,
   onEditSense,
 }: {
   draft: Draft;
   onChange: (f: (d: Draft) => Draft) => void;
+  onEditTags: () => void;
   onEditSense: (senseKey: string) => void;
 }) {
   const multi = d.senses.length > 1;
@@ -188,6 +207,15 @@ function CandidateRow({
         )}
       </Pressable>
 
+      {d.checked && (
+        <View style={styles.tags}>
+          {d.tags?.map((x) => (
+            <Chip key={tagRef(x)} label={tagLabel(x)} onPress={onEditTags} />
+          ))}
+          <Chip tone="add" label={t.tags.add} accessibilityLabel={t.tags.edit} onPress={onEditTags} />
+        </View>
+      )}
+
       {d.expanded && (
         <Card tone="fill" style={{ gap: 0, paddingVertical: 8, marginBottom: 8 }}>
           {d.senses.map((s, i) => (
@@ -209,9 +237,9 @@ function CandidateRow({
                   {i + 1}. {s.meaning}
                 </T>
                 {/* 다른 뜻은 상태 문구 없음 — 기본 체크는 체크 표시로 이미 보임 */}
-                {(s.matched || s.inContext || s.tip) && (
+                {(s.inContext || s.tip) && (
                   <T v="caption">
-                    {[s.matched ? t.capture.picker.senseSaved : s.inContext ? t.capture.picker.senseInContext : null, s.tip]
+                    {[s.inContext ? t.capture.picker.senseInContext : null, s.tip]
                       .filter(Boolean)
                       .join(' · ')}
                   </T>
@@ -255,5 +283,6 @@ const styles = StyleSheet.create({
   candidate: { minHeight: 58, flexDirection: 'row', alignItems: 'center', gap: 12, paddingVertical: 6 },
   chevron: { width: 44, height: 44, alignItems: 'center', justifyContent: 'center', marginRight: -12 },
   senseRow: { minHeight: 52, flexDirection: 'row', alignItems: 'center', gap: 12, paddingVertical: 6 },
+  tags: { flexDirection: 'row', flexWrap: 'wrap', gap: 8, paddingLeft: 32, paddingBottom: 10 },
   subLine: { flexDirection: 'row', alignItems: 'center', gap: 8 },
 });

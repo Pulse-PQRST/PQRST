@@ -21,21 +21,25 @@ export default ({ config }: ConfigContext): ExpoConfig => ({
     bundleIdentifier: bundleId,
     // Xcode 서명 팀 (사람마다 다름) — .env.local의 APPLE_TEAM_ID. prebuild가 ios/를 새로 만들어도 남게 (expo-targets 확장도 같은 값)
     appleTeamId: process.env.APPLE_TEAM_ID?.trim() || undefined,
-    // 흰 바탕에 검은 따옴표 — scripts/render-icon.swift로 만듦, 바꾸면 Android·시작 화면도 같이 (옛 웹 아이콘은 legacy/web/public)
+    // 먹색 바탕에 레몬색 따옴표 — scripts/render-icon.swift로 만듦, 바꾸면 Android·시작 화면도 같이 (옛 웹 아이콘은 legacy/web/public)
     icon: './assets/images/icon.png',
     supportsTablet: false,
+    // 신고가 필요한 암호화는 안 씀(HTTPS만) — TestFlight에 올릴 때마다 묻는 암호화 질문을 생략. 자체 암호화를 넣으면 다시 확인
+    infoPlist: { ITSAppUsesNonExemptEncryption: false },
     // 공유 확장(F1)과 capture token을 나눠 쓰는 곳
     entitlements: { 'com.apple.security.application-groups': [`group.${bundleId}`] },
   },
   android: {
     package: bundleId,
     adaptiveIcon: {
-      backgroundColor: '#FFFFFF',
+      backgroundColor: '#1A1A1A',
       foregroundImage: './assets/images/android-icon-foreground.png',
       backgroundImage: './assets/images/android-icon-background.png',
       monochromeImage: './assets/images/android-icon-monochrome.png',
     },
     predictiveBackGestureEnabled: false,
+    // 구글 백업이 로그인 세션까지 되살리지 않게 — 새로 설치하면 로그인 안 한 상태로 시작
+    allowBackup: false,
   },
   plugins: [
     'expo-router',
@@ -54,7 +58,7 @@ export default ({ config }: ConfigContext): ExpoConfig => ({
         backgroundColor: '#FFFFFF',
         image: './assets/images/splash-icon.png',
         imageWidth: 200,
-        dark: { backgroundColor: '#000000', image: './assets/images/splash-icon-dark.png' },
+        dark: { backgroundColor: '#121210', image: './assets/images/splash-icon-dark.png' },
       },
     ],
   ],

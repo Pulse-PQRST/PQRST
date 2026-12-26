@@ -22,9 +22,9 @@ import {
 import { emptyCardRow, Rating, review } from "./fsrs.ts";
 import { callClaude } from "./anthropic.ts";
 import { cleanGrammar } from "./prompts/common.ts";
-import { SCHEMA } from "./prompts/extract_v5.ts";
+import { SCHEMA } from "./prompts/extract_v6.ts";
 import { buildAiRows } from "./quiz_items.ts";
-import * as qi from "./prompts/quiz_items_v6.ts";
+import * as qi from "./prompts/quiz_items_v7.ts";
 
 const capture = { id: "cap", user_id: "u", lang: "es", source: "share_text", source_app: "Safari" };
 const cand: CandidateRow = {
@@ -47,6 +47,7 @@ const cand: CandidateRow = {
     },
     { meaning: "백지로 남다", cefr: "B2", grammar: {}, in_context: false, matched_sense_id: null },
   ],
+  tags: ["travel"],
   state: "pending",
 };
 
@@ -85,9 +86,29 @@ Deno.test("parseSelections validates and trims", () => {
       senses: [{ meaning: "가다", details: { reading: "zǒu", cefr: "HSK1", grammar: { measure_word: "", x: 1 } } }],
     }],
   });
-  assertEquals(d[0].senses[0].details, { reading: "zǒu", cefr: null, grammar: {}, tip: null, pos: null });
+  assertEquals(d[0].senses[0].details, { reading: "zǒu", cefr: null, grammar: {}, tip: null, pos: null, tags: null });
   throws(() => parseSelections({ items: [{ expression: "x", senses: [] }] }), ConfirmError);
   throws(() => parseSelections({}), ConfirmError);
+});
+
+Deno.test("태그: 화면에서 정한 것이 먼저, 없으면 제안. 제안에 있던 것만 ai", () => {
+  const tagsOf = (item: Record<string, unknown>, c = cand) => {
+    const s = parseSelections({ items: [{ expression: "x", senses: [{ meaning: "m", index: 0 }], ...item }] });
+    return buildPayload(capture, s, new Map([[c.id, c]]), new Map(), { markReviewed: true }).items[0].tags;
+  };
+  const id = "cand-1";
+  assertEquals(tagsOf({ candidate_id: id }), [{ ref: "travel", source: "ai" }], "옛 앱, 자동 저장");
+  assertEquals(tagsOf({ candidate_id: id, tags: [] }), [], "제안을 모두 뗌");
+  assertEquals(tagsOf({ candidate_id: id, tags: ["travel", "my-id", "my-id", 3, " "] }), [
+    { ref: "travel", source: "ai" },
+    { ref: "my-id", source: "user" },
+  ]);
+  assertEquals(tagsOf({ candidate_id: id }, { ...cand, tags: null }), null, "제안 없음 → 저장 뒤에 고른다");
+  assertEquals(tagsOf({ candidate_id: id }, { ...cand, tags: [] }), [], "맞는 태그 없음");
+  const manual = { senses: [{ meaning: "m", details: { tags: ["work", "deck", "nope"] } }] };
+  assertEquals(tagsOf(manual), [{ ref: "work", source: "ai" }], "직접 입력");
+  assertEquals(tagsOf({ ...manual, tags: ["news"] }), [{ ref: "news", source: "user" }]);
+  assertEquals(tagsOf({}), null, "뜻을 직접 적은 직접 입력");
 });
 
 Deno.test("quiz items at save: flashcard + cloze_saved + compose_saved only (AI items come later, #28)", () => {

@@ -25,6 +25,8 @@ export interface Candidate {
   recommended: boolean;
   is_easy: boolean;
   senses: CandidateSense[];
+  /** 제안하는 기본 태그의 key. []면 맞는 태그가 없고, null이면 저장 뒤 서버가 고른다 */
+  tags: string[] | null;
   context_sentence: string | null;
   context_translation: string | null;
   context_truncated: boolean;
@@ -79,7 +81,7 @@ export function needsAttention(s: InboxState): boolean {
 
 const CAPTURE_COLUMNS =
   'id, lang, source, raw_text, image_path, source_app, status, error, created_at, analysis_started_at, analyzed_at, reviewed_at, dismissed_at, ' +
-  'candidates(id, position, expression, base_form, kind, pos, recommended, is_easy, senses, context_sentence, context_translation, context_truncated, state)';
+  'candidates(id, position, expression, base_form, kind, pos, recommended, is_easy, senses, tags, context_sentence, context_translation, context_truncated, state)';
 
 export async function fetchInbox(): Promise<Capture[]> {
   const { data, error } = await supabase
@@ -127,6 +129,7 @@ export interface SenseDetails {
   grammar?: Grammar | null;
   tip?: string | null;
   pos?: string | null;
+  tags?: string[] | null;
 }
 export interface SelectionSense {
   meaning: string;
@@ -141,6 +144,8 @@ export interface Selection {
   context_sentence?: string | null;
   senses: SelectionSense[];
   edited?: boolean;
+  /** 붙일 태그 전부 (tagRef). null이면 서버가 정한다 */
+  tags?: string[] | null;
 }
 export interface ConfirmItem {
   expression_id: string;

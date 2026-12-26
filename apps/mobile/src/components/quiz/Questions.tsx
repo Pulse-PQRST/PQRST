@@ -1,5 +1,5 @@
 // 문제 한 개 화면 (Figma 6-1 ~ 6-4)
-//   플래시카드: 앞(외국어 → 한국어 · n회째 학습, 예문 속 표현 굵게+밑줄) → 뒤집기 → 다시·어려움·쉬움
+//   플래시카드: 앞(외국어 → 한국어 · n회째 학습, 예문 속 표현에 형광) → 뒤집기 → 다시·어려움·쉬움
 //     다시(1)=FSRS Again: 기록하고 이번 세트 맨 뒤에 같은 카드를 다시 붙인다 (quiz.tsx) → 오늘 한 번 더 봄
 //     어려움(2)=Hard · 쉬움(3)=Good: 다음 날짜는 FSRS가 정함
 //   빈칸: 바로 채점(/grade) → 정답 초록·오답 빨강. 문장 아래에 한국어 번역(정답에 해당하는 말은 굵게)과 뜻
@@ -8,16 +8,16 @@
 import { useRef, useState } from 'react';
 import { Pressable, type StyleProp, StyleSheet, Text, type TextStyle, View } from 'react-native';
 
+import { highlightStyle, Marked } from '@/components/Marked';
 import { Button, Card, ErrorText, Icon, Input, Page, T, Toggle, useColors } from '@/components/ui';
 import { t } from '@/i18n';
 import { rubyUnits, type RubyUnit, sizedSentence, targetRanges } from '@/lib/cloze';
 import { composeSituation } from '@/lib/compose';
 import { errorMessage } from '@/lib/errors';
-import { flashcardSentence, useFurigana } from '@/lib/furigana';
+import { flashcardSentence, flashcardWord, useFurigana } from '@/lib/furigana';
 import { withArticle } from '@/lib/lang';
 import { markedParts } from '@/lib/marks';
 import { clozeTranslation, composeTranslation, grade, type GradeResult } from '@/lib/quiz';
-import { findExpression } from '@/lib/sentences';
 
 import { type Outcome, type QProps, since, isCompose, useStartTime } from './model';
 
@@ -25,22 +25,6 @@ export function QuestionView(props: QProps) {
   if (props.item.type === 'flashcard') return <Flashcard {...props} />;
   if (isCompose(props.item)) return <Compose {...props} />;
   return <Cloze {...props} />;
-}
-
-/** 예문 속 대상 표현을 굵게 + 밑줄 (D2) */
-function Highlighted({ sentence, target, style }: { sentence: string; target: string; style?: object }) {
-  const c = useColors();
-  const i = findExpression(sentence, target);
-  if (i < 0) return <Text style={style}>{sentence}</Text>;
-  return (
-    <Text style={style}>
-      {sentence.slice(0, i)}
-      <Text style={{ fontWeight: '700', textDecorationLine: 'underline', color: c.text }}>
-        {sentence.slice(i, i + target.length)}
-      </Text>
-      {sentence.slice(i + target.length)}
-    </Text>
-  );
 }
 
 // 6-1 · 6-2
@@ -55,7 +39,8 @@ function Flashcard({ item, reps, sessionId, top, onNext }: QProps) {
   const frontSentence = flashcardSentence(item);
   const furigana = useFurigana(item);
   // 예문 속 문제 단어: 앞면에서는 읽기를 가리고(읽기도 떠올려야 함), 뒷면에서는 모두 보여 준다
-  const target = frontSentence ? targetRanges(frontSentence, item.expression) : [];
+  const word = flashcardWord(item);
+  const target = frontSentence ? targetRanges(frontSentence, word) : [];
   const sentenceTranslation = item.context ? item.context_translation : item.prompt.example_translation;
 
   // 어느 버튼이든 채점(review_logs)은 보낸다. '다시'를 세트 뒤에 붙이는 건 onNext를 받은 quiz.tsx
@@ -110,9 +95,9 @@ function Flashcard({ item, reps, sessionId, top, onNext }: QProps) {
                     style={[styles.sentence, { color: c.sub }]}
                   />
                 ) : (
-                  <Highlighted
+                  <Marked
                     sentence={frontSentence}
-                    target={item.expression}
+                    expressions={[word]}
                     style={[styles.sentence, { color: c.sub }]}
                   />
                 ))}
@@ -133,7 +118,7 @@ function Flashcard({ item, reps, sessionId, top, onNext }: QProps) {
                     style={[styles.example, { color: c.text }]}
                   />
                 ) : (
-                  <Highlighted sentence={frontSentence} target={item.expression} style={[styles.example, { color: c.text }]} />
+                  <Marked sentence={frontSentence} expressions={[word]} style={[styles.example, { color: c.text }]} />
                 ))}
               {sentenceTranslation && <T v="caption">{sentenceTranslation}</T>}
               {item.tip && <T v="caption">{item.tip}</T>}
@@ -275,7 +260,7 @@ function RubySentence({
   center?: boolean;
 }) {
   const c = useColors();
-  const marked = [styles.mark, { color: c.text }];
+  const marked = highlightStyle(c);
   return (
     <View style={[styles.ruby, center && { justifyContent: 'center' }]} accessible accessibilityLabel={label}>
       {units.map((u, i) => (
@@ -433,7 +418,6 @@ const styles = StyleSheet.create({
   quizCard: { flex: 1, alignItems: 'center', justifyContent: 'center', gap: 16, padding: 24, marginBottom: 8 },
   quizCardBody: { flex: 1, alignSelf: 'stretch', alignItems: 'center', justifyContent: 'center', gap: 16 },
   rateRow: { flexDirection: 'row', gap: 8 },
-  mark: { fontWeight: '700', textDecorationLine: 'underline' },
   ruby: { flexDirection: 'row', flexWrap: 'wrap', rowGap: 4 },
   rubyReading: { fontSize: 10, lineHeight: 12 },
   rubyUnit: { flexDirection: 'row', alignItems: 'flex-end' },

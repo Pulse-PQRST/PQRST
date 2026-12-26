@@ -1,10 +1,11 @@
-// 검토 상세의 원문 카드 — 텍스트 또는 스크린샷 + 문장 번역 + '출처 · 시간'
+// 검토 상세의 원문 카드 — 텍스트(내가 공유한 글이라 밑줄, 고른 표현에는 형광) 또는 스크린샷 + 문장 번역 + '출처 · 시간'
 //   스크린샷은 누르면 전체 화면 확대, 상세 화면이 허락하면(RecropCtx) '인식 영역 다시 지정' 링크
 import { Image } from 'expo-image';
 import { createContext, useContext, useEffect, useState } from 'react';
 import { ActivityIndicator, Pressable, StyleSheet, View } from 'react-native';
 
 import { ZoomViewer } from '@/components/ImageTools';
+import { Marked } from '@/components/Marked';
 import { Card, T, useColors } from '@/components/ui';
 import { t } from '@/i18n';
 import { sourceLabel } from '@/lib/library';
@@ -13,8 +14,8 @@ import { type Capture, imageUrl, relativeTime } from '@/lib/review';
 /** 원문 카드의 '인식 영역 다시 지정' — 상세 화면이 정한 동작 (검토가 끝나지 않은 스크린샷일 때만) */
 export const RecropCtx = createContext<((uri: string) => void) | null>(null);
 
-/** 원문 카드 (회색) + 문장 번역 + '출처 · 시간' */
-export function SourceCard({ capture }: { capture: Capture }) {
+/** 원문 카드 (회색) + 문장 번역 + '출처 · 시간'. highlight는 형광으로 칠할 표현 (없으면 저장했거나 AI가 추천한 것) */
+export function SourceCard({ capture, highlight }: { capture: Capture; highlight?: string[] }) {
   const c = useColors();
   const [uri, setUri] = useState<string | null>(null);
   const [zoom, setZoom] = useState(false);
@@ -40,7 +41,16 @@ export function SourceCard({ capture }: { capture: Capture }) {
             <ActivityIndicator />
           )
         ) : (
-          <T v="body">{capture.raw_text}</T>
+          <T v="body" style={{ lineHeight: 22 }}>
+            <Marked
+              underline
+              sentence={capture.raw_text ?? ''}
+              expressions={
+                highlight ??
+                capture.candidates.filter((x) => x.state === 'saved' || (x.state === 'pending' && x.recommended)).map((x) => x.expression)
+              }
+            />
+          </T>
         )}
         {translations.length > 0 && (
           <T v="sub" style={{ color: c.sub }}>

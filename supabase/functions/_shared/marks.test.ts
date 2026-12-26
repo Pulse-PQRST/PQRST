@@ -1,7 +1,7 @@
 import { deepStrictEqual as assertEquals } from "node:assert";
 import { marksFor, parseMarks } from "./marks.ts";
 import { buildAiRows } from "./quiz_items.ts";
-import * as qi from "./prompts/quiz_items_v6.ts";
+import * as qi from "./prompts/quiz_items_v7.ts";
 
 const bold = (s: string) => {
   const x = parseMarks(s);
@@ -66,7 +66,7 @@ Deno.test("새 문장: 번역은 기호 없이, 위치는 translation_marks로",
   assertEquals(out[0].savedMarks, [[4, 6]]);
 });
 
-Deno.test("quiz_items_v6: 저장한 번역이 있을 때만 saved_marked를 묻는다", () => {
+Deno.test("quiz_items_v7: 저장한 번역이 있을 때만 saved_marked를 묻는다", () => {
   const input = (savedTranslation: string | null): qi.QuizItemsInput => ({
     targetLang: "en",
     nativeLang: "ko",

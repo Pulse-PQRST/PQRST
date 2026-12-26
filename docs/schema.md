@@ -31,7 +31,9 @@
 | `20261226130000_deck_cleanup.sql`, `130001`~`130005` `_deck_content_<언어>.sql` | 시험 덱과 주제 없는 덱을 지우고, 주제 덱 2,400개에 번역의 굵은 표시, 요미가나, 태그를 넣음 |
 | `20261226140000_duplicate_senses.sql` | 같은 뜻 두 번 넣지 않기. `meaning_parts`, `add_sense`의 `sense_exists` |
 | `20261226150000_spelling_variants.sql` | 표기만 다른 표현을 한 표현으로. `expressions.match_key`, `kana_key`, `expression_match_key`, `owned_expressions`, `find_owned_senses`, `owns_deck_card`. `apply_confirm`, `add_deck`, `list_topic_decks`도 이 기준을 쓴다 |
-| `20261226160000_ai_consent.sql` | AI 전송 동의 시각 `profiles.ai_consent_at` |
+| `20261226160000_review_tags.sql` | 검토에서 태그. `candidates.tags`, `confirm_with_tags` |
+| `20261226170000_sentence_form.sql` | 플래시카드 예문에 나온 형태. `sentence_form`, `today_quiz`·`extra_quiz`의 `form` |
+| `20261226180000_ai_consent.sql` | AI 전송 동의 시각 `profiles.ai_consent_at` |
 
 테스트는 `supabase/tests/db/`에 있다.
 
@@ -125,6 +127,7 @@
 | kind, pos | kind는 `word`, `phrase`, `idiom` |
 | recommended, is_easy | 추천 여부, 쉬운 단어(접힘) 여부 |
 | senses jsonb | `[{meaning, reading, cefr, grammar, tip, in_context, matched_sense_id}]` |
+| tags text[] | 추출이 제안한 기본 태그의 key. `{}`는 맞는 태그 없음, null은 제안 없음(MCP, 2026-12-26 이 칸이 생기기 전) |
 | context_sentence, context_translation, context_truncated | 원문 속 문장 |
 | origin | `ai`, `manual`(5-4) |
 | state | `pending`, `saved`, `discarded` |
@@ -149,7 +152,8 @@
 
 **expression_tags**: 표현에 붙은 태그. PK `(expression_id, tag_id)`
 `expression_id, tag_id, user_id, source(ai·user·deck), created_at`
-- 새 표현은 새 문장을 만드는 호출(`quiz_items_v6`)이 기본 태그를 표현마다 한 번 고른다. 주제는 하나까지, 슬랭이면 `slang`도 붙는다. 애매하면 붙이지 않는다. 사용자가 뗀 태그를 다시 붙이지 않는다.
+- 새 표현의 기본 태그는 추출(`extract_v6`)과 직접 입력(`define_v2`)이 제안하고, 검토에서 고친 대로 저장할 때 붙는다. 자동 저장이면 제안 그대로 붙는다. 제안이 없으면 새 문장을 만드는 호출(`quiz_items_v7`)이 표현마다 한 번 고른다. 주제는 하나까지, 슬랭이면 `slang`도 붙는다. 애매하면 붙이지 않는다. 사용자가 뗀 태그를 다시 붙이지 않는다.
+- 이미 있던 표현을 다시 저장하면 직접 붙인 태그만 더하고, 떼지 않는다. 검토 화면은 이미 저장한 표현인지 알려 주지 않는다.
 - 덱 표현에는 `deck`(기본 덱)과 `deck_cards.tags`에 정해 둔 태그가 붙는다. 덱 주제가 곧 태그는 아니다.
 - `deck`은 자동으로만 붙고 뗄 수만 있다. 그 표현을 다른 글에서 다시 저장하면(contexts의 source가 `deck`·`manual`이 아니면) 트리거 `contexts_untag_deck`이 뗀다.
 - 태그를 지우면 붙은 줄만 지워지고 표현은 남는다.
@@ -179,7 +183,7 @@
 | --- | --- |
 | type | `flashcard`(a), `cloze_saved`(b), `cloze_ai`(c), `compose_saved`(d), `compose_ai`(e) |
 | context_id | b·d일 때 |
-| prompt jsonb | 문장, 빈칸 위치, 힌트, 플래시카드 예문(`example`), cloze_ai의 순서(`n`). 빈칸 문제에는 문장 번역 `translation`이 있어 퀴즈 빈칸 아래에 보조로 보여 준다. cloze_ai는 처음부터 있었고, cloze_saved는 12/17 이후 만든 문제에만 있다. 번역에서 정답에 해당하는 자리는 `translation_marks`(`[[시작, 끝], …]`, 번역 문자열의 인덱스)에 있고 앱이 굵게 보여 준다. 문장을 만들 때 같이 넣고(`quiz_items_v6`), 없으면 굵은 곳 없이 나온다. 일본어 빈칸 문제와 플래시카드에는 요미가나 `furigana`(`[{text, reading?}]`, 이어 붙이면 화면의 문장)가 있을 수 있다. 문장을 만들 때 같이 넣고, 없으면 앱이 버튼을 숨긴다. |
+| prompt jsonb | 문장, 빈칸 위치, 힌트, 플래시카드 예문(`example`), cloze_ai의 순서(`n`). 빈칸 문제에는 문장 번역 `translation`이 있어 퀴즈 빈칸 아래에 보조로 보여 준다. cloze_ai는 처음부터 있었고, cloze_saved는 12/17 이후 만든 문제에만 있다. 번역에서 정답에 해당하는 자리는 `translation_marks`(`[[시작, 끝], …]`, 번역 문자열의 인덱스)에 있고 앱이 굵게 보여 준다. 문장을 만들 때 같이 넣고(`quiz_items_v7`), 없으면 굵은 곳 없이 나온다. 일본어 빈칸 문제와 플래시카드에는 요미가나 `furigana`(`[{text, reading?}]`, 이어 붙이면 화면의 문장)가 있을 수 있다. 문장을 만들 때 같이 넣고, 없으면 앱이 버튼을 숨긴다. |
 | accepted_answers | 규칙 채점 정답 후보. ja·zh는 읽기도 넣는다. |
 | model_answer | 작문 모범 답안. 저장한 문장 작문(d)은 원문이 모범 답안이라, 앱은 제출 전에 그 번역만 보여 준다. 두 작문 모두 써야 할 표현은 앱이 힌트로 숨기고, 힌트를 열고 맞히면 `/grade`가 Good 대신 Hard로 기록한다. |
 | status | `ready`, `used`, `retired`. AI 작문(e)은 한 번 쓰면 `used`. AI 빈칸(c)은 뜻마다 5개를 돌려 쓰므로 계속 `ready`다. |
@@ -223,7 +227,7 @@
 
 **install_events**: `id(bigint), install_id, user_id, name, props jsonb, client_ts, created_at`. 계정이 생기기 전(온보딩) 로그다. `install_id`는 앱이 설치마다 만든 임의의 값이고, 계정이 생기면 `user_id`가 채워진다. service_role만 읽고, 쓰기는 `log_install_events` RPC로만 한다.
 
-**feedback**: `id(bigint), user_id, body, platform, app_version, created_at`. 설정의 '의견 보내기'다. 1000자까지. 앱은 쓰기만 하고 읽지 못한다. 관리자 웹 화면은 아직 없어서 Supabase 대시보드에서 본다. 계정을 지우면 같이 지워진다.
+**feedback**: `id(bigint), user_id, body, platform, app_version, created_at`. 설정의 '의견 보내기'다. 1000자까지. 앱은 쓰기만 하고 읽지 못한다. 관리자 웹 `/feedback`에서 본다. 계정을 지우면 같이 지워진다.
 
 **계정 삭제**: `/delete-account`가 `captures` 버킷의 이미지를 먼저 지우고 `auth.users`를 지운다. 나머지 표는 `on delete cascade`로 같이 지워지고, `llm_calls`만 `user_id`가 비워진 채 남는다. 사용자 데이터를 담는 표를 새로 만들면 `auth.users`에 cascade로 잇는다.
 
@@ -274,10 +278,12 @@ CHECK는 없다. 앱은 아는 키만 읽고, 성 표기는 `gender`만 본다.
 
 | 함수 | 누가 | 하는 일 |
 | --- | --- | --- |
-| `apply_confirm(user, payload)` | service_role (`/confirm`, `analyze`) | 새 표현, 새 뜻, 재저장, 문제 생성, 후보 상태, 이벤트를 한 번에 처리한다. |
+| `apply_confirm(user, payload)` | service_role (`confirm_with_tags`) | 새 표현, 새 뜻, 재저장, 문제 생성, 후보 상태, 이벤트를 한 번에 처리한다. |
+| `confirm_with_tags(user, payload)` | service_role (`/confirm`, `analyze`) | `apply_confirm`을 부르고 `items[].tags`를 같은 트랜잭션에서 붙인다. 지운 태그와 `deck`은 건너뛴다. |
 | `apply_review(user, payload)` | service_role (`/grade`) | 카드 갱신, review_logs, 문제 사용 처리, 세션 집계 |
-| `today_quiz(limit)` | 앱 | 기한이 된 카드마다 문제 1개. New는 플래시카드, Learning은 빈칸, Review는 빈칸과 작문을 번갈아 낸다. |
+| `today_quiz(limit)` | 앱 | 기한이 된 카드마다 문제 1개. New는 플래시카드, Learning은 빈칸, Review는 빈칸과 작문을 번갈아 낸다. 플래시카드에는 예문에 나온 형태 `form`(寝る → 寝ます)이 붙고, 앱이 그 자리를 형광으로 칠한다. |
 | `extra_quiz(limit)` | 앱 | '추가 학습하기'. 아직 기한이 안 된 카드를 기한이 가까운 순으로 낸다. 문제 모양과 고르는 방식은 today_quiz와 같다. 채점도 같은 /grade로 하고 FSRS를 갱신한다. |
+| `sentence_form(sense, sentence)` | 앱 (`today_quiz`, `extra_quiz`) | 뜻의 예문에 나온 형태. 그 문장으로 만든 빈칸 문제의 정답, 없으면 그 문장을 저장한 캡처에서 추출한 표현. 둘 다 없으면 null |
 | `complete_quiz_session(session)` | 앱 (definer) | 완료 시각을 남긴다. 오늘 목표를 채웠을 때만 streak을 갱신한다. 같은 날이면 그대로, 어제 했으면 +1, 아니면 1이다. 목표는 오늘(세션 local_date) 모든 세션에서 푼 문제가 `quiz_size` 이상이거나, 지금 언어에 오늘 아직 안 푼 기한 지난 카드가 없고 오늘 한 문제 이상 푼 것이다. `solved_today`, `goal`, `goal_met`, `evaluate_level` 결과를 같이 돌려준다. |
 | `add_sense(expression, meaning, example)` | 앱 (definer) | 9-4 뜻 추가. 뜻풀이가 하나라도 겹치는 뜻이 이미 있으면 `sense_exists`로 거절한다. 카드와 플래시카드를 만들고, 예문이 있으면 contexts도 만든다. 이어서 앱이 `/sense-items`를 불러 예문 문제(b·d)와 AI 문제(c·e)를 만든다. |
 | `evaluate_level(user, lang)` | service_role | 적응형 레벨을 한 단계 조정한다. 수치는 `plan.md` §7에 있다. |
@@ -362,16 +368,20 @@ RPC는 `user_id`를 인자로 받지 않고 부모 행에서 꺼내 쓴다. 앱�
 
 관리자 웹 쿼리는 이름을 문자열로 쓰고 타입 생성이 없다. 그래서 아래를 바꾸면 관리자 웹 빌드는 통과하고 화면을 열 때 깨진다. 아래 테이블과 view의 컬럼을 지우거나 이름을 바꾸는 마이그레이션은 관리자 레포를 먼저 고친 뒤 반영한다. 마이그레이션 SQL은 이 레포에만 둔다.
 
+12/25에 관리자 웹을 다시 만들면서 `admin` view는 읽지 않게 됐다. 원본 테이블을 읽어 웹에서 계산한다. 열 목록은 관리자 레포 `src/lib/data.ts`에 모여 있다.
+
 | 종류 | 이름 | 쓰는 화면 |
 | --- | --- | --- |
-| `admin` view | 위 표의 view 전부 (`user_activity_days`, 아직 화면이 없는 `installs`, `install_funnel`, `retention_weekly` 제외) | 오늘 요약, 지표, 사용자, 비용, 설정 |
-| public 테이블 (secret 키) | `captures`, `candidates`, `contexts` → `senses`(meaning, cefr_level, grammar, reading) → `expressions`(text, base_form), `llm_calls` | 캡처 목록, 상세 |
-| public 테이블 (secret 키) | `events` (`name = 'app_opened'`, `props->>platform`) | 오늘 요약 '플랫폼별' |
-| public 테이블 (secret 키) | `app_settings` (`usd_krw`, `llm_daily_budget_usd`, 통계 제외, `adaptive_level`) | 비용, 설정 |
-| public 테이블 (secret 키) | `llm_prices` (읽기만) | 비용 가격표 |
-| Storage | `captures` 버킷 (signed URL 5분) | 캡처 상세 이미지 |
+| public 테이블 (secret 키) | `profiles`, `user_languages`, `events`, `contexts`, `senses`, `expressions`, `cards`, `review_logs` → `quiz_items`(type) | 가설, 사용자 |
+| public 테이블 (secret 키) | `captures`, `candidates` | 로그, 사용자 |
+| public 테이블 (secret 키) | `install_events`. `props.step`은 앱 `OnboardingFlow`의 단계 이름이다. 단계를 바꾸면 관리자 웹도 고친다 | 온보딩 |
+| public 테이블 (secret 키) | `feedback` | 의견 |
+| public 테이블 (secret 키) | `llm_calls` | 비용, 로그 |
+| public 테이블 (secret 키) | `app_settings` (`usd_krw`, `llm_daily_budget_usd`, 통계 제외, `adaptive_level`, 관리자 웹만 쓰는 `admin_test_config`, `admin_user_labels`) | 설정, 가설 |
+| Auth | 사용자 목록(이메일, `app_metadata`) | 사용자 |
+| Storage | `captures` 버킷 (signed URL 5분) | 로그 상세 이미지 |
 
-- `admin` 스키마는 클라우드 대시보드 Exposed schemas에 들어 있어야 한다. 로컬은 `supabase/config` 설정으로 된다.
+- `admin` view를 SQL이 아니라 API로 읽으려면 `admin` 스키마가 클라우드 대시보드 Exposed schemas에 들어 있어야 한다. 로컬은 `supabase/config` 설정으로 된다.
 
 ---
 

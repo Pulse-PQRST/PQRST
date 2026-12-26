@@ -1,7 +1,8 @@
 // 직접 입력 → 뜻 하나 (low). 결과는 /confirm의 senses[].details로 그대로 돌아온다 (SenseDetails)
 import type { CallClaude } from "./anthropic.ts";
 import { cleanGrammar, LEVELS, type SenseDetails } from "./confirm.ts";
-import * as p from "./prompts/define_v1.ts";
+import { cleanTags } from "./prompts/common.ts";
+import * as p from "./prompts/define_v2.ts";
 
 export class DefineError extends Error {
   constructor(readonly status: number, readonly code: string) {
@@ -69,6 +70,7 @@ export async function define(
       grammar: cleanGrammar(j?.grammar),
       tip: s(j?.tip),
       pos: s(j?.pos, 20),
+      tags: cleanTags(j),
     },
   };
 }

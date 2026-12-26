@@ -1,4 +1,4 @@
-// 프롬프트·저장 코드가 같이 쓰는 것: 언어 이름, 뜻 단위 문법 정보(grammar) 모양과 정리 함수
+// 프롬프트·저장 코드가 같이 쓰는 것: 언어 이름, 뜻 단위 문법 정보(grammar), 기본 태그의 기준과 정리 함수
 
 export const LANG_NAMES: Record<string, string> = {
   en: "English",
@@ -13,6 +13,31 @@ export const LANG_NAMES: Record<string, string> = {
 };
 
 export const LEVELS = ["A1", "A2", "B1", "B2", "C1", "C2"];
+
+/** 주제 태그 — tags.key와 같다. 슬랭은 주제와 따로 붙는다 */
+export const TOPICS = ["daily", "travel", "work", "media", "news"];
+
+/** 주제마다 무엇이 드는지. 추출·새 문장·직접 입력이 같은 기준을 쓴다 (12/26 시험: 회의·마감을 적기 전에는 거의 늘 놓쳤다) */
+export const TOPIC_HELP =
+  `"daily": set phrases said directly to another person, such as greetings, thanks, encouragement and replies. "travel": transport, airports, hotels, ordering and paying on a trip. "work": jobs, offices, meetings, deadlines, classes and assignments. "media": shows, films, music, games and fan activity. "news": economy, politics and social issues.`;
+
+/** '없음'이 정상인 답이어야 억지로 붙이지 않는다. 추출은 원문 전체를 보므로 문구가 조금 다르다 (extract_v6) */
+export const TAG_RULES = `
+- "topic": the one topic this expression belongs to, or "none". "none" is a normal answer and the right one for most everyday words. Choose a topic only if the expression itself, in this meaning, clearly belongs to it wherever it appears. Judge the expression, not its sentence: a general word saved from an airport or office sentence is still "none" (make, important, busy, although). If you hesitate, answer "none".
+  ${TOPIC_HELP}
+- "slang": true only if the expression is slang, an internet abbreviation or a very informal word that would look wrong in formal writing. It is separate from "topic".`;
+
+export const TAG_SCHEMA = {
+  topic: { type: "string", enum: ["none", ...TOPICS] },
+  slang: { type: "boolean" },
+};
+
+/** 붙일 기본 태그의 key. 맞는 것이 없으면 [], 답이 없거나 잘못됐으면 null */
+export function cleanTags(v: unknown): string[] | null {
+  const { topic, slang } = (v ?? {}) as { topic?: unknown; slang?: unknown };
+  if (topic !== "none" && !TOPICS.includes(topic as string)) return null;
+  return [...(topic === "none" ? [] : [topic as string]), ...(slang === true ? ["slang"] : [])];
+}
 
 /** 뜻마다 붙는 문법 정보. 언어마다 쓰는 키가 다르다 (docs/schema.md 'grammar 키') */
 export type Grammar = Partial<

@@ -193,10 +193,13 @@ export default function ShareScreen() {
               accessibilityState={{ checked: picked[i] }}
               style={[
                 styles.sentence,
-                picked[i] ? { backgroundColor: c.inverse, borderColor: c.inverse } : { borderColor: c.line },
+                picked[i] ? { borderColor: c.pen, borderWidth: 2 } : { borderColor: c.line },
               ]}
             >
-              <T v="text" style={{ color: picked[i] ? c.inverseText : c.text }}>
+              <T
+                v="text"
+                style={picked[i] ? { textDecorationLine: 'underline', textDecorationColor: c.pen } : { color: c.sub }}
+              >
                 {s}
               </T>
             </Pressable>

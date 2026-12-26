@@ -1,4 +1,4 @@
-// 태그 시트 두 개 — 표현에 붙이고 떼기(TagPicker), 내가 만든 태그 관리(TagManager)
+// 태그 시트 두 개 — 붙이고 떼기(TagPicker — 표현 상세, 검토), 내가 만든 태그 관리(TagManager)
 //   Modal은 닫히면 안쪽을 없애므로 열 때마다 새로 불러오고 처음 상태에서 시작한다
 import { useEffect, useState } from 'react';
 import { StyleSheet, View } from 'react-native';
@@ -6,7 +6,7 @@ import { StyleSheet, View } from 'react-native';
 import { t } from '@/i18n';
 import { ask } from '@/lib/ask';
 import { errorMessage } from '@/lib/errors';
-import { deleteTag, fetchTags, saveTag, setExpressionTags, type Tag, TAG_NAME_MAX, tagLabel } from '@/lib/tags';
+import { deleteTag, fetchTags, saveTag, type Tag, TAG_NAME_MAX, tagLabel, tagRef } from '@/lib/tags';
 
 import { Button, Chip, ErrorText, Input, LoadingBlock, Sheet, T } from './ui';
 
@@ -14,11 +14,12 @@ function useTags() {
   const [tags, setTags] = useState<Tag[] | null>(null);
   const [error, setError] = useState<string | null>(null);
   const load = () =>
-    fetchTags()
-      .then(setTags)
-      .catch((e) => setError(errorMessage(e)));
+    fetchTags().then((x) => {
+      setTags(x);
+      return x;
+    });
   useEffect(() => {
-    load();
+    load().catch((e) => setError(errorMessage(e)));
   }, []);
   return { tags, load, error, setError };
 }
@@ -26,43 +27,42 @@ function useTags() {
 export function TagPicker({
   visible,
   onClose,
-  expressionId,
   selected,
-  onSaved,
+  onSave,
 }: {
   visible: boolean;
   onClose: () => void;
-  expressionId: string;
-  /** 지금 붙어 있는 태그 id */
-  selected: string[];
-  onSaved: () => void;
+  /** 지금 붙어 있는 태그 */
+  selected: Tag[];
+  /** 고른 태그 전부. 실패하면 시트에 오류가 보인다 */
+  onSave: (tags: Tag[]) => void | Promise<void>;
 }) {
   return (
     <Sheet visible={visible} onClose={onClose} title={t.tags.pickTitle}>
-      <PickerBody expressionId={expressionId} selected={selected} onSaved={onSaved} />
+      <PickerBody selected={selected} onSave={onSave} />
     </Sheet>
   );
 }
 
-function PickerBody({ expressionId, selected, onSaved }: { expressionId: string; selected: string[]; onSaved: () => void }) {
+function PickerBody({ selected, onSave }: { selected: Tag[]; onSave: (tags: Tag[]) => void | Promise<void> }) {
   const { tags, load, error, setError } = useTags();
-  const [picked, setPicked] = useState(selected);
+  const [picked, setPicked] = useState(() => selected.map(tagRef));
   const [name, setName] = useState('');
   const [busy, setBusy] = useState(false);
 
   // '기본 덱'은 덱 표현에만 자동으로 붙는다. 붙어 있을 때 떼기만 할 수 있다
-  const choices = (tags ?? []).filter((x) => x.key !== 'deck' || selected.includes(x.id));
+  const choicesOf = (all: Tag[]) => all.filter((x) => x.key !== 'deck' || selected.some((s) => s.key === 'deck'));
+  const choices = choicesOf(tags ?? []);
   // 적은 이름이 이미 있으면 그 태그를 고르고, 없으면 만든다
-  const withNew = async (): Promise<string[]> => {
+  const withNew = async (): Promise<Tag[]> => {
     const text = name.trim();
-    if (!text) return picked;
+    if (!text) return choices.filter((x) => picked.includes(tagRef(x)));
     const same = choices.find((x) => tagLabel(x).toLowerCase() === text.toLowerCase());
-    const id = same?.id ?? (await saveTag(text));
-    const next = picked.includes(id) ? picked : [...picked, id];
+    const ref = same ? tagRef(same) : await saveTag(text);
+    const next = picked.includes(ref) ? picked : [...picked, ref];
     setPicked(next);
     setName('');
-    if (!same) await load();
-    return next;
+    return (same ? choices : choicesOf(await load())).filter((x) => next.includes(tagRef(x)));
   };
   const run = async (work: () => Promise<unknown>) => {
     setBusy(true);
@@ -84,8 +84,8 @@ function PickerBody({ expressionId, selected, onSaved }: { expressionId: string;
           <Chip
             key={x.id}
             label={tagLabel(x)}
-            selected={picked.includes(x.id)}
-            onPress={() => setPicked((p) => (p.includes(x.id) ? p.filter((id) => id !== x.id) : [...p, x.id]))}
+            selected={picked.includes(tagRef(x))}
+            onPress={() => setPicked((p) => (p.includes(tagRef(x)) ? p.filter((r) => r !== tagRef(x)) : [...p, tagRef(x)]))}
           />
         ))}
       </View>
@@ -104,10 +104,7 @@ function PickerBody({ expressionId, selected, onSaved }: { expressionId: string;
         title={t.common.save}
         loading={busy}
         onPress={() =>
-          run(async () => {
-            await setExpressionTags(expressionId, await withNew());
-            onSaved();
-          })
+          run(async () => onSave(await withNew()))
         }
       />
     </>

@@ -36,7 +36,7 @@ export async function applyOnboarding(userId: string, r: OnboardingResult): Prom
   });
   const up = await supabase.from('user_languages').upsert(rows, { onConflict: 'user_id,lang' });
   if (up.error) return up.error.message;
-  // 이번에 고르지 않은 언어는 지움 — 저장 실패 뒤 언어를 바꿔 다시 누르거나, 이미 행이 있던 계정(개발 계정 등)
+  // 이번에 고르지 않은 언어는 지움 — 저장 실패 뒤 언어를 바꿔 다시 누르거나, 이미 행이 있던 계정
   const del = await supabase
     .from('user_languages')
     .delete()
