@@ -37,7 +37,7 @@ begin
   update public.cards set state = p_state, reps = p_reps, stability = p_stability, due = now() - interval '1 minute';
   set local role authenticated;
   q := public.today_quiz(20) -> 0;
-  if public.extra_quiz(20) <> '[]'::jsonb then raise exception 'extra_quiz should be empty'; end if;
+  if public.extra_quiz(20) -> 0 ->> 'quiz_item_id' <> q ->> 'quiz_item_id' then raise exception 'extra_quiz picks another item'; end if;
   reset role;
   perform public.apply_review('aaaaaaaa-0000-0000-0000-000000000001', jsonb_build_object(
     'card_id', q ->> 'card_id', 'quiz_item_id', q ->> 'quiz_item_id', 'rating', 3, 'judged_by', 'rule',

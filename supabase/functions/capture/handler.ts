@@ -122,6 +122,12 @@ export async function handleCapture(req: Request, auth: Auth, deps: CaptureDeps)
         source_app: input.sourceApp,
       });
     } catch (e) {
+      // 끊긴 요청을 바로 다시 보내면 먼저 온 요청이 그사이 행을 만들었을 수 있다. 사진 경로가 같으므로 지우면 안 된다
+      //   행이 있는지 확인하지 못했을 때도 지우지 않는다 (남는 사진은 계정을 지울 때 함께 지워진다)
+      const made = await deps.findCapture(id);
+      if (made?.user_id === userId) {
+        return json(202, { capture_id: id, status: made.status, duplicate_request: true });
+      }
       if (imagePath) await deps.removeImage(imagePath).catch(() => {});
       throw e;
     }

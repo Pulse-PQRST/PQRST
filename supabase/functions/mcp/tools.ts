@@ -61,7 +61,7 @@ export interface ToolDeps {
   /** 학습 언어에 없으면 A1·자동 레벨로 추가 (analyze의 setLanguage와 같음) */
   ensureLanguage(userId: string, captureId: string, lang: string): Promise<void>;
   reviewDue(lang: string | null, limit: number): Promise<unknown>;
-  analyze: Pick<AnalyzeDeps, "findSaved" | "claude" | "insertCandidates" | "finish" | "autoConfirm">;
+  analyze: Pick<AnalyzeDeps, "findSaved" | "claude" | "insertCandidates" | "finish" | "autoConfirm" | "isOpen">;
   newId(): string;
 }
 

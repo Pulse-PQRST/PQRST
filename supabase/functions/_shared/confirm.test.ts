@@ -9,6 +9,7 @@ import {
   type OwnedMatch,
   parseSelections,
   type Selection,
+  splitRepeats,
 } from "./confirm.ts";
 import {
   acceptedWithReading,
@@ -466,4 +467,21 @@ Deno.test("matchOwnedSenses: other spellings — the expression that has the sam
   const both = [pick("low-key", "은근히"), pick("lowkey", "은근히")];
   const noneOwned = both.map(() => ({ key: "lowkey", owned: [] }));
   assertEquals(ids(matchOwnedSenses(both, noneOwned, new Map())), [[null]]);
+});
+
+Deno.test("splitRepeats: a typed-in word this capture already saved is dropped, the rest stays", () => {
+  const typed = (matched: string | null) => ({
+    ...pick("give up", "포기하다"),
+    candidate_id: null,
+    senses: [{ meaning: "포기하다", matched_sense_id: matched }],
+  });
+  const list = [typed("s1"), typed("s2"), typed(null)] as unknown as Parameters<typeof splitRepeats>[0];
+  const { rest, repeated } = splitRepeats(list, new Set(["s1"]));
+  assertEquals([rest.length, repeated.length], [2, 1]);
+  assertEquals(rest.map((s) => s.senses[0].matched_sense_id), ["s2", null]);
+});
+
+Deno.test("parseSelections: 30 selections in one save are fine", () => {
+  const items = Array.from({ length: 30 }, (_, i) => ({ expression: `word${i}`, senses: [{ meaning: "가" }] }));
+  assertEquals((parseSelections({ items }) as unknown[]).length, 30);
 });

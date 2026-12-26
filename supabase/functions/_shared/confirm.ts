@@ -77,6 +77,7 @@ export interface CaptureInfo {
   lang: string;
   source: string;
   source_app: string | null;
+  reviewed_at?: string | null;
 }
 
 export class ConfirmError extends Error {
@@ -85,7 +86,7 @@ export class ConfirmError extends Error {
   }
 }
 
-const MAX_ITEMS = 20;
+const MAX_ITEMS = 60;
 const MAX_TEXT = 200;
 /** 기본 태그 6개와 내 태그 30개 */
 const MAX_TAGS = 36;
@@ -394,6 +395,22 @@ export function matchOwnedSenses(
   }).filter((sel) => sel.senses.length);
 }
 
+/**
+ * 이 캡처에서 이미 저장한 것을 다시 보낸 부분을 뺀다. 저장은 됐는데 응답을 못 받고 [저장]을 또 누른 경우다.
+ * 빼지 않으면 직접 입력한 뜻이 '또 만난 단어'가 되어 방금 만든 카드에 Again이 기록된다
+ *   savedHere: 이 캡처의 문맥이 붙은 뜻
+ */
+export function splitRepeats(sels: Selection[], savedHere: Set<string>): { rest: Selection[]; repeated: Selection[] } {
+  const rest: Selection[] = [];
+  const repeated: Selection[] = [];
+  for (const sel of sels) {
+    const senses = sel.candidate_id ? sel.senses : sel.senses.filter((s) => !savedHere.has(s.matched_sense_id ?? ""));
+    if (senses.length) rest.push({ ...sel, senses });
+    else repeated.push(sel);
+  }
+  return { rest, repeated };
+}
+
 // --- DB 연결 (service role) ---
 export interface ConfirmSummaryItem {
   expression_id: string;
@@ -420,7 +437,8 @@ export async function confirmCandidates(
   opts: ConfirmOptions,
 ): Promise<{ items: ConfirmSummaryItem[] }> {
   const { data: capture, error: e1 } = await admin.from("captures")
-    .select("id, user_id, lang, source, source_app").eq("id", captureId).eq("user_id", userId).maybeSingle();
+    .select("id, user_id, lang, source, source_app, reviewed_at").eq("id", captureId).eq("user_id", userId)
+    .maybeSingle();
   if (e1) throw e1;
   if (!capture) throw new ConfirmError(404, "capture_not_found");
 
@@ -431,16 +449,23 @@ export async function confirmCandidates(
     .eq("capture_id", captureId).eq("user_id", userId).order("position");
   if (e2) throw e2;
   const candidates = new Map((cands as CandidateRow[]).map((c) => [c.id, c]));
-  for (const id of selections === "default" ? [] : selections.map((s) => s.candidate_id).filter(Boolean)) {
-    if (candidates.get(id!)?.state === "saved") throw new ConfirmError(409, "already_saved");
+  // 검토를 끝낸 글의 저장이 또 오면 앞의 저장이 이미 된 것이다 (응답을 못 받고 다시 누름)
+  const done: Selection[] = [];
+  if (selections !== "default") {
+    const isSaved = (s: Selection) => !!s.candidate_id && candidates.get(s.candidate_id)?.state === "saved";
+    if (!capture.reviewed_at && selections.some(isSaved)) throw new ConfirmError(409, "already_saved");
+    done.push(...selections.filter(isSaved));
+    selections = selections.filter((s) => !isSaved(s));
   }
+  const already = (list: Selection[]): ConfirmSummaryItem[] =>
+    list.map((s) => ({ expression_id: "", expression: formOf(s), outcome: "new", senses: [] }));
 
   const picked = selections === "default"
     ? (cands as CandidateRow[])
       .filter((c) => c.state === "pending" && (!opts.onlyCandidateIds || opts.onlyCandidateIds.includes(c.id)))
       .map(defaultSelection)
     : selections;
-  if (!picked.length) return { items: [] };
+  if (!picked.length) return { items: already(done) };
 
   const { data: matches, error: eOwned } = await admin.rpc("find_owned_senses", {
     p_user_id: userId,
@@ -448,7 +473,18 @@ export async function confirmCandidates(
     p_items: picked.map((s) => ({ text: formOf(s), readings: readingsOf(s, candidates) })),
   });
   if (eOwned) throw eOwned;
-  const sels = matchOwnedSenses(picked, matches as OwnedMatch[], candidates);
+  let sels = matchOwnedSenses(picked, matches as OwnedMatch[], candidates);
+
+  const typed = sels.filter((s) => !s.candidate_id).flatMap((s) => s.senses.map((x) => x.matched_sense_id))
+    .filter(Boolean) as string[];
+  if (typed.length) {
+    const { data: here, error: eHere } = await admin.from("contexts").select("sense_id")
+      .eq("user_id", userId).eq("capture_id", captureId).in("sense_id", typed);
+    if (eHere) throw eHere;
+    const { rest, repeated } = splitRepeats(sels, new Set(here.map((c) => c.sense_id as string)));
+    sels = rest;
+    done.push(...repeated);
+  }
 
   const matched = sels.flatMap((s) => s.senses.map((x) => x.matched_sense_id).filter(Boolean)) as string[];
   const cardsBySense = new Map<string, CardRow & { id: string }>();
@@ -475,5 +511,5 @@ export async function confirmCandidates(
     if (opts.schedule) opts.schedule(task);
     else await task.catch((e) => console.error(JSON.stringify({ fn: "quiz_items", error: String(e) })));
   }
-  return result;
+  return { items: [...result.items, ...already(done)] };
 }

@@ -182,3 +182,67 @@ Deno.test("parseGradeRequest validates ids and clamps answer", () => {
     assert(e instanceof GradeError);
   }
 });
+
+Deno.test("zh: an expression without Han (KTV) is answered as typed; pinyin for Han stays wrong", async () => {
+  const c = (accepted: string[]) => ({ ...ctx("cloze_saved", accepted), lang: "zh" });
+  assertEquals((await judge(c(["KTV"]), req({ answer_text: "ktv" }), null)).is_correct, true);
+  assertEquals((await judge(c(["KTV"]), req({ answer_text: "abc" }), null)).is_correct, false);
+  assertEquals((await judge(c(["学习", "xuéxí"]), req({ answer_text: "xuexi" }), null)).is_correct, false);
+  assertEquals((await judge(c(["学习"]), req({ answer_text: "学习" }), null)).is_correct, true);
+});
+
+/** 지난 복습 한 줄과 지금 세션 날짜를 주는 가짜. 기록된 카드 값을 돌려준다 */
+async function gradeHard(
+  state: number,
+  last: { rating: number; date: string } | null,
+  today = "2026-12-27",
+  rating: 1 | 2 | 3 = 2,
+) {
+  // deno-lint-ignore no-explicit-any
+  let card: any;
+  const admin = {
+    from: (table: string) => {
+      const q = {
+        select: () => q,
+        eq: () => q,
+        order: () => q,
+        limit: () => q,
+        maybeSingle: async () => ({
+          data: table === "quiz_sessions"
+            ? { local_date: today }
+            : last && { rating: last.rating, quiz_sessions: { local_date: last.date } },
+          error: null,
+        }),
+      };
+      return q;
+    },
+    // deno-lint-ignore no-explicit-any
+    rpc: async (_: string, { p_payload: p }: any) => (card = p.card, { data: p.log_id, error: null }),
+  } as unknown as Parameters<typeof applyVerdict>[0];
+  const now = new Date("2026-12-27T03:00:00Z");
+  const base = ctx("flashcard");
+  const c = {
+    ...base,
+    card: {
+      ...base.card,
+      state,
+      stability: state ? 1.2 : 0,
+      difficulty: state ? 6 : 0,
+      reps: state ? 1 : 0,
+      last_review: state ? "2026-12-26T03:00:00Z" : null,
+    },
+  };
+  const r = req({ self_rating: rating, session_id: ID });
+  await applyVerdict(admin, ID, c, r, await judge(c, r, null), now);
+  return { state: card.state, days: (Date.parse(card.due) - now.getTime()) / 86400000 };
+}
+
+Deno.test("Hard on two days in a row leaves the learning steps; the same day or another rating does not", async () => {
+  const again = await gradeHard(1, { rating: 2, date: "2026-12-26" });
+  assertEquals(again.state, 2);
+  assert(again.days >= 2 && again.days <= 3, String(again.days));
+  assertEquals((await gradeHard(1, { rating: 2, date: "2026-12-27" })).state, 1);
+  assertEquals((await gradeHard(1, { rating: 1, date: "2026-12-26" })).state, 1);
+  assertEquals((await gradeHard(1, null)).state, 1);
+  assertEquals((await gradeHard(0, null)).state, 1);
+});

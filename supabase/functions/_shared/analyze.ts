@@ -86,6 +86,8 @@ export interface AnalyzeDeps {
   finish(captureId: string, patch: FinishPatch, run?: string): Promise<void>;
   /** 기본 선택(원문에서 쓰인 뜻)으로 저장 — 재저장(나머지 후보는 버림)·자동 저장(나머지는 검토 탭에) */
   autoConfirm(userId: string, captureId: string, candidateIds: string[], discardOthers: boolean): Promise<void>;
+  /** 아직 검토할 캡처인지. 분석하는 동안 지웠거나 검토를 끝냈으면 false */
+  isOpen(captureId: string): Promise<boolean>;
 }
 
 const ANALYSIS_IMAGE_TYPES = ["image/jpeg", "image/png", "image/webp", "image/gif"];
@@ -274,6 +276,8 @@ export async function storeCandidates(deps: AnalyzeDeps, input: StoreInput): Pro
   const allDuplicate = target.every((id) => inContextMatched(ids.indexOf(id)));
 
   let status: FinishPatch["status"] = "done";
+  // 분석하는 동안 지운 글의 표현이 저장되지 않게. 후보는 남지만 지운 글이라 화면에 나오지 않는다
+  if ((allDuplicate || input.autoSave) && !(await deps.isOpen(input.captureId))) return status;
   if (allDuplicate) {
     await deps.autoConfirm(input.userId, input.captureId, target, true);
     status = "duplicate";
@@ -319,11 +323,19 @@ export function createAnalyzeDeps(admin: SupabaseClient, claude: CallClaude = me
     },
     async findSaved(userId, lang, normKeys) {
       if (!normKeys.length) return [];
-      let q = admin.from("expressions")
-        .select("id, lang, text, norm_key, senses(id, meaning, deleted_at)")
-        .eq("user_id", userId).is("deleted_at", null).in("norm_key", normKeys);
-      if (lang) q = q.eq("lang", lang);
-      const rows = must(await q) as {
+      // 키는 주소에 실린다. 일본어·중국어는 한 글자가 9자로 늘어나서 400개를 한 번에 보내면 주소가 너무 길다
+      const chunks = Array.from(
+        { length: Math.ceil(normKeys.length / 100) },
+        (_, i) => normKeys.slice(i * 100, i * 100 + 100),
+      );
+      const found = await Promise.all(chunks.map(async (keys) => {
+        let q = admin.from("expressions")
+          .select("id, lang, text, norm_key, senses(id, meaning, deleted_at)")
+          .eq("user_id", userId).is("deleted_at", null).in("norm_key", keys);
+        if (lang) q = q.eq("lang", lang);
+        return must(await q);
+      }));
+      const rows = found.flat() as {
         id: string;
         lang: string;
         text: string;
@@ -382,6 +394,12 @@ export function createAnalyzeDeps(admin: SupabaseClient, claude: CallClaude = me
       let q = admin.from("captures").update(patch).eq("id", captureId).eq("status", "analyzing");
       if (run) q = q.eq("analysis_started_at", run);
       must(await q);
+    },
+    async isOpen(captureId) {
+      const c = must(
+        await admin.from("captures").select("reviewed_at, dismissed_at").eq("id", captureId).maybeSingle(),
+      ) as { reviewed_at: string | null; dismissed_at: string | null } | null;
+      return !!c && !c.reviewed_at && !c.dismissed_at;
     },
     async autoConfirm(userId, captureId, candidateIds, discardOthers) {
       await confirmCandidates(admin, userId, captureId, "default", {

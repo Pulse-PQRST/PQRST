@@ -84,14 +84,17 @@ export const quiz = {
 
   result: {
     title: '오늘 학습 끝!',
+    /** 건너뛴 문제가 있어 오늘 목표를 아직 못 채웠을 때 */
+    setTitle: '이번 학습 끝!',
     extraTitle: '추가 학습 끝!',
     stats: (solved: number, written: number) => `오늘 푼 문제 ${solved}개 · 쓴 문장 ${written}개`,
     goalMet: (streak: number) => `오늘 목표 달성! 연속 ${streak}일째`,
-    goalLeft: (goal: number, left: number) =>
-      `오늘 목표(${goal}문제)까지 ${left}문제 남았어요.\n마저 풀어야 연속학습이 이어져요.`,
-    /** 다음 세트 버튼 — 오늘 남은 문제가 있을 때 / 기한 전 카드만 있을 때 */
-    again: '남은 복습 계속하기',
-    extra: '미리 복습하기',
+    goalLeft: (left: number) => `오늘 ${left}문제 남았어요.\n마저 풀어야 연속학습이 이어져요.`,
+    /** 오늘 풀 카드가 없는 날, 추가 학습에서 아직 끝낸 카드가 없을 때 */
+    goalOneMore: '한 문제만 끝내면 연속학습이 이어져요.',
+    /** 다음 세트 버튼 — 오늘 남은 문제가 있을 때 / 없을 때 */
+    again: '이어서 학습',
+    extra: '추가 학습하기',
     home: '홈으로',
     /** 답은 저장됐는데 세션을 닫지 못해 오늘 목표와 연속 학습이 반영되지 않았을 때 */
     unsaved: '오늘 학습을 마무리하지 못했어요.\n인터넷 연결을 확인하고 다시 저장해 주세요.',

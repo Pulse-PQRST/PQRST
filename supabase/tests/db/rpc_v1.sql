@@ -145,9 +145,10 @@ select pg_temp.check('user B matching A''s sense id → new for B, A untouched',
 set local role authenticated;
 select pg_temp.act_as('aaaaaaaa-0000-0000-0000-000000000001');
 select public.today_quiz(20) as q \gset
-select pg_temp.check('today_quiz: only due cards (resaved card is in 10 min) → 1 item, flashcard for New',
-  jsonb_array_length(:'q'::jsonb) = 1 and (:'q'::jsonb -> 0 ->> 'type') = 'flashcard'
-  and (:'q'::jsonb -> 0 ->> 'meaning') = '백지로 남다' and (:'q'::jsonb -> 0 ->> 'expression') = 'quedarse en blanco');
+select pg_temp.check('today_quiz: new card and the card resaved today, flashcard for New',
+  jsonb_array_length(:'q'::jsonb) = 2 and exists (
+    select 1 from jsonb_array_elements(:'q'::jsonb) x
+     where x ->> 'type' = 'flashcard' and x ->> 'meaning' = '백지로 남다' and x ->> 'expression' = 'quedarse en blanco'));
 reset role;
 update cards set due = now() - interval '1 minute' where id = :'card1';
 set local role authenticated;

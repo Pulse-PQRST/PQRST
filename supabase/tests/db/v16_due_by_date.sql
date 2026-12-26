@@ -48,12 +48,12 @@ grant execute on function pg_temp.names(jsonb) to authenticated;
 
 set local role authenticated;
 select pg_temp.act_as('aaaaaaaa-0000-0000-0000-000000000001');
-select pg_temp.check('today_quiz: new and review cards by date, learning steps by time',
-  pg_temp.names(public.today_quiz(50)) = 'new-today,relearning-now,review-today');
-select pg_temp.check('extra_quiz: exactly the rest',
-  pg_temp.names(public.extra_quiz(50)) = 'learning-later,new-tomorrow,review-tomorrow');
+select pg_temp.check('today_quiz: every card due today, by date',
+  pg_temp.names(public.today_quiz(50)) = 'learning-later,new-today,relearning-now,review-today');
+select pg_temp.check('extra_quiz: due cards and the cards not due yet',
+  pg_temp.names(public.extra_quiz(50)) = 'learning-later,new-today,new-tomorrow,relearning-now,review-today,review-tomorrow');
 select pg_temp.check('review_due: same cards as today_quiz',
-  pg_temp.names(public.review_due() -> 'items') = 'new-today,relearning-now,review-today' and (public.review_due() ->> 'due_total')::int = 3);
+  pg_temp.names(public.review_due() -> 'items') = 'learning-later,new-today,relearning-now,review-today' and (public.review_due() ->> 'due_total')::int = 4);
 reset role;
 update public.profiles set timezone = 'Nowhere/Bad' where id = 'aaaaaaaa-0000-0000-0000-000000000001';
 set local role authenticated;
@@ -86,13 +86,14 @@ select pg_temp.review(1, null, null, 3);
 select pg_temp.check('a new number, or none (old app), is recorded each time', (select count(*) = 4 from public.review_logs));
 
 -- ---------------- 목표와 streak ----------------
--- 오늘 카드 3장 중 1장만 풀었다
+-- 오늘 카드 4장 중 1장만 풀었다
 set local role authenticated;
 select pg_temp.check('goal: a review card due later today still counts as left',
   (public.complete_quiz_session('5e550000-0000-0000-0000-000000000001') ->> 'goal_met')::boolean = false);
 reset role;
 select pg_temp.review(3, null, null, 3);
 select pg_temp.review(5, null, null, 3);
+select pg_temp.review(4, null, null, 3);
 update public.profiles set streak_days = 7, last_study_date = (now() at time zone 'UTC')::date + 1 where id = 'aaaaaaaa-0000-0000-0000-000000000001';
 set local role authenticated;
 select public.complete_quiz_session('5e550000-0000-0000-0000-000000000001') as done \gset

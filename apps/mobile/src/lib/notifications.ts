@@ -13,7 +13,7 @@ import { AppState } from 'react-native';
 import { logEvent } from './events';
 import { DAYS_AHEAD, planNotifications } from './notify-plan';
 import { type NotificationSettings, useProfile } from './profile';
-import { localDate } from './quiz';
+import { fetchTodayStatus, localDate } from './quiz';
 import { supabase } from './supabase';
 
 Notifications.setNotificationHandler({
@@ -27,26 +27,27 @@ Notifications.setNotificationHandler({
 
 const STUDY_LOOKBACK_DAYS = 14;
 
-async function upcomingExpressions(): Promise<string[]> {
+/** 지금 언어의 기한이 가까운 표현들과 가장 이른 기한 */
+async function upcoming(lang: string): Promise<{ expressions: string[]; nextDue: Date | null }> {
   const { data, error } = await supabase
     .from('cards')
-    .select('due, senses!inner(deleted_at, expressions!inner(text, base_form, deleted_at))')
+    .select('due, senses!inner(deleted_at, expressions!inner(text, base_form, deleted_at, lang))')
+    .is('senses.deleted_at', null)
+    .is('senses.expressions.deleted_at', null)
+    .eq('senses.expressions.lang', lang)
     .order('due')
     .limit(DAYS_AHEAD * 6);
   if (error) throw error;
   const rows = (data ?? []) as unknown as {
-    senses: {
-      deleted_at: string | null;
-      expressions: { text: string; base_form: string | null; deleted_at: string | null };
-    };
+    due: string;
+    senses: { expressions: { text: string; base_form: string | null } };
   }[];
   const seen = new Set<string>();
   for (const r of rows) {
-    if (r.senses?.deleted_at || r.senses?.expressions?.deleted_at) continue;
     const e = r.senses.expressions.base_form ?? r.senses.expressions.text;
     if (e) seen.add(e);
   }
-  return [...seen];
+  return { expressions: [...seen], nextDue: rows.length ? new Date(rows[0].due) : null };
 }
 
 /** 최근 14일, 날마다 첫 퀴즈 시작 시각 (분, 기기 시계) — 기준 알림 계산용 */
@@ -66,22 +67,6 @@ export async function recentStudyStarts(): Promise<number[]> {
     if (!first.has(key)) first.set(key, d.getHours() * 60 + d.getMinutes());
   }
   return [...first.values()];
-}
-
-/** 지금 언어에서 오늘 풀 카드 수 (새 카드와 복습은 날짜로, 학습 단계는 시각으로. 밀린 복습 30장 이상이면 학습한 날에도 한 번) — today_quiz와 같은 범위, 지운 뜻·표현은 빼고 */
-async function dueCount(lang: string | null): Promise<number> {
-  if (!lang) return 0;
-  const now = new Date();
-  const tomorrow = new Date(now.getFullYear(), now.getMonth(), now.getDate() + 1);
-  const { count, error } = await supabase
-    .from('cards')
-    .select('id, senses!inner(deleted_at, expressions!inner(deleted_at, lang))', { count: 'exact', head: true })
-    .or(`due.lte.${now.toISOString()},and(state.in.(0,2),due.lt.${tomorrow.toISOString()})`)
-    .is('senses.deleted_at', null)
-    .is('senses.expressions.deleted_at', null)
-    .eq('senses.expressions.lang', lang);
-  if (error) throw error;
-  return count ?? 0;
 }
 
 // 다시 예약이 겹치지 않게 (권한 창이 떴다 닫히며 앱이 다시 active가 되거나, 설정을 연달아 바꿀 때)
@@ -116,10 +101,10 @@ export async function reschedule(p: {
   if (!perm.granted || stale()) return 0;
 
   const studiedToday = p.lastStudyDate === localDate();
-  const [dailyStarts, due, expressions] = await Promise.all([
+  const [dailyStarts, due, { expressions, nextDue }] = await Promise.all([
     recentStudyStarts(),
-    studiedToday ? dueCount(p.targetLang) : Promise.resolve(0),
-    upcomingExpressions(),
+    p.targetLang ? fetchTodayStatus(50).then((s) => s.overdue) : 0,
+    p.targetLang ? upcoming(p.targetLang) : { expressions: [], nextDue: null },
   ]);
   const plan = planNotifications({
     now: new Date(),
@@ -129,6 +114,7 @@ export async function reschedule(p: {
     streakAtRisk: p.lastStudyDate === yesterday(),
     streak: p.streak,
     dueCount: due,
+    nextDue,
     expressions,
   });
   if (stale()) return 0;

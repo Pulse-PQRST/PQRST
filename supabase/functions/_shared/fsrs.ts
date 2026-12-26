@@ -6,6 +6,8 @@ export { Rating };
 export type Grade = Rating.Again | Rating.Hard | Rating.Good | Rating.Easy;
 
 const scheduler = fsrs(generatorParameters({ enable_fuzz: false, enable_short_term: true }));
+/** 학습 단계(몇 분 뒤 다시 보기) 없이 날짜로만 잡는 계산 */
+const longTerm = fsrs(generatorParameters({ enable_fuzz: false, enable_short_term: false }));
 
 export interface CardRow {
   id?: string;
@@ -58,8 +60,10 @@ export function review(
   row: CardRow,
   grade: Grade,
   now = new Date(),
+  /** 앞선 날에 이어 또 '어려움' → 학습 단계를 끝내고 며칠 뒤에 낸다. 안 그러면 '어려움'만 누르는 카드는 매일 나온다 */
+  graduate = false,
 ): { card: CardUpdate; log: Record<string, unknown> } {
-  const result = scheduler.next(toCard(row), now, grade);
+  const result = (graduate ? longTerm : scheduler).next(toCard(row), now, grade);
   const log: ReviewLog = result.log;
   return {
     card: toRow(result.card),

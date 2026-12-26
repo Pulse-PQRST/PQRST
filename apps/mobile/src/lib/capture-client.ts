@@ -77,15 +77,8 @@ export function sendCaptureText(
  * 확장 메모리 한도 때문에 원본은 메모리에 올리지 않고 파일 URI로만 다룬다. 줄인 JPEG(보통 수백 KB)만 base64로 받는다.
  */
 export async function prepareImage(uri: string): Promise<{ uri: string; base64: string | null }> {
-  const original = await ImageManipulator.manipulate(uri).renderAsync();
-  const { width, height } = original;
-  const scale = Math.min(1, IMAGE_MAX_SIDE / Math.max(width, height));
-  const ref =
-    scale < 1
-      ? await ImageManipulator.manipulate(uri)
-          .resize(width >= height ? { width: Math.round(width * scale) } : { height: Math.round(height * scale) })
-          .renderAsync()
-      : original;
+  // 읽을 때부터 줄인다. 카메라 사진(4,800만 화소)을 그대로 펼치면 200MB 가까이 써서 확장이 꺼진다
+  const ref = await ImageManipulator.manipulate(uri, { maxWidth: IMAGE_MAX_SIDE, maxHeight: IMAGE_MAX_SIDE }).renderAsync();
   const saved = await ref.saveAsync({ format: SaveFormat.JPEG, compress: 0.7, base64: Platform.OS !== 'web' });
   return { uri: saved.uri, base64: saved.base64 ?? null };
 }

@@ -69,7 +69,7 @@ select pg_temp.check('resaved sentence uses the extracted form',
   public.sentence_form('dddddddd-0000-0000-0000-000000000001', 'Staying up late makes me tired.') = 'staying up late');
 select pg_temp.check('only flashcards carry it', pg_temp.form_of('stay up late') is null
   and exists (select 1 from jsonb_array_elements(public.today_quiz(50)) x where x ->> 'type' = 'cloze_saved' and x ? 'form'));
-select pg_temp.check('extra_quiz too', public.extra_quiz(50) -> 0 ->> 'form' = 'gives up');
+select pg_temp.check('extra_quiz too', exists (select 1 from jsonb_array_elements(public.extra_quiz(50)) x where x ->> 'form' = 'gives up'));
 select pg_temp.act_as('bbbbbbbb-0000-0000-0000-000000000002');
 select pg_temp.check('nothing for the other user', public.sentence_form('dddddddd-0000-0000-0000-000000000001', 'I stayed up late.') is null);
 reset role;

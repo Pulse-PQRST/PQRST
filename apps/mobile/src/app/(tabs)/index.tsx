@@ -1,7 +1,7 @@
 // 홈 (Figma F0 '홈') — 로고 + 학습 언어 칩 · streak 카드 · 오늘의 퀴즈 카드(학습 시작 / 검토할 표현)
 //   · 앱에서 바로 저장(입력창 + 사진) · 최근 저장
 //   입력창: Figma는 F4 '궁금한 표현 바로 물어보기'지만 F4는 범위 밖이라 같은 자리에서 '앱 안에서 추가'(/capture)
-//   학습 시작: 검토할 표현이 남았으면 먼저 안내(설정 '학습 전 검토 안내', 기본 켬). 오늘 문제가 없으면 '추가 학습하기'(기한 전 카드)
+//   학습 시작: 검토할 표현이 남았으면 먼저 안내(설정 '학습 전 검토 안내', 기본 켬). 오늘 몇 문제 풀었으면 '이어서 학습', 남은 문제가 없으면 '추가 학습하기'
 import { Image } from 'expo-image';
 import * as ImagePicker from 'expo-image-picker';
 import { router, useFocusEffect } from 'expo-router';
@@ -42,18 +42,12 @@ import { dueLabel, fetchRecent, type LibraryExpression, meaningsLine, RECENT_LIM
 import { useLevelNotice } from '@/lib/level-notice';
 import { usePrefs } from '@/lib/prefs';
 import { languageOf, learningLangs, useProfile } from '@/lib/profile';
-import { fetchTodayQuiz, localDate } from '@/lib/quiz';
+import { fetchTodayStatus, localDate, type TodayStatus } from '@/lib/quiz';
 import { SaveGuide } from '@/components/SaveGuide';
 import { ask } from '@/lib/ask';
 import { inboxState } from '@/lib/review';
 import { currentStreak } from '@/lib/streak';
 import { supabase } from '@/lib/supabase';
-
-interface QuizCount {
-  total: number;
-  review: number;
-  fresh: number;
-}
 
 export default function Home() {
   const c = useColors();
@@ -61,7 +55,7 @@ export default function Home() {
   const { profile, refresh: refreshProfile, update } = useProfile();
   const { prefs } = usePrefs();
   const { attentionCount, captures, refresh: refreshInbox } = useInbox();
-  const [quiz, setQuiz] = useState<QuizCount | null>(null);
+  const [quiz, setQuiz] = useState<TodayStatus | null>(null);
   const [recent, setRecent] = useState<LibraryExpression[] | null>(null);
   const [langSheet, setLangSheet] = useState(false);
   const [guideSheet, setGuideSheet] = useState(false);
@@ -74,11 +68,8 @@ export default function Home() {
   const load = useCallback(() => {
     refreshProfile();
     refreshInbox();
-    fetchTodayQuiz(prefs.quizSize)
-      .then((items) => {
-        const fresh = items.filter((i) => i.card_state === 0).length;
-        setQuiz({ total: items.length, fresh, review: items.length - fresh });
-      })
+    fetchTodayStatus(prefs.quizSize)
+      .then(setQuiz)
       .catch(() => setQuiz(null));
     if (profile.target_lang)
       fetchRecent(profile.target_lang)
@@ -159,11 +150,11 @@ export default function Home() {
                   <Skeleton width={150} height={14} />
                 </View>
               </View>
-            ) : quiz.total ? (
+            ) : quiz.remaining ? (
               <>
-                <T style={styles.bigNumber}>{t.common.questions(quiz.total)}</T>
+                <T style={styles.bigNumber}>{quiz.done ? t.home.quiz.left(quiz.remaining) : t.common.questions(quiz.remaining)}</T>
                 <T v="text" style={{ color: c.sub }}>
-                  {t.home.quiz.breakdown(quiz.review, quiz.fresh)}
+                  {t.home.quiz.breakdown(quiz.remaining - quiz.fresh, quiz.fresh)}
                 </T>
               </>
             ) : firstTime ? (
@@ -180,7 +171,7 @@ export default function Home() {
             ) : (
               <>
                 <T v="title" style={styles.quizEmptyTitle}>
-                  {studiedToday ? t.home.quiz.doneTitle : t.home.quiz.restTitle}
+                  {(quiz.goal_met ?? studiedToday) ? t.home.quiz.doneTitle : t.home.quiz.restTitle}
                 </T>
                 <T v="text" style={{ color: c.sub }}>
                   {t.home.quiz.emptyCaption}
@@ -189,16 +180,16 @@ export default function Home() {
             )}
           </View>
           <View style={{ gap: 8, marginTop: 16 }}>
-            {quiz && !quiz.total && recent !== null && recent.length > 0 ? (
-              // 오늘 복습할 카드가 없어도 기한 전 카드로 더 풀 수 있게 (Anki 맞춤 공부처럼)
+            {quiz && !quiz.remaining && recent !== null && recent.length > 0 ? (
+              // 오늘 남은 문제가 없어도 더 풀 수 있게 (Anki 맞춤 공부처럼)
               <Button
                 title={t.home.quiz.extra}
                 onPress={() => router.push({ pathname: '/quiz', params: { mode: 'extra' } })}
               />
-            ) : firstTime && quiz && !quiz.total ? (
+            ) : firstTime && quiz && !quiz.remaining ? (
               <Button title={t.decks.open} onPress={() => router.push('/decks')} />
             ) : (
-              <Button title={t.home.quiz.start} disabled={!quiz?.total} onPress={startQuiz} />
+              <Button title={quiz?.done ? t.home.quiz.resume : t.home.quiz.start} disabled={!quiz?.remaining} onPress={startQuiz} />
             )}
             <Button
               title={attentionCount ? t.home.quiz.reviewWithCount(attentionCount) : t.home.quiz.review}
