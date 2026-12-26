@@ -221,7 +221,7 @@
 
 **install_events**: `id(bigint), install_id, user_id, name, props jsonb, client_ts, created_at`. 계정이 생기기 전(온보딩) 로그다. `install_id`는 앱이 설치마다 만든 임의의 값이고, 계정이 생기면 `user_id`가 채워진다. service_role만 읽고, 쓰기는 `log_install_events` RPC로만 한다.
 
-**feedback**: `id(bigint), user_id, body, platform, app_version, created_at`. 설정의 '의견 보내기'다. 1000자까지. 앱은 쓰기만 하고 읽지 못한다. 관리자 웹 화면은 아직 없어서 Supabase 대시보드에서 본다. 계정을 지우면 같이 지워진다.
+**feedback**: `id(bigint), user_id, body, platform, app_version, created_at`. 설정의 '의견 보내기'다. 1000자까지. 앱은 쓰기만 하고 읽지 못한다. 관리자 웹 `/feedback`에서 본다. 계정을 지우면 같이 지워진다.
 
 **계정 삭제**: `/delete-account`가 `captures` 버킷의 이미지를 먼저 지우고 `auth.users`를 지운다. 나머지 표는 `on delete cascade`로 같이 지워지고, `llm_calls`만 `user_id`가 비워진 채 남는다. 사용자 데이터를 담는 표를 새로 만들면 `auth.users`에 cascade로 잇는다.
 
@@ -360,16 +360,20 @@ RPC는 `user_id`를 인자로 받지 않고 부모 행에서 꺼내 쓴다. 앱�
 
 관리자 웹 쿼리는 이름을 문자열로 쓰고 타입 생성이 없다. 그래서 아래를 바꾸면 관리자 웹 빌드는 통과하고 화면을 열 때 깨진다. 아래 테이블과 view의 컬럼을 지우거나 이름을 바꾸는 마이그레이션은 관리자 레포를 먼저 고친 뒤 반영한다. 마이그레이션 SQL은 이 레포에만 둔다.
 
+12/25에 관리자 웹을 다시 만들면서 `admin` view는 읽지 않게 됐다. 원본 테이블을 읽어 웹에서 계산한다. 열 목록은 관리자 레포 `src/lib/data.ts`에 모여 있다.
+
 | 종류 | 이름 | 쓰는 화면 |
 | --- | --- | --- |
-| `admin` view | 위 표의 view 전부 (`user_activity_days`, 아직 화면이 없는 `installs`, `install_funnel`, `retention_weekly` 제외) | 오늘 요약, 지표, 사용자, 비용, 설정 |
-| public 테이블 (secret 키) | `captures`, `candidates`, `contexts` → `senses`(meaning, cefr_level, grammar, reading) → `expressions`(text, base_form), `llm_calls` | 캡처 목록, 상세 |
-| public 테이블 (secret 키) | `events` (`name = 'app_opened'`, `props->>platform`) | 오늘 요약 '플랫폼별' |
-| public 테이블 (secret 키) | `app_settings` (`usd_krw`, `llm_daily_budget_usd`, 통계 제외, `adaptive_level`) | 비용, 설정 |
-| public 테이블 (secret 키) | `llm_prices` (읽기만) | 비용 가격표 |
-| Storage | `captures` 버킷 (signed URL 5분) | 캡처 상세 이미지 |
+| public 테이블 (secret 키) | `profiles`, `user_languages`, `events`, `contexts`, `senses`, `expressions`, `cards`, `review_logs` → `quiz_items`(type) | 가설, 사용자 |
+| public 테이블 (secret 키) | `captures`, `candidates` | 로그, 사용자 |
+| public 테이블 (secret 키) | `install_events`. `props.step`은 앱 `OnboardingFlow`의 단계 이름이다. 단계를 바꾸면 관리자 웹도 고친다 | 온보딩 |
+| public 테이블 (secret 키) | `feedback` | 의견 |
+| public 테이블 (secret 키) | `llm_calls` | 비용, 로그 |
+| public 테이블 (secret 키) | `app_settings` (`usd_krw`, `llm_daily_budget_usd`, 통계 제외, `adaptive_level`, 관리자 웹만 쓰는 `admin_test_config`, `admin_user_labels`) | 설정, 가설 |
+| Auth | 사용자 목록(이메일, `app_metadata`) | 사용자 |
+| Storage | `captures` 버킷 (signed URL 5분) | 로그 상세 이미지 |
 
-- `admin` 스키마는 클라우드 대시보드 Exposed schemas에 들어 있어야 한다. 로컬은 `supabase/config` 설정으로 된다.
+- `admin` view를 SQL이 아니라 API로 읽으려면 `admin` 스키마가 클라우드 대시보드 Exposed schemas에 들어 있어야 한다. 로컬은 `supabase/config` 설정으로 된다.
 
 ---
 

@@ -3,6 +3,7 @@
   "build": {
     "preview": {
       "distribution": "internal",
+      "autoIncrement": true,
       "env": { "APP_VARIANT": "preview" },
       "android": { "buildType": "apk" }
     },
