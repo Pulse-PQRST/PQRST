@@ -11,7 +11,7 @@ Claude(claude.ai, 데스크톱, 모바일, Claude Code)에서 PQRST를 쓸 수 �
 | --- | --- | --- |
 | MCP 서버 | `supabase/functions/mcp` | Streamable HTTP. 요청마다 새 서버를 만든다(Edge Function은 상태가 없다). URL은 `https://<ref>.supabase.co/functions/v1/mcp` |
 | 로그인 서버 | Supabase Auth OAuth 2.1 서버(베타) | Authorization Code + PKCE, 동적 클라이언트 등록(DCR), 토큰 발급과 갱신 |
-| 동의 페이지 | `apps/oauth-consent` | 정적 페이지. 이메일·비밀번호로 로그인한 뒤 허용이나 거절을 누른다. Vercel 등에 따로 배포한다. |
+| 동의 페이지 | `apps/oauth-consent` | 정적 페이지. 이메일·비밀번호로 로그인한 뒤 허용이나 거절을 누른다. 요청한 쪽이 적은 이름은 믿지 않고 받는 주소로 Claude인지 판단한다(`public/client.js`). 로그인은 남기지 않는다. Vercel 등에 따로 배포한다. |
 | 복습 조회 | `review_due(lang, limit)` RPC | `docs/schema.md` §4 |
 
 ## 인증 흐름

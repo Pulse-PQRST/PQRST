@@ -1,7 +1,10 @@
 // OAuth 동의 페이지 (Supabase Auth OAuth 2.1 서버의 authorization path = /oauth/consent)
 //   Supabase가 ?authorization_id=… 로 보낸다 → 로그인(이메일·비밀번호) → 허용/거절 → Supabase가 준 redirect_url로 이동
 //   설정은 config.js (build.mjs가 환경변수로 만든다 — 공개 값만: 프로젝트 URL, publishable 키)
-import { createClient } from "https://esm.sh/@supabase/supabase-js@2";
+//   supabase-js는 vendor/에 받아 둔 고정 버전을 쓴다 (비밀번호를 받는 페이지라 외부 스크립트를 부르지 않는다)
+import { describeClient } from "./client.js";
+
+const { createClient } = window.supabase;
 
 const $ = (id) => document.getElementById(id);
 const cfg = window.PQRST_CONFIG ?? {};
@@ -12,6 +15,7 @@ function show(id) {
   $("status").hidden = true;
 }
 function fail(msg) {
+  $("status").hidden = true;
   $("error").textContent = msg;
   $("error").hidden = false;
 }
@@ -24,7 +28,13 @@ if (!cfg.supabaseUrl || !cfg.publishableKey) {
 } else if (!authorizationId) {
   $("status").textContent = "잘못된 주소예요. Claude에서 연결을 다시 시작하세요.";
 } else {
-  const supabase = createClient(cfg.supabaseUrl, cfg.publishableKey);
+  // 로그인은 이 화면을 닫으면 사라진다. 공용 PC의 다음 사람이 계정을 쓰지 못하게. 전에 남긴 로그인도 지운다
+  try {
+    for (const k of Object.keys(localStorage)) if (/^sb-.*-auth-token/.test(k)) localStorage.removeItem(k);
+  } catch { /* 저장소를 막아 둔 브라우저 */ }
+  const supabase = createClient(cfg.supabaseUrl, cfg.publishableKey, {
+    auth: { persistSession: false, autoRefreshToken: false, detectSessionInUrl: false },
+  });
 
   async function load() {
     $("error").hidden = true;
@@ -36,7 +46,11 @@ if (!cfg.supabaseUrl || !cfg.publishableKey) {
     // 이미 허용한 클라이언트면 바로 돌아감
     if (!data.authorization_id && data.redirect_url) return location.assign(data.redirect_url);
 
-    $("client").textContent = data.client?.name || data.client?.client_name || "Claude";
+    const who = describeClient(data.redirect_uri, data.client?.name);
+    $("who").textContent = who.title;
+    $("warning").textContent = who.warning ?? "";
+    $("warning").hidden = !who.warning;
+    $("target").textContent = who.target;
     $("email").textContent = user.email ?? "";
     show("consent");
   }
@@ -50,7 +64,13 @@ if (!cfg.supabaseUrl || !cfg.publishableKey) {
       password: String(form.get("password")),
     });
     busy(false);
-    if (error) return fail("이메일이나 비밀번호가 맞지 않아요.");
+    if (error) {
+      return fail(
+        error.code === "invalid_credentials"
+          ? "이메일이나 비밀번호가 맞지 않아요."
+          : "로그인하지 못했어요. 인터넷 연결을 확인하고 잠시 뒤 다시 시도하세요.",
+      );
+    }
     await load();
   });
 
@@ -69,7 +89,7 @@ if (!cfg.supabaseUrl || !cfg.publishableKey) {
   $("deny").addEventListener("click", () => decide(false));
   $("switch").addEventListener("click", async (ev) => {
     ev.preventDefault();
-    await supabase.auth.signOut();
+    await supabase.auth.signOut({ scope: "local" });
     show("login");
   });
 

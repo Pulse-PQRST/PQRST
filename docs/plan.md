@@ -161,7 +161,7 @@ F 번호는 Notion User Flow를 묶은 순서라 사용 순서와 다르다. Fig
 | `link-email` | 익명 계정에 이메일·비밀번호를 붙인다(백업). 확인 메일 없이 바로 붙인다. |
 | `delete-account` | 로그인한 사람의 계정, 기록, 이미지를 모두 지운다. 비용 기록(`llm_calls`)만 `user_id`를 비운 채 남는다. |
 
-- 모든 LLM 호출은 `_shared/llm.ts` 한 곳을 거친다. `llm_calls`에 토큰과 비용을 기록하고, 하루 예산 상한(`app_settings.llm_daily_budget_usd`, 기본 $1)을 넘으면 호출하지 않는다.
+- 모든 LLM 호출은 `_shared/llm.ts` 한 곳을 거친다. `llm_calls`에 토큰과 비용을 기록하고, 하루 예산 상한(`app_settings.llm_daily_budget_usd`, 기본 $1)이나 한 사람 하루 상한(`llm_user_daily_budget_usd`, 기본 $0.2)을 넘으면 호출하지 않는다. `app_metadata.role`이 `admin`·`dev`인 계정은 한 사람 상한을 받지 않는다.
 - FSRS는 서버가 계산한다(ts-fsrs 5.4 고정). 앱은 카드와 채점 기록을 직접 쓸 수 없다.
 - 쓰기 규칙: 읽기는 RLS로 막는다. 쓰기는 Edge Function(service_role)과 security definer RPC가 한다. 앱이 직접 쓰는 것은 칸 단위로만 허용한다(`schema.md` §5).
 - 인증
