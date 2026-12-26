@@ -132,7 +132,7 @@ APP_VARIANT=<이름> npx expo run:ios --device <UDID> --configuration Release   
 - 무료 계정 프로비저닝 프로필은 7일마다 만료된다. 그때 다시 설치한다.
 - 빌드 중 키체인 암호 창이 계속 뜨면 `security set-key-partition-list -S apple-tool:,apple:,codesign: -s ~/Library/Keychains/login.keychain-db`를 실행하고 Mac 로그인 암호를 넣는다.
 
-팀 밖 사람에게는 TestFlight로 배포한다. `eas.json`의 `production` 프로필을 쓰고, 준비할 것은 `docs/plan.md` §9에 있다. App Store에는 아직 올리지 않는다.
+iPhone 배포는 TestFlight로 한다. 팀원은 내부 테스트로 먼저 시작하고, 팀 밖 사람은 외부 테스트로 받는다. `eas.json`의 `production` 프로필을 쓰고, 준비할 것은 `docs/plan.md` §9에 있다. App Store에는 아직 올리지 않는다.
 
 ## Android 설치·빌드
 
