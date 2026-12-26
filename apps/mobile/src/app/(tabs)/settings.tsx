@@ -5,6 +5,7 @@
 //   계정: 익명 계정에 이메일을 연결하면 같은 기록이 이메일 계정으로 백업된다. 시트 맨 아래에 계정 삭제(확인 창 한 번)
 import Constants from 'expo-constants';
 import * as Notifications from 'expo-notifications';
+import * as WebBrowser from 'expo-web-browser';
 import { type ReactNode, useEffect, useState } from 'react';
 import { AppState, Linking, Platform, Pressable, ScrollView, StyleSheet, View } from 'react-native';
 
@@ -19,6 +20,7 @@ import { t } from '@/i18n';
 import { deleteAccount } from '@/lib/account';
 import { ask, tell } from '@/lib/ask';
 import { logEvent, logSettingChanged } from '@/lib/events';
+import { PRIVACY_URL } from '@/lib/legal';
 import { requestPermission } from '@/lib/notifications';
 import { usePrefs } from '@/lib/prefs';
 import {
@@ -234,6 +236,7 @@ export default function Settings() {
 
         <Group title={t.settings.groups.app}>
           <Row title={t.settings.appLang.title} sub={t.settings.appLang.current} onPress={() => setSheet('appLang')} />
+          {PRIVACY_URL && <Row title={t.consent.policy} onPress={() => WebBrowser.openBrowserAsync(PRIVACY_URL!)} />}
           <Row title={t.settings.feedback.title} sub={t.settings.feedback.sub} onPress={() => setSheet('feedback')} last />
         </Group>
 

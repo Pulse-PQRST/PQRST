@@ -36,6 +36,8 @@ export interface Profile {
   onboarded_at: string | null;
   /** 검토할 표현이 남았는데 '학습 시작'을 누르면 먼저 안내 */
   review_reminder: boolean;
+  /** 외부 AI로 보내는 것에 동의한 시각. null이면 동의 화면(app/ai-consent)을 먼저 보인다 */
+  ai_consent_at: string | null;
 }
 
 export interface UserLanguage {
@@ -69,7 +71,7 @@ const Ctx = createContext<{
 });
 
 const COLUMNS =
-  'id, native_lang, target_lang, level, auto_save, quiz_size, hide_easy, notification_settings, timezone, streak_days, freeze_available, last_study_date, onboarded_at, review_reminder';
+  'id, native_lang, target_lang, level, auto_save, quiz_size, hide_easy, notification_settings, timezone, streak_days, freeze_available, last_study_date, onboarded_at, review_reminder, ai_consent_at';
 const LANG_COLUMNS = 'lang, level, level_auto, level_changed_at, position';
 
 /** DB에 예전 모양(auto_time·times·nudge_time, quiet null)이 남아 있어도 지금 모양으로 읽는다 */

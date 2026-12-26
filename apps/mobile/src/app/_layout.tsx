@@ -57,7 +57,7 @@ function Gate() {
   );
 }
 
-// 온보딩(F0) 전에는 온보딩만, 끝나면 탭(홈·저장 목록·설정) + 탭 밖 화면
+// 온보딩(F0) 전에는 온보딩만, AI 전송에 동의하기 전에는 동의 화면만, 끝나면 탭(홈·저장 목록·설정) + 탭 밖 화면
 //   검토 목록(F5 5-1)·표현 고르기(5-2)·퀴즈(F6)·표현 상세(9-3)·편집(9-4). 화면 위 막대는 각 화면의 TopBar
 function AppStack() {
   const { state, refresh } = useProfileState();
@@ -70,11 +70,12 @@ function AppStack() {
   if (state.status === 'error') return <ErrorView message={state.message} onRetry={refresh} />;
 
   const onboarded = !!state.profile.onboarded_at && !!state.profile.target_lang;
+  const ready = onboarded && !!state.profile.ai_consent_at;
   return (
     <InboxProvider>
-      {onboarded && <OnboardedEffects />}
+      {ready && <OnboardedEffects />}
       <Stack screenOptions={{ headerShown: false }}>
-        <Stack.Protected guard={onboarded}>
+        <Stack.Protected guard={ready}>
           <Stack.Screen name="(tabs)" />
           <Stack.Screen name="review" />
           <Stack.Screen name="capture/[id]" />
@@ -86,6 +87,9 @@ function AppStack() {
           {/* Android 공유 받기. iOS는 공유 확장(targets/share)이 따로 있다 */}
           <Stack.Screen name="share" options={{ presentation: 'modal', gestureEnabled: false }} />
         </Stack.Protected>
+        <Stack.Protected guard={onboarded && !ready}>
+          <Stack.Screen name="ai-consent" />
+        </Stack.Protected>
         <Stack.Protected guard={!onboarded}>
           <Stack.Screen name="onboarding" />
         </Stack.Protected>
@@ -94,7 +98,7 @@ function AppStack() {
   );
 }
 
-/** 온보딩 뒤에만: 복습 알림 예약(F8), 앱 열림 이벤트(H1), 옛 기기 설정 → DB 한 번, 기기 시간대 → profiles.timezone,
+/** 온보딩과 동의 뒤에만: 복습 알림 예약(F8), 앱 열림 이벤트(H1), 옛 기기 설정 → DB 한 번, 기기 시간대 → profiles.timezone,
  *  Android 공유 받기 → /share */
 function OnboardedEffects() {
   useNotificationSync();
@@ -116,12 +120,15 @@ function useTimezoneSync() {
 
 /** 앱이 열리거나 앞으로 올 때마다 공유 확장용 token·이벤트 동기화 (F1) */
 function ShareBridge({ userId }: { userId: string }) {
+  const { state } = useProfileState();
+  const consented = state.status === 'ready' ? !!state.profile.ai_consent_at : null;
   useEffect(() => {
-    const run = () => syncShareBridge(userId).catch((e) => console.warn('share bridge', e));
+    if (consented === null) return; // 아직 모름 (불러오는 중, 연결 안 됨)
+    const run = () => syncShareBridge(userId, consented).catch((e) => console.warn('share bridge', e));
     run();
     const sub = AppState.addEventListener('change', (s) => s === 'active' && run());
     return () => sub.remove();
-  }, [userId]);
+  }, [userId, consented]);
   return null;
 }
 
