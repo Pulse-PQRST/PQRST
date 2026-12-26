@@ -52,10 +52,11 @@ export default withCors({
       analysis_started_at: new Date().toISOString(),
     };
     let oldImage: string | null = null;
+    // 지웠거나 검토를 끝낸 글은 다시 분석하지 않는다
+    if (cap.reviewed_at || cap.dismissed_at) return json(409, { error: "already_reviewed" });
     if (image) {
-      // 재인식: 스크린샷이고, 검토가 끝나지 않았고, 분석 중이 아님(멈춘 것은 됨)
+      // 재인식: 스크린샷이고, 분석 중이 아님(멈춘 것은 됨)
       if (!cap.image_path) return json(409, { error: "not_an_image_capture" });
-      if (cap.reviewed_at || cap.dismissed_at) return json(409, { error: "already_reviewed" });
       if (cap.status === "analyzing" && !stuck) return json(409, { error: "not_retryable", status: cap.status });
       // 이미 저장한 표현이 있으면(자동 저장·중복 재저장) 다시 분석하면 같은 뜻이 또 재저장(Again)돼서 막음
       const { count: savedCount, error: e2 } = await admin.from("candidates").select("id", {

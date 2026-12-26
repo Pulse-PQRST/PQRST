@@ -4,6 +4,12 @@ export const notify = {
   expressionTitle: (expr: string) => `${expr}, 기억나시나요?`,
   expressionBody: '지금 복습하기',
 
+  /** 풀 카드가 없는 날, 복습 알림 대신 — 이어 온 연속이 있을 때 / 없을 때 */
+  restTitle: (n: number) => `연속 ${n}일째, 오늘도 이어가요`,
+  restBody: '오늘은 추가 학습 한 문제면 돼요',
+  restStartTitle: '오늘은 한 문제면 충분해요',
+  restStartBody: '추가 학습으로 연속학습을 시작해 보세요',
+
   /** 연속학습 지키기 — 21:00 · 22:30 · 23:30 */
   streak1Title: '아직 오늘 학습을 완료하지 않았어요.',
   streak1Body: (n: number) => `연속 ${n}일째 — 오늘도 이어가요`,

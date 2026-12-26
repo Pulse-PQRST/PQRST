@@ -1,12 +1,12 @@
 // 6-5 퀴즈 결과 — '오늘 푼 문제 N개 · 만든 문장 N개' + 오늘 목표 달성 여부 + 틀린 문제·작문 피드백 + 오늘 본 표현
-//   다음 세트: 오늘 남은 문제가 있으면 '한 세트 더 풀기', 없으면 기한 전 카드라도 있을 때 '추가 학습하기'
+//   다음 세트: 오늘 남은 문제가 있으면 '이어서 학습', 없으면 더 풀 카드가 있을 때 '추가 학습하기'
 import { router } from 'expo-router';
 import { type ReactNode, useEffect, useState } from 'react';
 import { StyleSheet, View } from 'react-native';
 
 import { Button, ErrorText, Icon, ListItem, Page, SectionLabel, T, useColors } from '@/components/ui';
 import { t } from '@/i18n';
-import { fetchExtraQuiz, fetchTodayQuiz, expressionIdsBySense, type SessionSummary } from '@/lib/quiz';
+import { expressionIdsBySense, fetchTodayStatus, type SessionSummary } from '@/lib/quiz';
 
 import { type Outcome, type Mode, isCompose, isUngraded } from './model';
 import { firstAttempts } from './queue';
@@ -29,16 +29,14 @@ export function Result({
   onAgain: (mode: Mode) => void;
 }) {
   const c = useColors();
-  // 다음 세트: 오늘 남은 문제가 있으면 '한 세트 더 풀기', 없으면 기한 전 카드라도 있을 때 '추가 학습하기'. 확인 전·실패면 숨김
+  // 다음 세트 버튼. 확인 전·실패면 숨김
   const [next, setNext] = useState<Mode | null>(null);
   const unsaved = !!onSaveAgain;
   const [saving, setSaving] = useState(false);
   useEffect(() => {
-    (async () => {
-      if ((await fetchTodayQuiz(1)).length) return setNext('today');
-      if ((await fetchExtraQuiz(1)).length) return setNext('extra');
-      setNext(null);
-    })().catch(() => setNext(null));
+    fetchTodayStatus()
+      .then((s) => setNext(s.remaining ? 'today' : s.extra ? 'extra' : null))
+      .catch(() => setNext(null));
   }, [unsaved]);
   // 플래시카드는 '다시'(1)만 틀린 문제. '어려움'은 기억은 한 것
   const correct = (o: Outcome) => (o.rating ? o.rating >= 2 : o.result?.is_correct === true);
@@ -53,7 +51,8 @@ export function Result({
   const written = outcomes.filter((o) => isCompose(o.item) && (o.answer ?? '').trim()).length;
   const solvedHere = outcomes.filter((o) => o.rating || o.result || o.pending).length;
   const solved = summary?.solved_today ?? solvedHere;
-  const goal = summary?.goal ?? null;
+  // 남은 문제는 서버 값 (목표까지 남은 수와 풀 카드 수 중 작은 것). 옛 서버면 목표에서 뺀다
+  const left = summary?.remaining ?? Math.max(0, (summary?.goal ?? 0) - solved);
   const [exprIds, setExprIds] = useState<Record<string, string>>({});
   useEffect(() => {
     expressionIdsBySense(seen.map((o) => o.item.sense_id))
@@ -95,7 +94,7 @@ export function Result({
           <Icon name="check" size={56} color={c.success} />
         </View>
         <View style={{ gap: 8 }}>
-          <T v="display">{mode === 'extra' ? t.quiz.result.extraTitle : t.quiz.result.title}</T>
+          <T v="display">{mode === 'extra' ? t.quiz.result.extraTitle : summary?.goal_met === false ? t.quiz.result.setTitle : t.quiz.result.title}</T>
           <T v="text" style={{ color: c.sub }}>
             {t.quiz.result.stats(solved, written)}
           </T>
@@ -104,11 +103,7 @@ export function Result({
               {t.quiz.result.goalMet(summary.streak_days)}
             </T>
           )}
-          {summary?.goal_met === false && goal !== null && (
-            <T v="text">
-              {t.quiz.result.goalLeft(goal, Math.max(0, goal - solved))}
-            </T>
-          )}
+          {summary?.goal_met === false && <T v="text">{left ? t.quiz.result.goalLeft(left) : t.quiz.result.goalOneMore}</T>}
         </View>
       </View>
       {review.length > 0 && (

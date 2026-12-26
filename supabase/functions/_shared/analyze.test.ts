@@ -70,6 +70,8 @@ function setup(over: {
   saved?: { norm_key: string; senseId: string; meaning: string }[];
   autoSave?: boolean;
   throwLlm?: Error;
+  /** 분석하는 동안 지웠거나 검토를 끝냄 */
+  closed?: boolean;
   /** 학습 언어별 레벨 (기본 es A2) */
   levels?: Record<string, string>;
 } = {}) {
@@ -129,6 +131,7 @@ function setup(over: {
     autoConfirm: async (_u, _c, ids, discard) => {
       confirmed.push({ ids, discard });
     },
+    isOpen: async () => !over.closed,
     setLanguage: async (_u, _c, lang) => {
       languageSet.push(lang);
     },
@@ -437,4 +440,34 @@ Deno.test("extract_v6: per-sense grammar/reading/tip kept, truncated context, un
   assertEquals(c.senses[1].tip, "el capital");
   // deno-lint-ignore no-explicit-any
   assert(((t.finished[0].llm_output as any).warnings as string[]).includes("unknown_context_id:c9"));
+});
+
+Deno.test("dismissed or reviewed while analyzing → nothing is saved", async () => {
+  const auto = setup({
+    autoSave: true,
+    closed: true,
+    output: { source_text: "x", candidates: [cand("quedé en blanco")] },
+  });
+  assertEquals(await runAnalysis(auto.deps, CAP), "done");
+  assertEquals(auto.confirmed, []);
+});
+
+Deno.test("findSaved: long Japanese text is looked up in short requests", async () => {
+  const sizes: number[] = [];
+  const from = () => {
+    const q: Record<string, unknown> = {
+      select: () => q,
+      eq: () => q,
+      is: () => q,
+      in: (_: string, keys: string[]) => (sizes.push(encodeURIComponent(keys.join(",")).length), q),
+      then: (ok: (v: unknown) => void) => ok({ data: [], error: null }),
+    };
+    return q;
+  };
+  const deps = createAnalyzeDeps({ from } as unknown as Parameters<typeof createAnalyzeDeps>[0], async () => {
+    throw new Error("unused");
+  });
+  await deps.findSaved("u", "ja", Array.from({ length: 400 }, () => "読み書き"));
+  assertEquals(sizes.length, 4);
+  assert(Math.max(...sizes) < 6000, String(sizes));
 });

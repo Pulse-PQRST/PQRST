@@ -87,6 +87,7 @@ export function parseGradeRequest(body: unknown): GradeRequest {
  * 규칙 채점 — 악센트·대소문자·띄어쓰기·문장부호·전각/반각 무시
  *   ja: 가타카나 = 히라가나, accepted에 읽기(reading)가 들어 있으면 가나로 쓴 답도 정답
  *   zh: 한자로 쓴 답만 정답. 병음 답·accepted 안의 병음(옛 문제에 남은 읽기)은 보지 않음
+ *       표현에 한자가 없으면(KTV, yyds) 그대로 맞춰 본다
  */
 export function ruleMatch(
   answer: string,
@@ -95,11 +96,13 @@ export function ruleMatch(
 ): { ok: boolean; exact: boolean; match: string | null } {
   const a = answerKey(answer, lang);
   if (!a) return { ok: false, exact: false, match: null };
-  if (lang === "zh" && !hasHan(answer)) return { ok: false, exact: false, match: null };
-  const pool = lang === "zh" ? accepted.filter(hasHan) : accepted;
+  const pool = needsHan(accepted, lang) ? accepted.filter(hasHan) : accepted;
   const hit = pool.find((x) => looseKey(x) === a) ?? null;
   return { ok: !!hit, exact: !!hit && hit.normalize("NFC").trim() === answer.normalize("NFC").trim(), match: hit };
 }
+
+/** 한자로 써야 하는 중국어 문제인지. 정답에 한자가 하나도 없으면 아니다 */
+const needsHan = (accepted: string[], lang?: string) => lang === "zh" && accepted.some(hasHan);
 
 export async function judge(ctx: GradeContext, req: GradeRequest, claude: CallClaude | null): Promise<Verdict> {
   const { item } = ctx;
@@ -145,7 +148,7 @@ export async function judge(ctx: GradeContext, req: GradeRequest, claude: CallCl
 
   if (item.type === "cloze_saved" || item.type === "cloze_ai") {
     // zh: 병음으로 쓴 답은 LLM에 묻지 않고 오답 + 한자 정답
-    if (ctx.lang === "zh" && !hasHan(answer)) {
+    if (needsHan(item.accepted_answers, ctx.lang) && !hasHan(answer)) {
       return verdict(false, "rule", { feedback: { text: "한자로 입력해 주세요." } });
     }
     const m = ruleMatch(answer, item.accepted_answers, ctx.lang);
@@ -265,6 +268,21 @@ export async function findGraded(
   return (data?.result as GradeResponse | undefined) ?? null;
 }
 
+/** 학습 단계 카드가 앞선 날에도, 이번에도 '어려움'인지 (fsrs.ts review의 graduate) */
+async function hardAgain(admin: SupabaseClient, ctx: GradeContext, req: GradeRequest, v: Verdict): Promise<boolean> {
+  if (v.rating !== Rating.Hard || (ctx.card.state !== 1 && ctx.card.state !== 3) || !req.session_id) return false;
+  const [last, session] = await Promise.all([
+    admin.from("review_logs").select("rating, quiz_sessions(local_date)").eq("card_id", ctx.card.id)
+      .order("created_at", { ascending: false }).limit(1).maybeSingle(),
+    admin.from("quiz_sessions").select("local_date").eq("id", req.session_id).maybeSingle(),
+  ]);
+  if (last.error) throw last.error;
+  if (session.error) throw session.error;
+  // deno-lint-ignore no-explicit-any
+  const before = (last.data as any)?.quiz_sessions?.local_date;
+  return last.data?.rating === Rating.Hard && !!before && !!session.data && before < session.data.local_date;
+}
+
 export async function applyVerdict(
   admin: SupabaseClient,
   userId: string,
@@ -273,7 +291,7 @@ export async function applyVerdict(
   v: Verdict,
   now = new Date(),
 ): Promise<{ result: GradeResponse; repeated: boolean }> {
-  const r = review(ctx.card, v.rating, now);
+  const r = review(ctx.card, v.rating, now, await hardAgain(admin, ctx, req, v));
   const result: GradeResponse = { ...v, next_due: r.card.due };
   const logId = crypto.randomUUID();
   const { data, error } = await admin.rpc("apply_review", {

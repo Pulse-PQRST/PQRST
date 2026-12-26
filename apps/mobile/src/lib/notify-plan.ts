@@ -8,6 +8,8 @@
 //     2) 나머지는 기준을 경계로 앞·뒤 구간에 길이 비례로 — 긴 쪽이 올림으로 먼저 가져감 — 각 쪽 안은 같은 간격(L/(k+1))
 //        알림 사이는 2시간 이상 (모자라면 그 알림은 뺌 → 횟수는 상한)
 //     3) 그날 학습(오늘 목표 달성)했으면 남은 알림은 없음. 다만 복습할 카드가 30장 이상 밀려 있으면 한 번만
+//     4) 풀 카드가 없는 날에는 복습 알림 대신 연속학습 알림을 기준 시각에 한 번 보낸다 (추가 학습 한 문제로 이어지는 날)
+//        Streak 알림을 껐거나, 저장한 카드가 없거나, 오늘 이미 학습했으면 보내지 않는다. 밤의 Streak 지키기(10)는 그대로
 //   10. Streak 지키기 — 일반 알림과 따로, 하루 최대 3회(21:00 · 22:30 · 23:30), Streak 3일 이상일 때만
 //     방해 금지가 항상 우선: 세 시각 중 하나라도 방해 금지에 걸리면 방해 금지 시작 30분 전에 한 번만 보낸다
 //   같은 날 여러 번 울리면 회차마다 다른 표현. iOS 로컬 알림 대기 64개 한도: 7일 × 5 + Streak 6 = 41개
@@ -153,15 +155,18 @@ export function planNotifications(input: {
   /** 어제까지 이어 온 Streak이 오늘 끊길 수 있는지 (last_study_date = 어제) */
   streakAtRisk: boolean;
   streak: number;
-  /** 지금 기한이 지난 카드 수 */
+  /** 오늘 풀 카드 수 (오늘 끝낸 카드는 뺀 것) */
   dueCount: number;
+  /** 가장 이른 기한. 그날까지 기한이 되는 카드가 없으면 그날은 연속학습 알림으로 바꾼다 */
+  nextDue: Date | null;
   expressions: string[];
 }): PlannedNotification[] {
   const { now, settings } = input;
   if (!settings.enabled) return [];
   const quiet = settings.quiet ?? DEFAULT_QUIET;
   const win = notifyWindow(quiet);
-  const slots = dailySlots(settings.daily_count, baseTime(input.dailyStarts, win), win).map(toHHMM);
+  const base = baseTime(input.dailyStarts, win);
+  const slots = dailySlots(settings.daily_count, base, win).map(toHHMM);
   const out: PlannedNotification[] = [];
   let n = 0;
 
@@ -169,6 +174,20 @@ export function planNotifications(input: {
     const day = new Date(now);
     day.setDate(now.getDate() + i);
     let today = slots.map((t) => at(day, t)).filter((d) => d > now);
+    const dayEnd = new Date(day.getFullYear(), day.getMonth(), day.getDate() + 1);
+    if (i === 0 ? !input.dueCount : !input.nextDue || input.nextDue >= dayEnd) {
+      const d = at(day, toHHMM(base));
+      if (!settings.streak_nudge || !input.nextDue || (i === 0 && input.studiedToday) || d <= now) continue;
+      // 그날까지 확실히 이어져 있는 연속만 숫자로 말한다
+      const alive = input.streak > 0 && (i === 0 ? input.streakAtRisk : i === 1 && input.studiedToday);
+      out.push({
+        kind: 'streak',
+        date: d,
+        title: alive ? t.notify.restTitle(input.streak) : t.notify.restStartTitle,
+        body: alive ? t.notify.restBody : t.notify.restStartBody,
+      });
+      continue;
+    }
     if (i === 0 && input.studiedToday) today = input.dueCount >= BACKLOG_CARDS ? today.slice(0, 1) : [];
     for (const d of today) {
       const expr = input.expressions.length ? input.expressions[n % input.expressions.length] : null;

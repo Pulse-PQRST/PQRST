@@ -38,6 +38,7 @@
 | `20261227110000_exclude_smoke.sql` | 스모크 테스트 계정을 통계에서 뺀다(`admin.excluded_users`의 `smoke`) |
 | `20261227120000_oauth_token_scope.sql` | Claude 연동(OAuth) 토큰을 MCP 도구에만 쓰게 한다. `check_request`(PostgREST가 요청마다 먼저 부름), Storage 제한 정책. `docs/mcp.md` 참고 |
 | `20261227130000_ai_limit_security.sql` | 한 사람 하루 AI 한도(`llm_reserve`, `llm_holds`), 앱이 쓰는 칸의 크기 제한과 쓰기 권한 정리(`profiles`, `events`, `senses`), `log_install_events` 하루 상한, 이상한 값에도 열리는 `share_funnel`·`retention_weekly` |
+| `20261227140000_daily_deck.sql` | 하루 덱. `quiz_sessions.mode`, 남은 문제를 세는 공통 함수(`study_cards`, `study_goal`), `today_status`, 덱 고르기(`pick_today`, `pick_extra`), 채점할 때마다 연속학습 갱신(`mark_study_day`) |
 
 테스트는 `supabase/tests/db/`에 있다.
 
@@ -210,7 +211,8 @@
 - 단어를 고칠 때는 `supabase/decks/`의 txt와 json을 고치고(기준은 `supabase/decks/GUIDE.md`) `build-decks.ts`로 새 마이그레이션을 만든다. 이미 추가한 사용자의 표현은 바뀌지 않는다.
 
 **quiz_sessions**
-`id, user_id, local_date, started_at, completed_at, seen_count, composed_count, correct_count`
+`id, user_id, local_date, mode, started_at, completed_at, seen_count, composed_count, correct_count`
+`mode`는 `today`(하루 덱, 기본)나 `extra`(추가 학습)
 
 **review_logs**: 문제 하나 풀 때마다 1행
 | 칸 | 비고 |
@@ -288,12 +290,15 @@ CHECK는 없다. 앱은 아는 키만 읽고, 성 표기는 `gender`만 본다.
 | --- | --- | --- |
 | `apply_confirm(user, payload)` | service_role (`confirm_with_tags`) | 새 표현, 새 뜻, 재저장, 문제 생성, 후보 상태, 이벤트를 한 번에 처리한다. |
 | `confirm_with_tags(user, payload)` | service_role (`/confirm`, `analyze`) | `apply_confirm`을 부르고 `items[].tags`를 같은 트랜잭션에서 붙인다. 지운 태그와 `deck`은 건너뛴다. |
-| `apply_review(user, payload)` | service_role (`/grade`) | 카드 갱신, review_logs, 문제 사용 처리, 세션 집계. 이미 있는 `request_id`면 아무것도 바꾸지 않고 처음 행의 id를 돌려준다. |
-| `local_day_end(tz, date?)` | 아래 RPC들 | 그 시간대에서 오늘(또는 date)이 끝나는 시각. 새 카드(state 0)와 복습 카드(2)는 이 시각 전이 기한이면 오늘 낸다. 학습 단계(1, 3)는 `due <= now()`일 때만 낸다. 모르는 시간대면 서울로 본다. `today_quiz`, `extra_quiz`, `review_due`, `complete_quiz_session`과 앱 알림의 `dueCount`가 이 기준을 쓴다. |
-| `today_quiz(limit)` | 앱 | 기한이 된 카드마다 문제 1개. New는 플래시카드, Learning은 빈칸, Review는 빈칸과 작문을 번갈아 낸다. 플래시카드에는 예문에 나온 형태 `form`(寝る → 寝ます)이 붙고, 앱이 그 자리를 형광으로 칠한다. |
-| `extra_quiz(limit)` | 앱 | '추가 학습하기'. 아직 기한이 안 된 카드를 기한이 가까운 순으로 낸다. 문제 모양과 고르는 방식은 today_quiz와 같다. 채점도 같은 /grade로 하고 FSRS를 갱신한다. |
+| `apply_review(user, payload)` | service_role (`/grade`) | 카드 갱신, review_logs, 문제 사용 처리, 세션 집계. 세션이 있으면 그날 목표를 확인해 streak도 갱신한다(`mark_study_day`). 이미 있는 `request_id`면 아무것도 바꾸지 않고 처음 행의 id를 돌려준다. |
+| `local_day_end(tz, date?)` | 아래 RPC들 | 그 시간대에서 오늘(또는 date)이 끝나는 시각. 카드는 상태와 상관없이 이 시각 전이 기한이면 오늘 낸다. 모르는 시간대면 서울로 본다 |
+| `study_cards(user, date, lang)`, `study_goal(user, date)` | 아래 RPC들 (RLS) | 하루 덱의 기준. 끝낸 카드는 그날 채점 기록 중 플래시카드 '오늘 다시'가 아닌 것이 있는 카드(모든 언어), 풀 카드는 기한이 오늘 안이고 끝내지 않은 카드(지금 언어). 남은 문제 = min(목표 - 끝낸 카드, 풀 카드). 목표 달성은 끝낸 카드가 `quiz_size` 이상이거나, 풀 카드가 없고 한 장 이상 끝낸 것 |
+| `today_status(date?)` | 앱 | 홈·결과·알림이 보는 값. `goal, done, remaining, fresh(남은 문제 중 새 카드), goal_met, overdue(덱에 못 넣은 것까지 합친 풀 카드), extra(추가 학습할 카드가 있는지)` |
+| `today_quiz(limit, date?)` | 앱 | 하루 덱의 남은 문제. '오늘 다시'로 미룬 카드 → 기한 순 복습, 그 사이에 새 카드(목표의 20% 이상, 오늘 푼 새 카드는 뺀다). date는 기기 날짜이고 서버 날짜와 하루 넘게 다르면 쓰지 않는다. 카드마다 문제 1개. New는 플래시카드, Learning은 빈칸, Review는 빈칸과 작문을 번갈아 낸다. 플래시카드에는 예문에 나온 형태 `form`(寝る → 寝ます)이 붙고, 앱이 그 자리를 형광으로 칠한다. |
+| `extra_quiz(limit, date?)` | 앱 | '추가 학습하기'. 오늘 틀린 카드 → 밀린 카드 → 기한이 안 된 카드 90%와 새 카드 10%(최소 1장). 모자라면 서로 채운다. 오늘 맞힌 카드는 뺀다. 문제 모양은 today_quiz와 같고, 채점도 같은 /grade로 해서 FSRS를 갱신한다. |
 | `sentence_form(sense, sentence)` | 앱 (`today_quiz`, `extra_quiz`) | 뜻의 예문에 나온 형태. 그 문장으로 만든 빈칸 문제의 정답, 없으면 그 문장을 저장한 캡처에서 추출한 표현. 둘 다 없으면 null |
-| `complete_quiz_session(session)` | 앱 (definer) | 완료 시각을 남긴다. 오늘 목표를 채웠을 때만 streak을 갱신한다. 같은 날이거나 날짜가 뒤로 갔으면 그대로, 어제 했으면 +1, 아니면 1이다. 홈은 어제도 오늘도 채우지 않았으면 0으로 보인다. 목표는 오늘(세션 local_date) 모든 세션에서 푼 문제가 `quiz_size` 이상이거나, 지금 언어에 오늘 아직 안 푼 기한 지난 카드가 없고 오늘 한 문제 이상 푼 것이다. `solved_today`, `goal`, `goal_met`, `evaluate_level` 결과를 같이 돌려준다. |
+| `mark_study_day(user, date)` | service_role (`apply_review`, `complete_quiz_session`) | 그날 목표를 채웠으면 streak을 갱신한다. 이미 채운 날이거나 날짜가 뒤로 갔으면 그대로, 전날 채웠으면 +1, 아니면 1. 서버 날짜보다 하루 넘게 앞선 날짜는 받지 않는다. 홈은 어제도 오늘도 채우지 않았으면 0으로 보인다 |
+| `complete_quiz_session(session)` | 앱 (definer) | 완료 시각, 이벤트, 레벨 평가를 맡는다. `solved_today`(오늘 끝낸 카드 수. 12/27 전에는 채점 횟수), `goal`, `goal_met`, `remaining`, `streak_days`, `evaluate_level` 결과를 돌려준다. |
 | `add_sense(expression, meaning, example)` | 앱 (definer) | 9-4 뜻 추가. 뜻풀이가 하나라도 겹치는 뜻이 이미 있으면 `sense_exists`로 거절한다. 카드와 플래시카드를 만들고, 예문이 있으면 contexts도 만든다. 이어서 앱이 `/sense-items`를 불러 예문 문제(b·d)와 AI 문제(c·e)를 만든다. |
 | `evaluate_level(user, lang)` | service_role | 적응형 레벨을 한 단계 조정한다. 수치는 `plan.md` §7에 있다. |
 | `create_capture_token(label)` | 앱 | 원문 토큰을 한 번만 돌려준다. |
@@ -305,7 +310,7 @@ CHECK는 없다. 앱은 아는 키만 읽고, 성 표기는 `gender`만 본다.
 | `apply_auto_tags(user, items)` | service_role (새 문장 생성) | AI가 고른 기본 태그를 붙인다. `auto_tagged_at`이 null인 표현만 |
 | `log_install_events(install_id, events)` | 앱 (로그인 전에도) | 계정 전 로그를 `install_events`에 남긴다. 한 번에 20개, 설치마다 300행까지. 정해진 이름과 props 칸만 받는다. 로그인한 상태로 부르면 그 설치의 주인 없는 행에 user_id를 채운다. |
 | `auth_email_taken(email)` | service_role (`/link-email`) | 그 이메일을 쓰는 계정이 이미 있는지 |
-| `review_due(lang, limit)` | MCP (사용자 토큰) | 기한이 된 카드를 언어별로 준다. lang이 null이면 지금 언어다. 문제가 없는 카드도 주고, 언어별 기한 카드 수(`due_by_lang`)를 같이 준다. 채점이나 FSRS는 건드리지 않는다. `docs/mcp.md` |
+| `review_due(lang, limit)` | MCP (사용자 토큰) | 오늘 풀 카드(하루 덱과 같은 기준, 오늘 끝낸 카드는 뺀다)를 언어별로 준다. lang이 null이면 지금 언어다. 문제가 없는 카드도 주고, 언어별 기한 카드 수(`due_by_lang`)를 같이 준다. 채점이나 FSRS는 건드리지 않는다. `docs/mcp.md` |
 
 RPC는 `user_id`를 인자로 받지 않고 부모 행에서 꺼내 쓴다. 앱이 부르는 RPC는 소유자가 `auth.uid()`인지 확인한다.
 

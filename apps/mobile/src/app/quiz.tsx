@@ -1,6 +1,6 @@
 // F6 퀴즈 (Figma 6-1 ~ 6-5) — 세트를 받아 문제를 차례로 보여 주고, 끝나면 세션을 닫고 결과를 보여 준다
-//   today: 오늘 복습할 카드(today_quiz) · extra: 추가 학습, 기한 전 카드(extra_quiz, ?mode=extra)
-//   streak은 오늘 목표(하루 문제 개수)를 채워야 이어진다 (complete_quiz_session)
+//   today: 하루 덱의 남은 문제(today_quiz) · extra: 추가 학습(extra_quiz, ?mode=extra)
+//   streak은 오늘 목표를 채운 문제를 채점하는 순간 서버가 갱신한다 (중간에 나가도 이어짐)
 //   플래시카드에서 '다시'(1)를 누르면 FSRS Again으로 기록하고, 같은 카드를 이번 세트 맨 뒤에 다시 붙여 오늘 한 번 더 본다
 //   (횟수 제한 없음, 진행 막대 분모도 같이 늘어남). '어려움'·'쉬움'은 FSRS가 정한 날에 다시 나온다
 //   문제·결과 화면은 src/components/quiz/
@@ -8,7 +8,7 @@ import { router, useLocalSearchParams } from 'expo-router';
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { ActivityIndicator, StyleSheet, View } from 'react-native';
 
-import { Center, ErrorText, ProgressBar, T, TopBar, useColors } from '@/components/ui';
+import { Button, Center, ErrorText, ProgressBar, T, TopBar, useColors } from '@/components/ui';
 import { t } from '@/i18n';
 import { ask } from '@/lib/ask';
 import { useScreenBack } from '@/lib/back';
@@ -40,7 +40,7 @@ async function prepare(size: number, mode: Mode): Promise<Prepared> {
     const items = await (mode === 'extra' ? fetchExtraQuiz(size) : fetchTodayQuiz(size));
     if (!items.length) return { kind: 'empty' };
     const [sessionId, reps] = await Promise.all([
-      startSession(),
+      startSession(mode),
       fetchReps(items.map((i) => i.card_id)).catch(() => ({})),
     ]);
     return { kind: 'ready', items, reps, sessionId };
@@ -130,6 +130,8 @@ export default function Quiz() {
       const ok = await ask(t.quiz.leave.title, t.quiz.leave.message, t.quiz.leave.confirm, { cancel: t.quiz.leave.cancel });
       if (!ok) return;
     }
+    // 여기까지 푼 것으로 목표를 채웠을 수 있다. 채점 중인 작문까지 끝나면 연속학습과 알림을 맞춘다
+    if (outcomes.current.length) Promise.allSettled(outcomes.current.map((o) => o.pending)).then(refreshProfile);
     router.back();
   };
   // Android 뒤로 버튼도 같은 확인 (안 그러면 "그만할까요?" 없이 나감)
@@ -190,6 +192,12 @@ export default function Quiz() {
                 <T v="sub" style={{ textAlign: 'center' }}>{t.quiz.empty.sub}</T>
               </>
             ))}
+          {phase.kind === 'empty' && (
+            <View style={styles.emptyButtons}>
+              {mode === 'today' && <Button title={t.quiz.result.extra} onPress={() => again('extra')} />}
+              <Button title={t.quiz.result.home} kind={mode === 'today' ? 'secondary' : 'primary'} onPress={() => router.back()} />
+            </View>
+          )}
         </Center>
       )}
     </View>
@@ -197,5 +205,6 @@ export default function Quiz() {
 }
 
 const styles = StyleSheet.create({
+  emptyButtons: { alignSelf: 'stretch', gap: 8, marginTop: 16 },
   progress: { paddingHorizontal: 20, paddingTop: 16, gap: 8 },
 });

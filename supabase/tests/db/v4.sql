@@ -42,7 +42,8 @@ select pg_temp.check('notification_settings v3 default (daily_count 2, quiet 23�
       and (notification_settings ->> 'streak_nudge')::boolean
      from public.profiles where id = 'aaaaaaaa-0000-0000-0000-000000000001'));
 
-update public.profiles set target_lang = 'es', quiz_size = 5, onboarded_at = now(),
+-- 세션 날짜를 current_date(UTC)로 넣으므로 시간대도 UTC
+update public.profiles set target_lang = 'es', timezone = 'UTC', quiz_size = 5, onboarded_at = now(),
   streak_days = 4, last_study_date = current_date - 1
  where id = 'aaaaaaaa-0000-0000-0000-000000000001';
 
@@ -62,14 +63,14 @@ insert into public.quiz_items (sense_id, user_id, type, prompt) values
   ('50000000-0000-0000-0000-000000000002', 'aaaaaaaa-0000-0000-0000-000000000001', 'flashcard', '{"front":"papel","back":"종이"}'),
   ('50000000-0000-0000-0000-000000000003', 'aaaaaaaa-0000-0000-0000-000000000001', 'flashcard', '{"front":"papel","back":"서류"}');
 
--- ---------------- extra_quiz: 기한 전 카드만 ----------------
+-- ---------------- extra_quiz: 밀린 카드 다음에 기한 전 카드 ----------------
 set local role authenticated;
 select pg_temp.act_as('aaaaaaaa-0000-0000-0000-000000000001');
 select pg_temp.check('today_quiz: 2 due cards',
   jsonb_array_length(public.today_quiz(20)) = 2);
-select pg_temp.check('extra_quiz: only the not-yet-due card',
-  jsonb_array_length(public.extra_quiz(20)) = 1
-  and public.extra_quiz(20) -> 0 ->> 'card_id' = 'ca000000-0000-0000-0000-000000000003');
+select pg_temp.check('extra_quiz: due cards first, the not-yet-due card last',
+  jsonb_array_length(public.extra_quiz(20)) = 3
+  and public.extra_quiz(20) -> 2 ->> 'card_id' = 'ca000000-0000-0000-0000-000000000003');
 select pg_temp.act_as('bbbbbbbb-0000-0000-0000-000000000002');
 select pg_temp.check('extra_quiz: other user sees nothing (RLS)', public.extra_quiz(20) = '[]'::jsonb);
 reset role;
@@ -90,7 +91,7 @@ select pg_temp.check('other user cannot edit (RLS)',
   (select tip is null from public.senses where id = '50000000-0000-0000-0000-000000000001'));
 set local role authenticated;
 select pg_temp.act_as('aaaaaaaa-0000-0000-0000-000000000001');
-select pg_temp.check('deleted sense leaves extra_quiz', public.extra_quiz(20) = '[]'::jsonb);
+select pg_temp.check('deleted sense leaves extra_quiz', jsonb_array_length(public.extra_quiz(20)) = 2);
 reset role;
 
 -- ---------------- complete_quiz_session: 오늘 목표(quiz_size 2)를 채워야 streak ----------------
@@ -109,7 +110,7 @@ select pg_temp.check('1 of 5 solved, due cards left → goal not met, streak unc
   and (select streak_days = 4 and last_study_date = current_date - 1 from public.profiles
         where id = 'aaaaaaaa-0000-0000-0000-000000000001'));
 
--- 다음 세션에서 4개 더 → 오늘 합계 5 = 목표 → streak +1
+-- 다음 세션에서 남은 카드를 네 번 채점 → 카드로는 한 장이라 합계 2. 남은 카드가 없어서 달성 → streak +1
 insert into public.review_logs (card_id, user_id, session_id, rating, judged_by)
 select 'ca000000-0000-0000-0000-000000000002', 'aaaaaaaa-0000-0000-0000-000000000001', '5e000000-0000-0000-0000-000000000002', 3, 'self'
   from generate_series(1, 4);
@@ -118,7 +119,7 @@ select pg_temp.act_as('aaaaaaaa-0000-0000-0000-000000000001');
 select public.complete_quiz_session('5e000000-0000-0000-0000-000000000002') as r2 \gset
 reset role;
 select pg_temp.check('goal met across sessions → streak 5, last_study_date today',
-  (:'r2'::jsonb ->> 'goal_met')::boolean and (:'r2'::jsonb ->> 'streak_days')::int = 5
+  (:'r2'::jsonb ->> 'goal_met')::boolean and (:'r2'::jsonb ->> 'streak_days')::int = 5 and (:'r2'::jsonb ->> 'solved_today')::int = 2
   and (select last_study_date = current_date from public.profiles where id = 'aaaaaaaa-0000-0000-0000-000000000001'));
 select pg_temp.check('quiz_completed event has goal fields',
   (select props ? 'goal_met' and props ? 'solved_today' from public.events

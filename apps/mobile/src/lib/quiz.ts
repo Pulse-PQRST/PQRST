@@ -55,17 +55,51 @@ export interface GradeResult {
 
 export const QUIZ_LIMIT = 20;
 
-export async function fetchTodayQuiz(limit = QUIZ_LIMIT): Promise<QuizItem[]> {
-  const { data, error } = await supabase.rpc('today_quiz', { p_limit: limit });
-  if (error) throw error;
-  return (data ?? []) as QuizItem[];
+/** 하루 덱이 없는 옛 서버의 응답 (모르는 함수·칸) */
+const isOldServer = (e: { code?: string }) => e.code === 'PGRST202' || e.code === 'PGRST204';
+
+async function fetchQuiz(name: 'today_quiz' | 'extra_quiz', limit: number): Promise<QuizItem[]> {
+  let r = await supabase.rpc(name, { p_limit: limit, p_date: localDate() });
+  if (r.error && isOldServer(r.error)) r = await supabase.rpc(name, { p_limit: limit });
+  if (r.error) throw r.error;
+  return (r.data ?? []) as QuizItem[];
 }
 
-/** 추가 학습하기: 기한이 안 된 카드를 기한이 가까운 순으로. 오늘 복습할 게 없을 때 쓴다 (Anki 맞춤 공부처럼) */
-export async function fetchExtraQuiz(limit = QUIZ_LIMIT): Promise<QuizItem[]> {
-  const { data, error } = await supabase.rpc('extra_quiz', { p_limit: limit });
-  if (error) throw error;
-  return (data ?? []) as QuizItem[];
+/** 하루 덱: 오늘 남은 문제만 (오늘 끝낸 카드는 빠진다) */
+export const fetchTodayQuiz = (limit = QUIZ_LIMIT) => fetchQuiz('today_quiz', limit);
+
+/** 추가 학습하기: 오늘 틀린 카드 → 밀린 카드 → 기한 전 카드 + 새 카드 조금 */
+export const fetchExtraQuiz = (limit = QUIZ_LIMIT) => fetchQuiz('extra_quiz', limit);
+
+/** 오늘 상태 (today_status RPC). 홈·결과·알림이 같은 값을 쓴다 */
+export interface TodayStatus {
+  /** 오늘 남은 문제 = min(목표 - 끝낸 카드, 풀 카드). fresh는 그중 새 카드 */
+  remaining: number;
+  fresh: number;
+  /** 오늘 끝낸 카드 */
+  done: number;
+  /** 목표를 채웠는지. 옛 서버면 모른다(null) */
+  goal_met: boolean | null;
+  /** 남은 문제에 못 넣은 것까지 합친, 기한이 된 카드 */
+  overdue: number;
+  /** 추가 학습으로 풀 카드가 있는지 */
+  extra: boolean;
+}
+
+export async function fetchTodayStatus(quizSize = QUIZ_LIMIT): Promise<TodayStatus> {
+  const { data, error } = await supabase.rpc('today_status', { p_date: localDate() });
+  if (!error && data) return data as TodayStatus;
+  if (error && !isOldServer(error)) throw error;
+  // 옛 서버: 전처럼 오늘 문제를 받아서 센다
+  const items = await fetchTodayQuiz(quizSize);
+  return {
+    remaining: items.length,
+    fresh: items.filter((i) => i.card_state === 0).length,
+    done: 0,
+    goal_met: null,
+    overdue: items.length,
+    extra: true,
+  };
 }
 
 /** 빈칸 문제 아래 보조 글 — 문장 번역. 새 문제는 prompt.translation, 옛 저장 문맥 문제는 그 문맥의 번역 */
@@ -87,14 +121,13 @@ export function localDate(d = new Date()): string {
   return `${d.getFullYear()}-${p(d.getMonth() + 1)}-${p(d.getDate())}`;
 }
 
-export async function startSession(): Promise<string> {
-  const { data, error } = await supabase
-    .from('quiz_sessions')
-    .insert({ local_date: localDate() })
-    .select('id')
-    .single();
-  if (error) throw error;
-  return data.id as string;
+/** mode: 추가 학습에서 '오늘 다시'만 누른 카드는 하루 덱에 넣지 않으려고 서버에 남긴다 */
+export async function startSession(mode: 'today' | 'extra'): Promise<string> {
+  const insert = (row: object) => supabase.from('quiz_sessions').insert(row).select('id').single();
+  let r = await insert({ local_date: localDate(), mode });
+  if (r.error && isOldServer(r.error)) r = await insert({ local_date: localDate() });
+  if (r.error) throw r.error;
+  return r.data!.id as string;
 }
 
 export async function grade(input: {
@@ -129,10 +162,12 @@ export interface SessionSummary {
   composed_count: number;
   correct_count: number;
   streak_days: number;
-  /** 오늘 모든 세션에서 푼 문제 수, 오늘 목표(하루 문제 개수), 달성 여부. 달성해야 streak이 이어진다 */
+  /** 오늘 모든 세션에서 끝낸 카드 수, 오늘 목표(하루 문제 개수), 달성 여부. 달성해야 streak이 이어진다 */
   solved_today?: number;
   goal?: number;
   goal_met?: boolean;
+  /** 오늘 남은 문제 (TodayStatus.remaining과 같은 값) */
+  remaining?: number;
   /** 적응형 레벨 평가 결과 (complete_quiz_session → evaluate_level). 바뀌었으면 홈에서 토스트 (level-notice.ts) */
   level?: { changed: boolean; reason?: string; from?: string; to?: string };
 }

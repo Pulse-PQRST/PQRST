@@ -17,10 +17,13 @@ export const home = {
     /** 저장한 표현이 하나도 없는 처음 쓰는 사람 */
     firstTitle: '표현을 저장하면\n학습을 시작할 수 있어요',
     howToSave: '저장하는 법 보기',
-    doneTitle: '오늘 학습 끝!',
-    restTitle: '오늘은 쉬어요',
-    emptyCaption: '복습할 표현이 생기면 여기에 보여요',
-    /** 오늘 문제가 없을 때 기한 전 카드로 더 풀기 */
+    doneTitle: '오늘 학습 완료!',
+    restTitle: '오늘 복습은 없어요',
+    emptyCaption: '더 풀고 싶으면 추가로 학습할 수 있어요',
+    /** 오늘 몇 문제 풀고 나왔을 때 */
+    left: (n: number) => `${n}문제 남음`,
+    resume: '이어서 학습',
+    /** 오늘 남은 문제가 없을 때 더 풀기 */
     extra: '추가 학습하기',
     start: '학습 시작',
     review: '검토할 표현',

@@ -214,3 +214,17 @@ Deno.test("sha256Hex matches Postgres encode(sha256(...),'hex')", async () => {
   assertEquals(await sha256Hex(TOKEN), PG_HASH);
 });
 const PG_HASH = "3264086d8e0c6d58fdb3eb51d882c53d229f4a844a1fd80c2af40bbc029028c2";
+
+Deno.test("a resend that loses the race keeps the first photo", async () => {
+  const { deps, state } = fakeDeps();
+  const cid = "c0ffee00-0000-4000-8000-000000000077";
+  // 처음 확인할 때는 없었는데, 넣으려는 사이 먼저 보낸 요청이 행을 만들었다
+  deps.insertCapture = async (row) => {
+    state.captures.set(row.id, { ...row, status: "analyzing" });
+    throw new Error("duplicate key");
+  };
+  const file = new File([new Uint8Array(5)], "s.png", { type: "image/png" });
+  const r = await call(imageReq({ source: "in_app_image", client_capture_id: cid }, file), user, deps);
+  assertEquals(r.status, 202);
+  assertEquals(state.removed, []);
+});
