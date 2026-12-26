@@ -5,7 +5,14 @@
 import type { SupabaseClient } from "@supabase/supabase-js";
 import type { CallClaude } from "./anthropic.ts";
 import { type CardRow, Rating, review } from "./fsrs.ts";
-import { acceptedWithReading, blankOut, straightQuotes, withArticle } from "./text.ts";
+import {
+  acceptedWithReading,
+  blankOut,
+  normalizeExpression,
+  sameMeaning,
+  straightQuotes,
+  withArticle,
+} from "./text.ts";
 import { cleanGrammar, type Grammar, LEVELS } from "./prompts/common.ts";
 import { generateSentences } from "./quiz_items.ts";
 
@@ -301,6 +308,66 @@ export function defaultSelection(c: CandidateRow): Selection {
   };
 }
 
+// --- 저장 직전 중복 확인 ---
+export interface OwnedExpression {
+  norm_key: string;
+  senses: { id: string; meaning: string }[];
+}
+
+const keyOf = (s: Selection) => normalizeExpression(s.base_form ?? s.expression);
+
+/**
+ * 짝을 못 찾은 뜻을 지금 내 목록과 한 번 더 맞춰 본다 (AI 없이 글자로만).
+ *   직접 입력은 분석을 거치지 않고, 검토를 기다리는 동안 다른 캡처에서 같은 뜻을 저장했을 수도 있다
+ *   - 같은 표현에 같은 뜻이 있으면 그 뜻의 재저장으로 바꾼다
+ *   - 한 번에 저장하는 것끼리 같은 뜻이면 앞의 것만 남긴다
+ *   - 검토에서 뜻을 고쳤으면 고친 글이 사라지지 않게 전체가 같을 때만 같은 뜻으로 본다
+ */
+export function matchOwnedSenses(
+  selections: Selection[],
+  owned: OwnedExpression[],
+  candidates: Map<string, CandidateRow>,
+): Selection[] {
+  const ownedByKey = new Map(owned.map((e) => [e.norm_key, e.senses]));
+  const taken = new Map<string, SelectionSense[]>();
+  return selections.map((sel) => {
+    const key = keyOf(sel);
+    const mine = ownedByKey.get(key) ?? [];
+    const before = taken.get(key) ?? [];
+    taken.set(key, before);
+    // 분석이 다른 표기의 표현에 짝지은 후보는 그대로 둔다. 저장이 그 표현으로 들어간다
+    const elsewhere = sel.senses.some((s) => s.matched_sense_id && !mine.some((m) => m.id === s.matched_sense_id));
+    const cand = sel.candidate_id ? candidates.get(sel.candidate_id) : undefined;
+    // AI가 짝지은 뜻이 먼저 자리를 차지하게 두 번에 나눠 본다
+    const usedIds = new Set([...before, ...sel.senses].map((s) => s.matched_sense_id).filter(Boolean));
+    const senses: SelectionSense[] = [];
+    for (const s of sel.senses) {
+      const original = cand && s.index != null ? cand.senses[s.index]?.meaning : undefined;
+      const edited = original !== undefined && original !== s.meaning;
+      const same = (m: string) =>
+        edited ? normalizeExpression(m) === normalizeExpression(s.meaning) : sameMeaning(m, s.meaning);
+      let next = s;
+      if (s.matched_sense_id) {
+        if (before.some((b) => b.matched_sense_id === s.matched_sense_id)) continue;
+      } else {
+        if ([...before, ...senses].some((b) => same(b.meaning))) continue;
+        const hit = elsewhere
+          ? undefined
+          : mine.find((m) => normalizeExpression(m.meaning) === normalizeExpression(s.meaning)) ??
+            mine.find((m) => same(m.meaning));
+        if (hit && usedIds.has(hit.id)) continue;
+        if (hit) {
+          usedIds.add(hit.id);
+          next = { ...s, matched_sense_id: hit.id };
+        }
+      }
+      senses.push(next);
+    }
+    before.push(...senses);
+    return { ...sel, senses };
+  }).filter((sel) => sel.senses.length);
+}
+
 // --- DB 연결 (service role) ---
 export interface ConfirmSummaryItem {
   expression_id: string;
@@ -342,12 +409,24 @@ export async function confirmCandidates(
     if (candidates.get(id!)?.state === "saved") throw new ConfirmError(409, "already_saved");
   }
 
-  const sels = selections === "default"
+  const picked = selections === "default"
     ? (cands as CandidateRow[])
       .filter((c) => c.state === "pending" && (!opts.onlyCandidateIds || opts.onlyCandidateIds.includes(c.id)))
       .map(defaultSelection)
     : selections;
-  if (!sels.length) return { items: [] };
+  if (!picked.length) return { items: [] };
+
+  const { data: owned, error: eOwned } = await admin.from("expressions")
+    .select("norm_key, senses(id, meaning, deleted_at)")
+    .eq("user_id", userId).eq("lang", capture.lang).is("deleted_at", null)
+    .in("norm_key", [...new Set(picked.map(keyOf))]);
+  if (eOwned) throw eOwned;
+  const sels = matchOwnedSenses(
+    picked,
+    (owned as { norm_key: string; senses: { id: string; meaning: string; deleted_at: string | null }[] }[])
+      .map((e) => ({ norm_key: e.norm_key, senses: e.senses.filter((s) => !s.deleted_at) })),
+    candidates,
+  );
 
   const matched = sels.flatMap((s) => s.senses.map((x) => x.matched_sense_id).filter(Boolean)) as string[];
   const cardsBySense = new Map<string, CardRow & { id: string }>();

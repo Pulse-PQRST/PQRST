@@ -5,9 +5,19 @@ import {
   type CandidateRow,
   ConfirmError,
   defaultSelection,
+  matchOwnedSenses,
   parseSelections,
+  type Selection,
 } from "./confirm.ts";
-import { acceptedWithReading, blankOut, looseKey, ngrams, normalizeExpression } from "./text.ts";
+import {
+  acceptedWithReading,
+  blankOut,
+  looseKey,
+  meaningParts,
+  ngrams,
+  normalizeExpression,
+  sameMeaning,
+} from "./text.ts";
 import { emptyCardRow, Rating, review } from "./fsrs.ts";
 import { callClaude } from "./anthropic.ts";
 import { cleanGrammar } from "./prompts/common.ts";
@@ -353,4 +363,60 @@ Deno.test("parseSelections: curly apostrophe in the expression becomes straight,
     }],
   });
   assertEquals([s.expression, s.base_form, s.context_sentence], ["d'accord", "d'accord", "D’accord, on y va."]);
+});
+
+// --- 저장 직전 중복 확인 ---
+const pick = (expression: string, meaning: string, more: Partial<Selection> = {}): Selection => ({
+  expression,
+  senses: [{ meaning }],
+  ...more,
+});
+const ids = (sels: Selection[]) => sels.map((s) => s.senses.map((x) => x.matched_sense_id ?? null));
+const giveUp = [{ norm_key: "give up", senses: [{ id: "s1", meaning: "포기하다" }] }];
+
+Deno.test("sameMeaning: one shared gloss is enough, similar words are not", () => {
+  assert(sameMeaning("포기하다", " 포기하다 , 그만두다"));
+  assert(sameMeaning("강둑·강가", "강가"));
+  assert(!sameMeaning("포기하다", "그만두다"));
+  assert(!sameMeaning("달리다", "운영하다"));
+  assert(!sameMeaning("", ""));
+  // 괄호 안의 쉼표에서는 나누지 않음
+  assertEquals(meaningParts("과일(사과, 배), 열매"), ["과일(사과, 배)", "열매"]);
+  assert(!sameMeaning("과일(사과, 배)", "탈것(차, 배)"));
+});
+
+Deno.test("matchOwnedSenses: a typed-in meaning that is already saved becomes a re-save", () => {
+  const none = new Map<string, CandidateRow>();
+  assertEquals(ids(matchOwnedSenses([pick("give up", "포기하다")], giveUp, none)), [["s1"]]);
+  assertEquals(ids(matchOwnedSenses([pick("Give  Up", "포기하다, 그만두다")], giveUp, none)), [["s1"]]);
+  assertEquals(ids(matchOwnedSenses([pick("gave up", "포기하다", { base_form: "give up" })], giveUp, none)), [["s1"]]);
+  assertEquals(ids(matchOwnedSenses([pick("give up", "그만두다")], giveUp, none)), [[null]]);
+  assertEquals(ids(matchOwnedSenses([pick("give in", "포기하다")], giveUp, none)), [[null]]);
+});
+
+Deno.test("matchOwnedSenses: the same meaning twice in one save is stored once", () => {
+  const none = new Map<string, CandidateRow>();
+  assertEquals(ids(matchOwnedSenses([pick("give up", "포기하다"), pick("give up", "포기하다")], [], none)), [[null]]);
+  assertEquals(ids(matchOwnedSenses([pick("give up", "포기하다"), pick("give up", "포기하다")], giveUp, none)), [[
+    "s1",
+  ]]);
+  const matched = pick("give up", "x", { senses: [{ meaning: "단념하다", matched_sense_id: "s1" }] });
+  assertEquals(ids(matchOwnedSenses([matched, pick("give up", "포기하다")], giveUp, none)), [["s1"]]);
+  // 다른 뜻은 둘 다 남음
+  assertEquals(ids(matchOwnedSenses([pick("run", "달리다"), pick("run", "운영하다")], [], none)), [[null], [null]]);
+});
+
+Deno.test("matchOwnedSenses: an edited meaning only matches the whole text", () => {
+  const c = { ...cand, expression: "give up", base_form: null, senses: [{ ...cand.senses[0], meaning: "포기하다" }] };
+  const map = new Map([[c.id, c]]);
+  const sel = (meaning: string) => pick("give up", "", { candidate_id: c.id, senses: [{ meaning, index: 0 }] });
+  assertEquals(ids(matchOwnedSenses([sel("포기하다")], giveUp, map)), [["s1"]]);
+  assertEquals(ids(matchOwnedSenses([sel("포기하다, 단념하다")], giveUp, map)), [[null]]);
+});
+
+Deno.test("matchOwnedSenses: a match under another spelling is left alone", () => {
+  const sel = pick("give up", "", {
+    senses: [{ meaning: "단념하다", matched_sense_id: "other" }, { meaning: "포기하다" }],
+  });
+  assertEquals(ids(matchOwnedSenses([sel], giveUp, new Map())), [["other", null]]);
 });

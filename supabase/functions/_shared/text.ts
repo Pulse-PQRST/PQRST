@@ -4,6 +4,17 @@ export function normalizeExpression(s: string): string {
   return s.normalize("NFKC").toLowerCase().trim().replace(/\s+/g, " ");
 }
 
+/** 뜻풀이를 쉼표·가운뎃점·쌍반점으로 나눈다. 괄호 안에서는 나누지 않는다. DB의 public.meaning_parts와 같은 규칙 */
+export function meaningParts(meaning: string): string[] {
+  return normalizeExpression(meaning).split(/[,、;·](?![^(]*\))/).map((x) => x.trim()).filter(Boolean);
+}
+
+/** 뜻풀이 중 하나라도 글자가 같으면 같은 뜻 (포기하다 = 포기하다, 그만두다). 비슷하기만 한 말은 다른 뜻으로 둔다 */
+export function sameMeaning(a: string, b: string): boolean {
+  const parts = new Set(meaningParts(a));
+  return meaningParts(b).some((x) => parts.has(x));
+}
+
 /** 둥근 아포스트로피를 곧은 것으로 (aujourd’hui → aujourd'hui). 저장하는 표현은 곧은 것 하나로 통일한다 */
 export function straightQuotes(s: string): string {
   return s.replace(/’/g, "'");
