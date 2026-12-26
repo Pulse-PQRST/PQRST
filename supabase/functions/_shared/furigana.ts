@@ -1,4 +1,4 @@
-// 요미가나 — 문장을 만들 때 받은 낱말별 읽기를 문장 조각에 맞춘다 (quiz_items_v5, scripts/build-decks.ts)
+// 요미가나 — 문장을 만들 때 받은 낱말별 읽기를 문장 조각에 맞춘다 (quiz_items_v6, scripts/build-decks.ts)
 import { hasHan } from "./text.ts";
 
 /** 문장 조각. 이어 붙이면 원래 문장이고, 한자 조각에만 reading이 있다. quiz_items.prompt.furigana에 이 모양으로 남는다 */

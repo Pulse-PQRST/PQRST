@@ -1,5 +1,5 @@
 // F9 9-1 저장 목록 · 9-2 정렬 드롭다운
-//   언어 칩(학습 언어들) → 검색(표현·뜻·문맥, 표현 일치가 맨 위) → 'N개' + 정렬 → 표현 목록(다음 복습 '내일·3일 후')
+//   언어 칩(학습 언어들) → 검색(표현·뜻·문맥, 표현 일치가 맨 위) → 태그 칩(이 언어의 표현에 붙은 것만, 하나씩) → 'N개' + 정렬 → 표현 목록(다음 복습 '내일·3일 후')
 import { router, useFocusEffect } from 'expo-router';
 import { type ComponentRef, useCallback, useMemo, useRef, useState } from 'react';
 import { Modal, Pressable, RefreshControl, ScrollView, StyleSheet, View } from 'react-native';
@@ -18,6 +18,7 @@ import {
 import { usePrefs } from '@/lib/prefs';
 import { languageOf, learningLangs, useProfile } from '@/lib/profile';
 import { errorMessage } from '@/lib/errors';
+import { type Tag, tagLabel } from '@/lib/tags';
 import { t } from '@/i18n';
 
 export default function Library() {
@@ -30,6 +31,7 @@ export default function Library() {
   const [error, setError] = useState<string | null>(null);
   const [query, setQuery] = useState('');
   const [sort, setSort] = useState<SortKey>('due');
+  const [tag, setTag] = useState<string | null>(null);
   // 정렬 메뉴 — 바깥을 누르면 닫히게 투명 Modal 위에 버튼 아래 위치로 띄움
   const [menu, setMenu] = useState<{ top: number; right: number } | null>(null);
   const sortRef = useRef<ComponentRef<typeof View>>(null);
@@ -69,10 +71,20 @@ export default function Library() {
     }, [load]),
   );
 
+  // 표현에 하나라도 붙은 태그만. 많이 붙은 순서
+  const tags = useMemo(() => {
+    const count = new Map<string, { tag: Tag; n: number }>();
+    for (const x of (list ?? []).flatMap((e) => e.tags)) count.set(x.id, { tag: x, n: (count.get(x.id)?.n ?? 0) + 1 });
+    return [...count.values()].sort((a, b) => b.n - a.n).map((x) => x.tag);
+  }, [list]);
+  // 고른 태그가 이 언어에 없거나 지워졌으면 전체를 보여 준다
+  const activeTag = tags.some((x) => x.id === tag) ? tag : null;
+
   const shown = useMemo(() => {
     if (!list) return [];
-    return query.trim() ? searchLibrary(list, query) : sortLibrary(list, sort);
-  }, [list, query, sort]);
+    const tagged = activeTag ? list.filter((e) => e.tags.some((x) => x.id === activeTag)) : list;
+    return query.trim() ? searchLibrary(tagged, query) : sortLibrary(tagged, sort);
+  }, [list, query, sort, activeTag]);
 
   return (
     <View style={{ flex: 1, backgroundColor: c.bg }}>
@@ -119,6 +131,14 @@ export default function Library() {
           clearButtonMode="while-editing"
           returnKeyType="search"
         />
+
+        {tags.length > 0 && (
+          <ScrollView horizontal showsHorizontalScrollIndicator={false} contentContainerStyle={styles.chips} keyboardShouldPersistTaps="handled">
+            {tags.map((x) => (
+              <Chip key={x.id} label={tagLabel(x)} selected={x.id === activeTag} onPress={() => setTag(x.id === activeTag ? null : x.id)} />
+            ))}
+          </ScrollView>
+        )}
 
         <View style={styles.bar}>
           <T v="meta" style={{ fontSize: 13, flex: 1 }}>

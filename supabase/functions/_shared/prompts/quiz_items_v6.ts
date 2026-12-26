@@ -1,14 +1,15 @@
-// 뜻마다 새 문장 문제 v5 (effort low)
+// 뜻마다 새 문장 문제 v6 (effort low)
 //   Haiku 1회에 뜻 여러 개: 뜻마다 새 문장 빈칸(c) count개 + (필요하면) 작문(e) 1개
 //   v1은 빈칸을 1개만 만들어 같은 문장이 계속 나왔다. 플래시카드 앞면 예문은 첫 문장을 그대로 쓴다
 //   v3에서 바뀐 것: 일본어는 새 문장과 저장한 문장의 요미가나도 같이 받는다. 호출 수는 그대로다. 다른 언어는 v2와 같다
 //   v4에서 바뀐 것: 작문 지시문은 상황만 쓴다. 써야 할 표현은 앱이 힌트로, 뜻은 따로 보여 준다
 //   v5에서 바뀐 것: 번역에서 정답에 해당하는 말을 **로 표시하게 한다(새 문장과 저장한 문장). 앱이 굵게 보여 준다
+//   v6에서 바뀐 것: 아직 태그가 없는 새 표현은 기본 태그(주제 하나와 슬랭)도 같이 고르게 한다. 애매하면 비운다
 import { annotate, type FuriganaPart } from "../furigana.ts";
 import { type Mark, marksFor, parseMarks } from "../marks.ts";
 import { LANG_NAMES } from "./common.ts";
 
-export const PROMPT_VERSION = "quiz-items-v5";
+export const PROMPT_VERSION = "quiz-items-v6";
 
 export interface QuizItemsSense {
   key: string; // "s0", "s1", …
@@ -29,6 +30,8 @@ export interface QuizItemsInput {
   level: string;
   /** 작문 문제도 만들지 */
   compose: boolean;
+  /** 기본 태그도 고르게 할지 */
+  tags: boolean;
   senses: QuizItemsSense[];
   /** 요미가나만 붙일 저장한 문장. 일본어가 아니면 빈 배열 */
   saved: string[];
@@ -39,6 +42,15 @@ const needsFurigana = (i: { targetLang: string }) => i.targetLang === "ja";
 const FURIGANA = `
 - "furigana" (in each cloze): the readings for the full sentence, with the blank filled in. List every word written with kanji in the order it appears, again each time it appears. "text" is the word exactly as written, okurigana included; "reading" is how it is read in that sentence, in hiragana, okurigana included. Leave out words without kanji.
 Also return "saved": for every sentence under SAVED SENTENCES (by "key"), its "furigana" in the same form. Do not change those sentences.`;
+
+/** 주제 태그 — tags.key와 같다. 슬랭은 주제와 따로 붙는다 */
+export const TOPICS = ["daily", "travel", "work", "media", "news"];
+
+/** '없음'이 정상인 답이어야 억지로 붙이지 않는다 (12/26 시험: 태그가 없어야 할 단어 20개에 두 번 모두 0번 붙임) */
+const TAGS = `
+- "topic": the one topic this expression belongs to, or "none". "none" is a normal answer and the right one for most everyday words. Choose a topic only if the expression itself, in this meaning, clearly belongs to it wherever it appears. Judge the expression, not its sentence: a general word saved from an airport or office sentence is still "none" (make, important, busy, although). If you hesitate, answer "none".
+  "daily": set phrases said directly to another person, such as greetings, thanks, encouragement and replies. "travel": transport, airports, hotels, ordering and paying on a trip. "work": jobs, offices, classes and assignments. "media": shows, films, music, games and fan activity. "news": economy, politics and social issues.
+- "slang": true only if the expression is slang, an internet abbreviation or a very informal word that would look wrong in formal writing. It is separate from "topic".`;
 
 export function buildSystem(i: QuizItemsInput): string {
   const lang = LANG_NAMES[i.targetLang] ?? i.targetLang;
@@ -56,7 +68,7 @@ For every listed expression meaning (by "key"), write:
       ? `
 - "saved_marked": where a saved translation is given, the same text copied exactly, with ** added by the same rule around the part that stands for the expression; otherwise "".`
       : ""
-  }${needsFurigana(i) ? FURIGANA : ""}
+  }${needsFurigana(i) ? FURIGANA : ""}${i.tags ? TAGS : ""}
 Keep sentences short and at about the learner's level.`;
 }
 
@@ -115,7 +127,7 @@ const COMPOSE = {
   additionalProperties: false,
 };
 
-export function buildSchema(i: Pick<QuizItemsInput, "targetLang" | "compose" | "senses">) {
+export function buildSchema(i: Pick<QuizItemsInput, "targetLang" | "compose" | "senses" | "tags">) {
   const { compose } = i;
   const marked = i.senses.some((s) => s.savedTranslation);
   const ja = needsFurigana(i);
@@ -131,8 +143,15 @@ export function buildSchema(i: Pick<QuizItemsInput, "targetLang" | "compose" | "
             clozes: { type: "array", items: ja ? CLOZE_JA : CLOZE },
             ...(compose ? { compose: COMPOSE } : {}),
             ...(marked ? { saved_marked: { type: "string" } } : {}),
+            ...(i.tags ? { topic: { type: "string", enum: ["none", ...TOPICS] }, slang: { type: "boolean" } } : {}),
           },
-          required: ["key", "clozes", ...(compose ? ["compose"] : []), ...(marked ? ["saved_marked"] : [])],
+          required: [
+            "key",
+            "clozes",
+            ...(compose ? ["compose"] : []),
+            ...(marked ? ["saved_marked"] : []),
+            ...(i.tags ? ["topic", "slang"] : []),
+          ],
           additionalProperties: false,
         },
       },
@@ -159,6 +178,8 @@ export interface QuizItemsOut {
   compose: { prompt: string; model_answer: string } | null;
   /** 저장한 문장의 번역에서 표현에 해당하는 자리 */
   savedMarks: Mark[] | null;
+  /** 붙일 기본 태그의 key. 맞는 것이 없으면 [], 답이 없거나 잘못됐으면 null */
+  tags: string[] | null;
 }
 
 const str = (v: unknown): string => (typeof v === "string" ? v.trim() : "");
@@ -226,6 +247,9 @@ export function cleanOutput(
         ? { prompt: str(p.prompt), model_answer: str(p.model_answer) }
         : null,
       savedMarks: s.savedTranslation ? marksFor(s.savedTranslation, str(it?.saved_marked)) : null,
+      tags: it?.topic === "none" || TOPICS.includes(it?.topic)
+        ? [...(it.topic === "none" ? [] : [it.topic]), ...(it.slang === true ? ["slang"] : [])]
+        : null,
     });
   }
   return out;

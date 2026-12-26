@@ -1,4 +1,4 @@
-// 번역에서 정답에 해당하는 자리 — AI가 번역 안에 **로 표시한 것을 떼어 위치로 바꾼다 (quiz_items_v5, scripts/build-decks.ts)
+// 번역에서 정답에 해당하는 자리 — AI가 번역 안에 **로 표시한 것을 떼어 위치로 바꾼다 (quiz_items_v6, scripts/build-decks.ts)
 //   번역은 기호 없는 글로 두고 위치만 따로 저장한다 (prompt.translation_marks). 옛 앱에 **가 보이지 않는다
 
 /** 굵게 할 자리 [시작, 끝). 번역 문자열의 인덱스(UTF-16) */

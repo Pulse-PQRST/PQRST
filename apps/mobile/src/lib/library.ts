@@ -4,6 +4,7 @@ import { t } from '@/i18n';
 
 import { genderLabel, type Grammar } from './lang';
 import { supabase } from './supabase';
+import type { Tag } from './tags';
 
 interface SenseRow {
   id: string;
@@ -22,6 +23,8 @@ export interface LibraryExpression {
   base_form: string | null;
   created_at: string;
   updated_at: string;
+  /** 붙은 태그 (lib/tags.ts) */
+  tags: Tag[];
   senses: { id: string; meaning: string; grammar: Grammar | null; reading: string | null; pos: string | null }[];
   contexts: { id: string; capture_id: string | null; sentence: string | null; saved_at: string }[];
   nextDue: string | null;
@@ -44,19 +47,28 @@ function cardsOf(s: SenseRow) {
 // contexts는 senses 아래에서 가져온다 — contexts에는 expression_id가 없고 뜻을 거쳐 찾음
 //   앱에서 표현 단위로 펼침. 이 select는 supabase/scripts/smoke-capture.sh의 '앱 select' 단계가 그대로 읽어 호출한다
 export const LIST_COLUMNS =
-  'id, text, base_form, created_at, updated_at, senses(id, meaning, grammar, reading, pos, deleted_at, cards(due, reps), contexts(id, capture_id, sentence, saved_at))';
+  'id, text, base_form, created_at, updated_at, senses(id, meaning, grammar, reading, pos, deleted_at, cards(due, reps), contexts(id, capture_id, sentence, saved_at)), expression_tags(tags(id, key, name))';
 
 /** 뜻별 문맥을 표현 단위로 — 최근 저장이 먼저. 지운 뜻의 문맥도 'N번 저장함'에 들어간다 */
 function flattenContexts<C extends { saved_at: string }>(senses: { contexts: C[] | null }[]): C[] {
   return senses.flatMap((s) => s.contexts ?? []).sort((a, b) => b.saved_at.localeCompare(a.saved_at));
 }
 
+/** expression_tags 줄 → 태그. 기본 태그가 먼저 */
+function tagsOf(rows: { tags: Tag }[]): Tag[] {
+  return rows.map((r) => r.tags).sort((a, b) => Number(!a.key) - Number(!b.key));
+}
+
 function toLibrary(rows: unknown[]): LibraryExpression[] {
-  return (rows as (Omit<LibraryExpression, 'senses' | 'contexts' | 'nextDue'> & { senses: SenseRow[] })[]).map((e) => {
+  return (rows as (Omit<LibraryExpression, 'senses' | 'contexts' | 'nextDue' | 'tags'> & {
+    senses: SenseRow[];
+    expression_tags: { tags: Tag }[];
+  })[]).map(({ expression_tags, ...e }) => {
     const senses = e.senses.filter((s) => !s.deleted_at);
     const dues = senses.flatMap((s) => cardsOf(s).map((c) => c.due)).sort();
     return {
       ...e,
+      tags: tagsOf(expression_tags),
       senses: senses.map(({ id, meaning, grammar, reading, pos }) => ({ id, meaning, grammar, reading, pos })),
       contexts: flattenContexts(e.senses),
       nextDue: dues[0] ?? null,
@@ -199,6 +211,7 @@ export interface ExpressionDetail {
   kind: string | null;
   lang: string;
   created_at: string;
+  tags: Tag[];
   senses: DetailSense[];
   contexts: DetailContext[];
 }
@@ -207,7 +220,7 @@ export interface ExpressionDetail {
 export const DETAIL_COLUMNS =
   'id, text, base_form, kind, lang, created_at, ' +
   'senses(id, meaning, grammar, reading, tip, pos, cefr_level, created_by, created_at, deleted_at, cards(due, reps), ' +
-  'contexts(id, sense_id, capture_id, sentence, translation, is_truncated, source, source_app, saved_at))';
+  'contexts(id, sense_id, capture_id, sentence, translation, is_truncated, source, source_app, saved_at)), expression_tags(tags(id, key, name))';
 
 export async function fetchExpression(id: string): Promise<ExpressionDetail | null> {
   const { data, error } = await supabase
@@ -217,7 +230,8 @@ export async function fetchExpression(id: string): Promise<ExpressionDetail | nu
     .maybeSingle();
   if (error) throw error;
   if (!data) return null;
-  const d = data as unknown as Omit<ExpressionDetail, 'senses' | 'contexts'> & {
+  const { expression_tags, ...d } = data as unknown as Omit<ExpressionDetail, 'senses' | 'contexts' | 'tags'> & {
+    expression_tags: { tags: Tag }[];
     senses: (Omit<SenseRow, 'contexts'> & {
       tip: string | null;
       cefr_level: string | null;
@@ -228,6 +242,7 @@ export async function fetchExpression(id: string): Promise<ExpressionDetail | nu
   };
   return {
     ...d,
+    tags: tagsOf(expression_tags),
     senses: d.senses
       .filter((s) => !s.deleted_at)
       .sort((a, b) => a.created_at.localeCompare(b.created_at))
