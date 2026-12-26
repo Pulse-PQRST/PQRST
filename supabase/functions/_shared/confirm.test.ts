@@ -6,6 +6,7 @@ import {
   ConfirmError,
   defaultSelection,
   matchOwnedSenses,
+  type OwnedMatch,
   parseSelections,
   type Selection,
 } from "./confirm.ts";
@@ -372,7 +373,17 @@ const pick = (expression: string, meaning: string, more: Partial<Selection> = {}
   ...more,
 });
 const ids = (sels: Selection[]) => sels.map((s) => s.senses.map((x) => x.matched_sense_id ?? null));
-const giveUp = [{ norm_key: "give up", senses: [{ id: "s1", meaning: "포기하다" }] }];
+/** find_owned_senses 흉내 — 같은 표기만 찾는다 (표기 차이는 tests/db/v13) */
+const giveUp = [{ key: "give up", owned: [{ id: "e1", senses: [{ id: "s1", meaning: "포기하다" }] }] }];
+const match = (sels: Selection[], saved: OwnedMatch[], cands = new Map<string, CandidateRow>()) =>
+  ids(matchOwnedSenses(
+    sels,
+    sels.map((s) => {
+      const key = normalizeExpression(s.base_form ?? s.expression);
+      return saved.find((x) => x.key === key) ?? { key, owned: [] };
+    }),
+    cands,
+  ));
 
 Deno.test("sameMeaning: one shared gloss is enough, similar words are not", () => {
   assert(sameMeaning("포기하다", " 포기하다 , 그만두다"));
@@ -386,37 +397,52 @@ Deno.test("sameMeaning: one shared gloss is enough, similar words are not", () =
 });
 
 Deno.test("matchOwnedSenses: a typed-in meaning that is already saved becomes a re-save", () => {
-  const none = new Map<string, CandidateRow>();
-  assertEquals(ids(matchOwnedSenses([pick("give up", "포기하다")], giveUp, none)), [["s1"]]);
-  assertEquals(ids(matchOwnedSenses([pick("Give  Up", "포기하다, 그만두다")], giveUp, none)), [["s1"]]);
-  assertEquals(ids(matchOwnedSenses([pick("gave up", "포기하다", { base_form: "give up" })], giveUp, none)), [["s1"]]);
-  assertEquals(ids(matchOwnedSenses([pick("give up", "그만두다")], giveUp, none)), [[null]]);
-  assertEquals(ids(matchOwnedSenses([pick("give in", "포기하다")], giveUp, none)), [[null]]);
+  assertEquals(match([pick("give up", "포기하다")], giveUp), [["s1"]]);
+  assertEquals(match([pick("Give  Up", "포기하다, 그만두다")], giveUp), [["s1"]]);
+  assertEquals(match([pick("gave up", "포기하다", { base_form: "give up" })], giveUp), [["s1"]]);
+  assertEquals(match([pick("give up", "그만두다")], giveUp), [[null]]);
+  assertEquals(match([pick("give in", "포기하다")], giveUp), [[null]]);
 });
 
 Deno.test("matchOwnedSenses: the same meaning twice in one save is stored once", () => {
-  const none = new Map<string, CandidateRow>();
-  assertEquals(ids(matchOwnedSenses([pick("give up", "포기하다"), pick("give up", "포기하다")], [], none)), [[null]]);
-  assertEquals(ids(matchOwnedSenses([pick("give up", "포기하다"), pick("give up", "포기하다")], giveUp, none)), [[
+  assertEquals(match([pick("give up", "포기하다"), pick("give up", "포기하다")], []), [[null]]);
+  assertEquals(match([pick("give up", "포기하다"), pick("give up", "포기하다")], giveUp), [[
     "s1",
   ]]);
   const matched = pick("give up", "x", { senses: [{ meaning: "단념하다", matched_sense_id: "s1" }] });
-  assertEquals(ids(matchOwnedSenses([matched, pick("give up", "포기하다")], giveUp, none)), [["s1"]]);
+  assertEquals(match([matched, pick("give up", "포기하다")], giveUp), [["s1"]]);
   // 다른 뜻은 둘 다 남음
-  assertEquals(ids(matchOwnedSenses([pick("run", "달리다"), pick("run", "운영하다")], [], none)), [[null], [null]]);
+  assertEquals(match([pick("run", "달리다"), pick("run", "운영하다")], []), [[null], [null]]);
 });
 
 Deno.test("matchOwnedSenses: an edited meaning only matches the whole text", () => {
   const c = { ...cand, expression: "give up", base_form: null, senses: [{ ...cand.senses[0], meaning: "포기하다" }] };
   const map = new Map([[c.id, c]]);
   const sel = (meaning: string) => pick("give up", "", { candidate_id: c.id, senses: [{ meaning, index: 0 }] });
-  assertEquals(ids(matchOwnedSenses([sel("포기하다")], giveUp, map)), [["s1"]]);
-  assertEquals(ids(matchOwnedSenses([sel("포기하다, 단념하다")], giveUp, map)), [[null]]);
+  assertEquals(match([sel("포기하다")], giveUp, map), [["s1"]]);
+  assertEquals(match([sel("포기하다, 단념하다")], giveUp, map), [[null]]);
 });
 
 Deno.test("matchOwnedSenses: a match under another spelling is left alone", () => {
   const sel = pick("give up", "", {
     senses: [{ meaning: "단념하다", matched_sense_id: "other" }, { meaning: "포기하다" }],
   });
-  assertEquals(ids(matchOwnedSenses([sel], giveUp, new Map())), [["other", null]]);
+  assertEquals(match([sel], giveUp), [["other", null]]);
+});
+
+Deno.test("matchOwnedSenses: other spellings — the expression that has the same meaning wins", () => {
+  // はし: 橋(다리)와 箸(젓가락)가 읽기로 함께 찾아져도 뜻이 같은 쪽으로만
+  const hashi = [{
+    key: "はし",
+    owned: [
+      { id: "bridge", senses: [{ id: "s1", meaning: "다리" }] },
+      { id: "chopsticks", senses: [{ id: "s2", meaning: "젓가락" }] },
+    ],
+  }];
+  assertEquals(match([pick("はし", "젓가락")], hashi), [["s2"]]);
+  assertEquals(match([pick("はし", "가장자리")], hashi), [[null]]);
+  // 한 번에 저장하는 두 표기는 key가 같으면 하나로
+  const both = [pick("low-key", "은근히"), pick("lowkey", "은근히")];
+  const noneOwned = both.map(() => ({ key: "lowkey", owned: [] }));
+  assertEquals(ids(matchOwnedSenses(both, noneOwned, new Map())), [[null]]);
 });

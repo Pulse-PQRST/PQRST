@@ -30,6 +30,7 @@
 | `20261226120000_tags.sql` | 태그. `tags`, `expression_tags`, `save_tag`, `set_expression_tags`, `apply_auto_tags`, `deck_cards.tags`. `list_decks`를 지움 |
 | `20261226130000_deck_cleanup.sql`, `130001`~`130005` `_deck_content_<언어>.sql` | 시험 덱과 주제 없는 덱을 지우고, 주제 덱 2,400개에 번역의 굵은 표시, 요미가나, 태그를 넣음 |
 | `20261226140000_duplicate_senses.sql` | 같은 뜻 두 번 넣지 않기. `meaning_parts`, `add_sense`의 `sense_exists` |
+| `20261226150000_spelling_variants.sql` | 표기만 다른 표현을 한 표현으로. `expressions.match_key`, `kana_key`, `expression_match_key`, `owned_expressions`, `find_owned_senses`, `owns_deck_card`. `apply_confirm`, `add_deck`, `list_topic_decks`도 이 기준을 쓴다 |
 
 테스트는 `supabase/tests/db/`에 있다.
 
@@ -131,10 +132,13 @@
 ### 학습 데이터
 
 **expressions**
-`id, user_id, lang, text, base_form, norm_key, kind, created_at, updated_at, deleted_at, auto_tagged_at`
+`id, user_id, lang, text, base_form, norm_key, match_key, kana_key, kind, created_at, updated_at, deleted_at, auto_tagged_at`
 - `auto_tagged_at`: 자동 태그를 끝낸 때. null인 표현만 AI가 태그를 고른다. 덱 표현과 2026-12-26 태그 기능 전에 저장한 표현은 처음부터 채워져 있다.
 
 유일 인덱스는 `(user_id, lang, norm_key) where deleted_at is null`이다.
+- `match_key`: 표기만 다른 표현을 찾을 때 쓴다. `norm_key`에서 하이픈, 스페인어·프랑스어 정관사, 영어 `one's` 자리의 차이를 없앤 것이다. 영어 관사와 부정관사(`a few`, `un poco`), 영어 `re-`(`re-sign`)는 뜻이 달라져서 그대로 둔다.
+- `kana_key`: 가나로만 적은 일본어 표현의 히라가나. 나머지는 null이다.
+- 유일하지는 않다. 이 규칙 전에 둘로 저장된 표현은 그대로 있다.
 
 **tags**: 기본 태그 7개와 사용자가 만든 태그
 `id, user_id, key, name, position, created_at`
@@ -258,6 +262,7 @@ CHECK는 없다. 앱은 아는 키만 읽고, 성 표기는 `gender`만 본다.
 2. Haiku가 뜻마다 `matched_sense_id`나 null을 준다. 애매하면 새 뜻으로 본다.
 3. 활용형이라 1번에서 못 찾았는데 추출 뒤 `norm_key`가 겹치면, 그 후보만 low 호출로 다시 매칭한다.
 4. 저장 직전(`confirm.ts`의 `matchOwnedSenses`)에 짝이 없는 뜻을 지금 목록과 글자로 한 번 더 비교한다. 직접 입력과, 검토를 기다리는 동안 다른 캡처에서 저장한 뜻을 잡는다. 뜻풀이를 쉼표·가운뎃점·쌍반점으로 나눠 하나라도 같으면 재저장으로 본다. 검토에서 고친 뜻은 전체가 같을 때만이다.
+5. 이때 표기만 다른 표현도 함께 찾는다(`find_owned_senses`). `match_key`가 같으면 뜻이 달라도 먼저 저장한 표현 밑에 새 뜻으로 넣는다. 일본어 가나와 한자(`たべる`와 `食べる`)는 읽기와 뜻이 모두 같을 때만 재저장으로 본다. 기본 덱도 같은 기준으로 건너뛴다.
 
 검토 화면에는 이미 있는 표현이라고 미리 알리지 않는다. 잊었는지 스스로 판단하게 하려는 것이고, 안내는 저장한 뒤에 한다.
 

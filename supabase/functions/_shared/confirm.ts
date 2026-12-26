@@ -309,15 +309,23 @@ export function defaultSelection(c: CandidateRow): Selection {
 }
 
 // --- 저장 직전 중복 확인 ---
-export interface OwnedExpression {
-  norm_key: string;
-  senses: { id: string; meaning: string }[];
+/** 내 목록에서 찾은 같은 표현 (find_owned_senses). owned는 같은 표기, 표기만 다른 것, 일본어 가나·한자 순서 */
+export interface OwnedMatch {
+  key: string;
+  owned: { id: string; senses: { id: string; meaning: string }[] }[];
 }
 
-const keyOf = (s: Selection) => normalizeExpression(s.base_form ?? s.expression);
+const formOf = (s: Selection) => s.base_form ?? s.expression;
+
+/** 뜻의 읽기 (일본어 가나·한자를 맞출 때). 후보의 것이 먼저, 직접 입력은 define이 채운 것 */
+function readingsOf(s: Selection, candidates: Map<string, CandidateRow>): string[] {
+  const cand = s.candidate_id ? candidates.get(s.candidate_id) : undefined;
+  return s.senses.map((x) => (x.index != null ? cand?.senses[x.index]?.reading : null) ?? x.details?.reading ?? "")
+    .filter(Boolean);
+}
 
 /**
- * 짝을 못 찾은 뜻을 지금 내 목록과 한 번 더 맞춰 본다 (AI 없이 글자로만).
+ * 짝을 못 찾은 뜻을 지금 내 목록과 한 번 더 맞춰 본다 (AI 없이 글자로만). matches는 selections와 같은 순서
  *   직접 입력은 분석을 거치지 않고, 검토를 기다리는 동안 다른 캡처에서 같은 뜻을 저장했을 수도 있다
  *   - 같은 표현에 같은 뜻이 있으면 그 뜻의 재저장으로 바꾼다
  *   - 한 번에 저장하는 것끼리 같은 뜻이면 앞의 것만 남긴다
@@ -325,43 +333,40 @@ const keyOf = (s: Selection) => normalizeExpression(s.base_form ?? s.expression)
  */
 export function matchOwnedSenses(
   selections: Selection[],
-  owned: OwnedExpression[],
+  matches: OwnedMatch[],
   candidates: Map<string, CandidateRow>,
 ): Selection[] {
-  const ownedByKey = new Map(owned.map((e) => [e.norm_key, e.senses]));
   const taken = new Map<string, SelectionSense[]>();
-  return selections.map((sel) => {
-    const key = keyOf(sel);
-    const mine = ownedByKey.get(key) ?? [];
+  return selections.map((sel, i) => {
+    const { key, owned } = matches[i];
     const before = taken.get(key) ?? [];
     taken.set(key, before);
-    // 분석이 다른 표기의 표현에 짝지은 후보는 그대로 둔다. 저장이 그 표현으로 들어간다
-    const elsewhere = sel.senses.some((s) => s.matched_sense_id && !mine.some((m) => m.id === s.matched_sense_id));
     const cand = sel.candidate_id ? candidates.get(sel.candidate_id) : undefined;
-    // AI가 짝지은 뜻이 먼저 자리를 차지하게 두 번에 나눠 본다
-    const usedIds = new Set([...before, ...sel.senses].map((s) => s.matched_sense_id).filter(Boolean));
-    const senses: SelectionSense[] = [];
-    for (const s of sel.senses) {
+    const same = (s: SelectionSense, meaning: string) => {
       const original = cand && s.index != null ? cand.senses[s.index]?.meaning : undefined;
       const edited = original !== undefined && original !== s.meaning;
-      const same = (m: string) =>
-        edited ? normalizeExpression(m) === normalizeExpression(s.meaning) : sameMeaning(m, s.meaning);
-      let next = s;
+      return edited ? normalizeExpression(meaning) === normalizeExpression(s.meaning) : sameMeaning(meaning, s.meaning);
+    };
+    // 저장은 한 표현으로만 들어간다. AI가 짝지은 뜻이 있으면 그 표현, 없으면 같은 뜻이 있는 첫 표현
+    const aiMatched = sel.senses.map((s) => s.matched_sense_id).filter(Boolean);
+    const home = aiMatched.length
+      ? owned.find((e) => e.senses.some((m) => aiMatched.includes(m.id)))
+      : owned.find((e) => e.senses.some((m) => sel.senses.some((s) => same(s, m.meaning))));
+    const mine = home?.senses ?? [];
+    // AI가 짝지은 뜻이 먼저 자리를 차지한다
+    const usedIds = new Set([...before.map((s) => s.matched_sense_id), ...aiMatched].filter(Boolean));
+    const senses: SelectionSense[] = [];
+    for (const s of sel.senses) {
       if (s.matched_sense_id) {
-        if (before.some((b) => b.matched_sense_id === s.matched_sense_id)) continue;
-      } else {
-        if ([...before, ...senses].some((b) => same(b.meaning))) continue;
-        const hit = elsewhere
-          ? undefined
-          : mine.find((m) => normalizeExpression(m.meaning) === normalizeExpression(s.meaning)) ??
-            mine.find((m) => same(m.meaning));
-        if (hit && usedIds.has(hit.id)) continue;
-        if (hit) {
-          usedIds.add(hit.id);
-          next = { ...s, matched_sense_id: hit.id };
-        }
+        if (!before.some((b) => b.matched_sense_id === s.matched_sense_id)) senses.push(s);
+        continue;
       }
-      senses.push(next);
+      if ([...before, ...senses].some((b) => same(s, b.meaning))) continue;
+      const hit = mine.find((m) => normalizeExpression(m.meaning) === normalizeExpression(s.meaning)) ??
+        mine.find((m) => same(s, m.meaning));
+      if (hit && usedIds.has(hit.id)) continue;
+      if (hit) usedIds.add(hit.id);
+      senses.push(hit ? { ...s, matched_sense_id: hit.id } : s);
     }
     before.push(...senses);
     return { ...sel, senses };
@@ -416,17 +421,13 @@ export async function confirmCandidates(
     : selections;
   if (!picked.length) return { items: [] };
 
-  const { data: owned, error: eOwned } = await admin.from("expressions")
-    .select("norm_key, senses(id, meaning, deleted_at)")
-    .eq("user_id", userId).eq("lang", capture.lang).is("deleted_at", null)
-    .in("norm_key", [...new Set(picked.map(keyOf))]);
+  const { data: matches, error: eOwned } = await admin.rpc("find_owned_senses", {
+    p_user_id: userId,
+    p_lang: capture.lang,
+    p_items: picked.map((s) => ({ text: formOf(s), readings: readingsOf(s, candidates) })),
+  });
   if (eOwned) throw eOwned;
-  const sels = matchOwnedSenses(
-    picked,
-    (owned as { norm_key: string; senses: { id: string; meaning: string; deleted_at: string | null }[] }[])
-      .map((e) => ({ norm_key: e.norm_key, senses: e.senses.filter((s) => !s.deleted_at) })),
-    candidates,
-  );
+  const sels = matchOwnedSenses(picked, matches as OwnedMatch[], candidates);
 
   const matched = sels.flatMap((s) => s.senses.map((x) => x.matched_sense_id).filter(Boolean)) as string[];
   const cardsBySense = new Map<string, CardRow & { id: string }>();
