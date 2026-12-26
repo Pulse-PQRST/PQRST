@@ -34,6 +34,7 @@
 | `20261226160000_review_tags.sql` | 검토에서 태그. `candidates.tags`, `confirm_with_tags` |
 | `20261226170000_sentence_form.sql` | 플래시카드 예문에 나온 형태. `sentence_form`, `today_quiz`·`extra_quiz`의 `form` |
 | `20261226180000_ai_consent.sql` | AI 전송 동의 시각 `profiles.ai_consent_at` |
+| `20261227100000_due_by_date.sql` | 복습을 날짜 기준으로(`local_day_end`), 채점 요청 번호 `review_logs.request_id`·`result` |
 
 테스트는 `supabase/tests/db/`에 있다.
 
@@ -213,13 +214,15 @@
 | --- | --- |
 | card_id, quiz_item_id, session_id | 재저장이면 quiz_item과 session이 없다. |
 | rating | FSRS 1~4. 정답은 Good 3, 오답은 Again 1. 플래시카드의 다시·어려움·쉬움은 1·2·3 |
-| is_correct | 플래시카드는 null |
+| is_correct | 플래시카드와 AI가 채점하지 못한 작문은 null. 그런 작문은 어려움(2)으로 기록한다 |
 | judged_by | `rule`, `llm`, `self`, `resave` |
 | judge_status | `pending`, `done` |
 | answer_text | D9 |
 | feedback | 작문 AI 피드백 |
 | fsrs_log | 이전 상태. 되돌리기와 재계산에 쓴다. |
 | latency_ms, created_at | |
+| request_id | 앱이 문제를 낼 때마다 붙이는 번호. 사용자 안에서 하나뿐이고, 옛 앱과 재저장은 null |
+| result | `/grade`가 앱에 돌려준 값. 같은 `request_id`로 다시 오면 이것을 돌려준다 |
 
 ### 기록·운영
 
@@ -280,11 +283,12 @@ CHECK는 없다. 앱은 아는 키만 읽고, 성 표기는 `gender`만 본다.
 | --- | --- | --- |
 | `apply_confirm(user, payload)` | service_role (`confirm_with_tags`) | 새 표현, 새 뜻, 재저장, 문제 생성, 후보 상태, 이벤트를 한 번에 처리한다. |
 | `confirm_with_tags(user, payload)` | service_role (`/confirm`, `analyze`) | `apply_confirm`을 부르고 `items[].tags`를 같은 트랜잭션에서 붙인다. 지운 태그와 `deck`은 건너뛴다. |
-| `apply_review(user, payload)` | service_role (`/grade`) | 카드 갱신, review_logs, 문제 사용 처리, 세션 집계 |
+| `apply_review(user, payload)` | service_role (`/grade`) | 카드 갱신, review_logs, 문제 사용 처리, 세션 집계. 이미 있는 `request_id`면 아무것도 바꾸지 않고 처음 행의 id를 돌려준다. |
+| `local_day_end(tz, date?)` | 아래 RPC들 | 그 시간대에서 오늘(또는 date)이 끝나는 시각. 새 카드(state 0)와 복습 카드(2)는 이 시각 전이 기한이면 오늘 낸다. 학습 단계(1, 3)는 `due <= now()`일 때만 낸다. 모르는 시간대면 서울로 본다. `today_quiz`, `extra_quiz`, `review_due`, `complete_quiz_session`과 앱 알림의 `dueCount`가 이 기준을 쓴다. |
 | `today_quiz(limit)` | 앱 | 기한이 된 카드마다 문제 1개. New는 플래시카드, Learning은 빈칸, Review는 빈칸과 작문을 번갈아 낸다. 플래시카드에는 예문에 나온 형태 `form`(寝る → 寝ます)이 붙고, 앱이 그 자리를 형광으로 칠한다. |
 | `extra_quiz(limit)` | 앱 | '추가 학습하기'. 아직 기한이 안 된 카드를 기한이 가까운 순으로 낸다. 문제 모양과 고르는 방식은 today_quiz와 같다. 채점도 같은 /grade로 하고 FSRS를 갱신한다. |
 | `sentence_form(sense, sentence)` | 앱 (`today_quiz`, `extra_quiz`) | 뜻의 예문에 나온 형태. 그 문장으로 만든 빈칸 문제의 정답, 없으면 그 문장을 저장한 캡처에서 추출한 표현. 둘 다 없으면 null |
-| `complete_quiz_session(session)` | 앱 (definer) | 완료 시각을 남긴다. 오늘 목표를 채웠을 때만 streak을 갱신한다. 같은 날이면 그대로, 어제 했으면 +1, 아니면 1이다. 목표는 오늘(세션 local_date) 모든 세션에서 푼 문제가 `quiz_size` 이상이거나, 지금 언어에 오늘 아직 안 푼 기한 지난 카드가 없고 오늘 한 문제 이상 푼 것이다. `solved_today`, `goal`, `goal_met`, `evaluate_level` 결과를 같이 돌려준다. |
+| `complete_quiz_session(session)` | 앱 (definer) | 완료 시각을 남긴다. 오늘 목표를 채웠을 때만 streak을 갱신한다. 같은 날이거나 날짜가 뒤로 갔으면 그대로, 어제 했으면 +1, 아니면 1이다. 홈은 어제도 오늘도 채우지 않았으면 0으로 보인다. 목표는 오늘(세션 local_date) 모든 세션에서 푼 문제가 `quiz_size` 이상이거나, 지금 언어에 오늘 아직 안 푼 기한 지난 카드가 없고 오늘 한 문제 이상 푼 것이다. `solved_today`, `goal`, `goal_met`, `evaluate_level` 결과를 같이 돌려준다. |
 | `add_sense(expression, meaning, example)` | 앱 (definer) | 9-4 뜻 추가. 뜻풀이가 하나라도 겹치는 뜻이 이미 있으면 `sense_exists`로 거절한다. 카드와 플래시카드를 만들고, 예문이 있으면 contexts도 만든다. 이어서 앱이 `/sense-items`를 불러 예문 문제(b·d)와 AI 문제(c·e)를 만든다. |
 | `evaluate_level(user, lang)` | service_role | 적응형 레벨을 한 단계 조정한다. 수치는 `plan.md` §7에 있다. |
 | `create_capture_token(label)` | 앱 | 원문 토큰을 한 번만 돌려준다. |

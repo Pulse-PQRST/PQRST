@@ -1,7 +1,7 @@
 // 퀴즈 한 문제 채점 (F6) — 정답/오답 2단계, 악센트·띄어쓰기 차이는 정답 + 올바른 표기 표시
 //   플래시카드: 사용자 자가 평가 그대로 (judged_by self)
 //   빈칸: 규칙(looseKey) → 안 맞으면 Haiku low (judged_by llm)
-//   작문: Haiku low (정답 여부 + 피드백 + 고친 문장). LLM 실패 시 표현이 들어 있으면 정답으로 (judged_by rule)
+//   작문: Haiku low (정답 여부 + 피드백 + 고친 문장). LLM 실패 시 정답 여부 없이(null) '어려움'으로 기록하고 모범 답안을 보인다 (judged_by rule)
 //   정답 → Good(작문에서 힌트를 열었으면 Hard), 오답 → Again → ts-fsrs → apply_review. 풀고 나면 모자란 새 문장·다음 작문을 백그라운드로 만든다.
 import type { SupabaseClient } from "@supabase/supabase-js";
 import type { CallClaude } from "./anthropic.ts";
@@ -22,6 +22,8 @@ export interface GradeRequest {
   latency_ms: number | null;
   /** 작문에서 써야 할 표현(힌트)을 열어 봤는지. 옛 앱은 보내지 않는다 */
   hint_used: boolean;
+  /** 문제를 낼 때마다 앱이 붙이는 번호. 같은 번호로 다시 오면 처음 결과를 돌려준다. 옛 앱은 null */
+  request_id: string | null;
 }
 
 export interface QuizItemRow {
@@ -60,6 +62,8 @@ export class GradeError extends Error {
   }
 }
 
+const UNGRADED_TEXT = "지금은 채점하지 못했어요. 모범 답안과 비교해 보세요. 곧 다시 나와요.";
+
 const RATINGS: Grade[] = [Rating.Again, Rating.Hard, Rating.Good, Rating.Easy];
 
 export function parseGradeRequest(body: unknown): GradeRequest {
@@ -75,6 +79,7 @@ export function parseGradeRequest(body: unknown): GradeRequest {
     self_rating: Number.isInteger(b?.self_rating) ? b.self_rating : null,
     latency_ms: Number.isInteger(b?.latency_ms) && b.latency_ms >= 0 ? b.latency_ms : null,
     hint_used: b?.hint_used === true,
+    request_id: uuid(b?.request_id) ? b.request_id : null,
   };
 }
 
@@ -178,11 +183,13 @@ export async function judge(ctx: GradeContext, req: GradeRequest, claude: CallCl
     }
   }
 
-  // 작문 — LLM이 없거나 실패했을 때만: 표현의 단어(어간 앞부분)가 답에 들어 있으면 정답으로
-  const ansKey = looseKey(answer);
-  const containsExpr = ctx.expression.split(/\s+/).filter((w) => looseKey(w).length >= 3)
-    .every((w) => ansKey.includes(looseKey(w).slice(0, Math.min(4, looseKey(w).length))));
-  if (!claude) return verdict(containsExpr, "rule");
+  // 작문 — LLM이 없거나 실패하면 맞았는지 알 수 없다. 글자로 짐작하지 않고 조금 일찍 다시 낸다
+  const ungraded = verdict(false, "rule", {
+    is_correct: null,
+    rating: Rating.Hard,
+    feedback: { text: UNGRADED_TEXT },
+  });
+  if (!claude) return ungraded;
   try {
     const j = await ask(
       {
@@ -206,7 +213,7 @@ export async function judge(ctx: GradeContext, req: GradeRequest, claude: CallCl
       },
     });
   } catch {
-    return verdict(containsExpr, "rule");
+    return ungraded;
   }
 }
 
@@ -240,6 +247,24 @@ export async function loadContext(admin: SupabaseClient, userId: string, req: Gr
   };
 }
 
+/** 앱에 돌려주는 값. review_logs.result에도 그대로 남긴다 */
+export interface GradeResponse extends Verdict {
+  next_due: string;
+}
+
+/** 이미 처리한 요청이면 그때 돌려준 값 */
+export async function findGraded(
+  admin: SupabaseClient,
+  userId: string,
+  req: GradeRequest,
+): Promise<GradeResponse | null> {
+  if (!req.request_id) return null;
+  const { data, error } = await admin.from("review_logs").select("result")
+    .eq("user_id", userId).eq("request_id", req.request_id).maybeSingle();
+  if (error) throw error;
+  return (data?.result as GradeResponse | undefined) ?? null;
+}
+
 export async function applyVerdict(
   admin: SupabaseClient,
   userId: string,
@@ -247,9 +272,11 @@ export async function applyVerdict(
   req: GradeRequest,
   v: Verdict,
   now = new Date(),
-): Promise<{ due: string }> {
+): Promise<{ result: GradeResponse; repeated: boolean }> {
   const r = review(ctx.card, v.rating, now);
-  const { error } = await admin.rpc("apply_review", {
+  const result: GradeResponse = { ...v, next_due: r.card.due };
+  const logId = crypto.randomUUID();
+  const { data, error } = await admin.rpc("apply_review", {
     p_user_id: userId,
     p_payload: {
       card_id: ctx.card.id,
@@ -264,24 +291,32 @@ export async function applyVerdict(
       fsrs_log: r.log,
       latency_ms: req.latency_ms,
       card: r.card,
+      request_id: req.request_id,
+      log_id: logId,
+      result,
     },
   });
   if (error) throw error;
-  return { due: r.card.due };
+  // 채점하는 사이 같은 요청이 먼저 기록됐으면 그 결과로
+  const first = req.request_id && data !== logId ? await findGraded(admin, userId, req) : null;
+  return first ? { result: first, repeated: true } : { result, repeated: false };
 }
 
-/** 문제를 하나 풀면 백그라운드로: 새 문장이 5개가 안 되는 뜻은 채우고, AI 작문을 썼으면 다음 작문을 만든다 */
+/**
+ * 문제를 하나 풀면 백그라운드로: 새 문장이 5개가 안 되는 뜻은 채우고, 쓸 AI 작문이 없으면 하나 만든다.
+ * 전에 만들다 실패했어도 다음에 어떤 문제든 풀 때 다시 만든다. 문장을 채울 때 첫 작문도 같이 만들어서 차례로 한다
+ */
 export async function refillItems(
   admin: SupabaseClient,
   userId: string,
   ctx: GradeContext,
   claude: CallClaude,
 ): Promise<void> {
-  const failed = (await Promise.allSettled([
-    generateSentences(admin, userId, [ctx.item.sense_id], claude),
-    generateNextCompose(admin, userId, ctx, claude),
-  ])).find((r) => r.status === "rejected");
-  if (failed) throw (failed as PromiseRejectedResult).reason;
+  try {
+    await generateSentences(admin, userId, [ctx.item.sense_id], claude);
+  } finally {
+    await generateNextCompose(admin, userId, ctx, claude);
+  }
 }
 
 async function generateNextCompose(
@@ -290,9 +325,9 @@ async function generateNextCompose(
   ctx: GradeContext,
   claude: CallClaude,
 ): Promise<void> {
-  if (ctx.item.type !== "compose_ai") return;
-  const { data: items } = await admin.from("quiz_items").select("prompt, status")
+  const { data: items, error: e0 } = await admin.from("quiz_items").select("prompt, status")
     .eq("sense_id", ctx.item.sense_id).eq("type", "compose_ai").order("created_at", { ascending: false });
+  if (e0) throw e0;
   if ((items ?? []).some((q) => q.status === "ready")) return;
 
   // 레벨은 그 언어의 user_languages (적응형 레벨), 없으면 profiles.level

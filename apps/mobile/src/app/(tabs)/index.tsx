@@ -46,6 +46,7 @@ import { fetchTodayQuiz, localDate } from '@/lib/quiz';
 import { SaveGuide } from '@/components/SaveGuide';
 import { ask } from '@/lib/ask';
 import { inboxState } from '@/lib/review';
+import { currentStreak } from '@/lib/streak';
 import { supabase } from '@/lib/supabase';
 
 interface QuizCount {
@@ -138,7 +139,7 @@ export default function Home() {
       <View style={{ gap: 16 }}>
         <Card tone="fill" style={styles.streak}>
           <View style={{ flex: 1, gap: 4 }}>
-            <T v="title">{t.home.streakDays(profile.streak_days)}</T>
+            <T v="title">{t.home.streakDays(currentStreak(profile.streak_days, profile.last_study_date, localDate()))}</T>
             <T v="sub">{studiedToday ? t.home.studiedToday : t.home.keepGoing}</T>
           </View>
         </Card>

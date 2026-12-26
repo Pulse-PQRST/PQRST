@@ -8,7 +8,7 @@ import { Button, ErrorText, Icon, ListItem, Page, SectionLabel, T, useColors } f
 import { t } from '@/i18n';
 import { fetchExtraQuiz, fetchTodayQuiz, expressionIdsBySense, type SessionSummary } from '@/lib/quiz';
 
-import { type Outcome, type Mode, isCompose } from './model';
+import { type Outcome, type Mode, isCompose, isUngraded } from './model';
 import { firstAttempts } from './queue';
 
 // 6-5 퀴즈 완료 · 결과
@@ -118,7 +118,7 @@ export function Result({
             <ReviewRow
               key={o.item.quiz_item_id}
               o={o}
-              wrong={!correct(o)}
+              wrong={!correct(o) && !isUngraded(o)}
               rateLabel={o.rating ? rateLabel[o.rating] : undefined}
               divider={i < review.length - 1}
             />
