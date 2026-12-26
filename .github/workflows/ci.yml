@@ -62,6 +62,11 @@ jobs:
           SUPABASE_URL: ${{ env.API_URL }}
           SUPABASE_PUBLISHABLE_KEY: ${{ env.PUBLISHABLE_KEY }}
         run: ./supabase/scripts/smoke-capture.sh
+      - name: OAuth token scope (Claude 연동)
+        env:
+          SUPABASE_URL: ${{ env.API_URL }}
+          SUPABASE_PUBLISHABLE_KEY: ${{ env.PUBLISHABLE_KEY }}
+        run: ./supabase/scripts/smoke-oauth.sh
       - name: Function logs
         if: always()
         run: cat /tmp/functions.log || true

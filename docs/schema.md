@@ -36,6 +36,7 @@
 | `20261226180000_ai_consent.sql` | AI 전송 동의 시각 `profiles.ai_consent_at` |
 | `20261227100000_due_by_date.sql` | 복습을 날짜 기준으로(`local_day_end`), 채점 요청 번호 `review_logs.request_id`·`result` |
 | `20261227110000_exclude_smoke.sql` | 스모크 테스트 계정을 통계에서 뺀다(`admin.excluded_users`의 `smoke`) |
+| `20261227120000_oauth_token_scope.sql` | Claude 연동(OAuth) 토큰을 MCP 도구에만 쓰게 한다. `check_request`(PostgREST가 요청마다 먼저 부름), Storage 제한 정책. `docs/mcp.md` 참고 |
 
 테스트는 `supabase/tests/db/`에 있다.
 
