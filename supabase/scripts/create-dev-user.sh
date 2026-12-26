@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
-# 이메일 인증 없이 테스트 계정 만들기 (Auth Admin API, email_confirm: true) — 개발용 고정 계정·관리자 계정용
+# 이메일 인증 없이 테스트 계정 만들기 (Auth Admin API, email_confirm: true) — 앱 테스트 계정·관리자 계정용
 #
-#   ./supabase/scripts/create-dev-user.sh <이메일>            # 개발용 고정 계정 (apps/mobile/.env.local에 넣을 것)
+#   ./supabase/scripts/create-dev-user.sh <이메일>            # 앱 테스트 계정 (온보딩 첫 화면의 로그인으로 들어감)
 #   ./supabase/scripts/create-dev-user.sh <이메일> --admin    # 관리자 웹 계정 (app_metadata.role = admin)
 #
 # 비밀번호는 실행 중에 묻는다 (화면·셸 기록에 안 남게). 이미 있는 이메일이면 비밀번호·인증·role만 맞춘다.

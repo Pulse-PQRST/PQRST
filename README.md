@@ -67,10 +67,9 @@ cp .env.local.example .env.local   # 선택. 사람마다 다른 값
 
 | 키 | 용도 |
 | --- | --- |
-| `EXPO_PUBLIC_DEV_EMAIL`, `EXPO_PUBLIC_DEV_PASSWORD` | 개발용 고정 계정. 있으면 익명 대신 이 계정으로 로그인한다. 시뮬레이터를 지우거나 다시 설치해도 같은 사용자와 기록이 남는다. |
 | `APPLE_TEAM_ID` | iOS 서명 팀. Xcode → Settings → Accounts → Personal Team에서 10자리 Team ID를 본다. 없으면 prebuild 뒤 Xcode에서 매번 Team을 다시 골라야 한다. |
 
-개발용 계정은 사람마다 하나씩, 이메일 인증 없이 만든다.
+테스트 계정이 필요하면 이메일 인증 없이 만들 수 있다. 앱에서는 온보딩 첫 화면의 로그인으로 들어간다.
 
 ```bash
 # 레포 루트에서. 비밀번호는 실행 중에 묻는다.
@@ -79,8 +78,6 @@ cp .env.local.example .env.local   # 선택. 사람마다 다른 값
 ```
 
 Supabase 대시보드 → Authentication → Users → Add user에서 만들어도 된다. 이때 Auto Confirm User를 체크한다.
-
-> `EXPO_PUBLIC_DEV_*`는 번들에 들어간다. `.env.local`은 EAS 빌드에 올라가지 않지만, 이 파일이 있는 채로 `expo export` 배포는 하지 않는다.
 
 ### `supabase/functions/.env`: 로컬 Edge Functions (팀 공통 비밀값)
 
@@ -181,7 +178,7 @@ npm run gen:types     # supabase start 상태에서 DB 타입 → src/lib/databa
 apps/mobile/          Expo 앱 (src/app 화면, targets/share iOS 공유 확장)
 supabase/migrations/  DB 마이그레이션 (docs/schema.md를 따름)
 supabase/functions/   Edge Functions: capture, analyze, confirm, define, grade, sense-items (+ _shared/prompts)
-supabase/scripts/     개발용 계정 만들기, 스모크 테스트
+supabase/scripts/     테스트 계정 만들기, 스모크 테스트
 docs/                 plan, schema, questions
 ```
 
