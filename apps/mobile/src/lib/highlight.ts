@@ -1,4 +1,5 @@
 // 문장에서 표현이 나온 자리 찾기 — 형광펜으로 칠할 조각으로 나눈다 (components/Marked.tsx)
+import { targetRanges } from './cloze.ts';
 import { findExpression } from './sentences.ts';
 
 export interface HighlightPart {
@@ -15,7 +16,8 @@ function rangesOf(sentence: string, expression: string): Range[] {
   let from = 0;
   for (const piece of pieces) {
     const i = findExpression(sentence.slice(from), piece);
-    if (i < 0) return [];
+    // 활용형이라 그대로 없으면(食べる → 食べた) 한자 줄기(食)로. 요미가나를 켰을 때와 같은 자리를 칠한다
+    if (i < 0) return pieces.length === 1 ? targetRanges(sentence, piece) : [];
     out.push([from + i, from + i + piece.length]);
     from += i + piece.length;
   }
