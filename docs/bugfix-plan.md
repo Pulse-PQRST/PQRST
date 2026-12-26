@@ -32,12 +32,17 @@
 
 ## PR 3. 채점과 복습 날짜 (서버 + 앱)
 
-- [ ] 채점 응답을 못 받고 다시 누르면 복습이 두 번 기록된다 (`_shared/grade.ts:243`, RPC `apply_review`). 문제를 낼 때마다 요청 번호를 붙이고, 같은 번호면 처음 결과를 돌려준다. '다시'로 또 나온 카드는 새 번호다
-- [ ] AI가 없을 때 작문 채점이 틀린다: `水`에 `asdf`가 정답, `食べる`에 `りんごを食べます`가 오답 (`_shared/grade.ts:183`)
-- [ ] 다음 AI 작문을 한 번 못 만들면 그 뜻에는 다시 나오지 않는다 (`_shared/grade.ts:293`, `_shared/quiz_items.ts:135`, `:156`)
-- [ ] 날짜가 뒤로 가면 streak이 1이 된다 (`complete_quiz_session`)
-- [ ] 끊긴 streak이 홈에 그대로 보인다 (`app/(tabs)/index.tsx:141`)
-- [ ] 복습을 날짜 기준으로 낸다. `today_quiz`, `extra_quiz`, `complete_quiz_session`의 남은 복습, `review_due`(MCP), 앱 알림의 `dueCount`를 같이 바꾼다. `profiles.timezone`이 잘못된 값이어도 오류가 나지 않게 한다
+- [x] 채점 응답을 못 받고 다시 누르면 복습이 두 번 기록된다 (`_shared/grade.ts:243`, RPC `apply_review`). 문제를 낼 때마다 요청 번호를 붙이고, 같은 번호면 처음 결과를 돌려준다. '다시'로 또 나온 카드는 새 번호다
+- [x] AI가 없을 때 작문 채점이 틀린다: `水`에 `asdf`가 정답, `食べる`에 `りんごを食べます`가 오답 (`_shared/grade.ts:183`)
+- [x] 다음 AI 작문을 한 번 못 만들면 그 뜻에는 다시 나오지 않는다 (`_shared/grade.ts:293`, `_shared/quiz_items.ts:135`, `:156`)
+- [x] 날짜가 뒤로 가면 streak이 1이 된다 (`complete_quiz_session`)
+- [x] 끊긴 streak이 홈에 그대로 보인다 (`app/(tabs)/index.tsx:141`)
+- [x] 복습을 날짜 기준으로 낸다. `today_quiz`, `extra_quiz`, `complete_quiz_session`의 남은 복습, `review_due`(MCP), 앱 알림의 `dueCount`를 같이 바꾼다. `profiles.timezone`이 잘못된 값이어도 오류가 나지 않게 한다
+
+## 폰 테스트에서 새로 찾은 것 (2026-12-27, PR 3에서 고침)
+
+- [x] 키보드가 열린 채 '건너뛰기'를 누르면 다음 문제의 '확인'과 '모르겠어요'가 키보드에 가려진다 (Android, `components/ui.tsx`의 `KeyboardAvoidingView`). 화면을 새로 만들 때 이미 열린 키보드를 모른다. 키보드의 '완료'로는 낼 수 있다
+- [x] 로그인이 유효한 채 오프라인으로 켜면 연결된 뒤에도 '다시 시도'를 눌러야 들어간다 (`lib/profile.tsx`). 토큰이 만료된 경우처럼 저절로 다시 불러온다
 
 ## PR 4. 저장과 Claude 연동 (서버)
 

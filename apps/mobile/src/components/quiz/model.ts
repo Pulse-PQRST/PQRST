@@ -1,6 +1,7 @@
 // 퀴즈 화면이 같이 쓰는 타입·작은 함수 — 푼 결과(Outcome), 세트 종류(Mode), 문제 화면 props
-import { type ReactNode, useEffect, useRef } from 'react';
+import { type ReactNode, useEffect, useRef, useState } from 'react';
 
+import { newClientId } from '@/lib/capture-client';
 import type { GradeResult, QuizItem } from '@/lib/quiz';
 
 export type Outcome = {
@@ -27,6 +28,12 @@ export type QProps = {
 export const since = (t: number) => Date.now() - t;
 
 export const isCompose = (item: QuizItem) => item.type === 'compose_saved' || item.type === 'compose_ai';
+
+/** AI가 채점하지 못한 작문. 틀린 것이 아니다 */
+export const isUngraded = (o: Outcome) => isCompose(o.item) && !!o.result && o.result.is_correct === null;
+
+/** 채점 요청 번호. 문제 화면은 칸마다 새로 만들어지므로 '다시'로 또 나온 카드는 새 번호가 된다 */
+export const useRequestId = () => useState(newClientId)[0];
 
 /** 문제가 화면에 나온 시각 (latency_ms) */
 export function useStartTime() {

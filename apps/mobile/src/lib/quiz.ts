@@ -43,6 +43,7 @@ export interface QuizItem {
 }
 
 export interface GradeResult {
+  /** 플래시카드와 AI가 채점하지 못한 작문은 null */
   is_correct: boolean | null;
   rating: number;
   judged_by: string;
@@ -103,6 +104,8 @@ export async function grade(input: {
   selfRating?: 1 | 2 | 3 | 4;
   /** 작문에서 힌트(써야 할 표현)를 열어 봤는지. 맞혀도 '어려움'으로 기록된다 */
   hintUsed?: boolean;
+  /** 문제를 낼 때마다 하나 (model.ts useRequestId). 응답을 못 받고 다시 보내도 복습이 한 번만 기록된다 */
+  requestId: string;
   latencyMs: number;
 }): Promise<GradeResult> {
   const { data, error } = await supabase.functions.invoke('grade', {
@@ -114,6 +117,7 @@ export async function grade(input: {
       self_rating: input.selfRating ?? null,
       latency_ms: Math.round(input.latencyMs),
       hint_used: input.hintUsed ?? false,
+      request_id: input.requestId,
     },
   });
   if (error) throw error;

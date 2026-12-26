@@ -19,7 +19,7 @@ import { withArticle } from '@/lib/lang';
 import { markedParts } from '@/lib/marks';
 import { clozeTranslation, composeTranslation, grade, type GradeResult } from '@/lib/quiz';
 
-import { type Outcome, type QProps, since, isCompose, useStartTime } from './model';
+import { type Outcome, type QProps, since, isCompose, useStartTime, useRequestId } from './model';
 
 export function QuestionView(props: QProps) {
   if (props.item.type === 'flashcard') return <Flashcard {...props} />;
@@ -34,6 +34,7 @@ function Flashcard({ item, reps, sessionId, top, onNext, onLock }: QProps) {
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const started = useStartTime();
+  const requestId = useRequestId();
   const front = item.prompt.front ?? withArticle(item.expression, item.grammar ?? (item.article ? { article: item.article } : null));
   const reading = item.prompt.reading ?? item.reading ?? null;
   const frontSentence = flashcardSentence(item);
@@ -48,8 +49,9 @@ function Flashcard({ item, reps, sessionId, top, onNext, onLock }: QProps) {
     setBusy(true);
     onLock(true);
     try {
-      const result = await grade({ item, sessionId, selfRating: r, latencyMs: since(started.current) });
-      onNext({ item, answer: null, rating: r, result });
+      const result = await grade({ item, sessionId, requestId, selfRating: r, latencyMs: since(started.current) });
+      // 응답을 못 받고 다른 버튼을 눌렀으면 서버에 남은 첫 평가를 따른다
+      onNext({ item, answer: null, rating: result.rating as Outcome['rating'], result });
     } catch (e) {
       setError(errorMessage(e, t.errors.saveFailed));
       setBusy(false);
@@ -142,13 +144,14 @@ function Cloze({ item, sessionId, top, onNext, onLock }: QProps) {
   const [result, setResult] = useState<GradeResult | null>(null);
   const [error, setError] = useState<string | null>(null);
   const started = useStartTime();
+  const requestId = useRequestId();
 
   const submit = async (value: string) => {
     setChecking(true);
     onLock(true);
     setError(null);
     try {
-      setResult(await grade({ item, sessionId, answer: value, latencyMs: since(started.current) }));
+      setResult(await grade({ item, sessionId, requestId, answer: value, latencyMs: since(started.current) }));
     } catch (e) {
       setError(errorMessage(e, t.quiz.gradeFailed));
       onLock(false);
@@ -299,6 +302,7 @@ function Compose({ item, sessionId, top, onNext, onLock }: QProps) {
   const [result, setResult] = useState<GradeResult | null>(null);
   const [failed, setFailed] = useState(false);
   const started = useStartTime();
+  const requestId = useRequestId();
   // 결과 화면에서 채점이 끝난 값을 읽도록 같은 객체를 넘긴다
   const outcome = useRef<Outcome | null>(null);
   const [hintOpen, setHintOpen] = useState(false);
@@ -312,7 +316,7 @@ function Compose({ item, sessionId, top, onNext, onLock }: QProps) {
     setSubmitted(true);
     onLock(true);
     const o: Outcome = { item, answer, result: null };
-    o.pending = grade({ item, sessionId, answer, hintUsed, latencyMs: since(started.current) })
+    o.pending = grade({ item, sessionId, requestId, answer, hintUsed, latencyMs: since(started.current) })
       .then((r) => {
         o.result = r;
         setResult(r);
@@ -383,8 +387,8 @@ function Compose({ item, sessionId, top, onNext, onLock }: QProps) {
           </Card>
           <View style={styles.gradeRow}>
             {result ? (
-              <T v="item" style={{ color: result.is_correct ? c.success : c.error }}>
-                {result.is_correct ? t.quiz.correct : t.quiz.compose.notQuite}
+              <T v="item" style={{ color: result.is_correct === null ? c.sub : result.is_correct ? c.success : c.error }}>
+                {result.is_correct === null ? t.quiz.compose.ungraded : result.is_correct ? t.quiz.correct : t.quiz.compose.notQuite}
               </T>
             ) : failed ? (
               <T v="body" style={{ fontSize: 13, color: c.error }}>

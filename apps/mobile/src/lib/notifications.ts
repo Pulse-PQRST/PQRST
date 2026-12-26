@@ -68,13 +68,15 @@ export async function recentStudyStarts(): Promise<number[]> {
   return [...first.values()];
 }
 
-/** 지금 언어에서 기한이 지난 카드 수 (밀린 복습 30장 이상이면 학습한 날에도 한 번) — today_quiz와 같은 범위, 지운 뜻·표현은 빼고 */
+/** 지금 언어에서 오늘 풀 카드 수 (새 카드와 복습은 날짜로, 학습 단계는 시각으로. 밀린 복습 30장 이상이면 학습한 날에도 한 번) — today_quiz와 같은 범위, 지운 뜻·표현은 빼고 */
 async function dueCount(lang: string | null): Promise<number> {
   if (!lang) return 0;
+  const now = new Date();
+  const tomorrow = new Date(now.getFullYear(), now.getMonth(), now.getDate() + 1);
   const { count, error } = await supabase
     .from('cards')
     .select('id, senses!inner(deleted_at, expressions!inner(deleted_at, lang))', { count: 'exact', head: true })
-    .lte('due', new Date().toISOString())
+    .or(`due.lte.${now.toISOString()},and(state.in.(0,2),due.lt.${tomorrow.toISOString()})`)
     .is('senses.deleted_at', null)
     .is('senses.expressions.deleted_at', null)
     .eq('senses.expressions.lang', lang);

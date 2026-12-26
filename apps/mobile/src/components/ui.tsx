@@ -225,6 +225,36 @@ function BarText({ action }: { action: BarAction }) {
   );
 }
 
+/**
+ * KeyboardAvoidingView는 그려진 뒤에 온 '키보드 열림' 신호만 안다. 키보드가 열린 채 화면이 바뀌면(퀴즈 '건너뛰기')
+ * 신호가 다시 오지 않아 버튼이 가려진다 → 처음부터 열려 있었으면 다음 신호가 올 때까지 그만큼 직접 비운다
+ */
+function KeyboardPadding({ children }: { children: ReactNode }) {
+  const [opened] = useState(() => (Keyboard.isVisible() ? Keyboard.metrics() : undefined));
+  const [waiting, setWaiting] = useState(!!opened);
+  const [covered, setCovered] = useState(0);
+  useEffect(() => {
+    if (!waiting) return;
+    const done = () => setWaiting(false);
+    const names = Platform.OS === 'ios' ? (['keyboardWillShow', 'keyboardWillHide'] as const) : (['keyboardDidShow', 'keyboardDidHide'] as const);
+    const subs = names.map((n) => Keyboard.addListener(n, done));
+    return () => subs.forEach((x) => x.remove());
+  }, [waiting]);
+  return (
+    <KeyboardAvoidingView
+      style={{ flex: 1 }}
+      behavior="padding"
+      onLayout={(e) => {
+        const { y, height } = e.nativeEvent.layout;
+        if (waiting && opened) setCovered(Math.max(y + height - opened.screenY, 0));
+      }}
+    >
+      {children}
+      {waiting && covered > 0 && <View style={{ height: covered }} />}
+    </KeyboardAvoidingView>
+  );
+}
+
 /** 탭 화면이 아닌 곳은 footer가 홈 인디케이터 위로 올라간다 */
 export function Page({
   top,
@@ -309,9 +339,7 @@ export function Page({
     <View style={{ flex: 1, backgroundColor: c.bg }}>
       {top}
       {avoidKeyboard ? (
-        <KeyboardAvoidingView style={{ flex: 1 }} behavior="padding">
-          {inner}
-        </KeyboardAvoidingView>
+        <KeyboardPadding>{inner}</KeyboardPadding>
       ) : (
         inner
       )}

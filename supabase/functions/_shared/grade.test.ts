@@ -1,5 +1,14 @@
 import { deepStrictEqual as assertEquals, ok as assert, rejects } from "node:assert";
-import { type GradeContext, GradeError, type GradeRequest, judge, parseGradeRequest, ruleMatch } from "./grade.ts";
+import {
+  applyVerdict,
+  findGraded,
+  type GradeContext,
+  GradeError,
+  type GradeRequest,
+  judge,
+  parseGradeRequest,
+  ruleMatch,
+} from "./grade.ts";
 import { emptyCardRow, Rating } from "./fsrs.ts";
 import type { CallClaude, ClaudeRequest } from "./anthropic.ts";
 
@@ -28,6 +37,7 @@ const req = (over: Partial<GradeRequest> = {}): GradeRequest => ({
   self_rating: null,
   latency_ms: null,
   hint_used: false,
+  request_id: null,
   ...over,
 });
 function fakeClaude(json: unknown, calls: ClaudeRequest[] = []): CallClaude {
@@ -76,7 +86,7 @@ Deno.test("cloze: empty answer ('모르겠어요') is Again without LLM", async 
   assertEquals([v.is_correct, v.rating], [false, Rating.Again]);
 });
 
-Deno.test("compose: LLM verdict + feedback; LLM failure falls back to expression check", async () => {
+Deno.test("compose: LLM verdict + feedback; LLM failure is ungraded (Hard), never guessed from the letters", async () => {
   const v = await judge(
     ctx("compose_ai", [], "Me quedé en blanco."),
     req({ answer_text: "Ayer me quede en blanco" }),
@@ -87,10 +97,65 @@ Deno.test("compose: LLM verdict + feedback; LLM failure falls back to expression
   const broken: CallClaude = async () => {
     throw new Error("down");
   };
-  const ok = await judge(ctx("compose_saved"), req({ answer_text: "Siempre me quedo en blanco" }), broken);
-  assertEquals([ok.is_correct, ok.judged_by], [true, "rule"]);
-  const bad = await judge(ctx("compose_saved"), req({ answer_text: "Hola" }), null);
-  assertEquals(bad.is_correct, false);
+  for (const [answer, claude] of [["Siempre me quedo en blanco", broken], ["asdf", null]] as const) {
+    const u = await judge(ctx("compose_saved", [], "Me quedé en blanco."), req({ answer_text: answer }), claude);
+    assertEquals([u.is_correct, u.rating, u.judged_by, u.correct_answer], [
+      null,
+      Rating.Hard,
+      "rule",
+      "Me quedé en blanco.",
+    ]);
+    assert(u.feedback?.text);
+  }
+  assertEquals((await judge(ctx("compose_saved"), req({ answer_text: "" }), null)).is_correct, false);
+});
+
+/** review_logs 한 줄을 흉내 낸다. race면 채점하는 사이 같은 요청이 먼저 들어온 것 */
+function fakeAdmin(race?: Record<string, unknown>) {
+  const rows: { request_id: string | null; result: unknown }[] = [];
+  let calls = 0;
+  const admin = {
+    from: () => {
+      const eq: Record<string, unknown> = {};
+      const q = {
+        select: () => q,
+        eq: (k: string, v: unknown) => (eq[k] = v, q),
+        maybeSingle: async () => ({ data: rows.find((r) => r.request_id === eq.request_id) ?? null, error: null }),
+      };
+      return q;
+    },
+    // deno-lint-ignore no-explicit-any
+    rpc: async (_: string, { p_payload: p }: any) => {
+      calls++;
+      if (race) {
+        rows.push({ request_id: p.request_id, result: race });
+        return { data: "other", error: null };
+      }
+      rows.push({ request_id: p.request_id, result: p.result });
+      return { data: p.log_id, error: null };
+    },
+  } as unknown as Parameters<typeof applyVerdict>[0];
+  return { admin, calls: () => calls };
+}
+
+Deno.test("request_id: a retry gets the first result; without one nothing is looked up", async () => {
+  const { admin } = fakeAdmin();
+  const r = req({ self_rating: 3, request_id: ID });
+  const c = ctx("flashcard");
+  assertEquals(await findGraded(admin, ID, r), null);
+  const { result, repeated } = await applyVerdict(admin, ID, c, r, await judge(c, r, null));
+  assertEquals([result.rating, repeated], [Rating.Good, false]);
+  assertEquals(await findGraded(admin, ID, r), result);
+  assertEquals(await findGraded(admin, ID, req({ self_rating: 3 })), null);
+});
+
+Deno.test("request_id: when the same request was recorded meanwhile, its result wins", async () => {
+  const { admin } = fakeAdmin({ rating: 1, next_due: "x" });
+  const r = req({ self_rating: 3, request_id: ID });
+  const c = ctx("flashcard");
+  const { result, repeated } = await applyVerdict(admin, ID, c, r, await judge(c, r, null));
+  assertEquals([result.rating, repeated], [1, true]);
+  assertEquals(parseGradeRequest({ quiz_item_id: ID, card_id: ID, request_id: "nope" }).request_id, null);
 });
 
 Deno.test("compose with the hint opened: correct is Hard, wrong stays Again, cloze unaffected", async () => {
