@@ -101,7 +101,7 @@ function Flashcard({ item, reps, sessionId, top, onNext, onLock }: QProps) {
           {!flipped ? (
             <>
               <T v="meta">{t.quiz.flashcard.round(reps + 1)}</T>
-              <BigWord size={36} maxScale={BIG_MAX_SCALE} inset={BIG_INSET} style={styles.center}>
+              <BigWord size={36} longSize={24} maxScale={BIG_MAX_SCALE} inset={BIG_INSET} style={styles.center}>
                 {front}
               </BigWord>
               {frontSentence &&
@@ -127,7 +127,7 @@ function Flashcard({ item, reps, sessionId, top, onNext, onLock }: QProps) {
                 {front}
               </BigWord>
               {reading && <T v="sub" style={styles.center}>{reading}</T>}
-              <BigWord size={36} maxScale={BIG_MAX_SCALE} inset={BIG_INSET} style={styles.center}>
+              <BigWord size={36} longSize={24} maxScale={BIG_MAX_SCALE} inset={BIG_INSET} style={styles.center}>
                 {item.meaning}
               </BigWord>
               {frontSentence &&
@@ -321,8 +321,8 @@ function RubySentence({
   return (
     <View style={[styles.ruby, center && { justifyContent: 'center' }]} accessible accessibilityLabel={label}>
       {units.map((u, i) => (
-        <View key={i} style={styles.rubyUnit}>
-          <View style={{ alignItems: 'center' }}>
+        <View key={i} style={[styles.rubyUnit, (u.tail ? u.tailMark : u.mark) && units[i + 1]?.mark && styles.rubyJoined]}>
+          <View style={[{ alignItems: 'center' }, u.mark && u.tailMark && styles.rubyJoined]}>
             <T v="tiny" style={styles.rubyReading}>{u.reading ?? ' '}</T>
             {/* 읽기가 글자보다 넓어도 형광이 옆 조각과 이어지게 칸을 채운다 */}
             <Text style={[style, u.mark && marked, styles.rubyText]}>{u.text}</Text>
@@ -518,6 +518,8 @@ const styles = StyleSheet.create({
   rubyReading: { fontSize: 10, lineHeight: 12 },
   rubyText: { alignSelf: 'stretch', textAlign: 'center' },
   rubyUnit: { flexDirection: 'row', alignItems: 'flex-end' },
+  // 이어진 형광 사이에 1픽셀 틈이 보이지 않게 겹친다
+  rubyJoined: { marginRight: -StyleSheet.hairlineWidth },
   sentence: { fontSize: 15, lineHeight: 21, textAlign: 'center' },
   verdict: { borderWidth: 1, borderRadius: 12, padding: 16, gap: 4 },
   /** 채점한 답 — 입력 칸(ui.tsx의 Input)과 같은 크기·여백 */

@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
 
-import { fitSize } from './fit-text.ts';
+import { fitSize, isLong } from './fit-text.ts';
 
 test('짧은 말은 그대로 둔다', () => {
   assert.equal(fitSize('bump into', 46.8, 303), 46.8);
@@ -28,4 +28,17 @@ test('하이픈 뒤에서는 줄이 바뀌고, 한글과 일본어는 줄이지 
   assert.equal(fitSize('state-of-the-art', 46.8, 303), 46.8);
   assert.equal(fitSize('어처구니없어하다', 46.8, 303), 46.8);
   assert.equal(fitSize('お邪魔します、失礼します', 46.8, 303), 46.8);
+});
+
+test('낱말·짧은 뜻은 길지 않고, 세 줄을 넘는 문장은 길다', () => {
+  for (const short of ['take something for granted', '당연하게 여기다, 고마운 줄 모르다', 'お先に失礼します', '你吃饭了吗']) {
+    assert.equal(isLong(short), false, short);
+  }
+  for (const long of [
+    'I would have come to the party if you had told me earlier',
+    '내일 비가 올지도 모르니 우산을 가져가는 게 좋아, 늦지 않게 나가자',
+    '明日は雨が降るかもしれないから、傘を持って行ったほうがいいよ',
+  ]) {
+    assert.equal(isLong(long), true, long);
+  }
 });
