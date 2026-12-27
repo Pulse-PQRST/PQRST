@@ -199,8 +199,7 @@ function ManagerBody() {
       <Input
         value={name}
         onChangeText={setName}
-        placeholder={t.tags.newName}
-        {...(editing && { accessibilityLabel: t.tags.name })}
+        placeholder={editing ? t.tags.name : t.tags.newName}
         maxLength={TAG_NAME_MAX}
         editable={!busy}
         returnKeyType="done"
