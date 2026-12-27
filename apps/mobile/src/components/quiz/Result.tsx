@@ -10,6 +10,7 @@ import { localDate } from '@/lib/dates';
 import { useProfile } from '@/lib/profile';
 import { expressionIdsBySense, fetchTodayStatus, type SessionSummary } from '@/lib/quiz';
 import { currentStreak } from '@/lib/streak';
+import { answerWithReading } from '@/lib/text-match';
 
 import { type Outcome, type Mode, correctedAnswer, isCompose, isUngraded, modelAnswer } from './model';
 import { firstAttempts } from './queue';
@@ -181,7 +182,7 @@ function ReviewRow({ o, wrong, rateLabel, divider }: { o: Outcome; wrong: boolea
         ]
       : [
           { label: t.quiz.result.myAnswer, value: o.answer?.trim() || t.quiz.result.unknown, tone: 'error' },
-          { label: t.quiz.correct, value: o.result?.correct_answer ?? o.item.expression, tone: 'success' },
+          { label: t.quiz.correct, value: answerWithReading(o.result?.correct_answer ?? o.item.expression, o.item), tone: 'success' },
         ];
   const toneColor = { error: c.error, success: c.success, sub: c.sub } as const;
   return (
