@@ -79,8 +79,8 @@ export function notifyWindow(quiet: [string, string]): { start: number; end: num
   let end = toMin(WINDOW_END);
   const qs = toMin(quiet[0]);
   if (qs > start && qs < end) end = qs;
-  // 방해 금지가 21시 넘어서 끝나는 이상한 설정이면 최소 1시간은 남김
-  if (end - start < 60) end = Math.min(start + 60, 1439);
+  // 방해 금지가 21시 가까이 또는 넘어서 끝나면 최소 1시간은 남김. 다음 방해 금지가 그 전에 시작하면 거기까지만
+  if (end - start < 60) end = Math.min(start + 60, qs > start ? qs : 1439);
   return { start, end };
 }
 
