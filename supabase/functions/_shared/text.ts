@@ -127,13 +127,17 @@ export function mostlyHangul(s: string): boolean {
 export function dropNeighbors(sentence: string, answer: string): string[] {
   const [before, after] = sentence.split("___");
   if (after === undefined) return [];
-  const units = (s: string) => s.normalize("NFKC").match(/[ぁ-ヿ㐀-鿿々〆]|[\p{L}\p{N}'’-]+/gu) ?? [];
-  const a = units(answer);
-  const same = (x: string[], y: string[]) => x.length > 0 && x.map(looseKey).join() === y.map(looseKey).join();
+  const units = (s: string) =>
+    [...s.normalize("NFKC").matchAll(/[ぁ-ヿ㐀-鿿々〆]|[\p{L}\p{N}'’-]+/gu)].map((m) => ({ text: m[0], at: m.index }));
+  const text = answer.normalize("NFKC");
+  const a = units(text);
+  const [left, right] = [units(before), units(after)];
+  const same = (x: typeof a, y: typeof a) =>
+    x.length === y.length && x.every((u, i) => looseKey(u.text) === looseKey(y[i].text));
   const out: string[] = [];
   for (let n = 1; n <= 4 && n < a.length; n++) {
-    if (same(a.slice(-n), units(after).slice(0, n))) out.push(a.slice(0, -n).join(" "));
-    if (same(a.slice(0, n), units(before).slice(-n))) out.push(a.slice(n).join(" "));
+    if (same(a.slice(-n), right.slice(0, n))) out.push(text.slice(0, a[a.length - n].at).trim());
+    if (same(a.slice(0, n), left.slice(-n))) out.push(text.slice(a[n].at).trim());
   }
   return out;
 }

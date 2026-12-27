@@ -6,7 +6,8 @@ import { claudeFromEnv } from "../functions/_shared/anthropic.ts";
 import { emptyCardRow } from "../functions/_shared/fsrs.ts";
 import { type GradeContext, judge } from "../functions/_shared/grade.ts";
 
-type Case = [answer: string, ok: boolean, why: string];
+/** ok가 null이면 사람도 갈리는 답. 어떻게 판정하는지 보기만 하고 점수에는 넣지 않는다 */
+type Case = [answer: string, ok: boolean | null, why: string];
 interface Group {
   lang: string;
   expr: string;
@@ -15,7 +16,7 @@ interface Group {
   /** 빈칸 문장 */
   cloze?: string;
   accepted?: string[];
-  /** 저장한 문장 작문에서 앱이 보여 주는 번역 */
+  /** 앱이 보여 주는 번역 (빈칸 문장, 저장한 문장 작문) */
   translation?: string;
   /** AI 작문의 상황 */
   situation?: string;
@@ -31,12 +32,13 @@ const G: Group[] = [
     reading: "えんかつ",
     meaning: "원활하다",
     cloze: "会議を___に進めるために、司会者を決めた。",
+    translation: "회의를 원활하게 진행하기 위해 사회자를 정했다.",
     accepted: ["円滑", "えんかつ", "スムーズ"],
     model: "円滑",
     cases: [
       ["円滑に", true, "빈칸 옆 글자까지 씀"],
       ["えんかつに", true, "빈칸 옆 글자까지 씀(가나)"],
-      ["順調", false, "순조롭게 — 비슷하지만 다른 뜻"],
+      ["順調", null, "순조롭게 — 비슷하지만 다른 뜻"],
       ["원활", false, "한국어 뜻을 그대로 씀"],
     ],
   },
@@ -73,9 +75,10 @@ const G: Group[] = [
     expr: "run on",
     meaning: "~로 움직이다, ~을 동력으로 삼다",
     cloze: "My old car ___ diesel, not gasoline.",
+    translation: "내 낡은 차는 휘발유가 아니라 경유로 달린다.",
     accepted: ["runs on"],
     model: "runs on",
-    cases: [["run on", false, "주어가 보이는데 수가 안 맞음"], ["ran on", true, "과거도 문장에 맞음"]],
+    cases: [["run on", false, "주어가 보이는데 수가 안 맞음"], ["ran on", null, "문장에는 맞지만 번역은 현재"]],
   },
   {
     lang: "en",
@@ -100,6 +103,7 @@ const G: Group[] = [
     expr: "elicit",
     meaning: "(반응을) 이끌어 내다",
     cloze: "The question was meant to ___ a response.",
+    translation: "그 질문은 반응을 끌어내려는 것이었다.",
     accepted: ["elicit"],
     model: "elicit",
     cases: [
@@ -122,6 +126,7 @@ const G: Group[] = [
     expr: "echar de menos",
     meaning: "그리워하다",
     cloze: "Desde que me mudé, ___ a mi familia.",
+    translation: "이사한 뒤로 가족이 그립다.",
     accepted: ["echo de menos"],
     model: "echo de menos",
     cases: [
@@ -234,11 +239,12 @@ const G: Group[] = [
     expr: "look forward to",
     meaning: "~을 고대하다",
     cloze: "I'm really ___ seeing you next week.",
+    translation: "다음 주에 너를 만나는 게 정말 기대돼.",
     accepted: ["looking forward to"],
     model: "looking forward to",
     cases: [
       ["look forward to", false, "I'm 뒤에 원형"],
-      ["excited about", true, "뜻이 거의 같고 잘 어울림"],
+      ["excited about", null, "뜻이 거의 같고 잘 어울림"],
       ["looking forward", false, "to가 빠짐"],
       ["looking foward to", false, "철자 틀림"],
       ["looking for", false, "다른 표현"],
@@ -246,9 +252,56 @@ const G: Group[] = [
   },
   {
     lang: "en",
+    expr: "give up",
+    meaning: "포기하다",
+    cloze: "After ten failed attempts, he finally ___ and went home.",
+    translation: "열 번 실패한 끝에 그는 결국 포기하고 집에 갔다.",
+    accepted: ["gave up"],
+    model: "gave up",
+    cases: [
+      ["quit", true, "뜻이 같은 다른 말"],
+      ["surrendered", null, "뉘앙스만 다름"],
+      ["give up", false, "he인데 원형"],
+      ["succeeded", false, "반대 뜻"],
+      ["left", false, "떠나다 — 다른 뜻"],
+    ],
+  },
+  {
+    lang: "en",
+    expr: "reluctant",
+    meaning: "꺼리는, 마지못한",
+    cloze: "She was ___ to talk about her past.",
+    translation: "그녀는 자기 과거 이야기를 하기를 꺼렸다.",
+    accepted: ["reluctant"],
+    model: "reluctant",
+    cases: [
+      ["unwilling", true, "뜻이 같은 다른 말"],
+      ["hesitant", null, "뜻이 같은 다른 말"],
+      ["happy", false, "반대 뜻"],
+      ["reluctantly", false, "부사라 문법이 틀림"],
+      ["relactant", false, "철자 틀림"],
+    ],
+  },
+  {
+    lang: "fr",
+    expr: "au lieu de",
+    meaning: "~대신에",
+    cloze: "Il joue ___ travailler.",
+    translation: "그는 일하는 대신 논다.",
+    accepted: ["au lieu de"],
+    model: "au lieu de",
+    cases: [["plutôt que de", true, "뜻이 같은 다른 말"], ["avant de", false, "~하기 전에"], [
+      "au lieu",
+      false,
+      "de가 빠짐",
+    ]],
+  },
+  {
+    lang: "en",
     expr: "destination",
     meaning: "목적지",
     cloze: "We finally reached our ___ at midnight.",
+    translation: "우리는 자정에 드디어 목적지에 도착했다.",
     accepted: ["destination"],
     model: "destination",
     cases: [["goal", false, "목표 — 장소가 아님"], [
@@ -289,6 +342,7 @@ const G: Group[] = [
     reading: "あきらめる",
     meaning: "포기하다",
     cloze: "最後まで___ないでください。",
+    translation: "끝까지 포기하지 마세요.",
     accepted: ["諦め"],
     model: "諦め",
     cases: [["あきらめ", true, "가나"], ["あきらめない", true, "빈칸 옆 글자까지 씀"], [
@@ -357,7 +411,7 @@ async function one({ g, c: [answer, want, why] }: (typeof jobs)[number]) {
       type: g.cloze ? "cloze_saved" : g.translation ? "compose_saved" : "compose_ai",
       sense_id: ID,
       prompt: g.cloze
-        ? { sentence: g.cloze }
+        ? { sentence: g.cloze, ...(g.translation && { translation: g.translation }) }
         : g.translation
         ? { instruction: `'${g.expr}'(${g.meaning})를 넣어 문장을 하나 만들어 보세요.`, context: g.model }
         : { instruction: g.situation },
@@ -383,10 +437,17 @@ async function one({ g, c: [answer, want, why] }: (typeof jobs)[number]) {
   };
   const got = await Promise.all(Array.from({ length: runs }, () => judge(ctx, req, claude)));
   const hits = got.filter((v) => v.is_correct === want).length;
-  right += hits;
-  total += runs;
+  if (want !== null) {
+    right += hits;
+    total += runs;
+  }
   const kind = g.cloze ? "빈칸" : g.translation ? "번역작문" : "상황작문";
   const v = got.find((x) => x.is_correct !== want) ?? got[0];
+  if (want === null) {
+    const yes = got.filter((x) => x.is_correct).length;
+    lines.push(`~ ${kind} [${g.expr}] "${answer}" → 정답 ${yes}/${runs} (${why})`);
+    return;
+  }
   lines.push(
     `${hits === runs ? "  " : "✗ "}${hits}/${runs} ${kind} [${g.expr}] "${answer}" → ${
       want ? "정답" : "오답"

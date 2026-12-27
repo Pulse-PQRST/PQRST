@@ -154,7 +154,8 @@ async function judgeCloze(ctx: GradeContext, answer: string, claude: CallClaude 
   const match = (a: string) => ruleMatch(a, item.accepted_answers, ctx.lang, item.model_answer);
   const first = match(answer);
   // 빈칸 옆 글자까지 쓴 답 (会議を___に → えんかつに)
-  const trimmed = first.ok ? null : dropNeighbors(sentence, answer).map(match).find((x) => x.ok);
+  const cut = first.ok ? [] : dropNeighbors(sentence, answer);
+  const trimmed = cut.map(match).find((x) => x.ok);
   const m = trimmed ?? first;
   if (m.ok) {
     // 읽기(가나·병음)로 맞혔으면 원래 표기(漢字)를 같이 보여줌: "食べる (たべる)"
@@ -173,8 +174,10 @@ async function judgeCloze(ctx: GradeContext, answer: string, claude: CallClaude 
     const j = await askJudge(ctx, claude, {
       kind: "cloze",
       prompt: sentence,
+      // 앱이 빈칸 문장 아래에 보여 주는 번역
+      translation: typeof item.prompt.translation === "string" ? item.prompt.translation : null,
       accepted: item.accepted_answers,
-      answer,
+      answer: cut.at(-1) ?? answer,
     });
     const ok = gradeP.isCorrect("cloze", j);
     // 뜻이 같은 다른 말로 맞힌 답. 정답이지만 연습하는 표현을 떠올린 것은 아니라서 조금 일찍 다시 낸다 (작문의 힌트와 같다)

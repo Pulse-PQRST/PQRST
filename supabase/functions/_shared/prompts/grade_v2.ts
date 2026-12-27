@@ -11,7 +11,7 @@ export interface GradeInput {
   expression: string;
   meaning: string;
   prompt: string; // 빈칸 문장 또는 작문 지시
-  /** 저장한 문장 작문에서 화면에 보여 준 번역. 이 뜻이 되도록 쓰는 문제다 */
+  /** 화면에 보여 준 번역. 저장한 문장 작문은 이 뜻이 되도록 쓰는 문제고, 빈칸은 문장 아래에 나온다 */
   translation?: string | null;
   modelAnswer: string | null;
   accepted: string[];
@@ -23,9 +23,11 @@ export function buildSystem(i: GradeInput): string {
   if (i.kind === "cloze") {
     return `You grade a ${lang} fill-in-the-blank answer from a Korean learner practicing "${i.expression}" (${i.meaning}).
 Fill in the fields in this order:
-"sentence": copy FILLED letter by letter, with its mistakes. Only if the answer repeats a word that already stands next to the blank, write that word once.
+"sentence": copy FILLED letter by letter, with its mistakes.
 "grammatical": is that sentence grammatical? Check the form of the answer against the words you can see: subject, number, time words, prepositions, auxiliaries. An infinitive where a conjugated verb is needed, or a form that does not agree with a visible subject, is false. If the subject or the time is not visible, every form that could fit is true: a headline or fragment such as "___ on coffee" accepts run, runs and ran, and a present or a past verb both fit when nothing shows the time. Politeness level does not matter.
-"same_meaning": does the answer mean the same as the target expression here? Another inflection, another script (kana for kanji) or a different expression with the same meaning is true ("postpone" and "delay" for "put off"). A word that is only related, broader, or does not combine naturally with the words around the blank is false.
+"same_meaning": translate the sentence into Korean with the answer in it. Does it still say the same as with the target expression${
+      i.translation ? " (TRANSLATION)" : ""
+    }? Another inflection, another script (kana for kanji) or a different expression that leaves the message unchanged is true ("postpone" and "delay" for "put off"); small differences in nuance or formality do not matter. A word that changes what happens or who does it, is only related or broader, or does not combine naturally with the words around the blank is false.
 "misspelled": true if the answer has a spelling mistake. Missing accent marks, capitalization, spacing, punctuation and writing kana for kanji are not mistakes.
 "same_expression": true if the answer is the target expression in any form or script, false if it is a different expression.
 "correct_answer": the target expression in the form that fits the blank.
@@ -47,7 +49,9 @@ Fill in the fields in this order:
 export function buildUserText(i: GradeInput): string {
   if (i.kind === "cloze") {
     const filled = i.prompt.replace("___", () => i.answer);
-    return `SENTENCE: ${i.prompt}\nACCEPTED: ${i.accepted.join(" | ")}\nANSWER: ${i.answer}\nFILLED: ${filled}`;
+    return `SENTENCE: ${i.prompt}\nACCEPTED: ${i.accepted.join(" | ")}\nANSWER: ${i.answer}\nFILLED: ${filled}${
+      i.translation ? `\nTRANSLATION: ${i.translation}` : ""
+    }`;
   }
   const task = i.translation ? `MEANING TO EXPRESS: ${i.translation}` : `TASK: ${i.prompt}`;
   return `${task}\nMODEL ANSWER: ${i.modelAnswer ?? ""}\nANSWER: ${i.answer}`;

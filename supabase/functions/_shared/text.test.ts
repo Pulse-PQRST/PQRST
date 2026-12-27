@@ -3,6 +3,7 @@ import { deepStrictEqual as assertEquals, notDeepStrictEqual as assertNotEquals,
 import {
   badBlank,
   blankOut,
+  dropNeighbors,
   kataToHira,
   looseKey,
   meaningParts,
@@ -188,4 +189,17 @@ Deno.test("sameMeaning: one shared gloss is enough, similar words are not", () =
   // 괄호 안의 쉼표에서는 나누지 않음
   assertEquals(meaningParts("과일(사과, 배), 열매"), ["과일(사과, 배)", "열매"]);
   assert(!sameMeaning("과일(사과, 배)", "탈것(차, 배)"));
+});
+
+Deno.test("dropNeighbors: cuts text that repeats what is next to the blank, whole words only", () => {
+  assertEquals(dropNeighbors("会議を___に進める。", "えんかつに"), ["えんかつ"]);
+  assertEquals(dropNeighbors("请___我一下。", "提醒我"), ["提醒"]);
+  assertEquals(dropNeighbors("We had to ___ the meeting.", "to put off the meeting"), [
+    "put off the meeting",
+    "to put off",
+  ]);
+  assertEquals(dropNeighbors("We had to ___ the meeting.", "put off"), []);
+  assertEquals(dropNeighbors("I ___ on it.", "carry on"), ["carry"]);
+  assertEquals(dropNeighbors("I ___ on it.", "salon"), []);
+  assertEquals(dropNeighbors("no blank", "no"), []);
 });

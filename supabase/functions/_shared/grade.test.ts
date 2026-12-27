@@ -132,6 +132,16 @@ Deno.test("cloze: an answer that repeats the text next to the blank is correct w
   assertEquals((await judge(c, req({ answer_text: "円滑で" }), null)).is_correct, false);
 });
 
+Deno.test("cloze: the LLM gets the answer without repeated words, and the translation on screen", async () => {
+  const calls: ClaudeRequest[] = [];
+  const c = ctx("cloze_saved", ["諦め"], "諦め");
+  c.lang = "ja";
+  c.item.prompt = { sentence: "最後まで___ないでください。", translation: "끝까지 포기하지 마세요." };
+  await judge(c, req({ answer_text: "あきらめない" }), fakeClaude(clozeOk(), calls));
+  const text = (calls[0].content[0] as { text: string }).text;
+  assert(text.includes("最後まであきらめないでください。") && text.includes("끝까지 포기하지 마세요."), text);
+});
+
 Deno.test("compose_saved: graded against the translation on screen, or the current meaning without one", async () => {
   const calls: ClaudeRequest[] = [];
   const c = ctx("compose_saved", [], "Me quedé en blanco.");
