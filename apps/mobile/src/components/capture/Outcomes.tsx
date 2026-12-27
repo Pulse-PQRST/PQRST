@@ -13,7 +13,7 @@ import { DuplicateDialog } from './DuplicateDialog';
 import { ManualSheet } from './ManualSheet';
 import { SavedRows } from './SavedRows';
 import { SourceCard } from './SourceCard';
-import { type Draft, type OutcomeProps, toSelection, useConfirmSave } from './model';
+import { type Draft, type OutcomeProps, toSelection, useConfirmSave, useDirty } from './model';
 
 /** 중복으로 다시 저장된 후보. 안내창에서 지난 문맥을 보려고 기존 표현의 id까지 찾는다 */
 async function fetchResaved(saved: Candidate[]): Promise<ConfirmItem[]> {
@@ -35,7 +35,7 @@ async function fetchResaved(saved: Candidate[]): Promise<ConfirmItem[]> {
 }
 
 /** 서버가 이미 저장한 것(자동 저장 켬 · 중복) — 결과만 보여주고 '확인' */
-export function AlreadySaved({ capture, top, onClose, leaving }: OutcomeProps) {
+export function AlreadySaved({ capture, top, onClose, leaving }: Omit<OutcomeProps, 'onDirty'>) {
   const saved = capture.candidates.filter((x) => x.state === 'saved');
   const duplicate = capture.status === 'duplicate';
   const [resaved, setResaved] = useState<ConfirmItem[] | null>(null);
@@ -68,13 +68,14 @@ export function AlreadySaved({ capture, top, onClose, leaving }: OutcomeProps) {
   );
 }
 
-export function Failed({ capture, top, stuck, onClose, leaving }: OutcomeProps & { stuck: boolean }) {
+export function Failed({ capture, top, stuck, onClose, leaving, onDirty }: OutcomeProps & { stuck: boolean }) {
   const c = useColors();
   const [retrying, setRetrying] = useState(false);
   const [retryError, setRetryError] = useState<string | null>(null);
   const [manual, setManual] = useState<Draft[]>([]);
   const [sheet, setSheet] = useState(false);
   const { save, saving, saveError, result } = useConfirmSave(capture.id, onClose);
+  useDirty(!saving && manual.length > 0, onDirty);
   const sentenceOf = (expr: string) => sentenceWith(expr, [], capture.raw_text);
 
   return (
@@ -139,6 +140,7 @@ export function Failed({ capture, top, stuck, onClose, leaving }: OutcomeProps &
         visible={sheet}
         onClose={() => setSheet(false)}
         drafts={manual}
+        noCandidates
         sentenceOf={sentenceOf}
         source={capture.raw_text}
         lang={capture.lang}

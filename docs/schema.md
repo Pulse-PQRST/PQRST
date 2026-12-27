@@ -349,6 +349,7 @@ RPC는 `user_id`를 인자로 받지 않고 부모 행에서 꺼내 쓴다. 앱�
 | `onboarding_step` | `step, action(next·back·skip), lang?` | 온보딩 퍼널. 익명 계정을 온보딩 끝에 만들게 되면서 지금은 남기지 않는다. 12/17 이전 데이터만 있다. |
 | `onboarding_completed` | `langs, levels, decks, topics, auto_save, notifications, daily_count` | 온보딩 끝에 한 번 |
 | `share_opened`, `share_over_limit`, `share_cancelled` | | H1. iPhone은 확장이 모아 두었다가 앱을 열 때, Android는 그때 바로 보낸다. 12/27 전의 Android `share_opened`에는 문장 고르기와 직접 붙여넣기로 시작한 공유가 빠져 있고, `share_over_limit`은 없다. |
+| `share_failed` | `code, status` | 공유를 보내지 못한 이유. 사진을 받지 못한 것도 여기에 남는다(`status: 0`) |
 | `share_selection` | `sentences_total, sentences_selected, chars, edited` | 1-3 |
 | `share_sent` | | H1. `/capture`가 서버에서 기록한다. |
 | `review_confirmed` | `edited, manual_added` | H2 |
@@ -358,6 +359,7 @@ RPC는 `user_id`를 인자로 받지 않고 부모 행에서 꺼내 쓴다. 앱�
 | `quiz_completed` | `seen, composed, correct, first_today, solved_today, goal, goal_met` | H4 |
 | `deck_added` | `lang, level, topics, added` | 기본 덱 추가. topics가 `[]`면 고르지 않아서 모든 주제를 섞은 것(12/26 전에는 주제 없는 덱) |
 | `setting_changed` | `key, from, to` | 알림, 설정 |
+| `notification_scheduled` | `count` | 복습 알림을 새로 예약할 때마다. 앱을 열 때도 다시 예약해서 횟수가 많다 |
 | `level_changed` | `lang, from, to, reason(auto·manual)` | 적응형 레벨 |
 
 계정이 생기기 전에는 `events`에 쓸 수 없어서 `install_events`에 남긴다(§2). 이름은 `install_opened`, `onboarding_view`(`step, index`. 12/23에 `topics` 단계가 3번으로 들어가 뒤 번호가 밀렸으니 `step`으로 비교한다), `account_submit`(`mode, result`), `onboarding_done`(`account`)이고, 모두 `platform`이 붙는다. 개발 빌드는 `dev: true`가 붙는다.

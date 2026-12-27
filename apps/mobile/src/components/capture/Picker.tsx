@@ -20,9 +20,9 @@ import { DuplicateDialog } from './DuplicateDialog';
 import { ManualSheet } from './ManualSheet';
 import { SavedRows } from './SavedRows';
 import { SourceCard } from './SourceCard';
-import { type Draft, POS_KO, type OutcomeProps, toDraft, toSelection, useConfirmSave } from './model';
+import { type Draft, POS_KO, type OutcomeProps, toDraft, toSelection, useConfirmSave, useDirty } from './model';
 
-export function Picker({ capture, top, onClose, leaving }: OutcomeProps) {
+export function Picker({ capture, top, onClose, leaving, onDirty }: OutcomeProps) {
   const c = useColors();
   const hideEasy = useProfile().profile.hide_easy;
   const saveSetting = useSaveSetting();
@@ -51,6 +51,8 @@ export function Picker({ capture, top, onClose, leaving }: OutcomeProps) {
     .filter((d) => d.checked)
     .map(toSelection)
     .filter((s) => s.senses.length);
+  // 체크만 바꾼 것은 다시 하기 쉬워서 묻지 않는다
+  useDirty(!saving && selections.some((s) => !s.candidate_id || s.edited), onDirty);
 
   return (
     <>
