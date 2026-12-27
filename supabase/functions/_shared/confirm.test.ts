@@ -424,3 +424,21 @@ Deno.test("saved form is not in the example → blank the base form", () => {
   });
   assertEquals(items.find((q) => q.type === "cloze_saved")?.prompt.sentence, "I want to ___ smoking.");
 });
+
+Deno.test("buildQuizItems: 한국어 문장에서 저장한 표현은 그 문장을 모범 답안으로 쓰는 작문을 만들지 않는다", () => {
+  const types = (sentence: string, expression: string) =>
+    buildQuizItems({ expression, displayForm: expression, meaning: "뜻", sentence, translation: "번역" }).map((q) =>
+      q.type
+    );
+  assertEquals(types("오늘 회의에서 'low-hanging fruit'부터 처리하자는 얘기가 나왔다", "low-hanging fruit"), [
+    "flashcard",
+    "cloze_saved",
+  ]);
+  assertEquals(types("이런 걸 忖度라고 한다", "忖度"), ["flashcard", "cloze_saved"]);
+  // 외국어 문장에 한국 이름이 섞인 것은 그대로
+  assertEquals(types("I finally met 민수 at the station yesterday.", "station"), [
+    "flashcard",
+    "cloze_saved",
+    "compose_saved",
+  ]);
+});
