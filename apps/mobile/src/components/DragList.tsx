@@ -1,6 +1,6 @@
 // 끌어서 순서 바꾸는 목록 — 행 오른쪽 ≡ 핸들을 잡고 위아래로만 움직임 (좌우 움직임 없음)
 //   gesture-handler v3(usePanGesture) + reanimated. 시트(Modal) 안에서도 제스처가 잡히게 GestureHandlerRootView로 감쌈
-//   손을 떼면 한 번만 onMove(from, to) — 끄는 동안 DB 쓰기 없음
+//   손을 떼면 한 번만 onMove(새 순서) — 끄는 동안 DB 쓰기 없음
 import { type ReactNode, useLayoutEffect, useState } from 'react';
 import { type AccessibilityActionEvent, Pressable, View } from 'react-native';
 import { GestureDetector, GestureHandlerRootView, usePanGesture } from 'react-native-gesture-handler';
@@ -13,8 +13,8 @@ import { Icon, useColors } from './ui';
 
 const SHIFT_MS = 150;
 
-/** 배열에서 하나를 옮긴 새 배열 (onMove의 from·to로 새 순서 만들 때) */
-export function moveItem<T>(list: T[], from: number, to: number): T[] {
+/** 배열에서 하나를 옮긴 새 배열 */
+function moveItem<T>(list: T[], from: number, to: number): T[] {
   const copy = [...list];
   const [x] = copy.splice(from, 1);
   copy.splice(Math.max(0, Math.min(copy.length, to)), 0, x);
@@ -32,7 +32,8 @@ export function DragList<T>({
   keyOf: (item: T) => string;
   /** 핸들 왼쪽에 들어갈 행 내용 (행마다 높이가 같아야 함) */
   renderItem: (item: T, index: number) => ReactNode;
-  onMove: (from: number, to: number) => void;
+  /** 새 순서. 저장하지 못했으면 false → 원래 순서로 되돌린다 */
+  onMove: (next: T[]) => Promise<boolean>;
   accessibilityLabelOf: (item: T) => string;
 }) {
   // 손을 뗀 순간 바로 새 순서로 그리려고 목록을 따로 들고 있음 (DB 저장을 기다리면 행이 제자리로 튀었다 옮겨감)
@@ -54,17 +55,16 @@ export function DragList<T>({
     dragY.set(0);
   }, [order, activeFrom, dragY]);
 
-  const commit = (from: number, to: number) => {
+  const commit = async (from: number, to: number) => {
     if (from === to) {
       activeFrom.set(-1);
       dragY.set(0);
       return;
     }
-    const next = [...order];
-    const [x] = next.splice(from, 1);
-    next.splice(to, 0, x);
+    const next = moveItem(order, from, to);
     setOrder(next);
-    onMove(from, to);
+    // 그사이 또 옮겼으면 그 순서를 둔다
+    if (!(await onMove(next))) setOrder((now) => (now === next ? items : now));
   };
 
   return (

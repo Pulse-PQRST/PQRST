@@ -3,6 +3,7 @@
 //   (profiles.target_lang 트리거가 기본 user_languages 행을 만들기 전에 언어별 레벨을 먼저 넣는다)
 import { saveDeckFailure } from './deck-notice';
 import { addDeck, type Topic } from './decks';
+import { errorMessage } from './errors';
 import { logEvent } from './events';
 import { logInstall } from './install-log';
 import { DEFAULT_QUIET } from './notify-plan';
@@ -35,14 +36,14 @@ export async function applyOnboarding(userId: string, r: OnboardingResult): Prom
     };
   });
   const up = await supabase.from('user_languages').upsert(rows, { onConflict: 'user_id,lang' });
-  if (up.error) return up.error.message;
+  if (up.error) return errorMessage(up.error);
   // 이번에 고르지 않은 언어는 지움 — 저장 실패 뒤 언어를 바꿔 다시 누르거나, 이미 행이 있던 계정
   const del = await supabase
     .from('user_languages')
     .delete()
     .eq('user_id', userId)
     .not('lang', 'in', `(${r.langs.join(',')})`);
-  if (del.error) return del.error.message;
+  if (del.error) return errorMessage(del.error);
   // 기본 덱. 실패해도 시작은 막지 않고 홈에서 한 번 알린다 (저장 목록에서 다시 추가할 수 있음). 같은 선택으로 다시 불러도 겹치지 않는다
   //   아래 profiles 저장보다 먼저 한다. 반대로 하면 그 사이 앱이 꺼졌을 때 덱도 알림도 없이 끝난다
   const failed: string[] = [];
@@ -71,7 +72,7 @@ export async function applyOnboarding(userId: string, r: OnboardingResult): Prom
       onboarded_at: new Date().toISOString(),
     })
     .eq('id', userId);
-  if (error) return error.message;
+  if (error) return errorMessage(error);
   logEvent('onboarding_completed', {
     langs: r.langs,
     levels: r.levels,

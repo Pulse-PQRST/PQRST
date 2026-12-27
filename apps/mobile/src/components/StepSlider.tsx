@@ -32,7 +32,8 @@ export function StepSlider({
   min: number;
   max: number;
   step: number;
-  onCommit: (v: number) => void;
+  /** 저장하지 못했으면 false → 전 값으로 되돌린다 */
+  onCommit: (v: number) => Promise<boolean> | void;
   /** 접근성 이름 (예: '하루 문제 개수') */
   label: string;
   /** 오른쪽에 보일 값 글자 (예: v => `${v}문제`) */
@@ -61,8 +62,11 @@ export function StepSlider({
     setLive(v);
     if (Platform.OS !== 'web') Haptics.selectionAsync().catch(() => {});
   };
-  const onRelease = (v: number) => {
-    if (v !== value) onCommit(v);
+  const onRelease = async (v: number) => {
+    if (v === value || (await onCommit(v)) !== false) return;
+    // 그사이 또 옮겼으면 그 값을 둔다
+    setLive((now) => (now === v ? value : now));
+    if (current.get() === v) current.set(value);
   };
 
   const toValue = (x: number) => {
@@ -155,7 +159,7 @@ export function StepSlider({
 }
 
 /** 하루 문제 개수 — 5~30, 5 단위 */
-export function QuizSizeSlider({ value, onCommit }: { value: number; onCommit: (v: number) => void }) {
+export function QuizSizeSlider({ value, onCommit }: { value: number; onCommit: (v: number) => Promise<boolean> }) {
   return (
     <StepSlider
       value={value}

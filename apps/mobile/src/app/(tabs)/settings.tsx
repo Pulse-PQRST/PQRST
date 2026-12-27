@@ -11,7 +11,7 @@ import { useFocusEffect } from 'expo-router';
 import { type ReactNode, useCallback, useEffect, useRef, useState } from 'react';
 import { AppState, Linking, Platform, Pressable, ScrollView, StyleSheet, View } from 'react-native';
 
-import { DragList, moveItem } from '@/components/DragList';
+import { DragList } from '@/components/DragList';
 import { EmailPasswordForm } from '@/components/EmailLink';
 import { FeedbackSheet } from '@/components/FeedbackSheet';
 import { DailyCountSlider, QuietSheet } from '@/components/NotificationSheets';
@@ -69,9 +69,11 @@ export default function Settings() {
     setError(null);
     showSheet(next);
   };
+  /** 오류를 보이고, 저장됐는지 돌려준다 */
   const report = (err: string | null) => {
-    if (err && !inSheet.current) return toast.show(err, 'error');
-    setError(err);
+    if (err && !inSheet.current) toast.show(err, 'error');
+    else setError(err);
+    return !err;
   };
   const sheetError = error && <ErrorText>{error}</ErrorText>;
   const [removing, setRemoving] = useState(false);
@@ -107,9 +109,13 @@ export default function Settings() {
   );
 
   const save = async (patch: Parameters<typeof update>[0]) => report(await update(patch));
-  const saveNs = (p: Partial<NotificationSettings>) => {
-    for (const [k, v] of Object.entries(p)) logSettingChanged(`notification.${k}`, ns[k as keyof NotificationSettings], v);
-    return save({ notification_settings: { ...ns, ...p } });
+  const saveToggle = async (key: 'auto_save' | 'review_reminder', v: boolean) => {
+    if (await save({ [key]: v })) logSettingChanged(key, profile[key], v);
+  };
+  const saveNs = async (p: Partial<NotificationSettings>) => {
+    const ok = await save({ notification_settings: { ...ns, ...p } });
+    if (ok) for (const [k, v] of Object.entries(p)) logSettingChanged(`notification.${k}`, ns[k as keyof NotificationSettings], v);
+    return ok;
   };
 
   const toggleNotifications = async (on: boolean) => {
@@ -126,9 +132,10 @@ export default function Settings() {
   };
 
   const setLangs = async (next: string[]) => {
-    if (!next.length) return; // 1개 이상
-    logSettingChanged('learning_langs', langs, next);
-    report(await saveLanguages(next.map((lang) => ({ lang }))));
+    if (!next.length) return false; // 1개 이상
+    const ok = report(await saveLanguages(next.map((lang) => ({ lang }))));
+    if (ok) logSettingChanged('learning_langs', langs, next);
+    return ok;
   };
 
   /** 빼면 그 언어의 난이도 설정이 지워진다 → 확인 */
@@ -230,10 +237,7 @@ export default function Settings() {
               <Toggle
                 label={t.settings.learning.autoSave}
                 value={profile.auto_save}
-                onChange={(v) => {
-                  logSettingChanged('auto_save', profile.auto_save, v);
-                  save({ auto_save: v });
-                }}
+                onChange={(v) => saveToggle('auto_save', v)}
               />
             }
           />
@@ -244,10 +248,7 @@ export default function Settings() {
               <Toggle
                 label={t.settings.learning.reviewReminder}
                 value={profile.review_reminder}
-                onChange={(v) => {
-                  logSettingChanged('review_reminder', profile.review_reminder, v);
-                  save({ review_reminder: v });
-                }}
+                onChange={(v) => saveToggle('review_reminder', v)}
               />
             }
           />
@@ -370,7 +371,7 @@ export default function Settings() {
             items={langs}
             keyOf={(code) => code}
             accessibilityLabelOf={(code) => languageOf(code)?.label ?? code}
-            onMove={(from, to) => setLangs(moveItem(langs, from, to))}
+            onMove={setLangs}
             renderItem={(code, i) => {
               const l = languageOf(code);
               const last = langs.length === 1; // 1개 이상 — 마지막 하나는 못 뺌

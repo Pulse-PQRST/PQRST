@@ -30,15 +30,16 @@ export function usePrefs() {
       const p: Parameters<typeof update>[0] = {};
       if (patch.quizSize !== undefined && patch.quizSize !== profile.quiz_size) {
         p.quiz_size = patch.quizSize;
-        logSettingChanged('quiz_size', profile.quiz_size, patch.quizSize);
       }
       if (patch.hideEasy !== undefined && patch.hideEasy !== profile.hide_easy) {
         p.hide_easy = patch.hideEasy;
-        logSettingChanged('hide_easy', profile.hide_easy, patch.hideEasy);
       }
       if (Object.keys(p).length) {
         const err = await update(p);
         if (err) return err;
+        // 저장된 것만 남긴다
+        if (p.quiz_size !== undefined) logSettingChanged('quiz_size', profile.quiz_size, p.quiz_size);
+        if (p.hide_easy !== undefined) logSettingChanged('hide_easy', profile.hide_easy, p.hide_easy);
       }
       if (patch.learningLangs) return saveLanguages(patch.learningLangs.map((lang) => ({ lang })));
       return null;

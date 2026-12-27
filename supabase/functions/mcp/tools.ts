@@ -196,7 +196,8 @@ export async function saveExpressions(deps: ToolDeps, userId: string, input: Sav
   }
   await finish(status, null);
 
-  const savedNow = status === "duplicate" || learner.auto_save;
+  // 자동 저장은 추천 표현만 저장한다. 추천이 하나도 없으면 모두 검토를 기다린다
+  const savedNow = learner.auto_save && out.candidates.some((c) => c.recommended);
   return {
     capture_id: captureId,
     status,
