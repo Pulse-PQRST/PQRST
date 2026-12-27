@@ -97,18 +97,26 @@ function toLibrary(rows: unknown[]): LibraryExpression[] {
   });
 }
 
+/** 한 번에 받는 표현 수. 서버는 한 응답에 1000줄까지만 준다 */
+const PAGE = 500;
+
+/** 이 언어의 표현 전부. 개수·검색·정렬을 앱에서 하므로 일부만 받으면 저장한 것이 없는 것처럼 보인다 */
 export async function fetchLibrary(lang: string): Promise<LibraryExpression[]> {
-  const { data, error } = await supabase
-    .from('expressions')
-    .select(LIST_COLUMNS)
-    .eq(TODAY_LOGS, localDate())
-    .eq('lang', lang)
-    .is('deleted_at', null)
-    .order('created_at', { ascending: false })
-    .order('id') // 한꺼번에 저장한 것은 시각이 같다. 부를 때마다 순서가 바뀌지 않게
-    .limit(500);
-  if (error) throw error;
-  return toLibrary(data ?? []);
+  const rows = new Map<string, LibraryExpression>(); // 받는 사이 새로 저장하면 뒤로 밀린 줄이 두 번 온다
+  for (let from = 0; ; from += PAGE) {
+    const { data, error } = await supabase
+      .from('expressions')
+      .select(LIST_COLUMNS)
+      .eq(TODAY_LOGS, localDate())
+      .eq('lang', lang)
+      .is('deleted_at', null)
+      .order('created_at', { ascending: false })
+      .order('id') // 한꺼번에 저장한 것은 시각이 같다. 부를 때마다 순서가 바뀌지 않게
+      .range(from, from + PAGE - 1);
+    if (error) throw error;
+    for (const e of toLibrary(data ?? [])) rows.set(e.id, e);
+    if ((data ?? []).length < PAGE) return [...rows.values()];
+  }
 }
 
 export const RECENT_LIMIT = 5;
