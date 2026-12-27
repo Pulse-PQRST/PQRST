@@ -116,7 +116,7 @@ export default function ExpressionScreen() {
       >
         <Card tone="strong" style={{ gap: 12 }}>
           <View style={{ gap: 4 }}>
-            <BigWord size={28} maxScale={1.5} inset={37}>
+            <BigWord size={28} maxScale={2} inset={37}>
               {data.base_form ?? data.text}
             </BigWord>
             {reading && <T v="sub">{reading}</T>}

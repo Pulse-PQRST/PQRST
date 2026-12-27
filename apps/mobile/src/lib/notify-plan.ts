@@ -12,6 +12,7 @@
 //        Streak 알림을 껐거나, 저장한 카드가 없거나, 오늘 이미 학습했으면 보내지 않는다. 밤의 Streak 지키기(10)는 그대로
 //   10. Streak 지키기 — 일반 알림과 따로, 하루 최대 3회(21:00 · 22:30 · 23:30), Streak 3일 이상일 때만
 //     방해 금지가 항상 우선: 세 시각 중 하나라도 방해 금지에 걸리면 방해 금지 시작 30분 전에 한 번만 보낸다
+//     이 알림과 1시간 안에 겹치는 다른 알림은 뺀다 (방해 금지가 이르면 기준 알림 19:00, 지키기 19:30처럼 연달아 울린다)
 //   같은 날 여러 번 울리면 회차마다 다른 표현. iOS 로컬 알림 대기 64개 한도: 7일 × 5 + Streak 6 = 41개
 
 import { t } from '../i18n/index.ts';
@@ -36,6 +37,8 @@ export const DAYS_AHEAD = 7;
 export const DEFAULT_BASE_TIME = '19:30';
 export const WINDOW_END = '21:00';
 export const MIN_GAP_MIN = 120;
+/** 밤의 Streak 지키기 앞뒤로 다른 알림을 비우는 시간 */
+export const STREAK_GAP_MIN = 60;
 export const MIN_STUDY_DAYS = 3;
 export const BACKLOG_CARDS = 30;
 export const STREAK_MIN_DAYS = 3;
@@ -202,7 +205,10 @@ export function planNotifications(input: PlanInput): PlannedNotification[] {
   const win = notifyWindow(quiet);
   const base = baseTime(input.dailyStarts, win);
   const slots = dailySlots(settings.daily_count, base, win).map(toHHMM);
-  const out = streakNotifications(input, quiet);
+  const night = streakNotifications(input, quiet);
+  const out = [...night];
+  /** 밤의 Streak 지키기와 너무 가까운 시각 */
+  const crowded = (d: Date) => night.some((x) => Math.abs(x.date.getTime() - d.getTime()) < STREAK_GAP_MIN * 60000);
   /** 표현 알림마다 다른 표현 */
   let n = 0;
 
@@ -210,11 +216,11 @@ export function planNotifications(input: PlanInput): PlannedNotification[] {
     const day = addDays(now, i);
     if (!hasCards(input, i)) {
       const rest = restNotification(input, i, at(day, toHHMM(base)));
-      if (rest) out.push(rest);
+      if (rest && !crowded(rest.date)) out.push(rest);
       continue;
     }
     if (!expressions.length) continue;
-    let times = slots.map((x) => at(day, x)).filter((d) => d > now);
+    let times = slots.map((x) => at(day, x)).filter((d) => d > now && !crowded(d));
     // 오늘 목표를 채웠으면 그만. 많이 밀렸을 때만 한 번
     if (i === 0 && input.studiedToday) times = input.dueCount >= BACKLOG_CARDS ? times.slice(0, 1) : [];
     for (const date of times) {

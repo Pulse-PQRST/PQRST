@@ -193,7 +193,7 @@ export default function Library() {
         )}
 
         <View style={styles.bar}>
-          <T v="meta" style={{ fontSize: 13, flex: 1 }}>
+          <T v="meta" maxFontSizeMultiplier={1.5} style={{ fontSize: 13, flex: 1 }}>
             {list ? t.common.count(shown.length) : ''}
           </T>
           {!query.trim() && (
@@ -205,7 +205,7 @@ export default function Library() {
               accessibilityLabel={t.library.sortLabel(SORTS.find((s) => s.key === sort)?.label ?? '')}
               style={styles.sortButton}
             >
-              <T v="label" style={{ color: c.text }}>
+              <T v="label" maxFontSizeMultiplier={1.5} style={{ color: c.text }}>
                 {SORTS.find((s) => s.key === sort)?.label}
               </T>
               <Icon name={menu ? 'up' : 'down'} size={20} />
@@ -227,7 +227,8 @@ export default function Library() {
                   accessibilityState={{ selected: s.key === sort }}
                   style={styles.menuItem}
                 >
-                  <T v="text" style={[{ flex: 1 }, s.key === sort && { fontWeight: '700' }]}>
+                  {/* 더 커지면 메뉴가 화면 아래로 넘쳐 뒤의 것을 고를 수 없다 */}
+                  <T v="text" maxFontSizeMultiplier={1.5} style={[{ flex: 1 }, s.key === sort && { fontWeight: '700' }]}>
                     {s.label}
                   </T>
                   {s.key === sort && <Icon name="check" size={18} />}
@@ -291,7 +292,7 @@ const styles = StyleSheet.create({
   menu: {
     position: 'absolute',
     right: 20,
-    width: 190,
+    width: 220,
     borderWidth: 1,
     borderRadius: 12,
     paddingVertical: 4,
