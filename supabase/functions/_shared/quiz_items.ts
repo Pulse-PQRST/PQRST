@@ -8,7 +8,7 @@
 import type { SupabaseClient } from "@supabase/supabase-js";
 import type { CallClaude } from "./anthropic.ts";
 import { blankFurigana, type FuriganaPart } from "./furigana.ts";
-import { acceptedWithReading, hasHan } from "./text.ts";
+import { acceptedWithReading, hasHan, straightQuotes } from "./text.ts";
 import { must } from "./db.ts";
 import * as nextP from "./prompts/next_item_v2.ts";
 import * as qi from "./prompts/quiz_items_v9.ts";
@@ -68,13 +68,28 @@ export function autoTags(senses: SenseForItems[], out: qi.QuizItemsOut[]): { exp
   return [...byExpression].map(([expression_id, keys]) => ({ expression_id, keys }));
 }
 
+/** "'发现'을 쓰세요.", "스페인어로 써 보세요."처럼 시키는 문장 */
+const TELLS_TO_WRITE =
+  /(?:쓰|써 ?보|써 ?주|적으|적어 ?보|말하|말해 ?보|답하|표현하|표현해 ?보|사용하|사용해 ?보|이용하|넣으|넣어 ?보|만드|만들어 ?보)(?:세요|시오|십시오)[.!]?$/;
+
+/**
+ * 작문의 상황 설명만 남긴다. 프롬프트에서 막아도 가끔 "'发现'을 쓰세요."를 덧붙이는데, 앱이 표현을 가려서 "'___'을 쓰세요."로 보인다.
+ * 남는 문장이 없으면("…상황을 한 문장 써 보세요") 그대로 둔다
+ */
+export function situationOnly(prompt: string, expression: string): string {
+  const plain = (s: string) => straightQuotes(s.normalize("NFC")).toLowerCase();
+  const kept = prompt.trim().split(/(?<=[.!?])\s+/)
+    .filter((s) => !plain(s).includes(plain(expression)) && !TELLS_TO_WRITE.test(s));
+  return kept.join(" ") || prompt.trim();
+}
+
 const composeRow = (
   s: { sense_id: string; expression: string; meaning: string },
   made: { prompt: string; model_answer: string },
 ): AiItemRow => ({
   sense_id: s.sense_id,
   type: "compose_ai",
-  prompt: { instruction: made.prompt, hint: `${s.expression} — ${s.meaning}` },
+  prompt: { instruction: situationOnly(made.prompt, s.expression), hint: `${s.expression} — ${s.meaning}` },
   accepted_answers: [],
   model_answer: made.model_answer,
 });

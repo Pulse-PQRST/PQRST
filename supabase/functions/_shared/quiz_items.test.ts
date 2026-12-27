@@ -2,7 +2,7 @@ import { deepStrictEqual as assertEquals, ok as assert } from "node:assert";
 import type { SupabaseClient } from "@supabase/supabase-js";
 import type { CallClaude } from "./anthropic.ts";
 import * as qi from "./prompts/quiz_items_v9.ts";
-import { buildAiRows, generateSentences } from "./quiz_items.ts";
+import { buildAiRows, generateSentences, situationOnly } from "./quiz_items.ts";
 
 type Item = { id?: string; type: string; status: string; prompt?: Record<string, unknown>; model_answer?: string };
 const row = (meaning: string, quiz_items: Item[]) => ({
@@ -158,4 +158,19 @@ Deno.test("quiz_items_v9: 빈칸의 정답은 배우는 표현이고, 비슷한 
   const system = qi.buildSystem(input);
   assert(system.includes("the listed expression itself (inflected if needed), never a synonym"));
   assert(system.includes('a synonym may only go in "accepted_answers"'));
+});
+
+Deno.test("situationOnly: the compose prompt only describes the situation", () => {
+  const cut = (prompt: string, expression: string, want: string) =>
+    assertEquals(situationOnly(prompt, expression), want);
+  cut("무언가 알게 된 상황입니다. '发现'을 쓰세요.", "发现", "무언가 알게 된 상황입니다.");
+  cut("물컵을 달라고 부탁하는 상황입니다. 스페인어로 써 보세요.", "pasar", "물컵을 달라고 부탁하는 상황입니다.");
+  cut("잔을 건네는 상황입니다. 동사 Pasar의 명령형입니다.", "pasar", "잔을 건네는 상황입니다.");
+  cut(
+    "친구가 편지를 쓰는 상황입니다. 직원이 자리가 없다고 말합니다.",
+    "complet",
+    "친구가 편지를 쓰는 상황입니다. 직원이 자리가 없다고 말합니다.",
+  );
+  cut("주말에 한 일을 한 문장 써 보세요.", "papá", "주말에 한 일을 한 문장 써 보세요.");
+  cut("아빠에게 'papá'라고 부르는 상황입니다.", "papá", "아빠에게 'papá'라고 부르는 상황입니다.");
 });

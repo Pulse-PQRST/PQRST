@@ -1,7 +1,7 @@
 // F9 9-1 저장 목록 · 9-2 정렬 드롭다운
 //   언어 칩(학습 언어들) → 검색(표현·뜻·문맥, 표현 일치가 맨 위) → 태그 칩(이 언어의 표현에 붙은 것만, 하나씩) → 'N개' + 정렬 → 표현 목록(다음 복습 '내일·3일 후')
 import { type Href, router, useFocusEffect } from 'expo-router';
-import { type ComponentRef, useCallback, useMemo, useRef, useState } from 'react';
+import { type ComponentRef, useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { AppState, Keyboard, Modal, Pressable, RefreshControl, ScrollView, StyleSheet, View } from 'react-native';
 
 import { Button, Chip, EmptyState, ErrorText, Icon, Input, ListItem, LoadingBlock, T, TopBar, useColors, useTabToastInset } from '@/components/ui';
@@ -44,6 +44,16 @@ export default function Library() {
     setLang(profile.target_lang);
     setList(null);
   }
+
+  // 언어가 많으면 지금 언어의 칩이 줄 오른쪽 밖에 있다 → 홈에서 언어를 바꾸거나 칩 자리가 정해질 때 보이게 민다
+  const chipRow = useRef<ComponentRef<typeof ScrollView>>(null);
+  const rowWidth = useRef(0);
+  const chipEnds = useRef<Record<string, number>>({});
+  const showChip = useCallback((code: string | null) => {
+    const end = code ? chipEnds.current[code] : undefined;
+    if (end && rowWidth.current) chipRow.current?.scrollTo({ x: Math.max(0, end - rowWidth.current), animated: false });
+  }, []);
+  useEffect(() => showChip(profile.target_lang), [profile.target_lang, showChip]);
 
   // 메뉴를 열거나 다른 화면으로 갈 때 키보드를 닫는다. 안 닫으면 돌아왔을 때 다시 올라와 목록과 탭 막대를 가린다
   const openMenu = () => {
@@ -117,19 +127,35 @@ export default function Library() {
         }
       >
         {langs.length > 1 && (
-          <ScrollView horizontal showsHorizontalScrollIndicator={false} contentContainerStyle={styles.chips} keyboardShouldPersistTaps="handled">
+          <ScrollView
+            ref={chipRow}
+            horizontal
+            showsHorizontalScrollIndicator={false}
+            contentContainerStyle={styles.chips}
+            keyboardShouldPersistTaps="handled"
+            onLayout={(e) => {
+              rowWidth.current = e.nativeEvent.layout.width;
+            }}
+          >
             {langs.map((code) => (
-              <Chip
+              <View
                 key={code}
-                label={`${languageOf(code)?.flag ?? ''} ${languageOf(code)?.label ?? code}`.trim()}
-                selected={code === lang}
-                onPress={() => {
-                  if (code === lang) return;
-                  setList(null);
-                  setError(null);
-                  setLang(code);
+                onLayout={(e) => {
+                  chipEnds.current[code] = e.nativeEvent.layout.x + e.nativeEvent.layout.width;
+                  if (code === lang) showChip(code);
                 }}
-              />
+              >
+                <Chip
+                  label={`${languageOf(code)?.flag ?? ''} ${languageOf(code)?.label ?? code}`.trim()}
+                  selected={code === lang}
+                  onPress={() => {
+                    if (code === lang) return;
+                    setList(null);
+                    setError(null);
+                    setLang(code);
+                  }}
+                />
+              </View>
             ))}
           </ScrollView>
         )}
