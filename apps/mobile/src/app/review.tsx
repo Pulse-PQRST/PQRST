@@ -4,16 +4,17 @@
 //   위쪽 언어 칩으로 언어별로 볼 수 있다('전체' 포함). 홈 숫자와 탭 배지는 언어와 상관없이 전체 수
 //   분석 실패는 빨간 테두리와 빨간 사유 글씨
 import { router, useFocusEffect, useLocalSearchParams } from 'expo-router';
-import { useCallback, useEffect, useRef, useState } from 'react';
-import { AppState, Pressable, RefreshControl, ScrollView, StyleSheet, Text, View } from 'react-native';
+import { useCallback, useEffect, useState } from 'react';
+import { Pressable, RefreshControl, ScrollView, StyleSheet, Text, View } from 'react-native';
 import Swipeable from 'react-native-gesture-handler/ReanimatedSwipeable';
 
-import { Button, Card, Chip, EmptyState, ErrorText, T, TOAST_ACTION_MS, TopBar, useColors, useToast } from '@/components/ui';
+import { useDismiss } from '@/components/review/use-dismiss';
+import { Button, Card, Chip, EmptyState, ErrorText, T, TopBar, useColors, useToast } from '@/components/ui';
 import { t } from '@/i18n';
 import { useInbox } from '@/lib/inbox';
 import { captureSourceLabel } from '@/lib/library';
 import { LANGUAGES, languageOf } from '@/lib/languages';
-import { type Capture, dismiss, errorText, type InboxState, inboxState, retryAnalysis, undismiss } from '@/lib/review';
+import { type Capture, errorText, type InboxState, inboxState, retryAnalysis } from '@/lib/review';
 import { relativeTime } from '@/lib/dates';
 
 export default function Review() {
@@ -21,9 +22,9 @@ export default function Review() {
   const params = useLocalSearchParams<{ saved?: string }>();
   const { captures, loading, error, refresh } = useInbox();
   const [refreshing, setRefreshing] = useState(false);
-  const [hidden, setHidden] = useState<string[]>([]);
   const [lang, setLang] = useState<string | null>(null);
   const toast = useToast();
+  const { hidden, remove } = useDismiss(refresh);
 
   useFocusEffect(
     useCallback(() => {
@@ -45,50 +46,6 @@ export default function Review() {
   const langs = LANGUAGES.map((l) => l.code).filter((code) => all.some((x) => x.lang === code));
   const filter = lang && langs.includes(lang) ? lang : null;
   const list = filter ? all.filter((x) => x.lang === filter) : all;
-
-  // 삭제는 바로 숨기고 3초 '되돌리기' 뒤에 서버에 반영. 화면을 떠나거나 앱을 내리면 바로 보낸다 (그대로 끄면 되살아난다)
-  const timers = useRef<Record<string, ReturnType<typeof setTimeout>>>({});
-  const sending = useRef<Record<string, Promise<void>>>({});
-  const unhide = (id: string) => setHidden((h) => h.filter((x) => x !== id));
-  const sendDelete = (id: string) => {
-    clearTimeout(timers.current[id]);
-    delete timers.current[id];
-    sending.current[id] = dismiss(id)
-      .catch(() => {
-        unhide(id);
-        toast.show(t.errors.deleteFailed, 'error');
-      })
-      .then(refresh);
-  };
-  const flush = useRef(() => {});
-  useEffect(() => {
-    flush.current = () => Object.keys(timers.current).forEach(sendDelete);
-  });
-  useEffect(() => {
-    const sub = AppState.addEventListener('change', (s) => s !== 'active' && flush.current());
-    return () => {
-      sub.remove();
-      flush.current();
-    };
-  }, []);
-  const remove = (id: string) => {
-    setHidden((h) => [...h, id]);
-    timers.current[id] = setTimeout(() => sendDelete(id), TOAST_ACTION_MS + 400);
-    toast.show(t.review.deleted, 'success', {
-      label: t.common.undo,
-      onPress: async () => {
-        const sent = !timers.current[id];
-        clearTimeout(timers.current[id]);
-        delete timers.current[id];
-        if (sent) {
-          await sending.current[id];
-          await undismiss(id).catch(() => toast.show(t.errors.saveFailed, 'error'));
-          await refresh();
-        }
-        unhide(id);
-      },
-    });
-  };
 
   return (
     <View style={{ flex: 1, backgroundColor: c.bg }}>

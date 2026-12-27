@@ -6,35 +6,42 @@ import { test } from 'node:test';
 import type { QuizItem } from '@/lib/quiz';
 
 import type { Outcome } from './model';
-import { firstAttempts, requeue, toSlots } from './queue.ts';
+import { advance, firstAttempts, isLast, newSet } from './queue.ts';
 
 const item = (id: string, type: QuizItem['type'] = 'flashcard') => ({ quiz_item_id: id, card_id: `c-${id}`, type }) as QuizItem;
 const out = (it: QuizItem, rating?: 1 | 2 | 3): Outcome => ({ item: it, answer: null, rating, result: null });
 
-test("플래시카드 '다시'(1)만 맨 뒤에 다시 붙는다", () => {
+test("플래시카드 '다시'(1)만 맨 뒤에 다시 붙고, 학습 횟수도 1 늘어난다", () => {
   const a = item('a');
-  const q = toSlots([a, item('b')]);
-  const q2 = requeue(q, out(a, 1));
-  assert.equal(q2.length, 3);
-  assert.equal(q2[2].item, a);
-  assert.notEqual(q2[2].key, q2[0].key);
-  assert.equal(requeue(q, out(a, 2)), q);
-  assert.equal(requeue(q, out(a, 3)), q);
-  assert.equal(requeue(q, undefined), q); // 건너뛰기
+  const set = newSet('s', [a, item('b')], { 'c-a': 2 });
+  const again = advance(set, out(a, 1))!;
+  assert.equal(again.index, 1);
+  assert.deepEqual(again.queue.map((x) => x.item.quiz_item_id), ['a', 'b', 'a']);
+  assert.notEqual(again.queue[2].key, again.queue[0].key);
+  assert.deepEqual(again.reps, { 'c-a': 3 });
+  assert.deepEqual([set.queue.length, set.reps['c-a']], [2, 2], '원래 세트는 그대로');
+  // 어려움·쉬움·건너뛰기
+  for (const o of [out(a, 2), out(a, 3), undefined]) assert.deepEqual(advance(set, o), { ...set, index: 1 });
 });
 
-test('빈칸·작문은 다시 붙지 않는다', () => {
+test('빈칸·작문은 틀려도 다시 붙지 않고, 마지막 문제였으면 끝난다', () => {
   const c = item('c', 'cloze_saved');
-  const q = toSlots([c]);
-  assert.equal(requeue(q, { item: c, answer: '', result: null }), q);
+  const set = newSet('s', [c], {});
+  assert.equal(isLast(set), true);
+  assert.equal(advance(set, { item: c, answer: '', result: null }), null);
+  assert.equal(advance(set), null);
 });
 
-test('같은 카드를 여러 번 다시 붙여도 key가 겹치지 않는다', () => {
+test("마지막 카드도 '다시'면 이어지고, 여러 번 붙여도 key가 겹치지 않는다", () => {
   const a = item('a');
-  let q = toSlots([a]);
-  for (let i = 0; i < 3; i++) q = requeue(q, out(a, 1));
-  assert.equal(q.length, 4);
-  assert.equal(new Set(q.map((s) => s.key)).size, 4);
+  let set = newSet('s', [a], {});
+  for (let i = 0; i < 3; i++) {
+    assert.equal(isLast(set), true);
+    set = advance(set, out(a, 1))!;
+  }
+  assert.deepEqual([set.index, set.queue.length, set.reps['c-a']], [3, 4, 3]);
+  assert.equal(new Set(set.queue.map((x) => x.key)).size, 4);
+  assert.equal(advance(set, out(a, 3)), null);
 });
 
 test('결과는 문제마다 첫 결과만 (다시 → 쉬움이면 다시로 남음)', () => {
