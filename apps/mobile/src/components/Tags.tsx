@@ -123,7 +123,6 @@ function PickerBody({ selected, onSave }: { selected: Tag[]; onSave: (tags: Tag[
         value={name}
         onChangeText={setName}
         placeholder={t.tags.newName}
-        accessibilityLabel={t.tags.newName}
         maxLength={TAG_NAME_MAX}
         editable={!busy}
         returnKeyType="done"
@@ -201,7 +200,7 @@ function ManagerBody() {
         value={name}
         onChangeText={setName}
         placeholder={t.tags.newName}
-        accessibilityLabel={editing ? t.tags.name : t.tags.newName}
+        {...(editing && { accessibilityLabel: t.tags.name })}
         maxLength={TAG_NAME_MAX}
         editable={!busy}
         returnKeyType="done"

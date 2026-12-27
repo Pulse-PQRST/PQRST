@@ -10,7 +10,7 @@ export const guide = {
     androidMenu: "뜨는 메뉴에서 'PQRST에 저장' 선택\n(안 보이면 ⋮ 더보기)",
     androidShare: "또는 '공유'를 누르고 앱 목록에서 PQRST 선택",
     iosShare: "'공유…'를 누르고 앱 목록에서 PQRST 선택",
-    iosEnable: "처음엔 목록 끝 '더보기'에서 PQRST를 켜 주세요",
+    iosEnable: "처음엔 목록 끝 '더 보기'에서 PQRST를 켜 주세요",
   },
   /** 2. 스크린샷 공유 */
   screenshot: {
