@@ -6,7 +6,7 @@
 //   작문: 저장한 문장의 번역(d)이나 상황(e)과 뜻을 보고 쓴다. 써야 할 표현은 힌트를 열어야 나온다
 //     제출하면 AI 채점을 기다리지 않고 '다음'. 채점 결과는 결과 화면에 붙는다
 import { useEffect, useRef, useState } from 'react';
-import { AccessibilityInfo, Pressable, ScrollView, type StyleProp, StyleSheet, type TextStyle, View } from 'react-native';
+import { AccessibilityInfo, Pressable, ScrollView, type StyleProp, StyleSheet, type TextStyle, useWindowDimensions, View } from 'react-native';
 
 import { BigWord } from '@/components/BigWord';
 import { highlightStyle, Marked } from '@/components/Marked';
@@ -341,6 +341,10 @@ function Compose({ item, sessionId, top, onNext, onLock }: QProps) {
   const [submitted, setSubmitted] = useState(false);
   const [result, setResult] = useState<GradeResult | null>(null);
   const [failed, setFailed] = useState(false);
+  // 화면이 짧거나 글씨가 크면 키보드 위에 문제와 입력 칸이 같이 안 들어가 문제 첫 줄이 위로 밀린다.
+  //   입력 칸은 쓰는 만큼 커지므로 한 줄 높이로 시작한다
+  const { height, fontScale } = useWindowDimensions();
+  const short = height / fontScale < 700;
   const started = useStartTime();
   const requestId = useRequestId();
   // 결과 화면에서 채점이 끝난 값을 읽도록 같은 객체를 넘긴다
@@ -440,6 +444,7 @@ function Compose({ item, sessionId, top, onNext, onLock }: QProps) {
           autoCapitalize="sentences"
           autoCorrect={false}
           multiline
+          containerStyle={short ? { minHeight: 48 } : undefined}
           autoFocus
           maxLength={500} // 서버가 채점하는 길이
         />
