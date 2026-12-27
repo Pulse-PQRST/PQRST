@@ -7,7 +7,7 @@ import { genderLabel, type Grammar } from './grammar';
 import { SenseExistsError } from './sense-save';
 import { supabase } from './supabase';
 import type { Tag } from './tags';
-import { CONTEXT_FORM, type ContextForm, fold } from './text-match';
+import { type ContextForm, fold } from './text-match';
 
 interface CardRow {
   due: string;
@@ -218,11 +218,12 @@ export interface ExpressionDetail {
 }
 
 // 목록과 같은 이유로 contexts는 senses 아래에서
+//   smoke-capture.sh가 이 문자열을 그대로 읽어 불러 본다. 변수를 끼워 넣지 않는다
 export const DETAIL_COLUMNS =
   'id, text, base_form, kind, lang, created_at, ' +
   'senses(id, meaning, grammar, reading, tip, pos, cefr_level, created_by, created_at, deleted_at, cards(due, reps, review_logs(rating, judged_by, quiz_sessions!inner(mode))), ' +
   'contexts(id, sense_id, capture_id, sentence, translation, is_truncated, source, source_app, saved_at, ' +
-  `${CONTEXT_FORM})), expression_tags(tags(id, key, name))`;
+  'quiz_items(model_answer, blank:prompt->>sentence), captures(candidates(expression, base_form)))), expression_tags(tags(id, key, name))';
 
 export async function fetchExpression(id: string): Promise<ExpressionDetail | null> {
   const { data, error } = await supabase
