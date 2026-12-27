@@ -5,7 +5,7 @@ import { isNetworkError } from './connection';
 import type { Grammar } from './grammar';
 import { serverNow } from './server-clock';
 import { supabase } from './supabase';
-import { CONTEXT_FORM, type ContextForm } from './text-match';
+import type { ContextForm } from './text-match';
 
 /** candidates.senses 한 칸 — 난이도·문법·읽기·팁은 뜻 단위 */
 export interface CandidateSense {
@@ -199,7 +199,10 @@ export async function confirm(captureId: string, items: Selection[]): Promise<Co
 export async function fetchContexts(expressionId: string) {
   const { data, error } = await supabase
     .from('contexts')
-    .select(`id, capture_id, sentence, translation, source, source_app, saved_at, ${CONTEXT_FORM}, senses!inner(meaning, expression_id)`)
+    .select(
+      'id, capture_id, sentence, translation, source, source_app, saved_at, ' +
+        'quiz_items(model_answer, blank:prompt->>sentence), captures(candidates(expression, base_form)), senses!inner(meaning, expression_id)',
+    )
     .eq('senses.expression_id', expressionId)
     .order('saved_at', { ascending: false })
     .limit(20);

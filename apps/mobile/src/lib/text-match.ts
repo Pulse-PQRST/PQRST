@@ -52,8 +52,6 @@ export interface ContextForm {
   quiz_items: ContextCloze[];
   captures: { candidates: { expression: string; base_form: string | null }[] } | null;
 }
-/** ContextForm을 채우는 select 조각 */
-export const CONTEXT_FORM = 'quiz_items(model_answer, blank:prompt->>sentence), captures(candidates(expression, base_form))';
 
 /** 문맥 문장에서 형광을 칠할 말. 다시 저장한 문장과 잘린 문장은 빈칸 문제가 없어서, 그 글에서 추출한 꼴로 찾는다 (서버의 sentence_form과 같다) */
 export function shownForm(x: ContextForm, word: string): string {
