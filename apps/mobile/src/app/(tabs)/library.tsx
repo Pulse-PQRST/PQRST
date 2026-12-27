@@ -2,7 +2,7 @@
 //   언어 칩(학습 언어들) → 검색(표현·뜻·문맥, 표현 일치가 맨 위) → 태그 칩(이 언어의 표현에 붙은 것만, 하나씩) → 'N개' + 정렬 → 표현 목록(다음 복습 '내일·3일 후')
 import { type Href, router, useFocusEffect } from 'expo-router';
 import { type ComponentRef, useCallback, useEffect, useMemo, useRef, useState } from 'react';
-import { AppState, Keyboard, Modal, Pressable, RefreshControl, ScrollView, StyleSheet, View } from 'react-native';
+import { AppState, Keyboard, Modal, Pressable, RefreshControl, ScrollView, StyleSheet, useWindowDimensions, View } from 'react-native';
 
 import { Button, Chip, EmptyState, ErrorText, Icon, Input, ListItem, LoadingBlock, T, TopBar, useColors, useTabToastInset } from '@/components/ui';
 import { fetchLibrary, type LibraryExpression, meaningsLine, searchLibrary, type SortKey, SORTS, sortLibrary } from '@/lib/library';
@@ -18,6 +18,7 @@ import { a11yState } from '@/lib/a11y';
 
 export default function Library() {
   const c = useColors();
+  const { fontScale } = useWindowDimensions();
   useTabToastInset();
   const { profile, languages } = useProfile();
   const langs = learningLangs(languages, profile.target_lang);
@@ -143,6 +144,7 @@ export default function Library() {
       >
         {langs.length > 1 && (
           <ScrollView
+            key={`lang${fontScale}`} // 켜 둔 채 iOS 글씨 크기를 바꾸면 가로 ScrollView가 높이를 다시 재지 않아 글자가 잘린다
             ref={chipRow}
             horizontal
             showsHorizontalScrollIndicator={false}
@@ -186,7 +188,7 @@ export default function Library() {
         />
 
         {tags.length > 0 && (
-          <ScrollView horizontal showsHorizontalScrollIndicator={false} contentContainerStyle={styles.chips} keyboardShouldPersistTaps="handled">
+          <ScrollView key={`tag${fontScale}`} horizontal showsHorizontalScrollIndicator={false} contentContainerStyle={styles.chips} keyboardShouldPersistTaps="handled">
             {tags.map((x) => (
               <Chip key={x.id} label={tagLabel(x)} selected={x.id === activeTag} onPress={() => setTag(x.id === activeTag ? null : x.id)} />
             ))}

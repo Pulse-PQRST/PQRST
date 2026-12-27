@@ -5,7 +5,7 @@
 //   분석 실패는 빨간 테두리와 빨간 사유 글씨
 import { router, useFocusEffect, useLocalSearchParams } from 'expo-router';
 import { type ComponentRef, useCallback, useEffect, useRef, useState } from 'react';
-import { Pressable, RefreshControl, ScrollView, StyleSheet, View } from 'react-native';
+import { Pressable, RefreshControl, ScrollView, StyleSheet, useWindowDimensions, View } from 'react-native';
 import Swipeable from 'react-native-gesture-handler/ReanimatedSwipeable';
 
 import { useDismiss } from '@/components/review/use-dismiss';
@@ -22,6 +22,7 @@ import { useNow } from '@/lib/use-now';
 
 export default function Review() {
   const c = useColors();
+  const { fontScale } = useWindowDimensions();
   const params = useLocalSearchParams<{ saved?: string; lang?: string }>();
   const { captures, loading, error, refresh } = useInbox();
   const [refreshing, setRefreshing] = useState(false);
@@ -91,6 +92,7 @@ export default function Review() {
         {error && <ErrorText>{error}</ErrorText>}
         {langs.length > 1 && (
           <ScrollView
+            key={fontScale} // 켜 둔 채 글씨 크기를 바꾸면 높이를 다시 재지 않는다 (library.tsx와 같음)
             ref={chipRow}
             horizontal
             showsHorizontalScrollIndicator={false}
