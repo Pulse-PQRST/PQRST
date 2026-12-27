@@ -5,7 +5,7 @@
 //   분석 실패는 빨간 테두리와 빨간 사유 글씨
 import { router, useFocusEffect, useLocalSearchParams } from 'expo-router';
 import { useCallback, useEffect, useRef, useState } from 'react';
-import { Pressable, RefreshControl, ScrollView, StyleSheet, Text, View } from 'react-native';
+import { AppState, Pressable, RefreshControl, ScrollView, StyleSheet, Text, View } from 'react-native';
 import Swipeable from 'react-native-gesture-handler/ReanimatedSwipeable';
 
 import { Button, Card, Chip, EmptyState, ErrorText, T, TOAST_ACTION_MS, TopBar, useColors, useToast } from '@/components/ui';
@@ -13,7 +13,7 @@ import { t } from '@/i18n';
 import { useInbox } from '@/lib/inbox';
 import { sourceLabel } from '@/lib/library';
 import { LANGUAGES, languageOf } from '@/lib/profile';
-import { type Capture, dismiss, errorText, type InboxState, inboxState, relativeTime, retryAnalysis } from '@/lib/review';
+import { type Capture, dismiss, errorText, type InboxState, inboxState, relativeTime, retryAnalysis, undismiss } from '@/lib/review';
 
 export default function Review() {
   const c = useColors();
@@ -45,26 +45,45 @@ export default function Review() {
   const filter = lang && langs.includes(lang) ? lang : null;
   const list = filter ? all.filter((x) => x.lang === filter) : all;
 
-  // 삭제는 바로 숨기고 3초 '되돌리기' 뒤에 서버에 반영
+  // 삭제는 바로 숨기고 3초 '되돌리기' 뒤에 서버에 반영. 화면을 떠나거나 앱을 내리면 바로 보낸다 (그대로 끄면 되살아난다)
   const timers = useRef<Record<string, ReturnType<typeof setTimeout>>>({});
+  const sending = useRef<Record<string, Promise<void>>>({});
   const unhide = (id: string) => setHidden((h) => h.filter((x) => x !== id));
-  const remove = (id: string) => {
-    setHidden((h) => [...h, id]);
-    timers.current[id] = setTimeout(async () => {
-      delete timers.current[id];
-      try {
-        await dismiss(id);
-      } catch {
+  const sendDelete = (id: string) => {
+    clearTimeout(timers.current[id]);
+    delete timers.current[id];
+    sending.current[id] = dismiss(id)
+      .catch(() => {
         unhide(id);
         toast.show(t.errors.deleteFailed, 'error');
-      }
-      refresh();
-    }, TOAST_ACTION_MS + 400);
+      })
+      .then(refresh);
+  };
+  const flush = useRef(() => {});
+  useEffect(() => {
+    flush.current = () => Object.keys(timers.current).forEach(sendDelete);
+  });
+  useEffect(() => {
+    const sub = AppState.addEventListener('change', (s) => s !== 'active' && flush.current());
+    return () => {
+      sub.remove();
+      flush.current();
+    };
+  }, []);
+  const remove = (id: string) => {
+    setHidden((h) => [...h, id]);
+    timers.current[id] = setTimeout(() => sendDelete(id), TOAST_ACTION_MS + 400);
     toast.show(t.review.deleted, 'success', {
       label: t.common.undo,
-      onPress: () => {
+      onPress: async () => {
+        const sent = !timers.current[id];
         clearTimeout(timers.current[id]);
         delete timers.current[id];
+        if (sent) {
+          await sending.current[id];
+          await undismiss(id).catch(() => toast.show(t.errors.saveFailed, 'error'));
+          await refresh();
+        }
         unhide(id);
       },
     });

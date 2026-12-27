@@ -55,13 +55,13 @@ export default function CaptureDetail() {
   const leave = useClose();
   const tellFailed = (title: string, e: unknown) =>
     tell(title, isNetworkError(e) ? t.errors.network : t.errors.generic, t.common.confirm);
-  /** 목록으로 — saved가 있으면 5-5 토스트. 확인 표시를 남기지 못하면 알리고 화면에 남는다 */
+  /** 목록으로 — saved가 있으면 5-5 토스트. 확인 표시를 남기지 못하면 알리고 나간다 (목록에 남아 다시 할 수 있다) */
   const close: CloseFn = async (opts = {}) => {
     if (opts.reviewed && capture) {
       try {
         await markReviewed(capture.id);
       } catch (e) {
-        return tellFailed(t.errors.saveFailed, e);
+        await tellFailed(t.errors.saveFailed, e);
       }
     }
     refreshInbox();

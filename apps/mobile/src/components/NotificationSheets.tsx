@@ -8,7 +8,7 @@ import { DAILY_MAX, DAILY_MIN } from '@/lib/notify-plan';
 
 import { TimePicker } from './TimePicker';
 import { StepSlider } from './StepSlider';
-import { Sheet, T, useColors } from './ui';
+import { ErrorText, Sheet, T, useColors } from './ui';
 
 export function DailyCountSlider({ value, onCommit }: { value: number; onCommit: (v: number) => void }) {
   return (
@@ -31,11 +31,13 @@ export function QuietSheet({
   onClose,
   quiet,
   onChange,
+  error,
 }: {
   visible: boolean;
   onClose: () => void;
   quiet: [string, string];
   onChange: (q: [string, string]) => void;
+  error?: string | null;
 }) {
   const c = useColors();
   return (
@@ -55,6 +57,7 @@ export function QuietSheet({
         </View>
       </View>
       <T v="caption">{t.settings.notifications.quietHint}</T>
+      {error && <ErrorText>{error}</ErrorText>}
     </Sheet>
   );
 }

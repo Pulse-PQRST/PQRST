@@ -1,7 +1,7 @@
 // 기본 덱 화면 (app/decks.tsx)
 export const decks = {
   title: (lang: string) => `${lang} 기본 덱`,
-  sub: '추가하면 하루 10개씩 새 카드로 나와요',
+  sub: '추가하면 하루 문제 개수에 맞춰\n조금씩 새 카드로 나와요',
   level: '난이도',
   topic: '주제',
   add: (n: number) => `${n}개 추가하기`,

@@ -24,8 +24,9 @@ export function useLevelNotice() {
   const { refresh } = useProfile();
 
   const check = useCallback(async () => {
-    const last = Number((await AsyncStorage.getItem(KEY).catch(() => null)) ?? 0);
-    const { data } = await supabase
+    const saved = await AsyncStorage.getItem(KEY).catch(() => null);
+    const last = Number(saved ?? 0);
+    const { data, error } = await supabase
       .from('events')
       .select('id, props')
       .eq('name', 'level_changed')
@@ -34,8 +35,10 @@ export function useLevelNotice() {
       .order('id', { ascending: false })
       .limit(1);
     const row = data?.[0] as { id: number; props: { lang: string; from: string; to: string } } | undefined;
-    if (!row) return;
-    await AsyncStorage.setItem(KEY, String(row.id)).catch(() => {});
+    if (error || (!row && saved !== null)) return;
+    await AsyncStorage.setItem(KEY, String(row?.id ?? 0)).catch(() => {});
+    // 새로 깔았거나 새 기기: 옛 변경은 알리지 않고 어디까지 있었는지만 적는다
+    if (!row || saved === null) return;
     show(levelNoticeText(row.props));
     refresh(); // 설정 화면 레벨 표시
   }, [show, refresh]);

@@ -8,7 +8,7 @@ import Constants from 'expo-constants';
 import * as Notifications from 'expo-notifications';
 import * as WebBrowser from 'expo-web-browser';
 import { useFocusEffect } from 'expo-router';
-import { type ReactNode, useCallback, useEffect, useState } from 'react';
+import { type ReactNode, useCallback, useEffect, useRef, useState } from 'react';
 import { AppState, Linking, Platform, Pressable, ScrollView, StyleSheet, View } from 'react-native';
 
 import { DragList, moveItem } from '@/components/DragList';
@@ -17,7 +17,7 @@ import { FeedbackSheet } from '@/components/FeedbackSheet';
 import { DailyCountSlider, QuietSheet } from '@/components/NotificationSheets';
 import { QuizSizeSlider } from '@/components/StepSlider';
 import { TagManager } from '@/components/Tags';
-import { Button, Checkbox, Chip, ErrorText, Icon, ListItem, Radio, Sheet, T, Toggle, TopBar, useColors } from '@/components/ui';
+import { Button, Checkbox, Chip, ErrorText, Icon, ListItem, Radio, Sheet, T, Toggle, TopBar, useColors, useToast } from '@/components/ui';
 import { t } from '@/i18n';
 import { deleteAccount, logout } from '@/lib/account';
 import { ask, tell } from '@/lib/ask';
@@ -57,8 +57,23 @@ export default function Settings() {
   const session = useSession();
   const { profile, languages, update, saveLanguages, setLevel } = useProfile();
   const { prefs, setPrefs } = usePrefs();
-  const [sheet, setSheet] = useState<SheetKind>(null);
+  const [sheet, showSheet] = useState<SheetKind>(null);
+  /** 저장하지 못한 이유. 시트가 열려 있으면 그 안에, 아니면 토스트로 */
   const [error, setError] = useState<string | null>(null);
+  const inSheet = useRef(false);
+  useEffect(() => {
+    inSheet.current = sheet !== null;
+  }, [sheet]);
+  const toast = useToast();
+  const setSheet = (next: SheetKind) => {
+    setError(null);
+    showSheet(next);
+  };
+  const report = (err: string | null) => {
+    if (err && !inSheet.current) return toast.show(err, 'error');
+    setError(err);
+  };
+  const sheetError = error && <ErrorText>{error}</ErrorText>;
   const [removing, setRemoving] = useState(false);
   const [linking, setLinking] = useState(false);
   const [removeError, setRemoveError] = useState(false);
@@ -91,7 +106,7 @@ export default function Settings() {
     }, [hasEmail]),
   );
 
-  const save = async (patch: Parameters<typeof update>[0]) => setError(await update(patch));
+  const save = async (patch: Parameters<typeof update>[0]) => report(await update(patch));
   const saveNs = (p: Partial<NotificationSettings>) => {
     for (const [k, v] of Object.entries(p)) logSettingChanged(`notification.${k}`, ns[k as keyof NotificationSettings], v);
     return save({ notification_settings: { ...ns, ...p } });
@@ -113,7 +128,7 @@ export default function Settings() {
   const setLangs = async (next: string[]) => {
     if (!next.length) return; // 1개 이상
     logSettingChanged('learning_langs', langs, next);
-    setError(await saveLanguages(next.map((lang) => ({ lang }))));
+    report(await saveLanguages(next.map((lang) => ({ lang }))));
   };
 
   /** 빼면 그 언어의 난이도 설정이 지워진다 → 확인 */
@@ -128,7 +143,7 @@ export default function Settings() {
     const before = languages.find((l) => l.lang === lang);
     const level = unknown ? (before?.level ?? 'A1') : code;
     const err = await setLevel(lang, level, unknown);
-    setError(err);
+    report(err);
     if (!err && before && (before.level !== level || before.level_auto !== unknown)) {
       logEvent('level_changed', { lang, from: before.level, to: level, reason: 'manual', auto: unknown });
     }
@@ -153,7 +168,7 @@ export default function Settings() {
       await disconnectApp(app.id);
       setApps((list) => list.filter((x) => x.id !== app.id));
       // 기다리는 사이 다른 시트를 열었으면 그대로 둔다
-      if (apps.length === 1) setSheet((s) => (s === 'apps' ? null : s));
+      if (apps.length === 1) showSheet((s) => (s === 'apps' ? null : s));
     } catch (e) {
       setAppsError(isNetworkError(e) ? t.errors.network : s.disconnectFailed);
     } finally {
@@ -183,8 +198,6 @@ export default function Settings() {
       <TopBar title={t.settings.title} />
       {/* 탭 막대 아래 inset — TopBar가 첫 자식이라 react-native-screens가 못 켜줌 (ui.tsx Page 참고) */}
       <ScrollView contentContainerStyle={styles.content} contentInsetAdjustmentBehavior="automatic">
-        {error && <ErrorText>{error}</ErrorText>}
-
         <Group title={t.settings.groups.account}>
           <Row
             title={accountTitle}
@@ -241,7 +254,7 @@ export default function Settings() {
           <View style={[styles.row, { borderBottomColor: c.divider, flexDirection: 'column', alignItems: 'stretch' }]}>
             <T v="item">{t.common.quizSize}</T>
             <T v="caption">{t.settings.learning.quizSizeSub}</T>
-            <QuizSizeSlider value={prefs.quizSize} onCommit={(v) => setPrefs({ quizSize: v }).then(setError)} />
+            <QuizSizeSlider value={prefs.quizSize} onCommit={(v) => setPrefs({ quizSize: v }).then(report)} />
           </View>
           <Row
             title={t.settings.learning.langs}
@@ -309,7 +322,7 @@ export default function Settings() {
               onBusy={setLinking}
               onDone={(email) => {
                 logEvent('setting_changed', { key: 'email_linked', from: null, to: 'linked' });
-                setSheet((s) => (s === 'account' ? null : s));
+                showSheet((s) => (s === 'account' ? null : s));
                 setError(null);
                 tell(t.settings.account.linkedTitle, t.settings.account.linkedBody(email), t.common.confirm);
               }}
@@ -392,6 +405,7 @@ export default function Settings() {
           ))}
         </View>
         <T v="caption">{t.settings.learning.langsHint}</T>
+        {sheetError}
       </Sheet>
 
       {/* 레벨: 위에 언어 칩, 아래 레벨 목록 + 자동으로 맞추기 */}
@@ -440,9 +454,10 @@ export default function Settings() {
             <T v="caption">{t.settings.learning.levelManualHint}</T>
           </>
         )}
+        {sheetError}
       </Sheet>
 
-      <QuietSheet visible={sheet === 'quiet'} onClose={() => setSheet(null)} quiet={ns.quiet} onChange={(q) => saveNs({ quiet: q })} />
+      <QuietSheet visible={sheet === 'quiet'} onClose={() => setSheet(null)} quiet={ns.quiet} onChange={(q) => saveNs({ quiet: q })} error={error} />
 
       <Sheet visible={sheet === 'appLang'} onClose={() => setSheet(null)} title={t.settings.appLang.title}>
         <ListItem title={t.settings.appLang.korean} sub={t.settings.appLang.koreanSub} divider={false} selected right={<Radio selected />} />

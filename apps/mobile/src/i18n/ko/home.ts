@@ -20,6 +20,8 @@ export const home = {
     doneTitle: '오늘 학습 완료!',
     restTitle: '오늘 복습은 없어요',
     emptyCaption: '더 풀고 싶으면 추가로 학습할 수 있어요',
+    /** 더 풀 카드가 없을 때 — 아래에 [기본 덱으로 시작하기] */
+    noExtraCaption: '새 표현을 저장하거나 기본 덱을 추가해 보세요',
     /** 오늘 몇 문제 풀고 나왔을 때 */
     left: (n: number) => `${n}문제 남음`,
     resume: '이어서 학습',

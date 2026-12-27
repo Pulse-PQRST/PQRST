@@ -1,9 +1,9 @@
 // 검토 탭 목록을 홈 버튼·탭 배지·검토 탭이 같이 쓴다.
-// Realtime 구독 없이: 앱이 앞으로 올 때·화면 포커스·당겨서 새로고침, 분석 중인 게 있으면 4초마다
+// Realtime 구독 없이: 앱이 앞으로 올 때·화면 포커스·당겨서 새로고침, 분석 중인 게 있으면 4초마다 끝났는지만 묻고 끝나면 새로 받는다
 import { createContext, type ReactNode, useCallback, useContext, useEffect, useMemo, useRef, useState } from 'react';
 import { AppState } from 'react-native';
 
-import { type Capture, fetchInbox, inboxState, needsAttention } from './review';
+import { anyFinished, type Capture, fetchInbox, inboxState, needsAttention } from './review';
 import { errorMessage } from './errors';
 import { useReconnected } from './use-connection';
 
@@ -54,12 +54,20 @@ export function InboxProvider({ children }: { children: ReactNode }) {
 
   useReconnected(refresh);
 
-  const analyzing = captures.some((c) => inboxState(c) === 'analyzing');
+  const analyzing = captures.filter((c) => inboxState(c) === 'analyzing');
+  const waiting = analyzing.map((c) => c.id).join();
+  const latest = useRef(analyzing);
   useEffect(() => {
-    if (!analyzing) return;
-    const t = setInterval(refresh, POLL_MS);
-    return () => clearInterval(t);
-  }, [analyzing, refresh]);
+    latest.current = analyzing;
+  });
+  useEffect(() => {
+    if (!waiting) return;
+    const timer = setInterval(async () => {
+      const stuck = latest.current.some((c) => inboxState(c) !== 'analyzing');
+      if (stuck || (await anyFinished(waiting.split(',')).catch(() => false))) refresh();
+    }, POLL_MS);
+    return () => clearInterval(timer);
+  }, [waiting, refresh]);
 
   const attentionCount = useMemo(() => captures.filter((c) => needsAttention(inboxState(c))).length, [captures]);
 

@@ -4,3 +4,9 @@ export function currentStreak(streak: number, lastStudyDate: string | null, toda
   const days = Math.round((Date.parse(today) - Date.parse(lastStudyDate)) / 86400000);
   return days <= 1 ? streak : 0;
 }
+
+/** 이틀 넘게 지난 세션인지. 그 날짜로는 연속학습이 이어지지 않는다 (서버 mark_study_day) */
+export function isStaleSession(startedAt: Date, now = new Date()): boolean {
+  const yesterday = new Date(now.getFullYear(), now.getMonth(), now.getDate() - 1);
+  return startedAt < yesterday;
+}

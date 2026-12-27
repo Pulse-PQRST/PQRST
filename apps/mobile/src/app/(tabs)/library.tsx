@@ -92,7 +92,7 @@ export default function Library() {
 
   return (
     <View style={{ flex: 1, backgroundColor: c.bg }}>
-      <TopBar title={t.library.title} right={{ label: t.decks.link, onPress: () => router.push('/decks') }} />
+      <TopBar title={t.library.title} right={{ label: t.decks.link, onPress: () => router.push({ pathname: '/decks', params: lang ? { lang } : {} }) }} />
       <ScrollView
         contentContainerStyle={styles.content}
         contentInsetAdjustmentBehavior="automatic" // 탭 막대 아래 inset (ui.tsx Page 참고)

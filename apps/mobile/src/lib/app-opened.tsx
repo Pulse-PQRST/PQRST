@@ -52,7 +52,7 @@ export function useQuizOpen(onTap: () => void) {
 function openUrlFrom(response: Notifications.NotificationResponse | null) {
   const url = response?.notification.request.content.data?.url;
   if (typeof url !== 'string' || !url.startsWith('/')) return;
-  if (!url.startsWith('/quiz') || !openQuiz) return router.push(url as '/quiz');
+  if (!url.startsWith('/quiz') || !openQuiz) return router.push(url.startsWith('/quiz') ? { pathname: '/quiz', params: { from: 'notification' } } : (url as '/quiz'));
   router.dismissTo('/quiz'); // 결과에서 표현 상세를 열어 뒀으면 퀴즈까지 돌아간다
   openQuiz();
 }
