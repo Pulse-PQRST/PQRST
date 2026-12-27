@@ -21,21 +21,15 @@ export function SaveGuide({ inOrder = false }: { inOrder?: boolean }) {
       <Guide n={1} title={t.guide.text.title} open={open === 1} onToggle={() => toggle(1)}>
         <T v="caption">{t.guide.text.limit}</T>
         <Steps
-          items={
-            ANDROID
-              ? [t.guide.text.select, t.guide.text.androidMenu, t.guide.text.androidShare]
-              : [t.guide.text.select, t.guide.text.iosShare, t.guide.text.iosEnable]
-          }
+          items={[t.guide.text.select, ANDROID ? t.guide.text.androidMenu : t.guide.text.iosShare]}
+          note={ANDROID ? t.guide.text.androidShare : t.guide.text.iosEnable}
         />
         <GuideVideo kind="text" />
       </Guide>
       <Guide n={2} title={t.guide.screenshot.title} open={open === 2} onToggle={() => toggle(2)}>
         <Steps
-          items={[
-            t.guide.screenshot.capture,
-            ANDROID ? t.guide.screenshot.androidShare : t.guide.screenshot.iosShare,
-            t.guide.screenshot.cropTip,
-          ]}
+          items={[t.guide.screenshot.capture, ANDROID ? t.guide.screenshot.androidShare : t.guide.screenshot.iosShare]}
+          note={t.guide.screenshot.cropTip}
         />
         <GuideVideo kind="screenshot" />
       </Guide>
@@ -47,7 +41,7 @@ export function SaveGuide({ inOrder = false }: { inOrder?: boolean }) {
         open={open === 3 || !HAS_SHARE_SHEET}
         onToggle={() => toggle(3)}
       >
-        <Steps items={[t.guide.inApp.paste, t.guide.inApp.photo]} />
+        <T v="text">{t.guide.inApp.how}</T>
         <GuideVideo kind="in_app" />
       </Guide>
     </>
@@ -76,7 +70,8 @@ function Guide({
         onToggle={onToggle}
         leading={
           <View style={[styles.badge, { backgroundColor: c.inverse }]}>
-            <T v="label" style={{ color: c.inverseText }}>
+            {/* 동그라미 크기가 고정이라 글자도 키우지 않는다 */}
+            <T v="label" allowFontScaling={false} style={{ color: c.inverseText }}>
               {n}
             </T>
           </View>
@@ -103,7 +98,8 @@ function GuideVideo({ kind }: { kind: keyof typeof GUIDE_VIDEOS }) {
   return <Image source={source} style={styles.video} contentFit="contain" autoplay accessibilityLabel={t.guide.video} />;
 }
 
-function Steps({ items }: { items: string[] }) {
+/** note: 순서가 아닌 도움말이라 번호를 붙이지 않는다 */
+function Steps({ items, note }: { items: string[]; note: string }) {
   return (
     <View style={{ gap: 8 }}>
       {items.map((s, i) => (
@@ -111,6 +107,7 @@ function Steps({ items }: { items: string[] }) {
           {i + 1}. {s}
         </T>
       ))}
+      <T v="sub">{note}</T>
     </View>
   );
 }
