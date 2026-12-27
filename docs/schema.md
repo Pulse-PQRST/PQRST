@@ -348,7 +348,7 @@ RPC는 `user_id`를 인자로 받지 않고 부모 행에서 꺼내 쓴다. 앱�
 | `app_opened` | `from: notification·share·direct`, `platform` | 활성 사용자, H1 |
 | `onboarding_step` | `step, action(next·back·skip), lang?` | 온보딩 퍼널. 익명 계정을 온보딩 끝에 만들게 되면서 지금은 남기지 않는다. 12/17 이전 데이터만 있다. |
 | `onboarding_completed` | `langs, levels, decks, topics, auto_save, notifications, daily_count` | 온보딩 끝에 한 번 |
-| `share_opened`, `share_over_limit`, `share_cancelled` | | H1. 확장이 모아 두었다가 앱을 열 때 보낸다. |
+| `share_opened`, `share_over_limit`, `share_cancelled` | | H1. iPhone은 확장이 모아 두었다가 앱을 열 때, Android는 그때 바로 보낸다. 12/27 전의 Android `share_opened`에는 문장 고르기와 직접 붙여넣기로 시작한 공유가 빠져 있고, `share_over_limit`은 없다. |
 | `share_selection` | `sentences_total, sentences_selected, chars, edited` | 1-3 |
 | `share_sent` | | H1. `/capture`가 서버에서 기록한다. |
 | `review_confirmed` | `edited, manual_added` | H2 |

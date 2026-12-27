@@ -112,13 +112,17 @@ export default function ShareScreen() {
     done(await sendCaptureImage(await appAuth(), { uri, clientId: clientId.current, share: true }), () => sendImage(uri));
   };
 
-  // 바로 보내는 경우 (1문장 텍스트·사진) — 한 번만
+  // 열린 것을 남기고, 바로 보내는 경우(1문장 텍스트·사진)면 보낸다 — 한 번만
+  //   고르기·편집으로 시작해도 남긴다. 안 그러면 취소가 열림보다 많아져 H1 수치가 틀린다
   const started = useRef(false);
   useEffect(() => {
-    if (started.current || phase.kind !== 'sending') return;
+    if (started.current) return;
     started.current = true;
     const p = shared.payload;
-    logEvent('share_opened', { kind: p?.kind ?? 'none', via: p?.via ?? null });
+    const chars = p?.kind === 'text' ? charCount(shared.text) : null;
+    logEvent('share_opened', { kind: p?.kind ?? 'none', via: p?.via ?? null, chars });
+    if (shared.over) logEvent('share_over_limit', { chars });
+    if (phase.kind !== 'sending') return;
     if (p?.kind === 'image') sendImage(p.uri);
     else if (shared.text) sendText(shared.text);
     // eslint-disable-next-line react-hooks/exhaustive-deps
@@ -229,7 +233,16 @@ export default function ShareScreen() {
   return (
     <Page
       top={top}
-      footer={<Button title={t.common.send} disabled={!count || count > TEXT_MAX_CHARS} onPress={() => sendText(draft)} />}
+      footer={
+        <Button
+          title={t.common.send}
+          disabled={!count || count > TEXT_MAX_CHARS}
+          onPress={() => {
+            if (shared.select) logEvent('share_selection', selectionProps(pick.picked, count, true));
+            sendText(draft);
+          }}
+        />
+      }
     >
       <T v="heading">{shared.text ? t.share.editTitle : t.share.pasteTitle}</T>
       <Input value={draft} onChangeText={setDraft} multiline autoFocus placeholder={t.share.inputPlaceholder} />
