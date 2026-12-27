@@ -57,6 +57,17 @@ select pg_temp.check('no saved sentence → the first new sentence until familia
   pg_temp.next(1, 1, 2) = 'new 0 ___' and pg_temp.next(2, 2, 3) = 'new 0 ___' and pg_temp.next(2, 3, 3) = 'new 0 ___');
 select pg_temp.check('then other sentences', pg_temp.next(2, 4, 9) = 'new 1 ___');
 
+-- 작문을 채점하는 사이 뜻을 고쳤다. 빼 둔 옛 뜻의 작문이 'used'가 되면 새 뜻의 작문을 만들지 않는다
+update public.quiz_items set status = 'ready' where type = 'compose_ai';
+update public.senses set meaning = '그만두다';
+select public.apply_review('aaaaaaaa-0000-0000-0000-000000000001', jsonb_build_object(
+  'card_id', 'c0000000-0000-0000-0000-000000000001', 'quiz_item_id', (select id from public.quiz_items where type = 'compose_ai'),
+  'rating', 3, 'judged_by', 'llm',
+  'card', jsonb_build_object('due', now(), 'stability', 1, 'difficulty', 5, 'elapsed_days', 0, 'scheduled_days', 1,
+                             'learning_steps', 0, 'reps', 1, 'lapses', 0, 'state', 2, 'last_review', now())));
+select pg_temp.check('a retired compose stays retired',
+  (select status = 'retired' and used_at is not null from public.quiz_items where type = 'compose_ai'));
+
 \o
 \echo 'v6 five sentences ok'
 rollback;

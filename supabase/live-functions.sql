@@ -365,6 +365,7 @@ declare
   v_correct boolean := (p_payload ->> 'is_correct')::boolean;
   v_log     uuid;
   v_request uuid := nullif(p_payload ->> 'request_id', '')::uuid;
+  v_deleted boolean;
   r         jsonb := p_payload -> 'card';
 begin
   select qi.type into v_type
@@ -383,6 +384,13 @@ begin
     end if;
   end if;
 
+  -- 채점하는 사이 지운 뜻이면 점수와 날짜만 남긴다 (senses_purge가 남기는 것과 같다).
+  -- 줄을 잠가 두면 이 순간에 지우는 것은 기록이 들어간 뒤에 지워져서, 답도 같이 비워진다
+  select s.deleted_at is not null into v_deleted
+    from public.senses s join public.cards c on c.sense_id = s.id
+   where c.id = v_card
+     for share of s;
+
   update public.cards set
     due            = (r ->> 'due')::timestamptz,
     stability      = (r ->> 'stability')::double precision,
@@ -399,14 +407,17 @@ begin
   insert into public.review_logs (id, user_id, card_id, quiz_item_id, session_id, rating, is_correct, judged_by,
                                   judge_status, answer_text, feedback, fsrs_log, latency_ms, request_id, result)
   values (coalesce(nullif(p_payload ->> 'log_id', '')::uuid, gen_random_uuid()), p_user_id, v_card, v_item, v_session, (p_payload ->> 'rating')::smallint, v_correct,
-          p_payload ->> 'judged_by', 'done', left(p_payload ->> 'answer_text', 500), p_payload -> 'feedback',
+          p_payload ->> 'judged_by', 'done',
+          case when not v_deleted then left(p_payload ->> 'answer_text', 500) end,
+          case when not v_deleted then p_payload -> 'feedback' end,
           p_payload -> 'fsrs_log', (p_payload ->> 'latency_ms')::integer,
-          v_request, p_payload -> 'result')
+          v_request, case when not v_deleted then p_payload -> 'result' end)
   returning id into v_log;
 
-  -- AI 작문(e)은 한 번 쓰면 끝. 빈칸(c)은 5문장을 돌아가며 다시 쓴다
+  -- AI 작문(e)은 한 번 쓰면 끝. 빈칸(c)은 5문장을 돌아가며 다시 쓴다.
+  -- 채점하는 사이 뜻을 고쳐 빼 둔 작문은 그대로 둔다. 'used'가 되면 새 뜻의 작문을 만들지 않는다
   update public.quiz_items
-     set used_at = now(), status = case when type = 'compose_ai' then 'used' else status end
+     set used_at = now(), status = case when type = 'compose_ai' and status = 'ready' then 'used' else status end
    where id = v_item;
 
   if v_session is not null then

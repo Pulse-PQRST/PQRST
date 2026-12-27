@@ -52,6 +52,7 @@
 | `20261228100000_deck_content_fr.sql` | 프랑스어 덱 480개를 다시 검토해 번역의 굵은 표시, 빠지거나 틀린 정답을 고침. 이미 내 표현으로 복사된 것은 그대로 둔다 |
 | `20261228100001_deck_es_enseguida.sql` | 스페인어 덱 `enseguida`의 맞지 않는 정답 하나를 뺌 |
 | `20261228100002_deck_content_en.sql` · `…03_…_ja.sql` · `…04_…_zh.sql` | 영어·일본어·중국어 덱도 같은 방법으로 다시 검토해 고침. 뜻이 늘어난 것은 넷(`生气` 등)이고 앞의 뜻은 그대로라 이미 추가한 사람에게 다시 들어가지 않는다 |
+| `20261228120000_review_after_delete.sql` | 채점하는 사이 표현을 지우거나 뜻을 고친 경우(`apply_review`). 지운 표현의 답·피드백은 다시 남기지 않고, 빼 둔 AI 작문은 `retired`로 둔다 |
 
 테스트는 `supabase/tests/db/`에 있다.
 
@@ -316,7 +317,7 @@ CHECK는 없다. 앱은 아는 키만 읽고, 성 표기는 `gender`만 본다.
 | --- | --- | --- |
 | `apply_confirm(user, payload)` | service_role (`confirm_with_tags`) | 새 표현, 새 뜻, 재저장, 문제 생성, 후보 상태, 이벤트를 한 번에 처리한다. |
 | `confirm_with_tags(user, payload)` | service_role (`/confirm`, `analyze`) | `apply_confirm`을 부르고 `items[].tags`를 같은 트랜잭션에서 붙인다. 지운 태그와 `deck`은 건너뛴다. |
-| `apply_review(user, payload)` | service_role (`/grade`) | 카드 갱신, review_logs, 문제 사용 처리, 세션 집계. 세션이 있으면 그날 목표를 확인해 streak도 갱신한다(`mark_study_day`). 이미 있는 `request_id`면 아무것도 바꾸지 않고 처음 행의 id를 돌려준다. |
+| `apply_review(user, payload)` | service_role (`/grade`) | 카드 갱신, review_logs, 문제 사용 처리, 세션 집계. 세션이 있으면 그날 목표를 확인해 streak도 갱신한다(`mark_study_day`). 이미 있는 `request_id`면 아무것도 바꾸지 않고 처음 행의 id를 돌려준다. 그사이 지운 뜻이면 점수와 날짜만 남긴다. |
 | `local_day_end(tz, date?)` | 아래 RPC들 | 그 시간대에서 오늘(또는 date)이 끝나는 시각. 카드는 상태와 상관없이 이 시각 전이 기한이면 오늘 낸다. 모르는 시간대면 서울로 본다 |
 | `study_logs(user, date)` | `study_cards`, `study_goal` (RLS) | 그날 채점한 카드마다 끝냈는지, 하루 덱에서 풀었는지, 새 카드였는지, 마지막에 틀렸는지. '끝낸 카드'의 뜻은 여기서만 정한다 |
 | `study_cards(user, date, lang)`, `study_goal(user, date)` | 아래 RPC들 (RLS) | 하루 덱의 기준. 끝낸 카드는 그날 채점 기록 중 플래시카드 '오늘 다시'가 아닌 것이 있는 카드(모든 언어), 풀 카드는 기한이 오늘 안이고 끝내지 않은 카드(지금 언어). 남은 문제 = min(목표 - 끝낸 카드, 풀 카드). 목표 달성은 끝낸 카드가 `quiz_size` 이상이거나, 풀 카드가 없고 한 장 이상 끝낸 것 |
