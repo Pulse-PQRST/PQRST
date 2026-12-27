@@ -215,10 +215,20 @@ Deno.test("compose: a Korean sentence is wrong without LLM; a Korean name inside
   );
 });
 
-Deno.test("cloze: when the LLM leaves the answer empty, the model answer is shown", async () => {
-  const llm = fakeClaude(clozeOk({ grammatical: false, correct_answer: "" }));
-  const v = await judge(ctx("cloze_saved", ["quedé en blanco"]), req({ answer_text: "me fui" }), llm);
-  assertEquals([v.is_correct, v.correct_answer], [false, "quedé en blanco"]);
+Deno.test("cloze: a wrong answer shows the stored answer, not the one the LLM made up", async () => {
+  const grade = (correct_answer: string) =>
+    judge(
+      ctx("cloze_ai", ["talk us into"]),
+      req({ answer_text: "talk me into" }),
+      fakeClaude(clozeOk({ same_meaning: false, correct_answer, feedback: "이유" })),
+    );
+  for (const made of ["", "talk someone into"]) {
+    const v = await grade(made);
+    assertEquals([v.is_correct, v.correct_answer, v.feedback?.text], [false, "talk us into", "이유"]);
+  }
+  // 틀렸다면서 정답으로 그 답을 다시 적었으면 설명도 믿지 않는다
+  const v = await grade("talk me into");
+  assertEquals([v.is_correct, v.correct_answer, v.feedback], [false, "talk us into", null]);
 });
 
 Deno.test("cloze: empty answer ('모르겠어요') is Again without LLM", async () => {
