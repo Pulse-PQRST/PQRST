@@ -11,5 +11,10 @@
       "autoIncrement": true,
       "env": { "APP_VARIANT": "production" }
     }
+  },
+  "submit": {
+    "production": {
+      "ios": { "bundleIdentifier": "com.pqrst.app" }
+    }
   }
 }

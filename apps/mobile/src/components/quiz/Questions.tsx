@@ -6,7 +6,7 @@
 //   작문: 저장한 문장의 번역(d)이나 상황(e)과 뜻을 보고 쓴다. 써야 할 표현은 힌트를 열어야 나온다
 //     제출하면 AI 채점을 기다리지 않고 '다음'. 채점 결과는 결과 화면에 붙는다
 import { useRef, useState } from 'react';
-import { Pressable, ScrollView, type StyleProp, StyleSheet, Text, type TextStyle, View } from 'react-native';
+import { AccessibilityInfo, Pressable, ScrollView, type StyleProp, StyleSheet, Text, type TextStyle, View } from 'react-native';
 
 import { highlightStyle, Marked } from '@/components/Marked';
 import { Button, Card, ErrorText, Icon, Input, Page, T, Toggle, useColors } from '@/components/ui';
@@ -152,7 +152,11 @@ function Cloze({ item, sessionId, top, onNext, onLock }: QProps) {
     onLock(true);
     setError(null);
     try {
-      setResult(await grade({ item, sessionId, requestId, answer: value, latencyMs: since(started.current) }));
+      const r = await grade({ item, sessionId, requestId, answer: value, latencyMs: since(started.current) });
+      setResult(r);
+      // 화면 읽기: 정답·오답은 색과 아래쪽 상자로만 보여서 말로도 알린다
+      const spoken = r.is_correct || !r.correct_answer ? [] : [t.quiz.cloze.correctAnswer(r.correct_answer)];
+      AccessibilityInfo.announceForAccessibilityWithOptions([r.is_correct ? t.quiz.correct : t.quiz.wrong, ...spoken].join('. '), { queue: true });
     } catch (e) {
       setError(errorMessage(e, t.quiz.gradeFailed));
       onLock(false);

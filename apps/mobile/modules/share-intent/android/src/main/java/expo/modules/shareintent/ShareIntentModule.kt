@@ -16,6 +16,10 @@ import java.util.UUID
 private const val TAG = "ShareIntent"
 private const val EVENT_SHARE = "onShare"
 private const val CACHE_SUBDIR = "share-intent"
+/** expo-image-manipulator가 줄인 사진을 두는 곳. 보낼 때는 메모리에 있는 값을 써서 파일은 바로 지워도 된다 */
+private const val RESIZED_SUBDIR = "ImageManipulator"
+/** expo-image-picker가 고른 사진을 복사해 두는 곳 */
+private const val PICKED_SUBDIR = "ImagePicker"
 private const val CACHE_TTL_MS = 24L * 60 * 60 * 1000
 /** 받아들이는 크기. 더 길면 글은 앞부분만 쓰고, 사진은 받지 않는다 (아주 큰 공유에 앱이 멈추지 않게) */
 internal const val MAX_TEXT_CHARS = 10_000
@@ -55,6 +59,12 @@ class ShareIntentModule : Module() {
       activity?.runOnUiThread { activity.moveTaskToBack(true) }
       Unit
     }
+
+    // 다 쓴 공유 사진 한 장과 보내려고 줄인 사진
+    Function("deleteImage") { uri: String -> deleteImage(uri) }
+
+    // 로그아웃: 앞 계정의 사진이 기기에 남지 않게
+    Function("clearImages") { clearDirs(CACHE_SUBDIR, RESIZED_SUBDIR, PICKED_SUBDIR) }
 
     OnNewIntent { intent ->
       val payload = consume(intent) ?: return@OnNewIntent
@@ -158,6 +168,17 @@ class ShareIntentModule : Module() {
       if (total > max) return false
       dst.write(buffer, 0, n)
     }
+  }
+
+  private fun deleteImage(uri: String) {
+    val cache = appContext.reactContext?.cacheDir ?: return
+    Uri.parse(uri).lastPathSegment?.let { File(File(cache, CACHE_SUBDIR), File(it).name).delete() }
+    clearDirs(RESIZED_SUBDIR)
+  }
+
+  private fun clearDirs(vararg names: String) {
+    val cache = appContext.reactContext?.cacheDir ?: return
+    names.forEach { name -> File(cache, name).listFiles()?.forEach { it.delete() } }
   }
 
   private fun cleanOldFiles(dir: File) {

@@ -7,7 +7,7 @@ import { useEffect } from 'react';
 import { addShareListener, getInitialShare, isAvailable, type SharePayload } from '../../modules/share-intent';
 
 export type { SharePayload };
-export { returnToSourceApp } from '../../modules/share-intent';
+export { clearImages, deleteImage, returnToSourceApp } from '../../modules/share-intent';
 
 let pending: SharePayload | null = null;
 

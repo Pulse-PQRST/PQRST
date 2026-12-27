@@ -9,7 +9,7 @@ import { useEffect, useRef, useState } from 'react';
 import { ActivityIndicator, AppState, Pressable, StyleSheet, View } from 'react-native';
 
 import { Button, Center, ErrorText, Icon, Input, Page, T, TopBar, useColors } from '@/components/ui';
-import { returnToSourceApp, type SharePayload, takePendingShare } from '@/lib/android-share';
+import { deleteImage, returnToSourceApp, type SharePayload, takePendingShare } from '@/lib/android-share';
 import {
   captureErrorMessage,
   type CaptureResult,
@@ -65,8 +65,10 @@ export default function ShareScreen() {
   useEffect(
     () => () => {
       gone.current = true;
+      // 보냈거나 취소했으니 받아 둔 사진 사본은 지운다
+      if (shared.payload?.kind === 'image') deleteImage(shared.payload.uri);
     },
-    [],
+    [shared],
   );
 
   // 보내는 사이 다른 공유가 와서 그 화면이 위에 있으면 기다렸다가, 맨 위가 됐을 때 이 화면만 닫는다

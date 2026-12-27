@@ -2,6 +2,7 @@
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import { Platform } from 'react-native';
 
+import { clearImages } from './android-share';
 import { saveDeckFailure } from './deck-notice';
 import { clearNotifications } from './notifications';
 import { LEGACY_KEY } from './prefs';
@@ -17,6 +18,7 @@ export async function forgetAccount(): Promise<void> {
   // 공유 확장이 전 계정으로 보내지 않게, 다음 계정에 옛 이벤트가 섞이지 않게
   writeToken(null);
   dropEvents(readEvents().length);
+  clearImages();
   await saveDeckFailure([]).catch(() => {});
   await AsyncStorage.removeItem(LEGACY_KEY).catch(() => {});
   if (Platform.OS !== 'web') await clearNotifications().catch(() => {});
