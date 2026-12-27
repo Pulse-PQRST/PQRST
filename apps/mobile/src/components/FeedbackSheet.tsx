@@ -45,7 +45,7 @@ export function FeedbackSheet({ visible, onClose }: { visible: boolean; onClose:
       <Input
         value={body}
         onChangeText={setBody}
-        placeholder={t.settings.feedback.placeholder}
+        placeholder={fontScale > 2 ? t.settings.feedback.placeholderShort : t.settings.feedback.placeholder}
         accessibilityLabel={t.settings.feedback.title}
         maxLength={MAX}
         multiline

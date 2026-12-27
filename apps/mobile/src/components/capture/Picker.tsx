@@ -13,7 +13,7 @@ import { logEvent } from '@/lib/events';
 import { genderLabel } from '@/lib/grammar';
 import { useSaveSetting } from '@/lib/prefs';
 import { useProfile } from '@/lib/profile';
-import { sentenceWith, shownReading } from '@/lib/text-match';
+import { dots, sentenceWith, shownReading } from '@/lib/text-match';
 import { tagLabel, tagRef } from '@/lib/tags';
 
 import { mainSense, setChecked } from './check';
@@ -194,13 +194,11 @@ function CandidateRow({
   // 성은 뜻마다 다를 수 있어서(el capital / la capital) 문맥 뜻의 grammar.gender
   const g = genderLabel(main?.grammar, true);
   const gender = g ? `(${g})` : '';
-  const subParts = [
+  const subParts = dots([
     shownReading(main?.reading, name),
     pos ? `${pos}${gender}` : null,
     main ? `${multi ? `${(main.index ?? 0) + 1}. ` : ''}${main.meaning}` : null,
-  ]
-    .filter(Boolean)
-    .join(' · ');
+  ]);
   const cefr = main?.cefr ?? null;
   const toggle = () => onChange((x) => setChecked(x, !x.checked));
 
@@ -276,9 +274,7 @@ function CandidateRow({
                 {/* 다른 뜻은 상태 문구 없음 — 기본 체크는 체크 표시로 이미 보임 */}
                 {(s.inContext || s.tip) && (
                   <T v="caption">
-                    {[s.inContext ? t.capture.picker.senseInContext : null, s.tip]
-                      .filter(Boolean)
-                      .join(' · ')}
+                    {dots([s.inContext ? t.capture.picker.senseInContext : null, s.tip])}
                   </T>
                 )}
               </View>

@@ -10,6 +10,9 @@ export const capture = {
     discardBody: '직접 적은 내용이 사라져요.',
     discard: '나가기',
     keepPicking: '계속',
+    /** 직접 적은 표현이나 고친 뜻이 있는데 영역을 다시 지정할 때. 본문은 discardBody */
+    recropTitle: '영역을 다시 지정할까요?',
+    recrop: '다시 지정',
     /** 영역 다시 지정 → 서버가 거절 (이미 검토·저장함) */
     recropUnavailable: '지금은 다시 인식할 수 없어요.',
     analyzing: '분석 중이에요 · 길면 30초 정도 걸릴 수 있어요',

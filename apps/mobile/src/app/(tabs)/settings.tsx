@@ -31,6 +31,7 @@ import { requestPermission } from '@/lib/notifications';
 import { useSaveSetting } from '@/lib/prefs';
 import { learningRows, type NotificationSettings, type UserLanguage, useProfile } from '@/lib/profile';
 import { useSession } from '@/lib/session';
+import { dots } from '@/lib/text-match';
 
 type SheetKind = 'account' | 'apps' | 'langs' | 'level' | 'quiet' | 'appLang' | 'feedback' | 'tags' | 'consent' | null;
 
@@ -149,7 +150,7 @@ export default function Settings() {
           {apps.length > 0 && (
             <Row
               title={t.settings.apps.title}
-              sub={apps.map((a) => a.name).join(' · ')}
+              sub={dots(apps.map((a) => a.name))}
               onPress={() => setSheet('apps')}
               last
             />
@@ -188,12 +189,12 @@ export default function Settings() {
           </View>
           <Row
             title={t.settings.learning.langs}
-            sub={langs.map((x) => languageOf(x)?.label ?? x).join(' · ')}
+            sub={dots(langs.map((x) => languageOf(x)?.label ?? x))}
             onPress={() => setSheet('langs')}
           />
           <Row
             title={t.settings.learning.level}
-            sub={learningRows(languages, profile.target_lang).map(levelText).join(' · ')}
+            sub={dots(learningRows(languages, profile.target_lang).map(levelText))}
             onPress={() => setSheet('level')}
           />
           <Row title={t.tags.manage} sub={t.tags.manageSub} onPress={() => setSheet('tags')} />

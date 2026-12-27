@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
 
-import { answerWithReading, findExpression, formIn, keepKatakana, searchHit, sentenceWith, shownForm, shownReading } from './text-match.ts';
+import { answerWithReading, dots, findExpression, formIn, keepKatakana, searchHit, sentenceWith, shownForm, shownReading } from './text-match.ts';
 
 test('sentenceWith: one sentence, the picked context first, a whole word before a part', () => {
   const raw = 'I ate at a great place. We eat late. Never give up. Give up now.';
@@ -103,4 +103,9 @@ test('searchHit: accents, hyphens and spacing typed another way still find the e
   assert.equal(searchHit('학교', '하교'), false);
   assert.equal(searchHit(null, 'a'), false);
   assert.equal(searchHit('a', '-'), false);
+});
+
+test('dots: 점을 앞말에 붙이고 빈 것은 뺀다', () => {
+  assert.equal(dots(['영어', null, '', '일본어']), '영어\u00a0· 일본어');
+  assert.equal(dots(['명사']), '명사');
 });

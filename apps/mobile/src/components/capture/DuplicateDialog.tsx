@@ -10,7 +10,7 @@ import { sourceLabel } from '@/lib/library';
 import { shortDate } from '@/lib/dates';
 import { errorMessage } from '@/lib/errors';
 import { type ConfirmItem, fetchContexts } from '@/lib/review';
-import { shownForm } from '@/lib/text-match';
+import { dots, shownForm } from '@/lib/text-match';
 import { useReconnected } from '@/lib/use-connection';
 
 /** onBack: Android 뒤로 버튼. 없으면 [확인]과 같다 */
@@ -45,7 +45,7 @@ export function DuplicateDialog({
           <View style={{ gap: 4 }}>
             {g.items.map((i) => (
               <T key={i.expression_id} v="text" style={{ color: c.sub, fontWeight: '500' }}>
-                {i.expression} · {i.senses.map((s, n) => `${i.senses.length > 1 ? `${n + 1}. ` : ''}${s.meaning}`).join(' · ')}
+                {dots([i.expression, ...i.senses.map((s, n) => `${i.senses.length > 1 ? `${n + 1}. ` : ''}${s.meaning}`)])}
               </T>
             ))}
           </View>
