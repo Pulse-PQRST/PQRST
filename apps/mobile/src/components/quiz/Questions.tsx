@@ -260,7 +260,6 @@ function Cloze({ item, sessionId, top, onNext, onLock }: QProps) {
         autoFocus
         returnKeyType="done"
         onSubmitEditing={() => answer.trim() && !result && submit(answer)}
-        containerStyle={result ? { backgroundColor: c.divider } : undefined}
         style={{ fontSize: 15, fontWeight: '500', color: c.text }}
         right={result ? <View style={{ paddingHorizontal: 12 }}>
           <Icon name={ok ? 'check' : 'close'} size={20} color={ok ? c.success : c.error} />
