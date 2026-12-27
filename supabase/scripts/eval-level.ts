@@ -8,7 +8,7 @@ import { callClaude, modelFromEnv } from "../functions/_shared/anthropic.ts";
 const mod = await import(
   Deno.args[0]
     ? new URL(Deno.args[0], `file://${Deno.cwd()}/`).href
-    : new URL("../functions/_shared/prompts/extract_v9.ts", import.meta.url).href
+    : new URL("../functions/_shared/prompts/extract_v10.ts", import.meta.url).href
 );
 const key = Deno.env.get("ANTHROPIC_API_KEY");
 if (!key) throw new Error("ANTHROPIC_API_KEY가 없어요");
@@ -59,7 +59,7 @@ await Promise.all(Array.from({ length: 10 }, async () => {
         content: [{ type: "text", text: mod.buildUserText(input) }],
         schema: mod.SCHEMA,
         effort: "high",
-        maxTokens: 16000,
+        maxTokens: 24000,
         timeoutMs: 150_000,
       },
       { key, model: modelFromEnv() },

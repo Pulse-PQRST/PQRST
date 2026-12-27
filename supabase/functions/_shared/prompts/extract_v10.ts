@@ -1,4 +1,4 @@
-// 추출 프롬프트 v9. analyze가 캡처마다 한 번 호출한다
+// 추출 프롬프트 v10. analyze가 캡처마다 한 번 호출한다
 //   4·5차 피드백을 기준으로 처음부터 다시 썼다. 길게 늘이지 말고 짧은 원칙으로 유지한다.
 //   출력 모양(SCHEMA)과 검사(cleanOutput)는 v3와 같고, 후보 상한만 8 → 20이다.
 //   v5에서 바뀐 것: 프랑스어(지원 언어, 명사의 성·관사·복수), expression은 문장 속 형태 그대로.
@@ -9,6 +9,8 @@
 //   뜻이 영어나 그 언어로 나올 때가 있었다 (단어 48개를 두 번씩: v7 25개, v8 0개)
 //   v9에서 바뀐 것: 제 레벨의 단어는 배우는 중이라 추천한다. 전에는 A1 학습자가 A1 단어를 다 안다고 봐서 47개 중 46개가 '쉬움'이었고,
 //   자동 저장을 켠 입문자는 쉬운 글을 보내면 아무것도 저장되지 않았다
+//   v10에서 바뀐 것: 20개가 넘으면 학습자의 레벨에 가까운 것을 남긴다. 전에는 쉬운 것부터 빼서 A1 학습자가 긴 글을 보내면
+//   sea, eat, read가 빠지고 reluctantly, evacuate가 저장됐다
 //   비교는 supabase/scripts/eval-extract.ts, 오타는 eval-typo.ts, 레벨별 추천은 eval-level.ts
 // 프롬프트를 바꾸면 버전을 올리고 새 파일로 (captures.prompt_version·llm_calls.prompt_version에 남음)
 import { nullable } from "../anthropic.ts";
@@ -17,7 +19,7 @@ import { cleanGrammar, cleanTags, type Grammar, LANG_NAMES, LEVELS, TAG_SCHEMA, 
 
 export type { Grammar };
 
-export const PROMPT_VERSION = "extract-v9";
+export const PROMPT_VERSION = "extract-v10";
 
 /** 앱이 지원하는 학습 언어 — 이 밖의 언어는 "other" */
 export const SUPPORTED_LANGS = ["en", "es", "fr", "ja", "zh"] as const;
@@ -65,7 +67,7 @@ What to list
 - Every content word (noun, verb, adjective, adverb), once, in order of first appearance. Not function words, numbers or names.
 - Every piece of slang and every abbreviation (ts, icl, ngl, 草, yyds). Dictionaries miss these, so learners need them most.
 - A multi-word expression only when its meaning or its wording has to be learned as a whole: give up, take place, take care of, do the dishes, at least, a lot of, as soon as, break the ice, dar su brazo a torcer. Ordinary combinations stay single words: early this month → early, heavy rain → heavy, rain, take a shower / have a look / pay attention to → shower, look, attention, depend on → depend. If you can swap one word and the phrase still works the same way (early next month), it is not an expression. When unsure, use single words. Do not also list the words of an expression you listed. A compound noun written with a space (ice cream) is one word.
-- At most ${MAX_CANDIDATES}. If there are more, drop the easiest.
+- At most ${MAX_CANDIDATES}. If there are more, keep the ones closest to the learner's level: first drop words clearly below it, then the words furthest above it. For an A1 learner nothing is below, so keep the simple everyday words (chair, cook, 新しい) and drop the rare ones (hypothesis, ambiguous). Never drop slang or multi-word expressions.
 
 Contexts
 Each sentence that contains a candidate, once, with ids c1, c2, …, copied as written. In scattered text such as slides or chats, a line counts as a sentence. Give its ${native} translation, and is_truncated if it is cut off. If the input has no sentence (a lone word or a word list), contexts is empty and context_id is "".
