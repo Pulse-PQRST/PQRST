@@ -1,12 +1,13 @@
 /* 꾸미지 않은 기본 스타일 — 그림자·그라데이션 없음 */
 :root { color-scheme: light dark; font-family: system-ui, -apple-system, sans-serif; }
-body { margin: 0; }
+/* 한국어가 낱말 중간에서 끊기지 않게. 긴 주소·이메일은 끊는다 */
+body { margin: 0; word-break: keep-all; overflow-wrap: anywhere; }
 main { max-width: 420px; margin: 0 auto; padding: 32px 20px; }
 h1 { font-size: 22px; margin: 0 0 16px; }
 label { display: block; margin: 12px 0; font-size: 14px; }
 input { display: block; width: 100%; box-sizing: border-box; margin-top: 4px; padding: 10px; font-size: 16px;
   border: 1px solid #8888; border-radius: 6px; background: transparent; color: inherit; }
-button { padding: 10px 16px; font-size: 16px; border-radius: 6px; border: 1px solid #2563eb; background: #2563eb;
+button { padding: 10px 16px; font-size: 16px; border-radius: 6px; border: 1px solid #1a1a1a; background: #1a1a1a;
   color: #fff; cursor: pointer; }
 button.secondary { background: transparent; color: inherit; border-color: #8888; }
 button:disabled { opacity: 0.5; cursor: default; }
@@ -15,8 +16,10 @@ button:disabled { opacity: 0.5; cursor: default; }
 .error { color: #dc2626; }
 .warning { color: #dc2626; border: 1px solid #dc2626; border-radius: 6px; padding: 12px; overflow-wrap: anywhere; }
 #who, #target { overflow-wrap: anywhere; }
+a { color: inherit; }
 /* 어두운 바탕에서도 읽히게 (명암비 4.5 이상) */
 @media (prefers-color-scheme: dark) {
+  button { background: #f2f2f2; border-color: #f2f2f2; color: #1a1a1a; }
   .error, .warning { color: #f98080; }
   .warning { border-color: #f98080; }
 }

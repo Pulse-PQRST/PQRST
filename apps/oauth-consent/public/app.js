@@ -75,15 +75,17 @@ if (!cfg.supabaseUrl || !cfg.publishableKey) {
       email: String(form.get("email")).trim(),
       password: String(form.get("password")),
     });
-    busy(false);
     if (error) {
+      busy(false);
       return fail(
         error.code === "invalid_credentials"
           ? "이메일이나 비밀번호가 맞지 않아요."
           : "로그인하지 못했어요. 인터넷 연결을 확인하고 잠시 뒤 다시 시도하세요.",
       );
     }
-    await load();
+    // 연결 요청을 불러올 때까지 버튼을 잠가 둔다
+    await load().catch(() => fail("불러오지 못했어요. 새로고침해 보세요."));
+    busy(false);
   });
 
   async function decide(approve) {
@@ -107,7 +109,9 @@ if (!cfg.supabaseUrl || !cfg.publishableKey) {
   $("switch").addEventListener("click", async (ev) => {
     ev.preventDefault();
     await supabase.auth.signOut({ scope: "local" });
-    show("login");
+    // 연결 요청은 처음 확인한 계정에 묶인다. 여기서 다시 로그인해도 그 요청을 찾지 못한다
+    $("consent").hidden = true;
+    fail("다른 계정으로 연결하려면 Claude에서 연결을 다시 시작한 뒤, 그 계정으로 로그인하세요.");
   });
 
   load().catch(() => fail("불러오지 못했어요. 새로고침해 보세요."));
