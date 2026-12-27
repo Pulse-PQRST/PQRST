@@ -367,7 +367,7 @@ RPC는 `user_id`를 인자로 받지 않고 부모 행에서 꺼내 쓴다. 앱�
 | `notification_scheduled` | `count` | 복습 알림을 새로 예약할 때마다. 앱을 열 때도 다시 예약해서 횟수가 많다 |
 | `level_changed` | `lang, from, to, reason(auto·manual)` | 적응형 레벨 |
 
-계정이 생기기 전에는 `events`에 쓸 수 없어서 `install_events`에 남긴다(§2). 이름은 `install_opened`, `onboarding_view`(`step, index`. 12/23에 `topics` 단계가 3번으로 들어가 뒤 번호가 밀렸으니 `step`으로 비교한다), `account_submit`(`mode, result`), `onboarding_done`(`account`)이고, 모두 `platform`이 붙는다. 개발 빌드는 `dev: true`가 붙는다.
+계정이 생기기 전에는 `events`에 쓸 수 없어서 `install_events`에 남긴다(§2). 이름은 `install_opened`, `onboarding_view`(`step, index`. 12/23에 `topics` 단계가 3번으로 들어가 뒤 번호가 밀렸고, 12/27에 회원가입(`account`)이 1번으로 옮겨져 다시 밀렸으니 `step`으로 비교한다), `account_submit`(`mode, result`), `onboarding_done`(`account`)이고, 모두 `platform`이 붙는다. 개발 빌드는 `dev: true`가 붙는다.
 
 ---
 
@@ -383,7 +383,7 @@ RPC는 `user_id`를 인자로 받지 않고 부모 행에서 꺼내 쓴다. 앱�
 | `user_activity_days` | 사용자별로 활동한 날. 앱 열기, 공유 전송, 검토 확정, 퀴즈 완료, 캡처 중 하나가 있으면 활동으로 본다. |
 | `daily_overview` | 최근 90일의 신규, DAU, WAU, 캡처, 실패, 확정, 퀴즈 완료, 비용. 신규는 계정 생성 수다. 12/17부터 계정은 온보딩을 끝낼 때 만들어서 '온보딩을 끝낸 사람'과 같다. |
 | `retention_cohort` | 가입일 묶음별 D1·D3·D7 활동, q1·q3·q7 퀴즈 세션 완료(H4) |
-| `installs`, `install_funnel` | 설치마다 처음 연 날, 마지막으로 본 온보딩 단계, 끝냈는지, 가입 방식(`email`·`anonymous`). 퍼널은 처음 연 날·단계별 설치 수(step_no 0 앱 열기, 1~8 온보딩 단계, 9 완료. 12/23 전 기록은 1~6, 12/27 전은 1~7). 개발 빌드는 뺀다. |
+| `installs`, `install_funnel` | 설치마다 처음 연 날, 마지막으로 본 온보딩 단계, 끝냈는지, 가입 방식(`email`·`anonymous`). 퍼널은 처음 연 날·단계별 설치 수(step_no 0 앱 열기, 1 회원가입, 2~7 온보딩 단계, 9 완료. 12/27 전 기록은 1부터 온보딩이고 회원가입이 끝에 있다). 개발 빌드는 뺀다. |
 | `retention_weekly` | 가입한 주(월요일 시작) 묶음별 0주차부터의 활동 사용자(`active_users`), 퀴즈 완료 사용자(`quiz_users`)와 비율. 진행 중인 주는 `is_complete = false`다. |
 | `onboarding_funnel` | 단계·행동별 수. onboarding_step을 남기지 않아서 12/17부터 새 데이터가 없다. 관리자 웹이 읽고 있어서 view는 남겨 둔다. |
 | `share_funnel` | 공유 열기, 초과, 선택, 전송, 취소, 실패. 공유·알림으로 앱 열기. 1-3에서 고른 문장 수와 전체 문장 수 합, 직접 고침. 날짜는 `client_ts` 기준이다(서버가 7일 안에 받았을 때). 공유 시트 이벤트는 앱을 열 때 늦게 올라오기 때문이다. |

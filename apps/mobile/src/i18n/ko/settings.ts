@@ -118,7 +118,7 @@ export const settings = {
     failed: '보내지 못했어요. 잠시 뒤 다시 시도해 주세요.',
   },
 
-  /** ID(이메일)·PW 입력 (EmailPasswordForm) — 설정의 이메일 연동, 온보딩의 회원가입·로그인 */
+  /** ID(이메일)·PW 입력 (EmailPasswordForm) — 설정의 이메일 연동, 처음 화면의 회원가입·로그인 */
   /** 계정 → 연결된 앱 (Claude에서 허용한 것). 하나도 없으면 메뉴가 안 보인다 */
   apps: {
     title: '연결된 앱',

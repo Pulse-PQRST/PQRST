@@ -1,4 +1,4 @@
-// 동의 항목 체크 — 온보딩의 동의 단계(가입 전)와 app/consent.tsx(이미 계정이 있는 사람)가 같이 쓴다
+// 동의 항목 체크 — 회원가입(SignupPage)과 app/consent.tsx(이미 계정이 있는 사람)가 같이 쓴다
 //   항목마다 따로 체크하고, 무엇에 동의하는지 접지 않고 바로 보여 준다
 import * as WebBrowser from 'expo-web-browser';
 import { Pressable, StyleSheet, View } from 'react-native';
@@ -7,7 +7,7 @@ import { t } from '@/i18n';
 import type { ConsentKey } from '@/lib/consent';
 import { PRIVACY_URL } from '@/lib/legal';
 
-import { Heading, TextLink } from './FirstScreen';
+import { TextLink } from './FirstScreen';
 import { Card, Checkbox, T } from './ui';
 
 export function ConsentItems({
@@ -24,7 +24,6 @@ export function ConsentItems({
   const all = items.every((k) => checked.includes(k));
   return (
     <>
-      <Heading title={t.consent.title} sub={t.consent.sub} />
       <View style={{ gap: 12 }}>
         {items.length > 1 && (
           <Row label={t.consent.all} strong checked={all} disabled={disabled} onPress={() => onChange(all ? [] : [...items])} />
@@ -54,7 +53,10 @@ export function ConsentItems({
           );
         })}
       </View>
-      {items.includes('ai') && <T v="sub">{t.consent.warning}</T>}
+      <View style={{ gap: 8 }}>
+        <T v="caption">{t.consent.refusal}</T>
+        {items.includes('ai') && <T v="caption">{t.consent.warning}</T>}
+      </View>
       {PRIVACY_URL && <TextLink label={t.consent.policyLink} onPress={() => WebBrowser.openBrowserAsync(PRIVACY_URL!)} />}
     </>
   );
@@ -94,5 +96,5 @@ function Row({
 const styles = StyleSheet.create({
   row: { flexDirection: 'row', alignItems: 'center', gap: 12, minHeight: 32 },
   detail: { flexDirection: 'row', gap: 8, paddingLeft: 32 },
-  name: { width: 64 },
+  name: { width: 72 },
 });

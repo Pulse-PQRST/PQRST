@@ -1,4 +1,4 @@
-// 첫 실행 온보딩 (components/OnboardingFlow.tsx) — 학습 언어 · 난이도 · 관심사 · 저장하는 법 · 자동 저장 · 알림 · 회원가입
+// 첫 실행 온보딩 (components/OnboardingFlow.tsx) — 학습 언어 · 난이도 · 관심사 · 저장하는 법 · 자동 저장 · 알림. 회원가입은 start.ts
 export const onboarding = {
   startFailed: (err: string) => `오류, 잠시 뒤 다시 눌러 주세요. (${err})`,
 
@@ -6,16 +6,6 @@ export const onboarding = {
   lang: {
     title: '어떤 언어를 공부하나요?',
     sub: '1개 이상 골라 주세요',
-  },
-
-  /** 첫 화면 아래 로그인 · 7. 회원가입. skip은 가입 없이 시작하기를 켠 빌드에서만 보인다 (lib/guest.ts) */
-  account: {
-    loginLink: '이미 계정이 있나요? 로그인',
-    title: '계정 만들기',
-    sub: '앱을 다시 깔거나 기기를 바꿔도\n학습 기록이 남아요',
-    skip: '가입 없이 시작하기',
-    loginTitle: '로그인',
-    loginBody: '이메일과 PW를 입력해 주세요.',
   },
 
   /** 2. 언어별 난이도 (한 페이지). 물어볼 때는 '실력', 설정값과 덱은 '난이도' */

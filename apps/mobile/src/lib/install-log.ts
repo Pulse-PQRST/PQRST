@@ -1,5 +1,5 @@
-// 계정이 생기기 전(온보딩) 로그 — 설치마다 만든 임의의 id로 log_install_events RPC에 남긴다
-//   events 표는 계정이 있어야 쓸 수 있어서, 온보딩 중간에 나간 사람을 보려고 따로 둔다 (docs/schema.md install_events)
+// 처음 화면부터 온보딩까지의 로그 — 설치마다 만든 임의의 id로 log_install_events RPC에 남긴다
+//   events 표는 계정이 있어야 쓸 수 있어서, 가입 전이나 온보딩 중간에 나간 사람을 보려고 따로 둔다 (docs/schema.md install_events)
 //   못 보낸 것은 기기에 모아 두었다가 다음에 같이 보낸다. 이메일 같은 개인정보는 넣지 않는다
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import { Platform } from 'react-native';
@@ -16,7 +16,7 @@ const QUEUE_MAX = 60;
 
 type InstallEvent =
   | { name: 'install_opened' }
-  /** 온보딩 화면을 봄. index는 단계 번호 (단계가 바뀔 수 있어 비교할 때는 step 이름으로) */
+  /** 회원가입(account)과 온보딩 화면을 봄. index는 단계 번호 (단계가 바뀔 수 있어 비교할 때는 step 이름으로) */
   | { name: 'onboarding_view'; step: string; index: number }
   /** 회원가입·로그인 시도와 결과 ('ok' 또는 오류 코드) */
   | { name: 'account_submit'; mode: 'signup' | 'login'; result: string }

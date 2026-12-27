@@ -26,4 +26,5 @@ export const guide = {
     how: '홈 입력창에 문장을 붙여넣거나 사진 버튼으로 스크린샷을 골라 보내요',
   },
   video: '사용법 영상',
+  videoPending: '사용법 영상 준비 중',
 };
