@@ -30,6 +30,7 @@ import { useDeckNotice } from '@/lib/deck-notice';
 import { quizCard } from '@/lib/home-card';
 import { useInbox } from '@/lib/inbox';
 import { fetchRecent, type LibraryExpression, meaningsLine, RECENT_LIMIT } from '@/lib/library';
+import { applyChange, useLibraryChanges } from '@/lib/library-changes';
 import { dueLabel, localDate } from '@/lib/dates';
 import { useLevelNotice } from '@/lib/level-notice';
 import { resyncNotifications } from '@/lib/notifications';
@@ -75,6 +76,11 @@ export default function Home() {
         .catch(() => mine() && setFailed((f) => ({ ...f, recent: true })));
   }, [refreshProfile, refreshInbox, profile.quiz_size, profile.target_lang]);
   useReconnected(load);
+  useLibraryChanges((x) => {
+    setRecent((r) => applyChange(r, x));
+    // 새로 저장하면 풀 문제가 생긴다. '오늘 학습을 마쳤어요'가 잠깐 남지 않게 새로 받을 때까지 비운다
+    if ('added' in x) setQuiz((q) => (q?.remaining ? q : null));
+  });
 
   // 분석이 끝나면 새로 불러온다. 자동 저장된 것이 숫자와 최근 저장에 바로 나온다
   const analyzing = useRef<string[]>([]);

@@ -4,6 +4,7 @@ import { t } from '@/i18n';
 
 import { localDate, shownDue, type TodayLog } from './dates';
 import { genderLabel, type Grammar } from './grammar';
+import { libraryChanged } from './library-changes';
 import { SenseExistsError } from './sense-save';
 import { supabase } from './supabase';
 import type { Tag } from './tags';
@@ -307,6 +308,7 @@ export async function restoreSense(id: string) {
 export async function deleteExpression(id: string) {
   const { error } = await supabase.from('expressions').update({ deleted_at: new Date().toISOString() }).eq('id', id);
   if (error) throw error;
+  libraryChanged({ deleted: id });
 }
 
 /** 저장한 문장의 출처. Claude에서 저장했으면 그 앱 이름 */

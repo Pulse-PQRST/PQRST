@@ -219,7 +219,7 @@ export default function Settings() {
                 </View>
                 <DailyCountSlider value={ns.daily_count} onCommit={(v) => saveNs({ daily_count: v, skipped: false })} />
               </View>
-              <Row title={t.settings.notifications.quiet} sub={`${ns.quiet[0]}–${ns.quiet[1]}`} onPress={() => setSheet('quiet')} />
+              <Row title={t.settings.notifications.quiet} sub={`${ns.quiet[0]}~${ns.quiet[1]}`} onPress={() => setSheet('quiet')} />
               <Row
                 title={t.settings.notifications.streakNudge}
                 sub={t.settings.notifications.streakNudgeSub}
