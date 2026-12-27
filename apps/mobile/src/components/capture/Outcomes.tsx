@@ -7,7 +7,7 @@ import { StyleSheet, View } from 'react-native';
 import { AddRow, Button, Card, Checkbox, ErrorText, IconButton, Loading, Page, SectionLabel, T, useColors } from '@/components/ui';
 import { t } from '@/i18n';
 import { type Candidate, type Capture, type ConfirmItem, errorText, expressionIdOfSense, retryAnalysis } from '@/lib/review';
-import { sentenceWith } from '@/lib/sentences';
+import { sentenceWith } from '@/lib/text-match';
 
 import { DuplicateDialog } from './DuplicateDialog';
 import { ManualSheet } from './ManualSheet';

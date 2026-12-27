@@ -5,7 +5,8 @@ import { ActivityIndicator, Pressable, StyleSheet, View } from 'react-native';
 import { Marked } from '@/components/Marked';
 import { Button, Card, Dialog, Icon, T, useColors } from '@/components/ui';
 import { t } from '@/i18n';
-import { shortDate, sourceLabel } from '@/lib/library';
+import { sourceLabel } from '@/lib/library';
+import { shortDate } from '@/lib/dates';
 import { type ConfirmItem, fetchContexts } from '@/lib/review';
 
 /** onBack: Android 뒤로 버튼. 없으면 [확인]과 같다 */

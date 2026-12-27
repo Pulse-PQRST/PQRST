@@ -145,7 +145,7 @@ export function streakSlots(quiet: [string, string], streak: number): { time: st
   return [{ time: t, title: STREAK_SLOTS[1].title(streak), body: STREAK_SLOTS[1].body(streak) }];
 }
 
-export function planNotifications(input: {
+interface PlanInput {
   now: Date;
   settings: PlanSettings;
   /** 최근 14일 날마다 첫 학습 시작 시각 (분) */
@@ -160,56 +160,64 @@ export function planNotifications(input: {
   /** 가장 이른 기한. 그날까지 기한이 되는 카드가 없으면 그날은 연속학습 알림으로 바꾼다 */
   nextDue: Date | null;
   expressions: string[];
-}): PlannedNotification[] {
-  const { now, settings } = input;
+}
+
+const addDays = (d: Date, n: number) => new Date(d.getFullYear(), d.getMonth(), d.getDate() + n);
+
+/** 오늘에서 i일 뒤에 풀 카드가 있는지. 오늘은 센 수로, 뒤의 날은 가장 이른 기한으로 */
+function hasCards(input: PlanInput, i: number): boolean {
+  if (i === 0) return input.dueCount > 0;
+  return !!input.nextDue && input.nextDue < addDays(input.now, i + 1);
+}
+
+/** 풀 카드가 없는 날의 연속학습 알림 (맨 위 9-4) */
+function restNotification(input: PlanInput, i: number, date: Date): PlannedNotification | null {
+  if (!input.settings.streak_nudge || !input.nextDue || (i === 0 && input.studiedToday) || date <= input.now) return null;
+  // 그날까지 확실히 이어져 있는 연속만 숫자로 말한다
+  const alive = input.streak > 0 && (i === 0 ? input.streakAtRisk : i === 1 && input.studiedToday);
+  return {
+    kind: 'streak',
+    date,
+    title: alive ? t.notify.restTitle(input.streak) : t.notify.restStartTitle,
+    body: alive ? t.notify.restBody : t.notify.restStartBody,
+  };
+}
+
+/** 밤의 Streak 지키기 (맨 위 10). 오늘 했으면 내일, 아직이면 오늘. 그 뒤는 앱을 열 때 다시 계산한다 */
+function streakNotifications(input: PlanInput, quiet: [string, string]): PlannedNotification[] {
+  if (!input.settings.streak_nudge || input.streak < STREAK_MIN_DAYS) return [];
+  if (!input.studiedToday && !input.streakAtRisk) return [];
+  const day = addDays(input.now, input.studiedToday ? 1 : 0);
+  return streakSlots(quiet, input.streak)
+    .map((s): PlannedNotification => ({ kind: 'streak', date: at(day, s.time), title: s.title, body: s.body }))
+    .filter((n) => n.date > input.now);
+}
+
+export function planNotifications(input: PlanInput): PlannedNotification[] {
+  const { now, settings, expressions } = input;
   if (!settings.enabled) return [];
   const quiet = settings.quiet ?? DEFAULT_QUIET;
   const win = notifyWindow(quiet);
   const base = baseTime(input.dailyStarts, win);
   const slots = dailySlots(settings.daily_count, base, win).map(toHHMM);
-  const out: PlannedNotification[] = [];
+  const out = streakNotifications(input, quiet);
+  /** 표현 알림마다 다른 표현 */
   let n = 0;
 
   for (let i = 0; i < DAYS_AHEAD; i++) {
-    const day = new Date(now);
-    day.setDate(now.getDate() + i);
-    let today = slots.map((t) => at(day, t)).filter((d) => d > now);
-    const dayEnd = new Date(day.getFullYear(), day.getMonth(), day.getDate() + 1);
-    if (i === 0 ? !input.dueCount : !input.nextDue || input.nextDue >= dayEnd) {
-      const d = at(day, toHHMM(base));
-      if (!settings.streak_nudge || !input.nextDue || (i === 0 && input.studiedToday) || d <= now) continue;
-      // 그날까지 확실히 이어져 있는 연속만 숫자로 말한다
-      const alive = input.streak > 0 && (i === 0 ? input.streakAtRisk : i === 1 && input.studiedToday);
-      out.push({
-        kind: 'streak',
-        date: d,
-        title: alive ? t.notify.restTitle(input.streak) : t.notify.restStartTitle,
-        body: alive ? t.notify.restBody : t.notify.restStartBody,
-      });
+    const day = addDays(now, i);
+    if (!hasCards(input, i)) {
+      const rest = restNotification(input, i, at(day, toHHMM(base)));
+      if (rest) out.push(rest);
       continue;
     }
-    if (i === 0 && input.studiedToday) today = input.dueCount >= BACKLOG_CARDS ? today.slice(0, 1) : [];
-    for (const d of today) {
-      const expr = input.expressions.length ? input.expressions[n % input.expressions.length] : null;
-      n++;
-      if (!expr) continue;
-      out.push({ kind: 'expression', date: d, title: t.notify.expressionTitle(expr), body: t.notify.expressionBody });
-    }
-  }
-
-  if (settings.streak_nudge && input.streak >= STREAK_MIN_DAYS) {
-    // 오늘: 아직 안 했고 어제까지 이어 왔으면 / 내일: 오늘 했으면 (그 뒤는 앱을 열 때 다시 계산)
-    const days = [
-      ...(!input.studiedToday && input.streakAtRisk ? [0] : []),
-      ...(input.studiedToday ? [1] : []),
-    ];
-    for (const i of days) {
-      const day = new Date(now);
-      day.setDate(now.getDate() + i);
-      for (const s of streakSlots(quiet, input.streak)) {
-        const d = at(day, s.time);
-        if (d > now) out.push({ kind: 'streak', date: d, title: s.title, body: s.body });
-      }
+    if (!expressions.length) continue;
+    let times = slots.map((x) => at(day, x)).filter((d) => d > now);
+    // 오늘 목표를 채웠으면 그만. 많이 밀렸을 때만 한 번
+    if (i === 0 && input.studiedToday) times = input.dueCount >= BACKLOG_CARDS ? times.slice(0, 1) : [];
+    for (const date of times) {
+      const expr = expressions[n++ % expressions.length];
+      out.push({ kind: 'expression', date, title: t.notify.expressionTitle(expr), body: t.notify.expressionBody });
     }
   }
   return out.sort((a, b) => a.date.getTime() - b.date.getTime());

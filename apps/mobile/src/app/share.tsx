@@ -11,13 +11,8 @@ import { ActivityIndicator, AppState, Pressable, StyleSheet, View } from 'react-
 import { Button, Center, ErrorText, Icon, Input, Page, T, TopBar, useColors } from '@/components/ui';
 import { deleteImage, returnToSourceApp, type SharePayload, takePendingShare } from '@/lib/android-share';
 import { appAuth } from '@/lib/app-auth';
-import {
-  captureErrorMessage,
-  type CaptureResult,
-  newClientId,
-  sendCaptureImage,
-  sendCaptureText,
-} from '@/lib/capture-client';
+import { captureErrorMessage, type CaptureResult, sendCaptureImage, sendCaptureText } from '@/lib/capture-client';
+import { newClientId } from '@/lib/id';
 import { useScreenBack } from '@/lib/back';
 import { logEvent } from '@/lib/events';
 import { stripSharedUrls } from '@/lib/sentences';

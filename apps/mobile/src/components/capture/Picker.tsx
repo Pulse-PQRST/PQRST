@@ -9,11 +9,11 @@ import { TagPicker } from '@/components/Tags';
 import { AddRow, Button, Card, Checkbox, Chip, ErrorText, Icon, IconButton, Input, Page, SectionLabel, Sheet, T, useColors } from '@/components/ui';
 import { t } from '@/i18n';
 import { logEvent } from '@/lib/events';
-import { genderLabel } from '@/lib/lang';
+import { genderLabel } from '@/lib/grammar';
 import { useSaveSetting } from '@/lib/prefs';
 import { useProfile } from '@/lib/profile';
 import type { Capture } from '@/lib/review';
-import { sentenceWith } from '@/lib/sentences';
+import { sentenceWith } from '@/lib/text-match';
 import { tagLabel, tagRef } from '@/lib/tags';
 
 import { mainSense, setChecked } from './check';

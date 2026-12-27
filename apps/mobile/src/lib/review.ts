@@ -2,7 +2,7 @@
 import { t } from '@/i18n';
 
 import { isNetworkError } from './connection';
-import type { Grammar } from './lang';
+import type { Grammar } from './grammar';
 import { supabase } from './supabase';
 
 /** candidates.senses 한 칸 — 난이도·문법·읽기·팁은 뜻 단위 */
@@ -222,15 +222,6 @@ export async function expressionIdOfSense(senseId: string): Promise<string | nul
 export async function imageUrl(path: string): Promise<string | null> {
   const { data } = await supabase.storage.from('captures').createSignedUrl(path, 600).catch(() => ({ data: null }));
   return data?.signedUrl ?? null;
-}
-
-export function relativeTime(iso: string, now = Date.now()): string {
-  const m = Math.round((now - new Date(iso).getTime()) / 60000);
-  if (m < 1) return t.time.justNow;
-  if (m < 60) return t.time.minutesAgo(m);
-  const h = Math.round(m / 60);
-  if (h < 24) return t.time.hoursAgo(h);
-  return t.time.daysAgo(Math.round(h / 24));
 }
 
 /** 실패 이유 한 줄 — 사용자에게 키·코드 이름은 보여주지 않는다 */

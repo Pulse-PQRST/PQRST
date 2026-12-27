@@ -12,8 +12,9 @@ import { Button, Card, Chip, EmptyState, ErrorText, T, TOAST_ACTION_MS, TopBar, 
 import { t } from '@/i18n';
 import { useInbox } from '@/lib/inbox';
 import { captureSourceLabel } from '@/lib/library';
-import { LANGUAGES, languageOf } from '@/lib/profile';
-import { type Capture, dismiss, errorText, type InboxState, inboxState, relativeTime, retryAnalysis, undismiss } from '@/lib/review';
+import { LANGUAGES, languageOf } from '@/lib/languages';
+import { type Capture, dismiss, errorText, type InboxState, inboxState, retryAnalysis, undismiss } from '@/lib/review';
+import { relativeTime } from '@/lib/dates';
 
 export default function Review() {
   const c = useColors();

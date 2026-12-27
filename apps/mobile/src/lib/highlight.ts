@@ -1,6 +1,6 @@
 // 문장에서 표현이 나온 자리 찾기 — 형광펜으로 칠할 조각으로 나눈다 (components/Marked.tsx)
 import { targetRanges } from './cloze.ts';
-import { findExpression } from './sentences.ts';
+import { findExpression } from './text-match.ts';
 
 export interface HighlightPart {
   text: string;

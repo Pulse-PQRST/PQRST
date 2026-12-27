@@ -9,7 +9,8 @@ import { Marked } from '@/components/Marked';
 import { Button, Card, T, useColors } from '@/components/ui';
 import { t } from '@/i18n';
 import { captureSourceLabel } from '@/lib/library';
-import { type Capture, imageUrl, relativeTime } from '@/lib/review';
+import { type Capture, imageUrl } from '@/lib/review';
+import { relativeTime } from '@/lib/dates';
 import { useReconnected } from '@/lib/use-connection';
 
 /** 원문 카드의 '인식 영역 다시 지정' — 상세 화면이 정한 동작 (검토가 끝나지 않은 스크린샷일 때만) */

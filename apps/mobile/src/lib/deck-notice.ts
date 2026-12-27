@@ -7,7 +7,7 @@ import { useCallback, useEffect, useRef } from 'react';
 import { useToast } from '@/components/ui';
 import { t } from '@/i18n';
 
-import { languageOf } from './profile';
+import { languageOf } from './languages';
 
 const KEY = 'deck_notice.failed_langs';
 

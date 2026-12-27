@@ -4,7 +4,8 @@ import AsyncStorage from '@react-native-async-storage/async-storage';
 import { useCallback, useEffect } from 'react';
 
 import { logSettingChanged } from './events';
-import { LANGUAGES, type Profile, useProfile } from './profile';
+import { type Profile, useProfile } from './profile';
+import { LANGUAGES } from './languages';
 
 export const QUIZ_MIN = 5;
 export const QUIZ_MAX = 30;

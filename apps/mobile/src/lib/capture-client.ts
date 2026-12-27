@@ -18,16 +18,6 @@ export type CaptureAuth = { kind: 'token'; token: string } | { kind: 'jwt'; jwt:
 export type CaptureResult =
   { ok: true; captureId: string; status: string } | { ok: false; status: number; code: string };
 
-/** 재전송해도 1건만 생기게 (client_capture_id) */
-export function newClientId(): string {
-  const c = globalThis.crypto as Crypto | undefined;
-  if (c?.randomUUID) return c.randomUUID();
-  return 'xxxxxxxx-xxxx-4xxx-yxxx-xxxxxxxxxxxx'.replace(/[xy]/g, (ch) => {
-    const r = (Math.random() * 16) | 0;
-    return (ch === 'x' ? r : (r & 0x3) | 0x8).toString(16);
-  });
-}
-
 function headers(auth: CaptureAuth): Record<string, string> {
   const h: Record<string, string> = { apikey: PUBLISHABLE_KEY };
   if (auth.kind === 'token') h['x-capture-token'] = auth.token;
@@ -35,9 +25,9 @@ function headers(auth: CaptureAuth): Record<string, string> {
   return h;
 }
 
-async function post(auth: CaptureAuth, body: BodyInit, extra: Record<string, string> = {}): Promise<CaptureResult> {
+async function post(fn: 'capture' | 'analyze', auth: CaptureAuth, body: BodyInit, extra: Record<string, string> = {}): Promise<CaptureResult> {
   try {
-    const res = await trackedFetch(`${SUPABASE_URL}/functions/v1/capture`, {
+    const res = await trackedFetch(`${SUPABASE_URL}/functions/v1/${fn}`, {
       method: 'POST',
       headers: { ...headers(auth), ...extra },
       body,
@@ -55,6 +45,7 @@ export function sendCaptureText(
   input: { text: string; sourceApp?: string | null; clientId: string; share?: boolean },
 ): Promise<CaptureResult> {
   return post(
+    'capture',
     auth,
     JSON.stringify({
       // share: Android 공유 받기 — 앱 세션(JWT)이지만 공유로 센다 (H1)
@@ -110,7 +101,7 @@ export async function sendCaptureImage(
     const part = { name: 'capture.jpg', type: 'image/jpeg', size: bytes.length, bytes: async () => bytes };
     form.append('image', part as unknown as Blob);
   }
-  return post(auth, form);
+  return post('capture', auth, form);
 }
 
 /** 잘라낼 영역 — 원본 이미지 픽셀 기준 */
@@ -153,18 +144,7 @@ export async function reanalyzeWithCrop(
   const form = new FormData();
   form.append('capture_id', input.captureId);
   form.append('image', { name: 'crop.jpg', type: 'image/jpeg', size: bytes.length, bytes: async () => bytes } as unknown as Blob);
-  try {
-    const res = await trackedFetch(`${SUPABASE_URL}/functions/v1/analyze`, {
-      method: 'POST',
-      headers: headers(auth),
-      body: form,
-    });
-    const data = await res.json().catch(() => ({}));
-    if (res.status === 202) return { ok: true, captureId: data.capture_id, status: data.status };
-    return { ok: false, status: res.status, code: data.error ?? `http_${res.status}` };
-  } catch {
-    return { ok: false, status: 0, code: 'network' };
-  }
+  return post('analyze', auth, form);
 }
 
 /** 서버 오류 코드 → 사용자 문구 */

@@ -9,7 +9,8 @@ import { AppState } from 'react-native';
 import { useToast } from '@/components/ui';
 import { t } from '@/i18n';
 
-import { languageOf, levelLabel, useProfile } from './profile';
+import { useProfile } from './profile';
+import { languageOf, levelLabel } from './languages';
 import { supabase } from './supabase';
 
 const KEY = 'level_notice.last_event_id';

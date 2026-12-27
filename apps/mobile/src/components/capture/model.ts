@@ -4,7 +4,7 @@ import { useState } from 'react';
 
 import { t } from '@/i18n';
 import { errorMessage } from '@/lib/errors';
-import type { Grammar } from '@/lib/lang';
+import type { Grammar } from '@/lib/grammar';
 import { type Candidate, type ConfirmItem, confirm, type Selection, type SenseDetails } from '@/lib/review';
 import { suggestedTag, type Tag, tagRef } from '@/lib/tags';
 

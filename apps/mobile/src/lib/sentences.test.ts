@@ -3,7 +3,7 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
 
-import { findExpression, joinSentences, needsSelection, sentenceWith, splitSentences, stripSharedUrls } from './sentences.ts';
+import { joinSentences, needsSelection, splitSentences, stripSharedUrls } from './sentences.ts';
 
 test('splits on . ! ? … followed by space and on newlines', () => {
   assert.deepEqual(splitSentences('I froze. Then I laughed! Why? Well…  Ok'), [
@@ -101,24 +101,4 @@ test('stripSharedUrls: drops the source link Android apps append', () => {
 test('mm is a unit, not an abbreviation; MM. is', () => {
   assert.deepEqual(splitSentences('The gap is 5 mm. Next we cut it.'), ['The gap is 5 mm.', 'Next we cut it.']);
   assert.equal(splitSentences('Voici MM. Roy et Blanc.').length, 1);
-});
-
-test('sentenceWith: one sentence, the picked context first, a whole word before a part', () => {
-  const raw = 'I ate at a great place. We eat late. Never give up. Give up now.';
-  assert.equal(sentenceWith('eat', [], raw), 'We eat late.');
-  assert.equal(sentenceWith('give up', ['Never give up.', null], raw), 'Never give up.');
-  assert.equal(sentenceWith('grea', [], raw), 'I ate at a great place.');
-  assert.equal(sentenceWith('bye', [], raw), null);
-  assert.equal(sentenceWith('bye', [], null), null);
-  assert.equal(sentenceWith('本', [], '日本に行く。この本を買った。'), '日本に行く。');
-});
-
-test('findExpression: whole word first, curly apostrophe matches, else part of a word', () => {
-  assert.equal(findExpression("Le bateau est sur l'eau.", 'eau'), 20);
-  assert.equal(findExpression('Dans un an, je pars.', 'AN'), 8);
-  assert.equal(findExpression('Il a changé d’avis.', "d'avis"), 12);
-  assert.equal(findExpression('Two cats.', 'cat'), 4);
-  assert.equal(findExpression('昨日映画を見た。', '映画'), 2);
-  assert.equal(findExpression('Hello.', 'bye'), -1);
-  assert.equal(findExpression('Hello.', ''), -1);
 });

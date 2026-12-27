@@ -11,19 +11,10 @@ import { Marked } from '@/components/Marked';
 import { TagPicker } from '@/components/Tags';
 import { AddRow, Button, Card, Chip, ErrorText, Loading, Page, T, TopBar, useColors } from '@/components/ui';
 import { t } from '@/i18n';
-import {
-  type DetailContext,
-  deleteExpression,
-  dueLabel,
-  type ExpressionDetail,
-  fetchExpression,
-  posLabel,
-  savedCount,
-  shortDate,
-  sourceLabel,
-} from '@/lib/library';
+import { type DetailContext, deleteExpression, type ExpressionDetail, fetchExpression, posLabel, savedCount, sourceLabel } from '@/lib/library';
+import { dueLabel, shortDate } from '@/lib/dates';
 import { errorMessage } from '@/lib/errors';
-import { grammarExtras } from '@/lib/lang';
+import { grammarExtras } from '@/lib/grammar';
 import { setExpressionTags, tagLabel } from '@/lib/tags';
 import { useReconnected } from '@/lib/use-connection';
 

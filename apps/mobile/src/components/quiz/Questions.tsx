@@ -15,7 +15,7 @@ import { rubyUnits, type RubyUnit, sizedSentence, targetRanges } from '@/lib/clo
 import { composeSituation } from '@/lib/compose';
 import { errorMessage } from '@/lib/errors';
 import { flashcardSentence, flashcardWord, useFurigana } from '@/lib/furigana';
-import { withArticle } from '@/lib/lang';
+import { withArticle } from '@/lib/grammar';
 import { markedParts } from '@/lib/marks';
 import { clozeTranslation, composeTranslation, grade, type GradeResult } from '@/lib/quiz';
 

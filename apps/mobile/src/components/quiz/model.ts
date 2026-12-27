@@ -1,7 +1,7 @@
 // 퀴즈 화면이 같이 쓰는 타입·작은 함수 — 푼 결과(Outcome), 세트 종류(Mode), 문제 화면 props
 import { type ReactNode, useEffect, useRef, useState } from 'react';
 
-import { newClientId } from '@/lib/capture-client';
+import { newClientId } from '@/lib/id';
 import type { GradeResult, QuizItem } from '@/lib/quiz';
 
 export type Outcome = {

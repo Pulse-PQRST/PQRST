@@ -5,7 +5,7 @@ import * as WebBrowser from 'expo-web-browser';
 import { useState } from 'react';
 import { View } from 'react-native';
 
-import { FirstTop, Heading, TextLink } from '@/components/OnboardingFlow';
+import { FirstTop, Heading, TextLink } from '@/components/FirstScreen';
 import { Button, ErrorText, Page, T } from '@/components/ui';
 import { t } from '@/i18n';
 import { deleteAccount } from '@/lib/account';

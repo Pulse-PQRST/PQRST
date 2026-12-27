@@ -15,7 +15,8 @@ import { ask } from '@/lib/ask';
 import { useScreenBack } from '@/lib/back';
 import { errorMessage } from '@/lib/errors';
 import { useProfile } from '@/lib/profile';
-import { completeSession, fetchExtraQuiz, fetchReps, fetchTodayQuiz, localDate, type QuizItem, type SessionSummary, startSession, subscribeGraded } from '@/lib/quiz';
+import { completeSession, fetchExtraQuiz, fetchReps, fetchTodayQuiz, type QuizItem, type SessionSummary, startSession, subscribeGraded } from '@/lib/quiz';
+import { localDate } from '@/lib/dates';
 import { isStaleSession } from '@/lib/streak';
 import { useReconnected } from '@/lib/use-connection';
 

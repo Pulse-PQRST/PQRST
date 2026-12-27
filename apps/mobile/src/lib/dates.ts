@@ -1,0 +1,44 @@
+// 날짜 — DB에 보내는 날짜, 화면에 보이는 날짜. 하루의 경계는 기기 시간대의 자정
+//   React Native를 import하지 않음 (dates.test.ts가 node로 바로 읽음)
+import { t } from '../i18n/index.ts';
+
+/** 기기 기준 오늘 날짜 (streak는 사용자 날짜로 — quiz_sessions.local_date) */
+export function localDate(d = new Date()): string {
+  const p = (n: number) => String(n).padStart(2, '0');
+  return `${d.getFullYear()}-${p(d.getMonth() + 1)}-${p(d.getDate())}`;
+}
+
+/** '12/27' */
+export function shortDate(iso: string): string {
+  const d = new Date(iso);
+  return `${String(d.getMonth() + 1).padStart(2, '0')}/${String(d.getDate()).padStart(2, '0')}`;
+}
+
+/** 지난 시각 → '방금·5분 전·3일 전' */
+export function relativeTime(iso: string, now = Date.now()): string {
+  const m = Math.round((now - new Date(iso).getTime()) / 60000);
+  if (m < 1) return t.time.justNow;
+  if (m < 60) return t.time.minutesAgo(m);
+  const h = Math.round(m / 60);
+  if (h < 24) return t.time.hoursAgo(h);
+  return t.time.daysAgo(Math.round(h / 24));
+}
+
+/** 다음 복습 날짜 → '오늘·내일·3일 후' */
+export function dueLabel(iso: string | null, now = new Date()): string | null {
+  if (!iso) return null;
+  const day = (d: Date) => new Date(d.getFullYear(), d.getMonth(), d.getDate()).getTime();
+  const diff = Math.round((day(new Date(iso)) - day(now)) / 86400000);
+  if (diff <= 0) return t.time.today;
+  if (diff === 1) return t.time.tomorrow;
+  return t.time.daysLater(diff);
+}
+
+/**
+ * 화면에 보일 다음 복습 시각. 오늘 푼 카드는 기한이 몇 분 뒤여도(학습 단계) 오늘 덱에 다시 나오지 않고 내일 나온다
+ */
+export function shownDue(due: string, lastReview: string | null, now = new Date()): string {
+  const tomorrow = new Date(now.getFullYear(), now.getMonth(), now.getDate() + 1);
+  const today = new Date(now.getFullYear(), now.getMonth(), now.getDate());
+  return lastReview && new Date(lastReview) >= today && new Date(due) < tomorrow ? tomorrow.toISOString() : due;
+}
