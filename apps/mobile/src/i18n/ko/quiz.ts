@@ -89,7 +89,7 @@ export const quiz = {
 
   result: {
     title: '오늘 학습 끝!',
-    /** 건너뛴 문제가 있어 오늘 목표를 아직 못 채웠을 때 */
+    /** 오늘 풀 문제가 남았을 때 (건너뛴 문제, 목표를 채운 뒤 남은 다른 언어 문제) */
     setTitle: '이번 학습 끝!',
     extraTitle: '추가 학습 끝!',
     stats: (solved: number, written: number) => `오늘 푼 문제 ${solved}개 · 쓴 문장 ${written}개`,
