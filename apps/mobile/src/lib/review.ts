@@ -89,6 +89,7 @@ const CAPTURE_COLUMNS =
 
 /**
  * 자동 저장된 글은 확인하지 않아도 되어 계속 쌓인다. 한 번에 부르면 할 일(고르기·실패)이 50개 밖으로 밀리므로 따로 부르고, 할 일을 위에 둔다.
+ * 이미 저장한 표현이 든 글(duplicate)은 저장된 후보가 있어도 할 일이다 (배지에도 센다)
  * saved는 저장된 후보가 있는 글인지 가르는 데만 쓴다
  */
 export async function fetchInbox(): Promise<Capture[]> {
@@ -101,7 +102,10 @@ export async function fetchInbox(): Promise<Capture[]> {
       .is('dismissed_at', null)
       .order('created_at', { ascending: false })
       .limit(50);
-  const [todo, saved] = await Promise.all([open('saved:candidates(id)').is('saved', null), open('saved:candidates!inner(id)')]);
+  const [todo, saved] = await Promise.all([
+    open('saved:candidates(id)').or('status.eq.duplicate,saved.is.null'),
+    open('saved:candidates!inner(id)').neq('status', 'duplicate'),
+  ]);
   if (todo.error) throw todo.error;
   if (saved.error) throw saved.error;
   return [...todo.data, ...saved.data].map((x) => sortCandidates(x as unknown as Capture));
