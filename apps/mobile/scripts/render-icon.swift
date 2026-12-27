@@ -1,9 +1,9 @@
 import AppKit
-// 앱 아이콘 — 먹색 바탕에 레몬색 여는 큰따옴표 (먹 & 레몬, 색은 src/components/palette.ts). macOS에서:
+// 앱 아이콘 — 먹색 바탕에 흰색 여는 큰따옴표. 레몬색은 앱 안의 형광에만 쓴다 (색은 src/components/palette.ts). macOS에서:
 //   swiftc -O scripts/render-icon.swift -o /tmp/render-icon
-//   /tmp/render-icon assets/images/icon.png 1024 quote 1a1a1a ffe14a                      # iOS·기본
-//   /tmp/render-icon assets/images/android-icon-background.png 512 none 1a1a1a ffe14a
-//   /tmp/render-icon assets/images/android-icon-foreground.png 512 quote transparent ffe14a 0.66   # 적응형 안전 영역
+//   /tmp/render-icon assets/images/icon.png 1024 quote 1a1a1a white                       # iOS·기본
+//   /tmp/render-icon assets/images/android-icon-background.png 512 none 1a1a1a white
+//   /tmp/render-icon assets/images/android-icon-foreground.png 512 quote transparent white 0.66   # 적응형 안전 영역
 //   /tmp/render-icon assets/images/android-icon-monochrome.png 432 quote transparent black 0.66
 //   /tmp/render-icon assets/images/splash-icon.png 456 quote transparent black
 //   /tmp/render-icon assets/images/splash-icon-dark.png 456 quote transparent white
