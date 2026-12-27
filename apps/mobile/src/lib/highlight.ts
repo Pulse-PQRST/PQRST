@@ -33,7 +33,8 @@ export function highlightParts(sentence: string, expressions: (string | null | u
     let end = ranges[i][1];
     for (i++; i < ranges.length && ranges[i][0] <= end; i++) end = Math.max(end, ranges[i][1]);
     if (start > at) out.push({ text: sentence.slice(at, start), mark: false });
-    out.push({ text: sentence.slice(start, end), mark: true });
+    // 줄바꿈까지 칠하면 형광이 줄 끝까지 번진다
+    for (const text of sentence.slice(start, end).split(/([\r\n]+)/)) if (text) out.push({ text, mark: !/^[\r\n]/.test(text) });
     at = end;
   }
   if (at < sentence.length) out.push({ text: sentence.slice(at), mark: false });

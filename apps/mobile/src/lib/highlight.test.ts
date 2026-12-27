@@ -55,3 +55,13 @@ test('형광 조각은 줄이 바뀔 수 있는 곳마다 나누고, 이어 붙�
   assert.deepEqual(lineUnits(''), []);
   for (const x of ['Tシャツ を着る', '¿Me pasas  la papa?']) assert.equal(lineUnits(x).join(''), x);
 });
+
+test('줄이 바뀐 표현도 칠하되 줄바꿈은 칠하지 않는다', () => {
+  assert.deepEqual(highlightParts('decided to put\noff the vote', ['put off']), [
+    { text: 'decided to ', mark: false },
+    { text: 'put', mark: true },
+    { text: '\n', mark: false },
+    { text: 'off', mark: true },
+    { text: ' the vote', mark: false },
+  ]);
+});
