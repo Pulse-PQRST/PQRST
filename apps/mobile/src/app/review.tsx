@@ -56,9 +56,11 @@ export default function Review() {
         title={t.review.title}
         onBack={() => router.back()}
         right={
-          <T v="meta" style={{ paddingHorizontal: 12, fontSize: 14 }}>
-            {list.length || ''}
-          </T>
+          list.length > 0 && (
+            <T v="meta" style={{ paddingHorizontal: 12, fontSize: 14 }}>
+              {list.length}
+            </T>
+          )
         }
       />
       <ScrollView

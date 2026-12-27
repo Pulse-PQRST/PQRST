@@ -165,9 +165,20 @@ export default function EditExpression() {
   const first = data.senses[0];
   const lastOne = count <= 1;
   return (
-    <Page top={top}>
-      {error && <ErrorText>{error}</ErrorText>}
-      {repeated !== null && <ErrorText>{t.expression.addSense.exists(repeated)}</ErrorText>}
+    <Page
+      top={
+        // 아래로 내려가 고치는 중에도 보이게 상단 바에 붙인다
+        <>
+          {top}
+          {(error || repeated !== null) && (
+            <View style={{ paddingHorizontal: 20, paddingVertical: 12, gap: 4 }}>
+              {error && <ErrorText>{error}</ErrorText>}
+              {repeated !== null && <ErrorText>{t.expression.addSense.exists(repeated)}</ErrorText>}
+            </View>
+          )}
+        </>
+      }
+    >
       <Field label={t.expression.edit.baseForm} locked>
         <Input value={data.base_form ?? data.text} editable={false} />
       </Field>

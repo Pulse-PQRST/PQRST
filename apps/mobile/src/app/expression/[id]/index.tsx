@@ -87,6 +87,7 @@ export default function ExpressionScreen() {
     });
     if (!ok) return;
     setDeleting(true);
+    setError(null);
     try {
       await deleteExpression(data.id);
       close();
@@ -98,7 +99,15 @@ export default function ExpressionScreen() {
 
   return (
     <>
-      <Page top={top} footer={<Button title={t.common.delete} kind="ghost" loading={deleting} onPress={remove} />}>
+      <Page
+        top={top}
+        footer={
+          <>
+            {error && <ErrorText>{error}</ErrorText>}
+            <Button title={t.common.delete} kind="ghost" loading={deleting} onPress={remove} />
+          </>
+        }
+      >
         <Card tone="strong" style={{ gap: 12 }}>
           <View style={{ gap: 4 }}>
             <BigWord size={28} maxScale={1.5} inset={37}>
@@ -131,7 +140,6 @@ export default function ExpressionScreen() {
           <Stat value={dueLabel(dues[0] ?? null) ?? '—'} label={t.expression.detail.nextReview} />
           <Stat value={shortDate(data.created_at)} label={t.expression.detail.savedDate} />
         </Card>
-        {error && <ErrorText>{error}</ErrorText>}
       </Page>
       <TagPicker
         visible={tagging}
