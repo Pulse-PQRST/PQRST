@@ -5,6 +5,7 @@ import { cleanGrammar, LEVELS } from "./prompts/common.ts";
 import { cleanTags } from "./prompts/common.ts";
 import * as p from "./prompts/define_v3.ts";
 import { HttpError } from "./http.ts";
+import { hasHangul } from "./text.ts";
 
 export interface DefineRequest {
   expression: string;
@@ -37,6 +38,8 @@ export async function define(
   /** 사용자가 적은 뜻. 있으면 이 뜻의 읽기·문법·난이도를 채운다 */
   known: string | null = null,
 ): Promise<DefineResult> {
+  // 한국어나 이모지는 학습할 외국어 표현이 아니다. 모델은 가끔 뜻을 지어 준다 (24/7 같은 숫자는 된다)
+  if (hasHangul(req.expression) || !/[\p{L}\p{N}]/u.test(req.expression)) throw new HttpError(422, "no_meaning");
   const input: p.DefineInput = {
     targetLang: req.lang,
     nativeLang: ctx.nativeLang,

@@ -239,7 +239,7 @@ export function definiteArticle(lang: string, article: string, word: string): st
     if (/^(?:l'|le|la|une?)(?:\/(?:le|la|une?))*$/i.test(a) && elidesBefore(w)) return "l'";
     if (/^h/.test(w)) return a;
   }
-  if (lang === "es" && ES_STRESSED_A.test(w) && /^(?:una?|la)$/i.test(a)) return "el";
+  if (lang === "es" && ES_STRESSED_A.test(w)) return "el"; // el agua. 모델은 la나 el/la도 준다
   return a.split("/").map((x) => to[x.toLowerCase()] ?? x).join("/");
 }
 

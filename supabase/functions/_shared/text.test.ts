@@ -278,6 +278,7 @@ Deno.test("definiteArticle: one article style on the card, never a wrong elision
   is("es", "una", "mesa", "la");
   is("es", "un", "agua", "el");
   is("es", "la", "agua", "el");
+  is("es", "el/la", "agua", "el");
   is("es", "el/la", "turista", "el/la");
   is("en", "a", "table", "a");
 });
