@@ -122,6 +122,7 @@ export default function ShareScreen() {
     const chars = p?.kind === 'text' ? charCount(shared.text) : null;
     logEvent('share_opened', { kind: p?.kind ?? 'none', via: p?.via ?? null, chars });
     if (shared.over) logEvent('share_over_limit', { chars });
+    if (p?.kind === 'error') logEvent('share_failed', { code: p.code, status: 0, platform_share: 'android' });
     if (phase.kind !== 'sending') return;
     if (p?.kind === 'image') sendImage(p.uri);
     else if (shared.text) sendText(shared.text);
