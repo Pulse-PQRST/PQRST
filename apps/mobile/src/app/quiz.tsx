@@ -45,7 +45,8 @@ export default function Quiz() {
     <TopBar
       title={mode === 'extra' ? t.quiz.extraTitle : t.quiz.title}
       onBack={leave}
-      right={set ? { label: t.quiz.skip, onPress: () => settled() && next(), disabled: locked } : undefined}
+      // 답을 낸 뒤에는 숨긴다. 흐리게만 두면 눌러도 되는 것처럼 보인다
+      right={set && !locked ? { label: t.quiz.skip, onPress: () => settled() && next() } : undefined}
     />
   );
 

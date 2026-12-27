@@ -420,6 +420,8 @@ Deno.test("작문 채점은 표현을 찾아 옮겨 쓴 다음에 썼는지 답�
     answer: "",
   };
   assertEquals(composeSchema({ translation: null }).required.slice(0, 2), ["found", "uses_expression"]);
+  // 고친 문장이 설명보다 먼저여야 이유가 고친 것과 맞는다
+  assertEquals(composeSchema({ translation: null }).required.slice(-2), ["corrected", "feedback"]);
   const system = buildSystem(q);
   assert(system.indexOf('"found"') < system.indexOf('"uses_expression"'));
   // 번역을 보여 준 문제는 그 뜻이 되어야 해서 상황 안내를 넣지 않는다
