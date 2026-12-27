@@ -1,13 +1,29 @@
 import { strictEqual } from 'node:assert';
 import { test } from 'node:test';
 
-import { shownDue } from './dates.ts';
+import { relativeTime, shownDue } from './dates.ts';
 
-test('a card reviewed today comes back tomorrow at the earliest', () => {
-  const now = new Date(2026, 11, 27, 15);
-  const at = (d: number, h: number) => new Date(2026, 11, d, h).toISOString();
-  strictEqual(shownDue(at(27, 16), at(27, 15), now), at(28, 0)); // 학습 단계 10분 뒤
-  strictEqual(shownDue(at(30, 9), at(27, 15), now), at(30, 9));
-  strictEqual(shownDue(at(27, 9), at(26, 15), now), at(27, 9)); // 오늘 아직 안 풂
-  strictEqual(shownDue(at(27, 9), null, now), at(27, 9)); // 새 카드
+const now = new Date(2026, 11, 27, 15);
+const at = (d: number, h: number, m = 0) => new Date(2026, 11, d, h, m).toISOString();
+const log = (rating: number, judged_by: string, mode = 'today') => ({ rating, judged_by, quiz_sessions: { mode } });
+
+test('a card finished today comes back tomorrow at the earliest', () => {
+  strictEqual(shownDue(at(27, 16), [log(3, 'self')], now), at(28, 0)); // 학습 단계 10분 뒤
+  strictEqual(shownDue(at(30, 9), [log(3, 'self')], now), at(30, 9));
+  strictEqual(shownDue(at(27, 16), [log(1, 'rule')], now), at(28, 0)); // 틀린 빈칸도 끝낸 것
+  strictEqual(shownDue(at(27, 16), [log(1, 'self'), log(3, 'self')], now), at(28, 0)); // 다시 → 쉬움
+  strictEqual(shownDue(at(27, 9), [], now), at(27, 9)); // 오늘 아직 안 풂
+});
+
+test("'오늘 다시'만 누른 카드는 오늘 또 나온다. 추가 학습에서 눌렀으면 내일", () => {
+  strictEqual(shownDue(at(27, 15, 1), [log(1, 'self')], now), at(27, 15, 1));
+  strictEqual(shownDue(at(27, 15, 1), [log(1, 'self', 'extra')], now), at(28, 0));
+  strictEqual(shownDue(at(27, 15, 1), [log(1, 'self'), log(1, 'self', 'extra')], now), at(27, 15, 1));
+});
+
+test('지난 시각은 내림한다', () => {
+  const ago = (min: number) => relativeTime(new Date(now.getTime() - min * 60000).toISOString(), now.getTime());
+  strictEqual(ago(0.9), '방금 전');
+  strictEqual(ago(90), '1시간 전');
+  strictEqual(ago(36 * 60), '1일 전');
 });

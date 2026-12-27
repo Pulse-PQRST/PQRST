@@ -2,6 +2,9 @@
 import { cutsKanji } from './cloze.ts';
 import { isWordChar, splitSentences } from './sentences.ts';
 
+/** 대소문자와 아포스트로피 모양을 무시하고 찾을 때. iPhone 키보드는 둥근 ’를 넣고, 저장할 때는 곧은 '로 맞춘다 */
+export const fold = (x: string) => x.replace(/[’‘]/g, "'").toLowerCase();
+
 /** 직접 입력한 표현이 나온 문장 하나. AI가 고른 문장(번역이 있다)을 먼저 보고, 없으면 원문에서. 낱말로 나온 문장이 먼저다 */
 export function sentenceWith(expression: string, contexts: (string | null)[], raw: string | null): string | null {
   const x = expression.trim();
@@ -19,7 +22,6 @@ export function sentenceWith(expression: string, contexts: (string | null)[], ra
  *   일본어 한자는 다른 한자에 붙지 않은 자리를 먼저 찾는다 (日本でこの本を의 本). 서버 _shared/text.ts의 빈칸 만들기는 다른 낱말 안을 세지 않는다
  */
 export function findExpression(sentence: string, expression: string): number {
-  const fold = (x: string) => x.replace(/’/g, "'").toLowerCase();
   const s = fold(sentence);
   const e = fold(expression);
   if (!e) return -1;

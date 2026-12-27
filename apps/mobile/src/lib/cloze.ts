@@ -45,9 +45,22 @@ function occurrences(sentence: string, needle: string): Range[] {
 
 /**
  * 플래시카드 앞면에서 읽기를 가릴 자리 = 문제 단어.
- * 활용형이라 그대로 없으면(食べる → 食べた) 마지막 한자까지의 줄기(食)로 찾는다
+ * 활용형이라 그대로 없으면(食べる → 食べた) 마지막 한자까지의 줄기(食)로 찾는다.
+ * あまり…ない처럼 떨어진 문형은 조각을 차례로. 한 조각이라도 없으면 찾지 못한 것이다
  */
 export function targetRanges(sentence: string, expression: string): Range[] {
+  const pieces = expression.split(/…|\.{3}/).map((x) => x.trim()).filter(Boolean);
+  if (pieces.length > 1) {
+    const out: Range[] = [];
+    let from = 0;
+    for (const piece of pieces) {
+      const hit = occurrences(sentence, piece).find(([a]) => a >= from);
+      if (!hit) return [];
+      out.push(hit);
+      from = hit[1];
+    }
+    return out;
+  }
   const exact = occurrences(sentence, expression);
   if (exact.length) return exact;
   const chars = [...expression];

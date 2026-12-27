@@ -10,7 +10,18 @@ import { shortDate } from '@/lib/dates';
 import { type ConfirmItem, fetchContexts } from '@/lib/review';
 
 /** onBack: Android 뒤로 버튼. 없으면 [확인]과 같다 */
-export function DuplicateDialog({ items, onOk, onBack = onOk }: { items: ConfirmItem[]; onOk: () => void; onBack?: () => void }) {
+export function DuplicateDialog({
+  items,
+  captureId,
+  onOk,
+  onBack = onOk,
+}: {
+  items: ConfirmItem[];
+  /** 방금 저장한 글. 지난 문맥에서 뺀다 */
+  captureId: string;
+  onOk: () => void;
+  onBack?: () => void;
+}) {
   const c = useColors();
   const dup = items.filter((i) => i.outcome !== 'new');
   const resaved = dup.some((i) => i.outcome === 'resaved');
@@ -21,9 +32,9 @@ export function DuplicateDialog({ items, onOk, onBack = onOk }: { items: Confirm
   useEffect(() => {
     if (open && firstId)
       fetchContexts(firstId)
-        .then((r) => setRows(r.slice(1, 4))) // 방금 저장한 문맥은 빼고 지난 것만
+        .then((r) => setRows(r.filter((x) => x.capture_id !== captureId).slice(0, 3)))
         .catch(() => setRows([]));
-  }, [open, firstId]);
+  }, [open, firstId, captureId]);
 
   return (
     <Dialog visible onClose={onBack}>

@@ -9,6 +9,7 @@ import { Button, Chip, ErrorText, LoadingBlock, Page, T, TopBar, useToast } from
 import { t } from '@/i18n';
 import { addDeck, DECK_SIZE, fetchTopicDecks, type Topic, type TopicDeck, TOPICS } from '@/lib/decks';
 import { errorMessage } from '@/lib/errors';
+import { resyncNotifications } from '@/lib/notifications';
 import { useProfile } from '@/lib/profile';
 import { languageOf, LEVELS } from '@/lib/languages';
 import { useReconnected } from '@/lib/use-connection';
@@ -75,6 +76,7 @@ export default function Decks() {
     setError(null);
     try {
       toast.show(t.decks.addedToast(await addDeck(lang, level, topics, true)));
+      resyncNotifications();
       await load();
     } catch (e) {
       setError(errorMessage(e));

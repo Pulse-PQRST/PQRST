@@ -15,6 +15,11 @@ button:disabled { opacity: 0.5; cursor: default; }
 .error { color: #dc2626; }
 .warning { color: #dc2626; border: 1px solid #dc2626; border-radius: 6px; padding: 12px; overflow-wrap: anywhere; }
 #who, #target { overflow-wrap: anywhere; }
+/* 어두운 바탕에서도 읽히게 (명암비 4.5 이상) */
+@media (prefers-color-scheme: dark) {
+  .error, .warning { color: #f98080; }
+  .warning { border-color: #f98080; }
+}
 /* 개인정보처리방침 (privacy.html) */
 .doc { max-width: 720px; line-height: 1.6; }
 .doc h2 { font-size: 18px; margin: 32px 0 8px; }

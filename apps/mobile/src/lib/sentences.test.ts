@@ -102,3 +102,19 @@ test('mm is a unit, not an abbreviation; MM. is', () => {
   assert.deepEqual(splitSentences('The gap is 5 mm. Next we cut it.'), ['The gap is 5 mm.', 'Next we cut it.']);
   assert.equal(splitSentences('Voici MM. Roy et Blanc.').length, 1);
 });
+
+test('titles, months, figures, companies and era marks do not end a sentence', () => {
+  for (const x of [
+    'We climbed Mt. Fuji last summer.',
+    'Gov. Newsom signed it on Jan. 5 in public.',
+    'See Fig. 3 and Chap. 4 first.',
+    'Smith et al. Proposed a new model.',
+    'Apple Inc. Shares fell.',
+    'Vive en EE. UU. Desde 2010.',
+    'Murió en el 44 a. C. en Roma.',
+  ])
+    assert.deepEqual(splitSentences(x), [x]);
+  // 숫자 앞이 아닌 달, 소문자 mt는 약자가 아니다
+  assert.deepEqual(splitSentences('It ends in Dec. Then we rest.'), ['It ends in Dec.', 'Then we rest.']);
+  assert.deepEqual(splitSentences('I need a rep. He said no.'), ['I need a rep.', 'He said no.']);
+});

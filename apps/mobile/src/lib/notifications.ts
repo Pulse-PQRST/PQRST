@@ -3,7 +3,7 @@
 //   시각은 최근 14일 학습 시작 시각으로 앱이 계산한다 (notify-plan.ts, 순수 함수)
 //   8-1 일반: "○○, 기억나시나요? 지금 복습하러 가기" (앞으로 7일, 회차마다 다른 표현)
 //   Streak: 21:00 · 22:30 · 23:30 (Streak 3일 이상, 오늘 목표를 아직 못 채웠을 때)
-//   앱이 열릴 때·앞으로 올 때·프로필(streak·마지막 학습일·설정)이 바뀔 때 전부 지우고 다시 예약한다.
+//   앱이 열릴 때·앞으로 올 때·표현을 저장할 때·프로필(streak·마지막 학습일·설정)이 바뀔 때 전부 지우고 다시 예약한다.
 //   → 오늘 목표를 채우면(퀴즈 완료 → 프로필 새로고침) 남은 오늘 알림은 바로 사라짐
 //   시간은 벽시계 시간이라 나라를 옮겨도 다음에 앱을 열 때 그 나라 시계로 다시 예약됨 (위치 권한 불필요)
 import * as Notifications from 'expo-notifications';
@@ -17,9 +17,15 @@ import { fetchTodayStatus } from './quiz';
 import { localDate } from './dates';
 import { supabase } from './supabase';
 
+/** 퀴즈를 푸는 중인지 (use-quiz-set). 그때는 "지금 복습하기" 배너를 띄우지 않고 알림 센터에만 둔다 */
+let solving = false;
+export function setSolving(on: boolean) {
+  solving = on;
+}
+
 Notifications.setNotificationHandler({
   handleNotification: async () => ({
-    shouldShowBanner: true,
+    shouldShowBanner: !solving,
     shouldShowList: true,
     shouldPlaySound: false,
     shouldSetBadge: false,
@@ -148,6 +154,10 @@ export async function requestPermission(): Promise<boolean> {
   return r.granted;
 }
 
+let resync: (() => void) | null = null;
+/** 표현이 새로 생기면 부른다. 하나도 없던 사람은 앱을 열 때 예약한 알림이 없다 */
+export const resyncNotifications = () => resync?.();
+
 /** 온보딩 뒤 루트에서 한 번 — 프로필이 바뀌거나 앱이 앞으로 오면 다시 예약 */
 export function useNotificationSync() {
   const { profile } = useProfile();
@@ -174,7 +184,11 @@ export function useNotificationSync() {
         .catch((e) => console.warn('notifications', e));
     };
     run();
+    resync = run;
     const sub = AppState.addEventListener('change', (s) => s === 'active' && run());
-    return () => sub.remove();
+    return () => {
+      sub.remove();
+      if (resync === run) resync = null;
+    };
   }, [key]);
 }

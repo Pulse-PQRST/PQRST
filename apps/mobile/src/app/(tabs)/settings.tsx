@@ -19,7 +19,7 @@ import { LanguagesSheet } from '@/components/settings/LanguagesSheet';
 import { LevelSheet } from '@/components/settings/LevelSheet';
 import { QuizSizeSlider } from '@/components/StepSlider';
 import { TagManager } from '@/components/Tags';
-import { Button, Icon, ListItem, Radio, Sheet, T, Toggle, TopBar, useColors, useToast } from '@/components/ui';
+import { Button, Icon, ListItem, Radio, Sheet, T, Toggle, TopBar, useColors, useTabToastInset, useToast } from '@/components/ui';
 import { t } from '@/i18n';
 import { ask } from '@/lib/ask';
 import { type ConnectedApp, fetchConnectedApps } from '@/lib/connected-apps';
@@ -44,6 +44,7 @@ function levelText(l: UserLanguage): string {
 
 export default function Settings() {
   const c = useColors();
+  useTabToastInset();
   const session = useSession();
   const { profile, languages, update } = useProfile();
   const saveSetting = useSaveSetting();
@@ -104,7 +105,9 @@ export default function Settings() {
       const granted = perm.granted || (perm.canAskAgain && (await requestPermission()));
       if (!granted) {
         const n = t.settings.notifications;
-        if (await ask(n.permissionTitle, n.permissionBody, n.openSettings, { cancel: t.common.close })) Linking.openSettings();
+        if (!(await ask(n.permissionTitle, n.permissionBody, n.openSettings, { cancel: t.common.close }))) return;
+        // 켠 것으로 먼저 저장한다. 설정 앱에서 허용하고 돌아오면 바로 예약되고, 허용하지 않으면 '기기 알림 꺼짐'으로 보인다
+        if (await saveNs({ enabled: true })) Linking.openSettings();
         return;
       }
     }

@@ -147,7 +147,16 @@ export function AutoSaveStep({ on, onChange }: { on: boolean; onChange: (on: boo
   );
 }
 
-export function NotifyStep({ dailyCount, onDailyCount }: { dailyCount: number; onDailyCount: (n: number) => void }) {
+export function NotifyStep({
+  lang,
+  dailyCount,
+  onDailyCount,
+}: {
+  /** 첫 학습 언어. 알림 예시의 표현을 고른다 */
+  lang: string | undefined;
+  dailyCount: number;
+  onDailyCount: (n: number) => void;
+}) {
   return (
     <>
       <Heading title={t.onboarding.notify.title} sub={t.onboarding.notify.sub} />
@@ -155,7 +164,7 @@ export function NotifyStep({ dailyCount, onDailyCount }: { dailyCount: number; o
         <T v="item">{t.onboarding.notify.dailyCount}</T>
         <DailyCountSlider value={dailyCount} onCommit={onDailyCount} />
       </View>
-      <NotificationPreview />
+      <NotificationPreview lang={lang} />
       <T v="caption">{t.onboarding.notify.quietHours}</T>
     </>
   );
@@ -175,8 +184,10 @@ function Choice({ selected, title, sub, onPress }: { selected: boolean; title: s
   );
 }
 
+const PREVIEW_WORDS: Record<string, string> = { en: 'catch up', es: 'papel', fr: 'papier', ja: '約束', zh: '机会' };
+
 /** 알림 예시 (F8 8-1 모양 그대로) */
-function NotificationPreview() {
+function NotificationPreview({ lang }: { lang: string | undefined }) {
   const c = useColors();
   return (
     <View style={[styles.preview, { backgroundColor: c.fill }]}>
@@ -184,7 +195,7 @@ function NotificationPreview() {
         <View style={[styles.appIcon, { backgroundColor: c.inverse }]} />
         <View style={{ flex: 1, gap: 2 }}>
           <T v="text" style={{ fontWeight: '700' }}>
-            {t.notify.expressionTitle('papel')}
+            {t.notify.expressionTitle(PREVIEW_WORDS[lang ?? 'en'] ?? PREVIEW_WORDS.en)}
           </T>
           <T v="sub">{t.notify.expressionBody}</T>
         </View>

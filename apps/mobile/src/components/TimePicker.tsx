@@ -58,10 +58,15 @@ function Wheel({ values, value, onChange, label }: { values: number[]; value: nu
 }
 
 /** 시간 하나 — 시간 칩을 누르면 아래로 시·분 휠이 펼쳐짐 (iOS 시간 휠과 같은 동작) */
-export function TimePicker({ value, onChange }: { value: string; onChange: (hhmm: string) => void }) {
+export function TimePicker({ value, onChange }: { value: string; onChange: (hhmm: string) => Promise<boolean> | void }) {
   const c = useColors();
   const [open, setOpen] = useState(false);
   const [h, m] = value.split(':').map(Number);
+  // 저장하지 못하면 휠을 새로 그려 전 시각으로 되돌린다
+  const [version, setVersion] = useState(0);
+  const pick = async (hhmm: string) => {
+    if ((await onChange(hhmm)) === false) setVersion((v) => v + 1);
+  };
   return (
     <View style={{ alignItems: 'flex-end', gap: 8 }}>
       <Pressable
@@ -76,14 +81,14 @@ export function TimePicker({ value, onChange }: { value: string; onChange: (hhmm
         </T>
       </Pressable>
       {open && (
-        <View style={styles.wheels}>
-          <Wheel label={t.time.hour} values={HOURS} value={h || 0} onChange={(x) => onChange(`${pad(x)}:${pad(m || 0)}`)} />
+        <View key={version} style={styles.wheels}>
+          <Wheel label={t.time.hour} values={HOURS} value={h || 0} onChange={(x) => pick(`${pad(x)}:${pad(m || 0)}`)} />
           <T v="item">:</T>
           <Wheel
             label={t.time.minute}
             values={MINUTES}
             value={Math.round((m || 0) / 5) * 5 % 60}
-            onChange={(x) => onChange(`${pad(h || 0)}:${pad(x)}`)}
+            onChange={(x) => pick(`${pad(h || 0)}:${pad(x)}`)}
           />
         </View>
       )}

@@ -220,6 +220,7 @@ export default function ShareSheet(props: ShareProps) {
                 {t.share.pickTitle}
               </Text>
               <Text maxFontSizeMultiplier={1.3} style={[styles.counter, { color: c.text }]} accessibilityLiveRegion="polite">
+                {pick.over ? t.common.over(pick.count - TEXT_MAX_CHARS) : ''}
                 {t.share.ios.picked(pick.count, TEXT_MAX_CHARS)}
               </Text>
             </View>
@@ -317,6 +318,7 @@ export default function ShareSheet(props: ShareProps) {
               style={[styles.button, { backgroundColor: c.inverse }]}
               // 앱이 열리면 확장은 스스로 닫힌다. 열리지 않는 iOS 버전도 있어서 안내 문구를 같이 둔다
               onPress={() => openHostApp('?from=share')}
+              accessibilityRole="button"
             >
               <Text maxFontSizeMultiplier={1.3} style={[styles.buttonText, { color: c.inverseText }]}>
                 {t.share.ios.openApp}
@@ -330,7 +332,7 @@ export default function ShareSheet(props: ShareProps) {
             <Text lineBreakStrategyIOS="hangul-word" maxFontSizeMultiplier={1.3} style={[styles.title, { color: c.text }]}>
               {phase.message}
             </Text>
-            <Pressable style={[styles.button, { backgroundColor: c.inverse }]} onPress={phase.retry}>
+            <Pressable style={[styles.button, { backgroundColor: c.inverse }]} onPress={phase.retry} accessibilityRole="button">
               <Text maxFontSizeMultiplier={1.3} style={[styles.buttonText, { color: c.inverseText }]}>
                 {t.common.resend}
               </Text>

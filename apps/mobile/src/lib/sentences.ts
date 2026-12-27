@@ -24,9 +24,14 @@ const PAIRS: Record<string, string> = {
 const CLOSERS = new Set([...Object.values(PAIRS), "'", '’']);
 const OPENERS = new Set([...Object.keys(PAIRS), '"']);
 // 뒤에 점이 와도 문장이 안 끝나는 약자 (영어·스페인어·프랑스어, 소문자로 비교). 프랑스어 M.은 이니셜 규칙으로 걸린다
-const ABBREVIATIONS = new Set(['mr', 'mrs', 'ms', 'dr', 'prof', 'jr', 'sr', 'st', 'vs', 'approx', 'sra', 'srta', 'dra', 'ud', 'uds', 'lic', 'ing', 'pág', 'mme', 'mmes', 'mlle', 'mlles', 'av', 'apr']);
-// 숫자 앞에서만 약자 (No. 5 · p. 12 · vol. 3) — "No. I refuse."는 끊는다
-const NUMBER_ABBREVIATIONS = new Set(['no', 'nº', 'p', 'pp', 'vol']);
+const ABBREVIATIONS = new Set(['mr', 'mrs', 'ms', 'dr', 'prof', 'jr', 'sr', 'st', 'vs', 'approx', 'sra', 'srta', 'dra', 'ud', 'uds', 'lic', 'ing', 'pág', 'mme', 'mmes', 'mlle', 'mlles', 'av', 'apr', 'al', 'inc', 'ltd', 'corp', 'ee', 'uu']);
+// 첫 글자가 대문자일 때만 약자 (Mt. Fuji · Gov. Newsom). 소문자는 다른 낱말일 수 있다
+const TITLES = new Set(['Mt', 'Ft', 'Gov', 'Gen', 'Sen', 'Rep', 'Col', 'Capt', 'Lt', 'Sgt', 'Rev', 'Hon']);
+// 숫자 앞에서만 약자 (No. 5 · p. 12 · Fig. 3 · Jan. 5) — "No. I refuse."는 끊는다
+const NUMBER_ABBREVIATIONS = new Set([
+  'no', 'nº', 'núm', 'p', 'pp', 'vol', 'fig', 'chap', 'ch', 'art', 'sec', 'ed',
+  'jan', 'feb', 'mar', 'jun', 'jul', 'aug', 'sep', 'sept', 'oct', 'nov', 'dec',
+]);
 
 const isSpace = (ch: string | undefined) => ch !== undefined && /\s/.test(ch);
 const isLower = (ch: string | undefined) => ch !== undefined && ch !== ch.toUpperCase() && ch === ch.toLowerCase();
@@ -49,7 +54,9 @@ function abbreviationContinues(buf: string, after: string): boolean {
   if (/^[^.](\.[^.])+$/.test(word) && letters.every((ch) => ch === '.' || !isDigit(ch))) return true;
   const lower = word.toLowerCase();
   // 프랑스어 MM. (Messieurs) — 소문자 mm은 밀리미터
-  if (ABBREVIATIONS.has(lower) || word === 'MM') return true;
+  if (ABBREVIATIONS.has(lower) || TITLES.has(word) || word === 'MM') return true;
+  // 스페인어 a. C. · d. C. (기원전·후)
+  if ((word === 'a' || word === 'd') && after === 'C') return true;
   if (NUMBER_ABBREVIATIONS.has(lower) && isDigit(after)) return true;
   // 목록 번호 "1." — 문장 맨 앞에 숫자만 있으면 뒤 문장에 붙인다
   if (letters.every(isDigit) && buf.trim() === `${word}.`) return true;

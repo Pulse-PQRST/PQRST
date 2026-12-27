@@ -53,3 +53,10 @@ test('flashcard front: target marked without its reading, punctuation after it n
   ]);
   assert.equal(rubyUnits(parts, { mark: range })[2].reading, 'た');
 });
+
+test('떨어진 문형은 조각마다 찾는다. 요미가나를 켜도 끈 것과 같은 자리', () => {
+  const s = 'あまり好きじゃない。';
+  assert.deepEqual(targetRanges(s, 'あまり…ない'), [[0, 3], [7, 9]]);
+  assert.deepEqual(targetRanges('決して忘れない。', '決して…ない'), [[0, 3], [5, 7]]);
+  assert.deepEqual(targetRanges('あまり好きだ。', 'あまり…ない'), []);
+});

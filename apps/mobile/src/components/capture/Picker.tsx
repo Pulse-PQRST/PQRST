@@ -118,11 +118,11 @@ export function Picker({ capture, top, onClose }: { capture: Capture; top: React
       <ManualSheet
         visible={manualOpen}
         onClose={() => setManualOpen(false)}
-        hidden={drafts.filter((d) => !visible.includes(d))}
+        drafts={drafts}
         sentenceOf={sentenceOf}
         source={capture.raw_text}
         lang={capture.lang}
-        onReveal={(key) => {
+        onPick={(key) => {
           setRevealed((r) => [...r, key]);
           patch(key, (d) => setChecked(d, true));
           setManualOpen(false);
@@ -162,7 +162,7 @@ export function Picker({ capture, top, onClose }: { capture: Capture; top: React
         }}
       />
 
-      {result && <DuplicateDialog items={result} onOk={() => onClose({ saved: result.length })} />}
+      {result && <DuplicateDialog items={result} captureId={capture.id} onOk={() => onClose({ saved: result.length })} />}
     </>
   );
 }

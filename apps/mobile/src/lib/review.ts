@@ -197,13 +197,14 @@ export async function confirm(captureId: string, items: Selection[]): Promise<Co
 export async function fetchContexts(expressionId: string) {
   const { data, error } = await supabase
     .from('contexts')
-    .select('id, sentence, translation, source, source_app, saved_at, senses!inner(meaning, expression_id)')
+    .select('id, capture_id, sentence, translation, source, source_app, saved_at, senses!inner(meaning, expression_id)')
     .eq('senses.expression_id', expressionId)
     .order('saved_at', { ascending: false })
     .limit(20);
   if (error) throw error;
   return data as unknown as {
     id: string;
+    capture_id: string | null;
     sentence: string | null;
     translation: string | null;
     source: string;

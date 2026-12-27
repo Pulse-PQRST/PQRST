@@ -5,7 +5,7 @@
 import * as Haptics from 'expo-haptics';
 import { useEffect, useState } from 'react';
 import { Platform, StyleSheet, View } from 'react-native';
-import { GestureDetector, GestureHandlerRootView, usePanGesture } from 'react-native-gesture-handler';
+import { GestureDetector, GestureHandlerRootView, useCompetingGestures, usePanGesture, useTapGesture } from 'react-native-gesture-handler';
 import { useSharedValue } from 'react-native-reanimated';
 import { scheduleOnRN } from 'react-native-worklets';
 
@@ -83,9 +83,17 @@ export function StepSlider({
       scheduleOnRN(onLive, v);
     }
   };
-  // 손잡이·막대 어디를 잡아도: 누른 곳으로 옮기고, 끄는 동안 따라감
+  // 옆으로 끌면 따라가고, 톡 누르면 누른 곳으로. 위아래로 움직이면 화면이 스크롤되게 놓아준다 (값이 바뀌지 않는다)
+  const tap = useTapGesture({
+    onActivate: (e) => {
+      'worklet';
+      follow(e.x);
+      scheduleOnRN(onRelease, current.get());
+    },
+  });
   const pan = usePanGesture({
-    minDistance: 0,
+    activeOffsetX: [-5, 5],
+    failOffsetY: [-10, 10],
     onActivate: (e) => {
       'worklet';
       follow(e.x);
@@ -99,6 +107,8 @@ export function StepSlider({
       scheduleOnRN(onRelease, current.get());
     },
   });
+
+  const gesture = useCompetingGestures(pan, tap);
 
   const stepBy = (d: number) => {
     const v = Math.min(max, Math.max(min, live + d * step));
@@ -114,7 +124,7 @@ export function StepSlider({
   return (
     <GestureHandlerRootView style={{ flex: 0, gap: 4, marginTop: 8 }}>
       <View style={styles.row}>
-        <GestureDetector gesture={pan}>
+        <GestureDetector gesture={gesture}>
           <View
             style={styles.track}
             onLayout={(e) => {
