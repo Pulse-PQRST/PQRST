@@ -13,7 +13,7 @@ import { genderLabel } from '@/lib/grammar';
 import { useSaveSetting } from '@/lib/prefs';
 import { useProfile } from '@/lib/profile';
 import type { Capture } from '@/lib/review';
-import { sentenceWith } from '@/lib/text-match';
+import { sentenceWith, shownReading } from '@/lib/text-match';
 import { tagLabel, tagRef } from '@/lib/tags';
 
 import { mainSense, setChecked } from './check';
@@ -89,6 +89,7 @@ export function Picker({ capture, top, onClose }: { capture: Capture; top: React
                 onPress={async () => setHideError(await saveSetting('hide_easy', !hideEasy))}
                 hitSlop={12}
                 accessibilityRole="switch"
+                accessibilityLabel={t.capture.picker.hideEasyLabel}
                 accessibilityState={{ checked: hideEasy }}
               >
                 <T v="meta" style={{ color: c.text }}>
@@ -189,7 +190,7 @@ function CandidateRow({
   const g = genderLabel(main?.grammar, true);
   const gender = g ? `(${g})` : '';
   const subParts = [
-    main?.reading ?? null,
+    shownReading(main?.reading, d.expression),
     pos ? `${pos}${gender}` : null,
     main ? `${multi ? `${(main.index ?? 0) + 1}. ` : ''}${main.meaning}` : null,
   ]

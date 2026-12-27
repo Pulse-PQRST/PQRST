@@ -165,7 +165,7 @@ export default function ShareSheet(props: ShareProps) {
         <View style={styles.header}>
           <Pressable onPress={cancel} hitSlop={12} accessibilityRole="button" style={{ minWidth: 48 }}>
             <Text maxFontSizeMultiplier={1.3} style={[styles.headerButton, { color: c.sub }]}>
-              {t.common.cancel}
+              {phase.kind === 'sent' ? t.common.close : t.common.cancel}
             </Text>
           </Pressable>
           <View style={styles.logo}>

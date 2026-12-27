@@ -398,6 +398,7 @@ export function Button({
   loading,
   settle,
   style,
+  label,
 }: {
   title: string;
   onPress: () => void;
@@ -408,6 +409,8 @@ export function Button({
   /** 다른 버튼이 있던 자리에 나타나는 버튼. 나온 직후의 누름을 무시한다 */
   settle?: boolean;
   style?: ViewStyle;
+  /** 화면 읽기가 읽을 이름. 제목에 ● 같은 기호가 있을 때만 */
+  label?: string;
 }) {
   const c = useColors();
   const settled = useSettled();
@@ -417,6 +420,7 @@ export function Button({
   return (
     <Pressable
       accessibilityRole="button"
+      accessibilityLabel={label}
       accessibilityState={{ disabled: !!disabled }}
       disabled={disabled || loading}
       onPress={() => (!settle || settled()) && onPress()}

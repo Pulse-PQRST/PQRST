@@ -19,6 +19,8 @@ export const capture = {
     pickPrompt: '저장할 표현을 골라 주세요',
     /** 쉬운 단어 가리기 켜기/끄기 — '쉬운 단어 가리기 ●' */
     hideEasy: (on: boolean) => `쉬운 단어 가리기 ${on ? '●' : '○'}`,
+    /** 화면 읽기용 — 켜짐·꺼짐은 상태로 읽는다 */
+    hideEasyLabel: '쉬운 단어 가리기',
     candidatesLabel: '후보 표현',
     onlyEasy: '쉬운 단어라서 모두 가려졌어요.\n‘쉬운 단어 가리기’를 꺼 보세요.',
     addManual: '+ 후보에 없으면 직접 입력',

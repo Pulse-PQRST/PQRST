@@ -1,8 +1,8 @@
 // F9 9-1 저장 목록 · 9-2 정렬 드롭다운
 //   언어 칩(학습 언어들) → 검색(표현·뜻·문맥, 표현 일치가 맨 위) → 태그 칩(이 언어의 표현에 붙은 것만, 하나씩) → 'N개' + 정렬 → 표현 목록(다음 복습 '내일·3일 후')
-import { router, useFocusEffect } from 'expo-router';
+import { type Href, router, useFocusEffect } from 'expo-router';
 import { type ComponentRef, useCallback, useMemo, useRef, useState } from 'react';
-import { Modal, Pressable, RefreshControl, ScrollView, StyleSheet, View } from 'react-native';
+import { Keyboard, Modal, Pressable, RefreshControl, ScrollView, StyleSheet, View } from 'react-native';
 
 import { Button, Chip, EmptyState, ErrorText, Icon, Input, ListItem, LoadingBlock, T, TopBar, useColors, useTabToastInset } from '@/components/ui';
 import { fetchLibrary, type LibraryExpression, meaningsLine, searchLibrary, type SortKey, SORTS, sortLibrary } from '@/lib/library';
@@ -45,10 +45,17 @@ export default function Library() {
     setList(null);
   }
 
-  const openMenu = () =>
+  // 메뉴를 열거나 다른 화면으로 갈 때 키보드를 닫는다. 안 닫으면 돌아왔을 때 다시 올라와 목록과 탭 막대를 가린다
+  const openMenu = () => {
+    Keyboard.dismiss();
     sortRef.current?.measureInWindow((_x: number, y: number, _w: number, h: number) => {
       setMenu({ top: y + h });
     });
+  };
+  const open = (href: Href) => {
+    Keyboard.dismiss();
+    router.push(href);
+  };
 
   // 언어를 빨리 바꾸면 먼저 부른 응답이 늦게 올 수 있다 → 마지막에 부른 것만 쓴다
   const latest = useRef(0);
@@ -89,7 +96,7 @@ export default function Library() {
 
   return (
     <View style={{ flex: 1, backgroundColor: c.bg }}>
-      <TopBar title={t.library.title} right={{ label: t.decks.link, onPress: () => router.push({ pathname: '/decks', params: lang ? { lang } : {} }) }} />
+      <TopBar title={t.library.title} right={{ label: t.decks.link, onPress: () => open({ pathname: '/decks', params: lang ? { lang } : {} }) }} />
       <ScrollView
         contentContainerStyle={styles.content}
         contentInsetAdjustmentBehavior="automatic" // 탭 막대 아래 inset (ui.tsx Page 참고)
@@ -107,7 +114,7 @@ export default function Library() {
         }
       >
         {langs.length > 1 && (
-          <ScrollView horizontal showsHorizontalScrollIndicator={false} contentContainerStyle={styles.chips}>
+          <ScrollView horizontal showsHorizontalScrollIndicator={false} contentContainerStyle={styles.chips} keyboardShouldPersistTaps="handled">
             {langs.map((code) => (
               <Chip
                 key={code}
@@ -216,7 +223,7 @@ export default function Library() {
               sub={meaningsLine(e.senses)}
               meta={dueLabel(e.nextDue)}
               divider={i < shown.length - 1}
-              onPress={() => router.push({ pathname: '/expression/[id]', params: { id: e.id } })}
+              onPress={() => open({ pathname: '/expression/[id]', params: { id: e.id } })}
             />
           ))}
         </View>
@@ -229,7 +236,8 @@ export default function Library() {
 const styles = StyleSheet.create({
   content: { paddingHorizontal: 20, paddingTop: 16, paddingBottom: 32, gap: 12 },
   chips: { gap: 8 },
-  bar: { flexDirection: 'row', alignItems: 'center', marginBottom: -8 },
+  // 검색하면 정렬 버튼이 사라진다. 줄 높이는 그대로 둬서 목록이 튀지 않게
+  bar: { minHeight: 44, flexDirection: 'row', alignItems: 'center', marginBottom: -8 },
   sortButton: { minHeight: 44, flexDirection: 'row', alignItems: 'center', gap: 4 },
   menu: {
     position: 'absolute',

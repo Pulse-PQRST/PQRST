@@ -33,3 +33,19 @@ export function findExpression(sentence: string, expression: string): number {
   }
   return first;
 }
+
+/** 문맥으로 만든 빈칸 문제 (contexts → quiz_items) */
+export interface ContextCloze {
+  model_answer: string | null;
+  blank: string | null;
+}
+
+/** 이 문장에 실제로 나온 꼴 (dormir → duermo). 빈칸 문제의 정답이 곧 그 꼴이다. 모르면 null. 퀴즈에서는 서버가 넘겨준다 (sentence_form) */
+export function formIn(sentence: string | null, clozes: ContextCloze[] | null | undefined): string | null {
+  const hit = sentence && clozes?.find((q) => q.model_answer && q.blank?.replace('___', () => q.model_answer!) === sentence);
+  return hit ? hit.model_answer : null;
+}
+
+/** 읽는 법. 표현과 똑같으면(うるさい) 두 번 보여 줄 필요가 없어 null */
+export const shownReading = (reading: string | null | undefined, ...shown: (string | null | undefined)[]): string | null =>
+  reading && !shown.includes(reading) ? reading : null;

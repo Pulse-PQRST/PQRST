@@ -5,6 +5,7 @@ import { isNetworkError } from './connection';
 import type { Grammar } from './grammar';
 import { serverNow } from './server-clock';
 import { supabase } from './supabase';
+import type { ContextCloze } from './text-match';
 
 /** candidates.senses 한 칸 — 난이도·문법·읽기·팁은 뜻 단위 */
 export interface CandidateSense {
@@ -198,7 +199,7 @@ export async function confirm(captureId: string, items: Selection[]): Promise<Co
 export async function fetchContexts(expressionId: string) {
   const { data, error } = await supabase
     .from('contexts')
-    .select('id, capture_id, sentence, translation, source, source_app, saved_at, senses!inner(meaning, expression_id)')
+    .select('id, capture_id, sentence, translation, source, source_app, saved_at, quiz_items(model_answer, blank:prompt->>sentence), senses!inner(meaning, expression_id)')
     .eq('senses.expression_id', expressionId)
     .order('saved_at', { ascending: false })
     .limit(20);
@@ -211,6 +212,8 @@ export async function fetchContexts(expressionId: string) {
     source: string;
     source_app: string | null;
     saved_at: string;
+    /** 예문에 나온 꼴을 찾을 때 (text-match.ts formIn) */
+    quiz_items: ContextCloze[];
     senses: { meaning: string } | null;
   }[];
 }
