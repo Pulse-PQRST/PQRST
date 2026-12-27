@@ -5,7 +5,7 @@
 import { Image } from 'expo-image';
 import { ImageManipulator, type ImageRef } from 'expo-image-manipulator';
 import { useEffect, useState } from 'react';
-import { Modal, StyleSheet, Text, View } from 'react-native';
+import { Modal, StyleSheet, View } from 'react-native';
 import {
   GestureDetector,
   GestureHandlerRootView,
@@ -20,6 +20,7 @@ import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { t } from '@/i18n';
 import type { CropRect } from '@/lib/capture-client';
 
+import { Text } from './Text';
 import { Button, IconButton, OnBlack } from './ui';
 
 const MAX_ZOOM = 4;

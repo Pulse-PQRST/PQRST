@@ -6,10 +6,11 @@
 //   작문: 저장한 문장의 번역(d)이나 상황(e)과 뜻을 보고 쓴다. 써야 할 표현은 힌트를 열어야 나온다
 //     제출하면 AI 채점을 기다리지 않고 '다음'. 채점 결과는 결과 화면에 붙는다
 import { useEffect, useRef, useState } from 'react';
-import { AccessibilityInfo, Pressable, ScrollView, type StyleProp, StyleSheet, Text, type TextStyle, View } from 'react-native';
+import { AccessibilityInfo, Pressable, ScrollView, type StyleProp, StyleSheet, type TextStyle, View } from 'react-native';
 
 import { BigWord } from '@/components/BigWord';
 import { highlightStyle, Marked } from '@/components/Marked';
+import { Text } from '@/components/Text';
 import { Button, Card, ErrorText, Icon, Input, Page, T, Toggle, useColors } from '@/components/ui';
 import { t } from '@/i18n';
 import { a11yState } from '@/lib/a11y';

@@ -290,7 +290,7 @@ CHECK는 없다. 앱은 아는 키만 읽고, 성 표기는 `gender`만 본다.
 | 공유 1번 | captures 1, 분석 뒤 candidates N |
 | 새 표현 저장 | expressions 1. 뜻마다 senses, contexts, cards 1. quiz_items는 a·b·d를 바로, c·e는 백그라운드로 |
 | 같은 표현, 새 뜻 | senses, contexts, cards +1. "새 뜻이 추가됐어요" |
-| 같은 뜻 재저장 | contexts +1, 그 카드 Again, review_logs 1(`resave`). "이미 저장된 표현이에요." |
+| 같은 뜻 재저장 | contexts +1, 그 카드 Again, review_logs 1(`resave`). "이미 저장된 표현이에요" |
 | 퀴즈 한 문제 | review_logs 1, cards 갱신, quiz_items.status 갱신 |
 | LLM 호출 | llm_calls 1 |
 
@@ -299,6 +299,7 @@ CHECK는 없다. 앱은 아는 키만 읽고, 성 표기는 `gender`만 본다.
 2. Haiku가 뜻마다 `matched_sense_id`나 null을 준다. 애매하면 새 뜻으로 본다.
 3. 활용형이라 1번에서 못 찾았는데 추출 뒤 `norm_key`가 겹치면, 그 후보만 low 호출로 다시 매칭한다.
 4. 저장 직전(`confirm.ts`의 `matchOwnedSenses`)에 짝이 없는 뜻을 지금 목록과 글자로 한 번 더 비교한다. 직접 입력과, 검토를 기다리는 동안 다른 캡처에서 저장한 뜻을 잡는다. 뜻풀이를 쉼표·가운뎃점·쌍반점으로 나눠 하나라도 같으면 재저장으로 본다. 검토에서 고친 뜻은 전체가 같을 때만이다.
+   글자로 못 찾았는데 이 글의 분석이 시작된 뒤에 같은 표현이 저장됐으면, 그 후보 뜻만 low 호출(`sense_match`)로 한 번 더 묻는다. AI가 답하지 못하면 새 뜻으로 저장한다. 직접 입력과 검토에서 고친 뜻은 묻지 않는다.
 5. 이때 표기만 다른 표현도 함께 찾는다(`find_owned_senses`). `match_key`가 같으면 뜻이 달라도 먼저 저장한 표현 밑에 새 뜻으로 넣는다. 일본어 가나와 한자(`たべる`와 `食べる`)는 읽기와 뜻이 모두 같을 때만 재저장으로 본다. 기본 덱도 같은 기준으로 건너뛴다.
 
 검토 화면에는 이미 있는 표현이라고 미리 알리지 않는다. 잊었는지 스스로 판단하게 하려는 것이고, 안내는 저장한 뒤에 한다.

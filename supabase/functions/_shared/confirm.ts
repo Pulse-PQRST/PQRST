@@ -3,7 +3,7 @@
 //   SQL: apply_confirm 한 번에 모든 행을 쓴다 (중간에 끊기지 않게)
 //   저장 뒤: 새 뜻의 첫 AI 문제(c·e)를 백그라운드로 (quiz_items.ts)
 import type { SupabaseClient } from "@supabase/supabase-js";
-import type { CallClaude } from "./anthropic.ts";
+import { type CallClaude, WAITING_MS } from "./anthropic.ts";
 import { type CardRow, Rating, review } from "./fsrs.ts";
 import {
   acceptedWithReading,
@@ -19,6 +19,7 @@ import { generateSentences } from "./quiz_items.ts";
 import { must } from "./db.ts";
 import { HttpError } from "./http.ts";
 import { ensureLearning } from "./learner.ts";
+import { askSameSense, type MatchItem } from "./sense_match.ts";
 
 // --- 입력 (앱 → /confirm) ---
 /** 직접 입력에서 define 함수가 채운 뜻 정보 — 후보 뜻이 아니면 여기서만 받는다 */
@@ -82,6 +83,8 @@ export interface CaptureInfo {
   source: string;
   source_app: string | null;
   reviewed_at?: string | null;
+  /** 이 뒤에 저장한 뜻은 분석이 못 봤다 (addedSince) */
+  analysis_started_at?: string | null;
 }
 
 const MAX_ITEMS = 60;
@@ -381,7 +384,7 @@ function readingsOf(s: Selection, candidates: Map<string, CandidateRow>): string
 }
 
 /**
- * 짝을 못 찾은 뜻을 지금 내 목록과 한 번 더 맞춰 본다 (AI 없이 글자로만). matches는 selections와 같은 순서
+ * 짝을 못 찾은 뜻을 지금 내 목록과 한 번 더 맞춰 본다 (AI 없이 글자로만. 그래도 못 찾은 것은 unseenMatches). matches는 selections와 같은 순서
  *   직접 입력은 분석을 거치지 않고, 검토를 기다리는 동안 다른 캡처에서 같은 뜻을 저장했을 수도 있다
  *   - 같은 표현에 같은 뜻이 있으면 그 뜻의 재저장으로 바꾼다
  *   - 한 번에 저장하는 것끼리 같은 뜻이면 앞의 것만 남긴다
@@ -427,6 +430,57 @@ export function matchOwnedSenses(
     before.push(...senses);
     return { ...sel, senses };
   }).filter((sel) => sel.senses.length);
+}
+
+/**
+ * AI에게 같은 뜻인지 물을 것 — 분석이 시작된 뒤에 같은 표현이 저장됐는데 글자로는 짝을 못 찾은 후보 뜻.
+ * 분석이 이미 본 뜻은 다시 묻지 않는다. 직접 입력과 검토에서 고친 뜻도 묻지 않는다 (적은 글이 사라지지 않게)
+ *   sels: matchOwnedSenses의 답. matches는 고른 것(picked)과 같은 순서. newer: 분석이 시작된 뒤에 생긴 뜻
+ */
+export function unseenMatches(
+  sels: Selection[],
+  picked: Selection[],
+  matches: OwnedMatch[],
+  candidates: Map<string, CandidateRow>,
+  newer: Set<string>,
+): MatchItem[] {
+  const items: MatchItem[] = [];
+  for (const sel of sels) {
+    const cand = sel.candidate_id ? candidates.get(sel.candidate_id) : undefined;
+    if (!cand) continue;
+    const used = new Set(sel.senses.map((s) => s.matched_sense_id));
+    const owned = matches[picked.findIndex((p) => p.candidate_id === cand.id)]?.owned ?? [];
+    const saved = owned.flatMap((e) => e.senses).filter((s) => newer.has(s.id) && !used.has(s.id))
+      .map((s) => ({ sense_id: s.id, meaning: s.meaning }));
+    if (!saved.length) continue;
+    for (const s of sel.senses) {
+      if (s.matched_sense_id || s.index == null || cand.senses[s.index]?.meaning !== s.meaning) continue;
+      items.push({
+        key: `${cand.id}:${s.index}`,
+        expression: formOf(sel),
+        meaning: s.meaning,
+        context: cand.context_sentence ?? "",
+        saved,
+      });
+    }
+  }
+  return items;
+}
+
+/** AI가 찾은 짝을 붙인다. 한 뜻에는 하나만 */
+export function withMatches(sels: Selection[], found: Map<string, string>): Selection[] {
+  return sels.map((sel) => {
+    const used = new Set(sel.senses.map((s) => s.matched_sense_id).filter(Boolean));
+    return {
+      ...sel,
+      senses: sel.senses.map((s) => {
+        const id = s.matched_sense_id ? undefined : found.get(`${sel.candidate_id}:${s.index}`);
+        if (!id || used.has(id)) return s;
+        used.add(id);
+        return { ...s, matched_sense_id: id };
+      }),
+    };
+  });
 }
 
 /**
@@ -532,7 +586,10 @@ async function loadCapture(
   captureId: string,
 ): Promise<{ capture: CaptureInfo; candidates: Map<string, CandidateRow> }> {
   const { data: capture, error: e1 } = await admin.from("captures")
-    .select("id, user_id, lang, source, source_app, reviewed_at").eq("id", captureId).eq("user_id", userId)
+    .select("id, user_id, lang, source, source_app, reviewed_at, analysis_started_at").eq("id", captureId).eq(
+      "user_id",
+      userId,
+    )
     .is("purged_at", null) // 다른 기기에서 지운 글. 후보의 내용이 비어 있다
     .maybeSingle();
   if (e1) throw e1;
@@ -568,7 +625,15 @@ async function saveSelections(
     }),
   ) as OwnedMatch[];
   const alive = clearRemoved(picked, await liveSenses(admin, matchedIds(picked)));
-  const { rest, repeated } = await dropRepeats(admin, capture, matchOwnedSenses(alive, matches, candidates));
+  const byText = matchOwnedSenses(alive, matches, candidates);
+  const newer = await addedSince(admin, capture, matches);
+  const unseen = unseenMatches(byText, picked, matches, candidates, newer);
+  const asked = ai.claude && unseen.length
+    ? await askSameSense(ai.claude, unseen, { userId, captureId: capture.id, timeoutMs: WAITING_MS })
+    : null;
+  // 짝을 붙인 뒤 한 번 더 맞춰야 한 번에 저장하는 것끼리 같은 뜻을 두 번 재저장하지 않는다
+  const matched = asked?.found.size ? matchOwnedSenses(withMatches(alive, asked.found), matches, candidates) : byText;
+  const { rest, repeated } = await dropRepeats(admin, capture, matched);
 
   const cards = await loadCards(admin, userId, matchedIds(rest));
   // 검토를 기다리는 사이 설정에서 뺀 언어일 수 있다
@@ -586,6 +651,16 @@ async function saveSelections(
   // 답은 저장한 순서와 같다. 이름은 앱의 다른 화면처럼 기본형으로 (brushed off → brush off)
   const items = result.items.map((it, i) => ({ ...it, expression: formOf(rest[i]) }));
   return { items, repeated };
+}
+
+/** 내 목록에서 찾은 뜻 가운데, 이 글의 분석이 시작된 뒤에 저장한 것 */
+async function addedSince(admin: SupabaseClient, capture: CaptureInfo, matches: OwnedMatch[]): Promise<Set<string>> {
+  const ids = [...new Set(matches.flatMap((m) => m.owned.flatMap((e) => e.senses.map((s) => s.id))))];
+  if (!ids.length || !capture.analysis_started_at) return new Set();
+  const rows = must(
+    await admin.from("senses").select("id").in("id", ids).gt("created_at", capture.analysis_started_at),
+  ) as { id: string }[];
+  return new Set(rows.map((r) => r.id));
 }
 
 async function dropRepeats(admin: SupabaseClient, capture: CaptureInfo, sels: Selection[]) {

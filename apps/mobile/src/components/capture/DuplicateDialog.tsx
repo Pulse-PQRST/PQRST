@@ -1,4 +1,4 @@
-// F7 7-2 · 7-3 저장 뒤 중복 안내 — '이미 저장된 표현이에요.' / '새 뜻이 추가됐어요' + 지난 문맥 보기
+// F7 7-2 · 7-3 저장 뒤 중복 안내 — '이미 저장된 표현이에요' / '새 뜻이 추가됐어요' + 지난 문맥 보기
 import { useCallback, useEffect, useState } from 'react';
 import { ActivityIndicator, Pressable, StyleSheet, View } from 'react-native';
 
@@ -30,19 +30,27 @@ export function DuplicateDialog({
 }) {
   const c = useColors();
   const dup = items.filter((i) => i.outcome !== 'new');
-  const resaved = dup.some((i) => i.outcome === 'resaved');
+  // 새 뜻이 들어간 것까지 '이미 저장된 표현'이라고 하지 않게 나눠서 보인다
+  const groups = [
+    { title: t.capture.duplicate.resaved, items: dup.filter((i) => i.outcome === 'resaved') },
+    { title: t.capture.duplicate.newSense, items: dup.filter((i) => i.outcome === 'new_sense') },
+  ].filter((g) => g.items.length);
   const [open, setOpen] = useState(false);
 
   return (
     <Dialog visible onClose={onBack}>
-      <T v="heading">{resaved ? t.capture.duplicate.resaved : t.capture.duplicate.newSense}</T>
-      <View style={{ gap: 4 }}>
-        {dup.map((i) => (
-          <T key={i.expression_id} v="text" style={{ color: c.sub, fontWeight: '500' }}>
-            {i.expression} · {i.senses.map((s, n) => `${i.senses.length > 1 ? `${n + 1}. ` : ''}${s.meaning}`).join(' · ')}
-          </T>
-        ))}
-      </View>
+      {groups.map((g, n) => (
+        <View key={g.title} style={{ gap: 12, marginTop: n ? 8 : 0 }}>
+          <T v="heading">{g.title}</T>
+          <View style={{ gap: 4 }}>
+            {g.items.map((i) => (
+              <T key={i.expression_id} v="text" style={{ color: c.sub, fontWeight: '500' }}>
+                {i.expression} · {i.senses.map((s, n) => `${i.senses.length > 1 ? `${n + 1}. ` : ''}${s.meaning}`).join(' · ')}
+              </T>
+            ))}
+          </View>
+        </View>
+      ))}
       <Pressable
         onPress={() => setOpen((v) => !v)}
         accessibilityRole="button"
@@ -56,14 +64,20 @@ export function DuplicateDialog({
           <Icon name={open ? 'up' : 'down'} />
         </View>
       </Pressable>
-      {open && dup[0] && <PastContexts expressionId={dup[0].expression_id} expression={dup[0].expression} captureId={captureId} />}
+      {open &&
+        dup.map((i) => (
+          <View key={i.expression_id} style={{ gap: 4 }}>
+            {dup.length > 1 && <T v="caption">{i.expression}</T>}
+            <PastContexts expressionId={i.expression_id} expression={i.expression} captureId={captureId} max={dup.length > 1 ? 1 : 3} />
+          </View>
+        ))}
       <Button title={t.common.confirm} loading={busy} onPress={onOk} />
     </Dialog>
   );
 }
 
 /** 지난 문맥. 펼 때마다 새로 불러온다 */
-function PastContexts({ expressionId, expression, captureId }: { expressionId: string; expression: string; captureId: string }) {
+function PastContexts({ expressionId, expression, captureId, max }: { expressionId: string; expression: string; captureId: string; max: number }) {
   const c = useColors();
   const [rows, setRows] = useState<Awaited<ReturnType<typeof fetchContexts>> | null>(null);
   const [error, setError] = useState<string | null>(null);
@@ -71,12 +85,12 @@ function PastContexts({ expressionId, expression, captureId }: { expressionId: s
     () =>
       fetchContexts(expressionId).then(
         (r) => {
-          setRows(r.filter((x) => x.capture_id !== captureId).slice(0, 3));
+          setRows(r.filter((x) => x.capture_id !== captureId).slice(0, max));
           setError(null);
         },
         (e) => setError(errorMessage(e)),
       ),
-    [expressionId, captureId],
+    [expressionId, captureId, max],
   );
   useEffect(() => {
     load();
