@@ -4,7 +4,7 @@ import { useRef, useState } from 'react';
 import { Button, Input, Sheet, T } from '@/components/ui';
 import { t } from '@/i18n';
 import { defineExpression, type SenseDetails } from '@/lib/review';
-import { fold } from '@/lib/text-match';
+import { bareExpression, fold } from '@/lib/text-match';
 
 import { type Draft, manualDraft } from './model';
 
@@ -65,10 +65,11 @@ export function ManualSheet({
   };
 
   const submit = async () => {
-    const q = expr.trim();
+    const q = bareExpression(expr);
     if (!q || phase === 'defining') return;
     if (phase === 'input') {
       if (pickExisting(q)) return;
+      setExpr(q);
       setPhase('defining');
       const mine = ++request.current;
       const r = await defineExpression(q, sentenceOf(q) ?? source, lang).catch(() => null);

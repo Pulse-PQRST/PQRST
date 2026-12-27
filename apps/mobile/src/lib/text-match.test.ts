@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
 
-import { answerWithReading, dots, findExpression, formIn, joinTranslations, keepKatakana, keepTogether, oneSpace, searchRank, sentenceWith, shownForm, shownReading } from './text-match.ts';
+import { answerWithReading, bareExpression, dots, findExpression, formIn, joinTranslations, keepKatakana, keepTogether, oneSpace, searchRank, sentenceWith, shownForm, shownReading } from './text-match.ts';
 
 test('sentenceWith: one sentence, the picked context first, a whole word before a part', () => {
   const raw = 'I ate at a great place. We eat late. Never give up. Give up now.';
@@ -97,6 +97,14 @@ test('searchRank: the same word first, then a word that starts with it, then the
   assert.equal(searchRank('up', 'so'), null);
 });
 
+test('searchRank: marks around the word do not matter', () => {
+  assert.equal(searchRank('qué tal', '¿Qué tal?'), 0);
+  assert.equal(searchRank('¡Vamos!', 'vamos'), 0);
+  assert.equal(searchRank('～てから', '〜てから'), 0);
+  assert.equal(searchRank('「てから」', 'てから'), 0);
+  assert.equal(searchRank('(말·일을) 방해하다, 끊다', '말 일을 방해하다'), 1);
+});
+
 test('searchRank: accents, hyphens and spacing typed another way still find the expression', () => {
   const searchHit = (text: string | null, query: string) => searchRank(text, query) !== null;
   assert.equal(searchHit('faire demi-tour', 'demi tour'), true);
@@ -146,4 +154,23 @@ test('joinTranslations: a sentence without an end mark is followed by a new line
 test('oneSpace: 서버 save_tag처럼 앞뒤를 떼고 이어진 빈칸을 하나로', () => {
   assert.equal(oneSpace('  여행  중국어 '), '여행 중국어');
   assert.equal(oneSpace('   '), '');
+});
+
+test('bareExpression: marks around a typed expression go, marks that belong to it stay', () => {
+  for (const [typed, bare] of [
+    ['加油！', '加油'],
+    ['¿Qué tal?', 'Qué tal'],
+    ['ça va ?', 'ça va'],
+    ['give up. ', 'give up'],
+    ['“heads up.”', 'heads up'],
+    ['「お疲れ様」。', 'お疲れ様'],
+    ['etc.', 'etc.'],
+    ['7 a.m.', '7 a.m.'],
+    ['C++', 'C++'],
+    ["lookin'", "lookin'"],
+    ['～てから', '～てから'],
+    ['not only … but also', 'not only … but also'],
+    ['?!', '?!'],
+  ])
+    assert.equal(bareExpression(typed), bare);
 });
