@@ -36,6 +36,8 @@ export const expression = {
     /** 잠긴 칸 이름 — 성(grammar.gender)이 있으면 posGender, 없으면 pos */
     posGender: '품사 · 성',
     pos: '품사',
+    /** 지우기로 한 뜻의 '되돌리기' — 화면 읽기 */
+    undoLabel: (n: number) => `${n}번 뜻 되돌리기`,
     /** 뜻 아코디언 제목 — 뜻 1 · meaning */
     senseTitle: (n: number, meaning: string) => `뜻 ${n}${meaning.trim() ? ` · ${meaning}` : ''}`,
     /** 뜻을 비우면 저장할 수 없다 */

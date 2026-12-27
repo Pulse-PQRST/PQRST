@@ -17,7 +17,7 @@ import { wasSaved } from '@/lib/review';
 import { dots, sentenceWith, shownReading } from '@/lib/text-match';
 import { tagLabel, tagRef } from '@/lib/tags';
 
-import { mainSense, setChecked } from './check';
+import { mainSense, setChecked, startWith, toggleSense } from './check';
 import { DuplicateDialog } from './DuplicateDialog';
 import { ManualSheet } from './ManualSheet';
 import { SavedRows } from './SavedRows';
@@ -167,7 +167,7 @@ export function Picker({ capture, top, onClose, leaving, onDirty }: OutcomeProps
             patch(editing.draftKey, (d) => ({
               ...d,
               checked: true,
-              senses: d.senses.map((x) =>
+              senses: startWith(d, editing.senseKey).senses.map((x) =>
                 x.key === editing.senseKey ? { ...x, meaning, edited: true, matched: null, tip: null, checked: true } : x,
               ),
             }));
@@ -206,7 +206,8 @@ function CandidateRow({
   const multi = d.senses.length > 1;
   // 글씨가 크면 뜻과 '뜻 N개'가 한 줄에 안 들어가 품사만 남는다 → 뜻을 두 줄까지 보이고 개수는 아래로
   const large = useWindowDimensions().fontScale > 1.3;
-  const main = mainSense(d.senses);
+  // 접어도 저장할 뜻을 알 수 있게, 켜진 후보는 고른 뜻 중에서 보인다
+  const main = (d.checked && mainSense(d.senses.filter((s) => s.checked))) || mainSense(d.senses);
   // 저장하면 보이는 이름과 같게 기본형으로. 읽는 법도 기본형 기준이다
   const name = d.baseForm ?? d.expression;
   const pos = d.pos ? (POS_KO[d.pos.toLowerCase()] ?? d.pos) : null;
@@ -226,7 +227,9 @@ function CandidateRow({
       <Pressable
         onPress={multi ? () => onChange((x) => ({ ...x, expanded: !x.expanded })) : toggle}
         {...(multi ? { accessibilityRole: 'button', ...a11yState({ checked: d.checked, expanded: d.expanded }) } : a11yCheckbox(d.checked))}
-        // 줄 전체가 하나로 묶여 안의 버튼을 따로 누를 수 없다 (VoiceOver) → 동작으로 준다
+        // 줄 전체가 하나로 묶여 안의 버튼을 따로 누를 수 없다 (VoiceOver) → 동작으로 준다.
+        //   이름을 안 주면 연필의 '뜻 고치기'까지 이어 읽어, 누르면 뜻을 고치는 줄처럼 들린다
+        accessibilityLabel={spoken([name, subParts, multi ? t.capture.picker.senseCount(d.senses.length) : main?.tip, cefr])}
         accessibilityActions={multi ? [{ name: 'check', label: t.capture.picker.check }] : [{ name: 'edit', label: t.capture.editMeaning.title }]}
         onAccessibilityAction={() => (multi ? toggle() : main && onEditSense(main.key))}
         style={styles.candidate}
@@ -265,7 +268,7 @@ function CandidateRow({
           {d.tags?.map((x) => (
             <Chip key={tagRef(x)} label={tagLabel(x)} onPress={onEditTags} />
           ))}
-          <Chip tone="add" label={t.tags.add} accessibilityLabel={t.tags.edit} onPress={onEditTags} />
+          <Chip tone="add" label={t.tags.add} accessibilityLabel={t.tags.editOf(name)} onPress={onEditTags} />
         </View>
       )}
 
@@ -274,18 +277,14 @@ function CandidateRow({
           {d.senses.map((s, i) => (
             <Pressable
               key={s.key}
-              {...a11yCheckbox(s.checked)}
+              {...a11yCheckbox(d.checked && s.checked)}
+              accessibilityLabel={spoken([`${i + 1}. ${s.meaning}`, s.inContext && t.capture.picker.senseInContext, s.tip])}
               accessibilityActions={[{ name: 'edit', label: t.capture.editMeaning.title }]}
               onAccessibilityAction={() => onEditSense(s.key)}
-              onPress={() =>
-                onChange((x) => {
-                  const senses = x.senses.map((y) => (y.key === s.key ? { ...y, checked: !y.checked } : y));
-                  return { ...x, senses, checked: senses.some((y) => y.checked) };
-                })
-              }
+              onPress={() => onChange((x) => toggleSense(x, s.key))}
               style={styles.senseRow}
             >
-              <Checkbox checked={s.checked} />
+              <Checkbox checked={d.checked && s.checked} />
               <View style={{ flex: 1, gap: 2 }}>
                 <T v="text" style={{ fontWeight: '700' }}>
                   {i + 1}. {s.meaning}
@@ -305,6 +304,9 @@ function CandidateRow({
     </View>
   );
 }
+
+/** 화면 읽기 이름: 빈 것은 빼고 잇는다 */
+const spoken = (parts: (string | false | null | undefined)[]) => parts.filter(Boolean).join(', ');
 
 /** 검토에서 뜻 글자 고치기 — 표현 글자는 안 고침 */
 function EditMeaningSheet({

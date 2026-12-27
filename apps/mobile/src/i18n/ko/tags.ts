@@ -16,6 +16,8 @@ export const tags = {
   add: '+ 태그',
   /** '+ 태그' 버튼의 화면 읽기 이름. 떼는 것도 되어서 */
   edit: '태그 편집',
+  /** 표현이 여럿 놓인 화면에서 (검토) */
+  editOf: (expression: string) => `${expression} 태그 편집`,
   /** 고르는 시트 */
   pickTitle: '태그',
   newName: '새 태그 만들기',

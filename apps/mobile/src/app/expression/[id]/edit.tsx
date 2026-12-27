@@ -225,7 +225,12 @@ export default function EditExpression() {
               <T v="sub" style={{ flex: 1, textDecorationLine: 'line-through' }}>
                 {t.expression.edit.senseTitle(i + 1, s.meaning)}
               </T>
-              <Pressable onPress={() => changeDeleted((d) => d.filter((x) => x !== s.id))} hitSlop={8} accessibilityRole="button">
+              <Pressable
+                onPress={() => changeDeleted((d) => d.filter((x) => x !== s.id))}
+                hitSlop={8}
+                accessibilityRole="button"
+                accessibilityLabel={t.expression.edit.undoLabel(i + 1)}
+              >
                 <T v="meta" style={{ color: c.text, textDecorationLine: 'underline' }}>
                   {t.common.undo}
                 </T>
