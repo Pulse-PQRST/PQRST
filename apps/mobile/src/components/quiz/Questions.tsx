@@ -17,8 +17,8 @@ import { a11yState, spoken } from '@/lib/a11y';
 import { rubyUnits, type RubyUnit, sizedSentence, targetRanges } from '@/lib/cloze';
 import { composeSituation } from '@/lib/compose';
 import { errorMessage } from '@/lib/errors';
-import { flashcardSentence, flashcardWord, useFurigana } from '@/lib/furigana';
-import { answerWithReading, keepKatakana, shownReading } from '@/lib/text-match';
+import { flashcardWord, useFurigana } from '@/lib/furigana';
+import { answerWithReading, flashcardSentence, keepKatakana, shownReading } from '@/lib/text-match';
 import { withArticle } from '@/lib/grammar';
 import { markedParts } from '@/lib/marks';
 import { clozeTranslation, composeTranslation, grade, type GradeResult } from '@/lib/quiz';
@@ -51,7 +51,7 @@ function Flashcard({ item, reps, sessionId, top, onNext, onLock }: QProps) {
   // 예문 속 문제 단어: 앞면에서는 읽기를 가리고(읽기도 떠올려야 함), 뒷면에서는 모두 보여 준다
   const word = flashcardWord(item);
   const target = frontSentence ? targetRanges(frontSentence, word) : [];
-  const sentenceTranslation = item.context ? item.context_translation : item.prompt.example_translation;
+  const sentenceTranslation = item.context === frontSentence ? item.context_translation : item.prompt.example_translation;
 
   // 어느 버튼이든 채점(review_logs)은 보낸다. '다시'를 세트 뒤에 붙이는 건 onNext를 받은 quiz.tsx
   const rate = async (r: 1 | 2 | 3) => {

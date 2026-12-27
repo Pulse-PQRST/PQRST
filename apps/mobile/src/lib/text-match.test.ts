@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
 
-import { answerWithReading, bareExpression, dots, findExpression, formIn, joinTranslations, keepKatakana, keepTogether, oneSpace, searchRank, sentenceWith, shownForm, shownReading } from './text-match.ts';
+import { answerWithReading, bareExpression, dots, findExpression, flashcardSentence, formIn, joinTranslations, keepKatakana, keepTogether, oneSpace, sameText, searchRank, sentenceWith, shownForm, shownReading } from './text-match.ts';
 
 test('sentenceWith: one sentence, the picked context first, a whole word before a part', () => {
   const raw = 'I ate at a great place. We eat late. Never give up. Give up now.';
@@ -173,4 +173,14 @@ test('bareExpression: marks around a typed expression go, marks that belong to i
     ['?!', '?!'],
   ])
     assert.equal(bareExpression(typed), bare);
+});
+
+test('플래시카드 예문: 저장한 문장이 표현 그 자체면 AI 예문을 쓴다', () => {
+  assert.ok(sameText('No way!', 'no way'));
+  assert.ok(!sameText('No way, really?', 'No way'));
+  const card = (context: string | null, example?: string) => flashcardSentence({ expression: 'No way', context, prompt: { example } });
+  assert.equal(card('No way!', 'You won? No way!'), 'You won? No way!');
+  assert.equal(card('No way!'), null);
+  assert.equal(card('No way, really?', 'You won? No way!'), 'No way, really?');
+  assert.equal(card(null, 'You won? No way!'), 'You won? No way!');
 });

@@ -186,9 +186,12 @@ export function buildQuizItems(source: QuizItemSource): QuizItemDraft[] {
   }];
   // 잘린 문장(스크린샷)은 저장 문맥 문제를 만들지 않음
   if (!sentence || truncated) return items;
+  // 예문이 표현 그 자체면(뜻 추가) 빈칸도 작문도 되지 못한다
+  if (looseKey(sentence) === looseKey(displayForm)) return items;
   // 저장한 글자 그대로 먼저, 없으면 기본형 (gave up으로 저장한 표현에 give up 예문)
   const blank = blankOut(sentence, expression) ?? blankOut(sentence, displayForm);
-  if (blank) {
+  // 빈칸 말고 남는 글자가 없으면 내지 않는다 (Me quedé en blanco. → ___.)
+  if (blank && looseKey(blank.text)) {
     items.push({
       type: "cloze_saved",
       prompt: { sentence: blank.text, hint: meaning, ...(translation ? { translation } : {}) },

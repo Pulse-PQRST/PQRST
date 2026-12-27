@@ -440,6 +440,17 @@ Deno.test("문장을 통째로 저장하면 문맥이 없는 것으로 둔다. �
   );
 });
 
+Deno.test("예문에 표현 말고 남는 글자가 없으면 빈칸 문제를 내지 않는다", () => {
+  const types = (expression: string, displayForm: string, sentence: string) =>
+    buildQuizItems({ expression, displayForm, meaning: "뜻", sentence }).map((q) => q.type);
+  assertEquals(types("No way", "No way", "No way!"), ["flashcard"]);
+  assertEquals(types("Me quedé en blanco", "quedarse en blanco", "Me quedé en blanco."), [
+    "flashcard",
+    "compose_saved",
+  ]);
+  assertEquals(types("No way", "No way", "No way, really?"), ["flashcard", "cloze_saved", "compose_saved"]);
+});
+
 Deno.test("saved form is not in the example → blank the base form", () => {
   const items = buildQuizItems({
     expression: "gave up",

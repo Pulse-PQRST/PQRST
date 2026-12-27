@@ -2,14 +2,16 @@
 //   react를 안 불러서 node 테스트로 바로 돌린다 (queue.test.ts)
 import type { QuizItem } from '@/lib/quiz';
 
+import { flashcardSentence } from '../../lib/text-match.ts';
 import type { Outcome } from './model';
 
 // 세트 안의 한 칸. 다시 붙인 카드는 quiz_item_id가 같아서 화면 key를 따로 둔다 (안 그러면 뒤집힌 채로 이어짐)
 export type Slot = { item: QuizItem; key: string };
 
 /** 이 문제에서 보게 되는 문장 (빈칸은 채운 것, 작문은 모범 답안) */
-function seenSentence({ type, prompt, model_answer, context }: QuizItem): string | null {
-  if (type === 'flashcard') return context ?? prompt.example ?? null;
+function seenSentence(item: QuizItem): string | null {
+  const { type, prompt, model_answer } = item;
+  if (type === 'flashcard') return flashcardSentence(item);
   if (type === 'compose_saved' || type === 'compose_ai') return model_answer;
   return prompt.sentence?.replace('___', () => model_answer ?? '') ?? null;
 }

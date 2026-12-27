@@ -8,7 +8,7 @@ import type { QuizItem } from '@/lib/quiz';
 import type { Outcome } from './model';
 import { advance, firstAttempts, isLast, newSet, spreadSentences } from './queue.ts';
 
-const item = (id: string, type: QuizItem['type'] = 'flashcard') => ({ quiz_item_id: id, card_id: `c-${id}`, type, prompt: {} }) as QuizItem;
+const item = (id: string, type: QuizItem['type'] = 'flashcard') => ({ quiz_item_id: id, card_id: `c-${id}`, type, expression: id, prompt: {} }) as QuizItem;
 const out = (it: QuizItem, rating?: 1 | 2 | 3): Outcome => ({ item: it, answer: null, rating, result: null });
 
 test("플래시카드 '다시'(1)만 맨 뒤에 다시 붙고, 학습 횟수도 1 늘어난다", () => {

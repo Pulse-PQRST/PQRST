@@ -5,14 +5,11 @@ import { useEffect, useState } from 'react';
 
 import { type FuriganaPart, hasOtherKanji } from './cloze';
 import type { QuizItem } from './quiz';
-import { findExpression } from './text-match';
+import { findExpression, flashcardSentence } from './text-match';
 
 const KEY = 'quiz.furigana';
 /** 문제마다 화면을 새로 그려도 깜빡이지 않게 앱을 켠 동안 기억 */
 let remembered: boolean | null = null;
-
-/** 플래시카드 예문: 저장 문맥이 있으면 그것, 없으면 저장 뒤 만든 AI 예문 */
-export const flashcardSentence = (item: QuizItem): string | null => item.context ?? item.prompt.example ?? null;
 
 /** 예문에서 문제 단어를 찾을 글자: 문장에 나온 형태, 모르면 기본형 */
 export const flashcardWord = (item: QuizItem): string =>

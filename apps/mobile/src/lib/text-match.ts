@@ -49,6 +49,15 @@ export function searchRank(text: string | null | undefined, query: string): 0 | 
   return s.includes(q) ? 2 : null;
 }
 
+/** 부호와 악센트, 대소문자를 빼면 같은 글인지 */
+export const sameText = (a: string, b: string): boolean => searchKey(a) === searchKey(b);
+
+/** 플래시카드 예문: 저장 문맥이 있으면 그것, 없으면 저장 뒤 만든 AI 예문. 문맥이 표현 그 자체면 앞면에 같은 문장이 두 번 나와서 쓰지 않는다 */
+export function flashcardSentence(item: { expression: string; context: string | null; prompt: { example?: string } }): string | null {
+  const context = item.context && !sameText(item.context, item.expression) ? item.context : null;
+  return context ?? item.prompt.example ?? null;
+}
+
 /** 직접 입력한 표현이 나온 문장 하나. AI가 고른 문장(번역이 있다)을 먼저 보고, 없으면 원문에서. 낱말로 나온 문장이 먼저다 */
 export function sentenceWith(expression: string, contexts: (string | null)[], raw: string | null): string | null {
   const x = expression.trim();
