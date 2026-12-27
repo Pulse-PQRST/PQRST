@@ -717,7 +717,7 @@ export function Input({
     >
       <TextInput
         ref={ref}
-        accessibilityLabel={fieldLabel}
+        accessibilityLabel={fieldLabel ?? props.placeholder} // 글자를 적으면 placeholder가 사라져 어떤 칸인지 알 수 없다
         placeholderTextColor={c.hint}
         {...(nextRef && { returnKeyType: 'next', submitBehavior: 'submit', onSubmitEditing: () => nextRef.current?.focus() })}
         {...props}
