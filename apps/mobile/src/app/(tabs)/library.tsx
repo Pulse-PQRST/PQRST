@@ -31,12 +31,15 @@ export default function Library() {
   const [refreshing, setRefreshing] = useState(false);
 
   // 홈 우상단에서 학습 언어를 바꾸면 이 탭도 그 언어로. 탭 안 칩은 이 화면만 바꿈 (렌더 중에 이전 값과 비교해 맞춤)
+  // 검색어와 태그는 비운다. 남아 있으면 다른 언어의 검색어 때문에 목록이 빈 것처럼 보인다
   const [followed, setFollowed] = useState(profile.target_lang);
   if (profile.target_lang !== followed) {
     setFollowed(profile.target_lang);
     if (profile.target_lang && profile.target_lang !== lang) {
       setLang(profile.target_lang);
       setList(null);
+      setQuery('');
+      setTag(null);
     }
   }
   // 보던 언어를 설정에서 뺐으면 지금 언어로 (칩이 사라져 바꿀 수 없다)
@@ -166,7 +169,7 @@ export default function Library() {
           placeholder={t.library.searchPlaceholder}
           autoCapitalize="none"
           autoCorrect={false}
-          clearButtonMode="while-editing"
+          clearButtonMode="always"
           returnKeyType="search"
         />
 
