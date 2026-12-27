@@ -10,6 +10,7 @@ import type { CallClaude } from "./anthropic.ts";
 import { blankFurigana, type FuriganaPart } from "./furigana.ts";
 import { acceptedWithReading, hasHan } from "./text.ts";
 import * as qi from "./prompts/quiz_items_v7.ts";
+import { loadLearner } from "./learner.ts";
 
 /** 뜻마다 갖고 있을 새 문장 수 */
 export const SENTENCES_PER_SENSE = 5;
@@ -188,10 +189,7 @@ export async function generateSentences(
   }
   if (!senses.length) return;
 
-  const [{ data: ul }, { data: prof }] = await Promise.all([
-    admin.from("user_languages").select("level").eq("user_id", userId).eq("lang", lang).maybeSingle(),
-    admin.from("profiles").select("level, native_lang").eq("id", userId).single(),
-  ]);
+  const learner = await loadLearner(admin, userId, lang);
 
   const update = async (id: string, prompt: Record<string, unknown>) => {
     const { error } = await admin.from("quiz_items").update({ prompt }).eq("id", id);
@@ -203,8 +201,8 @@ export async function generateSentences(
     const saved = [...new Set(part.map((s) => s.saved).filter((s) => s !== null))];
     const input: qi.QuizItemsInput = {
       targetLang: lang,
-      nativeLang: prof?.native_lang ?? "ko",
-      level: ul?.level ?? prof?.level ?? "A1",
+      nativeLang: learner.nativeLang,
+      level: learner.level,
       compose: part.some((s) => s.needCompose),
       tags: part.some((s) => s.needTags),
       senses: part.map((s, k) => ({

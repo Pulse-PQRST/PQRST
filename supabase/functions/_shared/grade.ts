@@ -10,6 +10,8 @@ import { hasHan, looseKey, straightQuotes } from "./text.ts";
 import { generateSentences } from "./quiz_items.ts";
 import * as gradeP from "./prompts/grade_v1.ts";
 import * as nextP from "./prompts/next_item_v2.ts";
+import { HttpError } from "./http.ts";
+import { loadLearner } from "./learner.ts";
 
 export type QuizType = "flashcard" | "cloze_saved" | "cloze_ai" | "compose_saved" | "compose_ai";
 
@@ -56,12 +58,6 @@ export interface Verdict {
   feedback: { text: string; corrected?: string } | null;
 }
 
-export class GradeError extends Error {
-  constructor(readonly status: number, readonly code: string) {
-    super(code);
-  }
-}
-
 const UNGRADED_TEXT = "지금은 채점하지 못했어요. 모범 답안과 비교해 보세요. 곧 다시 나와요.";
 
 const RATINGS: Grade[] = [Rating.Again, Rating.Hard, Rating.Good, Rating.Easy];
@@ -70,7 +66,7 @@ export function parseGradeRequest(body: unknown): GradeRequest {
   // deno-lint-ignore no-explicit-any
   const b = body as any;
   const uuid = (v: unknown) => typeof v === "string" && /^[0-9a-f-]{36}$/i.test(v);
-  if (!uuid(b?.quiz_item_id) || !uuid(b?.card_id)) throw new GradeError(400, "invalid_ids");
+  if (!uuid(b?.quiz_item_id) || !uuid(b?.card_id)) throw new HttpError(400, "invalid_ids");
   return {
     quiz_item_id: b.quiz_item_id,
     card_id: b.card_id,
@@ -112,7 +108,7 @@ export async function judge(ctx: GradeContext, req: GradeRequest, claude: CallCl
   const { item } = ctx;
   if (item.type === "flashcard") {
     const r = req.self_rating;
-    if (r == null || r < 1 || r > 4) throw new GradeError(400, "self_rating_required");
+    if (r == null || r < 1 || r > 4) throw new HttpError(400, "self_rating_required");
     return {
       is_correct: null,
       rating: RATINGS[r - 1],
@@ -232,14 +228,14 @@ export async function loadContext(admin: SupabaseClient, userId: string, req: Gr
     .select("id, type, sense_id, prompt, accepted_answers, model_answer, status")
     .eq("id", req.quiz_item_id).eq("user_id", userId).maybeSingle();
   if (error) throw error;
-  if (!item) throw new GradeError(404, "quiz_item_not_found");
+  if (!item) throw new HttpError(404, "quiz_item_not_found");
   const { data: card, error: e2 } = await admin.from("cards")
     .select(
       "id, sense_id, due, stability, difficulty, elapsed_days, scheduled_days, learning_steps, reps, lapses, state, last_review",
     )
     .eq("id", req.card_id).eq("user_id", userId).maybeSingle();
   if (e2) throw e2;
-  if (!card || card.sense_id !== item.sense_id) throw new GradeError(404, "card_not_found");
+  if (!card || card.sense_id !== item.sense_id) throw new HttpError(404, "card_not_found");
   const { data: sense, error: e3 } = await admin.from("senses")
     .select("meaning, reading, expressions(text, base_form, lang)").eq("id", item.sense_id).single();
   if (e3) throw e3;
@@ -356,14 +352,10 @@ async function generateNextCompose(
   if (e0) throw e0;
   if ((items ?? []).some((q) => q.status === "ready")) return;
 
-  // 레벨은 그 언어의 user_languages (적응형 레벨), 없으면 profiles.level
-  const [{ data: ul }, { data: profile }] = await Promise.all([
-    admin.from("user_languages").select("level").eq("user_id", userId).eq("lang", ctx.lang).maybeSingle(),
-    admin.from("profiles").select("level").eq("id", userId).single(),
-  ]);
+  const { level } = await loadLearner(admin, userId, ctx.lang);
   const input: nextP.NextItemInput = {
     targetLang: ctx.lang,
-    level: ul?.level ?? profile?.level ?? "A1",
+    level,
     expression: ctx.expression,
     meaning: ctx.meaning,
     // deno-lint-ignore no-explicit-any

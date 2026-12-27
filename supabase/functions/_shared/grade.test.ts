@@ -3,7 +3,6 @@ import {
   applyVerdict,
   findGraded,
   type GradeContext,
-  GradeError,
   type GradeRequest,
   judge,
   parseGradeRequest,
@@ -11,6 +10,7 @@ import {
 } from "./grade.ts";
 import { emptyCardRow, Rating } from "./fsrs.ts";
 import type { CallClaude, ClaudeRequest } from "./anthropic.ts";
+import { HttpError } from "./http.ts";
 
 const ID = "11111111-1111-1111-1111-111111111111";
 function ctx(type: GradeContext["item"]["type"], accepted: string[] = [], model: string | null = null): GradeContext {
@@ -58,7 +58,7 @@ Deno.test("ruleMatch ignores accents/case/spaces and reports exactness", () => {
 Deno.test("flashcard uses self rating; missing rating is 400", async () => {
   const v = await judge(ctx("flashcard"), req({ self_rating: 4 }), null);
   assertEquals([v.rating, v.is_correct, v.judged_by], [Rating.Easy, null, "self"]);
-  await rejects(() => judge(ctx("flashcard"), req(), null), GradeError);
+  await rejects(() => judge(ctx("flashcard"), req(), null), HttpError);
 });
 
 Deno.test("cloze: accent slip is correct (Good) with spelling note, no LLM call", async () => {
@@ -186,7 +186,7 @@ Deno.test("parseGradeRequest validates ids and clamps answer", () => {
     parseGradeRequest({ quiz_item_id: "x" });
     assert(false);
   } catch (e) {
-    assert(e instanceof GradeError);
+    assert(e instanceof HttpError);
   }
 });
 

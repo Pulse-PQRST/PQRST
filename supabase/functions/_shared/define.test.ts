@@ -1,6 +1,7 @@
 import { deepStrictEqual as assertEquals, rejects, throws } from "node:assert";
-import { define, DefineError, parseDefineRequest } from "./define.ts";
+import { define, parseDefineRequest } from "./define.ts";
 import type { CallClaude, ClaudeRequest } from "./anthropic.ts";
+import { HttpError } from "./http.ts";
 
 const ctx = { level: "B1", nativeLang: "ko", userId: "u1" };
 const NULLG = { gender: null, article: null, plural: null, verb_class: null, adj_class: null, measure_word: null };
@@ -11,8 +12,8 @@ Deno.test("parseDefineRequest validates expression and lang", () => {
     sentence: null,
     lang: "es",
   });
-  throws(() => parseDefineRequest({ expression: "", lang: "es" }), DefineError);
-  throws(() => parseDefineRequest({ expression: "x", lang: "spanish" }), DefineError);
+  throws(() => parseDefineRequest({ expression: "", lang: "es" }), HttpError);
+  throws(() => parseDefineRequest({ expression: "x", lang: "spanish" }), HttpError);
 });
 
 Deno.test("define: low effort, logged as define, details cleaned", async () => {
@@ -71,6 +72,6 @@ Deno.test("define: zh keeps reading; empty meaning → 422 no_meaning", async ()
   assertEquals(r.details.tags, null);
   await rejects(
     define({ expression: "asdf", sentence: null, lang: "es" }, ctx, mk({ meaning: "" })),
-    (e) => e instanceof DefineError && e.status === 422,
+    (e) => e instanceof HttpError && e.status === 422,
   );
 });
