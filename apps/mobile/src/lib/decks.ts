@@ -1,4 +1,5 @@
 // 기본 덱 — 언어·레벨마다 주제 덱 4개, 30개씩 (deck_cards). 추가하면 내 표현으로 복사된다 (add_deck RPC)
+import { libraryChanged } from './library-changes';
 import { supabase } from './supabase';
 
 /** 한 번에 추가하는 수 (add_deck의 limit) */
@@ -30,5 +31,6 @@ export async function fetchTopicDecks(lang: string, level: string): Promise<Topi
 export async function addDeck(lang: string, level: string, topics: Topic[] = [], skipOwned = false): Promise<number> {
   const { data, error } = await supabase.rpc('add_deck', { p_lang: lang, p_level: level, p_topics: topics, p_skip_owned: skipOwned });
   if (error) throw error;
+  libraryChanged({ added: true });
   return data as number;
 }

@@ -9,6 +9,7 @@ import { Button, Chip, ErrorText, LoadingBlock, Page, T, TopBar, useToast } from
 import { t } from '@/i18n';
 import { addDeck, DECK_SIZE, fetchTopicDecks, type Topic, type TopicDeck, TOPICS } from '@/lib/decks';
 import { errorMessage } from '@/lib/errors';
+import { libraryChanged } from '@/lib/library-changes';
 import { resyncNotifications } from '@/lib/notifications';
 import { useProfile } from '@/lib/profile';
 import { languageOf, LEVELS } from '@/lib/languages';
@@ -79,6 +80,7 @@ export default function Decks() {
     setDecks(now);
     const added = owned(now) - before;
     if (added <= 0) return false;
+    libraryChanged({ added: true });
     toast.show(t.decks.addedToast(added));
     resyncNotifications();
     return true;

@@ -3,6 +3,7 @@ import { t } from '@/i18n';
 
 import { isNetworkError } from './connection';
 import type { Grammar } from './grammar';
+import { libraryChanged } from './library-changes';
 import { serverNow } from './server-clock';
 import { supabase } from './supabase';
 import type { ContextForm } from './text-match';
@@ -196,6 +197,7 @@ export async function defineExpression(expression: string, sentence: string | nu
 export async function confirm(captureId: string, items: Selection[]): Promise<ConfirmItem[]> {
   const { data, error } = await supabase.functions.invoke('confirm', { body: { capture_id: captureId, items } });
   if (error) throw error;
+  libraryChanged({ added: true });
   return (data as { items: ConfirmItem[] }).items;
 }
 

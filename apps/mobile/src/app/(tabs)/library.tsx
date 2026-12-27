@@ -6,6 +6,7 @@ import { AppState, Keyboard, Modal, Pressable, RefreshControl, ScrollView, Style
 
 import { Button, Chip, EmptyState, ErrorText, Icon, Input, ListItem, LoadingBlock, T, TopBar, useColors, useTabToastInset } from '@/components/ui';
 import { fetchLibrary, type LibraryExpression, meaningsLine, searchLibrary, type SortKey, SORTS, sortLibrary } from '@/lib/library';
+import { applyChange, useLibraryChanges } from '@/lib/library-changes';
 import { dueLabel } from '@/lib/dates';
 import { useProfile } from '@/lib/profile';
 import { languageOf, learningLangs } from '@/lib/languages';
@@ -85,6 +86,7 @@ export default function Library() {
     }
   }, [lang]);
   useReconnected(load);
+  useLibraryChanges((x) => setList((l) => applyChange(l, x)));
 
   // 다른 앱에서 공유하고 돌아오면 자동 저장된 것이 있을 수 있다 → 앱으로 돌아올 때도 새로 불러온다
   useFocusEffect(
