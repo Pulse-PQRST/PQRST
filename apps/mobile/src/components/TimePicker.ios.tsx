@@ -16,7 +16,16 @@ function toDate(hhmm: string, seconds: number): Date {
 /** Date → "HH:MM", 5분 단위로 반올림 */
 const fromDate = (d: Date) => toHHMM(Math.round((d.getHours() * 60 + d.getMinutes()) / 5) * 5);
 
-export function TimePicker({ value, onChange }: { value: string; onChange: (hhmm: string) => Promise<boolean> | void }) {
+export function TimePicker({
+  label,
+  value,
+  onChange,
+}: {
+  /** 화면 읽기에만 쓰는 이름. 시각이 둘이라 어느 쪽인지 알려 준다 */
+  label: string;
+  value: string;
+  onChange: (hhmm: string) => Promise<boolean> | void;
+}) {
   // SwiftUI 쪽은 selection이 바뀔 때만 따라온다. 반올림한 값이 전과 같거나 저장하지 못하면 고른 시각이 남으므로
   //   보이지 않는 초를 바꿔 되돌린다 (key로 새로 그리면 열려 있던 휠이 닫힌다)
   const [seconds, setSeconds] = useState(0);
@@ -26,6 +35,7 @@ export function TimePicker({ value, onChange }: { value: string; onChange: (hhmm
   return (
     <Host matchContents>
       <DatePicker
+        title={label}
         selection={toDate(value, seconds)}
         displayedComponents={['hourAndMinute']}
         modifiers={[labelsHidden()]}

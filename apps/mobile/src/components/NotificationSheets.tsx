@@ -48,13 +48,13 @@ export function QuietSheet({
           <T v="item" style={{ flex: 1 }}>
             {t.settings.notifications.quietStart}
           </T>
-          <TimePicker value={quiet[0]} onChange={(v) => onChange('start', v)} />
+          <TimePicker label={t.settings.notifications.quietStart} value={quiet[0]} onChange={(v) => onChange('start', v)} />
         </View>
         <View style={{ flexDirection: 'row', alignItems: 'center', minHeight: 52, borderTopWidth: 0.5, borderTopColor: c.line }}>
           <T v="item" style={{ flex: 1 }}>
             {t.settings.notifications.quietEnd}
           </T>
-          <TimePicker value={quiet[1]} onChange={(v) => onChange('end', v)} />
+          <TimePicker label={t.settings.notifications.quietEnd} value={quiet[1]} onChange={(v) => onChange('end', v)} />
         </View>
       </View>
       <T v="caption">{t.settings.notifications.quietHint}</T>

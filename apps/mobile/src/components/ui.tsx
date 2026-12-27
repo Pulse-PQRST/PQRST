@@ -337,11 +337,12 @@ export function Page({
     if (locked) Keyboard.dismiss();
   }, [locked]);
   const bottom = inTab ? 16 : Math.max(insets.bottom, 8) + 8;
+  const homeBar = useBottomInset();
   const [footerHeight, setFooterHeight] = useState(0);
   // 토스트가 탭 막대·하단 버튼 위에 뜨게
   useToastInset(
     inTab
-      ? { base: insets.bottom + TAB_BAR_HEIGHT, overKeyboard: 0 }
+      ? { base: homeBar + TAB_BAR_HEIGHT, overKeyboard: 0 }
       : footer
         ? { base: footerHeight, overKeyboard: Math.max(footerHeight - bottom, 0) }
         : { base: 0, overKeyboard: 0 },
@@ -595,6 +596,8 @@ export function ListItem({
   selected?: boolean;
 }) {
   const c = useColors();
+  // 글씨를 키우면 한 줄에 몇 글자 안 들어가 난이도 설명이나 긴 표현이 '…'로 잘린다
+  const large = useWindowDimensions().fontScale > 1.3;
   return (
     <Pressable
       onPress={onPress}
@@ -609,11 +612,11 @@ export function ListItem({
       ]}
     >
       <View style={{ flex: 1, gap: 4 }}>
-        <T v="item" numberOfLines={1}>
+        <T v="item" numberOfLines={large ? 3 : 1}>
           {title}
         </T>
         {sub ? (
-          <T v="caption" numberOfLines={2}>
+          <T v="caption" numberOfLines={large ? 4 : 2}>
             {sub}
           </T>
         ) : null}
@@ -861,6 +864,7 @@ export function Sheet({
 }) {
   const c = useColors();
   const insets = useSafeAreaInsets();
+  const bottom = useBottomInset();
   const [shown, setShown] = useState(false);
   if (!visible && shown) setShown(false);
   return (
@@ -871,7 +875,7 @@ export function Sheet({
         <Pressable accessible={false} style={[StyleSheet.absoluteFill, { backgroundColor: c.dim }]} onPress={onClose} />
         {/* 위쪽 빈 자리 — 내용이 길어도 상태 막대 아래에서 멈추고, 넘치는 만큼은 시트 안에서 스크롤 */}
         <View style={{ flexGrow: 1, minHeight: insets.top + 12 }} pointerEvents="none" />
-        <View style={[styles.sheet, { backgroundColor: c.sheet, paddingBottom: Math.max(insets.bottom, 12) + 8 }]}>
+        <View style={[styles.sheet, { backgroundColor: c.sheet, paddingBottom: Math.max(bottom, 12) + 8 }]}>
           {/* 시트 아래를 같은 색으로 채움 — iOS 키보드 위 모서리가 둥글어서 그 틈으로 뒤 화면이 비침. 키보드가 없을 땐 화면 밖 */}
           <View pointerEvents="none" style={[styles.sheetUnder, { backgroundColor: c.sheet }]} />
           {/* 손잡이(grabber) 없음 — 끌어서 닫히지 않으므로. 닫기는 X 또는 바깥 탭 */}
@@ -912,8 +916,9 @@ export function Dialog({ visible, onClose, children }: { visible: boolean; onClo
 export function DialogBox({ children }: { children: ReactNode }) {
   const c = useColors();
   const insets = useSafeAreaInsets();
+  const bottom = useBottomInset();
   return (
-    <View style={[styles.dialogDim, { backgroundColor: c.dim, paddingTop: insets.top + 20, paddingBottom: insets.bottom + 20 }]}>
+    <View style={[styles.dialogDim, { backgroundColor: c.dim, paddingTop: insets.top + 20, paddingBottom: bottom + 20 }]}>
       <View style={[styles.dialog, { backgroundColor: c.sheet }]}>
         <ScrollView style={{ flexGrow: 0 }} contentContainerStyle={styles.dialogBody} bounces={false} keyboardShouldPersistTaps="handled">
           <SheetCtx.Provider value>{children}</SheetCtx.Provider>
@@ -952,6 +957,12 @@ interface ToastApi {
   hide: (id: number) => void;
 }
 const ToastCtx = createContext<ToastApi>({ show: () => 0, hide: () => {} });
+/** 홈 인디케이터 높이. 탭 화면 안의 useSafeAreaInsets().bottom은 탭 막대까지 더한 값(83)이라, 탭 막대를 덮는 시트와 팝업은 이것을 쓴다 */
+const BottomInsetCtx = createContext<number | null>(null);
+const useBottomInset = () => {
+  const { bottom } = useSafeAreaInsets();
+  return useContext(BottomInsetCtx) ?? bottom;
+};
 const ToastInsetCtx = createContext<(owner: number, inset: ToastInset | null) => void>(() => {});
 
 export const TOAST_MS = 2200;
@@ -985,10 +996,11 @@ export function ToastProvider({ children }: { children: ReactNode }) {
     };
   }, []);
   const value = useMemo(() => ({ show, hide }), [show, hide]);
+  const homeBar = useSafeAreaInsets().bottom;
   return (
     <ToastCtx.Provider value={value}>
       <ToastInsetCtx.Provider value={register}>
-        {children}
+        <BottomInsetCtx.Provider value={homeBar}>{children}</BottomInsetCtx.Provider>
         {toast && (
           <ToastView
             key={toast.id}
@@ -1017,7 +1029,7 @@ export function useToast() {
 
 /** Page를 쓰지 않는 탭 화면(저장 목록·설정)에서 토스트가 탭 막대를 덮지 않게 */
 export function useTabToastInset() {
-  useToastInset({ base: useSafeAreaInsets().bottom + TAB_BAR_HEIGHT, overKeyboard: 0 });
+  useToastInset({ base: useBottomInset() + TAB_BAR_HEIGHT, overKeyboard: 0 });
 }
 
 let insetOwnerSeq = 0;

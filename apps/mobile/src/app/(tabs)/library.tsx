@@ -214,7 +214,7 @@ export default function Library() {
           )}
         </View>
         <Modal visible={!!menu} transparent animationType="fade" onRequestClose={() => setMenu(null)}>
-          <Pressable style={StyleSheet.absoluteFill} onPress={() => setMenu(null)} accessibilityLabel={t.library.closeSortMenu} />
+          <Pressable style={StyleSheet.absoluteFill} onPress={() => setMenu(null)} accessibilityRole="button" accessibilityLabel={t.library.closeSortMenu} />
           {menu && (
             <View style={[styles.menu, { top: menu.top, backgroundColor: c.bg, borderColor: c.line }]}>
               {SORTS.map((s) => (
@@ -224,7 +224,7 @@ export default function Library() {
                     setSort(s.key);
                     setMenu(null);
                   }}
-                  accessibilityRole="menuitem"
+                  accessibilityRole="button" // menuitem은 iOS가 영어로 읽는다 (lib/a11y.ts)
                   accessibilityState={{ selected: s.key === sort }}
                   style={styles.menuItem}
                 >

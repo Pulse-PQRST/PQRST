@@ -43,6 +43,9 @@ test('shownForm: without a blank, the form extracted from the same capture', () 
   // 그 글의 다른 문장이거나 글이 없으면 표현 그대로
   assert.equal(shownForm({ ...x, sentence: 'Come on.' }, 'come clean'), 'come clean');
   assert.equal(shownForm({ ...x, captures: null }, 'come clean'), 'come clean');
+  // 원문은 둥근 아포스트로피, 추출한 표현은 곧은 것
+  const fr = [{ expression: "m'en suis rendu compte", base_form: 'se rendre compte' }];
+  assert.equal(shownForm({ sentence: 'Je m’en suis rendu compte.', quiz_items: [], captures: { candidates: fr } }, 'se rendre compte'), "m'en suis rendu compte");
 });
 
 test('shownReading: hides a reading that repeats the word', () => {
