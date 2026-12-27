@@ -11,6 +11,7 @@ import {
 import { emptyCardRow, Rating } from "./fsrs.ts";
 import type { CallClaude, ClaudeRequest } from "./anthropic.ts";
 import { HttpError } from "./http.ts";
+import { buildSystem, composeSchema } from "./prompts/grade_v2.ts";
 
 const ID = "11111111-1111-1111-1111-111111111111";
 function ctx(type: GradeContext["item"]["type"], accepted: string[] = [], model: string | null = null): GradeContext {
@@ -51,6 +52,7 @@ const clozeOk = (over = {}) => ({
   ...over,
 });
 const composeOk = (over = {}) => ({
+  found: "x",
   uses_expression: true,
   right_meaning: true,
   understandable: true,
@@ -404,4 +406,23 @@ Deno.test("Hard on two days in a row leaves the learning steps; the same day or 
   }];
   assertEquals((await gradeHard(1, daily)).state, 2);
   assertEquals((await gradeHard(0, [])).state, 1);
+});
+
+Deno.test("작문 채점은 표현을 찾아 옮겨 쓴 다음에 썼는지 답한다 (활용형을 '안 썼다'고 하던 것)", () => {
+  const q = {
+    kind: "compose" as const,
+    targetLang: "ja",
+    expression: "片付ける",
+    meaning: "치우다",
+    prompt: "",
+    modelAnswer: null,
+    accepted: [],
+    answer: "",
+  };
+  assertEquals(composeSchema({ translation: null }).required.slice(0, 2), ["found", "uses_expression"]);
+  const system = buildSystem(q);
+  assert(system.indexOf('"found"') < system.indexOf('"uses_expression"'));
+  // 번역을 보여 준 문제는 그 뜻이 되어야 해서 상황 안내를 넣지 않는다
+  assert(system.includes("fits TASK does not matter"));
+  assert(!buildSystem({ ...q, translation: "치워 줘" }).includes("TASK"));
 });

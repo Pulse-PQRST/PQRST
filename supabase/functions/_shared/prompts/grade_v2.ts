@@ -35,9 +35,12 @@ Fill in the fields in this order:
   }
   return `You grade one ${lang} sentence written by a Korean learner practicing "${i.expression}" (${i.meaning}). The goal is to use the expression in a real sentence, not to write perfectly.
 Fill in the fields in this order:
+"found": the part of ANSWER where the learner used "${i.expression}", in any inflection or script, mistakes included (empty if it is not there).
 "uses_expression": is the answer a ${lang} sentence that contains "${i.expression}" itself, in any inflection or script (kana for kanji)? False for a synonym, for the expression alone, and for a sentence in another language.
-"right_meaning": is the expression used with the meaning above, in a way it can really be used? False if it means something else here or describes something it cannot describe ("I am urgent"). A slightly unusual combination that is still clear is true ("a layover flight").
-"understandable": would a native speaker understand the sentence without guessing? Mistakes in the rest of the sentence are fine: articles (a urgent call), tense, agreement, comparatives (more cheap), prepositions, spelling, accents, kana for kanji, a plain, blunt or informal tone. False only when the sentence falls apart.${
+"right_meaning": is the expression used with the meaning above, in a way it can really be used? False if it means something else here or describes something it cannot describe ("I am urgent"). A slightly unusual combination that is still clear is true ("a layover flight").${
+    i.translation ? "" : " Whether it fits TASK does not matter."
+  }
+"understandable": would a native speaker understand the sentence without guessing? Mistakes in the rest of the sentence are fine: articles (a urgent call), tense, agreement, comparatives (more cheap), prepositions, spelling, accents, kana for kanji, a plain, blunt or informal tone, a detail left unsaid. False only when the sentence falls apart.${
     i.translation
       ? `\n"same_message": does it say roughly the same thing as MEANING TO EXPRESS? Different wording or a small missing detail is true; a sentence about something else is false.`
       : `\nTASK only suggests a situation. A sentence about a different situation is just as good.`
@@ -79,6 +82,7 @@ export const CLOZE_SCHEMA = schemaOf({
 
 export function composeSchema(i: Pick<GradeInput, "translation">) {
   return schemaOf({
+    found: str,
     uses_expression: bool,
     right_meaning: bool,
     understandable: bool,
