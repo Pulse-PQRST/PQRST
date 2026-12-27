@@ -97,12 +97,23 @@ test('searchHit: accents, hyphens and spacing typed another way still find the e
   assert.equal(searchHit('e-mail', 'email'), true);
   assert.equal(searchHit('nǐ hǎo', 'nihao'), true);
   assert.equal(searchHit('かいぎ', 'かいぎ'), true);
+  assert.equal(searchHit("can't even", 'cant even'), true);
+  assert.equal(searchHit("what's up", 'What’s up?'), true);
+  assert.equal(searchHit("l'eau", 'eau'), true);
+  assert.equal(searchHit('5 p.m.', '5 pm'), true);
+  assert.equal(searchHit('겨우, 간신히', '겨우 간신히'), true);
+  assert.equal(searchHit('cœur', 'coeur'), true);
+  assert.equal(searchHit('ギターをひく', 'ぎたーをひく'), true);
+  assert.equal(searchHit('ふせいアクセス', 'フセイ'), true);
+  assert.equal(searchHit('ラーメン', 'ﾗｰﾒﾝ'), true);
   // 낱말 사이에 걸친 글자로는 찾지 않는다. 탁점과 한글 받침은 다른 글자다
   assert.equal(searchHit('look into', 'kin'), false);
   assert.equal(searchHit('かいき', 'かいぎ'), false);
+  assert.equal(searchHit('カイキ', 'かいぎ'), false);
   assert.equal(searchHit('학교', '하교'), false);
   assert.equal(searchHit(null, 'a'), false);
   assert.equal(searchHit('a', '-'), false);
+  assert.equal(searchHit("can't", "'"), false);
 });
 
 test('dots: 빈 것은 뺀다', () => {

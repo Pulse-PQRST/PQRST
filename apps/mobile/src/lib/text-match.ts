@@ -19,9 +19,20 @@ export const joinTranslations = (list: string[]) =>
 /** 빈 것을 빼고 가운뎃점으로 잇는다 */
 export const dots = (parts: (string | null | undefined)[]) => parts.filter(Boolean).join(' · ');
 
-/** 저장 목록에서 찾을 때 쓰는 꼴. 채점처럼 악센트(병음 성조 포함)와 하이픈을 무시한다. 일본어 탁점과 한글은 그대로 */
+/**
+ * 저장 목록에서 찾을 때 쓰는 꼴. 채점(서버 looseKey)처럼 악센트(병음 성조 포함)와 아포스트로피, 하이픈, 문장부호를 무시하고
+ * 가타카나와 히라가나, œ와 oe, 전각과 반각을 같게 본다. 일본어 탁점과 한글은 그대로
+ */
 const searchKey = (x: string) =>
-  fold(x).normalize('NFD').replace(/[\u0300-\u036f]/g, '').normalize('NFC').replace(/[\s\-‐‑–]+/g, ' ').trim();
+  fold(x.normalize('NFKC'))
+    .replace(/œ/g, 'oe')
+    .replace(/æ/g, 'ae')
+    .replace(/[ァ-ヶ]/g, (c) => String.fromCharCode(c.charCodeAt(0) - 0x60))
+    .normalize('NFD')
+    .replace(/[\u0300-\u036f']/g, '')
+    .normalize('NFC')
+    .replace(/[\s\-‐‑–.,!?…~"“”()。、，！？・「」]+/g, ' ')
+    .trim();
 
 /** 검색어가 들어 있는지. 붙여 쓴 검색어는 맨 앞부터 맞을 때만 (e-mail의 email, nǐ hǎo의 nihao) */
 export function searchHit(text: string | null | undefined, query: string): boolean {
