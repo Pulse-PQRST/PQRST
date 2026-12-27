@@ -7,7 +7,8 @@ export const home = {
 
   /** 연속학습 카드 */
   streakDays: (n: number) => `연속 ${n}일`,
-  studiedToday: '오늘 학습 완료!',
+  /** 오늘 연속이 이어졌을 때. 다른 언어에 문제가 남아 있을 수 있어 '학습 완료'라고 하지 않는다 */
+  studiedToday: '오늘 연속학습 달성!',
   keepGoing: '오늘도 이어가요',
   /** 이어 온 날이 없을 때 (0일) */
   startStreak: '오늘부터 시작해요',
