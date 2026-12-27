@@ -303,15 +303,17 @@ Deno.test("inflected form missed by n-gram → second low-effort match call", as
   assertEquals(t.inserted[0].senses[0].matched_sense_id, SAVED_SENSE);
 });
 
-Deno.test("over the daily AI limit, the extracted expressions are kept without matching", async () => {
-  const t = setup({
-    output: { source_text: "x", candidates: [cand("quedé en blanco", { base_form: "quedarse en blanco" })] },
-    saved: [{ norm_key: "quedarse en blanco", senseId: SAVED_SENSE, meaning: "머리가 하얘지다" }],
-    throwMatch: new LlmError("user_budget_exceeded", "x"),
+for (const code of ["user_budget_exceeded", "invalid_json", "timeout"]) {
+  Deno.test(`matching failed (${code}) → the extracted expressions are kept`, async () => {
+    const t = setup({
+      output: { source_text: "x", candidates: [cand("quedé en blanco", { base_form: "quedarse en blanco" })] },
+      saved: [{ norm_key: "quedarse en blanco", senseId: SAVED_SENSE, meaning: "머리가 하얘지다" }],
+      throwMatch: new LlmError(code, "x"),
+    });
+    assertEquals(await runAnalysis(t.deps, CAP), "done");
+    assertEquals(t.inserted.length, 1);
   });
-  assertEquals(await runAnalysis(t.deps, CAP), "done");
-  assertEquals(t.inserted.length, 1);
-});
+}
 
 Deno.test("match call cannot invent a sense id", async () => {
   const t = setup({

@@ -42,6 +42,7 @@
 | `20261227150000_oauth_disconnect.sql` | 앱에서 Claude 연결을 끊으면 만료 전 토큰도 바로 막는다. `oauth_session_active`(service_role만), `check_request`가 `review_due`에서도 확인 |
 | `20261227160000_session_date.sql` | 앱이 만드는 세션의 날짜를 서버와 하루 안으로 맞춤(`quiz_session_date`), 날짜가 틀린 세션은 연속학습에 쓰지 않음, `retention_weekly`가 이상한 세션 날짜에도 열림 |
 | `20261227170000_quiz_item_quality.sql` | 정답이 또 보이거나 낱말 가운데를 가린 빈칸 문제를 뺌, 뜻을 고치면 옛 뜻의 AI 문제와 플래시카드 AI 예문을 뺌(`senses_meaning_changed`) |
+| `20261227180000_server_limits.sql` | 하루에 보낼 수 있는 글과 사진(`capture_limit_reached`, 트리거 `captures_daily_limit`), 저장소 직접 올리기 권한 회수, `revoke_capture_token`, `connected_app_uris`, 가격을 모르는 모델은 가장 비싼 가격(`llm_price`), 관리자 view 3개와 `quiz_completed` 중복 바로잡기 |
 
 테스트는 `supabase/tests/db/`에 있다.
 
@@ -248,9 +249,9 @@
 `created_at, user_id(사용자가 삭제돼도 남김), fn(analyze·sense_match·grade·next_item·define·ask·other), model, effort, prompt_version, capture_id, review_log_id, input/output/cache_read/cache_write_tokens, latency_ms, ok, error_code, cost_usd`
 - `cost_usd`는 트리거(`llm_calls_set_cost`)가 호출한 날의 가격표로 계산한다. 가격표에 없는 모델은 0이다.
 
-**llm_prices**: PK `(model, effective_from)`, 단위는 USD/100만 토큰. 시드는 `claude-haiku-5-5` 입력 0.10, 출력 0.50(캐시 읽기 0.01, 쓰기 0.125)이고, 10만 토큰을 넘으면 0.50, 2.50이다.
+**llm_prices**: PK `(model, effective_from)`, 단위는 USD/100만 토큰. 시드는 `claude-haiku-5-5` 입력 0.10, 출력 0.50(캐시 읽기 0.01, 쓰기 0.125)이고, 10만 토큰을 넘으면 0.50, 2.50이다. 표에 없는 모델은 가장 비싼 행의 가격으로 센다.
 
-**app_settings**: `key, value jsonb`. `llm_daily_budget_usd`(1.0, 전체), `llm_user_daily_budget_usd`(0.2, 한 사람), `usd_krw`, `adaptive_level`(수치). 두 한도는 null이면 제한이 없다.
+**app_settings**: `key, value jsonb`. `llm_daily_budget_usd`(1.0, 전체), `llm_user_daily_budget_usd`(0.2, 한 사람), `usd_krw`, `adaptive_level`(수치). `user_daily_captures`(100, 글과 사진), `user_daily_photos`(30)는 한 사람이 하루에 보낼 수 있는 수다. 네 한도는 null이면 제한이 없고, 한 사람 한도는 `app_metadata.role`이 dev·admin이면 걸리지 않는다.
 
 **llm_holds**: `id, user_id, amount_usd, created_at`. 부르는 중인 LLM 호출이 쓸 수 있는 가장 큰 금액이다. `llm_reserve`가 넣고, 호출이 끝나 `llm_calls`에 남기면 지운다. 5분이 지난 것은 세지 않는다. service_role만 접근한다.
 
@@ -329,7 +330,7 @@ RPC는 `user_id`를 인자로 받지 않고 부모 행에서 꺼내 쓴다. 앱�
   - 쓰기: `profiles` update(streak, 마지막 학습일, 가입 시각은 빼고), `user_languages` 전부, `events(name, props, client_ts)` insert, `quiz_sessions` insert, `feedback(body, platform, app_version)` insert, 그리고 칸 단위 update인 `expressions(deleted_at)`, `senses(meaning, tip, deleted_at)`, `captures(reviewed_at, dismissed_at)`. `tags`는 내 태그 delete만
   - 나머지(카드, 채점, 뜻, 문맥, 문제, 후보 insert 등)는 Edge Function과 RPC로만 쓴다.
 - `admin` 스키마 view는 service_role만 읽는다. 클라우드는 대시보드 Exposed schemas에 `admin`을 추가해야 한다.
-- Storage `captures` 버킷은 비공개다. 경로의 첫 폴더가 user_id다.
+- Storage `captures` 버킷은 비공개다. 경로의 첫 폴더가 user_id다. 앱은 읽기와 지우기만 하고, 올리기는 `/capture`가 한다.
 - 삭제
   - 표현과 뜻은 soft delete한다.
   - 계정을 지우면 전부 cascade로 지워진다.

@@ -1,7 +1,7 @@
 import type { SupabaseClient } from "@supabase/supabase-js";
 import { startAnalysis } from "../_shared/analyze.ts";
 import { background } from "../_shared/background.ts";
-import type { CaptureDeps } from "./handler.ts";
+import { type CaptureDeps, DailyLimitError } from "./handler.ts";
 
 const BUCKET = "captures";
 
@@ -26,6 +26,9 @@ export function createDeps(admin: SupabaseClient): CaptureDeps {
     async findCapture(id) {
       return must(await admin.from("captures").select("user_id, status").eq("id", id).maybeSingle());
     },
+    async limitReached(userId, image) {
+      return must(await admin.rpc("capture_limit_reached", { p_user_id: userId, p_image: image })) === true;
+    },
     async uploadImage(path, bytes, contentType) {
       must(await admin.storage.from(BUCKET).upload(path, bytes, { contentType, upsert: true }));
     },
@@ -33,7 +36,9 @@ export function createDeps(admin: SupabaseClient): CaptureDeps {
       must(await admin.storage.from(BUCKET).remove([path]));
     },
     async insertCapture(row) {
-      must(await admin.from("captures").insert(row));
+      const { error } = await admin.from("captures").insert(row);
+      if (error?.message === "daily_limit") throw new DailyLimitError(); // 트리거 captures_daily_limit
+      if (error) throw error;
     },
     async logEvent(userId, name, props) {
       must(await admin.from("events").insert({ user_id: userId, name, props }));

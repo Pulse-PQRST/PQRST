@@ -5,7 +5,7 @@ import { Platform } from 'react-native';
 import { saveDeckFailure } from './deck-notice';
 import { clearNotifications } from './notifications';
 import { LEGACY_KEY } from './prefs';
-import { dropEvents, readEvents, writeToken } from './share-store';
+import { dropEvents, readEvents, readToken, writeToken } from './share-store';
 import { supabase } from './supabase';
 
 /**
@@ -22,8 +22,22 @@ export async function forgetAccount(): Promise<void> {
   if (Platform.OS !== 'web') await clearNotifications().catch(() => {});
 }
 
+const REVOKE_WAIT_MS = 3000;
+
+/** 공유 토큰을 서버에서도 못 쓰게 한다. 로그인이 있어야 되므로 로그아웃 전에. 인터넷이 없으면 기기에서만 지운다 */
+async function revokeShareToken(): Promise<void> {
+  const stored = readToken();
+  if (!stored) return;
+  const revoke = supabase.rpc('revoke_capture_token', { p_token: stored.token }).then(({ error }) => {
+    if (error) console.warn('revoke capture token', error.message);
+  });
+  await Promise.race([revoke, new Promise((r) => setTimeout(r, REVOKE_WAIT_MS))]);
+  writeToken(null);
+}
+
 /** 이 기기에서만 로그아웃한다. 세션을 기기에서 먼저 지우므로 인터넷이 없어도 된다 → 루트가 첫 화면으로 바꾼다 */
 export async function logout(): Promise<void> {
+  await revokeShareToken();
   const { error } = await supabase.auth.signOut({ scope: 'local' });
   if (error) console.warn('logout', error.message);
 }
@@ -35,7 +49,8 @@ export async function deleteAccount(): Promise<boolean> {
     console.warn('delete account', error.message);
     return false;
   }
-  // scope local — 서버 세션은 계정과 같이 지워졌다
+  // scope local — 서버 세션과 공유 토큰은 계정과 같이 지워졌다
+  writeToken(null);
   await logout();
   return true;
 }

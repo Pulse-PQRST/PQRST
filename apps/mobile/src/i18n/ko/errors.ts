@@ -23,6 +23,8 @@ export const errors = {
     textTooLong: (max: number) => `${max}자 이하로 줄여 주세요.`,
     imageTooLarge: '사진이 너무 커요.',
     imageUnsupported: '이 사진은 보낼 수 없어요.',
+    /** 하루에 보낼 수 있는 수(사진은 더 적다)를 넘었을 때 */
+    dailyLimit: '오늘은 더 보낼 수 없어요.\n내일 다시 보내 주세요.',
     other: '보내지 못했어요. 잠시 뒤 다시 시도해 주세요.',
   },
 

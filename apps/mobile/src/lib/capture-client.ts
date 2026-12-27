@@ -185,6 +185,8 @@ export function captureErrorMessage(code: string): string {
       return t.errors.capture.setupRequired;
     case 'text_too_long':
       return t.errors.capture.textTooLong(TEXT_MAX_CHARS);
+    case 'daily_limit':
+      return t.errors.capture.dailyLimit;
     case 'image_too_large':
       return t.errors.capture.imageTooLarge;
     case 'unsupported_image_type':

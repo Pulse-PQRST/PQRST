@@ -99,8 +99,12 @@ insert into events (name, props) values ('share_sent', '{"chars": 24}');
 select pg_temp.expect_fail('events are append-only', $q$update events set name = 'x'$q$);
 select pg_temp.expect_fail('insert with another user_id',
   $q$insert into captures (user_id, lang, source) values ('bbbbbbbb-0000-0000-0000-000000000002','es','ask')$q$);
+select pg_temp.expect_fail('storage: the app uploads only through /capture',
+  $q$insert into storage.objects (bucket_id, name) values ('captures', 'aaaaaaaa-0000-0000-0000-000000000001/c0000000-0000-0000-0000-000000000001.jpg')$q$);
+set local role service_role;
 insert into storage.objects (bucket_id, name)
   values ('captures', 'aaaaaaaa-0000-0000-0000-000000000001/c0000000-0000-0000-0000-000000000001.jpg');
+set local role authenticated;
 select pg_temp.expect_fail('storage: other user folder',
   $q$insert into storage.objects (bucket_id, name) values ('captures', 'bbbbbbbb-0000-0000-0000-000000000002/x.jpg')$q$);
 

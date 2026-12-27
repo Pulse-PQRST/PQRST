@@ -235,11 +235,11 @@ export async function storeCandidates(deps: AnalyzeDeps, input: StoreInput): Pro
         content: [{ type: "text", text: match.buildUserText(items) }],
         schema: match.SCHEMA,
         effort: "low",
-        maxTokens: 4000,
+        maxTokens: 8000,
         log: { fn: "sense_match", promptVersion: match.PROMPT_VERSION, ...input.log },
       }).catch((e) => {
-        // 오늘 한도를 넘었다고 새 표현까지 버리지 않는다. 글자가 같은 뜻은 저장할 때 다시 맞춘다
-        if (e instanceof LlmError && e.code.endsWith("budget_exceeded")) return null;
+        // 뜻을 맞추지 못했다고 뽑은 표현까지 버리지 않는다. 글자가 같은 뜻은 저장할 때 다시 맞춘다
+        if (e instanceof LlmError) return null; // 실패는 llm_calls에 남는다
         throw e;
       });
       if (m) input.llmOutput.match = m.json;

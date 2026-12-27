@@ -23,6 +23,7 @@ insert into public.captures (id, user_id, lang, source, raw_text, status, error,
   ('c0000000-0000-0000-0000-000000000001', 'aaaaaaaa-0000-0000-0000-000000000001', 'es', 'share_text', 'a', 'done', null, now(), now() - interval '4 seconds'),
   ('c0000000-0000-0000-0000-000000000002', 'aaaaaaaa-0000-0000-0000-000000000001', 'es', 'share_text', 'b', 'failed', 'llm_http_529', now(), now() - interval '2 seconds'),
   ('c0000000-0000-0000-0000-000000000003', 'bbbbbbbb-0000-0000-0000-000000000002', 'en', 'in_app_text', 'c', 'done', null, now(), now() - interval '8 seconds');
+update public.captures set analysis_started_at = created_at;
 insert into public.expressions (id, user_id, lang, text) values
   ('e0000000-0000-0000-0000-000000000001', 'aaaaaaaa-0000-0000-0000-000000000001', 'es', 'papel');
 insert into public.senses (expression_id, user_id, meaning, cefr_level) values

@@ -4,7 +4,7 @@
 //   작문: Haiku low (정답 여부 + 피드백 + 고친 문장). LLM 실패 시 정답 여부 없이(null) '어려움'으로 기록하고 모범 답안을 보인다 (judged_by rule)
 //   정답 → Good(작문에서 힌트를 열었으면 Hard), 오답 → Again → ts-fsrs → apply_review. 풀고 나면 모자란 새 문장·다음 작문을 백그라운드로 만든다.
 import type { SupabaseClient } from "@supabase/supabase-js";
-import type { CallClaude } from "./anthropic.ts";
+import { type CallClaude, WAITING_MS } from "./anthropic.ts";
 import { type CardRow, type Grade, Rating, review } from "./fsrs.ts";
 import { answerKey, hasHan, looseKey, straightQuotes } from "./text.ts";
 import { generateSentences } from "./quiz_items.ts";
@@ -133,6 +133,7 @@ export async function judge(ctx: GradeContext, req: GradeRequest, claude: CallCl
       schema,
       effort: "low",
       maxTokens,
+      timeoutMs: WAITING_MS,
       log: { fn: "grade", userId: ctx.userId ?? null, promptVersion: gradeP.PROMPT_VERSION },
     });
     // deno-lint-ignore no-explicit-any
