@@ -56,6 +56,11 @@ async function makeItems(admin: SupabaseClient, userId: string, senseId: string)
     }
   }
 
+  // 읽기를 묻는 사이 지웠으면 그 예문으로 문제를 만들지 않는다
+  const now = await admin.from("senses").select("deleted_at").eq("id", senseId).maybeSingle();
+  if (now.error) throw now.error;
+  if (!now.data || now.data.deleted_at) return;
+
   const have = new Set((s.quiz_items as { type: string }[]).map((q) => q.type));
   if (ctx && !have.has("cloze_saved") && !have.has("compose_saved")) {
     const rows = buildQuizItems({
@@ -93,7 +98,7 @@ async function addArticle(admin: SupabaseClient, senseId: string, article: strin
     .eq("type", "flashcard").eq("status", "ready");
   for (const card of (data ?? []) as { id: string; prompt: Record<string, unknown> }[]) {
     const prompt = { ...card.prompt, front: withArticle(article, display) };
-    const upd = await admin.from("quiz_items").update({ prompt }).eq("id", card.id);
+    const upd = await admin.from("quiz_items").update({ prompt }).eq("id", card.id).neq("status", "retired");
     if (upd.error) console.error(JSON.stringify({ fn: "sense_items", error: upd.error.message }));
   }
   if (error) console.error(JSON.stringify({ fn: "sense_items", error: error.message }));
