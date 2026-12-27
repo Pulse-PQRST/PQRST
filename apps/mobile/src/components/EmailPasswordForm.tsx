@@ -92,7 +92,8 @@ export function useEmailPassword({ mode, onDone, afterCreate, onBusy, ready = tr
       logInstall({ name: 'account_submit', mode, result: err?.code ?? 'ok' });
       setBusy(false);
       if (err?.code === 'relogin') return setError(t.settings.email.signUpRelogin);
-      if (err?.code === 'save_failed') return setError(t.onboarding.startFailed(err.detail ?? ''));
+      if (err?.code === 'already_linked') return setError(t.settings.email.signUpAlready);
+      if (err?.code === 'save_failed') return setError(err.detail ?? t.settings.email.signUpFailed);
       if (err?.code === 'email_taken' && onLogin) {
         setTaken(e);
         return setError(t.settings.email.emailTakenLogin);

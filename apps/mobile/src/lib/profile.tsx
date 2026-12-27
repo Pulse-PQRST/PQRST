@@ -127,7 +127,7 @@ export function ProfileProvider({ userId, children }: { userId: string; children
       ]);
     } while (saves.current !== before); // 받는 사이 저장했으면 옛 값일 수 있다
     const failed = p.error ?? l.error;
-    if (failed) return setState((s) => keepReady(s, { status: 'error', message: errorMessage(failed, t.errors.offline) }));
+    if (failed) return setState((s) => keepReady(s, { status: 'error', message: errorMessage(failed) }));
     if (!p.data) {
       // 다른 기기에서 계정을 지웠다 → 이 기기도 로그아웃해 첫 화면으로
       const { data, error } = await supabase.auth.getUser();

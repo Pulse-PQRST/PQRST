@@ -1,7 +1,7 @@
 // 동의 항목 체크 — 회원가입(SignupPage)과 app/consent.tsx(이미 계정이 있는 사람)가 같이 쓴다
 //   항목마다 따로 체크하고, 무엇에 동의하는지 접지 않고 바로 보여 준다
 import * as WebBrowser from 'expo-web-browser';
-import { Pressable, StyleSheet, View } from 'react-native';
+import { Pressable, StyleSheet, useWindowDimensions, View } from 'react-native';
 
 import { t } from '@/i18n';
 import type { ConsentKey } from '@/lib/consent';
@@ -22,6 +22,8 @@ export function ConsentItems({
   onChange: (checked: ConsentKey[]) => void;
 }) {
   const all = items.every((k) => checked.includes(k));
+  // 글씨를 키우면 이름 칸이 좁아 '이전받는 자'가 중간에서 끊긴다 → 위아래로 놓는다
+  const stacked = useWindowDimensions().fontScale > 1.3;
   return (
     <>
       <View style={{ gap: 12 }}>
@@ -40,11 +42,11 @@ export function ConsentItems({
                 onPress={() => onChange(on ? checked.filter((x) => x !== k) : [...checked, k])}
               />
               {details.map(([name, body]) => (
-                <View key={name} style={styles.detail}>
-                  <T v="caption" style={styles.name}>
+                <View key={name} style={[styles.detail, stacked && styles.stacked]}>
+                  <T v="caption" style={stacked ? { fontWeight: '600' } : styles.name}>
                     {name}
                   </T>
-                  <T v="caption" style={{ flex: 1 }}>
+                  <T v="caption" style={!stacked && { flex: 1 }}>
                     {body}
                   </T>
                 </View>
@@ -96,5 +98,6 @@ function Row({
 const styles = StyleSheet.create({
   row: { flexDirection: 'row', alignItems: 'center', gap: 12, minHeight: 32 },
   detail: { flexDirection: 'row', gap: 8, paddingLeft: 32 },
+  stacked: { flexDirection: 'column', gap: 2 },
   name: { width: 72 },
 });

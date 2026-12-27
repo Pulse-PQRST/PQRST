@@ -63,7 +63,7 @@ export function SignupPage({
     setGuestError(null);
     const err = await start(save);
     onSaving(false);
-    if (err) setGuestError(t.onboarding.startFailed(err));
+    if (err) setGuestError(err);
   };
 
   return (
