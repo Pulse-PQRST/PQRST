@@ -115,7 +115,9 @@ function PickerBody({ selected, onSave }: { selected: Tag[]; onSave: (tags: Tag[
             key={x.id}
             label={tagLabel(x)}
             selected={picked.includes(tagRef(x))}
-            onPress={() => setPicked((p) => (p.includes(tagRef(x)) ? p.filter((r) => r !== tagRef(x)) : [...p, tagRef(x)]))}
+            onPress={
+              busy ? undefined : () => setPicked((p) => (p.includes(tagRef(x)) ? p.filter((r) => r !== tagRef(x)) : [...p, tagRef(x)]))
+            }
           />
         ))}
       </ScrollView>

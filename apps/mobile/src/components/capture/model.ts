@@ -1,12 +1,12 @@
 // 검토 상세(5-2·5-3·5-4) 화면 상태 — 후보를 고르는 초안(Draft)과 /confirm 저장
 //   후보 행 → Draft → Selection(/confirm 본문). 직접 입력은 manualDraft
-import { useState } from 'react';
+import { type ReactNode, useState } from 'react';
 
 import { t } from '@/i18n';
 import { errorMessage } from '@/lib/errors';
 import type { Grammar } from '@/lib/grammar';
 import { resyncNotifications } from '@/lib/notifications';
-import { type Candidate, type ConfirmItem, confirm, type Selection, type SenseDetails } from '@/lib/review';
+import { type Candidate, type Capture, type ConfirmItem, confirm, type Selection, type SenseDetails } from '@/lib/review';
 import { suggestedTag, type Tag, tagRef } from '@/lib/tags';
 
 export interface SenseDraft {
@@ -125,7 +125,18 @@ export function manualDraft(
   };
 }
 
-export type CloseFn = (o?: { reviewed?: boolean; saved?: number }) => void;
+export type CloseFn = (o?: { reviewed?: boolean; saved?: number; dismissed?: boolean }) => void;
+
+/** 상단 바. busy면 '삭제'를 막는다 (저장하는 중) */
+export type CaptureTop = (busy?: boolean) => ReactNode;
+
+export interface OutcomeProps {
+  capture: Capture;
+  top: CaptureTop;
+  onClose: CloseFn;
+  /** 이 화면을 닫는 중. 다시 누르지 못하게 */
+  leaving: boolean;
+}
 
 /** /confirm — 이미 있던 표현이 섞이면 result로 7-2 안내, 아니면 바로 목록으로 */
 export function useConfirmSave(captureId: string, onClose: CloseFn) {

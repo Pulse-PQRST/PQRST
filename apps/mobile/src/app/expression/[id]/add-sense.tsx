@@ -45,6 +45,7 @@ export default function AddSense() {
 
   return (
     <Page
+      locked={busy}
       top={
         <TopBar
           inModal
