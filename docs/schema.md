@@ -44,6 +44,7 @@
 | `20261227170000_quiz_item_quality.sql` | 정답이 또 보이거나 낱말 가운데를 가린 빈칸 문제를 뺌, 뜻을 고치면 옛 뜻의 AI 문제와 플래시카드 AI 예문을 뺌(`senses_meaning_changed`) |
 | `20261227180000_server_limits.sql` | 하루에 보낼 수 있는 글과 사진(`capture_limit_reached`, 트리거 `captures_daily_limit`), 저장소 직접 올리기 권한 회수, `revoke_capture_token`, `connected_app_uris`, 가격을 모르는 모델은 가장 비싼 가격(`llm_price`), 관리자 view 3개와 `quiz_completed` 중복 바로잡기 |
 | `20261227190000_study_rules.sql` | 동작은 그대로 두고 겹친 규칙을 한 벌로. 그날 채점한 카드의 상태(`study_logs`), 퀴즈에 보내는 모양(`quiz_cards`). `today_quiz`·`extra_quiz`·`study_cards`·`study_goal`·`pick_today`·`pick_extra`를 다시 정의 |
+| `20261227200000_quiz_context.sql` | 저장한 문장으로 만든 문제에는 그 문장과 번역을 보냄(`quiz_cards`). 전에는 가장 최근 문장을 보내서, 같은 표현을 다시 저장하면 작문 문제의 번역이 사라졌다 |
 
 테스트는 `supabase/tests/db/`에 있다.
 
@@ -302,7 +303,7 @@ CHECK는 없다. 앱은 아는 키만 읽고, 성 표기는 `gender`만 본다.
 | `study_logs(user, date)` | `study_cards`, `study_goal` (RLS) | 그날 채점한 카드마다 끝냈는지, 하루 덱에서 풀었는지, 새 카드였는지, 마지막에 틀렸는지. '끝낸 카드'의 뜻은 여기서만 정한다 |
 | `study_cards(user, date, lang)`, `study_goal(user, date)` | 아래 RPC들 (RLS) | 하루 덱의 기준. 끝낸 카드는 그날 채점 기록 중 플래시카드 '오늘 다시'가 아닌 것이 있는 카드(모든 언어), 풀 카드는 기한이 오늘 안이고 끝내지 않은 카드(지금 언어). 남은 문제 = min(목표 - 끝낸 카드, 풀 카드). 목표 달성은 끝낸 카드가 `quiz_size` 이상이거나, 풀 카드가 없고 한 장 이상 끝낸 것 |
 | `today_status(date?)` | 앱 | 홈·결과·알림이 보는 값. `goal, done, remaining, fresh(남은 문제 중 새 카드), goal_met, overdue(덱에 못 넣은 것까지 합친 풀 카드), extra(추가 학습할 카드가 있는지)` |
-| `quiz_cards(card_ids)` | `today_quiz`, `extra_quiz` (RLS) | 고른 카드를 그 순서대로 앱의 퀴즈 화면이 받는 모양으로. 카드마다 `pick_quiz_item`으로 문제를 하나 고르고, 문제가 없는 카드는 뺀다 |
+| `quiz_cards(card_ids)` | `today_quiz`, `extra_quiz` (RLS) | 고른 카드를 그 순서대로 앱의 퀴즈 화면이 받는 모양으로. 카드마다 `pick_quiz_item`으로 문제를 하나 고르고, 문제가 없는 카드는 뺀다. `context`는 문제를 만든 문장이고, 그런 문장이 없는 문제(플래시카드, AI 문제)에는 가장 최근에 저장한 문장이다 |
 | `today_quiz(limit, date?)` | 앱 | 하루 덱의 남은 문제. '오늘 다시'로 미룬 카드 → 기한 순 복습, 그 사이에 새 카드(목표의 20% 이상, 오늘 푼 새 카드는 뺀다). date는 기기 날짜이고 서버 날짜와 하루 넘게 다르면 쓰지 않는다. 카드마다 문제 1개. New는 플래시카드, Learning은 빈칸, Review는 빈칸과 작문을 번갈아 낸다. 플래시카드에는 예문에 나온 형태 `form`(寝る → 寝ます)이 붙고, 앱이 그 자리를 형광으로 칠한다. |
 | `extra_quiz(limit, date?)` | 앱 | '추가 학습하기'. 오늘 틀린 카드 → 밀린 카드 → 기한이 안 된 카드 90%와 새 카드 10%(최소 1장). 모자라면 서로 채운다. 오늘 맞힌 카드는 뺀다. 문제 모양은 today_quiz와 같고, 채점도 같은 /grade로 해서 FSRS를 갱신한다. |
 | `sentence_form(sense, sentence)` | 앱 (`today_quiz`, `extra_quiz`) | 뜻의 예문에 나온 형태. 그 문장으로 만든 빈칸 문제의 정답, 없으면 그 문장을 저장한 캡처에서 추출한 표현. 둘 다 없으면 null |
