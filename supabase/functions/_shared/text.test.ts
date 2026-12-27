@@ -4,6 +4,7 @@ import {
   badBlank,
   blankOut,
   clashesAtBlank,
+  definiteArticle,
   dropNeighbors,
   kataToHira,
   looseKey,
@@ -258,4 +259,26 @@ Deno.test("dropNeighbors: cuts text that repeats what is next to the blank, whol
   assertEquals(dropNeighbors("C’est l’___.", "eau"), []);
   assertEquals(dropNeighbors("I don't ___ it.", "don't like"), ["like"]);
   assertEquals(dropNeighbors("Je l’___.", "l’"), []);
+});
+
+Deno.test("definiteArticle: one article style on the card, never a wrong elision", () => {
+  const is = (lang: string, article: string, word: string, want: string) =>
+    assertEquals(definiteArticle(lang, article, word), want);
+  is("fr", "un", "orage", "l'");
+  is("fr", "le", "entretien", "l'");
+  is("fr", "l’", "hôtel", "l'");
+  is("fr", "un", "hôtel", "l'");
+  is("fr", "le/la", "élève", "l'");
+  is("fr", "une", "table", "la");
+  is("fr", "un/une", "touriste", "le/la");
+  is("fr", "des", "vacances", "les");
+  is("fr", "le", "héros", "le");
+  is("fr", "un", "héros", "un"); // 줄여 쓰는지 모르는 h
+  is("fr", "un", "onze", "le");
+  is("es", "una", "mesa", "la");
+  is("es", "un", "agua", "el");
+  is("es", "la", "agua", "el");
+  is("es", "el/la", "agua", "el");
+  is("es", "el/la", "turista", "el/la");
+  is("en", "a", "table", "a");
 });

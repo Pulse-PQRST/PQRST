@@ -75,3 +75,12 @@ Deno.test("define: zh keeps reading; empty meaning → 422 no_meaning", async ()
     (e) => e instanceof HttpError && e.status === 422,
   );
 });
+
+Deno.test("define: Korean or emoji is not an expression to learn → 422 without calling the model", async () => {
+  const never: CallClaude = () => {
+    throw new Error("must not call");
+  };
+  for (const expression of ["사과", "get 하다", "😂", "..."]) {
+    await rejects(define({ expression, sentence: null, lang: "en" }, ctx, never), HttpError);
+  }
+});

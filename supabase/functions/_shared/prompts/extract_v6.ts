@@ -232,6 +232,19 @@ export function lowerInitial(s: string, lang: string, properNoun: boolean): stri
   return lead + first.toLowerCase() + rest.slice(first.length);
 }
 
+/** 만화·썸네일처럼 전부 대문자로 쓴 글인지. 세 낱말부터 본다 (TV만 있는 줄은 약어일 수 있다) */
+export function isShouting(sentence: string): boolean {
+  const words = sentence.match(/\p{L}[\p{L}'’-]*/gu) ?? [];
+  return words.length >= 3 && words.every((w) => /^[\p{Script=Latin}'’-]+$/u.test(w) && w === w.toUpperCase());
+}
+
+/** 전부 대문자인 글에서 뽑은 표현은 소문자로 (DRILL → drill). 이름·약어(proper_noun)와 영어 I는 그대로 */
+function unshout(s: string, lang: string, properNoun: boolean): string {
+  if (properNoun || s !== s.toUpperCase()) return s;
+  const low = s.toLowerCase();
+  return lang === "en" ? low.replace(/(?<!\p{L})i(?!\p{L})/gu, "I") : low;
+}
+
 /**
  * knownSenseIds: 기존 뜻 id → 그 언어. 알아낸 언어의 것이 아닌 matched_sense_id는 null로 (환각·다른 언어 방지)
  * fallbackLang: 모델이 언어를 안 줬을 때 (지금 학습 언어)
@@ -264,13 +277,20 @@ export function cleanOutput(
     contexts.set(id, { text, translation: optStr(c?.translation), is_truncated: c?.is_truncated === true });
   }
 
+  const allShouting = isShouting([...contexts.values()].map((c) => c.text).join(" ")); // "NO WAY!"처럼 짧은 문장도
+
   const candidates: CandidateOut[] = [];
   const seen = new Set<string>();
   for (const c of language === "other" ? [] : Array.isArray(r?.candidates) ? r.candidates : []) {
     const proper = c?.proper_noun === true;
-    const expression = lowerInitial(straightQuotes(str(c?.expression)), targetLang, proper);
+    const shouting = allShouting || isShouting(contexts.get(str(c?.context_id))?.text ?? "");
+    const tidy = (x: unknown) => {
+      const form = straightQuotes(str(x));
+      return lowerInitial(shouting ? unshout(form, targetLang, proper) : form, targetLang, proper);
+    };
+    const expression = tidy(c?.expression);
     if (!expression) continue;
-    const lowerBase = optStr(c?.base_form) ? lowerInitial(straightQuotes(str(c.base_form)), targetLang, proper) : null;
+    const lowerBase = optStr(c?.base_form) ? tidy(c.base_form) : null;
     const baseForm = lowerBase && lowerBase !== expression ? lowerBase : null;
     const key = (baseForm ?? expression).toLowerCase();
     if (seen.has(key)) continue;
