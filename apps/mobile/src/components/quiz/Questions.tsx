@@ -12,6 +12,7 @@ import { BigWord } from '@/components/BigWord';
 import { highlightStyle, Marked } from '@/components/Marked';
 import { Button, Card, ErrorText, Icon, Input, Page, T, Toggle, useColors } from '@/components/ui';
 import { t } from '@/i18n';
+import { a11yState } from '@/lib/a11y';
 import { rubyUnits, type RubyUnit, sizedSentence, targetRanges } from '@/lib/cloze';
 import { composeSituation } from '@/lib/compose';
 import { errorMessage } from '@/lib/errors';
@@ -417,7 +418,7 @@ function Compose({ item, sessionId, top, onNext, onLock }: QProps) {
                 setHintUsed(true);
               }}
               accessibilityRole="button"
-              accessibilityState={{ expanded: hintOpen }}
+              {...a11yState({ expanded: hintOpen })}
               hitSlop={12} // 보이는 높이는 20, 누르는 높이는 44
               style={styles.hintButton}
             >

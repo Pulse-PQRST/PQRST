@@ -30,6 +30,7 @@ import {
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 import { t } from '@/i18n';
+import { a11yState } from '@/lib/a11y';
 import { useOffline } from '@/lib/use-connection';
 import { useSettled } from '@/lib/use-settled';
 
@@ -88,11 +89,15 @@ const VARIANTS: Record<Variant, TextStyle & { tone: 'text' | 'sub' | 'hint' }> =
   tiny: { fontSize: 11, fontWeight: '400', lineHeight: 14, tone: 'hint' },
 };
 
+// 큰 제목은 덜 키운다. 본문처럼 3배까지 키우면 제목이 첫 화면을 다 차지하고 단어 중간에서 끊긴다('공부하나/요?')
+//   가장 큰 글씨에서도 본문(14 × 3.1 = 43)보다는 크게
+const MAX_SCALE: Partial<Record<Variant, number>> = { display: 2, title: 2, heading: 2.5 };
+
 // iOS는 한글을 글자 사이에서도 줄바꿈한다('있/어요'). hangul-word로 띄어쓰기에서만 바꾼다. RN에는 Android용 설정이 없다
 export function T({ v = 'text', style, ...props }: TextProps & { v?: Variant }) {
   const c = useColors();
   const { tone, ...base } = VARIANTS[v];
-  return <Text lineBreakStrategyIOS="hangul-word" {...props} style={[base, { color: c[tone] }, style]} />;
+  return <Text lineBreakStrategyIOS="hangul-word" maxFontSizeMultiplier={MAX_SCALE[v]} {...props} style={[base, { color: c[tone] }, style]} />;
 }
 
 // ---------------------------------------------------------------------------
@@ -457,7 +462,7 @@ export function Button({
       accessibilityRole="button"
       // 기다리는 동안에는 제목 대신 도는 표시만 있어서 이름을 따로 준다
       accessibilityLabel={label ?? (loading ? title : undefined)}
-      accessibilityState={{ disabled: !!disabled, busy: !!loading }}
+      {...a11yState({ disabled: !!disabled, busy: !!loading })}
       disabled={disabled || loading}
       onPress={() => (!settle || settled()) && onPress()}
       style={({ pressed }) => [
@@ -804,7 +809,7 @@ export function AccordionHeader({
     <Pressable
       onPress={onToggle}
       accessibilityRole="button"
-      accessibilityState={{ expanded: open }}
+      {...a11yState({ expanded: open })}
       style={styles.accordionHeader}
     >
       {leading}
@@ -862,7 +867,8 @@ export function Sheet({
     <Modal visible={visible} transparent animationType="slide" onRequestClose={onClose} onShow={() => setShown(true)}>
       {/* Android도 padding — edge-to-edge라 Modal 창이 키보드만큼 줄지 않는다 (Page 주석) */}
       <KeyboardAvoidingView style={{ flex: 1 }} behavior="padding">
-        <Pressable style={[StyleSheet.absoluteFill, { backgroundColor: c.dim }]} onPress={onClose} />
+        {/* VoiceOver에는 숨긴다 — 이름 없는 화면 전체 요소로 먼저 잡혔다. 닫기는 X로 */}
+        <Pressable accessible={false} style={[StyleSheet.absoluteFill, { backgroundColor: c.dim }]} onPress={onClose} />
         {/* 위쪽 빈 자리 — 내용이 길어도 상태 막대 아래에서 멈추고, 넘치는 만큼은 시트 안에서 스크롤 */}
         <View style={{ flexGrow: 1, minHeight: insets.top + 12 }} pointerEvents="none" />
         <View style={[styles.sheet, { backgroundColor: c.sheet, paddingBottom: Math.max(insets.bottom, 12) + 8 }]}>

@@ -14,6 +14,7 @@ import { errorMessage } from '@/lib/errors';
 import { type Tag, tagLabel } from '@/lib/tags';
 import { useReconnected } from '@/lib/use-connection';
 import { t } from '@/i18n';
+import { a11yState } from '@/lib/a11y';
 
 export default function Library() {
   const c = useColors();
@@ -201,7 +202,7 @@ export default function Library() {
               ref={sortRef}
               onPress={openMenu}
               accessibilityRole="button"
-              accessibilityState={{ expanded: !!menu }}
+              {...a11yState({ expanded: !!menu })}
               accessibilityLabel={t.library.sortLabel(SORTS.find((s) => s.key === sort)?.label ?? '')}
               style={styles.sortButton}
             >

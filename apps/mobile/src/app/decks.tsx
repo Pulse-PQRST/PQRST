@@ -40,7 +40,12 @@ export default function Decks() {
     const n = ++latest.current;
     return fetchTopicDecks(lang, level)
       .then((r) => n === latest.current && setDecks(r))
-      .catch((e) => n === latest.current && setError(errorMessage(e)));
+      .catch((e) => {
+        if (n !== latest.current) return;
+        // 추가한 뒤 새로 받지 못한 것일 수 있다. 옛 목록을 두면 오류를 보고 추가 버튼을 또 눌러 30개가 더 들어간다
+        setDecks(null);
+        setError(errorMessage(e));
+      });
   }, [lang, level]);
   useEffect(() => {
     load();
