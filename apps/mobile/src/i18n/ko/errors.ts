@@ -10,6 +10,7 @@ export const errors = {
   saveFailed: '저장하지 못했어요',
   deleteFailed: '삭제하지 못했어요',
   notFound: '찾을 수 없어요. 이미 지웠을 수 있어요.',
+  accountGone: '계정을 찾을 수 없어요. 다시 로그인해 주세요.',
   sessionFailed: '세션을 만들지 못했어요.',
   serverUnreachable: '서버에 연결하지 못했어요',
   /** 토큰이 만료된 채 인터넷 없이 앱을 열었을 때 */

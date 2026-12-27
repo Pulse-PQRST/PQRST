@@ -15,6 +15,7 @@ import { onNewDay } from '@/lib/new-day';
 import { openScreen } from '@/lib/open-screen';
 import { type Tag, tagLabel } from '@/lib/tags';
 import { useReconnected } from '@/lib/use-connection';
+import { useFreshProfile } from '@/lib/use-fresh-profile';
 import { t } from '@/i18n';
 import { a11yState } from '@/lib/a11y';
 
@@ -23,6 +24,7 @@ export default function Library() {
   const { fontScale } = useWindowDimensions();
   useTabToastInset();
   const { profile, languages } = useProfile();
+  useFreshProfile();
   const langs = learningLangs(languages, profile.target_lang);
   const [lang, setLang] = useState<string | null>(profile.target_lang);
   const [list, setList] = useState<LibraryExpression[] | null>(null);
