@@ -45,21 +45,16 @@ export default function Decks() {
     load();
   }, [load]);
 
-  useReconnected(() => {
-    if (decks) return;
+  const retry = () => {
     setError(null);
     load();
+  };
+  useReconnected(() => {
+    if (!decks) retry();
   });
 
   const pickLevel = (code: string) => {
-    // 목록을 못 불러왔으면 같은 난이도를 다시 눌러 재시도
-    if (code === level) {
-      if (error && !decks) {
-        setError(null);
-        load();
-      }
-      return;
-    }
+    if (code === level) return;
     unsure.current = null; // 돌아오면 목록을 새로 받아 가진 수가 맞다
     setDecks(null);
     setError(null);
@@ -154,6 +149,7 @@ export default function Decks() {
         {decks && <T v="sub">{note}</T>}
       </View>
       {error && <ErrorText>{error}</ErrorText>}
+      {!decks && error && <Button title={t.common.retry} kind="secondary" onPress={retry} />}
       {!decks && !error && <LoadingBlock />}
     </Page>
   );
