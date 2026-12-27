@@ -24,8 +24,19 @@ function rangesOf(sentence: string, expression: string): Range[] {
   return out;
 }
 
-export function highlightParts(sentence: string, expressions: (string | null | undefined)[]): HighlightPart[] {
-  const ranges = expressions.flatMap((x) => (x ? rangesOf(sentence, x) : [])).sort((a, b) => a[0] - b[0]);
+/** 칠할 표현. 여러 문장짜리 글이면 그 표현을 뽑은 문장(within)도 준다. 앞 문장에 같은 말이 있어도 뽑은 문장의 것을 칠한다 */
+export type HighlightTarget = string | null | undefined | { expression: string; within: string | null };
+
+function targetRangesIn(text: string, x: HighlightTarget): Range[] {
+  if (!x) return [];
+  if (typeof x === 'string') return rangesOf(text, x);
+  const at = x.within ? text.indexOf(x.within) : -1;
+  const found = at < 0 ? [] : rangesOf(x.within!, x.expression).map(([s, e]): Range => [at + s, at + e]);
+  return found.length ? found : rangesOf(text, x.expression);
+}
+
+export function highlightParts(sentence: string, expressions: HighlightTarget[]): HighlightPart[] {
+  const ranges = expressions.flatMap((x) => targetRangesIn(sentence, x)).sort((a, b) => a[0] - b[0]);
   const out: HighlightPart[] = [];
   let at = 0;
   for (let i = 0; i < ranges.length; ) {

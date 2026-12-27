@@ -1,5 +1,5 @@
 // 검토 상세에서 고를 게 없는 경우
-//   AlreadySaved: 서버가 이미 저장함(자동 저장·중복) — 결과만 보여 주고 '확인'
+//   AlreadySaved: 중복이라 서버가 이미 저장함, 또는 검토가 끝난 글 — 결과만 보여 주고 '확인'
 //   Failed: 분석 실패·멈춤 — 다시 시도(해도 소용없으면 뺀다), 또는 표현 직접 입력해 저장
 import { useCallback, useEffect, useState } from 'react';
 import { StyleSheet, View } from 'react-native';
@@ -37,7 +37,7 @@ async function fetchResaved(saved: Candidate[]): Promise<ConfirmItem[]> {
   return found.filter((x) => x !== null);
 }
 
-/** 서버가 이미 저장한 것(자동 저장 켬 · 중복) — 결과만 보여주고 '확인' */
+/** 이미 저장한 것(중복 · 검토가 끝난 글) — 결과만 보여주고 '확인' */
 export function AlreadySaved({ capture, top, onClose, leaving }: Omit<OutcomeProps, 'onDirty'>) {
   const saved = capture.candidates.filter((x) => x.state === 'saved');
   const duplicate = capture.status === 'duplicate';

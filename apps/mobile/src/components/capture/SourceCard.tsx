@@ -8,6 +8,7 @@ import { ZoomViewer } from '@/components/ImageTools';
 import { Marked } from '@/components/Marked';
 import { Button, Card, T, useColors } from '@/components/ui';
 import { t } from '@/i18n';
+import type { HighlightTarget } from '@/lib/highlight';
 import { captureSourceLabel } from '@/lib/library';
 import { type Capture, imageUrl } from '@/lib/review';
 import { relativeTime } from '@/lib/dates';
@@ -18,7 +19,7 @@ import { useNow } from '@/lib/use-now';
 export const RecropCtx = createContext<((uri: string) => void) | null>(null);
 
 /** 원문 카드 (회색) + 문장 번역 + '출처 · 시간'. highlight는 형광으로 칠할 표현 (없으면 저장했거나 AI가 추천한 것) */
-export function SourceCard({ capture, highlight }: { capture: Capture; highlight?: string[] }) {
+export function SourceCard({ capture, highlight }: { capture: Capture; highlight?: HighlightTarget[] }) {
   const c = useColors();
   const [uri, setUri] = useState<string | null>(null);
   const [zoom, setZoom] = useState(false);
@@ -81,7 +82,7 @@ export function SourceCard({ capture, highlight }: { capture: Capture; highlight
               sentence={capture.raw_text ?? ''}
               expressions={
                 highlight ??
-                capture.candidates.filter((x) => x.state === 'saved' || (x.state === 'pending' && x.recommended)).map((x) => x.expression)
+                capture.candidates.filter((x) => x.state === 'saved' || (x.state === 'pending' && x.recommended)).map((x) => ({ expression: x.expression, within: x.context_sentence }))
               }
             />
           </T>

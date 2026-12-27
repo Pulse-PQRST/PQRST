@@ -1,6 +1,6 @@
 // 5-2 표현 고르기 · 5-3 뜻 펼치기 · 뜻 고치기 시트
 //   후보 행(왼쪽 체크, 오른쪽 CEFR) · 다의어는 눌러서 펼침, 문맥 뜻만 기본 체크 · '쉬운 단어 가리기' · '+ 직접 입력'(ManualSheet)
-//   자동 저장된 것이 있으면 위에 보여 주고, 남은 후보는 골라도 되고 [확인]만 눌러도 된다
+//   자동 저장된 것이 있으면 위에 보여 주고, 남은 후보는 골라도 되고 [확인]만 눌러도 된다. 다 저장했어도 빠진 표현은 직접 입력할 수 있다
 //   체크한 표현 아래에 제안한 태그 — 누르면 고치는 시트. 이미 저장한 표현인지는 검토에서 알려 주지 않는다 (잊었는지 스스로 판단하게)
 import { useState } from 'react';
 import { Pressable, StyleSheet, useWindowDimensions, View } from 'react-native';
@@ -34,6 +34,8 @@ export function Picker({ capture, top, onClose, leaving, onDirty }: OutcomeProps
       .map(toDraft)
       .map((d) => (saved.length ? { ...d, checked: false } : d)),
   );
+  /** 고를 후보가 있었는지. 자동으로 다 저장했으면 직접 입력만 남는다 */
+  const hasCandidates = capture.candidates.some((x) => x.state === 'pending');
   /** '쉬운 단어 가리기'를 저장하지 못한 이유 */
   const [hideError, setHideError] = useState<string | null>(null);
   const [revealed, setRevealed] = useState<string[]>([]);
@@ -78,7 +80,13 @@ export function Picker({ capture, top, onClose, leaving, onDirty }: OutcomeProps
         contentStyle={{ gap: 32 }}
       >
         {/* 형광은 저장된 것과 지금 체크한 표현을 따라간다 */}
-        <SourceCard capture={capture} highlight={[...saved, ...drafts.filter((d) => d.checked)].map((x) => x.expression)} />
+        <SourceCard
+          capture={capture}
+          highlight={[
+            ...saved.map((x) => ({ expression: x.expression, within: x.context_sentence })),
+            ...drafts.filter((d) => d.checked).map((d) => ({ expression: d.expression, within: d.contextSentence })),
+          ]}
+        />
         {saved.length > 0 && (
           <View>
             <SectionLabel>{t.capture.autoSaved.title}</SectionLabel>
@@ -88,38 +96,42 @@ export function Picker({ capture, top, onClose, leaving, onDirty }: OutcomeProps
         <View style={{ gap: 12 }}>
           <SectionLabel
             right={
-              <Pressable
-                onPress={async () => setHideError(await saveSetting('hide_easy', !hideEasy))}
-                hitSlop={12}
-                accessibilityRole="switch"
-                accessibilityLabel={t.capture.picker.hideEasyLabel}
-                accessibilityState={{ checked: hideEasy }}
-              >
-                <T v="meta" style={{ color: c.text }}>
-                  {t.capture.picker.hideEasy(hideEasy)}
-                </T>
-              </Pressable>
+              hasCandidates && (
+                <Pressable
+                  onPress={async () => setHideError(await saveSetting('hide_easy', !hideEasy))}
+                  hitSlop={12}
+                  accessibilityRole="switch"
+                  accessibilityLabel={t.capture.picker.hideEasyLabel}
+                  accessibilityState={{ checked: hideEasy }}
+                >
+                  <T v="meta" style={{ color: c.text }}>
+                    {t.capture.picker.hideEasy(hideEasy)}
+                  </T>
+                </Pressable>
+              )
             }
           >
             {saved.length ? t.capture.autoSaved.more : t.capture.picker.candidatesLabel}
           </SectionLabel>
-          <View>
-            {visible.map((d) => (
-              <CandidateRow
-                key={d.key}
-                draft={d}
-                onChange={(f) => {
-                  // 가리기를 켰어도 손댄 줄은 남긴다. 체크를 푸는 순간 사라지면 다른 뜻을 고를 수 없다
-                  if (hideEasy && d.isEasy) setRevealed((r) => (r.includes(d.key) ? r : [...r, d.key]));
-                  patch(d.key, f);
-                }}
-                onEditTags={() => setTagging(d.key)}
-                onEditSense={(senseKey) => setEditing({ draftKey: d.key, senseKey })}
-              />
-            ))}
-            {!visible.length && <T v="sub">{t.capture.picker.onlyEasy}</T>}
-          </View>
-          <AddRow label={t.capture.picker.addManual} onPress={() => setManualOpen(true)} />
+          {(hasCandidates || visible.length > 0) && (
+            <View>
+              {visible.map((d) => (
+                <CandidateRow
+                  key={d.key}
+                  draft={d}
+                  onChange={(f) => {
+                    // 가리기를 켰어도 손댄 줄은 남긴다. 체크를 푸는 순간 사라지면 다른 뜻을 고를 수 없다
+                    if (hideEasy && d.isEasy) setRevealed((r) => (r.includes(d.key) ? r : [...r, d.key]));
+                    patch(d.key, f);
+                  }}
+                  onEditTags={() => setTagging(d.key)}
+                  onEditSense={(senseKey) => setEditing({ draftKey: d.key, senseKey })}
+                />
+              ))}
+              {!visible.length && <T v="sub">{t.capture.picker.onlyEasy}</T>}
+            </View>
+          )}
+          <AddRow label={hasCandidates ? t.capture.picker.addManual : t.capture.picker.addManualOnly} onPress={() => setManualOpen(true)} />
         </View>
       </Page>
 
@@ -127,6 +139,7 @@ export function Picker({ capture, top, onClose, leaving, onDirty }: OutcomeProps
         visible={manualOpen}
         onClose={() => setManualOpen(false)}
         drafts={drafts}
+        noCandidates={!hasCandidates}
         sentenceOf={sentenceOf}
         source={capture.raw_text}
         lang={capture.lang}

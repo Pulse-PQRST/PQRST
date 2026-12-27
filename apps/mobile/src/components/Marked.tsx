@@ -3,7 +3,7 @@
 import type { StyleProp, TextStyle } from 'react-native';
 
 import { useColors } from '@/components/ui';
-import { highlightParts, lineUnits } from '@/lib/highlight';
+import { highlightParts, type HighlightTarget, lineUnits } from '@/lib/highlight';
 import type { Colors } from './palette';
 import { Text } from './Text';
 
@@ -17,7 +17,7 @@ export function Marked({
   style,
 }: {
   sentence: string;
-  expressions: (string | null | undefined)[];
+  expressions: HighlightTarget[];
   /** 내가 공유한 문장이면 밑줄 */
   underline?: boolean;
   style?: StyleProp<TextStyle>;

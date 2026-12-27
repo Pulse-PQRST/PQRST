@@ -2,7 +2,7 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
 
-import { highlightParts, lineUnits } from './highlight.ts';
+import { highlightParts, type HighlightTarget, lineUnits } from './highlight.ts';
 
 const show = (s: string, xs: (string | null | undefined)[]) =>
   highlightParts(s, xs)
@@ -64,4 +64,14 @@ test('줄이 바뀐 표현도 칠하되 줄바꿈은 칠하지 않는다', () =>
     { text: 'off', mark: true },
     { text: ' the vote', mark: false },
   ]);
+});
+
+test('여러 문장짜리 글에서는 표현을 뽑은 문장의 자리를 칠한다. 그 문장에 없으면 글 전체에서', () => {
+  const text = '公園の計画を延期\n\n倉庫街を公園に変える計画。';
+  const within = '倉庫街を公園に変える計画。';
+  const show = (xs: HighlightTarget[]) => highlightParts(text, xs).map((p) => (p.mark ? `[${p.text}]` : p.text)).join('');
+  assert.equal(show([{ expression: '公園', within }, { expression: '計画', within }]), '公園の計画を延期\n\n倉庫街を[公園]に変える[計画]。');
+  assert.equal(show([{ expression: '延期', within }]), '公園の計画を[延期]\n\n倉庫街を公園に変える計画。');
+  assert.equal(show([{ expression: '公園', within: '글에 없는 문장' }]), '[公園]の計画を延期\n\n倉庫街を公園に変える計画。');
+  assert.equal(show([{ expression: '公園', within: null }]), '[公園]の計画を延期\n\n倉庫街を公園に変える計画。');
 });
