@@ -8,7 +8,7 @@
 //   비교는 supabase/scripts/eval-extract.ts, 오타는 eval-typo.ts
 // 프롬프트를 바꾸면 버전을 올리고 새 파일로 (captures.prompt_version·llm_calls.prompt_version에 남음)
 import { nullable } from "../anthropic.ts";
-import { kataToHira, straightQuotes } from "../text.ts";
+import { joinLines, kataToHira, straightQuotes } from "../text.ts";
 import { cleanGrammar, cleanTags, type Grammar, LANG_NAMES, LEVELS, TAG_SCHEMA, TOPIC_HELP } from "./common.ts";
 
 export type { Grammar };
@@ -224,16 +224,16 @@ const KANA_ONLY = /^[\p{Script=Hiragana}\p{Script=Katakana}ー]+$/u;
 
 /**
  * 문장 첫머리라서 대문자인 첫 글자를 소문자로 (Ostensibly → ostensibly).
- * 그대로 두는 것: 고유명사(proper_noun), 약어(둘째 글자도 대문자), 영어 대명사 I(I, I'm, I'd …), 대소문자가 없는 글자
+ * 그대로 두는 것: 고유명사(proper_noun), 약어(첫 낱말에 대문자가 또 있음), 영어 대명사 I(I, I'm, I'd …), 대소문자가 없는 글자
  */
 export function lowerInitial(s: string, lang: string, properNoun: boolean): string {
   if (properNoun || !s) return s;
   // 앞의 문장부호(¿ ¡ " ' ( 등)는 건너뛰고 첫 글자를 봄 — ¿Qué tal → ¿qué tal
   const lead = s.match(/^[^\p{L}\p{N}]*/u)?.[0] ?? "";
   const rest = s.slice(lead.length);
-  const [first = "", second = ""] = [...rest];
+  const [first = ""] = [...rest];
   if (!first || first === first.toLowerCase()) return s;
-  if (second && second !== second.toLowerCase() && second === second.toUpperCase()) return s; // 약어 (NASA, TV)
+  if (/^\S+?\p{Lu}/u.test(rest)) return s; // 약어 (NASA, TV, T&Cs, Wi-Fi)
   if (lang === "en" && /^I(?=$|[\s'’])/u.test(rest)) return s;
   return lead + first.toLowerCase() + rest.slice(first.length);
 }
@@ -278,7 +278,7 @@ export function cleanOutput(
   const contexts = new Map<string, { text: string; translation: string | null; is_truncated: boolean }>();
   for (const c of Array.isArray(r?.contexts) ? r.contexts : []) {
     const id = str(c?.id);
-    const text = str(c?.text);
+    const text = joinLines(str(c?.text));
     if (!id || !text || contexts.has(id)) continue;
     contexts.set(id, { text, translation: optStr(c?.translation), is_truncated: c?.is_truncated === true });
   }
@@ -291,7 +291,7 @@ export function cleanOutput(
     const proper = c?.proper_noun === true;
     const shouting = allShouting || isShouting(contexts.get(str(c?.context_id))?.text ?? "");
     const tidy = (x: unknown) => {
-      const form = straightQuotes(str(x));
+      const form = straightQuotes(joinLines(str(x)));
       return lowerInitial(shouting ? unshout(form, targetLang, proper) : form, targetLang, proper);
     };
     const expression = tidy(c?.expression);
@@ -307,7 +307,7 @@ export function cleanOutput(
         meaning: str(s?.meaning),
         reading: optStr(s?.reading),
         cefr: LEVELS.includes(str(s?.cefr)) ? str(s.cefr) : null,
-        grammar: cleanGrammar(s?.grammar),
+        grammar: cleanGrammar(s?.grammar, optStr(s?.reading)),
         tip: optStr(s?.tip),
         in_context: s?.in_context === true,
         matched_sense_id: optStr(s?.matched_sense_id) && knownSenseIds.get(str(s.matched_sense_id)) === targetLang

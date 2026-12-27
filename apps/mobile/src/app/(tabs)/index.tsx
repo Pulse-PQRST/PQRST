@@ -39,7 +39,7 @@ import { languageOf, learningLangs } from '@/lib/languages';
 import { fetchTodayStatus, subscribeGraded, type TodayStatus } from '@/lib/quiz';
 import { ask } from '@/lib/ask';
 import { inboxState } from '@/lib/review';
-import { currentStreak } from '@/lib/streak';
+import { currentStreak, studiedOn } from '@/lib/streak';
 import { useReconnected } from '@/lib/use-connection';
 
 export default function Home() {
@@ -118,7 +118,7 @@ export default function Home() {
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
-  const studiedToday = profile.last_study_date === localDate();
+  const studiedToday = studiedOn(profile.last_study_date, localDate());
   const streak = currentStreak(profile.streak_days, profile.last_study_date, localDate());
   const card = quizCard(quiz, failed, recent && recent.length);
   // 고를 표현이 남은 지금 언어 캡처 (분석 실패·자동 저장 확인은 빼고 '고르기'만) — 오늘 퀴즈도 지금 언어만이라

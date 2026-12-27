@@ -78,6 +78,15 @@ export function ngrams(text: string, maxN = 4, limit = 400): string[] {
   return [...out];
 }
 
+/** 문장 가운데서 바뀐 줄을 잇는다 (PDF에서 복사한 글). 한자·가나 사이는 띄지 않는다. 그대로 두면 put⏎off에서 put off를 못 찾는다 */
+export function joinLines(s: string): string {
+  return s.replace(/\s*[\r\n]\s*/g, (_, at: number, all: string) => {
+    const [before, after] = [all[at - 1] ?? "", all.slice(at).trimStart()[0] ?? ""];
+    const tight = (ch: string) => CJK_CHAR.test(ch) || /[、。，！？：；「」『』（）]/.test(ch);
+    return tight(before) && tight(after) ? "" : " ";
+  });
+}
+
 /** 가타카나 → 히라가나 (ァ U+30A1 … ヶ U+30F6 → ぁ U+3041 …) */
 export function kataToHira(s: string): string {
   return s.replace(/[ァ-ヶ]/g, (ch) => String.fromCharCode(ch.charCodeAt(0) - 0x60));
