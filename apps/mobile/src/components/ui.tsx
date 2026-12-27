@@ -781,7 +781,8 @@ export function AccordionHeader({
       style={styles.accordionHeader}
     >
       {leading}
-      <T v="item" style={{ flex: 1 }} numberOfLines={1}>
+      {/* 줄 수를 막지 않는다. 큰 글씨에서 저장 안내 제목이 '텍스트: 선택 →…'로 잘렸다 */}
+      <T v="item" style={{ flex: 1 }}>
         {title}
       </T>
       <View style={styles.iconButton}>
