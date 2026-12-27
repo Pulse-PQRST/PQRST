@@ -150,3 +150,6 @@ export function answerWithReading(answer: string, item: { expression: string; re
   const reading = item.reading ? shownReading(readingOf(answer, item.expression, item.reading), answer) : null;
   return reading ? `${answer} (${reading})` : answer;
 }
+
+/** 앞뒤 빈칸을 떼고 이어진 빈칸은 하나로 (서버 save_tag와 같다) */
+export const oneSpace = (s: string) => s.trim().replace(/\s+/g, ' ');

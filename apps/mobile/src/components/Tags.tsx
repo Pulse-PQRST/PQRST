@@ -7,9 +7,14 @@ import { t } from '@/i18n';
 import { ask } from '@/lib/ask';
 import { errorMessage } from '@/lib/errors';
 import { deleteTag, fetchTags, saveTag, type Tag, TAG_NAME_MAX, tagLabel, tagRef } from '@/lib/tags';
+import { oneSpace } from '@/lib/text-match';
 import { useReconnected } from '@/lib/use-connection';
+import { UserError } from '@/lib/user-error';
 
 import { Button, Chip, ErrorText, Input, LoadingBlock, Sheet, T } from './ui';
+
+/** 같은 이름인지 서버(save_tag)와 같은 기준으로 본다 */
+const named = (name: string) => (tag: Tag) => tagLabel(tag).toLowerCase() === oneSpace(name).toLowerCase();
 
 function useTags() {
   const [tags, setTags] = useState<Tag[] | null>(null);
@@ -85,9 +90,11 @@ function PickerBody({ selected, onSave }: { selected: Tag[]; onSave: (tags: Tag[
   const choices = choicesOf(tags ?? []);
   // 적은 이름이 이미 있으면 그 태그를 고르고, 없으면 만든다
   const withNew = async (): Promise<Tag[]> => {
-    const text = name.trim();
+    const text = oneSpace(name);
     if (!text) return choices.filter((x) => picked.includes(tagRef(x)));
-    const same = choices.find((x) => tagLabel(x).toLowerCase() === text.toLowerCase());
+    const same = choices.find(named(text));
+    // 고를 수 없는 '기본 덱'
+    if (!same && tags?.some(named(text))) throw new UserError(t.tags.existsBasic);
     const ref = same ? tagRef(same) : await saveTag(text);
     const next = picked.includes(ref) ? picked : [...picked, ref];
     setPicked(next);
@@ -100,6 +107,8 @@ function PickerBody({ selected, onSave }: { selected: Tag[]; onSave: (tags: Tag[
     try {
       await work();
     } catch (e) {
+      // 다른 기기에서 만든 태그와 이름이 같으면 그 태그가 목록에 보이게
+      if (e instanceof UserError) await load().catch(() => {});
       setError(errorMessage(e));
     } finally {
       setBusy(false);
@@ -173,6 +182,9 @@ function ManagerBody() {
       edit(null);
       await load();
     } catch (e) {
+      // 다른 기기에서 만들거나 지운 태그일 수 있다
+      const now = e instanceof UserError ? await load().catch(() => null) : null;
+      if (now && editing && !now.some((x) => x.id === editing.id)) edit(null);
       setError(errorMessage(e));
     } finally {
       setBusy(false);
@@ -184,9 +196,9 @@ function ManagerBody() {
 
   if (!tags) return <NotLoaded error={error} onRetry={retry} />;
   const mine = tags.filter((x) => !x.key);
-  const canSave = !!name.trim() && name.trim() !== editing?.name;
+  const canSave = !!name.trim() && oneSpace(name) !== editing?.name;
   // 기본 태그는 이 목록에 없다. '같은 이름이 있다'고만 하면 어디 있는지 알 수 없다
-  const isBasic = tags.some((x) => x.key && tagLabel(x).toLowerCase() === name.trim().toLowerCase());
+  const isBasic = tags.some((x) => x.key && named(name)(x));
   const save = () => (isBasic ? setError(t.tags.existsBasic) : run(() => saveTag(name, editing?.id)));
   return (
     <>

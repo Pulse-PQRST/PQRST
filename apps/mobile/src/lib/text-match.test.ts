@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
 
-import { answerWithReading, dots, findExpression, formIn, joinTranslations, keepKatakana, keepTogether, searchRank, sentenceWith, shownForm, shownReading } from './text-match.ts';
+import { answerWithReading, dots, findExpression, formIn, joinTranslations, keepKatakana, keepTogether, oneSpace, searchRank, sentenceWith, shownForm, shownReading } from './text-match.ts';
 
 test('sentenceWith: one sentence, the picked context first, a whole word before a part', () => {
   const raw = 'I ate at a great place. We eat late. Never give up. Give up now.';
@@ -141,4 +141,9 @@ test('joinTranslations: a sentence without an end mark is followed by a new line
   assert.equal(joinTranslations(['나는 갔다.', '좋았다!', '끝']), '나는 갔다. 좋았다! 끝');
   assert.equal(joinTranslations(['드디어 취직했어요', '빨리 시작하고 싶어요']), '드디어 취직했어요\n빨리 시작하고 싶어요');
   assert.equal(joinTranslations([]), '');
+});
+
+test('oneSpace: 서버 save_tag처럼 앞뒤를 떼고 이어진 빈칸을 하나로', () => {
+  assert.equal(oneSpace('  여행  중국어 '), '여행 중국어');
+  assert.equal(oneSpace('   '), '');
 });

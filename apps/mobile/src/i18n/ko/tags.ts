@@ -32,6 +32,7 @@ export const tags = {
 
   errors: {
     tag_exists: '같은 이름의 태그가 있어요',
+    tag_not_found: '이미 지워진 태그예요',
     tag_limit: '태그는 30개까지 만들 수 있어요',
   } as Record<string, string>,
 };
