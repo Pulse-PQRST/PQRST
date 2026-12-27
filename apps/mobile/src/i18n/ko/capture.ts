@@ -68,7 +68,7 @@ export const capture = {
     hintImageNoRetry: '인식 영역을 다시 지정하거나,\n저장할 표현을 직접 입력할 수 있어요',
     hintNoRetry: '저장할 표현이 있으면 직접 입력할 수 있어요',
     /** 직접 입력한 표현 빼기 — 화면 읽기 */
-    remove: '빼기',
+    remove: (expression: string) => `${expression} 빼기`,
     addManual: '+ 직접 입력',
   },
 

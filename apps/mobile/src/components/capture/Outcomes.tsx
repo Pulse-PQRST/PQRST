@@ -4,7 +4,7 @@
 import { useCallback, useEffect, useState } from 'react';
 import { StyleSheet, View } from 'react-native';
 
-import { AddRow, Button, Card, Checkbox, ErrorText, IconButton, Loading, Page, SectionLabel, T, useColors } from '@/components/ui';
+import { AddRow, Button, Card, ErrorText, IconButton, Loading, Page, SectionLabel, T, useColors } from '@/components/ui';
 import { t } from '@/i18n';
 import { errorMessage } from '@/lib/errors';
 import { type Candidate, type ConfirmItem, errorText, limitedToday, retryAnalysis, retryUseless, savedSense } from '@/lib/review';
@@ -143,7 +143,7 @@ export function Failed({ capture, top, stuck, onClose, leaving, onDirty }: Outco
           ) : undefined
         }
       >
-        <SourceCard capture={capture} />
+        <SourceCard capture={capture} highlight={manual.map((d) => ({ expression: d.expression, within: d.contextSentence }))} />
         {/* 실패는 빨간 테두리와 빨간 글씨로 */}
         <Card style={stuck ? undefined : { borderColor: c.error }}>
           <T v="item" style={stuck ? undefined : { color: c.error }}>
@@ -159,14 +159,13 @@ export function Failed({ capture, top, stuck, onClose, leaving, onDirty }: Outco
         </Card>
         {manual.map((d) => (
           <View key={d.key} style={styles.candidate}>
-            <Checkbox checked />
             <View style={{ flex: 1, gap: 2 }}>
               <T v="item">{d.baseForm ?? d.expression}</T>
               <T v="caption">{d.senses[0].meaning}</T>
             </View>
             <IconButton
               name="close"
-              label={f.remove}
+              label={f.remove(d.baseForm ?? d.expression)}
               onPress={() => setManual((ms) => ms.filter((m) => m.key !== d.key))}
             />
           </View>

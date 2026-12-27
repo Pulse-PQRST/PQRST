@@ -33,7 +33,11 @@ export function DuplicateDialog({
   // 새 뜻이 들어간 것까지 '이미 저장된 표현'이라고 하지 않게 나눠서 보인다
   const groups = [
     { title: t.capture.duplicate.resaved, items: dup.filter((i) => i.outcome === 'resaved') },
-    { title: t.capture.duplicate.newSense, items: dup.filter((i) => i.outcome === 'new_sense') },
+    {
+      title: t.capture.duplicate.newSense,
+      // 이미 있던 뜻도 같이 골랐을 수 있다. 추가된 뜻만 보인다
+      items: dup.filter((i) => i.outcome === 'new_sense').map((i) => ({ ...i, senses: i.senses.filter((s) => s.outcome === 'new') })),
+    },
   ].filter((g) => g.items.length);
   const [open, setOpen] = useState(false);
 
