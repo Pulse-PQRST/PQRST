@@ -24,6 +24,7 @@ import { useClose, useScreenBack } from '@/lib/back';
 import { errorMessage } from '@/lib/errors';
 import { logEvent } from '@/lib/events';
 import { genderLabel } from '@/lib/grammar';
+import { openScreen } from '@/lib/open-screen';
 import { editedSense, repeatedMeaning, type SenseEdit, sensePatch } from '@/lib/sense-edit';
 import { useReconnected } from '@/lib/use-connection';
 import { clearDraftSenses, type DraftSense, getDraftSenses, removeDraftSense } from '@/lib/sense-draft';
@@ -286,7 +287,7 @@ export default function EditExpression() {
       {count === 0 && <ErrorText>{t.expression.edit.needSense}</ErrorText>}
       <AddRow
         label={t.expression.addSenseRow}
-        onPress={() => router.push({ pathname: '/expression/[id]/add-sense', params: { id, draft: '1' } })}
+        onPress={() => openScreen({ pathname: '/expression/[id]/add-sense', params: { id, draft: '1' } })}
       />
     </Page>
   );

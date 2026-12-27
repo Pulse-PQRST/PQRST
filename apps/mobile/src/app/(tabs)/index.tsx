@@ -34,6 +34,7 @@ import { applyChange, useLibraryChanges } from '@/lib/library-changes';
 import { dueLabel, localDate } from '@/lib/dates';
 import { useLevelNotice } from '@/lib/level-notice';
 import { resyncNotifications } from '@/lib/notifications';
+import { openScreen } from '@/lib/open-screen';
 import { useProfile } from '@/lib/profile';
 import { languageOf, learningLangs } from '@/lib/languages';
 import { fetchTodayStatus, subscribeGraded, type TodayStatus } from '@/lib/quiz';
@@ -130,9 +131,9 @@ export default function Home() {
         cancel: t.home.reviewFirst.skip,
       });
       if (review === null) return; // 뒤로 버튼은 창만 닫는다
-      if (review) return router.push({ pathname: '/review', params: { lang: profile.target_lang } });
+      if (review) return openScreen({ pathname: '/review', params: { lang: profile.target_lang } });
     }
-    router.push('/quiz');
+    openScreen('/quiz');
   };
 
   return (
@@ -203,7 +204,7 @@ export default function Home() {
                 sub={meaningsLine(e.senses)}
                 meta={dueLabel(e.nextDue)}
                 divider={i < recent.length - 1}
-                onPress={() => router.push({ pathname: '/expression/[id]', params: { id: e.id } })}
+                onPress={() => openScreen({ pathname: '/expression/[id]', params: { id: e.id } })}
               />
             ))}
             {/* 꽉 차면 더 있을 수 있음 → 저장 목록 탭으로 */}
