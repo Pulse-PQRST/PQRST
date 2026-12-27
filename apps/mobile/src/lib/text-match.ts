@@ -5,8 +5,8 @@ import { isWordChar, splitSentences } from './sentences.ts';
 /** 대소문자와 아포스트로피 모양, 줄바꿈을 무시하고 찾을 때 (글자 수는 그대로). iPhone 키보드는 둥근 ’를 넣고, 저장할 때는 곧은 '로 맞춘다 */
 export const fold = (x: string) => x.replace(/[’‘]/g, "'").replace(/\s/g, ' ').toLowerCase();
 
-/** 가운뎃점으로 잇는다. 점은 앞말에 붙인다. 줄이 바뀔 때 다음 줄 맨 앞에 점만 떨어지지 않게 */
-export const dots = (parts: (string | null | undefined)[]) => parts.filter(Boolean).join('\u00a0· ');
+/** 빈 것을 빼고 가운뎃점으로 잇는다 */
+export const dots = (parts: (string | null | undefined)[]) => parts.filter(Boolean).join(' · ');
 
 /** 저장 목록에서 찾을 때 쓰는 꼴. 채점처럼 악센트(병음 성조 포함)와 하이픈을 무시한다. 일본어 탁점과 한글은 그대로 */
 const searchKey = (x: string) =>

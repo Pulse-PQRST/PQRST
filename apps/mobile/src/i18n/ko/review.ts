@@ -31,7 +31,7 @@ export const review = {
   /** 이미 저장된 항목 — 'take off 외 2개 저장됨' */
   savedSummary: (expression: string, more: number) => `${expression}${more > 0 ? ` 외 ${more}개` : ''} 저장됨`,
   retrying: '다시 시도하는 중…',
-  stuckRetry: '오래 걸려요 · 다시 시도 ›',
+  stuckRetry: '오래 걸려요 · 다시\u00a0시도\u00a0›',
   /** 실패 사유(끝 마침표 뺀 것) + 다시 시도 */
-  failedRetry: (reason: string) => `${reason} · 다시 시도 ›`,
+  failedRetry: (reason: string) => `${reason} · 다시\u00a0시도\u00a0›`,
 };
