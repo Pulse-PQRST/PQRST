@@ -143,11 +143,12 @@ select pg_temp.expect_fail('app cannot update quiz_sessions', $q$update public.q
 select pg_temp.expect_fail('app cannot delete contexts', $q$delete from public.contexts$q$);
 update public.senses set meaning = '역할, 배역' where meaning = '역할';
 update public.captures set reviewed_at = now(), dismissed_at = now() where id = 'c0000000-0000-0000-0000-000000000003';
-update public.expressions set deleted_at = now() where text = '走';
+select id as zou from public.expressions where text = '走' \gset
+update public.expressions set deleted_at = now() where id = :'zou';
 select pg_temp.check('app can update allowed columns (senses.meaning · captures.reviewed_at/dismissed_at · expressions.deleted_at)',
   (select count(*) from public.senses where meaning = '역할, 배역') = 1
   and (select dismissed_at is not null from public.captures where id = 'c0000000-0000-0000-0000-000000000003')
-  and (select deleted_at is not null from public.expressions where text = '走'));
+  and (select deleted_at is not null from public.expressions where id = :'zou'));
 select pg_temp.check('embed shape the app uses: expressions → senses → contexts',
   (select count(*) from public.expressions e join public.senses s on s.expression_id = e.id
      join public.contexts x on x.sense_id = s.id where e.text = 'papel') = 1);

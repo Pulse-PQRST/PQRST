@@ -48,6 +48,7 @@
 | `20261227210000_privacy_consent.sql` | 개인정보 수집·이용 동의와 나이 확인 시각 `profiles.privacy_consent_at`, AI 전송에 동의하지 않은 계정의 AI 호출을 `llm_reserve`에서 막음 |
 | `20261227220000_abuse_limits.sql` | AI를 부르는 중에 계정을 지워도 비용이 예산에 남게, 앱이 바로 쓰는 표(`events`, `feedback`, `quiz_sessions`)와 공유 토큰·Claude로 저장하기의 하루 상한, `capture_tokens`에 바로 쓰기 회수 |
 | `20261227230000_deck_content_es.sql` | 스페인어 덱 480개를 다시 검토해 빠진 정답과 번역의 굵은 표시를 고침. 이미 내 표현으로 복사된 것은 그대로 둔다 |
+| `20261227240000_real_delete.sql` | 지운 글·표현·뜻의 내용을 서버에서도 바로 지움('항목 삭제'), `captures.purged_at`, `purged_photos`, `add_sense`의 `p_replacing` |
 
 테스트는 `supabase/tests/db/`에 있다.
 
@@ -132,6 +133,7 @@
 | error | 실패 코드 (`llm_http_401`, `no_expressions`, `unsupported_language`, `llm_budget_exceeded`, `llm_user_budget_exceeded` 등) |
 | model, prompt_version, llm_output | D8 |
 | created_at, analyzed_at, reviewed_at, dismissed_at | 검토 목록 상태 |
+| purged_at | 글과 분석 결과를 지운 시각. 이 값이 있으면 `raw_text`, `llm_output`은 비어 있다 |
 | analysis_started_at | 마지막 분석 시작 시각. 기본 now()이고, 다시 시도나 영역 다시 지정 때 /analyze가 갱신한다. 2분 넘게 분석 중이면 멈춘 것으로 보는 기준이다. 분석마다의 표시로도 쓴다. 끝났을 때 값이 달라져 있으면 늦게 끝난 옛 분석이라 후보를 남기지 않는다. |
 
 **candidates**: AI가 제안한 표현
@@ -183,7 +185,7 @@
 | reading | ja는 히라가나, zh는 성조 병음. 그 밖에는 null |
 | tip | 쓰임 팁. 없으면 null. 9-4 편집에서 사용자가 고칠 수 있다. |
 | created_by | `ai`, `user`, `deck`(기본 덱) |
-| deleted_at | soft delete. 9-4 편집의 '이 뜻 삭제' |
+| deleted_at | 9-4 편집의 '이 뜻 삭제'. 찍으면 뜻, 읽기, 팁은 비워진다 |
 
 **contexts**: 저장할 때마다 1행
 `id, sense_id, user_id, sentence, translation, is_truncated, source, capture_id, source_app, saved_at`
@@ -249,6 +251,13 @@
 
 **feedback**: `id(bigint), user_id, body, platform, app_version, created_at`. 설정의 '의견 보내기'다. 1000자까지, 하루에 한 사람 30개까지. 앱은 쓰기만 하고 읽지 못한다. 관리자 웹 `/feedback`에서 본다. 계정을 지우면 같이 지워진다.
 
+**항목 삭제**: 앱이 `dismissed_at`이나 `deleted_at`을 찍으면 DB 트리거가 내용을 바로 지운다. 되돌릴 수 없다.
+- 행, 점수, 날짜는 남긴다. 복습 기록까지 지우면 연속학습, 오늘 푼 문제 수, 자동 난이도, 하루 저장 한도, 지표가 틀어진다.
+- 검토 목록의 글: 원문, 분석 결과, 앱 이름, 저장하지 않은 후보. 자동 저장된 표현은 저장 목록에서 따로 지운다.
+- 표현과 뜻: 글자, 뜻, 읽기, 팁, 예문과 번역, 문제, 내 답과 피드백, 태그. 저장한 표현이 하나도 안 남은 글은 원문과 사진도 지운다.
+- 사진 파일은 SQL로 지울 수 없어 앱이 `purged_photos()`로 받아 지운다(`lib/purged-photos.ts`). 실패하면 다음에 앱을 켤 때 다시 한다.
+- 2026-12-27 전에 지운 것에는 내용이 남아 있다. 정리할지는 `questions/feat-real-delete-consent-view.md`에서 정한다.
+
 **계정 삭제**: `/delete-account`가 `captures` 버킷의 이미지를 먼저 지우고 `auth.users`를 지운다. 나머지 표는 `on delete cascade`로 같이 지워지고, `llm_calls`만 `user_id`가 비워진 채 남는다. 사용자 데이터를 담는 표를 새로 만들면 `auth.users`에 cascade로 잇는다.
 
 **llm_calls**: LLM 호출 1번에 1행. service_role만 접근한다.
@@ -313,7 +322,8 @@ CHECK는 없다. 앱은 아는 키만 읽고, 성 표기는 `gender`만 본다.
 | `sentence_form(sense, sentence)` | 앱 (`today_quiz`, `extra_quiz`) | 뜻의 예문에 나온 형태. 그 문장으로 만든 빈칸 문제의 정답, 없으면 그 문장을 저장한 캡처에서 추출한 표현. 둘 다 없으면 null |
 | `mark_study_day(user, date)` | service_role (`apply_review`, `complete_quiz_session`) | 그날 목표를 채웠으면 streak을 갱신한다. 이미 채운 날이거나 날짜가 뒤로 갔으면 그대로, 전날 채웠으면 +1, 아니면 1. 서버 날짜와 하루 넘게 다른 날짜는 받지 않는다. 홈은 어제도 오늘도 채우지 않았으면 0으로 보인다 |
 | `complete_quiz_session(session)` | 앱 (definer) | 완료 시각, 이벤트, 레벨 평가를 맡는다. `solved_today`(오늘 끝낸 카드 수. 12/27 전에는 채점 횟수), `goal`, `goal_met`, `remaining`, `streak_days`, `evaluate_level` 결과를 돌려준다. |
-| `add_sense(expression, meaning, example)` | 앱 (definer) | 9-4 뜻 추가. 뜻풀이가 하나라도 겹치는 뜻이 이미 있으면 `sense_exists`로 거절한다. 카드와 플래시카드를 만들고, 예문이 있으면 contexts도 만든다. 이어서 앱이 `/sense-items`를 불러 예문 문제(b·d)와 AI 문제(c·e)를 만든다. |
+| `purged_photos()` | 앱 (definer) | 글은 지웠는데 저장소에 남은 내 사진의 경로. 한 번에 100개까지 |
+| `add_sense(expression, meaning, example, replacing)` | 앱 (definer) | 9-4 뜻 추가. 뜻풀이가 하나라도 겹치는 뜻이 이미 있으면 `sense_exists`로 거절한다. 곧 지울 뜻(`replacing`)과는 겹쳐도 된다. 카드와 플래시카드를 만들고, 예문이 있으면 contexts도 만든다. 이어서 앱이 `/sense-items`를 불러 예문 문제(b·d)와 AI 문제(c·e)를 만든다. |
 | `evaluate_level(user, lang)` | service_role | 적응형 레벨을 한 단계 조정한다. 수치는 `plan.md` §7에 있다. |
 | `create_capture_token(label)` | 앱 | 원문 토큰을 한 번만 돌려준다. 앱은 표에 바로 쓰지 못하고 이 함수로만 만든다. 하루 50개까지. |
 | `llm_budget_status()` | service_role | 오늘(서울 기준) 지출과 상한 |
@@ -340,7 +350,7 @@ RPC는 `user_id`를 인자로 받지 않고 부모 행에서 꺼내 쓴다. 앱�
 - `admin` 스키마 view는 service_role만 읽는다. 클라우드는 대시보드 Exposed schemas에 `admin`을 추가해야 한다.
 - Storage `captures` 버킷은 비공개다. 경로의 첫 폴더가 user_id다. 앱은 읽기와 지우기만 하고, 올리기는 `/capture`가 한다.
 - 삭제
-  - 표현과 뜻은 soft delete한다.
+  - 표현과 뜻은 `deleted_at`을 찍어 지운다. 내용은 트리거가 비운다.
   - 계정을 지우면 전부 cascade로 지워진다.
   - capture를 지우면 candidates도 같이 지워지고, `contexts.capture_id`만 null이 된다.
 

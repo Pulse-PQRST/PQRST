@@ -11,9 +11,12 @@ interface Consented {
   ai_consent_at: string | null;
 }
 
+/** 그 항목에 동의한 시각 */
+export const consentedAt = (p: Consented, k: ConsentKey): string | null => (k === 'ai' ? p.ai_consent_at : p.privacy_consent_at);
+
 /** 아직 받지 못한 동의 */
 export function missingConsents(p: Consented): ConsentKey[] {
-  return CONSENTS.filter((k) => !(k === 'ai' ? p.ai_consent_at : p.privacy_consent_at));
+  return CONSENTS.filter((k) => !consentedAt(p, k));
 }
 
 export const hasConsented = (p: Consented): boolean => missingConsents(p).length === 0;

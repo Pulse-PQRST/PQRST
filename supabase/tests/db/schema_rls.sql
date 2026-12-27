@@ -86,13 +86,13 @@ set local role authenticated;
 select pg_temp.expect_fail('storage: other user folder',
   $q$insert into storage.objects (bucket_id, name) values ('captures', 'bbbbbbbb-0000-0000-0000-000000000002/x.jpg')$q$);
 
--- soft delete 후 같은 표현 다시 저장 (soft delete는 앱이 직접, 저장은 서버)
+-- 지운 뒤 같은 표현 다시 저장 (지우기는 앱이 직접, 저장은 서버)
 update expressions set deleted_at = now() where id = 'e0000000-0000-0000-0000-000000000002';
 select pg_temp.expect_fail('app cannot update other expression columns (v3)', $q$update expressions set text = 'x'$q$);
 set local role service_role;
 insert into expressions (lang, text) values ('es', 'Papa');
 set local role authenticated;
-select pg_temp.check('re-save after soft delete', (select count(*) from expressions where norm_key = 'papa') = 2);
+select pg_temp.check('re-save after delete', (select count(*) from expressions where norm_key = 'papa' and deleted_at is null) = 1);
 
 -- ---------------- user B ----------------
 select pg_temp.act_as('bbbbbbbb-0000-0000-0000-000000000002');

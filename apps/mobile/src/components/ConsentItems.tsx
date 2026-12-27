@@ -22,8 +22,6 @@ export function ConsentItems({
   onChange: (checked: ConsentKey[]) => void;
 }) {
   const all = items.every((k) => checked.includes(k));
-  // 글씨를 키우면 이름 칸이 좁아 '이전받는 자'가 중간에서 끊긴다 → 위아래로 놓는다
-  const stacked = useWindowDimensions().fontScale > 1.3;
   return (
     <>
       <View style={{ gap: 12 }}>
@@ -31,26 +29,20 @@ export function ConsentItems({
           <Row label={t.consent.all} strong checked={all} disabled={disabled} onPress={() => onChange(all ? [] : [...items])} />
         )}
         {items.map((k) => {
-          const { title, details } = t.consent.items[k];
           const on = checked.includes(k);
           return (
             <Card key={k} style={{ gap: 8 }}>
               <Row
-                label={t.consent.required(title)}
+                label={t.consent.required(t.consent.items[k].title)}
                 checked={on}
                 disabled={disabled}
                 onPress={() => onChange(on ? checked.filter((x) => x !== k) : [...checked, k])}
               />
-              {details.map(([name, body]) => (
-                <View key={name} style={[styles.detail, stacked && styles.stacked]}>
-                  <T v="caption" style={stacked ? { fontWeight: '600' } : styles.name}>
-                    {name}
-                  </T>
-                  <T v="caption" style={!stacked && { flex: 1 }}>
-                    {body}
-                  </T>
+              {t.consent.items[k].details.length > 0 && (
+                <View style={{ gap: 8, paddingLeft: 32 }}>
+                  <ConsentDetails item={k} />
                 </View>
-              ))}
+              )}
             </Card>
           );
         })}
@@ -62,6 +54,22 @@ export function ConsentItems({
       {PRIVACY_URL && <TextLink label={t.consent.policyLink} onPress={() => WebBrowser.openBrowserAsync(PRIVACY_URL!)} />}
     </>
   );
+}
+
+/** 무엇에 동의하는지. 설정의 '개인정보 처리 동의'(ConsentSheet)도 쓴다 */
+export function ConsentDetails({ item }: { item: ConsentKey }) {
+  // 글씨를 키우면 이름 칸이 좁아 '이전받는 자'가 중간에서 끊긴다 → 위아래로 놓는다
+  const stacked = useWindowDimensions().fontScale > 1.3;
+  return t.consent.items[item].details.map(([name, body]) => (
+    <View key={name} style={[styles.detail, stacked && styles.stacked]}>
+      <T v="caption" style={stacked ? { fontWeight: '600' } : styles.name}>
+        {name}
+      </T>
+      <T v="caption" style={!stacked && { flex: 1 }}>
+        {body}
+      </T>
+    </View>
+  ));
 }
 
 function Row({
@@ -97,7 +105,7 @@ function Row({
 
 const styles = StyleSheet.create({
   row: { flexDirection: 'row', alignItems: 'center', gap: 12, minHeight: 32 },
-  detail: { flexDirection: 'row', gap: 8, paddingLeft: 32 },
+  detail: { flexDirection: 'row', gap: 8 },
   stacked: { flexDirection: 'column', gap: 2 },
   name: { width: 72 },
 });
