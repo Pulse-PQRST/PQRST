@@ -747,7 +747,8 @@
     "sentence": "C'est à dix minutes ___.",
     "answer": "à pied",
     "accepted_answers": [
-     "à pied"
+     "à pied",
+     "de marche"
     ],
     "translation": "**걸어서** 10분 거리예요."
    },
@@ -2979,7 +2980,7 @@
     "accepted_answers": [
      "étage"
     ],
-    "translation": "**몇 층** 가세요?"
+    "translation": "몇 **층** 가세요?"
    },
    {
     "sentence": "La tour a cinquante ___ et une belle terrasse.",
@@ -3172,7 +3173,7 @@
     "accepted_answers": [
      "séjour"
     ],
-    "translation": "**3박 숙박**은 250유로입니다."
+    "translation": "3박 **숙박**은 250유로입니다."
    },
    {
     "sentence": "Après son ___ à l'hôpital, il doit se reposer.",
@@ -3266,7 +3267,7 @@
     "accepted_answers": [
      "au bord du"
     ],
-    "translation": "우리는 **운하 가**에서 샌드위치를 먹었어요."
+    "translation": "우리는 운하 **가**에서 샌드위치를 먹었어요."
    },
    {
     "sentence": "Il y a un joli camping ___ lac.",
@@ -3298,7 +3299,7 @@
     "accepted_answers": [
      "au bord de"
     ],
-    "translation": "**수영장 가장자리**로 와서 나랑 같이 앉자."
+    "translation": "수영장 **가장자리**로 와서 나랑 같이 앉자."
    }
   ],
   "compose": {
@@ -3995,7 +3996,7 @@
      "me suis trompé de",
      "me suis trompée de"
     ],
-    "translation": "저는 **승강장을 착각해서** 기차를 놓쳤어요."
+    "translation": "저는 승강장을 **착각해서** 기차를 놓쳤어요."
    },
    {
     "sentence": "Tu ___ chambre, ici c'est la 204.",
@@ -4004,7 +4005,7 @@
      "t'es trompé de",
      "t'es trompée de"
     ],
-    "translation": "너 **방을 잘못 찾아왔어**. 여기는 204호야."
+    "translation": "너 방을 **잘못 찾아왔어**. 여기는 204호야."
    },
    {
     "sentence": "Vérifie bien l'adresse pour ne pas ___ rue.",
@@ -4012,7 +4013,7 @@
     "accepted_answers": [
      "te tromper de"
     ],
-    "translation": "**길을 잘못 찾지** 않게 주소를 잘 확인해."
+    "translation": "길을 **잘못 찾지** 않게 주소를 잘 확인해."
    },
    {
     "sentence": "Beaucoup de touristes ___ sortie dans cette station.",
@@ -4020,7 +4021,7 @@
     "accepted_answers": [
      "se trompent de"
     ],
-    "translation": "이 역에서는 **출구를 착각하는** 관광객이 많아요."
+    "translation": "이 역에서는 출구를 **착각하는** 관광객이 많아요."
    },
    {
     "sentence": "Désolé, j'ai dû ___ numéro.",
@@ -4028,7 +4029,7 @@
     "accepted_answers": [
      "me tromper de"
     ],
-    "translation": "죄송해요, 제가 **번호를 잘못 누른** 것 같아요."
+    "translation": "죄송해요, 제가 번호를 **잘못 누른** 것 같아요."
    },
    {
     "sentence": "Le facteur ___ boîte aux lettres, ce colis est pour vous.",
@@ -4036,7 +4037,7 @@
     "accepted_answers": [
      "s'est trompé de"
     ],
-    "translation": "우체부가 **우편함을 착각했어요**. 이 소포는 당신 거예요."
+    "translation": "우체부가 우편함을 **착각했어요**. 이 소포는 당신 거예요."
    }
   ],
   "compose": {
@@ -4252,7 +4253,7 @@
     "accepted_answers": [
      "touristiques"
     ],
-    "translation": "꼬마 기차는 주요 **관광 명소**를 한 바퀴 돌아요."
+    "translation": "꼬마 기차는 주요 **관광** 명소를 한 바퀴 돌아요."
    },
    {
     "sentence": "On cherche un village moins ___ pour passer des vacances tranquilles.",
@@ -4276,7 +4277,7 @@
     "accepted_answers": [
      "touristique"
     ],
-    "translation": "바스크 지방 **관광 안내서** 있나요?"
+    "translation": "바스크 지방 **관광** 안내서 있나요?"
    },
    {
     "sentence": "La mairie veut développer l'activité ___ de la vallée.",
@@ -4284,7 +4285,7 @@
     "accepted_answers": [
      "touristique"
     ],
-    "translation": "시청은 이 계곡의 **관광 산업**을 키우려고 해요."
+    "translation": "시청은 이 계곡의 **관광** 산업을 키우려고 해요."
    }
   ],
   "compose": {
@@ -4332,7 +4333,7 @@
      "atterrir",
      "se poser"
     ],
-    "translation": "안개 때문에 조종사는 리옹에 **착륙하지 못했어요**."
+    "translation": "안개 때문에 조종사는 리옹에 **착륙하지** 못했어요."
    },
    {
     "sentence": "L'hélicoptère ___ sur le toit de l'hôpital.",
@@ -4794,7 +4795,7 @@
      "faire demi-tour",
      "rebrousser chemin"
     ],
-    "translation": "길이 막혀서 우리는 **되돌아가야** 해요."
+    "translation": "도로가 통제되어서 우리는 **되돌아가야** 해요."
    },
    {
     "sentence": "« ___ dès que possible », dit le GPS.",
@@ -4994,7 +4995,8 @@
     "accepted_answers": [
      "à destination de",
      "pour",
-     "vers"
+     "vers",
+     "en direction de"
     ],
     "translation": "**몬트리올행** 비행편이 모두 지연되고 있습니다."
    },
@@ -5004,7 +5006,8 @@
     "accepted_answers": [
      "à destination de",
      "pour",
-     "vers"
+     "vers",
+     "en direction de"
     ],
     "translation": "신사 숙녀 여러분, **다카르행** 비행편에 탑승하신 것을 환영합니다."
    },
@@ -5016,7 +5019,7 @@
      "pour les",
      "vers les"
     ],
-    "translation": "**섬으로 가는** 배는 한 시간마다 떠나요."
+    "translation": "섬**으로 가는** 배는 한 시간마다 떠나요."
    },
    {
     "sentence": "Combien coûte l'envoi d'un colis ___ la Corée ?",
@@ -5681,7 +5684,8 @@
     "accepted_answers": [
      "flâner",
      "déambuler",
-     "nous promener"
+     "nous promener",
+     "nous balader"
     ],
     "translation": "우리는 오후 내내 몽마르트르의 골목을 **한가로이 거닐었어요**."
    },
@@ -5691,7 +5695,8 @@
     "accepted_answers": [
      "flânent",
      "déambulent",
-     "se promènent"
+     "se promènent",
+     "se baladent"
     ],
     "translation": "일요일이면 사람들은 헌책 노점 사이를 **한가로이 거닌다**."
    },
@@ -5701,7 +5706,8 @@
     "accepted_answers": [
      "flânez",
      "déambulez",
-     "promenez-vous"
+     "promenez-vous",
+     "baladez-vous"
     ],
     "translation": "차는 호텔에 두고 강변을 따라 **한가로이 거닐어 보세요**."
    },
@@ -5711,7 +5717,8 @@
     "accepted_answers": [
      "flâner",
      "déambuler",
-     "me promener"
+     "me promener",
+     "me balader"
     ],
     "translation": "더 오래 **한가로이 거닐고** 싶었지만 가이드가 서둘렀어요."
    },
@@ -5721,7 +5728,8 @@
     "accepted_answers": [
      "flânait",
      "déambulait",
-     "se promenait"
+     "se promenait",
+     "se baladait"
     ],
     "translation": "저녁 먹기 전에 옛 항구를 **한가로이** 좀 **거닐까**?"
    },
@@ -5731,7 +5739,8 @@
     "accepted_answers": [
      "flânant",
      "déambulant",
-     "se promenant"
+     "se promenant",
+     "se baladant"
     ],
     "translation": "그녀는 벼룩시장을 **한가로이 거닐다가** 우연히 오래된 램프를 발견했어요."
    }
@@ -5763,7 +5772,7 @@
      "sommes sorties des sentiers battus",
      "avons quitté les sentiers battus"
     ],
-    "translation": "우리는 **남들이 잘 안 가는 길로 갔다**가 관광객이 한 명도 없는 마을을 발견했어요."
+    "translation": "우리는 **남들이 잘 안 가는 길로 갔다가** 관광객이 한 명도 없는 마을을 발견했어요."
    },
    {
     "sentence": "___ : visitez la Provence en hiver !",
@@ -5838,7 +5847,7 @@
      "escale",
      "correspondance"
     ],
-    "translation": "니스와 서울을 잇는 **무경유** 항공편이 있나요?"
+    "translation": "니스와 서울을 잇는 **경유** 없는 항공편이 있나요?"
    },
    {
     "sentence": "Le bateau de croisière a quitté le port après une courte ___.",
@@ -5961,7 +5970,7 @@
     "accepted_answers": [
      "arpenter"
     ],
-    "translation": "박물관을 하도 **누비고 다녔더니** 발이 녹초가 됐어요."
+    "translation": "박물관을 하도 **누비고 다녔더니** 발이 아파 죽겠어요."
    },
    {
     "sentence": "Le photographe ___ les marchés à la recherche de visages.",
@@ -6122,7 +6131,7 @@
     "accepted_answers": [
      "à perte de vue"
     ],
-    "translation": "국경 앞에는 트럭들이 **끝없이 늘어서** 있었어요."
+    "translation": "국경 앞에는 트럭들이 **끝없이** 늘어서 있었어요."
    }
   ],
   "compose": {
@@ -6861,7 +6870,7 @@
     "accepted_answers": [
      "affluence"
     ],
-    "translation": "**붐비는 시간**을 피해 루브르 박물관 야간 개장을 이용하세요."
+    "translation": "**붐비는** 시간을 피해 루브르 박물관 야간 개장을 이용하세요."
    },
    {
     "sentence": "En raison d'une forte ___, l'attente peut dépasser une heure.",
@@ -7125,7 +7134,8 @@
     "sentence": "Rares sont les villages aussi bien ___ dans la région.",
     "answer": "préservés",
     "accepted_answers": [
-     "préservés"
+     "préservés",
+     "conservés"
     ],
     "translation": "이 지역에 이렇게 **잘 보존된** 마을은 드물다."
    },
@@ -7151,7 +7161,8 @@
     "sentence": "Grâce aux habitants, les peintures de la chapelle sont parfaitement ___.",
     "answer": "préservées",
     "accepted_answers": [
-     "préservées"
+     "préservées",
+     "conservées"
     ],
     "translation": "주민들 덕분에 예배당의 그림들은 완벽하게 **보존되어 있다**."
    }
@@ -7268,8 +7279,7 @@
     "sentence": "L'agence refuse de ___ les clients dont la croisière a été annulée.",
     "answer": "dédommager",
     "accepted_answers": [
-     "dédommager",
-     "indemniser"
+     "dédommager"
     ],
     "translation": "여행사는 유람선 여행이 취소된 고객들에게 **보상하기**를 거부하고 있다."
    },
@@ -7367,7 +7377,8 @@
     "answer": "avons plié bagage",
     "accepted_answers": [
      "avons plié bagage",
-     "avons fait nos valises"
+     "avons fait nos valises",
+     "avons fait nos bagages"
     ],
     "translation": "비가 그치지 않아서 우리는 **짐을 싸서 떠났어요**."
    },
@@ -7376,7 +7387,8 @@
     "answer": "plier bagage",
     "accepted_answers": [
      "plier bagage",
-     "faire nos valises"
+     "faire nos valises",
+     "faire nos bagages"
     ],
     "translation": "벌써 일요일이네! **짐을 싸서 떠날** 때가 됐어."
    },
@@ -7385,7 +7397,8 @@
     "answer": "plient bagage",
     "accepted_answers": [
      "plient bagage",
-     "font leurs valises"
+     "font leurs valises",
+     "font leurs bagages"
     ],
     "translation": "여름이 끝나면 휴가객들은 **짐을 싸서 떠나고** 마을은 다시 조용해진다."
    },
@@ -7394,7 +7407,8 @@
     "answer": "plie bagage",
     "accepted_answers": [
      "plie bagage",
-     "fais mes valises"
+     "fais mes valises",
+     "fais mes bagages"
     ],
     "translation": "모기가 계속 이러면 난 당장 내일 **짐 싸서 떠날** 거야!"
    },
@@ -7412,7 +7426,8 @@
     "accepted_answers": [
      "ont plié bagage",
      "ont fait leurs valises",
-     "ont levé le camp"
+     "ont levé le camp",
+     "ont fait leurs bagages"
     ],
     "translation": "캠핑하던 사람들은 왜 한밤중에 **짐을 싸서 떠났나요**?"
    }

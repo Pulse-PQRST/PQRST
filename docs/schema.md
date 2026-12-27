@@ -49,6 +49,8 @@
 | `20261227220000_abuse_limits.sql` | AI를 부르는 중에 계정을 지워도 비용이 예산에 남게, 앱이 바로 쓰는 표(`events`, `feedback`, `quiz_sessions`)와 공유 토큰·Claude로 저장하기의 하루 상한, `capture_tokens`에 바로 쓰기 회수 |
 | `20261227230000_deck_content_es.sql` | 스페인어 덱 480개를 다시 검토해 빠진 정답과 번역의 굵은 표시를 고침. 이미 내 표현으로 복사된 것은 그대로 둔다 |
 | `20261227240000_real_delete.sql` | 지운 글·표현·뜻의 내용을 서버에서도 바로 지움('항목 삭제'), `captures.purged_at`, `purged_photos`, `add_sense`의 `p_replacing` |
+| `20261228100000_deck_content_fr.sql` | 프랑스어 덱 480개를 다시 검토해 번역의 굵은 표시, 빠지거나 틀린 정답을 고침. 이미 내 표현으로 복사된 것은 그대로 둔다 |
+| `20261228100001_deck_es_enseguida.sql` | 스페인어 덱 `enseguida`의 맞지 않는 정답 하나를 뺌 |
 
 테스트는 `supabase/tests/db/`에 있다.
 
