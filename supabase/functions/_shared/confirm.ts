@@ -9,6 +9,7 @@ import {
   acceptedWithReading,
   blankOut,
   definiteArticle,
+  mostlyHangul,
   normalizeExpression,
   sameMeaning,
   straightQuotes,
@@ -192,6 +193,8 @@ export function buildQuizItems(source: QuizItemSource): QuizItemDraft[] {
       uses_context: true,
     });
   }
+  // 한국어 글에 섞여 있던 표현이면(회의에서 'low-hanging fruit'부터…) 문장이 모범 답안이 되지 못한다. 작문은 AI 문제로만 낸다
+  if (mostlyHangul(blank?.text ?? sentence)) return items;
   items.push({
     type: "compose_saved",
     prompt: { instruction: `'${displayForm}'(${meaning})를 넣어 문장을 하나 만들어 보세요.`, context: sentence },

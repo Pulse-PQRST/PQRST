@@ -5,7 +5,7 @@
 //   분석 실패는 빨간 테두리와 빨간 사유 글씨
 import { router, useFocusEffect, useLocalSearchParams } from 'expo-router';
 import { type ComponentRef, useCallback, useEffect, useRef, useState } from 'react';
-import { Pressable, RefreshControl, ScrollView, StyleSheet, useWindowDimensions, View } from 'react-native';
+import { FlatList, Pressable, RefreshControl, ScrollView, StyleSheet, useWindowDimensions, View } from 'react-native';
 import Swipeable from 'react-native-gesture-handler/ReanimatedSwipeable';
 
 import { useDismiss } from '@/components/review/use-dismiss';
@@ -16,7 +16,7 @@ import { useInbox } from '@/lib/inbox';
 import { captureSourceLabel } from '@/lib/library';
 import { LANGUAGES, languageOf } from '@/lib/languages';
 import { useProfile } from '@/lib/profile';
-import { type Capture, errorText, type InboxState, inboxState, retryAnalysis } from '@/lib/review';
+import { errorText, type InboxCapture, type InboxState, inboxState, retryAnalysis } from '@/lib/review';
 import { relativeTime } from '@/lib/dates';
 import { useNow } from '@/lib/use-now';
 
@@ -70,13 +70,16 @@ export default function Review() {
         onBack={() => router.back()}
         right={
           list.length > 0 && (
-            <T v="meta" style={{ paddingHorizontal: 12, fontSize: 14 }}>
+            <T v="meta" maxFontSizeMultiplier={1.5} style={{ paddingHorizontal: 12, fontSize: 14 }}>
               {list.length}
             </T>
           )
         }
       />
-      <ScrollView
+      <FlatList
+        data={list}
+        keyExtractor={(cap) => cap.id}
+        extraData={now}
         contentContainerStyle={styles.content}
         refreshControl={
           <RefreshControl
@@ -88,49 +91,54 @@ export default function Review() {
             }}
           />
         }
-      >
-        {error && <ErrorText>{error}</ErrorText>}
-        {langs.length > 1 && (
-          <ScrollView
-            key={fontScale} // 켜 둔 채 글씨 크기를 바꾸면 높이를 다시 재지 않는다 (library.tsx와 같음)
-            ref={chipRow}
-            horizontal
-            showsHorizontalScrollIndicator={false}
-            style={styles.chipRow}
-            contentContainerStyle={styles.chips}
-            onLayout={(e) => {
-              rowWidth.current = e.nativeEvent.layout.width;
-            }}
-          >
-            <Chip label={t.review.allChip(all.length)} selected={!filter} onPress={() => setLang(null)} />
-            {langs.map((code) => {
-              const l = languageOf(code);
-              const n = all.filter((x) => x.lang === code).length;
-              return (
-                <View
-                  key={code}
+        // 간격을 content의 gap으로 주면 화면 밖 줄을 뺄 때 자리가 어긋난다
+        ItemSeparatorComponent={Gap}
+        ListHeaderComponent={
+          error || langs.length > 1 ? (
+            <View style={styles.head}>
+              {error && <ErrorText>{error}</ErrorText>}
+              {langs.length > 1 && (
+                <ScrollView
+                  key={fontScale} // 켜 둔 채 글씨 크기를 바꾸면 높이를 다시 재지 않는다 (library.tsx와 같음)
+                  ref={chipRow}
+                  horizontal
+                  showsHorizontalScrollIndicator={false}
+                  style={styles.chipRow}
+                  contentContainerStyle={styles.chips}
                   onLayout={(e) => {
-                    const { x, width } = e.nativeEvent.layout;
-                    if (code === filter) chipRow.current?.scrollTo({ x: Math.max(0, x + width - rowWidth.current), animated: false });
+                    rowWidth.current = e.nativeEvent.layout.width;
                   }}
                 >
-                  <Chip label={`${l?.flag ?? ''} ${l?.label ?? code} ${n}`} selected={filter === code} onPress={() => setLang(code)} />
-                </View>
-              );
-            })}
-          </ScrollView>
-        )}
-        {error && !list.length && <Button title={t.common.retry} kind="secondary" loading={retrying} onPress={retry} />}
-        {!loading && !error && !list.length && (
-          <EmptyState
-            symbol="tray"
-            title={t.review.emptyTitle}
-            caption={t.review.emptyCaption}
-          />
-        )}
-        {list.map((cap) => (
+                  <Chip label={t.review.allChip(all.length)} selected={!filter} onPress={() => setLang(null)} />
+                  {langs.map((code) => {
+                    const l = languageOf(code);
+                    const n = all.filter((x) => x.lang === code).length;
+                    return (
+                      <View
+                        key={code}
+                        onLayout={(e) => {
+                          const { x, width } = e.nativeEvent.layout;
+                          if (code === filter) chipRow.current?.scrollTo({ x: Math.max(0, x + width - rowWidth.current), animated: false });
+                        }}
+                      >
+                        <Chip label={`${l?.flag ?? ''} ${l?.label ?? code} ${n}`} selected={filter === code} onPress={() => setLang(code)} />
+                      </View>
+                    );
+                  })}
+                </ScrollView>
+              )}
+            </View>
+          ) : undefined
+        }
+        ListEmptyComponent={
+          error ? (
+            <Button title={t.common.retry} kind="secondary" loading={retrying} onPress={retry} />
+          ) : loading ? undefined : (
+            <EmptyState symbol="tray" title={t.review.emptyTitle} caption={t.review.emptyCaption} />
+          )
+        }
+        renderItem={({ item: cap }) => (
           <Swipeable
-            key={cap.id}
             friction={2}
             rightThreshold={48}
             overshootRight={false}
@@ -147,16 +155,20 @@ export default function Review() {
           >
             <Item capture={cap} now={now} onChanged={refresh} />
           </Swipeable>
-        ))}
-        {list.length > 0 && (
-          <T v="tiny" style={{ textAlign: 'center', marginTop: 4 }}>
-            {t.review.swipeHint}
-          </T>
         )}
-      </ScrollView>
+        ListFooterComponent={
+          list.length > 0 ? (
+            <T v="tiny" style={{ textAlign: 'center', marginTop: 16 }}>
+              {t.review.swipeHint}
+            </T>
+          ) : undefined
+        }
+      />
     </View>
   );
 }
+
+const Gap = () => <View style={{ height: 12 }} />;
 
 const CHIP: Record<Exclude<InboxState, 'done'>, string> = {
   analyzing: t.review.status.analyzing,
@@ -167,7 +179,7 @@ const CHIP: Record<Exclude<InboxState, 'done'>, string> = {
   auto_saved: t.review.status.saved,
 };
 
-function Item({ capture, now, onChanged }: { capture: Capture; now: number; onChanged: () => void }) {
+function Item({ capture, now, onChanged }: { capture: InboxCapture; now: number; onChanged: () => void }) {
   const c = useColors();
   const toast = useToast();
   const state = inboxState(capture) as Exclude<InboxState, 'done'>;
@@ -228,7 +240,8 @@ function Item({ capture, now, onChanged }: { capture: Capture; now: number; onCh
 }
 
 const styles = StyleSheet.create({
-  content: { padding: 20, paddingTop: 16, gap: 12, flexGrow: 1 },
+  content: { padding: 20, paddingTop: 16, flexGrow: 1 },
+  head: { gap: 12, marginBottom: 12 },
   itemTop: { flexDirection: 'row', alignItems: 'center', gap: 8 },
   // 가로 ScrollView는 남는 높이를 다 차지한다 → 글이 적으면 칩과 목록 사이가 벌어진다
   chipRow: { flexGrow: 0 },
