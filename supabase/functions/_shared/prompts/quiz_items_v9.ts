@@ -203,10 +203,35 @@ export function repeatsAtBlank(c: { sentence: string; answer: string }): boolean
   return a.length > 1 && x.some((w, i) => w === a[0] && x[i + 1] === a[1]);
 }
 
-/** 아는 key만. 빈칸이 정확히 하나가 아니거나, 정답이 빈칸 밖에 또 보이거나, 앞의 관사와 안 맞거나, 이미 있는 문장과 같거나, 달라고 한 수를 넘는 문장은 버림 */
+const bare = (s: string) => s.normalize("NFD").replace(/\p{M}/gu, "").toLowerCase();
+
+/** 정답에 든 대명사가 빈칸 뒤에 또 나오는지 — "pásame"+"me las tijeras", "pásala"+"la hoja", "lap it up"+"it" */
+export function repeatsPronoun(lang: string, c: { sentence: string; answer: string }): boolean {
+  const next = c.sentence.normalize("NFC").toLowerCase().split("___")[1]?.match(/^\s*(\p{L}+)/u)?.[1];
+  const answer = c.answer.normalize("NFC").trim().toLowerCase();
+  if (!next) return false;
+  if (lang === "en") return /^(?:it|them|him|her|me|us|you)$/.test(next) && answer.split(/\s+/).includes(next);
+  // 동사 한 낱말만 본다. la escuela + la profesora 같은 명사는 우연히 겹친다
+  if (lang !== "es" || /\s/.test(answer) || !answer.endsWith(next)) return false;
+  if (/^(?:me|te|se|nos|os|le|les)$/.test(next)) return true;
+  // habla + la lengua는 맞다. 대명사가 붙은 꼴(pásala, comprarla)만
+  return /^(?:lo|la|los|las)$/.test(next) && /[áéíóú]|r$/.test(answer.slice(0, -next.length));
+}
+
+/** 여러 낱말 표현인데 정답에 그 낱말이 하나도 없는지 — "shrug off"의 정답이 "get to you". 앞 두 글자만 봐서 활용은 통과한다 */
+export function unrelatedAnswer(lang: string, expression: string, answer: string): boolean {
+  if (!["en", "es", "fr"].includes(lang)) return false;
+  const heads = (s: string) => (bare(s).match(/\p{L}{2,}/gu) ?? []).map((w) => w.slice(0, 2));
+  const own = heads(expression);
+  return own.length > 1 && !heads(answer).some((h) => own.includes(h));
+}
+
+const ES_VERB = /(?:ar|er|ir)(?:se)?$/;
+
+/** 아는 key만. 빈칸이 정확히 하나가 아니거나, 정답이 빈칸 밖에 또 보이거나, 앞의 관사와 안 맞거나, 배우는 표현이 아니거나, 이미 있는 문장과 같거나, 달라고 한 수를 넘는 문장은 버림 */
 export function cleanOutput(
   raw: unknown,
-  senses: Pick<QuizItemsSense, "key" | "count" | "previous" | "savedTranslation">[],
+  senses: (Pick<QuizItemsSense, "key" | "count" | "previous" | "savedTranslation"> & { expression?: string })[],
   lang = "",
 ): QuizItemsOut[] {
   // deno-lint-ignore no-explicit-any
@@ -231,6 +256,9 @@ export function cleanOutput(
       if (clozes.length >= s.count || !x.answer || x.answer.includes("___")) continue;
       if (x.sentence.split("___").length !== 2 || repeatsAtBlank(x) || badBlank(x.sentence, x.answer)) continue;
       if (clashesAtBlank(lang, x.sentence, x.answer)) continue;
+      const word = s.expression ?? "";
+      if (unrelatedAnswer(lang, word, x.answer)) continue;
+      if ((lang !== "es" || ES_VERB.test(bare(word))) && repeatsPronoun(lang, x)) continue;
       // 다른 정답도 앞말과 맞아야 한다 (Arrête de + effrayer). 그 답만 뺀다
       x.accepted_answers = x.accepted_answers.filter((a) => !clashesAtBlank(lang, x.sentence, a));
       if (seen.has(same(filled(x)))) continue;

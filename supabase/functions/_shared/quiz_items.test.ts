@@ -159,6 +159,46 @@ Deno.test("정답이 빈칸 옆에 한 번 더 나오면 버린다", () => {
   assertEquals(rep("I ___.", "give up"), false);
 });
 
+Deno.test("정답에 든 대명사가 빈칸 뒤에 또 나오면 버린다", () => {
+  const rep = (lang: string, sentence: string, answer: string) => qi.repeatsPronoun(lang, { sentence, answer });
+  assertEquals(rep("es", "Antes de empezar, ___ me las tijeras.", "pásame"), true);
+  assertEquals(rep("es", "Cuando termines, ___ la hoja al profesor.", "pásala"), true);
+  assertEquals(rep("es", "Quiero ___ la casa.", "comprarla"), true);
+  assertEquals(rep("en", "He will ___ it.", "lap it up"), true);
+  assertEquals(rep("es", "Por favor, ___ la sal.", "pásame"), false);
+  assertEquals(rep("es", "Ella ___ la lengua.", "habla"), false);
+  assertEquals(rep("es", "¿Te ___ la cabeza?", "duele"), false);
+  assertEquals(rep("en", "The crowd ___, it seems.", "lapped it up"), false);
+});
+
+Deno.test("여러 낱말 표현인데 정답이 전혀 다른 말이면 버린다", () => {
+  const off = qi.unrelatedAnswer;
+  assertEquals(off("en", "shrug off", "get to you"), true);
+  assertEquals(off("en", "take for granted", "took for granted"), false);
+  assertEquals(off("en", "might be cooked", "cooked"), false);
+  assertEquals(off("es", "ir de compras", "vamos de compras"), false);
+  assertEquals(off("es", "echar una mano", "Échame una mano"), false);
+  assertEquals(off("fr", "se renseigner", "renseigne-toi"), false);
+  assertEquals(off("en", "go", "went"), false); // 한 낱말은 불규칙 활용이 있어 보지 않는다
+  assertEquals(off("ja", "気 が する", "思う"), false);
+
+  const cloze = (sentence: string, answer: string) => ({ sentence, answer, accepted_answers: [], translation: "…" });
+  const [out] = qi.cleanOutput(
+    {
+      items: [{
+        key: "s0",
+        clozes: [
+          cloze("Don't let their comments ___.", "get to you"),
+          cloze("I try to ___ rude comments.", "shrug off"),
+        ],
+      }],
+    },
+    [{ key: "s0", expression: "shrug off", count: 5, previous: [], savedTranslation: null }],
+    "en",
+  );
+  assertEquals(out.clozes.map((c) => c.answer), ["shrug off"]);
+});
+
 Deno.test("quiz_items_v9: 작문의 모범 답안에 배우는 표현을 쓰라고 한다", () => {
   const input = { targetLang: "en", nativeLang: "ko", level: "B1", tags: false, senses: [], saved: [] };
   assert(qi.buildSystem({ ...input, compose: true }).includes("must contain the expression itself"));
