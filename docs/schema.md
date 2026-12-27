@@ -51,6 +51,7 @@
 | `20261227240000_real_delete.sql` | 지운 글·표현·뜻의 내용을 서버에서도 바로 지움('항목 삭제'), `captures.purged_at`, `purged_photos`, `add_sense`의 `p_replacing` |
 | `20261228100000_deck_content_fr.sql` | 프랑스어 덱 480개를 다시 검토해 번역의 굵은 표시, 빠지거나 틀린 정답을 고침. 이미 내 표현으로 복사된 것은 그대로 둔다 |
 | `20261228100001_deck_es_enseguida.sql` | 스페인어 덱 `enseguida`의 맞지 않는 정답 하나를 뺌 |
+| `20261228100002_deck_content_en.sql` · `…03_…_ja.sql` · `…04_…_zh.sql` | 영어·일본어·중국어 덱도 같은 방법으로 다시 검토해 고침. 뜻이 늘어난 것은 넷(`生气` 등)이고 앞의 뜻은 그대로라 이미 추가한 사람에게 다시 들어가지 않는다 |
 
 테스트는 `supabase/tests/db/`에 있다.
 

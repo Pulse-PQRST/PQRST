@@ -156,7 +156,7 @@
     "accepted_answers": [
      "cook"
     ],
-    "translation": "저는 **요리를 못해서** 음식을 사 먹어요."
+    "translation": "저는 **요리할** 줄 몰라서 음식을 사 먹어요."
    },
    {
     "sentence": "Who ___ in your family?",
@@ -428,8 +428,7 @@
     "answer": "see you later",
     "accepted_answers": [
      "see you later",
-     "catch you later",
-     "see you"
+     "catch you later"
     ],
     "translation": "좋아요, **나중에** 체육관에서 **봐요**."
    },
@@ -1472,7 +1471,7 @@
      "dialled",
      "rang"
     ],
-    "translation": "죄송해요, 전화를 잘못 **걸었어요**."
+    "translation": "죄송해요, **전화를** 잘못 **걸었어요**."
    },
    {
     "sentence": "What time should I ___?",
@@ -3812,7 +3811,7 @@
      "fall asleep",
      "doze off"
     ],
-    "translation": "버스에서 **잠들지** 마세요. 그러면 내릴 곳을 놓칠 거예요."
+    "translation": "버스에서 **잠들지** 마세요. 안 그러면 내릴 곳을 놓칠 거예요."
    },
    {
     "sentence": "How long does it take you to ___?",
@@ -5569,7 +5568,7 @@
     "accepted_answers": [
      "spill"
     ],
-    "translation": "컵을 끝까지 채우지 마세요. 그러면 차가 **쏟아질** 거예요."
+    "translation": "컵을 끝까지 채우지 마세요. 안 그러면 차가 **쏟아질** 거예요."
    }
   ],
   "compose": {
@@ -6000,7 +5999,7 @@
      "thoughtful",
      "kind"
     ],
-    "translation": "제 자리를 맡아 주다니 **배려심이 깊으시네요**."
+    "translation": "제 자리를 맡아 주시다니 **배려심이 깊으시네요**."
    },
    {
     "sentence": "Could you be a little more ___ and smoke outside?",
@@ -6123,7 +6122,7 @@
      "irritate me",
      "bug me"
     ],
-    "translation": "위층 이웃의 피아노 소리가 슬슬 **제 신경을 거스르기 시작했어요**."
+    "translation": "위층 이웃의 피아노 소리가 슬슬 **제 신경을 거스르기** 시작했어요."
    },
    {
     "sentence": "He ___ when he talks with his mouth full.",
@@ -6890,7 +6889,7 @@
      "seem like",
      "look like"
     ],
-    "translation": "전부 대문자로 문자를 보내면 소리를 지르는 듯한 **인상을 줄 수 있어요**."
+    "translation": "전부 대문자로 문자를 보내면 소리를 지르는 듯한 **인상을 줄** 수 있어요."
    },
    {
     "sentence": "She ___ confident at dinner, but she told me later she'd been terrified.",
@@ -6911,7 +6910,7 @@
      "appear",
      "look"
     ],
-    "translation": "휴대폰을 자꾸 확인하면 지루해한다는 **인상을 줄 거예요**."
+    "translation": "휴대폰을 자꾸 확인하면 지루해한다는 **인상을 줄** 거예요."
    }
   ],
   "compose": {
@@ -7841,7 +7840,7 @@
      "unwind",
      "relax"
     ],
-    "translation": "뇌가 **긴장을 풀 수 있게** 자기 한 시간 전에 휴대폰을 끄세요."
+    "translation": "뇌가 **긴장을 풀** 수 있게 자기 한 시간 전에 휴대폰을 끄세요."
    },
    {
     "sentence": "She was ___ in a warm bath when the doorbell rang.",

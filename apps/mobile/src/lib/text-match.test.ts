@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
 
-import { answerWithReading, findExpression, formIn, keepKatakana, sentenceWith, shownForm, shownReading } from './text-match.ts';
+import { answerWithReading, findExpression, formIn, keepKatakana, searchHit, sentenceWith, shownForm, shownReading } from './text-match.ts';
 
 test('sentenceWith: one sentence, the picked context first, a whole word before a part', () => {
   const raw = 'I ate at a great place. We eat late. Never give up. Give up now.';
@@ -87,4 +87,20 @@ test('answerWithReading: 활용한 정답은 한자 줄기가 같을 때만 읽�
   assert.equal(show('加班了', '加班', 'jiābān'), '加班了');
   assert.equal(show('加班', '加班', 'jiābān'), '加班 (jiābān)');
   assert.equal(show('eau', 'eau', null), 'eau');
+});
+
+test('searchHit: accents, hyphens and spacing typed another way still find the expression', () => {
+  assert.equal(searchHit('faire demi-tour', 'demi tour'), true);
+  assert.equal(searchHit('éclater', 'eclater'), true);
+  assert.equal(searchHit('eclater', 'Éclater'), true);
+  assert.equal(searchHit("changer d'avis", 'd’avis'), true);
+  assert.equal(searchHit('e-mail', 'email'), true);
+  assert.equal(searchHit('nǐ hǎo', 'nihao'), true);
+  assert.equal(searchHit('かいぎ', 'かいぎ'), true);
+  // 낱말 사이에 걸친 글자로는 찾지 않는다. 탁점과 한글 받침은 다른 글자다
+  assert.equal(searchHit('look into', 'kin'), false);
+  assert.equal(searchHit('かいき', 'かいぎ'), false);
+  assert.equal(searchHit('학교', '하교'), false);
+  assert.equal(searchHit(null, 'a'), false);
+  assert.equal(searchHit('a', '-'), false);
 });

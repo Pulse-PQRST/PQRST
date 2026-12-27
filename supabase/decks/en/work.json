@@ -79,7 +79,7 @@
     "accepted_answers": [
      "study"
     ],
-    "translation": "**시험공부 했어요**?"
+    "translation": "시험 **공부했어요**?"
    },
    {
     "sentence": "I can't ___ with loud music.",
@@ -1906,7 +1906,7 @@
     "accepted_answers": [
      "meeting"
     ],
-    "translation": "그녀는 지금 통화할 수 없어요. **회의 중**이에요."
+    "translation": "그녀는 지금 통화할 수 없어요. **회의** 중이에요."
    },
    {
     "sentence": "Please turn off your phone during the ___.",
@@ -1914,7 +1914,7 @@
     "accepted_answers": [
      "meeting"
     ],
-    "translation": "**회의 중**에는 휴대폰을 꺼 주세요."
+    "translation": "**회의** 중에는 휴대폰을 꺼 주세요."
    },
    {
     "sentence": "How long was the ___ with the new customer?",
@@ -1930,7 +1930,7 @@
     "accepted_answers": [
      "meeting"
     ],
-    "translation": "우리는 매주 월요일 아침에 **직원회의**를 해요."
+    "translation": "우리는 매주 월요일 아침에 직원 **회의**를 해요."
    },
    {
     "sentence": "The ___ was canceled because the manager was sick.",
@@ -2172,7 +2172,7 @@
     "accepted_answers": [
      "presentation"
     ],
-    "translation": "우리는 어젯밤에 **조별 발표**를 세 번 연습했어요."
+    "translation": "우리는 어젯밤에 조별 **발표**를 세 번 연습했어요."
    },
    {
     "sentence": "Please ask your questions at the end of the ___.",
@@ -4731,7 +4731,7 @@
      "clarify",
      "explain"
     ],
-    "translation": "'곧'이라는 게 무슨 뜻인지 **명확하게** 말씀해 주시겠어요?"
+    "translation": "'곧'이라는 게 무슨 뜻인지 **명확하게 말씀해** 주시겠어요?"
    },
    {
     "sentence": "Let me ___ one thing before we start.",
@@ -4748,7 +4748,7 @@
      "clarified",
      "explained"
     ],
-    "translation": "교수님이 조별 과제의 규칙을 **명확하게** 설명해 주셨어요."
+    "translation": "교수님이 조별 과제의 규칙을 **명확하게 설명해** 주셨어요."
    },
    {
     "sentence": "I asked my boss to ___ my role on the new team.",
