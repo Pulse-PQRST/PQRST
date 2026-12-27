@@ -8,6 +8,7 @@ import { Pressable, StyleSheet, View } from 'react-native';
 import { TagPicker } from '@/components/Tags';
 import { AddRow, Button, Card, Checkbox, Chip, ErrorText, Icon, IconButton, Input, Page, SectionLabel, Sheet, T, useColors } from '@/components/ui';
 import { t } from '@/i18n';
+import { a11yCheckbox, a11yState } from '@/lib/a11y';
 import { logEvent } from '@/lib/events';
 import { genderLabel } from '@/lib/grammar';
 import { useSaveSetting } from '@/lib/prefs';
@@ -207,14 +208,13 @@ function CandidateRow({
     <View>
       <Pressable
         onPress={multi ? () => onChange((x) => ({ ...x, expanded: !x.expanded })) : toggle}
-        accessibilityRole={multi ? 'button' : 'checkbox'}
-        accessibilityState={multi ? { expanded: d.expanded } : { checked: d.checked }}
+        {...(multi ? { accessibilityRole: 'button', ...a11yState({ checked: d.checked, expanded: d.expanded }) } : a11yCheckbox(d.checked))}
         // 줄 전체가 하나로 묶여 안의 버튼을 따로 누를 수 없다 (VoiceOver) → 동작으로 준다
         accessibilityActions={multi ? [{ name: 'check', label: t.capture.picker.check }] : [{ name: 'edit', label: t.capture.editMeaning.title }]}
         onAccessibilityAction={() => (multi ? toggle() : main && onEditSense(main.key))}
         style={styles.candidate}
       >
-        <Pressable onPress={toggle} hitSlop={12} accessibilityRole="checkbox" accessibilityState={{ checked: d.checked }}>
+        <Pressable onPress={toggle} hitSlop={12} {...a11yCheckbox(d.checked)}>
           <Checkbox checked={d.checked} />
         </Pressable>
         <View style={{ flex: 1, gap: 2 }}>
@@ -257,8 +257,9 @@ function CandidateRow({
           {d.senses.map((s, i) => (
             <Pressable
               key={s.key}
-              accessibilityRole="checkbox"
-              accessibilityState={{ checked: s.checked }}
+              {...a11yCheckbox(s.checked)}
+              accessibilityActions={[{ name: 'edit', label: t.capture.editMeaning.title }]}
+              onAccessibilityAction={() => onEditSense(s.key)}
               onPress={() =>
                 onChange((x) => {
                   const senses = x.senses.map((y) => (y.key === s.key ? { ...y, checked: !y.checked } : y));

@@ -5,6 +5,7 @@ import { ActivityIndicator, Pressable, StyleSheet, View } from 'react-native';
 import { Marked } from '@/components/Marked';
 import { Button, Card, Dialog, ErrorText, Icon, T, useColors } from '@/components/ui';
 import { t } from '@/i18n';
+import { a11yState } from '@/lib/a11y';
 import { sourceLabel } from '@/lib/library';
 import { shortDate } from '@/lib/dates';
 import { errorMessage } from '@/lib/errors';
@@ -45,7 +46,7 @@ export function DuplicateDialog({
       <Pressable
         onPress={() => setOpen((v) => !v)}
         accessibilityRole="button"
-        accessibilityState={{ expanded: open }}
+        {...a11yState({ expanded: open })}
         style={styles.pastToggle}
       >
         <T v="sub" style={{ flex: 1, fontWeight: '500' }}>

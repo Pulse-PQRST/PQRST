@@ -4,6 +4,7 @@ import * as WebBrowser from 'expo-web-browser';
 import { Pressable, StyleSheet, useWindowDimensions, View } from 'react-native';
 
 import { t } from '@/i18n';
+import { a11yCheckbox } from '@/lib/a11y';
 import type { ConsentKey } from '@/lib/consent';
 import { PRIVACY_URL } from '@/lib/legal';
 
@@ -90,8 +91,7 @@ function Row({
       onPress={onPress}
       disabled={disabled}
       hitSlop={8}
-      accessibilityRole="checkbox"
-      accessibilityState={{ checked, disabled: !!disabled }}
+      {...a11yCheckbox(checked, !!disabled)}
       accessibilityLabel={label}
       style={[styles.row, strong && styles.all]}
     >
