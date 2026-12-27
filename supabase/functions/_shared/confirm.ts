@@ -15,6 +15,7 @@ import {
 } from "./text.ts";
 import { cleanGrammar, type Grammar, LEVELS, TOPICS } from "./prompts/common.ts";
 import { generateSentences } from "./quiz_items.ts";
+import { HttpError } from "./http.ts";
 
 // --- 입력 (앱 → /confirm) ---
 /** 직접 입력에서 define 함수가 채운 뜻 정보 — 후보 뜻이 아니면 여기서만 받는다 */
@@ -80,12 +81,6 @@ export interface CaptureInfo {
   reviewed_at?: string | null;
 }
 
-export class ConfirmError extends Error {
-  constructor(readonly status: number, readonly code: string) {
-    super(code);
-  }
-}
-
 const MAX_ITEMS = 60;
 const MAX_TEXT = 200;
 /** 기본 태그 6개와 내 태그 30개 */
@@ -94,13 +89,13 @@ const MAX_TAGS = 36;
 export function parseSelections(body: unknown): Selection[] {
   // deno-lint-ignore no-explicit-any
   const items = (body as any)?.items;
-  if (!Array.isArray(items)) throw new ConfirmError(400, "invalid_items");
-  if (items.length > MAX_ITEMS) throw new ConfirmError(400, "too_many_items");
+  if (!Array.isArray(items)) throw new HttpError(400, "invalid_items");
+  if (items.length > MAX_ITEMS) throw new HttpError(400, "too_many_items");
   const s = (v: unknown, max = MAX_TEXT) => (typeof v === "string" ? v.trim().slice(0, max) : "");
   // deno-lint-ignore no-explicit-any
   return items.map((it: any) => {
     const expression = straightQuotes(s(it?.expression));
-    if (!expression) throw new ConfirmError(400, "empty_expression");
+    if (!expression) throw new HttpError(400, "empty_expression");
     const senses: SelectionSense[] = (Array.isArray(it?.senses) ? it.senses : [])
       // deno-lint-ignore no-explicit-any
       .map((x: any) => ({
@@ -110,7 +105,7 @@ export function parseSelections(body: unknown): Selection[] {
         details: parseDetails(x?.details),
       }))
       .filter((x: SelectionSense) => x.meaning);
-    if (!senses.length) throw new ConfirmError(400, "no_senses");
+    if (!senses.length) throw new HttpError(400, "no_senses");
     return {
       candidate_id: typeof it?.candidate_id === "string" ? it.candidate_id : null,
       expression,
@@ -255,7 +250,7 @@ export function buildPayload(
     discard_others: opts.discardOthers ?? opts.markReviewed,
     items: selections.map((sel) => {
       const cand = sel.candidate_id ? candidates.get(sel.candidate_id) : undefined;
-      if (sel.candidate_id && !cand) throw new ConfirmError(404, "candidate_not_found");
+      if (sel.candidate_id && !cand) throw new HttpError(404, "candidate_not_found");
       // 앱이 문장을 따로 보내지 않으면 후보의 문맥 그대로 (번역·잘림도). 앱이 고친 문장이면 번역은 버림
       const sentence = sel.context_sentence ?? cand?.context_sentence ?? null;
       const sameSentence = !!cand && sentence === cand.context_sentence;
@@ -446,7 +441,7 @@ export async function confirmCandidates(
     .select("id, user_id, lang, source, source_app, reviewed_at").eq("id", captureId).eq("user_id", userId)
     .maybeSingle();
   if (e1) throw e1;
-  if (!capture) throw new ConfirmError(404, "capture_not_found");
+  if (!capture) throw new HttpError(404, "capture_not_found");
 
   const { data: cands, error: e2 } = await admin.from("candidates")
     .select(
@@ -459,7 +454,7 @@ export async function confirmCandidates(
   const done: Selection[] = [];
   if (selections !== "default") {
     const isSaved = (s: Selection) => !!s.candidate_id && candidates.get(s.candidate_id)?.state === "saved";
-    if (!capture.reviewed_at && selections.some(isSaved)) throw new ConfirmError(409, "already_saved");
+    if (!capture.reviewed_at && selections.some(isSaved)) throw new HttpError(409, "already_saved");
     done.push(...selections.filter(isSaved));
     selections = selections.filter((s) => !isSaved(s));
   }

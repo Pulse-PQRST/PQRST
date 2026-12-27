@@ -15,6 +15,7 @@
 
 import { sha256Hex } from "../_shared/crypto.ts";
 import { UUID_RE } from "../_shared/db.ts";
+import { HttpError, json, withErrors } from "../_shared/http.ts";
 
 export const TEXT_MAX_CHARS = 300; // captures_text_len CHECK와 같은 값
 export const IMAGE_MAX_BYTES = 10 * 1024 * 1024; // captures 버킷 file_size_limit와 같은 값
@@ -64,16 +65,8 @@ export interface CaptureDeps {
 
 export class DailyLimitError extends Error {}
 
-class HttpError extends Error {
-  constructor(readonly status: number, readonly code: string) {
-    super(code);
-  }
-}
-
-const json = (status: number, body: unknown) => Response.json(body, { status });
-
 export async function handleCapture(req: Request, auth: Auth, deps: CaptureDeps): Promise<Response> {
-  try {
+  return await withErrors("capture", async () => {
     if (req.method !== "POST") throw new HttpError(405, "method_not_allowed");
 
     // 1. 호출자
@@ -154,11 +147,7 @@ export async function handleCapture(req: Request, auth: Auth, deps: CaptureDeps)
     }
 
     return json(202, { capture_id: id, status: "analyzing" });
-  } catch (e) {
-    if (e instanceof HttpError) return json(e.status, { error: e.code });
-    console.error(JSON.stringify({ fn: "capture", error: String(e) }));
-    return json(500, { error: "internal" });
-  }
+  });
 }
 
 interface ParsedInput {

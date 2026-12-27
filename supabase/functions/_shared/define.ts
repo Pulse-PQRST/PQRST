@@ -4,12 +4,7 @@ import type { SenseDetails } from "./confirm.ts";
 import { cleanGrammar, LEVELS } from "./prompts/common.ts";
 import { cleanTags } from "./prompts/common.ts";
 import * as p from "./prompts/define_v3.ts";
-
-export class DefineError extends Error {
-  constructor(readonly status: number, readonly code: string) {
-    super(code);
-  }
-}
+import { HttpError } from "./http.ts";
 
 export interface DefineRequest {
   expression: string;
@@ -28,9 +23,9 @@ export function parseDefineRequest(body: unknown): DefineRequest {
   // deno-lint-ignore no-explicit-any
   const b = body as any;
   const expression = typeof b?.expression === "string" ? b.expression.trim().slice(0, 100) : "";
-  if (!expression) throw new DefineError(400, "empty_expression");
+  if (!expression) throw new HttpError(400, "empty_expression");
   const lang = typeof b?.lang === "string" && /^[a-z]{2}$/.test(b.lang) ? b.lang : "";
-  if (!lang) throw new DefineError(400, "invalid_lang");
+  if (!lang) throw new HttpError(400, "invalid_lang");
   const sentence = typeof b?.sentence === "string" && b.sentence.trim() ? b.sentence.trim().slice(0, 500) : null;
   return { expression, sentence, lang };
 }
@@ -63,7 +58,7 @@ export async function define(
   const j = res.json as any;
   const s = (v: unknown, max = 200) => (typeof v === "string" && v.trim() ? v.trim().slice(0, max) : null);
   const meaning = s(j?.meaning);
-  if (!meaning) throw new DefineError(422, "no_meaning");
+  if (!meaning) throw new HttpError(422, "no_meaning");
   const needsReading = req.lang === "ja" || req.lang === "zh";
   return {
     expression: req.expression,

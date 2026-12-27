@@ -10,7 +10,7 @@
 import { createMcpHandler } from "@modelcontextprotocol/server";
 import { withOAuthProtectedResource } from "@supabase/server";
 import { createAdminClient, createContextClient } from "@supabase/server/core";
-import { oauthSession } from "../_shared/claims.ts";
+import { bearerOf, oauthSession, verifiedClaims } from "../_shared/claims.ts";
 import { buildServer } from "./server.ts";
 import { createToolDeps } from "./deps.ts";
 
@@ -18,14 +18,11 @@ const unauthorized = (error: string) => Response.json({ error }, { status: 401 }
 
 export default {
   fetch: withOAuthProtectedResource(async (req: Request): Promise<Response> => {
-    const token = req.headers.get("authorization")?.match(/^Bearer\s+(\S+)$/i)?.[1];
+    const token = bearerOf(req);
     if (!token) return unauthorized("missing_token");
 
     const admin = createAdminClient();
-    // 형식이 깨진 토큰이면 getClaims가 throw한다 → 401
-    const claims = await admin.auth.getClaims(token)
-      .then(({ data, error }) => (error ? null : data?.claims))
-      .catch(() => null);
+    const claims = await verifiedClaims(admin, token);
     if (!claims?.sub || claims.role !== "authenticated") return unauthorized("invalid_token");
     if (claims.is_anonymous === true) {
       return Response.json({ error: "anonymous_not_supported" }, { status: 403 });

@@ -3,7 +3,6 @@ import {
   buildPayload,
   buildQuizItems,
   type CandidateRow,
-  ConfirmError,
   defaultSelection,
   matchOwnedSenses,
   type OwnedMatch,
@@ -13,6 +12,7 @@ import {
 } from "./confirm.ts";
 import { acceptedWithReading, normalizeExpression } from "./text.ts";
 import { emptyCardRow, Rating, review } from "./fsrs.ts";
+import { HttpError } from "./http.ts";
 
 const capture = { id: "cap", user_id: "u", lang: "es", source: "share_text", source_app: "Safari" };
 const cand: CandidateRow = {
@@ -52,8 +52,8 @@ Deno.test("parseSelections validates and trims", () => {
     }],
   });
   assertEquals(d[0].senses[0].details, { reading: "zǒu", cefr: null, grammar: {}, tip: null, pos: null, tags: null });
-  throws(() => parseSelections({ items: [{ expression: "x", senses: [] }] }), ConfirmError);
-  throws(() => parseSelections({}), ConfirmError);
+  throws(() => parseSelections({ items: [{ expression: "x", senses: [] }] }), HttpError);
+  throws(() => parseSelections({}), HttpError);
 });
 
 Deno.test("태그: 화면에서 정한 것이 먼저, 없으면 제안. 제안에 있던 것만 ai", () => {
@@ -207,7 +207,7 @@ Deno.test("buildPayload rejects unknown candidate", () => {
         new Map(),
         { markReviewed: true },
       ),
-    ConfirmError,
+    HttpError,
   );
 });
 

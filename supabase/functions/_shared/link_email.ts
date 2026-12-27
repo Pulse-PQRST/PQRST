@@ -1,9 +1,5 @@
 // 이메일 연결(백업) 요청 검사. 확인 메일 없이 바로 붙이므로 형식만 본다 (MVP, 제한된 사용자)
-export class LinkEmailError extends Error {
-  constructor(readonly status: number, readonly code: string) {
-    super(code);
-  }
-}
+import { HttpError } from "./http.ts";
 
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 /** Supabase Auth 기본 최소 길이와 같다 */
@@ -14,8 +10,8 @@ export function parseLinkEmail(body: unknown): { email: string; password: string
   const b = body as any;
   const email = typeof b?.email === "string" ? b.email.trim().toLowerCase() : "";
   const password = typeof b?.password === "string" ? b.password : "";
-  if (!EMAIL_RE.test(email) || email.length > 254) throw new LinkEmailError(400, "invalid_email");
-  if (password.length < PASSWORD_MIN || password.length > 72) throw new LinkEmailError(400, "invalid_password");
+  if (!EMAIL_RE.test(email) || email.length > 254) throw new HttpError(400, "invalid_email");
+  if (password.length < PASSWORD_MIN || password.length > 72) throw new HttpError(400, "invalid_password");
   return { email, password };
 }
 

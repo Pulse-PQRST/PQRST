@@ -3,40 +3,20 @@
 //   → 200 { is_correct, rating, correct_answer, spelling_note, feedback, next_due }
 //   같은 request_id로 다시 오면 복습을 또 기록하지 않고 처음 결과를 돌려준다.
 //   모자란 새 문장(c)과 다음 작문(e)을 응답 뒤 백그라운드로 만든다.
-import { authenticateUser, background, json } from "../_shared/auth.ts";
+import { background } from "../_shared/background.ts";
 import { meteredClaude } from "../_shared/llm.ts";
-import {
-  applyVerdict,
-  findGraded,
-  GradeError,
-  judge,
-  loadContext,
-  parseGradeRequest,
-  refillItems,
-} from "../_shared/grade.ts";
-import { withCors } from "../_shared/cors.ts";
+import { applyVerdict, findGraded, judge, loadContext, parseGradeRequest, refillItems } from "../_shared/grade.ts";
+import { json } from "../_shared/http.ts";
+import { userEndpoint } from "../_shared/user_endpoint.ts";
 
-export default withCors({
-  async fetch(req: Request): Promise<Response> {
-    if (req.method !== "POST") return json(405, { error: "method_not_allowed" });
-    const auth = await authenticateUser(req);
-    if (!auth.ok) return auth.response;
-    const { admin, userId } = auth;
-
-    try {
-      const body = parseGradeRequest(await req.json().catch(() => null));
-      const done = await findGraded(admin, userId, body);
-      if (done) return json(200, done);
-      const ctx = await loadContext(admin, userId, body);
-      const claude = Deno.env.get("ANTHROPIC_API_KEY") ? meteredClaude(admin) : null;
-      const v = await judge(ctx, body, claude);
-      const { result, repeated } = await applyVerdict(admin, userId, ctx, body, v);
-      if (claude && !repeated) background(refillItems(admin, userId, ctx, claude), "grade");
-      return json(200, result);
-    } catch (e) {
-      if (e instanceof GradeError) return json(e.status, { error: e.code });
-      console.error(JSON.stringify({ fn: "grade", error: String(e) }));
-      return json(500, { error: "internal" });
-    }
-  },
+export default userEndpoint("grade", async (req, { admin, userId }) => {
+  const body = parseGradeRequest(await req.json().catch(() => null));
+  const done = await findGraded(admin, userId, body);
+  if (done) return json(200, done);
+  const ctx = await loadContext(admin, userId, body);
+  const claude = Deno.env.get("ANTHROPIC_API_KEY") ? meteredClaude(admin) : null;
+  const v = await judge(ctx, body, claude);
+  const { result, repeated } = await applyVerdict(admin, userId, ctx, body, v);
+  if (claude && !repeated) background(refillItems(admin, userId, ctx, claude), "grade");
+  return json(200, result);
 });

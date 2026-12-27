@@ -6,32 +6,27 @@
 //   인증: apikey(publishable) + Authorization: Bearer <사용자 JWT>
 import type { SupabaseClient } from "@supabase/supabase-js";
 import type { CallClaude } from "../_shared/anthropic.ts";
-import { authenticateUser, background, json } from "../_shared/auth.ts";
+import { background } from "../_shared/background.ts";
 import { buildQuizItems } from "../_shared/confirm.ts";
 import { define } from "../_shared/define.ts";
 import { meteredClaude } from "../_shared/llm.ts";
 import { generateSentences } from "../_shared/quiz_items.ts";
-import { withCors } from "../_shared/cors.ts";
 import { UUID_RE } from "../_shared/db.ts";
+import { json } from "../_shared/http.ts";
+import { userEndpoint } from "../_shared/user_endpoint.ts";
+import { loadLearner } from "../_shared/learner.ts";
 
-export default withCors({
-  async fetch(req: Request): Promise<Response> {
-    if (req.method !== "POST") return json(405, { error: "method_not_allowed" });
-    const auth = await authenticateUser(req);
-    if (!auth.ok) return auth.response;
-    const { admin, userId } = auth;
+export default userEndpoint("sense_items", async (req, { admin, userId }) => {
+  const senseId = (await req.json().catch(() => null))?.sense_id;
+  if (typeof senseId !== "string" || !UUID_RE.test(senseId)) return json(400, { error: "invalid_sense_id" });
 
-    const senseId = (await req.json().catch(() => null))?.sense_id;
-    if (typeof senseId !== "string" || !UUID_RE.test(senseId)) return json(400, { error: "invalid_sense_id" });
+  const { data, error } = await admin.from("senses").select("id, deleted_at")
+    .eq("id", senseId).eq("user_id", userId).maybeSingle();
+  if (error) return json(500, { error: "internal" });
+  if (!data || data.deleted_at) return json(404, { error: "sense_not_found" });
 
-    const { data, error } = await admin.from("senses").select("id, deleted_at")
-      .eq("id", senseId).eq("user_id", userId).maybeSingle();
-    if (error) return json(500, { error: "internal" });
-    if (!data || data.deleted_at) return json(404, { error: "sense_not_found" });
-
-    background(makeItems(admin, userId, senseId), "sense_items");
-    return json(202, { sense_id: senseId });
-  },
+  background(makeItems(admin, userId, senseId), "sense_items");
+  return json(202, { sense_id: senseId });
 });
 
 async function makeItems(admin: SupabaseClient, userId: string, senseId: string): Promise<void> {
@@ -99,13 +94,9 @@ async function fillDetails(
   claude: CallClaude,
 ) {
   const lang: string = s.expressions?.lang;
-  const [{ data: ul }, { data: prof }] = await Promise.all([
-    admin.from("user_languages").select("level").eq("user_id", userId).eq("lang", lang).maybeSingle(),
-    admin.from("profiles").select("level, native_lang").eq("id", userId).single(),
-  ]);
   const { details } = await define(
     { expression, sentence, lang },
-    { level: ul?.level ?? prof?.level ?? "A1", nativeLang: prof?.native_lang ?? "ko", userId },
+    { ...(await loadLearner(admin, userId, lang)), userId },
     claude,
     s.meaning,
   );
