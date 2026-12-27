@@ -83,6 +83,8 @@ select pg_temp.check('manual sense created_by user', (select created_by from sen
 -- ---------------- 같은 뜻 다시 저장 (Again) ----------------
 select id as sense1 from senses where meaning = '머리가 하얘지다' \gset
 select id as card1 from cards where sense_id = :'sense1' \gset
+-- 10분 뒤. 자정 직전에 돌리면 내일 몫이 되어 아래 today_quiz에 나오지 않으므로 오늘을 넘기지 않게
+select least(now() + interval '10 minutes', public.local_day_end('Asia/Seoul') - interval '1 second') as soon \gset
 set local role service_role;
 select public.apply_confirm('aaaaaaaa-0000-0000-0000-000000000001', jsonb_build_object(
   'capture_id', 'c0000000-0000-0000-0000-000000000003', 'lang', 'es', 'source', 'in_app_text', 'mark_reviewed', true,
@@ -91,7 +93,7 @@ select public.apply_confirm('aaaaaaaa-0000-0000-0000-000000000001', jsonb_build_
     'senses', jsonb_build_array(jsonb_build_object(
       'matched_sense_id', :'sense1', 'meaning', '머리가 하얘지다', 'quiz_items', '[]'::jsonb,
       'resave', jsonb_build_object('card_id', :'card1',
-        'card', jsonb_build_object('due', now() + interval '10 minutes', 'stability', 0.4, 'difficulty', 7.1, 'elapsed_days', 0,
+        'card', jsonb_build_object('due', :'soon'::timestamptz, 'stability', 0.4, 'difficulty', 7.1, 'elapsed_days', 0,
                                    'scheduled_days', 0, 'learning_steps', 0, 'reps', 1, 'lapses', 0, 'state', 1, 'last_review', now()),
         'log', jsonb_build_object('rating', 1))))))
 )) as r3 \gset
