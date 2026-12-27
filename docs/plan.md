@@ -120,7 +120,7 @@ Android
 | Must (배포) | iOS TestFlight, Android APK | 같은 Expo 코드, 같은 UI. Android도 공유 받기 있음 (§9) |
 | Should | F3 Claude 연동(MCP) | JSON 가져오기 대신 구현. 저장, 오늘 복습할 카드 조회 (`mcp.md`) |
 | Should | F4 즉석 질문, Android 분석 완료 푸시 | 안 함 |
-| 제외 | 오늘의 추천 탭, 홈 위젯, Voice to text, 새 콘텐츠 추천, 햄버거 메뉴, 6-5 플래시카드 평가 고치기, 사용자 웹(대체 코드는 `apps/mobile/legacy/web`) | |
+| 제외 | 오늘의 추천 탭, 홈 위젯, Voice to text, 새 콘텐츠 추천, 햄버거 메뉴, 6-5 플래시카드 평가 고치기, 이미 저장한 표현의 글자 고치기(검토에서만 고친다), 사용자 웹(대체 코드는 `apps/mobile/legacy/web`) | |
 
 F 번호는 Notion User Flow를 묶은 순서라 사용 순서와 다르다. Figma, 브랜치, 코드가 모두 이 번호를 써서 그대로 둔다. 사용 순서는 F0 → F1·F2·앱 안 추가 → F5 → F7 → F6 → F8 → F9다.
 
