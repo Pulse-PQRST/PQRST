@@ -3,6 +3,7 @@ import { deepStrictEqual as assertEquals, notDeepStrictEqual as assertNotEquals,
 import {
   badBlank,
   blankOut,
+  clashesAtBlank,
   dropNeighbors,
   kataToHira,
   looseKey,
@@ -145,6 +146,55 @@ Deno.test("badBlank: AI sentences by the same rule", () => {
   assert(!badBlank("C'est l'___.", "eau"));
   assert(!badBlank("映画を___ました。", "見"));
   assert(!badBlank("日本でこの___を買った。", "本"));
+});
+
+Deno.test("clashesAtBlank: articles and elision must fit the answer", () => {
+  const wrong = (lang: string, list: [string, string][]) => list.filter(([s, a]) => clashesAtBlank(lang, s, a));
+  const bad: Record<string, [string, string][]> = {
+    fr: [
+      ["Le ___ est à dix minutes.", "hôtel"],
+      ["Je réserve une chambre dans ce ___.", "hôtel"],
+      ["Ne ___ pas ta clé !", "oublie"],
+      ["Elle va au ___ demain.", "école"],
+      ["C’est l’___ de Paul.", "maison"],
+    ],
+    es: [
+      ["La ___ del río está limpia.", "agua"],
+      ["Tengo sed y ___.", "hinchazón"],
+      ["Siete o ___ días.", "ocho"],
+    ],
+    en: [["He gave me a ___ smile.", "awkward"], ["I need an ___ now.", "ticket"]],
+  };
+  const good: Record<string, [string, string][]> = {
+    fr: [
+      ["L’___ est à dix minutes.", "hôtel"],
+      ["Le ___ du film est jeune.", "héros"],
+      ["Nous partons le ___ mai.", "onze"],
+      ["Prends-le ___ toi.", "avec"],
+      ["Ai-je ___ mes clés ?", "oublié"],
+      ["C’est un ___ calme.", "hôtel"],
+      ["Le ___ est fermé.", "magasin"],
+      ["Il a peur de la ___.", "hiérarchie"],
+    ],
+    es: [
+      ["El ___ está fría.", "agua"],
+      ["Las ___ del río.", "aguas"],
+      ["Agua y ___.", "hielo"],
+      ["¿Y ___ dónde está?", "Ignacio"],
+      ["Él la ___ mucho.", "ama"],
+    ],
+    en: [
+      ["I need an ___.", "umbrella"],
+      ["She is a ___ student.", "university"],
+      ["It was a ___ trip.", "one-way"],
+      ["We waited for an ___.", "hour"],
+      ["He needs an ___.", "MRI"],
+      ["I saw a ___.", "dog"],
+    ],
+    ja: [["これは___です。", "傘"]],
+  };
+  for (const [lang, list] of Object.entries(bad)) assertEquals(wrong(lang, list), list);
+  for (const [lang, list] of Object.entries(good)) assertEquals(wrong(lang, list), []);
 });
 
 Deno.test("blankOut: straight and curly apostrophes match, answer keeps the sentence's own", () => {

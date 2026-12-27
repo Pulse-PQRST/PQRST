@@ -13,7 +13,13 @@
 import { fileURLToPath } from "node:url";
 import { annotate, blankFurigana } from "../functions/_shared/furigana.ts";
 import { parseMarks } from "../functions/_shared/marks.ts";
-import { acceptedWithReading, hasHan, looseKey, normalizeExpression } from "../functions/_shared/text.ts";
+import {
+  acceptedWithReading,
+  clashesAtBlank,
+  hasHan,
+  looseKey,
+  normalizeExpression,
+} from "../functions/_shared/text.ts";
 import * as qi from "../functions/_shared/prompts/quiz_items_v9.ts";
 
 const LANGS = ["en", "es", "fr", "ja", "zh"];
@@ -110,6 +116,7 @@ function problem(w: Word, c: qi.Cloze): string | null {
   if (/___/.test(c.translation)) return "번역에 빈칸";
   if (c.translation.includes("*")) return "번역의 ** 표시가 잘못됨";
   if (qi.repeatsAtBlank(c)) return "정답이 빈칸 옆에 겹침";
+  if (clashesAtBlank(w.lang, c.sentence, c.answer)) return "앞의 관사가 정답과 안 맞음";
   const answer = looseKey(c.answer);
   const rest = looseKey(c.sentence);
   if (answer.length > 2 && rest.includes(answer)) return "정답이 문장에 또 나옴";

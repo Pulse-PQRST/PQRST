@@ -256,12 +256,14 @@ async function requestItems(claude: CallClaude, learner: Learner, part: SenseFor
     content: [{ type: "text", text: qi.buildUserText(input) }],
     schema: qi.buildSchema(input),
     effort: "low",
-    // 요미가나 몫: 새 문장은 뜻마다, 저장한 문장은 길이만큼
-    maxTokens: 1500 + (learner.lang === "ja" ? 2500 : 1500) * part.length +
+    // 넘으면 답을 통째로 버리므로 잰 값의 1.5배쯤으로 둔다. 모델이 생각하는 데 답보다 많이 쓴다
+    // (뜻 4개에 일본어 15,000, 다른 언어 8,000까지 나왔다. 100초 안에 끝나는 길이이기도 하다)
+    // 일본어의 요미가나 몫: 새 문장은 뜻마다, 저장한 문장은 길이만큼
+    maxTokens: 2000 + (learner.lang === "ja" ? 5000 : 3500) * part.length +
       saved.reduce((n, s) => n + 200 + 10 * s.length, 0),
     log: { fn: "next_item", userId: learner.userId, promptVersion: qi.PROMPT_VERSION },
   });
-  return { items: qi.cleanOutput(res.json, input.senses), readings: qi.cleanSaved(res.json, saved) };
+  return { items: qi.cleanOutput(res.json, input.senses, learner.lang), readings: qi.cleanSaved(res.json, saved) };
 }
 
 async function saveNewItems(
