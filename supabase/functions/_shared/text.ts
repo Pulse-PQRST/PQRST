@@ -122,13 +122,16 @@ export function mostlyHangul(s: string): boolean {
 
 /**
  * 빈칸 옆 글자까지 쓴 답에서 그 글자를 뗀 것들 (会議を___に + 円滑に → 円滑).
- * 띄어 쓰는 언어는 낱말째로만 뗀다. 앞뒤로 4개까지
+ * 띄어 쓰는 언어는 낱말째로만 뗀다. 줄여 쓴 관사(l’)도 한 낱말로 친다. 앞뒤로 4개까지
  */
 export function dropNeighbors(sentence: string, answer: string): string[] {
   const [before, after] = sentence.split("___");
   if (after === undefined) return [];
   const units = (s: string) =>
-    [...s.normalize("NFKC").matchAll(/[ぁ-ヿ㐀-鿿々〆]|[\p{L}\p{N}'’-]+/gu)].map((m) => ({ text: m[0], at: m.index }));
+    [...s.normalize("NFKC").matchAll(/[ぁ-ヿ㐀-鿿々〆]|[\p{L}\p{N}-]+['’]?/gu)].map((m) => ({
+      text: m[0],
+      at: m.index,
+    }));
   const text = answer.normalize("NFKC");
   const a = units(text);
   const [left, right] = [units(before), units(after)];
@@ -175,6 +178,44 @@ export function badBlank(sentence: string, answer: string): boolean {
   const i = s.indexOf("___");
   const cuts = (isWordChar(s[i - 1]) && isWordChar(a[0])) || (isWordChar(s[i + 3]) && isWordChar(a[a.length - 1]));
   return cuts || places(s.replace("___", "\n"), a).some((p) => !p.inKanji);
+}
+
+/** 모음 앞에서 줄여 쓰거나(l’) 꼴이 바뀌는(cet, de l’) 프랑스어 낱말. 하이픈 뒤(prends-le)와 앞말에 붙은 것은 아니다 */
+const FR_ELIDES = /(?:^|[^\p{L}\p{N}-])(?:le|la|je|de|ne|me|te|se|que|ce|du|au|ma|ta|sa|jusque|lorsque|puisque) $/u;
+const FR_ELIDED = /(?:^|[^\p{L}\p{N}])(?:[ldjmtsnc]|qu)'$/u;
+/** 모음으로 시작하지만 줄여 쓰지 않는 낱말 (le onze, le oui) */
+const FR_NO_ELISION = /^(?:onz|ouais|oui|ouistiti|uhlan)/u;
+/** h로 시작하고 줄여 쓰는 흔한 낱말. h는 낱말마다 달라서(l’hôtel, le héros) 확실한 것만 적는다 */
+const FR_MUTE_H =
+  /^(?:habi|haleine|harmoni|hebdo|héberg|hélico|herbe|hérit|héroïne|héroïque|hésit|heure|heureu|hier(?!\p{L})|hirondelle|histo|hiver|homm|homo|honnête|honneur|honor|hôpita|horaire|horizon|horloge|horoscope|horreur|horrible|hospital|hostil|hôte|huile|huître|humain|humanit|humble|humeur|humid|humili|humour|hygiène|hyper|hypo)/u;
+/** la·una 대신 el·un이 오는 스페인어 낱말 (강세 있는 a로 시작하는 여성 명사). 동사로도 쓰는 ama, habla는 뺀다 */
+const ES_STRESSED_A = /^(?:agua|águila|ala|alba|alma|ancla|área|arma|arpa|asma|aula|hacha|hada|hambre)$/u;
+
+/** 모음 글자로 시작하지만 자음 소리라 a가 오는 영어 낱말 (a university, a useful, a one-way) */
+const EN_CONSONANT_SOUND = /^(?:eu|on(?:e|ce)(?!\p{L})|uni|u[^aeiou][aeiou])/u;
+
+/** 빈칸 바로 앞말이 정답과 어울리지 않는지 — "Le ___"+"hôtel"(l’hôtel), "la ___"+"agua"(el agua). 확실히 틀린 것만 */
+export function clashesAtBlank(lang: string, sentence: string, answer: string): boolean {
+  const before = straightQuotes(sentence.normalize("NFC").split("___")[0]).replace(/\s+$/, " ");
+  const b = before.toLowerCase();
+  const a = answer.normalize("NFC").trim().toLowerCase();
+  if (lang === "fr") {
+    if (FR_ELIDED.test(b)) return /^[bcdfgj-np-tv-xz]/u.test(a);
+    const vowel = /^[aeiouàâæéèêëîïôœùû]/u.test(a) && !FR_NO_ELISION.test(a);
+    return (vowel || FR_MUTE_H.test(a)) && FR_ELIDES.test(b);
+  }
+  if (lang === "en") {
+    if (/(?:^|[^\p{L}])a $/u.test(b)) return /^[aeiou]/.test(a) && !EN_CONSONANT_SOUND.test(a);
+    // h는 낱말마다 다르고, MRI처럼 글자로 읽는 말은 an이 맞다
+    return /(?:^|[^\p{L}])an $/u.test(b) && /^[bcdfgj-np-tv-z][a-z]/.test(answer.trim());
+  }
+  if (lang === "es") {
+    if (ES_STRESSED_A.test(a)) return /(?:^|[^\p{L}])(?:la|una) $/u.test(b);
+    // y → e, o → u. 문장 첫 ¿Y …?는 바뀌지 않는다
+    if (/^h?[ií](?![aeo])/u.test(a)) return /[^¿¡.?!\s] y $/u.test(b);
+    return /^h?[oó]/u.test(a) && /[^¿¡.?!\s] o $/u.test(b);
+  }
+  return false;
 }
 
 /**
