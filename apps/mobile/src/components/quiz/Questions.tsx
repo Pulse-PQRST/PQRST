@@ -153,7 +153,8 @@ function Flashcard({ item, reps, sessionId, top, onNext, onLock }: QProps) {
 function Cloze({ item, sessionId, top, onNext, onLock }: QProps) {
   const c = useColors();
   const [answer, setAnswer] = useState('');
-  const [checking, setChecking] = useState(false);
+  /** 채점을 기다리는 버튼. 누른 버튼에 기다리는 표시를 띄운다 */
+  const [checking, setChecking] = useState<'answer' | 'unknown' | null>(null);
   const [result, setResult] = useState<GradeResult | null>(null);
   const [error, setError] = useState<string | null>(null);
   /** 앞서 보낸 답으로 이미 채점돼 있었는지 */
@@ -162,7 +163,7 @@ function Cloze({ item, sessionId, top, onNext, onLock }: QProps) {
   const requestId = useRequestId();
 
   const submit = async (value: string) => {
-    setChecking(true);
+    setChecking(value ? 'answer' : 'unknown');
     onLock(true);
     setError(null);
     try {
@@ -179,7 +180,7 @@ function Cloze({ item, sessionId, top, onNext, onLock }: QProps) {
       setError(errorMessage(e, t.quiz.gradeFailed));
       onLock(false);
     } finally {
-      setChecking(false);
+      setChecking(null);
     }
   };
 
@@ -197,12 +198,20 @@ function Cloze({ item, sessionId, top, onNext, onLock }: QProps) {
             <Button title={t.quiz.cloze.nextQuestion} settle onPress={() => onNext({ item, answer, result })} />
           ) : (
             <View style={styles.rateRow}>
-              <Button title={t.quiz.cloze.dontKnow} kind="ghost" style={{ flex: 1 }} disabled={checking} settle onPress={() => submit('')} />
+              <Button
+                title={t.quiz.cloze.dontKnow}
+                kind="ghost"
+                style={{ flex: 1 }}
+                disabled={checking === 'answer'}
+                loading={checking === 'unknown'}
+                settle
+                onPress={() => submit('')}
+              />
               <Button
                 title={t.common.confirm}
                 style={{ flex: 1 }}
-                disabled={!answer.trim()}
-                loading={checking}
+                disabled={!answer.trim() || checking === 'unknown'}
+                loading={checking === 'answer'}
                 onPress={() => submit(answer)}
               />
             </View>

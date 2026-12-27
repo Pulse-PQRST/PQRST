@@ -93,7 +93,7 @@ function Row({
       accessibilityRole="checkbox"
       accessibilityState={{ checked, disabled: !!disabled }}
       accessibilityLabel={label}
-      style={[styles.row, strong && { paddingHorizontal: 16 }]}
+      style={[styles.row, strong && styles.all]}
     >
       <Checkbox checked={checked} />
       <T v={strong ? 'heading' : 'item'} style={{ flex: 1 }}>
@@ -105,6 +105,8 @@ function Row({
 
 const styles = StyleSheet.create({
   row: { flexDirection: 'row', alignItems: 'center', gap: 12, minHeight: 32 },
+  // 아래 카드의 안쪽 여백 16 + 테두리 1 → 체크 상자가 한 줄로 선다
+  all: { paddingHorizontal: 17 },
   detail: { flexDirection: 'row', gap: 8 },
   stacked: { flexDirection: 'column', gap: 2 },
   name: { width: 72 },
