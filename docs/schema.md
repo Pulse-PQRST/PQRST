@@ -46,6 +46,7 @@
 | `20261227190000_study_rules.sql` | 동작은 그대로 두고 겹친 규칙을 한 벌로. 그날 채점한 카드의 상태(`study_logs`), 퀴즈에 보내는 모양(`quiz_cards`). `today_quiz`·`extra_quiz`·`study_cards`·`study_goal`·`pick_today`·`pick_extra`를 다시 정의 |
 | `20261227200000_quiz_context.sql` | 저장한 문장으로 만든 문제에는 그 문장과 번역을 보냄(`quiz_cards`). 전에는 가장 최근 문장을 보내서, 같은 표현을 다시 저장하면 작문 문제의 번역이 사라졌다 |
 | `20261227210000_privacy_consent.sql` | 개인정보 수집·이용 동의와 나이 확인 시각 `profiles.privacy_consent_at`, AI 전송에 동의하지 않은 계정의 AI 호출을 `llm_reserve`에서 막음 |
+| `20261227230000_deck_content_es.sql` | 스페인어 덱 480개를 다시 검토해 빠진 정답과 번역의 굵은 표시를 고침. 이미 내 표현으로 복사된 것은 그대로 둔다 |
 
 테스트는 `supabase/tests/db/`에 있다.
 

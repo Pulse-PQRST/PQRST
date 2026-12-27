@@ -156,7 +156,7 @@
      "viajar",
      "ir de viaje"
     ],
-    "translation": "혼자 **여행하고 싶어**, 아니면 친구들과 여행하고 싶어?"
+    "translation": "혼자 **여행하고** 싶어, 아니면 친구들과 여행하고 싶어?"
    },
    {
     "sentence": "Mis abuelos ___ a París cada año.",
@@ -204,7 +204,8 @@
      "billete",
      "boleto",
      "pasaje",
-     "tiquete"
+     "tiquete",
+     "ticket"
     ],
     "translation": "세비야행 **표** 한 장 주세요."
    },
@@ -215,7 +216,8 @@
      "billete",
      "boleto",
      "pasaje",
-     "tiquete"
+     "tiquete",
+     "ticket"
     ],
     "translation": "비행기 **표**는 얼마예요?"
    },
@@ -226,9 +228,10 @@
      "billete",
      "boleto",
      "pasaje",
-     "tiquete"
+     "tiquete",
+     "ticket"
     ],
-    "translation": "**기차표**는 휴대폰에 있어요."
+    "translation": "기차**표**는 휴대폰에 있어요."
    },
    {
     "sentence": "Necesitamos cuatro ___ de autobús.",
@@ -237,9 +240,10 @@
      "billetes",
      "boletos",
      "pasajes",
-     "tiquetes"
+     "tiquetes",
+     "tickets"
     ],
-    "translation": "우리는 **버스표** 네 장이 필요해요."
+    "translation": "우리는 버스**표** 네 장이 필요해요."
    },
    {
     "sentence": "No encuentro mi ___ de metro.",
@@ -259,7 +263,8 @@
      "billete",
      "boleto",
      "pasaje",
-     "tiquete"
+     "tiquete",
+     "ticket"
     ],
     "translation": "기차에 타기 전에 **표**를 사."
    }
@@ -319,7 +324,8 @@
     "answer": "cerrada",
     "accepted_answers": [
      "cerrada",
-     "cortada"
+     "cortada",
+     "bloqueada"
     ],
     "translation": "오늘은 축제 때문에 이 길이 **막혀 있어요**."
    }
@@ -718,7 +724,7 @@
      "desocupadas",
      "vacías"
     ],
-    "translation": "오늘 밤에는 **빈방**이 없습니다."
+    "translation": "오늘 밤에는 **빈**방이 없습니다."
    },
    {
     "sentence": "¿A qué hora estás ___ hoy?",
@@ -757,7 +763,7 @@
     "accepted_answers": [
      "lejos"
     ],
-    "translation": "**멀지 않아요**. 5분이면 돼요."
+    "translation": "**멀지** 않아요. 5분이면 돼요."
    },
    {
     "sentence": "¿Está ___ el centro de la ciudad?",
@@ -959,7 +965,8 @@
     "answer": "toman",
     "accepted_answers": [
      "toman",
-     "cogen"
+     "cogen",
+     "agarran"
     ],
     "translation": "우리 부모님은 절대 비행기를 안 **타세요**."
    },
@@ -1199,7 +1206,8 @@
      "cómo se llega a",
      "cómo llego a",
      "cómo puedo llegar a",
-     "cómo se va a"
+     "cómo se va a",
+     "cómo voy a"
     ],
     "translation": "실례지만 역에 **어떻게 가나요**?"
    },
@@ -1210,7 +1218,8 @@
      "Cómo se llega a",
      "Cómo llego a",
      "Cómo puedo llegar a",
-     "Cómo se va a"
+     "Cómo se va a",
+     "Cómo voy a"
     ],
     "translation": "기차로 그라나다에 **어떻게 가나요**?"
    },
@@ -1243,7 +1252,8 @@
      "Cómo se llega a",
      "Cómo se va a",
      "Cómo llego a",
-     "Cómo puedo llegar a"
+     "Cómo puedo llegar a",
+     "Cómo voy a"
     ],
     "translation": "그 섬에는 **어떻게 가나요**? 배로요?"
    },
@@ -1542,7 +1552,7 @@
     "accepted_answers": [
      "turísticos"
     ],
-    "translation": "여기에는 **관광지**가 많아요."
+    "translation": "여기에는 **관광**지가 많아요."
    },
    {
     "sentence": "El autobús ___ para en el palacio.",
@@ -1550,7 +1560,7 @@
     "accepted_answers": [
      "turístico"
     ],
-    "translation": "**관광버스**는 궁전 앞에 서요."
+    "translation": "**관광**버스는 궁전 앞에 서요."
    },
    {
     "sentence": "¿Tienen información ___ en coreano?",
@@ -2074,7 +2084,7 @@
     "accepted_answers": [
      "vuelo"
     ],
-    "translation": "**305편** 승객께서는 12번 탑승구로 가 주시기 바랍니다."
+    "translation": "305**편** 승객께서는 12번 탑승구로 가 주시기 바랍니다."
    }
   ],
   "compose": {
@@ -3666,7 +3676,9 @@
      "por aquí",
      "por acá",
      "cerca de aquí",
-     "aquí cerca"
+     "aquí cerca",
+     "por aquí cerca",
+     "cerca"
     ],
     "translation": "**이 근처**에 약국이 있나요?"
    },
@@ -3704,7 +3716,8 @@
      "por aquí",
      "por acá",
      "cerca de aquí",
-     "aquí cerca"
+     "aquí cerca",
+     "cerca"
     ],
     "translation": "저는 **이 근처**에 안 살아서 식당들을 몰라요."
    },
@@ -4082,7 +4095,7 @@
      "hacer escala",
      "hacer escalas"
     ],
-    "translation": "표가 더 비싸더라도 우리는 **경유하지 않는** 편이 좋아요."
+    "translation": "표가 더 비싸더라도 우리는 **경유하지** 않는 편이 좋아요."
    },
    {
     "sentence": "¿Dónde ___ cuando volaste a Nueva Zelanda?",
@@ -5133,7 +5146,7 @@
      "haces una denuncia",
      "denuncias"
     ],
-    "translation": "네가 **신고하지 않으면** 경찰은 아무것도 할 수 없어."
+    "translation": "네가 **신고하지** 않으면 경찰은 아무것도 할 수 없어."
    },
    {
     "sentence": "La turista ___, pero nunca recuperó sus joyas.",
@@ -5164,7 +5177,7 @@
     "accepted_answers": [
      "aterrizar"
     ],
-    "translation": "안개 때문에 비행기가 **착륙하지 못했어요**."
+    "translation": "안개 때문에 비행기가 **착륙하지** 못했어요."
    },
    {
     "sentence": "Señores pasajeros, ___ en Santiago en veinte minutos.",
@@ -5430,7 +5443,7 @@
     "accepted_answers": [
      "marearte"
     ],
-    "translation": "버스에서 **멀미하지 않게** 이 약을 먹어."
+    "translation": "버스에서 **멀미하지** 않게 이 약을 먹어."
    },
    {
     "sentence": "Mi hija ___ si lee en el coche.",
@@ -5482,7 +5495,8 @@
     "answer": "fuimos de excursión",
     "accepted_answers": [
      "fuimos de excursión",
-     "salimos de excursión"
+     "salimos de excursión",
+     "hicimos una excursión"
     ],
     "translation": "지난 토요일에 우리는 산골 마을로 **당일 여행을 갔어요**."
    },
@@ -5492,7 +5506,8 @@
     "accepted_answers": [
      "ir de excursión",
      "salir de excursión",
-     "ir de paseo"
+     "ir de paseo",
+     "hacer una excursión"
     ],
     "translation": "내일 **소풍 갈래**? 날씨가 맑을 거래."
    },
@@ -5501,7 +5516,8 @@
     "answer": "van de excursión",
     "accepted_answers": [
      "van de excursión",
-     "van de paseo"
+     "van de paseo",
+     "hacen una excursión"
     ],
     "translation": "학생들은 일 년에 한 번 동물원으로 **소풍을 가요**."
    },
@@ -5520,7 +5536,8 @@
     "answer": "ir de excursión",
     "accepted_answers": [
      "ir de excursión",
-     "salir de excursión"
+     "salir de excursión",
+     "hacer una excursión"
     ],
     "translation": "가이드가 아파서 우리는 유적지로 **당일 여행을 갈** 수 없었어요."
    },
@@ -5529,7 +5546,8 @@
     "answer": "van de excursión",
     "accepted_answers": [
      "van de excursión",
-     "salen de excursión"
+     "salen de excursión",
+     "hacen una excursión"
     ],
     "translation": "여러분이 **소풍을 가신다면** 물과 편한 신발을 챙기세요."
    }
@@ -5846,7 +5864,8 @@
     "accepted_answers": [
      "atasco",
      "embotellamiento",
-     "trancón"
+     "trancón",
+     "tráfico"
     ],
     "translation": "우리는 한 시간째 이 **교통 체증**에 갇혀 거의 움직이지 못하고 있어요."
    },
@@ -5866,7 +5885,8 @@
     "accepted_answers": [
      "atasco",
      "embotellamiento",
-     "trancón"
+     "trancón",
+     "tráfico"
     ],
     "translation": "택시 기사님이 다른 길을 알고 있어서 우리는 **교통 체증**을 피했어요."
    }
@@ -5885,7 +5905,8 @@
     "sentence": "En este mercado es normal ___ antes de comprar.",
     "answer": "regatear",
     "accepted_answers": [
-     "regatear"
+     "regatear",
+     "negociar"
     ],
     "translation": "이 시장에서는 사기 전에 **흥정하는** 게 보통이에요."
    },
@@ -5893,7 +5914,8 @@
     "sentence": "Mi tía ___ hasta conseguir la alfombra a mitad de precio.",
     "answer": "regateó",
     "accepted_answers": [
-     "regateó"
+     "regateó",
+     "negoció"
     ],
     "translation": "우리 고모는 **흥정** 끝에 양탄자를 반값에 손에 넣으셨어요."
    },
@@ -5901,7 +5923,8 @@
     "sentence": "Si ___ con una sonrisa, el vendedor suele bajar un poco el precio.",
     "answer": "regateas",
     "accepted_answers": [
-     "regateas"
+     "regateas",
+     "negocias"
     ],
     "translation": "웃으면서 **흥정하면** 상인이 보통 가격을 조금 깎아 줘."
    },
@@ -5909,7 +5932,8 @@
     "sentence": "Estuvimos diez minutos ___ por una lámpara que al final no compramos.",
     "answer": "regateando",
     "accepted_answers": [
-     "regateando"
+     "regateando",
+     "negociando"
     ],
     "translation": "우리는 램프 하나를 두고 10분 동안 **흥정했지만** 결국 사지 않았어요."
    },
@@ -5917,9 +5941,10 @@
     "sentence": "Aquí no se ___: el precio que ves es el que pagas.",
     "answer": "regatea",
     "accepted_answers": [
-     "regatea"
+     "regatea",
+     "negocia"
     ],
-    "translation": "여기서는 **흥정을 안 해요**. 보이는 가격이 내는 가격이에요."
+    "translation": "여기서는 **흥정을** 안 **해요**. 보이는 가격이 내는 가격이에요."
    },
    {
     "sentence": "A mi marido le da vergüenza ___, así que siempre negocio yo.",
@@ -5972,7 +5997,8 @@
     "sentence": "Prefiero viajar sin ___ y decidir cada mañana adónde ir.",
     "answer": "itinerario",
     "accepted_answers": [
-     "itinerario"
+     "itinerario",
+     "plan"
     ],
     "translation": "저는 **여행 일정** 없이 다니면서 아침마다 어디로 갈지 정하는 게 더 좋아요."
    },
@@ -5991,7 +6017,7 @@
     "accepted_answers": [
      "itinerario"
     ],
-    "translation": "보안상의 이유로 대통령은 **순방 일정**을 변경했다."
+    "translation": "보안상의 이유로 대통령은 순방 **일정**을 변경했다."
    }
   ],
   "compose": {
@@ -6020,7 +6046,8 @@
     "accepted_answers": [
      "con antelación",
      "con anticipación",
-     "con tiempo"
+     "con tiempo",
+     "de antemano"
     ],
     "translation": "절차가 몇 주 걸리기 때문에 비자는 **미리** 신청해야 해요."
    },
@@ -6181,7 +6208,8 @@
     "accepted_answers": [
      "trayecto",
      "viaje",
-     "recorrido"
+     "recorrido",
+     "camino"
     ],
     "translation": "**이동하는 동안** 가이드가 그 지역의 전설을 여러 개 들려줬어요."
    },
@@ -6314,7 +6342,7 @@
      "reembolsar",
      "devolver"
     ],
-    "translation": "투어가 취소되면 돈을 **환불해 주실 수 있나요**?"
+    "translation": "투어가 취소되면 돈을 **환불해 주실** 수 있나요?"
    },
    {
     "sentence": "Si cancela hoy, solo le ___ la mitad.",
@@ -6343,7 +6371,7 @@
      "reembolsarnos",
      "devolvernos"
     ],
-    "translation": "호텔은 우리가 쓰지 않은 하룻밤 숙박비를 **환불해 주지 않겠다고** 했어요."
+    "translation": "호텔은 우리가 쓰지 않은 하룻밤 숙박비를 **환불해 주지** 않겠다고 했어요."
    },
    {
     "sentence": "La empresa todavía no me ha ___ los gastos del viaje a Bogotá.",
@@ -6352,7 +6380,7 @@
      "reembolsado",
      "devuelto"
     ],
-    "translation": "회사는 아직도 보고타 출장비를 저에게 **돌려주지 않았어요**."
+    "translation": "회사는 아직도 보고타 출장비를 저에게 **돌려주지** 않았어요."
    }
   ],
   "compose": {
@@ -6586,7 +6614,8 @@
     "sentence": "Hicimos una ___ de fin de semana a la sierra.",
     "answer": "escapada",
     "accepted_answers": [
-     "escapada"
+     "escapada",
+     "excursión"
     ],
     "translation": "우리는 주말에 산으로 **짧은 여행**을 다녀왔어요."
    },
@@ -6602,7 +6631,8 @@
     "sentence": "Granada es ideal para una ___ de dos o tres días.",
     "answer": "escapada",
     "accepted_answers": [
-     "escapada"
+     "escapada",
+     "excursión"
     ],
     "translation": "그라나다는 이삼일짜리 **짧은 여행**을 하기에 딱 좋아요."
    },
@@ -6677,7 +6707,7 @@
      "extraviar",
      "perder"
     ],
-    "translation": "이 영수증을 **분실하지 않도록** 하세요. 외투를 찾을 때 필요합니다."
+    "translation": "이 영수증을 **분실하지** 않도록 하세요. 외투를 찾을 때 필요합니다."
    },
    {
     "sentence": "No es la primera vez que la oficina ___ documentos importantes.",
@@ -6786,7 +6816,9 @@
     "accepted_answers": [
      "recargo",
      "suplemento",
-     "cargo adicional"
+     "cargo adicional",
+     "coste adicional",
+     "costo adicional"
     ],
     "translation": "두 번째 여행 가방을 부치면 40유로의 **추가 요금**이 붙어요."
    },
@@ -6825,7 +6857,9 @@
      "recargo",
      "recargos",
      "cargo adicional",
-     "suplemento"
+     "suplemento",
+     "coste adicional",
+     "costo adicional"
     ],
     "translation": "항공편 날짜는 **추가 요금** 없이 바꾸실 수 있습니다."
    },
@@ -6931,7 +6965,8 @@
      "recóndito",
      "remoto",
      "apartado",
-     "perdido"
+     "perdido",
+     "aislado"
     ],
     "translation": "그들은 가게도 인터넷도 없는 피레네산맥의 **외진** 마을에 살아요."
    },
@@ -6952,7 +6987,8 @@
      "recóndito",
      "remoto",
      "apartado",
-     "escondido"
+     "escondido",
+     "profundo"
     ],
     "translation": "그 사진작가는 정글의 가장 **깊숙한** 곳까지 갔다."
    },
@@ -6962,7 +6998,8 @@
     "accepted_answers": [
      "recónditas",
      "remotas",
-     "apartadas"
+     "apartadas",
+     "aisladas"
     ],
     "translation": "그 소식은 가장 **외진** 마을에까지 전해졌다."
    },
@@ -6993,7 +7030,7 @@
     "accepted_answers": [
      "patrimonio"
     ],
-    "translation": "그 구시가지는 1985년에 **세계 유산**으로 지정되었다."
+    "translation": "그 구시가지는 1985년에 세계 **유산**으로 지정되었다."
    },
    {
     "sentence": "Con el precio de la entrada ayudas a conservar el ___ del país.",
@@ -7011,7 +7048,7 @@
     "accepted_answers": [
      "patrimonio"
     ],
-    "translation": "플라멩코는 안달루시아 **문화유산**의 일부예요."
+    "translation": "플라멩코는 안달루시아 문화**유산**의 일부예요."
    },
    {
     "sentence": "Muchos pueblos pequeños no tienen dinero para restaurar su ___ histórico.",
@@ -7019,7 +7056,7 @@
     "accepted_answers": [
      "patrimonio"
     ],
-    "translation": "많은 작은 마을에는 **역사 유산**을 복원할 돈이 없어요."
+    "translation": "많은 작은 마을에는 역사 **유산**을 복원할 돈이 없어요."
    },
    {
     "sentence": "El incendio causó daños graves en el ___ artístico de la ciudad.",
@@ -7027,7 +7064,7 @@
     "accepted_answers": [
      "patrimonio"
     ],
-    "translation": "화재는 그 도시의 **예술 유산**에 심각한 피해를 입혔다."
+    "translation": "화재는 그 도시의 예술 **유산**에 심각한 피해를 입혔다."
    },
    {
     "sentence": "¿Qué medidas se toman para proteger el ___ arqueológico del saqueo?",
@@ -7035,7 +7072,7 @@
     "accepted_answers": [
      "patrimonio"
     ],
-    "translation": "**고고학 유산**을 도굴에서 보호하기 위해 어떤 조치를 취하나요?"
+    "translation": "고고학 **유산**을 도굴에서 보호하기 위해 어떤 조치를 취하나요?"
    }
   ],
   "compose": {
@@ -7205,7 +7242,7 @@
      "en la orilla del",
      "junto al"
     ],
-    "translation": "우리는 **센강 변에** 있는 식당에서 저녁을 먹었어요."
+    "translation": "우리는 센강 **변에** 있는 식당에서 저녁을 먹었어요."
    },
    {
     "sentence": "El pueblo creció ___ un lago rodeado de montañas.",
@@ -7260,7 +7297,7 @@
      "en la orilla del",
      "junto al"
     ],
-    "translation": "그들은 일요일마다 **과달키비르강 변으로** 달리기를 하러 나가요."
+    "translation": "그들은 일요일마다 과달키비르강 **변으로** 달리기를 하러 나가요."
    }
   ],
   "compose": {
@@ -7360,7 +7397,7 @@
      "escarpado",
      "escabroso"
     ],
-    "translation": "그들은 아이들과 함께 가느라 가장 **험하지 않은** 오솔길을 골랐어요."
+    "translation": "그들은 아이들과 함께 가느라 가장 덜 **험한** 오솔길을 골랐어요."
    },
    {
     "sentence": "La costa norte, ___ y salvaje, atrae a muchos fotógrafos.",
@@ -7682,7 +7719,7 @@
      "internarse",
      "meterse"
     ],
-    "translation": "현지 가이드 없이 정글에 **깊숙이 들어가지 않는** 게 좋아요."
+    "translation": "현지 가이드 없이 정글에 **깊숙이 들어가지** 않는 게 좋아요."
    },
    {
     "sentence": "Si ___ en el barrio árabe, encontrarás talleres de artesanos.",
@@ -7889,7 +7926,8 @@
     "accepted_answers": [
      "tomarte un respiro",
      "darte un respiro",
-     "tomarte un descanso"
+     "tomarte un descanso",
+     "descansar"
     ],
     "translation": "너 하루 종일 운전했잖아. **한숨 돌리는** 게 좋겠어."
    },
@@ -7919,7 +7957,9 @@
     "accepted_answers": [
      "tomarme un respiro",
      "darme un respiro",
-     "tomarme un descanso"
+     "tomarme un descanso",
+     "descansar",
+     "un respiro"
     ],
     "translation": "일주일 내내 쉬지를 못했어요. **한숨 돌려야겠어요**."
    },
