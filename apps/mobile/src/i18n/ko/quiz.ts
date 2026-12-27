@@ -34,7 +34,7 @@ export const quiz = {
   correct: '정답',
   wrong: '오답',
   feedback: '피드백',
-  gradeFailed: '채점 오류',
+  gradeFailed: '채점하지 못했어요. 다시 시도해 주세요.',
 
   flashcard: {
     flip: '뜻 보기',
