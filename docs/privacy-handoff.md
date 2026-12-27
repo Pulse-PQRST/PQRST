@@ -22,7 +22,7 @@
 ## 남은 일
 
 ### A. 동의 문구 (`i18n/ko/consent.ts`)
-- [ ] '개인정보 수집 및 이용에 동의합니다'를 '개인정보 처리 안내를 확인했습니다'로 바꾼다. 서비스에 꼭 필요한 정보는 필수 동의를 받지 말고 안내하라는 것이 개인정보보호위원회 안내서의 내용이다
+- [ ] 제목은 널리 쓰는 '개인정보 수집 및 이용에 동의합니다'를 그대로 둔다
 - [ ] 이용 목적의 '서비스 개선'을 '이용 통계'로 바꾼다. 원문을 보고 품질을 높이는 것은 선택 동의로 옮긴다
 - [ ] 국외 이전 항목에 빠진 것을 넣는다: 받는 곳 연락처, 처리하는 나라, 보내는 시기와 방법, 정책 위반 때의 보관 기간(내용 최대 2년, 분류 점수 최대 7년), 거부하는 방법. 연락처, 나라·시기·방법, 거부 방법은 법 제28조의8 제2항이 요구한다
 - [ ] 문구가 달라지므로 이미 동의한 계정은 `privacy_consent_at`, `ai_consent_at`을 null로 되돌려 다시 받는다
@@ -37,16 +37,15 @@
 - [ ] B와 같이 나가야 한다. B만 먼저 나가면 동의하지 않은 사람의 글이 계속 보인다
 
 ### D. 처리방침 (`apps/oauth-consent/public/privacy.html`)
-- [ ] 1번 표의 정보는 서비스 제공에 필요해서 동의 없이 처리한다고 근거(법 제15조 제1항 제4호)를 적고, 선택 동의로 보는 것과 구분한다
 - [ ] "팀은 오류를 확인하고 분석 품질을 높이기 위해 … 볼 수 있습니다"를 고친다. 품질을 위한 열람은 선택 동의한 사람 것만이라고 적는다
 - [ ] 국외 이전 근거(별도 동의, 법 제28조의8 제1항 제1호)를 적는다. 시행령 제31조가 요구한다
 - [ ] Anthropic: 저장은 미국, 처리는 미국·유럽·아시아·호주의 일부 국가. 연락처 privacy@anthropic.com. 보관 기간은 A와 같게
 - [ ] 관리자 웹 범위: 이메일, 저장한 글과 사진, 학습 기록, 앱 사용 기록, 의견(`schema.md` §7.1 기준)
 - [ ] 백업 문장을 "자동 백업을 하지 않습니다"로 바꾼다
 - [ ] 파기 방법과 법정대리인의 권리를 짧게 넣는다
-- [ ] 보호책임자, 이메일, 시행일, 온보딩 기록 보관 기간을 채운다
+- [ ] 아래 '팀이 채울 빈칸'을 채운다
 
-### E. 옛 데이터 정리
+### E. 옛 데이터 정리 (나중에)
 - [ ] #125 전에 지운 글과 표현의 내용을 서버에서 지운다. 하기로 정했지만 **되돌릴 수 없으니 실행 직전에 지울 개수를 보이고 다시 확인받는다**
 
 ### F. 공개
@@ -56,6 +55,21 @@
 4. `apps/mobile/src/lib/legal.ts`의 `PRIVACY_URL`에 주소를 넣고 앱을 다시 빌드한다
 
 문구와 처리방침은 실제 동작과 같아야 한다.
+
+## 팀이 채울 빈칸
+
+GitHub에서 파일을 열고 연필 버튼으로 고치면 된다. 【 】까지 지우고 내용만 남긴다. 줄 번호는 12/27 `main` 기준이라 조금 밀릴 수 있다. 그때는 `【`로 찾는다.
+
+| 채울 것 | 파일과 위치 |
+| --- | --- |
+| 시행일 | [`apps/oauth-consent/public/privacy.html`](https://github.com/Pulse-PQRST/PQRST/blob/main/apps/oauth-consent/public/privacy.html?plain=1#L14) 14번째 줄 |
+| 가입하지 않고 나간 사람의 기록 보관 기간(제안: 1년) | [같은 파일](https://github.com/Pulse-PQRST/PQRST/blob/main/apps/oauth-consent/public/privacy.html?plain=1#L69) 69번째 줄 |
+| 개인정보 보호책임자(이름이나 부서명) | [같은 파일](https://github.com/Pulse-PQRST/PQRST/blob/main/apps/oauth-consent/public/privacy.html?plain=1#L92) 92번째 줄 |
+| 팀 공용 이메일 | [같은 파일](https://github.com/Pulse-PQRST/PQRST/blob/main/apps/oauth-consent/public/privacy.html?plain=1#L93) 93번째 줄 |
+| 처리방침 주소. 배포한 다음에 넣는다 | [`apps/mobile/src/lib/legal.ts`](https://github.com/Pulse-PQRST/PQRST/blob/main/apps/mobile/src/lib/legal.ts#L4) 4번째 줄의 `null`을 `'https://…/privacy'`로 |
+
+- 67번째 줄의 【 】는 E를 끝낸 뒤에 지운다. 41, 57, 70번째 줄은 D에서 채운다.
+- 【 】가 하나라도 남아 있으면 처리방침 페이지는 배포에서 저절로 빠진다.
 
 ## 스토어 규칙
 
