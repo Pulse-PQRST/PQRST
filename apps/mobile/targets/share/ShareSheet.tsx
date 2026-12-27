@@ -168,7 +168,7 @@ export default function ShareSheet(props: ShareProps) {
   }, []);
 
   const cancel = () => {
-    queueEvent('share_cancelled', { phase: phase.kind, chars: charCount(text) });
+    if (phase.kind !== 'sent') queueEvent('share_cancelled', { phase: phase.kind, chars: charCount(text) });
     close();
   };
 

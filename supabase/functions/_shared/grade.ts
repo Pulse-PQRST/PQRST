@@ -183,7 +183,8 @@ export async function judge(ctx: GradeContext, req: GradeRequest, claude: CallCl
         2000,
       );
       return verdict(j?.correct === true, "llm", {
-        correct_answer: typeof j?.correct_answer === "string" && j.correct_answer ? j.correct_answer : undefined,
+        // AI가 정답을 비워 보내면 모범 답안을 보인다
+        ...(typeof j?.correct_answer === "string" && j.correct_answer && { correct_answer: j.correct_answer }),
         feedback: j?.feedback ? { text: String(j.feedback) } : null,
       });
     } catch {

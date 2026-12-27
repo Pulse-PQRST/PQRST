@@ -10,7 +10,7 @@ import { TimePicker } from './TimePicker';
 import { StepSlider } from './StepSlider';
 import { ErrorText, Sheet, T, useColors } from './ui';
 
-export function DailyCountSlider({ value, onCommit }: { value: number; onCommit: (v: number) => void }) {
+export function DailyCountSlider({ value, onCommit }: { value: number; onCommit: (v: number) => Promise<boolean> | void }) {
   return (
     <StepSlider
       value={value}

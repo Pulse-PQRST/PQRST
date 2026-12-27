@@ -31,6 +31,8 @@ export function Picker({ capture, top, onClose }: { capture: Capture; top: React
       .map(toDraft)
       .map((d) => (saved.length ? { ...d, checked: false } : d)),
   );
+  /** '쉬운 단어 가리기'를 저장하지 못한 이유 */
+  const [prefsError, setPrefsError] = useState<string | null>(null);
   const [revealed, setRevealed] = useState<string[]>([]);
   const [manualOpen, setManualOpen] = useState(false);
   const { save, saving, saveError, result } = useConfirmSave(capture.id, onClose);
@@ -54,7 +56,7 @@ export function Picker({ capture, top, onClose }: { capture: Capture; top: React
         top={top}
         footer={
           <>
-            {saveError && <ErrorText>{saveError}</ErrorText>}
+            {(saveError ?? prefsError) && <ErrorText>{saveError ?? prefsError}</ErrorText>}
             {saved.length > 0 && !selections.length ? (
               <Button title={t.common.confirm} onPress={() => onClose({ reviewed: true })} />
             ) : (
@@ -89,7 +91,7 @@ export function Picker({ capture, top, onClose }: { capture: Capture; top: React
           <SectionLabel
             right={
               <Pressable
-                onPress={() => setPrefs({ hideEasy: !prefs.hideEasy })}
+                onPress={async () => setPrefsError(await setPrefs({ hideEasy: !prefs.hideEasy }))}
                 hitSlop={12}
                 accessibilityRole="switch"
                 accessibilityState={{ checked: prefs.hideEasy }}

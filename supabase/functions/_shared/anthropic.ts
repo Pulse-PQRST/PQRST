@@ -83,6 +83,8 @@ export async function callClaude(
   let lastError: unknown = null;
   for (let attempt = 0; attempt < 2; attempt++) {
     let res: Response;
+    // deno-lint-ignore no-explicit-any
+    let data: any;
     try {
       res = await doFetch("https://api.anthropic.com/v1/messages", {
         method: "POST",
@@ -94,6 +96,8 @@ export async function callClaude(
         body,
         signal: AbortSignal.timeout(req.timeoutMs ?? 100_000),
       });
+      // 본문을 받는 중에도 시간이 다 되거나 연결이 끊길 수 있다
+      if (res.ok) data = await res.json();
     } catch (e) {
       if ((e as Error)?.name === "TimeoutError") throw new LlmError("timeout", String(e));
       lastError = new LlmError("network", String(e));
@@ -101,13 +105,11 @@ export async function callClaude(
     }
     if (res.status === 429 || res.status >= 500) {
       lastError = new LlmError(`http_${res.status}`, await res.text().catch(() => ""));
-      await new Promise((r) => setTimeout(r, 1500));
+      if (attempt === 0) await new Promise((r) => setTimeout(r, 1500));
       continue;
     }
     if (!res.ok) throw new LlmError(`http_${res.status}`, await res.text().catch(() => ""));
 
-    // deno-lint-ignore no-explicit-any
-    const data: any = await res.json();
     const withUsage = (e: LlmError) => {
       e.usage = data.usage ?? null;
       e.model = data.model ?? opts.model;

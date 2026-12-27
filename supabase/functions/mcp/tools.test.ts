@@ -210,3 +210,13 @@ Deno.test("get_today_review: language passes through, limit clamped, note added"
   assertEquals((r as Record<string, unknown>).lang, "ja");
   assert(typeof r.note === "string");
 });
+
+Deno.test("save: auto_save on but nothing recommended → the answer does not claim it was saved", async () => {
+  const learner = { native_lang: "ko", target_lang: "es", auto_save: true, languages: [] };
+  const where = async (recommended: boolean) => {
+    const expressions = INPUT.expressions.map((e) => ({ ...e, recommended }));
+    return (await saveExpressions(fake({ learner }).deps, USER, { ...INPUT, expressions })).where;
+  };
+  assert((await where(true)).startsWith("Saved to the library"));
+  assert((await where(false)).startsWith("Waiting in the review list"));
+});

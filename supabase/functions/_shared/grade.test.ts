@@ -82,6 +82,12 @@ Deno.test("cloze: rule miss → LLM low decides", async () => {
   assertEquals([v.is_correct, v.judged_by, calls[0].effort], [true, "llm", "low"]);
 });
 
+Deno.test("cloze: when the LLM leaves the answer empty, the model answer is shown", async () => {
+  const llm = fakeClaude({ correct: false, correct_answer: "", feedback: "" });
+  const v = await judge(ctx("cloze_saved", ["quedé en blanco"]), req({ answer_text: "me fui" }), llm);
+  assertEquals([v.is_correct, v.correct_answer], [false, "quedé en blanco"]);
+});
+
 Deno.test("cloze: empty answer ('모르겠어요') is Again without LLM", async () => {
   const v = await judge(ctx("cloze_ai", ["x"]), req({ answer_text: "" }), fakeClaude({ correct: true }));
   assertEquals([v.is_correct, v.rating], [false, Rating.Again]);
