@@ -97,7 +97,7 @@ function Lines({ card, finishedToday, onHowToSave }: { card: CardState; finished
 }
 
 function MainButton({ card, onStart, onRetry }: { card: CardState; onStart: () => void; onRetry: () => void }) {
-  const decks = <Button title={t.decks.open} onPress={() => openScreen('/decks')} />;
+  const decks = (title: string) => <Button title={title} onPress={() => openScreen('/decks')} />;
   switch (card.kind) {
     case 'loading':
       return <Button title={t.home.quiz.start} disabled onPress={onStart} />;
@@ -106,9 +106,9 @@ function MainButton({ card, onStart, onRetry }: { card: CardState; onStart: () =
     case 'left':
       return <Button title={startTitle(card.quiz.done)} onPress={onStart} />;
     case 'first':
-      return decks;
+      return decks(t.decks.open);
     case 'finished':
-      if (card.next === 'decks') return decks;
+      if (card.next === 'decks') return decks(t.decks.openMore);
       // 오늘 남은 문제가 없어도 더 풀 수 있게 (Anki 맞춤 공부처럼)
       if (card.next === 'extra')
         return <Button title={t.home.quiz.extra} onPress={() => openScreen({ pathname: '/quiz', params: { mode: 'extra' } })} />;

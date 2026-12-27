@@ -1,7 +1,7 @@
-// 추출 출력 검사(extract_v9 cleanOutput): 개수 제한, 중복, 추천·쉬운 단어, ja·zh 읽기
+// 추출 출력 검사(extract_v10 cleanOutput): 개수 제한, 중복, 추천·쉬운 단어, ja·zh 읽기
 //   deno test --config capture/deno.json _shared/
 import { deepStrictEqual as assertEquals, ok as assert } from "node:assert";
-import { buildSystem, buildUserText, cleanOutput, MAX_CANDIDATES, SUPPORTED_LANGS } from "./extract_v9.ts";
+import { buildSystem, buildUserText, cleanOutput, MAX_CANDIDATES, SUPPORTED_LANGS } from "./extract_v10.ts";
 
 Deno.test("cleanOutput caps to MAX_CANDIDATES (20), dedupes by base form, never recommended+easy", () => {
   const many = Array.from({ length: 30 }, (_, i) => ({
@@ -242,4 +242,12 @@ Deno.test("모국어로 쓰라는 말이 입력 바로 앞에도 있다 (단어�
     existing: [],
   });
   assert(text.endsWith("Write every meaning, tip and translation in Korean.\n\nINPUT\nglasses"));
+});
+
+Deno.test("20개가 넘으면 학습자의 레벨에 가까운 것을 남기라고 한다 (입문자에게 어려운 단어만 남던 것)", () => {
+  const input = { targetLang: "en", nativeLang: "ko", levels: { en: "A1" }, text: "x", hasImage: false, existing: [] };
+  const prompt = buildSystem(input);
+  assert(prompt.includes(`At most ${MAX_CANDIDATES}.`));
+  assert(prompt.includes("keep the ones closest to the learner's level"));
+  assert(!prompt.includes("drop the easiest"));
 });

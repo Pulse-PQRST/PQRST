@@ -1,6 +1,6 @@
 // capture 1건 분석: 추출 1회(high) + 필요할 때만 뜻 매칭 보조 1회(low)
 //   1. 원문의 1~4단어(한자·가나는 글자) 묶음 ↔ 기존 norm_key(모든 학습 언어) → 이미 저장한 뜻 목록
-//   2. 추출(prompts/extract_v9.ts) → 언어 자동 인식 + 문맥·후보·뜻. 첫 AI 문제는 저장 뒤 백그라운드(quiz_items.ts)
+//   2. 추출(prompts/extract_v10.ts) → 언어 자동 인식 + 문맥·후보·뜻. 첫 AI 문제는 저장 뒤 백그라운드(quiz_items.ts)
 //      인식한 언어가 보낼 때 고른 학습 언어와 다르면 captures.lang을 바꾸고, 학습 언어에 없으면 추가(A1·자동 레벨)
 //   3. norm_key가 기존 표현과 겹치는데 1에서 못 찾았던 후보만 match_v1로 다시 매칭
 //   4. candidates 저장 → status
@@ -12,7 +12,7 @@ import type { SupabaseClient } from "@supabase/supabase-js";
 import { type CallClaude, type ContentBlock, type Effort, LlmError } from "./anthropic.ts";
 import { must } from "./db.ts";
 import { meteredClaude } from "./llm.ts";
-import * as extract from "./prompts/extract_v9.ts";
+import * as extract from "./prompts/extract_v10.ts";
 import * as match from "./prompts/match_v1.ts";
 import { ngrams, normalizeExpression } from "./text.ts";
 import { autoConfirm, liveSenses } from "./confirm.ts";
@@ -99,7 +99,8 @@ const ANALYSIS_IMAGE_TYPES = ["image/jpeg", "image/png", "image/webp", "image/gi
 const PROMPT_VERSION = `${extract.PROMPT_VERSION}+${match.PROMPT_VERSION}`;
 /** 12/13 #28에서 medium으로 내렸다가 12/19 high로 되돌림 (medium이 1건에 약 1초 빠를 뿐이라). 비교는 scripts/eval-hard-words.sh */
 const EXTRACT_EFFORT: Effort = "high";
-const EXTRACT_MAX_TOKENS = 16000;
+/** 생각하는 토큰까지 센다. 새 단어가 많은 300자 글이나 기사 사진은 1만~2만이 나와서, 16000이면 가끔 잘려 분석이 실패했다 */
+const EXTRACT_MAX_TOKENS = 24000;
 /** 사진 하나를 분석할 때 잡는 양의 어림. 다시 분석하기 전에 한도가 남았는지 볼 때 쓴다 */
 export const PHOTO_BUDGET = { inputTokens: 15000, outputTokens: EXTRACT_MAX_TOKENS };
 
