@@ -5,6 +5,13 @@ import { isWordChar, splitSentences } from './sentences.ts';
 /** 대소문자와 아포스트로피 모양, 줄바꿈을 무시하고 찾을 때 (글자 수는 그대로). iPhone 키보드는 둥근 ’를 넣고, 저장할 때는 곧은 '로 맞춘다 */
 export const fold = (x: string) => x.replace(/[’‘]/g, "'").replace(/\s/g, ' ').toLowerCase();
 
+/**
+ * 줄이 바뀔 때 떨어지면 안 되는 것을 붙인다. 화면에 그릴 때만 쓴다 (components/Text)
+ *   가운뎃점은 앞말에 (다음 줄 맨 앞에 점만 떨어지지 않게), 숫자·영문·닫는 따옴표와 괄호는 뒤의 한글에
+ *   (iOS가 '1/분', 'AI/가', '“로그인”/으로'로 끊는다)
+ */
+export const keepTogether = (x: string) => x.replaceAll(' · ', '\u00a0· ').replace(/([A-Za-z0-9”’)])(?=[가-힣])/g, '$1\u2060');
+
 /** 빈 것을 빼고 가운뎃점으로 잇는다 */
 export const dots = (parts: (string | null | undefined)[]) => parts.filter(Boolean).join(' · ');
 

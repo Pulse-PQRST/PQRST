@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
 
-import { answerWithReading, dots, findExpression, formIn, keepKatakana, searchHit, sentenceWith, shownForm, shownReading } from './text-match.ts';
+import { answerWithReading, dots, findExpression, formIn, keepKatakana, keepTogether, searchHit, sentenceWith, shownForm, shownReading } from './text-match.ts';
 
 test('sentenceWith: one sentence, the picked context first, a whole word before a part', () => {
   const raw = 'I ate at a great place. We eat late. Never give up. Give up now.';
@@ -108,4 +108,11 @@ test('searchHit: accents, hyphens and spacing typed another way still find the e
 test('dots: 빈 것은 뺀다', () => {
   assert.equal(dots(['영어', null, '', '일본어']), '영어 · 일본어');
   assert.equal(dots(['명사']), '명사');
+});
+
+test('keepTogether: 점은 앞말에, 숫자와 영문은 뒤의 한글에 붙인다', () => {
+  assert.equal(keepTogether('사진 입력 · 12분 전'), '사진 입력\u00a0· 12\u2060분 전');
+  assert.equal(keepTogether('AI가 만든 3 문제'), 'AI\u2060가 만든 3 문제');
+  assert.equal(keepTogether('“로그인”으로'), '“로그인”\u2060으로');
+  assert.equal(keepTogether('come clean'), 'come clean');
 });

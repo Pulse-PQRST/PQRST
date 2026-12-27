@@ -4,14 +4,15 @@
 import type { ReactNode } from 'react';
 import { Text as RNText, type TextProps, useWindowDimensions } from 'react-native';
 
+import { keepTogether } from '@/lib/text-match';
+
 export function Text({ children, ...props }: TextProps) {
   const { fontScale } = useWindowDimensions();
   return (
     <RNText key={fontScale} {...props}>
-      {Array.isArray(children) ? children.map(keepDot) : keepDot(children)}
+      {Array.isArray(children) ? children.map(keep) : keep(children)}
     </RNText>
   );
 }
 
-/** 가운뎃점을 앞말에 붙인다. 줄이 바뀔 때 다음 줄 맨 앞에 점만 떨어지지 않게 */
-const keepDot = (x: ReactNode) => (typeof x === 'string' ? x.replaceAll(' · ', '\u00a0· ') : x);
+const keep = (x: ReactNode) => (typeof x === 'string' ? keepTogether(x) : x);
