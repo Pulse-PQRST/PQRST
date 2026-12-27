@@ -1,7 +1,7 @@
 import { deepStrictEqual as assertEquals, ok as assert } from "node:assert";
 import type { SupabaseClient } from "@supabase/supabase-js";
 import type { CallClaude } from "./anthropic.ts";
-import * as qi from "./prompts/quiz_items_v8.ts";
+import * as qi from "./prompts/quiz_items_v9.ts";
 import { buildAiRows, generateSentences } from "./quiz_items.ts";
 
 type Item = { id?: string; type: string; status: string; prompt?: Record<string, unknown>; model_answer?: string };
@@ -147,8 +147,15 @@ Deno.test("정답이 빈칸 옆에 한 번 더 나오면 버린다", () => {
   assertEquals(rep("I ___.", "give up"), false);
 });
 
-Deno.test("quiz_items_v8: 작문의 모범 답안에 배우는 표현을 쓰라고 한다", () => {
+Deno.test("quiz_items_v9: 작문의 모범 답안에 배우는 표현을 쓰라고 한다", () => {
   const input = { targetLang: "en", nativeLang: "ko", level: "B1", tags: false, senses: [], saved: [] };
   assert(qi.buildSystem({ ...input, compose: true }).includes("must contain the expression itself"));
   assert(!qi.buildSystem({ ...input, compose: false }).includes("model_answer"));
+});
+
+Deno.test("quiz_items_v9: 빈칸의 정답은 배우는 표현이고, 비슷한 말은 accepted_answers로만 받는다", () => {
+  const input = { targetLang: "en", nativeLang: "ko", level: "B1", tags: false, senses: [], saved: [], compose: false };
+  const system = qi.buildSystem(input);
+  assert(system.includes("the listed expression itself (inflected if needed), never a synonym"));
+  assert(system.includes('a synonym may only go in "accepted_answers"'));
 });

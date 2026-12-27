@@ -1,4 +1,4 @@
-// 뜻마다 새 문장 문제 v8 (effort low)
+// 뜻마다 새 문장 문제 v9 (effort low)
 //   Haiku 1회에 뜻 여러 개: 뜻마다 새 문장 빈칸(c) count개 + (필요하면) 작문(e) 1개
 //   v1은 빈칸을 1개만 만들어 같은 문장이 계속 나왔다. 플래시카드 앞면 예문은 첫 문장을 그대로 쓴다
 //   v3에서 바뀐 것: 일본어는 새 문장과 저장한 문장의 요미가나도 같이 받는다. 호출 수는 그대로다. 다른 언어는 v2와 같다
@@ -7,12 +7,13 @@
 //   v6에서 바뀐 것: 아직 태그가 없는 새 표현은 기본 태그(주제 하나와 슬랭)도 같이 고르게 한다. 애매하면 비운다
 //   v7에서 바뀐 것: 태그는 추출이 먼저 고른다. 여기서는 제안 없이 저장된 표현만 묻고, 기준은 common.ts의 것을 같이 쓴다
 //   v8에서 바뀐 것: 작문의 모범 답안에 배우는 표현을 꼭 쓴다. 빠진 답안(pasar → "¿Me alcanzas la sal?")이 5% 가까이 나왔다
+//   v9에서 바뀐 것: 빈칸의 정답도 배우는 표현만 쓴다. bump into의 빈칸 5개 중 3개가 "ran into"였다. 비슷한 말은 accepted_answers로만 받는다
 import { annotate, type FuriganaPart } from "../furigana.ts";
 import { type Mark, marksFor, parseMarks } from "../marks.ts";
 import { badBlank } from "../text.ts";
 import { cleanTags, LANG_NAMES, TAG_RULES, TAG_SCHEMA } from "./common.ts";
 
-export const PROMPT_VERSION = "quiz-items-v8";
+export const PROMPT_VERSION = "quiz-items-v9";
 
 export interface QuizItemsSense {
   key: string; // "s0", "s1", …
@@ -51,7 +52,7 @@ export function buildSystem(i: QuizItemsInput): string {
   const native = LANG_NAMES[i.nativeLang] ?? i.nativeLang;
   return `You write practice items for a ${native}-speaking learner of ${lang} (CEFR ${i.level}).
 For every listed expression meaning (by "key"), write:
-- "clozes": exactly the requested number of NEW natural ${lang} sentences, each using the expression in that meaning. Give every sentence a different everyday situation and subject, and make none of them similar to the existing sentences. In each, replace the expression with "___" exactly once. "answer" is the exact text for the blank, so that putting it back gives a correct sentence: never repeat any part of the answer next to the blank. "accepted_answers" lists other fillings that are also correct there (no need for accent-less spellings; grading ignores accents). "translation" is the ${native} translation of the full sentence, with ** before and after the part that stands for the answer (신발을 **벗어** 주세요.): the shortest stretch that carries the meaning, a verb or adjective with its ending, a noun without its particle. If that meaning is split into two parts, mark each part. Mark only the occurrence that matches the blank. No marks if the translation has no such part.
+- "clozes": exactly the requested number of NEW natural ${lang} sentences, each using the expression in that meaning. Give every sentence a different everyday situation and subject, and make none of them similar to the existing sentences. In each, replace the expression with "___" exactly once. "answer" is the exact text for the blank: the listed expression itself (inflected if needed), never a synonym (for "bump into", never "ran into"; a synonym may only go in "accepted_answers"), so that putting it back gives a correct sentence: never repeat any part of the answer next to the blank. "accepted_answers" lists other fillings that are also correct there (no need for accent-less spellings; grading ignores accents). "translation" is the ${native} translation of the full sentence, with ** before and after the part that stands for the answer (신발을 **벗어** 주세요.): the shortest stretch that carries the meaning, a verb or adjective with its ending, a noun without its particle. If that meaning is split into two parts, mark each part. Mark only the occurrence that matches the blank. No marks if the translation has no such part.
   The rest of the sentence must give enough context to guess the expression. Order them from easiest to hardest.${
     i.compose
       ? `
