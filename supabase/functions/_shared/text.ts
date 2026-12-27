@@ -30,9 +30,7 @@ export function withArticle(article: string | null | undefined, text: string): s
   return text.toLowerCase().startsWith(lead.toLowerCase()) ? text : lead + text;
 }
 
-/** 띄어쓰기 없이 쓰는 언어 — 뜻 매칭 n-gram을 글자 단위로 */
-const NO_SPACE_LANGS = new Set(["ja", "zh"]);
-
+/** 띄어쓰기 없이 쓰는 글자(ja·zh) — 뜻 매칭 n-gram을 글자 단위로 */
 const CJK_CHAR = /[\p{Script=Han}\p{Script=Hiragana}\p{Script=Katakana}ー々〆]/u;
 
 /** 프랑스어처럼 앞말이 줄어 붙은 낱말의 앞부분 (l'eau의 l', j'aime의 j'). 영어 don't·it's는 걸리지 않는다 */
@@ -43,17 +41,17 @@ const ELISION = /^(?:[cdjlmnst]|qu|jusqu|lorsqu|puisqu)['’](?=\p{L})/u;
  *   - 띄어 쓰는 언어: 1~maxN 단어 묶음. 단어 경계는 글자·숫자·아포스트로피·하이픈 이외
  *     앞말이 줄어 붙은 낱말로 시작하는 묶음은 앞말을 뗀 것도 넣는다 (l'eau → l'eau, eau)
  *     둥근 아포스트로피가 있으면 곧은 것도 넣는다. 전에 저장한 표현에는 둥근 것이 남아 있을 수 있어서 둘 다
- *   - ja·zh(또는 한자·가나 덩어리): 덩어리 안에서 1~maxN 글자 묶음. 2글자 → 1글자 → 3글자 → 4글자 순으로
+ *   - 한자·가나 덩어리(ja·zh): 덩어리 안에서 1~maxN 글자 묶음. 2글자 → 1글자 → 3글자 → 4글자 순으로
  *     채워서 개수 상한(limit)에 걸려도 흔한 길이부터 남김
  */
-export function ngrams(text: string, maxN = 4, limit = 400, lang?: string): string[] {
+export function ngrams(text: string, maxN = 4, limit = 400): string[] {
   const norm = text.normalize("NFKC").toLowerCase();
   const out = new Set<string>();
   const runs = norm.match(/[\p{L}\p{N}'’ー々〆-]+/gu) ?? [];
   const cjkRuns: string[][] = [];
   const words: string[] = [];
   for (const r of runs) {
-    if (NO_SPACE_LANGS.has(lang ?? "") || CJK_CHAR.test(r)) cjkRuns.push([...r]);
+    if (CJK_CHAR.test(r)) cjkRuns.push([...r]);
     else words.push(r);
   }
 
@@ -90,6 +88,7 @@ export function kataToHira(s: string): string {
  *   - 결합 문자 제거는 라틴·그리스·키릴 글자에 붙은 것만 — 일본어 탁점·반탁점(U+3099·U+309A)은 남김 (が ≠ か)
  *   - œ는 oe로, æ는 ae로 (fr: cœur = coeur)
  *   - 가타카나는 히라가나로 (ja: 가나로만 쓴 답도 정답)
+ *   - zh 병음은 다루지 않는다 (정답으로 받지 않음)
  */
 export function looseKey(s: string): string {
   return kataToHira(
@@ -107,11 +106,6 @@ export function looseKey(s: string): string {
 /** 한자가 하나라도 있는지. zh 채점은 한자로 쓴 답만 정답으로 받는다 (병음 답은 오답) */
 export function hasHan(s: string): boolean {
   return /\p{Script=Han}/u.test(s);
-}
-
-/** 채점 키 — zh도 looseKey (병음은 정답으로 받지 않음) */
-export function answerKey(s: string, _lang?: string): string {
-  return looseKey(s);
 }
 
 const WORD_CHAR = /[\p{L}\p{N}]/u;

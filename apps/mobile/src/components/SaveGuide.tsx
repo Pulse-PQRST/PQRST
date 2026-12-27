@@ -7,7 +7,7 @@ import { Platform, StyleSheet, View } from 'react-native';
 import { AccordionHeader, Card, T, useColors } from '@/components/ui';
 import { t } from '@/i18n';
 
-export const HAS_SHARE_SHEET = Platform.OS === 'ios' || Platform.OS === 'android';
+const HAS_SHARE_SHEET = Platform.OS === 'ios' || Platform.OS === 'android';
 const ANDROID = Platform.OS === 'android';
 
 /** inOrder(온보딩): 1을 펼친 채 시작하고, 접으면 다음 것이 펼쳐진다. 마지막을 접으면 모두 접힌다 */

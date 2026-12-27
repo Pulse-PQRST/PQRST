@@ -5,7 +5,7 @@
 //     프롬프트 모듈 기본값: functions/_shared/prompts/extract_v6.ts (buildSystem·buildUserText·SCHEMA·cleanOutput을 내보내는 파일)
 //     이미지(.png·.jpg)를 주면 스크린샷 사례로 같이 돌린다
 //   환경변수: ANTHROPIC_API_KEY(필수), EVAL_EFFORT(기본 high), EVAL_LEVEL(기본 B1), EVAL_ONLY(사례 이름 일부)
-import { callClaude, type ContentBlock, type Effort } from "../functions/_shared/anthropic.ts";
+import { callClaude, type ContentBlock, type Effort, modelFromEnv } from "../functions/_shared/anthropic.ts";
 
 const modPath = Deno.args[0] && !/\.(png|jpe?g|webp)$/i.test(Deno.args[0])
   ? new URL(Deno.args[0], `file://${Deno.cwd()}/`).href
@@ -80,8 +80,8 @@ async function run(c: Case): Promise<string> {
   const t0 = Date.now();
   try {
     const res = await callClaude(
-      { system: mod.buildSystem(input), content, schema: mod.SCHEMA, effort, maxTokens: 16000 },
-      { key: key!, model: Deno.env.get("ANTHROPIC_MODEL") || "claude-haiku-5-5", timeoutMs: 150_000 },
+      { system: mod.buildSystem(input), content, schema: mod.SCHEMA, effort, maxTokens: 16000, timeoutMs: 150_000 },
+      { key: key!, model: modelFromEnv() },
     );
     const ms = Date.now() - t0;
     const out = mod.cleanOutput(res.json, new Map(), "en");
@@ -144,8 +144,9 @@ if (idiomPath) {
             schema: mod.SCHEMA,
             effort,
             maxTokens: 16000,
+            timeoutMs: 150_000,
           },
-          { key: key!, model: Deno.env.get("ANTHROPIC_MODEL") || "claude-haiku-5-5", timeoutMs: 150_000 },
+          { key: key!, model: modelFromEnv() },
         );
         // deno-lint-ignore no-explicit-any
         const cands = mod.cleanOutput(res.json, new Map(), "en").candidates as any[];
@@ -171,9 +172,10 @@ if (idiomPath) {
       }
     }
   }));
-  // deno-lint-ignore no-explicit-any
   const score = (label: string) => {
+    // deno-lint-ignore no-explicit-any
     const xs = results.filter((r: any) => r.label === label);
+    // deno-lint-ignore no-explicit-any
     return `${xs.filter((r: any) => r.pass).length}/${xs.length}`;
   };
   console.log(`# 숙어 판정 ${modPath.split("/").pop()} effort=${effort} level=${level}`);

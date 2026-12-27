@@ -7,8 +7,7 @@ import { authenticateUser, background, json } from "../_shared/auth.ts";
 import { confirmCandidates, ConfirmError, parseSelections } from "../_shared/confirm.ts";
 import { meteredClaude } from "../_shared/llm.ts";
 import { withCors } from "../_shared/cors.ts";
-
-const UUID_RE = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
+import { UUID_RE } from "../_shared/db.ts";
 
 export default withCors({
   async fetch(req: Request): Promise<Response> {

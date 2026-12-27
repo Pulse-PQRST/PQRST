@@ -28,14 +28,12 @@ export interface Profile {
   id: string;
   native_lang: string;
   target_lang: string | null;
-  level: string;
   auto_save: boolean;
   quiz_size: number;
   hide_easy: boolean;
   notification_settings: NotificationSettings;
   timezone: string;
   streak_days: number;
-  freeze_available: number;
   last_study_date: string | null;
   onboarded_at: string | null;
   /** 검토할 표현이 남았는데 '학습 시작'을 누르면 먼저 안내 */
@@ -75,7 +73,7 @@ const Ctx = createContext<{
 });
 
 const COLUMNS =
-  'id, native_lang, target_lang, level, auto_save, quiz_size, hide_easy, notification_settings, timezone, streak_days, freeze_available, last_study_date, onboarded_at, review_reminder, ai_consent_at';
+  'id, native_lang, target_lang, auto_save, quiz_size, hide_easy, notification_settings, timezone, streak_days, last_study_date, onboarded_at, review_reminder, ai_consent_at';
 const RETRY_MS = 5000;
 const LANG_COLUMNS = 'lang, level, level_auto, level_changed_at, position';
 
@@ -247,9 +245,8 @@ export function languageOf(code: string | null | undefined) {
 }
 
 /** 학습 언어 코드 목록 (설정에서 정한 순서) + 지금 언어 (목록이 비어 있으면 지금 언어 하나) */
-export function learningLangs(languages: { lang: string }[] | string[], current: string | null): string[] {
-  const codes = (languages as (string | { lang: string })[]).map((x) => (typeof x === 'string' ? x : x.lang));
-  const list = codes.filter((c) => LANGUAGES.some((l) => l.code === c));
+export function learningLangs(languages: { lang: string }[], current: string | null): string[] {
+  const list = languages.map((x) => x.lang).filter((c) => LANGUAGES.some((l) => l.code === c));
   if (current && !list.includes(current)) list.unshift(current);
   return list;
 }

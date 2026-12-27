@@ -27,7 +27,7 @@ import { logEvent, logSettingChanged } from '@/lib/events';
 import { PRIVACY_URL } from '@/lib/legal';
 import { shortDate } from '@/lib/library';
 import { requestPermission } from '@/lib/notifications';
-import { usePrefs } from '@/lib/prefs';
+import { useSaveSetting } from '@/lib/prefs';
 import {
   LANGUAGES,
   LEVEL_UNKNOWN,
@@ -56,7 +56,7 @@ export default function Settings() {
   const c = useColors();
   const session = useSession();
   const { profile, languages, update, saveLanguages, setLevel } = useProfile();
-  const { prefs, setPrefs } = usePrefs();
+  const saveSetting = useSaveSetting();
   const [sheet, showSheet] = useState<SheetKind>(null);
   /** 저장하지 못한 이유. 시트가 열려 있으면 그 안에, 아니면 토스트로 */
   const [error, setError] = useState<string | null>(null);
@@ -109,9 +109,6 @@ export default function Settings() {
   );
 
   const save = async (patch: Parameters<typeof update>[0]) => report(await update(patch));
-  const saveToggle = async (key: 'auto_save' | 'review_reminder', v: boolean) => {
-    if (await save({ [key]: v })) logSettingChanged(key, profile[key], v);
-  };
   const saveNs = async (p: Partial<NotificationSettings>) => {
     const ok = await save({ notification_settings: { ...ns, ...p } });
     if (ok) for (const [k, v] of Object.entries(p)) logSettingChanged(`notification.${k}`, ns[k as keyof NotificationSettings], v);
@@ -237,7 +234,7 @@ export default function Settings() {
               <Toggle
                 label={t.settings.learning.autoSave}
                 value={profile.auto_save}
-                onChange={(v) => saveToggle('auto_save', v)}
+                onChange={(v) => saveSetting('auto_save', v).then(report)}
               />
             }
           />
@@ -248,14 +245,14 @@ export default function Settings() {
               <Toggle
                 label={t.settings.learning.reviewReminder}
                 value={profile.review_reminder}
-                onChange={(v) => saveToggle('review_reminder', v)}
+                onChange={(v) => saveSetting('review_reminder', v).then(report)}
               />
             }
           />
           <View style={[styles.row, { borderBottomColor: c.divider, flexDirection: 'column', alignItems: 'stretch' }]}>
             <T v="item">{t.common.quizSize}</T>
             <T v="caption">{t.settings.learning.quizSizeSub}</T>
-            <QuizSizeSlider value={prefs.quizSize} onCommit={(v) => setPrefs({ quizSize: v }).then(report)} />
+            <QuizSizeSlider value={profile.quiz_size} onCommit={(v) => saveSetting('quiz_size', v).then(report)} />
           </View>
           <Row
             title={t.settings.learning.langs}

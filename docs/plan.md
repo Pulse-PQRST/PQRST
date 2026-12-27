@@ -24,7 +24,7 @@ Must 범위 코드는 모두 들어갔고, 시뮬레이터와 실기기(iPhone 1
 
 | 영역 | 상태 |
 | --- | --- |
-| DB | 마이그레이션 36개(`schema.md` 표). 클라우드에도 모두 반영됐다(12/26 확인). |
+| DB | `schema.md` 표의 마이그레이션. main에 머지하면 CI가 클라우드에 올린다. |
 | Edge Functions | `capture`, `analyze`, `confirm`, `grade`, `define`, `sense-items`, `link-email`, `delete-account`, `mcp`. `main`에 머지하면 CI가 DB와 함께 배포한다(12/25부터) |
 | 앱 (Expo SDK 58) | F0, F1, F2, F5~F9, 앱 안 추가, 태그(12/26). 12/25~26 변경은 Android 폰에서만 봤고 iOS는 아직이다 |
 | 앱 배포 | 아직 없음. EAS 프로젝트도 연결 전이다(`app.config.ts`에 `projectId` 없음) |
@@ -258,7 +258,7 @@ PQRST/
 | --- | --- |
 | 위치 | 별도 개인 레포 `HYE0NU/PQRST_admin`, 개인 Vercel Hobby. Hobby는 org private 레포를 Git 연동으로 배포하지 못해서 분리했다. 읽는 테이블과 view는 `schema.md` §7.1 |
 | 인증 | Supabase 이메일 로그인과 `app_metadata.role = 'admin'`. 관리자가 아니면 403 |
-| 데이터 | 서버에서만 secret 키로 `admin` 스키마 view를 읽는다. secret 키는 브라우저 번들에 넣지 않는다(`NEXT_PUBLIC_` 금지). |
+| 데이터 | 서버에서만 secret 키로 원본 테이블을 읽어 웹에서 계산한다. `admin` view는 이제 읽지 않지만 SQL로 보려고 남겨 뒀다(`schema.md` §7.1). secret 키는 브라우저 번들에 넣지 않는다(`NEXT_PUBLIC_` 금지). |
 | 관리자가 바꾸는 것 | 통계 제외(개발 계정, 사용자별), 적응형 레벨 수치, 하루 LLM 상한, 환율. 모두 `app_settings` |
 | 비용 | 학교 Anthropic Console을 못 봐서 `llm_calls`에 직접 기록 |
 | 개인정보 | MVP 기간엔 원문 열람을 검토하지 않는다. 정식 서비스 전에 D8·D9와 같이 다시 본다. |
@@ -284,7 +284,7 @@ PQRST/
 - `kind`는 word, phrase, idiom 중 하나다. 잘린 문장이면 저장 문맥 문제(b·d)를 만들지 않는다.
 - ja·zh
   - 뜻 매칭 n-gram은 글자 단위 1~4자다. 정규화는 NFKC라서 전각과 반각을 같게 본다.
-  - 채점은 가나만 쓴 답과 병음 답도 정답으로 본다(성조 무시). 읽기는 기본형 기준이다.
+  - 채점은 가나만 쓴 답도 정답으로 본다. 중국어는 한자로 쓴 답만 정답이다(병음은 오답). 읽기는 기본형 기준이다.
   - 레벨은 ja·zh도 CEFR 하나만 쓴다. JLPT, HSK는 쓰지 않는다.
 
 ---

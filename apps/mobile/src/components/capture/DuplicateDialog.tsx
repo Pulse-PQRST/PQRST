@@ -52,7 +52,7 @@ export function DuplicateDialog({ items, onOk, onBack = onOk }: { items: Confirm
         rows?.map((r) => (
           <Card key={r.id} tone="fill" style={{ padding: 12, gap: 2, borderRadius: 8 }}>
             <T v="tiny" style={{ fontWeight: '500' }}>
-              {shortDate(r.saved_at)} · {r.source_app && r.source === 'llm_import' ? r.source_app : sourceLabel(r.source)}
+              {shortDate(r.saved_at)} · {sourceLabel(r)}
             </T>
             <T v="sub" style={{ color: c.text }} numberOfLines={1}>
               {r.sentence ? <Marked sentence={r.sentence} expressions={[dup[0]?.expression]} /> : t.common.noContext}

@@ -1,14 +1,9 @@
 -- Claude 연동(OAuth) 토큰 제한 테스트. 전부 rollback한다. 실제 토큰으로는 scripts/smoke-oauth.sh가 확인한다
---   psql "$DB_URL" -v ON_ERROR_STOP=1 -f supabase/tests/db/v17_oauth_token_scope.sql
+--   psql "$DB_URL" -v ON_ERROR_STOP=1 -f supabase/tests/db/oauth_token_scope.sql
 \set ON_ERROR_STOP 1
 \o /dev/null
 begin;
-
-create function pg_temp.check(label text, ok boolean) returns void language plpgsql as $$
-begin
-  if ok is not true then raise exception 'FAIL  %', label; end if;
-  raise notice 'ok    %', label;
-end $$;
+\ir lib/helpers.sql
 
 -- 요청 하나를 흉내 내고 check_request가 막는지
 create function pg_temp.blocked(claims text, path text) returns boolean language plpgsql as $$

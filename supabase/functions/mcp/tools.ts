@@ -4,7 +4,7 @@
 //                       extract_v6의 출력 모양으로 바꿔 같은 검사(cleanOutput)·저장(storeCandidates)을 탄다
 //                       → captures(source llm_import) 1행 + candidates → 검토 목록 (자동 저장 켬이면 바로 저장)
 //   get_today_review    복습할 카드 (review_due RPC, 언어 선택). 채점·FSRS 기록은 하지 않는다
-import { type AnalyzeDeps, type FinishPatch, storeCandidates } from "../_shared/analyze.ts";
+import { type AnalyzeDeps, type FinishPatch, storeCandidates, type StoreDeps } from "../_shared/analyze.ts";
 import { cleanOutput, SUPPORTED_LANGS } from "../_shared/prompts/extract_v6.ts";
 import * as match from "../_shared/prompts/match_v1.ts";
 
@@ -61,7 +61,7 @@ export interface ToolDeps {
   /** 학습 언어에 없으면 A1·자동 레벨로 추가 (analyze의 setLanguage와 같음) */
   ensureLanguage(userId: string, captureId: string, lang: string): Promise<void>;
   reviewDue(lang: string | null, limit: number): Promise<unknown>;
-  analyze: Pick<AnalyzeDeps, "findSaved" | "claude" | "insertCandidates" | "finish" | "autoConfirm" | "isOpen">;
+  analyze: StoreDeps & Pick<AnalyzeDeps, "finish">;
   newId(): string;
 }
 
@@ -180,7 +180,7 @@ export async function saveExpressions(deps: ToolDeps, userId: string, input: Sav
   let status: FinishPatch["status"];
   try {
     await deps.ensureLanguage(userId, captureId, input.language);
-    status = await storeCandidates(deps.analyze as AnalyzeDeps, {
+    status = await storeCandidates(deps.analyze, {
       captureId,
       userId,
       candidates: out.candidates,

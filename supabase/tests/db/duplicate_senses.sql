@@ -1,13 +1,9 @@
 -- 같은 뜻을 두 번 넣지 않기 (meaning_parts, add_sense) 테스트. 전부 rollback.
---   psql "$DB_URL" -v ON_ERROR_STOP=1 -f supabase/tests/db/v12_duplicate_senses.sql
+--   psql "$DB_URL" -v ON_ERROR_STOP=1 -f supabase/tests/db/duplicate_senses.sql
 \set ON_ERROR_STOP 1
 \o /dev/null
 begin;
-create function pg_temp.check(label text, ok boolean) returns void language plpgsql as $$
-begin
-  if ok is not true then raise exception 'FAIL  %', label; end if;
-  raise notice 'ok    %', label;
-end $$;
+\ir lib/helpers.sql
 create function pg_temp.refused(p_expr uuid, p_meaning text) returns boolean language plpgsql as $$
 begin
   perform public.add_sense(p_expr, p_meaning);

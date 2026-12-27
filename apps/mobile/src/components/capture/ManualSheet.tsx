@@ -5,7 +5,7 @@ import { Button, Input, Sheet, T } from '@/components/ui';
 import { t } from '@/i18n';
 import { defineExpression, type SenseDetails } from '@/lib/review';
 
-import type { Draft } from './model';
+import { type Draft, manualDraft } from './model';
 
 /** 5-4 직접 입력 — 숨긴 표현에서 먼저 찾고, 없으면 /define이 뜻을 채움(고칠 수 있음). 실패하면 뜻을 직접 적는다 */
 export function ManualSheet({
@@ -27,7 +27,7 @@ export function ManualSheet({
   source: string | null;
   lang: string;
   onReveal: (key: string) => void;
-  onAdd: (expr: string, meaning: string, details: SenseDetails | null, baseForm: string | null) => void;
+  onAdd: (draft: Draft) => void;
 }) {
   const [expr, setExpr] = useState('');
   const [meaning, setMeaning] = useState('');
@@ -71,7 +71,7 @@ export function ManualSheet({
     if (!meaning.trim()) return;
     // AI가 채운 뜻을 고쳤으면 난이도·문법은 그대로 두고 팁만 버림
     const details = defined ? { ...defined.details, tip: meaning.trim() === defined.meaning ? defined.details.tip : null } : null;
-    onAdd(q, meaning.trim(), details, defined?.baseForm ?? null);
+    onAdd(manualDraft(q, meaning.trim(), sentenceOf(q), details, defined?.baseForm ?? null));
     reset();
   };
 

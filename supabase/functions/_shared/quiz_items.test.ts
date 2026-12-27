@@ -1,7 +1,8 @@
 import { deepStrictEqual as assertEquals } from "node:assert";
 import type { SupabaseClient } from "@supabase/supabase-js";
 import type { CallClaude } from "./anthropic.ts";
-import { generateSentences } from "./quiz_items.ts";
+import * as qi from "./prompts/quiz_items_v7.ts";
+import { buildAiRows, generateSentences } from "./quiz_items.ts";
 
 type Item = { id?: string; type: string; status: string; prompt?: Record<string, unknown>; model_answer?: string };
 const row = (meaning: string, quiz_items: Item[]) => ({
@@ -68,4 +69,80 @@ Deno.test("sentences: retired items do not count", async () => {
 Deno.test("sentences: the answer must not show, no blank inside a word", async () => {
   const bad = ["Never ___, I said, never give up.", "They're ___s of old habits.", "We ___ at last."];
   assertEquals((await run([row("포기하다", []), row("포기하다", [])], bad)).clozes, 1);
+});
+
+Deno.test("AI items: up to 5 new sentences per sense, bad or repeated sentences dropped", () => {
+  const base = {
+    reading: null,
+    saved: null,
+    savedTranslation: null,
+    made: 0,
+    need: 5,
+    needCompose: true,
+    needTags: false,
+    previous: [] as string[],
+  };
+  const senses = [
+    { ...base, sense_id: "s-a", expression_id: "e", expression: "食べる", meaning: "먹다", reading: "たべる" },
+    {
+      ...base,
+      sense_id: "s-b",
+      expression_id: "e",
+      expression: "papel",
+      meaning: "역할",
+      previous: ["Tiene un papel clave."],
+      made: 3,
+      need: 2,
+      needCompose: false,
+      needTags: false,
+    },
+  ];
+  const cz = (sentence: string, answer: string) => ({ sentence, answer, accepted_answers: [], translation: "…" });
+  const input = senses.map((s, k) => ({ key: `s${k}`, count: s.need, previous: s.previous, savedTranslation: null }));
+  const out = qi.cleanOutput({
+    items: [
+      {
+        key: "s0",
+        clozes: [cz("毎朝パンを___。", "食べる"), cz("昨日寿司を___。", "食べた"), cz("毎朝パンを___", "食べる")],
+        compose: { prompt: "아침 식사", model_answer: "朝ご飯を食べる。" },
+      },
+      {
+        key: "s1",
+        clozes: [
+          cz("Tiene un ___ clave.", "papel"), // 이미 있는 문장
+          cz("no blank", "papel"),
+          cz("El ___ del ___ es difícil.", "papel"),
+          cz("Su ___ es importante.", "papel"),
+          cz("Juega un ___ central.", "papel"),
+          cz("Acepta su ___.", "papel"), // 달라고 한 2개를 넘음
+        ],
+        compose: { prompt: "역할", model_answer: "…" },
+      },
+      { key: "s7", clozes: [] },
+    ],
+  }, input);
+  const rows = buildAiRows(senses, out);
+  assertEquals(rows.map((r) => [r.sense_id, r.type, r.prompt.n]), [
+    ["s-a", "cloze_ai", 0],
+    ["s-a", "cloze_ai", 1],
+    ["s-a", "compose_ai", undefined],
+    ["s-b", "cloze_ai", 3],
+    ["s-b", "cloze_ai", 4],
+  ]);
+  assertEquals(rows[0].accepted_answers, ["食べる", "たべる"]);
+  assertEquals(rows[1].accepted_answers, ["食べた"], "활용형에는 읽기를 넣지 않음");
+  assertEquals(qi.filled({ sentence: "Cuesta ___.", answer: "$1" }), "Cuesta $1.");
+});
+
+Deno.test("정답이 빈칸 옆에 한 번 더 나오면 버린다", () => {
+  const rep = (sentence: string, answer: string) => qi.repeatsAtBlank({ sentence, answer });
+  assertEquals(rep("医者は薬の量を___に決めた。", "慎重に"), true);
+  assertEquals(rep("最後まで___でください。", "諦めないで"), true);
+  assertEquals(rep("Use a pen ___ of a pencil.", "instead of"), true);
+  assertEquals(rep("___ el frío, sale a correr.", "A pesar del"), true);
+  assertEquals(rep("We often ___ our phones until we lose them.", "take our phones for granted"), true);
+  assertEquals(rep("医者は薬の量を___決めた。", "慎重に"), false);
+  assertEquals(rep("Use a pen ___ a pencil.", "instead of"), false);
+  assertEquals(rep("___ frío, sale a correr.", "A pesar del"), false);
+  assertEquals(rep("I ___.", "give up"), false);
 });

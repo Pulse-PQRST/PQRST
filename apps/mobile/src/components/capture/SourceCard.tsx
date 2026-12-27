@@ -8,7 +8,7 @@ import { ZoomViewer } from '@/components/ImageTools';
 import { Marked } from '@/components/Marked';
 import { Button, Card, T, useColors } from '@/components/ui';
 import { t } from '@/i18n';
-import { sourceLabel } from '@/lib/library';
+import { captureSourceLabel } from '@/lib/library';
 import { type Capture, imageUrl, relativeTime } from '@/lib/review';
 import { useReconnected } from '@/lib/use-connection';
 
@@ -45,7 +45,7 @@ export function SourceCard({ capture, highlight }: { capture: Capture; highlight
     const url = await load();
     if (url) openCrop?.(url);
   };
-  const source = capture.source_app && capture.source !== 'share_text' ? capture.source_app : sourceLabel(capture.source);
+  const source = captureSourceLabel(capture);
   return (
     <View style={{ gap: 8 }}>
       <Card tone="fill">

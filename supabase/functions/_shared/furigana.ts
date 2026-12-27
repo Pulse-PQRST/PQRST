@@ -1,5 +1,5 @@
 // 요미가나 — 문장을 만들 때 받은 낱말별 읽기를 문장 조각에 맞춘다 (quiz_items_v7, scripts/build-decks.ts)
-import { hasHan } from "./text.ts";
+import { hasHan, kataToHira } from "./text.ts";
 
 /** 문장 조각. 이어 붙이면 원래 문장이고, 한자 조각에만 reading이 있다. quiz_items.prompt.furigana에 이 모양으로 남는다 */
 export interface FuriganaPart {
@@ -8,12 +8,11 @@ export interface FuriganaPart {
 }
 
 const KANA = /^[\p{Script=Hiragana}\p{Script=Katakana}ー]+$/u;
-const toHiragana = (s: string) => s.replace(/[\u30a1-\u30f6]/g, (ch) => String.fromCharCode(ch.charCodeAt(0) - 0x60));
 
 /** 앞뒤에 겹치는 가나를 뗀다: 食べた/たべた → 食/た, お茶/おちゃ → 茶/ちゃ. start는 text에서 떼어낸 앞 글자 수 */
 function trimKana(text: string, reading: string): { start: number; text: string; reading: string } {
-  const t = toHiragana(text);
-  const r = toHiragana(reading);
+  const t = kataToHira(text);
+  const r = kataToHira(reading);
   let a = 0;
   while (a < t.length - 1 && a < r.length - 1 && !hasHan(t[a]) && t[a] === r[a]) a++;
   let b = 0;

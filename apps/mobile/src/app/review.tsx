@@ -11,7 +11,7 @@ import Swipeable from 'react-native-gesture-handler/ReanimatedSwipeable';
 import { Button, Card, Chip, EmptyState, ErrorText, T, TOAST_ACTION_MS, TopBar, useColors, useToast } from '@/components/ui';
 import { t } from '@/i18n';
 import { useInbox } from '@/lib/inbox';
-import { sourceLabel } from '@/lib/library';
+import { captureSourceLabel } from '@/lib/library';
 import { LANGUAGES, languageOf } from '@/lib/profile';
 import { type Capture, dismiss, errorText, type InboxState, inboxState, relativeTime, retryAnalysis, undismiss } from '@/lib/review';
 
@@ -186,7 +186,7 @@ function Item({ capture, onChanged }: { capture: Capture; onChanged: () => void 
   const pending = capture.candidates.filter((x) => x.state === 'pending').length;
   const saved = capture.candidates.filter((x) => x.state === 'saved');
   const failed = state === 'failed' || state === 'stuck';
-  const source = capture.source_app && capture.source !== 'share_text' ? capture.source_app : sourceLabel(capture.source);
+  const source = captureSourceLabel(capture);
   // 실패해도 원문 한 줄은 그대로, 사유는 '다시 시도' 줄에
   const text = (capture.raw_text ?? (capture.image_path ? t.review.screenshotOne : '')).replace(/\s+/g, ' ');
 
@@ -209,7 +209,7 @@ function Item({ capture, onChanged }: { capture: Capture; onChanged: () => void 
         <T v="meta" style={{ flex: 1 }}>
           {source} · {relativeTime(capture.created_at)}
         </T>
-        <Chip label={state === 'auto_saved' ? t.review.status.savedCount(saved.length) : CHIP[state]} tone={failed && state === 'failed' ? 'error' : 'default'} />
+        <Chip label={state === 'auto_saved' ? t.review.status.savedCount(saved.length) : CHIP[state]} tone={state === 'failed' ? 'error' : 'default'} />
       </View>
       <T v="text" numberOfLines={1} style={state === 'analyzing' ? { color: c.hint } : undefined}>
         {text}

@@ -1,6 +1,7 @@
 // 직접 입력 → 뜻 하나 (low). 결과는 /confirm의 senses[].details로 그대로 돌아온다 (SenseDetails)
 import { type CallClaude, WAITING_MS } from "./anthropic.ts";
-import { cleanGrammar, LEVELS, type SenseDetails } from "./confirm.ts";
+import type { SenseDetails } from "./confirm.ts";
+import { cleanGrammar, LEVELS } from "./prompts/common.ts";
 import { cleanTags } from "./prompts/common.ts";
 import * as p from "./prompts/define_v3.ts";
 

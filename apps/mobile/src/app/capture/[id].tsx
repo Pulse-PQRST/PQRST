@@ -15,7 +15,7 @@ import { isNetworkError } from '@/lib/connection';
 import { errorMessage } from '@/lib/errors';
 import { useInbox } from '@/lib/inbox';
 import { type Capture, dismiss, fetchCapture, inboxState, markReviewed } from '@/lib/review';
-import { supabase } from '@/lib/supabase';
+import { appAuth } from '@/lib/app-auth';
 import { useReconnected } from '@/lib/use-connection';
 
 import { AlreadySaved, Failed } from '@/components/capture/Outcomes';
@@ -91,8 +91,7 @@ export default function CaptureDetail() {
   const recrop = async (crop: CropRect) => {
     if (!capture || !cropUri) return;
     setCropBusy(true);
-    const jwt = (await supabase.auth.getSession()).data.session?.access_token ?? '';
-    const r = await reanalyzeWithCrop(jwt, { captureId: capture.id, uri: cropUri, crop });
+    const r = await reanalyzeWithCrop(await appAuth(), { captureId: capture.id, uri: cropUri, crop });
     setCropBusy(false);
     if (!r.ok) {
       setCropUri(null);
@@ -164,7 +163,7 @@ export default function CaptureDetail() {
         body
       )}
       {cropUri && (
-        <CropScreen uri={cropUri} visible onClose={() => setCropUri(null)} onConfirm={recrop} busy={cropBusy} />
+        <CropScreen uri={cropUri} onClose={() => setCropUri(null)} onConfirm={recrop} busy={cropBusy} />
       )}
     </RecropCtx.Provider>
   );

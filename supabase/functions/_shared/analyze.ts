@@ -1,4 +1,4 @@
-// capture 1건 분석: 추출 1회(medium) + 필요할 때만 뜻 매칭 보조 1회(low)
+// capture 1건 분석: 추출 1회(high) + 필요할 때만 뜻 매칭 보조 1회(low)
 //   1. 원문의 1~4단어(한자·가나는 글자) 묶음 ↔ 기존 norm_key(모든 학습 언어) → 이미 저장한 뜻 목록
 //   2. 추출(prompts/extract_v6.ts) → 언어 자동 인식 + 문맥·후보·뜻. 첫 AI 문제는 저장 뒤 백그라운드(quiz_items.ts)
 //      인식한 언어가 보낼 때 고른 학습 언어와 다르면 captures.lang을 바꾸고, 학습 언어에 없으면 추가(A1·자동 레벨)
@@ -10,6 +10,7 @@
 //        - 그 외                         → done (검토 탭)
 import type { SupabaseClient } from "@supabase/supabase-js";
 import { type CallClaude, type ContentBlock, type Effort, LlmError } from "./anthropic.ts";
+import { must } from "./db.ts";
 import { meteredClaude } from "./llm.ts";
 import * as extract from "./prompts/extract_v6.ts";
 import * as match from "./prompts/match_v1.ts";
@@ -202,11 +203,14 @@ export interface StoreInput {
   run?: string;
 }
 
+/** storeCandidates가 쓰는 것만 */
+export type StoreDeps = Pick<AnalyzeDeps, "findSaved" | "claude" | "insertCandidates" | "autoConfirm" | "isOpen">;
+
 /**
  * 추출 결과(후보) 저장 — 3·4단계. analyze와 MCP save_expressions가 같이 쓴다
  *   기존 표현과 norm_key가 겹치는데 아직 매칭 안 된 뜻은 match_v1(low)로 다시 매칭 → candidates 저장 → 재저장·자동 저장
  */
-export async function storeCandidates(deps: AnalyzeDeps, input: StoreInput): Promise<FinishPatch["status"]> {
+export async function storeCandidates(deps: StoreDeps, input: StoreInput): Promise<FinishPatch["status"]> {
   // 3. 활용형 때문에 놓친 기존 표현 → 보조 매칭 (low)
   const keys = input.candidates.map((c) => normalizeExpression(c.base_form ?? c.expression));
   const missedKeys = [...new Set(keys.filter((k) => !input.knownKeys.has(k)))];
@@ -299,10 +303,6 @@ function toBase64(bytes: Uint8Array): string {
 }
 
 export function createAnalyzeDeps(admin: SupabaseClient, claude: CallClaude = meteredClaude(admin)): AnalyzeDeps {
-  const must = <T>(r: { data: T; error: unknown }): T => {
-    if (r.error) throw r.error;
-    return r.data;
-  };
   return {
     async loadCapture(id) {
       return must(

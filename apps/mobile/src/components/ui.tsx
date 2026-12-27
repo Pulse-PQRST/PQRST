@@ -845,7 +845,7 @@ export const TOAST_MS = 2200;
 /** 버튼이 있는 토스트(되돌리기)가 보이는 시간 */
 export const TOAST_ACTION_MS = 3000;
 // iOS 26 떠 있는 탭 막대가 safe area 아래 경계에서 차지하는 높이(대략). NativeTabs는 높이를 주는 API가 없어서 상수
-export const TAB_BAR_HEIGHT = 56;
+const TAB_BAR_HEIGHT = 56;
 
 export function ToastProvider({ children }: { children: ReactNode }) {
   const [toast, setToast] = useState<ToastState | null>(null);

@@ -1,31 +1,9 @@
 -- 마이그레이션 v2 테스트 — 실패하면 psql이 0이 아닌 코드로 끝난다. 전부 rollback.
---   psql "$DB_URL" -v ON_ERROR_STOP=1 -f supabase/tests/db/v2.sql
+--   psql "$DB_URL" -v ON_ERROR_STOP=1 -f supabase/tests/db/settings_llm_admin.sql
 \set ON_ERROR_STOP 1
 \o /dev/null
 begin;
-
-create function pg_temp.expect_fail(label text, stmt text) returns void language plpgsql as $$
-begin
-  begin
-    execute stmt;
-  exception when others then
-    raise notice 'ok    %  (%)', label, sqlerrm;
-    return;
-  end;
-  raise exception 'FAIL  % — should have errored', label;
-end $$;
-
-create function pg_temp.check(label text, ok boolean) returns void language plpgsql as $$
-begin
-  if ok is not true then raise exception 'FAIL  %', label; end if;
-  raise notice 'ok    %', label;
-end $$;
-
-create function pg_temp.act_as(uid uuid) returns void language plpgsql as $$
-begin
-  perform set_config('request.jwt.claims', json_build_object('sub', uid, 'role', 'authenticated')::text, true);
-  perform set_config('request.jwt.claim.sub', uid::text, true);
-end $$;
+\ir lib/helpers.sql
 
 -- 채점 기록 n개 (정답 k개)를 cefr 난이도 뜻에 만든다 — service_role로 호출
 create function pg_temp.graded(uid uuid, lang text, cefr text, n integer, k integer, at timestamptz default now())

@@ -197,9 +197,7 @@ export default function EditExpression() {
                   <Input
                     value={
                       ctx
-                        ? `${ctx.sentence ?? t.common.noContext} · ${
-                            ctx.source === 'llm_import' && ctx.source_app ? ctx.source_app : sourceLabel(ctx.source)
-                          } ${shortDate(ctx.saved_at)}`
+                        ? `${ctx.sentence ?? t.common.noContext} · ${sourceLabel(ctx)} ${shortDate(ctx.saved_at)}`
                         : t.expression.noExample
                     }
                     editable={false}

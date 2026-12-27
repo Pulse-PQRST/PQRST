@@ -18,7 +18,7 @@ export async function saveDeckFailure(langs: string[]): Promise<void> {
 }
 
 /** 읽으면 지운다 — 토스트는 한 번만 */
-export async function takeDeckFailure(): Promise<string[]> {
+async function takeDeckFailure(): Promise<string[]> {
   const raw = await AsyncStorage.getItem(KEY);
   if (!raw) return [];
   await AsyncStorage.removeItem(KEY);

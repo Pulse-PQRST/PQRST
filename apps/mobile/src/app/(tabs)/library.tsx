@@ -15,7 +15,6 @@ import {
   SORTS,
   sortLibrary,
 } from '@/lib/library';
-import { usePrefs } from '@/lib/prefs';
 import { languageOf, learningLangs, useProfile } from '@/lib/profile';
 import { errorMessage } from '@/lib/errors';
 import { type Tag, tagLabel } from '@/lib/tags';
@@ -24,9 +23,8 @@ import { t } from '@/i18n';
 
 export default function Library() {
   const c = useColors();
-  const { profile } = useProfile();
-  const { prefs } = usePrefs();
-  const langs = learningLangs(prefs.learningLangs, profile.target_lang);
+  const { profile, languages } = useProfile();
+  const langs = learningLangs(languages, profile.target_lang);
   const [lang, setLang] = useState<string | null>(profile.target_lang);
   const [list, setList] = useState<LibraryExpression[] | null>(null);
   const [error, setError] = useState<string | null>(null);
@@ -34,7 +32,7 @@ export default function Library() {
   const [sort, setSort] = useState<SortKey>('due');
   const [tag, setTag] = useState<string | null>(null);
   // 정렬 메뉴 — 바깥을 누르면 닫히게 투명 Modal 위에 버튼 아래 위치로 띄움
-  const [menu, setMenu] = useState<{ top: number; right: number } | null>(null);
+  const [menu, setMenu] = useState<{ top: number } | null>(null);
   const sortRef = useRef<ComponentRef<typeof View>>(null);
   const [refreshing, setRefreshing] = useState(false);
 
@@ -50,7 +48,7 @@ export default function Library() {
 
   const openMenu = () =>
     sortRef.current?.measureInWindow((_x: number, y: number, _w: number, h: number) => {
-      setMenu({ top: y + h, right: 20 });
+      setMenu({ top: y + h });
     });
 
   // 언어를 빨리 바꾸면 먼저 부른 응답이 늦게 올 수 있다 → 마지막에 부른 것만 쓴다
@@ -168,7 +166,7 @@ export default function Library() {
         <Modal visible={!!menu} transparent animationType="fade" onRequestClose={() => setMenu(null)}>
           <Pressable style={StyleSheet.absoluteFill} onPress={() => setMenu(null)} accessibilityLabel={t.library.closeSortMenu} />
           {menu && (
-            <View style={[styles.menu, { top: menu.top, right: menu.right, backgroundColor: c.bg, borderColor: c.line }]}>
+            <View style={[styles.menu, { top: menu.top, backgroundColor: c.bg, borderColor: c.line }]}>
               {SORTS.map((s) => (
                 <Pressable
                   key={s.key}
@@ -190,7 +188,7 @@ export default function Library() {
           )}
         </Modal>
 
-        <View style={{ zIndex: 0 }}>
+        <View>
           {error && <ErrorText>{error}</ErrorText>}
           {error && !list && (
             <Button
@@ -232,15 +230,15 @@ export default function Library() {
 const styles = StyleSheet.create({
   content: { paddingHorizontal: 20, paddingTop: 16, paddingBottom: 32, gap: 12 },
   chips: { gap: 8 },
-  bar: { flexDirection: 'row', alignItems: 'center', marginBottom: -8, zIndex: 10 },
+  bar: { flexDirection: 'row', alignItems: 'center', marginBottom: -8 },
   sortButton: { minHeight: 44, flexDirection: 'row', alignItems: 'center', gap: 4 },
   menu: {
     position: 'absolute',
+    right: 20,
     width: 190,
     borderWidth: 1,
     borderRadius: 12,
     paddingVertical: 4,
-    zIndex: 10,
     shadowColor: '#000',
     shadowOpacity: 0.08,
     shadowRadius: 12,

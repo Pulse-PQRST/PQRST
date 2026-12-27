@@ -2,17 +2,8 @@
 \set ON_ERROR_STOP 1
 \o /dev/null
 begin;
+\ir lib/helpers.sql
 
-create function pg_temp.expect_fail(label text, stmt text) returns void language plpgsql as $$
-begin
-  begin execute stmt; exception when others then raise notice 'ok    %  (%)', label, sqlerrm; return; end;
-  raise exception 'FAIL  % — should have errored', label;
-end $$;
-create function pg_temp.check(label text, ok boolean) returns void language plpgsql as $$
-begin
-  if ok is not true then raise exception 'FAIL  %', label; end if;
-  raise notice 'ok    %', label;
-end $$;
 grant execute on all functions in schema pg_temp to authenticated, anon, service_role;
 
 insert into auth.users (id) values ('aaaaaaaa-0000-0000-0000-000000000001'), ('bbbbbbbb-0000-0000-0000-000000000002');

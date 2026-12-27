@@ -1,12 +1,12 @@
 import { DarkTheme, DefaultTheme, Stack, ThemeProvider } from 'expo-router';
 import * as SplashScreen from 'expo-splash-screen';
 import { useEffect } from 'react';
-import { ActivityIndicator, AppState, Button, StyleSheet, Text, useColorScheme, View } from 'react-native';
+import { AppState, Button, StyleSheet, Text, useColorScheme, View } from 'react-native';
 import { GestureHandlerRootView } from 'react-native-gesture-handler';
 
 import { AskHost } from '@/components/AskHost';
 import { OnboardingStart } from '@/components/OnboardingFlow';
-import { ToastProvider, useColors } from '@/components/ui';
+import { Loading, ToastProvider, useColors } from '@/components/ui';
 import { forgetAccount } from '@/lib/account';
 import { useAndroidShare } from '@/lib/android-share';
 import { AppOpenedTracker } from '@/lib/app-opened';
@@ -139,16 +139,7 @@ function ShareBridge({ userId }: { userId: string }) {
   return null;
 }
 
-// 이 둘은 ProfileProvider 바깥이라 Page를 못 써서 직접 색을 넣는다 (안 넣으면 다크에서 검은 글씨)
-function Loading() {
-  const c = useColors();
-  return (
-    <View style={[styles.center, { backgroundColor: c.bg }]}>
-      <ActivityIndicator />
-    </View>
-  );
-}
-
+// ProfileProvider 바깥이라 Page를 못 써서 직접 색을 넣는다 (안 넣으면 다크에서 검은 글씨)
 function ErrorView({ message, onRetry }: { message: string; onRetry: () => void }) {
   const c = useColors();
   return (

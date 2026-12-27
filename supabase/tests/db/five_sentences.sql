@@ -1,18 +1,9 @@
 -- 새 문장 5개 돌려 쓰기(pick_quiz_item) 테스트. 전부 rollback.
---   psql "$DB_URL" -v ON_ERROR_STOP=1 -f supabase/tests/db/v6_five_sentences.sql
+--   psql "$DB_URL" -v ON_ERROR_STOP=1 -f supabase/tests/db/five_sentences.sql
 \set ON_ERROR_STOP 1
 \o /dev/null
 begin;
-create function pg_temp.check(label text, ok boolean) returns void language plpgsql as $$
-begin
-  if ok is not true then raise exception 'FAIL  %', label; end if;
-  raise notice 'ok    %', label;
-end $$;
-create function pg_temp.act_as(uid uuid) returns void language plpgsql as $$
-begin
-  perform set_config('request.jwt.claims', json_build_object('sub', uid, 'role', 'authenticated')::text, true);
-  perform set_config('request.jwt.claim.sub', uid::text, true);
-end $$;
+\ir lib/helpers.sql
 grant execute on all functions in schema pg_temp to authenticated, service_role;
 
 insert into auth.users (id) values ('aaaaaaaa-0000-0000-0000-000000000001');

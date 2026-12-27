@@ -6,7 +6,7 @@
 import type { SupabaseClient } from "@supabase/supabase-js";
 import { type CallClaude, WAITING_MS } from "./anthropic.ts";
 import { type CardRow, type Grade, Rating, review } from "./fsrs.ts";
-import { answerKey, hasHan, looseKey, straightQuotes } from "./text.ts";
+import { hasHan, looseKey, straightQuotes } from "./text.ts";
 import { generateSentences } from "./quiz_items.ts";
 import * as gradeP from "./prompts/grade_v1.ts";
 import * as nextP from "./prompts/next_item_v2.ts";
@@ -96,7 +96,7 @@ export function ruleMatch(
   /** 모범 답안. 없으면 첫 정답 */
   model?: string | null,
 ): { ok: boolean; exact: boolean; match: string | null } {
-  const a = answerKey(answer, lang);
+  const a = looseKey(answer);
   if (!a) return { ok: false, exact: false, match: null };
   const pool = needsHan(model ?? accepted[0], lang) ? accepted.filter(hasHan) : accepted;
   const hit = pool.find((x) => looseKey(x) === a) ?? null;

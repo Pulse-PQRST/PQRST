@@ -1,14 +1,9 @@
 -- 하루 덱 테스트 (20261227140000). 전부 rollback한다
---   psql "$DB_URL" -v ON_ERROR_STOP=1 -f supabase/tests/db/v19_daily_deck.sql
+--   psql "$DB_URL" -v ON_ERROR_STOP=1 -f supabase/tests/db/daily_deck.sql
 \set ON_ERROR_STOP 1
 \o /dev/null
 begin;
-
-create function pg_temp.check(label text, ok boolean) returns void language plpgsql as $$
-begin
-  if ok is not true then raise exception 'FAIL  %', label; end if;
-  raise notice 'ok    %', label;
-end $$;
+\ir lib/helpers.sql
 
 insert into auth.users (id) values ('aaaaaaaa-0000-0000-0000-000000000001'), ('bbbbbbbb-0000-0000-0000-000000000002');
 update public.profiles set target_lang = 'en', timezone = 'UTC', quiz_size = 10;

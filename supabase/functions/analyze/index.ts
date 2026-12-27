@@ -7,9 +7,9 @@ import { authenticateUser, background, json } from "../_shared/auth.ts";
 import { startAnalysis } from "../_shared/analyze.ts";
 import { withCors } from "../_shared/cors.ts";
 import { IMAGE_MAX_BYTES, IMAGE_TYPES } from "../capture/handler.ts";
+import { UUID_RE } from "../_shared/db.ts";
 
 const STUCK_MS = 2 * 60 * 1000;
-const UUID_RE = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
 
 export default withCors({
   async fetch(req: Request): Promise<Response> {

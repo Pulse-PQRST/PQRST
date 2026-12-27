@@ -29,6 +29,7 @@ import {
   useToast,
 } from '@/components/ui';
 import { t } from '@/i18n';
+import { appAuth } from '@/lib/app-auth';
 import {
   captureErrorMessage,
   charCount,
@@ -41,21 +42,18 @@ import { useDeckNotice } from '@/lib/deck-notice';
 import { useInbox } from '@/lib/inbox';
 import { dueLabel, fetchRecent, type LibraryExpression, meaningsLine, RECENT_LIMIT } from '@/lib/library';
 import { useLevelNotice } from '@/lib/level-notice';
-import { usePrefs } from '@/lib/prefs';
 import { languageOf, learningLangs, useProfile } from '@/lib/profile';
 import { fetchTodayStatus, localDate, subscribeGraded, type TodayStatus } from '@/lib/quiz';
 import { SaveGuide } from '@/components/SaveGuide';
 import { ask } from '@/lib/ask';
 import { inboxState } from '@/lib/review';
 import { currentStreak } from '@/lib/streak';
-import { supabase } from '@/lib/supabase';
 import { useReconnected } from '@/lib/use-connection';
 
 export default function Home() {
   const c = useColors();
   const insets = useSafeAreaInsets();
-  const { profile, refresh: refreshProfile, update } = useProfile();
-  const { prefs } = usePrefs();
+  const { profile, languages, refresh: refreshProfile, update } = useProfile();
   const { attentionCount, captures, refresh: refreshInbox } = useInbox();
   const [quiz, setQuiz] = useState<TodayStatus | null>(null);
   const [recent, setRecent] = useState<LibraryExpression[] | null>(null);
@@ -67,7 +65,7 @@ export default function Home() {
   useLevelNotice();
   useDeckNotice();
   const lang = languageOf(profile.target_lang);
-  const langs = learningLangs(prefs.learningLangs, profile.target_lang);
+  const langs = learningLangs(languages, profile.target_lang);
 
   // 언어를 빨리 바꾸면 먼저 부른 응답이 늦게 올 수 있다 → 마지막에 부른 것만 쓴다
   const latest = useRef(0);
@@ -77,14 +75,14 @@ export default function Home() {
     refreshProfile();
     refreshInbox();
     setFailed({ quiz: false, recent: false });
-    fetchTodayStatus(prefs.quizSize)
+    fetchTodayStatus(profile.quiz_size)
       .then((s) => mine() && setQuiz(s))
       .catch(() => mine() && setFailed((f) => ({ ...f, quiz: true })));
     if (profile.target_lang)
       fetchRecent(profile.target_lang)
         .then((r) => mine() && setRecent(r))
         .catch(() => mine() && setFailed((f) => ({ ...f, recent: true })));
-  }, [refreshProfile, refreshInbox, prefs.quizSize, profile.target_lang]);
+  }, [refreshProfile, refreshInbox, profile.quiz_size, profile.target_lang]);
   useReconnected(load);
 
   // 분석이 끝나면 새로 불러온다. 자동 저장된 것이 숫자와 최근 저장에 바로 나온다
@@ -350,7 +348,7 @@ function QuickAdd({ onSent }: { onSent: () => void }) {
     if (!image && (!count || over)) return;
     setBusy(true);
     setError(null);
-    const auth = { kind: 'jwt' as const, jwt: (await supabase.auth.getSession()).data.session?.access_token ?? '' };
+    const auth = await appAuth();
     const content = image ?? text.trim();
     const clientId = sending.current.get(content) ?? newClientId();
     sending.current.set(content, clientId);

@@ -10,7 +10,8 @@ import { AddRow, Button, Card, Checkbox, Chip, ErrorText, Icon, IconButton, Inpu
 import { t } from '@/i18n';
 import { logEvent } from '@/lib/events';
 import { genderLabel } from '@/lib/lang';
-import { usePrefs } from '@/lib/prefs';
+import { useSaveSetting } from '@/lib/prefs';
+import { useProfile } from '@/lib/profile';
 import type { Capture } from '@/lib/review';
 import { sentenceWith } from '@/lib/sentences';
 import { tagLabel, tagRef } from '@/lib/tags';
@@ -19,11 +20,12 @@ import { setChecked } from './check';
 import { DuplicateDialog } from './DuplicateDialog';
 import { ManualSheet } from './ManualSheet';
 import { SourceCard } from './SourceCard';
-import { type Draft, POS_KO, toDraft, toSelection, manualDraft, type CloseFn, useConfirmSave } from './model';
+import { type Draft, POS_KO, toDraft, toSelection, type CloseFn, useConfirmSave } from './model';
 
 export function Picker({ capture, top, onClose }: { capture: Capture; top: ReactNode; onClose: CloseFn }) {
   const c = useColors();
-  const { prefs, setPrefs } = usePrefs();
+  const hideEasy = useProfile().profile.hide_easy;
+  const saveSetting = useSaveSetting();
   const saved = capture.candidates.filter((x) => x.state === 'saved');
   const [drafts, setDrafts] = useState<Draft[]>(() =>
     capture.candidates
@@ -32,7 +34,7 @@ export function Picker({ capture, top, onClose }: { capture: Capture; top: React
       .map((d) => (saved.length ? { ...d, checked: false } : d)),
   );
   /** '쉬운 단어 가리기'를 저장하지 못한 이유 */
-  const [prefsError, setPrefsError] = useState<string | null>(null);
+  const [hideError, setHideError] = useState<string | null>(null);
   const [revealed, setRevealed] = useState<string[]>([]);
   const [manualOpen, setManualOpen] = useState(false);
   const { save, saving, saveError, result } = useConfirmSave(capture.id, onClose);
@@ -44,7 +46,7 @@ export function Picker({ capture, top, onClose }: { capture: Capture; top: React
   const editingDraft = editing ? drafts.find((d) => d.key === editing.draftKey) : undefined;
   const editingSense = editingDraft?.senses.find((x) => x.key === editing?.senseKey);
   const sentenceOf = (expr: string) => sentenceWith(expr, drafts.map((d) => (d.candidateId ? d.contextSentence : null)), capture.raw_text);
-  const visible = drafts.filter((d) => !(prefs.hideEasy && d.isEasy && !revealed.includes(d.key) && !d.checked));
+  const visible = drafts.filter((d) => !(hideEasy && d.isEasy && !revealed.includes(d.key) && !d.checked));
   const selections = drafts
     .filter((d) => d.checked)
     .map(toSelection)
@@ -56,7 +58,7 @@ export function Picker({ capture, top, onClose }: { capture: Capture; top: React
         top={top}
         footer={
           <>
-            {(saveError ?? prefsError) && <ErrorText>{saveError ?? prefsError}</ErrorText>}
+            {(saveError ?? hideError) && <ErrorText>{saveError ?? hideError}</ErrorText>}
             {saved.length > 0 && !selections.length ? (
               <Button title={t.common.confirm} onPress={() => onClose({ reviewed: true })} />
             ) : (
@@ -91,13 +93,13 @@ export function Picker({ capture, top, onClose }: { capture: Capture; top: React
           <SectionLabel
             right={
               <Pressable
-                onPress={async () => setPrefsError(await setPrefs({ hideEasy: !prefs.hideEasy }))}
+                onPress={async () => setHideError(await saveSetting('hide_easy', !hideEasy))}
                 hitSlop={12}
                 accessibilityRole="switch"
-                accessibilityState={{ checked: prefs.hideEasy }}
+                accessibilityState={{ checked: hideEasy }}
               >
                 <T v="meta" style={{ color: c.text }}>
-                  {t.capture.picker.hideEasy(prefs.hideEasy)}
+                  {t.capture.picker.hideEasy(hideEasy)}
                 </T>
               </Pressable>
             }
@@ -132,8 +134,8 @@ export function Picker({ capture, top, onClose }: { capture: Capture; top: React
           patch(key, (d) => setChecked(d, true));
           setManualOpen(false);
         }}
-        onAdd={(expr, meaning, details, baseForm) => {
-          setDrafts((ds) => [...ds, manualDraft(expr, meaning, sentenceOf(expr), details, baseForm)]);
+        onAdd={(draft) => {
+          setDrafts((ds) => [...ds, draft]);
           setManualOpen(false);
         }}
       />

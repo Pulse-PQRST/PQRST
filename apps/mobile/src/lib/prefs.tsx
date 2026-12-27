@@ -1,52 +1,29 @@
-// 학습 설정 — 기기 대신 계정(DB)에 저장
-//   learningLangs: user_languages (설정에서 정한 순서) · quizSize: profiles.quiz_size(5~30, 5 단위) · hideEasy: profiles.hide_easy
+// 학습 설정 — 계정(DB)의 profiles에 저장하고, 바뀐 것을 이벤트로 남긴다
 //   기기에만 있던 옛 값(AsyncStorage 'prefs.v1')은 온보딩 뒤 첫 실행 때 한 번 DB로 올린다 (useLegacyPrefsUpload)
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import { useCallback, useEffect } from 'react';
 
 import { logSettingChanged } from './events';
-import { LANGUAGES, useProfile } from './profile';
-
-export interface Prefs {
-  learningLangs: string[];
-  quizSize: number;
-  hideEasy: boolean;
-}
+import { LANGUAGES, type Profile, useProfile } from './profile';
 
 export const QUIZ_MIN = 5;
 export const QUIZ_MAX = 30;
 export const QUIZ_STEP = 5;
 
-/** 프로필을 불러온 뒤에만 (useProfile과 같음) */
-export function usePrefs() {
-  const { profile, languages, update, saveLanguages } = useProfile();
-  const prefs: Prefs = {
-    learningLangs: languages.map((l) => l.lang),
-    quizSize: profile.quiz_size,
-    hideEasy: profile.hide_easy,
-  };
-  const setPrefs = useCallback(
-    async (patch: Partial<Prefs>) => {
-      const p: Parameters<typeof update>[0] = {};
-      if (patch.quizSize !== undefined && patch.quizSize !== profile.quiz_size) {
-        p.quiz_size = patch.quizSize;
-      }
-      if (patch.hideEasy !== undefined && patch.hideEasy !== profile.hide_easy) {
-        p.hide_easy = patch.hideEasy;
-      }
-      if (Object.keys(p).length) {
-        const err = await update(p);
-        if (err) return err;
-        // 저장된 것만 남긴다
-        if (p.quiz_size !== undefined) logSettingChanged('quiz_size', profile.quiz_size, p.quiz_size);
-        if (p.hide_easy !== undefined) logSettingChanged('hide_easy', profile.hide_easy, p.hide_easy);
-      }
-      if (patch.learningLangs) return saveLanguages(patch.learningLangs.map((lang) => ({ lang })));
-      return null;
+type Setting = 'auto_save' | 'review_reminder' | 'quiz_size' | 'hide_easy';
+
+/** 설정 하나 저장. 저장된 것만 setting_changed로 남긴다. 실패하면 이유를 돌려준다. 프로필을 불러온 뒤에만 (useProfile과 같음) */
+export function useSaveSetting() {
+  const { profile, update } = useProfile();
+  return useCallback(
+    async <K extends Setting>(key: K, value: Profile[K]): Promise<string | null> => {
+      if (value === profile[key]) return null;
+      const err = await update({ [key]: value });
+      if (!err) logSettingChanged(key, profile[key], value);
+      return err;
     },
-    [profile.quiz_size, profile.hide_easy, update, saveLanguages],
+    [profile, update],
   );
-  return { prefs, setPrefs };
 }
 
 export const LEGACY_KEY = 'prefs.v1';

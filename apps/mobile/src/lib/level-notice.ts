@@ -14,7 +14,7 @@ import { supabase } from './supabase';
 
 const KEY = 'level_notice.last_event_id';
 
-export function levelNoticeText(p: { lang: string; from: string; to: string }): string {
+function levelNoticeText(p: { lang: string; from: string; to: string }): string {
   const name = languageOf(p.lang)?.label ?? p.lang;
   return t.lang.levelChanged(name, levelLabel(p.from), levelLabel(p.to));
 }

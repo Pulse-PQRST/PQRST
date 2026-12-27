@@ -117,7 +117,7 @@ export function savedCount(e: { contexts: { id: string; capture_id: string | nul
   return new Set(e.contexts.map((x) => x.capture_id ?? x.id)).size;
 }
 
-export function isPhrase(e: LibraryExpression): boolean {
+function isPhrase(e: LibraryExpression): boolean {
   return (e.base_form ?? e.text).trim().includes(' ') || e.senses.some((s) => s.pos === 'phrase' || s.pos === 'idiom');
 }
 
@@ -313,11 +313,12 @@ export async function deleteExpression(id: string) {
   if (error) throw error;
 }
 
-export function sourceLabel(source: string, app?: string | null): string {
-  switch (source) {
-    case 'llm_import':
-      return app ?? t.library.sources.llm_import;
-    default:
-      return t.library.sources[source] ?? source;
-  }
+/** 저장한 문장의 출처. Claude에서 저장했으면 그 앱 이름 */
+export function sourceLabel(x: { source: string; source_app: string | null }): string {
+  return (x.source === 'llm_import' && x.source_app) || (t.library.sources[x.source] ?? x.source);
+}
+
+/** 검토할 글의 출처. 텍스트 공유만 빼고, 보낸 앱을 알면 그 이름 */
+export function captureSourceLabel(x: { source: string; source_app: string | null }): string {
+  return x.source !== 'share_text' && x.source_app ? x.source_app : sourceLabel(x);
 }

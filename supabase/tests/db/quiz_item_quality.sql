@@ -1,13 +1,9 @@
 -- 뜻을 고치면 옛 뜻으로 만든 AI 문제가 빠지는지. 전부 rollback.
---   psql "$DB_URL" -v ON_ERROR_STOP=1 -f supabase/tests/db/v20_quiz_item_quality.sql
+--   psql "$DB_URL" -v ON_ERROR_STOP=1 -f supabase/tests/db/quiz_item_quality.sql
 \set ON_ERROR_STOP 1
 \o /dev/null
 begin;
-create function pg_temp.check(label text, ok boolean) returns void language plpgsql as $$
-begin
-  if ok is not true then raise exception 'FAIL  %', label; end if;
-  raise notice 'ok    %', label;
-end $$;
+\ir lib/helpers.sql
 grant execute on all functions in schema pg_temp to authenticated;
 
 insert into auth.users (id) values ('aaaaaaaa-0000-0000-0000-000000000001');

@@ -1,26 +1,9 @@
 -- 주제별 덱(add_deck의 p_topics, list_topic_decks) 테스트. 전부 rollback.
---   psql "$DB_URL" -v ON_ERROR_STOP=1 -f supabase/tests/db/v9_deck_topics.sql
+--   psql "$DB_URL" -v ON_ERROR_STOP=1 -f supabase/tests/db/deck_topics.sql
 \set ON_ERROR_STOP 1
 \o /dev/null
 begin;
-create function pg_temp.expect_fail(label text, stmt text, want text) returns void language plpgsql as $$
-begin
-  begin execute stmt; exception when others then
-    if sqlerrm not like '%' || want || '%' then raise exception 'FAIL  % — got %', label, sqlerrm; end if;
-    raise notice 'ok    %  (%)', label, sqlerrm; return;
-  end;
-  raise exception 'FAIL  % — should have errored', label;
-end $$;
-create function pg_temp.check(label text, ok boolean) returns void language plpgsql as $$
-begin
-  if ok is not true then raise exception 'FAIL  %', label; end if;
-  raise notice 'ok    %', label;
-end $$;
-create function pg_temp.act_as(uid uuid) returns void language plpgsql as $$
-begin
-  perform set_config('request.jwt.claims', json_build_object('sub', uid, 'role', 'authenticated')::text, true);
-  perform set_config('request.jwt.claim.sub', uid::text, true);
-end $$;
+\ir lib/helpers.sql
 -- 앱은 표현을 직접 지울 수 없어서 (soft delete) 정리만 소유자로
 create function pg_temp.clear() returns void language sql security definer as $$ delete from public.expressions where lang = 'xx' $$;
 -- 고른 주제로 추가하고 주제별 수를 돌려준다 (가짜 덱의 표현은 '<주제>-<번호>'). 추가한 것은 지운다
