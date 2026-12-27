@@ -11,35 +11,42 @@ import { createMcpHandler } from "@modelcontextprotocol/server";
 import { withOAuthProtectedResource } from "@supabase/server";
 import { createAdminClient, createContextClient } from "@supabase/server/core";
 import { bearerOf, oauthSession, verifiedClaims } from "../_shared/claims.ts";
+import { drain } from "../_shared/cors.ts";
 import { buildServer } from "./server.ts";
 import { createToolDeps } from "./deps.ts";
 
 const unauthorized = (error: string) => Response.json({ error }, { status: 401 });
 
+const handle = withOAuthProtectedResource(async (req: Request): Promise<Response> => {
+  const token = bearerOf(req);
+  if (!token) return unauthorized("missing_token");
+
+  const admin = createAdminClient();
+  const claims = await verifiedClaims(admin, token);
+  if (!claims?.sub || claims.role !== "authenticated") return unauthorized("invalid_token");
+  if (claims.is_anonymous === true) {
+    return Response.json({ error: "anonymous_not_supported" }, { status: 403 });
+  }
+
+  const session = oauthSession(claims);
+  if (session) {
+    const { data: active, error } = await admin.rpc("oauth_session_active", session);
+    if (error) {
+      console.error(JSON.stringify({ fn: "mcp", error: error.message }));
+      return Response.json({ error: "internal" }, { status: 503 });
+    }
+    if (!active) return unauthorized("disconnected");
+  }
+
+  const asUser = createContextClient({ auth: { token } });
+  const deps = createToolDeps(admin, asUser);
+  return createMcpHandler(() => buildServer(deps, claims.sub)).fetch(req);
+});
+
 export default {
-  fetch: withOAuthProtectedResource(async (req: Request): Promise<Response> => {
-    const token = bearerOf(req);
-    if (!token) return unauthorized("missing_token");
-
-    const admin = createAdminClient();
-    const claims = await verifiedClaims(admin, token);
-    if (!claims?.sub || claims.role !== "authenticated") return unauthorized("invalid_token");
-    if (claims.is_anonymous === true) {
-      return Response.json({ error: "anonymous_not_supported" }, { status: 403 });
-    }
-
-    const session = oauthSession(claims);
-    if (session) {
-      const { data: active, error } = await admin.rpc("oauth_session_active", session);
-      if (error) {
-        console.error(JSON.stringify({ fn: "mcp", error: error.message }));
-        return Response.json({ error: "internal" }, { status: 503 });
-      }
-      if (!active) return unauthorized("disconnected");
-    }
-
-    const asUser = createContextClient({ auth: { token } });
-    const deps = createToolDeps(admin, asUser);
-    return createMcpHandler(() => buildServer(deps, claims.sub)).fetch(req);
-  }),
+  async fetch(req: Request): Promise<Response> {
+    const res = await handle(req);
+    await drain(req); // 토큰이 없어 바로 거절한 요청
+    return res;
+  },
 };

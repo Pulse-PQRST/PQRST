@@ -45,3 +45,14 @@ Deno.test("202·405도 CORS 헤더가 붙음", async () => {
     await res.body?.cancel();
   }
 });
+
+Deno.test("읽지 않고 거절해도 본문은 끝까지 읽는다 (안 읽으면 런타임이 가끔 답을 못 보낸다)", async () => {
+  const post = () => new Request(URL_, { method: "POST", body: "x".repeat(100_000) });
+  const deny = withCors({ fetch: () => Response.json({ error: "unauthorized" }, { status: 401 }) });
+  const unread = post();
+  assert.equal((await deny.fetch(unread)).status, 401);
+  assert.equal(unread.bodyUsed, true);
+
+  const echo = withCors({ fetch: async (req) => new Response(String((await req.text()).length)) });
+  assert.equal(await (await echo.fetch(post())).text(), "100000");
+});
