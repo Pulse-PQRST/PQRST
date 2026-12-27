@@ -14,8 +14,8 @@ export function shortDate(iso: string): string {
   return `${String(d.getMonth() + 1).padStart(2, '0')}/${String(d.getDate()).padStart(2, '0')}`;
 }
 
-/** 지난 시각 → '방금·5분 전·3일 전' */
-export function relativeTime(iso: string, now = Date.now()): string {
+/** 지난 시각 → '방금·5분 전·3일 전'. now는 화면에서 useNow()로 받는다 (안에서 읽으면 다시 그려도 바뀌지 않는다) */
+export function relativeTime(iso: string, now: number): string {
   const m = Math.floor((now - new Date(iso).getTime()) / 60000);
   if (m < 1) return t.time.justNow;
   if (m < 60) return t.time.minutesAgo(m);

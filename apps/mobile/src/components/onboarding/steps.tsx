@@ -172,7 +172,7 @@ export function NotifyStep({
 
 function Choice({ selected, title, sub, onPress }: { selected: boolean; title: string; sub: string; onPress: () => void }) {
   return (
-    <Card tone={selected ? 'strong' : 'outline'} onPress={onPress} style={{ flexDirection: 'row', gap: 12, padding: 20 }}>
+    <Card tone={selected ? 'strong' : 'outline'} selected={selected} onPress={onPress} style={{ flexDirection: 'row', gap: 12, padding: 20 }}>
       <Radio selected={selected} />
       <View style={{ flex: 1, gap: 4 }}>
         <T v="heading" style={{ fontSize: 16 }}>

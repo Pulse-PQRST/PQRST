@@ -12,6 +12,7 @@ import { captureSourceLabel } from '@/lib/library';
 import { type Capture, imageUrl } from '@/lib/review';
 import { relativeTime } from '@/lib/dates';
 import { useReconnected } from '@/lib/use-connection';
+import { useNow } from '@/lib/use-now';
 
 /** 원문 카드의 '인식 영역 다시 지정' — 상세 화면이 정한 동작 (검토가 끝나지 않은 스크린샷일 때만) */
 export const RecropCtx = createContext<((uri: string) => void) | null>(null);
@@ -47,6 +48,7 @@ export function SourceCard({ capture, highlight }: { capture: Capture; highlight
     if (url) openCrop?.(url);
   };
   const source = captureSourceLabel(capture);
+  const now = useNow();
   return (
     <View style={{ gap: 8 }}>
       <Card tone="fill">
@@ -84,7 +86,7 @@ export function SourceCard({ capture, highlight }: { capture: Capture; highlight
       </Card>
       <View style={{ flexDirection: 'row', alignItems: 'center' }}>
         <T v="tiny" style={{ flex: 1 }}>
-          {source} · {relativeTime(capture.created_at)}
+          {source} · {relativeTime(capture.created_at, now)}
         </T>
         {uri && openCrop && (
           <Pressable onPress={recrop} accessibilityRole="button" hitSlop={10}>

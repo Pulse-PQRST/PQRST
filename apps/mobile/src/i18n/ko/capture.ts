@@ -83,14 +83,14 @@ export const capture = {
   /** 원문 카드 (SourceCard) */
   source: {
     /** 스크린샷 누르면 확대 — 화면 읽기 */
-    zoom: '스크린샷 크게 보기',
+    zoom: '사진 크게 보기',
     recrop: '인식 영역 다시 지정',
   },
 
   /** 스크린샷 확대·자르기 (ImageTools) */
   image: {
     /** 확대 화면 — 화면 읽기 */
-    zoomLabel: '스크린샷 (두 손가락으로 확대)',
+    zoomLabel: '사진 (두 손가락으로 확대)',
     cropTitle: '인식할 영역을 골라 주세요',
     cropHint: '모서리로 크기 조절, 가운데로 이동',
     /** 자른 영역으로 다시 분석 */

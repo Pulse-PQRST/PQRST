@@ -2,7 +2,7 @@
 //   언어 칩(학습 언어들) → 검색(표현·뜻·문맥, 표현 일치가 맨 위) → 태그 칩(이 언어의 표현에 붙은 것만, 하나씩) → 'N개' + 정렬 → 표현 목록(다음 복습 '내일·3일 후')
 import { type Href, router, useFocusEffect } from 'expo-router';
 import { type ComponentRef, useCallback, useMemo, useRef, useState } from 'react';
-import { Keyboard, Modal, Pressable, RefreshControl, ScrollView, StyleSheet, View } from 'react-native';
+import { AppState, Keyboard, Modal, Pressable, RefreshControl, ScrollView, StyleSheet, View } from 'react-native';
 
 import { Button, Chip, EmptyState, ErrorText, Icon, Input, ListItem, LoadingBlock, T, TopBar, useColors, useTabToastInset } from '@/components/ui';
 import { fetchLibrary, type LibraryExpression, meaningsLine, searchLibrary, type SortKey, SORTS, sortLibrary } from '@/lib/library';
@@ -73,9 +73,12 @@ export default function Library() {
   }, [lang]);
   useReconnected(load);
 
+  // 다른 앱에서 공유하고 돌아오면 자동 저장된 것이 있을 수 있다 → 앱으로 돌아올 때도 새로 불러온다
   useFocusEffect(
     useCallback(() => {
       load();
+      const sub = AppState.addEventListener('change', (s) => s === 'active' && load());
+      return () => sub.remove();
     }, [load]),
   );
 

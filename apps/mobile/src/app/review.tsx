@@ -16,6 +16,7 @@ import { captureSourceLabel } from '@/lib/library';
 import { LANGUAGES, languageOf } from '@/lib/languages';
 import { type Capture, errorText, type InboxState, inboxState, retryAnalysis } from '@/lib/review';
 import { relativeTime } from '@/lib/dates';
+import { useNow } from '@/lib/use-now';
 
 export default function Review() {
   const c = useColors();
@@ -24,6 +25,7 @@ export default function Review() {
   const [refreshing, setRefreshing] = useState(false);
   const [lang, setLang] = useState<string | null>(null);
   const toast = useToast();
+  const now = useNow();
   const { hidden, remove } = useDismiss(refresh);
 
   useFocusEffect(
@@ -114,7 +116,7 @@ export default function Review() {
               </Pressable>
             )}
           >
-            <Item capture={cap} onChanged={refresh} />
+            <Item capture={cap} now={now} onChanged={refresh} />
           </Swipeable>
         ))}
         {list.length > 0 && (
@@ -136,7 +138,7 @@ const CHIP: Record<Exclude<InboxState, 'done'>, string> = {
   auto_saved: t.review.status.saved,
 };
 
-function Item({ capture, onChanged }: { capture: Capture; onChanged: () => void }) {
+function Item({ capture, now, onChanged }: { capture: Capture; now: number; onChanged: () => void }) {
   const c = useColors();
   const toast = useToast();
   const state = inboxState(capture) as Exclude<InboxState, 'done'>;
@@ -165,7 +167,7 @@ function Item({ capture, onChanged }: { capture: Capture; onChanged: () => void 
     >
       <View style={styles.itemTop}>
         <T v="meta" style={{ flex: 1 }}>
-          {source} · {relativeTime(capture.created_at)}
+          {source} · {relativeTime(capture.created_at, now)}
         </T>
         <Chip label={state === 'auto_saved' ? t.review.status.savedCount(saved.length) : CHIP[state]} tone={state === 'failed' ? 'error' : 'default'} />
       </View>
