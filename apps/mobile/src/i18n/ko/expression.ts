@@ -66,6 +66,6 @@ export const expression = {
     meaningPlaceholder: '이 표현의 다른 뜻',
     exampleLabel: '예문 (선택)',
     examplePlaceholder: '이 뜻으로 쓰인 문장',
-    autoQuestionsHint: '지정하지 않으면 AI가 예문을 만들어요',
+    autoQuestionsHint: '예문을 적지 않아도 AI가 복습 문제를 만들어요',
   },
 };

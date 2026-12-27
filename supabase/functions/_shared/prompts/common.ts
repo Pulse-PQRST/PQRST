@@ -60,8 +60,15 @@ const GRAMMAR_KEYS = ["gender", "article", "plural", "verb_class", "adj_class", 
 
 const INDEFINITE = new Set(["un", "una", "une", "unos", "unas", "des"]);
 
-/** 모델이 관사를 여러 개 준 것 정리 (le/un → le, l'/un/le → l'). 남녀 모두 쓰는 el/la는 그대로 */
-function cleanArticle(article: string): string {
+/** 맨 앞의 관사만 (es·fr). 모델이 가끔 설명까지 적는다: el (el agua, las aguas) → el, l'eau → l' */
+const LEADING_ARTICLES = (() => {
+  const one = "(?:(?:el|la|los|las|un|una|unos|unas|le|les|une|des)(?![\\p{L}'’])|l['’])";
+  return new RegExp(`^${one}(?:\\s*/\\s*${one})*`, "iu");
+})();
+
+/** 모델이 관사를 여러 개 준 것 정리 (le/un → le, l'/un/le → l'). 남녀 모두 쓰는 el/la는 그대로. 관사가 아니면 빈 문자열 */
+function cleanArticle(given: string): string {
+  const article = given.match(LEADING_ARTICLES)?.[0] ?? "";
   if (!article.includes("/")) return article;
   const all = article.split("/").map((a) => a.trim()).filter(Boolean);
   const elided = all.find((a) => /['’]$/.test(a));
@@ -80,5 +87,6 @@ export function cleanGrammar(v: unknown): Grammar {
   }
   if (out.gender && !["m", "f", "n"].includes(out.gender)) delete out.gender;
   if (out.article) out.article = cleanArticle(out.article);
+  if (!out.article) delete out.article;
   return out;
 }

@@ -12,7 +12,7 @@ import { define } from "../_shared/define.ts";
 import { meteredClaude } from "../_shared/llm.ts";
 import { generateSentences } from "../_shared/quiz_items.ts";
 import { UUID_RE } from "../_shared/db.ts";
-import { withArticle } from "../_shared/text.ts";
+import { definiteArticle, withArticle } from "../_shared/text.ts";
 import { json } from "../_shared/http.ts";
 import { userEndpoint } from "../_shared/user_endpoint.ts";
 import { loadLearner } from "../_shared/learner.ts";
@@ -116,6 +116,9 @@ async function fillDetails(
     claude,
     s.meaning,
   );
+  // 저장(confirm)과 같은 정관사 규칙 (una mesa → la mesa, la agua → el agua)
+  const g = details.grammar;
+  if (g?.article) g.article = definiteArticle(lang, g.article, expression);
   const patch = {
     pos: details.pos,
     cefr_level: details.cefr,

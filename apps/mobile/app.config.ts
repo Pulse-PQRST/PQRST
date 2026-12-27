@@ -7,6 +7,10 @@ const variant = process.env.APP_VARIANT?.trim() || 'dev';
 const isProd = variant === 'production';
 const bundleId = isProd ? 'com.pqrst.app' : `com.pqrst.app.${variant}`;
 
+// 앱 문구는 한국어뿐이라 iOS가 넣는 문구(복사·붙여넣기 메뉴, 사진 선택창, 지우기 버튼)도 한국어로. 없으면 영어로 나온다
+//   공유 확장도 같은 값 (targets/share/target.config.js). 다른 언어를 더하면 여기에도 더한다
+const KOREAN = { CFBundleDevelopmentRegion: 'ko', CFBundleLocalizations: ['ko'] };
+
 export default ({ config }: ConfigContext): ExpoConfig => ({
   ...config,
   // 홈 화면 이름은 모두 PQRST — 사람마다 달라야 하는 건 번들 ID·App Group뿐. 버전 줄(설정 맨 아래)에 variant가 보임
@@ -25,7 +29,7 @@ export default ({ config }: ConfigContext): ExpoConfig => ({
     icon: './assets/images/icon.png',
     supportsTablet: false,
     // 신고가 필요한 암호화는 안 씀(HTTPS만) — TestFlight에 올릴 때마다 묻는 암호화 질문을 생략. 자체 암호화를 넣으면 다시 확인
-    infoPlist: { ITSAppUsesNonExemptEncryption: false },
+    infoPlist: { ITSAppUsesNonExemptEncryption: false, ...KOREAN },
     // 공유 확장(F1)과 capture token을 나눠 쓰는 곳
     entitlements: { 'com.apple.security.application-groups': [`group.${bundleId}`] },
   },

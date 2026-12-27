@@ -12,5 +12,7 @@ module.exports = (config) => ({
   ios: {
     deploymentTarget: '16.0',
     activationRules: [{ type: 'text' }, { type: 'url' }, { type: 'image', maxCount: 1 }],
+    // iOS가 넣는 문구(복사·붙여넣기 메뉴)를 한국어로 — app.config.ts와 같게
+    infoPlist: { CFBundleDevelopmentRegion: 'ko', CFBundleLocalizations: ['ko'] },
   },
 });
