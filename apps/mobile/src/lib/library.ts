@@ -8,7 +8,7 @@ import { libraryChanged } from './library-changes';
 import { sweepPhotos } from './purged-photos';
 import { supabase } from './supabase';
 import type { Tag } from './tags';
-import { type ContextForm, dots, searchHit } from './text-match';
+import { type ContextForm, dots, searchRank } from './text-match';
 import { UserError } from './user-error';
 
 interface CardRow {
@@ -168,19 +168,28 @@ export function sortLibrary(list: LibraryExpression[], key: SortKey): LibraryExp
   }
 }
 
-/** 표현(읽는 법 포함)·뜻·문맥 모두 검색, 표현이 맞는 것이 맨 위 */
+/** 표현(읽는 법 포함)·뜻·문맥 모두 검색. 표현, 뜻, 문맥 순서로 놓고, 그 안에서는 검색어와 똑같은 것이 위 */
 export function searchLibrary(list: LibraryExpression[], query: string): LibraryExpression[] {
   if (!query.trim()) return list;
-  const hit = (x: string | null) => searchHit(x, query);
+  /** 여러 글 가운데 가장 잘 맞는 정도 (0~2). 하나도 안 맞으면 3 */
+  const best = (xs: (string | null)[]) => Math.min(3, ...xs.map((x) => searchRank(x, query) ?? 3));
   const score = (e: LibraryExpression) => {
-    if (hit(e.text) || hit(e.base_form) || e.senses.some((s) => hit(s.reading))) return 0;
-    if (e.senses.some((s) => hit(s.meaning))) return 1;
-    if (e.contexts.some((c) => hit(c.sentence))) return 2;
-    return 3;
+    const tiers = [
+      [e.text, e.base_form, ...e.senses.map((s) => s.reading)],
+      e.senses.map((s) => s.meaning),
+      e.contexts.map((c) => c.sentence),
+    ];
+    for (const [i, xs] of tiers.entries()) {
+      const b = best(xs);
+      if (b < 3) return i * 3 + b;
+    }
+    return null;
   };
   return list
-    .map((e) => ({ e, s: score(e) }))
-    .filter((x) => x.s < 3)
+    .flatMap((e) => {
+      const s = score(e);
+      return s === null ? [] : [{ e, s }];
+    })
     .sort((a, b) => a.s - b.s)
     .map((x) => x.e);
 }

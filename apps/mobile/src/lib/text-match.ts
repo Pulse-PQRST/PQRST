@@ -34,12 +34,19 @@ const searchKey = (x: string) =>
     .replace(/[\s\-‐‑–.,!?…~"“”()。、，！？・「」]+/g, ' ')
     .trim();
 
-/** 검색어가 들어 있는지. 붙여 쓴 검색어는 맨 앞부터 맞을 때만 (e-mail의 email, nǐ hǎo의 nihao) */
-export function searchHit(text: string | null | undefined, query: string): boolean {
+/**
+ * 검색어가 얼마나 잘 맞는지: 0 똑같다, 1 그 말로 시작한다, 2 안에 들어 있다, null 없다
+ *   붙여 쓴 검색어는 맨 앞부터 맞을 때만 (e-mail의 email, nǐ hǎo의 nihao)
+ */
+export function searchRank(text: string | null | undefined, query: string): 0 | 1 | 2 | null {
   const s = searchKey(text ?? '');
   const q = searchKey(query);
-  if (!q) return false;
-  return s.includes(q) || s.replaceAll(' ', '').startsWith(q.replaceAll(' ', ''));
+  if (!q) return null;
+  const joined = s.replaceAll(' ', '');
+  const joinedQ = q.replaceAll(' ', '');
+  if (joined === joinedQ) return 0;
+  if (joined.startsWith(joinedQ)) return 1;
+  return s.includes(q) ? 2 : null;
 }
 
 /** 직접 입력한 표현이 나온 문장 하나. AI가 고른 문장(번역이 있다)을 먼저 보고, 없으면 원문에서. 낱말로 나온 문장이 먼저다 */

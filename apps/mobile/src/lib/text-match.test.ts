@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
 
-import { answerWithReading, dots, findExpression, formIn, joinTranslations, keepKatakana, keepTogether, searchHit, sentenceWith, shownForm, shownReading } from './text-match.ts';
+import { answerWithReading, dots, findExpression, formIn, joinTranslations, keepKatakana, keepTogether, searchRank, sentenceWith, shownForm, shownReading } from './text-match.ts';
 
 test('sentenceWith: one sentence, the picked context first, a whole word before a part', () => {
   const raw = 'I ate at a great place. We eat late. Never give up. Give up now.';
@@ -89,7 +89,16 @@ test('answerWithReading: 활용한 정답은 한자 줄기가 같을 때만 읽�
   assert.equal(show('eau', 'eau', null), 'eau');
 });
 
-test('searchHit: accents, hyphens and spacing typed another way still find the expression', () => {
+test('searchRank: the same word first, then a word that starts with it, then the rest', () => {
+  assert.equal(searchRank('so', 'So'), 0);
+  assert.equal(searchRank('e-mail', 'email'), 0);
+  assert.equal(searchRank('solve', 'so'), 1);
+  assert.equal(searchRank('give someone a heads up', 'so'), 2);
+  assert.equal(searchRank('up', 'so'), null);
+});
+
+test('searchRank: accents, hyphens and spacing typed another way still find the expression', () => {
+  const searchHit = (text: string | null, query: string) => searchRank(text, query) !== null;
   assert.equal(searchHit('faire demi-tour', 'demi tour'), true);
   assert.equal(searchHit('éclater', 'eclater'), true);
   assert.equal(searchHit('eclater', 'Éclater'), true);
