@@ -8,7 +8,8 @@ import { t } from '@/i18n';
 import { shortDate, sourceLabel } from '@/lib/library';
 import { type ConfirmItem, fetchContexts } from '@/lib/review';
 
-export function DuplicateDialog({ items, onOk }: { items: ConfirmItem[]; onOk: () => void }) {
+/** onBack: Android 뒤로 버튼. 없으면 [확인]과 같다 */
+export function DuplicateDialog({ items, onOk, onBack = onOk }: { items: ConfirmItem[]; onOk: () => void; onBack?: () => void }) {
   const c = useColors();
   const dup = items.filter((i) => i.outcome !== 'new');
   const resaved = dup.some((i) => i.outcome === 'resaved');
@@ -24,7 +25,7 @@ export function DuplicateDialog({ items, onOk }: { items: ConfirmItem[]; onOk: (
   }, [open, firstId]);
 
   return (
-    <Dialog visible>
+    <Dialog visible onClose={onBack}>
       <T v="heading">{resaved ? t.capture.duplicate.resaved : t.capture.duplicate.newSense}</T>
       <View style={{ gap: 4 }}>
         {dup.map((i) => (

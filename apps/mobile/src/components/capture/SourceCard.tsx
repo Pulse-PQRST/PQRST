@@ -1,15 +1,16 @@
 // 검토 상세의 원문 카드 — 텍스트(내가 공유한 글이라 밑줄, 고른 표현에는 형광) 또는 스크린샷 + 문장 번역 + '출처 · 시간'
 //   스크린샷은 누르면 전체 화면 확대, 상세 화면이 허락하면(RecropCtx) '인식 영역 다시 지정' 링크
 import { Image } from 'expo-image';
-import { createContext, useContext, useEffect, useState } from 'react';
+import { createContext, useCallback, useContext, useEffect, useState } from 'react';
 import { ActivityIndicator, Pressable, StyleSheet, View } from 'react-native';
 
 import { ZoomViewer } from '@/components/ImageTools';
 import { Marked } from '@/components/Marked';
-import { Card, T, useColors } from '@/components/ui';
+import { Button, Card, T, useColors } from '@/components/ui';
 import { t } from '@/i18n';
 import { sourceLabel } from '@/lib/library';
 import { type Capture, imageUrl, relativeTime } from '@/lib/review';
+import { useReconnected } from '@/lib/use-connection';
 
 /** 원문 카드의 '인식 영역 다시 지정' — 상세 화면이 정한 동작 (검토가 끝나지 않은 스크린샷일 때만) */
 export const RecropCtx = createContext<((uri: string) => void) | null>(null);
@@ -24,9 +25,26 @@ export function SourceCard({ capture, highlight }: { capture: Capture; highlight
   const translations = [
     ...new Set(capture.candidates.map((x) => x.context_translation).filter((x): x is string => !!x)),
   ];
+  // 주소는 10분 동안만 열린다 → 자르기를 열 때 새로 받고, 못 받으면 [다시 시도]
+  const [failed, setFailed] = useState(false);
+  const path = capture.image_path;
+  const load = useCallback(async () => {
+    if (!path) return null;
+    const url = await imageUrl(path);
+    setUri(url);
+    setFailed(!url);
+    return url;
+  }, [path]);
   useEffect(() => {
-    if (capture.image_path) imageUrl(capture.image_path).then(setUri);
-  }, [capture.image_path]);
+    (async () => {
+      await load();
+    })();
+  }, [load]);
+  useReconnected(() => failed && load());
+  const recrop = async () => {
+    const url = await load();
+    if (url) openCrop?.(url);
+  };
   const source = capture.source_app && capture.source !== 'share_text' ? capture.source_app : sourceLabel(capture.source);
   return (
     <View style={{ gap: 8 }}>
@@ -35,8 +53,13 @@ export function SourceCard({ capture, highlight }: { capture: Capture; highlight
           uri ? (
             // 누르면 전체 화면 + 두 손가락 확대
             <Pressable onPress={() => setZoom(true)} accessibilityRole="imagebutton" accessibilityLabel={t.capture.source.zoom}>
-              <Image source={{ uri }} style={styles.image} contentFit="contain" />
+              <Image source={{ uri }} style={styles.image} contentFit="contain" onError={() => { setUri(null); setFailed(true); }} />
             </Pressable>
+          ) : failed ? (
+            <View style={{ gap: 8 }}>
+              <T v="sub">{t.errors.loadFailed}</T>
+              <Button title={t.common.retry} kind="secondary" onPress={() => { setFailed(false); load(); }} />
+            </View>
           ) : (
             <ActivityIndicator />
           )
@@ -63,7 +86,7 @@ export function SourceCard({ capture, highlight }: { capture: Capture; highlight
           {source} · {relativeTime(capture.created_at)}
         </T>
         {uri && openCrop && (
-          <Pressable onPress={() => openCrop(uri)} accessibilityRole="button" hitSlop={10}>
+          <Pressable onPress={recrop} accessibilityRole="button" hitSlop={10}>
             <T v="meta" style={{ color: c.text, textDecorationLine: 'underline' }}>
               {t.capture.source.recrop}
             </T>

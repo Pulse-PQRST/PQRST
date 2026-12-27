@@ -45,7 +45,7 @@ export function AlreadySaved({ capture, top, onClose }: { capture: Capture; top:
     return (
       <Page top={top}>
         <SourceCard capture={capture} />
-        <DuplicateDialog items={items} onOk={() => onClose({ reviewed: true })} />
+        <DuplicateDialog items={items} onOk={() => onClose({ reviewed: true })} onBack={() => onClose()} />
       </Page>
     );
   return (

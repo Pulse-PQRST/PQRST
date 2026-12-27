@@ -87,6 +87,15 @@ export default function Home() {
   }, [refreshProfile, refreshInbox, prefs.quizSize, profile.target_lang]);
   useReconnected(load);
 
+  // 분석이 끝나면 새로 불러온다. 자동 저장된 것이 숫자와 최근 저장에 바로 나온다
+  const analyzing = useRef<string[]>([]);
+  useEffect(() => {
+    const now = captures.filter((x) => inboxState(x) === 'analyzing').map((x) => x.id);
+    const finished = analyzing.current.some((id) => !now.includes(id));
+    analyzing.current = now;
+    if (finished) load();
+  }, [captures, load]);
+
   // 온보딩을 마치고 탭으로 바뀐 직후엔 홈이 포커스 이벤트를 못 받음 → 마운트 때 아직 안 불렀으면 한 번 더
   const loadedOnce = useRef(false);
   const loadOnFocus = useCallback(() => {
@@ -112,8 +121,8 @@ export default function Home() {
   }, []);
 
   const studiedToday = profile.last_study_date === localDate();
-  // 저장한 표현이 하나도 없는 처음 쓰는 사람 — '오늘은 쉬어요' 대신 저장부터 안내
-  const firstTime = recent !== null && recent.length === 0 && !studiedToday;
+  // 이 언어에 저장한 표현이 하나도 없음 — '오늘은 쉬어요' 대신 저장부터 안내
+  const firstTime = recent !== null && recent.length === 0;
   // 고를 표현이 남은 지금 언어 캡처 (분석 실패·자동 저장 확인은 빼고 '고르기'만) — 오늘 퀴즈도 지금 언어만이라
   const toPick = captures.filter((x) => x.lang === profile.target_lang && inboxState(x) === 'pending').length;
 
@@ -203,7 +212,7 @@ export default function Home() {
                   {(quiz.goal_met ?? studiedToday) ? t.home.quiz.doneTitle : t.home.quiz.restTitle}
                 </T>
                 <T v="text" style={{ color: c.sub }}>
-                  {t.home.quiz.emptyCaption}
+                  {quiz.extra ? t.home.quiz.emptyCaption : t.home.quiz.noExtraCaption}
                 </T>
               </>
             )}
@@ -211,13 +220,13 @@ export default function Home() {
           <View style={{ gap: 8, marginTop: 16 }}>
             {quiz === null && failed.quiz ? (
               <Button title={t.common.retry} onPress={load} />
-            ) : quiz && !quiz.remaining && recent !== null && recent.length > 0 ? (
+            ) : quiz && !quiz.remaining && quiz.extra && recent !== null && recent.length > 0 ? (
               // 오늘 남은 문제가 없어도 더 풀 수 있게 (Anki 맞춤 공부처럼)
               <Button
                 title={t.home.quiz.extra}
                 onPress={() => router.push({ pathname: '/quiz', params: { mode: 'extra' } })}
               />
-            ) : firstTime && quiz && !quiz.remaining ? (
+            ) : recent !== null && quiz && !quiz.remaining ? (
               <Button title={t.decks.open} onPress={() => router.push('/decks')} />
             ) : (
               <Button title={quiz?.done ? t.home.quiz.resume : t.home.quiz.start} disabled={!quiz?.remaining} onPress={startQuiz} />

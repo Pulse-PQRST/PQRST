@@ -5,6 +5,7 @@ import { createContext, type ReactNode, useCallback, useContext, useEffect, useS
 
 import { t } from '@/i18n';
 
+import { isNetworkError } from './connection';
 import { errorMessage } from './errors';
 import { DAILY_MAX, DAILY_MIN, DEFAULT_QUIET } from './notify-plan';
 import { keepReady } from './profile-state';
@@ -100,9 +101,15 @@ export function ProfileProvider({ userId, children }: { userId: string; children
       Promise.all([
         supabase.from('profiles').select(COLUMNS).eq('id', userId).maybeSingle(),
         supabase.from('user_languages').select(LANG_COLUMNS).order('position').order('created_at'),
-      ]).then(([p, l]) => {
+      ]).then(async ([p, l]) => {
         const failed = p.error ?? l.error;
         if (failed) return setState((s) => keepReady(s, { status: 'error', message: errorMessage(failed, t.errors.offline) }));
+        if (!p.data) {
+          // 다른 기기에서 계정을 지웠다 → 이 기기도 로그아웃해 첫 화면으로
+          const { data, error } = await supabase.auth.getUser();
+          if (isNetworkError(error)) return setState((s) => keepReady(s, { status: 'error', message: t.errors.offline }));
+          if (!data.user) return void (await supabase.auth.signOut({ scope: 'local' }));
+        }
         if (!p.data) return setState({ status: 'error', message: 'profiles 행이 없어요 (가입 트리거 확인).' }); // i18n-ignore 개발자용
         const profile = p.data as Profile;
         setState({

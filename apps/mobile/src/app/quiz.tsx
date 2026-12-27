@@ -6,7 +6,7 @@
 //   문제·결과 화면은 src/components/quiz/
 import { router, useLocalSearchParams } from 'expo-router';
 import { useCallback, useEffect, useRef, useState } from 'react';
-import { ActivityIndicator, StyleSheet, View } from 'react-native';
+import { ActivityIndicator, AppState, StyleSheet, View } from 'react-native';
 
 import { Button, Center, ErrorText, ProgressBar, T, TopBar, useColors } from '@/components/ui';
 import { t } from '@/i18n';
@@ -17,6 +17,7 @@ import { errorMessage } from '@/lib/errors';
 import { usePrefs } from '@/lib/prefs';
 import { useProfile } from '@/lib/profile';
 import { completeSession, fetchExtraQuiz, fetchReps, fetchTodayQuiz, localDate, type QuizItem, type SessionSummary, startSession, subscribeGraded } from '@/lib/quiz';
+import { isStaleSession } from '@/lib/streak';
 import { useReconnected } from '@/lib/use-connection';
 
 import { QuestionView } from '@/components/quiz/Questions';
@@ -33,19 +34,20 @@ type Phase =
   | { kind: 'done'; outcomes: Outcome[]; summary: SessionSummary | null; unsaved: boolean };
 
 type Prepared =
-  | { kind: 'ready'; items: QuizItem[]; reps: Record<string, number>; sessionId: string }
+  | { kind: 'ready'; mode: Mode; items: QuizItem[]; reps: Record<string, number>; sessionId: string }
   | { kind: 'empty' }
   | { kind: 'error'; message: string };
 
-async function prepare(size: number, mode: Mode): Promise<Prepared> {
+/** orExtra: 알림으로 왔을 때. 오늘 목표를 다 채웠으면 추가 학습을 연다 */
+async function prepare(size: number, mode: Mode, orExtra = false): Promise<Prepared> {
   try {
     const items = await (mode === 'extra' ? fetchExtraQuiz(size) : fetchTodayQuiz(size));
-    if (!items.length) return { kind: 'empty' };
+    if (!items.length) return orExtra && mode === 'today' ? prepare(size, 'extra') : { kind: 'empty' };
     const [sessionId, reps] = await Promise.all([
       startSession(mode),
       fetchReps(items.map((i) => i.card_id)).catch(() => ({})),
     ]);
-    return { kind: 'ready', items, reps, sessionId };
+    return { kind: 'ready', mode, items, reps, sessionId };
   } catch (e) {
     return { kind: 'error', message: errorMessage(e) };
   }
@@ -55,7 +57,7 @@ export default function Quiz() {
   const c = useColors();
   const { prefs } = usePrefs();
   const { profile, refresh: refreshProfile } = useProfile();
-  const params = useLocalSearchParams<{ mode?: string }>();
+  const params = useLocalSearchParams<{ mode?: string; from?: string }>();
   const [mode, setMode] = useState<Mode>(params.mode === 'extra' ? 'extra' : 'today');
   const [phase, setPhase] = useState<Phase>({ kind: 'loading' });
   const [queue, setQueue] = useState<Slot[]>([]);
@@ -66,29 +68,32 @@ export default function Quiz() {
   const [locked, setLocked] = useState(false);
   /** 이미 넘어간 칸. 같은 문제에서 두 번 넘어가지 않게 */
   const passed = useRef(-1);
+  const startedAt = useRef(new Date());
 
   const apply = useCallback((p: Prepared) => {
     if (p.kind !== 'ready') return setPhase(p);
+    startedAt.current = new Date();
     setSessionId(p.sessionId);
+    setMode(p.mode);
     setReps(p.reps);
     setQueue(toSlots(p.items));
     setPhase({ kind: 'running' });
   }, []);
 
   // 처음 한 번 (mode·출제량이 바뀌어도 진행 중인 세트를 다시 받지 않음 — 다음 세트는 again)
-  const [initial] = useState(() => ({ size: prefs.quizSize, mode }));
+  const [initial] = useState(() => ({ size: prefs.quizSize, mode, orExtra: params.from === 'notification' }));
   useEffect(() => {
-    prepare(initial.size, initial.mode).then(apply);
+    prepare(initial.size, initial.mode, initial.orExtra).then(apply);
   }, [initial, apply]);
 
-  const again = (next: Mode) => {
+  const again = (next: Mode, orExtra = false) => {
     outcomes.current = [];
     passed.current = -1;
     setLocked(false);
     setIndex(0);
     setMode(next);
     setPhase({ kind: 'loading' });
-    prepare(prefs.quizSize, next).then(apply);
+    prepare(prefs.quizSize, next, orExtra).then(apply);
   };
 
   const broken = phase.kind === 'error';
@@ -96,8 +101,23 @@ export default function Quiz() {
   // 알림을 누르면: 끝난 화면에서는 오늘 덱을 새로 받는다. 저장하지 못한 결과는 그대로 둔다
   const over = phase.kind === 'empty' || phase.kind === 'error' || (phase.kind === 'done' && !phase.unsaved);
   useQuizOpen(() => {
-    if (over) again('today');
+    if (over) again('today', true);
   });
+
+  // 퀴즈를 켜 둔 채 이틀 넘게 지나 돌아오면 남은 문제는 오늘 기록으로 잇는다. 어제 것은 어제 기록으로 둔다
+  const solving = phase.kind === 'running';
+  useEffect(() => {
+    if (!solving) return;
+    const sub = AppState.addEventListener('change', (s) => {
+      if (s !== 'active' || !isStaleSession(startedAt.current)) return;
+      const before = startedAt.current;
+      startedAt.current = new Date();
+      startSession(mode)
+        .then(setSessionId)
+        .catch(() => (startedAt.current = before)); // 다음에 돌아올 때 다시
+    });
+    return () => sub.remove();
+  }, [solving, mode]);
 
   // 목표는 채점하는 순간 채워진다. 마지막 문제를 풀고 바로 앱을 내려도 오늘 알림이 취소되게 프로필을 새로 부른다
   const mayMeet = profile.last_study_date !== localDate() && (mode === 'extra' || index + 1 >= queue.length);

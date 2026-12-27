@@ -1,7 +1,7 @@
-// 기본 덱 추가 — 지금 학습 언어. 온보딩처럼 난이도와 주제를 뱃지로 고르고 버튼 하나로 추가한다
+// 기본 덱 추가 — 저장 목록에서 고른 언어(?lang), 없으면 지금 학습 언어. 온보딩처럼 난이도와 주제를 뱃지로 고르고 버튼 하나로 추가한다
 //   아직 없는 표현만 한 번에 30개까지. 추가하면 저장 목록에 들어가고 퀴즈가 생긴다
 //   들어오는 곳: 홈(저장한 표현이 없을 때) '기본 덱으로 시작하기', 저장 목록 오른쪽 위 '기본 덱'
-import { router } from 'expo-router';
+import { router, useLocalSearchParams } from 'expo-router';
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { StyleSheet, View } from 'react-native';
 
@@ -14,7 +14,8 @@ import { useReconnected } from '@/lib/use-connection';
 
 export default function Decks() {
   const { profile, languages } = useProfile();
-  const lang = profile.target_lang ?? 'en';
+  const params = useLocalSearchParams<{ lang?: string }>();
+  const lang = params.lang ?? profile.target_lang ?? 'en';
   const mine = languages.find((l) => l.lang === lang)?.level ?? 'A1';
   const toast = useToast();
   // 덱은 B2까지 있다. C1·C2로 올라간 사람은 가장 높은 덱부터

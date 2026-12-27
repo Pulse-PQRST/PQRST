@@ -136,12 +136,13 @@ export function CropScreen({
   const [box, setBox] = useState<{ w: number; h: number } | null>(null);
   // 원본 픽셀 크기 — 자르기(ImageManipulator.crop)와 같은 기준. expo-image onLoad 크기는 Android에서 줄인 크기일 수 있어서 안 씀
   const [img, setImg] = useState<{ w: number; h: number } | null>(null);
+  const [failed, setFailed] = useState(false);
   useEffect(() => {
     let alive = true;
     ImageManipulator.manipulate(uri)
       .renderAsync()
       .then((r) => alive && setImg({ w: r.width, h: r.height }))
-      .catch(() => {});
+      .catch(() => alive && setFailed(true));
     return () => {
       alive = false;
     };
@@ -189,7 +190,7 @@ export function CropScreen({
         <View style={styles.cropBar}>
           <Text style={styles.cropTitle}>{t.capture.image.cropTitle}</Text>
           <Text lineBreakStrategyIOS="hangul-word" style={styles.cropHint}>
-            {t.capture.image.cropHint}
+            {failed ? t.errors.loadFailed : t.capture.image.cropHint}
           </Text>
         </View>
         <View style={{ flex: 1 }} onLayout={(e) => setBox({ w: e.nativeEvent.layout.width, h: e.nativeEvent.layout.height })}>
