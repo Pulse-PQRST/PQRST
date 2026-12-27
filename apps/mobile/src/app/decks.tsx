@@ -14,6 +14,9 @@ import { useProfile } from '@/lib/profile';
 import { languageOf, LEVELS } from '@/lib/languages';
 import { useReconnected } from '@/lib/use-connection';
 
+/** 이 레벨의 덱에서 이미 가진 표현 수 */
+const owned = (decks: TopicDeck[]) => decks.reduce((n, d) => n + d.have, 0);
+
 export default function Decks() {
   const { profile, languages } = useProfile();
   const params = useLocalSearchParams<{ lang?: string }>();
@@ -29,6 +32,9 @@ export default function Decks() {
 
   // 레벨을 빨리 바꾸면 먼저 부른 응답이 늦게 올 수 있다 → 마지막에 부른 것만 쓴다
   const latest = useRef(0);
+  /** 추가했는데 응답을 못 받은 레벨과 그전에 가지고 있던 수 */
+  const unsure = useRef<{ key: string; before: number } | null>(null);
+
   const load = useCallback(() => {
     const n = ++latest.current;
     return fetchTopicDecks(lang, level)
@@ -54,6 +60,7 @@ export default function Decks() {
       }
       return;
     }
+    unsure.current = null; // 돌아오면 목록을 새로 받아 가진 수가 맞다
     setDecks(null);
     setError(null);
     setLevel(code);
@@ -71,12 +78,41 @@ export default function Decks() {
     ? allAdded ? t.decks.pickedAllAdded : t.decks.picked
     : allAdded ? t.decks.noneAllAdded : t.decks.none;
 
+  /** 응답을 못 받은 추가가 서버에는 들어갔는지. 들어갔으면 알리고 true */
+  const landed = async (before: number) => {
+    const now = await fetchTopicDecks(lang, level);
+    setDecks(now);
+    const added = owned(now) - before;
+    if (added <= 0) return false;
+    toast.show(t.decks.addedToast(added));
+    resyncNotifications();
+    return true;
+  };
+
   const add = async () => {
+    if (!decks) return;
     setAdding(true);
     setError(null);
+    const key = `${lang} ${level}`;
+    const lost = unsure.current?.key === key ? unsure.current.before : null;
     try {
-      toast.show(t.decks.addedToast(await addDeck(lang, level, topics, true)));
-      resyncNotifications();
+      // 앞의 추가가 됐는지 모르면 먼저 확인한다. 그냥 다시 부르면 다음 30개가 더 들어간다
+      if (lost !== null && (await landed(lost))) {
+        unsure.current = null;
+        return;
+      }
+      const before = lost ?? owned(decks);
+      try {
+        const n = await addDeck(lang, level, topics, true);
+        unsure.current = null;
+        toast.show(t.decks.addedToast(n));
+        resyncNotifications();
+      } catch (e) {
+        unsure.current = { key, before };
+        if (!(await landed(before).catch(() => false))) throw e;
+        unsure.current = null;
+        return;
+      }
       await load();
     } catch (e) {
       setError(errorMessage(e));

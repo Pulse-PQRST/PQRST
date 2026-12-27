@@ -89,8 +89,8 @@ export function Result({
               />
             </>
           )}
-          {!onSaveAgain && next && <Button title={next === 'today' ? t.quiz.result.again : t.quiz.result.extra} onPress={() => onAgain(next)} />}
-          <Button title={t.quiz.result.home} kind={onSaveAgain || next ? 'secondary' : 'primary'} onPress={() => router.back()} />
+          {!onSaveAgain && next && <Button title={next === 'today' ? t.quiz.result.again : t.quiz.result.extra} settle onPress={() => onAgain(next)} />}
+          <Button title={t.quiz.result.home} settle kind={onSaveAgain || next ? 'secondary' : 'primary'} onPress={() => router.back()} />
         </>
       }
     >

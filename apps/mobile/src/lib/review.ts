@@ -3,6 +3,7 @@ import { t } from '@/i18n';
 
 import { isNetworkError } from './connection';
 import type { Grammar } from './grammar';
+import { serverNow } from './server-clock';
 import { supabase } from './supabase';
 
 /** candidates.senses 한 칸 — 난이도·문법·읽기·팁은 뜻 단위 */
@@ -64,7 +65,7 @@ export type InboxState =
 
 const STUCK_MS = 2 * 60 * 1000;
 
-export function inboxState(c: Capture, now = Date.now()): InboxState {
+export function inboxState(c: Capture, now = serverNow()): InboxState {
   if (c.reviewed_at || c.dismissed_at) return 'done';
   if (c.status === 'analyzing')
     return now - new Date(c.analysis_started_at ?? c.created_at).getTime() > STUCK_MS ? 'stuck' : 'analyzing';

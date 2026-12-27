@@ -25,7 +25,7 @@ import { useClose, useScreenBack } from '@/lib/back';
 import { errorMessage } from '@/lib/errors';
 import { logEvent } from '@/lib/events';
 import { genderLabel } from '@/lib/grammar';
-import { editedSense, type SenseEdit, sensePatch } from '@/lib/sense-edit';
+import { editedSense, repeatedMeaning, type SenseEdit, sensePatch } from '@/lib/sense-edit';
 import { saveSenses } from '@/lib/sense-save';
 import { useReconnected } from '@/lib/use-connection';
 import { clearDraftSenses, type DraftSense, getDraftSenses, removeDraftSense } from '@/lib/sense-draft';
@@ -80,9 +80,15 @@ export default function EditExpression() {
     return patch ? [{ id: s.id, patch }] : [];
   });
   const dirty = changed.length > 0 || deleted.length > 0 || added.length > 0;
-  const invalid = kept.some((s) => !editedSense(s, edits[s.id]).meaning.trim()) || kept.length + added.length === 0;
+  /** 고친 뜻이 이 표현의 다른 뜻과 같으면 그 뜻 */
+  const repeated = repeatedMeaning(
+    kept.map((s) => ({ meaning: editedSense(s, edits[s.id]).meaning, changed: changed.some((x) => x.id === s.id && x.patch.meaning !== undefined) })),
+    added.map((n) => n.meaning),
+  );
+  const invalid = repeated !== null || kept.some((s) => !editedSense(s, edits[s.id]).meaning.trim()) || kept.length + added.length === 0;
 
   const cancel = async () => {
+    if (saving) return; // 이미 보낸 것은 버릴 수 없다. 끝나면 스스로 닫힌다
     if (dirty) {
       const discard = await ask(t.expression.edit.discardTitle, t.expression.edit.discardMessage, t.expression.edit.discard, {
         destructive: true,
@@ -134,7 +140,7 @@ export default function EditExpression() {
     <TopBar
       inModal
       title={t.common.edit}
-      left={{ label: t.common.cancel, onPress: cancel }}
+      left={{ label: t.common.cancel, onPress: cancel, disabled: saving }}
       right={{ label: saving ? t.expression.edit.saving : t.common.save, bold: true, onPress: save, disabled: saving || invalid || !dirty }}
     />
   );
@@ -159,6 +165,7 @@ export default function EditExpression() {
   return (
     <Page top={top}>
       {error && <ErrorText>{error}</ErrorText>}
+      {repeated !== null && <ErrorText>{t.expression.addSense.exists(repeated)}</ErrorText>}
       <Field label={t.expression.edit.baseForm} locked>
         <Input value={data.base_form ?? data.text} editable={false} />
       </Field>

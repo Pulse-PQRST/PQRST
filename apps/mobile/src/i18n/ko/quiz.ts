@@ -51,6 +51,8 @@ export const quiz = {
     placeholder: '빈칸에 들어갈 표현',
     dontKnow: '모르겠어요',
     nextQuestion: '다음',
+    /** 답을 보내다 끊긴 뒤 고쳐 냈는데 앞의 답이 이미 채점돼 있을 때. 입력칸도 앞의 답으로 바뀐다 */
+    gradedFirst: '먼저 보낸 답으로 채점했어요.',
     correctAnswer: (answer: string) => `정답: ${answer}`,
     /** 철자가 조금 틀렸지만 정답으로 친 경우 */
     spelling: (note: string) => `올바른 표기: ${note}`,

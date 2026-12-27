@@ -7,6 +7,7 @@ import { genderLabel, type Grammar } from './grammar';
 import { SenseExistsError } from './sense-save';
 import { supabase } from './supabase';
 import type { Tag } from './tags';
+import { fold } from './text-match';
 
 interface CardRow {
   due: string;
@@ -146,12 +147,12 @@ export function sortLibrary(list: LibraryExpression[], key: SortKey): LibraryExp
 
 /** 표현·뜻·문맥 모두 검색, 표현이 맞는 것이 맨 위 */
 export function searchLibrary(list: LibraryExpression[], query: string): LibraryExpression[] {
-  const q = query.trim().toLowerCase();
+  const q = fold(query.trim());
   if (!q) return list;
   const score = (e: LibraryExpression) => {
-    if (e.text.toLowerCase().includes(q) || (e.base_form ?? '').toLowerCase().includes(q)) return 0;
-    if (e.senses.some((s) => s.meaning.toLowerCase().includes(q))) return 1;
-    if (e.contexts.some((c) => (c.sentence ?? '').toLowerCase().includes(q))) return 2;
+    if (fold(e.text).includes(q) || fold(e.base_form ?? '').includes(q)) return 0;
+    if (e.senses.some((s) => fold(s.meaning).includes(q))) return 1;
+    if (e.contexts.some((c) => fold(c.sentence ?? '').includes(q))) return 2;
     return 3;
   };
   return list

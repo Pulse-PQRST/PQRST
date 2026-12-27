@@ -118,3 +118,32 @@ test('titles, months, figures, companies and era marks do not end a sentence', (
   assert.deepEqual(splitSentences('It ends in Dec. Then we rest.'), ['It ends in Dec.', 'Then we rest.']);
   assert.deepEqual(splitSentences('I need a rep. He said no.'), ['I need a rep.', 'He said no.']);
 });
+
+test('a text wrapped in quotes as a whole is split inside', () => {
+  const text = 'I froze. Then I laughed! It was fine.';
+  const parts = ['I froze.', 'Then I laughed!', 'It was fine.'];
+  assert.deepEqual(splitSentences(stripSharedUrls(`"${text}"\n https://example.com/a#:~:text=I`)), parts);
+  assert.deepEqual(splitSentences(`“${text}”`), parts);
+  assert.deepEqual(splitSentences('「行くよ。早く来て。」'), ['行くよ。', '早く来て。']);
+  // 앞뒤 따옴표가 따로인 글, 한 문장뿐인 글, 긴 글 속 짧은 대사는 그대로
+  assert.deepEqual(splitSentences('"Hi. Yo," he said. "Bye. Now."'), ['"Hi. Yo," he said.', '"Bye. Now."']);
+  assert.deepEqual(splitSentences('“I froze.”'), ['“I froze.”']);
+  assert.deepEqual(splitSentences('He came in.\n“Hi. I am Tom.”'), ['He came in.', '“Hi. I am Tom.”']);
+  // 여러 줄이어도 보내지 못할 만큼 길면 나눈다
+  const long = Array.from({ length: 12 }, () => 'This sentence is thirty chars.').join(' ');
+  assert.equal(splitSentences(`“${long}”\nExcerpt From A Book`).length, 13);
+});
+
+test('lines broken inside Chinese or Japanese are joined without a space', () => {
+  const back = (s: string) => joinSentences(splitSentences(s));
+  assert.equal(back('今日は天\n気がいい'), '今日は天気がいい');
+  assert.equal(back('在图书馆学\n习中文，非常努力。'), '在图书馆学习中文，非常努力。');
+  assert.equal(back('「おはよう。」「元気？」'), '「おはよう。」「元気？」');
+  assert.equal(back('오늘은\n날씨가 좋다'), '오늘은 날씨가 좋다');
+  assert.equal(back('I am\nTom'), 'I am Tom');
+  // 끝이나 앞이 따옴표·말줄임표여도 안쪽 글자로 본다
+  assert.equal(back('他说：“走吧。”\n我就走了。'), '他说：“走吧。”我就走了。');
+  assert.equal(back('那个……\n我不知道。'), '那个……我不知道。');
+  assert.equal(back('我走了。\n“好。”'), '我走了。“好。”');
+  assert.equal(back('“Go on…”\n“I will.”'), '“Go on…” “I will.”');
+});

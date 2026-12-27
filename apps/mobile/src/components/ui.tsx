@@ -31,6 +31,7 @@ import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 import { t } from '@/i18n';
 import { useOffline } from '@/lib/use-connection';
+import { useSettled } from '@/lib/use-settled';
 
 import { type Colors, DARK, inSheet, LIGHT } from './palette';
 
@@ -395,6 +396,7 @@ export function Button({
   kind = 'primary',
   disabled,
   loading,
+  settle,
   style,
 }: {
   title: string;
@@ -403,9 +405,12 @@ export function Button({
   kind?: 'primary' | 'secondary' | 'ghost' | 'danger';
   disabled?: boolean;
   loading?: boolean;
+  /** 다른 버튼이 있던 자리에 나타나는 버튼. 나온 직후의 누름을 무시한다 */
+  settle?: boolean;
   style?: ViewStyle;
 }) {
   const c = useColors();
+  const settled = useSettled();
   // 비활성 primary는 회색 바탕 + hint 글자 (반전 글자는 다크에서 거의 안 보임)
   const bg = kind === 'primary' ? (disabled ? c.disabledBg : c.primary) : kind === 'ghost' ? c.fill : 'transparent';
   const fg = kind === 'primary' ? (disabled ? c.hint : c.onPrimary) : disabled ? c.hint : kind === 'danger' ? c.error : c.text;
@@ -414,7 +419,7 @@ export function Button({
       accessibilityRole="button"
       accessibilityState={{ disabled: !!disabled }}
       disabled={disabled || loading}
-      onPress={onPress}
+      onPress={() => (!settle || settled()) && onPress()}
       style={({ pressed }) => [
         styles.button,
         { backgroundColor: bg },

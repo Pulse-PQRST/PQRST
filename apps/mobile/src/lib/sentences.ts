@@ -127,13 +127,41 @@ function splitLine(line: string, quotes: boolean, max: number): { parts: string[
   return { parts, unclosed: depth() > 0 };
 }
 
+/** 한 문장으로 보내기에 긴 길이 (공유는 300자까지) */
+const LONG = 300;
+
+/** 줄 전체를 감싼 따옴표를 뗀 글. 감싼 것이 아니면 null ("A." said "B."처럼 앞뒤가 따로인 것도) */
+function unwrap(line: string): string | null {
+  const chars = [...line.trim()];
+  const last = chars.length - 1;
+  if (last < 2) return null;
+  const inner = chars.slice(1, -1);
+  if (chars[0] === '"') return chars[last] === '"' && !inner.includes('"') ? inner.join('') : null;
+  const close = ({ '“': '”', '«': '»', '「': '」', '『': '』' } as Record<string, string>)[chars[0]];
+  if (!close || chars[last] !== close) return null;
+  let depth = 0;
+  for (const ch of inner) {
+    if (ch === chars[0]) depth++;
+    else if (ch === close && --depth < 0) return null;
+  }
+  return inner.join('');
+}
+
 export function splitSentences(text: string): string[] {
   const out: string[] = [];
-  for (const line of text.split(/\r?\n+/)) {
+  const lines = text.split(/\r?\n+/);
+  const only = lines.filter((l) => l.trim()).length === 1;
+  for (const line of lines) {
     const max = MAX_SENTENCES - out.length;
     let r = splitLine(line, true, max);
     // 여는 따옴표만 있고 안 닫히면 그 뒤를 통째로 한 문장으로 만들게 되니, 따옴표를 무시하고 다시
     if (r.unclosed) r = splitLine(line, false, max);
+    // 글 전체를 따옴표로 감싸 보내는 앱이 있다 (Android Chrome). 안쪽을 나눈다. 긴 글 속 짧은 대사는 그대로 둔다
+    const inner = r.parts.length === 1 && (only || [...line].length > LONG) ? unwrap(line) : null;
+    if (inner) {
+      const x = splitLine(inner, true, max);
+      if (!x.unclosed && x.parts.length > 1) r = x;
+    }
     out.push(...r.parts);
     if (out.length >= MAX_SENTENCES) return out.slice(0, MAX_SENTENCES);
   }
@@ -157,9 +185,21 @@ export function stripSharedUrls(text: string): string {
   return t;
 }
 
-/** 고른 문장들을 원래 순서로 잇기 — 。！？로 끝나면 띄어쓰기 없이 */
+// 띄어 쓰지 않는 글자: 한자·가나·전각 문장 부호 (한글은 아님)
+const NO_SPACE = /[\u3001-\u30ff\u3400-\u4dbf\u4e00-\u9fff\uf900-\ufaff\uff01-\uff9f]/;
+
+// 중국어와 영어가 같이 쓰는 따옴표·말줄임표. 어느 쪽 글인지는 안쪽 글자로 본다
+const SHARED = '[“”‘’"…—]';
+const TAIL = new RegExp(`${SHARED}+$`);
+const HEAD = new RegExp(`^${SHARED}+`);
+
+/** 고른 문장들을 원래 순서로 잇기 — 일본어·중국어끼리 이어지면(줄이 끊긴 PDF·자막도) 띄어쓰기 없이 */
 export function joinSentences(list: string[]): string {
-  return list.reduce((acc, s, i) => (i === 0 ? s : /[。！？]$/.test(acc) ? acc + s : `${acc} ${s}`), '');
+  const tight = (a: string, b: string) => {
+    const end = a.replace(TAIL, '');
+    return /[。！？]$/.test(end) || (NO_SPACE.test(end.slice(-1)) && NO_SPACE.test(b.replace(HEAD, '').charAt(0)));
+  };
+  return list.reduce((acc, s, i) => (i === 0 ? s : tight(acc, s) ? acc + s : `${acc} ${s}`), '');
 }
 
 /** 1-3을 보여줄지: 2문장 이상이거나 300자 초과 */

@@ -27,7 +27,7 @@ export function AskHost() {
       </FullWindowOverlay>
     );
   return (
-    <Dialog key={req.id} visible onClose={() => req.answer(false)}>
+    <Dialog key={req.id} visible onClose={() => req.answer(null)}>
       <AskContent req={req} />
     </Dialog>
   );

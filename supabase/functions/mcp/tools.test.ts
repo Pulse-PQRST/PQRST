@@ -67,6 +67,7 @@ function fake(opts: { learner?: Learner | null; saved?: SavedExpression[]; match
         return Promise.resolve();
       },
       isOpen: () => Promise.resolve(true),
+      liveSenses: (ids) => Promise.resolve(new Set(ids)),
       autoConfirm: (_u, _c, ids, discard) => {
         calls.autoConfirm.push({ ids, discard });
         return Promise.resolve();

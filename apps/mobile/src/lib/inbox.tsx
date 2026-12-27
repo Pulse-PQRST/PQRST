@@ -29,21 +29,30 @@ export function InboxProvider({ children }: { children: ReactNode }) {
   const [captures, setCaptures] = useState<Capture[]>([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
-  const inFlight = useRef(false);
+  const running = useRef<Promise<void> | null>(null);
+  const again = useRef(false);
 
   const refresh = useCallback(() => {
-    if (inFlight.current) return Promise.resolve();
-    inFlight.current = true;
-    return fetchInbox()
-      .then((list) => {
-        setCaptures(list);
-        setError(null);
-      })
-      .catch((e) => setError(errorMessage(e)))
-      .finally(() => {
-        inFlight.current = false;
-        setLoading(false);
-      });
+    // 받는 중에 또 부르면 끝난 뒤 한 번 더 받는다. 지금 받는 목록은 방금 지우거나 저장한 것보다 앞선 것일 수 있다
+    if (running.current) {
+      again.current = true;
+      return running.current;
+    }
+    const run = async () => {
+      do {
+        again.current = false;
+        await fetchInbox()
+          .then((list) => {
+            setCaptures(list);
+            setError(null);
+          })
+          .catch((e) => setError(errorMessage(e)));
+      } while (again.current);
+      running.current = null;
+      setLoading(false);
+    };
+    running.current = run();
+    return running.current;
   }, []);
 
   useEffect(() => {

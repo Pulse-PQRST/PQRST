@@ -3,6 +3,7 @@ import { createClient } from '@supabase/supabase-js';
 import { AppState } from 'react-native';
 
 import { isOffline, setProbe, subscribeConnection, trackedFetch } from './connection';
+import { timedFetch } from './server-clock';
 
 const url = process.env.EXPO_PUBLIC_SUPABASE_URL;
 const publishableKey = process.env.EXPO_PUBLIC_SUPABASE_PUBLISHABLE_KEY;
@@ -19,7 +20,7 @@ setProbe((signal) => fetch(`${url}/auth/v1/health`, { headers: { apikey: publish
 
 // 새 키(sb_publishable_…)만 쓴다. legacy anon 키 금지
 export const supabase = createClient(url, publishableKey, {
-  global: { fetch: trackedFetch },
+  global: { fetch: timedFetch(trackedFetch) },
   auth: {
     storage: AsyncStorage,
     autoRefreshToken: true,
