@@ -4,6 +4,7 @@ import { t } from '@/i18n';
 import { isNetworkError } from './connection';
 import type { Grammar } from './grammar';
 import { libraryChanged } from './library-changes';
+import { sweepPhotos } from './purged-photos';
 import { serverNow } from './server-clock';
 import { supabase } from './supabase';
 import type { ContextForm } from './text-match';
@@ -122,18 +123,19 @@ function sortCandidates(c: Capture): Capture {
   return { ...c, candidates: [...(c.candidates ?? [])].sort((a, b) => a.position - b.position) };
 }
 
-async function stamp(id: string, column: 'reviewed_at' | 'dismissed_at', at: string | null = new Date().toISOString()) {
-  const { error } = await supabase.from('captures').update({ [column]: at }).eq('id', id);
+async function stamp(id: string, column: 'reviewed_at' | 'dismissed_at') {
+  const { error } = await supabase.from('captures').update({ [column]: new Date().toISOString() }).eq('id', id);
   if (error) throw error;
 }
 
 /** 검토 끝 표시 (F7 '확인', 자동 저장 확인) */
 export const markReviewed = (id: string) => stamp(id, 'reviewed_at');
 
-/** 목록에서 지우기 (실패한 것 등) */
-export const dismiss = (id: string) => stamp(id, 'dismissed_at');
-/** 지운 것 되돌리기 */
-export const undismiss = (id: string) => stamp(id, 'dismissed_at', null);
+/** 목록에서 지우기. 글과 분석 결과는 DB 트리거(captures_purge)가 바로 지운다. 되돌릴 수 없다 */
+export async function dismiss(id: string) {
+  await stamp(id, 'dismissed_at');
+  sweepPhotos();
+}
 
 /** 분석 중이던 것 가운데 끝난 것이 있는지. 기다리는 동안 목록 전체를 되풀이해 받지 않으려고 */
 export async function anyFinished(ids: string[]): Promise<boolean> {

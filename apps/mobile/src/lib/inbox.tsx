@@ -3,6 +3,7 @@
 import { createContext, type ReactNode, useCallback, useContext, useEffect, useMemo, useRef, useState } from 'react';
 import { AppState } from 'react-native';
 
+import { sweepPhotos } from './purged-photos';
 import { anyFinished, type Capture, fetchInbox, inboxState, needsAttention } from './review';
 import { errorMessage } from './errors';
 import { useReconnected } from './use-connection';
@@ -62,6 +63,10 @@ export function InboxProvider({ children }: { children: ReactNode }) {
   const drop = useCallback((id: string) => {
     dropped.current.add(id);
     setCaptures((list) => list.filter((c) => c.id !== id));
+  }, []);
+
+  useEffect(() => {
+    sweepPhotos(); // 지난번에 지우지 못한 사진
   }, []);
 
   useEffect(() => {

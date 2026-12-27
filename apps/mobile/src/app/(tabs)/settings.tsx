@@ -15,6 +15,7 @@ import { FeedbackSheet } from '@/components/FeedbackSheet';
 import { DailyCountSlider, QuietSheet } from '@/components/NotificationSheets';
 import { AccountSheet } from '@/components/settings/AccountSheet';
 import { ConnectedAppsSheet } from '@/components/settings/ConnectedAppsSheet';
+import { ConsentSheet } from '@/components/settings/ConsentSheet';
 import { LanguagesSheet } from '@/components/settings/LanguagesSheet';
 import { LevelSheet } from '@/components/settings/LevelSheet';
 import { QuizSizeSlider } from '@/components/StepSlider';
@@ -31,7 +32,7 @@ import { useSaveSetting } from '@/lib/prefs';
 import { learningRows, type NotificationSettings, type UserLanguage, useProfile } from '@/lib/profile';
 import { useSession } from '@/lib/session';
 
-type SheetKind = 'account' | 'apps' | 'langs' | 'level' | 'quiet' | 'appLang' | 'feedback' | 'tags' | null;
+type SheetKind = 'account' | 'apps' | 'langs' | 'level' | 'quiet' | 'appLang' | 'feedback' | 'tags' | 'consent' | null;
 
 /** 기기 알림이 꺼져 있을 때 — 플랫폼마다 설정 앱 이름 */
 const OS_OFF = Platform.OS === 'android' ? t.settings.notifications.osOffAndroid : t.settings.notifications.osOffIos;
@@ -112,13 +113,14 @@ export default function Settings() {
       const granted = perm.granted || (perm.canAskAgain && (await requestPermission()));
       if (!granted) {
         const n = t.settings.notifications;
-        if (!(await ask(n.permissionTitle, n.permissionBody, n.openSettings, { cancel: t.common.close }))) return;
+        if (!(await ask(n.permissionTitle, n.permissionBody, n.openSettings, { cancel: t.common.close }))) return false;
         // 켠 것으로 먼저 저장한다. 설정 앱에서 허용하고 돌아오면 바로 예약되고, 허용하지 않으면 '기기 알림 꺼짐'으로 보인다
-        if (await saveNs({ enabled: true })) Linking.openSettings();
-        return;
+        const saved = await saveNs({ enabled: true });
+        if (saved) Linking.openSettings();
+        return saved;
       }
     }
-    saveNs({ enabled: on });
+    return saveNs({ enabled: on });
   };
 
   const accountTitle = session.user.is_anonymous ? t.settings.account.emailLink : t.settings.account.profile;
@@ -235,6 +237,7 @@ export default function Settings() {
 
         <Group title={t.settings.groups.app}>
           <Row title={t.settings.appLang.title} sub={t.settings.appLang.current} onPress={() => setSheet('appLang')} />
+          <Row title={t.consent.title} sub={t.consent.viewSub} onPress={() => setSheet('consent')} />
           {PRIVACY_URL && <Row title={t.consent.policy} onPress={() => WebBrowser.openBrowserAsync(PRIVACY_URL!)} />}
           <Row title={t.settings.feedback.title} sub={t.settings.feedback.sub} onPress={() => setSheet('feedback')} last />
         </Group>
@@ -253,6 +256,7 @@ export default function Settings() {
       />
       <TagManager visible={sheet === 'tags'} onClose={() => setSheet(null)} />
 
+      <ConsentSheet visible={sheet === 'consent'} onClose={() => setSheet(null)} />
       <FeedbackSheet visible={sheet === 'feedback'} onClose={() => setSheet(null)} />
 
       <LanguagesSheet visible={sheet === 'langs'} onClose={() => setSheet(null)} error={error} report={report} />

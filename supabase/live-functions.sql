@@ -96,7 +96,7 @@ begin
 end;
 $function$;
 
-CREATE OR REPLACE FUNCTION public.add_sense(p_expression_id uuid, p_meaning text, p_example text DEFAULT NULL::text)
+CREATE OR REPLACE FUNCTION public.add_sense(p_expression_id uuid, p_meaning text, p_example text DEFAULT NULL::text, p_replacing uuid[] DEFAULT '{}'::uuid[])
  RETURNS uuid
  LANGUAGE plpgsql
  SECURITY DEFINER
@@ -122,6 +122,7 @@ begin
   end if;
   if exists (select 1 from public.senses s
               where s.expression_id = v_expr.id and s.deleted_at is null
+                and s.id <> all (coalesce(p_replacing, '{}'))
                 and public.meaning_parts(s.meaning) && public.meaning_parts(v_meaning)) then
     raise exception 'sense_exists' using errcode = '23505';
   end if;
@@ -431,6 +432,19 @@ AS $function$
   select exists (select 1 from auth.users where lower(email) = lower(btrim(p_email)))
 $function$;
 
+CREATE OR REPLACE FUNCTION public.capture_in_use(p_id uuid)
+ RETURNS boolean
+ LANGUAGE sql
+ STABLE
+ SET search_path TO ''
+AS $function$
+  select exists (
+    select 1 from public.contexts x
+      join public.senses s      on s.id = x.sense_id and s.deleted_at is null
+      join public.expressions e on e.id = s.expression_id and e.deleted_at is null
+     where x.capture_id = p_id);
+$function$;
+
 CREATE OR REPLACE FUNCTION public.capture_limit_reached(p_user_id uuid, p_image boolean)
  RETURNS boolean
  LANGUAGE plpgsql
@@ -455,6 +469,36 @@ begin
      and source in ('share_text', 'share_image', 'in_app_text', 'in_app_image');
   return (coalesce(n_all >= v_all, false) or (p_image and coalesce(n_photos >= v_photos, false)))
      and not public.llm_limit_exempt(p_user_id);
+end;
+$function$;
+
+CREATE OR REPLACE FUNCTION public.captures_purge()
+ RETURNS trigger
+ LANGUAGE plpgsql
+ SECURITY DEFINER
+ SET search_path TO ''
+AS $function$
+declare
+  v_used boolean;
+begin
+  if old.purged_at is not null and old.dismissed_at is not null and new.dismissed_at is null then
+    raise exception 'already_deleted' using errcode = 'P0002';
+  end if;
+  if new.purged_at is null and (new.dismissed_at is null or old.dismissed_at is not null) then
+    return new;
+  end if;
+  -- 분석 중에 지웠으면 분석이 끝날 때 다시 들어오는 내용도 여기서 지워진다
+  new.purged_at  := coalesce(new.purged_at, now());
+  new.raw_text   := null;
+  new.llm_output := null;
+  new.source_app := null;
+  -- 자동 저장된 표현이 남아 있으면 그 후보는 둔다. 상세 화면과 퀴즈가 예문에 나온 형태를 여기서 찾는다
+  v_used := public.capture_in_use(new.id);
+  update public.candidates
+     set expression = '', base_form = null, senses = '[]', tags = null, quiz_seed = null,
+         context_sentence = null, context_translation = null
+   where capture_id = new.id and expression <> '' and not (v_used and state = 'saved');
+  return new;
 end;
 $function$;
 
@@ -672,6 +716,34 @@ begin
 end;
 $function$;
 
+CREATE OR REPLACE FUNCTION public.deleted_blank()
+ RETURNS trigger
+ LANGUAGE plpgsql
+ SECURITY DEFINER
+ SET search_path TO ''
+AS $function$
+begin
+  if tg_table_name = 'senses' then
+    if new.deleted_at is null then
+      if old.meaning = '' then raise exception 'already_deleted' using errcode = 'P0002'; end if;
+      return new;
+    end if;
+    new.meaning := '';
+    new.grammar := '{}';
+    new.reading := null;
+    new.tip     := null;
+  else
+    if new.deleted_at is null then
+      if old.text = '' then raise exception 'already_deleted' using errcode = 'P0002'; end if;
+      return new;
+    end if;
+    new.text      := '';
+    new.base_form := null;
+  end if;
+  return new;
+end;
+$function$;
+
 CREATE OR REPLACE FUNCTION public.evaluate_level(p_user_id uuid, p_lang text)
  RETURNS jsonb
  LANGUAGE plpgsql
@@ -793,6 +865,19 @@ AS $function$
       regexp_replace(k, '(^|(?<= ))(my|your|his|her|its|our|their)(?= |$)', 'one''s', 'g')
     else k
   end from b
+$function$;
+
+CREATE OR REPLACE FUNCTION public.expressions_purge()
+ RETURNS trigger
+ LANGUAGE plpgsql
+ SECURITY DEFINER
+ SET search_path TO ''
+AS $function$
+begin
+  update public.senses set deleted_at = coalesce(deleted_at, now()) where expression_id = new.id and meaning <> '';
+  delete from public.expression_tags where expression_id = new.id;
+  return null;
+end;
 $function$;
 
 CREATE OR REPLACE FUNCTION public.extra_quiz(p_limit integer DEFAULT 20, p_date date DEFAULT NULL::date)
@@ -1234,6 +1319,18 @@ AS $function$
    where c.rn <= case c.grp when 0 then n.postponed when 1 then n.reviews else n.fresh end
 $function$;
 
+CREATE OR REPLACE FUNCTION public.purged_photos()
+ RETURNS SETOF text
+ LANGUAGE sql
+ STABLE SECURITY DEFINER
+ SET search_path TO ''
+AS $function$
+  select c.image_path from public.captures c
+    join storage.objects o on o.bucket_id = 'captures' and o.name = c.image_path
+   where c.user_id = (select auth.uid()) and c.purged_at is not null
+   limit 100;
+$function$;
+
 CREATE OR REPLACE FUNCTION public.quiz_cards(p_card_ids uuid[])
  RETURNS jsonb
  LANGUAGE sql
@@ -1404,6 +1501,31 @@ begin
   end if;
   insert into public.tags (user_id, name) values (v_uid, v_name) returning id into v_id;
   return v_id;
+end;
+$function$;
+
+CREATE OR REPLACE FUNCTION public.senses_purge()
+ RETURNS trigger
+ LANGUAGE plpgsql
+ SECURITY DEFINER
+ SET search_path TO ''
+AS $function$
+declare
+  v_captures uuid[];
+begin
+  update public.quiz_items
+     set prompt = '{}', accepted_answers = '{}', model_answer = null, status = 'retired'
+   where sense_id = new.id;
+  update public.review_logs set answer_text = null, feedback = null, result = null
+   where card_id in (select id from public.cards where sense_id = new.id);
+  select array_agg(distinct capture_id) into v_captures
+    from public.contexts where sense_id = new.id and capture_id is not null;
+  update public.contexts set sentence = null, translation = null, source_app = null where sense_id = new.id;
+  -- 저장한 표현이 하나도 안 남은 글은 앱 어디에서도 볼 수 없다. 검토 목록에 있는 글은 거기서 지울 수 있어 둔다
+  update public.captures c set purged_at = now()
+   where c.id = any (v_captures) and (c.reviewed_at is not null or c.dismissed_at is not null)
+     and not public.capture_in_use(c.id);
+  return null;
 end;
 $function$;
 

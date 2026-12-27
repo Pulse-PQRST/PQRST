@@ -15,7 +15,6 @@ import {
   fetchExpression,
   posLabel,
   requestSenseItems,
-  restoreSense,
   sourceLabel,
   updateSense,
 } from '@/lib/library';
@@ -26,7 +25,6 @@ import { errorMessage } from '@/lib/errors';
 import { logEvent } from '@/lib/events';
 import { genderLabel } from '@/lib/grammar';
 import { editedSense, repeatedMeaning, type SenseEdit, sensePatch } from '@/lib/sense-edit';
-import { saveSenses } from '@/lib/sense-save';
 import { useReconnected } from '@/lib/use-connection';
 import { clearDraftSenses, type DraftSense, getDraftSenses, removeDraftSense } from '@/lib/sense-draft';
 
@@ -127,18 +125,18 @@ export default function EditExpression() {
         if (patch.meaning) requestSenseItems(senseId); // 옛 뜻으로 만든 AI 문제는 DB가 빼 두었다. 새로 만든다 (기다리지 않음)
         logEvent('sense_edited', { sense_id: senseId, where: 'detail', fields: Object.keys(patch) }); // H2
       }
-      await saveSenses(added, deleted, {
-        add: async (n) => {
-          const senseId = await addSense(id, n.meaning, n.example);
-          // 하나씩 초안에서 뺌 — 중간에 실패해 다시 저장해도 이미 들어간 뜻을 또 넣지 않게
-          removeDraftSense(id, n.key);
-          setAdded(getDraftSenses(id));
-          requestSenseItems(senseId); // 예문·AI 문제 (기다리지 않음)
-        },
-        remove: deleteSense,
-        restore: restoreSense,
-      });
-      for (const sid of deleted) logEvent('sense_deleted', { sense_id: sid });
+      for (const n of added) {
+        const senseId = await addSense(id, n.meaning, n.example, deleted);
+        // 하나씩 초안에서 뺌 — 중간에 실패해 다시 저장해도 이미 들어간 뜻을 또 넣지 않게
+        removeDraftSense(id, n.key);
+        setAdded(getDraftSenses(id));
+        requestSenseItems(senseId); // 예문·AI 문제 (기다리지 않음)
+      }
+      // 지운 뜻은 되살릴 수 없어서 맨 마지막에 지운다
+      for (const sid of deleted) {
+        await deleteSense(sid);
+        logEvent('sense_deleted', { sense_id: sid });
+      }
       clearDraftSenses(id);
       close();
     } catch (e) {
