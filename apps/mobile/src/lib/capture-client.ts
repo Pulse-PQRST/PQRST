@@ -152,7 +152,7 @@ export function captureErrorMessage(code: string): string {
   switch (code) {
     case 'network':
       return t.errors.capture.network;
-    // 공유 확장을 온보딩 전에 쓴 경우 (계정·capture token이 아직 없음)
+    // 로그아웃했거나(capture token 없음) 온보딩을 마치지 않고 공유한 경우
     case 'onboarding_required':
     case 'invalid_capture_token':
     case 'missing_capture_token':

@@ -1,7 +1,5 @@
 // 첫 실행 온보딩 (components/OnboardingFlow.tsx) — 학습 언어 · 난이도 · 관심사 · 저장하는 법 · 자동 저장 · 알림. 회원가입은 start.ts
 export const onboarding = {
-  startFailed: (err: string) => `오류, 잠시 뒤 다시 눌러 주세요. (${err})`,
-
   /** 1. 학습 언어 */
   lang: {
     title: '어떤 언어를 공부하나요?',

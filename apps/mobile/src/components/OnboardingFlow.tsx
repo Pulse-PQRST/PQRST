@@ -60,7 +60,7 @@ export function OnboardingFlow({
     const err = await onFinish(toResult(answers, allowed));
     if (err) {
       setSaving(false);
-      setError(t.onboarding.startFailed(err));
+      setError(err);
     }
     // 성공하면 루트가 탭으로 바꾼다
   };

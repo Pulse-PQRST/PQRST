@@ -1,5 +1,7 @@
 // 9-4 편집 '저장': 뜻 추가와 삭제의 순서
-export class SenseExistsError extends Error {}
+import { UserError } from './user-error.ts';
+
+export class SenseExistsError extends UserError {}
 
 interface Ops<T> {
   add: (n: T) => Promise<void>;

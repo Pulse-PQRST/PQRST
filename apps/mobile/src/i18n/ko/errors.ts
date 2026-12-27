@@ -19,7 +19,7 @@ export const errors = {
   /** 보내기(capture) 실패 — capture-client.captureErrorMessage */
   capture: {
     network: '인터넷 연결을 확인하고 다시 보내 주세요.',
-    setupRequired: '초기 설정 필요.\n앱을 열어 초기 설정을 완료해 주세요.',
+    setupRequired: '아직 공유할 수 없어요.\n앱을 열어 로그인과 초기 설정을 마쳐 주세요.',
     textTooLong: (max: number) => `${max}자 이하로 줄여 주세요.`,
     imageTooLarge: '사진이 너무 커요.',
     imageUnsupported: '이 사진은 보낼 수 없어요.',

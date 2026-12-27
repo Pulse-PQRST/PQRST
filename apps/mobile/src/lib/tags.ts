@@ -3,6 +3,7 @@
 import { t } from '@/i18n';
 
 import { supabase } from './supabase';
+import { UserError } from './user-error';
 
 export interface Tag {
   id: string;
@@ -36,7 +37,7 @@ export async function fetchTags(): Promise<Tag[]> {
 /** 만들기, id가 있으면 이름 바꾸기 → 태그 id */
 export async function saveTag(name: string, id?: string): Promise<string> {
   const { data, error } = await supabase.rpc('save_tag', { p_name: name, p_id: id ?? null });
-  if (error) throw t.tags.errors[error.message] ? new Error(t.tags.errors[error.message]) : error;
+  if (error) throw t.tags.errors[error.message] ? new UserError(t.tags.errors[error.message]) : error;
   return data as string;
 }
 
