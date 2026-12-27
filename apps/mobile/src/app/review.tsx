@@ -202,6 +202,8 @@ function Item({ capture, now, onChanged }: { capture: InboxCapture; now: number;
   const pending = capture.candidates.filter((x) => x.state === 'pending');
   const visible = pending.filter((x) => !(hideEasy && x.is_easy && !x.recommended)).length;
   const saved = capture.candidates.filter((x) => x.state === 'saved');
+  /** 저장했던 것을 모두 지운 글 */
+  const removed = (state === 'duplicate' || state === 'auto_saved') && !saved.length;
   const failed = state === 'failed' || state === 'stuck';
   const canRetry = state === 'stuck' || !retryUseless(capture, now);
   const reason = errorText(capture, now).replace(/\.$/, '');
@@ -228,14 +230,14 @@ function Item({ capture, now, onChanged }: { capture: InboxCapture; now: number;
         <T v="meta" style={{ flex: 1 }}>
           {source} · {relativeTime(capture.created_at, now)}
         </T>
-        <Chip label={state === 'auto_saved' ? t.review.status.savedCount(saved.length) : CHIP[state]} tone={state === 'failed' ? 'error' : 'default'} />
+        <Chip label={state === 'auto_saved' && saved.length ? t.review.status.savedCount(saved.length) : removed ? t.review.status.removed : CHIP[state]} tone={state === 'failed' ? 'error' : 'default'} />
       </View>
       <T v="text" numberOfLines={1} style={state === 'analyzing' ? { color: c.hint } : undefined}>
         {text}
       </T>
       {state === 'pending' && <T v="caption">{visible ? t.review.candidates(visible) : t.review.onlyEasy(pending.length)}</T>}
       {(state === 'duplicate' || state === 'auto_saved') && (
-        <T v="caption">{t.review.savedSummary(saved[0]?.base_form ?? saved[0]?.expression ?? '', saved.length - 1)}</T>
+        <T v="caption">{removed ? t.capture.autoSaved.removed : t.review.savedSummary(saved[0].base_form ?? saved[0].expression, saved.length - 1)}</T>
       )}
       {failed && !canRetry && (
         <T v="caption" style={{ color: c.error, fontWeight: '700' }}>

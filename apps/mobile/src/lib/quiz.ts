@@ -1,8 +1,11 @@
 // 오늘의 퀴즈 (F6) — today_quiz RPC → 문제마다 /grade → complete_quiz_session RPC
+import { t } from '@/i18n';
+
 import type { FuriganaPart } from './cloze';
 import { localDate } from './dates';
 import type { Grammar } from './grammar';
 import { supabase } from './supabase';
+import { UserError } from './user-error';
 
 export type QuizType = 'flashcard' | 'cloze_saved' | 'cloze_ai' | 'compose_saved' | 'compose_ai';
 
@@ -150,6 +153,8 @@ export async function grade(input: {
       request_id: input.requestId,
     },
   });
+  // 푸는 사이 다른 기기에서 지운 표현
+  if ((error as { context?: Response } | null)?.context?.status === 404) throw new UserError(t.quiz.removed);
   if (error) throw error;
   gradedListeners.forEach((l) => l());
   return data as GradeResult;

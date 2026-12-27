@@ -13,6 +13,7 @@ import { logEvent } from '@/lib/events';
 import { genderLabel } from '@/lib/grammar';
 import { useSaveSetting } from '@/lib/prefs';
 import { useProfile } from '@/lib/profile';
+import { wasSaved } from '@/lib/review';
 import { dots, sentenceWith, shownReading } from '@/lib/text-match';
 import { tagLabel, tagRef } from '@/lib/tags';
 
@@ -28,11 +29,13 @@ export function Picker({ capture, top, onClose, leaving, onDirty }: OutcomeProps
   const hideEasy = useProfile().profile.hide_easy;
   const saveSetting = useSaveSetting();
   const saved = capture.candidates.filter((x) => x.state === 'saved');
+  /** 자동 저장이 끝난 글. 저장된 것을 모두 지웠어도 더 고르지 않고 확인할 수 있다 */
+  const settled = capture.candidates.some(wasSaved);
   const [drafts, setDrafts] = useState<Draft[]>(() =>
     capture.candidates
       .filter((x) => x.state === 'pending')
       .map(toDraft)
-      .map((d) => (saved.length ? { ...d, checked: false } : d)),
+      .map((d) => (settled ? { ...d, checked: false } : d)),
   );
   /** 고를 후보가 있었는지. 자동으로 다 저장했으면 직접 입력만 남는다 */
   const hasCandidates = capture.candidates.some((x) => x.state === 'pending');
@@ -65,7 +68,7 @@ export function Picker({ capture, top, onClose, leaving, onDirty }: OutcomeProps
         footer={
           <>
             {(saveError ?? hideError) && <ErrorText>{saveError ?? hideError}</ErrorText>}
-            {saved.length > 0 && !selections.length ? (
+            {settled && !selections.length ? (
               <Button title={t.common.confirm} loading={leaving} onPress={() => onClose({ reviewed: true })} />
             ) : (
               <Button
@@ -87,6 +90,7 @@ export function Picker({ capture, top, onClose, leaving, onDirty }: OutcomeProps
             ...drafts.filter((d) => d.checked).map((d) => ({ expression: d.expression, within: d.contextSentence })),
           ]}
         />
+        {settled && !saved.length && <T v="sub">{t.capture.autoSaved.removed}</T>}
         {saved.length > 0 && (
           <View>
             <SectionLabel>{t.capture.autoSaved.title}</SectionLabel>
@@ -111,7 +115,7 @@ export function Picker({ capture, top, onClose, leaving, onDirty }: OutcomeProps
               )
             }
           >
-            {saved.length ? t.capture.autoSaved.more : t.capture.picker.candidatesLabel}
+            {settled ? t.capture.autoSaved.more : t.capture.picker.candidatesLabel}
           </SectionLabel>
           {(hasCandidates || visible.length > 0) && (
             <View>

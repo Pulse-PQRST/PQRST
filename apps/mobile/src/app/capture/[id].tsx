@@ -15,7 +15,7 @@ import { captureErrorMessage, type CropRect, reanalyzeWithCrop } from '@/lib/cap
 import { isNetworkError } from '@/lib/connection';
 import { errorMessage } from '@/lib/errors';
 import { useInbox } from '@/lib/inbox';
-import { type Capture, dismiss, errorText, fetchCapture, inboxState, markReviewed } from '@/lib/review';
+import { type Capture, dismiss, errorText, fetchCapture, inboxState, markReviewed, wasSaved } from '@/lib/review';
 import { appAuth } from '@/lib/app-auth';
 import { useReconnected } from '@/lib/use-connection';
 
@@ -159,7 +159,7 @@ export default function CaptureDetail() {
     !capture?.reviewed_at &&
     !capture?.dismissed_at &&
     capture?.status !== 'duplicate' &&
-    !capture?.candidates.some((x) => x.state === 'saved');
+    !capture?.candidates.some(wasSaved);
 
   // 한 번 불러온 뒤에 확인이 실패한 것은 다음 확인을 기다린다
   if (error && !capture)

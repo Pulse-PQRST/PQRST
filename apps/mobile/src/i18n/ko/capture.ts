@@ -54,6 +54,7 @@ export const capture = {
   /** 자동 저장됨 (Picker 위쪽) */
   autoSaved: {
     title: '자동 저장된 표현',
+    removed: '저장한 표현을 지웠어요',
     /** 추천하지 않아 저장하지 않은 후보와 직접 입력 위 */
     more: '더 저장할 표현이 있나요?',
   },

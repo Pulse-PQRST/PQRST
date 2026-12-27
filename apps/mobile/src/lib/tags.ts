@@ -50,5 +50,6 @@ export async function deleteTag(id: string) {
 /** 표현의 태그를 이 목록으로 맞춘다 */
 export async function setExpressionTags(expressionId: string, tagIds: string[]) {
   const { error } = await supabase.rpc('set_expression_tags', { p_expression_id: expressionId, p_tag_ids: tagIds });
+  if (error?.message === 'expression_not_found') throw new UserError(t.errors.notFound);
   if (error) throw error;
 }

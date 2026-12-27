@@ -261,6 +261,7 @@ export async function fetchExpression(id: string): Promise<ExpressionDetail | nu
     .select(DETAIL_COLUMNS)
     .eq(TODAY_LOGS, localDate())
     .eq('id', id)
+    .is('deleted_at', null) // 다른 기기에서 지운 표현은 내용이 비어 있다
     .maybeSingle();
   if (error) throw error;
   if (!data) return null;
@@ -304,7 +305,9 @@ export async function addSense(expressionId: string, meaning: string, example?: 
     p_example: example?.trim() || null,
     p_replacing: replacing,
   });
-  if (error) throw error.message === 'sense_exists' ? new UserError(t.expression.addSense.exists(meaning)) : error;
+  if (error?.message === 'sense_exists') throw new UserError(t.expression.addSense.exists(meaning));
+  if (error?.message === 'expression_not_found') throw new UserError(t.errors.notFound);
+  if (error) throw error;
   return data as string;
 }
 

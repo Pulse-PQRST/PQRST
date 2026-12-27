@@ -88,10 +88,14 @@ export function AlreadySaved({ capture, top, onClose, leaving }: Omit<OutcomePro
   return (
     <Page top={top()} locked={leaving} footer={<Button title={t.common.confirm} loading={leaving} onPress={() => onClose({ reviewed: true })} />}>
       <SourceCard capture={capture} />
-      <SectionLabel>{t.capture.autoSaved.title}</SectionLabel>
-      <View>
-        <SavedRows candidates={saved} />
-      </View>
+      {saved.length ? (
+        <View>
+          <SectionLabel>{t.capture.autoSaved.title}</SectionLabel>
+          <SavedRows candidates={saved} />
+        </View>
+      ) : (
+        <T v="sub">{t.capture.autoSaved.removed}</T>
+      )}
     </Page>
   );
 }

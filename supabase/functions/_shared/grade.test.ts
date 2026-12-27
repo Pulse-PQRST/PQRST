@@ -5,6 +5,7 @@ import {
   type GradeContext,
   type GradeRequest,
   judge,
+  loadContext,
   parseGradeRequest,
   ruleMatch,
 } from "./grade.ts";
@@ -459,4 +460,34 @@ Deno.test("작문 설명: 맞게 썼고 고친 것도 없으면 '고칠 점'은 
     "잘 썼어요. 어순을 바꾸세요.",
   );
   assertEquals(composeFeedback(null, "x"), "");
+});
+
+Deno.test("푸는 사이 지운 뜻은 채점하지 않는다", async () => {
+  // deno-lint-ignore no-explicit-any
+  const rows: Record<string, any> = {
+    quiz_items: { id: "q", type: "cloze_saved", sense_id: "s", prompt: {}, accepted_answers: [], contexts: null },
+    cards: { id: "c", sense_id: "s" },
+    senses: {
+      meaning: "",
+      reading: null,
+      deleted_at: "2026-12-28",
+      expressions: { text: "", base_form: "", lang: "zh" },
+    },
+  };
+  const admin = {
+    from: (table: string) => {
+      const q = {
+        select: () => q,
+        eq: () => q,
+        maybeSingle: () => Promise.resolve({ data: rows[table], error: null }),
+        single: () => Promise.resolve({ data: rows[table], error: null }),
+      };
+      return q;
+    },
+  };
+  // deno-lint-ignore no-explicit-any
+  const load = () => loadContext(admin as any, "u", { quiz_item_id: "q", card_id: "c", session_id: null } as any);
+  await rejects(load, (e) => e instanceof HttpError && e.status === 404 && e.code === "sense_deleted");
+  rows.senses.deleted_at = null;
+  assertEquals((await load()).lang, "zh");
 });

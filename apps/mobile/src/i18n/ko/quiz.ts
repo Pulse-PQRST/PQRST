@@ -35,6 +35,8 @@ export const quiz = {
   wrong: '오답',
   feedback: '피드백',
   gradeFailed: '채점하지 못했어요. 다시 시도해 주세요.',
+  /** 푸는 사이 다른 기기에서 지운 표현 */
+  removed: '이미 지운 표현이에요. 건너뛰어 주세요.',
 
   flashcard: {
     flip: '뜻 보기',

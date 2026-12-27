@@ -49,9 +49,16 @@ export default function EditExpression() {
       fetchExpression(id)
         .then((d) => {
           setData(d);
+          if (!d) {
+            // 다른 기기에서 표현을 지웠다. 고치던 것도 둘 곳이 없다
+            clearDraftSenses(id);
+            setAdded([]);
+            setDeleted([]);
+          }
           // 저장하다 실패했을 때 이미 지워진 뜻은 지울 목록에서 뺀다
           if (d) setDeleted((x) => x.filter((sid) => d.senses.some((s) => s.id === sid)));
           if (d) setOpen((o) => o ?? d.senses[0]?.id ?? null);
+          return d;
         })
         .catch((e) => setError(errorMessage(e))),
     [id],
@@ -121,6 +128,14 @@ export default function EditExpression() {
     setSaving(true);
     setError(null);
     try {
+      // 그사이 다른 기기에서 지운 뜻은 고쳐도 조용히 버려지고, 남은 뜻까지 지우면 뜻이 없는 표현이 된다
+      const now = await fetchExpression(id);
+      if (!now || kept.some((s) => !now.senses.some((x) => x.id === s.id))) {
+        await load();
+        setError(now ? t.expression.edit.changedElsewhere : null);
+        setSaving(false);
+        return;
+      }
       for (const { id: senseId, patch } of changed) {
         await updateSense(senseId, patch);
         if (patch.meaning) requestSenseItems(senseId); // 옛 뜻으로 만든 AI 문제는 DB가 빼 두었다. 새로 만든다 (기다리지 않음)

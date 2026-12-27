@@ -316,8 +316,10 @@ export async function loadContext(admin: SupabaseClient, userId: string, req: Gr
   if (e2) throw e2;
   if (!card || card.sense_id !== item.sense_id) throw new HttpError(404, "card_not_found");
   const { data: sense, error: e3 } = await admin.from("senses")
-    .select("meaning, reading, expressions(text, base_form, lang)").eq("id", item.sense_id).single();
+    .select("meaning, reading, deleted_at, expressions(text, base_form, lang)").eq("id", item.sense_id).single();
   if (e3) throw e3;
+  // 푸는 사이 다른 기기에서 지웠다. 문제의 내용이 비어 있어 채점할 수 없고, 적은 답도 남기지 않는다
+  if (sense.deleted_at) throw new HttpError(404, "sense_deleted");
   if (req.session_id) {
     // 앱이 보낸 번호라서 내 학습인지 확인한다. 아니면 학습 없이 기록한다
     const { data: mine, error: e4 } = await admin.from("quiz_sessions").select("id")

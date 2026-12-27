@@ -18,6 +18,8 @@ export const review = {
     failed: '실패',
     pending: '고르기',
     saved: '저장됨',
+    /** 저장했던 표현을 저장 목록에서 모두 지움 */
+    removed: '지움',
     /** 자동 저장 — 고를 필요 없음 */
     savedCount: (n: number) => `저장됨 · ${n}개`,
   },
