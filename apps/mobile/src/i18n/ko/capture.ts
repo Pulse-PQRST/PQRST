@@ -83,7 +83,7 @@ export const capture = {
     /** 입력한 표현의 오타를 고쳤을 때 defined 앞에 붙임 */
     corrected: '오타를 바로잡았어요.',
     notDefined: (hasSentence: boolean) =>
-      `뜻을 찾지 못했어요. 뜻을 적어 주세요${hasSentence ? ' (나온 문장도 같이 저장돼요)' : ''}`,
+      `뜻을 찾지 못했어요. 뜻을 적어 주세요.${hasSentence ? ' (나온 문장도 같이 저장돼요)' : ''}`,
     prompt: '후보에 없는 표현을 적어 주세요',
     /** 표현을 찾지 못해 후보가 없을 때 */
     promptNoCandidates: '저장할 표현을 적어 주세요',

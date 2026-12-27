@@ -86,6 +86,7 @@ export function Result({
   });
   // 플래시카드 '다시'는 세트 뒤에 다시 나와 결과가 여러 개 생긴다 → 문제마다 첫 결과만 (첫 결과가 '다시'라 틀린 문제에 남음)
   const review = firstAttempts(outcomes).filter((o) => !correct(o) || (isCompose(o.item) && o.result?.feedback?.text));
+  const composed = review.filter((o) => isCompose(o.item)).length;
 
   return (
     // 덩어리 구분은 간격(32) + 섹션 제목. 구분선·블록 안 씀
@@ -132,7 +133,7 @@ export function Result({
       </View>
       {review.length > 0 && (
         <View style={{ gap: 8 }}>
-          <SectionLabel>{t.quiz.result.reviewSection}</SectionLabel>
+          <SectionLabel>{t.quiz.result.reviewSection[!composed ? 'wrong' : composed === review.length ? 'compose' : 'both']}</SectionLabel>
           {review.map((o, i) => (
             <ReviewRow
               key={o.item.quiz_item_id}

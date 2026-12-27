@@ -61,9 +61,9 @@ export const home = {
     title: '앱에서 바로 저장',
     pickedImage: '고른 사진',
     removeImage: '사진 빼기',
-    imageHint: '사진은 통째로 분석해요. 보내기를 눌러 주세요',
+    imageHint: '사진은 통째로 분석해요. 보내기를 눌러 주세요.',
     /** 글을 쓰다가 사진을 골랐을 때 — 사진만 보내고 글은 입력창에 남는다 */
-    imageFirstHint: '사진부터 보내요. 쓴 글은 남아 있어요',
+    imageFirstHint: '사진부터 보내요. 쓴 글은 남아 있어요.',
     placeholder: '문장을 붙여넣으세요',
     addImage: '사진 추가',
     sendImage: '사진 보내기',

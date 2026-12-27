@@ -53,7 +53,7 @@ export const settings = {
     removeLangTitle: (label: string) => `${label}를 뺄까요?`,
     removeLangBody: '저장한 표현은 목록과 학습에 나오지 않고,\n다시 추가하면 그대로 돌아와요.\n난이도 설정은 지워져요.',
     removeLang: '빼기',
-    langsHint: '1개 이상 골라 주세요. ≡를 끌어 순서를 바꿀 수 있어요',
+    langsHint: '1개 이상 골라 주세요. ≡를 끌어 순서를 바꿀 수 있어요.',
     level: '난이도',
     /** '영어 중급' */
     langLevel: (name: string, level: string) => `${name} ${level}`,
@@ -81,7 +81,7 @@ export const settings = {
     openSettings: '설정 열기',
 
     dailyCount: '하루 알림 횟수',
-    dailyCountSub: '하루 최대 횟수예요. 학습한 날은 알림을 더 적게 보내요',
+    dailyCountSub: '하루 최대 횟수예요. 학습한 날은 알림을 더 적게 보내요.',
     /** 슬라이더 값 — '하루 3번' */
     dailyCountValue: (n: number) => `하루 ${n}번`,
     /** 슬라이더 양 끝 */
@@ -91,7 +91,7 @@ export const settings = {
     quiet: '방해 금지 시간',
     quietStart: '시작',
     quietEnd: '끝',
-    quietHint: '이 시간에는 알림을 보내지 않아요.\n복습 알림은 방해 금지 시간을 제외하고 21시 이전에 보내요',
+    quietHint: '이 시간에는 알림을 보내지 않아요.\n복습 알림은 방해 금지 시간을 제외하고 21시 이전에 보내요.',
 
     streakNudge: '연속학습 지키기 알림',
     streakNudgeSub: '3일 이상 이어 온 날, 아직 학습 전이면 밤에 알려드려요',
