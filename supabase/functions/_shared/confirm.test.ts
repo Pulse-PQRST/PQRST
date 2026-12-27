@@ -77,39 +77,76 @@ Deno.test("태그: 화면에서 정한 것이 먼저, 없으면 제안. 제안�
 });
 
 Deno.test("quiz items at save: flashcard + cloze_saved + compose_saved only (AI items come later, #28)", () => {
-  const items = buildQuizItems(
-    "quedé en blanco",
-    "quedarse en blanco",
-    "머리가 하얘지다",
-    {},
-    null,
-    cand.context_sentence,
-  );
+  const items = buildQuizItems({
+    expression: "quedé en blanco",
+    displayForm: "quedarse en blanco",
+    meaning: "머리가 하얘지다",
+    grammar: {},
+    sentence: cand.context_sentence,
+  });
   assertEquals(items.map((i) => i.type), ["flashcard", "cloze_saved", "compose_saved"]);
   assertEquals(items[1].prompt.sentence, "Ayer me ___ en el examen.");
   assertEquals(items[1].accepted_answers, ["quedé en blanco"]);
   assert(items[1].uses_context && !items[0].uses_context);
   assert(!("translation" in items[1].prompt), "no translation given → none stored");
   // 문장 번역이 있으면 빈칸 문제 prompt에 같이 넣는다
-  const withTr = buildQuizItems("papel", "papel", "역할", {}, null, "Jugó un papel.", false, "역할을 했다.");
+  const withTr = buildQuizItems({
+    expression: "papel",
+    displayForm: "papel",
+    meaning: "역할",
+    grammar: {},
+    sentence: "Jugó un papel.",
+    translation: "역할을 했다.",
+  });
   assertEquals(withTr[1].prompt.translation, "역할을 했다.");
   // 문맥 없는 직접 입력: 플래시카드만. 관사는 grammar.article
-  assertEquals(buildQuizItems("x", "x", "뜻", { article: "el" }, null, null).map((i) => i.type), ["flashcard"]);
-  assertEquals(buildQuizItems("x", "x", "뜻", { article: "el" }, null, null)[0].prompt.front, "el x");
-  assertEquals(buildQuizItems("eau", "eau", "물", { article: "l'" }, null, null)[0].prompt.front, "l'eau");
+  assertEquals(
+    buildQuizItems({ expression: "x", displayForm: "x", meaning: "뜻", grammar: { article: "el" } }).map((i) => i.type),
+    ["flashcard"],
+  );
+  assertEquals(
+    buildQuizItems({ expression: "x", displayForm: "x", meaning: "뜻", grammar: { article: "el" } })[0].prompt.front,
+    "el x",
+  );
+  assertEquals(
+    buildQuizItems({ expression: "eau", displayForm: "eau", meaning: "물", grammar: { article: "l'" } })[0].prompt
+      .front,
+    "l'eau",
+  );
   // 잘린 문장: 플래시카드만 (힌트로는 보여줌)
-  const tr = buildQuizItems("capital", "capital", "수도", {}, null, "…la capital del", true);
+  const tr = buildQuizItems({
+    expression: "capital",
+    displayForm: "capital",
+    meaning: "수도",
+    grammar: {},
+    sentence: "…la capital del",
+    truncated: true,
+  });
   assertEquals(tr.map((i) => i.type), ["flashcard"]);
   assertEquals(tr[0].prompt.hint, "…la capital del");
 });
 
 Deno.test("ja: reading goes into flashcard and cloze accepted answers only for the same form", () => {
-  const items = buildQuizItems("食べる", "食べる", "먹다", {}, "たべる", "毎日パンを食べる。");
+  const items = buildQuizItems({
+    expression: "食べる",
+    displayForm: "食べる",
+    meaning: "먹다",
+    grammar: {},
+    reading: "たべる",
+    sentence: "毎日パンを食べる。",
+  });
   assertEquals(items[0].prompt.reading, "たべる");
   assertEquals(items[1].accepted_answers, ["食べる", "たべる"]);
   // 활용형(食べた)은 읽기와 안 맞으니 넣지 않음 — 저장한 표현이 활용형이어도 (기본형 食べる)
   assertEquals(acceptedWithReading("食べた", ["食べる"], "たべる"), ["食べた"]);
-  const inflected = buildQuizItems("食べた", "食べる", "먹다", {}, "たべる", "昨日寿司を食べた。");
+  const inflected = buildQuizItems({
+    expression: "食べた",
+    displayForm: "食べる",
+    meaning: "먹다",
+    grammar: {},
+    reading: "たべる",
+    sentence: "昨日寿司を食べた。",
+  });
   assertEquals(inflected[1].accepted_answers, ["食べた"]);
 });
 
@@ -344,6 +381,11 @@ Deno.test("manual entry: translation comes from the candidate with the same sent
 });
 
 Deno.test("saved form is not in the example → blank the base form", () => {
-  const items = buildQuizItems("gave up", "give up", "포기하다", null, null, "I want to give up smoking.", false, null);
+  const items = buildQuizItems({
+    expression: "gave up",
+    displayForm: "give up",
+    meaning: "포기하다",
+    sentence: "I want to give up smoking.",
+  });
   assertEquals(items.find((q) => q.type === "cloze_saved")?.prompt.sentence, "I want to ___ smoking.");
 });

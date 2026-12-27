@@ -5,7 +5,8 @@
 //   모자란 새 문장(c)과 다음 작문(e)을 응답 뒤 백그라운드로 만든다.
 import { background } from "../_shared/background.ts";
 import { meteredClaude } from "../_shared/llm.ts";
-import { applyVerdict, findGraded, judge, loadContext, parseGradeRequest, refillItems } from "../_shared/grade.ts";
+import { applyVerdict, findGraded, judge, loadContext, parseGradeRequest } from "../_shared/grade.ts";
+import { refillItems } from "../_shared/quiz_items.ts";
 import { json } from "../_shared/http.ts";
 import { userEndpoint } from "../_shared/user_endpoint.ts";
 
@@ -17,6 +18,8 @@ export default userEndpoint("grade", async (req, { admin, userId }) => {
   const claude = Deno.env.get("ANTHROPIC_API_KEY") ? meteredClaude(admin) : null;
   const v = await judge(ctx, body, claude);
   const { result, repeated } = await applyVerdict(admin, userId, ctx, body, v);
-  if (claude && !repeated) background(refillItems(admin, userId, ctx, claude), "grade");
+  if (claude && !repeated) {
+    background(refillItems(admin, userId, { ...ctx, sense_id: ctx.item.sense_id }, claude), "grade");
+  }
   return json(200, result);
 });

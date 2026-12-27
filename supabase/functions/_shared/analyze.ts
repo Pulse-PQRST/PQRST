@@ -15,7 +15,7 @@ import { meteredClaude } from "./llm.ts";
 import * as extract from "./prompts/extract_v6.ts";
 import * as match from "./prompts/match_v1.ts";
 import { ngrams, normalizeExpression } from "./text.ts";
-import { confirmCandidates } from "./confirm.ts";
+import { autoConfirm } from "./confirm.ts";
 import { background } from "./background.ts";
 
 export interface CaptureForAnalysis {
@@ -406,10 +406,7 @@ export function createAnalyzeDeps(admin: SupabaseClient, claude: CallClaude = me
       return !!c && !c.reviewed_at && !c.dismissed_at;
     },
     async autoConfirm(userId, captureId, candidateIds, discardOthers) {
-      await confirmCandidates(admin, userId, captureId, "default", {
-        markReviewed: false,
-        discardOthers,
-        onlyCandidateIds: candidateIds,
+      await autoConfirm(admin, userId, captureId, { candidateIds, discardOthers }, {
         claude, // 새 뜻의 첫 AI 문제 — 분석 상태를 먼저 끝내도록 백그라운드
         schedule: (task) => background(task, "quiz_items"),
       });

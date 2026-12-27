@@ -54,16 +54,15 @@ async function makeItems(admin: SupabaseClient, userId: string, senseId: string)
 
   const have = new Set((s.quiz_items as { type: string }[]).map((q) => q.type));
   if (ctx && !have.has("cloze_saved") && !have.has("compose_saved")) {
-    const rows = buildQuizItems(
-      s.expressions?.text ?? display,
-      display,
-      s.meaning,
-      s.grammar,
-      s.reading,
-      ctx.sentence,
-      false,
-      ctx.translation,
-    )
+    const rows = buildQuizItems({
+      expression: s.expressions?.text ?? display,
+      displayForm: display,
+      meaning: s.meaning,
+      grammar: s.grammar,
+      reading: s.reading,
+      sentence: ctx.sentence,
+      translation: ctx.translation,
+    })
       .filter((d) => d.type !== "flashcard")
       .map((d) => ({
         sense_id: senseId,
