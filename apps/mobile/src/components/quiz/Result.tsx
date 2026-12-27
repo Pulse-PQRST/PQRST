@@ -125,7 +125,7 @@ export function Result({
           </T>
           {summary?.goal_met === true && (
             <T v="text" style={{ color: c.success, fontWeight: '700' }}>
-              {t.quiz.result.goalMet(summary.streak_days)}
+              {left ? t.quiz.result.goalMetLeft(left, summary.streak_days) : t.quiz.result.goalMet(summary.streak_days)}
             </T>
           )}
           {summary?.goal_met === false && <T v="text">{left ? t.quiz.result.goalLeft(left, streak) : t.quiz.result.goalOneMore(streak)}</T>}

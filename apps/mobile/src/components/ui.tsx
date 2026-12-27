@@ -752,9 +752,12 @@ export function Input({
   const deferFocus = !!props.autoFocus && sheetShown !== null;
   const ownRef = useRef<TextInputInstance>(null);
   const ref = inputRef ?? ownRef;
+  // 여러 줄 칸은 열어 둔 채 iOS 글씨 크기나 다크 모드를 바꾸면 적힌 글이 옛 크기·옛 색으로 남는다 (검은 바탕에 검은 글씨)
+  //   → 바뀔 때마다 칸을 새로 만든다
+  const redraw = props.multiline ? `${fontScale} ${c.text}` : undefined;
   useEffect(() => {
     if (deferFocus && sheetShown) ref.current?.focus();
-  }, [deferFocus, sheetShown, ref]);
+  }, [deferFocus, sheetShown, ref, redraw]);
   return (
     <View
       style={[
@@ -767,8 +770,7 @@ export function Input({
       ]}
     >
       <TextInput
-        // 여러 줄 칸은 열어 둔 채 iOS 글씨 크기를 바꾸면 적힌 글이 옛 크기로 남는다
-        key={props.multiline ? fontScale : undefined}
+        key={redraw}
         ref={ref}
         // 한 줄 칸에 쓰면 넘치는 글이 '…' 없이 낱말째 사라진다
         lineBreakStrategyIOS={props.multiline ? 'hangul-word' : undefined}

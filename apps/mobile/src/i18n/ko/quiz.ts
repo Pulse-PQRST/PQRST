@@ -99,6 +99,8 @@ export const quiz = {
     stats: (solved: number, written: number, stacked = false) =>
       `오늘 푼 문제 ${solved}개${written ? `${stacked ? '\n' : ' · '}이번에 쓴 문장 ${written}개` : ''}`,
     goalMet: (streak: number) => `오늘 목표 달성! 연속 ${streak}일째`,
+    /** 목표는 채웠는데 다른 언어나 새로 저장한 표현의 문제가 남았을 때. '이어서 학습' 위에 '목표 달성'이라고 하지 않는다 */
+    goalMetLeft: (left: number, streak: number) => `연속 ${streak}일째 달성!\n오늘 ${left}문제 더 남았어요.`,
     /** streak: 지금 이어지고 있는 날 수. 0이면 이어질 것이 없어 '시작돼요' */
     goalLeft: (left: number, streak: number) => `오늘 ${left}문제 남았어요.\n${streak ? '마저 풀어야 연속학습이 이어져요.' : '마저 풀면 연속학습이 시작돼요.'}`,
     /** 오늘 풀 카드가 없는 날, 추가 학습에서 아직 끝낸 카드가 없을 때 */
