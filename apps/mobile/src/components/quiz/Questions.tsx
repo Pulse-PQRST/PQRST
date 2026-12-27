@@ -22,6 +22,9 @@ import { clozeTranslation, composeTranslation, grade, type GradeResult } from '@
 
 import { type Outcome, type QProps, since, isCompose, correctedAnswer, modelAnswer, useStartTime, useRequestId } from './model';
 
+/** 카드의 큰 글자는 이미 커서, 글자를 크게 쓰는 기기에서도 단어 중간이 끊기지 않게 조금만 키운다 */
+const BIG_MAX_SCALE = 1.3;
+
 export function QuestionView(props: QProps) {
   if (props.item.type === 'flashcard') return <Flashcard {...props} />;
   if (isCompose(props.item)) return <Compose {...props} />;
@@ -91,7 +94,7 @@ function Flashcard({ item, reps, sessionId, top, onNext, onLock }: QProps) {
           {!flipped ? (
             <>
               <T v="meta">{t.quiz.flashcard.round(reps + 1)}</T>
-              <T style={[styles.big, { color: c.text }]}>{front}</T>
+              <T style={[styles.big, { color: c.text }]} maxFontSizeMultiplier={BIG_MAX_SCALE}>{front}</T>
               {frontSentence &&
                 (furigana.parts ? (
                   <RubySentence
@@ -114,7 +117,7 @@ function Flashcard({ item, reps, sessionId, top, onNext, onLock }: QProps) {
                 {front}
               </T>
               {reading && <T v="sub" style={styles.center}>{reading}</T>}
-              <T style={[styles.big, { color: c.text }]}>{item.meaning}</T>
+              <T style={[styles.big, { color: c.text }]} maxFontSizeMultiplier={BIG_MAX_SCALE}>{item.meaning}</T>
               {frontSentence &&
                 (furigana.parts ? (
                   <RubySentence

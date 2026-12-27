@@ -6,6 +6,7 @@
 export const LIGHT = {
   pen: '#1a1a1a', // 밑줄
   highlight: '#ffe14a', // 형광 — 문장 속 표현에만. 버튼·배지에는 쓰지 않는다
+  highlightAlt: '#ffe14b', // 형광 조각을 나눌 때만 (Marked.tsx). 눈으로는 같은 색
   onHighlight: '#1a1a1a',
   text: '#1a1a1a',
   sub: '#5f5f5b',
@@ -34,6 +35,7 @@ export type Colors = typeof LIGHT;
 export const DARK: Colors = {
   pen: '#f4f4ef',
   highlight: '#ffe14a',
+  highlightAlt: '#ffe14b',
   onHighlight: '#1a1a1a',
   text: '#f4f4ef',
   sub: '#b8b8b0',

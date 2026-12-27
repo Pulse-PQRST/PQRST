@@ -2,7 +2,7 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
 
-import { highlightParts } from './highlight.ts';
+import { highlightParts, lineUnits } from './highlight.ts';
 
 const show = (s: string, xs: (string | null | undefined)[]) =>
   highlightParts(s, xs)
@@ -46,4 +46,12 @@ test('다른 낱말 속 한자는 건너뛴다. 거기밖에 없으면 그 자�
 test('못 찾거나 비어 있으면 문장 그대로', () => {
   assert.deepEqual(highlightParts('Hola.', ['adiós', '', null, undefined, '…']), [{ text: 'Hola.', mark: false }]);
   assert.deepEqual(highlightParts('', ['a']), []);
+});
+
+test('형광 조각은 줄이 바뀔 수 있는 곳마다 나누고, 이어 붙이면 그대로다', () => {
+  assert.deepEqual(lineUnits('bumped into'), ['bumped', ' ', 'into']);
+  assert.deepEqual(lineUnits("l'eau"), ["l'eau"]);
+  assert.deepEqual(lineUnits('乗り換え'), ['乗', 'り', '換', 'え']);
+  assert.deepEqual(lineUnits(''), []);
+  for (const x of ['Tシャツ を着る', '¿Me pasas  la papa?']) assert.equal(lineUnits(x).join(''), x);
 });
