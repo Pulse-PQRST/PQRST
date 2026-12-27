@@ -17,6 +17,8 @@ insert into auth.users (id, raw_app_meta_data) values
   ('aaaaaaaa-0000-0000-0000-000000000001', '{}'),
   ('bbbbbbbb-0000-0000-0000-000000000002', '{"role":"dev"}'),
   ('cccccccc-0000-0000-0000-000000000003', '{}');
+-- 동의하지 않은 계정은 llm_reserve가 막는다 (ai_consent.sql)
+update public.profiles set ai_consent_at = now();
 
 -- 하루 상한 ----------------------------------------------------------------------
 create function pg_temp.send(u text, src text, n integer, at timestamptz default now()) returns void language sql as $$

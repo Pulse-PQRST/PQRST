@@ -10,6 +10,7 @@ import { Button, Loading, T, ToastProvider, useColors } from '@/components/ui';
 import { forgetAccount } from '@/lib/account';
 import { useAndroidShare } from '@/lib/android-share';
 import { AppOpenedTracker } from '@/lib/app-opened';
+import { hasConsented } from '@/lib/consent';
 import { InboxProvider } from '@/lib/inbox';
 import { useLegacyPrefsUpload } from '@/lib/prefs';
 import { useNotificationSync } from '@/lib/notifications';
@@ -64,7 +65,7 @@ function Gate() {
   );
 }
 
-// 온보딩(F0) 전에는 온보딩만, AI 전송에 동의하기 전에는 동의 화면만, 끝나면 탭(홈·저장 목록·설정) + 탭 밖 화면
+// 온보딩(F0) 전에는 온보딩만, 개인정보와 AI 전송에 동의하기 전에는 동의 화면만, 끝나면 탭(홈·저장 목록·설정) + 탭 밖 화면
 //   검토 목록(F5 5-1)·표현 고르기(5-2)·퀴즈(F6)·표현 상세(9-3)·편집(9-4). 화면 위 막대는 각 화면의 TopBar
 function AppStack() {
   const { state, refresh } = useProfileState();
@@ -77,7 +78,7 @@ function AppStack() {
   if (state.status === 'error') return <ErrorView message={state.message} onRetry={refresh} />;
 
   const onboarded = !!state.profile.onboarded_at && !!state.profile.target_lang;
-  const ready = onboarded && !!state.profile.ai_consent_at;
+  const ready = onboarded && hasConsented(state.profile);
   return (
     <InboxProvider>
       {ready && <OnboardedEffects />}
@@ -95,7 +96,7 @@ function AppStack() {
           <Stack.Screen name="share" options={{ presentation: 'modal', gestureEnabled: false }} />
         </Stack.Protected>
         <Stack.Protected guard={onboarded && !ready}>
-          <Stack.Screen name="ai-consent" />
+          <Stack.Screen name="consent" />
         </Stack.Protected>
         <Stack.Protected guard={!onboarded}>
           <Stack.Screen name="onboarding" />
@@ -133,7 +134,7 @@ function useTimezoneSync() {
 /** 앱이 열리거나 앞으로 올 때마다 공유 확장용 token·이벤트 동기화 (F1) */
 function ShareBridge({ userId }: { userId: string }) {
   const { state } = useProfileState();
-  const consented = state.status === 'ready' ? !!state.profile.ai_consent_at : null;
+  const consented = state.status === 'ready' ? hasConsented(state.profile) : null;
   useEffect(() => {
     if (consented === null) return; // 아직 모름 (불러오는 중, 연결 안 됨)
     const run = () => syncShareBridge(userId, consented).catch((e) => console.warn('share bridge', e));

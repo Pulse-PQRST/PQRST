@@ -45,6 +45,7 @@
 | `20261227180000_server_limits.sql` | 하루에 보낼 수 있는 글과 사진(`capture_limit_reached`, 트리거 `captures_daily_limit`), 저장소 직접 올리기 권한 회수, `revoke_capture_token`, `connected_app_uris`, 가격을 모르는 모델은 가장 비싼 가격(`llm_price`), 관리자 view 3개와 `quiz_completed` 중복 바로잡기 |
 | `20261227190000_study_rules.sql` | 동작은 그대로 두고 겹친 규칙을 한 벌로. 그날 채점한 카드의 상태(`study_logs`), 퀴즈에 보내는 모양(`quiz_cards`). `today_quiz`·`extra_quiz`·`study_cards`·`study_goal`·`pick_today`·`pick_extra`를 다시 정의 |
 | `20261227200000_quiz_context.sql` | 저장한 문장으로 만든 문제에는 그 문장과 번역을 보냄(`quiz_cards`). 전에는 가장 최근 문장을 보내서, 같은 표현을 다시 저장하면 작문 문제의 번역이 사라졌다 |
+| `20261227210000_privacy_consent.sql` | 개인정보 수집·이용 동의와 나이 확인 시각 `profiles.privacy_consent_at`, AI 전송에 동의하지 않은 계정의 AI 호출을 `llm_reserve`에서 막음 |
 
 테스트는 `supabase/tests/db/`에 있다.
 
@@ -84,7 +85,8 @@
 | auto_save | bool | 기본 false. 온보딩 0-3에서 미리 고른다. |
 | quiz_size | smallint | 5~30, 5 단위, 기본 20 |
 | hide_easy | bool | 쉬운 단어 가리기. 기본 true |
-| ai_consent_at | timestamptz | 외부 AI로 보내는 것에 동의한 시각. null이면 앱이 동의 화면을 먼저 보이고 공유 저장을 막는다. 보내는 정보나 받는 곳이 바뀌면 null로 되돌려 다시 받는다. |
+| privacy_consent_at | timestamptz | 개인정보 수집·이용에 동의하고 만 14세 이상이라고 확인한 시각. null이면 앱이 동의 화면을 먼저 보이고 공유 저장을 막는다. 모으는 정보나 목적이 바뀌면 null로 되돌려 다시 받는다. |
+| ai_consent_at | timestamptz | 외부 AI로 보내는 것에 동의한 시각. null이면 앱은 위와 같이 하고, 서버도 AI를 부르지 않는다(`llm_reserve`). 보내는 정보나 받는 곳이 바뀌면 null로 되돌려 다시 받는다. |
 | review_reminder | bool | 검토할 표현이 남았는데 '학습 시작'을 누르면 먼저 안내한다. 기본 true |
 | notification_settings | jsonb | 아래 참고 |
 | timezone | text | 앱을 열 때 기기 값으로 갱신 |
@@ -313,7 +315,7 @@ CHECK는 없다. 앱은 아는 키만 읽고, 성 표기는 `gender`만 본다.
 | `evaluate_level(user, lang)` | service_role | 적응형 레벨을 한 단계 조정한다. 수치는 `plan.md` §7에 있다. |
 | `create_capture_token(label)` | 앱 | 원문 토큰을 한 번만 돌려준다. |
 | `llm_budget_status()` | service_role | 오늘(서울 기준) 지출과 상한 |
-| `llm_reserve(user, model, input_tokens, output_tokens)` | service_role | LLM을 부르기 전에 예상 비용을 잡는다. 오늘(서울 기준) 쓴 돈과 잡아 둔 돈을 합쳐 전체나 한 사람 한도를 넘으면 `blocked`가 `total`이나 `user`다. 한 번에 하나씩 처리해서 동시에 불러도 넘지 않는다. `app_metadata.role`이 `admin`이나 `dev`면 한 사람 한도는 보지 않는다(`llm_limit_exempt`) |
+| `llm_reserve(user, model, input_tokens, output_tokens)` | service_role | LLM을 부르기 전에 예상 비용을 잡는다. 오늘(서울 기준) 쓴 돈과 잡아 둔 돈을 합쳐 전체나 한 사람 한도를 넘으면 `blocked`가 `total`이나 `user`다. AI 전송에 동의하지 않은 계정(`profiles.ai_consent_at`이 null)이면 `consent`다. 한 번에 하나씩 처리해서 동시에 불러도 넘지 않는다. `app_metadata.role`이 `admin`이나 `dev`면 한 사람 한도는 보지 않는다(`llm_limit_exempt`) |
 | `list_topic_decks(lang, level)`, `add_deck(lang, level, topics?, skip_owned?)` | 앱 | 기본 덱 목록과 추가. topics가 없으면 모든 주제를, 있으면 고른 주제를 고정 순서로 번갈아 30개. 하나라도 없는 주제면 `deck_not_found`. 이미 있는 표현은 건너뛰고 채우지 않는다. `skip_owned`가 true면(기본 덱 화면) 아직 없는 표현으로만 30개까지 채운다. 카드는 하루 10개씩 나오게 `due`를 나눈다. |
 | `save_tag(name, id?)` | 앱 (definer) | 태그를 만들거나(id 없음) 이름을 바꾼다. 오류는 `tag_exists`, `tag_limit`, `tag_name_invalid`, `tag_not_found` |
 | `set_expression_tags(expression, tag_ids)` | 앱 (definer) | 표현의 태그를 목록대로 맞춘다. AI보다 먼저 부르면 AI는 붙이지 않는다. |
@@ -379,7 +381,7 @@ RPC는 `user_id`를 인자로 받지 않고 부모 행에서 꺼내 쓴다. 앱�
 | `user_activity_days` | 사용자별로 활동한 날. 앱 열기, 공유 전송, 검토 확정, 퀴즈 완료, 캡처 중 하나가 있으면 활동으로 본다. |
 | `daily_overview` | 최근 90일의 신규, DAU, WAU, 캡처, 실패, 확정, 퀴즈 완료, 비용. 신규는 계정 생성 수다. 12/17부터 계정은 온보딩을 끝낼 때 만들어서 '온보딩을 끝낸 사람'과 같다. |
 | `retention_cohort` | 가입일 묶음별 D1·D3·D7 활동, q1·q3·q7 퀴즈 세션 완료(H4) |
-| `installs`, `install_funnel` | 설치마다 처음 연 날, 마지막으로 본 온보딩 단계, 끝냈는지, 가입 방식(`email`·`anonymous`). 퍼널은 처음 연 날·단계별 설치 수(step_no 0 앱 열기, 1~7 온보딩 단계, 9 완료. 12/23 전 기록은 1~6). 개발 빌드는 뺀다. |
+| `installs`, `install_funnel` | 설치마다 처음 연 날, 마지막으로 본 온보딩 단계, 끝냈는지, 가입 방식(`email`·`anonymous`). 퍼널은 처음 연 날·단계별 설치 수(step_no 0 앱 열기, 1~8 온보딩 단계, 9 완료. 12/23 전 기록은 1~6, 12/27 전은 1~7). 개발 빌드는 뺀다. |
 | `retention_weekly` | 가입한 주(월요일 시작) 묶음별 0주차부터의 활동 사용자(`active_users`), 퀴즈 완료 사용자(`quiz_users`)와 비율. 진행 중인 주는 `is_complete = false`다. |
 | `onboarding_funnel` | 단계·행동별 수. onboarding_step을 남기지 않아서 12/17부터 새 데이터가 없다. 관리자 웹이 읽고 있어서 view는 남겨 둔다. |
 | `share_funnel` | 공유 열기, 초과, 선택, 전송, 취소, 실패. 공유·알림으로 앱 열기. 1-3에서 고른 문장 수와 전체 문장 수 합, 직접 고침. 날짜는 `client_ts` 기준이다(서버가 7일 안에 받았을 때). 공유 시트 이벤트는 앱을 열 때 늦게 올라오기 때문이다. |

@@ -18,6 +18,8 @@ insert into auth.users (id, raw_app_meta_data) values
   ('bbbbbbbb-0000-0000-0000-000000000002', '{"role":"dev"}'),
   ('cccccccc-0000-0000-0000-000000000003', '{"role":"admin"}');
 update auth.users set raw_user_meta_data = '{"role":"admin"}' where id = 'aaaaaaaa-0000-0000-0000-000000000001';
+-- 동의하지 않은 계정은 llm_reserve가 막는다 (ai_consent.sql)
+update public.profiles set ai_consent_at = now();
 
 -- AI 한도 ----------------------------------------------------------------------
 -- 100만 출력 토큰 = $0.5 → 10만 토큰 = $0.05

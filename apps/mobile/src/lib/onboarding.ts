@@ -22,6 +22,8 @@ export interface OnboardingResult {
   autoSave: boolean;
   notify: boolean;
   dailyCount: number;
+  /** 가입 전에 동의한 시각. 동의 단계를 거치지 않았으면 null (들어간 뒤 동의 화면이 묻는다) */
+  consentedAt: string | null;
 }
 
 export async function applyOnboarding(userId: string, r: OnboardingResult): Promise<string | null> {
@@ -70,6 +72,7 @@ export async function applyOnboarding(userId: string, r: OnboardingResult): Prom
       auto_save: r.autoSave,
       notification_settings: settings,
       onboarded_at: new Date().toISOString(),
+      ...(r.consentedAt && { privacy_consent_at: r.consentedAt, ai_consent_at: r.consentedAt }),
     })
     .eq('id', userId);
   if (error) return errorMessage(error);

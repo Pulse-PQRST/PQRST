@@ -1,4 +1,5 @@
-// F0 온보딩 화면 흐름: 학습 언어, 난이도, 관심사, 저장하는 법, 자동 저장, 알림, 회원가입 순서
+// F0 온보딩 화면 흐름: 학습 언어, 난이도, 관심사, 저장하는 법, 자동 저장, 알림, 개인정보 동의, 회원가입 순서
+//   동의는 이메일을 받기 전에 묻는다. 로그인으로 들어온 사람은 app/consent.tsx가 묻는다
 //   난이도와 관심사는 언어를 몇 개 골라도 한 페이지씩이다 (docs/onboarding-topics.md)
 //   계정 없이 그린다: 고른 값은 화면 상태에만 두고 마지막 회원가입(ID·PW, 확인 메일 없음)에서 계정을 만들고 저장한다
 //   '가입 없이 시작하기'(익명 계정)는 기본으로 꺼 둔다 (lib/guest.ts). 켜면 나중에 설정에서 이메일을 연결할 수 있다
@@ -9,6 +10,7 @@ import { type ReactNode, useEffect, useState } from 'react';
 import { Platform } from 'react-native';
 
 import { EmailPasswordForm } from '@/components/EmailPasswordForm';
+import { ConsentItems } from '@/components/ConsentItems';
 import { FirstTop, Heading, TextLink } from '@/components/FirstScreen';
 import { type Answers, firstAnswers, orderedLangs, toResult } from '@/components/onboarding/answers';
 import { AutoSaveStep, LanguageStep, LevelStep, NotifyStep, TopicsStep } from '@/components/onboarding/steps';
@@ -16,6 +18,7 @@ import { SaveGuide } from '@/components/SaveGuide';
 import { Button, ErrorText, Page, Sheet, T, TopBar } from '@/components/ui';
 import { t } from '@/i18n';
 import { useBack } from '@/lib/back';
+import { CONSENTS } from '@/lib/consent';
 import { ALLOW_GUEST } from '@/lib/guest';
 import { logInstall } from '@/lib/install-log';
 import { requestPermission } from '@/lib/notifications';
@@ -23,7 +26,7 @@ import { applyOnboarding, type OnboardingResult } from '@/lib/onboarding';
 import { useSessionState } from '@/lib/session';
 import { useSettled } from '@/lib/use-settled';
 
-const STEPS = ['lang', 'level', 'topics', 'guide', 'autosave', 'notify', 'account'] as const;
+const STEPS = ['lang', 'level', 'topics', 'guide', 'autosave', 'notify', 'consent', 'account'] as const;
 type StepName = (typeof STEPS)[number];
 const IS_WEB = Platform.OS === 'web';
 
@@ -54,7 +57,7 @@ export function OnboardingFlow({
   const [email, setEmail] = useState('');
 
   const langs = orderedLangs(answers);
-  const flow: readonly StepName[] = newAccount ? STEPS : STEPS.filter((x) => x !== 'account');
+  const flow: readonly StepName[] = newAccount ? STEPS : STEPS.filter((x) => x !== 'consent' && x !== 'account');
   const cur = flow[Math.min(step, flow.length - 1)];
   useEffect(() => {
     logInstall({ name: 'onboarding_view', step: cur, index: STEPS.indexOf(cur) + 1 });
@@ -81,7 +84,7 @@ export function OnboardingFlow({
     }
     // 성공하면 루트가 탭으로 바꾼다
   };
-  // 알림을 정한 뒤: 계정이 없으면 회원가입으로, 있으면 바로 끝
+  // 알림을 정한 뒤: 계정이 없으면 동의와 회원가입으로, 있으면 바로 끝
   const afterNotify = (allowed: boolean) => {
     if (!newAccount) return finish(allowed);
     setNotify(allowed);
@@ -166,6 +169,21 @@ export function OnboardingFlow({
                 </>
               ),
             };
+      case 'consent':
+        return {
+          body: <ConsentItems items={CONSENTS} checked={answers.consents} onChange={(consents) => set({ consents })} />,
+          footer: (
+            <Button
+              title={t.consent.next}
+              disabled={answers.consents.length < CONSENTS.length}
+              onPress={() => {
+                if (!settled()) return;
+                set({ consentedAt: new Date().toISOString() });
+                next();
+              }}
+            />
+          ),
+        };
       case 'account':
         return {
           body: (

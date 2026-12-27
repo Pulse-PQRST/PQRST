@@ -883,6 +883,11 @@ declare
   v_hold   uuid;
   p        public.llm_prices;
 begin
+  if p_user_id is not null
+     and exists (select 1 from public.profiles where id = p_user_id and ai_consent_at is null) then
+    return jsonb_build_object('hold', null, 'blocked', 'consent');
+  end if;
+
   -- 동시에 온 요청을 한 줄로 세운다. 안 그러면 모두 같은 합계를 보고 통과한다
   perform pg_advisory_xact_lock(hashtext('public.llm_reserve'));
   delete from public.llm_holds where created_at < v_live;
