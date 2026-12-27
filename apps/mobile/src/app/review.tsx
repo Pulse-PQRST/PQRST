@@ -14,6 +14,7 @@ import { t } from '@/i18n';
 import { useInbox } from '@/lib/inbox';
 import { captureSourceLabel } from '@/lib/library';
 import { LANGUAGES, languageOf } from '@/lib/languages';
+import { useProfile } from '@/lib/profile';
 import { type Capture, errorText, type InboxState, inboxState, retryAnalysis } from '@/lib/review';
 import { relativeTime } from '@/lib/dates';
 import { useNow } from '@/lib/use-now';
@@ -143,7 +144,10 @@ function Item({ capture, now, onChanged }: { capture: Capture; now: number; onCh
   const toast = useToast();
   const state = inboxState(capture) as Exclude<InboxState, 'done'>;
   const [retrying, setRetrying] = useState(false);
-  const pending = capture.candidates.filter((x) => x.state === 'pending').length;
+  const hideEasy = useProfile().profile.hide_easy;
+  // 열었을 때 보이는 줄 수와 같게: '쉬운 단어 가리기'가 켜져 있으면 가려질 것은 세지 않는다
+  const pending = capture.candidates.filter((x) => x.state === 'pending');
+  const visible = pending.filter((x) => !(hideEasy && x.is_easy && !x.recommended)).length;
   const saved = capture.candidates.filter((x) => x.state === 'saved');
   const failed = state === 'failed' || state === 'stuck';
   const source = captureSourceLabel(capture);
@@ -174,7 +178,7 @@ function Item({ capture, now, onChanged }: { capture: Capture; now: number; onCh
       <T v="text" numberOfLines={1} style={state === 'analyzing' ? { color: c.hint } : undefined}>
         {text}
       </T>
-      {state === 'pending' && <T v="caption">{t.review.candidates(pending)}</T>}
+      {state === 'pending' && <T v="caption">{visible ? t.review.candidates(visible) : t.review.onlyEasy(pending.length)}</T>}
       {(state === 'duplicate' || state === 'auto_saved') && (
         <T v="caption">{t.review.savedSummary(saved[0]?.base_form ?? saved[0]?.expression ?? '', saved.length - 1)}</T>
       )}

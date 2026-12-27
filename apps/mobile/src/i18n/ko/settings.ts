@@ -81,7 +81,7 @@ export const settings = {
     openSettings: '설정 열기',
 
     dailyCount: '하루 알림 횟수',
-    dailyCountSub: '하루 최대 횟수예요. 학습한 날은 더 적게 알림을 보내요',
+    dailyCountSub: '하루 최대 횟수예요. 학습한 날은 알림을 더 적게 보내요',
     /** 슬라이더 값 — '하루 3번' */
     dailyCountValue: (n: number) => `하루 ${n}번`,
     /** 슬라이더 양 끝 */

@@ -6,7 +6,7 @@ import { StyleSheet, View } from 'react-native';
 
 import { AddRow, Button, Card, Checkbox, ErrorText, IconButton, Loading, Page, SectionLabel, T, useColors } from '@/components/ui';
 import { t } from '@/i18n';
-import { type Candidate, type Capture, type ConfirmItem, errorText, expressionIdOfSense, retryAnalysis } from '@/lib/review';
+import { type Candidate, type Capture, type ConfirmItem, errorText, retryAnalysis, savedSense } from '@/lib/review';
 import { sentenceWith } from '@/lib/text-match';
 
 import { DuplicateDialog } from './DuplicateDialog';
@@ -21,13 +21,14 @@ async function fetchResaved(saved: Candidate[]): Promise<ConfirmItem[]> {
   for (const x of saved) {
     const sense = x.senses.find((s) => s.in_context) ?? x.senses[0];
     const id = sense?.matched_sense_id;
-    const expressionId = id ? await expressionIdOfSense(id) : null;
-    if (id && expressionId)
+    const old = id ? await savedSense(id) : null;
+    if (id && old)
       out.push({
-        expression_id: expressionId,
+        expression_id: old.expression_id,
         expression: x.base_form ?? x.expression,
         outcome: 'resaved',
-        senses: [{ sense_id: id, meaning: sense.meaning, outcome: 'new' }],
+        // 이번에 분석한 뜻이 아니라 저장해 둔 뜻
+        senses: [{ sense_id: id, meaning: old.meaning, outcome: 'resaved' }],
       });
   }
   return out;

@@ -46,6 +46,21 @@ export function formIn(sentence: string | null, clozes: ContextCloze[] | null | 
   return hit ? hit.model_answer : null;
 }
 
+/** 문맥 줄에서 형광을 칠할 말을 찾는 데 쓰는 것 (contexts → quiz_items, captures → candidates) */
+export interface ContextForm {
+  sentence: string | null;
+  quiz_items: ContextCloze[];
+  captures: { candidates: { expression: string; base_form: string | null }[] } | null;
+}
+
+/** 문맥 문장에서 형광을 칠할 말. 다시 저장한 문장과 잘린 문장은 빈칸 문제가 없어서, 그 글에서 추출한 꼴로 찾는다 (서버의 sentence_form과 같다) */
+export function shownForm(x: ContextForm, word: string): string {
+  const form = formIn(x.sentence, x.quiz_items);
+  if (form) return form;
+  const same = (w: string) => w.toLowerCase() === word.toLowerCase();
+  return x.captures?.candidates.find((k) => same(k.base_form ?? k.expression) && x.sentence?.includes(k.expression))?.expression ?? word;
+}
+
 /** 읽는 법. 표현과 똑같으면(うるさい) 두 번 보여 줄 필요가 없어 null */
 export const shownReading = (reading: string | null | undefined, ...shown: (string | null | undefined)[]): string | null =>
   reading && !shown.includes(reading) ? reading : null;

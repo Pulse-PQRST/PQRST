@@ -77,6 +77,7 @@ export function QuickAdd({ onSent }: { onSent: () => void }) {
           value={text}
           onChangeText={setText}
           placeholder={t.home.quickAdd.placeholder}
+          accessibilityLabel={t.home.quickAdd.title}
           returnKeyType="send"
           onSubmitEditing={send}
           editable={!busy && !image}

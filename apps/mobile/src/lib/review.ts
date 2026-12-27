@@ -5,7 +5,7 @@ import { isNetworkError } from './connection';
 import type { Grammar } from './grammar';
 import { serverNow } from './server-clock';
 import { supabase } from './supabase';
-import type { ContextCloze } from './text-match';
+import type { ContextForm } from './text-match';
 
 /** candidates.senses 한 칸 — 난이도·문법·읽기·팁은 뜻 단위 */
 export interface CandidateSense {
@@ -199,29 +199,29 @@ export async function confirm(captureId: string, items: Selection[]): Promise<Co
 export async function fetchContexts(expressionId: string) {
   const { data, error } = await supabase
     .from('contexts')
-    .select('id, capture_id, sentence, translation, source, source_app, saved_at, quiz_items(model_answer, blank:prompt->>sentence), senses!inner(meaning, expression_id)')
+    .select(
+      'id, capture_id, sentence, translation, source, source_app, saved_at, ' +
+        'quiz_items(model_answer, blank:prompt->>sentence), captures(candidates(expression, base_form)), senses!inner(meaning, expression_id)',
+    )
     .eq('senses.expression_id', expressionId)
     .order('saved_at', { ascending: false })
     .limit(20);
   if (error) throw error;
-  return data as unknown as {
+  return data as unknown as (ContextForm & {
     id: string;
     capture_id: string | null;
-    sentence: string | null;
     translation: string | null;
     source: string;
     source_app: string | null;
     saved_at: string;
-    /** 예문에 나온 꼴을 찾을 때 (text-match.ts formIn) */
-    quiz_items: ContextCloze[];
     senses: { meaning: string } | null;
-  }[];
+  })[];
 }
 
-/** 매칭된 기존 뜻의 표현 id (7-2 지난 문맥 보기용) */
-export async function expressionIdOfSense(senseId: string): Promise<string | null> {
-  const { data } = await supabase.from('senses').select('expression_id').eq('id', senseId).maybeSingle();
-  return data?.expression_id ?? null;
+/** 매칭된 기존 뜻 (7-2 안내용). 표현 id는 지난 문맥을 볼 때 쓴다 */
+export async function savedSense(senseId: string): Promise<{ expression_id: string; meaning: string } | null> {
+  const { data } = await supabase.from('senses').select('expression_id, meaning').eq('id', senseId).maybeSingle();
+  return data;
 }
 
 export async function imageUrl(path: string): Promise<string | null> {
