@@ -292,7 +292,8 @@ function RubySentence({
         <View key={i} style={styles.rubyUnit}>
           <View style={{ alignItems: 'center' }}>
             <T v="tiny" style={styles.rubyReading}>{u.reading ?? ' '}</T>
-            <Text style={[style, u.mark && marked]}>{u.text}</Text>
+            {/* 읽기가 글자보다 넓어도 형광이 옆 조각과 이어지게 칸을 채운다 */}
+            <Text style={[style, u.mark && marked, styles.rubyText]}>{u.text}</Text>
           </View>
           {u.tail ? <Text style={[style, u.tailMark && marked]}>{u.tail}</Text> : null}
         </View>
@@ -478,6 +479,7 @@ const styles = StyleSheet.create({
   rateRow: { flexDirection: 'row', gap: 8 },
   ruby: { flexDirection: 'row', flexWrap: 'wrap', rowGap: 4 },
   rubyReading: { fontSize: 10, lineHeight: 12 },
+  rubyText: { alignSelf: 'stretch', textAlign: 'center' },
   rubyUnit: { flexDirection: 'row', alignItems: 'flex-end' },
   sentence: { fontSize: 15, lineHeight: 21, textAlign: 'center' },
   verdict: { borderWidth: 1, borderRadius: 12, padding: 16, gap: 4 },

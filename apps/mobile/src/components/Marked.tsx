@@ -7,8 +7,8 @@ import { useColors } from '@/components/ui';
 import { highlightParts, lineUnits } from '@/lib/highlight';
 import type { Colors } from './palette';
 
-/** 형광으로 칠한 글자. 다크에서도 형광은 그대로라 글자는 늘 먹색 */
-export const highlightStyle = (c: Colors): TextStyle => ({ fontWeight: '700', color: c.onHighlight, backgroundColor: c.highlight });
+/** 형광으로 칠한 글자. 다크에서도 형광은 그대로라 글자와 밑줄은 늘 먹색 */
+export const highlightStyle = (c: Colors): TextStyle => ({ fontWeight: '700', color: c.onHighlight, backgroundColor: c.highlight, textDecorationColor: c.onHighlight });
 
 export function Marked({
   sentence,
