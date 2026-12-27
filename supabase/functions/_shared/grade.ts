@@ -192,15 +192,15 @@ async function judgeCloze(ctx: GradeContext, answer: string, claude: CallClaude 
     // 뜻이 같은 다른 말로 맞힌 답. 정답이지만 연습하는 표현을 떠올린 것은 아니라서 조금 일찍 다시 낸다 (작문의 힌트와 같다)
     const other = ok && j.same_expression === false;
     const feedback = other ? `맞는 답이에요. 연습하는 표현: ${modelAnswer(item)}` : ok ? "" : String(j?.feedback ?? "");
+    // 틀렸다면서 정답으로 그 답을 다시 적었으면 설명도 거꾸로다 ('me가 맞아요'). 설명은 빼고 정답만 보인다
+    const confused = !ok && looseKey(String(j?.correct_answer ?? "")) === looseKey(asked);
     return {
       ...no,
       is_correct: ok,
       rating: !ok ? Rating.Again : other ? Rating.Hard : Rating.Good,
       judged_by: "llm",
-      // AI가 정답을 비워 보내면 모범 답안을 보인다
-      ...(typeof j?.correct_answer === "string" && j.correct_answer && { correct_answer: j.correct_answer }),
       spelling_note: ok && asked !== typed ? asked : null,
-      feedback: feedback ? { text: feedback } : null,
+      feedback: feedback && !confused ? { text: feedback } : null,
     };
   } catch {
     return no;

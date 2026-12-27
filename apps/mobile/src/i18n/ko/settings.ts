@@ -51,7 +51,7 @@ export const settings = {
     langs: '학습 언어',
     /** 학습 언어 빼기 확인. 언어 이름은 모두 '어'로 끝난다 */
     removeLangTitle: (label: string) => `${label}를 뺄까요?`,
-    removeLangBody: '저장한 표현은 그대로 남아요.\n난이도 설정은 지워져서, 다시 추가하면 새로 정해야 해요.',
+    removeLangBody: '저장한 표현은 목록과 학습에 나오지 않고,\n다시 추가하면 그대로 돌아와요.\n난이도 설정은 지워져요.',
     removeLang: '빼기',
     langsHint: '1개 이상 골라 주세요. ≡를 끌어 순서를 바꿀 수 있어요',
     level: '난이도',

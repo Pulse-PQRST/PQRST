@@ -215,10 +215,20 @@ Deno.test("compose: a Korean sentence is wrong without LLM; a Korean name inside
   );
 });
 
-Deno.test("cloze: when the LLM leaves the answer empty, the model answer is shown", async () => {
-  const llm = fakeClaude(clozeOk({ grammatical: false, correct_answer: "" }));
-  const v = await judge(ctx("cloze_saved", ["quedé en blanco"]), req({ answer_text: "me fui" }), llm);
-  assertEquals([v.is_correct, v.correct_answer], [false, "quedé en blanco"]);
+Deno.test("cloze: a wrong answer shows the stored answer, not the one the LLM made up", async () => {
+  const grade = (correct_answer: string) =>
+    judge(
+      ctx("cloze_ai", ["talk us into"]),
+      req({ answer_text: "talk me into" }),
+      fakeClaude(clozeOk({ same_meaning: false, correct_answer, feedback: "이유" })),
+    );
+  for (const made of ["", "talk someone into"]) {
+    const v = await grade(made);
+    assertEquals([v.is_correct, v.correct_answer, v.feedback?.text], [false, "talk us into", "이유"]);
+  }
+  // 틀렸다면서 정답으로 그 답을 다시 적었으면 설명도 믿지 않는다
+  const v = await grade("talk me into");
+  assertEquals([v.is_correct, v.correct_answer, v.feedback], [false, "talk us into", null]);
 });
 
 Deno.test("cloze: empty answer ('모르겠어요') is Again without LLM", async () => {
@@ -420,6 +430,8 @@ Deno.test("작문 채점은 표현을 찾아 옮겨 쓴 다음에 썼는지 답�
     answer: "",
   };
   assertEquals(composeSchema({ translation: null }).required.slice(0, 2), ["found", "uses_expression"]);
+  // 고친 문장이 설명보다 먼저여야 이유가 고친 것과 맞는다
+  assertEquals(composeSchema({ translation: null }).required.slice(-2), ["corrected", "feedback"]);
   const system = buildSystem(q);
   assert(system.indexOf('"found"') < system.indexOf('"uses_expression"'));
   // 번역을 보여 준 문제는 그 뜻이 되어야 해서 상황 안내를 넣지 않는다

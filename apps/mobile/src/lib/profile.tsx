@@ -153,7 +153,8 @@ export function ProfileProvider({ userId, children }: { userId: string; children
           lang: x.lang,
           position: i,
           level: x.level ?? old?.level ?? 'A1',
-          level_auto: x.level_auto ?? old?.level_auto ?? false,
+          // 새로 넣은 언어는 A1에서 자동으로 맞추기 (온보딩 '잘 모르겠어요', 글을 저장해 들어온 언어와 같음)
+          level_auto: x.level_auto ?? old?.level_auto ?? true,
         };
       });
       const up = await supabase.from('user_languages').upsert(rows, { onConflict: 'user_id,lang' });

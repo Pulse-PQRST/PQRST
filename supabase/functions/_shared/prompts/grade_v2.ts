@@ -45,8 +45,8 @@ Fill in the fields in this order:
       ? `\n"same_message": does it say roughly the same thing as MEANING TO EXPRESS? Different wording or a small missing detail is true; a sentence about something else is false.`
       : `\nTASK only suggests a situation. A sentence about a different situation is just as good.`
   }
-"feedback": one or two short Korean sentences in 해요체: what was good, or the main problem.
-"corrected": the learner's sentence with errors fixed (same as the answer if nothing to fix).`;
+"corrected": the learner's sentence with errors fixed (same as the answer if nothing to fix).
+"feedback": one or two short Korean sentences in 해요체: what was good, or the main problem. When you explain a fix, the reason must match "corrected".`;
 }
 
 export function buildUserText(i: GradeInput): string {
@@ -87,8 +87,9 @@ export function composeSchema(i: Pick<GradeInput, "translation">) {
     right_meaning: bool,
     understandable: bool,
     ...(i.translation && { same_message: bool }),
-    feedback: str,
+    // 고친 문장을 먼저 쓰게 한다. 설명부터 쓰면 '여성 명사라 le' 같은 반대 이유를 댄다
     corrected: str,
+    feedback: str,
   });
 }
 
