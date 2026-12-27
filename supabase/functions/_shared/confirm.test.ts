@@ -485,3 +485,41 @@ Deno.test("parseSelections: 30 selections in one save are fine", () => {
   const items = Array.from({ length: 30 }, (_, i) => ({ expression: `word${i}`, senses: [{ meaning: "가" }] }));
   assertEquals((parseSelections({ items }) as unknown[]).length, 30);
 });
+
+Deno.test("resave: a card never studied stays new, only the sentence is added", () => {
+  const sel = { ...defaultSelection(cand) };
+  sel.senses = [{ ...sel.senses[0], matched_sense_id: "sense-old" }];
+  const resaved = (state: number) =>
+    buildPayload(
+      capture,
+      [sel],
+      new Map([[cand.id, cand]]),
+      new Map([["sense-old", { ...emptyCardRow(), state, id: "c" }]]),
+      { markReviewed: true },
+    ).items[0].senses[0].resave;
+  assertEquals(resaved(0), null);
+  assert(resaved(2));
+});
+
+Deno.test("manual entry: translation comes from the candidate with the same sentence", () => {
+  const manual = (context_sentence: string) =>
+    buildPayload(
+      capture,
+      [{
+        candidate_id: null,
+        expression: "examen",
+        context_sentence,
+        senses: [{ meaning: "시험", index: null }],
+      }] as never,
+      new Map([[cand.id, cand]]),
+      new Map(),
+      { markReviewed: true },
+    ).items[0];
+  assertEquals(manual(cand.context_sentence!).translation, cand.context_translation);
+  assertEquals(manual("Otro examen.").translation, null);
+});
+
+Deno.test("saved form is not in the example → blank the base form", () => {
+  const items = buildQuizItems("gave up", "give up", "포기하다", null, null, "I want to give up smoking.", false, null);
+  assertEquals(items.find((q) => q.type === "cloze_saved")?.prompt.sentence, "I want to ___ smoking.");
+});

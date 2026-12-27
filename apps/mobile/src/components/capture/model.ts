@@ -89,6 +89,7 @@ export function toSelection(d: Draft): Selection {
 export function manualDraft(
   expression: string,
   meaning: string,
+  /** 그 표현이 나온 문장 하나 (lib/sentences.ts sentenceWith). 없으면 문맥 없이 */
   sentence: string | null,
   details: SenseDetails | null = null,
   baseForm: string | null = null,
@@ -103,8 +104,7 @@ export function manualDraft(
     baseForm,
     pos: details?.pos ?? null,
     isEasy: false,
-    // 원문에 그 표현이 있을 때만 문맥으로 (빈칸 문제가 생김)
-    contextSentence: sentence && sentence.toLowerCase().includes(expression.toLowerCase()) ? sentence : null,
+    contextSentence: sentence,
     senses: [
       {
         key: `${key}:0`,

@@ -2,7 +2,7 @@
 import type { CallClaude } from "./anthropic.ts";
 import { cleanGrammar, LEVELS, type SenseDetails } from "./confirm.ts";
 import { cleanTags } from "./prompts/common.ts";
-import * as p from "./prompts/define_v2.ts";
+import * as p from "./prompts/define_v3.ts";
 
 export class DefineError extends Error {
   constructor(readonly status: number, readonly code: string) {
@@ -38,6 +38,8 @@ export async function define(
   req: DefineRequest,
   ctx: { level: string; nativeLang: string; userId: string },
   claude: CallClaude,
+  /** 사용자가 적은 뜻. 있으면 이 뜻의 읽기·문법·난이도를 채운다 */
+  known: string | null = null,
 ): Promise<DefineResult> {
   const input: p.DefineInput = {
     targetLang: req.lang,
@@ -45,6 +47,7 @@ export async function define(
     level: ctx.level,
     expression: req.expression,
     sentence: req.sentence,
+    meaning: known,
   };
   const res = await claude({
     system: p.buildSystem(input),

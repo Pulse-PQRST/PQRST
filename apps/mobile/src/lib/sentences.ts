@@ -162,9 +162,21 @@ export function needsSelection(text: string, maxChars: number): boolean {
   return [...text].length > maxChars || splitSentences(text).length >= 2;
 }
 
+/** 직접 입력한 표현이 나온 문장 하나. AI가 고른 문장(번역이 있다)을 먼저 보고, 없으면 원문에서. 낱말로 나온 문장이 먼저다 */
+export function sentenceWith(expression: string, contexts: (string | null)[], raw: string | null): string | null {
+  const x = expression.trim();
+  const list = [...contexts.filter((s) => s !== null), ...splitSentences(raw ?? '')].filter((s) => findExpression(s, x) >= 0);
+  const alone = (s: string) => {
+    const i = findExpression(s, x);
+    const edge = (at: number) => isWordChar(s[at] ?? '');
+    return !(edge(i - 1) && edge(i)) && !(edge(i + x.length) && edge(i + x.length - 1));
+  };
+  return list.find(alone) ?? list[0] ?? null;
+}
+
 /**
  * 문장에서 표현이 나오는 첫 자리. 낱말로 나온 자리를 먼저 찾고(l'eau의 eau), 없으면 다른 낱말 안이라도(cats의 cat). 없으면 -1
- *   일본어 한자는 다른 한자에 붙지 않은 자리를 먼저 찾는다 (日本でこの本を의 本). 서버 _shared/text.ts의 빈칸 만들기와 같은 규칙
+ *   일본어 한자는 다른 한자에 붙지 않은 자리를 먼저 찾는다 (日本でこの本を의 本). 서버 _shared/text.ts의 빈칸 만들기는 다른 낱말 안을 세지 않는다
  */
 export function findExpression(sentence: string, expression: string): number {
   const fold = (x: string) => x.replace(/’/g, "'").toLowerCase();

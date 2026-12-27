@@ -2,6 +2,7 @@
 import { deepStrictEqual as assertEquals, notDeepStrictEqual as assertNotEquals, ok as assert } from "node:assert";
 import {
   answerKey,
+  badBlank,
   blankOut,
   kataToHira,
   looseKey,
@@ -112,8 +113,13 @@ Deno.test("blankOut: whole word first, not inside another word", () => {
   assertEquals(blankOut("Está en su casa.", "está"), { text: "___ en su casa.", answer: "Está" });
 });
 
-Deno.test("blankOut: falls back to part of a word, CJK has no word edges", () => {
-  assertEquals(blankOut("Two cats.", "cat"), { text: "Two ___s.", answer: "cat" });
+Deno.test("blankOut: never blanks part of a word, CJK has no word edges", () => {
+  for (
+    const [s, e] of [["Two cats.", "cat"], ["I started painting.", "art"], ["I ate at a great place.", "eat"], [
+      "Je suis content.",
+      "on",
+    ]]
+  ) assertEquals(blankOut(s, e), null);
   assertEquals(blankOut("昨日映画を見た。", "映画"), { text: "昨日___を見た。", answer: "映画" });
   assertEquals(blankOut("Hello.", "bye"), null);
 });
@@ -121,7 +127,22 @@ Deno.test("blankOut: falls back to part of a word, CJK has no word edges", () =>
 Deno.test("blankOut: Japanese kanji inside another word comes last", () => {
   assertEquals(blankOut("日本でこの本を買った。", "本"), { text: "日本でこの___を買った。", answer: "本" });
   assertEquals(blankOut("日本に行く。", "本"), { text: "日___に行く。", answer: "本" });
-  assertEquals(blankOut("吃饭以前吃药", "吃"), { text: "___饭以前吃药", answer: "吃" });
+  assertEquals(blankOut("吃药以前", "吃"), { text: "___药以前", answer: "吃" });
+});
+
+Deno.test("blankOut: no blank when the answer shows elsewhere in the sentence", () => {
+  assertEquals(blankOut("You never know what you know.", "know"), null);
+  assertEquals(blankOut("Give up? Never give up!", "give up"), null);
+  assertEquals(blankOut("我喜欢喝茶，他也喜欢喝咖啡。", "喜欢"), null);
+  assertEquals(blankOut("You know the unknown.", "know")?.text, "You ___ the unknown.");
+});
+
+Deno.test("badBlank: AI sentences by the same rule", () => {
+  assert(badBlank("It was a gr___ place.", "eat"));
+  assert(badBlank("I ___ that you know.", "know"));
+  assert(!badBlank("C'est l'___.", "eau"));
+  assert(!badBlank("映画を___ました。", "見"));
+  assert(!badBlank("日本でこの___を買った。", "本"));
 });
 
 Deno.test("blankOut: straight and curly apostrophes match, answer keeps the sentence's own", () => {

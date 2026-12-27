@@ -296,7 +296,7 @@ export async function deleteSense(id: string) {
   if (error) throw error;
 }
 
-/** 직접 추가한 뜻의 문제 만들기 (/sense-items) — 예문 문제 + AI 문제. 기다리지 않음, 실패해도 플래시카드는 있음 */
+/** 추가하거나 고친 뜻의 문제 만들기 (/sense-items) — 예문 문제 + AI 문제. 기다리지 않음, 실패해도 플래시카드는 있음 */
 export function requestSenseItems(senseId: string) {
   supabase.functions.invoke('sense-items', { body: { sense_id: senseId } }).catch(() => {});
 }

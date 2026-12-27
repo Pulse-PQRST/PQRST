@@ -62,10 +62,10 @@ export const capture = {
     expressionPlaceholder: '저장할 표현',
     meaningPlaceholder: '뜻 (예: 역할)',
     defining: '뜻을 찾고 있어요…',
-    /** hasSentence: 원문 문장이 있으면 문맥으로 저장된다는 말을 붙임 */
-    defined: (hasSentence: boolean) => `뜻을 채웠어요 · 고칠 수 있어요${hasSentence ? ' (원문이 문맥으로 저장돼요)' : ''}`,
+    /** hasSentence: 원문에 나온 표현이면 그 문장도 저장된다는 말을 붙임 */
+    defined: (hasSentence: boolean) => `뜻을 채웠어요 · 고칠 수 있어요${hasSentence ? ' (나온 문장도 같이 저장돼요)' : ''}`,
     notDefined: (hasSentence: boolean) =>
-      `뜻을 찾지 못했어요. 뜻을 적어 주세요${hasSentence ? ' (원문이 문맥으로 저장돼요)' : ''}`,
+      `뜻을 찾지 못했어요. 뜻을 적어 주세요${hasSentence ? ' (나온 문장도 같이 저장돼요)' : ''}`,
     prompt: '후보에 없는 표현을 적어 주세요',
   },
 

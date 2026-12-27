@@ -6,7 +6,7 @@
 import type { SupabaseClient } from "@supabase/supabase-js";
 import type { CallClaude } from "./anthropic.ts";
 import { type CardRow, type Grade, Rating, review } from "./fsrs.ts";
-import { answerKey, hasHan, looseKey } from "./text.ts";
+import { answerKey, hasHan, looseKey, straightQuotes } from "./text.ts";
 import { generateSentences } from "./quiz_items.ts";
 import * as gradeP from "./prompts/grade_v1.ts";
 import * as nextP from "./prompts/next_item_v2.ts";
@@ -100,7 +100,9 @@ export function ruleMatch(
   if (!a) return { ok: false, exact: false, match: null };
   const pool = needsHan(model ?? accepted[0], lang) ? accepted.filter(hasHan) : accepted;
   const hit = pool.find((x) => looseKey(x) === a) ?? null;
-  return { ok: !!hit, exact: !!hit && hit.normalize("NFC").trim() === answer.normalize("NFC").trim(), match: hit };
+  // iPhone 키보드는 둥근 아포스트로피(l’eau)를 넣는다
+  const form = (x: string) => straightQuotes(x.normalize("NFC").trim());
+  return { ok: !!hit, exact: !!hit && form(hit) === form(answer), match: hit };
 }
 
 /** 한자로 써야 하는 중국어 문제인지. 모범 답안으로 정한다 (yyds의 다른 정답에 한자가 섞일 수 있다) */

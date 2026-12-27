@@ -123,35 +123,44 @@ const HAN = /[\u3400-\u4dbf\u4e00-\u9fff\uf900-\ufaff々〆]/;
 const isWordChar = (ch: string | undefined) => !!ch && WORD_CHAR.test(ch) && !CJK_CHAR.test(ch);
 
 /**
- * 문장에서 표현이 나오는 첫 자리. 낱말로 나온 자리를 먼저 찾고(l'eau의 eau), 없으면 다른 낱말 안이라도(cats의 cat).
- * 일본어 한자는 다른 한자에 붙지 않은 자리를 먼저 찾는다 (日本でこの本を의 本). 중국어는 늘 붙어 있어 따지지 않는다.
- * 앱 lib/sentences.ts의 findExpression도 같은 규칙
+ * 문장에서 표현이 낱말로 나온 자리들 (l'eau의 eau). 다른 낱말 속 글자(started의 art, cats의 cat)는 세지 않는다.
+ * 일본어 한자가 다른 한자에 붙은 자리(日本의 本)는 inKanji. 중국어는 늘 붙어 있어 따지지 않는다
  */
-function findExpression(sentence: string, expression: string): number {
+function places(sentence: string, expression: string): { at: number; inKanji: boolean }[] {
   const s = straightQuotes(sentence).toLowerCase();
   const e = straightQuotes(expression).toLowerCase();
-  const first = s.indexOf(e);
   const han = (i: number) => KANA.test(s) && HAN.test(s[i] ?? "");
-  for (let i = first; i >= 0; i = s.indexOf(e, i + 1)) {
+  const out: { at: number; inKanji: boolean }[] = [];
+  for (let i = e ? s.indexOf(e) : -1; i >= 0; i = s.indexOf(e, i + 1)) {
     const cutsStart = isWordChar(s[i - 1]) && isWordChar(e[0]);
     const cutsEnd = isWordChar(s[i + e.length]) && isWordChar(e[e.length - 1]);
-    const cutsKanji = (han(i - 1) && han(i)) || (han(i + e.length) && han(i + e.length - 1));
-    if (!cutsStart && !cutsEnd && !cutsKanji) return i;
+    if (cutsStart || cutsEnd) continue;
+    out.push({ at: i, inKanji: (han(i - 1) && han(i)) || (han(i + e.length) && han(i + e.length - 1)) });
   }
-  return first;
+  return out;
+}
+
+/** 낼 수 없는 빈칸인지: 빈칸이 낱말 가운데에 있거나(gr___), 정답이 문장에 또 나와 보인다 */
+export function badBlank(sentence: string, answer: string): boolean {
+  const s = sentence.normalize("NFC");
+  const a = answer.normalize("NFC").trim();
+  const i = s.indexOf("___");
+  const cuts = (isWordChar(s[i - 1]) && isWordChar(a[0])) || (isWordChar(s[i + 3]) && isWordChar(a[a.length - 1]));
+  return cuts || places(s.replace("___", "\n"), a).some((p) => !p.inKanji);
 }
 
 /**
  * 문장 속 표현을 빈칸으로 바꾼다 (저장 문맥 빈칸 cloze_saved).
- * 대소문자·NFC·아포스트로피 모양 차이는 무시하고 한 자리만. 못 찾으면 null.
+ * 대소문자·NFC·아포스트로피 모양 차이는 무시하고 한 자리만. 낱말로 나온 자리가 없거나 정답이 또 보이면 null
  */
 export function blankOut(sentence: string, expression: string): { text: string; answer: string } | null {
   const s = sentence.normalize("NFC");
   const e = expression.normalize("NFC").trim();
-  if (!e) return null;
-  const idx = findExpression(s, e);
-  if (idx < 0) return null;
-  return { text: s.slice(0, idx) + "___" + s.slice(idx + e.length), answer: s.slice(idx, idx + e.length) };
+  const found = places(s, e);
+  const idx = (found.find((p) => !p.inKanji) ?? found[0])?.at;
+  if (idx === undefined) return null;
+  const blank = { text: s.slice(0, idx) + "___" + s.slice(idx + e.length), answer: s.slice(idx, idx + e.length) };
+  return badBlank(blank.text, blank.answer) ? null : blank;
 }
 
 /**

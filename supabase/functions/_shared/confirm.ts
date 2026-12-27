@@ -176,7 +176,8 @@ export function buildQuizItems(
   }];
   // 잘린 문장(스크린샷)은 저장 문맥 문제를 만들지 않음
   if (!sentence || truncated) return items;
-  const blank = blankOut(sentence, expression);
+  // 저장한 글자 그대로 먼저, 없으면 기본형 (gave up으로 저장한 표현에 give up 예문)
+  const blank = blankOut(sentence, expression) ?? blankOut(sentence, displayForm);
   if (blank) {
     items.push({
       type: "cloze_saved",
@@ -260,8 +261,14 @@ export function buildPayload(
       // 앱이 문장을 따로 보내지 않으면 후보의 문맥 그대로 (번역·잘림도). 앱이 고친 문장이면 번역은 버림
       const sentence = sel.context_sentence ?? cand?.context_sentence ?? null;
       const sameSentence = !!cand && sentence === cand.context_sentence;
-      const translation = sameSentence ? cand!.context_translation ?? null : null;
-      const truncated = sameSentence ? cand!.context_truncated === true : false;
+      // 직접 입력은 같은 문장에서 나온 후보의 번역을 쓴다
+      const from = sameSentence
+        ? cand
+        : cand || !sentence
+        ? undefined
+        : [...candidates.values()].find((c) => c.context_sentence === sentence);
+      const translation = from?.context_translation ?? null;
+      const truncated = from?.context_truncated === true;
       const displayForm = sel.base_form ?? sel.expression;
       return {
         candidate_id: cand?.id ?? null,
@@ -279,7 +286,8 @@ export function buildPayload(
           const d = s.details ?? null;
           const card = s.matched_sense_id ? cardsBySense.get(s.matched_sense_id) : undefined;
           let resave = null;
-          if (card) {
+          // 한 번도 안 본 카드는 잊은 것이 아니다. 문맥만 더하고 플래시카드부터 나오게 둔다
+          if (card && card.state !== 0) {
             const r = review(card, Rating.Again, now);
             resave = { card_id: card.id, card: r.card as unknown as Record<string, unknown>, log: r.log };
           }
