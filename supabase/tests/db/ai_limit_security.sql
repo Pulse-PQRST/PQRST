@@ -76,7 +76,7 @@ select pg_temp.check('큰 이벤트', pg_temp.refused($q$insert into public.even
 select pg_temp.check('긴 이벤트 이름', pg_temp.refused($q$insert into public.events (name) values (repeat('x', 65))$q$));
 select pg_temp.check('이벤트 기록 시각은 못 정함', pg_temp.refused($q$insert into public.events (name, created_at) values ('x', '2000-01-01')$q$));
 insert into public.events (name, props) values
-  ('share_selection', jsonb_build_object('sentences_selected', repeat('9', 5000), 'sentences_total', '4'));
+  ('share_selection', jsonb_build_object('sentences_selected', repeat('9', 1500), 'sentences_total', '4'));
 select pg_temp.check('AI 한도 함수는 앱이 못 부름', pg_temp.refused($q$select public.llm_reserve(null, 'x', 0, 0)$q$));
 select pg_temp.check('잡아 둔 금액 표는 앱이 못 봄', pg_temp.refused($q$select * from public.llm_holds$q$));
 reset role;

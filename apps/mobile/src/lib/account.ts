@@ -5,6 +5,7 @@ import { Platform } from 'react-native';
 import { clearImages } from './android-share';
 import { saveDeckFailure } from './deck-notice';
 import { clearNotifications } from './notifications';
+import { clearPhotoCache } from './photo-cache';
 import { LEGACY_KEY } from './prefs';
 import { dropEvents, readEvents, readToken, writeToken } from './share-store';
 import { supabase } from './supabase';
@@ -19,6 +20,7 @@ export async function forgetAccount(): Promise<void> {
   writeToken(null);
   dropEvents(readEvents().length);
   clearImages();
+  await clearPhotoCache();
   await saveDeckFailure([]).catch(() => {});
   await AsyncStorage.removeItem(LEGACY_KEY).catch(() => {});
   if (Platform.OS !== 'web') await clearNotifications().catch(() => {});
