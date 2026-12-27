@@ -128,7 +128,10 @@ export function dropNeighbors(sentence: string, answer: string): string[] {
   const [before, after] = sentence.split("___");
   if (after === undefined) return [];
   const units = (s: string) =>
-    [...s.normalize("NFKC").matchAll(/[ぁ-ヿ㐀-鿿々〆]|[\p{L}\p{N}-]+['’]?/gu)].map((m) => ({ text: m[0], at: m.index }));
+    [...s.normalize("NFKC").matchAll(/[ぁ-ヿ㐀-鿿々〆]|[\p{L}\p{N}-]+['’]?/gu)].map((m) => ({
+      text: m[0],
+      at: m.index,
+    }));
   const text = answer.normalize("NFKC");
   const a = units(text);
   const [left, right] = [units(before), units(after)];
