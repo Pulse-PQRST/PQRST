@@ -106,6 +106,7 @@ function setup(over: {
     findSaved: async (_u, l, keys) => {
       lookups.push(keys);
       lookupLangs.push(l);
+      if (l && l !== "es") return []; // 저장된 것은 모두 es
       return (over.saved ?? []).filter((s) => keys.includes(s.norm_key)).map((s) => ({
         expression_id: "e1",
         lang: "es",
@@ -329,7 +330,7 @@ for (const code of ["user_budget_exceeded", "invalid_json", "timeout"]) {
   Deno.test(`matching failed (${code}) → the extracted expressions are kept`, async () => {
     const t = setup({
       output: { source_text: "x", candidates: [cand("quedé en blanco", { base_form: "quedarse en blanco" })] },
-      saved: [{ norm_key: "quedarse en blanco", senseId: SAVED_SENSE, meaning: "머리가 하얘지다" }],
+      saved: [{ norm_key: "quedarse en blanco", senseId: SAVED_SENSE, meaning: "말문이 막히다" }],
       throwMatch: new LlmError(code, "x"),
     });
     assertEquals(await runAnalysis(t.deps, CAP), "done");
@@ -340,12 +341,32 @@ for (const code of ["user_budget_exceeded", "invalid_json", "timeout"]) {
 Deno.test("match call cannot invent a sense id", async () => {
   const t = setup({
     output: { source_text: "x", candidates: [cand("quedé en blanco", { base_form: "quedarse en blanco" })] },
-    saved: [{ norm_key: "quedarse en blanco", senseId: SAVED_SENSE, meaning: "머리가 하얘지다" }],
+    saved: [{ norm_key: "quedarse en blanco", senseId: SAVED_SENSE, meaning: "말문이 막히다" }],
     matchOutput: { matches: [{ key: "0:0", sense_id: "made-up" }] },
   });
   assertEquals(await runAnalysis(t.deps, CAP), "done");
   assertEquals(t.inserted[0].senses[0].matched_sense_id, null);
 });
+
+for (const code of ["user_budget_exceeded", "timeout"]) {
+  Deno.test(`matching failed (${code}) but the meaning is spelled the same → already saved`, async () => {
+    const t = setup({
+      output: {
+        source_text: "x",
+        candidates: [
+          cand("quedé en blanco", {
+            base_form: "quedarse en blanco",
+            senses: [sense("멍해지다, 머리가 하얘지다", true)],
+          }),
+        ],
+      },
+      saved: [{ norm_key: "quedarse en blanco", senseId: SAVED_SENSE, meaning: "머리가 하얘지다" }],
+      throwMatch: new LlmError(code, "x"),
+    });
+    assertEquals(await runAnalysis(t.deps, CAP), "duplicate");
+    assertEquals(t.inserted[0].senses[0].matched_sense_id, SAVED_SENSE);
+  });
+}
 
 Deno.test("no expressions → failed no_expressions", async () => {
   const t = setup({ output: { source_text: "", candidates: [] } });
