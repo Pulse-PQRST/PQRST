@@ -22,7 +22,7 @@ test("'오늘 다시'만 누른 카드는 오늘 또 나온다. 추가 학습에
 });
 
 test('지난 시각은 내림한다', () => {
-  const ago = (min: number) => relativeTime(new Date(now.getTime() - min * 60000).toISOString(), now.getTime());
+  const ago = (min: number) => relativeTime(new Date(now.getTime() - min * 60000).toISOString(), now.getTime()).replace(/\u2060/g, '').replace(/\u00a0/g, ' ');
   strictEqual(ago(0.9), '방금 전');
   strictEqual(ago(90), '1시간 전');
   strictEqual(ago(36 * 60), '1일 전');

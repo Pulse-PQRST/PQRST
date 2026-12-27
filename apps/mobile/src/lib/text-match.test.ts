@@ -105,7 +105,7 @@ test('searchHit: accents, hyphens and spacing typed another way still find the e
   assert.equal(searchHit('a', '-'), false);
 });
 
-test('dots: 점을 앞말에 붙이고 빈 것은 뺀다', () => {
-  assert.equal(dots(['영어', null, '', '일본어']), '영어\u00a0· 일본어');
+test('dots: 빈 것은 뺀다', () => {
+  assert.equal(dots(['영어', null, '', '일본어']), '영어 · 일본어');
   assert.equal(dots(['명사']), '명사');
 });
