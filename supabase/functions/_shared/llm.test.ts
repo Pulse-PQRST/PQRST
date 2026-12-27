@@ -1,5 +1,13 @@
 import { deepStrictEqual as assertEquals, ok as assert, rejects } from "node:assert";
-import { createLedger, type LlmCallRow, type LlmLedger, metered, type Reservation, usageTokens } from "./llm.ts";
+import {
+  checkBudget,
+  createLedger,
+  type LlmCallRow,
+  type LlmLedger,
+  metered,
+  type Reservation,
+  usageTokens,
+} from "./llm.ts";
 import { type CallClaude, LlmError } from "./anthropic.ts";
 
 function fakeLedger(blocked: Reservation["blocked"] = null) {
@@ -118,6 +126,18 @@ Deno.test("metered: 한도를 확인하지 못하면 부르지 않고, 기록만
   const { ledger, released } = fakeLedger();
   assertEquals((await metered(base, { ...ledger, record: down })(req)).json, { a: 1 });
   assertEquals(released, []); // 비용을 남기지 못했으니 잡아 둔 금액은 그대로 둔다
+});
+
+Deno.test("checkBudget: 잡아 본 금액은 바로 풀고, 한도를 넘으면 이유를 던진다", async () => {
+  const amount = { userId: "u1", inputTokens: 10, outputTokens: 20 };
+  const open = fakeLedger();
+  await checkBudget(open.ledger, amount);
+  assertEquals(open.reserved, [amount]);
+  assertEquals(open.released, ["h1"]);
+  assertEquals(open.rows, []);
+  const full = fakeLedger("user");
+  await rejects(checkBudget(full.ledger, amount), (e) => e instanceof LlmError && e.code === "user_budget_exceeded");
+  assertEquals(full.released, []);
 });
 
 Deno.test("ledger: 부르는 사이 계정이 지워지면 주인 없이 기록한다", async () => {

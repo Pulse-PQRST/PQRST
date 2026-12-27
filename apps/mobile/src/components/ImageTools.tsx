@@ -327,10 +327,13 @@ function CornerHandle({ corner, x1, y1, x2, y2, bounds }: Edges & { corner: Corn
       'worklet';
       const b = bounds.get();
       const s = start.get();
-      if (left) x1.set(Math.min(x2.get() - MIN_SIDE, Math.max(b.x, s.x + e.translationX)));
-      else x2.set(Math.max(x1.get() + MIN_SIDE, Math.min(b.x + b.w, s.x + e.translationX)));
-      if (topSide) y1.set(Math.min(y2.get() - MIN_SIDE, Math.max(b.y, s.y + e.translationY)));
-      else y2.set(Math.max(y1.get() + MIN_SIDE, Math.min(b.y + b.h, s.y + e.translationY)));
+      // 띠처럼 얇은 사진은 최소 크기보다 작을 수 있다. 영역이 사진 밖으로 나가지 않게
+      const minW = Math.min(MIN_SIDE, b.w);
+      const minH = Math.min(MIN_SIDE, b.h);
+      if (left) x1.set(Math.min(x2.get() - minW, Math.max(b.x, s.x + e.translationX)));
+      else x2.set(Math.max(x1.get() + minW, Math.min(b.x + b.w, s.x + e.translationX)));
+      if (topSide) y1.set(Math.min(y2.get() - minH, Math.max(b.y, s.y + e.translationY)));
+      else y2.set(Math.max(y1.get() + minH, Math.min(b.y + b.h, s.y + e.translationY)));
     },
   });
   const style = useAnimatedStyle(() => ({

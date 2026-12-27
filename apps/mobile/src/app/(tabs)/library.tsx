@@ -11,6 +11,7 @@ import { dueLabel } from '@/lib/dates';
 import { useProfile } from '@/lib/profile';
 import { languageOf, learningLangs } from '@/lib/languages';
 import { errorMessage } from '@/lib/errors';
+import { onNewDay } from '@/lib/new-day';
 import { openScreen } from '@/lib/open-screen';
 import { type Tag, tagLabel } from '@/lib/tags';
 import { useReconnected } from '@/lib/use-connection';
@@ -102,7 +103,11 @@ export default function Library() {
     useCallback(() => {
       load();
       const sub = AppState.addEventListener('change', (s) => s === 'active' && load());
-      return () => sub.remove();
+      const newDay = onNewDay(load);
+      return () => {
+        sub.remove();
+        newDay();
+      };
     }, [load]),
   );
 

@@ -99,6 +99,9 @@ const ANALYSIS_IMAGE_TYPES = ["image/jpeg", "image/png", "image/webp", "image/gi
 const PROMPT_VERSION = `${extract.PROMPT_VERSION}+${match.PROMPT_VERSION}`;
 /** 12/13 #28에서 medium으로 내렸다가 12/19 high로 되돌림 (medium이 1건에 약 1초 빠를 뿐이라). 비교는 scripts/eval-hard-words.sh */
 const EXTRACT_EFFORT: Effort = "high";
+const EXTRACT_MAX_TOKENS = 16000;
+/** 사진 하나를 분석할 때 잡는 양의 어림. 다시 분석하기 전에 한도가 남았는지 볼 때 쓴다 */
+export const PHOTO_BUDGET = { inputTokens: 15000, outputTokens: EXTRACT_MAX_TOKENS };
 
 export type AnalyzeOutcome = FinishPatch["status"] | "skipped";
 
@@ -155,7 +158,7 @@ export async function runAnalysis(deps: AnalyzeDeps, captureId: string): Promise
       content,
       schema: extract.SCHEMA,
       effort: EXTRACT_EFFORT,
-      maxTokens: 16000,
+      maxTokens: EXTRACT_MAX_TOKENS,
       log: { fn: "analyze", promptVersion: extract.PROMPT_VERSION, ...log },
     });
     model = res.model;
