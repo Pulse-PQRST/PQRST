@@ -3,7 +3,7 @@
 //   값은 손을 뗄 때 한 번 onCommit (드래그 중 DB 쓰기 없음)
 //   제스처는 gesture-handler v3(usePanGesture) — DragList와 같은 방식. 시트(Modal) 안에서도 잡히게 RootView로 감쌈
 import * as Haptics from 'expo-haptics';
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { Platform, StyleSheet, View } from 'react-native';
 import { GestureDetector, GestureHandlerRootView, useCompetingGestures, usePanGesture, useTapGesture } from 'react-native-gesture-handler';
 import { useSharedValue } from 'react-native-reanimated';
@@ -52,8 +52,11 @@ export function StepSlider({
   const [w, setW] = useState(0);
   const width = useSharedValue(0);
   const current = useSharedValue(value);
+  /** 마지막으로 저장을 부탁한 값. 저장이 끝나기 전에 원래 값으로 되돌려도 다시 저장하게 value와 따로 둔다 */
+  const asked = useRef(value);
   useEffect(() => {
     current.set(value);
+    asked.current = value;
   }, [value, current]);
 
   const steps = Math.round((max - min) / step);
@@ -63,7 +66,10 @@ export function StepSlider({
     if (Platform.OS !== 'web') Haptics.selectionAsync().catch(() => {});
   };
   const onRelease = async (v: number) => {
-    if (v === value || (await onCommit(v)) !== false) return;
+    if (v === asked.current) return;
+    asked.current = v;
+    if ((await onCommit(v)) !== false) return;
+    if (asked.current === v) asked.current = value;
     // 그사이 또 옮겼으면 그 값을 둔다
     setLive((now) => (now === v ? value : now));
     if (current.get() === v) current.set(value);

@@ -15,15 +15,18 @@ type Setting = 'auto_save' | 'review_reminder' | 'quiz_size' | 'hide_easy';
 
 /** 설정 하나 저장. 저장된 것만 setting_changed로 남긴다. 실패하면 이유를 돌려준다. 프로필을 불러온 뒤에만 (useProfile과 같음) */
 export function useSaveSetting() {
-  const { profile, update } = useProfile();
+  const { update } = useProfile();
   return useCallback(
     async <K extends Setting>(key: K, value: Profile[K]): Promise<string | null> => {
-      if (value === profile[key]) return null;
-      const err = await update({ [key]: value });
-      if (!err) logSettingChanged(key, profile[key], value);
+      let before = value;
+      const err = await update((now) => {
+        before = now[key];
+        return { [key]: value };
+      });
+      if (!err && before !== value) logSettingChanged(key, before, value);
       return err;
     },
-    [profile, update],
+    [update],
   );
 }
 
@@ -44,7 +47,7 @@ export function useLegacyPrefsUpload() {
       if (Object.keys(patch).length) await update(patch);
       const have = languages.map((l) => l.lang);
       const extra = (old.learningLangs ?? []).filter((c) => !have.includes(c) && LANGUAGES.some((l) => l.code === c));
-      if (extra.length) await saveLanguages([...have, ...extra].map((lang) => ({ lang })));
+      if (extra.length) await saveLanguages((now) => [...now, ...extra.filter((c) => !now.includes(c))]);
       await AsyncStorage.removeItem(LEGACY_KEY).catch(() => {});
     })().catch((e) => console.warn('legacy prefs', e));
     return () => {
