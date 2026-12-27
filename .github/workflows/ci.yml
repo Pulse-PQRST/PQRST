@@ -52,6 +52,9 @@ jobs:
           supabase status -o env | sed -n 's/^\(API_URL\|DB_URL\|PUBLISHABLE_KEY\)=/\1=/p' | tr -d '"' >> "$GITHUB_ENV"
       - name: db lint
         run: supabase db lint --level warning --fail-on error
+      # 여러 마이그레이션에 흩어진 함수의 지금 모습. 다르면 파일 맨 위의 방법으로 다시 만든다
+      - name: live-functions.sql is up to date
+        run: psql "$DB_URL" -qAt -v ON_ERROR_STOP=1 -f supabase/scripts/live-functions.sql | diff supabase/live-functions.sql -
       - name: DB tests (schema, RLS, cascade, RPC)
         run: for f in supabase/tests/db/*.sql; do psql "$DB_URL" -v ON_ERROR_STOP=1 -f "$f"; done
       # 동시에 60번 잡아도 전체 상한($1)을 넘지 않는지. 하나에 $0.05라 20개까지만 된다

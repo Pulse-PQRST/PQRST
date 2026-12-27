@@ -184,6 +184,7 @@ npm test
 apps/mobile/          Expo 앱 (src/app 화면, targets/share iOS 공유 확장)
 apps/oauth-consent/   Claude 연결 동의 페이지 (Vercel)
 supabase/migrations/  DB 마이그레이션 (docs/schema.md를 따름)
+supabase/live-functions.sql  지금 살아 있는 DB 함수 모음 (읽기용, CI가 마이그레이션과 비교)
 supabase/functions/   Edge Functions: capture, analyze, confirm, define, grade, sense-items, link-email, delete-account, mcp (+ _shared/prompts)
 supabase/tests/db/    DB 테스트 (주제별 SQL, 전부 rollback)
 supabase/decks/       기본 덱 원본
