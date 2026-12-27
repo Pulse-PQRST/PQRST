@@ -151,7 +151,7 @@ export default function Home() {
               accessibilityLabel={t.home.changeLang(lang?.label ?? '')}
               style={[styles.langButton, { borderColor: c.line }]}
             >
-              <T v="meta" style={{ color: c.text, fontWeight: '700' }}>
+              <T v="meta" maxFontSizeMultiplier={1.5} style={{ color: c.text, fontWeight: '700' }}>
                 {lang ? `${lang.flag} ${lang.short}` : '—'}
               </T>
               <Icon name="down" size={16} />

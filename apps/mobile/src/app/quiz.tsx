@@ -71,7 +71,7 @@ export default function Quiz() {
               {top}
               <View style={styles.progress}>
                 <ProgressBar value={(set.index + 1) / set.queue.length} />
-                <T v="meta" style={{ fontVariant: ['tabular-nums'] }}>
+                <T v="meta" maxFontSizeMultiplier={1.5} style={{ fontVariant: ['tabular-nums'] }}>
                   {set.index + 1} / {set.queue.length}
                 </T>
               </View>

@@ -189,3 +189,28 @@ test('nothing is ever planned inside quiet hours, whatever the setting', () => {
         assert.equal(hit, undefined, `${quiet} ${start}`);
       }
 });
+
+test('밤의 Streak 지키기와 1시간 안에 겹치는 알림은 보내지 않는다', () => {
+  const times = (quiet: [string, string], over: Partial<Parameters<typeof planNotifications>[0]> = {}) =>
+    planNotifications({
+      now,
+      settings: { ...base, quiet },
+      dailyStarts: [],
+      studiedToday: false,
+      streakAtRisk: true,
+      streak: 5,
+      dueCount: 0,
+      nextDue: new Date(2026, 11, 16),
+      expressions: ['papel'],
+      ...over,
+    })
+      .filter((x) => x.date.getDate() === 13)
+      .map((x) => `${x.kind} ${toHHMM(x.date.getHours() * 60 + x.date.getMinutes())}`);
+  // 방해 금지가 20:00에 시작하면 기준 알림 19:00, 지키기 19:30 → 지키기만
+  assert.deepEqual(times(['20:00', '08:00']), ['streak 19:30']);
+  // 풀 카드가 있는 날도 같다. 떨어져 있는 앞의 알림은 그대로
+  assert.deepEqual(times(['20:00', '08:00'], { dueCount: 5 }).filter((x) => x > 'expression 18:30' && x < 'streak'), []);
+  assert.ok(times(['20:00', '08:00'], { dueCount: 5 }).includes('streak 19:30'));
+  // 1시간 넘게 떨어져 있으면 둘 다
+  assert.deepEqual(times(['23:00', '08:00']), ['streak 19:30', 'streak 22:30']);
+});
