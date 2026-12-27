@@ -8,6 +8,7 @@
 //   v7에서 바뀐 것: 태그는 추출이 먼저 고른다. 여기서는 제안 없이 저장된 표현만 묻고, 기준은 common.ts의 것을 같이 쓴다
 import { annotate, type FuriganaPart } from "../furigana.ts";
 import { type Mark, marksFor, parseMarks } from "../marks.ts";
+import { badBlank } from "../text.ts";
 import { cleanTags, LANG_NAMES, TAG_RULES, TAG_SCHEMA } from "./common.ts";
 
 export const PROMPT_VERSION = "quiz-items-v7";
@@ -200,7 +201,7 @@ export function repeatsAtBlank(c: { sentence: string; answer: string }): boolean
   return a.length > 1 && x.some((w, i) => w === a[0] && x[i + 1] === a[1]);
 }
 
-/** 아는 key만. 빈칸이 정확히 하나가 아니거나, 정답이 빈칸 옆에 겹치거나, 이미 있는 문장과 같거나, 달라고 한 수를 넘는 문장은 버림 */
+/** 아는 key만. 빈칸이 정확히 하나가 아니거나, 정답이 빈칸 밖에 또 보이거나, 이미 있는 문장과 같거나, 달라고 한 수를 넘는 문장은 버림 */
 export function cleanOutput(
   raw: unknown,
   senses: Pick<QuizItemsSense, "key" | "count" | "previous" | "savedTranslation">[],
@@ -225,7 +226,8 @@ export function cleanOutput(
         ...(translation.marks.length ? { translation_marks: translation.marks } : {}),
       };
       if (clozes.length >= s.count || !x.answer || x.answer.includes("___")) continue;
-      if (x.sentence.split("___").length !== 2 || repeatsAtBlank(x) || seen.has(same(filled(x)))) continue;
+      if (x.sentence.split("___").length !== 2 || repeatsAtBlank(x) || badBlank(x.sentence, x.answer)) continue;
+      if (seen.has(same(filled(x)))) continue;
       seen.add(same(filled(x)));
       const furigana = annotate(filled(x), c?.furigana);
       if (furigana) x.furigana = furigana;

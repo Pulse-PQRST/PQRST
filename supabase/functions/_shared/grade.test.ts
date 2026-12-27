@@ -50,6 +50,7 @@ function fakeClaude(json: unknown, calls: ClaudeRequest[] = []): CallClaude {
 Deno.test("ruleMatch ignores accents/case/spaces and reports exactness", () => {
   assertEquals(ruleMatch("quede en blanco", ["quedé en blanco"]), { ok: true, exact: false, match: "quedé en blanco" });
   assertEquals(ruleMatch("quedé en blanco", ["quedé en blanco"]).exact, true);
+  assertEquals(ruleMatch("l’eau", ["l'eau"]).exact, true, "iPhone keyboard apostrophe");
   assertEquals(ruleMatch("Quedé  en   blanco!", ["quedé en blanco"]).ok, true);
   assertEquals(ruleMatch("", ["x"]).ok, false);
 });

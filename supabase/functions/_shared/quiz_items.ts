@@ -104,6 +104,35 @@ export function buildAiRows(senses: SenseForItems[], out: qi.QuizItemsOut[]): Ai
   return rows;
 }
 
+/**
+ * AI를 기다리는 사이 다른 요청이 먼저 채웠거나(저장 직후 바로 풀 때) 뜻이 바뀌었을 수 있다. 넣기 직전에 다시 본다.
+ * 모자란 만큼만 남기고, 뜻이 바뀐 것은 뺀다 (바꾼 쪽이 새로 만든다)
+ */
+async function stillNeeded(
+  admin: SupabaseClient,
+  part: SenseForItems[],
+  out: qi.QuizItemsOut[],
+): Promise<qi.QuizItemsOut[]> {
+  const { data, error } = await admin.from("senses").select("id, meaning, quiz_items(type, status)")
+    .in("id", part.map((s) => s.sense_id));
+  if (error) throw error;
+  // deno-lint-ignore no-explicit-any
+  const now = new Map(((data ?? []) as any[]).map((r) => [r.id, r]));
+  return out.flatMap((o) => {
+    const s = part[Number(o.key.slice(1))];
+    const r = s && now.get(s.sense_id);
+    if (!r || r.meaning !== s.meaning) return [];
+    const items = r.quiz_items as { type: string; status: string }[];
+    const ready = items.filter((q) => q.type === "cloze_ai" && q.status === "ready").length;
+    const composed = items.some((q) => q.type === "compose_ai" && q.status !== "retired");
+    return [{
+      ...o,
+      clozes: o.clozes.slice(0, Math.max(0, SENTENCES_PER_SENSE - ready)),
+      compose: composed ? null : o.compose,
+    }];
+  });
+}
+
 /** 뜻마다 새 문장이 5개가 되게 채운다. 이미 5개면 아무것도 안 함 */
 export async function generateSentences(
   admin: SupabaseClient,
@@ -153,7 +182,7 @@ export async function generateSentences(
       savedTranslation: saves.map((q) => q.prompt?.translation).find((x) => typeof x === "string" && x.trim()) ?? null,
       made: clozes.length,
       need,
-      needCompose: !items.some((q) => q.type === "compose_ai"),
+      needCompose: !items.some((q) => q.type === "compose_ai" && q.status !== "retired"),
       needTags: !r.expressions.auto_tagged_at,
     });
   }
@@ -199,7 +228,7 @@ export async function generateSentences(
         saved.reduce((n, s) => n + 200 + 10 * s.length, 0),
       log: { fn: "next_item", userId, promptVersion: qi.PROMPT_VERSION },
     });
-    const out = qi.cleanOutput(res.json, input.senses);
+    const out = await stillNeeded(admin, part, qi.cleanOutput(res.json, input.senses));
     const items = buildAiRows(part, out);
     if (items.length) {
       const { error: e2 } = await admin.from("quiz_items").insert(items.map((r) => ({ ...r, user_id: userId })));

@@ -107,6 +107,7 @@ export default function EditExpression() {
         if (meaningOf(s).trim() !== s.meaning) patch.meaning = meaningOf(s).trim();
         if (tipOf(s).trim() !== (s.tip ?? '')) patch.tip = tipOf(s).trim() || null;
         await updateSense(s.id, patch);
+        if (patch.meaning) requestSenseItems(s.id); // 옛 뜻으로 만든 AI 문제는 DB가 빼 두었다. 새로 만든다 (기다리지 않음)
         logEvent('sense_edited', { sense_id: s.id, where: 'detail', fields: Object.keys(patch) }); // H2
       }
       await saveSenses(added, deleted, {

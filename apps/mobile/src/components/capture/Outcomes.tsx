@@ -7,6 +7,7 @@ import { StyleSheet, View } from 'react-native';
 import { AddRow, Button, Card, Checkbox, ErrorText, IconButton, Loading, Page, SectionLabel, T, useColors } from '@/components/ui';
 import { t } from '@/i18n';
 import { type Capture, type ConfirmItem, errorText, expressionIdOfSense, retryAnalysis } from '@/lib/review';
+import { sentenceWith } from '@/lib/sentences';
 
 import { DuplicateDialog } from './DuplicateDialog';
 import { ManualSheet } from './ManualSheet';
@@ -85,6 +86,7 @@ export function Failed({
   const [manual, setManual] = useState<Draft[]>([]);
   const [sheet, setSheet] = useState(false);
   const { save, saving, saveError, result } = useConfirmSave(capture.id, onClose);
+  const sentenceOf = (expr: string) => sentenceWith(expr, [], capture.raw_text);
 
   return (
     <>
@@ -147,11 +149,12 @@ export function Failed({
         visible={sheet}
         onClose={() => setSheet(false)}
         hidden={[]}
-        sentence={capture.raw_text}
+        sentenceOf={sentenceOf}
+        source={capture.raw_text}
         lang={capture.lang}
         onReveal={() => {}}
         onAdd={(e, m, details, baseForm) => {
-          setManual((ds) => [...ds, manualDraft(e, m, capture.raw_text, details, baseForm)]);
+          setManual((ds) => [...ds, manualDraft(e, m, sentenceOf(e), details, baseForm)]);
           setSheet(false);
         }}
       />

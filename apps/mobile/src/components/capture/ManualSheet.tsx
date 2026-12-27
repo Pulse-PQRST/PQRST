@@ -12,7 +12,8 @@ export function ManualSheet({
   visible,
   onClose,
   hidden,
-  sentence,
+  sentenceOf,
+  source,
   lang,
   onReveal,
   onAdd,
@@ -20,7 +21,10 @@ export function ManualSheet({
   visible: boolean;
   onClose: () => void;
   hidden: Draft[];
-  sentence: string | null;
+  /** 원문에서 그 표현이 나온 문장. 문맥으로 저장된다 */
+  sentenceOf: (expr: string) => string | null;
+  /** 원문 전체 */
+  source: string | null;
   lang: string;
   onReveal: (key: string) => void;
   onAdd: (expr: string, meaning: string, details: SenseDetails | null, baseForm: string | null) => void;
@@ -53,7 +57,7 @@ export function ManualSheet({
       }
       setPhase('defining');
       const mine = ++request.current;
-      const r = await defineExpression(q, sentence, lang).catch(() => null);
+      const r = await defineExpression(q, sentenceOf(q) ?? source, lang).catch(() => null);
       if (mine !== request.current) return;
       if (r) {
         setDefined({ meaning: r.meaning, details: r.details, baseForm: r.base_form });
@@ -104,9 +108,9 @@ export function ManualSheet({
         {phase === 'defining'
           ? t.capture.manual.defining
           : phase === 'defined'
-            ? t.capture.manual.defined(!!sentence)
+            ? t.capture.manual.defined(!!sentenceOf(expr))
             : phase === 'manual'
-              ? t.capture.manual.notDefined(!!sentence)
+              ? t.capture.manual.notDefined(!!sentenceOf(expr))
               : t.capture.manual.prompt}
       </T>
       <Button

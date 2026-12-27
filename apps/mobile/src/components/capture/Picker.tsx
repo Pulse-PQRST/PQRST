@@ -12,6 +12,7 @@ import { logEvent } from '@/lib/events';
 import { genderLabel } from '@/lib/lang';
 import { usePrefs } from '@/lib/prefs';
 import type { Capture } from '@/lib/review';
+import { sentenceWith } from '@/lib/sentences';
 import { tagLabel, tagRef } from '@/lib/tags';
 
 import { setChecked } from './check';
@@ -40,6 +41,7 @@ export function Picker({ capture, top, onClose }: { capture: Capture; top: React
   const patch = (key: string, f: (d: Draft) => Draft) => setDrafts((ds) => ds.map((d) => (d.key === key ? f(d) : d)));
   const editingDraft = editing ? drafts.find((d) => d.key === editing.draftKey) : undefined;
   const editingSense = editingDraft?.senses.find((x) => x.key === editing?.senseKey);
+  const sentenceOf = (expr: string) => sentenceWith(expr, drafts.map((d) => (d.candidateId ? d.contextSentence : null)), capture.raw_text);
   const visible = drafts.filter((d) => !(prefs.hideEasy && d.isEasy && !revealed.includes(d.key) && !d.checked));
   const selections = drafts
     .filter((d) => d.checked)
@@ -120,7 +122,8 @@ export function Picker({ capture, top, onClose }: { capture: Capture; top: React
         visible={manualOpen}
         onClose={() => setManualOpen(false)}
         hidden={drafts.filter((d) => !visible.includes(d))}
-        sentence={capture.raw_text}
+        sentenceOf={sentenceOf}
+        source={capture.raw_text}
         lang={capture.lang}
         onReveal={(key) => {
           setRevealed((r) => [...r, key]);
@@ -128,7 +131,7 @@ export function Picker({ capture, top, onClose }: { capture: Capture; top: React
           setManualOpen(false);
         }}
         onAdd={(expr, meaning, details, baseForm) => {
-          setDrafts((ds) => [...ds, manualDraft(expr, meaning, capture.raw_text, details, baseForm)]);
+          setDrafts((ds) => [...ds, manualDraft(expr, meaning, sentenceOf(expr), details, baseForm)]);
           setManualOpen(false);
         }}
       />
