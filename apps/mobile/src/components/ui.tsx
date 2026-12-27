@@ -420,8 +420,9 @@ export function Button({
   return (
     <Pressable
       accessibilityRole="button"
-      accessibilityLabel={label}
-      accessibilityState={{ disabled: !!disabled }}
+      // 기다리는 동안에는 제목 대신 도는 표시만 있어서 이름을 따로 준다
+      accessibilityLabel={label ?? (loading ? title : undefined)}
+      accessibilityState={{ disabled: !!disabled, busy: !!loading }}
       disabled={disabled || loading}
       onPress={() => (!settle || settled()) && onPress()}
       style={({ pressed }) => [

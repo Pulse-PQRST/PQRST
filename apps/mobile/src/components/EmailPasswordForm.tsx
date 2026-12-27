@@ -142,7 +142,10 @@ export function EmailPasswordForm({
       <Input
         inputRef={passwordRef}
         value={password}
-        onChangeText={setPassword}
+        onChangeText={(v) => {
+          setPassword(v);
+          if (!taken) setError(null); // 이미 있는 ID라는 오류는 ID를 고쳐야 풀린다
+        }}
         placeholder={isNew ? t.settings.email.newPassword(PASSWORD_MIN) : t.settings.email.password}
         accessibilityLabel={t.settings.email.password}
         secureTextEntry
