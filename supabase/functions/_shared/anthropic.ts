@@ -11,12 +11,11 @@ export type ContentBlock =
   | { type: "image"; source: { type: "base64"; media_type: string; data: string } };
 
 /** llm_calls 기록용 — 호출 내용에는 영향 없음 */
-export type LlmFn = "analyze" | "sense_match" | "grade" | "next_item" | "define" | "ask" | "other";
+export type LlmFn = "analyze" | "sense_match" | "grade" | "next_item" | "define" | "other";
 export interface LlmLogMeta {
   fn: LlmFn;
   userId?: string | null;
   captureId?: string | null;
-  reviewLogId?: string | null;
   promptVersion?: string | null;
 }
 

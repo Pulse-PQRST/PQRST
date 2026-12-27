@@ -125,8 +125,6 @@ export function parseSelections(body: unknown): Selection[] {
   });
 }
 
-export { cleanGrammar, LEVELS };
-
 function parseDetails(v: unknown): SenseDetails | null {
   if (!v || typeof v !== "object") return null;
   // deno-lint-ignore no-explicit-any

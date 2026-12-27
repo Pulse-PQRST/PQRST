@@ -1,17 +1,13 @@
 import type { SupabaseClient } from "@supabase/supabase-js";
 import { startAnalysis } from "../_shared/analyze.ts";
 import { background } from "../_shared/background.ts";
+import { must } from "../_shared/db.ts";
 import { type CaptureDeps, DailyLimitError } from "./handler.ts";
 
 const BUCKET = "captures";
 
 /** supabaseAdmin(secret key, RLS 우회)로 만든 실제 의존성 */
 export function createDeps(admin: SupabaseClient): CaptureDeps {
-  const must = <T>(r: { data: T; error: unknown }): T => {
-    if (r.error) throw r.error;
-    return r.data;
-  };
-
   return {
     async findActiveToken(tokenHash) {
       return must(

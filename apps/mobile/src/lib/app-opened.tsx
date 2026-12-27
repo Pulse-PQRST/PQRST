@@ -49,10 +49,10 @@ export function useQuizOpen(onTap: () => void) {
   }, []);
 }
 
-function openUrlFrom(response: Notifications.NotificationResponse | null) {
-  const url = response?.notification.request.content.data?.url;
-  if (typeof url !== 'string' || !url.startsWith('/')) return;
-  if (!url.startsWith('/quiz') || !openQuiz) return router.push(url.startsWith('/quiz') ? { pathname: '/quiz', params: { from: 'notification' } } : (url as '/quiz'));
+/** 앱이 만드는 알림은 모두 퀴즈로 간다 (lib/notifications.ts의 url) */
+function openQuizFrom(response: Notifications.NotificationResponse | null) {
+  if (response?.notification.request.content.data?.url !== '/quiz') return;
+  if (!openQuiz) return router.push({ pathname: '/quiz', params: { from: 'notification' } });
   router.dismissTo('/quiz'); // 결과에서 표현 상세를 열어 뒀으면 퀴즈까지 돌아간다
   openQuiz();
 }
@@ -72,14 +72,14 @@ export function AppOpenedTracker() {
       logEvent('app_opened', { from, cold: true });
       if (tapped) {
         // 첫 화면이 다 뜬 다음에 이동 (루트 내비게이터가 준비되기 전에 push하면 무시된다)
-        setTimeout(() => openUrlFrom(first), 400);
+        setTimeout(() => openQuizFrom(first), 400);
       }
     })();
 
     const onResponse = Notifications.addNotificationResponseReceivedListener((r) => {
       if (!claim(r)) return;
       pending = 'notification';
-      openUrlFrom(r);
+      openQuizFrom(r);
     });
     const onUrl = Linking.addEventListener('url', (e) => {
       if (e.url.includes('from=share')) pending = 'share';

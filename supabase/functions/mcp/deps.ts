@@ -1,13 +1,10 @@
 // 실제 의존성 — 쓰기는 service role(admin, user_id를 직접 지정 — 다른 함수와 같은 방식), 복습 조회는 사용자 토큰(RLS)
 import type { SupabaseClient } from "@supabase/supabase-js";
 import { createAnalyzeDeps } from "../_shared/analyze.ts";
+import { must } from "../_shared/db.ts";
 import type { ToolDeps } from "./tools.ts";
 
 export function createToolDeps(admin: SupabaseClient, asUser: SupabaseClient): ToolDeps {
-  const must = <T>(r: { data: T; error: unknown }): T => {
-    if (r.error) throw r.error;
-    return r.data;
-  };
   const analyze = createAnalyzeDeps(admin);
   return {
     async loadLearner(userId) {

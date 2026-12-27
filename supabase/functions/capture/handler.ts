@@ -14,6 +14,7 @@
 // 응답: 202 { capture_id, status }  ·  오류: { error: <code> } (하루 상한을 넘으면 429 daily_limit)
 
 import { sha256Hex } from "../_shared/crypto.ts";
+import { UUID_RE } from "../_shared/db.ts";
 
 export const TEXT_MAX_CHARS = 300; // captures_text_len CHECK와 같은 값
 export const IMAGE_MAX_BYTES = 10 * 1024 * 1024; // captures 버킷 file_size_limit와 같은 값
@@ -28,7 +29,6 @@ const SOURCE_APP_MAX = 100;
 type Source = "share_text" | "share_image" | "in_app_text" | "in_app_image";
 const SHARE_SOURCES: Source[] = ["share_text", "share_image"];
 const IN_APP_SOURCES: Source[] = ["in_app_text", "in_app_image"];
-const UUID_RE = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
 
 /** index.ts가 확인한 호출자 */
 export type Auth = { mode: "user"; userId: string } | { mode: "publishable" };

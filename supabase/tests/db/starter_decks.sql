@@ -1,23 +1,9 @@
 -- 기본 덱(list_topic_decks, add_deck) 테스트. 전부 rollback.
---   psql "$DB_URL" -v ON_ERROR_STOP=1 -f supabase/tests/db/v7_starter_decks.sql
+--   psql "$DB_URL" -v ON_ERROR_STOP=1 -f supabase/tests/db/starter_decks.sql
 \set ON_ERROR_STOP 1
 \o /dev/null
 begin;
-create function pg_temp.expect_fail(label text, stmt text) returns void language plpgsql as $$
-begin
-  begin execute stmt; exception when others then raise notice 'ok    %  (%)', label, sqlerrm; return; end;
-  raise exception 'FAIL  % — should have errored', label;
-end $$;
-create function pg_temp.check(label text, ok boolean) returns void language plpgsql as $$
-begin
-  if ok is not true then raise exception 'FAIL  %', label; end if;
-  raise notice 'ok    %', label;
-end $$;
-create function pg_temp.act_as(uid uuid) returns void language plpgsql as $$
-begin
-  perform set_config('request.jwt.claims', json_build_object('sub', uid, 'role', 'authenticated')::text, true);
-  perform set_config('request.jwt.claim.sub', uid::text, true);
-end $$;
+\ir lib/helpers.sql
 grant execute on all functions in schema pg_temp to authenticated, anon, service_role;
 
 -- ---------------- 내용 ----------------

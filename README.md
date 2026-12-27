@@ -22,7 +22,7 @@
 | 앱 안 추가 | 홈 입력칸에 문장을 붙여넣거나 사진을 추가한다. | ✓ | ✓ |
 | AI 분석·검토 (F5) | 분석 중, 완료, 실패, 중복 상태를 보여 준다. 실패하면 다시 시도할 수 있다. 추천 표현과 원문 뜻만 기본으로 체크된다. 쉬운 단어는 접혀 있다. 뜻을 고치거나 표현을 직접 입력할 수 있고, 직접 입력하면 AI가 뜻을 채운다. 분석이 끝나면 홈 탭에 배지가 붙는다. | ✓ | ✓ |
 | 재저장 (F7) | 이미 있는 표현이면 "이미 저장된 표현이에요.", 새 뜻이면 "새 뜻이 추가됐어요"를 띄운다. 문맥 추가와 복습 일정 조정은 서버가 한다. | ✓ | ✓ |
-| 오늘의 퀴즈 (F6) | 플래시카드(자가 평가), 빈칸, 작문. 악센트, 띄어쓰기, 가나, 병음 성조만 다르면 정답으로 보고 올바른 표기를 보여 준다. 결과 화면은 "오늘 푼 문제 N개 · 만든 문장 N개"와 연속 학습일이다. | ✓ | ✓ |
+| 오늘의 퀴즈 (F6) | 플래시카드(자가 평가), 빈칸, 작문. 악센트나 띄어쓰기만 다르거나 가나로 쓴 답은 정답으로 보고 올바른 표기를 보여 준다. 결과 화면은 "오늘 푼 문제 N개 · 만든 문장 N개"와 연속 학습일이다. | ✓ | ✓ |
 | 복습 알림 (F8) | 로컬 알림. 하루 횟수, 방해 금지 시간, Streak 알림만 정하면 시각은 최근 학습 시간대로 정해진다. | ✓ | ✓ |
 | 저장 목록·설정 (F9) | 목록, 정렬, 표현 상세, 뜻 편집·추가·삭제. 학습 언어 순서, 언어별 레벨, 하루 문제 개수(5~30), 알림 설정은 계정(DB)에 저장한다. | ✓ | ✓ |
 
@@ -176,16 +176,18 @@ cd apps/mobile
 npx tsc --noEmit
 npx expo lint
 npm test
-npm run gen:types     # supabase start 상태에서 DB 타입 → src/lib/database.types.ts
 ```
 
 ## 레포 구조
 
 ```
 apps/mobile/          Expo 앱 (src/app 화면, targets/share iOS 공유 확장)
+apps/oauth-consent/   Claude 연결 동의 페이지 (Vercel)
 supabase/migrations/  DB 마이그레이션 (docs/schema.md를 따름)
-supabase/functions/   Edge Functions: capture, analyze, confirm, define, grade, sense-items (+ _shared/prompts)
-supabase/scripts/     테스트 계정 만들기, 스모크 테스트
+supabase/functions/   Edge Functions: capture, analyze, confirm, define, grade, sense-items, link-email, delete-account, mcp (+ _shared/prompts)
+supabase/tests/db/    DB 테스트 (주제별 SQL, 전부 rollback)
+supabase/decks/       기본 덱 원본
+supabase/scripts/     테스트 계정 만들기, 스모크 테스트, 덱 만들기
 docs/                 plan, schema, questions
 ```
 

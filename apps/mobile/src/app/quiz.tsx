@@ -14,7 +14,6 @@ import { useQuizOpen } from '@/lib/app-opened';
 import { ask } from '@/lib/ask';
 import { useScreenBack } from '@/lib/back';
 import { errorMessage } from '@/lib/errors';
-import { usePrefs } from '@/lib/prefs';
 import { useProfile } from '@/lib/profile';
 import { completeSession, fetchExtraQuiz, fetchReps, fetchTodayQuiz, localDate, type QuizItem, type SessionSummary, startSession, subscribeGraded } from '@/lib/quiz';
 import { isStaleSession } from '@/lib/streak';
@@ -55,7 +54,6 @@ async function prepare(size: number, mode: Mode, orExtra = false): Promise<Prepa
 
 export default function Quiz() {
   const c = useColors();
-  const { prefs } = usePrefs();
   const { profile, refresh: refreshProfile } = useProfile();
   const params = useLocalSearchParams<{ mode?: string; from?: string }>();
   const [mode, setMode] = useState<Mode>(params.mode === 'extra' ? 'extra' : 'today');
@@ -81,7 +79,7 @@ export default function Quiz() {
   }, []);
 
   // 처음 한 번 (mode·출제량이 바뀌어도 진행 중인 세트를 다시 받지 않음 — 다음 세트는 again)
-  const [initial] = useState(() => ({ size: prefs.quizSize, mode, orExtra: params.from === 'notification' }));
+  const [initial] = useState(() => ({ size: profile.quiz_size, mode, orExtra: params.from === 'notification' }));
   useEffect(() => {
     prepare(initial.size, initial.mode, initial.orExtra).then(apply);
   }, [initial, apply]);
@@ -93,7 +91,7 @@ export default function Quiz() {
     setIndex(0);
     setMode(next);
     setPhase({ kind: 'loading' });
-    prepare(prefs.quizSize, next, orExtra).then(apply);
+    prepare(profile.quiz_size, next, orExtra).then(apply);
   };
 
   const broken = phase.kind === 'error';

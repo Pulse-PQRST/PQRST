@@ -12,8 +12,7 @@ import { define } from "../_shared/define.ts";
 import { meteredClaude } from "../_shared/llm.ts";
 import { generateSentences } from "../_shared/quiz_items.ts";
 import { withCors } from "../_shared/cors.ts";
-
-const UUID_RE = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
+import { UUID_RE } from "../_shared/db.ts";
 
 export default withCors({
   async fetch(req: Request): Promise<Response> {

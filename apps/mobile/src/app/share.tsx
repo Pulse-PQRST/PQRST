@@ -10,6 +10,7 @@ import { ActivityIndicator, AppState, Pressable, StyleSheet, View } from 'react-
 
 import { Button, Center, ErrorText, Icon, Input, Page, T, TopBar, useColors } from '@/components/ui';
 import { deleteImage, returnToSourceApp, type SharePayload, takePendingShare } from '@/lib/android-share';
+import { appAuth } from '@/lib/app-auth';
 import {
   captureErrorMessage,
   type CaptureResult,
@@ -22,7 +23,6 @@ import {
 import { useScreenBack } from '@/lib/back';
 import { logEvent } from '@/lib/events';
 import { joinSentences, needsSelection, splitSentences, stripSharedUrls } from '@/lib/sentences';
-import { supabase } from '@/lib/supabase';
 import { t } from '@/i18n';
 
 const AUTO_CLOSE_MS = 900;
@@ -111,13 +111,11 @@ export default function ShareScreen() {
 
   const sendText = async (text: string) => {
     setPhase({ kind: 'sending' });
-    const jwt = (await supabase.auth.getSession()).data.session?.access_token ?? '';
-    done(await sendCaptureText({ kind: 'jwt', jwt }, { text, clientId: clientId.current, share: true }), () => sendText(text));
+    done(await sendCaptureText(await appAuth(), { text, clientId: clientId.current, share: true }), () => sendText(text));
   };
   const sendImage = async (uri: string) => {
     setPhase({ kind: 'sending' });
-    const jwt = (await supabase.auth.getSession()).data.session?.access_token ?? '';
-    done(await sendCaptureImage({ kind: 'jwt', jwt }, { uri, clientId: clientId.current, share: true }), () => sendImage(uri));
+    done(await sendCaptureImage(await appAuth(), { uri, clientId: clientId.current, share: true }), () => sendImage(uri));
   };
 
   // 바로 보내는 경우 (1문장 텍스트·사진) — 한 번만

@@ -91,8 +91,8 @@ export function manualDraft(
   meaning: string,
   /** 그 표현이 나온 문장 하나 (lib/sentences.ts sentenceWith). 없으면 문맥 없이 */
   sentence: string | null,
-  details: SenseDetails | null = null,
-  baseForm: string | null = null,
+  details: SenseDetails | null,
+  baseForm: string | null,
 ): Draft {
   const key = `manual:${Date.now()}`;
   return {

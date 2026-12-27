@@ -189,7 +189,7 @@ function SenseBlock({
               </T>
               {full && x.translation && <T v="caption">{x.translation}</T>}
               <T v="tiny">
-                {x.source === 'llm_import' && x.source_app ? x.source_app : sourceLabel(x.source)} · {shortDate(x.saved_at)}
+                {sourceLabel(x)} · {shortDate(x.saved_at)}
               </T>
             </Pressable>
           ))}

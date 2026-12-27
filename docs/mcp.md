@@ -89,7 +89,7 @@ MCP 도구가 새 RPC를 사용자 토큰으로 부르게 되면 `check_request`
 ## 테스트
 
 - 단위: `deno test --config capture/deno.json mcp/` (가짜 의존성)
-- DB: `supabase/tests/db/mcp.sql` (`review_due`), `v17_oauth_token_scope.sql`
+- DB: `supabase/tests/db/mcp.sql` (`review_due`), `oauth_token_scope.sql`
 - OAuth 토큰 권한: `supabase/scripts/smoke-oauth.sh` (로컬 스택, CI에서도 돈다)
 - 끝까지 해 보기: 배포 뒤 MCP Inspector(`npx @modelcontextprotocol/inspector`)나 `claude mcp add --transport http pqrst <URL>`, 그다음 claude.ai 커스텀 커넥터
 

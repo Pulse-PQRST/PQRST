@@ -1,14 +1,10 @@
 -- 올리기 상한, 공유 토큰 폐기, 연결된 앱 주소, 모르는 모델 가격, 관리자 통계 테스트 (20261227180000). 전부 rollback한다
---   psql "$DB_URL" -v ON_ERROR_STOP=1 -f supabase/tests/db/v21_server_limits.sql
+--   psql "$DB_URL" -v ON_ERROR_STOP=1 -f supabase/tests/db/server_limits.sql
 \set ON_ERROR_STOP 1
 \o /dev/null
 begin;
+\ir lib/helpers.sql
 
-create function pg_temp.check(label text, ok boolean) returns void language plpgsql as $$
-begin
-  if ok is not true then raise exception 'FAIL  %', label; end if;
-  raise notice 'ok    %', label;
-end $$;
 create function pg_temp.fails(q text) returns text language plpgsql as $$
 begin
   execute q;

@@ -1,13 +1,9 @@
 -- 표기만 다른 표현 (expression_match_key, find_owned_senses, apply_confirm, 덱) 테스트. 전부 rollback.
---   psql "$DB_URL" -v ON_ERROR_STOP=1 -f supabase/tests/db/v13_spelling_variants.sql
+--   psql "$DB_URL" -v ON_ERROR_STOP=1 -f supabase/tests/db/spelling_variants.sql
 \set ON_ERROR_STOP 1
 \o /dev/null
 begin;
-create function pg_temp.check(label text, ok boolean) returns void language plpgsql as $$
-begin
-  if ok is not true then raise exception 'FAIL  %', label; end if;
-  raise notice 'ok    %', label;
-end $$;
+\ir lib/helpers.sql
 create function pg_temp.same(p_lang text, a text, b text) returns boolean language sql as $$
   select public.expression_match_key(p_lang, a) = public.expression_match_key(p_lang, b) $$;
 -- 직접 입력으로 저장 (confirm.ts처럼 먼저 find_owned_senses로 같은 뜻을 찾는다)

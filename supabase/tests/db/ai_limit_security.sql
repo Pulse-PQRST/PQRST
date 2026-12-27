@@ -1,14 +1,10 @@
 -- AI 한도, 크기 제한, 쓰기 권한 테스트 (20261227130000). 전부 rollback한다
---   psql "$DB_URL" -v ON_ERROR_STOP=1 -f supabase/tests/db/v18_ai_limit_security.sql
+--   psql "$DB_URL" -v ON_ERROR_STOP=1 -f supabase/tests/db/ai_limit_security.sql
 \set ON_ERROR_STOP 1
 \o /dev/null
 begin;
+\ir lib/helpers.sql
 
-create function pg_temp.check(label text, ok boolean) returns void language plpgsql as $$
-begin
-  if ok is not true then raise exception 'FAIL  %', label; end if;
-  raise notice 'ok    %', label;
-end $$;
 create function pg_temp.refused(q text) returns boolean language plpgsql as $$
 begin
   execute q;

@@ -1,13 +1,14 @@
 // text.ts — NFKC·글자 n-gram·looseKey(일본어 탁점)·가나·병음
 import { deepStrictEqual as assertEquals, notDeepStrictEqual as assertNotEquals, ok as assert } from "node:assert";
 import {
-  answerKey,
   badBlank,
   blankOut,
   kataToHira,
   looseKey,
+  meaningParts,
   ngrams,
   normalizeExpression,
+  sameMeaning,
   straightQuotes,
   withArticle,
 } from "./text.ts";
@@ -43,7 +44,7 @@ Deno.test("ja: kana answer matches when reading is accepted (たべる = 食べ�
 });
 
 Deno.test("zh: only hanzi answers are correct — pinyin (with or without tones) is wrong", () => {
-  assertEquals(answerKey("行", "zh"), "行");
+  assertEquals(looseKey("行"), "行");
   const accepted = ["行", "xíng"];
   assert(ruleMatch("行", accepted, "zh").ok);
   assert(!ruleMatch("xíng", accepted, "zh").ok);
@@ -53,7 +54,7 @@ Deno.test("zh: only hanzi answers are correct — pinyin (with or without tones)
 });
 
 Deno.test("ngrams: Chinese sentence → character n-grams find saved expressions", () => {
-  const g = ngrams("我们一起学习中文吧。", 4, 400, "zh");
+  const g = ngrams("我们一起学习中文吧。", 4, 400);
   for (const k of ["中文", "学习", "我们", "中", "一起学习"]) assert(g.includes(k), k);
   // 문장 전체가 한 덩어리로 들어가지 않음
   assert(!g.includes("我们一起学习中文吧"));
@@ -68,7 +69,7 @@ Deno.test("ngrams: Japanese without lang hint uses CJK runs; Latin words unchang
 
 Deno.test("ngrams: limit keeps 2-char grams first for long CJK text", () => {
   const long = "我们一起学习中文吧".repeat(60);
-  const g = ngrams(long, 4, 400, "zh");
+  const g = ngrams(long, 4, 400);
   assert(g.length <= 400);
   assertEquals(g[0].length, 2);
 });
@@ -101,9 +102,9 @@ Deno.test("ngrams: French elided words also give the word after the apostrophe",
 });
 
 Deno.test("curly apostrophe: ngrams finds both spellings, straightQuotes makes them one", () => {
-  const g = ngrams("Aujourd’hui il pleut.", 4, 400, "fr");
+  const g = ngrams("Aujourd’hui il pleut.", 4, 400);
   assert(g.includes("aujourd'hui") && g.includes("aujourd’hui"));
-  assert(ngrams("L’eau est froide.", 4, 400, "fr").includes("eau"));
+  assert(ngrams("L’eau est froide.", 4, 400).includes("eau"));
   assertEquals(straightQuotes("s’il vous plaît"), "s'il vous plaît");
 });
 
@@ -153,4 +154,38 @@ Deno.test("withArticle: does not repeat an article the text already has", () => 
   assertEquals(withArticle("l'", "l'eau"), "l'eau");
   assertEquals(withArticle("la", "La maison"), "La maison");
   assertEquals(withArticle("la", "lampe"), "la lampe");
+});
+
+Deno.test("normalizeExpression matches DB rule (accents kept, NFC)", () => {
+  assertEquals(normalizeExpression("  PAPÁ  "), "papá");
+  assertEquals(normalizeExpression("papá"), "papá");
+  assertEquals(normalizeExpression("Me  quedé\ten blanco"), "me quedé en blanco");
+});
+
+Deno.test("ngrams 1..4, punctuation split", () => {
+  const g = ngrams("¿Me pasas la papa, papá?");
+  assert(g.includes("papá"));
+  assert(g.includes("me pasas la papa"));
+  assert(!g.some((x) => x.includes("?") || x.includes(",")));
+});
+
+Deno.test("looseKey ignores accents/case/spaces/punct; blankOut finds expression", () => {
+  assertEquals(looseKey("Papá  "), looseKey("papa"));
+  assertEquals(looseKey("a lo mejor"), looseKey("alomejor"));
+  assertEquals(blankOut("Ayer me Quedé en blanco.", "quedé en blanco"), {
+    text: "Ayer me ___.",
+    answer: "Quedé en blanco",
+  });
+  assertEquals(blankOut("Nada aquí", "blanco"), null);
+});
+
+Deno.test("sameMeaning: one shared gloss is enough, similar words are not", () => {
+  assert(sameMeaning("포기하다", " 포기하다 , 그만두다"));
+  assert(sameMeaning("강둑·강가", "강가"));
+  assert(!sameMeaning("포기하다", "그만두다"));
+  assert(!sameMeaning("달리다", "운영하다"));
+  assert(!sameMeaning("", ""));
+  // 괄호 안의 쉼표에서는 나누지 않음
+  assertEquals(meaningParts("과일(사과, 배), 열매"), ["과일(사과, 배)", "열매"]);
+  assert(!sameMeaning("과일(사과, 배)", "탈것(차, 배)"));
 });

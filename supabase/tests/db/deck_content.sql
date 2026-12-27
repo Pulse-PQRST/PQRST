@@ -1,13 +1,9 @@
 -- 주제별 덱에 실제 내용이 다 들어갔는지 (언어 5 × 난이도 4 × 덱 4). 전부 rollback.
---   psql "$DB_URL" -v ON_ERROR_STOP=1 -f supabase/tests/db/v10_deck_content.sql
+--   psql "$DB_URL" -v ON_ERROR_STOP=1 -f supabase/tests/db/deck_content.sql
 \set ON_ERROR_STOP 1
 \o /dev/null
 begin;
-create function pg_temp.check(label text, ok boolean) returns void language plpgsql as $$
-begin
-  if ok is not true then raise exception 'FAIL  %', label; end if;
-  raise notice 'ok    %', label;
-end $$;
+\ir lib/helpers.sql
 grant execute on all functions in schema pg_temp to authenticated;
 
 select pg_temp.check('80 decks', (select count(*) = 5 * 4 * 4 from (select distinct lang, level, topic from public.deck_cards) x));

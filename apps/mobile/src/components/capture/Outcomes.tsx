@@ -12,7 +12,7 @@ import { sentenceWith } from '@/lib/sentences';
 import { DuplicateDialog } from './DuplicateDialog';
 import { ManualSheet } from './ManualSheet';
 import { SourceCard } from './SourceCard';
-import { type Draft, toSelection, manualDraft, type CloseFn, useConfirmSave } from './model';
+import { type Draft, toSelection, type CloseFn, useConfirmSave } from './model';
 
 /** 서버가 이미 저장한 것(자동 저장 켬 · 중복) — 결과만 보여주고 '확인' */
 export function AlreadySaved({ capture, top, onClose }: { capture: Capture; top: ReactNode; onClose: CloseFn }) {
@@ -153,8 +153,8 @@ export function Failed({
         source={capture.raw_text}
         lang={capture.lang}
         onReveal={() => {}}
-        onAdd={(e, m, details, baseForm) => {
-          setManual((ds) => [...ds, manualDraft(e, m, sentenceOf(e), details, baseForm)]);
+        onAdd={(draft) => {
+          setManual((ds) => [...ds, draft]);
           setSheet(false);
         }}
       />

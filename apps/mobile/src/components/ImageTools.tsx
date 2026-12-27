@@ -118,15 +118,14 @@ const HANDLE = 32;
 
 type Corner = 'tl' | 'tr' | 'bl' | 'br';
 
+/** 띄우는 동안만 그린다 (닫을 때는 부른 쪽이 없앤다) */
 export function CropScreen({
   uri,
-  visible,
   onClose,
   onConfirm,
   busy,
 }: {
   uri: string;
-  visible: boolean;
   onClose: () => void;
   /** 원본 이미지 픽셀 기준 영역 */
   onConfirm: (crop: CropRect) => void;
@@ -185,7 +184,7 @@ export function CropScreen({
   };
 
   return (
-    <Modal visible={visible} animationType="slide" onRequestClose={onClose}>
+    <Modal visible animationType="slide" onRequestClose={onClose}>
       <GestureHandlerRootView style={[styles.crop, { paddingTop: insets.top, paddingBottom: Math.max(insets.bottom, 12) }]}>
         <View style={styles.cropBar}>
           <Text style={styles.cropTitle}>{t.capture.image.cropTitle}</Text>

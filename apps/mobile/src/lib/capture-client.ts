@@ -132,7 +132,7 @@ export interface CropRect {
  * uri는 원본(서명 URL 가능). 서버가 capture의 이미지를 바꾸고 검토 전 후보를 지운 뒤 다시 분석한다
  */
 export async function reanalyzeWithCrop(
-  jwt: string,
+  auth: CaptureAuth,
   input: { captureId: string; uri: string; crop: CropRect },
 ): Promise<CaptureResult> {
   let base64: string | null;
@@ -162,7 +162,7 @@ export async function reanalyzeWithCrop(
   try {
     const res = await trackedFetch(`${SUPABASE_URL}/functions/v1/analyze`, {
       method: 'POST',
-      headers: headers({ kind: 'jwt', jwt }),
+      headers: headers(auth),
       body: form,
     });
     const data = await res.json().catch(() => ({}));

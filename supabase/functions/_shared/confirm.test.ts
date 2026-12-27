@@ -11,21 +11,8 @@ import {
   type Selection,
   splitRepeats,
 } from "./confirm.ts";
-import {
-  acceptedWithReading,
-  blankOut,
-  looseKey,
-  meaningParts,
-  ngrams,
-  normalizeExpression,
-  sameMeaning,
-} from "./text.ts";
+import { acceptedWithReading, normalizeExpression } from "./text.ts";
 import { emptyCardRow, Rating, review } from "./fsrs.ts";
-import { callClaude } from "./anthropic.ts";
-import { cleanGrammar } from "./prompts/common.ts";
-import { SCHEMA } from "./prompts/extract_v6.ts";
-import { buildAiRows } from "./quiz_items.ts";
-import * as qi from "./prompts/quiz_items_v7.ts";
 
 const capture = { id: "cap", user_id: "u", lang: "es", source: "share_text", source_app: "Safari" };
 const cand: CandidateRow = {
@@ -51,29 +38,6 @@ const cand: CandidateRow = {
   tags: ["travel"],
   state: "pending",
 };
-
-Deno.test("normalizeExpression matches DB rule (accents kept, NFC)", () => {
-  assertEquals(normalizeExpression("  PAPÁ  "), "papá");
-  assertEquals(normalizeExpression("papá"), "papá");
-  assertEquals(normalizeExpression("Me  quedé\ten blanco"), "me quedé en blanco");
-});
-
-Deno.test("ngrams 1..4, punctuation split", () => {
-  const g = ngrams("¿Me pasas la papa, papá?");
-  assert(g.includes("papá"));
-  assert(g.includes("me pasas la papa"));
-  assert(!g.some((x) => x.includes("?") || x.includes(",")));
-});
-
-Deno.test("looseKey ignores accents/case/spaces/punct; blankOut finds expression", () => {
-  assertEquals(looseKey("Papá  "), looseKey("papa"));
-  assertEquals(looseKey("a lo mejor"), looseKey("alomejor"));
-  assertEquals(blankOut("Ayer me Quedé en blanco.", "quedé en blanco"), {
-    text: "Ayer me ___.",
-    answer: "Quedé en blanco",
-  });
-  assertEquals(blankOut("Nada aquí", "blanco"), null);
-});
 
 Deno.test("parseSelections validates and trims", () => {
   const s = parseSelections({
@@ -233,69 +197,6 @@ Deno.test("manual item uses define details (reading, cefr, grammar)", () => {
   assertEquals(s.quiz_items[1].accepted_answers, ["走", "zǒu"]);
 });
 
-Deno.test("AI items: up to 5 new sentences per sense, bad or repeated sentences dropped", () => {
-  const base = {
-    reading: null,
-    saved: null,
-    savedTranslation: null,
-    made: 0,
-    need: 5,
-    needCompose: true,
-    needTags: false,
-    previous: [] as string[],
-  };
-  const senses = [
-    { ...base, sense_id: "s-a", expression_id: "e", expression: "食べる", meaning: "먹다", reading: "たべる" },
-    {
-      ...base,
-      sense_id: "s-b",
-      expression_id: "e",
-      expression: "papel",
-      meaning: "역할",
-      previous: ["Tiene un papel clave."],
-      made: 3,
-      need: 2,
-      needCompose: false,
-      needTags: false,
-    },
-  ];
-  const cz = (sentence: string, answer: string) => ({ sentence, answer, accepted_answers: [], translation: "…" });
-  const input = senses.map((s, k) => ({ key: `s${k}`, count: s.need, previous: s.previous, savedTranslation: null }));
-  const out = qi.cleanOutput({
-    items: [
-      {
-        key: "s0",
-        clozes: [cz("毎朝パンを___。", "食べる"), cz("昨日寿司を___。", "食べた"), cz("毎朝パンを___", "食べる")],
-        compose: { prompt: "아침 식사", model_answer: "朝ご飯を食べる。" },
-      },
-      {
-        key: "s1",
-        clozes: [
-          cz("Tiene un ___ clave.", "papel"), // 이미 있는 문장
-          cz("no blank", "papel"),
-          cz("El ___ del ___ es difícil.", "papel"),
-          cz("Su ___ es importante.", "papel"),
-          cz("Juega un ___ central.", "papel"),
-          cz("Acepta su ___.", "papel"), // 달라고 한 2개를 넘음
-        ],
-        compose: { prompt: "역할", model_answer: "…" },
-      },
-      { key: "s7", clozes: [] },
-    ],
-  }, input);
-  const rows = buildAiRows(senses, out);
-  assertEquals(rows.map((r) => [r.sense_id, r.type, r.prompt.n]), [
-    ["s-a", "cloze_ai", 0],
-    ["s-a", "cloze_ai", 1],
-    ["s-a", "compose_ai", undefined],
-    ["s-b", "cloze_ai", 3],
-    ["s-b", "cloze_ai", 4],
-  ]);
-  assertEquals(rows[0].accepted_answers, ["食べる", "たべる"]);
-  assertEquals(rows[1].accepted_answers, ["食べた"], "활용형에는 읽기를 넣지 않음");
-  assertEquals(qi.filled({ sentence: "Cuesta ___.", answer: "$1" }), "Cuesta $1.");
-});
-
 Deno.test("buildPayload rejects unknown candidate", () => {
   throws(
     () =>
@@ -308,72 +209,6 @@ Deno.test("buildPayload rejects unknown candidate", () => {
       ),
     ConfirmError,
   );
-});
-
-Deno.test("empty card matches DB defaults (state 0, reps 0)", () => {
-  const c = emptyCardRow();
-  assertEquals([c.state, c.reps, c.lapses, c.stability, c.difficulty, c.learning_steps], [0, 0, 0, 0, 0, 0]);
-});
-
-Deno.test("callClaude sends effort + json schema and parses the text block", async () => {
-  let sent: Record<string, unknown> = {};
-  const fakeFetch = (async (_url: string, init: RequestInit) => {
-    sent = JSON.parse(init.body as string);
-    return Response.json({
-      model: "claude-haiku-5-5",
-      stop_reason: "end_turn",
-      content: [{ type: "thinking", thinking: "…" }, { type: "text", text: '{"source_text":"x","candidates":[]}' }],
-    });
-  }) as unknown as typeof fetch;
-  const r = await callClaude(
-    { system: "s", content: [{ type: "text", text: "t" }], schema: SCHEMA, effort: "high", maxTokens: 100 },
-    { key: "k", model: "claude-haiku-5-5", fetchImpl: fakeFetch },
-  );
-  assertEquals(r.json, { source_text: "x", candidates: [] });
-  // deno-lint-ignore no-explicit-any
-  const oc = sent.output_config as any;
-  assertEquals(oc.effort, "high");
-  assertEquals(oc.format.type, "json_schema");
-  assertEquals(sent.model, "claude-haiku-5-5");
-});
-
-Deno.test("callClaude retries once on 529, then gives up", async () => {
-  let n = 0;
-  const fakeFetch = (async () => {
-    n++;
-    return new Response("overloaded", { status: 529 });
-  }) as unknown as typeof fetch;
-  let code = "";
-  try {
-    await callClaude(
-      { system: "s", content: [], schema: {}, effort: "low", maxTokens: 10 },
-      { key: "k", model: "m", fetchImpl: fakeFetch },
-    );
-  } catch (e) {
-    code = (e as { code: string }).code;
-  }
-  assertEquals([n, code], [2, "http_529"]);
-});
-
-Deno.test("정답이 빈칸 옆에 한 번 더 나오면 버린다", () => {
-  const rep = (sentence: string, answer: string) => qi.repeatsAtBlank({ sentence, answer });
-  assertEquals(rep("医者は薬の量を___に決めた。", "慎重に"), true);
-  assertEquals(rep("最後まで___でください。", "諦めないで"), true);
-  assertEquals(rep("Use a pen ___ of a pencil.", "instead of"), true);
-  assertEquals(rep("___ el frío, sale a correr.", "A pesar del"), true);
-  assertEquals(rep("We often ___ our phones until we lose them.", "take our phones for granted"), true);
-  assertEquals(rep("医者は薬の量を___決めた。", "慎重に"), false);
-  assertEquals(rep("Use a pen ___ a pencil.", "instead of"), false);
-  assertEquals(rep("___ frío, sale a correr.", "A pesar del"), false);
-  assertEquals(rep("I ___.", "give up"), false);
-});
-
-Deno.test("cleanGrammar: indefinite articles are dropped, el/la is kept", () => {
-  assertEquals(cleanGrammar({ article: "le/un" }).article, "le");
-  assertEquals(cleanGrammar({ article: "un/l'" }).article, "l'");
-  assertEquals(cleanGrammar({ article: "l'/un/le" }).article, "l'");
-  assertEquals(cleanGrammar({ article: "el/la" }).article, "el/la");
-  assertEquals(cleanGrammar({ article: "la" }).article, "la");
 });
 
 Deno.test("parseSelections: curly apostrophe in the expression becomes straight, sentence untouched", () => {
@@ -395,7 +230,7 @@ const pick = (expression: string, meaning: string, more: Partial<Selection> = {}
   ...more,
 });
 const ids = (sels: Selection[]) => sels.map((s) => s.senses.map((x) => x.matched_sense_id ?? null));
-/** find_owned_senses 흉내 — 같은 표기만 찾는다 (표기 차이는 tests/db/v13) */
+/** find_owned_senses 흉내 — 같은 표기만 찾는다 (표기 차이는 tests/db/spelling_variants.sql) */
 const giveUp = [{ key: "give up", owned: [{ id: "e1", senses: [{ id: "s1", meaning: "포기하다" }] }] }];
 const match = (sels: Selection[], saved: OwnedMatch[], cands = new Map<string, CandidateRow>()) =>
   ids(matchOwnedSenses(
@@ -406,17 +241,6 @@ const match = (sels: Selection[], saved: OwnedMatch[], cands = new Map<string, C
     }),
     cands,
   ));
-
-Deno.test("sameMeaning: one shared gloss is enough, similar words are not", () => {
-  assert(sameMeaning("포기하다", " 포기하다 , 그만두다"));
-  assert(sameMeaning("강둑·강가", "강가"));
-  assert(!sameMeaning("포기하다", "그만두다"));
-  assert(!sameMeaning("달리다", "운영하다"));
-  assert(!sameMeaning("", ""));
-  // 괄호 안의 쉼표에서는 나누지 않음
-  assertEquals(meaningParts("과일(사과, 배), 열매"), ["과일(사과, 배)", "열매"]);
-  assert(!sameMeaning("과일(사과, 배)", "탈것(차, 배)"));
-});
 
 Deno.test("matchOwnedSenses: a typed-in meaning that is already saved becomes a re-save", () => {
   assertEquals(match([pick("give up", "포기하다")], giveUp), [["s1"]]);

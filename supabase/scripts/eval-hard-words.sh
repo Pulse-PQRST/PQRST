@@ -9,7 +9,7 @@ set -euo pipefail
 API="$SUPABASE_URL"; KEY="$SUPABASE_PUBLISHABLE_KEY"
 LEVEL="${EVAL_LEVEL:-B1}"
 
-SIGNUP=$(curl -sS -X POST "$API/auth/v1/signup" -H "apikey: $KEY" -H 'content-type: application/json' -d '{}')
+SIGNUP=$(curl -sS -X POST "$API/auth/v1/signup" -H "apikey: $KEY" -H 'content-type: application/json' -d '{"data":{"smoke":true}}')
 JWT=$(jq -r .access_token <<<"$SIGNUP"); UID_=$(jq -r .user.id <<<"$SIGNUP")
 [[ "$JWT" != null ]] || { echo "FAIL signup: $SIGNUP"; exit 1; }
 

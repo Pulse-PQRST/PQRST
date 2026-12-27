@@ -35,7 +35,6 @@ APP_VARIANT=hyeonu npx expo run:ios
 ```bash
 npx tsc --noEmit
 npx expo lint
-npm run gen:types              # supabase start 상태에서 DB 타입 생성 → src/lib/database.types.ts
 ```
 
 Expo Go는 공유 확장이 안 돼서 쓰지 않는다. `ios/`, `android/`는 생성물이라 커밋하지 않는다.

@@ -14,7 +14,6 @@ export interface LlmCallRow {
   effort: string | null;
   prompt_version: string | null;
   capture_id: string | null;
-  review_log_id: string | null;
   input_tokens: number;
   output_tokens: number;
   cache_read_tokens: number;
@@ -86,7 +85,6 @@ export function metered(base: CallClaude, ledger: LlmLedger, opts: { now?: () =>
       effort: req.effort,
       prompt_version: meta.promptVersion ?? null,
       capture_id: meta.captureId ?? null,
-      review_log_id: meta.reviewLogId ?? null,
       ...usageTokens(usage),
       latency_ms: Math.max(0, Math.round(now() - started)),
       ok,

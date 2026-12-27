@@ -7,7 +7,7 @@
 //   비교는 supabase/scripts/eval-extract.ts
 // 프롬프트를 바꾸면 버전을 올리고 새 파일로 (captures.prompt_version·llm_calls.prompt_version에 남음)
 import { nullable } from "../anthropic.ts";
-import { straightQuotes } from "../text.ts";
+import { kataToHira, straightQuotes } from "../text.ts";
 import { cleanGrammar, cleanTags, type Grammar, LANG_NAMES, LEVELS, TAG_SCHEMA, TOPIC_HELP } from "./common.ts";
 
 export type { Grammar };
@@ -215,7 +215,6 @@ const KINDS = ["word", "phrase", "idiom"] as const;
 const str = (v: unknown): string => (typeof v === "string" ? v.trim() : "");
 const optStr = (v: unknown): string | null => (typeof v === "string" && v.trim() ? v.trim() : null);
 const KANA_ONLY = /^[\p{Script=Hiragana}\p{Script=Katakana}ー]+$/u;
-const toHira = (s: string) => s.replace(/[ァ-ヶ]/g, (ch) => String.fromCharCode(ch.charCodeAt(0) - 0x60));
 
 /**
  * 문장 첫머리라서 대문자인 첫 글자를 소문자로 (Ostensibly → ostensibly).
@@ -309,7 +308,7 @@ export function cleanOutput(
     senses = senses.map((s) => {
       if (!needsReading) return { ...s, reading: null };
       if (s.reading) return s;
-      if (targetLang === "ja" && KANA_ONLY.test(form)) return { ...s, reading: toHira(form) };
+      if (targetLang === "ja" && KANA_ONLY.test(form)) return { ...s, reading: kataToHira(form) };
       warnings.push(`missing_reading:${form}`);
       return s;
     });
