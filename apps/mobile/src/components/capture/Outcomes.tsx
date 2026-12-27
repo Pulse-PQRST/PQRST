@@ -8,6 +8,7 @@ import { AddRow, Button, Card, Checkbox, ErrorText, IconButton, Loading, Page, S
 import { t } from '@/i18n';
 import { type Candidate, type ConfirmItem, errorText, retryAnalysis, savedSense } from '@/lib/review';
 import { sentenceWith } from '@/lib/text-match';
+import { useNow } from '@/lib/use-now';
 
 import { DuplicateDialog } from './DuplicateDialog';
 import { ManualSheet } from './ManualSheet';
@@ -70,6 +71,7 @@ export function AlreadySaved({ capture, top, onClose, leaving }: Omit<OutcomePro
 
 export function Failed({ capture, top, stuck, onClose, leaving, onDirty }: OutcomeProps & { stuck: boolean }) {
   const c = useColors();
+  const now = useNow();
   const [retrying, setRetrying] = useState(false);
   const [retryError, setRetryError] = useState<string | null>(null);
   const [manual, setManual] = useState<Draft[]>([]);
@@ -112,7 +114,7 @@ export function Failed({ capture, top, stuck, onClose, leaving, onDirty }: Outco
         {/* 실패는 빨간 테두리와 빨간 글씨로 */}
         <Card style={stuck ? undefined : { borderColor: c.error }}>
           <T v="item" style={stuck ? undefined : { color: c.error }}>
-            {stuck ? t.capture.failed.stuck : errorText(capture.error)}
+            {stuck ? t.capture.failed.stuck : errorText(capture, now)}
           </T>
           <T v="sub">
             {capture.image_path

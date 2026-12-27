@@ -30,6 +30,14 @@ export function relativeTime(iso: string, now: number): string {
   return t.time.daysAgo(Math.floor(h / 24));
 }
 
+const SEOUL_MS = 9 * 60 * 60 * 1000;
+const DAY_MS = 24 * 60 * 60 * 1000;
+/** 하루 AI 한도가 그 뒤로 다시 찼는지. 한도는 기기가 아니라 서울의 자정에 찬다 (서버 llm_reserve) */
+export function limitReset(iso: string | null, now: number): boolean {
+  const day = (ms: number) => Math.floor((ms + SEOUL_MS) / DAY_MS);
+  return !!iso && day(now) > day(new Date(iso).getTime());
+}
+
 /** 다음 복습 날짜 → '오늘·내일·3일 후' */
 export function dueLabel(iso: string | null, now = new Date()): string | null {
   if (!iso) return null;

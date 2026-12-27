@@ -1,7 +1,7 @@
 import { strictEqual } from 'node:assert';
 import { test } from 'node:test';
 
-import { relativeTime, shownDue } from './dates.ts';
+import { limitReset, relativeTime, shownDue } from './dates.ts';
 
 const now = new Date(2026, 11, 27, 15);
 const at = (d: number, h: number, m = 0) => new Date(2026, 11, d, h, m).toISOString();
@@ -26,4 +26,11 @@ test('지난 시각은 내림한다', () => {
   strictEqual(ago(0.9), '방금 전');
   strictEqual(ago(90), '1시간 전');
   strictEqual(ago(36 * 60), '1일 전');
+});
+
+test('AI 한도는 서울의 자정에 다시 찬다', () => {
+  const failed = '2026-12-27T14:52:00Z'; // 서울 23:52
+  strictEqual(limitReset(failed, Date.parse('2026-12-27T14:59:59Z')), false);
+  strictEqual(limitReset(failed, Date.parse('2026-12-27T15:00:00Z')), true);
+  strictEqual(limitReset(null, Date.parse('2026-12-27T15:00:00Z')), false);
 });

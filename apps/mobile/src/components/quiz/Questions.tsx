@@ -257,6 +257,8 @@ function Cloze({ item, sessionId, top, onNext, onLock }: QProps) {
         editable={!result && !checking}
         // '모르겠어요'로 낸 답은 결과 화면과 같은 말로
         placeholder={result ? t.quiz.result.unknown : t.quiz.cloze.placeholder}
+        // 이름이 없으면 iOS가 안내 글을 이름으로 읽는다 — 맞힌 답을 '(모름), 답'으로 읽는다
+        accessibilityLabel={t.quiz.result.myAnswer}
         autoCapitalize="none"
         autoCorrect={false}
         autoFocus

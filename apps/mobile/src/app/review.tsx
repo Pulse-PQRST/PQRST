@@ -4,7 +4,7 @@
 //   위쪽 언어 칩으로 언어별로 볼 수 있다('전체' 포함). 홈 숫자와 탭 배지는 언어와 상관없이 전체 수
 //   분석 실패는 빨간 테두리와 빨간 사유 글씨
 import { router, useFocusEffect, useLocalSearchParams } from 'expo-router';
-import { useCallback, useEffect, useState } from 'react';
+import { type ComponentRef, useCallback, useEffect, useRef, useState } from 'react';
 import { Pressable, RefreshControl, ScrollView, StyleSheet, View } from 'react-native';
 import Swipeable from 'react-native-gesture-handler/ReanimatedSwipeable';
 
@@ -22,12 +22,16 @@ import { useNow } from '@/lib/use-now';
 
 export default function Review() {
   const c = useColors();
-  const params = useLocalSearchParams<{ saved?: string }>();
+  const params = useLocalSearchParams<{ saved?: string; lang?: string }>();
   const { captures, loading, error, refresh } = useInbox();
   const [refreshing, setRefreshing] = useState(false);
   /** [다시 시도]로 받는 중. 당겨서 새로 고침 표시까지 뜨지 않게 따로 둔다 */
   const [retrying, setRetrying] = useState(false);
-  const [lang, setLang] = useState<string | null>(null);
+  // 학습 전 안내에서 왔으면 그 언어부터
+  const [lang, setLang] = useState<string | null>(params.lang ?? null);
+  // 뒤쪽 언어면 칩이 줄 오른쪽 밖에 있다 → 자리가 정해질 때 보이게 민다 (저장 목록과 같다)
+  const chipRow = useRef<ComponentRef<typeof ScrollView>>(null);
+  const rowWidth = useRef(0);
   const toast = useToast();
   const now = useNow();
   const { hidden, remove } = useDismiss(refresh);
@@ -86,18 +90,30 @@ export default function Review() {
       >
         {error && <ErrorText>{error}</ErrorText>}
         {langs.length > 1 && (
-          <ScrollView horizontal showsHorizontalScrollIndicator={false} style={styles.chipRow} contentContainerStyle={styles.chips}>
+          <ScrollView
+            ref={chipRow}
+            horizontal
+            showsHorizontalScrollIndicator={false}
+            style={styles.chipRow}
+            contentContainerStyle={styles.chips}
+            onLayout={(e) => {
+              rowWidth.current = e.nativeEvent.layout.width;
+            }}
+          >
             <Chip label={t.review.allChip(all.length)} selected={!filter} onPress={() => setLang(null)} />
             {langs.map((code) => {
               const l = languageOf(code);
               const n = all.filter((x) => x.lang === code).length;
               return (
-                <Chip
+                <View
                   key={code}
-                  label={`${l?.flag ?? ''} ${l?.label ?? code} ${n}`}
-                  selected={filter === code}
-                  onPress={() => setLang(code)}
-                />
+                  onLayout={(e) => {
+                    const { x, width } = e.nativeEvent.layout;
+                    if (code === filter) chipRow.current?.scrollTo({ x: Math.max(0, x + width - rowWidth.current), animated: false });
+                  }}
+                >
+                  <Chip label={`${l?.flag ?? ''} ${l?.label ?? code} ${n}`} selected={filter === code} onPress={() => setLang(code)} />
+                </View>
               );
             })}
           </ScrollView>
@@ -201,7 +217,7 @@ function Item({ capture, now, onChanged }: { capture: Capture; now: number; onCh
               ? t.review.retrying
               : state === 'stuck'
                 ? t.review.stuckRetry
-                : t.review.failedRetry(errorText(capture.error).replace(/\.$/, ''))}
+                : t.review.failedRetry(errorText(capture, now).replace(/\.$/, ''))}
           </T>
         </Pressable>
       )}

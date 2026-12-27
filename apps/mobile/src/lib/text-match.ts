@@ -53,12 +53,15 @@ export interface ContextForm {
   captures: { candidates: { expression: string; base_form: string | null }[] } | null;
 }
 
-/** 문맥 문장에서 형광을 칠할 말. 다시 저장한 문장과 잘린 문장은 빈칸 문제가 없어서, 그 글에서 추출한 꼴로 찾는다 (서버의 sentence_form과 같다) */
-export function shownForm(x: ContextForm, word: string): string {
+/** 문맥 문장에서 형광을 칠할 말. 다시 저장한 문장과 잘린 문장은 빈칸 문제가 없어서, 그 글에서 추출한 꼴로 찾는다 (서버의 sentence_form과 같다).
+ *  word는 사전형(없으면 저장한 꼴), saved는 처음 저장한 꼴 — 글에서 못 찾으면 이걸로 한 번 더 본다 */
+export function shownForm(x: ContextForm, word: string, saved = word): string {
   const form = formIn(x.sentence, x.quiz_items);
   if (form) return form;
   const same = (w: string) => w.toLowerCase() === word.toLowerCase();
-  return x.captures?.candidates.find((k) => same(k.base_form ?? k.expression) && findExpression(x.sentence ?? '', k.expression) >= 0)?.expression ?? word;
+  const inSentence = (w: string) => findExpression(x.sentence ?? '', w) >= 0;
+  const found = x.captures?.candidates.find((k) => same(k.base_form ?? k.expression) && inSentence(k.expression));
+  return found?.expression ?? (inSentence(saved) ? saved : word);
 }
 
 /** 읽는 법. 표현과 똑같으면(うるさい) 두 번 보여 줄 필요가 없어 null */

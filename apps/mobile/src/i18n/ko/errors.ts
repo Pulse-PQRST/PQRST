@@ -36,6 +36,8 @@ export const errors = {
     imageUnreadable: '이 사진은 읽을 수 없어요.',
     serverConfig: '서버 설정 문제로 분석하지 못했어요.',
     dailyLimit: '오늘 AI 사용량을 다 썼어요.\n내일 다시 쓸 수 있어요.',
+    /** 한도를 넘은 날이 지났을 때 */
+    limitReset: 'AI 사용량을 다 써서 분석하지 못했어요.\n이제 다시 쓸 수 있어요.',
     /** 앱을 열면 동의 화면이 먼저 나오므로, 이 문구를 볼 때는 이미 동의한 뒤다 */
     consentRequired: 'AI 분석에 동의하기 전에 보낸 글이에요.',
     tryLater: '잠시 뒤 다시 시도해 주세요.',
