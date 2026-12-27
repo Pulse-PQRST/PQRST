@@ -4,12 +4,12 @@ import { createContext, type ReactNode, useCallback, useContext, useEffect, useM
 import { AppState } from 'react-native';
 
 import { sweepPhotos } from './purged-photos';
-import { anyFinished, type Capture, fetchInbox, inboxState, needsAttention } from './review';
+import { anyFinished, fetchInbox, type InboxCapture, inboxState, needsAttention } from './review';
 import { errorMessage } from './errors';
 import { useReconnected } from './use-connection';
 
 interface InboxValue {
-  captures: Capture[];
+  captures: InboxCapture[];
   loading: boolean;
   error: string | null;
   attentionCount: number;
@@ -30,7 +30,7 @@ const Ctx = createContext<InboxValue>({
 const POLL_MS = 4000;
 
 export function InboxProvider({ children }: { children: ReactNode }) {
-  const [captures, setCaptures] = useState<Capture[]>([]);
+  const [captures, setCaptures] = useState<InboxCapture[]>([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
   const running = useRef<Promise<void> | null>(null);

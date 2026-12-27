@@ -57,6 +57,14 @@ export interface Capture {
   candidates: Candidate[];
 }
 
+/** 목록 한 줄. 뜻·번역·태그는 글을 열 때 받는다 */
+export type InboxCapture = Omit<Capture, 'candidates'> & {
+  candidates: Pick<
+    Candidate,
+    'id' | 'position' | 'expression' | 'base_form' | 'recommended' | 'is_easy' | 'context_sentence' | 'state'
+  >[];
+};
+
 /** 화면에 보이는 상태 (5-1) */
 export type InboxState =
   | 'analyzing' // 분석 중
@@ -69,7 +77,7 @@ export type InboxState =
 
 const STUCK_MS = 2 * 60 * 1000;
 
-export function inboxState(c: Capture, now = serverNow()): InboxState {
+export function inboxState(c: InboxCapture, now = serverNow()): InboxState {
   if (c.reviewed_at || c.dismissed_at) return 'done';
   if (c.status === 'analyzing')
     return now - new Date(c.analysis_started_at ?? c.created_at).getTime() > STUCK_MS ? 'stuck' : 'analyzing';
@@ -86,32 +94,36 @@ export function needsAttention(s: InboxState): boolean {
   return s === 'pending' || s === 'failed' || s === 'stuck' || s === 'duplicate';
 }
 
+const ROW_COLUMNS =
+  'id, lang, source, raw_text, image_path, source_app, status, error, created_at, analysis_started_at, analyzed_at, reviewed_at, dismissed_at';
+const INBOX_COLUMNS = `${ROW_COLUMNS}, candidates(id, position, expression, base_form, recommended, is_easy, context_sentence, state)`;
 const CAPTURE_COLUMNS =
-  'id, lang, source, raw_text, image_path, source_app, status, error, created_at, analysis_started_at, analyzed_at, reviewed_at, dismissed_at, ' +
+  `${ROW_COLUMNS}, ` +
   'candidates(id, position, expression, base_form, kind, pos, recommended, is_easy, senses, tags, context_sentence, context_translation, context_truncated, state)';
 
 /**
- * 자동 저장된 글은 확인하지 않아도 되어 계속 쌓인다. 한 번에 부르면 할 일(고르기·실패)이 50개 밖으로 밀리므로 따로 부르고, 할 일을 위에 둔다.
+ * 자동 저장된 글은 확인하지 않아도 되어 계속 쌓인다. 한 번에 부르면 할 일(고르기·실패)이 상한 밖으로 밀리므로 따로 부르고, 할 일을 위에 둔다.
+ * 할 일은 홈 숫자와 배지로도 세므로 넉넉히 받는다. 50개에서 자르면 하나를 끝내도 숫자가 50에서 줄지 않는다
  * 이미 저장한 표현이 든 글(duplicate)은 저장된 후보가 있어도 할 일이다 (배지에도 센다)
  * saved는 저장된 후보가 있는 글인지 가르는 데만 쓴다
  */
-export async function fetchInbox(): Promise<Capture[]> {
-  const open = (saved: string) =>
+export async function fetchInbox(): Promise<InboxCapture[]> {
+  const open = (saved: string, limit: number) =>
     supabase
       .from('captures')
-      .select(`${CAPTURE_COLUMNS}, ${saved}`)
+      .select(`${INBOX_COLUMNS}, ${saved}`)
       .eq('saved.state', 'saved')
       .is('reviewed_at', null)
       .is('dismissed_at', null)
       .order('created_at', { ascending: false })
-      .limit(50);
+      .limit(limit);
   const [todo, saved] = await Promise.all([
-    open('saved:candidates(id)').or('status.eq.duplicate,saved.is.null'),
-    open('saved:candidates!inner(id)').neq('status', 'duplicate'),
+    open('saved:candidates(id)', 300).or('status.eq.duplicate,saved.is.null'),
+    open('saved:candidates!inner(id)', 50).neq('status', 'duplicate'),
   ]);
   if (todo.error) throw todo.error;
   if (saved.error) throw saved.error;
-  return [...todo.data, ...saved.data].map((x) => sortCandidates(x as unknown as Capture));
+  return [...todo.data, ...saved.data].map((x) => sortCandidates(x as unknown as InboxCapture));
 }
 
 export async function fetchCapture(id: string): Promise<Capture | null> {
@@ -120,7 +132,7 @@ export async function fetchCapture(id: string): Promise<Capture | null> {
   return data ? sortCandidates(data as unknown as Capture) : null;
 }
 
-function sortCandidates(c: Capture): Capture {
+function sortCandidates<C extends InboxCapture>(c: C): C {
   return { ...c, candidates: [...(c.candidates ?? [])].sort((a, b) => a.position - b.position) };
 }
 
