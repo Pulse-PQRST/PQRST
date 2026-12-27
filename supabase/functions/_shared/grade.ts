@@ -275,6 +275,8 @@ export async function loadContext(admin: SupabaseClient, userId: string, req: Gr
 /** 앱에 돌려주는 값. review_logs.result에도 그대로 남긴다 */
 export interface GradeResponse extends Verdict {
   next_due: string;
+  /** 이미 처리한 요청이면 그때 낸 답 (빈칸·작문) */
+  graded_answer?: string;
 }
 
 /** 이미 처리한 요청이면 그때 돌려준 값 */
@@ -284,10 +286,13 @@ export async function findGraded(
   req: GradeRequest,
 ): Promise<GradeResponse | null> {
   if (!req.request_id) return null;
-  const { data, error } = await admin.from("review_logs").select("result")
+  const { data, error } = await admin.from("review_logs").select("result, answer_text")
     .eq("user_id", userId).eq("request_id", req.request_id).maybeSingle();
   if (error) throw error;
-  return (data?.result as GradeResponse | undefined) ?? null;
+  const first = data?.result as GradeResponse | undefined;
+  if (!first) return null;
+  // 고쳐 낸 답이 아니라 이 답으로 채점했다는 것을 앱이 보여 준다. 플래시카드는 답이 없다
+  return typeof data?.answer_text === "string" ? { ...first, graded_answer: data.answer_text } : first;
 }
 
 /** 학습 단계 카드가 앞선 날에도, 이번에도 '어려움'인지 (fsrs.ts review의 graduate) */

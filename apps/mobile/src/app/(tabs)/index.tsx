@@ -118,6 +118,7 @@ export default function Home() {
       const review = await ask(t.home.reviewFirst.title(toPick), t.home.reviewFirst.body, t.home.reviewFirst.go, {
         cancel: t.home.reviewFirst.skip,
       });
+      if (review === null) return; // 뒤로 버튼은 창만 닫는다
       if (review) return router.push('/review');
     }
     router.push('/quiz');

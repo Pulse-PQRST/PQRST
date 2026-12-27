@@ -119,7 +119,7 @@ Deno.test("compose: LLM verdict + feedback; LLM failure is ungraded (Hard), neve
 
 /** review_logs 한 줄을 흉내 낸다. race면 채점하는 사이 같은 요청이 먼저 들어온 것 */
 function fakeAdmin(race?: Record<string, unknown>) {
-  const rows: { request_id: string | null; result: unknown }[] = [];
+  const rows: { request_id: string | null; result: unknown; answer_text?: unknown }[] = [];
   let calls = 0;
   const admin = {
     from: () => {
@@ -138,7 +138,7 @@ function fakeAdmin(race?: Record<string, unknown>) {
         rows.push({ request_id: p.request_id, result: race });
         return { data: "other", error: null };
       }
-      rows.push({ request_id: p.request_id, result: p.result });
+      rows.push({ request_id: p.request_id, result: p.result, answer_text: p.answer_text });
       return { data: p.log_id, error: null };
     },
   } as unknown as Parameters<typeof applyVerdict>[0];
@@ -154,6 +154,15 @@ Deno.test("request_id: a retry gets the first result; without one nothing is loo
   assertEquals([result.rating, repeated], [Rating.Good, false]);
   assertEquals(await findGraded(admin, ID, r), result);
   assertEquals(await findGraded(admin, ID, req({ self_rating: 3 })), null);
+});
+
+Deno.test("request_id: a changed answer gets the first result and the answer it was graded with", async () => {
+  const { admin, calls } = fakeAdmin();
+  const c = ctx("cloze_saved", ["give up"]);
+  const first = req({ answer_text: "", request_id: ID });
+  await applyVerdict(admin, ID, c, first, await judge(c, first, null));
+  const again = await findGraded(admin, ID, req({ answer_text: "give up", request_id: ID }));
+  assertEquals([again?.is_correct, again?.graded_answer, calls()], [false, "", 1]);
 });
 
 Deno.test("request_id: when the same request was recorded meanwhile, its result wins", async () => {

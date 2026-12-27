@@ -24,6 +24,12 @@ test('overlapping asks are shown one at a time, each with its own answer', async
   assert.deepEqual(await Promise.all([a, b]), [false, true]);
 });
 
+test('closing the window without a button is neither yes nor no', async () => {
+  const x = ask('제목', '', 'ok', { cancel: '바로 학습하기' });
+  currentAsk()?.answer(null);
+  assert.equal(await x, null);
+});
+
 test('tell has no cancel button', async () => {
   const done = tell('안내', '본문', '확인');
   assert.equal(currentAsk()?.cancel, null);

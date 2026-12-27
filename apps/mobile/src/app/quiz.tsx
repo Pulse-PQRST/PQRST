@@ -14,6 +14,7 @@ import { Button, Center, ErrorText, ProgressBar, T, TopBar, useColors } from '@/
 import { t } from '@/i18n';
 import { ask } from '@/lib/ask';
 import { useScreenBack } from '@/lib/back';
+import { useSettled } from '@/lib/use-settled';
 
 export default function Quiz() {
   const c = useColors();
@@ -24,6 +25,7 @@ export default function Quiz() {
   });
   const set = phase.kind === 'running' ? phase.set : null;
   const slot = set?.queue[set.index];
+  const settled = useSettled(slot?.key); // '건너뛰기'를 두 번 눌러도 한 문제만
 
   // 중간에 나가면 확인. 푼 문제는 이미 채점·저장됨, 세션은 완료로 치지 않음(H4 정의)
   const leave = async () => {
@@ -43,7 +45,7 @@ export default function Quiz() {
     <TopBar
       title={mode === 'extra' ? t.quiz.extraTitle : t.quiz.title}
       onBack={leave}
-      right={set ? { label: t.quiz.skip, onPress: () => next(), disabled: locked } : undefined}
+      right={set ? { label: t.quiz.skip, onPress: () => settled() && next(), disabled: locked } : undefined}
     />
   );
 
