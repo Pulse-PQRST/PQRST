@@ -167,3 +167,25 @@ test('days without cards: one streak notification replaces the regular ones', ()
   // 오늘 끝낸 카드만 기한이 지났으면 내일부터
   assert.deepEqual(days(p(0, now))[0], 14);
 });
+
+test('nothing is ever planned inside quiet hours, whatever the setting', () => {
+  for (let s = 0; s < 1440; s += 30)
+    for (let e = 0; e < 1440; e += 15)
+      for (const start of [null, 5, 430, 790, 1435]) {
+        const quiet: [string, string] = [toHHMM(s), toHHMM(e)];
+        const plan = planNotifications({
+          now: new Date(2026, 11, 13),
+          settings: { ...base, daily_count: 5, quiet },
+          dailyStarts: start === null ? [] : [start, start, start],
+          studiedToday: false,
+          streakAtRisk: true,
+          streak: 5,
+          dueCount: 5,
+          nextDue: new Date(2026, 11, 12),
+          expressions: ['a', 'b'],
+        });
+        assert.ok(plan.some((p) => p.kind === 'expression'));
+        const hit = plan.find((p) => inQuiet(toHHMM(p.date.getHours() * 60 + p.date.getMinutes()), quiet));
+        assert.equal(hit, undefined, `${quiet} ${start}`);
+      }
+});
