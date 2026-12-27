@@ -6,9 +6,9 @@ import { test } from 'node:test';
 import type { QuizItem } from '@/lib/quiz';
 
 import type { Outcome } from './model';
-import { advance, firstAttempts, isLast, newSet } from './queue.ts';
+import { advance, firstAttempts, isLast, newSet, spreadSentences } from './queue.ts';
 
-const item = (id: string, type: QuizItem['type'] = 'flashcard') => ({ quiz_item_id: id, card_id: `c-${id}`, type }) as QuizItem;
+const item = (id: string, type: QuizItem['type'] = 'flashcard') => ({ quiz_item_id: id, card_id: `c-${id}`, type, prompt: {} }) as QuizItem;
 const out = (it: QuizItem, rating?: 1 | 2 | 3): Outcome => ({ item: it, answer: null, rating, result: null });
 
 test("플래시카드 '다시'(1)만 맨 뒤에 다시 붙고, 학습 횟수도 1 늘어난다", () => {
@@ -55,4 +55,21 @@ test('결과는 문제마다 첫 결과만 (다시 → 쉬움이면 다시로 �
       ['b', 3],
     ],
   );
+});
+
+test('같은 문장에서 나온 문제는 떨어뜨리고, 나머지는 받은 순서대로 낸다', () => {
+  const cloze = (id: string, sentence: string, answer: string) =>
+    ({ ...item(id, 'cloze_saved'), prompt: { sentence }, model_answer: answer }) as QuizItem;
+  const a1 = cloze('a1', 'The hotel was ___, so we turned back.', 'full');
+  const a2 = cloze('a2', 'The hotel was full, so we ___.', 'turned back');
+  const a3 = { ...item('a3'), context: 'The hotel was full, so we turned back.' } as QuizItem;
+  const rest = ['b', 'c', 'd', 'e', 'f', 'g'].map((id) => cloze(id, `${id} ___`, 'x'));
+  const order = (items: QuizItem[]) => spreadSentences(items).map((x) => x.quiz_item_id).join(' ');
+  assert.equal(order([a1, a2, a3, ...rest]), 'a1 b c d a2 e f g a3');
+  assert.equal(order(rest), 'b c d e f g');
+  // 다른 문제가 모자라도 빠지는 문제는 없다
+  assert.equal(order([a1, a2, rest[0]]), 'a1 b a2');
+  assert.equal(order([a1, a2]), 'a1 a2');
+  // 문장이 없는 문제끼리는 같은 문장으로 보지 않는다
+  assert.equal(order([item('x'), item('y')]), 'x y');
 });

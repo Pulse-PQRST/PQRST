@@ -345,7 +345,7 @@
      "ça va",
      "ça se passe"
     ],
-    "translation": "집에서는 **어떻게 지내**?"
+    "translation": "집에서는 어떻게 **지내**?"
    },
    {
     "sentence": "Tu es tombé ! ___ ?",
@@ -1008,7 +1008,7 @@
     "accepted_answers": [
      "dorment"
     ],
-    "translation": "아이들은 벌써 **자고** 있어요."
+    "translation": "아이들은 벌써 **자고 있어요**."
    },
    {
     "sentence": "Il fait trop chaud pour ___.",
@@ -1186,7 +1186,7 @@
     "accepted_answers": [
      "avoir froid"
     ],
-    "translation": "코트 입어, **추울 거야**."
+    "translation": "코트 입어, **추울** 거야."
    },
    {
     "sentence": "Les enfants ___ cette nuit.",
@@ -1552,7 +1552,7 @@
      "porter",
      "mettre"
     ],
-    "translation": "토요일 저녁에 뭐 **입을 거야**?"
+    "translation": "토요일 저녁에 뭐 **입을** 거야?"
    },
    {
     "sentence": "Pourquoi ___ un costume aujourd'hui ?",
@@ -1928,7 +1928,7 @@
      "ai envie de",
      "aimerais"
     ],
-    "translation": "저는 하루 종일 **자고 싶어요**."
+    "translation": "저는 하루 종일 자고 **싶어요**."
    },
    {
     "sentence": "Vous ___ quoi pour le dîner ?",
@@ -1949,7 +1949,7 @@
      "voudrait",
      "aimerait"
     ],
-    "translation": "그녀는 피곤해서 집에 **돌아가고 싶어 해요**."
+    "translation": "그녀는 피곤해서 집에 돌아가고 **싶어 해요**."
    },
    {
     "sentence": "Avec ce beau soleil, on ___ vacances !",
@@ -1993,7 +1993,7 @@
     "accepted_answers": [
      "rendez-vous"
     ],
-    "translation": "영화관 앞에서 만나기로 **약속할까**?"
+    "translation": "영화관 앞에서 만나기로 **약속**할까?"
    },
    {
     "sentence": "Pardon, je suis en retard à notre ___ !",
@@ -2377,7 +2377,7 @@
      "faire le ménage",
      "nettoyer la maison"
     ],
-    "translation": "손님들이 도착하기 전에 **집 안을 청소해야 해요**."
+    "translation": "손님들이 도착하기 전에 **집 안을 청소해야** 해요."
    },
    {
     "sentence": "Mes frères ___ en écoutant de la musique.",
@@ -2476,7 +2476,7 @@
      "soucieux",
      "soucieuse"
     ],
-    "translation": "너 **걱정이 있어 보여**. 무슨 일이야?"
+    "translation": "너 **걱정이 있어** 보여. 무슨 일이야?"
    },
    {
     "sentence": "Ma mère est ___ quand je rentre tard.",
@@ -2523,7 +2523,7 @@
   ],
   "compose": {
    "prompt": "친구가 연락이 안 돼서 걱정하는 상황입니다.",
-   "model_answer": "Je suis inquiète, Sarah n'est pas encore arrivée."
+   "model_answer": "Je suis inquiète, Sarah ne répond pas à mes messages."
   }
  },
  {
@@ -2677,7 +2677,7 @@
      "me presser",
      "faire vite"
     ],
-    "translation": "**서둘러야 해요**, 제 버스가 와요."
+    "translation": "**서둘러야** 해요, 제 버스가 와요."
    },
    {
     "sentence": "Pourquoi est-ce que tu ___ ? On a le temps.",
@@ -3096,7 +3096,7 @@
      "recettes",
      "cuisine"
     ],
-    "translation": "이모가 저에게 **요리책**을 선물해 줬어요."
+    "translation": "이모가 저에게 **요리**책을 선물해 줬어요."
    },
    {
     "sentence": "Suis bien la ___ et ne mets pas trop de sel.",
@@ -3754,7 +3754,7 @@
      "passer un super moment",
      "bien s'amuser"
     ],
-    "translation": "우리는 친구들끼리 **즐거운 시간을 보낼 거예요**."
+    "translation": "우리는 친구들끼리 **즐거운 시간을 보낼** 거예요."
    },
    {
     "sentence": "Viens avec nous, tu ___ !",
@@ -3836,7 +3836,7 @@
      "avoir un peu faim",
      "avoir un creux"
     ],
-    "translation": "과자 하나 챙겨, 정오 전에 **출출할 거야**."
+    "translation": "과자 하나 챙겨, 정오 전에 **출출할** 거야."
    },
    {
     "sentence": "Ce n'est pas une vraie faim, j'___, c'est tout.",
@@ -4384,7 +4384,7 @@
     "accepted_answers": [
      "habitude"
     ],
-    "translation": "**늘 그렇듯이** 그는 늦게 왔어요."
+    "translation": "**평소**처럼 그는 늦게 왔어요."
    },
    {
     "sentence": "Elle a changé ses ___ depuis la naissance du bébé.",
@@ -4759,7 +4759,7 @@
      "colocataires",
      "colocs"
     ],
-    "translation": "**룸메이트끼리**는 청소에 대해 합의를 봐야 해요."
+    "translation": "**룸메이트**끼리는 청소에 대해 합의를 봐야 해요."
    }
   ],
   "compose": {
@@ -4960,7 +4960,9 @@
     "answer": "avoir posé un lapin",
     "accepted_answers": [
      "avoir posé un lapin",
-     "avoir fait faux bond"
+     "avoir fait faux bond",
+     "avoir planté",
+     "avoir plantée"
     ],
     "translation": "**바람맞혀서** 미안해, 내 전화기가 고장 났었어."
    }
@@ -5054,8 +5056,7 @@
     "sentence": "Tu ___ de cacher mes clés ?",
     "answer": "as fait exprès",
     "accepted_answers": [
-     "as fait exprès",
-     "l'as fait exprès"
+     "as fait exprès"
     ],
     "translation": "내 열쇠를 **일부러** 숨긴 거야?"
    },
@@ -5063,8 +5064,7 @@
     "sentence": "Il ___ de parler fort pour nous énerver.",
     "answer": "fait exprès",
     "accepted_answers": [
-     "fait exprès",
-     "le fait exprès"
+     "fait exprès"
     ],
     "translation": "그는 우리를 짜증 나게 하려고 **일부러** 크게 말해요."
    },
@@ -5081,8 +5081,7 @@
     "sentence": "On dirait qu'ils ___ d'arriver en retard.",
     "answer": "font exprès",
     "accepted_answers": [
-     "font exprès",
-     "le font exprès"
+     "font exprès"
     ],
     "translation": "그들은 **일부러** 늦게 오는 것 같아요."
    },
@@ -5346,8 +5345,7 @@
     "answer": "faire confiance à",
     "accepted_answers": [
      "faire confiance à",
-     "croire",
-     "avoir confiance en"
+     "croire"
     ],
     "translation": "거짓말을 자주 하는 사람을 **믿기는** 어려워요."
    }
@@ -5838,7 +5836,7 @@
      "malentendu",
      "quiproquo"
     ],
-    "translation": "상황이 더 나빠지기 전에 그녀에게 전화해서 **오해를 풀어**."
+    "translation": "상황이 더 나빠지기 전에 그녀에게 전화해서 **오해**를 풀어."
    },
    {
     "sentence": "Pour éviter tout ___, on a mis les règles de la colocation par écrit.",
@@ -5930,7 +5928,7 @@
   ],
   "compose": {
    "prompt": "약속을 잊은 친구에게 아직도 화가 나 있다고 말하는 상황입니다.",
-   "model_answer": "J'en veux encore à Marc d'avoir oublié mon anniversaire."
+   "model_answer": "J'en veux encore à Marc d'avoir oublié notre rendez-vous."
   }
  },
  {
@@ -6173,7 +6171,7 @@
     "translation": "토요일 장보기는 안 할 수 있다면 좋을 **귀찮은 일**이 되어 버렸어요."
    },
    {
-    "sentence": "Ses enfants font leurs ___ sans râler contre un peu d'argent de poche.",
+    "sentence": "Contre un peu d'argent de poche, ses enfants font leurs ___ sans râler.",
     "answer": "corvées",
     "accepted_answers": [
      "corvées",
@@ -6200,7 +6198,7 @@
      "bouder",
      "faire la gueule"
     ],
-    "translation": "그만 **삐쳐 있어**, 그냥 농담이었잖아!"
+    "translation": "그만 좀 **삐쳐**, 그냥 농담이었잖아!"
    },
    {
     "sentence": "Pourquoi est-ce que tu ___ ? J'ai dit quelque chose de mal ?",
@@ -6279,7 +6277,7 @@
      "te confier",
      "t'ouvrir"
     ],
-    "translation": "나한테 **속마음을 털어놔도 돼**, 아무한테도 말 안 할게."
+    "translation": "나한테 **속마음을 털어놔도** 돼, 아무한테도 말 안 할게."
    },
    {
     "sentence": "À qui est-ce que tu ___ quand ça ne va pas ?",
@@ -6842,7 +6840,7 @@
      "a rompu",
      "a coupé"
     ],
-    "translation": "그는 몇 년 전에 가족과 모든 **연락을 끊었어요**."
+    "translation": "그는 몇 년 전에 가족과 모든 연락을 **끊었어요**."
    }
   ],
   "compose": {
@@ -6927,7 +6925,7 @@
     "accepted_answers": [
      "caprice"
     ],
-    "translation": "제 아들이 슈퍼마켓에서 사탕을 사 달라고 **생떼를 썼어요**."
+    "translation": "제 아들이 슈퍼마켓에서 사탕을 사 달라고 **생떼**를 썼어요."
    },
    {
     "sentence": "À deux ans, les ___ sont tout à fait normaux.",
@@ -6986,8 +6984,7 @@
     "accepted_answers": [
      "froisser",
      "vexer",
-     "blesser",
-     "offenser"
+     "blesser"
     ],
     "translation": "네 **기분을 상하게 하려던** 건 아니었어, 미안해."
    },
@@ -7009,15 +7006,14 @@
      "vexer",
      "offenser"
     ],
-    "translation": "어떻게 하면 아무의 **기분도 상하게 하지 않고** 이 초대를 거절할 수 있을까요?"
+    "translation": "어떻게 하면 누구의 **기분도 상하게 하지 않고** 이 초대를 거절할 수 있을까요?"
    },
    {
     "sentence": "Un rien la ___, alors choisis bien tes mots.",
     "answer": "froisse",
     "accepted_answers": [
      "froisse",
-     "vexe",
-     "offense"
+     "vexe"
     ],
     "translation": "그녀는 사소한 일에도 **기분이 상하니까** 말을 잘 골라서 해."
    },
@@ -7325,7 +7321,7 @@
     "accepted_answers": [
      "passer l'éponge"
     ],
-    "translation": "그가 사과했으니 네가 **없던 일로 해 줄 수도** 있잖아."
+    "translation": "그가 사과했으니 네가 **없던 일로 해 줄** 수도 있잖아."
    },
    {
     "sentence": "___ et allons prendre un verre ensemble !",
@@ -7349,7 +7345,7 @@
     "accepted_answers": [
      "passer l'éponge"
     ],
-    "translation": "그가 너한테 한 짓이 있는데 어떻게 **없던 일로 해 줄 수** 있어?"
+    "translation": "그가 너한테 한 짓이 있는데 어떻게 **없던 일로 해 줄** 수 있어?"
    },
    {
     "sentence": "Comme c'est Noël, maman ___ pour cette fois.",
@@ -7507,7 +7503,7 @@
      "culpabilise",
      "me sens coupable"
     ],
-    "translation": "개를 하루 종일 혼자 두는 것에 **죄책감**이 들어요."
+    "translation": "개를 하루 종일 혼자 두는 것에 **죄책감이 들어요**."
    },
    {
     "sentence": "Arrête de ___, tu as fait de ton mieux.",
@@ -7755,7 +7751,6 @@
     "answer": "radins",
     "accepted_answers": [
      "radins",
-     "avares",
      "pingres"
     ],
     "translation": "우리는 팁을 안 놓고 갔다고 **짠돌이**라는 소리를 들었어요."

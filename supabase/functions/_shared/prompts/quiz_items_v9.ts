@@ -231,6 +231,8 @@ export function cleanOutput(
       if (clozes.length >= s.count || !x.answer || x.answer.includes("___")) continue;
       if (x.sentence.split("___").length !== 2 || repeatsAtBlank(x) || badBlank(x.sentence, x.answer)) continue;
       if (clashesAtBlank(lang, x.sentence, x.answer)) continue;
+      // 다른 정답도 앞말과 맞아야 한다 (Arrête de + effrayer). 그 답만 뺀다
+      x.accepted_answers = x.accepted_answers.filter((a) => !clashesAtBlank(lang, x.sentence, a));
       if (seen.has(same(filled(x)))) continue;
       seen.add(same(filled(x)));
       const furigana = annotate(filled(x), c?.furigana);

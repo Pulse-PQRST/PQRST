@@ -116,7 +116,8 @@ function problem(w: Word, c: qi.Cloze): string | null {
   if (/___/.test(c.translation)) return "번역에 빈칸";
   if (c.translation.includes("*")) return "번역의 ** 표시가 잘못됨";
   if (qi.repeatsAtBlank(c)) return "정답이 빈칸 옆에 겹침";
-  if (clashesAtBlank(w.lang, c.sentence, c.answer)) return "앞의 관사가 정답과 안 맞음";
+  const clash = [c.answer, ...c.accepted_answers].find((a) => clashesAtBlank(w.lang, c.sentence, a));
+  if (clash) return `앞말이 정답과 안 맞음 (${clash})`;
   const answer = looseKey(c.answer);
   const rest = looseKey(c.sentence);
   if (answer.length > 2 && rest.includes(answer)) return "정답이 문장에 또 나옴";

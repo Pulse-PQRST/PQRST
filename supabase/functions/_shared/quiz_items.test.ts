@@ -134,6 +134,18 @@ Deno.test("AI items: up to 5 new sentences per sense, bad or repeated sentences 
   assertEquals(qi.filled({ sentence: "Cuesta ___.", answer: "$1" }), "Cuesta $1.");
 });
 
+Deno.test("빈칸 앞말과 맞지 않는 다른 정답은 뺀다", () => {
+  const cloze = {
+    sentence: "Arrête de ___ ton frère !",
+    answer: "faire peur à",
+    accepted_answers: ["faire peur à", "effrayer", "terrifier"],
+    translation: "…",
+  };
+  const sense = { key: "s0", count: 1, previous: [], savedTranslation: null };
+  const [out] = qi.cleanOutput({ items: [{ key: "s0", clozes: [cloze] }] }, [sense], "fr");
+  assertEquals(out.clozes[0].accepted_answers, ["faire peur à", "terrifier"]);
+});
+
 Deno.test("정답이 빈칸 옆에 한 번 더 나오면 버린다", () => {
   const rep = (sentence: string, answer: string) => qi.repeatsAtBlank({ sentence, answer });
   assertEquals(rep("医者は薬の量を___に決めた。", "慎重に"), true);
