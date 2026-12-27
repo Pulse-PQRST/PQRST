@@ -833,7 +833,9 @@ export function ProgressBar({ value }: { value: number }) {
 export function Logo() {
   return (
     <View style={{ flexDirection: 'row', alignItems: 'baseline', gap: 4 }}>
-      <T v="heading">PQRST</T>
+      <T v="heading" maxFontSizeMultiplier={1.5}>
+        PQRST
+      </T>
     </View>
   );
 }

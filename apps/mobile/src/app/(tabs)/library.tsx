@@ -47,6 +47,8 @@ export default function Library() {
   if (lang && profile.target_lang && !langs.includes(lang)) {
     setLang(profile.target_lang);
     setList(null);
+    setQuery('');
+    setTag(null);
   }
 
   // 언어가 많으면 지금 언어의 칩이 줄 오른쪽 밖에 있다 → 홈에서 언어를 바꾸거나 칩 자리가 정해질 때 보이게 민다
@@ -115,6 +117,9 @@ export default function Library() {
     const tagged = activeTag ? list.filter((e) => e.tags.some((x) => x.id === activeTag)) : list;
     return query.trim() ? searchLibrary(tagged, query) : sortLibrary(tagged, sort);
   }, [list, query, sort, activeTag]);
+  /** 고른 태그 때문에 가려진 검색 결과 수. 알려 주지 않으면 저장하지 않은 표현처럼 보인다 */
+  const picked = tags.find((x) => x.id === activeTag);
+  const outside = list && picked && query.trim() && !shown.length ? searchLibrary(list, query).length : 0;
 
   return (
     <View style={{ flex: 1, backgroundColor: c.bg }}>
@@ -188,7 +193,7 @@ export default function Library() {
         )}
 
         <View style={styles.bar}>
-          <T v="meta" style={{ fontSize: 13, flex: 1 }}>
+          <T v="meta" maxFontSizeMultiplier={1.5} style={{ fontSize: 13, flex: 1 }}>
             {list ? t.common.count(shown.length) : ''}
           </T>
           {!query.trim() && (
@@ -200,7 +205,7 @@ export default function Library() {
               accessibilityLabel={t.library.sortLabel(SORTS.find((s) => s.key === sort)?.label ?? '')}
               style={styles.sortButton}
             >
-              <T v="label" style={{ color: c.text }}>
+              <T v="label" maxFontSizeMultiplier={1.5} style={{ color: c.text }}>
                 {SORTS.find((s) => s.key === sort)?.label}
               </T>
               <Icon name={menu ? 'up' : 'down'} size={20} />
@@ -222,7 +227,8 @@ export default function Library() {
                   accessibilityState={{ selected: s.key === sort }}
                   style={styles.menuItem}
                 >
-                  <T v="text" style={[{ flex: 1 }, s.key === sort && { fontWeight: '700' }]}>
+                  {/* 더 커지면 메뉴가 화면 아래로 넘쳐 뒤의 것을 고를 수 없다 */}
+                  <T v="text" maxFontSizeMultiplier={1.5} style={[{ flex: 1 }, s.key === sort && { fontWeight: '700' }]}>
                     {s.label}
                   </T>
                   {s.key === sort && <Icon name="check" size={18} />}
@@ -244,7 +250,13 @@ export default function Library() {
           )}
           {!list && !error && <LoadingBlock />}
           {list && !shown.length && (
-            query.trim() ? (
+            picked && outside > 0 ? (
+              <EmptyState
+                symbol="magnifyingglass"
+                title={t.library.noMatchInTag(tagLabel(picked))}
+                caption={t.library.foundOutsideTag(outside)}
+              />
+            ) : query.trim() ? (
               <EmptyState symbol="magnifyingglass" title={t.library.noMatch} />
             ) : (
               <EmptyState
@@ -280,14 +292,10 @@ const styles = StyleSheet.create({
   menu: {
     position: 'absolute',
     right: 20,
-    width: 190,
+    width: 220,
     borderWidth: 1,
     borderRadius: 12,
     paddingVertical: 4,
-    shadowColor: '#000',
-    shadowOpacity: 0.08,
-    shadowRadius: 12,
-    shadowOffset: { width: 0, height: 4 },
   },
   menuItem: { minHeight: 44, flexDirection: 'row', alignItems: 'center', paddingHorizontal: 16 },
 });

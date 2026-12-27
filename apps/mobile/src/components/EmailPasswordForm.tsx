@@ -148,7 +148,7 @@ export function useEmailPassword({ mode, onDone, afterCreate, onBusy, ready = tr
             ? t.settings.email.newPassword(PASSWORD_MIN)
             : t.settings.email.password
       }
-      accessibilityLabel={mode === 'signup' ? t.start.password : t.settings.email.password}
+      accessibilityLabel={t.settings.email.password}
       secureTextEntry
       textContentType={isNew ? 'newPassword' : 'password'}
       editable={!busy}
@@ -161,11 +161,11 @@ export function useEmailPassword({ mode, onDone, afterCreate, onBusy, ready = tr
   const fields =
     mode === 'signup' ? (
       <>
-        <Field label={t.start.email}>
+        <Field label={t.settings.email.id}>
           {idInput}
           {idNotice}
         </Field>
-        <Field label={t.start.password}>{passwordInput}</Field>
+        <Field label={t.settings.email.password}>{passwordInput}</Field>
       </>
     ) : (
       <>
