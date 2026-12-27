@@ -171,6 +171,67 @@ function places(sentence: string, expression: string): { at: number; inKanji: bo
   return out;
 }
 
+/** 문장에 그 표현이 낱말로 나온 글자 그대로 (recieve → Recieve). 없으면 null */
+export function writtenIn(sentence: string, expression: string): string | null {
+  const s = sentence.normalize("NFC");
+  const e = expression.normalize("NFC").trim();
+  const at = places(s, e)[0]?.at;
+  return at === undefined ? null : s.slice(at, at + e.length);
+}
+
+/** 문장 속 철자를 바꾼다. 원래 글자의 대문자는 따른다 (Recieve → Receive, RECIEVE → RECEIVE). 낱말로 나온 자리가 없으면 null */
+export function respell(sentence: string, from: string, to: string): string | null {
+  const s = sentence.normalize("NFC");
+  const e = from.normalize("NFC").trim();
+  const found = places(s, e);
+  const alone = found.filter((p) => !p.inKanji);
+  const spots = alone.length ? alone : found.slice(0, 1);
+  if (!spots.length) return null;
+  let out = "";
+  let end = 0;
+  for (const { at } of spots) {
+    if (at < end) continue;
+    out += s.slice(end, at) + matchCase(s.slice(at, at + e.length), to.normalize("NFC").trim());
+    end = at + e.length;
+  }
+  return out + s.slice(end);
+}
+
+function matchCase(was: string, to: string): string {
+  const isUpper = (x: string) => x !== x.toLowerCase() && x === x.toUpperCase();
+  if ([...was].length > 1 && isUpper(was)) return to.toUpperCase();
+  const [first = ""] = [...to];
+  return isUpper([...was][0] ?? "") ? first.toUpperCase() + to.slice(first.length) : to;
+}
+
+/**
+ * 철자만 다른 말인지 (recieve·receive). 다른 말로 바꾼 것(big → large, bump into → run into)을 거른다.
+ * 낱말 수가 같으면 낱말마다, 다르면(alot·a lot) 통째로 견준다
+ */
+export function closeSpelling(a: string, b: string): boolean {
+  const [x, y] = [a, b].map((s) => straightQuotes(s).normalize("NFC").trim().toLowerCase().split(/\s+/));
+  return x.length === y.length ? x.every((w, i) => closeWord(w, y[i])) : closeWord(x.join(" "), y.join(" "));
+}
+
+/** 넣기·빼기·바꾸기·이웃 글자 자리바꿈을 하나로 세어, 긴 쪽 글자 수의 1/3까지 */
+function closeWord(a: string, b: string): boolean {
+  if (a === b) return true;
+  const [x, y] = [[...a], [...b]];
+  const longer = Math.max(x.length, y.length);
+  const d = Array.from({ length: x.length + 1 }, (_, i) => Array.from({ length: y.length + 1 }, (_, j) => i || j));
+  for (let i = 1; i <= x.length; i++) {
+    for (let j = 1; j <= y.length; j++) {
+      const cost = x[i - 1] === y[j - 1] ? 0 : 1;
+      d[i][j] = Math.min(d[i - 1][j] + 1, d[i][j - 1] + 1, d[i - 1][j - 1] + cost);
+      if (i > 1 && j > 1 && x[i - 1] === y[j - 2] && x[i - 2] === y[j - 1]) {
+        d[i][j] = Math.min(d[i][j], d[i - 2][j - 2] + 1);
+      }
+    }
+  }
+  const distance = d[x.length][y.length];
+  return distance < longer && distance <= Math.ceil(longer / 3);
+}
+
 /** 낼 수 없는 빈칸인지: 빈칸이 낱말 가운데에 있거나(gr___), 정답이 문장에 또 나와 보인다 */
 export function badBlank(sentence: string, answer: string): boolean {
   const s = sentence.normalize("NFC");

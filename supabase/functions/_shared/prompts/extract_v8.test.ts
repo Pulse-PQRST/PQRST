@@ -1,7 +1,7 @@
-// 추출 출력 검사(extract_v7 cleanOutput): 개수 제한, 중복, 추천·쉬운 단어, ja·zh 읽기
+// 추출 출력 검사(extract_v8 cleanOutput): 개수 제한, 중복, 추천·쉬운 단어, ja·zh 읽기
 //   deno test --config capture/deno.json _shared/
 import { deepStrictEqual as assertEquals, ok as assert } from "node:assert";
-import { buildSystem, cleanOutput, MAX_CANDIDATES, SUPPORTED_LANGS } from "./extract_v7.ts";
+import { buildSystem, cleanOutput, MAX_CANDIDATES, SUPPORTED_LANGS } from "./extract_v8.ts";
 
 Deno.test("cleanOutput caps to MAX_CANDIDATES (20), dedupes by base form, never recommended+easy", () => {
   const many = Array.from({ length: 30 }, (_, i) => ({
@@ -227,4 +227,61 @@ Deno.test("cleanOutput: expressions from all-caps text are lower-cased, names an
   // 보통 글 속의 약어는 그대로
   assertEquals(forms(["Send it ASAP please."], [["ASAP", null]]), [["ASAP", null]]);
   assertEquals(forms(["TV"], [["TV", null]]), [["TV", null]]);
+});
+
+Deno.test("cleanOutput: a misspelled word in a sentence is corrected in the saved sentence too", () => {
+  const run = (text: string, list: Record<string, unknown>[], lang = "en") =>
+    cleanOutput(
+      {
+        language: lang,
+        source_text: text,
+        contexts: [{ id: "c1", text, translation: "번역", is_truncated: false }],
+        candidates: list.map((c) => ({
+          context_id: "c1",
+          base_form: null,
+          kind: "word",
+          pos: "verb",
+          recommended: true,
+          is_easy: false,
+          senses: [{ meaning: "뜻", reading: null, cefr: "B1", grammar: {}, tip: null, in_context: true }],
+          ...c,
+        })),
+      },
+      new Map(),
+      lang,
+    );
+  const brief = (o: ReturnType<typeof run>) =>
+    o.candidates.map((c) => [c.expression, c.base_form, c.context_sentence, c.context_translation]);
+
+  assertEquals(brief(run("Did you recieve it?", [{ expression: "recieve", corrected: "receive" }])), [
+    ["receive", null, "Did you receive it?", "번역"],
+  ]);
+  // 활용형은 활용형으로, 기본형은 그대로. 같은 문장에서 나온 다른 후보도 고친 문장을 쓴다
+  assertEquals(
+    brief(run("Ellos tubieron suerte.", [
+      { expression: "suerte" },
+      { expression: "tubieron", corrected: "tuvieron", base_form: "tener" },
+    ], "es")),
+    [
+      ["suerte", null, "Ellos tuvieron suerte.", "번역"],
+      ["tuvieron", "tener", "Ellos tuvieron suerte.", "번역"],
+    ],
+  );
+  // 틀린 철자를 기본형이라고 해도 쓰지 않는다. 문장 첫머리의 대문자는 문장에만 남는다
+  assertEquals(brief(run("Recieve it.", [{ expression: "Recieve", corrected: "receive", base_form: "recieve" }])), [
+    ["receive", null, "Receive it.", "번역"],
+  ]);
+  // 고치지 않은 후보는 전과 같다 (정상 활용형, corrected가 없는 MCP)
+  assertEquals(
+    brief(run("Ellos tuvieron suerte.", [{ expression: "tuvieron", corrected: null, base_form: "tener" }], "es")),
+    [["tuvieron", "tener", "Ellos tuvieron suerte.", "번역"]],
+  );
+  // 다른 말로 바꿨거나 문장에 없는 말이면 무시한다
+  const other = run("A big house.", [{ expression: "big", corrected: "large" }, {
+    expression: "hous",
+    corrected: "house",
+  }]);
+  assertEquals(other.candidates.map((c) => c.expression), ["big", "hous"]);
+  assertEquals(other.candidates[0].context_sentence, "A big house.");
+  assertEquals(other.warnings, ["correction_ignored:big>large", "correction_ignored:hous>house"]);
 });

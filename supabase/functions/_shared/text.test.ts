@@ -4,6 +4,7 @@ import {
   badBlank,
   blankOut,
   clashesAtBlank,
+  closeSpelling,
   definiteArticle,
   dropNeighbors,
   kataToHira,
@@ -11,9 +12,11 @@ import {
   meaningParts,
   ngrams,
   normalizeExpression,
+  respell,
   sameMeaning,
   straightQuotes,
   withArticle,
+  writtenIn,
 } from "./text.ts";
 import { ruleMatch } from "./grade.ts";
 
@@ -281,4 +284,40 @@ Deno.test("definiteArticle: one article style on the card, never a wrong elision
   is("es", "el/la", "agua", "el");
   is("es", "el/la", "turista", "el/la");
   is("en", "a", "table", "a");
+});
+
+Deno.test("respell: whole words only, keeps the capitals of the sentence", () => {
+  assertEquals(respell("I recieve it. Recieve!", "recieve", "receive"), "I receive it. Receive!");
+  assertEquals(respell("I RECIEVE IT", "recieve", "receive"), "I RECEIVE IT");
+  assertEquals(respell("The cats sat.", "cat", "cap"), null, "다른 낱말 속 글자는 바꾸지 않는다");
+  assertEquals(respell("cat and cats", "cat", "cap"), "cap and cats");
+  assertEquals(respell("我按装了软件。", "按装", "安装"), "我安装了软件。");
+  assertEquals(respell("Cost: $5", "cost", "$&"), "$&: $5", "바꿀 글자의 $는 그대로");
+  // 고친 문장에서 빈칸이 만들어진다
+  assertEquals(blankOut(respell("Ellos tubieron suerte.", "tubieron", "tuvieron")!, "tuvieron")?.answer, "tuvieron");
+});
+
+Deno.test("writtenIn: the characters as they stand in the sentence", () => {
+  assertEquals(writtenIn("Tuvieron suerte.", "tuvieron"), "Tuvieron");
+  assertEquals(writtenIn("C’est l’eau.", "l'eau"), "l’eau");
+  assertEquals(writtenIn("Ellos tuvieron suerte.", "tener"), null);
+});
+
+Deno.test("closeSpelling: a typo, not another word", () => {
+  const typos = [
+    ["recieve", "receive"],
+    ["wierd", "weird"],
+    ["teh", "the"],
+    ["alot", "a lot"],
+    ["embarased", "embarrassed"],
+    ["brake the ice", "break the ice"],
+    ["tubieron", "tuvieron"],
+    ["corazon", "corazón"],
+    ["按装", "安装"],
+    ["シュミレーション", "シミュレーション"],
+  ];
+  for (const [a, b] of typos) assert(closeSpelling(a, b), `${a} → ${b}`);
+  for (const [a, b] of [["big", "large"], ["tuvieron", "tener"], ["bump into", "run into"], ["走", "跑"]]) {
+    assert(!closeSpelling(a, b), `${a} → ${b}`);
+  }
 });

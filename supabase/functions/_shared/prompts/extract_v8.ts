@@ -1,19 +1,20 @@
-// 추출 프롬프트 v7. analyze가 캡처마다 한 번 호출한다
+// 추출 프롬프트 v8. analyze가 캡처마다 한 번 호출한다
 //   4·5차 피드백을 기준으로 처음부터 다시 썼다. 길게 늘이지 말고 짧은 원칙으로 유지한다.
-//   출력 모양(SCHEMA)과 검사(cleanOutput)는 v3와 같고, 후보 상한만 8 → 20이다.
+//   출력 모양(SCHEMA)과 검사(cleanOutput)는 v3를 이었고, 후보 상한은 8 → 20이다.
 //   v5에서 바뀐 것: 프랑스어(지원 언어, 명사의 성·관사·복수), expression은 문장 속 형태 그대로.
 //   v4는 일본어 활용형을 가끔 기본형으로 내서(潰れてて → 潰れる) 저장한 문장으로 빈칸 문제를 못 만들었다
 //   v6에서 바뀐 것: 후보마다 기본 태그(주제 하나와 슬랭)도 제안한다. 검토 화면에서 보고 고친다
 //   v7에서 바뀐 것: 문장 없이 단어만 보내면 오타를 바로잡는다. 전에는 틀린 철자로 저장하고 팁에 '~의 오타'라고 적었다
+//   v8에서 바뀐 것: 문장 속 오타도 바른 철자(corrected)를 받아 저장하는 문장까지 고친다. 전에는 빈칸 문제의 정답이 틀린 철자였다
 //   비교는 supabase/scripts/eval-extract.ts, 오타는 eval-typo.ts
 // 프롬프트를 바꾸면 버전을 올리고 새 파일로 (captures.prompt_version·llm_calls.prompt_version에 남음)
 import { nullable } from "../anthropic.ts";
-import { kataToHira, straightQuotes } from "../text.ts";
+import { closeSpelling, kataToHira, respell, straightQuotes } from "../text.ts";
 import { cleanGrammar, cleanTags, type Grammar, LANG_NAMES, LEVELS, TAG_SCHEMA, TOPIC_HELP } from "./common.ts";
 
 export type { Grammar };
 
-export const PROMPT_VERSION = "extract-v7";
+export const PROMPT_VERSION = "extract-v8";
 
 /** 앱이 지원하는 학습 언어 — 이 밖의 언어는 "other" */
 export const SUPPORTED_LANGS = ["en", "es", "fr", "ja", "zh"] as const;
@@ -68,7 +69,7 @@ Each sentence that contains a candidate, once, with ids c1, c2, …, copied as w
 
 Spelling
 - A lone word or a word list was typed by the learner, who may have misspelled it. Give the word they meant, in its correct spelling with its accents, as "expression" (recieve → receive, corazon → corazón, brake the ice → break the ice), and fill in every field as if they had typed it correctly. Do not correct slang, abbreviations, deliberate spellings (thicc, gonna), regional spellings (colour) or rare words: they are not mistakes. If what they typed is itself a word, keep it. If it could be a misspelling in more than one language, take ${current}.
-- In a sentence, keep the word as written in "expression" and give the correct spelling in "base_form".
+- In a sentence, copy the text and "expression" as written, mistakes included. If the expression is misspelled there, put the same form in its correct spelling in "corrected" (recieve → receive, tubieron → tuvieron) and take "base_form" and every other field from the correct spelling. Otherwise "corrected" is null, as it is for anything that is not a mistake: slang, abbreviations, deliberate spellings (gonna, sooo), regional spellings and forms (colour, tenés), rare words, names, and a word that exists as written (esta, papa). When unsure, null.
 - Never mention a spelling mistake in a meaning or a tip.
 
 Fields
@@ -136,6 +137,7 @@ export const SCHEMA = {
           context_id: { type: "string" },
           expression: { type: "string" },
           proper_noun: { type: "boolean" },
+          corrected: nullable({ type: "string" }),
           base_form: nullable({ type: "string" }),
           kind: { type: "string", enum: ["word", "phrase", "idiom"] },
           pos: { type: "string", enum: ["noun", "verb", "adjective", "adverb", "phrase", "idiom", "other"] },
@@ -164,6 +166,7 @@ export const SCHEMA = {
           "context_id",
           "expression",
           "proper_noun",
+          "corrected",
           "base_form",
           "kind",
           "pos",
@@ -252,6 +255,34 @@ function unshout(s: string, lang: string, properNoun: boolean): string {
 }
 
 /**
+ * 오타를 바로잡은 후보는 저장할 문장도 같이 고친다. 단어만 고치면 문장에서 찾지 못해 빈칸 문제와 형광이 사라진다
+ *   AI에게 문장을 다시 쓰게 하지 않고 그 글자만 바꾼다. 철자가 아니라 말을 바꿨거나 문장에 없으면 고치지 않는다
+ *   보낸 글은 captures.raw_text에 그대로 있다. 돌려주는 것: 후보 → 바른 철자
+ */
+function fixContexts(
+  candidates: unknown,
+  contexts: Map<string, { text: string }>,
+  warnings: string[],
+): Map<unknown, string> {
+  const fixed = new Map<unknown, string>();
+  for (const c of Array.isArray(candidates) ? candidates : []) {
+    const from = str(c?.expression);
+    const to = str(c?.corrected);
+    if (!from || !to || from.toLowerCase() === to.toLowerCase()) continue;
+    const ctx = contexts.get(str(c?.context_id));
+    const text = ctx && closeSpelling(from, to) ? respell(ctx.text, from, to) : null;
+    if (!ctx || text === null) {
+      warnings.push(`correction_ignored:${from}>${to}`);
+      continue;
+    }
+    ctx.text = text;
+    fixed.set(c, to);
+    warnings.push(`respelled:${from}>${to}`);
+  }
+  return fixed;
+}
+
+/**
  * knownSenseIds: 기존 뜻 id → 그 언어. 알아낸 언어의 것이 아닌 matched_sense_id는 null로 (환각·다른 언어 방지)
  * fallbackLang: 모델이 언어를 안 줬을 때 (지금 학습 언어)
  */
@@ -283,6 +314,8 @@ export function cleanOutput(
     contexts.set(id, { text, translation: optStr(c?.translation), is_truncated: c?.is_truncated === true });
   }
 
+  const respelled = fixContexts(r?.candidates, contexts, warnings);
+
   const allShouting = isShouting([...contexts.values()].map((c) => c.text).join(" ")); // "NO WAY!"처럼 짧은 문장도
 
   const candidates: CandidateOut[] = [];
@@ -294,10 +327,12 @@ export function cleanOutput(
       const form = straightQuotes(str(x));
       return lowerInitial(shouting ? unshout(form, targetLang, proper) : form, targetLang, proper);
     };
-    const expression = tidy(c?.expression);
+    const expression = tidy(respelled.get(c) ?? c?.expression);
     if (!expression) continue;
     const lowerBase = optStr(c?.base_form) ? tidy(c.base_form) : null;
-    const baseForm = lowerBase && lowerBase !== expression ? lowerBase : null;
+    // 틀린 철자를 기본형이라고 할 때가 있다
+    const misspelledBase = respelled.has(c) && lowerBase === tidy(c?.expression);
+    const baseForm = lowerBase && lowerBase !== expression && !misspelledBase ? lowerBase : null;
     const key = (baseForm ?? expression).toLowerCase();
     if (seen.has(key)) continue;
 
