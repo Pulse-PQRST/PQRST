@@ -320,6 +320,7 @@ export function Page({
   contentStyle,
   overlay,
   locked = false,
+  showEnd = false,
 }: {
   top?: ReactNode;
   children: ReactNode;
@@ -330,6 +331,8 @@ export function Page({
   overlay?: ReactNode;
   /** 저장하는 동안 본문을 바꾸지 못하게. 이미 보낸 것과 화면이 달라진다 */
   locked?: boolean;
+  /** 본문 끝에 결과가 나왔을 때 그 끝까지 내린다. 손으로 움직이면 그만둔다 */
+  showEnd?: boolean;
 }) {
   const c = useColors();
   const insets = useSafeAreaInsets();
@@ -355,6 +358,8 @@ export function Page({
   const scrollRef = useRef<ScrollViewInstance>(null);
   const scrollY = useRef(0);
   const viewHeight = useRef(0);
+  const contentHeight = useRef(0);
+  const dragged = useRef(false);
   const fitToKeyboard = !!footer && Platform.OS === 'ios';
   const keepInputVisible = useCallback(() => {
     const content = scrollRef.current?.getInnerViewRef();
@@ -370,20 +375,28 @@ export function Page({
     const sub = Keyboard.addListener('keyboardDidShow', () => requestAnimationFrame(keepInputVisible));
     return () => sub.remove();
   }, [fitToKeyboard, keepInputVisible]);
+  // 결과가 붙거나 키보드가 내려가 높이가 바뀔 때마다 다시 맞춘다
+  const settle = () => {
+    if (!showEnd) {
+      if (fitToKeyboard) keepInputVisible();
+    } else if (!dragged.current && contentHeight.current > viewHeight.current) {
+      scrollRef.current?.scrollTo({ y: contentHeight.current - viewHeight.current });
+    }
+  };
   const body = scroll ? (
     <ScrollView
       ref={scrollRef}
       style={{ flex: 1 }}
-      onLayout={
-        fitToKeyboard
-          ? (e) => {
-              viewHeight.current = e.nativeEvent.layout.height;
-              keepInputVisible();
-            }
-          : undefined
-      }
+      onLayout={(e) => {
+        viewHeight.current = e.nativeEvent.layout.height;
+        settle();
+      }}
       // 여러 줄 입력칸은 쓰는 만큼 커진다. 커서가 있는 끝줄이 버튼 뒤로 숨지 않게
-      onContentSizeChange={fitToKeyboard ? () => requestAnimationFrame(keepInputVisible) : undefined}
+      onContentSizeChange={(_w, h) => {
+        contentHeight.current = h;
+        requestAnimationFrame(settle);
+      }}
+      onScrollBeginDrag={() => (dragged.current = showEnd)}
       onScroll={fitToKeyboard ? (e) => (scrollY.current = e.nativeEvent.contentOffset.y) : undefined}
       scrollEventThrottle={16}
       contentInsetAdjustmentBehavior={inTab ? 'automatic' : undefined}
@@ -729,6 +742,7 @@ export function Input({
   nextRef?: RefObject<TextInputInstance | null>;
 }) {
   const c = useColors();
+  const { fontScale } = useWindowDimensions();
   const editable = props.editable !== false;
   const fieldLabel = useContext(FieldLabelCtx);
   // 시트 안의 autoFocus는 시트가 다 올라온 뒤(Modal onShow)로 미룸 — 올라오는 도중에 키보드가 뜨면 두 애니메이션이 제각각 겹침
@@ -751,6 +765,8 @@ export function Input({
       ]}
     >
       <TextInput
+        // 여러 줄 칸은 열어 둔 채 iOS 글씨 크기를 바꾸면 적힌 글이 옛 크기로 남는다
+        key={props.multiline ? fontScale : undefined}
         ref={ref}
         // 한 줄 칸에 쓰면 넘치는 글이 '…' 없이 낱말째 사라진다
         lineBreakStrategyIOS={props.multiline ? 'hangul-word' : undefined}

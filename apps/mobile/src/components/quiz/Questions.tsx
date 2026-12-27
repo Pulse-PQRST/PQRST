@@ -95,8 +95,9 @@ function Flashcard({ item, reps, sessionId, top, onNext, onLock }: QProps) {
       }
     >
       <Card style={styles.quizCard}>
-        {/* 뜻이나 예문이 길면 카드 안에서 스크롤 (버튼을 덮지 않게) */}
-        <ScrollView style={styles.quizCardScroll} contentContainerStyle={styles.quizCardBody}>
+        {/* 뜻이나 예문이 길면 카드 안에서 스크롤 (버튼을 덮지 않게).
+            key: 앞면을 내려 읽고 뒤집어도 뒷면은 맨 위의 뜻부터 보이게 */}
+        <ScrollView key={flipped ? 'back' : 'front'} style={styles.quizCardScroll} contentContainerStyle={styles.quizCardBody}>
           {!flipped ? (
             <>
               <T v="meta">{t.quiz.flashcard.round(reps + 1)}</T>
@@ -121,7 +122,8 @@ function Flashcard({ item, reps, sessionId, top, onNext, onLock }: QProps) {
             </>
           ) : (
             <>
-              <BigWord size={20} inset={BIG_INSET} style={{ color: c.sub, textAlign: 'center' }}>
+              {/* 아주 큰 글씨에서도 아래의 뜻보다 커지지 않게 */}
+              <BigWord size={20} maxScale={2} inset={BIG_INSET} style={{ color: c.sub, textAlign: 'center' }}>
                 {front}
               </BigWord>
               {reading && <T v="sub" style={styles.center}>{reading}</T>}
@@ -193,6 +195,7 @@ function Cloze({ item, sessionId, top, onNext, onLock }: QProps) {
   return (
     <Page
       top={top}
+      showEnd={!!result} // 문장이 길면 정답이 버튼 아래에 가려진다
       footer={
         <>
           {error && <ErrorText>{error}</ErrorText>}
