@@ -58,7 +58,16 @@ function Wheel({ values, value, onChange, label }: { values: number[]; value: nu
 }
 
 /** 시간 하나 — 시간 칩을 누르면 아래로 시·분 휠이 펼쳐짐 (iOS 시간 휠과 같은 동작) */
-export function TimePicker({ value, onChange }: { value: string; onChange: (hhmm: string) => Promise<boolean> | void }) {
+export function TimePicker({
+  label,
+  value,
+  onChange,
+}: {
+  /** 화면 읽기에만 쓰는 이름. 시각이 둘이라 어느 쪽인지 알려 준다 */
+  label: string;
+  value: string;
+  onChange: (hhmm: string) => Promise<boolean> | void;
+}) {
   const c = useColors();
   const [open, setOpen] = useState(false);
   const [h, m] = value.split(':').map(Number);
@@ -72,7 +81,7 @@ export function TimePicker({ value, onChange }: { value: string; onChange: (hhmm
       <Pressable
         onPress={() => setOpen((v) => !v)}
         accessibilityRole="button"
-        accessibilityLabel={t.time.change(value)}
+        accessibilityLabel={`${label}, ${t.time.change(value)}`}
         accessibilityState={{ expanded: open }}
         style={[styles.chip, { backgroundColor: c.fill }]}
       >

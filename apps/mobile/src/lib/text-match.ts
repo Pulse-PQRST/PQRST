@@ -58,7 +58,7 @@ export function shownForm(x: ContextForm, word: string): string {
   const form = formIn(x.sentence, x.quiz_items);
   if (form) return form;
   const same = (w: string) => w.toLowerCase() === word.toLowerCase();
-  return x.captures?.candidates.find((k) => same(k.base_form ?? k.expression) && x.sentence?.includes(k.expression))?.expression ?? word;
+  return x.captures?.candidates.find((k) => same(k.base_form ?? k.expression) && findExpression(x.sentence ?? '', k.expression) >= 0)?.expression ?? word;
 }
 
 /** 읽는 법. 표현과 똑같으면(うるさい) 두 번 보여 줄 필요가 없어 null */
