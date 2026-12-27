@@ -9,6 +9,8 @@ export const review = {
   emptyTitle: '검토할 표현이 없어요',
   emptyCaption: '문장이나 스크린샷을 공유하면\n여기에서 확인할 수 있어요.',
   swipeHint: '왼쪽으로 밀어서 삭제',
+  /** 밀었을 때 나오는 버튼의 화면 읽기 이름 */
+  deleteLabel: (text: string) => `삭제, ${text}`,
 
   /** 항목 오른쪽 상태 칩 */
   status: {

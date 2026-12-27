@@ -239,9 +239,10 @@ export async function fetchContexts(expressionId: string) {
   })[];
 }
 
-/** 매칭된 기존 뜻 (7-2 안내용). 표현 id는 지난 문맥을 볼 때 쓴다 */
+/** 매칭된 기존 뜻 (7-2 안내용). 표현 id는 지난 문맥을 볼 때 쓴다. 그 사이 지웠으면 null */
 export async function savedSense(senseId: string): Promise<{ expression_id: string; meaning: string } | null> {
-  const { data } = await supabase.from('senses').select('expression_id, meaning').eq('id', senseId).maybeSingle();
+  const { data, error } = await supabase.from('senses').select('expression_id, meaning').eq('id', senseId).maybeSingle();
+  if (error) throw error;
   return data;
 }
 
