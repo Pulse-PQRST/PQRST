@@ -3,6 +3,7 @@
 import { DatePicker, Host } from '@expo/ui/swift-ui';
 import { labelsHidden } from '@expo/ui/swift-ui/modifiers';
 import { useState } from 'react';
+import { useWindowDimensions } from 'react-native';
 
 import { toHHMM } from '@/lib/notify-plan';
 
@@ -29,11 +30,13 @@ export function TimePicker({
   // SwiftUI 쪽은 selection이 바뀔 때만 따라온다. 반올림한 값이 전과 같거나 저장하지 못하면 고른 시각이 남으므로
   //   보이지 않는 초를 바꿔 되돌린다 (key로 새로 그리면 열려 있던 휠이 닫힌다)
   const [seconds, setSeconds] = useState(0);
+  const { fontScale } = useWindowDimensions();
   const pick = async (hhmm: string) => {
     if (hhmm === value || (await onChange(hhmm)) === false) setSeconds((s) => (s + 1) % 60);
   };
   return (
-    <Host matchContents>
+    // 열어 둔 채 iOS 글씨 크기를 바꾸면 버튼 높이가 옛 크기로 남는다
+    <Host key={fontScale} matchContents>
       <DatePicker
         title={label}
         selection={toDate(value, seconds)}
