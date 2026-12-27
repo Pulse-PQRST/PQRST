@@ -74,6 +74,8 @@ function setup(over: {
   throwMatch?: Error;
   /** 분석하는 동안 지웠거나 검토를 끝냄 */
   closed?: boolean;
+  /** 분석하는 동안 저장된 뜻을 지움 */
+  removed?: boolean;
   /** 학습 언어별 레벨 (기본 es A2) */
   levels?: Record<string, string>;
 } = {}) {
@@ -135,6 +137,7 @@ function setup(over: {
       confirmed.push({ ids, discard });
     },
     isOpen: async () => !over.closed,
+    liveSenses: async (ids) => new Set(over.removed ? [] : ids),
     setLanguage: async (_u, _c, lang) => {
       languageSet.push(lang);
     },
@@ -275,6 +278,22 @@ Deno.test("all recommended candidates already saved → auto re-save, duplicate"
   assertEquals(t.confirmed, [{ ids: ["cand-0"], discard: true }]);
   assertEquals(t.finished[0].status, "duplicate");
 });
+
+for (const autoSave of [false, true]) {
+  Deno.test(`a sense removed during the analysis is not saved again (auto_save ${autoSave})`, async () => {
+    const t = setup({
+      autoSave,
+      removed: true,
+      output: {
+        source_text: "x",
+        candidates: [cand("blanco", { senses: [sense("하얀", true, SAVED_SENSE)] }), cand("examen")],
+      },
+      saved: [{ norm_key: "blanco", senseId: SAVED_SENSE, meaning: "하얀" }],
+    });
+    assertEquals(await runAnalysis(t.deps, CAP), "done");
+    assertEquals(t.confirmed, autoSave ? [{ ids: ["cand-1"], discard: false }] : []);
+  });
+}
 
 Deno.test("auto_save on → recommended saved, others stay for review", async () => {
   const t = setup({

@@ -104,7 +104,11 @@ export function Picker({ capture, top, onClose }: { capture: Capture; top: React
               <CandidateRow
                 key={d.key}
                 draft={d}
-                onChange={(f) => patch(d.key, f)}
+                onChange={(f) => {
+                  // 가리기를 켰어도 손댄 줄은 남긴다. 체크를 푸는 순간 사라지면 다른 뜻을 고를 수 없다
+                  if (hideEasy && d.isEasy) setRevealed((r) => (r.includes(d.key) ? r : [...r, d.key]));
+                  patch(d.key, f);
+                }}
                 onEditTags={() => setTagging(d.key)}
                 onEditSense={(senseKey) => setEditing({ draftKey: d.key, senseKey })}
               />
@@ -299,7 +303,7 @@ function EditMeaningSheet({
   }
   return (
     <Sheet visible={meaning !== null} onClose={onClose} title={t.capture.editMeaning.title}>
-      <Input value={text} onChangeText={setText} placeholder={t.capture.editMeaning.placeholder} autoFocus onSubmitEditing={() => text.trim() && onSave(text.trim())} />
+      <Input value={text} onChangeText={setText} placeholder={t.capture.editMeaning.placeholder} autoFocus maxLength={200} onSubmitEditing={() => text.trim() && onSave(text.trim())} />
       <T v="caption">{t.capture.editMeaning.note}</T>
       <Button title={t.common.save} disabled={!text.trim()} onPress={() => onSave(text.trim())} />
     </Sheet>
