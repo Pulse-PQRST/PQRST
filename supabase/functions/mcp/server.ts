@@ -1,8 +1,8 @@
 // MCP 서버 정의 — 도구 이름·설명(=Claude에게 주는 규칙)·입력 스키마. 동작은 tools.ts
-//   규칙은 추출 프롬프트(extract_v6)와 같은 기준으로 적는다 (앱 공유로 저장한 것과 품질을 맞추려고)
+//   규칙은 추출 프롬프트(extract_v7)와 같은 기준으로 적는다 (앱 공유로 저장한 것과 품질을 맞추려고)
 import { McpServer } from "@modelcontextprotocol/server";
 import { z } from "zod";
-import { SUPPORTED_LANGS } from "../_shared/prompts/extract_v6.ts";
+import { SUPPORTED_LANGS } from "../_shared/prompts/extract_v7.ts";
 import { getLearner, getTodayReview, MAX_EXPRESSIONS, saveExpressions, type ToolDeps, ToolError } from "./tools.ts";
 
 const INSTRUCTIONS =
@@ -17,7 +17,7 @@ Before calling, know the user's native language and level (get_learner). The sav
 Rules (same as the app's own extraction)
 - One call per language. "language": ${SUPPORTED_LANGS.join(", ")}.
 - Up to ${MAX_EXPRESSIONS} expressions. Prefer multi-word expressions (idioms, phrasal verbs, collocations) over their single words when the phrase carries the meaning; do not list both the phrase and its parts unless each is useful alone.
-- "expression": in the exact form it has in "context", not the dictionary form (食べた, not 食べる; keep accents, no surrounding punctuation), first letter lower case unless capitals are always required (proper nouns, English "I", acronyms; then "proper_noun": true).
+- "expression": in the exact form it has in "context", not the dictionary form (食べた, not 食べる; keep accents, no surrounding punctuation), spelled correctly if the user mistyped a word on its own, first letter lower case unless capitals are always required (proper nouns, English "I", acronyms; then "proper_noun": true).
 - "base_form": the dictionary form (infinitive, singular, reflexive verb with "se", 食べる for 食べた), or null if the same.
 - "kind": word, phrase (collocation, phrasal verb) or idiom (meaning not from its parts). "pos": noun, verb, adjective, adverb, phrase, idiom or other.
 - "context": one natural example sentence in the foreign language, ideally the one from the conversation, with its translation in the native language. Optional but strongly preferred.

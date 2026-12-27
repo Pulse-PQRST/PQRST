@@ -23,6 +23,7 @@ interface SenseRow {
   grammar: Grammar | null;
   reading: string | null;
   pos: string | null;
+  created_at: string;
   deleted_at: string | null;
   cards: CardRow | CardRow[] | null;
   contexts: { id: string; capture_id: string | null; sentence: string | null; saved_at: string }[] | null;
@@ -58,7 +59,7 @@ function cardsOf(s: SenseRow) {
 // contexts는 senses 아래에서 가져온다 — contexts에는 expression_id가 없고 뜻을 거쳐 찾음
 //   앱에서 표현 단위로 펼침. 이 select는 supabase/scripts/smoke-capture.sh의 '앱 select' 단계가 그대로 읽어 호출한다
 export const LIST_COLUMNS =
-  'id, text, base_form, created_at, updated_at, senses(id, meaning, grammar, reading, pos, deleted_at, cards(due, reps, review_logs(rating, judged_by, quiz_sessions!inner(mode))), contexts(id, capture_id, sentence, saved_at)), expression_tags(tags(id, key, name))';
+  'id, text, base_form, created_at, updated_at, senses(id, meaning, grammar, reading, pos, created_at, deleted_at, cards(due, reps, review_logs(rating, judged_by, quiz_sessions!inner(mode))), contexts(id, capture_id, sentence, saved_at)), expression_tags(tags(id, key, name))';
 
 /** 카드 아래 채점 기록을 오늘 것만 남기는 필터의 칸 (값은 localDate()) */
 const TODAY_LOGS = 'senses.cards.review_logs.quiz_sessions.local_date';
@@ -66,6 +67,11 @@ const TODAY_LOGS = 'senses.cards.review_logs.quiz_sessions.local_date';
 /** 뜻별 문맥을 표현 단위로 — 최근 저장이 먼저. 지운 뜻의 문맥도 'N번 저장함'에 들어간다 */
 function flattenContexts<C extends { saved_at: string }>(senses: { contexts: C[] | null }[]): C[] {
   return senses.flatMap((s) => s.contexts ?? []).sort((a, b) => b.saved_at.localeCompare(a.saved_at));
+}
+
+/** 지우지 않은 뜻을 만든 순서로. DB는 순서를 정해 주지 않아 뜻을 고치면 뒤로 간다. 목록과 상세의 번호가 같아야 한다 */
+function sensesOf<S extends { id: string; created_at: string; deleted_at: string | null }>(senses: S[]): S[] {
+  return senses.filter((s) => !s.deleted_at).sort((a, b) => a.created_at.localeCompare(b.created_at) || a.id.localeCompare(b.id));
 }
 
 /** expression_tags 줄 → 태그. 기본 태그가 먼저 */
@@ -78,7 +84,7 @@ function toLibrary(rows: unknown[]): LibraryExpression[] {
     senses: SenseRow[];
     expression_tags: { tags: Tag }[];
   })[]).map(({ expression_tags, ...e }) => {
-    const senses = e.senses.filter((s) => !s.deleted_at);
+    const senses = sensesOf(e.senses);
     const dues = senses.flatMap((s) => cardsOf(s).map((c) => shownDue(c.due, c.review_logs))).sort();
     return {
       ...e,
@@ -241,31 +247,27 @@ export async function fetchExpression(id: string): Promise<ExpressionDetail | nu
       tip: string | null;
       cefr_level: string | null;
       created_by: string;
-      created_at: string;
       contexts: DetailContext[] | null;
     })[];
   };
   return {
     ...d,
     tags: tagsOf(expression_tags),
-    senses: d.senses
-      .filter((s) => !s.deleted_at)
-      .sort((a, b) => a.created_at.localeCompare(b.created_at))
-      .map((s) => {
-        const card = cardsOf(s)[0];
-        return {
-          id: s.id,
-          meaning: s.meaning,
-          grammar: s.grammar,
-          reading: s.reading,
-          tip: s.tip,
-          pos: s.pos,
-          cefr_level: s.cefr_level,
-          created_by: s.created_by,
-          due: card ? shownDue(card.due, card.review_logs) : null,
-          reps: card?.reps ?? 0,
-        };
-      }),
+    senses: sensesOf(d.senses).map((s) => {
+      const card = cardsOf(s)[0];
+      return {
+        id: s.id,
+        meaning: s.meaning,
+        grammar: s.grammar,
+        reading: s.reading,
+        tip: s.tip,
+        pos: s.pos,
+        cefr_level: s.cefr_level,
+        created_by: s.created_by,
+        due: card ? shownDue(card.due, card.review_logs) : null,
+        reps: card?.reps ?? 0,
+      };
+    }),
     contexts: flattenContexts(d.senses),
   };
 }

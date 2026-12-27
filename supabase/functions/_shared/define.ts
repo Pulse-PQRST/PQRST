@@ -3,7 +3,7 @@ import { type CallClaude, WAITING_MS } from "./anthropic.ts";
 import type { SenseDetails } from "./confirm.ts";
 import { cleanGrammar, LEVELS } from "./prompts/common.ts";
 import { cleanTags } from "./prompts/common.ts";
-import * as p from "./prompts/define_v3.ts";
+import * as p from "./prompts/define_v4.ts";
 import { HttpError } from "./http.ts";
 import { hasHangul } from "./text.ts";
 
@@ -63,15 +63,24 @@ export async function define(
   const meaning = s(j?.meaning);
   if (!meaning) throw new HttpError(422, "no_meaning");
   const needsReading = req.lang === "ja" || req.lang === "zh";
+  // 오타를 바로잡은 표현. 원문에 그대로 있는 글자는 고치지 않는다 (문맥에서 찾아 칠하고 빈칸을 만든다)
+  const typed = req.expression;
+  const kept = known !== null || !!req.sentence?.toLowerCase().includes(typed.toLowerCase());
+  const expression = (kept ? null : s(j?.expression, 100)) ?? typed;
+  const fixed = expression.toLowerCase() !== typed.toLowerCase();
+  const said = s(j?.base_form, 100);
+  const base = fixed && said === typed ? null : said; // 틀린 철자를 기본형이라고 할 때가 있다
   return {
-    expression: req.expression,
-    base_form: s(j?.base_form, 100),
+    expression,
+    // expression을 읽지 않는 옛 앱도 바른 철자를 기본형으로 보여 주게, 고쳤으면 기본형을 비우지 않는다
+    base_form: base ?? (fixed ? expression : null),
     meaning,
     details: {
       reading: needsReading ? s(j?.reading, 100) : null,
       cefr: LEVELS.includes(j?.cefr) ? j.cefr : null,
       grammar: cleanGrammar(j?.grammar),
-      tip: s(j?.tip),
+      // 오타를 고치면 팁에 그 이야기만 적는다. 저장한 표현에는 필요 없는 말이다
+      tip: fixed ? null : s(j?.tip),
       pos: s(j?.pos, 20),
       tags: cleanTags(j),
     },

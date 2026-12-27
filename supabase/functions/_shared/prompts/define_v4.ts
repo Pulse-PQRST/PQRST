@@ -1,11 +1,12 @@
-// 직접 입력 뜻 만들기 v3 (effort low) — 후보에 없는 표현을 넣으면 뜻 하나를 채운다
+// 직접 입력 뜻 만들기 v4 (effort low) — 후보에 없는 표현을 넣으면 뜻 하나를 채운다
 //   추출 프롬프트의 뜻 모양(cefr·grammar·reading·tip)을 그대로 써서 저장 경로가 같다
 //   v2에서 바뀐 것: 기본 태그도 제안한다
 //   v3에서 바뀐 것: 사용자가 뜻을 적었으면(뜻 추가) 그 뜻으로 나머지를 채운다. 뜻이 없으면 v2와 같다
+//   v4에서 바뀐 것: 오타를 바로잡은 expression을 돌려준다. 전에는 뜻이나 팁에 '~의 오타'라고 적었다
 import { nullable } from "../anthropic.ts";
 import { LANG_NAMES, TAG_RULES, TAG_SCHEMA } from "./common.ts";
 
-export const PROMPT_VERSION = "define-v3";
+export const PROMPT_VERSION = "define-v4";
 
 export interface DefineInput {
   targetLang: string;
@@ -31,7 +32,8 @@ ${
       ? `The learner already wrote the MEANING. Copy it as "meaning" and fill in the other fields for the expression in that meaning.`
       : `Give the one meaning it has in the sentence (or its most common meaning if there is no sentence), in ${native}, short like a dictionary gloss.`
   }
-- "base_form": the dictionary form, or null if the same as the expression.
+- "expression": EXPRESSION copied, or, if the learner misspelled it, the word they meant in its correct spelling with its accents (recieve → receive, corazon → corazón, brake the ice → break the ice, こんにちわ → こんにちは). Fill in the other fields as if they had typed it correctly, and never mention the mistake in "meaning" or "tip". Slang, abbreviations, deliberate spellings (thicc, gonna), regional spellings (colour) and rare words are not mistakes. If what they typed is itself a word, or stands in the SENTENCE, copy it.
+- "base_form": the dictionary form, or null if the same as "expression".
 - "pos": one of noun, verb, adjective, adverb, phrase, idiom, other. "kind": word, phrase or idiom.
 - ${reading}
 - "cefr": your estimate of its level in this meaning.
@@ -49,6 +51,7 @@ export function buildUserText(i: DefineInput): string {
 export const SCHEMA = {
   type: "object",
   properties: {
+    expression: { type: "string" },
     meaning: { type: "string" },
     base_form: nullable({ type: "string" }),
     pos: { type: "string", enum: ["noun", "verb", "adjective", "adverb", "phrase", "idiom", "other"] },
@@ -71,6 +74,18 @@ export const SCHEMA = {
     tip: nullable({ type: "string" }),
     ...TAG_SCHEMA,
   },
-  required: ["meaning", "base_form", "pos", "kind", "reading", "cefr", "grammar", "tip", "topic", "slang"],
+  required: [
+    "expression",
+    "meaning",
+    "base_form",
+    "pos",
+    "kind",
+    "reading",
+    "cefr",
+    "grammar",
+    "tip",
+    "topic",
+    "slang",
+  ],
   additionalProperties: false,
 };
