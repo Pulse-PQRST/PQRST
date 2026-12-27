@@ -2,7 +2,7 @@
 //   보내지 않고 닫으면 쓰던 글은 앱을 끌 때까지 남아 있다
 import Constants from 'expo-constants';
 import { useState } from 'react';
-import { Platform } from 'react-native';
+import { Platform, useWindowDimensions } from 'react-native';
 
 import { t } from '@/i18n';
 import { supabase } from '@/lib/supabase';
@@ -14,6 +14,7 @@ const MAX = 1000;
 
 export function FeedbackSheet({ visible, onClose }: { visible: boolean; onClose: () => void }) {
   const { show } = useToast();
+  const { fontScale } = useWindowDimensions();
   const [body, setBody] = useState('');
   const [sending, setSending] = useState(false);
   const [failed, setFailed] = useState(false);
@@ -47,6 +48,8 @@ export function FeedbackSheet({ visible, onClose }: { visible: boolean; onClose:
         multiline
         autoFocus
         editable={!sending}
+        // 큰 글씨에서도 안내 글(두세 줄)이 잘리지 않게
+        containerStyle={{ minHeight: 96 * Math.min(Math.max(fontScale, 1), 2) }}
         style={{ maxHeight: 200 }}
       />
       {failed && <ErrorText>{t.settings.feedback.failed}</ErrorText>}
