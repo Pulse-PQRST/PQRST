@@ -1200,7 +1200,7 @@ AS $function$
     left join lateral (
       select ctx.sentence, ctx.translation from public.contexts ctx
        where ctx.sense_id = c.sense_id and ctx.sentence is not null
-       order by ctx.saved_at desc limit 1
+       order by (ctx.id = q.context_id) desc nulls last, ctx.saved_at desc limit 1
     ) x on true
 $function$;
 
