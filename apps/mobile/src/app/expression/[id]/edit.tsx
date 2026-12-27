@@ -66,11 +66,13 @@ export default function EditExpression() {
     }, [id, data, load]),
   );
 
-  // 처음부터 못 불러온 경우만. 고치던 것은 건드리지 않는다
-  useReconnected(() => {
-    if (data !== undefined) return;
+  const retry = () => {
     setError(null);
     load();
+  };
+  // 처음부터 못 불러온 경우만. 고치던 것은 건드리지 않는다
+  useReconnected(() => {
+    if (data === undefined) retry();
   });
 
   // 저장하지 못한 까닭은 무엇이든 고치면 지운다. 문제가 된 뜻을 지운 뒤에도 남아 있지 않게
@@ -166,7 +168,7 @@ export default function EditExpression() {
         {error ? (
           <>
             <ErrorText>{error}</ErrorText>
-            <Button title={t.common.retry} kind="secondary" onPress={load} />
+            <Button title={t.common.retry} kind="secondary" onPress={retry} />
           </>
         ) : (
           <T v="sub">{t.errors.notFound}</T>

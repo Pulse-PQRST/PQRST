@@ -45,6 +45,11 @@ export default function ExpressionScreen() {
   );
 
   useReconnected(load);
+  // 다시 부르는 동안은 처음처럼 기다리는 표시를 보인다
+  const retry = () => {
+    setError(null);
+    load();
+  };
 
   const close = useClose();
   const top = (
@@ -65,7 +70,7 @@ export default function ExpressionScreen() {
         {error ? (
           <>
             <ErrorText>{error}</ErrorText>
-            <Button title={t.common.retry} kind="secondary" onPress={load} />
+            <Button title={t.common.retry} kind="secondary" onPress={retry} />
           </>
         ) : (
           <T v="sub">{t.errors.notFound}</T>

@@ -45,6 +45,11 @@ export default function CaptureDetail() {
     load();
   }, [load]);
   useReconnected(load);
+  // 다시 부르는 동안은 처음처럼 기다리는 표시를 보인다
+  const retry = () => {
+    setError(null);
+    load();
+  };
 
   const state = capture ? inboxState(capture) : null;
   useEffect(() => {
@@ -152,7 +157,7 @@ export default function CaptureDetail() {
     return (
       <Page top={top()}>
         <ErrorText>{error}</ErrorText>
-        <Button title={t.common.retry} kind="secondary" onPress={load} />
+        <Button title={t.common.retry} kind="secondary" onPress={retry} />
       </Page>
     );
   if (capture === undefined) return <Loading top={top()} />;

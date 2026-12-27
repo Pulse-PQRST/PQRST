@@ -54,6 +54,7 @@ function Flashcard({ item, reps, sessionId, top, onNext, onLock }: QProps) {
   // 어느 버튼이든 채점(review_logs)은 보낸다. '다시'를 세트 뒤에 붙이는 건 onNext를 받은 quiz.tsx
   const rate = async (r: 1 | 2 | 3) => {
     setBusy(true);
+    setError(null);
     onLock(true);
     try {
       const result = await grade({ item, sessionId, requestId, selfRating: r, latencyMs: since(started.current) });

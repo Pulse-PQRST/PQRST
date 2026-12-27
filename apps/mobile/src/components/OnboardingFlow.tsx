@@ -7,7 +7,7 @@
 import { type ReactNode, useEffect, useState } from 'react';
 import { Platform } from 'react-native';
 
-import { FirstTop, Heading } from '@/components/FirstScreen';
+import { Heading } from '@/components/FirstScreen';
 import { type Answers, firstAnswers, orderedLangs, toResult } from '@/components/onboarding/answers';
 import { AutoSaveStep, LanguageStep, LevelStep, NotifyStep, TopicsStep } from '@/components/onboarding/steps';
 import { SaveGuide } from '@/components/SaveGuide';
@@ -64,7 +64,7 @@ export function OnboardingFlow({
     }
     // 성공하면 루트가 탭으로 바꾼다
   };
-  const top = step === 0 ? <FirstTop /> : <TopBar title={`${step + 1}/${STEPS.length}`} onBack={() => !saving && back()} />;
+  const top = <TopBar title={`${step + 1}/${STEPS.length}`} onBack={step === 0 ? undefined : () => !saving && back()} />;
   const nextButton = (disabled = false) => <Button title={t.common.next} disabled={disabled} onPress={() => settled() && next()} />;
   const errorLine = error && <ErrorText>{error}</ErrorText>;
 

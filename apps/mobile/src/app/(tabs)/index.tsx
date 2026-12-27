@@ -120,7 +120,7 @@ export default function Home() {
 
   const studiedToday = profile.last_study_date === localDate();
   const streak = currentStreak(profile.streak_days, profile.last_study_date, localDate());
-  const card = quizCard(quiz, failed.quiz, recent && recent.length);
+  const card = quizCard(quiz, failed, recent && recent.length);
   // 고를 표현이 남은 지금 언어 캡처 (분석 실패·자동 저장 확인은 빼고 '고르기'만) — 오늘 퀴즈도 지금 언어만이라
   const toPick = captures.filter((x) => x.lang === profile.target_lang && inboxState(x) === 'pending').length;
 
