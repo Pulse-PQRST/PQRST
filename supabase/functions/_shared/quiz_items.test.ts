@@ -1,7 +1,7 @@
-import { deepStrictEqual as assertEquals } from "node:assert";
+import { deepStrictEqual as assertEquals, ok as assert } from "node:assert";
 import type { SupabaseClient } from "@supabase/supabase-js";
 import type { CallClaude } from "./anthropic.ts";
-import * as qi from "./prompts/quiz_items_v7.ts";
+import * as qi from "./prompts/quiz_items_v8.ts";
 import { buildAiRows, generateSentences } from "./quiz_items.ts";
 
 type Item = { id?: string; type: string; status: string; prompt?: Record<string, unknown>; model_answer?: string };
@@ -145,4 +145,10 @@ Deno.test("정답이 빈칸 옆에 한 번 더 나오면 버린다", () => {
   assertEquals(rep("Use a pen ___ a pencil.", "instead of"), false);
   assertEquals(rep("___ frío, sale a correr.", "A pesar del"), false);
   assertEquals(rep("I ___.", "give up"), false);
+});
+
+Deno.test("quiz_items_v8: 작문의 모범 답안에 배우는 표현을 쓰라고 한다", () => {
+  const input = { targetLang: "en", nativeLang: "ko", level: "B1", tags: false, senses: [], saved: [] };
+  assert(qi.buildSystem({ ...input, compose: true }).includes("must contain the expression itself"));
+  assert(!qi.buildSystem({ ...input, compose: false }).includes("model_answer"));
 });

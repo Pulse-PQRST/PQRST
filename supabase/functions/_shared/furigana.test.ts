@@ -1,7 +1,7 @@
 import { deepStrictEqual as assertEquals } from "node:assert";
 import { annotate, blankFurigana } from "./furigana.ts";
 import { buildAiRows, savedSentence } from "./quiz_items.ts";
-import * as qi from "./prompts/quiz_items_v7.ts";
+import * as qi from "./prompts/quiz_items_v8.ts";
 
 const w = (text: string, reading: string) => ({ text, reading });
 
@@ -53,7 +53,7 @@ Deno.test("blankFurigana: 다른 문장이거나 빈칸 밖에 한자가 없으�
   assertEquals(blankFurigana(null, "すしを___。"), null);
 });
 
-Deno.test("quiz_items_v7: 일본어만 읽기를 묻는다", () => {
+Deno.test("quiz_items_v8: 일본어만 읽기를 묻는다", () => {
   const base = { nativeLang: "ko", level: "A1", compose: false, tags: false, senses: [] };
   const ja = { ...base, targetLang: "ja", saved: ["水を飲む。"] };
   const en = { ...base, targetLang: "en", saved: [] };
