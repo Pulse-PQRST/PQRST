@@ -3,8 +3,8 @@
 //   로그인: 온보딩 첫 화면. ID·PW로 그 기록에 들어온다 (앱을 지웠거나 기기를 바꿨을 때)
 //   연결: 설정 → 이메일 연결. 지금 익명 계정에 ID·PW를 붙인다 (/link-email). 같은 user id 그대로라 기록이 이어진다
 //   입력 검사는 ID가 이메일 형식인지만 본다. PW 최소 길이는 Supabase Auth 규칙이라 서버와 같은 값으로 제출할 때 알려 준다
-import { useState } from 'react';
-import { View } from 'react-native';
+import { useRef, useState } from 'react';
+import { type TextInputInstance, View } from 'react-native';
 
 import { t } from '@/i18n';
 import { isNetworkError } from '@/lib/connection';
@@ -48,6 +48,7 @@ export function EmailPasswordForm({
   afterCreate,
   onBusy,
   initialEmail = '',
+  onEmail,
   onLogin,
 }: {
   mode: Mode;
@@ -57,12 +58,15 @@ export function EmailPasswordForm({
   /** 처리 중에 화면의 다른 버튼을 막을 때 */
   onBusy?: (busy: boolean) => void;
   initialEmail?: string;
+  /** 적는 이메일을 바깥에서도 기억할 때 */
+  onEmail?: (email: string) => void;
   /** signup에서 이미 있는 이메일일 때 [로그인하기]. 적은 이메일을 넘긴다 */
   onLogin?: (email: string) => void;
 }) {
   const { signUp } = useSessionState();
   const [email, setEmail] = useState(initialEmail);
   const [password, setPassword] = useState('');
+  const passwordRef = useRef<TextInputInstance>(null);
   const [busy, setBusyState] = useState(false);
   const setBusy = (b: boolean) => {
     setBusyState(b);
@@ -119,7 +123,10 @@ export function EmailPasswordForm({
     <View style={{ gap: 12 }}>
       <Input
         value={email}
-        onChangeText={setEmail}
+        onChangeText={(v) => {
+          setEmail(v);
+          onEmail?.(v);
+        }}
         onBlur={() => setIdTouched(true)}
         placeholder={t.settings.email.id}
         accessibilityLabel={t.settings.email.id}
@@ -128,10 +135,11 @@ export function EmailPasswordForm({
         keyboardType="email-address"
         textContentType={isNew ? 'emailAddress' : 'username'}
         editable={!busy}
-        returnKeyType="next"
+        nextRef={passwordRef}
       />
       {idError && <ErrorText>{idError}</ErrorText>}
       <Input
+        inputRef={passwordRef}
         value={password}
         onChangeText={setPassword}
         placeholder={isNew ? t.settings.email.newPassword(PASSWORD_MIN) : t.settings.email.password}

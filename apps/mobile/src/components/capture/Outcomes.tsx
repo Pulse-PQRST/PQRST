@@ -53,7 +53,7 @@ export function AlreadySaved({ capture, top, onClose }: { capture: Capture; top:
     return (
       <Page top={top}>
         <SourceCard capture={capture} />
-        <DuplicateDialog items={resaved} onOk={() => onClose({ reviewed: true })} onBack={() => onClose()} />
+        <DuplicateDialog items={resaved} captureId={capture.id} onOk={() => onClose({ reviewed: true })} onBack={() => onClose()} />
       </Page>
     );
   return (
@@ -148,17 +148,17 @@ export function Failed({
       <ManualSheet
         visible={sheet}
         onClose={() => setSheet(false)}
-        hidden={[]}
+        drafts={manual}
         sentenceOf={sentenceOf}
         source={capture.raw_text}
         lang={capture.lang}
-        onReveal={() => {}}
+        onPick={() => setSheet(false)}
         onAdd={(draft) => {
           setManual((ds) => [...ds, draft]);
           setSheet(false);
         }}
       />
-      {result && <DuplicateDialog items={result} onOk={() => onClose({ saved: result.length })} />}
+      {result && <DuplicateDialog items={result} captureId={capture.id} onOk={() => onClose({ saved: result.length })} />}
     </>
   );
 }

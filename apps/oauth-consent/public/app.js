@@ -13,6 +13,7 @@ const authorizationId = new URLSearchParams(location.search).get("authorization_
 function show(id) {
   for (const x of ["login", "consent"]) $(x).hidden = x !== id;
   $("status").hidden = true;
+  $("error").hidden = true; // 앞 화면의 오류가 남지 않게
 }
 function fail(msg) {
   $("status").hidden = true;
@@ -49,7 +50,10 @@ if (!cfg.supabaseUrl || !cfg.publishableKey) {
 
     const { data, error } = await supabase.auth.oauth.getAuthorizationDetails(authorizationId);
     if (isOffline(error)) return fail(OFFLINE);
-    if (error) return fail("연결 요청을 찾을 수 없어요. 만료됐을 수 있으니 Claude에서 다시 시작하세요.");
+    if (error) {
+      $("login").hidden = true; // 다시 로그인해도 소용없다
+      return fail("연결 요청을 찾을 수 없어요. 만료됐을 수 있으니 Claude에서 다시 시작하세요.");
+    }
     // 이미 허용한 클라이언트면 바로 돌아간다. 허용은 주소가 아니라 클라이언트마다 기억되므로, Claude가 아닌 주소면 다시 묻는다
     granted = !data.authorization_id && data.redirect_url ? data.redirect_url : null;
     const who = describeClient(granted ?? data.redirect_uri, data.client?.name);

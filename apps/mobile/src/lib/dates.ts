@@ -16,12 +16,12 @@ export function shortDate(iso: string): string {
 
 /** 지난 시각 → '방금·5분 전·3일 전' */
 export function relativeTime(iso: string, now = Date.now()): string {
-  const m = Math.round((now - new Date(iso).getTime()) / 60000);
+  const m = Math.floor((now - new Date(iso).getTime()) / 60000);
   if (m < 1) return t.time.justNow;
   if (m < 60) return t.time.minutesAgo(m);
-  const h = Math.round(m / 60);
+  const h = Math.floor(m / 60);
   if (h < 24) return t.time.hoursAgo(h);
-  return t.time.daysAgo(Math.round(h / 24));
+  return t.time.daysAgo(Math.floor(h / 24));
 }
 
 /** 다음 복습 날짜 → '오늘·내일·3일 후' */
@@ -34,11 +34,20 @@ export function dueLabel(iso: string | null, now = new Date()): string | null {
   return t.time.daysLater(diff);
 }
 
+/** 오늘 한 채점 하나 */
+export interface TodayLog {
+  rating: number;
+  judged_by: string;
+  quiz_sessions: { mode: string } | null;
+}
+
 /**
- * 화면에 보일 다음 복습 시각. 오늘 푼 카드는 기한이 몇 분 뒤여도(학습 단계) 오늘 덱에 다시 나오지 않고 내일 나온다
+ * 화면에 보일 다음 복습 시각. 오늘 푼 카드는 기한이 몇 분 뒤여도(학습 단계) 오늘 덱에 다시 나오지 않고 내일 나온다.
+ * 하루 덱에서 '오늘 다시'만 누른 카드는 오늘 또 나온다 (서버 study_cards의 postponed와 같은 규칙)
  */
-export function shownDue(due: string, lastReview: string | null, now = new Date()): string {
+export function shownDue(due: string, todayLogs: TodayLog[], now = new Date()): string {
   const tomorrow = new Date(now.getFullYear(), now.getMonth(), now.getDate() + 1);
-  const today = new Date(now.getFullYear(), now.getMonth(), now.getDate());
-  return lastReview && new Date(lastReview) >= today && new Date(due) < tomorrow ? tomorrow.toISOString() : due;
+  const postponed =
+    todayLogs.every((l) => l.judged_by === 'self' && l.rating === 1) && todayLogs.some((l) => l.quiz_sessions?.mode === 'today');
+  return todayLogs.length && !postponed && new Date(due) < tomorrow ? tomorrow.toISOString() : due;
 }

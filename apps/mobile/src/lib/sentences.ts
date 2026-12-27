@@ -24,9 +24,14 @@ const PAIRS: Record<string, string> = {
 const CLOSERS = new Set([...Object.values(PAIRS), "'", '’']);
 const OPENERS = new Set([...Object.keys(PAIRS), '"']);
 // 뒤에 점이 와도 문장이 안 끝나는 약자 (영어·스페인어·프랑스어, 소문자로 비교). 프랑스어 M.은 이니셜 규칙으로 걸린다
-const ABBREVIATIONS = new Set(['mr', 'mrs', 'ms', 'dr', 'prof', 'jr', 'sr', 'st', 'vs', 'approx', 'sra', 'srta', 'dra', 'ud', 'uds', 'lic', 'ing', 'pág', 'mme', 'mmes', 'mlle', 'mlles', 'av', 'apr']);
-// 숫자 앞에서만 약자 (No. 5 · p. 12 · vol. 3) — "No. I refuse."는 끊는다
-const NUMBER_ABBREVIATIONS = new Set(['no', 'nº', 'p', 'pp', 'vol']);
+const ABBREVIATIONS = new Set(['mr', 'mrs', 'ms', 'dr', 'prof', 'jr', 'sr', 'st', 'vs', 'approx', 'sra', 'srta', 'dra', 'ud', 'uds', 'lic', 'ing', 'pág', 'mme', 'mmes', 'mlle', 'mlles', 'av', 'apr', 'al', 'inc', 'ltd', 'corp', 'ee', 'uu']);
+// 첫 글자가 대문자일 때만 약자 (Mt. Fuji · Gov. Newsom). 소문자는 다른 낱말일 수 있다
+const TITLES = new Set(['Mt', 'Ft', 'Gov', 'Gen', 'Sen', 'Rep', 'Col', 'Capt', 'Lt', 'Sgt', 'Rev', 'Hon']);
+// 숫자 앞에서만 약자 (No. 5 · p. 12 · Fig. 3 · Jan. 5) — "No. I refuse."는 끊는다
+const NUMBER_ABBREVIATIONS = new Set([
+  'no', 'nº', 'núm', 'p', 'pp', 'vol', 'fig', 'chap', 'ch', 'art', 'sec', 'ed',
+  'jan', 'feb', 'mar', 'jun', 'jul', 'aug', 'sep', 'sept', 'oct', 'nov', 'dec',
+]);
 
 const isSpace = (ch: string | undefined) => ch !== undefined && /\s/.test(ch);
 const isLower = (ch: string | undefined) => ch !== undefined && ch !== ch.toUpperCase() && ch === ch.toLowerCase();
@@ -49,7 +54,9 @@ function abbreviationContinues(buf: string, after: string): boolean {
   if (/^[^.](\.[^.])+$/.test(word) && letters.every((ch) => ch === '.' || !isDigit(ch))) return true;
   const lower = word.toLowerCase();
   // 프랑스어 MM. (Messieurs) — 소문자 mm은 밀리미터
-  if (ABBREVIATIONS.has(lower) || word === 'MM') return true;
+  if (ABBREVIATIONS.has(lower) || TITLES.has(word) || word === 'MM') return true;
+  // 스페인어 a. C. · d. C. (기원전·후)
+  if ((word === 'a' || word === 'd') && after === 'C') return true;
   if (NUMBER_ABBREVIATIONS.has(lower) && isDigit(after)) return true;
   // 목록 번호 "1." — 문장 맨 앞에 숫자만 있으면 뒤 문장에 붙인다
   if (letters.every(isDigit) && buf.trim() === `${word}.`) return true;
@@ -181,9 +188,18 @@ export function stripSharedUrls(text: string): string {
 // 띄어 쓰지 않는 글자: 한자·가나·전각 문장 부호 (한글은 아님)
 const NO_SPACE = /[\u3001-\u30ff\u3400-\u4dbf\u4e00-\u9fff\uf900-\ufaff\uff01-\uff9f]/;
 
-/** 고른 문장들을 원래 순서로 잇기 — 。！？로 끝나거나 일본어·중국어끼리 이어지면(줄이 끊긴 PDF·자막) 띄어쓰기 없이 */
+// 중국어와 영어가 같이 쓰는 따옴표·말줄임표. 어느 쪽 글인지는 안쪽 글자로 본다
+const SHARED = '[“”‘’"…—]';
+const TAIL = new RegExp(`${SHARED}+$`);
+const HEAD = new RegExp(`^${SHARED}+`);
+
+/** 고른 문장들을 원래 순서로 잇기 — 일본어·중국어끼리 이어지면(줄이 끊긴 PDF·자막도) 띄어쓰기 없이 */
 export function joinSentences(list: string[]): string {
-  return list.reduce((acc, s, i) => (i === 0 ? s : /[。！？]$/.test(acc) || (NO_SPACE.test(acc[acc.length - 1]) && NO_SPACE.test(s[0])) ? acc + s : `${acc} ${s}`), '');
+  const tight = (a: string, b: string) => {
+    const end = a.replace(TAIL, '');
+    return /[。！？]$/.test(end) || (NO_SPACE.test(end.slice(-1)) && NO_SPACE.test(b.replace(HEAD, '').charAt(0)));
+  };
+  return list.reduce((acc, s, i) => (i === 0 ? s : tight(acc, s) ? acc + s : `${acc} ${s}`), '');
 }
 
 /** 1-3을 보여줄지: 2문장 이상이거나 300자 초과 */

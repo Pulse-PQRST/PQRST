@@ -21,6 +21,7 @@ import { logInstall } from '@/lib/install-log';
 import { requestPermission } from '@/lib/notifications';
 import { applyOnboarding, type OnboardingResult } from '@/lib/onboarding';
 import { useSessionState } from '@/lib/session';
+import { useSettled } from '@/lib/use-settled';
 
 const STEPS = ['lang', 'level', 'topics', 'guide', 'autosave', 'notify', 'account'] as const;
 type StepName = (typeof STEPS)[number];
@@ -49,6 +50,8 @@ export function OnboardingFlow({
   const [login, setLogin] = useState<string | null>(null);
   /** 알림 단계에서 고른 것 — 회원가입 단계가 뒤에 있어서 기억해 둔다 */
   const [notify, setNotify] = useState(false);
+  /** 회원가입 단계에서 적던 이메일. 앞 단계에 다녀와도 남긴다 (PW는 다시 적는다) */
+  const [email, setEmail] = useState('');
 
   const langs = orderedLangs(answers);
   const flow: readonly StepName[] = newAccount ? STEPS : STEPS.filter((x) => x !== 'account');
@@ -56,6 +59,8 @@ export function OnboardingFlow({
   useEffect(() => {
     logInstall({ name: 'onboarding_view', step: cur, index: STEPS.indexOf(cur) + 1 });
   }, [cur]);
+  // 단계가 바뀐 직후의 누름은 무시한다. '다음'을 두 번 누르면 같은 자리의 '알림 안 받기'가 눌린다
+  const settled = useSettled(cur);
   const next = () => setStep((s) => Math.min(flow.length - 1, s + 1));
   const back = () => setStep((s) => Math.max(0, s - 1));
   // Android 뒤로 버튼은 이전 단계로 (첫 단계에서만 앱을 나간다). 계정 전이라 내비게이터 밖일 수 있어 useBack
@@ -84,7 +89,7 @@ export function OnboardingFlow({
   };
 
   const top = step === 0 ? <FirstTop /> : <TopBar title={`${step + 1}/${flow.length}`} onBack={() => !saving && back()} />;
-  const nextButton = (disabled = false) => <Button title={t.common.next} disabled={disabled} onPress={next} />;
+  const nextButton = (disabled = false) => <Button title={t.common.next} disabled={disabled} onPress={() => settled() && next()} />;
   const errorLine = error && <ErrorText>{error}</ErrorText>;
 
   const page = (): { body: ReactNode; footer: ReactNode } => {
@@ -146,7 +151,7 @@ export function OnboardingFlow({
           : {
               body: (
                 <>
-                  <NotifyStep dailyCount={answers.dailyCount} onDailyCount={(dailyCount) => set({ dailyCount })} />
+                  <NotifyStep lang={langs[0]} dailyCount={answers.dailyCount} onDailyCount={(dailyCount) => set({ dailyCount })} />
                   {errorLine}
                 </>
               ),
@@ -155,9 +160,9 @@ export function OnboardingFlow({
                   <Button
                     title={t.onboarding.notify.allow}
                     loading={saving}
-                    onPress={async () => afterNotify(await requestPermission().catch(() => false))}
+                    onPress={async () => settled() && afterNotify(await requestPermission().catch(() => false))}
                   />
-                  <Button title={t.onboarding.notify.skip} kind="ghost" disabled={saving} onPress={() => afterNotify(false)} />
+                  <Button title={t.onboarding.notify.skip} kind="ghost" disabled={saving} onPress={() => settled() && afterNotify(false)} />
                 </>
               ),
             };
@@ -168,6 +173,8 @@ export function OnboardingFlow({
               <Heading title={t.onboarding.account.title} sub={t.onboarding.account.sub} />
               <EmailPasswordForm
                 mode="signup"
+                initialEmail={email}
+                onEmail={setEmail}
                 afterCreate={async (userId) => {
                   const err = await applyOnboarding(userId, toResult(answers, notify));
                   if (!err) await onSignedUp?.();

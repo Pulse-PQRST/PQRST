@@ -4,7 +4,7 @@ import { router, useFocusEffect } from 'expo-router';
 import { type ComponentRef, useCallback, useMemo, useRef, useState } from 'react';
 import { Modal, Pressable, RefreshControl, ScrollView, StyleSheet, View } from 'react-native';
 
-import { Button, Chip, EmptyState, ErrorText, Icon, Input, ListItem, LoadingBlock, T, TopBar, useColors } from '@/components/ui';
+import { Button, Chip, EmptyState, ErrorText, Icon, Input, ListItem, LoadingBlock, T, TopBar, useColors, useTabToastInset } from '@/components/ui';
 import { fetchLibrary, type LibraryExpression, meaningsLine, searchLibrary, type SortKey, SORTS, sortLibrary } from '@/lib/library';
 import { dueLabel } from '@/lib/dates';
 import { useProfile } from '@/lib/profile';
@@ -16,6 +16,7 @@ import { t } from '@/i18n';
 
 export default function Library() {
   const c = useColors();
+  useTabToastInset();
   const { profile, languages } = useProfile();
   const langs = learningLangs(languages, profile.target_lang);
   const [lang, setLang] = useState<string | null>(profile.target_lang);

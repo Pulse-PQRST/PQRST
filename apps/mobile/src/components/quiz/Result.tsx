@@ -8,7 +8,7 @@ import { Button, ErrorText, Icon, ListItem, Page, SectionLabel, T, useColors } f
 import { t } from '@/i18n';
 import { expressionIdsBySense, fetchTodayStatus, type SessionSummary } from '@/lib/quiz';
 
-import { type Outcome, type Mode, isCompose, isUngraded, modelAnswer } from './model';
+import { type Outcome, type Mode, correctedAnswer, isCompose, isUngraded, modelAnswer } from './model';
 import { firstAttempts } from './queue';
 
 // 6-5 퀴즈 완료 · 결과
@@ -166,6 +166,7 @@ function ReviewRow({ o, wrong, rateLabel, divider }: { o: Outcome; wrong: boolea
       ? [
           { label: t.quiz.result.mySentence, value: o.answer?.trim() || t.quiz.result.blank, tone: 'sub' },
           { label: t.quiz.feedback, value: o.result ? (o.result.feedback?.text ?? '') : t.quiz.result.noGrade },
+          { label: t.quiz.compose.corrected, value: correctedAnswer(o) ?? '' },
           { label: t.quiz.compose.modelAnswer, value: modelAnswer(o) ?? '', tone: 'success' },
         ]
       : [

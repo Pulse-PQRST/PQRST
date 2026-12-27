@@ -5,6 +5,7 @@ import { useState } from 'react';
 import { t } from '@/i18n';
 import { errorMessage } from '@/lib/errors';
 import type { Grammar } from '@/lib/grammar';
+import { resyncNotifications } from '@/lib/notifications';
 import { type Candidate, type ConfirmItem, confirm, type Selection, type SenseDetails } from '@/lib/review';
 import { suggestedTag, type Tag, tagRef } from '@/lib/tags';
 
@@ -136,6 +137,7 @@ export function useConfirmSave(captureId: string, onClose: CloseFn) {
     setSaveError(null);
     try {
       const items = await confirm(captureId, selections);
+      resyncNotifications();
       if (items.some((i) => i.outcome !== 'new')) setResult(items);
       else onClose({ saved: items.length });
     } catch (e) {

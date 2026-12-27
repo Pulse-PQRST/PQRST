@@ -5,7 +5,7 @@
 //   빈칸: 바로 채점(/grade) → 정답 초록·오답 빨강. 문장 아래에 한국어 번역(정답에 해당하는 말은 굵게)과 뜻
 //   작문: 저장한 문장의 번역(d)이나 상황(e)과 뜻을 보고 쓴다. 써야 할 표현은 힌트를 열어야 나온다
 //     제출하면 AI 채점을 기다리지 않고 '다음'. 채점 결과는 결과 화면에 붙는다
-import { useRef, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { AccessibilityInfo, Pressable, ScrollView, type StyleProp, StyleSheet, Text, type TextStyle, View } from 'react-native';
 
 import { highlightStyle, Marked } from '@/components/Marked';
@@ -19,7 +19,7 @@ import { withArticle } from '@/lib/grammar';
 import { markedParts } from '@/lib/marks';
 import { clozeTranslation, composeTranslation, grade, type GradeResult } from '@/lib/quiz';
 
-import { type Outcome, type QProps, since, isCompose, modelAnswer, useStartTime, useRequestId } from './model';
+import { type Outcome, type QProps, since, isCompose, correctedAnswer, modelAnswer, useStartTime, useRequestId } from './model';
 
 export function QuestionView(props: QProps) {
   if (props.item.type === 'flashcard') return <Flashcard {...props} />;
@@ -259,7 +259,8 @@ function Cloze({ item, sessionId, top, onNext, onLock }: QProps) {
           </T>
           {gradedFirst && <T v="sub">{t.quiz.cloze.gradedFirst}</T>}
           {!ok && result.correct_answer && <T v="sub" style={{ color: c.text }}>{t.quiz.cloze.correctAnswer(result.correct_answer)}</T>}
-          {!ok && answer.trim() && result.feedback?.text ? <T v="sub">{result.feedback.text}</T> : null}
+          {/* 정답이어도 비슷한말로 맞혔으면 연습하는 표현을 알려 준다 */}
+          {answer.trim() && result.feedback?.text ? <T v="sub">{result.feedback.text}</T> : null}
           {result.spelling_note && <T v="sub" style={{ color: c.text }}>{t.quiz.cloze.spelling(result.spelling_note)}</T>}
         </View>
       )}
@@ -326,6 +327,14 @@ function Compose({ item, sessionId, top, onNext, onLock }: QProps) {
   const reading = item.reading && item.reading !== item.expression ? ` (${item.reading})` : '';
 
   const answerText = modelAnswer({ item, result });
+  const corrected = correctedAnswer({ item, result, answer });
+
+  // 화면 읽기: 채점이 늦게 끝나도 알린다. 이미 다음 문제로 넘어갔으면 이 화면이 없어서 읽지 않는다
+  useEffect(() => {
+    if (!result) return;
+    const verdict = result.is_correct === null ? t.quiz.compose.ungraded : result.is_correct ? t.quiz.correct : t.quiz.compose.notQuite;
+    AccessibilityInfo.announceForAccessibilityWithOptions([verdict, result.feedback?.text].filter(Boolean).join('. '), { queue: true });
+  }, [result]);
 
   const submit = () => {
     setSubmitted(true);
@@ -406,6 +415,7 @@ function Compose({ item, sessionId, top, onNext, onLock }: QProps) {
           autoCorrect={false}
           multiline
           autoFocus
+          maxLength={500} // 서버가 채점하는 길이
         />
       ) : (
         <>
@@ -429,13 +439,19 @@ function Compose({ item, sessionId, top, onNext, onLock }: QProps) {
           </View>
           {result?.feedback?.text ? <T v="sub">{result.feedback.text}</T> : null}
           {!result && !failed && <T v="caption">{t.quiz.compose.canSkip}</T>}
-          {answerText && (
-            <View style={{ gap: 8 }}>
-              <T v="caption" style={{ fontWeight: '700' }}>
-                {t.quiz.compose.modelAnswer}
-              </T>
-              <T v="body">{answerText}</T>
-            </View>
+          {[
+            { label: t.quiz.compose.corrected, text: corrected },
+            { label: t.quiz.compose.modelAnswer, text: answerText },
+          ].map(
+            ({ label, text }) =>
+              text && (
+                <View key={label} style={{ gap: 8 }}>
+                  <T v="caption" style={{ fontWeight: '700' }}>
+                    {label}
+                  </T>
+                  <T v="body">{text}</T>
+                </View>
+              ),
           )}
           <T v="sub">{t.quiz.compose.target(item.expression)}</T>
         </>

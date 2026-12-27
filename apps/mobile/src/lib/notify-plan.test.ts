@@ -24,6 +24,8 @@ const slots = (n: number, studyAt: string | null) =>
 test('window: quiet end ~ 21:00; quiet starting earlier cuts it', () => {
   assert.deepEqual(win, { start: toMin('08:00'), end: toMin('21:00') });
   assert.deepEqual(notifyWindow(['19:00', '08:00']), { start: toMin('08:00'), end: toMin('19:00') });
+  // 시작과 끝이 같으면 막는 시간이 없지만 밤에는 보내지 않는다
+  assert.deepEqual(notifyWindow(['23:00', '23:00']), win);
 });
 
 test('feedback table (window 08:00–21:00)', () => {

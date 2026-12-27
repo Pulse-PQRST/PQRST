@@ -36,7 +36,8 @@ export function QuietSheet({
   visible: boolean;
   onClose: () => void;
   quiet: [string, string];
-  onChange: (q: [string, string]) => void;
+  /** 저장하지 못했으면 false → 고른 시각을 되돌린다 */
+  onChange: (q: [string, string]) => Promise<boolean> | void;
   error?: string | null;
 }) {
   const c = useColors();

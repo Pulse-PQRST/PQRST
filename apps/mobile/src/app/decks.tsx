@@ -9,6 +9,7 @@ import { Button, Chip, ErrorText, LoadingBlock, Page, T, TopBar, useToast } from
 import { t } from '@/i18n';
 import { addDeck, DECK_SIZE, fetchTopicDecks, type Topic, type TopicDeck, TOPICS } from '@/lib/decks';
 import { errorMessage } from '@/lib/errors';
+import { resyncNotifications } from '@/lib/notifications';
 import { useProfile } from '@/lib/profile';
 import { languageOf, LEVELS } from '@/lib/languages';
 import { useReconnected } from '@/lib/use-connection';
@@ -82,8 +83,10 @@ export default function Decks() {
     const now = await fetchTopicDecks(lang, level);
     setDecks(now);
     const added = owned(now) - before;
-    if (added > 0) toast.show(t.decks.addedToast(added));
-    return added > 0;
+    if (added <= 0) return false;
+    toast.show(t.decks.addedToast(added));
+    resyncNotifications();
+    return true;
   };
 
   const add = async () => {
@@ -103,6 +106,7 @@ export default function Decks() {
         const n = await addDeck(lang, level, topics, true);
         unsure.current = null;
         toast.show(t.decks.addedToast(n));
+        resyncNotifications();
       } catch (e) {
         unsure.current = { key, before };
         if (!(await landed(before).catch(() => false))) throw e;

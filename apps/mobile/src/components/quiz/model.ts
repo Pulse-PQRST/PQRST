@@ -34,9 +34,14 @@ export const isCompose = (item: QuizItem) => item.type === 'compose_saved' || it
 /** 채점하지 못한 작문 (AI 오류, 또는 연결이 끊겨 보내지 못함). 틀린 것이 아니다 */
 export const isUngraded = (o: Outcome) => isCompose(o.item) && (o.result?.is_correct ?? null) === null;
 
-/** 작문의 모범 답안 — 내 문장을 고친 것이 있으면 그것, 없으면 문제의 답 */
-export const modelAnswer = (o: Pick<Outcome, 'item' | 'result'>) =>
-  o.result?.feedback?.corrected ?? o.item.model_answer ?? o.result?.correct_answer ?? null;
+/** 작문의 모범 답안 — 문제의 답. 채점이 와도 바뀌지 않는다 */
+export const modelAnswer = (o: Pick<Outcome, 'item' | 'result'>) => o.item.model_answer || o.result?.correct_answer || null;
+
+/** 내 문장을 AI가 고친 것. 고칠 것이 없으면 답을 그대로 보내므로 그때는 null */
+export const correctedAnswer = (o: Pick<Outcome, 'item' | 'result' | 'answer'>) => {
+  const fixed = o.result?.feedback?.corrected?.trim();
+  return fixed && fixed !== o.answer?.trim() && fixed !== modelAnswer(o)?.trim() ? fixed : null;
+};
 
 /** 채점 요청 번호. 문제 화면은 칸마다 새로 만들어지므로 '다시'로 또 나온 카드는 새 번호가 된다 */
 export const useRequestId = () => useState(newClientId)[0];

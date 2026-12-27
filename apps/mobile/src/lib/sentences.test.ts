@@ -103,6 +103,22 @@ test('mm is a unit, not an abbreviation; MM. is', () => {
   assert.equal(splitSentences('Voici MM. Roy et Blanc.').length, 1);
 });
 
+test('titles, months, figures, companies and era marks do not end a sentence', () => {
+  for (const x of [
+    'We climbed Mt. Fuji last summer.',
+    'Gov. Newsom signed it on Jan. 5 in public.',
+    'See Fig. 3 and Chap. 4 first.',
+    'Smith et al. Proposed a new model.',
+    'Apple Inc. Shares fell.',
+    'Vive en EE. UU. Desde 2010.',
+    'Murió en el 44 a. C. en Roma.',
+  ])
+    assert.deepEqual(splitSentences(x), [x]);
+  // 숫자 앞이 아닌 달, 소문자 mt는 약자가 아니다
+  assert.deepEqual(splitSentences('It ends in Dec. Then we rest.'), ['It ends in Dec.', 'Then we rest.']);
+  assert.deepEqual(splitSentences('I need a rep. He said no.'), ['I need a rep.', 'He said no.']);
+});
+
 test('a text wrapped in quotes as a whole is split inside', () => {
   const text = 'I froze. Then I laughed! It was fine.';
   const parts = ['I froze.', 'Then I laughed!', 'It was fine.'];
@@ -125,4 +141,9 @@ test('lines broken inside Chinese or Japanese are joined without a space', () =>
   assert.equal(back('「おはよう。」「元気？」'), '「おはよう。」「元気？」');
   assert.equal(back('오늘은\n날씨가 좋다'), '오늘은 날씨가 좋다');
   assert.equal(back('I am\nTom'), 'I am Tom');
+  // 끝이나 앞이 따옴표·말줄임표여도 안쪽 글자로 본다
+  assert.equal(back('他说：“走吧。”\n我就走了。'), '他说：“走吧。”我就走了。');
+  assert.equal(back('那个……\n我不知道。'), '那个……我不知道。');
+  assert.equal(back('我走了。\n“好。”'), '我走了。“好。”');
+  assert.equal(back('“Go on…”\n“I will.”'), '“Go on…” “I will.”');
 });

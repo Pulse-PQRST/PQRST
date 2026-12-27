@@ -81,6 +81,8 @@ export const quiz = {
     grading: 'AI 채점 중…',
     canSkip: '기다리지 않고 다음 문제로 넘어가도 돼요.\n채점 결과는 마지막에 보여 드려요.',
     modelAnswer: '모범 답안',
+    /** AI가 내 문장을 고친 것. 고칠 것이 있을 때만 */
+    corrected: '고친 문장',
     /** 이 문제가 연습시키려는 표현 */
     target: (expression: string) => `연습할 표현: ${expression}`,
   },

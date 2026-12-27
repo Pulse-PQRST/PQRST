@@ -3,7 +3,7 @@
 //   버튼 52 · 입력창 48 · 칩 32 · 리스트 행 68 · radius 4/8/12/999 · 카드 안쪽 16
 import { useFocusEffect } from 'expo-router';
 import { SymbolView, type SymbolViewProps } from 'expo-symbols';
-import { createContext, type ReactNode, useCallback, useContext, useEffect, useMemo, useRef, useState } from 'react';
+import { createContext, type ReactNode, type RefObject, useCallback, useContext, useEffect, useMemo, useRef, useState } from 'react';
 import {
   ActivityIndicator,
   Animated,
@@ -139,7 +139,17 @@ export function Icon({ name, size = 24, color }: { name: IconName; size?: number
   const c = useColors();
   // Android 아이콘은 글꼴이라 기기 글자 크기를 따라 커져서 칸 밖으로 잘린다 → 배율만큼 줄여 늘 같은 크기로
   const scale = Platform.OS === 'android' ? fontScale : 1;
-  return <SymbolView name={symbolName(ICONS[name])} size={(size * 0.8) / scale} tintColor={color ?? c.text} style={{ width: size, height: size }} />;
+  // 그림의 영어 이름("go down")이 버튼 이름에 섞여 읽히지 않게 숨긴다. 뜻은 옆 글자나 버튼 이름이 전한다
+  return (
+    <SymbolView
+      name={symbolName(ICONS[name])}
+      size={(size * 0.8) / scale}
+      tintColor={color ?? c.text}
+      style={{ width: size, height: size }}
+      accessibilityElementsHidden
+      importantForAccessibility="no"
+    />
+  );
 }
 
 /** 44×44 터치 영역 */
@@ -179,8 +189,11 @@ export function TopBar({
   onBack,
   left,
   right,
+  inModal = false,
 }: {
   title?: string;
+  /** presentation: 'modal' 화면. iOS에서는 카드가 상태바 아래에서 시작해 위 여백을 또 넣지 않는다 */
+  inModal?: boolean;
   onBack?: () => void;
   left?: BarAction;
   right?: BarAction | ReactNode;
@@ -194,13 +207,13 @@ export function TopBar({
       (right as ReactNode)
     );
   return (
-    <View style={{ paddingTop: insets.top, backgroundColor: c.bg }}>
+    <View style={{ paddingTop: inModal && Platform.OS === 'ios' ? 8 : insets.top, backgroundColor: c.bg }}>
       <OfflineBand />
       <View style={[styles.topBar, { borderBottomColor: c.divider }]}>
         <View style={styles.topSide}>
           {onBack ? <IconButton name="back" label={t.common.back} onPress={onBack} /> : left ? <BarText action={left} /> : null}
         </View>
-        <T v="item" style={styles.topTitle} numberOfLines={1}>
+        <T v="item" style={styles.topTitle} numberOfLines={1} maxFontSizeMultiplier={1.5}>
           {title}
         </T>
         <View style={[styles.topSide, { alignItems: 'flex-end' }]}>{rightNode}</View>
@@ -258,7 +271,11 @@ function KeyboardPadding({ children }: { children: ReactNode }) {
   useEffect(() => {
     if (!waiting) return;
     const done = () => setWaiting(false);
-    const names = Platform.OS === 'ios' ? (['keyboardWillShow', 'keyboardWillHide'] as const) : (['keyboardDidShow', 'keyboardDidHide'] as const);
+    // iOS: 키보드가 닫히는 중에 화면이 바뀌면(가입 직후) WillHide는 이미 지나갔다 → DidHide도 듣는다
+    const names =
+      Platform.OS === 'ios'
+        ? (['keyboardWillShow', 'keyboardWillHide', 'keyboardDidHide'] as const)
+        : (['keyboardDidShow', 'keyboardDidHide'] as const);
     const subs = names.map((n) => Keyboard.addListener(n, done));
     return () => subs.forEach((x) => x.remove());
   }, [waiting]);
@@ -633,29 +650,41 @@ export function Input({
   right,
   style,
   containerStyle,
+  inputRef,
+  nextRef,
   ...props
-}: TextInputProps & { right?: ReactNode; containerStyle?: ViewStyle }) {
+}: TextInputProps & {
+  right?: ReactNode;
+  containerStyle?: ViewStyle;
+  /** 이 칸. 앞 칸의 nextRef에 넘긴다 */
+  inputRef?: RefObject<TextInputInstance | null>;
+  /** 다음 칸. 키보드의 '다음'을 누르면 키보드를 닫지 않고 그리로 간다 */
+  nextRef?: RefObject<TextInputInstance | null>;
+}) {
   const c = useColors();
   const editable = props.editable !== false;
   // 시트 안의 autoFocus는 시트가 다 올라온 뒤(Modal onShow)로 미룸 — 올라오는 도중에 키보드가 뜨면 두 애니메이션이 제각각 겹침
   const sheetShown = useContext(SheetShownCtx);
   const deferFocus = !!props.autoFocus && sheetShown !== null;
-  const ref = useRef<TextInputInstance>(null);
+  const ownRef = useRef<TextInputInstance>(null);
+  const ref = inputRef ?? ownRef;
   useEffect(() => {
     if (deferFocus && sheetShown) ref.current?.focus();
-  }, [deferFocus, sheetShown]);
+  }, [deferFocus, sheetShown, ref]);
   return (
     <View
       style={[
         styles.input,
         { borderColor: c.line, backgroundColor: editable ? c.bg : c.fill },
-        props.multiline && { alignItems: 'flex-start', minHeight: 96 },
+        // 입력 칸이 상자를 다 채워야 아래쪽 빈 곳을 눌러도 커서가 잡힌다
+        props.multiline && { alignItems: 'stretch', minHeight: 96 },
         containerStyle,
       ]}
     >
       <TextInput
         ref={ref}
         placeholderTextColor={c.hint}
+        {...(nextRef && { returnKeyType: 'next', submitBehavior: 'submit', onSubmitEditing: () => nextRef.current?.focus() })}
         {...props}
         autoFocus={deferFocus ? false : props.autoFocus}
         style={[
@@ -807,13 +836,16 @@ export function Dialog({ visible, onClose, children }: { visible: boolean; onClo
   );
 }
 
-/** 팝업의 어두운 바탕 + 가운데 상자 */
+/** 팝업의 어두운 바탕 + 가운데 상자. 글자를 아주 크게 쓰면 화면보다 길어질 수 있어 그때는 스크롤된다 */
 export function DialogBox({ children }: { children: ReactNode }) {
   const c = useColors();
+  const insets = useSafeAreaInsets();
   return (
-    <View style={[styles.dialogDim, { backgroundColor: c.dim }]}>
+    <View style={[styles.dialogDim, { backgroundColor: c.dim, paddingTop: insets.top + 20, paddingBottom: insets.bottom + 20 }]}>
       <View style={[styles.dialog, { backgroundColor: c.sheet }]}>
-        <SheetCtx.Provider value>{children}</SheetCtx.Provider>
+        <ScrollView style={{ flexGrow: 0 }} contentContainerStyle={styles.dialogBody} bounces={false} keyboardShouldPersistTaps="handled">
+          <SheetCtx.Provider value>{children}</SheetCtx.Provider>
+        </ScrollView>
       </View>
     </View>
   );
@@ -906,6 +938,11 @@ export function useToast() {
   return useContext(ToastCtx);
 }
 
+/** Page를 쓰지 않는 탭 화면(저장 목록·설정)에서 토스트가 탭 막대를 덮지 않게 */
+export function useTabToastInset() {
+  useToastInset({ base: useSafeAreaInsets().bottom + TAB_BAR_HEIGHT, overKeyboard: 0 });
+}
+
 let insetOwnerSeq = 0;
 /** 포커스된 동안만 이 화면의 아래 높이를 토스트에 알림 (Page가 씀) */
 function useToastInset(inset: ToastInset) {
@@ -985,7 +1022,14 @@ export function EmptyState({
   const size = compact ? 40 : 72;
   return (
     <View style={[styles.empty, compact ? { paddingVertical: 16 } : { paddingVertical: 64 }]} accessible accessibilityLabel={[title, caption].filter(Boolean).join('. ')}>
-      <SymbolView name={symbolName(symbol)} size={size} tintColor={c.ghost} style={{ width: size, height: size }} />
+      <SymbolView
+        name={symbolName(symbol)}
+        size={size}
+        tintColor={c.ghost}
+        style={{ width: size, height: size }}
+        accessibilityElementsHidden
+        importantForAccessibility="no"
+      />
       <T v={compact ? 'text' : 'item'} style={{ color: c.sub, textAlign: 'center' }}>
         {title}
       </T>
@@ -1097,7 +1141,8 @@ const styles = StyleSheet.create({
   sheetBody: { paddingHorizontal: 20, gap: 16 },
   sheetUnder: { position: 'absolute', left: 0, right: 0, top: '100%', height: 600 },
   dialogDim: { flex: 1, alignItems: 'center', justifyContent: 'center', padding: 20 },
-  dialog: { width: '100%', maxWidth: 340, borderRadius: 12, padding: 20, gap: 12 },
+  dialog: { width: '100%', maxWidth: 340, maxHeight: '100%', borderRadius: 12, overflow: 'hidden' },
+  dialogBody: { padding: 20, gap: 12 },
   toastWrap: { position: 'absolute', left: 20, right: 20, zIndex: 1000, elevation: 10 },
   toast: { minHeight: 49, borderRadius: 12, flexDirection: 'row', alignItems: 'center', gap: 8, paddingHorizontal: 16 },
   toastDot: { width: 8, height: 8, borderRadius: 4 },

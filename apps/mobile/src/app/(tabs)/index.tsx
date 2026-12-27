@@ -32,6 +32,7 @@ import { useInbox } from '@/lib/inbox';
 import { fetchRecent, type LibraryExpression, meaningsLine, RECENT_LIMIT } from '@/lib/library';
 import { dueLabel, localDate } from '@/lib/dates';
 import { useLevelNotice } from '@/lib/level-notice';
+import { resyncNotifications } from '@/lib/notifications';
 import { useProfile } from '@/lib/profile';
 import { languageOf, learningLangs } from '@/lib/languages';
 import { fetchTodayStatus, subscribeGraded, type TodayStatus } from '@/lib/quiz';
@@ -81,7 +82,10 @@ export default function Home() {
     const now = captures.filter((x) => inboxState(x) === 'analyzing').map((x) => x.id);
     const finished = analyzing.current.some((id) => !now.includes(id));
     analyzing.current = now;
-    if (finished) load();
+    if (finished) {
+      load();
+      resyncNotifications(); // 자동 저장으로 첫 표현이 생겼을 수 있다
+    }
   }, [captures, load]);
 
   // 온보딩을 마치고 탭으로 바뀐 직후엔 홈이 포커스 이벤트를 못 받음 → 마운트 때 아직 안 불렀으면 한 번 더
@@ -109,6 +113,7 @@ export default function Home() {
   }, []);
 
   const studiedToday = profile.last_study_date === localDate();
+  const streak = currentStreak(profile.streak_days, profile.last_study_date, localDate());
   const card = quizCard(quiz, failed.quiz, recent && recent.length);
   // 고를 표현이 남은 지금 언어 캡처 (분석 실패·자동 저장 확인은 빼고 '고르기'만) — 오늘 퀴즈도 지금 언어만이라
   const toPick = captures.filter((x) => x.lang === profile.target_lang && inboxState(x) === 'pending').length;
@@ -152,8 +157,8 @@ export default function Home() {
       <View style={{ gap: 16 }}>
         <Card tone="fill" style={styles.streak}>
           <View style={{ flex: 1, gap: 4 }}>
-            <T v="title">{t.home.streakDays(currentStreak(profile.streak_days, profile.last_study_date, localDate()))}</T>
-            <T v="sub">{studiedToday ? t.home.studiedToday : t.home.keepGoing}</T>
+            <T v="title">{t.home.streakDays(streak)}</T>
+            <T v="sub">{studiedToday ? t.home.studiedToday : streak ? t.home.keepGoing : t.home.startStreak}</T>
           </View>
         </Card>
 
@@ -235,12 +240,15 @@ export default function Home() {
                   setLangSheet(false);
                   if (code !== profile.target_lang) {
                     latest.current++; // 앞서 부른 응답이 새 언어 아래에 채워지지 않게
+                    const before = { recent, quiz };
                     setRecent(null);
                     setQuiz(null);
                     const err = await update({ target_lang: code });
-                    // 바꾸지 못했으면 비운 자리를 지금 언어로 다시 채운다
+                    // 바꾸지 못했으면 보던 것을 되돌리고 새로 부른다 (연결이 없으면 되돌린 것이 남는다)
                     if (err) {
                       toast.show(err, 'error');
+                      setRecent(before.recent);
+                      setQuiz(before.quiz);
                       load();
                     }
                   }

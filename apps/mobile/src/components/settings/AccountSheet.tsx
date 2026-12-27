@@ -15,11 +15,15 @@ export function AccountSheet({ visible, onClose, title }: { visible: boolean; on
   const { user } = useSession();
   const [linking, setLinking] = useState(false);
   const [removing, setRemoving] = useState(false);
+  const [leaving, setLeaving] = useState(false);
   const [removeError, setRemoveError] = useState(false);
   useOnOpen(visible, () => setRemoveError(false));
 
   const signOut = async () => {
-    if (await ask(t.settings.account.logoutTitle, t.settings.account.logoutBody, t.settings.account.logout)) await logout();
+    if (!(await ask(t.settings.account.logoutTitle, t.settings.account.logoutBody, t.settings.account.logout))) return;
+    // 연결이 느리면 몇 초 걸린다. 끝나면 루트가 첫 화면으로 바꾼다
+    setLeaving(true);
+    await logout().finally(() => setLeaving(false));
   };
 
   const removeAccount = async () => {
@@ -35,7 +39,7 @@ export function AccountSheet({ visible, onClose, title }: { visible: boolean; on
   };
 
   return (
-    <Sheet visible={visible} onClose={() => !removing && onClose()} title={title}>
+    <Sheet visible={visible} onClose={() => !removing && !leaving && onClose()} title={title}>
       {user.is_anonymous ? (
         <>
           <T v="text">{t.settings.account.anonymousInfo}</T>
@@ -53,13 +57,13 @@ export function AccountSheet({ visible, onClose, title }: { visible: boolean; on
         <>
           <T v="text">{t.settings.account.backedUp(user.email ?? '')}</T>
           <T v="caption">{t.settings.account.restoreHint}</T>
-          <Button title={t.settings.account.logout} kind="secondary" disabled={removing} onPress={signOut} />
-          <Button title={t.common.close} kind="ghost" disabled={removing} onPress={onClose} />
+          <Button title={t.settings.account.logout} kind="secondary" loading={leaving} disabled={removing} onPress={signOut} />
+          <Button title={t.common.close} kind="ghost" disabled={removing || leaving} onPress={onClose} />
         </>
       )}
       <T v="caption">{t.settings.account.userId(user.id.slice(0, 8))}</T>
       {removeError && <ErrorText>{t.settings.account.removeFailed}</ErrorText>}
-      <Button title={t.settings.account.remove} kind="danger" loading={removing} disabled={linking} onPress={removeAccount} />
+      <Button title={t.settings.account.remove} kind="danger" loading={removing} disabled={linking || leaving} onPress={removeAccount} />
     </Sheet>
   );
 }

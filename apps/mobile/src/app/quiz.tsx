@@ -19,7 +19,7 @@ import { useSettled } from '@/lib/use-settled';
 export default function Quiz() {
   const c = useColors();
   const params = useLocalSearchParams<{ mode?: string; from?: string }>();
-  const { phase, mode, locked, setLocked, next, again, hasAnswers, abandon } = useQuizSet({
+  const { phase, mode, locked, setLocked, next, again, retry, hasAnswers, abandon } = useQuizSet({
     mode: params.mode === 'extra' ? 'extra' : 'today',
     orExtra: params.from === 'notification',
   });
@@ -84,7 +84,7 @@ export default function Quiz() {
           {phase.kind === 'error' && (
             <>
               <ErrorText>{phase.message}</ErrorText>
-              <Button title={t.common.retry} kind="secondary" onPress={() => again(mode)} />
+              <Button title={t.common.retry} kind="secondary" onPress={retry} />
             </>
           )}
           {phase.kind === 'empty' &&

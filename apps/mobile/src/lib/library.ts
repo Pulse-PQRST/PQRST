@@ -2,7 +2,7 @@
 //   9-1 오른쪽 '내일·3일 후' = 뜻 카드 중 가장 빠른 다음 복습(cards.due)
 import { t } from '@/i18n';
 
-import { shownDue } from './dates';
+import { localDate, shownDue, type TodayLog } from './dates';
 import { genderLabel, type Grammar } from './grammar';
 import { SenseExistsError } from './sense-save';
 import { supabase } from './supabase';
@@ -12,7 +12,8 @@ import { fold } from './text-match';
 interface CardRow {
   due: string;
   reps: number;
-  last_review: string | null;
+  /** 오늘 채점한 것만 (TODAY_LOGS로 거른다) */
+  review_logs: TodayLog[];
 }
 
 interface SenseRow {
@@ -56,7 +57,10 @@ function cardsOf(s: SenseRow) {
 // contexts는 senses 아래에서 가져온다 — contexts에는 expression_id가 없고 뜻을 거쳐 찾음
 //   앱에서 표현 단위로 펼침. 이 select는 supabase/scripts/smoke-capture.sh의 '앱 select' 단계가 그대로 읽어 호출한다
 export const LIST_COLUMNS =
-  'id, text, base_form, created_at, updated_at, senses(id, meaning, grammar, reading, pos, deleted_at, cards(due, reps, last_review), contexts(id, capture_id, sentence, saved_at)), expression_tags(tags(id, key, name))';
+  'id, text, base_form, created_at, updated_at, senses(id, meaning, grammar, reading, pos, deleted_at, cards(due, reps, review_logs(rating, judged_by, quiz_sessions!inner(mode))), contexts(id, capture_id, sentence, saved_at)), expression_tags(tags(id, key, name))';
+
+/** 카드 아래 채점 기록을 오늘 것만 남기는 필터의 칸 (값은 localDate()) */
+const TODAY_LOGS = 'senses.cards.review_logs.quiz_sessions.local_date';
 
 /** 뜻별 문맥을 표현 단위로 — 최근 저장이 먼저. 지운 뜻의 문맥도 'N번 저장함'에 들어간다 */
 function flattenContexts<C extends { saved_at: string }>(senses: { contexts: C[] | null }[]): C[] {
@@ -74,7 +78,7 @@ function toLibrary(rows: unknown[]): LibraryExpression[] {
     expression_tags: { tags: Tag }[];
   })[]).map(({ expression_tags, ...e }) => {
     const senses = e.senses.filter((s) => !s.deleted_at);
-    const dues = senses.flatMap((s) => cardsOf(s).map((c) => shownDue(c.due, c.last_review))).sort();
+    const dues = senses.flatMap((s) => cardsOf(s).map((c) => shownDue(c.due, c.review_logs))).sort();
     return {
       ...e,
       tags: tagsOf(expression_tags),
@@ -89,6 +93,7 @@ export async function fetchLibrary(lang: string): Promise<LibraryExpression[]> {
   const { data, error } = await supabase
     .from('expressions')
     .select(LIST_COLUMNS)
+    .eq(TODAY_LOGS, localDate())
     .eq('lang', lang)
     .is('deleted_at', null)
     .order('created_at', { ascending: false })
@@ -104,6 +109,7 @@ export async function fetchRecent(lang: string, limit = RECENT_LIMIT): Promise<L
   const { data, error } = await supabase
     .from('expressions')
     .select(LIST_COLUMNS)
+    .eq(TODAY_LOGS, localDate())
     .eq('lang', lang)
     .is('deleted_at', null)
     .order('updated_at', { ascending: false })
@@ -213,13 +219,14 @@ export interface ExpressionDetail {
 // 목록과 같은 이유로 contexts는 senses 아래에서
 export const DETAIL_COLUMNS =
   'id, text, base_form, kind, lang, created_at, ' +
-  'senses(id, meaning, grammar, reading, tip, pos, cefr_level, created_by, created_at, deleted_at, cards(due, reps, last_review), ' +
+  'senses(id, meaning, grammar, reading, tip, pos, cefr_level, created_by, created_at, deleted_at, cards(due, reps, review_logs(rating, judged_by, quiz_sessions!inner(mode))), ' +
   'contexts(id, sense_id, capture_id, sentence, translation, is_truncated, source, source_app, saved_at)), expression_tags(tags(id, key, name))';
 
 export async function fetchExpression(id: string): Promise<ExpressionDetail | null> {
   const { data, error } = await supabase
     .from('expressions')
     .select(DETAIL_COLUMNS)
+    .eq(TODAY_LOGS, localDate())
     .eq('id', id)
     .maybeSingle();
   if (error) throw error;
@@ -251,7 +258,7 @@ export async function fetchExpression(id: string): Promise<ExpressionDetail | nu
           pos: s.pos,
           cefr_level: s.cefr_level,
           created_by: s.created_by,
-          due: card ? shownDue(card.due, card.last_review) : null,
+          due: card ? shownDue(card.due, card.review_logs) : null,
           reps: card?.reps ?? 0,
         };
       }),

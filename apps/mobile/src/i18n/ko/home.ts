@@ -9,6 +9,8 @@ export const home = {
   streakDays: (n: number) => `연속 ${n}일`,
   studiedToday: '오늘 학습 완료!',
   keepGoing: '오늘도 이어가요',
+  /** 이어 온 날이 없을 때 (0일) */
+  startStreak: '오늘부터 시작해요',
 
   /** 오늘의 학습 카드 */
   quiz: {

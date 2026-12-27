@@ -6,7 +6,7 @@ import { router, useFocusEffect, useLocalSearchParams } from 'expo-router';
 import { useCallback, useState } from 'react';
 import { Pressable, View } from 'react-native';
 
-import { AccordionHeader, AddRow, Card, ErrorText, Field, IconButton, Input, Loading, Page, T, TopBar, useColors } from '@/components/ui';
+import { AccordionHeader, AddRow, Button, Card, ErrorText, Field, IconButton, Input, Loading, Page, T, TopBar, useColors } from '@/components/ui';
 import { t } from '@/i18n';
 import {
   addSense,
@@ -138,6 +138,7 @@ export default function EditExpression() {
 
   const top = (
     <TopBar
+      inModal
       title={t.common.edit}
       left={{ label: t.common.cancel, onPress: cancel, disabled: saving }}
       right={{ label: saving ? t.expression.edit.saving : t.common.save, bold: true, onPress: save, disabled: saving || invalid || !dirty }}
@@ -148,7 +149,14 @@ export default function EditExpression() {
   if (!data)
     return (
       <Page top={top}>
-        {error ? <ErrorText>{error}</ErrorText> : <T v="sub">{t.errors.notFound}</T>}
+        {error ? (
+          <>
+            <ErrorText>{error}</ErrorText>
+            <Button title={t.common.retry} kind="secondary" onPress={load} />
+          </>
+        ) : (
+          <T v="sub">{t.errors.notFound}</T>
+        )}
       </Page>
     );
 
@@ -189,6 +197,7 @@ export default function EditExpression() {
               <View style={{ gap: 16, paddingBottom: 16 }}>
                 <Field label={t.expression.meaning}>
                   <Input value={now.meaning} onChangeText={(meaning) => edit(s.id, { meaning })} maxLength={200} />
+                  {!now.meaning.trim() && <ErrorText>{t.expression.edit.meaningRequired}</ErrorText>}
                 </Field>
                 <Field label={t.expression.edit.tipLabel}>
                   <Input

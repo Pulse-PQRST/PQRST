@@ -73,6 +73,8 @@ export function inQuiet(hhmm: string, quiet: [string, string] | null): boolean {
 
 /** 알림 가능 구간 (분) — 방해 금지 끝 ~ 21:00, 방해 금지가 그 사이에 시작하면 그 시각까지 */
 export function notifyWindow(quiet: [string, string]): { start: number; end: number } {
+  // 시작과 끝이 같으면 막는 시간이 없다(inQuiet). 그래도 밤에는 보내지 않게 기본 구간을 쓴다
+  if (toMin(quiet[0]) === toMin(quiet[1])) return notifyWindow(DEFAULT_QUIET);
   const start = toMin(quiet[1]);
   let end = toMin(WINDOW_END);
   const qs = toMin(quiet[0]);

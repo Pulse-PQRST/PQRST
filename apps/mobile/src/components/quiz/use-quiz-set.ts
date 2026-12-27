@@ -5,6 +5,7 @@ import { AppState } from 'react-native';
 import { useQuizOpen } from '@/lib/app-opened';
 import { localDate } from '@/lib/dates';
 import { errorMessage } from '@/lib/errors';
+import { setSolving } from '@/lib/notifications';
 import { useProfile } from '@/lib/profile';
 import { completeSession, fetchExtraQuiz, fetchReps, fetchTodayQuiz, type SessionSummary, startSession, subscribeGraded } from '@/lib/quiz';
 import { isStaleSession } from '@/lib/streak';
@@ -24,14 +25,14 @@ type Phase =
 
 type Prepared =
   | { kind: 'running'; mode: Mode; set: QuizSet }
-  | { kind: 'empty' }
+  | { kind: 'empty'; mode: Mode }
   | { kind: 'error'; message: string };
 
 /** orExtra: 알림으로 왔을 때. 오늘 목표를 다 채웠으면 추가 학습을 연다 */
 async function prepare(size: number, mode: Mode, orExtra = false): Promise<Prepared> {
   try {
     const items = await (mode === 'extra' ? fetchExtraQuiz(size) : fetchTodayQuiz(size));
-    if (!items.length) return orExtra && mode === 'today' ? prepare(size, 'extra') : { kind: 'empty' };
+    if (!items.length) return orExtra && mode === 'today' ? prepare(size, 'extra') : { kind: 'empty', mode };
     const [sessionId, reps] = await Promise.all([
       startSession(mode),
       fetchReps(items.map((i) => i.card_id)).catch(() => ({})),
@@ -52,12 +53,15 @@ export function useQuizSet(first: { mode: Mode; orExtra: boolean }) {
   /** 이미 넘어간 칸. 같은 문제에서 두 번 넘어가지 않게 */
   const passed = useRef(-1);
   const startedAt = useRef(new Date());
+  /** 마지막에 부른 것. 실패하면 그대로 다시 부른다 */
+  const asked = useRef(first);
   const set = phase.kind === 'running' ? phase.set : null;
 
   const apply = useCallback((p: Prepared) => {
-    if (p.kind !== 'running') return setPhase(p);
+    if (p.kind === 'error') return setPhase(p);
+    setMode(p.mode); // 오늘 것이 비어 추가 학습으로 넘어갔을 수 있다
+    if (p.kind === 'empty') return setPhase(p);
     startedAt.current = new Date();
-    setMode(p.mode);
     setPhase({ kind: 'running', set: p.set });
   }, []);
 
@@ -68,6 +72,7 @@ export function useQuizSet(first: { mode: Mode; orExtra: boolean }) {
   }, [initial, apply]);
 
   const again = (next: Mode, orExtra = false) => {
+    asked.current = { mode: next, orExtra };
     outcomes.current = [];
     passed.current = -1;
     setLocked(false);
@@ -76,7 +81,8 @@ export function useQuizSet(first: { mode: Mode; orExtra: boolean }) {
     prepare(profile.quiz_size, next, orExtra).then(apply);
   };
 
-  useReconnected(() => phase.kind === 'error' && again(mode));
+  const retry = () => again(asked.current.mode, asked.current.orExtra);
+  useReconnected(() => phase.kind === 'error' && retry());
   // 알림을 누르면: 끝난 화면에서는 오늘 덱을 새로 받는다. 저장하지 못한 결과는 그대로 둔다
   const over = phase.kind === 'empty' || phase.kind === 'error' || (phase.kind === 'done' && !phase.saveAgain);
   useQuizOpen(() => {
@@ -85,6 +91,10 @@ export function useQuizSet(first: { mode: Mode; orExtra: boolean }) {
 
   // 퀴즈를 켜 둔 채 이틀 넘게 지나 돌아오면 남은 문제는 오늘 기록으로 잇는다. 어제 것은 어제 기록으로 둔다
   const solving = !!set;
+  useEffect(() => {
+    setSolving(solving);
+    return () => setSolving(false);
+  }, [solving]);
   useEffect(() => {
     if (!solving) return;
     const sub = AppState.addEventListener('change', (s) => {
@@ -142,6 +152,7 @@ export function useQuizSet(first: { mode: Mode; orExtra: boolean }) {
     setLocked,
     next,
     again,
+    retry,
     hasAnswers: () => outcomes.current.length > 0,
     /** 끝내지 않고 나갈 때. 여기까지 푼 것으로 목표를 채웠을 수 있어, 채점 중인 작문까지 끝나면 연속학습과 알림을 맞춘다 */
     abandon: () => {

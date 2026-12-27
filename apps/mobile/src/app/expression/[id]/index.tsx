@@ -61,7 +61,14 @@ export default function ExpressionScreen() {
   if (!data)
     return (
       <Page top={top}>
-        {error ? <ErrorText>{error}</ErrorText> : <T v="sub">{t.errors.notFound}</T>}
+        {error ? (
+          <>
+            <ErrorText>{error}</ErrorText>
+            <Button title={t.common.retry} kind="secondary" onPress={load} />
+          </>
+        ) : (
+          <T v="sub">{t.errors.notFound}</T>
+        )}
       </Page>
     );
 
@@ -174,10 +181,13 @@ function SenseBlock({
               accessibilityHint={full ? t.expression.detail.hideContext : t.expression.detail.showContext}
               style={{ gap: 2, paddingTop: i ? 8 : 0 }}
             >
-              <T v="sub" style={{ color: c.text }} numberOfLines={full ? undefined : 1}>
-                {x.sentence ? <Marked sentence={x.sentence} expressions={[expression]} /> : t.common.noContext}
-                {full ? '' : ' ›'}
-              </T>
+              <View style={styles.sentenceRow}>
+                <T v="sub" style={{ color: c.text, flexShrink: 1 }} numberOfLines={full ? undefined : 1}>
+                  {x.sentence ? <Marked sentence={x.sentence} expressions={[expression]} /> : t.common.noContext}
+                </T>
+                {/* 문장이 길어 '…'로 줄어도 화살표는 남게 따로 둔다 */}
+                {!full && <T v="sub">›</T>}
+              </View>
               {full && x.translation && <T v="caption">{x.translation}</T>}
               <T v="tiny">
                 {sourceLabel(x)} · {shortDate(x.saved_at)}
@@ -217,6 +227,7 @@ const styles = StyleSheet.create({
   word: { fontSize: 28, fontWeight: '700', lineHeight: 34 },
   tags: { flexDirection: 'row', flexWrap: 'wrap', gap: 8 },
   context: { borderRadius: 8, paddingHorizontal: 10, paddingVertical: 8 },
+  sentenceRow: { flexDirection: 'row', gap: 4 },
   stats: { flexDirection: 'row', paddingVertical: 12, paddingHorizontal: 8 },
   statValue: { fontSize: 22, fontWeight: '700', lineHeight: 26 },
 });

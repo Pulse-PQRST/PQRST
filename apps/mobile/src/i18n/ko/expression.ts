@@ -37,7 +37,9 @@ export const expression = {
     posGender: '품사 · 성',
     pos: '품사',
     /** 뜻 아코디언 제목 — 뜻 1 · meaning */
-    senseTitle: (n: number, meaning: string) => `뜻 ${n} · ${meaning}`,
+    senseTitle: (n: number, meaning: string) => `뜻 ${n}${meaning.trim() ? ` · ${meaning}` : ''}`,
+    /** 뜻을 비우면 저장할 수 없다 */
+    meaningRequired: '뜻을 적어 주세요',
     tipLabel: '팁 (선택)',
     tipPlaceholder: '자주 쓰이는 형태 등',
     exampleSource: '예문 · 출처',

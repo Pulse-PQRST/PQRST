@@ -1,32 +1,34 @@
-// 5-4 직접 입력 — 숨긴 쉬운 단어에서 먼저 찾고, 없으면 /define이 뜻을 채운다(고칠 수 있음). 실패하면 뜻을 직접 적는다
+// 5-4 직접 입력 — 이미 있는 후보(숨긴 쉬운 단어도)에서 먼저 찾고, 없으면 /define이 뜻을 채운다(고칠 수 있음). 실패하면 뜻을 직접 적는다
 import { useRef, useState } from 'react';
 
 import { Button, Input, Sheet, T } from '@/components/ui';
 import { t } from '@/i18n';
 import { defineExpression, type SenseDetails } from '@/lib/review';
+import { fold } from '@/lib/text-match';
 
 import { type Draft, manualDraft } from './model';
 
-/** 5-4 직접 입력 — 숨긴 표현에서 먼저 찾고, 없으면 /define이 뜻을 채움(고칠 수 있음). 실패하면 뜻을 직접 적는다 */
+/** 5-4 직접 입력 — 이미 있는 후보에서 먼저 찾고, 없으면 /define이 뜻을 채움(고칠 수 있음). 실패하면 뜻을 직접 적는다 */
 export function ManualSheet({
   visible,
   onClose,
-  hidden,
+  drafts,
   sentenceOf,
   source,
   lang,
-  onReveal,
+  onPick,
   onAdd,
 }: {
   visible: boolean;
   onClose: () => void;
-  hidden: Draft[];
+  /** 이미 있는 후보. 같은 표현을 적으면 새로 만들지 않고 그것을 고른다 */
+  drafts: Draft[];
   /** 원문에서 그 표현이 나온 문장. 문맥으로 저장된다 */
   sentenceOf: (expr: string) => string | null;
   /** 원문 전체 */
   source: string | null;
   lang: string;
-  onReveal: (key: string) => void;
+  onPick: (key: string) => void;
   onAdd: (draft: Draft) => void;
 }) {
   const [expr, setExpr] = useState('');
@@ -49,10 +51,10 @@ export function ManualSheet({
     const q = expr.trim();
     if (!q || phase === 'defining') return;
     if (phase === 'input') {
-      const lq = q.toLowerCase();
-      const hit = hidden.find((d) => d.expression.toLowerCase() === lq || (d.baseForm ?? '').toLowerCase() === lq);
+      const lq = fold(q);
+      const hit = drafts.find((d) => fold(d.expression) === lq || fold(d.baseForm ?? '') === lq);
       if (hit) {
-        onReveal(hit.key);
+        onPick(hit.key);
         return reset();
       }
       setPhase('defining');
