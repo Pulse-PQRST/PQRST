@@ -12,18 +12,19 @@ import { ActivityIndicator, Keyboard, Pressable, ScrollView, StyleSheet, Text, T
 
 import {
   captureErrorMessage,
-  charCount,
   newClientId,
   sendCaptureImage,
   sendCaptureText,
-  TEXT_MAX_CHARS,
   type CaptureResult,
 } from '../../src/lib/capture-client';
 
 import { type Colors, DARK, LIGHT } from '../../src/components/palette';
 import { t } from '../../src/i18n';
-import { joinSentences, needsSelection, splitSentences, stripSharedUrls } from '../../src/lib/sentences';
+import { stripSharedUrls } from '../../src/lib/sentences';
 import { queueEvent, readToken } from '../../src/lib/share-store';
+import { planShareText, selectionProps } from '../../src/lib/share-text';
+import { charCount, TEXT_MAX_CHARS } from '../../src/lib/text-limit';
+import { useSentencePick } from '../../src/lib/use-sentence-pick';
 
 type Phase =
   | { kind: 'select' }
@@ -94,15 +95,11 @@ export default function ShareSheet(props: ShareProps) {
   const [shared] = useState(() => {
     const d = readShared(props);
     const image = sharedImage(d);
-    const initial = image ? '' : initialText(d);
-    const over = charCount(initial) > TEXT_MAX_CHARS;
-    const select = !!initial && needsSelection(initial, TEXT_MAX_CHARS);
-    return { data: d, image, text: initial, over, select, sentences: select ? splitSentences(initial) : [] };
+    return { data: d, image, ...planShareText(image ? '' : initialText(d)) };
   });
   const clientId = useRef(newClientId());
   const [text, setText] = useState('');
-  // 1-3: 기본 선택은 300자 이하면 전체, 넘으면 없음
-  const [picked, setPicked] = useState<boolean[]>(() => shared.sentences.map(() => !shared.over));
+  const pick = useSentencePick(shared);
   const [fromSelect, setFromSelect] = useState(false);
   const [phase, setPhase] = useState<Phase>(() => {
     if (shared.image) return { kind: 'sending' };
@@ -110,14 +107,6 @@ export default function ShareSheet(props: ShareProps) {
     if (shared.select) return { kind: 'select' };
     return { kind: 'sending' };
   });
-  const pickedText = joinSentences(shared.sentences.filter((_, i) => picked[i]));
-  const selectionEvent = (chars: number, edited: boolean) =>
-    queueEvent('share_selection', {
-      sentences_total: shared.sentences.length,
-      sentences_selected: picked.filter(Boolean).length,
-      chars,
-      edited,
-    });
 
   const finish = (result: CaptureResult, kind: 'text' | 'image', resend: () => void) => {
     if (result.ok) {
@@ -148,7 +137,7 @@ export default function ShareSheet(props: ShareProps) {
   };
 
   const sendText = (value: string, opts: { selection?: 'picked' | 'edited' } = {}) => {
-    if (opts.selection) selectionEvent(charCount(value), opts.selection === 'edited');
+    if (opts.selection) queueEvent('share_selection', selectionProps(pick.picked, charCount(value), opts.selection === 'edited'));
     send('text', value);
   };
 
@@ -174,8 +163,6 @@ export default function ShareSheet(props: ShareProps) {
 
   const count = charCount(text);
   const over = count > TEXT_MAX_CHARS;
-  const pickedCount = charCount(pickedText);
-  const pickedOver = pickedCount > TEXT_MAX_CHARS;
 
   return (
     <View style={styles.backdrop}>
@@ -200,12 +187,12 @@ export default function ShareSheet(props: ShareProps) {
               {shared.sentences.map((sentence, i) => (
                 <Pressable
                   key={i}
-                  onPress={() => setPicked((p) => p.map((x, k) => (k === i ? !x : x)))}
+                  onPress={() => pick.toggle(i)}
                   accessibilityRole="checkbox"
-                  accessibilityState={{ checked: picked[i] }}
+                  accessibilityState={{ checked: pick.picked[i] }}
                   style={[
                     styles.block,
-                    { borderColor: picked[i] ? c.inverse : c.border, borderWidth: picked[i] ? 2 : 1 },
+                    { borderColor: pick.picked[i] ? c.inverse : c.border, borderWidth: pick.picked[i] ? 2 : 1 },
                   ]}
                 >
                   {/* 고른 문장에는 밑줄 (밑줄 = 내가 고른 것) */}
@@ -213,7 +200,7 @@ export default function ShareSheet(props: ShareProps) {
                     maxFontSizeMultiplier={1.3}
                     style={[
                       styles.blockText,
-                      picked[i] ? { color: c.text, textDecorationLine: 'underline', textDecorationColor: c.pen } : { color: c.sub },
+                      pick.picked[i] ? { color: c.text, textDecorationLine: 'underline', textDecorationColor: c.pen } : { color: c.sub },
                     ]}
                   >
                     {sentence}
@@ -221,10 +208,10 @@ export default function ShareSheet(props: ShareProps) {
                   <View
                     style={[
                       styles.check,
-                      { borderColor: picked[i] ? c.inverse : c.hint, backgroundColor: picked[i] ? c.inverse : 'transparent' },
+                      { borderColor: pick.picked[i] ? c.inverse : c.hint, backgroundColor: pick.picked[i] ? c.inverse : 'transparent' },
                     ]}
                   >
-                    {picked[i] && (
+                    {pick.picked[i] && (
                       <Text maxFontSizeMultiplier={1.3} style={{ color: c.inverseText, fontSize: 12, fontWeight: '700' }}>
                         ✓
                       </Text>
@@ -238,17 +225,17 @@ export default function ShareSheet(props: ShareProps) {
                 {t.share.pickTitle}
               </Text>
               <Text maxFontSizeMultiplier={1.3} style={[styles.counter, { color: c.text }]} accessibilityLiveRegion="polite">
-                {t.share.ios.picked(pickedCount, TEXT_MAX_CHARS)}
+                {t.share.ios.picked(pick.count, TEXT_MAX_CHARS)}
               </Text>
             </View>
             <SendButton
               c={c}
-              disabled={pickedOver || pickedCount === 0}
-              onPress={() => sendText(pickedText, { selection: 'picked' })}
+              disabled={pick.over || pick.count === 0}
+              onPress={() => sendText(pick.text, { selection: 'picked' })}
             />
             <Pressable
               onPress={() => {
-                setText(pickedText || shared.text);
+                setText(pick.text || shared.text);
                 setFromSelect(true);
                 setPhase({ kind: 'edit', reason: 'over_limit' });
               }}

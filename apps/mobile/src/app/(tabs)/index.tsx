@@ -2,49 +2,37 @@
 //   · 앱에서 바로 저장(입력창 + 사진) · 최근 저장
 //   입력창: Figma는 F4 '궁금한 표현 바로 물어보기'지만 F4는 범위 밖이라 같은 자리에서 '앱 안에서 추가'(/capture)
 //   학습 시작: 검토할 표현이 남았으면 먼저 안내(설정 '학습 전 검토 안내', 기본 켬). 오늘 몇 문제 풀었으면 '이어서 학습', 남은 문제가 없으면 '추가 학습하기'
-import { Image } from 'expo-image';
-import * as ImagePicker from 'expo-image-picker';
 import { router, useFocusEffect } from 'expo-router';
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { ActivityIndicator, AppState, Pressable, StyleSheet, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
+import { QuickAdd } from '@/components/home/QuickAdd';
+import { QuizCard } from '@/components/home/QuizCard';
+import { SaveGuide } from '@/components/SaveGuide';
 import {
   Button,
   Card,
   EmptyState,
-  ErrorText,
   Icon,
-  IconButton,
-  Input,
   ListItem,
   Logo,
   OfflineBand,
   Page,
   Radio,
   Sheet,
-  Skeleton,
   T,
   useColors,
   useToast,
 } from '@/components/ui';
 import { t } from '@/i18n';
-import { appAuth } from '@/lib/app-auth';
-import {
-  captureErrorMessage,
-  charCount,
-  newClientId,
-  sendCaptureImage,
-  sendCaptureText,
-  TEXT_MAX_CHARS,
-} from '@/lib/capture-client';
 import { useDeckNotice } from '@/lib/deck-notice';
+import { quizCard } from '@/lib/home-card';
 import { useInbox } from '@/lib/inbox';
 import { dueLabel, fetchRecent, type LibraryExpression, meaningsLine, RECENT_LIMIT } from '@/lib/library';
 import { useLevelNotice } from '@/lib/level-notice';
 import { languageOf, learningLangs, useProfile } from '@/lib/profile';
 import { fetchTodayStatus, localDate, subscribeGraded, type TodayStatus } from '@/lib/quiz';
-import { SaveGuide } from '@/components/SaveGuide';
 import { ask } from '@/lib/ask';
 import { inboxState } from '@/lib/review';
 import { currentStreak } from '@/lib/streak';
@@ -119,8 +107,7 @@ export default function Home() {
   }, []);
 
   const studiedToday = profile.last_study_date === localDate();
-  // 이 언어에 저장한 표현이 하나도 없음 — '오늘은 쉬어요' 대신 저장부터 안내
-  const firstTime = recent !== null && recent.length === 0;
+  const card = quizCard(quiz, failed.quiz, recent && recent.length);
   // 고를 표현이 남은 지금 언어 캡처 (분석 실패·자동 저장 확인은 빼고 '고르기'만) — 오늘 퀴즈도 지금 언어만이라
   const toPick = captures.filter((x) => x.lang === profile.target_lang && inboxState(x) === 'pending').length;
 
@@ -167,75 +154,14 @@ export default function Home() {
           </View>
         </Card>
 
-        <Card style={{ padding: 20, gap: 4 }}>
-          <T v="meta" style={{ fontSize: 13 }}>
-            {t.home.quiz.title}
-          </T>
-          {/* 로딩·숫자·빈 상태가 같은 두 줄 틀 — 언어를 바꿀 때 블럭 높이가 안 바뀌어 아래가 안 움직임 */}
-          <View style={styles.quizLines}>
-            {quiz === null && failed.quiz ? (
-              <T v="title" style={styles.quizEmptyTitle}>
-                {t.errors.loadFailed}
-              </T>
-            ) : quiz === null ? (
-              <View style={{ gap: 4 }} accessibilityLabel={t.common.loading}>
-                <View style={styles.skeletonLine34}>
-                  <Skeleton width={96} height={24} />
-                </View>
-                <View style={styles.skeletonLine19}>
-                  <Skeleton width={150} height={14} />
-                </View>
-              </View>
-            ) : quiz.remaining ? (
-              <>
-                <T style={styles.bigNumber}>{quiz.done ? t.home.quiz.left(quiz.remaining) : t.common.questions(quiz.remaining)}</T>
-                <T v="text" style={{ color: c.sub }}>
-                  {t.home.quiz.breakdown(quiz.remaining - quiz.fresh, quiz.fresh)}
-                </T>
-              </>
-            ) : firstTime ? (
-              <>
-                <T v="title" style={styles.quizEmptyTitle}>
-                  {t.home.quiz.firstTitle}
-                </T>
-                <Pressable onPress={() => setGuideSheet(true)} accessibilityRole="button" hitSlop={8}>
-                  <T v="text" style={{ color: c.text, textDecorationLine: 'underline' }}>
-                    {t.home.quiz.howToSave}
-                  </T>
-                </Pressable>
-              </>
-            ) : (
-              <>
-                <T v="title" style={styles.quizEmptyTitle}>
-                  {(quiz.goal_met ?? studiedToday) ? t.home.quiz.doneTitle : t.home.quiz.restTitle}
-                </T>
-                <T v="text" style={{ color: c.sub }}>
-                  {quiz.extra ? t.home.quiz.emptyCaption : t.home.quiz.noExtraCaption}
-                </T>
-              </>
-            )}
-          </View>
-          <View style={{ gap: 8, marginTop: 16 }}>
-            {quiz === null && failed.quiz ? (
-              <Button title={t.common.retry} onPress={load} />
-            ) : quiz && !quiz.remaining && quiz.extra && recent !== null && recent.length > 0 ? (
-              // 오늘 남은 문제가 없어도 더 풀 수 있게 (Anki 맞춤 공부처럼)
-              <Button
-                title={t.home.quiz.extra}
-                onPress={() => router.push({ pathname: '/quiz', params: { mode: 'extra' } })}
-              />
-            ) : recent !== null && quiz && !quiz.remaining ? (
-              <Button title={t.decks.open} onPress={() => router.push('/decks')} />
-            ) : (
-              <Button title={quiz?.done ? t.home.quiz.resume : t.home.quiz.start} disabled={!quiz?.remaining} onPress={startQuiz} />
-            )}
-            <Button
-              title={attentionCount ? t.home.quiz.reviewWithCount(attentionCount) : t.home.quiz.review}
-              kind="secondary"
-              onPress={() => router.push('/review')}
-            />
-          </View>
-        </Card>
+        <QuizCard
+          card={card}
+          finishedToday={studiedToday}
+          reviewCount={attentionCount}
+          onStart={startQuiz}
+          onRetry={load}
+          onHowToSave={() => setGuideSheet(true)}
+        />
       </View>
 
       <QuickAdd
@@ -332,103 +258,6 @@ export default function Home() {
   );
 }
 
-/** 앱 안에서 추가 (source=in_app_*) — 공유 확장과 같은 /capture API */
-function QuickAdd({ onSent }: { onSent: () => void }) {
-  const c = useColors();
-  const [text, setText] = useState('');
-  const [image, setImage] = useState<string | null>(null); // 고른 사진 — 보내기 버튼으로 보냄
-  const [busy, setBusy] = useState(false);
-  const [error, setError] = useState<string | null>(null);
-  const count = charCount(text);
-  const over = count > TEXT_MAX_CHARS;
-  // 같은 내용을 다시 보내면 같은 번호 → 앞서 보낸 것이 서버에 남았어도 1건만 생긴다. 내용마다 번호를 기억하고 성공하면 지운다
-  const sending = useRef(new Map<string, string>());
-
-  const send = async () => {
-    if (!image && (!count || over)) return;
-    setBusy(true);
-    setError(null);
-    const auth = await appAuth();
-    const content = image ?? text.trim();
-    const clientId = sending.current.get(content) ?? newClientId();
-    sending.current.set(content, clientId);
-    const r = image ? await sendCaptureImage(auth, { uri: image, clientId }) : await sendCaptureText(auth, { text, clientId });
-    setBusy(false);
-    if (r.ok) {
-      sending.current.delete(content);
-      // 사진과 글은 한 번에 하나씩 보낸다. 사진을 보냈으면 쓰던 글은 남긴다
-      if (image) setImage(null);
-      else setText('');
-      onSent();
-    } else setError(captureErrorMessage(r.code));
-  };
-
-  const pickImage = async () => {
-    setError(null);
-    const picked = await ImagePicker.launchImageLibraryAsync({ mediaTypes: ['images'], quality: 1 });
-    if (picked.canceled || !picked.assets[0]) return;
-    setImage(picked.assets[0].uri);
-  };
-
-  const canSend = image ? !busy : !!count && !over && !busy;
-
-  return (
-    <View style={{ gap: 12 }}>
-      <T v="item">{t.home.quickAdd.title}</T>
-      {image && (
-        <View style={styles.thumbRow}>
-          <View>
-            <Image source={{ uri: image }} style={[styles.thumb, { backgroundColor: c.fill }]} contentFit="cover" accessibilityLabel={t.home.quickAdd.pickedImage} />
-            <Pressable
-              onPress={() => setImage(null)}
-              disabled={busy}
-              accessibilityRole="button"
-              accessibilityLabel={t.home.quickAdd.removeImage}
-              hitSlop={8}
-              style={[styles.thumbClose, { backgroundColor: c.inverse }]}
-            >
-              <Icon name="close" size={14} color={c.inverseText} />
-            </Pressable>
-          </View>
-          <T v="caption">{count ? t.home.quickAdd.imageFirstHint : t.home.quickAdd.imageHint}</T>
-        </View>
-      )}
-      <View style={styles.inputRow}>
-        <Input
-          containerStyle={{ flex: 1 }}
-          value={text}
-          onChangeText={setText}
-          placeholder={t.home.quickAdd.placeholder}
-          returnKeyType="send"
-          onSubmitEditing={send}
-          editable={!busy && !image}
-          right={<IconButton name="image" label={t.home.quickAdd.addImage} onPress={pickImage} disabled={busy} />}
-        />
-        <Pressable
-          onPress={send}
-          disabled={!canSend}
-          accessibilityRole="button"
-          accessibilityLabel={image ? t.home.quickAdd.sendImage : t.common.send}
-          style={[styles.send, { backgroundColor: canSend || busy ? c.primary : c.disabledBg }]}
-        >
-          {busy ? (
-            <ActivityIndicator color={c.onPrimary} />
-          ) : (
-            <Icon name="send" size={20} color={canSend ? c.onPrimary : c.hint} />
-          )}
-        </Pressable>
-      </View>
-      {count > 0 && !image && (
-        <T v="caption" style={over ? { color: c.error, fontWeight: '700' } : undefined}>
-          {over ? t.common.over(count - TEXT_MAX_CHARS) : ''}
-          {count}/{TEXT_MAX_CHARS}
-        </T>
-      )}
-      {error && <ErrorText>{error}</ErrorText>}
-    </View>
-  );
-}
-
 const styles = StyleSheet.create({
   header: {
     flexDirection: 'row',
@@ -449,25 +278,6 @@ const styles = StyleSheet.create({
     gap: 4,
   },
   streak: { flexDirection: 'row', alignItems: 'center', padding: 20 },
-  bigNumber: { fontSize: 28, fontWeight: '700', lineHeight: 34 },
-  quizLines: { minHeight: 57, gap: 4, justifyContent: 'center' },
-  skeletonLine34: { height: 34, justifyContent: 'center' },
-  skeletonLine19: { height: 19, justifyContent: 'center' },
-  quizEmptyTitle: { lineHeight: 34 },
-  inputRow: { flexDirection: 'row', alignItems: 'center', gap: 8 },
-  thumbRow: { flexDirection: 'row', alignItems: 'center', gap: 12 },
-  thumb: { width: 64, height: 64, borderRadius: 8 },
-  thumbClose: {
-    position: 'absolute',
-    top: -6,
-    right: -6,
-    width: 22,
-    height: 22,
-    borderRadius: 11,
-    alignItems: 'center',
-    justifyContent: 'center',
-  },
   loadFailed: { gap: 8 },
   seeAll: { minHeight: 44, justifyContent: 'center', alignSelf: 'flex-end' },
-  send: { width: 46, height: 44, borderRadius: 999, alignItems: 'center', justifyContent: 'center' },
 });

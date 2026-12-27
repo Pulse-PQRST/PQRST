@@ -7,22 +7,16 @@ import { t } from '@/i18n';
 
 import { base64ToBytes } from './base64';
 import { trackedFetch } from './connection';
+import { TEXT_MAX_CHARS } from './text-limit';
 
 export const SUPABASE_URL = process.env.EXPO_PUBLIC_SUPABASE_URL ?? '';
 export const PUBLISHABLE_KEY = process.env.EXPO_PUBLIC_SUPABASE_PUBLISHABLE_KEY ?? '';
 
-/** captures_text_len CHECK와 같은 값 */
-export const TEXT_MAX_CHARS = 300;
 const IMAGE_MAX_SIDE = 1600;
 
 export type CaptureAuth = { kind: 'token'; token: string } | { kind: 'jwt'; jwt: string };
 export type CaptureResult =
   { ok: true; captureId: string; status: string } | { ok: false; status: number; code: string };
-
-/** 서로게이트 쌍을 한 글자로 센다 (서버 `[...text].length`와 같게) */
-export function charCount(s: string): number {
-  return [...s.trim()].length;
-}
 
 /** 재전송해도 1건만 생기게 (client_capture_id) */
 export function newClientId(): string {
