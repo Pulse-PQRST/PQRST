@@ -280,7 +280,7 @@ function BarText({ action }: { action: BarAction }) {
  * KeyboardAvoidingView는 그려진 뒤에 온 '키보드 열림' 신호만 안다. 키보드가 열린 채 화면이 바뀌면(퀴즈 '건너뛰기')
  * 신호가 다시 오지 않아 버튼이 가려진다 → 처음부터 열려 있었으면 다음 신호가 올 때까지 그만큼 직접 비운다
  */
-function KeyboardPadding({ children }: { children: ReactNode }) {
+function KeyboardPadding({ enabled, children }: { enabled: boolean; children: ReactNode }) {
   const [opened] = useState(() => (Keyboard.isVisible() ? Keyboard.metrics() : undefined));
   const [waiting, setWaiting] = useState(!!opened);
   const [covered, setCovered] = useState(0);
@@ -299,13 +299,14 @@ function KeyboardPadding({ children }: { children: ReactNode }) {
     <KeyboardAvoidingView
       style={{ flex: 1 }}
       behavior="padding"
+      enabled={enabled}
       onLayout={(e) => {
         const { y, height } = e.nativeEvent.layout;
         if (waiting && opened) setCovered(Math.max(y + height - opened.screenY, 0));
       }}
     >
       {children}
-      {waiting && covered > 0 && <View style={{ height: covered }} />}
+      {enabled && waiting && covered > 0 && <View style={{ height: covered }} />}
     </KeyboardAvoidingView>
   );
 }
@@ -431,11 +432,8 @@ export function Page({
   return (
     <View style={{ flex: 1, backgroundColor: c.bg }}>
       {top}
-      {avoidKeyboard ? (
-        <KeyboardPadding>{inner}</KeyboardPadding>
-      ) : (
-        inner
-      )}
+      {/* 쓰지 않을 때도 감싼다. 아래 버튼이 생길 때 감싸기 시작하면 본문을 새로 그려 스크롤이 맨 위로 간다 */}
+      <KeyboardPadding enabled={avoidKeyboard}>{inner}</KeyboardPadding>
       {overlay}
     </View>
   );
@@ -716,8 +714,9 @@ export function Chip({
 
 export function SectionLabel({ children, right }: { children: ReactNode; right?: ReactNode }) {
   return (
-    <View style={styles.sectionLabel}>
-      <T v="label" style={{ flex: 1 }}>
+    // 글씨가 커서 한 줄에 안 들어가면 오른쪽 것을 아래로 내린다. 이름이 한 글자씩 세로로 늘어서지 않게
+    <View style={[styles.sectionLabel, { flexWrap: 'wrap' }]}>
+      <T v="label" style={{ flexGrow: 1, maxWidth: '100%' }}>
         {children}
       </T>
       {right}

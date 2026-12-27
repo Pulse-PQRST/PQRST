@@ -7,7 +7,7 @@ import { StyleSheet, View } from 'react-native';
 import { AddRow, Button, Card, Checkbox, ErrorText, IconButton, Loading, Page, SectionLabel, T, useColors } from '@/components/ui';
 import { t } from '@/i18n';
 import { errorMessage } from '@/lib/errors';
-import { type Candidate, type ConfirmItem, errorText, retryAnalysis, retryUseless, savedSense } from '@/lib/review';
+import { type Candidate, type ConfirmItem, errorText, limitedToday, retryAnalysis, retryUseless, savedSense } from '@/lib/review';
 import { sentenceWith } from '@/lib/text-match';
 import { useReconnected } from '@/lib/use-connection';
 import { useNow } from '@/lib/use-now';
@@ -106,7 +106,7 @@ export function Failed({ capture, top, stuck, onClose, leaving, onDirty }: Outco
   const { save, saving, saveError, result } = useConfirmSave(capture.id, onClose);
   useDirty(!saving && manual.length > 0, onDirty);
   const sentenceOf = (expr: string) => sentenceWith(expr, [], capture.raw_text);
-  const canRetry = stuck || !retryUseless(capture);
+  const canRetry = stuck || !retryUseless(capture, now);
   const f = t.capture.failed;
 
   return (
@@ -145,9 +145,13 @@ export function Failed({ capture, top, stuck, onClose, leaving, onDirty }: Outco
           <T v="item" style={stuck ? undefined : { color: c.error }}>
             {stuck ? f.stuck : errorText(capture, now)}
           </T>
-          <T v="sub">
-            {capture.image_path ? (canRetry ? f.hintImage : f.hintImageNoRetry) : canRetry ? f.hint : f.hintNoRetry}
-          </T>
+          {/* 직접 입력한 것이 있으면 버튼이 '저장'으로 바뀌어 '다시 시도'가 없다 */}
+          {!manual.length && (
+            <T v="sub">
+              {/* 한도를 다 쓴 날은 영역을 다시 지정해도 분석할 수 없다 */}
+              {capture.image_path && !limitedToday(capture, now) ? (canRetry ? f.hintImage : f.hintImageNoRetry) : canRetry ? f.hint : f.hintNoRetry}
+            </T>
+          )}
         </Card>
         {manual.map((d) => (
           <View key={d.key} style={styles.candidate}>

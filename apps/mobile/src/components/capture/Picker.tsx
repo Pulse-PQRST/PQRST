@@ -3,7 +3,7 @@
 //   자동 저장된 것이 있으면 위에 보여 주고, 남은 후보는 골라도 되고 [확인]만 눌러도 된다
 //   체크한 표현 아래에 제안한 태그 — 누르면 고치는 시트. 이미 저장한 표현인지는 검토에서 알려 주지 않는다 (잊었는지 스스로 판단하게)
 import { useState } from 'react';
-import { Pressable, StyleSheet, View } from 'react-native';
+import { Pressable, StyleSheet, useWindowDimensions, View } from 'react-native';
 
 import { TagPicker } from '@/components/Tags';
 import { AddRow, Button, Card, Checkbox, Chip, ErrorText, Icon, IconButton, Input, Page, SectionLabel, Sheet, T, useColors } from '@/components/ui';
@@ -187,6 +187,8 @@ function CandidateRow({
   onEditSense: (senseKey: string) => void;
 }) {
   const multi = d.senses.length > 1;
+  // 글씨가 크면 뜻과 '뜻 N개'가 한 줄에 안 들어가 품사만 남는다 → 뜻을 두 줄까지 보이고 개수는 아래로
+  const large = useWindowDimensions().fontScale > 1.3;
   const main = mainSense(d.senses);
   // 저장하면 보이는 이름과 같게 기본형으로. 읽는 법도 기본형 기준이다
   const name = d.baseForm ?? d.expression;
@@ -219,8 +221,8 @@ function CandidateRow({
           <T v="item">{name}</T>
           {/* 뜻이 여럿이면 한 줄: 앞은 '…'로 줄이고 '뜻 N개'는 잘리지 않게 고정 (전체는 펼쳐서 봄).
               뜻이 하나면 펼칠 곳이 없으므로 뜻을 자르지 않고, 팁도 아래에 같이 보임 */}
-          <View style={styles.subLine}>
-            <T v="caption" numberOfLines={multi ? 1 : undefined} style={{ flex: 1 }}>
+          <View style={large ? undefined : styles.subLine}>
+            <T v="caption" numberOfLines={multi ? (large ? 2 : 1) : undefined} style={large ? undefined : { flex: 1 }}>
               {subParts}
             </T>
             {multi && (
@@ -231,7 +233,7 @@ function CandidateRow({
           </View>
           {!multi && main?.tip ? <T v="caption">{main.tip}</T> : null}
         </View>
-        {cefr && <T v="meta">{cefr}</T>}
+        {cefr && <T v="meta" maxFontSizeMultiplier={1.5}>{cefr}</T>}
         {/* 뜻 글자만 고칠 수 있음 — 뜻이 하나면 행에서, 여럿이면 펼친 뜻마다 */}
         {!multi && main && <IconButton name="edit" label={t.capture.editMeaning.title} onPress={() => onEditSense(main.key)} />}
         {multi && (
