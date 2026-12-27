@@ -74,7 +74,13 @@ Deno.test("metered: failure is recorded with error code (and usage if the API an
 });
 
 Deno.test("metered: over budget → LLM not called, 전체와 한 사람을 다른 코드로", async () => {
-  for (const [blocked, code] of [["total", "budget_exceeded"], ["user", "user_budget_exceeded"]] as const) {
+  for (
+    const [blocked, code] of [
+      ["total", "budget_exceeded"],
+      ["user", "user_budget_exceeded"],
+      ["consent", "consent_required"],
+    ] as const
+  ) {
     const { ledger, rows } = fakeLedger(blocked);
     let called = false;
     const base: CallClaude = () => {

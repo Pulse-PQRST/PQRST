@@ -33,10 +33,11 @@ JWT=$(jq -r .access_token <<<"$SIGNUP"); UID_=$(jq -r .user.id <<<"$SIGNUP")
 [[ "$JWT" != null ]] || { echo "FAIL: $SIGNUP (config의 enable_anonymous_sign_ins 확인)"; exit 1; }
 echo "user $UID_"
 
-step "학습 언어 설정 (profiles는 트리거가 이미 만들었어야 함)"
+step "학습 언어 설정과 동의 (동의하지 않으면 llm_reserve가 AI 호출을 막음. profiles는 트리거가 이미 만들었어야 함)"
 code=$(curl -sS -o /tmp/smoke.out -w '%{http_code}' -X PATCH "$API/rest/v1/profiles?id=eq.$UID_" \
   -H "apikey: $KEY" -H "authorization: Bearer $JWT" -H 'content-type: application/json' \
-  -H 'prefer: return=representation' -d '{"target_lang":"es","level":"B1"}')
+  -H 'prefer: return=representation' \
+  -d "$(jq -nc --arg now "$(date -u +%FT%TZ)" '{target_lang:"es", level:"B1", privacy_consent_at:$now, ai_consent_at:$now}')")
 expect 200 "$code" "$(jq -c '.[0] | {target_lang, level}' /tmp/smoke.out)"
 
 step "앱 안 텍스트 (사용자 JWT)"
