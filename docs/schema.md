@@ -194,6 +194,7 @@
 `id, sense_id, user_id, sentence, translation, is_truncated, source, capture_id, source_app, saved_at`
 - 원문에서 쓰이지 않은 '다른 뜻'은 `sentence = null`이다. 출처를 남기려고 행은 만든다.
 - 잘린 문장(`is_truncated`)이면 저장 문맥 문제(b·d)를 만들지 않는다.
+- 문장이 표현 그 자체면(문장을 통째로 저장) `sentence`를 비워 둔다. 글과의 연결(`capture_id`)은 남는다.
 
 **cards**: 뜻마다 1장 (ts-fsrs 5.4)
 `id, sense_id(unique), user_id, due, stability, difficulty, elapsed_days, scheduled_days, learning_steps, reps, lapses, state(0 New, 1 Learning, 2 Review, 3 Relearning), last_review, created_at`. 인덱스는 `(user_id, due)`.

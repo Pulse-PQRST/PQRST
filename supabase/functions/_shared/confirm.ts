@@ -9,6 +9,7 @@ import {
   acceptedWithReading,
   blankOut,
   definiteArticle,
+  looseKey,
   mostlyHangul,
   normalizeExpression,
   sameMeaning,
@@ -264,6 +265,10 @@ interface SavedContext {
 /** 표현과 같이 저장할 문장. 앱이 문장을 따로 보내지 않으면 후보의 문맥 그대로, 앱이 고친 문장이면 번역은 버린다 */
 function contextOf(sel: Selection, cand: CandidateRow | undefined, candidates: CandidateRow[]): SavedContext {
   const sentence = sel.context_sentence ?? cand?.context_sentence ?? null;
+  // 문장을 통째로 저장했으면 문맥이 없는 것으로 둔다. 문장 전체가 빈칸인 문제가 생기고 플래시카드에 같은 문장이 두 번 나온다
+  if (sentence && looseKey(sentence) === looseKey(formOf(sel))) {
+    return { sentence: null, translation: null, truncated: false };
+  }
   // 직접 입력은 같은 문장에서 나온 후보의 번역을 쓴다
   const from = (cand ? [cand] : sentence ? candidates : []).find((c) => c.context_sentence === sentence);
   return {

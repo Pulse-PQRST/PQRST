@@ -415,6 +415,31 @@ Deno.test("manual entry: translation comes from the candidate with the same sent
   assertEquals(manual("Otro examen.").translation, null);
 });
 
+Deno.test("문장을 통째로 저장하면 문맥이 없는 것으로 둔다. 기본형이 다르면 문장을 남긴다", () => {
+  const saved = (expression: string, base_form: string | null, context_sentence: string) =>
+    buildPayload(
+      capture,
+      [{
+        candidate_id: null,
+        expression,
+        base_form,
+        context_sentence,
+        senses: [{ meaning: "뜻", index: null }],
+      }] as never,
+      new Map(),
+      new Map(),
+      { markReviewed: true },
+    ).items[0];
+  const whole = saved("No way", null, "No way!");
+  assertEquals([whole.sentence, whole.senses[0].quiz_items.map((q) => q.type)], [null, ["flashcard"]]);
+  assertEquals(whole.senses[0].quiz_items[0].prompt.hint, null);
+  assertEquals(saved("No way", null, "No way, really?").sentence, "No way, really?");
+  assertEquals(
+    saved("Me quedé en blanco", "quedarse en blanco", "Me quedé en blanco.").sentence,
+    "Me quedé en blanco.",
+  );
+});
+
 Deno.test("saved form is not in the example → blank the base form", () => {
   const items = buildQuizItems({
     expression: "gave up",
