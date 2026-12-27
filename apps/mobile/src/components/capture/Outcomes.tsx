@@ -6,46 +6,54 @@ import { StyleSheet, View } from 'react-native';
 
 import { AddRow, Button, Card, Checkbox, ErrorText, IconButton, Loading, Page, SectionLabel, T, useColors } from '@/components/ui';
 import { t } from '@/i18n';
-import { type Capture, type ConfirmItem, errorText, expressionIdOfSense, retryAnalysis } from '@/lib/review';
+import { type Candidate, type Capture, type ConfirmItem, errorText, expressionIdOfSense, retryAnalysis } from '@/lib/review';
 import { sentenceWith } from '@/lib/sentences';
 
 import { DuplicateDialog } from './DuplicateDialog';
 import { ManualSheet } from './ManualSheet';
+import { SavedRows } from './SavedRows';
 import { SourceCard } from './SourceCard';
 import { type Draft, toSelection, type CloseFn, useConfirmSave } from './model';
 
+/** 중복으로 다시 저장된 후보. 안내창에서 지난 문맥을 보려고 기존 표현의 id까지 찾는다 */
+async function fetchResaved(saved: Candidate[]): Promise<ConfirmItem[]> {
+  const out: ConfirmItem[] = [];
+  for (const x of saved) {
+    const sense = x.senses.find((s) => s.in_context) ?? x.senses[0];
+    const id = sense?.matched_sense_id;
+    const expressionId = id ? await expressionIdOfSense(id) : null;
+    if (id && expressionId)
+      out.push({
+        expression_id: expressionId,
+        expression: x.base_form ?? x.expression,
+        outcome: 'resaved',
+        senses: [{ sense_id: id, meaning: sense.meaning, outcome: 'new' }],
+      });
+  }
+  return out;
+}
+
 /** 서버가 이미 저장한 것(자동 저장 켬 · 중복) — 결과만 보여주고 '확인' */
 export function AlreadySaved({ capture, top, onClose }: { capture: Capture; top: ReactNode; onClose: CloseFn }) {
-  const [items, setItems] = useState<ConfirmItem[] | null>(null);
+  const saved = capture.candidates.filter((x) => x.state === 'saved');
   const duplicate = capture.status === 'duplicate';
+  const [resaved, setResaved] = useState<ConfirmItem[] | null>(null);
 
   useEffect(() => {
+    if (!duplicate) return;
     let alive = true;
-    (async () => {
-      const out: ConfirmItem[] = [];
-      for (const cand of capture.candidates.filter((x) => x.state === 'saved')) {
-        const s = cand.senses.find((x) => x.in_context) ?? cand.senses[0];
-        const exprId = s?.matched_sense_id ? await expressionIdOfSense(s.matched_sense_id) : null;
-        out.push({
-          expression_id: exprId ?? cand.id,
-          expression: cand.base_form ?? cand.expression,
-          outcome: duplicate && exprId ? 'resaved' : 'new',
-          senses: s ? [{ sense_id: s.matched_sense_id ?? '', meaning: s.meaning, outcome: 'new' }] : [],
-        });
-      }
-      if (alive) setItems(out);
-    })();
+    fetchResaved(capture.candidates.filter((x) => x.state === 'saved')).then((r) => alive && setResaved(r));
     return () => {
       alive = false;
     };
   }, [capture, duplicate]);
 
-  if (!items) return <Loading />;
-  if (items.some((i) => i.outcome !== 'new'))
+  if (duplicate && !resaved) return <Loading />;
+  if (duplicate && resaved?.length)
     return (
       <Page top={top}>
         <SourceCard capture={capture} />
-        <DuplicateDialog items={items} onOk={() => onClose({ reviewed: true })} onBack={() => onClose()} />
+        <DuplicateDialog items={resaved} onOk={() => onClose({ reviewed: true })} onBack={() => onClose()} />
       </Page>
     );
   return (
@@ -53,15 +61,7 @@ export function AlreadySaved({ capture, top, onClose }: { capture: Capture; top:
       <SourceCard capture={capture} />
       <SectionLabel>{t.capture.autoSaved.title}</SectionLabel>
       <View>
-        {items.map((it) => (
-          <View key={it.expression_id} style={styles.candidate}>
-            <View style={{ flex: 1, gap: 2 }}>
-              <T v="item">{it.expression}</T>
-              <T v="caption">{it.senses.map((s) => s.meaning).join(' · ') || t.common.saved}</T>
-            </View>
-            <T v="meta">✓</T>
-          </View>
-        ))}
+        <SavedRows candidates={saved} />
       </View>
     </Page>
   );

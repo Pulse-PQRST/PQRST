@@ -16,9 +16,10 @@ import type { Capture } from '@/lib/review';
 import { sentenceWith } from '@/lib/sentences';
 import { tagLabel, tagRef } from '@/lib/tags';
 
-import { setChecked } from './check';
+import { mainSense, setChecked } from './check';
 import { DuplicateDialog } from './DuplicateDialog';
 import { ManualSheet } from './ManualSheet';
+import { SavedRows } from './SavedRows';
 import { SourceCard } from './SourceCard';
 import { type Draft, POS_KO, toDraft, toSelection, type CloseFn, useConfirmSave } from './model';
 
@@ -78,15 +79,7 @@ export function Picker({ capture, top, onClose }: { capture: Capture; top: React
         {saved.length > 0 && (
           <View>
             <SectionLabel>{t.capture.autoSaved.title}</SectionLabel>
-            {saved.map((x) => (
-              <View key={x.id} style={styles.candidate}>
-                <View style={{ flex: 1, gap: 2 }}>
-                  <T v="item">{x.base_form ?? x.expression}</T>
-                  <T v="caption">{(x.senses.find((s) => s.in_context) ?? x.senses[0])?.meaning}</T>
-                </View>
-                <T v="meta">✓</T>
-              </View>
-            ))}
+            <SavedRows candidates={saved} />
           </View>
         )}
         <View style={{ gap: 12 }}>
@@ -186,7 +179,7 @@ function CandidateRow({
   onEditSense: (senseKey: string) => void;
 }) {
   const multi = d.senses.length > 1;
-  const main = d.senses.find((s) => s.inContext) ?? d.senses[0];
+  const main = mainSense(d.senses);
   const pos = d.pos ? (POS_KO[d.pos.toLowerCase()] ?? d.pos) : null;
   // 성은 뜻마다 다를 수 있어서(el capital / la capital) 문맥 뜻의 grammar.gender
   const g = genderLabel(main?.grammar, true);

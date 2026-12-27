@@ -25,6 +25,7 @@ import { useClose, useScreenBack } from '@/lib/back';
 import { errorMessage } from '@/lib/errors';
 import { logEvent } from '@/lib/events';
 import { genderLabel } from '@/lib/lang';
+import { editedSense, type SenseEdit, sensePatch } from '@/lib/sense-edit';
 import { saveSenses } from '@/lib/sense-save';
 import { useReconnected } from '@/lib/use-connection';
 import { clearDraftSenses, type DraftSense, getDraftSenses, removeDraftSense } from '@/lib/sense-draft';
@@ -33,8 +34,7 @@ export default function EditExpression() {
   const { id } = useLocalSearchParams<{ id: string }>();
   const c = useColors();
   const [data, setData] = useState<ExpressionDetail | null | undefined>(undefined);
-  const [meanings, setMeanings] = useState<Record<string, string>>({});
-  const [tips, setTips] = useState<Record<string, string>>({});
+  const [edits, setEdits] = useState<Record<string, SenseEdit>>({});
   const [deleted, setDeleted] = useState<string[]>([]);
   // 지난번에 밀어서 닫은 편집의 초안은 버리고 시작 (초안은 이 편집 화면이 떠 있는 동안만)
   const [added, setAdded] = useState<DraftSense[]>(() => {
@@ -73,12 +73,14 @@ export default function EditExpression() {
     load();
   });
 
-  const meaningOf = (s: { id: string; meaning: string }) => meanings[s.id] ?? s.meaning;
-  const tipOf = (s: { id: string; tip: string | null }) => tips[s.id] ?? s.tip ?? '';
+  const edit = (senseId: string, e: SenseEdit) => setEdits((all) => ({ ...all, [senseId]: { ...all[senseId], ...e } }));
   const kept = data ? data.senses.filter((s) => !deleted.includes(s.id)) : [];
-  const changed = kept.filter((s) => meaningOf(s).trim() !== s.meaning || tipOf(s).trim() !== (s.tip ?? ''));
+  const changed = kept.flatMap((s) => {
+    const patch = sensePatch(s, edits[s.id]);
+    return patch ? [{ id: s.id, patch }] : [];
+  });
   const dirty = changed.length > 0 || deleted.length > 0 || added.length > 0;
-  const invalid = kept.some((s) => !meaningOf(s).trim()) || kept.length + added.length === 0;
+  const invalid = kept.some((s) => !editedSense(s, edits[s.id]).meaning.trim()) || kept.length + added.length === 0;
 
   const cancel = async () => {
     if (dirty) {
@@ -102,13 +104,10 @@ export default function EditExpression() {
     setSaving(true);
     setError(null);
     try {
-      for (const s of changed) {
-        const patch: { meaning?: string; tip?: string | null } = {};
-        if (meaningOf(s).trim() !== s.meaning) patch.meaning = meaningOf(s).trim();
-        if (tipOf(s).trim() !== (s.tip ?? '')) patch.tip = tipOf(s).trim() || null;
-        await updateSense(s.id, patch);
-        if (patch.meaning) requestSenseItems(s.id); // 옛 뜻으로 만든 AI 문제는 DB가 빼 두었다. 새로 만든다 (기다리지 않음)
-        logEvent('sense_edited', { sense_id: s.id, where: 'detail', fields: Object.keys(patch) }); // H2
+      for (const { id: senseId, patch } of changed) {
+        await updateSense(senseId, patch);
+        if (patch.meaning) requestSenseItems(senseId); // 옛 뜻으로 만든 AI 문제는 DB가 빼 두었다. 새로 만든다 (기다리지 않음)
+        logEvent('sense_edited', { sense_id: senseId, where: 'detail', fields: Object.keys(patch) }); // H2
       }
       await saveSenses(added, deleted, {
         add: async (n) => {
@@ -162,6 +161,7 @@ export default function EditExpression() {
       {data.senses.map((s, i) => {
         const ctx = data.contexts.find((x) => x.sense_id === s.id);
         const isOpen = open === s.id;
+        const now = editedSense(s, edits[s.id]);
         if (deleted.includes(s.id))
           return (
             <Card key={s.id} tone="fill" style={{ flexDirection: 'row', alignItems: 'center', paddingVertical: 8 }}>
@@ -177,16 +177,16 @@ export default function EditExpression() {
           );
         return (
           <Card key={s.id} tone={isOpen ? 'strong' : 'outline'} style={{ paddingVertical: 4, gap: 0 }}>
-            <AccordionHeader title={t.expression.edit.senseTitle(i + 1, meaningOf(s))} open={isOpen} onToggle={() => setOpen(isOpen ? null : s.id)} />
+            <AccordionHeader title={t.expression.edit.senseTitle(i + 1, now.meaning)} open={isOpen} onToggle={() => setOpen(isOpen ? null : s.id)} />
             {isOpen && (
               <View style={{ gap: 16, paddingBottom: 16 }}>
                 <Field label={t.expression.meaning}>
-                  <Input value={meaningOf(s)} onChangeText={(text) => setMeanings((m) => ({ ...m, [s.id]: text }))} maxLength={200} />
+                  <Input value={now.meaning} onChangeText={(meaning) => edit(s.id, { meaning })} maxLength={200} />
                 </Field>
                 <Field label={t.expression.edit.tipLabel}>
                   <Input
-                    value={tipOf(s)}
-                    onChangeText={(text) => setTips((m) => ({ ...m, [s.id]: text }))}
+                    value={now.tip}
+                    onChangeText={(tip) => edit(s.id, { tip })}
                     placeholder={t.expression.edit.tipPlaceholder}
                     maxLength={200}
                     multiline

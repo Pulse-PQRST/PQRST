@@ -1,4 +1,4 @@
-// Android 공유 받기 화면 (F1·F2). 규칙은 iOS 공유 시트(targets/share/ShareSheet.tsx)와 같다
+// Android 공유 받기 화면 (F1·F2). 글을 고르는 규칙은 iPhone 공유 시트와 같이 쓴다(lib/share-text.ts)
 //   텍스트 1문장·300자 이하 → 바로 보냄 → "보냈어요" → 원래 앱으로
 //   2문장 이상이거나 300자 초과 → 문장 고르기(눌러서 선택, 300자 이하면 전체 선택) · '직접 고치기' → 편집창
 //   10,000자가 넘는 글은 앞부분만, 50MB가 넘는 사진은 받지 않는다 (modules/share-intent)
@@ -14,15 +14,16 @@ import { appAuth } from '@/lib/app-auth';
 import {
   captureErrorMessage,
   type CaptureResult,
-  charCount,
   newClientId,
   sendCaptureImage,
   sendCaptureText,
-  TEXT_MAX_CHARS,
 } from '@/lib/capture-client';
 import { useScreenBack } from '@/lib/back';
 import { logEvent } from '@/lib/events';
-import { joinSentences, needsSelection, splitSentences, stripSharedUrls } from '@/lib/sentences';
+import { stripSharedUrls } from '@/lib/sentences';
+import { planShareText, selectionProps } from '@/lib/share-text';
+import { charCount, TEXT_MAX_CHARS } from '@/lib/text-limit';
+import { useSentencePick } from '@/lib/use-sentence-pick';
 import { t } from '@/i18n';
 
 const AUTO_CLOSE_MS = 900;
@@ -42,11 +43,10 @@ export default function ShareScreen() {
     const p: SharePayload | null = takePendingShare();
     // 공유 시트로 온 글에는 출처 링크가 붙어 와서 뗀다 (링크뿐이면 빈 문자열 → 직접 붙여넣기)
     const text = p?.kind === 'text' ? stripSharedUrls(p.text) : '';
-    const select = !!text && needsSelection(text, TEXT_MAX_CHARS);
-    return { payload: p, text, truncated: p?.kind === 'text' && !!p.truncated, select, over: charCount(text) > TEXT_MAX_CHARS, sentences: select ? splitSentences(text) : [] };
+    return { payload: p, truncated: p?.kind === 'text' && !!p.truncated, ...planShareText(text) };
   });
   const clientId = useRef(newClientId());
-  const [picked, setPicked] = useState<boolean[]>(() => shared.sentences.map(() => !shared.over));
+  const pick = useSentencePick(shared);
   const [draft, setDraft] = useState('');
   const [phase, setPhase] = useState<Phase>(() =>
     shared.payload?.kind === 'error'
@@ -58,7 +58,6 @@ export default function ShareScreen() {
         ? { kind: 'select' }
         : { kind: 'sending' },
   );
-  const pickedText = joinSentences(shared.sentences.filter((_, i) => picked[i]));
   // 보내는 중에 취소·뒤로 가기로 화면이 닫히면 결과가 와도 아무것도 안 함
   //   (안 그러면 900ms 뒤 router.back()·returnToSourceApp()이 그때 맨 위 화면을 닫고 앱을 뒤로 보냄)
   const gone = useRef(false);
@@ -169,8 +168,7 @@ export default function ShareScreen() {
     );
 
   if (phase.kind === 'select') {
-    const count = charCount(pickedText);
-    const over = count > TEXT_MAX_CHARS;
+    const { picked, count, over } = pick;
     return (
       <Page
         top={top}
@@ -186,7 +184,7 @@ export default function ShareScreen() {
                 kind="secondary"
                 style={{ flex: 1 }}
                 onPress={() => {
-                  setDraft(pickedText || shared.text);
+                  setDraft(pick.text || shared.text);
                   setPhase({ kind: 'edit' });
                 }}
               />
@@ -195,13 +193,8 @@ export default function ShareScreen() {
                 style={{ flex: 1 }}
                 disabled={!count || over}
                 onPress={() => {
-                  logEvent('share_selection', {
-                    sentences_total: shared.sentences.length,
-                    sentences_selected: picked.filter(Boolean).length,
-                    chars: count,
-                    edited: false,
-                  });
-                  sendText(pickedText);
+                  logEvent('share_selection', selectionProps(picked, count, false));
+                  sendText(pick.text);
                 }}
               />
             </View>
@@ -215,7 +208,7 @@ export default function ShareScreen() {
           {shared.sentences.map((s, i) => (
             <Pressable
               key={i}
-              onPress={() => setPicked((p) => p.map((x, k) => (k === i ? !x : x)))}
+              onPress={() => pick.toggle(i)}
               accessibilityRole="checkbox"
               accessibilityState={{ checked: picked[i] }}
               style={[
