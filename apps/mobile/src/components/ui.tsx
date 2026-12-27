@@ -43,6 +43,8 @@ export type { Colors };
 const SheetCtx = createContext(false);
 /** 시트 안이면 시트가 다 올라왔는지(true/false), 시트 밖이면 null — Input autoFocus를 시트가 다 올라온 뒤로 미룸 */
 const SheetShownCtx = createContext<boolean | null>(null);
+/** Field 안의 Input에 라벨을 넘긴다 */
+const FieldLabelCtx = createContext<string | undefined>(undefined);
 
 /** 시트·팝업 안에서는 바탕 = sheet, 카드 = fill2 (palette.ts inSheet) */
 export function useColors(): Colors {
@@ -693,6 +695,7 @@ export function Input({
 }) {
   const c = useColors();
   const editable = props.editable !== false;
+  const fieldLabel = useContext(FieldLabelCtx);
   // 시트 안의 autoFocus는 시트가 다 올라온 뒤(Modal onShow)로 미룸 — 올라오는 도중에 키보드가 뜨면 두 애니메이션이 제각각 겹침
   const sheetShown = useContext(SheetShownCtx);
   const deferFocus = !!props.autoFocus && sheetShown !== null;
@@ -714,6 +717,7 @@ export function Input({
     >
       <TextInput
         ref={ref}
+        accessibilityLabel={fieldLabel ?? props.placeholder} // 글자를 적으면 placeholder가 사라져 어떤 칸인지 알 수 없다
         placeholderTextColor={c.hint}
         {...(nextRef && { returnKeyType: 'next', submitBehavior: 'submit', onSubmitEditing: () => nextRef.current?.focus() })}
         {...props}
@@ -729,7 +733,7 @@ export function Input({
   );
 }
 
-/** 라벨(12 Bold 회색) + 입력 — 9-4 편집 */
+/** 라벨(12 Bold 회색) + 입력 — 9-4 편집. 안에 있는 Input은 이 라벨을 VoiceOver 이름으로 쓴다 */
 export function Field({
   label,
   locked,
@@ -751,7 +755,7 @@ export function Field({
           </T>
         )}
       </View>
-      {children}
+      <FieldLabelCtx value={label}>{children}</FieldLabelCtx>
     </View>
   );
 }
