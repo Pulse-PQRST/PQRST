@@ -100,6 +100,25 @@ Deno.test("cloze: rule miss → LLM low decides", async () => {
   assertEquals([v.is_correct, v.judged_by, calls[0].effort], [true, "llm", "low"]);
 });
 
+Deno.test("cloze: another right answer without its accents is graded with them (es, fr)", async () => {
+  const grade = async (answer: string, accented: unknown, lang = "es") => {
+    const graded: string[] = [];
+    const claude: CallClaude = async (r) => {
+      const fix = "accented" in (r.schema.properties as object);
+      if (fix && accented instanceof Error) throw accented;
+      if (!fix) graded.push((r.content[0] as { text: string }).text.match(/^ANSWER: (.*)$/m)![1]);
+      return { json: fix ? { accented } : clozeOk(), model: "m", stopReason: "end_turn", usage: null };
+    };
+    const v = await judge({ ...ctx("cloze_saved", ["quedé en blanco"]), lang }, req({ answer_text: answer }), claude);
+    return [v.is_correct, v.spelling_note, ...graded];
+  };
+  assertEquals(await grade("bloquee", "bloqueé"), [true, "bloqueé", "bloqueé"]);
+  assertEquals(await grade("bloqueé", "bloqueé"), [true, null, "bloqueé"], "nothing missing");
+  assertEquals(await grade("bloque", "bloqueé"), [true, null, "bloque"], "changed more than accents");
+  assertEquals(await grade("bloquee", new Error("timeout")), [true, null, "bloquee"], "accent call failed");
+  assertEquals(await grade("naive", "naïve", "en"), [true, null, "naive"], "not asked in English");
+});
+
 Deno.test("cloze: another word with the same meaning is correct but comes back sooner (Hard)", async () => {
   const llm = fakeClaude(clozeOk({ same_expression: false }));
   const v = await judge(ctx("cloze_saved", ["quedé en blanco"]), req({ answer_text: "me bloqueé" }), llm);
