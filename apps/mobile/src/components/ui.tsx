@@ -435,8 +435,8 @@ export function Button({
       {loading ? (
         <ActivityIndicator color={fg} />
       ) : (
-        // 글자를 크게 쓰는 기기에서는 두 줄까지
-        <Text style={[styles.buttonText, { color: fg }]} numberOfLines={2}>
+        // 글자를 크게 쓰는 기기에서는 두 줄까지. 좁은 버튼에서 단어 중간이 끊기지 않게 배율을 막는다
+        <Text lineBreakStrategyIOS="hangul-word" maxFontSizeMultiplier={1.5} style={[styles.buttonText, { color: fg }]} numberOfLines={2}>
           {title}
         </Text>
       )}
@@ -636,7 +636,7 @@ export function Chip({
       accessibilityLabel={accessibilityLabel}
       style={[styles.chip, { borderColor: border, backgroundColor: selected ? c.inverse : c.bg }]}
     >
-      <Text style={{ fontSize: 13, fontWeight: '500', color }}>{label}</Text>
+      <Text style={{ fontSize: 13, lineHeight: 18, fontWeight: '500', color }}>{label}</Text>
       {right}
     </Pressable>
   );
@@ -1111,7 +1111,7 @@ const styles = StyleSheet.create({
     paddingHorizontal: 16,
   },
   buttonText: { fontSize: 15, fontWeight: '700', textAlign: 'center' },
-  addRow: { height: 48, borderWidth: 1, borderRadius: 12, justifyContent: 'center', paddingHorizontal: 17 },
+  addRow: { minHeight: 48, borderWidth: 1, borderRadius: 12, justifyContent: 'center', paddingHorizontal: 17, paddingVertical: 6 },
   checkbox: { width: 20, height: 20, borderRadius: 4, borderWidth: 2, alignItems: 'center', justifyContent: 'center' },
   radio: { width: 20, height: 20, borderRadius: 10, borderWidth: 2, alignItems: 'center', justifyContent: 'center' },
   radioDot: { width: 10, height: 10, borderRadius: 5 },
@@ -1126,6 +1126,7 @@ const styles = StyleSheet.create({
     borderRadius: 999,
     borderWidth: 1,
     paddingHorizontal: 12,
+    paddingVertical: 4,
     flexDirection: 'row',
     alignItems: 'center',
     gap: 4,

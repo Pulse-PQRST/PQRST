@@ -39,3 +39,7 @@ export function highlightParts(sentence: string, expressions: (string | null | u
   if (at < sentence.length) out.push({ text: sentence.slice(at), mark: false });
   return out;
 }
+
+/** 줄이 바뀔 수 있는 곳에서 나눈 조각 (낱말 · 빈칸 · 한자와 가나는 한 글자씩) */
+export const lineUnits = (text: string): string[] =>
+  text.match(/\s+|[\u3040-\u30ff\u3400-\u9fff]|[^\s\u3040-\u30ff\u3400-\u9fff]+/g) ?? [];

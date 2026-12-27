@@ -101,7 +101,7 @@ export default function ExpressionScreen() {
       <Page top={top} footer={<Button title={t.common.delete} kind="ghost" loading={deleting} onPress={remove} />}>
         <Card tone="strong" style={{ gap: 12 }}>
           <View style={{ gap: 4 }}>
-            <T style={[styles.word, { color: c.text }]}>{data.base_form ?? data.text}</T>
+            <T style={[styles.word, { color: c.text }]} maxFontSizeMultiplier={1.5}>{data.base_form ?? data.text}</T>
             {reading && <T v="sub">{reading}</T>}
             {(pos || extras.length > 0) && <T v="sub">{[pos, ...extras].filter(Boolean).join(' · ')}</T>}
           </View>
@@ -217,7 +217,10 @@ function Stat({ value, label }: { value: string; label: string }) {
   const c = useColors();
   return (
     <View style={{ flex: 1, alignItems: 'center', gap: 2 }}>
-      <T style={[styles.statValue, { color: c.text }]}>{value}</T>
+      {/* 큰 글씨에서 날짜가 두 줄로 잘리지 않게 */}
+      <T style={[styles.statValue, { color: c.text }]} numberOfLines={1} adjustsFontSizeToFit maxFontSizeMultiplier={1.5}>
+        {value}
+      </T>
       <T v="tiny" style={{ color: c.sub }}>
         {label}
       </T>

@@ -157,10 +157,9 @@ export function StepSlider({
         </T>
       </View>
       {(minLabel || maxLabel) && (
-        <View style={[styles.row, { paddingRight: 64 }]}>
-          <T v="caption" style={{ flex: 1 }}>
-            {minLabel}
-          </T>
+        // 값 글자가 길어도 양 끝 이름이 막대에 맞게
+        <View style={{ flexDirection: 'row', justifyContent: 'space-between', width: w }}>
+          <T v="caption">{minLabel}</T>
           <T v="caption">{maxLabel}</T>
         </View>
       )}

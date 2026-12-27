@@ -4,7 +4,7 @@ import type { StyleProp, TextStyle } from 'react-native';
 import { Text } from 'react-native';
 
 import { useColors } from '@/components/ui';
-import { highlightParts } from '@/lib/highlight';
+import { highlightParts, lineUnits } from '@/lib/highlight';
 import type { Colors } from './palette';
 
 /** 형광으로 칠한 글자. 다크에서도 형광은 그대로라 글자는 늘 먹색 */
@@ -28,7 +28,13 @@ export function Marked({
       {highlightParts(sentence, expressions).map((p, i) =>
         p.mark ? (
           <Text key={i} style={highlightStyle(c)}>
-            {p.text}
+            {/* iOS는 형광이 두 줄에 걸치면 글자가 없는 줄 끝까지 칠한다. 줄이 바뀔 수 있는 곳마다 나누고,
+                같은 색이면 하나로 합쳐지므로 옆 조각과 눈에 안 띄게 다른 색을 쓴다 */}
+            {lineUnits(p.text).map((unit, n) => (
+              <Text key={n} style={n % 2 ? { backgroundColor: c.highlightAlt } : undefined}>
+                {unit}
+              </Text>
+            ))}
           </Text>
         ) : (
           p.text
