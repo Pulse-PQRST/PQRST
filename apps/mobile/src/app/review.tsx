@@ -180,10 +180,16 @@ const CHIP: Record<Exclude<InboxState, 'done'>, string> = {
   auto_saved: t.review.status.saved,
 };
 
+/** 한 줄에 다 안 보이는 길이. 더 긴 글은 VoiceOver가 끝까지 읽지 않게 자른다 */
+const TITLE_MAX = 80;
+
 /** 글 한 줄. 사진은 읽어 낸 첫 문장으로 구분한다. 아직 못 읽었거나 실패했으면 '사진 1장' */
 function titleOf(capture: InboxCapture): string {
   const read = capture.candidates.find((x) => x.context_sentence)?.context_sentence;
-  return (capture.raw_text ?? read ?? (capture.image_path ? t.review.screenshotOne : '')).replace(/\s+/g, ' ');
+  const text = (capture.raw_text ?? read ?? (capture.image_path ? t.review.screenshotOne : '')).replace(/\s+/g, ' ');
+  const chars = [...text];
+  // 띄어 쓰는 언어는 낱말 중간에서 끊지 않는다
+  return chars.length > TITLE_MAX ? `${chars.slice(0, TITLE_MAX).join('').replace(/\s\S{0,20}$/, '')}…` : text;
 }
 
 function Item({ capture, now, onChanged }: { capture: InboxCapture; now: number; onChanged: () => Promise<void> }) {
