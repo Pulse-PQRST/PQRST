@@ -1,7 +1,8 @@
 // 공유 시트 1-3 문장 고르기 — 확장 JS 엔진의 Intl.Segmenter·\p{} 지원이 불확실해서 직접 나눈다
 //   나누는 곳: 줄바꿈 · 문장 부호(. ! ? …) 뒤 공백 · 。！？ 뒤(공백 없어도)
 //   안 나누는 곳: 따옴표·괄호 안, 약자(Mr. Dr. Sra. Mme.), 이니셜(J. K.), 점 약어(U.S. e.g. p.m.), 목록 번호(1.),
-//     다음 글자가 소문자일 때(approx. five). 그래도 틀리면 이어서 고르면 된다. 덜 끊는 쪽으로 틀리게 둔다
+//     다음 글자가 소문자일 때(approx. five). 문장 부호 뒤 이모지는 앞 문장에 넣는다 ("So good! 😂"가 두 문장이 되지 않게)
+//     그래도 틀리면 이어서 고르면 된다. 덜 끊는 쪽으로 틀리게 둔다
 //   메모리 때문에 앞 300문장만
 export const MAX_SENTENCES = 300;
 
@@ -33,7 +34,26 @@ const NUMBER_ABBREVIATIONS = new Set([
   'jan', 'feb', 'mar', 'jun', 'jul', 'aug', 'sep', 'sept', 'oct', 'nov', 'dec',
 ]);
 
+// 점 약어지만 문장 끝에도 자주 오는 것. 뒤 낱말이 새 문장을 여는 말이면 끊는다 ("at 5 p.m. He was tired." · "p.m. Tuesday"는 그대로)
+const ENDING_ABBREVIATIONS = new Set(['a.m', 'p.m', 'u.s', 'u.k', 'd.c']);
+const STARTERS = new Set(['The', 'He', 'She', 'It', 'They', 'We', 'You', 'I', "I'm", 'But', 'And', 'So', 'This', 'That', 'There', 'My', 'His', 'Her', 'Our', 'Then']);
+
+/** 이모지 (국기·피부색·이어 붙인 것까지). 확장 엔진의 \p{}를 못 믿어서 범위로 본다 */
+const isEmoji = (ch: string | undefined) => {
+  const c = ch?.codePointAt(0) ?? 0;
+  return (c >= 0x1f000 && c <= 0x1faff) || (c >= 0x2600 && c <= 0x27bf) || (c >= 0x2b00 && c <= 0x2bff);
+};
+/** 이모지 뒤에 붙는 것: 변형 선택자, 이음 글자, 깃발 태그 */
+const isEmojiJoin = (ch: string | undefined) => ch === '\ufe0f' || ch === '\u200d' || (ch?.codePointAt(0) ?? 0) >= 0xe0020;
+
 const isSpace = (ch: string | undefined) => ch !== undefined && /\s/.test(ch);
+/** 끝에 붙은 이모지와 공백을 뗀 글 */
+const dropLastEmoji = (x: string) => {
+  const chars = [...x];
+  while (chars.length && (isEmoji(chars.at(-1)) || isEmojiJoin(chars.at(-1)) || isSpace(chars.at(-1)))) chars.pop();
+  return chars.join('');
+};
+const onlyEmoji = (x: string) => !dropLastEmoji(x);
 const isLower = (ch: string | undefined) => ch !== undefined && ch !== ch.toUpperCase() && ch === ch.toLowerCase();
 const isUpper = (ch: string) => ch !== ch.toLowerCase() && ch === ch.toUpperCase();
 const isDigit = (ch: string | undefined) => ch !== undefined && ch >= '0' && ch <= '9';
@@ -41,7 +61,8 @@ const isDigit = (ch: string | undefined) => ch !== undefined && ch >= '0' && ch 
 export const isWordChar = (ch: string) => isDigit(ch) || ch.toUpperCase() !== ch.toLowerCase() || ch === 'º';
 
 /** 마침표 하나로 끝난 buf 뒤에서 문장이 이어지는지 (약자·이니셜·목록 번호) */
-function abbreviationContinues(buf: string, after: string): boolean {
+function abbreviationContinues(buf: string, next: string): boolean {
+  const after = next[0];
   const chars = [...buf.slice(0, -1)];
   let k = chars.length;
   while (k > 0 && (isWordChar(chars[k - 1]) || (chars[k - 1] === '.' && k > 1 && isWordChar(chars[k - 2])))) k--;
@@ -51,7 +72,9 @@ function abbreviationContinues(buf: string, after: string): boolean {
   // 이니셜 J. K. — 대명사 I는 빼고 ("So did I. Then")
   if (letters.length === 1 && isUpper(word) && word !== 'I') return true;
   // U.S. · e.g. · p.m. — 글자 하나와 점이 번갈아
-  if (/^[^.](\.[^.])+$/.test(word) && letters.every((ch) => ch === '.' || !isDigit(ch))) return true;
+  if (/^[^.](\.[^.])+$/.test(word) && letters.every((ch) => ch === '.' || !isDigit(ch))) {
+    return !(ENDING_ABBREVIATIONS.has(word.toLowerCase()) && STARTERS.has(next.replace(/’/g, "'").replace(/[,.!?…]+$/, '')));
+  }
   const lower = word.toLowerCase();
   // 프랑스어 MM. (Messieurs) — 소문자 mm은 밀리미터
   if (ABBREVIATIONS.has(lower) || TITLES.has(word) || word === 'MM') return true;
@@ -62,6 +85,13 @@ function abbreviationContinues(buf: string, after: string): boolean {
   if (letters.every(isDigit) && buf.trim() === `${word}.`) return true;
   return false;
 }
+
+/** k부터 다음 공백 앞까지 */
+const wordAt = (chars: string[], k: number) => {
+  let end = k;
+  while (end < chars.length && !isSpace(chars[end])) end++;
+  return chars.slice(k, end).join('');
+};
 
 /** 한 줄 나누기. quotes=false면 따옴표·괄호 안을 따지지 않는다 (짝이 안 맞는 줄을 다시 나눌 때) */
 function splitLine(line: string, quotes: boolean, max: number): { parts: string[]; unclosed: boolean } {
@@ -106,6 +136,17 @@ function splitLine(line: string, quotes: boolean, max: number): { parts: string[
       closed = true;
     }
     if (depth() > 0) continue; // 따옴표·괄호 안
+    // 문장 부호 뒤 이모지는 앞 문장에. 이모지까지 있으면 확실히 끝난 문장이다
+    let e = i + 1;
+    while (isSpace(chars[e])) e++;
+    if (isEmoji(chars[e])) {
+      let end = e;
+      for (let j = e; isEmoji(chars[j]) || isEmojiJoin(chars[j]) || isSpace(chars[j]); j++) if (!isSpace(chars[j])) end = j;
+      buf += chars.slice(i + 1, end + 1).join('');
+      i = end;
+      push();
+      continue;
+    }
     const next = chars[i + 1];
     if (cjk) {
       // 「…。」と言った처럼 닫는 괄호 뒤에 바로 글이 이어지면 같은 문장
@@ -119,7 +160,7 @@ function splitLine(line: string, quotes: boolean, max: number): { parts: string[
     const after = chars[k];
     if (after !== undefined) {
       if (isLower(after)) continue; // 영어·스페인어·프랑스어 문장은 소문자로 시작하지 않음 (approx. five · Well… ok)
-      if (run === '.' && !closed && abbreviationContinues(buf, after)) continue;
+      if (run === '.' && !closed && abbreviationContinues(buf, wordAt(chars, k))) continue;
     }
     push();
   }
@@ -162,7 +203,9 @@ export function splitSentences(text: string): string[] {
       const x = splitLine(inner, true, max);
       if (!x.unclosed && x.parts.length > 1) r = x;
     }
-    out.push(...r.parts);
+    // 이모지만 있는 줄도 앞 문장에
+    if (r.parts.length === 1 && out.length && onlyEmoji(r.parts[0])) out[out.length - 1] += ` ${r.parts[0]}`;
+    else out.push(...r.parts);
     if (out.length >= MAX_SENTENCES) return out.slice(0, MAX_SENTENCES);
   }
   return out;
@@ -196,7 +239,7 @@ const HEAD = new RegExp(`^${SHARED}+`);
 /** 고른 문장들을 원래 순서로 잇기 — 일본어·중국어끼리 이어지면(줄이 끊긴 PDF·자막도) 띄어쓰기 없이 */
 export function joinSentences(list: string[]): string {
   const tight = (a: string, b: string) => {
-    const end = a.replace(TAIL, '');
+    const end = dropLastEmoji(a).replace(TAIL, '');
     return /[。！？]$/.test(end) || (NO_SPACE.test(end.slice(-1)) && NO_SPACE.test(b.replace(HEAD, '').charAt(0)));
   };
   return list.reduce((acc, s, i) => (i === 0 ? s : tight(acc, s) ? acc + s : `${acc} ${s}`), '');

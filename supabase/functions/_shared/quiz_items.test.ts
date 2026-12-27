@@ -227,3 +227,22 @@ Deno.test("situationOnly: the compose prompt only describes the situation", () =
   cut("주말에 한 일을 한 문장 써 보세요.", "papá", "주말에 한 일을 한 문장 써 보세요.");
   cut("아빠에게 'papá'라고 부르는 상황입니다.", "papá", "아빠에게 'papá'라고 부르는 상황입니다.");
 });
+
+Deno.test("quotes in AI sentences are paired, a translation in quotes is unwrapped with its marks", () => {
+  const cloze = {
+    sentence: 'Are you coming?" "___, I\'ll be there.',
+    answer: "ofc",
+    accepted_answers: ["of course"],
+    translation: '"**물론이지**, 거기 갈게."',
+  };
+  const [out] = qi.cleanOutput({ items: [{ key: "s0", clozes: [cloze] }] }, [{
+    key: "s0",
+    count: 1,
+    previous: [],
+    savedTranslation: null,
+    expression: "ofc",
+  }], "en");
+  assertEquals(out.clozes[0].sentence, '"Are you coming?" "___, I\'ll be there."');
+  assertEquals(out.clozes[0].translation, "물론이지, 거기 갈게.");
+  assertEquals(out.clozes[0].translation_marks, [[0, 4]]);
+});

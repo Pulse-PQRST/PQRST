@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
 
-import { answerWithReading, dots, findExpression, formIn, keepKatakana, keepTogether, searchHit, sentenceWith, shownForm, shownReading } from './text-match.ts';
+import { answerWithReading, dots, findExpression, formIn, joinTranslations, keepKatakana, keepTogether, searchHit, sentenceWith, shownForm, shownReading } from './text-match.ts';
 
 test('sentenceWith: one sentence, the picked context first, a whole word before a part', () => {
   const raw = 'I ate at a great place. We eat late. Never give up. Give up now.';
@@ -115,4 +115,10 @@ test('keepTogether: 점은 앞말에, 숫자와 영문은 뒤의 한글에 붙�
   assert.equal(keepTogether('AI가 만든 3 문제'), 'AI\u2060가 만든 3 문제');
   assert.equal(keepTogether('“로그인”으로'), '“로그인”\u2060으로');
   assert.equal(keepTogether('come clean'), 'come clean');
+});
+
+test('joinTranslations: a sentence without an end mark is followed by a new line', () => {
+  assert.equal(joinTranslations(['나는 갔다.', '좋았다!', '끝']), '나는 갔다. 좋았다! 끝');
+  assert.equal(joinTranslations(['드디어 취직했어요', '빨리 시작하고 싶어요']), '드디어 취직했어요\n빨리 시작하고 싶어요');
+  assert.equal(joinTranslations([]), '');
 });
