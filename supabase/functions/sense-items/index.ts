@@ -12,6 +12,7 @@ import { define } from "../_shared/define.ts";
 import { meteredClaude } from "../_shared/llm.ts";
 import { generateSentences } from "../_shared/quiz_items.ts";
 import { UUID_RE } from "../_shared/db.ts";
+import { withArticle } from "../_shared/text.ts";
 import { json } from "../_shared/http.ts";
 import { userEndpoint } from "../_shared/user_endpoint.ts";
 import { loadLearner } from "../_shared/learner.ts";
@@ -49,7 +50,10 @@ async function makeItems(admin: SupabaseClient, userId: string, senseId: string)
       console.error(JSON.stringify({ fn: "sense_items", error: String(e) }));
       return null;
     });
-    if (details) Object.assign(s, details);
+    if (details) {
+      Object.assign(s, details);
+      await addArticle(admin, senseId, details.grammar?.article, display);
+    }
   }
 
   const have = new Set((s.quiz_items as { type: string }[]).map((q) => q.type));
@@ -80,6 +84,19 @@ async function makeItems(admin: SupabaseClient, userId: string, senseId: string)
   }
 
   await generateSentences(admin, userId, [senseId], claude);
+}
+
+/** 플래시카드는 관사를 알기 전에 만들어졌다 (add_sense). 저장(confirm)한 카드처럼 앞면에 관사를 붙인다 */
+async function addArticle(admin: SupabaseClient, senseId: string, article: string | undefined, display: string) {
+  if (!article) return;
+  const { data, error } = await admin.from("quiz_items").select("id, prompt").eq("sense_id", senseId)
+    .eq("type", "flashcard").eq("status", "ready");
+  for (const card of (data ?? []) as { id: string; prompt: Record<string, unknown> }[]) {
+    const prompt = { ...card.prompt, front: withArticle(article, display) };
+    const upd = await admin.from("quiz_items").update({ prompt }).eq("id", card.id);
+    if (upd.error) console.error(JSON.stringify({ fn: "sense_items", error: upd.error.message }));
+  }
+  if (error) console.error(JSON.stringify({ fn: "sense_items", error: error.message }));
 }
 
 /** 사용자가 적은 뜻에는 읽기와 관사가 없다. 뜻마다 다를 수 있어(橋·箸, le tour·la tour) 다른 뜻에서 베끼지 않고 묻는다 */

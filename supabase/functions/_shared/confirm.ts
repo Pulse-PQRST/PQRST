@@ -442,6 +442,18 @@ export function splitRepeats(sels: Selection[], savedHere: Set<string>): { rest:
   return { rest, repeated };
 }
 
+/**
+ * AI가 짝지은 뜻이 그 뒤에 지워졌으면 짝을 푼다. 그대로 두면 같은 뜻을 다시 저장해 둔 것을 못 보고 하나 더 만든다
+ *   live: 지금 살아 있는 뜻
+ */
+export function clearRemoved(sels: Selection[], live: Set<string>): Selection[] {
+  const dead = (s: SelectionSense) => !!s.matched_sense_id && !live.has(s.matched_sense_id);
+  return sels.map((sel) => ({
+    ...sel,
+    senses: sel.senses.map((s) => (dead(s) ? { ...s, matched_sense_id: null } : s)),
+  }));
+}
+
 // --- DB 연결 (service role) ---
 export interface ConfirmSummaryItem {
   expression_id: string;
@@ -541,7 +553,8 @@ async function saveSelections(
       p_items: picked.map((s) => ({ text: formOf(s), readings: readingsOf(s, candidates) })),
     }),
   ) as OwnedMatch[];
-  const { rest, repeated } = await dropRepeats(admin, capture, matchOwnedSenses(picked, matches, candidates));
+  const alive = clearRemoved(picked, await liveSenses(admin, userId, matchedIds(picked)));
+  const { rest, repeated } = await dropRepeats(admin, capture, matchOwnedSenses(alive, matches, candidates));
 
   const cards = await loadCards(admin, userId, matchedIds(rest));
   // 검토를 기다리는 사이 설정에서 뺀 언어일 수 있다
@@ -557,6 +570,15 @@ async function saveSelections(
   const newSenseIds = result.items.flatMap((it) => it.senses.filter((x) => x.outcome === "new").map((x) => x.sense_id));
   if (ai.claude && newSenseIds.length) ai.schedule(generateSentences(admin, userId, newSenseIds, ai.claude));
   return { items: result.items, repeated };
+}
+
+async function liveSenses(admin: SupabaseClient, userId: string, ids: string[]): Promise<Set<string>> {
+  if (!ids.length) return new Set();
+  const rows = must(
+    await admin.from("senses").select("id, expressions!inner(id)")
+      .eq("user_id", userId).in("id", ids).is("deleted_at", null).is("expressions.deleted_at", null),
+  ) as { id: string }[];
+  return new Set(rows.map((r) => r.id));
 }
 
 async function dropRepeats(admin: SupabaseClient, capture: CaptureInfo, sels: Selection[]) {

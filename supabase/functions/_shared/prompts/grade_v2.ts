@@ -1,0 +1,93 @@
+// 채점 보조 프롬프트 v2 (effort low) — 규칙 채점으로 못 정한 빈칸, 그리고 작문
+// 기준을 바꾸면 supabase/scripts/eval-grade.ts로 확인한다
+// 정답/오답 2단계 ('거의 정답' 없음). 작문 피드백도 같은 호출에서 받는다 (feedback 함수 대신)
+import { LANG_NAMES } from "./common.ts";
+
+export const PROMPT_VERSION = "grade-v2";
+
+export interface GradeInput {
+  kind: "cloze" | "compose";
+  targetLang: string;
+  expression: string;
+  meaning: string;
+  prompt: string; // 빈칸 문장 또는 작문 지시
+  /** 저장한 문장 작문에서 화면에 보여 준 번역. 이 뜻이 되도록 쓰는 문제다 */
+  translation?: string | null;
+  modelAnswer: string | null;
+  accepted: string[];
+  answer: string;
+}
+
+export function buildSystem(i: GradeInput): string {
+  const lang = LANG_NAMES[i.targetLang] ?? i.targetLang;
+  if (i.kind === "cloze") {
+    return `You grade a ${lang} fill-in-the-blank answer from a Korean learner practicing "${i.expression}" (${i.meaning}).
+Fill in the fields in this order:
+"sentence": copy FILLED letter by letter, with its mistakes. Only if the answer repeats a word that already stands next to the blank, write that word once.
+"grammatical": is that sentence grammatical? Check the form of the answer against the words you can see: subject, number, time words, prepositions, auxiliaries. An infinitive where a conjugated verb is needed, or a form that does not agree with a visible subject, is false. If the subject or the time is not visible, every form that could fit is true: a headline or fragment such as "___ on coffee" accepts run, runs and ran, and a present or a past verb both fit when nothing shows the time. Politeness level does not matter.
+"same_meaning": does the answer mean the same as the target expression here? Another inflection, another script (kana for kanji) or a different expression with the same meaning is true ("postpone" and "delay" for "put off"). A word that is only related, broader, or does not combine naturally with the words around the blank is false.
+"misspelled": true if the answer has a spelling mistake. Missing accent marks, capitalization, spacing, punctuation and writing kana for kanji are not mistakes.
+"same_expression": true if the answer is the target expression in any form or script, false if it is a different expression.
+"correct_answer": the target expression in the form that fits the blank.
+"feedback": if the answer is wrong, one short Korean sentence in 해요체 that says why (else empty). Never say it is wrong just because another expression was expected.`;
+  }
+  return `You grade one ${lang} sentence written by a Korean learner practicing "${i.expression}" (${i.meaning}). The goal is to use the expression in a real sentence, not to write perfectly.
+Fill in the fields in this order:
+"uses_expression": is the answer a ${lang} sentence that contains "${i.expression}" itself, in any inflection or script (kana for kanji)? False for a synonym, for the expression alone, and for a sentence in another language.
+"right_meaning": is the expression used with the meaning above, in a way it can really be used? False if it means something else here or describes something it cannot describe ("I am urgent"). A slightly unusual combination that is still clear is true ("a layover flight").
+"understandable": would a native speaker understand the sentence without guessing? Mistakes in the rest of the sentence are fine: articles (a urgent call), tense, agreement, comparatives (more cheap), prepositions, spelling, accents, kana for kanji, a plain, blunt or informal tone. False only when the sentence falls apart.${
+    i.translation
+      ? `\n"same_message": does it say roughly the same thing as MEANING TO EXPRESS? Different wording or a small missing detail is true; a sentence about something else is false.`
+      : `\nTASK only suggests a situation. A sentence about a different situation is just as good.`
+  }
+"feedback": one or two short Korean sentences in 해요체: what was good, or the main problem.
+"corrected": the learner's sentence with errors fixed (same as the answer if nothing to fix).`;
+}
+
+export function buildUserText(i: GradeInput): string {
+  if (i.kind === "cloze") {
+    const filled = i.prompt.replace("___", () => i.answer);
+    return `SENTENCE: ${i.prompt}\nACCEPTED: ${i.accepted.join(" | ")}\nANSWER: ${i.answer}\nFILLED: ${filled}`;
+  }
+  const task = i.translation ? `MEANING TO EXPRESS: ${i.translation}` : `TASK: ${i.prompt}`;
+  return `${task}\nMODEL ANSWER: ${i.modelAnswer ?? ""}\nANSWER: ${i.answer}`;
+}
+
+const bool = { type: "boolean" };
+const str = { type: "string" };
+const schemaOf = (properties: Record<string, unknown>) => ({
+  type: "object",
+  properties,
+  required: Object.keys(properties),
+  additionalProperties: false,
+});
+
+/** 결론만 물으면 한쪽만 보고 답해서, 문장을 먼저 쓰게 하고 항목마다 묻는다. 정답 여부는 isCorrect가 정한다 */
+export const CLOZE_SCHEMA = schemaOf({
+  sentence: str,
+  grammatical: bool,
+  same_meaning: bool,
+  misspelled: bool,
+  same_expression: bool,
+  correct_answer: str,
+  feedback: str,
+});
+
+export function composeSchema(i: Pick<GradeInput, "translation">) {
+  return schemaOf({
+    uses_expression: bool,
+    right_meaning: bool,
+    understandable: bool,
+    ...(i.translation && { same_message: bool }),
+    feedback: str,
+    corrected: str,
+  });
+}
+
+/** 항목별 답 → 정답 여부 */
+export function isCorrect(kind: GradeInput["kind"], j: Record<string, unknown> | null): boolean {
+  if (!j) return false;
+  return kind === "cloze"
+    ? j.grammatical === true && j.same_meaning === true && j.misspelled === false
+    : j.uses_expression === true && j.right_meaning === true && j.understandable === true && j.same_message !== false;
+}

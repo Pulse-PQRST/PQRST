@@ -40,6 +40,24 @@ const req = (over: Partial<GradeRequest> = {}): GradeRequest => ({
   request_id: null,
   ...over,
 });
+const clozeOk = (over = {}) => ({
+  sentence: "",
+  grammatical: true,
+  same_meaning: true,
+  misspelled: false,
+  same_expression: true,
+  correct_answer: "x",
+  feedback: "",
+  ...over,
+});
+const composeOk = (over = {}) => ({
+  uses_expression: true,
+  right_meaning: true,
+  understandable: true,
+  feedback: "",
+  corrected: "",
+  ...over,
+});
 function fakeClaude(json: unknown, calls: ClaudeRequest[] = []): CallClaude {
   return async (r) => {
     calls.push(r);
@@ -77,19 +95,82 @@ Deno.test("cloze: rule miss → LLM low decides", async () => {
   const v = await judge(
     ctx("cloze_saved", ["quedé en blanco"]),
     req({ answer_text: "quedó en blanco" }),
-    fakeClaude({ correct: true, correct_answer: "quedó en blanco", feedback: "" }, calls),
+    fakeClaude(clozeOk({ correct_answer: "quedó en blanco" }), calls),
   );
   assertEquals([v.is_correct, v.judged_by, calls[0].effort], [true, "llm", "low"]);
 });
 
+Deno.test("cloze: another word with the same meaning is correct but comes back sooner (Hard)", async () => {
+  const llm = fakeClaude(clozeOk({ same_expression: false }));
+  const v = await judge(ctx("cloze_saved", ["quedé en blanco"]), req({ answer_text: "me bloqueé" }), llm);
+  assertEquals([v.is_correct, v.rating], [true, Rating.Hard]);
+  assert(v.feedback?.text.includes("quedé en blanco"));
+});
+
+Deno.test("cloze: every check has to pass", async () => {
+  for (const over of [{ grammatical: false }, { same_meaning: false }, { misspelled: true }]) {
+    const v = await judge(ctx("cloze_ai", ["x"]), req({ answer_text: "y" }), fakeClaude(clozeOk(over)));
+    assertEquals([v.is_correct, v.rating], [false, Rating.Again]);
+  }
+});
+
+Deno.test("cloze: Korean instead of the target language is wrong without LLM", async () => {
+  const calls: ClaudeRequest[] = [];
+  const v = await judge(ctx("cloze_ai", ["x"]), req({ answer_text: "당황" }), fakeClaude(clozeOk(), calls));
+  assertEquals([v.is_correct, v.feedback?.text, calls.length], [false, "스페인어로 입력해 주세요.", 0]);
+});
+
+Deno.test("cloze: an answer that repeats the text next to the blank is correct without LLM", async () => {
+  const c = ctx("cloze_saved", ["円滑", "えんかつ"], "円滑");
+  c.lang = "ja";
+  c.reading = "えんかつ";
+  c.item.prompt = { sentence: "会議を___に進める。" };
+  for (const a of ["円滑に", "えんかつに"]) {
+    const v = await judge(c, req({ answer_text: a }), null);
+    assertEquals([v.is_correct, v.judged_by], [true, "rule"], a);
+  }
+  assertEquals((await judge(c, req({ answer_text: "円滑で" }), null)).is_correct, false);
+});
+
+Deno.test("compose_saved: graded against the translation on screen, or the current meaning without one", async () => {
+  const calls: ClaudeRequest[] = [];
+  const c = ctx("compose_saved", [], "Me quedé en blanco.");
+  const text = () => (calls.at(-1)!.content[0] as { text: string }).text;
+  const answer = req({ answer_text: "Me quedé en casa." });
+  const v = await judge(
+    { ...c, translation: "머리가 하얘졌어요." },
+    answer,
+    fakeClaude(composeOk({ same_message: false }), calls),
+  );
+  assertEquals(v.is_correct, false);
+  assert(text().includes("머리가 하얘졌어요."));
+  await judge({ ...c, meaning: "멍해지다" }, answer, fakeClaude(composeOk(), calls));
+  assert(text().includes("멍해지다") && !text().includes("상황"));
+});
+
+Deno.test("compose: a Korean sentence is wrong without LLM; a Korean name inside is fine", async () => {
+  const calls: ClaudeRequest[] = [];
+  const c = ctx("compose_ai", [], "m");
+  assertEquals(
+    (await judge(c, req({ answer_text: "시험 볼 때 quedé en blanco 했어요" }), fakeClaude(composeOk(), calls)))
+      .is_correct,
+    false,
+  );
+  assertEquals(calls.length, 0);
+  assertEquals(
+    (await judge(c, req({ answer_text: "민수 se quedó en blanco" }), fakeClaude(composeOk(), calls))).is_correct,
+    true,
+  );
+});
+
 Deno.test("cloze: when the LLM leaves the answer empty, the model answer is shown", async () => {
-  const llm = fakeClaude({ correct: false, correct_answer: "", feedback: "" });
+  const llm = fakeClaude(clozeOk({ grammatical: false, correct_answer: "" }));
   const v = await judge(ctx("cloze_saved", ["quedé en blanco"]), req({ answer_text: "me fui" }), llm);
   assertEquals([v.is_correct, v.correct_answer], [false, "quedé en blanco"]);
 });
 
 Deno.test("cloze: empty answer ('모르겠어요') is Again without LLM", async () => {
-  const v = await judge(ctx("cloze_ai", ["x"]), req({ answer_text: "" }), fakeClaude({ correct: true }));
+  const v = await judge(ctx("cloze_ai", ["x"]), req({ answer_text: "" }), fakeClaude(clozeOk()));
   assertEquals([v.is_correct, v.rating], [false, Rating.Again]);
 });
 
@@ -97,7 +178,7 @@ Deno.test("compose: LLM verdict + feedback; LLM failure is ungraded (Hard), neve
   const v = await judge(
     ctx("compose_ai", [], "Me quedé en blanco."),
     req({ answer_text: "Ayer me quede en blanco" }),
-    fakeClaude({ correct: true, feedback: "좋아요", corrected: "Ayer me quedé en blanco." }),
+    fakeClaude(composeOk({ feedback: "좋아요", corrected: "Ayer me quedé en blanco." })),
   );
   assertEquals([v.is_correct, v.judged_by, v.feedback?.corrected], [true, "llm", "Ayer me quedé en blanco."]);
 
@@ -176,7 +257,9 @@ Deno.test("request_id: when the same request was recorded meanwhile, its result 
 
 Deno.test("compose with the hint opened: correct is Hard, wrong stays Again, cloze unaffected", async () => {
   const says = (correct: boolean): CallClaude => async () =>
-    ({ json: { correct, feedback: "", corrected: "" } }) as Awaited<ReturnType<CallClaude>>;
+    ({
+      json: { ...clozeOk(), ...composeOk(), grammatical: correct, uses_expression: correct },
+    }) as Awaited<ReturnType<CallClaude>>;
   const rate = async (type: GradeContext["item"]["type"], correct: boolean, hint_used: boolean) =>
     (await judge(ctx(type, ["x"]), req({ answer_text: "x", hint_used }), says(correct))).rating;
   assertEquals(await rate("compose_ai", true, true), Rating.Hard);
