@@ -2,6 +2,7 @@
 import { deepStrictEqual as assertEquals, notDeepStrictEqual as assertNotEquals, ok as assert } from "node:assert";
 import {
   badBlank,
+  balanceQuotes,
   blankOut,
   clashesAtBlank,
   definiteArticle,
@@ -289,4 +290,17 @@ Deno.test("joinLines: a line broken inside a sentence is joined, without a space
   assertEquals(joinLines("今日は早めに\n切り上げる。\nまた明日"), "今日は早めに切り上げる。また明日");
   assertEquals(joinLines("我喜欢\nNBA"), "我喜欢 NBA");
   assertEquals(joinLines("one line"), "one line");
+});
+
+Deno.test("balanceQuotes: adds the missing quote of a dialogue, unwraps a fully quoted sentence", () => {
+  const same = (s: string) => assertEquals(balanceQuotes(s), s);
+  assertEquals(balanceQuotes('Are you coming?" "___, I\'ll be there.'), '"Are you coming?" "___, I\'ll be there."');
+  assertEquals(balanceQuotes('Can I borrow it? "___. Here you go.'), 'Can I borrow it? "___. Here you go."');
+  assertEquals(balanceQuotes('___," she said.'), '"___," she said.');
+  assertEquals(balanceQuotes('"**물론이지**, 거기 갈게."'), "**물론이지**, 거기 갈게.");
+  assertEquals(balanceQuotes('"올 거야?" "**물론이지**, 갈게."'), '"올 거야?" "**물론이지**, 갈게."');
+  same('"___," he said. "Go home."');
+  same('She said "___" and left.');
+  same('A 27" screen is ___.');
+  same("I ___ it.");
 });

@@ -12,6 +12,7 @@ import type { HighlightTarget } from '@/lib/highlight';
 import { captureSourceLabel } from '@/lib/library';
 import { type Capture, imageUrl } from '@/lib/review';
 import { relativeTime } from '@/lib/dates';
+import { joinTranslations } from '@/lib/text-match';
 import { useReconnected } from '@/lib/use-connection';
 import { useNow } from '@/lib/use-now';
 
@@ -89,7 +90,7 @@ export function SourceCard({ capture, highlight }: { capture: Capture; highlight
         )}
         {translations.length > 0 && (
           <T v="sub" style={{ color: c.sub }}>
-            {translations.join(' ')}
+            {joinTranslations(translations)}
           </T>
         )}
       </Card>

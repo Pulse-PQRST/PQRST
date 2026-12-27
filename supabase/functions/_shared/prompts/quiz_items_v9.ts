@@ -10,7 +10,7 @@
 //   v9에서 바뀐 것: 빈칸의 정답도 배우는 표현만 쓴다. bump into의 빈칸 5개 중 3개가 "ran into"였다. 비슷한 말은 accepted_answers로만 받는다
 import { annotate, type FuriganaPart } from "../furigana.ts";
 import { type Mark, marksFor, parseMarks } from "../marks.ts";
-import { badBlank, clashesAtBlank } from "../text.ts";
+import { badBlank, balanceQuotes, clashesAtBlank } from "../text.ts";
 import { cleanTags, LANG_NAMES, TAG_RULES, TAG_SCHEMA } from "./common.ts";
 
 export const PROMPT_VERSION = "quiz-items-v9";
@@ -245,9 +245,9 @@ export function cleanOutput(
     const seen = new Set(s.previous.map(same));
     const clozes: Cloze[] = [];
     for (const c of Array.isArray(it?.clozes) ? it.clozes : []) {
-      const translation = parseMarks(str(c?.translation));
+      const translation = parseMarks(balanceQuotes(str(c?.translation)));
       const x: Cloze = {
-        sentence: str(c?.sentence),
+        sentence: balanceQuotes(str(c?.sentence)),
         answer: str(c?.answer),
         accepted_answers: Array.isArray(c?.accepted_answers) ? c.accepted_answers.map(str).filter(Boolean) : [],
         translation: translation.text,
@@ -272,7 +272,7 @@ export function cleanOutput(
       key: s.key,
       clozes,
       compose: str(p?.prompt) && str(p?.model_answer)
-        ? { prompt: str(p.prompt), model_answer: str(p.model_answer) }
+        ? { prompt: str(p.prompt), model_answer: balanceQuotes(str(p.model_answer)) }
         : null,
       savedMarks: s.savedTranslation ? marksFor(s.savedTranslation, str(it?.saved_marked)) : null,
       tags: cleanTags(it),

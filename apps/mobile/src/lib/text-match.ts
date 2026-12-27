@@ -12,6 +12,10 @@ export const fold = (x: string) => x.replace(/[’‘]/g, "'").replace(/\s/g, ' 
  */
 export const keepTogether = (x: string) => x.replaceAll(' · ', '\u00a0· ').replace(/([A-Za-z0-9”’)])(?=[가-힣])/g, '$1\u2060');
 
+/** 문장 번역 잇기. 마침표 없이 끝난 문장(SNS 글) 뒤는 줄을 바꾼다. 띄어쓰기만 하면 어디서 끊기는지 안 보인다 */
+export const joinTranslations = (list: string[]) =>
+  list.reduce((acc, x, i) => (i === 0 ? x : acc + (/[가-힣A-Za-z0-9]$/.test(acc) ? '\n' : ' ') + x), '');
+
 /** 빈 것을 빼고 가운뎃점으로 잇는다 */
 export const dots = (parts: (string | null | undefined)[]) => parts.filter(Boolean).join(' · ');
 

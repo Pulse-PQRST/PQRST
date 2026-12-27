@@ -147,3 +147,24 @@ test('lines broken inside Chinese or Japanese are joined without a space', () =>
   assert.equal(back('我走了。\n“好。”'), '我走了。“好。”');
   assert.equal(back('“Go on…”\n“I will.”'), '“Go on…” “I will.”');
 });
+
+test('an emoji after the end mark stays with its sentence', () => {
+  assert.deepEqual(splitSentences('This is so good! 😂'), ['This is so good! 😂']);
+  assert.deepEqual(splitSentences('Happy birthday! ❤️'), ['Happy birthday! ❤️']);
+  assert.deepEqual(splitSentences('So good!\n👩‍💻🇰🇷'), ['So good! 👩‍💻🇰🇷']);
+  assert.equal(needsSelection('最高だった。✨', 300), false);
+  assert.deepEqual(splitSentences("No way!😂 That's wild."), ['No way!😂', "That's wild."]);
+  assert.deepEqual(splitSentences('No way! 😂😂 i love it'), ['No way! 😂😂', 'i love it']);
+  assert.deepEqual(splitSentences('I ❤️ New York. It rocks.'), ['I ❤️ New York.', 'It rocks.']);
+  assert.deepEqual(splitSentences('最高！😂次も行く。'), ['最高！😂', '次も行く。']);
+  assert.equal(joinSentences(['最高！😂', '次も行く。']), '最高！😂次も行く。');
+  assert.equal(joinSentences(['No way!😂', 'Wild.']), 'No way!😂 Wild.');
+});
+
+test('p.m. and U.S. end a sentence only before a word that starts one', () => {
+  assert.deepEqual(splitSentences('He came at 5 p.m. He was tired.'), ['He came at 5 p.m.', 'He was tired.']);
+  assert.deepEqual(splitSentences('She lives in the U.S. The rent is high.'), ['She lives in the U.S.', 'The rent is high.']);
+  assert.deepEqual(splitSentences('See you at 5 p.m. Tuesday.'), ['See you at 5 p.m. Tuesday.']);
+  assert.deepEqual(splitSentences('The U.S. Army left.'), ['The U.S. Army left.']);
+  assert.deepEqual(splitSentences('Try a classic, e.g. The Hobbit.'), ['Try a classic, e.g. The Hobbit.']);
+});
