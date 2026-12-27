@@ -1,12 +1,12 @@
 import { DarkTheme, DefaultTheme, Stack, ThemeProvider } from 'expo-router';
 import * as SplashScreen from 'expo-splash-screen';
 import { useEffect } from 'react';
-import { AppState, Button, StyleSheet, Text, useColorScheme, View } from 'react-native';
+import { AppState, StyleSheet, useColorScheme, View } from 'react-native';
 import { GestureHandlerRootView } from 'react-native-gesture-handler';
 
 import { AskHost } from '@/components/AskHost';
 import { OnboardingStart } from '@/components/OnboardingFlow';
-import { Loading, ToastProvider, useColors } from '@/components/ui';
+import { Button, Loading, T, ToastProvider, useColors } from '@/components/ui';
 import { forgetAccount } from '@/lib/account';
 import { useAndroidShare } from '@/lib/android-share';
 import { AppOpenedTracker } from '@/lib/app-opened';
@@ -144,22 +144,22 @@ function ShareBridge({ userId }: { userId: string }) {
   return null;
 }
 
-// ProfileProvider 바깥이라 Page를 못 써서 직접 색을 넣는다 (안 넣으면 다크에서 검은 글씨)
+// ProfileProvider 바깥이라 Page를 못 써서 바탕색을 직접 넣는다
 function ErrorView({ message, onRetry }: { message: string; onRetry: () => void }) {
   const c = useColors();
   return (
     <View style={[styles.center, { backgroundColor: c.bg }]}>
-      <Text style={[styles.title, { color: c.text }]}>{t.errors.serverUnreachable}</Text>
-      <Text lineBreakStrategyIOS="hangul-word" style={[styles.sub, { color: c.sub }]}>
+      <T v="item" style={{ textAlign: 'center' }}>
+        {t.errors.serverUnreachable}
+      </T>
+      <T v="sub" style={{ textAlign: 'center' }}>
         {message}
-      </Text>
-      <Button title={t.common.retry} onPress={onRetry} />
+      </T>
+      <Button title={t.common.retry} kind="secondary" onPress={onRetry} />
     </View>
   );
 }
 
 const styles = StyleSheet.create({
   center: { flex: 1, alignItems: 'center', justifyContent: 'center', gap: 12, padding: 24 },
-  title: { fontSize: 17, fontWeight: '600' },
-  sub: { textAlign: 'center' },
 });

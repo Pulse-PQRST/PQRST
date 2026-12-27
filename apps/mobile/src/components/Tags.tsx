@@ -1,27 +1,57 @@
 // 태그 시트 두 개 — 붙이고 떼기(TagPicker — 표현 상세, 검토), 내가 만든 태그 관리(TagManager)
 //   Modal은 닫히면 안쪽을 없애므로 열 때마다 새로 불러오고 처음 상태에서 시작한다
-import { useEffect, useState } from 'react';
+import { useCallback, useEffect, useState } from 'react';
 import { ScrollView, StyleSheet, View } from 'react-native';
 
 import { t } from '@/i18n';
 import { ask } from '@/lib/ask';
 import { errorMessage } from '@/lib/errors';
 import { deleteTag, fetchTags, saveTag, type Tag, TAG_NAME_MAX, tagLabel, tagRef } from '@/lib/tags';
+import { useReconnected } from '@/lib/use-connection';
 
 import { Button, Chip, ErrorText, Input, LoadingBlock, Sheet, T } from './ui';
 
 function useTags() {
   const [tags, setTags] = useState<Tag[] | null>(null);
   const [error, setError] = useState<string | null>(null);
-  const load = () =>
-    fetchTags().then((x) => {
-      setTags(x);
-      return x;
-    });
+  const load = useCallback(
+    () =>
+      fetchTags().then((x) => {
+        setTags(x);
+        return x;
+      }),
+    [],
+  );
+  const open = useCallback(
+    () =>
+      load().then(
+        () => setError(null),
+        (e) => setError(errorMessage(e)),
+      ),
+    [load],
+  );
   useEffect(() => {
-    load().catch((e) => setError(errorMessage(e)));
-  }, []);
-  return { tags, load, error, setError };
+    open();
+  }, [open]);
+  useReconnected(() => {
+    if (!tags) open();
+  });
+  const retry = () => {
+    setError(null);
+    open();
+  };
+  return { tags, load, error, setError, retry };
+}
+
+/** 태그를 아직 못 불러왔을 때 */
+function NotLoaded({ error, onRetry }: { error: string | null; onRetry: () => void }) {
+  if (!error) return <LoadingBlock />;
+  return (
+    <>
+      <ErrorText>{error}</ErrorText>
+      <Button title={t.common.retry} kind="secondary" onPress={onRetry} />
+    </>
+  );
 }
 
 export function TagPicker({
@@ -45,7 +75,7 @@ export function TagPicker({
 }
 
 function PickerBody({ selected, onSave }: { selected: Tag[]; onSave: (tags: Tag[]) => void | Promise<void> }) {
-  const { tags, load, error, setError } = useTags();
+  const { tags, load, error, setError, retry } = useTags();
   const [picked, setPicked] = useState(() => selected.map(tagRef));
   const [name, setName] = useState('');
   const [busy, setBusy] = useState(false);
@@ -76,7 +106,7 @@ function PickerBody({ selected, onSave }: { selected: Tag[]; onSave: (tags: Tag[
     }
   };
 
-  if (!tags) return error ? <ErrorText>{error}</ErrorText> : <LoadingBlock />;
+  if (!tags) return <NotLoaded error={error} onRetry={retry} />;
   return (
     <>
       <ScrollView nestedScrollEnabled style={styles.chipArea} contentContainerStyle={styles.chips} keyboardShouldPersistTaps="handled">
@@ -120,7 +150,7 @@ export function TagManager({ visible, onClose }: { visible: boolean; onClose: ()
 }
 
 function ManagerBody() {
-  const { tags, load, error, setError } = useTags();
+  const { tags, load, error, setError, retry } = useTags();
   /** 고치는 태그. null이면 새로 만들기 */
   const [editing, setEditing] = useState<Tag | null>(null);
   const [name, setName] = useState('');
@@ -148,7 +178,7 @@ function ManagerBody() {
     if (await ask(t.tags.removeTitle(tag.name), t.tags.removeBody, t.common.delete, { destructive: true })) run(() => deleteTag(tag.id));
   };
 
-  if (!tags) return error ? <ErrorText>{error}</ErrorText> : <LoadingBlock />;
+  if (!tags) return <NotLoaded error={error} onRetry={retry} />;
   const mine = tags.filter((x) => !x.key);
   const canSave = !!name.trim() && name.trim() !== editing?.name;
   const save = () => run(() => saveTag(name, editing?.id));

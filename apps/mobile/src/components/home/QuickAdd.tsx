@@ -58,7 +58,10 @@ export function QuickAdd({ onSent }: { onSent: () => void }) {
           <View>
             <Image source={{ uri: image }} style={[styles.thumb, { backgroundColor: c.fill }]} contentFit="cover" accessibilityLabel={t.home.quickAdd.pickedImage} />
             <Pressable
-              onPress={() => setImage(null)}
+              onPress={() => {
+                setImage(null);
+                setError(null); // 뺀 사진에 대한 오류
+              }}
               disabled={busy}
               accessibilityRole="button"
               accessibilityLabel={t.home.quickAdd.removeImage}
@@ -75,7 +78,10 @@ export function QuickAdd({ onSent }: { onSent: () => void }) {
         <Input
           containerStyle={{ flex: 1 }}
           value={text}
-          onChangeText={setText}
+          onChangeText={(v) => {
+            setText(v);
+            setError(null);
+          }}
           placeholder={t.home.quickAdd.placeholder}
           accessibilityLabel={t.home.quickAdd.title}
           returnKeyType="send"

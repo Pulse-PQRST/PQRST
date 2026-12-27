@@ -1,14 +1,16 @@
 // F7 7-2 · 7-3 저장 뒤 중복 안내 — '이미 저장된 표현이에요.' / '새 뜻이 추가됐어요' + 지난 문맥 보기
-import { useEffect, useState } from 'react';
+import { useCallback, useEffect, useState } from 'react';
 import { ActivityIndicator, Pressable, StyleSheet, View } from 'react-native';
 
 import { Marked } from '@/components/Marked';
-import { Button, Card, Dialog, Icon, T, useColors } from '@/components/ui';
+import { Button, Card, Dialog, ErrorText, Icon, T, useColors } from '@/components/ui';
 import { t } from '@/i18n';
 import { sourceLabel } from '@/lib/library';
 import { shortDate } from '@/lib/dates';
+import { errorMessage } from '@/lib/errors';
 import { type ConfirmItem, fetchContexts } from '@/lib/review';
 import { shownForm } from '@/lib/text-match';
+import { useReconnected } from '@/lib/use-connection';
 
 /** onBack: Android 뒤로 버튼. 없으면 [확인]과 같다 */
 export function DuplicateDialog({
@@ -27,15 +29,6 @@ export function DuplicateDialog({
   const dup = items.filter((i) => i.outcome !== 'new');
   const resaved = dup.some((i) => i.outcome === 'resaved');
   const [open, setOpen] = useState(false);
-  const [rows, setRows] = useState<Awaited<ReturnType<typeof fetchContexts>> | null>(null);
-
-  const firstId = dup[0]?.expression_id;
-  useEffect(() => {
-    if (open && firstId)
-      fetchContexts(firstId)
-        .then((r) => setRows(r.filter((x) => x.capture_id !== captureId).slice(0, 3)))
-        .catch(() => setRows([]));
-  }, [open, firstId, captureId]);
 
   return (
     <Dialog visible onClose={onBack}>
@@ -60,22 +53,47 @@ export function DuplicateDialog({
           <Icon name={open ? 'up' : 'down'} />
         </View>
       </Pressable>
-      {open && !rows && <ActivityIndicator />}
-      {open &&
-        rows?.map((r) => (
-          <Card key={r.id} tone="fill" style={{ padding: 12, gap: 2, borderRadius: 8 }}>
-            <T v="tiny" style={{ fontWeight: '500' }}>
-              {shortDate(r.saved_at)} · {sourceLabel(r)}
-            </T>
-            <T v="sub" style={{ color: c.text }} numberOfLines={1}>
-              {r.sentence ? <Marked sentence={r.sentence} expressions={[shownForm(r, dup[0].expression)]} /> : t.common.noContext}
-            </T>
-          </Card>
-        ))}
-      {open && rows?.length === 0 && <T v="caption">{t.capture.duplicate.noPast}</T>}
+      {open && dup[0] && <PastContexts expressionId={dup[0].expression_id} expression={dup[0].expression} captureId={captureId} />}
       <Button title={t.common.confirm} onPress={onOk} />
     </Dialog>
   );
+}
+
+/** 지난 문맥. 펼 때마다 새로 불러온다 */
+function PastContexts({ expressionId, expression, captureId }: { expressionId: string; expression: string; captureId: string }) {
+  const c = useColors();
+  const [rows, setRows] = useState<Awaited<ReturnType<typeof fetchContexts>> | null>(null);
+  const [error, setError] = useState<string | null>(null);
+  const load = useCallback(
+    () =>
+      fetchContexts(expressionId).then(
+        (r) => {
+          setRows(r.filter((x) => x.capture_id !== captureId).slice(0, 3));
+          setError(null);
+        },
+        (e) => setError(errorMessage(e)),
+      ),
+    [expressionId, captureId],
+  );
+  useEffect(() => {
+    load();
+  }, [load]);
+  useReconnected(() => {
+    if (!rows) load();
+  });
+
+  if (!rows) return error ? <ErrorText>{error}</ErrorText> : <ActivityIndicator />;
+  if (!rows.length) return <T v="caption">{t.capture.duplicate.noPast}</T>;
+  return rows.map((r) => (
+    <Card key={r.id} tone="fill" style={{ padding: 12, gap: 2, borderRadius: 8 }}>
+      <T v="tiny" style={{ fontWeight: '500' }}>
+        {shortDate(r.saved_at)} · {sourceLabel(r)}
+      </T>
+      <T v="sub" style={{ color: c.text }} numberOfLines={1}>
+        {r.sentence ? <Marked sentence={r.sentence} expressions={[shownForm(r, expression)]} /> : t.common.noContext}
+      </T>
+    </Card>
+  ));
 }
 
 const styles = StyleSheet.create({
