@@ -12,7 +12,7 @@ import {
 import { emptyCardRow, Rating } from "./fsrs.ts";
 import type { CallClaude, ClaudeRequest } from "./anthropic.ts";
 import { HttpError } from "./http.ts";
-import { buildSystem, composeFeedback, composeSchema } from "./prompts/grade_v3.ts";
+import { buildSystem, composeFeedback, composeSchema, type GradeInput, isSentence } from "./prompts/grade_v4.ts";
 
 const ID = "11111111-1111-1111-1111-111111111111";
 function ctx(type: GradeContext["item"]["type"], accepted: string[] = [], model: string | null = null): GradeContext {
@@ -447,6 +447,27 @@ Deno.test("작문 채점은 표현을 찾아 옮겨 쓴 다음에 썼는지 답�
   // 번역을 보여 준 문제는 그 뜻이 되어야 해서 상황 안내를 넣지 않는다
   assert(system.includes("fits TASK does not matter"));
   assert(!buildSystem({ ...q, translation: "치워 줘" }).includes("TASK"));
+});
+
+Deno.test("작문 채점: 문장을 통째로 저장한 표현은 핵심 문형만 쓰면 된다", () => {
+  for (const x of ["have a lot on one's plate", "take it for granted", "お先に失礼します", "你吃饭了吗"]) {
+    assert(!isSentence(x), x);
+  }
+  for (const x of ["I haven't had time to finish my homework", "我昨天没有时间去超市买东西"]) assert(isSentence(x), x);
+  const q: GradeInput = {
+    kind: "compose",
+    targetLang: "en",
+    meaning: "m",
+    prompt: "상황",
+    modelAnswer: null,
+    accepted: [],
+    answer: "x",
+    expression: "put off",
+  };
+  const long = buildSystem({ ...q, expression: "I haven't had time to finish my homework" });
+  assert(long.includes("KEY PART") && !long.includes("itself, in any inflection"));
+  const short = buildSystem(q);
+  assert(!short.includes("KEY PART") && short.includes("itself, in any inflection"));
 });
 
 Deno.test("작문 설명: 맞게 썼고 고친 것도 없으면 '고칠 점'은 뺀다", () => {

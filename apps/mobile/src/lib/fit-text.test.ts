@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
 
-import { fitSize, isLong } from './fit-text.ts';
+import { fitSize, isLong, shorten } from './fit-text.ts';
 
 test('짧은 말은 그대로 둔다', () => {
   assert.equal(fitSize('bump into', 46.8, 303), 46.8);
@@ -41,4 +41,10 @@ test('낱말·짧은 뜻은 길지 않고, 세 줄을 넘는 문장은 길다', 
   ]) {
     assert.equal(isLong(long), true, long);
   }
+});
+
+test('알림 제목에 넣을 긴 문장은 앞부분만 남긴다. 낱말 중간에서 자르지 않는다', () => {
+  assert.equal(shorten('take something for granted'), 'take something for granted');
+  assert.equal(shorten('I would have come to the party if you had told me earlier'), 'I would have come to the…');
+  assert.equal(shorten('明日は雨が降るかもしれないから、傘を持って行ったほうがいいよ'), '明日は雨が降るかもしれないか…');
 });

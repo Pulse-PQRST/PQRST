@@ -1,12 +1,14 @@
-// 채점 보조 프롬프트 v3 (effort low) — 규칙 채점으로 못 정한 빈칸, 그리고 작문
+// 채점 보조 프롬프트 v4 (effort low) — 규칙 채점으로 못 정한 빈칸, 그리고 작문
 // 기준을 바꾸면 supabase/scripts/eval-grade.ts로 확인한다
+// v4에서 바뀐 것: 문장을 통째로 저장한 표현은 작문에서 핵심 문형만 써도 '표현을 썼다'고 본다. 문장을 그대로 옮겨 적지 않으면
+//   앱이 보여 주는 모범 답안도 오답이었다. 짧은 표현의 지시는 v3과 같다
 // v3에서 바뀐 것: 맞게 쓴 문장은 고치지 않고 지적도 하지 않는다. "que tu m'aides는 que tu m'aides처럼 써야 해요" 같은 말이 나와서
 //   잘한 점(good)과 고칠 점(problem)을 따로 받고, 고칠 것이 없으면 코드에서 고칠 점을 뺀다
 // 정답/오답 2단계 ('거의 정답' 없음). 작문 피드백도 같은 호출에서 받는다 (feedback 함수 대신)
 import { straightQuotes } from "../text.ts";
 import { LANG_NAMES } from "./common.ts";
 
-export const PROMPT_VERSION = "grade-v3";
+export const PROMPT_VERSION = "grade-v4";
 
 export interface GradeInput {
   kind: "cloze" | "compose";
@@ -20,6 +22,24 @@ export interface GradeInput {
   accepted: string[];
   answer: string;
 }
+
+/** 문장을 통째로 저장한 것으로 볼 만큼 긴 표현. 관용구(have a lot on one's plate)는 보통 6낱말까지다 */
+export function isSentence(expression: string): boolean {
+  return expression.trim().split(/\s+/).length >= 7 ||
+    (expression.match(/[\p{sc=Han}\p{sc=Hiragana}\p{sc=Katakana}]/gu) ?? []).length >= 10;
+}
+
+const wordFields = (i: GradeInput, lang: string) =>
+  `"found": the part of ANSWER where the learner used "${i.expression}", in any inflection or script, mistakes included (empty if it is not there).
+"uses_expression": is the answer a ${lang} sentence that contains "${i.expression}" itself, in any inflection or script (kana for kanji)? False for a synonym, for the expression alone, and for a sentence in another language.
+"right_meaning": is the expression used with the meaning above, in a way it can really be used? False if it means something else here or describes something it cannot describe ("I am urgent"). A slightly unusual combination that is still clear is true ("a layover flight").`;
+
+/** 문장을 통째로 저장한 표현. 새 문장에 그대로 넣을 수 없으니 핵심 문형을 썼는지 본다 */
+const sentenceFields = (lang: string) =>
+  `The target is a whole sentence the learner saved. Nobody can put it word for word into a new sentence, so look for a KEY PART of it: a grammar pattern or a phrase of two or more words, such as the one MODEL ANSWER takes from it. For the target "It is too cold to go outside", "This bag is too heavy to carry" is built on a KEY PART (too ... to ...). If the target is a proverb or a fixed idiom, the KEY PART is all of it.
+"found": the KEY PART as the learner used it, mistakes included (empty if there is none).
+"uses_expression": is the answer a ${lang} sentence built on a KEY PART? One is enough, and other people, things, verbs, times and situations are expected. False if it only shares the topic or single common words (a noun, "I", "go"), says it another way without a KEY PART, or is in another language.
+"right_meaning": is the KEY PART used correctly, with the sense it has in the target sentence? The rest of the answer is expected to say something different. Never mention in "problem" what was left out of the target sentence, and never ask for the whole sentence.`;
 
 export function buildSystem(i: GradeInput): string {
   const lang = LANG_NAMES[i.targetLang] ?? i.targetLang;
@@ -38,9 +58,7 @@ Fill in the fields in this order:
   }
   return `You grade one ${lang} sentence written by a Korean learner practicing "${i.expression}" (${i.meaning}). The goal is to use the expression in a real sentence, not to write perfectly.
 Fill in the fields in this order:
-"found": the part of ANSWER where the learner used "${i.expression}", in any inflection or script, mistakes included (empty if it is not there).
-"uses_expression": is the answer a ${lang} sentence that contains "${i.expression}" itself, in any inflection or script (kana for kanji)? False for a synonym, for the expression alone, and for a sentence in another language.
-"right_meaning": is the expression used with the meaning above, in a way it can really be used? False if it means something else here or describes something it cannot describe ("I am urgent"). A slightly unusual combination that is still clear is true ("a layover flight").${
+${isSentence(i.expression) ? sentenceFields(lang) : wordFields(i, lang)}${
     i.translation ? "" : " Whether it fits TASK does not matter."
   }
 "understandable": would a native speaker understand the sentence without guessing? Mistakes in the rest of the sentence are fine: articles (a urgent call), tense, agreement, comparatives (more cheap), prepositions, spelling, accents, kana for kanji, a plain, blunt or informal tone, a detail left unsaid. False only when the sentence falls apart.${

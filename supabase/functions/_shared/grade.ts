@@ -10,7 +10,7 @@ import { kanjiFor } from "./furigana.ts";
 import { dropNeighbors, hasHan, hasHangul, looseKey, mostlyHangul, straightQuotes } from "./text.ts";
 import { LANG_KO } from "./prompts/common.ts";
 import * as accentsP from "./prompts/accents_v1.ts";
-import * as gradeP from "./prompts/grade_v3.ts";
+import * as gradeP from "./prompts/grade_v4.ts";
 import { HttpError } from "./http.ts";
 
 export type QuizType = "flashcard" | "cloze_saved" | "cloze_ai" | "compose_saved" | "compose_ai";
