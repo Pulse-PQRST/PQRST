@@ -8,7 +8,7 @@
 // 확장은 메모리 한도가 있어서 supabase-js 없이 fetch만 쓴다 (src/lib/capture-client.ts).
 import { close, getSharedData, openHostApp, type SharedData } from 'expo-targets';
 import { useEffect, useRef, useState } from 'react';
-import { ActivityIndicator, Pressable, ScrollView, StyleSheet, Text, TextInput, useColorScheme, View } from 'react-native';
+import { ActivityIndicator, Keyboard, Pressable, ScrollView, StyleSheet, Text, TextInput, useColorScheme, View } from 'react-native';
 
 import {
   captureErrorMessage,
@@ -22,7 +22,7 @@ import {
 
 import { type Colors, DARK, LIGHT } from '../../src/components/palette';
 import { t } from '../../src/i18n';
-import { joinSentences, needsSelection, splitSentences } from '../../src/lib/sentences';
+import { joinSentences, needsSelection, splitSentences, stripSharedUrls } from '../../src/lib/sentences';
 import { queueEvent, readToken } from '../../src/lib/share-store';
 
 type Phase =
@@ -65,16 +65,30 @@ function describeShared(d: SharedData | null): string {
     .join('\n');
 }
 
-/** 선택한 문장. Safari 공유 버튼처럼 URL만 오면 빈 문자열 */
+/** 선택한 문장. 끝에 붙은 출처 링크는 떼고(Android와 같다), Safari 공유 버튼처럼 URL만 오면 빈 문자열 */
 function initialText(d: SharedData | null): string {
   const raw = d?.text?.trim() ?? '';
-  if (!raw || /^https?:\/\/\S+$/i.test(raw) || raw === d?.url) return '';
-  return raw;
+  return raw === d?.url ? '' : stripSharedUrls(raw);
+}
+
+/** 키보드 높이. 확장의 창은 화면보다 작아서 KeyboardAvoidingView가 자리를 잘못 재므로 높이만큼 직접 띄운다 */
+function useKeyboardHeight(): number {
+  const [height, setHeight] = useState(0);
+  useEffect(() => {
+    const show = Keyboard.addListener('keyboardWillShow', (e) => setHeight(e.endCoordinates.height));
+    const hide = Keyboard.addListener('keyboardWillHide', () => setHeight(0));
+    return () => {
+      show.remove();
+      hide.remove();
+    };
+  }, []);
+  return height;
 }
 
 export default function ShareSheet(props: ShareProps) {
   const dark = useColorScheme() === 'dark';
   const c = dark ? palette.dark : palette.light;
+  const keyboard = useKeyboardHeight();
   // 공유된 내용은 처음 렌더에서 한 번 읽고, 첫 화면(보내는 중 / 직접 고치기)도 여기서 정한다
   //   — effect 안에서 setState를 바로 부르지 않게 (react-hooks/set-state-in-effect)
   const [shared] = useState(() => {
@@ -165,7 +179,7 @@ export default function ShareSheet(props: ShareProps) {
 
   return (
     <View style={styles.backdrop}>
-      <View style={[styles.sheet, { backgroundColor: c.bg }]}>
+      <View style={[styles.sheet, { backgroundColor: c.bg, paddingBottom: 24 + keyboard }]}>
         <View style={styles.header}>
           <Pressable onPress={cancel} hitSlop={12} accessibilityRole="button" style={{ minWidth: 48 }}>
             <Text maxFontSizeMultiplier={1.3} style={[styles.headerButton, { color: c.sub }]}>
@@ -379,7 +393,7 @@ const palette = { light: toSheet(LIGHT), dark: toSheet(DARK) };
 
 const styles = StyleSheet.create({
   backdrop: { flex: 1, justifyContent: 'flex-end' },
-  sheet: { minHeight: 320, borderTopLeftRadius: 12, borderTopRightRadius: 12, paddingBottom: 24 },
+  sheet: { minHeight: 320, maxHeight: '100%', borderTopLeftRadius: 12, borderTopRightRadius: 12 },
   header: {
     flexDirection: 'row',
     justifyContent: 'space-between',
@@ -396,10 +410,13 @@ const styles = StyleSheet.create({
   small: { fontSize: 12 },
   title: { fontSize: 17, fontWeight: '600', textAlign: 'center' },
   body: { fontSize: 15, textAlign: 'center' },
-  editor: { paddingHorizontal: 20, gap: 12 },
+  editor: { flexShrink: 1, paddingHorizontal: 20, gap: 12 },
   counterRow: { flexDirection: 'row', alignItems: 'center', gap: 8 },
+  // 키보드가 열려 자리가 모자라면 입력창이 줄어든다 ([보내기]가 가려지지 않게)
   input: {
-    minHeight: 160,
+    height: 200,
+    minHeight: 80,
+    flexShrink: 1,
     maxHeight: 280,
     borderWidth: 1,
     borderRadius: 12,

@@ -14,6 +14,9 @@ type ShareIntentEvents = { onShare: (payload: SharePayload) => void };
 declare class ShareIntentNativeModule extends NativeModule<ShareIntentEvents> {
   getInitialShare(): SharePayload | null;
   returnToSourceApp(): void;
+  /** 다시 빌드하지 않은 옛 앱에는 없다 */
+  deleteImage?(uri: string): void;
+  clearImages?(): void;
 }
 
 const native = requireOptionalNativeModule<ShareIntentNativeModule>('ShareIntent');
@@ -29,6 +32,16 @@ export function getInitialShare(): SharePayload | null {
 export function addShareListener(cb: (p: SharePayload) => void): { remove(): void } {
   if (!native) return { remove() {} };
   return native.addListener('onShare', cb);
+}
+
+/** 다 쓴 공유 사진을 기기에서 지운다 */
+export function deleteImage(uri: string): void {
+  native?.deleteImage?.(uri);
+}
+
+/** 앱이 기기에 둔 사진 사본을 모두 지운다 (로그아웃) */
+export function clearImages(): void {
+  native?.clearImages?.();
 }
 
 /** 공유한 원래 앱으로 돌아간다 (우리 task를 뒤로 보냄). */

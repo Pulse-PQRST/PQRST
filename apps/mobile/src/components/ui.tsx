@@ -23,6 +23,7 @@ import {
   type TextProps,
   type TextStyle,
   useColorScheme,
+  useWindowDimensions,
   View,
   type ViewStyle,
 } from 'react-native';
@@ -133,8 +134,11 @@ function symbolName(sf: SFSymbolName): SymbolViewProps['name'] {
 }
 
 export function Icon({ name, size = 24, color }: { name: IconName; size?: number; color?: string }) {
+  const { fontScale } = useWindowDimensions();
   const c = useColors();
-  return <SymbolView name={symbolName(ICONS[name])} size={size * 0.8} tintColor={color ?? c.text} style={{ width: size, height: size }} />;
+  // Android 아이콘은 글꼴이라 기기 글자 크기를 따라 커져서 칸 밖으로 잘린다 → 배율만큼 줄여 늘 같은 크기로
+  const scale = Platform.OS === 'android' ? fontScale : 1;
+  return <SymbolView name={symbolName(ICONS[name])} size={(size * 0.8) / scale} tintColor={color ?? c.text} style={{ width: size, height: size }} />;
 }
 
 /** 44×44 터치 영역 */
@@ -228,6 +232,8 @@ function BarText({ action }: { action: BarAction }) {
       style={styles.barText}
     >
       <Text
+        numberOfLines={1}
+        maxFontSizeMultiplier={1.5}
         style={{
           fontSize: 14,
           fontWeight: action.bold ? '700' : '500',
@@ -403,7 +409,8 @@ export function Button({
       {loading ? (
         <ActivityIndicator color={fg} />
       ) : (
-        <Text style={[styles.buttonText, { color: fg }]} numberOfLines={1}>
+        // 글자를 크게 쓰는 기기에서는 두 줄까지
+        <Text style={[styles.buttonText, { color: fg }]} numberOfLines={2}>
           {title}
         </Text>
       )}
@@ -756,15 +763,28 @@ export function Sheet({
       {/* Android도 padding — edge-to-edge라 Modal 창이 키보드만큼 줄지 않는다 (Page 주석) */}
       <KeyboardAvoidingView style={{ flex: 1 }} behavior="padding">
         <Pressable style={[StyleSheet.absoluteFill, { backgroundColor: c.dim }]} onPress={onClose} />
-        <View style={{ flex: 1 }} pointerEvents="box-none" />
+        {/* 위쪽 빈 자리 — 내용이 길어도 상태 막대 아래에서 멈추고, 넘치는 만큼은 시트 안에서 스크롤 */}
+        <View style={{ flexGrow: 1, minHeight: insets.top + 12 }} pointerEvents="none" />
         <View style={[styles.sheet, { backgroundColor: c.sheet, paddingBottom: Math.max(insets.bottom, 12) + 8 }]}>
           {/* 시트 아래를 같은 색으로 채움 — iOS 키보드 위 모서리가 둥글어서 그 틈으로 뒤 화면이 비침. 키보드가 없을 땐 화면 밖 */}
           <View pointerEvents="none" style={[styles.sheetUnder, { backgroundColor: c.sheet }]} />
-          {/* 손잡이(grabber) 없음 — 끌어서 닫히지 않으므로. 닫기는 바깥 탭 */}
+          {/* 손잡이(grabber) 없음 — 끌어서 닫히지 않으므로. 닫기는 X 또는 바깥 탭 */}
           <SheetCtx.Provider value>
             <SheetShownCtx.Provider value={shown}>
-              {title ? <T v="heading">{title}</T> : null}
-              {children}
+              <View style={styles.sheetHead}>
+                <T v="heading" style={{ flex: 1 }}>
+                  {title}
+                </T>
+                <IconButton name="close" label={t.common.close} onPress={onClose} />
+              </View>
+              <ScrollView
+                style={styles.sheetScroll}
+                contentContainerStyle={styles.sheetBody}
+                alwaysBounceVertical={false}
+                keyboardShouldPersistTaps="handled"
+              >
+                {children}
+              </ScrollView>
             </SheetShownCtx.Provider>
           </SheetCtx.Provider>
         </View>
@@ -1018,20 +1038,21 @@ const styles = StyleSheet.create({
     paddingHorizontal: 8,
     borderBottomWidth: StyleSheet.hairlineWidth,
   },
-  topSide: { width: 80, justifyContent: 'center' },
+  topSide: { minWidth: 80, justifyContent: 'center' },
   topTitle: { flex: 1, textAlign: 'center', fontSize: 16 },
   barText: { minHeight: 44, justifyContent: 'center', paddingHorizontal: 12 },
   content: { paddingHorizontal: 20, paddingTop: 16, gap: 16 },
   footer: { paddingHorizontal: 20, paddingTop: 12, gap: 8 },
   iconButton: { width: 44, height: 44, alignItems: 'center', justifyContent: 'center' },
   button: {
-    height: 52,
+    minHeight: 52,
+    paddingVertical: 6,
     borderRadius: 12,
     alignItems: 'center',
     justifyContent: 'center',
     paddingHorizontal: 16,
   },
-  buttonText: { fontSize: 15, fontWeight: '700' },
+  buttonText: { fontSize: 15, fontWeight: '700', textAlign: 'center' },
   addRow: { height: 48, borderWidth: 1, borderRadius: 12, justifyContent: 'center', paddingHorizontal: 17 },
   checkbox: { width: 20, height: 20, borderRadius: 4, borderWidth: 2, alignItems: 'center', justifyContent: 'center' },
   radio: { width: 20, height: 20, borderRadius: 10, borderWidth: 2, alignItems: 'center', justifyContent: 'center' },
@@ -1043,7 +1064,7 @@ const styles = StyleSheet.create({
   listItem: { minHeight: 68, flexDirection: 'row', alignItems: 'center', gap: 12, paddingVertical: 12 },
   card: { borderRadius: 12, padding: 16, gap: 8 },
   chip: {
-    height: 32,
+    minHeight: 32,
     borderRadius: 999,
     borderWidth: 1,
     paddingHorizontal: 12,
@@ -1065,7 +1086,10 @@ const styles = StyleSheet.create({
   accordionHeader: { minHeight: 52, flexDirection: 'row', alignItems: 'center', gap: 8 },
   progress: { height: 4, borderRadius: 999, overflow: 'hidden' },
   progressFill: { height: 4, borderRadius: 999 },
-  sheet: { borderTopLeftRadius: 16, borderTopRightRadius: 16, paddingHorizontal: 20, paddingTop: 20, gap: 16 },
+  sheet: { flexShrink: 1, borderTopLeftRadius: 16, borderTopRightRadius: 16, paddingTop: 10, gap: 6 },
+  sheetHead: { flexDirection: 'row', alignItems: 'center', gap: 8, paddingLeft: 20, paddingRight: 8 },
+  sheetScroll: { flexGrow: 0, flexShrink: 1 },
+  sheetBody: { paddingHorizontal: 20, gap: 16 },
   sheetUnder: { position: 'absolute', left: 0, right: 0, top: '100%', height: 600 },
   dialogDim: { flex: 1, alignItems: 'center', justifyContent: 'center', padding: 20 },
   dialog: { width: '100%', maxWidth: 340, borderRadius: 12, padding: 20, gap: 12 },

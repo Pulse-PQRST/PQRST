@@ -6,7 +6,7 @@ import { Image } from 'expo-image';
 import * as ImagePicker from 'expo-image-picker';
 import { router, useFocusEffect } from 'expo-router';
 import { useCallback, useEffect, useRef, useState } from 'react';
-import { ActivityIndicator, AppState, Pressable, ScrollView, StyleSheet, View } from 'react-native';
+import { ActivityIndicator, AppState, Pressable, StyleSheet, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 import {
@@ -326,9 +326,9 @@ export default function Home() {
       </Sheet>
 
       <Sheet visible={guideSheet} onClose={() => setGuideSheet(false)} title={t.guide.title}>
-        <ScrollView style={{ maxHeight: 560 }} contentContainerStyle={{ gap: 12 }}>
+        <View style={{ gap: 12 }}>
           <SaveGuide />
-        </ScrollView>
+        </View>
       </Sheet>
     </Page>
   );

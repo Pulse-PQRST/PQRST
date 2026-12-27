@@ -308,7 +308,7 @@ PQRST/
 - [ ] 앱과 공유 확장의 번들 ID, App Group을 그 Apple 팀에 등록한다.
 
 #### 내부 테스트 (팀원)
-1. `apps/mobile`에서 `eas build -p ios --profile production`을 돌린 뒤 `eas submit -p ios`로 올린다.
+1. `apps/mobile`에서 `eas build -p ios --profile production`을 돌린 뒤 `APP_VARIANT=production eas submit -p ios --profile production`으로 올린다. `APP_VARIANT`를 빼면 앱 설정이 개발용 ID로 읽힌다. App Store Connect에 앱이 생기면 그 숫자 ID를 `eas.json`의 `submit.production.ios.ascAppId`에 넣는다.
 2. 팀원을 App Store Connect 사용자로 초대하고, TestFlight 내부 그룹을 만들어 추가한다. 역할은 Marketing이면 된다. 초대 메일은 3일 안에 수락해야 한다.
 3. 팀원은 TestFlight 초대 메일을 iPhone에서 열어 설치한다.
 

@@ -79,7 +79,7 @@ function PickerBody({ selected, onSave }: { selected: Tag[]; onSave: (tags: Tag[
   if (!tags) return error ? <ErrorText>{error}</ErrorText> : <LoadingBlock />;
   return (
     <>
-      <ScrollView style={styles.chipArea} contentContainerStyle={styles.chips} keyboardShouldPersistTaps="handled">
+      <ScrollView nestedScrollEnabled style={styles.chipArea} contentContainerStyle={styles.chips} keyboardShouldPersistTaps="handled">
         {choices.map((x) => (
           <Chip
             key={x.id}
@@ -154,7 +154,7 @@ function ManagerBody() {
     <>
       <T v="caption">{mine.length ? t.tags.manageHint : t.tags.manageEmpty}</T>
       {mine.length > 0 && (
-        <ScrollView style={styles.chipArea} contentContainerStyle={styles.chips} keyboardShouldPersistTaps="handled">
+        <ScrollView nestedScrollEnabled style={styles.chipArea} contentContainerStyle={styles.chips} keyboardShouldPersistTaps="handled">
           {mine.map((x) => (
             <Chip
               key={x.id}
