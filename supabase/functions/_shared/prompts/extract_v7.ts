@@ -1,10 +1,11 @@
-// 추출 프롬프트 v6. analyze가 캡처마다 한 번 호출한다
+// 추출 프롬프트 v7. analyze가 캡처마다 한 번 호출한다
 //   4·5차 피드백을 기준으로 처음부터 다시 썼다. 길게 늘이지 말고 짧은 원칙으로 유지한다.
 //   출력 모양(SCHEMA)과 검사(cleanOutput)는 v3와 같고, 후보 상한만 8 → 20이다.
 //   v5에서 바뀐 것: 프랑스어(지원 언어, 명사의 성·관사·복수), expression은 문장 속 형태 그대로.
 //   v4는 일본어 활용형을 가끔 기본형으로 내서(潰れてて → 潰れる) 저장한 문장으로 빈칸 문제를 못 만들었다
 //   v6에서 바뀐 것: 후보마다 기본 태그(주제 하나와 슬랭)도 제안한다. 검토 화면에서 보고 고친다
-//   비교는 supabase/scripts/eval-extract.ts
+//   v7에서 바뀐 것: 문장 없이 단어만 보내면 오타를 바로잡는다. 전에는 틀린 철자로 저장하고 팁에 '~의 오타'라고 적었다
+//   비교는 supabase/scripts/eval-extract.ts, 오타는 eval-typo.ts
 // 프롬프트를 바꾸면 버전을 올리고 새 파일로 (captures.prompt_version·llm_calls.prompt_version에 남음)
 import { nullable } from "../anthropic.ts";
 import { kataToHira, straightQuotes } from "../text.ts";
@@ -12,7 +13,7 @@ import { cleanGrammar, cleanTags, type Grammar, LANG_NAMES, LEVELS, TAG_SCHEMA, 
 
 export type { Grammar };
 
-export const PROMPT_VERSION = "extract-v6";
+export const PROMPT_VERSION = "extract-v7";
 
 /** 앱이 지원하는 학습 언어 — 이 밖의 언어는 "other" */
 export const SUPPORTED_LANGS = ["en", "es", "fr", "ja", "zh"] as const;
@@ -64,6 +65,11 @@ What to list
 
 Contexts
 Each sentence that contains a candidate, once, with ids c1, c2, …, copied as written. In scattered text such as slides or chats, a line counts as a sentence. Give its ${native} translation, and is_truncated if it is cut off. If the input has no sentence (a lone word or a word list), contexts is empty and context_id is "".
+
+Spelling
+- A lone word or a word list was typed by the learner, who may have misspelled it. Give the word they meant, in its correct spelling with its accents, as "expression" (recieve → receive, corazon → corazón, brake the ice → break the ice), and fill in every field as if they had typed it correctly. Do not correct slang, abbreviations, deliberate spellings (thicc, gonna), regional spellings (colour) or rare words: they are not mistakes. If what they typed is itself a word, keep it. If it could be a misspelling in more than one language, take ${current}.
+- In a sentence, keep the word as written in "expression" and give the correct spelling in "base_form".
+- Never mention a spelling mistake in a meaning or a tip.
 
 Fields
 - expression: the exact characters of the sentence, in the form they have there, without surrounding punctuation. Never turn it into the dictionary form: from 窓が閉まってて take 閉まってて, from 何も知らずに take 知らず, from 楽しかった take 楽しかった. Only a pattern whose parts stand apart is joined with … (不但…而且, not only … but also); list such patterns too. Lower-case the first letter when it is a capital only because it starts a sentence or line; keep capitals for names, the pronoun "I" and acronyms, and mark those with proper_noun.

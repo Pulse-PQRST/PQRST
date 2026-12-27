@@ -39,6 +39,9 @@ export function ManualSheet({
   const [phase, setPhase] = useState<'input' | 'defining' | 'defined' | 'manual'>('input');
   const [defined, setDefined] = useState<{ meaning: string; details: SenseDetails; baseForm: string | null } | null>(null);
 
+  /** 오타를 바로잡아 입력칸의 표현을 바꿨는지 */
+  const [corrected, setCorrected] = useState(false);
+
   /** 마지막 요청 번호. 찾는 동안 표현을 바꾸거나 닫으면 늦게 온 뜻을 버린다 */
   const request = useRef(0);
 
@@ -48,24 +51,36 @@ export function ManualSheet({
     setMeaning('');
     setPhase('input');
     setDefined(null);
+    setCorrected(false);
+  };
+
+  /** 이미 있는 후보면 그것을 고르고 닫는다 */
+  const pickExisting = (q: string): boolean => {
+    const lq = fold(q);
+    const hit = drafts.find((d) => fold(d.expression) === lq || fold(d.baseForm ?? '') === lq);
+    if (!hit) return false;
+    onPick(hit.key);
+    reset();
+    return true;
   };
 
   const submit = async () => {
     const q = expr.trim();
     if (!q || phase === 'defining') return;
     if (phase === 'input') {
-      const lq = fold(q);
-      const hit = drafts.find((d) => fold(d.expression) === lq || fold(d.baseForm ?? '') === lq);
-      if (hit) {
-        onPick(hit.key);
-        return reset();
-      }
+      if (pickExisting(q)) return;
       setPhase('defining');
       const mine = ++request.current;
       const r = await defineExpression(q, sentenceOf(q) ?? source, lang).catch(() => null);
       if (mine !== request.current) return;
       if (r) {
-        setDefined({ meaning: r.meaning, details: r.details, baseForm: r.base_form });
+        if (r.expression !== q) {
+          // 오타를 고쳤더니 원문에서 이미 찾은 표현일 수 있다
+          if (pickExisting(r.expression)) return;
+          setExpr(r.expression);
+          setCorrected(fold(r.expression) !== fold(q));
+        }
+        setDefined({ meaning: r.meaning, details: r.details, baseForm: r.base_form === r.expression ? null : r.base_form });
         setMeaning(r.meaning);
         setPhase('defined');
       } else {
@@ -98,6 +113,7 @@ export function ManualSheet({
           if (defined) setMeaning(''); // 앞 표현에서 찾은 뜻
           setPhase('input');
           setDefined(null);
+          setCorrected(false);
         }}
         placeholder={t.capture.manual.expressionPlaceholder}
         autoCapitalize="none"
@@ -114,7 +130,7 @@ export function ManualSheet({
         {phase === 'defining'
           ? t.capture.manual.defining
           : phase === 'defined'
-            ? t.capture.manual.defined(!!sentenceOf(expr))
+            ? `${corrected ? `${t.capture.manual.corrected} ` : ''}${t.capture.manual.defined(!!sentenceOf(expr))}`
             : phase === 'manual'
               ? t.capture.manual.notDefined(!!sentenceOf(expr))
               : noCandidates
