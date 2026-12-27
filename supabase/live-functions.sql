@@ -467,6 +467,35 @@ AS $function$
   select p_state = 2 and coalesce(p_stability, 0) >= 7
 $function$;
 
+CREATE OR REPLACE FUNCTION public.check_app_insert_limit()
+ RETURNS trigger
+ LANGUAGE plpgsql
+ SECURITY DEFINER
+ SET search_path TO ''
+AS $function$
+declare
+  v_uid  uuid := auth.uid();
+  v_over boolean;
+begin
+  if tg_table_name = 'events' then
+    -- 계정은 여러 개 만들 수 있어서 전체도 본다
+    select (select count(*) from public.events where user_id = v_uid and created_at > now() - interval '1 day') > 1000
+        or (select count(*) from public.events where created_at > now() - interval '1 day') > 20000 into v_over;
+  elsif tg_table_name = 'feedback' then
+    select (select count(*) from public.feedback where user_id = v_uid and created_at > now() - interval '1 day') > 30
+        or (select count(*) from public.feedback where created_at > now() - interval '1 day') > 2000 into v_over;
+  else
+    -- quiz_sessions. started_at은 앱이 정할 수 있다. local_date는 서버 날짜와 하루 안이다 (quiz_session_date)
+    select count(*) > 300 into v_over
+      from public.quiz_sessions where user_id = v_uid and local_date >= current_date - 1;
+  end if;
+  if v_over then
+    raise exception 'daily_limit' using errcode = 'P0001';
+  end if;
+  return null;
+end;
+$function$;
+
 CREATE OR REPLACE FUNCTION public.check_capture_limit()
  RETURNS trigger
  LANGUAGE plpgsql
@@ -476,6 +505,22 @@ AS $function$
 begin
   perform pg_advisory_xact_lock(hashtext('public.captures'), hashtext(new.user_id::text));
   if public.capture_limit_reached(new.user_id, new.source in ('share_image', 'in_app_image')) then
+    raise exception 'daily_limit' using errcode = 'P0001';
+  end if;
+  return new;
+end;
+$function$;
+
+CREATE OR REPLACE FUNCTION public.check_import_limit()
+ RETURNS trigger
+ LANGUAGE plpgsql
+ SECURITY DEFINER
+ SET search_path TO ''
+AS $function$
+begin
+  perform pg_advisory_xact_lock(hashtext('public.captures'), hashtext(new.user_id::text));
+  if (select count(*) from public.captures
+       where user_id = new.user_id and source = 'llm_import' and created_at > now() - interval '1 day') >= 200 then
     raise exception 'daily_limit' using errcode = 'P0001';
   end if;
   return new;
@@ -605,18 +650,24 @@ $function$;
 CREATE OR REPLACE FUNCTION public.create_capture_token(p_label text DEFAULT NULL::text)
  RETURNS text
  LANGUAGE plpgsql
+ SECURITY DEFINER
  SET search_path TO ''
 AS $function$
 declare
+  v_uid   uuid := auth.uid();
   v_token text;
 begin
-  if auth.uid() is null then
+  if v_uid is null then
     raise exception 'not authenticated' using errcode = '42501';
+  end if;
+  perform pg_advisory_xact_lock(hashtext('public.capture_tokens'), hashtext(v_uid::text));
+  if (select count(*) from public.capture_tokens where user_id = v_uid and created_at > now() - interval '1 day') >= 50 then
+    raise exception 'daily_limit' using errcode = 'P0001';
   end if;
   -- gen_random_uuid()는 CSPRNG 기반 122bit → 두 개 이어서 244bit
   v_token := 'pqc_' || replace(gen_random_uuid()::text || gen_random_uuid()::text, '-', '');
   insert into public.capture_tokens (user_id, token_hash, label)
-  values (auth.uid(), encode(sha256(convert_to(v_token, 'UTF8')), 'hex'), p_label);
+  values (v_uid, encode(sha256(convert_to(v_token, 'UTF8')), 'hex'), left(p_label, 40));
   return v_token;
 end;
 $function$;

@@ -126,7 +126,9 @@ export function createLedger(admin: SupabaseClient): LlmLedger {
       return data as Reservation;
     },
     async record(row) {
-      const { error } = await admin.from("llm_calls").insert(row);
+      let { error } = await admin.from("llm_calls").insert(row);
+      // 부르는 사이 계정이 지워졌으면(외래 키 오류) 주인 없이 남긴다. 안 남기면 그 비용이 전체 예산에서 빠진다
+      if (error?.code === "23503") ({ error } = await admin.from("llm_calls").insert({ ...row, user_id: null }));
       if (error) throw error;
     },
     async release(hold) {
