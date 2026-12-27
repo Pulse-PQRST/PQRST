@@ -13,7 +13,7 @@ import { highlightStyle, Marked } from '@/components/Marked';
 import { Text } from '@/components/Text';
 import { Button, Card, ErrorText, Icon, Input, Page, T, Toggle, useColors } from '@/components/ui';
 import { t } from '@/i18n';
-import { a11yState } from '@/lib/a11y';
+import { a11yState, spoken } from '@/lib/a11y';
 import { rubyUnits, type RubyUnit, sizedSentence, targetRanges } from '@/lib/cloze';
 import { composeSituation } from '@/lib/compose';
 import { errorMessage } from '@/lib/errors';
@@ -178,8 +178,8 @@ function Cloze({ item, sessionId, top, onNext, onLock }: QProps) {
       setAnswer(r.graded_answer ?? value);
       setResult(r);
       // 화면 읽기: 정답·오답은 색과 아래쪽 상자로만 보여서 말로도 알린다
-      const spoken = r.is_correct || !r.correct_answer ? [] : [t.quiz.cloze.correctAnswer(answerWithReading(r.correct_answer, item))];
-      AccessibilityInfo.announceForAccessibilityWithOptions([r.is_correct ? t.quiz.correct : t.quiz.wrong, ...spoken].join('. '), { queue: true });
+      const solution = r.is_correct || !r.correct_answer ? [] : [t.quiz.cloze.correctAnswer(answerWithReading(r.correct_answer, item))];
+      AccessibilityInfo.announceForAccessibilityWithOptions([r.is_correct ? t.quiz.correct : t.quiz.wrong, ...solution].join('. '), { queue: true });
     } catch (e) {
       setError(errorMessage(e, t.quiz.gradeFailed));
       onLock(false);
@@ -254,25 +254,32 @@ function Cloze({ item, sessionId, top, onNext, onLock }: QProps) {
         {/* 어느 뜻을 묻는지 (D2) */}
         <T v="caption">{t.quiz.cloze.meaning(item.meaning)}</T>
       </View>
-      <Input
-        value={answer}
-        onChangeText={setAnswer}
-        editable={!result && !checking}
-        // '모르겠어요'로 낸 답은 결과 화면과 같은 말로
-        placeholder={result ? t.quiz.result.unknown : t.quiz.cloze.placeholder}
-        // 이름이 없으면 iOS가 안내 글을 이름으로 읽는다 — 맞힌 답을 '(모름), 답'으로 읽는다
-        accessibilityLabel={t.quiz.result.myAnswer}
-        autoCapitalize="none"
-        autoCorrect={false}
-        autoFocus
-        maxLength={500} // 서버가 채점하는 길이
-        returnKeyType="done"
-        onSubmitEditing={() => answer.trim() && !result && submit(answer)}
-        style={{ fontSize: 15, fontWeight: '500', color: c.text }}
-        right={result ? <View style={{ paddingHorizontal: 12 }}>
+      {result ? (
+        // 입력 칸은 채점한 뒤에는 밀어 볼 수 없어서 긴 답이 잘린 채로 남는다. 정답과 견주게 다 보이는 상자로 바꾼다
+        <View
+          style={[styles.answer, { borderColor: c.line, backgroundColor: c.fill }]}
+          accessible
+          accessibilityLabel={spoken([t.quiz.result.myAnswer, answer.trim() || t.quiz.result.unknown])}
+        >
+          <T style={[styles.answerText, { color: answer.trim() ? c.text : c.hint }]}>{answer.trim() || t.quiz.result.unknown}</T>
           <Icon name={ok ? 'check' : 'close'} size={20} color={ok ? c.success : c.error} />
-        </View> : undefined}
-      />
+        </View>
+      ) : (
+        <Input
+          value={answer}
+          onChangeText={setAnswer}
+          editable={!checking}
+          placeholder={t.quiz.cloze.placeholder}
+          accessibilityLabel={t.quiz.result.myAnswer}
+          autoCapitalize="none"
+          autoCorrect={false}
+          autoFocus
+          maxLength={500} // 서버가 채점하는 길이
+          returnKeyType="done"
+          onSubmitEditing={() => answer.trim() && submit(answer)}
+          style={{ fontSize: 15, fontWeight: '500', color: c.text }}
+        />
+      )}
       <FuriganaToggle furigana={furigana} />
       {result && (
         <View
@@ -513,4 +520,7 @@ const styles = StyleSheet.create({
   rubyUnit: { flexDirection: 'row', alignItems: 'flex-end' },
   sentence: { fontSize: 15, lineHeight: 21, textAlign: 'center' },
   verdict: { borderWidth: 1, borderRadius: 12, padding: 16, gap: 4 },
+  /** 채점한 답 — 입력 칸(ui.tsx의 Input)과 같은 크기·여백 */
+  answer: { minHeight: 48, borderWidth: 1, borderRadius: 12, paddingHorizontal: 16, paddingVertical: 12, flexDirection: 'row', alignItems: 'center', gap: 12 },
+  answerText: { flex: 1, fontSize: 15, fontWeight: '500' },
 });

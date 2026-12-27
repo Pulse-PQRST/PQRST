@@ -209,7 +209,8 @@ export default function EditExpression() {
       }
     >
       <Field label={t.expression.edit.baseForm} locked>
-        <Input value={data.base_form ?? data.text} editable={false} />
+        {/* 고칠 수 없는 칸은 밀어 볼 수 없어서 긴 표현도 다 보이게 */}
+        <Input value={data.base_form ?? data.text} editable={false} multiline scrollEnabled={false} containerStyle={{ minHeight: 48 }} style={{ paddingVertical: 14 }} />
       </Field>
       <Field label={genderLabel(first?.grammar) ? t.expression.edit.posGender : t.expression.edit.pos} locked>
         <Input value={(first && posLabel(first.pos, first.grammar)) || '—'} editable={false} />
