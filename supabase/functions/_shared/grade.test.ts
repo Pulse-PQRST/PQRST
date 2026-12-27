@@ -72,6 +72,14 @@ Deno.test("ruleMatch ignores accents/case/spaces and reports exactness", () => {
   assertEquals(ruleMatch("quedé en blanco", ["quedé en blanco"]).exact, true);
   assertEquals(ruleMatch("l’eau", ["l'eau"]).exact, true, "iPhone keyboard apostrophe");
   assertEquals(ruleMatch("Quedé  en   blanco!", ["quedé en blanco"]).ok, true);
+  assertEquals(
+    ruleMatch("お先に失礼します。", ["お先に失礼します"], "ja").exact,
+    true,
+    "sentence mark after the answer",
+  );
+  assertEquals(ruleMatch("quedé en blanco. ", ["quedé en blanco"]).exact, true, "iPhone double space");
+  assertEquals(ruleMatch("quede en blanco.", ["quedé en blanco"]).exact, false);
+  assertEquals(ruleMatch("a.m.", ["a.m."]).exact, true);
   assertEquals(ruleMatch("", ["x"]).ok, false);
 });
 

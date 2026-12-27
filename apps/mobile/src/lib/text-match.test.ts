@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
 
-import { answerWithReading, findExpression, formIn, sentenceWith, shownForm, shownReading } from './text-match.ts';
+import { answerWithReading, findExpression, formIn, keepKatakana, sentenceWith, shownForm, shownReading } from './text-match.ts';
 
 test('sentenceWith: one sentence, the picked context first, a whole word before a part', () => {
   const raw = 'I ate at a great place. We eat late. Never give up. Give up now.';
@@ -61,6 +61,12 @@ test('shownReading: hides a reading that repeats the word', () => {
   assert.equal(shownReading('うるさい', 'うるさい'), null);
   assert.equal(shownReading('おみやげ', 'お土産'), 'おみやげ');
   assert.equal(shownReading(null, 'x'), null);
+  assert.equal(shownReading('しゃわーをあびる', 'シャワーを浴びる'), 'シャワーをあびる');
+  assert.equal(shownReading('じゅぎょうをさぼる', '授業をサボる'), 'じゅぎょうをサボる');
+  assert.equal(shownReading('ふせいアクセス', '不正アクセス'), 'ふせいアクセス');
+  assert.equal(shownReading('てれびをつける', 'テレビをつける'), null);
+  assert.equal(shownReading('いっかげつ', '一ヶ月'), 'いっかげつ');
+  assert.equal(keepKatakana('シャワーを浴びて (しゃわーをあびて)', 'シャワーを浴びる'), 'シャワーを浴びて (シャワーをあびて)');
 });
 
 test('answerWithReading: 활용한 정답은 한자 줄기가 같을 때만 읽는 법을 붙인다', () => {
@@ -71,6 +77,10 @@ test('answerWithReading: 활용한 정답은 한자 줄기가 같을 때만 읽�
   assert.equal(show('予約した', '予約する', 'よやくする'), '予約した (よやくした)');
   assert.equal(show('来た', '来る', 'くる'), '来た');
   assert.equal(show('出来た', '出来る', 'できる'), '出来た (できた)');
+  assert.equal(show('良かった', '良い', 'いい'), '良かった');
+  assert.equal(show('良かった', '良い', 'よい'), '良かった (よかった)');
+  assert.equal(show('シャワーを浴びて', 'シャワーを浴びる', 'しゃわーをあびる'), 'シャワーを浴びて (シャワーをあびて)');
+  assert.equal(show('サボって', 'サボる', 'さぼる'), 'サボって');
   assert.equal(show('かたづけて', '片付ける', 'かたづける'), 'かたづけて');
   assert.equal(show('会議中', '会議', 'かいぎ'), '会議中');
   assert.equal(show('うるさい', 'うるさい', 'うるさい'), 'うるさい');
