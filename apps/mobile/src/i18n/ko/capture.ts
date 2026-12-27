@@ -82,7 +82,7 @@ export const capture = {
 
   /** F7 저장 뒤 중복 안내 (DuplicateDialog) */
   duplicate: {
-    resaved: '이미 저장된 표현이에요.',
+    resaved: '이미 저장된 표현이에요',
     newSense: '새 뜻이 추가됐어요',
     showPast: '지난 문맥 보기',
     hidePast: '지난 문맥 접기',

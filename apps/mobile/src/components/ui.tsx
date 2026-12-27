@@ -16,7 +16,6 @@ import {
   ScrollView,
   type ScrollViewInstance,
   StyleSheet,
-  Text,
   TextInput,
   type TextInputInstance,
   type TextInputProps,
@@ -35,6 +34,7 @@ import { useOffline } from '@/lib/use-connection';
 import { useSettled } from '@/lib/use-settled';
 
 import { type Colors, DARK, inSheet, LIGHT } from './palette';
+import { Text } from './Text';
 
 export type { Colors };
 

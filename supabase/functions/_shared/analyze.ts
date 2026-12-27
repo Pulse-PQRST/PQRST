@@ -16,6 +16,7 @@ import * as extract from "./prompts/extract_v7.ts";
 import * as match from "./prompts/match_v1.ts";
 import { ngrams, normalizeExpression } from "./text.ts";
 import { autoConfirm, liveSenses } from "./confirm.ts";
+import { askSameSense, type MatchItem } from "./sense_match.ts";
 import { ensureLearning } from "./learner.ts";
 import { background } from "./background.ts";
 
@@ -225,7 +226,7 @@ export async function storeCandidates(deps: StoreDeps, input: StoreInput): Promi
   const postSaved = missedKeys.length ? await deps.findSaved(input.userId, input.lang, missedKeys) : [];
   if (postSaved.length) {
     const byKey = new Map(postSaved.map((e) => [e.norm_key, e]));
-    const items: match.MatchItem[] = [];
+    const items: MatchItem[] = [];
     input.candidates.forEach((c, ci) => {
       const saved = byKey.get(keys[ci]);
       if (!saved) return;
@@ -242,27 +243,14 @@ export async function storeCandidates(deps: StoreDeps, input: StoreInput): Promi
       });
     });
     if (items.length) {
-      const m = await deps.claude({
-        system: match.SYSTEM,
-        content: [{ type: "text", text: match.buildUserText(items) }],
-        schema: match.SCHEMA,
-        effort: "low",
-        maxTokens: 8000,
-        log: { fn: "sense_match", promptVersion: match.PROMPT_VERSION, ...input.log },
-      }).catch((e) => {
-        // 뜻을 맞추지 못했다고 뽑은 표현까지 버리지 않는다. 글자가 같은 뜻은 저장할 때 다시 맞춘다
-        if (e instanceof LlmError) return null; // 실패는 llm_calls에 남는다
-        throw e;
-      });
+      // 뜻을 맞추지 못했다고 뽑은 표현까지 버리지 않는다. 글자가 같은 뜻은 저장할 때 다시 맞춘다
+      const m = await askSameSense(deps.claude, items, input.log);
       if (m) input.llmOutput.match = m.json;
-      // deno-lint-ignore no-explicit-any
-      for (const r of ((m?.json as any)?.matches ?? []) as { key: string; sense_id: string | null }[]) {
-        const item = items.find((i) => i.key === r.key);
-        if (!item || !r.sense_id || !item.saved.some((s) => s.sense_id === r.sense_id)) continue;
-        const [ci, si] = r.key.split(":").map(Number);
+      for (const [key, senseId] of m?.found ?? []) {
+        const [ci, si] = key.split(":").map(Number);
         const c = input.candidates[ci];
-        if (c.senses.some((s) => s.matched_sense_id === r.sense_id)) continue;
-        c.senses[si].matched_sense_id = r.sense_id;
+        if (c.senses.some((s) => s.matched_sense_id === senseId)) continue;
+        c.senses[si].matched_sense_id = senseId;
       }
     }
   }

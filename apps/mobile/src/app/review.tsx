@@ -5,10 +5,11 @@
 //   분석 실패는 빨간 테두리와 빨간 사유 글씨
 import { router, useFocusEffect, useLocalSearchParams } from 'expo-router';
 import { useCallback, useEffect, useState } from 'react';
-import { Pressable, RefreshControl, ScrollView, StyleSheet, Text, View } from 'react-native';
+import { Pressable, RefreshControl, ScrollView, StyleSheet, View } from 'react-native';
 import Swipeable from 'react-native-gesture-handler/ReanimatedSwipeable';
 
 import { useDismiss } from '@/components/review/use-dismiss';
+import { Text } from '@/components/Text';
 import { Button, Card, Chip, EmptyState, ErrorText, T, TopBar, useColors, useToast } from '@/components/ui';
 import { t } from '@/i18n';
 import { useInbox } from '@/lib/inbox';
@@ -160,8 +161,10 @@ function Item({ capture, now, onChanged }: { capture: Capture; now: number; onCh
   const saved = capture.candidates.filter((x) => x.state === 'saved');
   const failed = state === 'failed' || state === 'stuck';
   const source = captureSourceLabel(capture);
+  // 사진은 읽어 낸 첫 문장으로 구분한다. 아직 못 읽었거나 실패했으면 '사진 1장'
+  const read = capture.candidates.find((x) => x.context_sentence)?.context_sentence;
   // 실패해도 원문 한 줄은 그대로, 사유는 '다시 시도' 줄에
-  const text = (capture.raw_text ?? (capture.image_path ? t.review.screenshotOne : '')).replace(/\s+/g, ' ');
+  const text = (capture.raw_text ?? read ?? (capture.image_path ? t.review.screenshotOne : '')).replace(/\s+/g, ' ');
 
   const retry = async () => {
     setRetrying(true);

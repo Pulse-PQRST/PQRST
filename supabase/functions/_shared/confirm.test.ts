@@ -10,6 +10,8 @@ import {
   parseSelections,
   type Selection,
   splitRepeats,
+  unseenMatches,
+  withMatches,
 } from "./confirm.ts";
 import { acceptedWithReading, normalizeExpression } from "./text.ts";
 import { emptyCardRow, Rating, review } from "./fsrs.ts";
@@ -313,6 +315,30 @@ Deno.test("matchOwnedSenses: an edited meaning only matches the whole text", () 
   const sel = (meaning: string) => pick("give up", "", { candidate_id: c.id, senses: [{ meaning, index: 0 }] });
   assertEquals(match([sel("포기하다")], giveUp, map), [["s1"]]);
   assertEquals(match([sel("포기하다, 단념하다")], giveUp, map), [[null]]);
+});
+
+Deno.test("unseenMatches: only a reviewed candidate whose expression was saved after its analysis is asked about", () => {
+  const c = { ...cand, expression: "give up", base_form: null, senses: [{ ...cand.senses[0], meaning: "그만두다" }] };
+  const map = new Map([[c.id, c]]);
+  const sel = pick("give up", "", { candidate_id: c.id, senses: [{ meaning: "그만두다", index: 0 }] });
+  const ask = (s: Selection, newer: string[]) => unseenMatches([s], [s], giveUp, map, new Set(newer));
+  assertEquals(ask(sel, ["s1"]).map((x) => [x.key, x.saved]), [[`${c.id}:0`, [{
+    sense_id: "s1",
+    meaning: "포기하다",
+  }]]]);
+  assertEquals(ask(sel, []), [], "분석이 이미 본 뜻");
+  assertEquals(ask({ ...sel, senses: [{ meaning: "내려놓다", index: 0 }] }, ["s1"]), [], "검토에서 고친 뜻");
+  assertEquals(ask({ ...sel, candidate_id: null }, ["s1"]), [], "직접 입력");
+  assertEquals(ask({ ...sel, senses: [{ meaning: "그만두다", index: 0, matched_sense_id: "s1" }] }, ["s1"]), []);
+});
+
+Deno.test("withMatches: a saved meaning is given to one sense only", () => {
+  const sel = pick("give up", "", {
+    candidate_id: "c1",
+    senses: [{ meaning: "그만두다", index: 0 }, { meaning: "단념하다", index: 1 }],
+  });
+  assertEquals(ids(withMatches([sel], new Map([["c1:0", "s1"], ["c1:1", "s1"]]))), [["s1", null]]);
+  assertEquals(ids(withMatches([sel], new Map())), [[null, null]]);
 });
 
 Deno.test("matchOwnedSenses: a match under another spelling is left alone", () => {
