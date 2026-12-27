@@ -252,4 +252,10 @@ Deno.test("dropNeighbors: cuts text that repeats what is next to the blank, whol
   assertEquals(dropNeighbors("I ___ on it.", "carry on"), ["carry"]);
   assertEquals(dropNeighbors("I ___ on it.", "salon"), []);
   assertEquals(dropNeighbors("no blank", "no"), []);
+  // 줄여 쓴 관사도 낱말로 친다
+  assertEquals(dropNeighbors("pendant l'___, il pleut", "l’entretien"), ["entretien"]);
+  assertEquals(dropNeighbors("Il n’___ rien.", "n'oublie rien"), ["n'oublie", "oublie rien"]);
+  assertEquals(dropNeighbors("C’est l’___.", "eau"), []);
+  assertEquals(dropNeighbors("I don't ___ it.", "don't like"), ["like"]);
+  assertEquals(dropNeighbors("Je l’___.", "l’"), []);
 });

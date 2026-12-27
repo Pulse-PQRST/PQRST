@@ -122,13 +122,13 @@ export function mostlyHangul(s: string): boolean {
 
 /**
  * 빈칸 옆 글자까지 쓴 답에서 그 글자를 뗀 것들 (会議を___に + 円滑に → 円滑).
- * 띄어 쓰는 언어는 낱말째로만 뗀다. 앞뒤로 4개까지
+ * 띄어 쓰는 언어는 낱말째로만 뗀다. 줄여 쓴 관사(l’)도 한 낱말로 친다. 앞뒤로 4개까지
  */
 export function dropNeighbors(sentence: string, answer: string): string[] {
   const [before, after] = sentence.split("___");
   if (after === undefined) return [];
   const units = (s: string) =>
-    [...s.normalize("NFKC").matchAll(/[ぁ-ヿ㐀-鿿々〆]|[\p{L}\p{N}'’-]+/gu)].map((m) => ({ text: m[0], at: m.index }));
+    [...s.normalize("NFKC").matchAll(/[ぁ-ヿ㐀-鿿々〆]|[\p{L}\p{N}-]+['’]?/gu)].map((m) => ({ text: m[0], at: m.index }));
   const text = answer.normalize("NFKC");
   const a = units(text);
   const [left, right] = [units(before), units(after)];
