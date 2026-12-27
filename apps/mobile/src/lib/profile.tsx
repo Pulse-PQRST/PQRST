@@ -131,7 +131,12 @@ export function ProfileProvider({ userId, children }: { userId: string; children
     if (!p.data) {
       // 다른 기기에서 계정을 지웠다 → 이 기기도 로그아웃해 첫 화면으로
       const { data, error } = await supabase.auth.getUser();
-      if (isNetworkError(error)) return setState((s) => keepReady(s, { status: 'error', message: t.errors.offline }));
+      // 서버가 없는 계정이라고 답했을 때만. 연결이나 서버 문제로 확인하지 못한 것이면 로그아웃하지 않는다
+      const status = error?.status ?? 0;
+      if (error && (status < 400 || status >= 500 || status === 429)) {
+        const message = isNetworkError(error) ? t.errors.offline : errorMessage(error);
+        return setState((s) => keepReady(s, { status: 'error', message }));
+      }
       if (!data.user) return void (await supabase.auth.signOut({ scope: 'local' }));
     }
     if (!p.data) return setState({ status: 'error', message: 'profiles 행이 없어요 (가입 트리거 확인).' }); // i18n-ignore 개발자용

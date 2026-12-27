@@ -8,6 +8,7 @@ import { ask } from '@/lib/ask';
 import { type ConnectedApp, disconnectApp } from '@/lib/connected-apps';
 import { isNetworkError } from '@/lib/connection';
 import { shortDate } from '@/lib/dates';
+import { LOCAL_APP } from '@/lib/oauth-hosts';
 
 import { useOnOpen } from './use-on-open';
 
@@ -51,9 +52,10 @@ export function ConnectedAppsSheet({
           <ListItem
             key={a.id}
             title={a.name}
-            sub={[s.connectedAt(shortDate(a.connectedAt)), a.from && s.unverified(a.from)].filter(Boolean).join('\n')}
+            sub={[s.connectedAt(shortDate(a.connectedAt)), a.from && (a.from === LOCAL_APP ? s.local : s.unverified(a.from))].filter(Boolean).join('\n')}
+            subLines={0} // 주소는 끝부분이 진짜 주인이라 자르지 않는다
             divider={i < apps.length - 1}
-            right={<Button title={s.disconnect} kind="ghost" loading={disconnecting === a.id} onPress={() => disconnect(a)} />}
+            right={<Button title={s.disconnect} label={s.disconnectLabel(a.name)} kind="ghost" loading={disconnecting === a.id} onPress={() => disconnect(a)} />}
           />
         ))}
       </View>

@@ -127,7 +127,11 @@ export const settings = {
     connectedAt: (date: string) => `${date}에 연결`,
     /** 받는 곳이 Claude가 아닌 앱. 이름은 그 앱이 스스로 적은 것이라 믿을 수 없다 */
     unverified: (host: string) => `확인되지 않은 앱 · ${host}`,
+    /** 컴퓨터에 설치된 앱 (Claude Code 등) */
+    local: '컴퓨터에 설치된 앱',
     disconnect: '연결 끊기',
+    /** 화면 읽기용. 앱마다 같은 버튼이 있다 */
+    disconnectLabel: (name: string) => `${name} 연결 끊기`,
     disconnectTitle: (name: string) => `${name} 연결을 끊을까요?`,
     disconnectBody: '바로 쓸 수 없게 돼요.\n다시 쓰려면 그 앱에서 새로 연결해 주세요.',
     disconnectFailed: '연결을 끊지 못했어요. 잠시 뒤 다시 시도해 주세요.',

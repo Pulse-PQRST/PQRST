@@ -77,7 +77,10 @@ export function subscribeConnection(listener: () => void): () => void {
 
 /** 연결 문제로 난 오류인지. supabase-js는 fetch 오류를 이름이나 글로만 남긴다 */
 export function isNetworkError(e: unknown): boolean {
-  const { name = '', message = '' } = typeof e === 'string' ? { message: e } : ((e ?? {}) as { name?: string; message?: string });
-  if (name === 'AuthRetryableFetchError' || name === 'FunctionsFetchError') return true;
+  const { name = '', message = '', status } =
+    typeof e === 'string' ? { message: e } : ((e ?? {}) as { name?: string; message?: string; status?: number });
+  // auth-js는 서버 오류(500번대)도 이 이름으로 준다. 연결이 안 된 것은 status가 0이다
+  if (name === 'AuthRetryableFetchError') return !status;
+  if (name === 'FunctionsFetchError') return true;
   return /network request failed|failed to fetch|fetch failed|load failed|networkerror|failed to send a request to the edge function/i.test(message);
 }

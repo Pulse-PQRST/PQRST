@@ -461,7 +461,7 @@ export function Button({
   /** 다른 버튼이 있던 자리에 나타나는 버튼. 나온 직후의 누름을 무시한다 */
   settle?: boolean;
   style?: ViewStyle;
-  /** 화면 읽기가 읽을 이름. 제목에 ● 같은 기호가 있을 때만 */
+  /** 화면 읽기가 읽을 이름. 제목에 ● 같은 기호가 있거나, 같은 제목의 버튼이 여럿일 때만 */
   label?: string;
 }) {
   const c = useColors();
@@ -592,6 +592,7 @@ const TOGGLE_KNOB = 22;
 export function ListItem({
   title,
   sub,
+  subLines = 2,
   meta,
   right,
   onPress,
@@ -600,6 +601,8 @@ export function ListItem({
 }: {
   title: string;
   sub?: string | null;
+  /** sub를 자르는 줄 수. 잘리면 안 되는 글이면 0 */
+  subLines?: number;
   meta?: string | null;
   right?: ReactNode;
   onPress?: () => void;
@@ -627,7 +630,7 @@ export function ListItem({
           {title}
         </T>
         {sub ? (
-          <T v="caption" numberOfLines={large ? 4 : 2}>
+          <T v="caption" numberOfLines={large ? subLines && 4 : subLines}>
             {sub}
           </T>
         ) : null}

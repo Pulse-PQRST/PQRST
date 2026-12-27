@@ -21,7 +21,9 @@ function fail(msg) {
   $("error").hidden = false;
 }
 const OFFLINE = "연결하지 못했어요. 인터넷 연결을 확인하고 다시 시도하세요.";
-const isOffline = (e) => e?.name === "AuthRetryableFetchError";
+/** 다시 해 볼 만한 오류의 안내. 서버 오류(500번대)도 같은 이름으로 오고, 연결이 안 된 것은 status가 0이다 */
+const retryText = (e) =>
+  e?.name !== "AuthRetryableFetchError" ? null : e.status ? "서버에 문제가 생겼어요. 잠시 뒤 다시 시도하세요." : OFFLINE;
 function busy(on) {
   for (const b of document.querySelectorAll("button")) b.disabled = on;
 }
@@ -45,11 +47,11 @@ if (!cfg.supabaseUrl || !cfg.publishableKey) {
   async function load() {
     $("error").hidden = true;
     const { data: { user }, error: userError } = await supabase.auth.getUser();
-    if (isOffline(userError)) return fail(OFFLINE);
+    if (retryText(userError)) return fail(retryText(userError));
     if (!user || user.is_anonymous) return show("login");
 
     const { data, error } = await supabase.auth.oauth.getAuthorizationDetails(authorizationId);
-    if (isOffline(error)) return fail(OFFLINE);
+    if (retryText(error)) return fail(retryText(error));
     if (error) {
       $("login").hidden = true; // 다시 로그인해도 소용없다
       return fail("연결 요청을 찾을 수 없어요. 만료됐을 수 있으니 Claude에서 다시 시작하세요.");
