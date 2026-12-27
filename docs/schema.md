@@ -49,6 +49,7 @@
 | `20261227220000_abuse_limits.sql` | AI를 부르는 중에 계정을 지워도 비용이 예산에 남게, 앱이 바로 쓰는 표(`events`, `feedback`, `quiz_sessions`)와 공유 토큰·Claude로 저장하기의 하루 상한, `capture_tokens`에 바로 쓰기 회수 |
 | `20261227230000_deck_content_es.sql` | 스페인어 덱 480개를 다시 검토해 빠진 정답과 번역의 굵은 표시를 고침. 이미 내 표현으로 복사된 것은 그대로 둔다 |
 | `20261227240000_real_delete.sql` | 지운 글·표현·뜻의 내용을 서버에서도 바로 지움('항목 삭제'), `captures.purged_at`, `purged_photos`, `add_sense`의 `p_replacing` |
+| `20261228100000_quality_consent.sql` | 품질 개선용 열람 동의(선택) 시각 `profiles.quality_consent_at`. 이미 동의한 계정(팀원뿐)의 다른 동의는 그대로 둠 |
 
 테스트는 `supabase/tests/db/`에 있다.
 
@@ -90,6 +91,7 @@
 | hide_easy | bool | 쉬운 단어 가리기. 기본 true |
 | privacy_consent_at | timestamptz | 개인정보 수집·이용에 동의하고 만 14세 이상이라고 확인한 시각. null이면 앱이 동의 화면을 먼저 보이고 공유 저장을 막는다. 모으는 정보나 목적이 바뀌면 null로 되돌려 다시 받는다. |
 | ai_consent_at | timestamptz | 외부 AI로 보내는 것에 동의한 시각. null이면 앱은 위와 같이 하고, 서버도 AI를 부르지 않는다(`llm_reserve`). 보내는 정보나 받는 곳이 바뀌면 null로 되돌려 다시 받는다. |
+| quality_consent_at | timestamptz | 팀이 글과 사진을 보고 품질을 높이는 데 동의한 시각(선택). null이면 동의하지 않은 것이고 앱은 똑같이 동작한다. 설정에서 끄면 null이 된다. null인 사람의 글과 사진은 오류와 문의를 확인할 때만 본다. |
 | review_reminder | bool | 검토할 표현이 남았는데 '학습 시작'을 누르면 먼저 안내한다. 기본 true |
 | notification_settings | jsonb | 아래 참고 |
 | timezone | text | 앱을 열 때 기기 값으로 갱신 |
@@ -422,6 +424,7 @@ RPC는 `user_id`를 인자로 받지 않고 부모 행에서 꺼내 쓴다. 앱�
 | Auth | 사용자 목록(이메일, `app_metadata`) | 사용자 |
 | Storage | `captures` 버킷 (signed URL 5분) | 로그 상세 이미지 |
 
+- `captures`, `candidates`, `contexts`의 글과 `captures` 버킷의 사진은 오류나 문의를 확인할 때만 연다. 품질을 보려고 읽는 것은 `profiles.quality_consent_at`이 있는 사람 것만 한다. 관리자 웹에는 아직 가리는 기능이 없어 팀 규칙으로 지킨다.
 - `admin` view를 SQL이 아니라 API로 읽으려면 `admin` 스키마가 클라우드 대시보드 Exposed schemas에 들어 있어야 한다. 로컬은 `supabase/config` 설정으로 된다.
 
 ---
