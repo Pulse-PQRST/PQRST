@@ -6,6 +6,9 @@ import { logEvents } from './events';
 import { dropEvents, isAvailable, readEvents, readToken, writeToken } from './share-store';
 import { supabase } from './supabase';
 
+/** 이벤트를 보내는 중인지 */
+let sending = false;
+
 export async function syncShareBridge(userId: string, consented: boolean): Promise<void> {
   if (!isAvailable()) return;
   if (!consented) return writeToken(null);
@@ -22,6 +25,13 @@ export async function syncShareBridge(userId: string, consented: boolean): Promi
     } else console.warn('capture token', error?.message);
   }
 
-  const events = readEvents();
-  if (events.length && (await logEvents(events))) dropEvents(events.length);
+  // 보내는 중에 앱이 또 앞으로 오면 같은 것을 두 번 보내고, 두 번 지워서 새로 쌓인 것까지 잃는다
+  if (sending) return;
+  sending = true;
+  try {
+    const events = readEvents();
+    if (events.length && (await logEvents(events))) dropEvents(events.length);
+  } finally {
+    sending = false;
+  }
 }
