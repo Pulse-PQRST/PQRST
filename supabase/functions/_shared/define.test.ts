@@ -118,3 +118,26 @@ Deno.test("define: a misspelled expression comes back corrected, without a tip a
   const same = await ask("receive", null, { expression: "receive", base_form: null, tip: "t" });
   assertEquals([same.expression, same.base_form, same.details.tip], ["receive", null, "t"]);
 });
+
+Deno.test("define: a sentence as long as the app's input is not cut, nor is its reading", async () => {
+  const typed = "計".repeat(200);
+  const reading = "けい".repeat(200);
+  const claude: CallClaude = () =>
+    Promise.resolve({
+      json: {
+        expression: typed,
+        meaning: "뜻",
+        base_form: null,
+        reading,
+        cefr: "B1",
+        grammar: NULLG,
+        tip: null,
+        pos: null,
+      },
+      model: "m",
+      stopReason: null,
+      usage: null,
+    });
+  const r = await define(parseDefineRequest({ expression: typed, lang: "ja" }), ctx, claude);
+  assertEquals([r.expression, r.base_form, r.details.reading], [typed, null, reading]);
+});

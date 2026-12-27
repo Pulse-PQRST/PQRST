@@ -89,7 +89,10 @@ export interface CaptureInfo {
 }
 
 const MAX_ITEMS = 60;
-const MAX_TEXT = 200;
+/** 표현·뜻의 길이. 앱의 직접 입력 칸도 이만큼 받는다 */
+export const MAX_TEXT = 200;
+/** 읽는 법. 한자를 가나로 풀면 표현보다 길다 */
+export const MAX_READING = 400;
 /** 기본 태그 6개와 내 태그 30개 */
 const MAX_TAGS = 36;
 
@@ -133,7 +136,7 @@ function parseDetails(v: unknown): SenseDetails | null {
   const d = v as any;
   const opt = (x: unknown, max = 200) => (typeof x === "string" && x.trim() ? x.trim().slice(0, max) : null);
   return {
-    reading: opt(d.reading, 100),
+    reading: opt(d.reading, MAX_READING),
     cefr: LEVELS.includes(d.cefr) ? d.cefr : null,
     grammar: cleanGrammar(d.grammar),
     tip: opt(d.tip),
