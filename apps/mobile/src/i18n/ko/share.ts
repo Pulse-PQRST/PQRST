@@ -17,7 +17,7 @@ export const share = {
     sending: '보내는 중…',
     sentSub: '분석이 끝나면 앱에서 볼 수 있어요',
     pasteTitle: '공유할 문장을 붙여넣거나 입력해 주세요',
-    maxHint: (max: number) => `${max}자 이하로 줄여 주세요 (1~2문장)`,
+    maxHint: (max: number) => `${max}자까지 보낼 수 있어요`,
     openAppHint: '앱이 열리지 않으면\n홈 화면에서 PQRST를 직접 열어 주세요.',
     openApp: '앱 열기',
   },

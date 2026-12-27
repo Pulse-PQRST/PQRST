@@ -151,6 +151,27 @@ Deno.test("cloze: an answer that repeats the text next to the blank is correct w
   assertEquals((await judge(c, req({ answer_text: "円滑で" }), null)).is_correct, false);
 });
 
+Deno.test("cloze: a kana answer shows its kanji spelling, conjugated too (ja)", async () => {
+  const note = async (answer: string, accepted: string[], expression: string, reading: string) => {
+    const c = { ...ctx("cloze_saved", accepted, accepted[0]), lang: "ja", expression, reading };
+    const v = await judge(c, req({ answer_text: answer }), null);
+    return [v.is_correct, v.correct_answer, v.spelling_note];
+  };
+  const transfer = ["乗り換えれば", "乗り換えたら", "のりかえれば", "のりかえたら"];
+  const as = (kanji: string, kana: string) => [true, kanji, `${kanji} (${kana})`];
+  assertEquals(await note("のりかえたら", transfer, "乗り換える", "のりかえる"), as("乗り換えたら", "のりかえたら"));
+  assertEquals(await note("ノリカエレバ", transfer, "乗り換える", "のりかえる"), as("乗り換えれば", "のりかえれば"));
+  assertEquals(await note("乗り換えたら", transfer, "乗り換える", "のりかえる"), [true, "乗り換えたら", null]);
+  const convenient = ["都合", "つごう", "じじょう"];
+  assertEquals(await note("つごう", convenient, "都合", "つごう"), as("都合", "つごう"));
+  assertEquals(await note("じじょう", convenient, "都合", "つごう"), [true, "じじょう", null], "another word");
+  assertEquals(
+    await note("うるさくて", ["うるさくて"], "うるさい", "うるさい"),
+    [true, "うるさくて", null],
+    "no kanji",
+  );
+});
+
 Deno.test("cloze: the LLM gets the answer without repeated words, and the translation on screen", async () => {
   const calls: ClaudeRequest[] = [];
   const c = ctx("cloze_saved", ["諦め"], "諦め");

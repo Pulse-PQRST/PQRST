@@ -7,13 +7,23 @@
 //   모양은 Figma 1-3b·1-4: 먹색, 가운데 로고, '취소'(회색), 아래 '보내기' 버튼, 완료는 검정 토스트 '보냈어요'
 // 확장은 메모리 한도가 있어서 supabase-js 없이 fetch만 쓴다 (src/lib/capture-client.ts).
 import { close, getSharedData, openHostApp, type SharedData } from 'expo-targets';
-import { useEffect, useRef, useState } from 'react';
-import { ActivityIndicator, Keyboard, Pressable, ScrollView, StyleSheet, Text, TextInput, useColorScheme, View } from 'react-native';
+import { createContext, use, useEffect, useRef, useState } from 'react';
+import {
+  ActivityIndicator,
+  DynamicColorIOS,
+  Pressable,
+  ScrollView,
+  StyleSheet,
+  Text as RNText,
+  TextInput,
+  type TextProps,
+  View,
+} from 'react-native';
 
 import { captureErrorMessage, sendCaptureImage, sendCaptureText, type CaptureResult } from '../../src/lib/capture-client';
 import { newClientId } from '../../src/lib/id';
 
-import { type Colors, DARK, LIGHT } from '../../src/components/palette';
+import { DARK, LIGHT } from '../../src/components/palette';
 import { t } from '../../src/i18n';
 import { stripSharedUrls } from '../../src/lib/sentences';
 import { queueEvent, readToken } from '../../src/lib/share-store';
@@ -32,7 +42,7 @@ type Phase =
 const AUTO_CLOSE_MS = 900;
 
 /** 확장 뷰 컨트롤러(expo-targets 템플릿)가 initialProperties로 넘기는 공유 데이터 */
-type ShareProps = SharedData & { files?: string[] };
+type ShareProps = SharedData & { files?: string[]; fontScale?: number };
 
 const IMAGE_FILE = /\.(jpe?g|png|heic|heif|webp|gif|tiff?)$/i;
 
@@ -67,24 +77,34 @@ function initialText(d: SharedData | null): string {
   return raw === d?.url ? '' : stripSharedUrls(raw);
 }
 
-/** 키보드 높이. 확장의 창은 화면보다 작아서 KeyboardAvoidingView가 자리를 잘못 재므로 높이만큼 직접 띄운다 */
-function useKeyboardHeight(): number {
-  const [height, setHeight] = useState(0);
-  useEffect(() => {
-    const show = Keyboard.addListener('keyboardWillShow', (e) => setHeight(e.endCoordinates.height));
-    const hide = Keyboard.addListener('keyboardWillHide', () => setHeight(0));
-    return () => {
-      show.remove();
-      hide.remove();
-    };
-  }, []);
-  return height;
+/** 글자는 1.3배까지만 키운다 (시트가 작아서) */
+const MAX_SCALE = 1.3;
+const ScaleCtx = createContext(1);
+
+/** 글자 크기 설정을 따르는 Text. 확장 안에서는 RN의 글자 배율이 0이라(UIApplication이 없음) 모든 글자가 12pt로 나온다.
+ *  그래서 RN 배율은 끄고, 확장이 넘겨주는 fontScale로 직접 키운다 */
+function Text({ style, ...props }: TextProps) {
+  const scale = use(ScaleCtx);
+  const { fontSize = 14, lineHeight } = StyleSheet.flatten(style) ?? {};
+  return (
+    <RNText
+      allowFontScaling={false}
+      {...props}
+      style={[style, { fontSize: fontSize * scale }, lineHeight ? { lineHeight: lineHeight * scale } : null]}
+    />
+  );
 }
 
 export default function ShareSheet(props: ShareProps) {
-  const dark = useColorScheme() === 'dark';
-  const c = dark ? palette.dark : palette.light;
-  const keyboard = useKeyboardHeight();
+  return (
+    <ScaleCtx value={Math.min(props.fontScale ?? 1, MAX_SCALE)}>
+      <Sheet {...props} />
+    </ScaleCtx>
+  );
+}
+
+function Sheet(props: ShareProps) {
+  const scale = use(ScaleCtx);
   // 공유된 내용은 처음 렌더에서 한 번 읽고, 첫 화면(보내는 중 / 직접 고치기)도 여기서 정한다
   //   — effect 안에서 setState를 바로 부르지 않게 (react-hooks/set-state-in-effect)
   const [shared] = useState(() => {
@@ -161,15 +181,15 @@ export default function ShareSheet(props: ShareProps) {
 
   return (
     <View style={styles.backdrop}>
-      <View style={[styles.sheet, { backgroundColor: c.bg, paddingBottom: 24 + keyboard }]}>
+      <View style={[styles.sheet, { backgroundColor: c.bg }, phase.kind === 'edit' && styles.sheetFull]}>
         <View style={styles.header}>
           <Pressable onPress={cancel} hitSlop={12} accessibilityRole="button" style={{ minWidth: 48 }}>
-            <Text maxFontSizeMultiplier={1.3} style={[styles.headerButton, { color: c.sub }]}>
+            <Text style={[styles.headerButton, { color: c.sub }]}>
               {phase.kind === 'sent' ? t.common.close : t.common.cancel}
             </Text>
           </Pressable>
           <View style={styles.logo}>
-            <Text maxFontSizeMultiplier={1.3} style={[styles.logoText, { color: c.text }]}>
+            <Text style={[styles.logoText, { color: c.text }]}>
               PQRST
             </Text>
           </View>
@@ -192,7 +212,6 @@ export default function ShareSheet(props: ShareProps) {
                 >
                   {/* 고른 문장에는 밑줄 (밑줄 = 내가 고른 것) */}
                   <Text
-                    maxFontSizeMultiplier={1.3}
                     style={[
                       styles.blockText,
                       pick.picked[i] ? { color: c.text, textDecorationLine: 'underline', textDecorationColor: c.pen } : { color: c.sub },
@@ -207,7 +226,7 @@ export default function ShareSheet(props: ShareProps) {
                     ]}
                   >
                     {pick.picked[i] && (
-                      <Text maxFontSizeMultiplier={1.3} style={{ color: c.inverseText, fontSize: 12, fontWeight: '700' }}>
+                      <Text style={{ color: c.inverseText, fontSize: 12, fontWeight: '700' }}>
                         ✓
                       </Text>
                     )}
@@ -216,16 +235,15 @@ export default function ShareSheet(props: ShareProps) {
               ))}
             </ScrollView>
             <View style={styles.counterRow}>
-              <Text lineBreakStrategyIOS="hangul-word" maxFontSizeMultiplier={1.3} style={[styles.small, { color: c.sub, flex: 1 }]}>
+              <Text lineBreakStrategyIOS="hangul-word" style={[styles.small, { color: c.sub, flex: 1 }]}>
                 {t.share.pickTitle}
               </Text>
-              <Text maxFontSizeMultiplier={1.3} style={[styles.counter, { color: c.text }]} accessibilityLiveRegion="polite">
+              <Text style={[styles.counter, { color: c.text }]} accessibilityLiveRegion="polite">
                 {pick.over ? t.common.over(pick.count - TEXT_MAX_CHARS) : ''}
                 {t.share.ios.picked(pick.count, TEXT_MAX_CHARS)}
               </Text>
             </View>
             <SendButton
-              c={c}
               disabled={pick.over || pick.count === 0}
               onPress={() => sendText(pick.text, { selection: 'picked' })}
             />
@@ -238,7 +256,7 @@ export default function ShareSheet(props: ShareProps) {
               accessibilityRole="button"
               style={styles.linkButton}
             >
-              <Text maxFontSizeMultiplier={1.3} style={[styles.headerButton, { color: c.sub }]}>
+              <Text style={[styles.headerButton, { color: c.sub }]}>
                 {t.common.editYourself}
               </Text>
             </Pressable>
@@ -248,7 +266,7 @@ export default function ShareSheet(props: ShareProps) {
         {phase.kind === 'sending' && (
           <View style={styles.center}>
             <ActivityIndicator />
-            <Text maxFontSizeMultiplier={1.3} style={[styles.body, { color: c.sub }]}>
+            <Text style={[styles.body, { color: c.sub }]}>
               {t.share.ios.sending}
             </Text>
           </View>
@@ -257,11 +275,11 @@ export default function ShareSheet(props: ShareProps) {
         {phase.kind === 'sent' && (
           <View style={styles.center}>
             <View style={[styles.toast, { backgroundColor: c.inverse }]} accessibilityLiveRegion="polite">
-              <Text maxFontSizeMultiplier={1.3} style={[styles.toastText, { color: c.inverseText }]}>
+              <Text style={[styles.toastText, { color: c.inverseText }]}>
                 {t.common.sent}
               </Text>
             </View>
-            <Text maxFontSizeMultiplier={1.3} style={[styles.small, { color: c.sub }]}>
+            <Text style={[styles.small, { color: c.sub }]}>
               {t.share.ios.sentSub}
             </Text>
           </View>
@@ -270,14 +288,15 @@ export default function ShareSheet(props: ShareProps) {
         {phase.kind === 'edit' && (
           <View style={styles.editor}>
             <TextInput
-              maxFontSizeMultiplier={1.3}
               multiline
               autoFocus
               value={text}
               onChangeText={setText}
               placeholder={t.share.ios.pasteTitle}
+              accessibilityLabel={text ? t.share.ios.pasteTitle : undefined} // 비어 있을 때는 placeholder가 읽힌다
               placeholderTextColor={c.hint}
-              style={[styles.input, { color: c.text, borderColor: c.border }]}
+              allowFontScaling={false}
+              style={[styles.input, { color: c.text, borderColor: c.border, fontSize: 14 * scale }]}
               textAlignVertical="top"
             />
             {__DEV__ && phase.reason === 'no_text' && (
@@ -286,11 +305,10 @@ export default function ShareSheet(props: ShareProps) {
               </Text>
             )}
             <View style={styles.counterRow}>
-              <Text lineBreakStrategyIOS="hangul-word" maxFontSizeMultiplier={1.3} style={[styles.small, { color: c.sub, flex: 1 }]}>
+              <Text lineBreakStrategyIOS="hangul-word" style={[styles.small, { color: c.sub, flex: 1 }]}>
                 {t.share.ios.maxHint(TEXT_MAX_CHARS)}
               </Text>
               <Text
-                maxFontSizeMultiplier={1.3}
                 style={[styles.counter, { color: c.text }]}
                 accessibilityLiveRegion="polite"
               >
@@ -299,7 +317,6 @@ export default function ShareSheet(props: ShareProps) {
               </Text>
             </View>
             <SendButton
-              c={c}
               disabled={over || count === 0}
               onPress={() => sendText(text, fromSelect ? { selection: 'edited' } : {})}
             />
@@ -308,10 +325,10 @@ export default function ShareSheet(props: ShareProps) {
 
         {phase.kind === 'needs_app' && (
           <View style={styles.center}>
-            <Text lineBreakStrategyIOS="hangul-word" maxFontSizeMultiplier={1.3} style={[styles.title, { color: c.text }]}>
+            <Text lineBreakStrategyIOS="hangul-word" style={[styles.title, { color: c.text }]}>
               {phase.message}
             </Text>
-            <Text lineBreakStrategyIOS="hangul-word" maxFontSizeMultiplier={1.3} style={[styles.body, { color: c.sub }]}>
+            <Text lineBreakStrategyIOS="hangul-word" style={[styles.body, { color: c.sub }]}>
               {t.share.ios.openAppHint}
             </Text>
             <Pressable
@@ -320,7 +337,7 @@ export default function ShareSheet(props: ShareProps) {
               onPress={() => openHostApp('?from=share')}
               accessibilityRole="button"
             >
-              <Text maxFontSizeMultiplier={1.3} style={[styles.buttonText, { color: c.inverseText }]}>
+              <Text style={[styles.buttonText, { color: c.inverseText }]}>
                 {t.share.ios.openApp}
               </Text>
             </Pressable>
@@ -329,11 +346,11 @@ export default function ShareSheet(props: ShareProps) {
 
         {phase.kind === 'error' && (
           <View style={styles.center}>
-            <Text lineBreakStrategyIOS="hangul-word" maxFontSizeMultiplier={1.3} style={[styles.title, { color: c.text }]}>
+            <Text lineBreakStrategyIOS="hangul-word" style={[styles.title, { color: c.text }]}>
               {phase.message}
             </Text>
             <Pressable style={[styles.button, { backgroundColor: c.inverse }]} onPress={phase.retry} accessibilityRole="button">
-              <Text maxFontSizeMultiplier={1.3} style={[styles.buttonText, { color: c.inverseText }]}>
+              <Text style={[styles.buttonText, { color: c.inverseText }]}>
                 {t.common.resend}
               </Text>
             </Pressable>
@@ -344,7 +361,7 @@ export default function ShareSheet(props: ShareProps) {
   );
 }
 
-function SendButton({ c, disabled, onPress }: { c: SheetColors; disabled: boolean; onPress: () => void }) {
+function SendButton({ disabled, onPress }: { disabled: boolean; onPress: () => void }) {
   return (
     <Pressable
       onPress={onPress}
@@ -353,7 +370,7 @@ function SendButton({ c, disabled, onPress }: { c: SheetColors; disabled: boolea
       accessibilityState={{ disabled }}
       style={[styles.button, { backgroundColor: disabled ? c.fill : c.inverse }]}
     >
-      <Text maxFontSizeMultiplier={1.3} style={[styles.buttonText, { color: disabled ? c.hint : c.inverseText }]}>
+      <Text style={[styles.buttonText, { color: disabled ? c.hint : c.inverseText }]}>
         {t.common.send}
       </Text>
     </Pressable>
@@ -361,23 +378,26 @@ function SendButton({ c, disabled, onPress }: { c: SheetColors; disabled: boolea
 }
 
 // 색은 앱과 같은 팔레트 (src/components/palette.ts) — 시트 바탕은 sheet, 입력창 바탕은 fill2
-const toSheet = (p: Colors) => ({
-  bg: p.sheet,
-  pen: p.pen,
-  text: p.text,
-  sub: p.sub,
-  hint: p.hint,
-  border: p.line,
-  fill: p.fill2,
-  inverse: p.inverse,
-  inverseText: p.inverseText,
-});
-type SheetColors = ReturnType<typeof toSheet>;
-const palette = { light: toSheet(LIGHT), dark: toSheet(DARK) };
+//   밝은 색·어두운 색은 iOS가 고른다. useColorScheme은 iOS가 확장 프로세스를 다시 쓸 때 예전 모드를 돌려준다
+const color = (key: keyof typeof LIGHT) => DynamicColorIOS({ light: LIGHT[key], dark: DARK[key] });
+const c = {
+  bg: color('sheet'),
+  pen: color('pen'),
+  text: color('text'),
+  sub: color('sub'),
+  hint: color('hint'),
+  border: color('line'),
+  fill: color('fill2'),
+  inverse: color('inverse'),
+  inverseText: color('inverseText'),
+};
 
 const styles = StyleSheet.create({
   backdrop: { flex: 1, justifyContent: 'flex-end' },
-  sheet: { minHeight: 320, maxHeight: '100%', borderTopLeftRadius: 12, borderTopRightRadius: 12 },
+  sheet: { minHeight: 320, maxHeight: '100%', paddingBottom: 24, borderTopLeftRadius: 12, borderTopRightRadius: 12 },
+  // 키보드가 뜨는 화면. 위까지 채워서 입력창과 [보내기]를 키보드 위에 둔다
+  //   확장 안에서는 RN이 키보드 높이를 늘 0으로 알려 줘서(RCTKeyWindow가 nil) 높이만큼 띄울 수 없다
+  sheetFull: { flex: 1 },
   header: {
     flexDirection: 'row',
     justifyContent: 'space-between',
@@ -396,7 +416,6 @@ const styles = StyleSheet.create({
   body: { fontSize: 15, textAlign: 'center' },
   editor: { flexShrink: 1, paddingHorizontal: 20, gap: 12 },
   counterRow: { flexDirection: 'row', alignItems: 'center', gap: 8 },
-  // 키보드가 열려 자리가 모자라면 입력창이 줄어든다 ([보내기]가 가려지지 않게)
   input: {
     height: 200,
     minHeight: 80,
@@ -405,7 +424,6 @@ const styles = StyleSheet.create({
     borderWidth: 1,
     borderRadius: 12,
     padding: 16,
-    fontSize: 14,
   },
   counter: { fontSize: 13, fontWeight: '700', fontVariant: ['tabular-nums'] },
   button: { height: 52, paddingHorizontal: 20, borderRadius: 12, alignItems: 'center', justifyContent: 'center', alignSelf: 'stretch' },
