@@ -8,6 +8,7 @@ import { Button, ErrorText, Icon, ListItem, Page, SectionLabel, T, useColors } f
 import { t } from '@/i18n';
 import { localDate } from '@/lib/dates';
 import { useProfile } from '@/lib/profile';
+import { openScreen } from '@/lib/open-screen';
 import { expressionIdsBySense, fetchTodayStatus, type SessionSummary } from '@/lib/quiz';
 import { currentStreak } from '@/lib/streak';
 import { answerWithReading } from '@/lib/text-match';
@@ -157,8 +158,8 @@ export function Result({
                 onPress={
                   id
                     ? () => {
-                        router.back(); // 퀴즈는 전체 화면 모달이라 닫고 상세로
-                        router.push({ pathname: '/expression/[id]', params: { id } });
+                        // 퀴즈는 전체 화면 모달이라 닫고 상세로
+                        openScreen({ pathname: '/expression/[id]', params: { id } }, { closeFirst: true });
                       }
                     : undefined
                 }

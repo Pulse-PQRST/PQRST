@@ -17,6 +17,7 @@ import { dueLabel, shortDate } from '@/lib/dates';
 import { dots, keepKatakana, shownForm, shownReading } from '@/lib/text-match';
 import { errorMessage } from '@/lib/errors';
 import { grammarExtras } from '@/lib/grammar';
+import { openScreen } from '@/lib/open-screen';
 import { setExpressionTags, tagLabel } from '@/lib/tags';
 import { useReconnected } from '@/lib/use-connection';
 
@@ -57,7 +58,7 @@ export default function ExpressionScreen() {
       onBack={() => router.back()}
       right={
         data
-          ? { label: t.common.edit, onPress: () => router.push({ pathname: '/expression/[id]/edit', params: { id } }), disabled: deleting }
+          ? { label: t.common.edit, onPress: () => openScreen({ pathname: '/expression/[id]/edit', params: { id } }), disabled: deleting }
           : undefined
       }
     />
@@ -140,7 +141,7 @@ export default function ExpressionScreen() {
               contexts={data.contexts.filter((x) => x.sense_id === s.id)}
             />
           ))}
-          <AddRow label={t.expression.addSenseRow} onPress={() => router.push({ pathname: '/expression/[id]/add-sense', params: { id } })} />
+          <AddRow label={t.expression.addSenseRow} onPress={() => openScreen({ pathname: '/expression/[id]/add-sense', params: { id } })} />
         </Card>
 
         <Card style={styles.stats}>

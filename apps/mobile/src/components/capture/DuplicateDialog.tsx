@@ -106,7 +106,8 @@ function PastContexts({ expressionId, expression, captureId, max }: { expression
       <T v="tiny" style={{ fontWeight: '500' }}>
         {shortDate(r.saved_at)} · {sourceLabel(r)}
       </T>
-      <T v="sub" style={{ color: c.text }} numberOfLines={1}>
+      {/* 자르지 않는다. 표현이 문장 뒤쪽에 있으면 잘린 부분에 들어가 안 보인다 */}
+      <T v="sub" style={{ color: c.text }}>
         {r.sentence ? <Marked sentence={r.sentence} expressions={[shownForm(r, expression)]} /> : t.common.noContext}
       </T>
     </Card>

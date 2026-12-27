@@ -1,6 +1,6 @@
 // F9 9-1 저장 목록 · 9-2 정렬 드롭다운
 //   언어 칩(학습 언어들) → 검색(표현·뜻·문맥, 표현 일치가 맨 위) → 태그 칩(이 언어의 표현에 붙은 것만, 하나씩) → 'N개' + 정렬 → 표현 목록(다음 복습 '내일·3일 후')
-import { type Href, router, useFocusEffect } from 'expo-router';
+import { type Href, useFocusEffect } from 'expo-router';
 import { type ComponentRef, useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { AppState, FlatList, Keyboard, Modal, Pressable, RefreshControl, ScrollView, StyleSheet, useWindowDimensions, View } from 'react-native';
 
@@ -11,6 +11,7 @@ import { dueLabel } from '@/lib/dates';
 import { useProfile } from '@/lib/profile';
 import { languageOf, learningLangs } from '@/lib/languages';
 import { errorMessage } from '@/lib/errors';
+import { openScreen } from '@/lib/open-screen';
 import { type Tag, tagLabel } from '@/lib/tags';
 import { useReconnected } from '@/lib/use-connection';
 import { t } from '@/i18n';
@@ -72,7 +73,7 @@ export default function Library() {
   };
   const open = (href: Href) => {
     Keyboard.dismiss();
-    router.push(href);
+    openScreen(href);
   };
 
   // 언어를 빨리 바꾸면 먼저 부른 응답이 늦게 올 수 있다 → 마지막에 부른 것만 쓴다

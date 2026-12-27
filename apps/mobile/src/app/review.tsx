@@ -16,6 +16,7 @@ import { useInbox } from '@/lib/inbox';
 import { captureSourceLabel } from '@/lib/library';
 import { LANGUAGES, languageOf } from '@/lib/languages';
 import { useProfile } from '@/lib/profile';
+import { openScreen } from '@/lib/open-screen';
 import { errorText, type InboxCapture, type InboxState, inboxState, retryAnalysis, retryUseless } from '@/lib/review';
 import { relativeTime } from '@/lib/dates';
 import { useNow } from '@/lib/use-now';
@@ -210,7 +211,7 @@ function Item({ capture, now, onChanged }: { capture: InboxCapture; now: number;
     setRetrying(false);
   };
 
-  const open = () => router.push({ pathname: '/capture/[id]', params: { id: capture.id } });
+  const open = () => openScreen({ pathname: '/capture/[id]', params: { id: capture.id } });
 
   return (
     <Card
