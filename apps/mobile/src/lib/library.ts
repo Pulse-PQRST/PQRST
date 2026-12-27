@@ -2,8 +2,8 @@
 //   9-1 오른쪽 '내일·3일 후' = 뜻 카드 중 가장 빠른 다음 복습(cards.due)
 import { t } from '@/i18n';
 
-import { shownDue } from './due';
-import { genderLabel, type Grammar } from './lang';
+import { shownDue } from './dates';
+import { genderLabel, type Grammar } from './grammar';
 import { SenseExistsError } from './sense-save';
 import { supabase } from './supabase';
 import type { Tag } from './tags';
@@ -159,21 +159,6 @@ export function searchLibrary(list: LibraryExpression[], query: string): Library
 export function meaningsLine(senses: { meaning: string }[]): string {
   if (senses.length === 1) return senses[0].meaning;
   return senses.map((s, i) => `${i + 1}. ${s.meaning}`).join(' · ');
-}
-
-/** 다음 복습 날짜 → '오늘·내일·3일 후' */
-export function dueLabel(iso: string | null, now = new Date()): string | null {
-  if (!iso) return null;
-  const day = (d: Date) => new Date(d.getFullYear(), d.getMonth(), d.getDate()).getTime();
-  const diff = Math.round((day(new Date(iso)) - day(now)) / 86400000);
-  if (diff <= 0) return t.time.today;
-  if (diff === 1) return t.time.tomorrow;
-  return t.time.daysLater(diff);
-}
-
-export function shortDate(iso: string): string {
-  const d = new Date(iso);
-  return `${String(d.getMonth() + 1).padStart(2, '0')}/${String(d.getDate()).padStart(2, '0')}`;
 }
 
 // 품사·성 표기 (analyze가 영어 품사 코드를 줌)

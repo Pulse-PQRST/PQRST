@@ -13,7 +13,8 @@ import { AppState } from 'react-native';
 import { logEvent } from './events';
 import { DAYS_AHEAD, planNotifications } from './notify-plan';
 import { type NotificationSettings, useProfile } from './profile';
-import { fetchTodayStatus, localDate } from './quiz';
+import { fetchTodayStatus } from './quiz';
+import { localDate } from './dates';
 import { supabase } from './supabase';
 
 Notifications.setNotificationHandler({

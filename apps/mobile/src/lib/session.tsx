@@ -5,6 +5,7 @@ import { t } from '@/i18n';
 
 import { isNetworkError } from './connection';
 import { errorMessage } from './errors';
+import { linkEmail } from './link-email';
 import { canReuseAccount, sessionStatus } from './session-state';
 import { forgetRefreshFailure, supabase } from './supabase';
 
@@ -51,6 +52,17 @@ const SessionContext = createContext<{
   start: async () => null,
   signUp: async () => null,
 });
+
+/**
+ * 가입·시작에 쓸 계정. 저장 실패나 가입 실패(중복 ID 등) 뒤 다시 누르면 이미 만든 계정을 그대로 쓰고(빈 계정이 쌓이지 않게),
+ * 없으면 익명 계정을 만든다. other: 이번 가입과 상관없는 이메일 계정이 이미 로그인돼 있다 → 덮어쓰지 말고 그대로 들어간다
+ */
+async function accountToUse(createdId: string | null): Promise<{ session: Session; other: boolean } | { error: unknown }> {
+  const saved = (await supabase.auth.getSession()).data.session;
+  if (saved) return { session: saved, other: !canReuseAccount(saved.user, createdId) };
+  const { data, error } = await supabase.auth.signInAnonymously();
+  return error || !data.session ? { error } : { session: data.session, other: false };
+}
 
 /**
  * 저장된 세션이 있으면 그대로 들어간다.
@@ -122,16 +134,12 @@ export function SessionProvider({ children }: { children: ReactNode }) {
   const start = useCallback(async (afterCreate?: (userId: string) => Promise<string | null>) => {
     creating.current = true;
     try {
-      // 다시 누른 경우(저장 실패 뒤): 이미 만든 계정을 그대로 씀
-      let session = (await supabase.auth.getSession()).data.session;
-      if (session && !canReuseAccount(session.user, createdId.current)) {
+      const account = await accountToUse(createdId.current);
+      if ('error' in account) return errorMessage(account.error, t.errors.sessionFailed);
+      const { session } = account;
+      if (account.other) {
         setState({ status: 'ready', session });
         return null;
-      }
-      if (!session) {
-        const { data, error } = await supabase.auth.signInAnonymously();
-        if (error || !data.session) return errorMessage(error, t.errors.sessionFailed);
-        session = data.session;
       }
       const err = afterCreate ? await afterCreate(session.user.id) : null;
       if (err) return err;
@@ -151,30 +159,18 @@ export function SessionProvider({ children }: { children: ReactNode }) {
       // 끝날 때까지 세션을 넘기지 않음 — 익명 계정이 생기는 순간 화면이 바뀌어 가입 화면이 사라지지 않게
       creating.current = true;
       try {
-        // 저장 실패 뒤나 가입 실패 뒤(중복 ID 등) 다시 누르면 이미 만든 계정을 그대로 씀 — 빈 계정이 쌓이지 않게
-        let session = (await supabase.auth.getSession()).data.session;
-        if (session && !canReuseAccount(session.user, createdId.current)) {
+        const account = await accountToUse(createdId.current);
+        if ('error' in account) return { code: isNetworkError(account.error) ? 'network' : 'internal' };
+        let { session } = account;
+        if (account.other) {
           setState({ status: 'ready', session });
           return null;
         }
-        if (!session) {
-          const { data, error } = await supabase.auth.signInAnonymously();
-          if (error || !data.session) return { code: isNetworkError(error) ? 'network' : 'internal' };
-          session = data.session;
-        }
         // 가입은 끝났고 온보딩 저장만 실패했던 경우에는 다시 붙이지 않음
         if (session.user.email?.toLowerCase() !== email) {
-          const { error: err } = await supabase.functions.invoke('link-email', { body: { email, password } });
-          if (err) {
-            if (isNetworkError(err)) return { code: 'network' };
-            // 서버가 준 오류 코드 (FunctionsHttpError.context는 응답)
-            const body = await (err as { context?: Response }).context?.json?.().catch(() => null);
-            return { code: typeof body?.error === 'string' ? body.error : 'internal' };
-          }
-          // PW를 붙이면 서버가 익명 세션(refresh token)을 끊는다 → 방금 정한 ID·PW로 다시 로그인. 같은 user id
-          const signIn = await supabase.auth.signInWithPassword({ email, password });
-          if (signIn.error || !signIn.data.session) return { code: 'relogin' };
-          session = signIn.data.session;
+          const linked = await linkEmail(email, password);
+          if ('code' in linked) return linked;
+          session = linked.session;
           createdId.current = session.user.id;
         }
         const err = afterCreate ? await afterCreate(session.user.id) : null;

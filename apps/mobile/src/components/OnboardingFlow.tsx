@@ -6,42 +6,21 @@
 //   단계마다 본 것을 install_events에 남긴다 (계정 전 로그, lib/install-log.ts). 끝나면 onboarding_completed (lib/onboarding.ts)
 //   웹: 알림 단계는 알림 없음 안내. 웹·Android 공유 안내는 SaveGuide가 플랫폼별로
 import { type ReactNode, useEffect, useState } from 'react';
-import { Platform, Pressable, StyleSheet, View } from 'react-native';
-import { useSafeAreaInsets } from 'react-native-safe-area-context';
+import { Platform } from 'react-native';
 
-import { EmailPasswordForm } from '@/components/EmailLink';
-import { DailyCountSlider } from '@/components/NotificationSheets';
+import { EmailPasswordForm } from '@/components/EmailPasswordForm';
+import { FirstTop, Heading, TextLink } from '@/components/FirstScreen';
+import { type Answers, firstAnswers, orderedLangs, toResult } from '@/components/onboarding/answers';
+import { AutoSaveStep, LanguageStep, LevelStep, NotifyStep, TopicsStep } from '@/components/onboarding/steps';
 import { SaveGuide } from '@/components/SaveGuide';
-import {
-  Button,
-  Card,
-  Checkbox,
-  Chip,
-  ErrorText,
-  ListItem,
-  Logo,
-  Page,
-  Radio,
-  Sheet,
-  T,
-  Toggle,
-  TopBar,
-  useColors,
-} from '@/components/ui';
+import { Button, ErrorText, Page, Sheet, T, TopBar } from '@/components/ui';
 import { t } from '@/i18n';
 import { useBack } from '@/lib/back';
-import { TOPICS, type Topic } from '@/lib/decks';
 import { ALLOW_GUEST } from '@/lib/guest';
 import { logInstall } from '@/lib/install-log';
 import { requestPermission } from '@/lib/notifications';
-import { DAILY_MIN } from '@/lib/notify-plan';
 import { applyOnboarding, type OnboardingResult } from '@/lib/onboarding';
-import { LANGUAGES, LEVEL_UNKNOWN, LEVELS, languageOf, levelLabel } from '@/lib/profile';
 import { useSessionState } from '@/lib/session';
-
-const LEVEL_CHOICES = [...LEVELS, LEVEL_UNKNOWN];
-const levelOf = (code: string | undefined) => LEVEL_CHOICES.find((l) => l.code === code);
-const flagName = (lang: string) => `${languageOf(lang)?.flag ?? ''} ${languageOf(lang)?.label ?? lang}`;
 
 const STEPS = ['lang', 'level', 'topics', 'guide', 'autosave', 'notify', 'account'] as const;
 type StepName = (typeof STEPS)[number];
@@ -62,14 +41,8 @@ export function OnboardingFlow({
   onFinish: (r: OnboardingResult) => Promise<string | null>;
 }) {
   const [step, setStep] = useState(0);
-  const [langs, setLangs] = useState<string[]>(initialLangs);
-  const [levels, setLevels] = useState<Record<string, string>>({});
-  /** 기본 덱을 뺀 언어. 기본은 모두 추가 */
-  const [noDeck, setNoDeck] = useState<string[]>([]);
-  /** 언어별로 고른 주제. 토글을 껐다 켜거나 뒤로 갔다 와도 남는다 */
-  const [topics, setTopics] = useState<Record<string, Topic[]>>({});
-  const [autoSave, setAutoSave] = useState(true);
-  const [dailyCount, setDailyCount] = useState(DAILY_MIN);
+  const [answers, setAnswers] = useState(() => firstAnswers(initialLangs));
+  const set = (patch: Partial<Answers>) => setAnswers((a) => ({ ...a, ...patch }));
   const [saving, setSaving] = useState(false);
   const [error, setError] = useState<string | null>(null);
   /** 로그인 시트에 미리 넣을 이메일. null이면 닫힘 */
@@ -77,8 +50,7 @@ export function OnboardingFlow({
   /** 알림 단계에서 고른 것 — 회원가입 단계가 뒤에 있어서 기억해 둔다 */
   const [notify, setNotify] = useState(false);
 
-  // 고른 순서가 아니라 목록 순서 — 첫 언어가 지금 언어 (홈 우상단에서 바꿀 수 있음, 설정에서 순서 바꿈)
-  const ordered = LANGUAGES.map((l) => l.code).filter((c) => langs.includes(c));
+  const langs = orderedLangs(answers);
   const flow: readonly StepName[] = newAccount ? STEPS : STEPS.filter((x) => x !== 'account');
   const cur = flow[Math.min(step, flow.length - 1)];
   useEffect(() => {
@@ -94,19 +66,10 @@ export function OnboardingFlow({
     return true;
   });
 
-  const result = (allowed: boolean): OnboardingResult => ({
-    langs: ordered,
-    levels,
-    deckLangs: ordered.filter((x) => !noDeck.includes(x)),
-    topics,
-    autoSave,
-    notify: allowed,
-    dailyCount,
-  });
   const finish = async (allowed: boolean) => {
     setSaving(true);
     setError(null);
-    const err = await onFinish(result(allowed));
+    const err = await onFinish(toResult(answers, allowed));
     if (err) {
       setSaving(false);
       setError(t.onboarding.startFailed(err));
@@ -121,189 +84,115 @@ export function OnboardingFlow({
   };
 
   const top = step === 0 ? <FirstTop /> : <TopBar title={`${step + 1}/${flow.length}`} onBack={() => !saving && back()} />;
-  const toggleTopic = (lang: string, topic: Topic) =>
-    setTopics((m) => {
-      const x = m[lang] ?? [];
-      return { ...m, [lang]: x.includes(topic) ? x.filter((y) => y !== topic) : [...x, topic] };
-    });
+  const nextButton = (disabled = false) => <Button title={t.common.next} disabled={disabled} onPress={next} />;
+  const errorLine = error && <ErrorText>{error}</ErrorText>;
 
-  const notifyNext = newAccount ? t.common.next : t.onboarding.notify.start;
-  const pages: Record<StepName, { body: ReactNode; footer: ReactNode }> = {
-    lang: {
-      body: (
-        <>
-          <LanguageStep langs={langs} onChange={setLangs} />
-          {newAccount && <TextLink label={t.onboarding.account.loginLink} onPress={() => setLogin('')} />}
-        </>
-      ),
-      footer: <Button title={t.common.next} disabled={!langs.length} onPress={next} />,
-    },
-    level: {
-      body: (
-        <>
-          <Heading title={t.onboarding.level.title} sub={t.onboarding.level.sub} />
-          {ordered.map((lang) => {
-            const picked = levelOf(levels[lang]);
-            return (
-              <View key={lang} style={{ gap: 12 }}>
-                <T v="heading">{flagName(lang)}</T>
-                <View style={styles.chips} accessibilityRole="radiogroup">
-                  {LEVEL_CHOICES.map((l) => (
-                    <Chip
-                      key={l.code}
-                      label={l.label}
-                      selected={picked?.code === l.code}
-                      onPress={() => setLevels((m) => ({ ...m, [lang]: l.code }))}
-                    />
-                  ))}
-                </View>
-                {picked && <T v="sub">{picked.sub}</T>}
-              </View>
-            );
-          })}
-        </>
-      ),
-      footer: <Button title={t.common.next} disabled={ordered.some((lang) => !levels[lang])} onPress={next} />,
-    },
-    topics: {
-      body: (
-        <>
-          <Heading title={t.onboarding.topics.title} sub={t.onboarding.topics.sub} />
-          {ordered.map((lang) => {
-            const on = !noDeck.includes(lang);
-            const picked = topics[lang] ?? [];
-            return (
-              <View key={lang} style={{ gap: 12 }}>
-                <View style={styles.topicHead}>
-                  <T v="heading" style={{ flex: 1 }}>
-                    {/* '잘 모르겠어요'는 입문 덱으로 시작한다 */}
-                    {t.onboarding.topics.langLevel(flagName(lang), levelLabel(levels[lang] === LEVEL_UNKNOWN.code ? 'A1' : levels[lang]))}
-                  </T>
-                  <T v="sub">{t.onboarding.topics.deck}</T>
-                  <Toggle
-                    label={t.onboarding.topics.deckOf(languageOf(lang)?.label ?? '')}
-                    value={on}
-                    onChange={(v) => setNoDeck((x) => (v ? x.filter((y) => y !== lang) : [...x, lang]))}
+  const page = (): { body: ReactNode; footer: ReactNode } => {
+    switch (cur) {
+      case 'lang':
+        return {
+          body: (
+            <>
+              <LanguageStep langs={answers.langs} onChange={(x) => set({ langs: x })} />
+              {newAccount && <TextLink label={t.onboarding.account.loginLink} onPress={() => setLogin('')} />}
+            </>
+          ),
+          footer: nextButton(!langs.length),
+        };
+      case 'level':
+        return {
+          body: (
+            <LevelStep
+              langs={langs}
+              levels={answers.levels}
+              onPick={(lang, level) => setAnswers((a) => ({ ...a, levels: { ...a.levels, [lang]: level } }))}
+            />
+          ),
+          footer: nextButton(langs.some((lang) => !answers.levels[lang])),
+        };
+      case 'topics':
+        return { body: <TopicsStep langs={langs} answers={answers} onChange={setAnswers} />, footer: nextButton() };
+      // 저장하는 법을 자동 저장 고르기보다 먼저 보여 준다
+      case 'guide':
+        return {
+          body: (
+            <>
+              <Heading title={t.guide.title} />
+              <SaveGuide inOrder />
+            </>
+          ),
+          footer: nextButton(),
+        };
+      case 'autosave':
+        return { body: <AutoSaveStep on={answers.autoSave} onChange={(autoSave) => set({ autoSave })} />, footer: nextButton() };
+      case 'notify':
+        return IS_WEB
+          ? {
+              body: (
+                <>
+                  <Heading title={t.onboarding.notify.webTitle} />
+                  <T v="sub">{t.onboarding.notify.webSub}</T>
+                  {errorLine}
+                </>
+              ),
+              footer: (
+                <Button
+                  title={newAccount ? t.common.next : t.onboarding.notify.start}
+                  loading={saving}
+                  onPress={() => afterNotify(false)}
+                />
+              ),
+            }
+          : {
+              body: (
+                <>
+                  <NotifyStep dailyCount={answers.dailyCount} onDailyCount={(dailyCount) => set({ dailyCount })} />
+                  {errorLine}
+                </>
+              ),
+              footer: (
+                <>
+                  <Button
+                    title={t.onboarding.notify.allow}
+                    loading={saving}
+                    onPress={async () => afterNotify(await requestPermission().catch(() => false))}
                   />
-                </View>
-                {on && (
-                  <>
-                    <View style={styles.chips}>
-                      {TOPICS.map((topic) => (
-                        <Chip
-                          key={topic}
-                          label={t.tags.names[topic]}
-                          selected={picked.includes(topic)}
-                          onPress={() => toggleTopic(lang, topic)}
-                        />
-                      ))}
-                    </View>
-                    <T v="sub">{picked.length ? t.onboarding.topics.picked : t.onboarding.topics.none}</T>
-                  </>
-                )}
-              </View>
-            );
-          })}
-        </>
-      ),
-      footer: <Button title={t.common.next} onPress={next} />,
-    },
-    // 저장하는 법을 자동 저장 고르기보다 먼저 보여 준다
-    guide: {
-      body: (
-        <>
-          <Heading title={t.guide.title} />
-          <SaveGuide inOrder />
-        </>
-      ),
-      footer: <Button title={t.common.next} onPress={next} />,
-    },
-    autosave: {
-      body: (
-        <>
-          <Heading title={t.onboarding.autosave.title} />
-          <Choice
-            selected={autoSave}
-            title={t.onboarding.autosave.autoTitle}
-            sub={t.onboarding.autosave.autoSub}
-            onPress={() => setAutoSave(true)}
-          />
-          <Choice
-            selected={!autoSave}
-            title={t.onboarding.autosave.manualTitle}
-            sub={t.onboarding.autosave.manualSub}
-            onPress={() => setAutoSave(false)}
-          />
-          <T v="sub">{t.onboarding.autosave.changeLater}</T>
-        </>
-      ),
-      footer: <Button title={t.common.next} onPress={next} />,
-    },
-    notify: IS_WEB
-      ? {
+                  <Button title={t.onboarding.notify.skip} kind="ghost" disabled={saving} onPress={() => afterNotify(false)} />
+                </>
+              ),
+            };
+      case 'account':
+        return {
           body: (
             <>
-              <Heading title={t.onboarding.notify.webTitle} />
-              <T v="sub">{t.onboarding.notify.webSub}</T>
-              {error && <ErrorText>{error}</ErrorText>}
-            </>
-          ),
-          footer: <Button title={notifyNext} loading={saving} onPress={() => afterNotify(false)} />,
-        }
-      : {
-          body: (
-            <>
-              <Heading title={t.onboarding.notify.title} sub={t.onboarding.notify.sub} />
-              <View>
-                <T v="item">{t.onboarding.notify.dailyCount}</T>
-                <DailyCountSlider value={dailyCount} onCommit={setDailyCount} />
-              </View>
-              <NotificationPreview />
-              <T v="caption">{t.onboarding.notify.quietHours}</T>
-              {error && <ErrorText>{error}</ErrorText>}
-            </>
-          ),
-          footer: (
-            <>
-              <Button
-                title={t.onboarding.notify.allow}
-                loading={saving}
-                onPress={async () => afterNotify(await requestPermission().catch(() => false))}
+              <Heading title={t.onboarding.account.title} sub={t.onboarding.account.sub} />
+              <EmailPasswordForm
+                mode="signup"
+                afterCreate={async (userId) => {
+                  const err = await applyOnboarding(userId, toResult(answers, notify));
+                  if (!err) await onSignedUp?.();
+                  return err;
+                }}
+                onBusy={setSaving}
+                onDone={() => {}}
+                onLogin={setLogin}
               />
-              <Button title={t.onboarding.notify.skip} kind="ghost" disabled={saving} onPress={() => afterNotify(false)} />
+              {errorLine}
             </>
           ),
-        },
-    account: {
-      body: (
-        <>
-          <Heading title={t.onboarding.account.title} sub={t.onboarding.account.sub} />
-          <EmailPasswordForm
-            mode="signup"
-            afterCreate={async (userId) => {
-              const err = await applyOnboarding(userId, result(notify));
-              if (!err) await onSignedUp?.();
-              return err;
-            }}
-            onBusy={setSaving}
-            onDone={() => {}}
-            onLogin={setLogin}
-          />
-          {error && <ErrorText>{error}</ErrorText>}
-        </>
-      ),
-      footer: ALLOW_GUEST ? (
-        <Button title={t.onboarding.account.skip} kind="ghost" disabled={saving} onPress={() => finish(notify)} />
-      ) : undefined,
-    },
+          footer: ALLOW_GUEST ? (
+            <Button title={t.onboarding.account.skip} kind="ghost" disabled={saving} onPress={() => finish(notify)} />
+          ) : undefined,
+        };
+    }
   };
-  const page = pages[cur];
+  const { body, footer } = page();
 
   return (
     <>
       {/* key: 단계마다 스크롤을 맨 위에서 시작 */}
-      <Page key={cur} top={top} footer={page.footer} contentStyle={{ gap: 24 }}>
-        {page.body}
+      <Page key={cur} top={top} footer={footer} contentStyle={{ gap: 24 }}>
+        {body}
       </Page>
       {newAccount && (
         <Sheet visible={login !== null} onClose={() => setLogin(null)} title={t.onboarding.account.loginTitle}>
@@ -327,102 +216,3 @@ export function OnboardingStart() {
   }, []);
   return <OnboardingFlow newAccount onFinish={(r) => start((userId) => applyOnboarding(userId, r))} />;
 }
-
-/** 학습 언어 선택 본문 — 온보딩 첫 단계 */
-export function LanguageStep({ langs, onChange }: { langs: string[]; onChange: (langs: string[]) => void }) {
-  const toggle = (code: string) => onChange(langs.includes(code) ? langs.filter((x) => x !== code) : [...langs, code]);
-  return (
-    <>
-      <Heading title={t.onboarding.lang.title} sub={t.onboarding.lang.sub} />
-      <View>
-        {LANGUAGES.map((l) => (
-          <ListItem
-            key={l.code}
-            title={`${l.flag}  ${l.label}`}
-            sub={l.native}
-            selected={langs.includes(l.code)}
-            onPress={() => toggle(l.code)}
-            right={<Checkbox checked={langs.includes(l.code)} />}
-          />
-        ))}
-      </View>
-    </>
-  );
-}
-
-export function TextLink({ label, onPress }: { label: string; onPress: () => void }) {
-  return (
-    <Pressable onPress={onPress} accessibilityRole="button" hitSlop={8} style={{ alignSelf: 'center' }}>
-      <T v="sub" style={{ textDecorationLine: 'underline' }}>
-        {label}
-      </T>
-    </Pressable>
-  );
-}
-
-export function FirstTop() {
-  const insets = useSafeAreaInsets();
-  return (
-    <View style={{ paddingTop: insets.top + 16, paddingHorizontal: 20 }}>
-      <Logo />
-    </View>
-  );
-}
-
-export function Heading({ title, sub }: { title: string; sub?: string }) {
-  const c = useColors();
-  return (
-    <View style={{ gap: 8 }}>
-      <T v="display">{title}</T>
-      {sub ? (
-        <T v="text" style={{ color: c.sub }}>
-          {sub}
-        </T>
-      ) : null}
-    </View>
-  );
-}
-
-function Choice({ selected, title, sub, onPress }: { selected: boolean; title: string; sub: string; onPress: () => void }) {
-  return (
-    <Card tone={selected ? 'strong' : 'outline'} onPress={onPress} style={{ flexDirection: 'row', gap: 12, padding: 20 }}>
-      <Radio selected={selected} />
-      <View style={{ flex: 1, gap: 4 }}>
-        <T v="heading" style={{ fontSize: 16 }}>
-          {title}
-        </T>
-        <T v="sub">{sub}</T>
-      </View>
-    </Card>
-  );
-}
-
-/** 알림 예시 (F8 8-1 모양 그대로) */
-function NotificationPreview() {
-  const c = useColors();
-  return (
-    <View style={[styles.preview, { backgroundColor: c.fill }]}>
-      <View style={[styles.previewCard, { backgroundColor: c.bg, borderColor: c.line }]}>
-        <View style={[styles.appIcon, { backgroundColor: c.inverse }]} />
-        <View style={{ flex: 1, gap: 2 }}>
-          <T v="text" style={{ fontWeight: '700' }}>
-            {t.notify.expressionTitle('papel')}
-          </T>
-          <T v="sub">{t.notify.expressionBody}</T>
-        </View>
-        <T v="tiny">{t.onboarding.preview.time}</T>
-      </View>
-      <T v="tiny" style={{ textAlign: 'center' }}>
-        {t.onboarding.preview.caption}
-      </T>
-    </View>
-  );
-}
-
-const styles = StyleSheet.create({
-  chips: { flexDirection: 'row', flexWrap: 'wrap', gap: 8 },
-  topicHead: { flexDirection: 'row', alignItems: 'center', gap: 8 },
-  preview: { borderRadius: 12, padding: 16, gap: 8 },
-  previewCard: { borderWidth: 1, borderRadius: 18, padding: 15, flexDirection: 'row', gap: 10, alignItems: 'flex-start' },
-  appIcon: { width: 32, height: 32, borderRadius: 8 },
-});

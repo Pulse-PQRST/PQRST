@@ -29,7 +29,7 @@ export const lang = {
     expression: '표현',
   } as Record<string, string>,
 
-  /** 문법 (lang.ts) */
+  /** 문법 (lib/grammar.ts) */
   gender: { m: '남성', f: '여성', n: '중성' } as Record<string, string>,
   genderShort: { m: '남', f: '여', n: '중' } as Record<string, string>,
   verbClass: { godan: '5단', ichidan: '1단', irregular: '불규칙' } as Record<string, string>,

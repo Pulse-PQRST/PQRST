@@ -1,0 +1,65 @@
+// 설정 → 계정 — 이메일 연결(익명 계정) 또는 로그아웃(이메일 계정), 맨 아래에 계정 삭제(확인 창 한 번)
+import { useState } from 'react';
+
+import { EmailPasswordForm } from '@/components/EmailPasswordForm';
+import { Button, ErrorText, Sheet, T } from '@/components/ui';
+import { t } from '@/i18n';
+import { deleteAccount, logout } from '@/lib/account';
+import { ask, tell } from '@/lib/ask';
+import { logEvent } from '@/lib/events';
+import { useSession } from '@/lib/session';
+
+import { useOnOpen } from './use-on-open';
+
+export function AccountSheet({ visible, onClose, title }: { visible: boolean; onClose: () => void; title: string }) {
+  const { user } = useSession();
+  const [linking, setLinking] = useState(false);
+  const [removing, setRemoving] = useState(false);
+  const [removeError, setRemoveError] = useState(false);
+  useOnOpen(visible, () => setRemoveError(false));
+
+  const signOut = async () => {
+    if (await ask(t.settings.account.logoutTitle, t.settings.account.logoutBody, t.settings.account.logout)) await logout();
+  };
+
+  const removeAccount = async () => {
+    if (removing) return;
+    const ok = await ask(t.settings.account.removeTitle, t.settings.account.removeBody, t.common.delete, { destructive: true });
+    if (!ok) return;
+    setRemoving(true);
+    setRemoveError(false);
+    // 성공하면 세션이 사라져 루트가 첫 화면(온보딩)으로 바꾼다
+    if (await deleteAccount()) return;
+    setRemoving(false);
+    setRemoveError(true);
+  };
+
+  return (
+    <Sheet visible={visible} onClose={() => !removing && onClose()} title={title}>
+      {user.is_anonymous ? (
+        <>
+          <T v="text">{t.settings.account.anonymousInfo}</T>
+          <EmailPasswordForm
+            mode="link"
+            onBusy={setLinking}
+            onDone={(email) => {
+              logEvent('setting_changed', { key: 'email_linked', from: null, to: 'linked' });
+              onClose();
+              tell(t.settings.account.linkedTitle, t.settings.account.linkedBody(email), t.common.confirm);
+            }}
+          />
+        </>
+      ) : (
+        <>
+          <T v="text">{t.settings.account.backedUp(user.email ?? '')}</T>
+          <T v="caption">{t.settings.account.restoreHint}</T>
+          <Button title={t.settings.account.logout} kind="secondary" disabled={removing} onPress={signOut} />
+          <Button title={t.common.close} kind="ghost" disabled={removing} onPress={onClose} />
+        </>
+      )}
+      <T v="caption">{t.settings.account.userId(user.id.slice(0, 8))}</T>
+      {removeError && <ErrorText>{t.settings.account.removeFailed}</ErrorText>}
+      <Button title={t.settings.account.remove} kind="danger" loading={removing} disabled={linking} onPress={removeAccount} />
+    </Sheet>
+  );
+}

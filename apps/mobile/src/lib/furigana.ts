@@ -5,7 +5,7 @@ import { useEffect, useState } from 'react';
 
 import { type FuriganaPart, hasOtherKanji } from './cloze';
 import type { QuizItem } from './quiz';
-import { findExpression } from './sentences';
+import { findExpression } from './text-match';
 
 const KEY = 'quiz.furigana';
 /** 문제마다 화면을 새로 그려도 깜빡이지 않게 앱을 켠 동안 기억 */

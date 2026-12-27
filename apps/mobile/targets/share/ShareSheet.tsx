@@ -10,13 +10,8 @@ import { close, getSharedData, openHostApp, type SharedData } from 'expo-targets
 import { useEffect, useRef, useState } from 'react';
 import { ActivityIndicator, Keyboard, Pressable, ScrollView, StyleSheet, Text, TextInput, useColorScheme, View } from 'react-native';
 
-import {
-  captureErrorMessage,
-  newClientId,
-  sendCaptureImage,
-  sendCaptureText,
-  type CaptureResult,
-} from '../../src/lib/capture-client';
+import { captureErrorMessage, sendCaptureImage, sendCaptureText, type CaptureResult } from '../../src/lib/capture-client';
+import { newClientId } from '../../src/lib/id';
 
 import { type Colors, DARK, LIGHT } from '../../src/components/palette';
 import { t } from '../../src/i18n';

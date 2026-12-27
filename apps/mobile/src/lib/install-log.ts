@@ -4,7 +4,7 @@
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import { Platform } from 'react-native';
 
-import { newClientId } from './capture-client';
+import { newClientId } from './id';
 import { supabase } from './supabase';
 
 const ID_KEY = 'install.id';

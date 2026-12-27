@@ -16,15 +16,15 @@ import {
   posLabel,
   requestSenseItems,
   restoreSense,
-  shortDate,
   sourceLabel,
   updateSense,
 } from '@/lib/library';
+import { shortDate } from '@/lib/dates';
 import { ask } from '@/lib/ask';
 import { useClose, useScreenBack } from '@/lib/back';
 import { errorMessage } from '@/lib/errors';
 import { logEvent } from '@/lib/events';
-import { genderLabel } from '@/lib/lang';
+import { genderLabel } from '@/lib/grammar';
 import { editedSense, type SenseEdit, sensePatch } from '@/lib/sense-edit';
 import { saveSenses } from '@/lib/sense-save';
 import { useReconnected } from '@/lib/use-connection';

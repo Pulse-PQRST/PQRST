@@ -5,17 +5,10 @@ import { type ComponentRef, useCallback, useMemo, useRef, useState } from 'react
 import { Modal, Pressable, RefreshControl, ScrollView, StyleSheet, View } from 'react-native';
 
 import { Button, Chip, EmptyState, ErrorText, Icon, Input, ListItem, LoadingBlock, T, TopBar, useColors } from '@/components/ui';
-import {
-  dueLabel,
-  fetchLibrary,
-  type LibraryExpression,
-  meaningsLine,
-  searchLibrary,
-  type SortKey,
-  SORTS,
-  sortLibrary,
-} from '@/lib/library';
-import { languageOf, learningLangs, useProfile } from '@/lib/profile';
+import { fetchLibrary, type LibraryExpression, meaningsLine, searchLibrary, type SortKey, SORTS, sortLibrary } from '@/lib/library';
+import { dueLabel } from '@/lib/dates';
+import { useProfile } from '@/lib/profile';
+import { languageOf, learningLangs } from '@/lib/languages';
 import { errorMessage } from '@/lib/errors';
 import { type Tag, tagLabel } from '@/lib/tags';
 import { useReconnected } from '@/lib/use-connection';

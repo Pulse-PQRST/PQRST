@@ -9,7 +9,8 @@ import { Button, Chip, ErrorText, LoadingBlock, Page, T, TopBar, useToast } from
 import { t } from '@/i18n';
 import { addDeck, DECK_SIZE, fetchTopicDecks, type Topic, type TopicDeck, TOPICS } from '@/lib/decks';
 import { errorMessage } from '@/lib/errors';
-import { languageOf, LEVELS, useProfile } from '@/lib/profile';
+import { useProfile } from '@/lib/profile';
+import { languageOf, LEVELS } from '@/lib/languages';
 import { useReconnected } from '@/lib/use-connection';
 
 export default function Decks() {

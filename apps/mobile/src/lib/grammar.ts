@@ -1,4 +1,4 @@
-// 뜻 단위 언어 정보 — senses.grammar · reading · tip
+// 뜻의 문법 정보(senses.grammar)를 글자로 — 성, 복수, 활용, 관사
 //   성 표기는 grammar.gender만 읽는다 (관사 글자로 추측하지 않음 — das처럼 틀림)
 import { t } from '@/i18n';
 

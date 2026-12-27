@@ -1,0 +1,206 @@
+// 온보딩 단계마다의 본문. 순서와 버튼은 OnboardingFlow
+import { StyleSheet, View } from 'react-native';
+
+import { Heading } from '@/components/FirstScreen';
+import { DailyCountSlider } from '@/components/NotificationSheets';
+import { Card, Checkbox, Chip, ListItem, Radio, T, Toggle, useColors } from '@/components/ui';
+import { t } from '@/i18n';
+import { TOPICS, type Topic } from '@/lib/decks';
+import { LANGUAGES, LEVEL_UNKNOWN, languageOf, levelLabel, LEVELS } from '@/lib/languages';
+
+import type { Answers } from './answers';
+
+const LEVEL_CHOICES = [...LEVELS, LEVEL_UNKNOWN];
+const flagName = (lang: string) => `${languageOf(lang)?.flag ?? ''} ${languageOf(lang)?.label ?? lang}`;
+
+export function LanguageStep({ langs, onChange }: { langs: string[]; onChange: (langs: string[]) => void }) {
+  const toggle = (code: string) => onChange(langs.includes(code) ? langs.filter((x) => x !== code) : [...langs, code]);
+  return (
+    <>
+      <Heading title={t.onboarding.lang.title} sub={t.onboarding.lang.sub} />
+      <View>
+        {LANGUAGES.map((l) => (
+          <ListItem
+            key={l.code}
+            title={`${l.flag}  ${l.label}`}
+            sub={l.native}
+            selected={langs.includes(l.code)}
+            onPress={() => toggle(l.code)}
+            right={<Checkbox checked={langs.includes(l.code)} />}
+          />
+        ))}
+      </View>
+    </>
+  );
+}
+
+export function LevelStep({
+  langs,
+  levels,
+  onPick,
+}: {
+  langs: string[];
+  levels: Record<string, string>;
+  onPick: (lang: string, level: string) => void;
+}) {
+  return (
+    <>
+      <Heading title={t.onboarding.level.title} sub={t.onboarding.level.sub} />
+      {langs.map((lang) => {
+        const picked = LEVEL_CHOICES.find((l) => l.code === levels[lang]);
+        return (
+          <View key={lang} style={{ gap: 12 }}>
+            <T v="heading">{flagName(lang)}</T>
+            <View style={styles.chips} accessibilityRole="radiogroup">
+              {LEVEL_CHOICES.map((l) => (
+                <Chip
+                  key={l.code}
+                  label={l.label}
+                  selected={picked?.code === l.code}
+                  onPress={() => onPick(lang, l.code)}
+                />
+              ))}
+            </View>
+            {picked && <T v="sub">{picked.sub}</T>}
+          </View>
+        );
+      })}
+    </>
+  );
+}
+
+/** 언어마다 기본 덱을 받을지와 주제 */
+export function TopicsStep({
+  langs,
+  answers,
+  onChange,
+}: {
+  langs: string[];
+  answers: Pick<Answers, 'levels' | 'noDeck' | 'topics'>;
+  onChange: (f: (a: Answers) => Answers) => void;
+}) {
+  const toggle = (lang: string, topic: Topic) =>
+    onChange((a) => {
+      const x = a.topics[lang] ?? [];
+      return { ...a, topics: { ...a.topics, [lang]: x.includes(topic) ? x.filter((y) => y !== topic) : [...x, topic] } };
+    });
+  return (
+    <>
+      <Heading title={t.onboarding.topics.title} sub={t.onboarding.topics.sub} />
+      {langs.map((lang) => {
+        const on = !answers.noDeck.includes(lang);
+        const picked = answers.topics[lang] ?? [];
+        return (
+          <View key={lang} style={{ gap: 12 }}>
+            <View style={styles.topicHead}>
+              <T v="heading" style={{ flex: 1 }}>
+                {/* '잘 모르겠어요'는 입문 덱으로 시작한다 */}
+                {t.onboarding.topics.langLevel(flagName(lang), levelLabel(answers.levels[lang] === LEVEL_UNKNOWN.code ? 'A1' : answers.levels[lang]))}
+              </T>
+              <T v="sub">{t.onboarding.topics.deck}</T>
+              <Toggle
+                label={t.onboarding.topics.deckOf(languageOf(lang)?.label ?? '')}
+                value={on}
+                onChange={(v) => onChange((a) => ({ ...a, noDeck: v ? a.noDeck.filter((x) => x !== lang) : [...a.noDeck, lang] }))}
+              />
+            </View>
+            {on && (
+              <>
+                <View style={styles.chips}>
+                  {TOPICS.map((topic) => (
+                    <Chip
+                      key={topic}
+                      label={t.tags.names[topic]}
+                      selected={picked.includes(topic)}
+                      onPress={() => toggle(lang, topic)}
+                    />
+                  ))}
+                </View>
+                <T v="sub">{picked.length ? t.onboarding.topics.picked : t.onboarding.topics.none}</T>
+              </>
+            )}
+          </View>
+        );
+      })}
+    </>
+  );
+}
+
+export function AutoSaveStep({ on, onChange }: { on: boolean; onChange: (on: boolean) => void }) {
+  return (
+    <>
+      <Heading title={t.onboarding.autosave.title} />
+      <Choice
+        selected={on}
+        title={t.onboarding.autosave.autoTitle}
+        sub={t.onboarding.autosave.autoSub}
+        onPress={() => onChange(true)}
+      />
+      <Choice
+        selected={!on}
+        title={t.onboarding.autosave.manualTitle}
+        sub={t.onboarding.autosave.manualSub}
+        onPress={() => onChange(false)}
+      />
+      <T v="sub">{t.onboarding.autosave.changeLater}</T>
+    </>
+  );
+}
+
+export function NotifyStep({ dailyCount, onDailyCount }: { dailyCount: number; onDailyCount: (n: number) => void }) {
+  return (
+    <>
+      <Heading title={t.onboarding.notify.title} sub={t.onboarding.notify.sub} />
+      <View>
+        <T v="item">{t.onboarding.notify.dailyCount}</T>
+        <DailyCountSlider value={dailyCount} onCommit={onDailyCount} />
+      </View>
+      <NotificationPreview />
+      <T v="caption">{t.onboarding.notify.quietHours}</T>
+    </>
+  );
+}
+
+function Choice({ selected, title, sub, onPress }: { selected: boolean; title: string; sub: string; onPress: () => void }) {
+  return (
+    <Card tone={selected ? 'strong' : 'outline'} onPress={onPress} style={{ flexDirection: 'row', gap: 12, padding: 20 }}>
+      <Radio selected={selected} />
+      <View style={{ flex: 1, gap: 4 }}>
+        <T v="heading" style={{ fontSize: 16 }}>
+          {title}
+        </T>
+        <T v="sub">{sub}</T>
+      </View>
+    </Card>
+  );
+}
+
+/** 알림 예시 (F8 8-1 모양 그대로) */
+function NotificationPreview() {
+  const c = useColors();
+  return (
+    <View style={[styles.preview, { backgroundColor: c.fill }]}>
+      <View style={[styles.previewCard, { backgroundColor: c.bg, borderColor: c.line }]}>
+        <View style={[styles.appIcon, { backgroundColor: c.inverse }]} />
+        <View style={{ flex: 1, gap: 2 }}>
+          <T v="text" style={{ fontWeight: '700' }}>
+            {t.notify.expressionTitle('papel')}
+          </T>
+          <T v="sub">{t.notify.expressionBody}</T>
+        </View>
+        <T v="tiny">{t.onboarding.preview.time}</T>
+      </View>
+      <T v="tiny" style={{ textAlign: 'center' }}>
+        {t.onboarding.preview.caption}
+      </T>
+    </View>
+  );
+}
+
+const styles = StyleSheet.create({
+  chips: { flexDirection: 'row', flexWrap: 'wrap', gap: 8 },
+  topicHead: { flexDirection: 'row', alignItems: 'center', gap: 8 },
+  preview: { borderRadius: 12, padding: 16, gap: 8 },
+  previewCard: { borderWidth: 1, borderRadius: 18, padding: 15, flexDirection: 'row', gap: 10, alignItems: 'flex-start' },
+  appIcon: { width: 32, height: 32, borderRadius: 8 },
+});

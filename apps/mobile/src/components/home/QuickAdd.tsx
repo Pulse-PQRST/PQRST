@@ -6,7 +6,8 @@ import { ActivityIndicator, Pressable, StyleSheet, View } from 'react-native';
 import { ErrorText, Icon, IconButton, Input, T, useColors } from '@/components/ui';
 import { t } from '@/i18n';
 import { appAuth } from '@/lib/app-auth';
-import { captureErrorMessage, newClientId, sendCaptureImage, sendCaptureText } from '@/lib/capture-client';
+import { captureErrorMessage, sendCaptureImage, sendCaptureText } from '@/lib/capture-client';
+import { newClientId } from '@/lib/id';
 import { charCount, TEXT_MAX_CHARS } from '@/lib/text-limit';
 
 /** 앱 안에서 추가 (source=in_app_*) — 공유 확장과 같은 /capture API */

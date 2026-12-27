@@ -1,7 +1,7 @@
 import { strictEqual } from 'node:assert';
 import { test } from 'node:test';
 
-import { shownDue } from './due.ts';
+import { shownDue } from './dates.ts';
 
 test('a card reviewed today comes back tomorrow at the earliest', () => {
   const now = new Date(2026, 11, 27, 15);

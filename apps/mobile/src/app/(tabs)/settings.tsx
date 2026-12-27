@@ -11,34 +11,24 @@ import { useFocusEffect } from 'expo-router';
 import { type ReactNode, useCallback, useEffect, useRef, useState } from 'react';
 import { AppState, Linking, Platform, Pressable, ScrollView, StyleSheet, View } from 'react-native';
 
-import { DragList } from '@/components/DragList';
-import { EmailPasswordForm } from '@/components/EmailLink';
 import { FeedbackSheet } from '@/components/FeedbackSheet';
 import { DailyCountSlider, QuietSheet } from '@/components/NotificationSheets';
+import { AccountSheet } from '@/components/settings/AccountSheet';
+import { ConnectedAppsSheet } from '@/components/settings/ConnectedAppsSheet';
+import { LanguagesSheet } from '@/components/settings/LanguagesSheet';
+import { LevelSheet } from '@/components/settings/LevelSheet';
 import { QuizSizeSlider } from '@/components/StepSlider';
 import { TagManager } from '@/components/Tags';
-import { Button, Checkbox, Chip, ErrorText, Icon, ListItem, Radio, Sheet, T, Toggle, TopBar, useColors, useToast } from '@/components/ui';
+import { Button, Icon, ListItem, Radio, Sheet, T, Toggle, TopBar, useColors, useToast } from '@/components/ui';
 import { t } from '@/i18n';
-import { deleteAccount, logout } from '@/lib/account';
-import { ask, tell } from '@/lib/ask';
-import { type ConnectedApp, disconnectApp, fetchConnectedApps } from '@/lib/connected-apps';
-import { isNetworkError } from '@/lib/connection';
-import { logEvent, logSettingChanged } from '@/lib/events';
+import { ask } from '@/lib/ask';
+import { type ConnectedApp, fetchConnectedApps } from '@/lib/connected-apps';
+import { logSettingChanged } from '@/lib/events';
+import { languageOf, learningLangs, levelLabel } from '@/lib/languages';
 import { PRIVACY_URL } from '@/lib/legal';
-import { shortDate } from '@/lib/library';
 import { requestPermission } from '@/lib/notifications';
 import { useSaveSetting } from '@/lib/prefs';
-import {
-  LANGUAGES,
-  LEVEL_UNKNOWN,
-  LEVELS,
-  languageOf,
-  learningLangs,
-  levelLabel,
-  type NotificationSettings,
-  type UserLanguage,
-  useProfile,
-} from '@/lib/profile';
+import { learningRows, type NotificationSettings, type UserLanguage, useProfile } from '@/lib/profile';
 import { useSession } from '@/lib/session';
 
 type SheetKind = 'account' | 'apps' | 'langs' | 'level' | 'quiet' | 'appLang' | 'feedback' | 'tags' | null;
@@ -55,38 +45,31 @@ function levelText(l: UserLanguage): string {
 export default function Settings() {
   const c = useColors();
   const session = useSession();
-  const { profile, languages, update, saveLanguages, setLevel } = useProfile();
+  const { profile, languages, update } = useProfile();
   const saveSetting = useSaveSetting();
   const [sheet, showSheet] = useState<SheetKind>(null);
   /** 저장하지 못한 이유. 시트가 열려 있으면 그 안에, 아니면 토스트로 */
   const [error, setError] = useState<string | null>(null);
-  const inSheet = useRef(false);
+  const sheetOpen = useRef(false);
   useEffect(() => {
-    inSheet.current = sheet !== null;
+    sheetOpen.current = sheet !== null;
   }, [sheet]);
   const toast = useToast();
   const setSheet = (next: SheetKind) => {
     setError(null);
     showSheet(next);
   };
+  /** 기다리는 사이 다른 시트를 열었으면 그대로 둔다 */
+  const closeIf = (kind: SheetKind) => showSheet((cur) => (cur === kind ? null : cur));
   /** 오류를 보이고, 저장됐는지 돌려준다 */
   const report = (err: string | null) => {
-    if (err && !inSheet.current) toast.show(err, 'error');
+    if (err && !sheetOpen.current) toast.show(err, 'error');
     else setError(err);
     return !err;
   };
-  const sheetError = error && <ErrorText>{error}</ErrorText>;
-  const [removing, setRemoving] = useState(false);
-  const [linking, setLinking] = useState(false);
-  const [removeError, setRemoveError] = useState(false);
   const [apps, setApps] = useState<ConnectedApp[]>([]);
-  const [disconnecting, setDisconnecting] = useState<string | null>(null);
-  const [appsError, setAppsError] = useState<string | null>(null);
-  const [levelLang, setLevelLang] = useState<string | null>(profile.target_lang);
   const ns = profile.notification_settings;
   const langs = learningLangs(languages, profile.target_lang);
-  const unpicked = LANGUAGES.filter((l) => !langs.includes(l.code));
-  const selectedLangs = langs.map((code) => languages.find((l) => l.lang === code) ?? { lang: code, level: 'A1', level_auto: false, level_changed_at: null, position: 0 });
 
   // 기기(iOS) 알림 권한 — 설정 앱에서 바꾸고 돌아올 수 있어 앞으로 올 때마다 다시 봄. null = 아직 모름·웹
   const [osNotify, setOsNotify] = useState<boolean | null>(null);
@@ -128,74 +111,10 @@ export default function Settings() {
     saveNs({ enabled: on });
   };
 
-  const setLangs = async (next: string[]) => {
-    if (!next.length) return false; // 1개 이상
-    const ok = report(await saveLanguages(next.map((lang) => ({ lang }))));
-    if (ok) logSettingChanged('learning_langs', langs, next);
-    return ok;
-  };
-
-  /** 빼면 그 언어의 난이도 설정이 지워진다 → 확인 */
-  const removeLang = async (code: string) => {
-    const s = t.settings.learning;
-    const ok = await ask(s.removeLangTitle(languageOf(code)?.label ?? code), s.removeLangBody, s.removeLang, { destructive: true });
-    if (ok) setLangs(langs.filter((x) => x !== code));
-  };
-
-  const pickLevel = async (lang: string, code: string) => {
-    const unknown = code === LEVEL_UNKNOWN.code;
-    const before = languages.find((l) => l.lang === lang);
-    const level = unknown ? (before?.level ?? 'A1') : code;
-    const err = await setLevel(lang, level, unknown);
-    report(err);
-    if (!err && before && (before.level !== level || before.level_auto !== unknown)) {
-      logEvent('level_changed', { lang, from: before.level, to: level, reason: 'manual', auto: unknown });
-    }
-  };
-
   const accountTitle = session.user.is_anonymous ? t.settings.account.emailLink : t.settings.account.profile;
-  const openAccount = () => {
-    setRemoveError(false);
-    setSheet('account');
-  };
-
-  const signOut = async () => {
-    if (await ask(t.settings.account.logoutTitle, t.settings.account.logoutBody, t.settings.account.logout)) await logout();
-  };
-
-  const disconnect = async (app: ConnectedApp) => {
-    const s = t.settings.apps;
-    if (disconnecting || !(await ask(s.disconnectTitle(app.name), s.disconnectBody, s.disconnect, { destructive: true }))) return;
-    setDisconnecting(app.id);
-    setAppsError(null);
-    try {
-      await disconnectApp(app.id);
-      setApps((list) => list.filter((x) => x.id !== app.id));
-      // 기다리는 사이 다른 시트를 열었으면 그대로 둔다
-      if (apps.length === 1) showSheet((s) => (s === 'apps' ? null : s));
-    } catch (e) {
-      setAppsError(isNetworkError(e) ? t.errors.network : s.disconnectFailed);
-    } finally {
-      setDisconnecting(null);
-    }
-  };
-
-  const removeAccount = async () => {
-    if (removing) return;
-    const ok = await ask(t.settings.account.removeTitle, t.settings.account.removeBody, t.common.delete, { destructive: true });
-    if (!ok) return;
-    setRemoving(true);
-    setRemoveError(false);
-    // 성공하면 세션이 사라져 루트가 첫 화면(온보딩)으로 바꾼다
-    if (await deleteAccount()) return;
-    setRemoving(false);
-    setRemoveError(true);
-  };
-
   // '복습 알림' 아래 — 지금 상태: 꺼짐 / 기기 알림 꺼짐 / 하루 최대 N번
   const osOff = ns.enabled && osNotify === false;
   const notifySub = !ns.enabled ? t.settings.notifications.off : osOff ? OS_OFF : t.settings.notifications.dailyMax(ns.daily_count);
-  const curLevel = selectedLangs.find((l) => l.lang === levelLang) ?? selectedLangs[0];
 
   return (
     <View style={{ flex: 1, backgroundColor: c.bg }}>
@@ -210,17 +129,14 @@ export default function Settings() {
                 ? t.settings.account.notLinked
                 : t.settings.account.backingUp(session.user.email ?? '')
             }
-            onPress={openAccount}
+            onPress={() => setSheet('account')}
             last={!apps.length}
           />
           {apps.length > 0 && (
             <Row
               title={t.settings.apps.title}
               sub={apps.map((a) => a.name).join(' · ')}
-              onPress={() => {
-                setAppsError(null);
-                setSheet('apps');
-              }}
+              onPress={() => setSheet('apps')}
               last
             />
           )}
@@ -261,11 +177,8 @@ export default function Settings() {
           />
           <Row
             title={t.settings.learning.level}
-            sub={selectedLangs.map(levelText).join(' · ')}
-            onPress={() => {
-              setLevelLang(profile.target_lang ?? langs[0]);
-              setSheet('level');
-            }}
+            sub={learningRows(languages, profile.target_lang).map(levelText).join(' · ')}
+            onPress={() => setSheet('level')}
           />
           <Row title={t.tags.manage} sub={t.tags.manageSub} onPress={() => setSheet('tags')} />
         </Group>
@@ -311,150 +224,19 @@ export default function Settings() {
         </T>
       </ScrollView>
 
-      <Sheet visible={sheet === 'account'} onClose={() => !removing && setSheet(null)} title={accountTitle}>
-        {session.user.is_anonymous ? (
-          <>
-            <T v="text">{t.settings.account.anonymousInfo}</T>
-            <EmailPasswordForm
-              mode="link"
-              onBusy={setLinking}
-              onDone={(email) => {
-                logEvent('setting_changed', { key: 'email_linked', from: null, to: 'linked' });
-                showSheet((s) => (s === 'account' ? null : s));
-                setError(null);
-                tell(t.settings.account.linkedTitle, t.settings.account.linkedBody(email), t.common.confirm);
-              }}
-            />
-          </>
-        ) : (
-          <>
-            <T v="text">{t.settings.account.backedUp(session.user.email ?? '')}</T>
-            <T v="caption">{t.settings.account.restoreHint}</T>
-            <Button title={t.settings.account.logout} kind="secondary" disabled={removing} onPress={signOut} />
-            <Button title={t.common.close} kind="ghost" disabled={removing} onPress={() => setSheet(null)} />
-          </>
-        )}
-        <T v="caption">{t.settings.account.userId(session.user.id.slice(0, 8))}</T>
-        {removeError && <ErrorText>{t.settings.account.removeFailed}</ErrorText>}
-        <Button title={t.settings.account.remove} kind="danger" loading={removing} disabled={linking} onPress={removeAccount} />
-      </Sheet>
-
-      <Sheet visible={sheet === 'apps'} onClose={() => setSheet(null)} title={t.settings.apps.title}>
-        <T v="text">{t.settings.apps.info}</T>
-        <View>
-          {apps.map((a, i) => (
-            <ListItem
-              key={a.id}
-              title={a.name}
-              sub={[t.settings.apps.connectedAt(shortDate(a.connectedAt)), a.from && t.settings.apps.unverified(a.from)].filter(Boolean).join('\n')}
-              divider={i < apps.length - 1}
-              right={
-                <Button title={t.settings.apps.disconnect} kind="ghost" loading={disconnecting === a.id} onPress={() => disconnect(a)} />
-              }
-            />
-          ))}
-        </View>
-        {appsError && <ErrorText>{appsError}</ErrorText>}
-      </Sheet>
-
+      <AccountSheet visible={sheet === 'account'} onClose={() => closeIf('account')} title={accountTitle} />
+      <ConnectedAppsSheet
+        visible={sheet === 'apps'}
+        onClose={() => closeIf('apps')}
+        apps={apps}
+        onDisconnected={(id) => setApps((list) => list.filter((x) => x.id !== id))}
+      />
       <TagManager visible={sheet === 'tags'} onClose={() => setSheet(null)} />
 
       <FeedbackSheet visible={sheet === 'feedback'} onClose={() => setSheet(null)} />
 
-      {/* 학습 언어: 온보딩 0-1과 같은 체크 목록. 고른 언어는 위에 순서대로, 오른쪽 ≡를 끌어 순서 바꿈 */}
-      <Sheet visible={sheet === 'langs'} onClose={() => setSheet(null)} title={t.settings.learning.langs}>
-        <View>
-          <DragList
-            items={langs}
-            keyOf={(code) => code}
-            accessibilityLabelOf={(code) => languageOf(code)?.label ?? code}
-            onMove={setLangs}
-            renderItem={(code, i) => {
-              const l = languageOf(code);
-              const last = langs.length === 1; // 1개 이상 — 마지막 하나는 못 뺌
-              return (
-                <ListItem
-                  title={l ? `${l.flag}  ${l.label}` : code}
-                  sub={l?.native}
-                  selected
-                  divider={i < langs.length - 1 || unpicked.length > 0}
-                  onPress={last ? undefined : () => removeLang(code)}
-                  right={<Checkbox checked />}
-                />
-              );
-            }}
-          />
-          {unpicked.map((l, i) => (
-            <ListItem
-              key={l.code}
-              title={`${l.flag}  ${l.label}`}
-              sub={l.native}
-              selected={false}
-              divider={i < unpicked.length - 1}
-              onPress={() => setLangs([...langs, l.code])}
-              right={
-                <>
-                  <Checkbox checked={false} />
-                  {/* 핸들 자리(44 = gap 12 + 32) — 체크박스 줄을 맞추고, 오른쪽 끝까지 눌리게 행 안에 둠 */}
-                  <View style={{ width: 32 }} />
-                </>
-              }
-            />
-          ))}
-        </View>
-        <T v="caption">{t.settings.learning.langsHint}</T>
-        {sheetError}
-      </Sheet>
-
-      {/* 레벨: 위에 언어 칩, 아래 레벨 목록 + 자동으로 맞추기 */}
-      <Sheet visible={sheet === 'level'} onClose={() => setSheet(null)} title={t.settings.learning.level}>
-        {selectedLangs.length > 1 && (
-          <View style={styles.chips}>
-            {selectedLangs.map((l) => (
-              <Chip
-                key={l.lang}
-                label={`${languageOf(l.lang)?.flag ?? ''} ${languageOf(l.lang)?.label ?? l.lang}`}
-                selected={l.lang === curLevel?.lang}
-                onPress={() => setLevelLang(l.lang)}
-              />
-            ))}
-          </View>
-        )}
-        {curLevel && (
-          <>
-            <ListItem
-              title={t.settings.learning.levelAuto}
-              sub={t.settings.learning.levelAutoSub}
-              right={
-                <Toggle
-                  label={t.settings.learning.levelAuto}
-                  value={curLevel.level_auto}
-                  onChange={(v) => pickLevel(curLevel.lang, v ? LEVEL_UNKNOWN.code : curLevel.level)}
-                />
-              }
-            />
-            <View>
-              {LEVELS.map((l, i) => {
-                const selected = !curLevel.level_auto && l.code === curLevel.level;
-                return (
-                  <ListItem
-                    key={l.code}
-                    title={l.label}
-                    sub={curLevel.level_auto && l.code === curLevel.level ? t.settings.learning.levelCurrentAuto(l.sub) : l.sub}
-                    selected={selected}
-                    divider={i < LEVELS.length - 1}
-                    right={<Radio selected={selected} />}
-                    onPress={() => pickLevel(curLevel.lang, l.code)}
-                  />
-                );
-              })}
-            </View>
-            <T v="caption">{t.settings.learning.levelManualHint}</T>
-          </>
-        )}
-        {sheetError}
-      </Sheet>
-
+      <LanguagesSheet visible={sheet === 'langs'} onClose={() => setSheet(null)} error={error} report={report} />
+      <LevelSheet visible={sheet === 'level'} onClose={() => setSheet(null)} error={error} report={report} />
       <QuietSheet visible={sheet === 'quiet'} onClose={() => setSheet(null)} quiet={ns.quiet} onChange={(q) => saveNs({ quiet: q })} error={error} />
 
       <Sheet visible={sheet === 'appLang'} onClose={() => setSheet(null)} title={t.settings.appLang.title}>
@@ -523,5 +305,4 @@ const styles = StyleSheet.create({
     paddingVertical: 12,
     borderBottomWidth: StyleSheet.hairlineWidth,
   },
-  chips: { flexDirection: 'row', flexWrap: 'wrap', gap: 8 },
 });

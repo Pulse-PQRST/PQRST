@@ -1,6 +1,7 @@
 // 오늘의 퀴즈 (F6) — today_quiz RPC → 문제마다 /grade → complete_quiz_session RPC
 import type { FuriganaPart } from './cloze';
-import type { Grammar } from './lang';
+import { localDate } from './dates';
+import type { Grammar } from './grammar';
 import { supabase } from './supabase';
 
 export type QuizType = 'flashcard' | 'cloze_saved' | 'cloze_ai' | 'compose_saved' | 'compose_ai';
@@ -113,12 +114,6 @@ export function clozeTranslation(item: QuizItem): string | null {
 /** 작문 문제에 보일 저장한 문장의 번역. 원문은 모범 답안이라 제출하기 전에는 보이지 않는다. 다른 문장의 번역이면 null */
 export function composeTranslation(item: QuizItem): string | null {
   return item.prompt.context && item.prompt.context === item.context ? item.context_translation || null : null;
-}
-
-/** 기기 기준 오늘 날짜 (streak는 사용자 날짜로 — quiz_sessions.local_date) */
-export function localDate(d = new Date()): string {
-  const p = (n: number) => String(n).padStart(2, '0');
-  return `${d.getFullYear()}-${p(d.getMonth() + 1)}-${p(d.getDate())}`;
 }
 
 /** mode: 추가 학습에서 '오늘 다시'만 누른 카드는 하루 덱에 넣지 않으려고 서버에 남긴다 */

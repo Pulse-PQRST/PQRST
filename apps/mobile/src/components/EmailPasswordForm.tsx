@@ -9,6 +9,7 @@ import { View } from 'react-native';
 import { t } from '@/i18n';
 import { isNetworkError } from '@/lib/connection';
 import { logInstall } from '@/lib/install-log';
+import { linkEmail } from '@/lib/link-email';
 import { useSessionState } from '@/lib/session';
 import { supabase } from '@/lib/supabase';
 
@@ -25,6 +26,7 @@ const LINK_ERRORS: Record<string, string> = {
   invalid_email: t.settings.email.invalidId,
   invalid_password: t.settings.email.invalidPassword(PASSWORD_MIN),
   network: t.errors.network,
+  relogin: t.settings.email.relogin,
 };
 
 /** 정말 틀렸을 때만 'ID 또는 PW가 맞지 않아요' */
@@ -99,19 +101,10 @@ export function EmailPasswordForm({
       return onDone(e);
     }
     if (mode === 'link') {
-      const { data, error: err } = await supabase.functions.invoke('link-email', { body: { email: e, password } });
-      if (err) {
-        // 서버가 준 오류 코드 (FunctionsHttpError.context는 응답)
-        const body = await (err as { context?: Response }).context?.json?.().catch(() => null);
-        setBusy(false);
-        return setError(LINK_ERRORS[isNetworkError(err) ? 'network' : body?.error] ?? t.settings.email.linkFailed);
-      }
-      // PW를 붙이면 서버가 기존 세션(refresh token)을 끊는다 → 방금 정한 ID·PW로 바로 다시 로그인.
-      //   같은 user id라 기록은 그대로이고, 새 세션은 이메일이 있는 계정(is_anonymous false)
-      const { error: signInErr } = await supabase.auth.signInWithPassword({ email: e, password });
+      const linked = await linkEmail(e, password);
       setBusy(false);
-      if (signInErr) return setError(t.settings.email.relogin);
-      return onDone(data?.email ?? e);
+      if ('code' in linked) return setError(LINK_ERRORS[linked.code] ?? t.settings.email.linkFailed);
+      return onDone(linked.email);
     }
     const { error: err } = await supabase.auth.signInWithPassword({ email: e, password });
     logInstall({ name: 'account_submit', mode, result: err ? (err.code ?? 'failed') : 'ok' });

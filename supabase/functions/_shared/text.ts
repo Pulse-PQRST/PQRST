@@ -21,7 +21,7 @@ export function straightQuotes(s: string): string {
 }
 
 /**
- * 관사 + 표현. 아포스트로피로 끝나는 관사(l')는 띄지 않는다 (l'eau). 앱 lib/lang.ts와 add_deck도 같은 규칙
+ * 관사 + 표현. 아포스트로피로 끝나는 관사(l')는 띄지 않는다 (l'eau). 앱 lib/grammar.ts와 add_deck도 같은 규칙
  * 표현에 그 관사가 이미 있으면 다시 붙이지 않는다
  */
 export function withArticle(article: string | null | undefined, text: string): string {
