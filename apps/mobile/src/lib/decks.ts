@@ -1,4 +1,4 @@
-// 기본 덱 — 언어·레벨마다 주제 덱 4개, 30개씩 (deck_cards). 추가하면 내 표현으로 복사된다 (add_deck RPC)
+// 기본 덱 — 언어·레벨마다 주제 덱 4개, 30개 이상씩 (deck_cards). 추가하면 내 표현으로 복사된다 (add_deck RPC)
 import { libraryChanged } from './library-changes';
 import { supabase } from './supabase';
 
