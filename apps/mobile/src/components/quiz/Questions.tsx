@@ -110,10 +110,10 @@ function Flashcard({ item, reps, sessionId, top, onNext, onLock }: QProps) {
             </>
           ) : (
             <>
-              <T v="heading" style={{ color: c.sub, fontSize: 20 }}>
+              <T v="heading" style={{ color: c.sub, fontSize: 20, textAlign: 'center' }}>
                 {front}
               </T>
-              {reading && <T v="sub">{reading}</T>}
+              {reading && <T v="sub" style={styles.center}>{reading}</T>}
               <T style={[styles.big, { color: c.text }]}>{item.meaning}</T>
               {frontSentence &&
                 (furigana.parts ? (
@@ -126,8 +126,8 @@ function Flashcard({ item, reps, sessionId, top, onNext, onLock }: QProps) {
                 ) : (
                   <Marked sentence={frontSentence} expressions={[word]} style={[styles.example, { color: c.text }]} />
                 ))}
-              {sentenceTranslation && <T v="caption">{sentenceTranslation}</T>}
-              {item.tip && <T v="caption">{item.tip}</T>}
+              {sentenceTranslation && <T v="caption" style={styles.center}>{sentenceTranslation}</T>}
+              {item.tip && <T v="caption" style={styles.center}>{item.tip}</T>}
             </>
           )}
         </ScrollView>
@@ -464,6 +464,7 @@ function Compose({ item, sessionId, top, onNext, onLock }: QProps) {
 const styles = StyleSheet.create({
   big: { fontSize: 36, fontWeight: '700', lineHeight: 44, textAlign: 'center' },
   clozeSentence: { fontSize: 17, fontWeight: '700', lineHeight: 24 },
+  center: { textAlign: 'center' },
   example: { fontSize: 14, lineHeight: 20, textAlign: 'center' },
   furiganaRow: { flexDirection: 'row', alignItems: 'center', gap: 8 },
   hintButton: { minHeight: 20, flexDirection: 'row', alignItems: 'center', alignSelf: 'flex-start', gap: 4 },

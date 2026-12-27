@@ -13,7 +13,7 @@ import { AddRow, Button, Card, Chip, ErrorText, Loading, Page, T, TopBar, useCol
 import { t } from '@/i18n';
 import { type DetailContext, deleteExpression, type ExpressionDetail, fetchExpression, posLabel, savedCount, sourceLabel } from '@/lib/library';
 import { dueLabel, shortDate } from '@/lib/dates';
-import { formIn, shownReading } from '@/lib/text-match';
+import { shownForm, shownReading } from '@/lib/text-match';
 import { errorMessage } from '@/lib/errors';
 import { grammarExtras } from '@/lib/grammar';
 import { setExpressionTags, tagLabel } from '@/lib/tags';
@@ -185,7 +185,7 @@ function SenseBlock({
             >
               <View style={styles.sentenceRow}>
                 <T v="sub" style={{ color: c.text, flexShrink: 1 }} numberOfLines={full ? undefined : 1}>
-                  {x.sentence ? <Marked sentence={x.sentence} expressions={[formIn(x.sentence, x.quiz_items) ?? expression]} /> : t.common.noContext}
+                  {x.sentence ? <Marked sentence={x.sentence} expressions={[shownForm(x, expression)]} /> : t.common.noContext}
                 </T>
                 {/* 문장이 길어 '…'로 줄어도 화살표는 남게 따로 둔다 */}
                 {!full && <T v="sub">›</T>}

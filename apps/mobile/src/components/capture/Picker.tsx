@@ -185,12 +185,14 @@ function CandidateRow({
 }) {
   const multi = d.senses.length > 1;
   const main = mainSense(d.senses);
+  // 저장하면 보이는 이름과 같게 기본형으로. 읽는 법도 기본형 기준이다
+  const name = d.baseForm ?? d.expression;
   const pos = d.pos ? (POS_KO[d.pos.toLowerCase()] ?? d.pos) : null;
   // 성은 뜻마다 다를 수 있어서(el capital / la capital) 문맥 뜻의 grammar.gender
   const g = genderLabel(main?.grammar, true);
   const gender = g ? `(${g})` : '';
   const subParts = [
-    shownReading(main?.reading, d.expression),
+    shownReading(main?.reading, name),
     pos ? `${pos}${gender}` : null,
     main ? `${multi ? `${(main.index ?? 0) + 1}. ` : ''}${main.meaning}` : null,
   ]
@@ -214,7 +216,7 @@ function CandidateRow({
           <Checkbox checked={d.checked} />
         </Pressable>
         <View style={{ flex: 1, gap: 2 }}>
-          <T v="item">{d.expression}</T>
+          <T v="item">{name}</T>
           {/* 뜻이 여럿이면 한 줄: 앞은 '…'로 줄이고 '뜻 N개'는 잘리지 않게 고정 (전체는 펼쳐서 봄).
               뜻이 하나면 펼칠 곳이 없으므로 뜻을 자르지 않고, 팁도 아래에 같이 보임 */}
           <View style={styles.subLine}>

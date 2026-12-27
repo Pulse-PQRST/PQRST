@@ -8,7 +8,7 @@ import { t } from '@/i18n';
 import { sourceLabel } from '@/lib/library';
 import { shortDate } from '@/lib/dates';
 import { type ConfirmItem, fetchContexts } from '@/lib/review';
-import { formIn } from '@/lib/text-match';
+import { shownForm } from '@/lib/text-match';
 
 /** onBack: Android 뒤로 버튼. 없으면 [확인]과 같다 */
 export function DuplicateDialog({
@@ -68,7 +68,7 @@ export function DuplicateDialog({
               {shortDate(r.saved_at)} · {sourceLabel(r)}
             </T>
             <T v="sub" style={{ color: c.text }} numberOfLines={1}>
-              {r.sentence ? <Marked sentence={r.sentence} expressions={[formIn(r.sentence, r.quiz_items) ?? dup[0]?.expression]} /> : t.common.noContext}
+              {r.sentence ? <Marked sentence={r.sentence} expressions={[shownForm(r, dup[0].expression)]} /> : t.common.noContext}
             </T>
           </Card>
         ))}

@@ -193,7 +193,7 @@ function ReviewRow({ o, wrong, rateLabel, divider }: { o: Outcome; wrong: boolea
         </View>
         <View style={{ flex: 1 }} />
         <T v="meta" style={{ color: wrong ? c.error : c.sub }}>
-          {wrong ? t.quiz.wrong : isUngraded(o) ? t.quiz.compose.ungraded : t.quiz.feedback}
+          {wrong ? (compose ? t.quiz.compose.notQuite : t.quiz.wrong) : isUngraded(o) ? t.quiz.compose.ungraded : t.quiz.feedback}
         </T>
       </View>
       {o.item.meaning ? <T v="sub">{o.item.meaning}</T> : null}

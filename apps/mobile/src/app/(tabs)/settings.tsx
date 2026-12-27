@@ -169,8 +169,10 @@ export default function Settings() {
             }
           />
           <View style={[styles.row, { borderBottomColor: c.divider, flexDirection: 'column', alignItems: 'stretch' }]}>
-            <T v="item">{t.common.quizSize}</T>
-            <T v="caption">{t.settings.learning.quizSizeSub}</T>
+            <View style={{ gap: 4 }}>
+              <T v="item">{t.common.quizSize}</T>
+              <T v="caption">{t.settings.learning.quizSizeSub}</T>
+            </View>
             <QuizSizeSlider value={profile.quiz_size} onCommit={(v) => saveSetting('quiz_size', v).then(report)} />
           </View>
           <Row
@@ -193,26 +195,34 @@ export default function Settings() {
             title={t.settings.notifications.review}
             sub={notifySub}
             right={<Toggle label={t.settings.notifications.review} value={ns.enabled} onChange={toggleNotifications} />}
+            last={!ns.enabled}
           />
           {osOff && (
             <View style={[styles.row, { borderBottomColor: c.divider }]}>
               <Button title={t.settings.notifications.openSettings} kind="secondary" style={{ flex: 1 }} onPress={() => Linking.openSettings()} />
             </View>
           )}
-          <View style={[styles.row, { borderBottomColor: c.divider, flexDirection: 'column', alignItems: 'stretch' }]}>
-            <T v="item">{t.settings.notifications.dailyCount}</T>
-            <T v="caption">{t.settings.notifications.dailyCountSub}</T>
-            <DailyCountSlider value={ns.daily_count} onCommit={(v) => saveNs({ daily_count: v, skipped: false })} />
-          </View>
-          <Row title={t.settings.notifications.quiet} sub={`${ns.quiet[0]}–${ns.quiet[1]}`} onPress={() => setSheet('quiet')} />
-          <Row
-            title={t.settings.notifications.streakNudge}
-            sub={t.settings.notifications.streakNudgeSub}
-            right={
-              <Toggle label={t.settings.notifications.streakNudge} value={ns.streak_nudge} onChange={(v) => saveNs({ streak_nudge: v })} />
-            }
-            last
-          />
+          {/* 복습 알림을 끄면 연속학습 알림도 오지 않는다. 켜진 것처럼 보이지 않게 딸린 설정을 숨긴다 */}
+          {ns.enabled && (
+            <>
+              <View style={[styles.row, { borderBottomColor: c.divider, flexDirection: 'column', alignItems: 'stretch' }]}>
+                <View style={{ gap: 4 }}>
+                  <T v="item">{t.settings.notifications.dailyCount}</T>
+                  <T v="caption">{t.settings.notifications.dailyCountSub}</T>
+                </View>
+                <DailyCountSlider value={ns.daily_count} onCommit={(v) => saveNs({ daily_count: v, skipped: false })} />
+              </View>
+              <Row title={t.settings.notifications.quiet} sub={`${ns.quiet[0]}–${ns.quiet[1]}`} onPress={() => setSheet('quiet')} />
+              <Row
+                title={t.settings.notifications.streakNudge}
+                sub={t.settings.notifications.streakNudgeSub}
+                right={
+                  <Toggle label={t.settings.notifications.streakNudge} value={ns.streak_nudge} onChange={(v) => saveNs({ streak_nudge: v })} />
+                }
+                last
+              />
+            </>
+          )}
         </Group>
         )}
 

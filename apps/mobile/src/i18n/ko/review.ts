@@ -24,6 +24,8 @@ export const review = {
   screenshotOne: '사진 1장',
   /** 고를 후보 수 */
   candidates: (n: number) => `후보 ${n}개`,
+  /** 후보가 모두 '쉬운 단어 가리기'에 가려질 때 */
+  onlyEasy: (n: number) => `쉬운 단어만 ${n}개`,
   /** 이미 저장된 항목 — 'take off 외 2개 저장됨' */
   savedSummary: (expression: string, more: number) => `${expression}${more > 0 ? ` 외 ${more}개` : ''} 저장됨`,
   retrying: '다시 시도하는 중…',

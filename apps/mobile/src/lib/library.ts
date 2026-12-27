@@ -7,7 +7,7 @@ import { genderLabel, type Grammar } from './grammar';
 import { SenseExistsError } from './sense-save';
 import { supabase } from './supabase';
 import type { Tag } from './tags';
-import { type ContextCloze, fold } from './text-match';
+import { CONTEXT_FORM, type ContextForm, fold } from './text-match';
 
 interface CardRow {
   due: string;
@@ -97,6 +97,7 @@ export async function fetchLibrary(lang: string): Promise<LibraryExpression[]> {
     .eq('lang', lang)
     .is('deleted_at', null)
     .order('created_at', { ascending: false })
+    .order('id') // 한꺼번에 저장한 것은 시각이 같다. 부를 때마다 순서가 바뀌지 않게
     .limit(500);
   if (error) throw error;
   return toLibrary(data ?? []);
@@ -113,6 +114,7 @@ export async function fetchRecent(lang: string, limit = RECENT_LIMIT): Promise<L
     .eq('lang', lang)
     .is('deleted_at', null)
     .order('updated_at', { ascending: false })
+    .order('id')
     .limit(limit);
   if (error) throw error;
   return toLibrary(data ?? []);
@@ -181,18 +183,15 @@ export function posLabel(pos: string | null, grammar?: Grammar | null): string |
 // ---------------------------------------------------------------------------
 // 9-3 상세 · 9-4 편집
 // ---------------------------------------------------------------------------
-export interface DetailContext {
+export interface DetailContext extends ContextForm {
   id: string;
   sense_id: string;
   capture_id: string | null;
-  sentence: string | null;
   translation: string | null;
   is_truncated: boolean;
   source: string;
   source_app: string | null;
   saved_at: string;
-  /** 예문에 나온 꼴을 찾을 때 (text-match.ts formIn) */
-  quiz_items: ContextCloze[];
 }
 export interface DetailSense {
   id: string;
@@ -222,7 +221,8 @@ export interface ExpressionDetail {
 export const DETAIL_COLUMNS =
   'id, text, base_form, kind, lang, created_at, ' +
   'senses(id, meaning, grammar, reading, tip, pos, cefr_level, created_by, created_at, deleted_at, cards(due, reps, review_logs(rating, judged_by, quiz_sessions!inner(mode))), ' +
-  'contexts(id, sense_id, capture_id, sentence, translation, is_truncated, source, source_app, saved_at, quiz_items(model_answer, blank:prompt->>sentence))), expression_tags(tags(id, key, name))';
+  'contexts(id, sense_id, capture_id, sentence, translation, is_truncated, source, source_app, saved_at, ' +
+  `${CONTEXT_FORM})), expression_tags(tags(id, key, name))`;
 
 export async function fetchExpression(id: string): Promise<ExpressionDetail | null> {
   const { data, error } = await supabase
