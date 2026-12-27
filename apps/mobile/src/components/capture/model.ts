@@ -1,6 +1,6 @@
 // 검토 상세(5-2·5-3·5-4) 화면 상태 — 후보를 고르는 초안(Draft)과 /confirm 저장
 //   후보 행 → Draft → Selection(/confirm 본문). 직접 입력은 manualDraft
-import { type ReactNode, useState } from 'react';
+import { type ReactNode, useEffect, useState } from 'react';
 
 import { t } from '@/i18n';
 import { errorMessage } from '@/lib/errors';
@@ -136,6 +136,17 @@ export interface OutcomeProps {
   onClose: CloseFn;
   /** 이 화면을 닫는 중. 다시 누르지 못하게 */
   leaving: boolean;
+  /** 직접 적은 표현·뜻이 있는지 알린다. 있으면 나가기 전에 묻는다 */
+  onDirty: (dirty: boolean) => void;
+}
+
+/** 저장하지 않은 직접 입력·고친 뜻이 있는 동안 부모에 알린다. 저장하는 중이거나 화면이 바뀌면 푼다 */
+export function useDirty(dirty: boolean, onDirty: (dirty: boolean) => void) {
+  useEffect(() => {
+    if (!dirty) return;
+    onDirty(true);
+    return () => onDirty(false);
+  }, [dirty, onDirty]);
 }
 
 /** /confirm — 이미 있던 표현이 섞이면 result로 7-2 안내, 아니면 바로 목록으로 */

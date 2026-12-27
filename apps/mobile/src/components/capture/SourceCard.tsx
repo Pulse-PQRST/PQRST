@@ -22,6 +22,8 @@ export function SourceCard({ capture, highlight }: { capture: Capture; highlight
   const c = useColors();
   const [uri, setUri] = useState<string | null>(null);
   const [zoom, setZoom] = useState(false);
+  // 사진의 가로÷세로. 한두 줄만 자른 납작한 사진 위아래가 비지 않게 칸을 사진에 맞춘다
+  const [ratio, setRatio] = useState<number | null>(null);
   const openCrop = useContext(RecropCtx);
   // 문장 번역 (extract_v2 contexts[].translation) — 후보마다 붙어 오니 겹치지 않게 순서대로
   const translations = [
@@ -56,7 +58,13 @@ export function SourceCard({ capture, highlight }: { capture: Capture; highlight
           uri ? (
             // 누르면 전체 화면 + 두 손가락 확대
             <Pressable onPress={() => setZoom(true)} accessibilityRole="imagebutton" accessibilityLabel={t.capture.source.zoom}>
-              <Image source={{ uri }} style={styles.image} contentFit="contain" onError={() => { setUri(null); setFailed(true); }} />
+              <Image
+                source={{ uri }}
+                style={[styles.image, ratio ? { aspectRatio: ratio } : { height: IMAGE_MAX_HEIGHT }]}
+                contentFit="contain"
+                onLoad={({ source: s }) => s.width > 0 && s.height > 0 && setRatio(s.width / s.height)}
+                onError={() => { setUri(null); setFailed(true); }}
+              />
             </Pressable>
           ) : failed ? (
             <View style={{ gap: 8 }}>
@@ -101,6 +109,9 @@ export function SourceCard({ capture, highlight }: { capture: Capture; highlight
   );
 }
 
+const IMAGE_MAX_HEIGHT = 240;
+
 const styles = StyleSheet.create({
-  image: { width: '100%', height: 240, borderRadius: 8 },
+  // 세로로 긴 사진은 높이에 맞춰 폭이 줄어든다 → 가운데
+  image: { width: '100%', maxHeight: IMAGE_MAX_HEIGHT, alignSelf: 'center', borderRadius: 8 },
 });

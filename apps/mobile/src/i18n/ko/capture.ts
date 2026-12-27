@@ -5,6 +5,11 @@ export const capture = {
     title: '표현 고르기',
     deleteTitle: '이 항목을 삭제할까요?',
     deleteBody: '아직 저장하지 않은 표현은 사라져요.',
+    /** 직접 적은 표현이나 고친 뜻이 있는데 나갈 때 */
+    discardTitle: '저장하지 않고 나갈까요?',
+    discardBody: '직접 적은 내용이 사라져요.',
+    discard: '나가기',
+    keepPicking: '계속',
     /** 영역 다시 지정 → 서버가 거절 (이미 검토·저장함) */
     recropUnavailable: '지금은 다시 인식할 수 없어요.',
     analyzing: '분석 중이에요 · 길면 30초 정도 걸릴 수 있어요',
@@ -69,6 +74,8 @@ export const capture = {
     notDefined: (hasSentence: boolean) =>
       `뜻을 찾지 못했어요. 뜻을 적어 주세요${hasSentence ? ' (나온 문장도 같이 저장돼요)' : ''}`,
     prompt: '후보에 없는 표현을 적어 주세요',
+    /** 표현을 찾지 못해 후보가 없을 때 */
+    promptNoCandidates: '저장할 표현을 적어 주세요',
   },
 
   /** F7 저장 뒤 중복 안내 (DuplicateDialog) */

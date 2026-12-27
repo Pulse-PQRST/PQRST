@@ -2,7 +2,7 @@
 //   고르기(Picker, 자동 저장 뒤 남은 후보도) · 실패·멈춤(Failed) · 분석 중 · 이미 저장됨(AlreadySaved). 스크린샷은 '인식 영역 다시 지정' → 잘라서 다시 분석
 //   화면 부품은 src/components/capture/
 import type { ImageRef } from 'expo-image-manipulator';
-import { router, useLocalSearchParams } from 'expo-router';
+import { router, Stack, useLocalSearchParams } from 'expo-router';
 import { useCallback, useEffect, useState } from 'react';
 import { ActivityIndicator } from 'react-native';
 
@@ -10,7 +10,7 @@ import { CropScreen } from '@/components/ImageTools';
 import { Button, Card, Center, ErrorText, Loading, Page, T, TopBar, useToast } from '@/components/ui';
 import { t } from '@/i18n';
 import { ask, tell } from '@/lib/ask';
-import { useClose } from '@/lib/back';
+import { useClose, useScreenBack } from '@/lib/back';
 import { captureErrorMessage, type CropRect, reanalyzeWithCrop } from '@/lib/capture-client';
 import { isNetworkError } from '@/lib/connection';
 import { errorMessage } from '@/lib/errors';
@@ -91,10 +91,27 @@ export default function CaptureDetail() {
     close({ dismissed: true });
   };
 
+  // 직접 적은 표현이나 고친 뜻이 있으면 나가기 전에 묻는다 (편집 화면과 같게). 그동안은 밀어서 닫을 수 없다
+  const [dirty, setDirty] = useState(false);
+  const back = async () => {
+    if (dirty && !leaving) {
+      const discard = await ask(t.capture.detail.discardTitle, t.capture.detail.discardBody, t.capture.detail.discard, {
+        destructive: true,
+        cancel: t.capture.detail.keepPicking,
+      });
+      if (!discard) return;
+    }
+    router.back();
+  };
+  useScreenBack(() => {
+    back();
+    return true;
+  });
+
   const top: CaptureTop = (busy) => (
     <TopBar
       title={t.capture.detail.title}
-      onBack={() => router.back()}
+      onBack={back}
       right={capture ? { label: t.common.delete, onPress: remove, disabled: busy || leaving } : undefined}
     />
   );
@@ -150,9 +167,9 @@ export default function CaptureDetail() {
 
   const body =
     state === 'pending' || (state === 'auto_saved' && capture.candidates.some((x) => x.state === 'pending')) ? (
-      <Picker capture={capture} top={top} onClose={close} leaving={leaving} />
+      <Picker capture={capture} top={top} onClose={close} leaving={leaving} onDirty={setDirty} />
     ) : state === 'failed' || state === 'stuck' ? (
-      <Failed capture={capture} top={top} stuck={state === 'stuck'} onClose={close} leaving={leaving} />
+      <Failed capture={capture} top={top} stuck={state === 'stuck'} onClose={close} leaving={leaving} onDirty={setDirty} />
     ) : state === 'analyzing' ? (
       <Page top={top()}>
         <SourceCard capture={capture} />
@@ -167,6 +184,7 @@ export default function CaptureDetail() {
 
   return (
     <RecropCtx.Provider value={canRecrop ? setCropUri : null}>
+      <Stack.Screen options={{ gestureEnabled: !dirty }} />
       {body}
       {cropUri && (
         <CropScreen uri={cropUri} onClose={() => setCropUri(null)} onConfirm={recrop} busy={cropBusy} />

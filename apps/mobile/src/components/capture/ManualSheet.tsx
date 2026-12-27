@@ -13,6 +13,7 @@ export function ManualSheet({
   visible,
   onClose,
   drafts,
+  noCandidates,
   sentenceOf,
   source,
   lang,
@@ -23,6 +24,8 @@ export function ManualSheet({
   onClose: () => void;
   /** 이미 있는 후보. 같은 표현을 적으면 새로 만들지 않고 그것을 고른다 */
   drafts: Draft[];
+  /** 분석에 실패해 후보가 없는 화면. 안내에서 '후보'를 말하지 않는다 */
+  noCandidates?: boolean;
   /** 원문에서 그 표현이 나온 문장. 문맥으로 저장된다 */
   sentenceOf: (expr: string) => string | null;
   /** 원문 전체 */
@@ -114,7 +117,9 @@ export function ManualSheet({
             ? t.capture.manual.defined(!!sentenceOf(expr))
             : phase === 'manual'
               ? t.capture.manual.notDefined(!!sentenceOf(expr))
-              : t.capture.manual.prompt}
+              : noCandidates
+                ? t.capture.manual.promptNoCandidates
+                : t.capture.manual.prompt}
       </T>
       <Button
         title={t.common.add}
