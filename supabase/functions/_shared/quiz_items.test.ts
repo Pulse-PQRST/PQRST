@@ -171,6 +171,7 @@ Deno.test("situationOnly: the compose prompt only describes the situation", () =
     "complet",
     "친구가 편지를 쓰는 상황입니다. 직원이 자리가 없다고 말합니다.",
   );
+  cut("물을 부탁하는 상황입니다. 사용할 단어는 앱에 따로 표시됩니다.", "pasar", "물을 부탁하는 상황입니다.");
   cut("주말에 한 일을 한 문장 써 보세요.", "papá", "주말에 한 일을 한 문장 써 보세요.");
   cut("아빠에게 'papá'라고 부르는 상황입니다.", "papá", "아빠에게 'papá'라고 부르는 상황입니다.");
 });

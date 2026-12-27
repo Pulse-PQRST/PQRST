@@ -103,11 +103,15 @@ export function ruleMatch(
   if (!a) return { ok: false, exact: false, match: null };
   const pool = needsHan(model ?? accepted[0], lang) ? accepted.filter(hasHan) : accepted;
   const hit = pool.find((x) => looseKey(x) === a) ?? null;
-  return { ok: !!hit, exact: !!hit && spelled(hit) === spelled(answer), match: hit };
+  return { ok: !!hit, exact: !!hit && sameSpelling(hit, answer), match: hit };
 }
 
 /** 표기가 같은지 볼 때. iPhone 키보드는 둥근 아포스트로피(l’eau)를 넣는다 */
 const spelled = (x: string) => straightQuotes(x.normalize("NFC").trim());
+
+/** 답 끝에 문장부호만 더 쓴 것은 표기가 다른 게 아니다 (お先に失礼します。, iPhone은 스페이스를 두 번 누르면 마침표를 넣는다) */
+const sameSpelling = (right: string, answer: string) =>
+  [spelled(answer), spelled(answer).replace(/[\s.,!?…。．、，！？]+$/, "")].includes(spelled(right));
 
 /** 한자로 써야 하는 중국어 문제인지. 모범 답안으로 정한다 (yyds의 다른 정답에 한자가 섞일 수 있다) */
 const needsHan = (model: string | undefined, lang?: string) => lang === "zh" && !!model && hasHan(model);
@@ -222,7 +226,7 @@ async function withAccents(ctx: GradeContext, claude: CallClaude, sentence: stri
     });
     // deno-lint-ignore no-explicit-any
     const out = String((res.json as any)?.accented ?? "").trim();
-    return looseKey(out) === looseKey(answer) && spelled(out) !== spelled(answer) ? out : answer;
+    return looseKey(out) === looseKey(answer) && !sameSpelling(out, answer) ? out : answer;
   } catch {
     return answer;
   }

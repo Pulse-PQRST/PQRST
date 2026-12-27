@@ -64,9 +64,25 @@ export function shownForm(x: ContextForm, word: string, saved = word): string {
   return found?.expression ?? (inSentence(saved) ? saved : word);
 }
 
+/** 읽는 법의 가타카나를 표현에 쓴 대로 되돌린다 (シャワーを浴びる: しゃわーをあびる → シャワーをあびる) */
+export function keepKatakana(reading: string, word: string): string {
+  let at = 0;
+  for (const run of word.match(/[\u30a1-\u30fa][\u30a1-\u30faー]+/g) ?? []) {
+    const hira = run.replace(/[\u30a1-\u30f6]/g, (ch) => String.fromCharCode(ch.charCodeAt(0) - 0x60));
+    const i = reading.indexOf(hira, at);
+    if (i < 0) continue;
+    at = i + run.length;
+    reading = reading.slice(0, i) + run + reading.slice(at);
+  }
+  return reading;
+}
+
 /** 읽는 법. 표현과 똑같으면(うるさい) 두 번 보여 줄 필요가 없어 null */
-export const shownReading = (reading: string | null | undefined, ...shown: (string | null | undefined)[]): string | null =>
-  reading && !shown.includes(reading) ? reading : null;
+export function shownReading(reading: string | null | undefined, ...shown: (string | null | undefined)[]): string | null {
+  if (!reading) return null;
+  const out = shown.reduce<string>((r, word) => (word ? keepKatakana(r, word) : r), reading);
+  return shown.includes(out) ? null : out;
+}
 
 const KANA_TAIL = /^[\u3041-\u3096\u30a1-\u30fcー]*$/;
 
@@ -78,8 +94,9 @@ function readingOf(answer: string, expression: string, reading: string): string 
   while (n < expression.length && KANA_TAIL.test(expression.at(-1 - n)!) && expression.at(-1 - n) === reading.at(-1 - n)) n++;
   const stem = expression.slice(0, expression.length - n);
   const read = reading.slice(0, reading.length - n);
-  // 来る는 활용하면 줄기 읽기가 바뀐다 (くる → きた)
-  if (!n || !stem || !read || (stem.endsWith('来') && read.endsWith('く'))) return null;
+  // 来る와 良い는 활용하면 줄기 읽기가 바뀐다 (くる → きた, いい → よかった)
+  const irregular = (stem.endsWith('来') && read.endsWith('く')) || (stem.endsWith('良') && read.endsWith('い'));
+  if (!n || !stem || !read || irregular) return null;
   const tail = answer.slice(stem.length);
   return answer.startsWith(stem) && KANA_TAIL.test(tail) ? read + tail : null;
 }

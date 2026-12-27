@@ -18,7 +18,7 @@ import { rubyUnits, type RubyUnit, sizedSentence, targetRanges } from '@/lib/clo
 import { composeSituation } from '@/lib/compose';
 import { errorMessage } from '@/lib/errors';
 import { flashcardSentence, flashcardWord, useFurigana } from '@/lib/furigana';
-import { answerWithReading, shownReading } from '@/lib/text-match';
+import { answerWithReading, keepKatakana, shownReading } from '@/lib/text-match';
 import { withArticle } from '@/lib/grammar';
 import { markedParts } from '@/lib/marks';
 import { clozeTranslation, composeTranslation, grade, type GradeResult } from '@/lib/quiz';
@@ -286,7 +286,7 @@ function Cloze({ item, sessionId, top, onNext, onLock }: QProps) {
           {!ok && result.correct_answer && <T v="sub" style={{ color: c.text }}>{t.quiz.cloze.correctAnswer(answerWithReading(result.correct_answer, item))}</T>}
           {/* 정답이어도 비슷한말로 맞혔으면 연습하는 표현을 알려 준다 */}
           {answer.trim() && result.feedback?.text ? <T v="sub">{result.feedback.text}</T> : null}
-          {result.spelling_note && <T v="sub" style={{ color: c.text }}>{t.quiz.cloze.spelling(result.spelling_note)}</T>}
+          {result.spelling_note && <T v="sub" style={{ color: c.text }}>{t.quiz.cloze.spelling(keepKatakana(result.spelling_note, item.expression))}</T>}
         </View>
       )}
     </Page>
@@ -354,7 +354,8 @@ function Compose({ item, sessionId, top, onNext, onLock }: QProps) {
   const saved = item.type === 'compose_saved';
   const translation = saved ? composeTranslation(item) : null;
   const situation = saved ? null : composeSituation(item.prompt.instruction ?? '', item.expression);
-  const reading = item.reading && item.reading !== item.expression ? ` (${item.reading})` : '';
+  const shown = shownReading(item.reading, item.expression);
+  const reading = shown ? ` (${shown})` : '';
 
   const answerText = modelAnswer({ item, result });
   const corrected = correctedAnswer({ item, result, answer });
