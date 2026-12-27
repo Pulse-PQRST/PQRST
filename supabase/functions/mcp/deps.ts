@@ -2,7 +2,7 @@
 import type { SupabaseClient } from "@supabase/supabase-js";
 import { createAnalyzeDeps } from "../_shared/analyze.ts";
 import { must } from "../_shared/db.ts";
-import type { ToolDeps } from "./tools.ts";
+import { type ToolDeps, ToolError } from "./tools.ts";
 
 export function createToolDeps(admin: SupabaseClient, asUser: SupabaseClient): ToolDeps {
   const analyze = createAnalyzeDeps(admin);
@@ -18,7 +18,12 @@ export function createToolDeps(admin: SupabaseClient, asUser: SupabaseClient): T
       return { ...p, languages };
     },
     async insertCapture(row) {
-      must(await admin.from("captures").insert(row));
+      const { error } = await admin.from("captures").insert(row);
+      // 트리거 captures_import_limit
+      if (error?.message === "daily_limit") {
+        throw new ToolError("daily_limit", "Too many saves today. The user can save again tomorrow.");
+      }
+      if (error) throw error;
     },
     ensureLanguage: (userId, captureId, lang) => analyze.setLanguage(userId, captureId, lang),
     async reviewDue(lang, limit) {

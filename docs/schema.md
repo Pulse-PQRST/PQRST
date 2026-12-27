@@ -46,6 +46,7 @@
 | `20261227190000_study_rules.sql` | 동작은 그대로 두고 겹친 규칙을 한 벌로. 그날 채점한 카드의 상태(`study_logs`), 퀴즈에 보내는 모양(`quiz_cards`). `today_quiz`·`extra_quiz`·`study_cards`·`study_goal`·`pick_today`·`pick_extra`를 다시 정의 |
 | `20261227200000_quiz_context.sql` | 저장한 문장으로 만든 문제에는 그 문장과 번역을 보냄(`quiz_cards`). 전에는 가장 최근 문장을 보내서, 같은 표현을 다시 저장하면 작문 문제의 번역이 사라졌다 |
 | `20261227210000_privacy_consent.sql` | 개인정보 수집·이용 동의와 나이 확인 시각 `profiles.privacy_consent_at`, AI 전송에 동의하지 않은 계정의 AI 호출을 `llm_reserve`에서 막음 |
+| `20261227220000_abuse_limits.sql` | AI를 부르는 중에 계정을 지워도 비용이 예산에 남게, 앱이 바로 쓰는 표(`events`, `feedback`, `quiz_sessions`)와 공유 토큰·Claude로 저장하기의 하루 상한, `capture_tokens`에 바로 쓰기 회수 |
 
 테스트는 `supabase/tests/db/`에 있다.
 
@@ -241,11 +242,11 @@
 
 ### 기록·운영
 
-**events**: `id(bigint), user_id, name, props jsonb, client_ts, created_at`. 이벤트 목록은 §6에 있다. 앱은 `name`(64자), `props`(8,000바이트), `client_ts`만 넣을 수 있다.
+**events**: `id(bigint), user_id, name, props jsonb, client_ts, created_at`. 이벤트 목록은 §6에 있다. 앱은 `name`(64자), `props`(2,000바이트), `client_ts`만 넣을 수 있다. 하루에 한 사람 1,000개, 전체 20,000개까지다(트리거 `events_daily_limit`). 서버와 DB 함수가 남기는 것은 막지 않는다.
 
 **install_events**: `id(bigint), install_id, user_id, name, props jsonb, client_ts, created_at`. 계정이 생기기 전(온보딩) 로그다. `install_id`는 앱이 설치마다 만든 임의의 값이고, 계정이 생기면 `user_id`가 채워진다. service_role만 읽고, 쓰기는 `log_install_events` RPC로만 한다. 설치마다 300행, 하루에 전체 20,000행까지다.
 
-**feedback**: `id(bigint), user_id, body, platform, app_version, created_at`. 설정의 '의견 보내기'다. 1000자까지. 앱은 쓰기만 하고 읽지 못한다. 관리자 웹 `/feedback`에서 본다. 계정을 지우면 같이 지워진다.
+**feedback**: `id(bigint), user_id, body, platform, app_version, created_at`. 설정의 '의견 보내기'다. 1000자까지, 하루에 한 사람 30개까지. 앱은 쓰기만 하고 읽지 못한다. 관리자 웹 `/feedback`에서 본다. 계정을 지우면 같이 지워진다.
 
 **계정 삭제**: `/delete-account`가 `captures` 버킷의 이미지를 먼저 지우고 `auth.users`를 지운다. 나머지 표는 `on delete cascade`로 같이 지워지고, `llm_calls`만 `user_id`가 비워진 채 남는다. 사용자 데이터를 담는 표를 새로 만들면 `auth.users`에 cascade로 잇는다.
 
@@ -257,7 +258,7 @@
 
 **app_settings**: `key, value jsonb`. `llm_daily_budget_usd`(1.0, 전체), `llm_user_daily_budget_usd`(0.2, 한 사람), `usd_krw`, `adaptive_level`(수치). `user_daily_captures`(100, 글과 사진), `user_daily_photos`(30)는 한 사람이 하루에 보낼 수 있는 수다. 네 한도는 null이면 제한이 없고, 한 사람 한도는 `app_metadata.role`이 dev·admin이면 걸리지 않는다.
 
-**llm_holds**: `id, user_id, amount_usd, created_at`. 부르는 중인 LLM 호출이 쓸 수 있는 가장 큰 금액이다. `llm_reserve`가 넣고, 호출이 끝나 `llm_calls`에 남기면 지운다. 5분이 지난 것은 세지 않는다. service_role만 접근한다.
+**llm_holds**: `id, user_id, amount_usd, created_at`. 부르는 중인 LLM 호출이 쓸 수 있는 가장 큰 금액이다. `llm_reserve`가 넣고, 호출이 끝나 `llm_calls`에 남기면 지운다. 그 사이 계정이 지워지면 `user_id`만 비우고, 끝난 호출도 주인 없이 남긴다. 5분이 지난 것은 세지 않는다. service_role만 접근한다.
 
 ### grammar 키
 
@@ -313,7 +314,7 @@ CHECK는 없다. 앱은 아는 키만 읽고, 성 표기는 `gender`만 본다.
 | `complete_quiz_session(session)` | 앱 (definer) | 완료 시각, 이벤트, 레벨 평가를 맡는다. `solved_today`(오늘 끝낸 카드 수. 12/27 전에는 채점 횟수), `goal`, `goal_met`, `remaining`, `streak_days`, `evaluate_level` 결과를 돌려준다. |
 | `add_sense(expression, meaning, example)` | 앱 (definer) | 9-4 뜻 추가. 뜻풀이가 하나라도 겹치는 뜻이 이미 있으면 `sense_exists`로 거절한다. 카드와 플래시카드를 만들고, 예문이 있으면 contexts도 만든다. 이어서 앱이 `/sense-items`를 불러 예문 문제(b·d)와 AI 문제(c·e)를 만든다. |
 | `evaluate_level(user, lang)` | service_role | 적응형 레벨을 한 단계 조정한다. 수치는 `plan.md` §7에 있다. |
-| `create_capture_token(label)` | 앱 | 원문 토큰을 한 번만 돌려준다. |
+| `create_capture_token(label)` | 앱 | 원문 토큰을 한 번만 돌려준다. 앱은 표에 바로 쓰지 못하고 이 함수로만 만든다. 하루 50개까지. |
 | `llm_budget_status()` | service_role | 오늘(서울 기준) 지출과 상한 |
 | `llm_reserve(user, model, input_tokens, output_tokens)` | service_role | LLM을 부르기 전에 예상 비용을 잡는다. 오늘(서울 기준) 쓴 돈과 잡아 둔 돈을 합쳐 전체나 한 사람 한도를 넘으면 `blocked`가 `total`이나 `user`다. AI 전송에 동의하지 않은 계정(`profiles.ai_consent_at`이 null)이면 `consent`다. 한 번에 하나씩 처리해서 동시에 불러도 넘지 않는다. `app_metadata.role`이 `admin`이나 `dev`면 한 사람 한도는 보지 않는다(`llm_limit_exempt`) |
 | `list_topic_decks(lang, level)`, `add_deck(lang, level, topics?, skip_owned?)` | 앱 | 기본 덱 목록과 추가. topics가 없으면 모든 주제를, 있으면 고른 주제를 고정 순서로 번갈아 30개. 하나라도 없는 주제면 `deck_not_found`. 이미 있는 표현은 건너뛰고 채우지 않는다. `skip_owned`가 true면(기본 덱 화면) 아직 없는 표현으로만 30개까지 채운다. 카드는 하루 10개씩 나오게 `due`를 나눈다. |
