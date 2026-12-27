@@ -3,7 +3,7 @@
 //   CropScreen: 인식할 영역 다시 지정. 네 모서리를 끌어 영역을 정하고, 가운데를 끌면 영역이 옮겨진다
 //   제스처는 gesture-handler v3 hooks + reanimated (DragList·StepSlider와 같은 방식). Modal 안이라 RootView로 감쌈
 import { Image } from 'expo-image';
-import { ImageManipulator } from 'expo-image-manipulator';
+import { ImageManipulator, type ImageRef } from 'expo-image-manipulator';
 import { useEffect, useState } from 'react';
 import { Modal, StyleSheet, Text, View } from 'react-native';
 import {
@@ -20,7 +20,7 @@ import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { t } from '@/i18n';
 import type { CropRect } from '@/lib/capture-client';
 
-import { Button, IconButton } from './ui';
+import { Button, IconButton, OnBlack } from './ui';
 
 const MAX_ZOOM = 4;
 
@@ -157,20 +157,20 @@ export function CropScreen({
 }: {
   uri: string;
   onClose: () => void;
-  /** 원본 이미지 픽셀 기준 영역 */
-  onConfirm: (crop: CropRect) => void;
+  /** 원본 이미지 픽셀 기준 영역과, 이미 받아 둔 원본 */
+  onConfirm: (crop: CropRect, image: ImageRef) => void;
   busy?: boolean;
 }) {
   const insets = useSafeAreaInsets();
   const [box, setBox] = useState<{ w: number; h: number } | null>(null);
   // 원본 픽셀 크기 — 자르기(ImageManipulator.crop)와 같은 기준. expo-image onLoad 크기는 Android에서 줄인 크기일 수 있어서 안 씀
-  const [img, setImg] = useState<{ w: number; h: number } | null>(null);
+  const [img, setImg] = useState<{ w: number; h: number; ref: ImageRef } | null>(null);
   const [failed, setFailed] = useState(false);
   useEffect(() => {
     let alive = true;
     ImageManipulator.manipulate(uri)
       .renderAsync()
-      .then((r) => alive && setImg({ w: r.width, h: r.height }))
+      .then((r) => alive && setImg({ w: r.width, h: r.height, ref: r }))
       .catch(() => alive && setFailed(true));
     return () => {
       alive = false;
@@ -210,7 +210,7 @@ export function CropScreen({
     const top = Math.max(0, Math.round((y1.get() - shown.y) / fit));
     const width = Math.min(img.w - left, Math.round((x2.get() - x1.get()) / fit));
     const height = Math.min(img.h - top, Math.round((y2.get() - y1.get()) / fit));
-    onConfirm({ originX: left, originY: top, width, height });
+    onConfirm({ originX: left, originY: top, width, height }, img.ref);
   };
 
   return (
@@ -239,8 +239,10 @@ export function CropScreen({
           )}
         </View>
         <View style={styles.cropFooter}>
-          <Button title={t.common.cancel} kind="secondary" style={{ flex: 1, borderColor: '#666' }} onPress={onClose} disabled={busy} />
-          <Button title={t.capture.image.recognize} style={{ flex: 1 }} onPress={confirm} loading={busy} disabled={!shown} />
+          <OnBlack>
+            <Button title={t.common.cancel} kind="secondary" style={{ flex: 1 }} onPress={onClose} disabled={busy} />
+            <Button title={t.capture.image.recognize} style={{ flex: 1 }} onPress={confirm} loading={busy} disabled={!shown} />
+          </OnBlack>
         </View>
       </GestureHandlerRootView>
     </Modal>

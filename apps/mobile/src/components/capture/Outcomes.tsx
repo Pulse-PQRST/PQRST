@@ -134,7 +134,7 @@ export function Failed({
           <View key={d.key} style={styles.candidate}>
             <Checkbox checked />
             <View style={{ flex: 1, gap: 2 }}>
-              <T v="item">{d.expression}</T>
+              <T v="item">{d.baseForm ?? d.expression}</T>
               <T v="caption">{d.senses[0].meaning}</T>
             </View>
             <IconButton

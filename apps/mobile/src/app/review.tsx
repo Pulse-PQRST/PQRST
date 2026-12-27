@@ -78,7 +78,7 @@ export default function Review() {
       >
         {error && <ErrorText>{error}</ErrorText>}
         {langs.length > 1 && (
-          <ScrollView horizontal showsHorizontalScrollIndicator={false} contentContainerStyle={styles.chips}>
+          <ScrollView horizontal showsHorizontalScrollIndicator={false} style={styles.chipRow} contentContainerStyle={styles.chips}>
             <Chip label={t.review.allChip(all.length)} selected={!filter} onPress={() => setLang(null)} />
             {langs.map((code) => {
               const l = languageOf(code);
@@ -202,6 +202,8 @@ function Item({ capture, now, onChanged }: { capture: Capture; now: number; onCh
 const styles = StyleSheet.create({
   content: { padding: 20, paddingTop: 16, gap: 12, flexGrow: 1 },
   itemTop: { flexDirection: 'row', alignItems: 'center', gap: 8 },
+  // 가로 ScrollView는 남는 높이를 다 차지한다 → 글이 적으면 칩과 목록 사이가 벌어진다
+  chipRow: { flexGrow: 0 },
   chips: { flexDirection: 'row', gap: 8, paddingBottom: 4 },
   delete: { width: 88, marginLeft: 8, borderRadius: 12, alignItems: 'center', justifyContent: 'center' },
   deleteText: { fontSize: 14, fontWeight: '700' },

@@ -41,6 +41,9 @@ export type { Colors };
 // 색
 // ---------------------------------------------------------------------------
 const SheetCtx = createContext(false);
+/** 기기 설정과 상관없이 늘 검은 화면(사진 자르기) 안에서는 다크 색을 쓴다 */
+const OnBlackCtx = createContext(false);
+export const OnBlack = ({ children }: { children: ReactNode }) => <OnBlackCtx.Provider value>{children}</OnBlackCtx.Provider>;
 /** 시트 안이면 시트가 다 올라왔는지(true/false), 시트 밖이면 null — Input autoFocus를 시트가 다 올라온 뒤로 미룸 */
 const SheetShownCtx = createContext<boolean | null>(null);
 /** Field 안의 Input에 라벨을 넘긴다 */
@@ -48,7 +51,8 @@ const FieldLabelCtx = createContext<string | undefined>(undefined);
 
 /** 시트·팝업 안에서는 바탕 = sheet, 카드 = fill2 (palette.ts inSheet) */
 export function useColors(): Colors {
-  const dark = useColorScheme() === 'dark';
+  const onBlack = useContext(OnBlackCtx);
+  const dark = useColorScheme() === 'dark' || onBlack;
   const sheet = useContext(SheetCtx);
   const p = dark ? DARK : LIGHT;
   return sheet ? inSheet(p) : p;

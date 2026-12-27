@@ -1,6 +1,6 @@
 // POST /capture 호출 — 앱(JWT)과 공유 확장(capture token)이 같이 쓴다.
 // 공유 확장 번들에 들어가므로 supabase-js·AsyncStorage를 import하지 않는다 (확장 메모리 한도).
-import { ImageManipulator, SaveFormat } from 'expo-image-manipulator';
+import { ImageManipulator, type ImageRef, SaveFormat } from 'expo-image-manipulator';
 import { Platform } from 'react-native';
 
 import { t } from '@/i18n';
@@ -114,19 +114,19 @@ export interface CropRect {
 
 /**
  * 인식 영역 다시 지정: 스크린샷을 crop만큼 잘라 긴 변 1600px JPEG로 /analyze(멀티파트)에 보낸다.
- * uri는 원본(서명 URL 가능). 서버가 capture의 이미지를 바꾸고 검토 전 후보를 지운 뒤 다시 분석한다
+ * image는 자르기 화면이 받아 둔 원본. 주소로 다시 받으면 연결이 끊겼을 때 '보낼 수 없는 사진'으로 잘못 알린다. 서버가 capture의 이미지를 바꾸고 검토 전 후보를 지운 뒤 다시 분석한다
  */
 export async function reanalyzeWithCrop(
   auth: CaptureAuth,
-  input: { captureId: string; uri: string; crop: CropRect },
+  input: { captureId: string; image: ImageRef; crop: CropRect },
 ): Promise<CaptureResult> {
   let base64: string | null;
   try {
-    const cropped = await ImageManipulator.manipulate(input.uri).crop(input.crop).renderAsync();
+    const cropped = await ImageManipulator.manipulate(input.image).crop(input.crop).renderAsync();
     const scale = Math.min(1, IMAGE_MAX_SIDE / Math.max(cropped.width, cropped.height));
     const ref =
       scale < 1
-        ? await ImageManipulator.manipulate(input.uri)
+        ? await ImageManipulator.manipulate(input.image)
             .crop(input.crop)
             .resize(
               cropped.width >= cropped.height
