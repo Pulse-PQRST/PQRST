@@ -245,6 +245,37 @@ Deno.test("reviewText: context sentences missing from the excerpt are appended, 
   // 띄어쓰기·아포스트로피 모양만 다르면 이미 있는 것
   assertEquals(reviewText("Look: We can’t  cut corners.", ["We can't cut corners."]), "Look: We can’t  cut corners.");
   assertEquals(reviewText(null, ["A.", "B."]), "A.\nB.");
-  assertEquals(reviewText("x".repeat(2000), ["We can't cut corners."]).slice(-23), "x\nWe can't cut corners.");
+  assertEquals(reviewText("x".repeat(2000), ["We can't cut corners."]).slice(-24), "x…\nWe can't cut corners.");
   assertEquals(reviewText("  ", []), "");
+});
+
+Deno.test("reviewText: a context sentence past the length limit is kept, an emoji is not cut in half", () => {
+  const [first, late] = ["He came clean.", "We can't cut corners."];
+  const long = `${first} ${"x".repeat(1500)} ${late}`;
+  const text = reviewText(long, [first, late]);
+  assertEquals([text.length, text.startsWith(first), text.endsWith(`x…\n${late}`)], [1000, true, true]);
+  // 붙일 자리를 내느라 줄이면서 빠지는 문장도 남는다
+  const edge = reviewText(`${"x".repeat(970)} ${first} ${late}`, [first, late]);
+  assertEquals([edge.length <= 1000, edge.endsWith(`x…\n${first}\n${late}`)], [true, true]);
+  assertEquals(reviewText("x".repeat(1000), []), "x".repeat(1000));
+  // 낱말 중간에서 끊지 않는다
+  assertEquals(/^(word )+word…$/.test(reviewText("word ".repeat(300), [])), true);
+  for (const lead of ["", "a"]) {
+    const emoji = reviewText(lead + "😀".repeat(700), [late]);
+    assertEquals([/[\uD800-\uDBFF](?![\uDC00-\uDFFF])/.test(emoji), emoji.endsWith(late)], [false, true]);
+  }
+});
+
+Deno.test("toExtractShape: two expressions share a sentence and only the second has its translation → kept", () => {
+  const item = (expression: string, translation: string | null): SaveInput["expressions"][number] => ({
+    expression,
+    kind: "word",
+    pos: "verb",
+    context: { sentence: "He came clean.", translation },
+    senses: [{ meaning: "뜻", in_context: true }],
+  });
+  const shape = (...x: (string | null)[]) =>
+    toExtractShape({ language: "en", expressions: x.map((tr, i) => item(`w${i}`, tr)) }).contexts;
+  assertEquals(shape(null, "그는 털어놓았다.").map((c) => c.translation), ["그는 털어놓았다."]);
+  assertEquals(shape("그는 털어놓았다.", null).map((c) => c.translation), ["그는 털어놓았다."]);
 });
