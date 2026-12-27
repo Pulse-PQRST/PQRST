@@ -42,6 +42,7 @@ Expo Go는 공유 확장이 안 돼서 쓰지 않는다. `ios/`, `android/`는 �
 ## 공유 확장 (F1 텍스트, F2 스크린샷): `targets/share/`
 `expo-targets`로 만든 iOS 공유 확장이다. 화면은 React Native로 그린다. `npx expo run:ios`가 앱과 확장을 같이 빌드한다.
 - 앱을 한 번 열어야 확장이 쓸 capture token이 App Group(`group.com.pqrst.app.<APP_VARIANT>`)에 생긴다.
+- Xcode에서 직접 빌드할 때는 `ios/.xcode.env.local`에 `export APP_VARIANT=<이름>`을 넣는다. 빠지면 앱만 `dev` App Group을 써서, 확장이 토큰을 못 찾거나 전에 로그인한 계정으로 보낸다. `ios/`를 새로 만들면 다시 넣는다.
 - 시뮬레이터 Safari에서 문장을 골라 공유하고 PQRST를 누른다. 처음에는 공유 시트 맨 끝 "더 보기"에서 켜야 한다.
   - 300자 이하는 "보냈어요"를 띄우고 저절로 닫힌다.
   - 300자를 넘으면 시트에서 줄인 뒤 보낸다.
