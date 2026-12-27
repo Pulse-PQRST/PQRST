@@ -26,7 +26,7 @@ import { newClientId } from '../../src/lib/id';
 import { DARK, LIGHT } from '../../src/components/palette';
 import { t } from '../../src/i18n';
 import { stripSharedUrls } from '../../src/lib/sentences';
-import { queueEvent, readToken } from '../../src/lib/share-store';
+import { queueEvent, readToken, writeToken } from '../../src/lib/share-store';
 import { planShareText, selectionProps } from '../../src/lib/share-text';
 import { charCount, TEXT_MAX_CHARS } from '../../src/lib/text-limit';
 import { useSentencePick } from '../../src/lib/use-sentence-pick';
@@ -148,6 +148,8 @@ function Sheet(props: ShareProps) {
       kind === 'image'
         ? await sendCaptureImage(auth, { uri: value, clientId: id })
         : await sendCaptureText(auth, { text: value, clientId: id });
+    // 서버가 받지 않는 토큰이 남아 있으면 앱은 새로 받지 않는다. 지워야 앱을 열었을 때 다시 공유할 수 있다
+    if (!r.ok && r.code === 'invalid_capture_token' && readToken()?.token === stored.token) writeToken(null);
     finish(r, kind, () => send(kind, value));
   };
 
