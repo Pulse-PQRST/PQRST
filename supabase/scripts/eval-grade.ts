@@ -1,7 +1,7 @@
 // 채점 기준 확인 — 사람이 정답·오답을 정해 둔 답안을 judge()에 넣어 얼마나 맞게 판정하는지 본다 (DB 없이 Anthropic API만)
 //   set -a; . supabase/functions/.env; set +a
 //   deno run --allow-net --allow-env --allow-read --config supabase/functions/capture/deno.json supabase/scripts/eval-grade.ts
-//   환경변수: ANTHROPIC_API_KEY(필수), EVAL_RUNS(기본 2, 답이 흔들리는지 보려고 되풀이), EVAL_ONLY(사례 이름 일부)
+//   환경변수: ANTHROPIC_API_KEY(필수), EVAL_RUNS(기본 2, 답이 흔들리는지 보려고 되풀이), EVAL_ONLY(사례 이름 일부, 또는 '빈칸'·'작문')
 import { claudeFromEnv } from "../functions/_shared/anthropic.ts";
 import { emptyCardRow } from "../functions/_shared/fsrs.ts";
 import { type GradeContext, judge } from "../functions/_shared/grade.ts";
@@ -423,6 +423,102 @@ const G: Group[] = [
       ["Elle a envie d'un café.", true, "상황은 다르지만 맞게 씀"],
     ],
   },
+  // --- 일본어 상황 작문: 활용형을 '표현을 안 썼다'고 하지 않는지 ---
+  {
+    lang: "ja",
+    expr: "片付ける",
+    reading: "かたづける",
+    meaning: "치우다, 정리하다",
+    situation: "곧 손님이 오는데 거실이 지저분해서 가족에게 부탁하는 상황입니다.",
+    model: "お客さんが来る前に、テーブルの上の新聞を片付けて。",
+    cases: [
+      ["もうすぐお客さんが来るから、リビングを片付けてくれる？", true, "て형"],
+      ["お客さんが来るから部屋を片付けましょう。", true, "ましょう형"],
+      ["部屋をかたづけてください", true, "가나로 씀"],
+      ["リビングを掃除して", false, "비슷한 다른 말"],
+      ["片付ける", null, "표현만 씀 — 일본어로는 이것만으로도 문장이 됨"],
+      ["お客さんが来るから早くして", false, "표현을 안 씀"],
+    ],
+  },
+  {
+    lang: "ja",
+    expr: "乗り換える",
+    reading: "のりかえる",
+    meaning: "갈아타다",
+    situation: "친구에게 오사카역에서 특급으로 갈아타라고 알려 주는 상황입니다.",
+    model: "大阪駅で特急に乗り換えたほうが早いですよ。",
+    cases: [
+      ["大阪駅で特急に乗り換えればいいよ。", true, "ば형"],
+      ["昨日、東京駅で新幹線に乗り換えました。", true, "상황은 다르지만 맞게 씀"],
+      ["大阪駅で特急に乗ってください。", false, "표현을 안 씀"],
+    ],
+  },
+  {
+    lang: "ja",
+    expr: "断る",
+    reading: "ことわる",
+    meaning: "거절하다",
+    situation: "친구의 부탁을 들어주지 못했다고 말하는 상황입니다.",
+    model: "忙しかったので、友達の頼みを断りました。",
+    cases: [
+      ["忙しくて友達のお願いを断ってしまった。", true, "って형"],
+      ["行きたくないなら断ればいいのに。", true, "ば형"],
+      ["友達の頼みを聞きませんでした。", false, "표현을 안 씀"],
+    ],
+  },
+  {
+    lang: "ja",
+    expr: "懐かしい",
+    reading: "なつかしい",
+    meaning: "그립다, 반갑다",
+    situation: "오랜만에 옛날 사진을 보는 상황입니다.",
+    model: "この写真、懐かしいですね。",
+    cases: [
+      ["昔の写真を見て懐かしくなった。", true, "く형"],
+      ["この写真、懐かしかった！", true, "과거형"],
+      ["昔の写真を見て嬉しくなった。", false, "표현을 안 씀"],
+    ],
+  },
+  // --- 위 기준을 고칠 때 쓰지 않은 활용형 ---
+  {
+    lang: "ja",
+    expr: "間に合う",
+    reading: "まにあう",
+    meaning: "시간에 맞추다, 늦지 않다",
+    situation: "막차를 탈 수 있을지 걱정하는 상황입니다.",
+    model: "急げば終電に間に合うと思います。",
+    cases: [
+      ["走ったけど、終電に間に合わなかった。", true, "부정 과거형"],
+      ["もう間に合いそうにないね。", true, "そう형"],
+      ["今から行けばまにあいますか", true, "가나로 씀"],
+      ["終電に遅れそうです。", false, "표현을 안 씀"],
+    ],
+  },
+  {
+    lang: "es",
+    expr: "ponerse de acuerdo",
+    meaning: "합의하다",
+    situation: "친구들과 여행지를 정하는 상황입니다.",
+    model: "Por fin nos pusimos de acuerdo en ir a la playa.",
+    cases: [
+      ["Nunca nos ponemos de acuerdo.", true, "현재형"],
+      ["Ellos se pusieron de acuerdo ayer", true, "과거형"],
+      ["Decidimos ir a la playa.", false, "표현을 안 씀"],
+    ],
+  },
+  {
+    lang: "zh",
+    expr: "生气",
+    reading: "shēngqì",
+    meaning: "화내다",
+    situation: "친구가 약속에 늦어서 기분이 나쁜 상황입니다.",
+    model: "你又迟到了，我真的很生气。",
+    cases: [
+      ["我生你的气了。", true, "이합사 사이에 다른 말이 들어감"],
+      ["他生了三天气。", true, "이합사 사이에 다른 말이 들어감"],
+      ["我很不高兴。", false, "표현을 안 씀"],
+    ],
+  },
 ];
 
 const ID = "11111111-1111-1111-1111-111111111111";
@@ -431,7 +527,10 @@ const claude = claudeFromEnv();
 const runs = Number(Deno.env.get("EVAL_RUNS") ?? 2);
 const only = Deno.env.get("EVAL_ONLY");
 
-const jobs = G.flatMap((g) => g.cases.map((c) => ({ g, c }))).filter(({ g }) => !only || g.expr.includes(only));
+const kindOf = (g: Group) => g.cloze ? "빈칸" : g.translation ? "번역작문" : "상황작문";
+const jobs = G.flatMap((g) => g.cases.map((c) => ({ g, c }))).filter(({ g }) =>
+  !only || `${kindOf(g)} ${g.expr}`.includes(only)
+);
 const lines: string[] = [];
 let right = 0;
 let total = 0;
@@ -473,7 +572,7 @@ async function one({ g, c: [answer, want, why] }: (typeof jobs)[number]) {
     right += hits;
     total += runs;
   }
-  const kind = g.cloze ? "빈칸" : g.translation ? "번역작문" : "상황작문";
+  const kind = kindOf(g);
   const v = got.find((x) => x.is_correct !== want) ?? got[0];
   if (want === null) {
     const yes = got.filter((x) => x.is_correct).length;
