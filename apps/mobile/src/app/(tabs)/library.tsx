@@ -38,6 +38,11 @@ export default function Library() {
       setList(null);
     }
   }
+  // 보던 언어를 설정에서 뺐으면 지금 언어로 (칩이 사라져 바꿀 수 없다)
+  if (lang && profile.target_lang && !langs.includes(lang)) {
+    setLang(profile.target_lang);
+    setList(null);
+  }
 
   const openMenu = () =>
     sortRef.current?.measureInWindow((_x: number, y: number, _w: number, h: number) => {

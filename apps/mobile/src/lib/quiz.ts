@@ -52,6 +52,8 @@ export interface GradeResult {
   spelling_note: string | null;
   feedback: { text: string; corrected?: string } | null;
   next_due: string;
+  /** 이미 채점된 요청이면 그때 낸 답 ('모르겠어요'는 ''). 옛 서버는 보내지 않는다 */
+  graded_answer?: string;
 }
 
 export const QUIZ_LIMIT = 20;

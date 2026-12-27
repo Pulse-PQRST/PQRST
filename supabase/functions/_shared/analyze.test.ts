@@ -4,6 +4,7 @@ import { deepStrictEqual as assertEquals, ok as assert } from "node:assert";
 import {
   type AnalyzeDeps,
   type CandidateInsert,
+  chunkKeys,
   createAnalyzeDeps,
   type FinishPatch,
   runAnalysis,
@@ -482,6 +483,12 @@ Deno.test("findSaved: long Japanese text is looked up in short requests", async 
     throw new Error("unused");
   });
   await deps.findSaved("u", "ja", Array.from({ length: 400 }, () => "読み書き"));
-  assertEquals(sizes.length, 4);
   assert(Math.max(...sizes) < 6000, String(sizes));
+  // 한국어 해설이 많은 글은 네 낱말 묶음이라 키 하나가 훨씬 길다
+  sizes.length = 0;
+  const ko = Array.from({ length: 400 }, (_, i) => `${i}번째 분위기를 부드럽게 만들곤`);
+  await deps.findSaved("u", "en", ko);
+  assert(Math.max(...sizes) < 6000, String(sizes));
+  assertEquals(chunkKeys(ko).flat(), ko);
+  assertEquals(chunkKeys([]), []);
 });

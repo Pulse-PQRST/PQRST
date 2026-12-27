@@ -302,6 +302,25 @@ function toBase64(bytes: Uint8Array): string {
   return btoa(s);
 }
 
+/**
+ * 키를 주소 길이에 맞춰 나눈다. 키는 주소에 실리고 한글·한자는 한 글자가 9자로 늘어나서,
+ * 개수로 나누면 네 낱말씩 묶는 한국어 글에서 주소가 1만 자를 넘는다
+ */
+export function chunkKeys(keys: string[], max = 4000): string[][] {
+  const out: string[][] = [];
+  let size = Infinity;
+  for (const key of keys) {
+    const n = encodeURIComponent(key).length + 9; // 따옴표 둘과 쉼표
+    if (size + n > max) {
+      out.push([]);
+      size = 0;
+    }
+    out[out.length - 1].push(key);
+    size += n;
+  }
+  return out;
+}
+
 export function createAnalyzeDeps(admin: SupabaseClient, claude: CallClaude = meteredClaude(admin)): AnalyzeDeps {
   return {
     async loadCapture(id) {
@@ -327,18 +346,15 @@ export function createAnalyzeDeps(admin: SupabaseClient, claude: CallClaude = me
     },
     async findSaved(userId, lang, normKeys) {
       if (!normKeys.length) return [];
-      // 키는 주소에 실린다. 일본어·중국어는 한 글자가 9자로 늘어나서 400개를 한 번에 보내면 주소가 너무 길다
-      const chunks = Array.from(
-        { length: Math.ceil(normKeys.length / 100) },
-        (_, i) => normKeys.slice(i * 100, i * 100 + 100),
+      const found = await Promise.all(
+        chunkKeys(normKeys).map(async (keys) => {
+          let q = admin.from("expressions")
+            .select("id, lang, text, norm_key, senses(id, meaning, deleted_at)")
+            .eq("user_id", userId).is("deleted_at", null).in("norm_key", keys);
+          if (lang) q = q.eq("lang", lang);
+          return must(await q);
+        }),
       );
-      const found = await Promise.all(chunks.map(async (keys) => {
-        let q = admin.from("expressions")
-          .select("id, lang, text, norm_key, senses(id, meaning, deleted_at)")
-          .eq("user_id", userId).is("deleted_at", null).in("norm_key", keys);
-        if (lang) q = q.eq("lang", lang);
-        return must(await q);
-      }));
       const rows = found.flat() as {
         id: string;
         lang: string;

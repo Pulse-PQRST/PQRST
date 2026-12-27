@@ -75,11 +75,11 @@ function Flashcard({ item, reps, sessionId, top, onNext, onLock }: QProps) {
                   [3, t.quiz.rating.easy],
                 ] as const
               ).map(([r, label]) => (
-                <Button key={r} title={label} kind="secondary" style={{ flex: 1 }} disabled={busy} onPress={() => rate(r)} />
+                <Button key={r} title={label} kind="secondary" style={{ flex: 1 }} disabled={busy} settle onPress={() => rate(r)} />
               ))}
             </View>
           ) : (
-            <Button title={t.quiz.flashcard.flip} onPress={() => setFlipped(true)} />
+            <Button title={t.quiz.flashcard.flip} settle onPress={() => setFlipped(true)} />
           )}
         </>
       }
@@ -144,6 +144,8 @@ function Cloze({ item, sessionId, top, onNext, onLock }: QProps) {
   const [checking, setChecking] = useState(false);
   const [result, setResult] = useState<GradeResult | null>(null);
   const [error, setError] = useState<string | null>(null);
+  /** 앞서 보낸 답으로 이미 채점돼 있었는지 */
+  const [gradedFirst, setGradedFirst] = useState(false);
   const started = useStartTime();
   const requestId = useRequestId();
 
@@ -153,6 +155,11 @@ function Cloze({ item, sessionId, top, onNext, onLock }: QProps) {
     setError(null);
     try {
       const r = await grade({ item, sessionId, requestId, answer: value, latencyMs: since(started.current) });
+      // 응답을 못 받은 답이 서버에는 남아 있었다. 고쳐 낸 답이 아니라 채점된 답을 보인다
+      if (r.graded_answer !== undefined && r.graded_answer.trim() !== value.trim()) {
+        setAnswer(r.graded_answer);
+        setGradedFirst(true);
+      }
       setResult(r);
       // 화면 읽기: 정답·오답은 색과 아래쪽 상자로만 보여서 말로도 알린다
       const spoken = r.is_correct || !r.correct_answer ? [] : [t.quiz.cloze.correctAnswer(r.correct_answer)];
@@ -176,10 +183,10 @@ function Cloze({ item, sessionId, top, onNext, onLock }: QProps) {
         <>
           {error && <ErrorText>{error}</ErrorText>}
           {result ? (
-            <Button title={t.quiz.cloze.nextQuestion} onPress={() => onNext({ item, answer, result })} />
+            <Button title={t.quiz.cloze.nextQuestion} settle onPress={() => onNext({ item, answer, result })} />
           ) : (
             <View style={styles.rateRow}>
-              <Button title={t.quiz.cloze.dontKnow} kind="ghost" style={{ flex: 1 }} disabled={checking} onPress={() => submit('')} />
+              <Button title={t.quiz.cloze.dontKnow} kind="ghost" style={{ flex: 1 }} disabled={checking} settle onPress={() => submit('')} />
               <Button
                 title={t.common.confirm}
                 style={{ flex: 1 }}
@@ -251,6 +258,7 @@ function Cloze({ item, sessionId, top, onNext, onLock }: QProps) {
           <T v="item" style={{ color: ok ? c.success : c.error }}>
             {ok ? t.quiz.correct : t.quiz.wrong}
           </T>
+          {gradedFirst && <T v="sub">{t.quiz.cloze.gradedFirst}</T>}
           {!ok && result.correct_answer && <T v="sub" style={{ color: c.text }}>{t.quiz.cloze.correctAnswer(result.correct_answer)}</T>}
           {!ok && answer.trim() && result.feedback?.text ? <T v="sub">{result.feedback.text}</T> : null}
           {result.spelling_note && <T v="sub" style={{ color: c.text }}>{t.quiz.cloze.spelling(result.spelling_note)}</T>}
@@ -353,7 +361,7 @@ function Compose({ item, sessionId, top, onNext, onLock }: QProps) {
             {failed && (
               <Button title={t.common.resend} kind="secondary" style={{ flex: 1 }} onPress={() => outcome.current?.resend?.()} />
             )}
-            <Button title={t.common.next} style={{ flex: 1 }} onPress={() => outcome.current && onNext(outcome.current)} />
+            <Button title={t.common.next} style={{ flex: 1 }} settle onPress={() => outcome.current && onNext(outcome.current)} />
           </View>
         ) : (
           <Button title={t.quiz.compose.submit} disabled={!answer.trim()} onPress={submit} />

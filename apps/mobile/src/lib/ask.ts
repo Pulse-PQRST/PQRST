@@ -11,7 +11,8 @@ export interface AskRequest {
   destructive: boolean;
   /** 취소 버튼 글자. undefined면 '취소', null이면 버튼 하나짜리 안내 */
   cancel: string | null | undefined;
-  answer: (yes: boolean) => void;
+  /** null = 버튼을 누르지 않고 닫음 (Android 뒤로) */
+  answer: (yes: boolean | null) => void;
 }
 
 let queue: AskRequest[] = [];
@@ -19,10 +20,10 @@ let seq = 0;
 const listeners = new Set<() => void>();
 const emit = () => listeners.forEach((l) => l());
 
-function push(req: Omit<AskRequest, 'id' | 'answer'>): Promise<boolean> {
+function push(req: Omit<AskRequest, 'id' | 'answer'>): Promise<boolean | null> {
   return new Promise((resolve) => {
     const id = ++seq;
-    const answer = (yes: boolean) => {
+    const answer = (yes: boolean | null) => {
       if (!queue.some((r) => r.id === id)) return; // 버튼을 두 번 눌러도 한 번만
       queue = queue.filter((r) => r.id !== id);
       emit();
@@ -33,13 +34,13 @@ function push(req: Omit<AskRequest, 'id' | 'answer'>): Promise<boolean> {
   });
 }
 
-/** 확인을 누르면 true, 취소·Android 뒤로 버튼이면 false */
+/** 확인을 누르면 true, 취소면 false, Android 뒤로 버튼이면 null (둘째 버튼도 무언가를 하는 창에서만 false와 구별한다) */
 export function ask(
   title: string,
   message: string,
   ok: string,
   opts: { destructive?: boolean; cancel?: string } = {},
-): Promise<boolean> {
+): Promise<boolean | null> {
   return push({ title, message, ok, destructive: !!opts.destructive, cancel: opts.cancel });
 }
 
