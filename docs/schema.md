@@ -145,7 +145,7 @@
 | capture_id, position | |
 | expression, base_form, norm_key | `norm_key`는 DB가 계산한다(generated). |
 | kind, pos | kind는 `word`, `phrase`, `idiom` |
-| recommended, is_easy | 추천 여부, 쉬운 단어(접힘) 여부 |
+| recommended, is_easy | 추천 여부, 쉬운 단어(접힘) 여부. 제 난이도의 단어부터 추천하고, 그보다 쉬우면 접는다 |
 | senses jsonb | `[{meaning, reading, cefr, grammar, tip, in_context, matched_sense_id}]` |
 | tags text[] | 추출이 제안한 기본 태그의 key. `{}`는 맞는 태그 없음, null은 제안 없음(MCP, 2026-12-26 이 칸이 생기기 전) |
 | context_sentence, context_translation, context_truncated | 원문 속 문장 |
@@ -172,7 +172,7 @@
 
 **expression_tags**: 표현에 붙은 태그. PK `(expression_id, tag_id)`
 `expression_id, tag_id, user_id, source(ai·user·deck), created_at`
-- 새 표현의 기본 태그는 추출(`extract_v8`)과 직접 입력(`define_v5`)이 제안하고, 검토에서 고친 대로 저장할 때 붙는다. 자동 저장이면 제안 그대로 붙는다. 제안이 없으면 새 문장을 만드는 호출(`quiz_items_v9`)이 표현마다 한 번 고른다. 주제는 하나까지, 슬랭이면 `slang`도 붙는다. 애매하면 붙이지 않는다. 사용자가 뗀 태그를 다시 붙이지 않는다.
+- 새 표현의 기본 태그는 추출(`extract_v9`)과 직접 입력(`define_v5`)이 제안하고, 검토에서 고친 대로 저장할 때 붙는다. 자동 저장이면 제안 그대로 붙는다. 제안이 없으면 새 문장을 만드는 호출(`quiz_items_v9`)이 표현마다 한 번 고른다. 주제는 하나까지, 슬랭이면 `slang`도 붙는다. 애매하면 붙이지 않는다. 사용자가 뗀 태그를 다시 붙이지 않는다.
 - 이미 있던 표현을 다시 저장하면 직접 붙인 태그만 더하고, 떼지 않는다. 검토 화면은 이미 저장한 표현인지 알려 주지 않는다.
 - 덱 표현에는 `deck`(기본 덱)과 `deck_cards.tags`에 정해 둔 태그가 붙는다. 덱 주제가 곧 태그는 아니다.
 - `deck`은 자동으로만 붙고 뗄 수만 있다. 그 표현을 다른 글에서 다시 저장하면(contexts의 source가 `deck`·`manual`이 아니면) 트리거 `contexts_untag_deck`이 뗀다.

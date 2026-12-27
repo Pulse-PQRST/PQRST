@@ -1,4 +1,4 @@
-// 추출 프롬프트 v8. analyze가 캡처마다 한 번 호출한다
+// 추출 프롬프트 v9. analyze가 캡처마다 한 번 호출한다
 //   4·5차 피드백을 기준으로 처음부터 다시 썼다. 길게 늘이지 말고 짧은 원칙으로 유지한다.
 //   출력 모양(SCHEMA)과 검사(cleanOutput)는 v3와 같고, 후보 상한만 8 → 20이다.
 //   v5에서 바뀐 것: 프랑스어(지원 언어, 명사의 성·관사·복수), expression은 문장 속 형태 그대로.
@@ -7,7 +7,9 @@
 //   v7에서 바뀐 것: 문장 없이 단어만 보내면 오타를 바로잡는다. 전에는 틀린 철자로 저장하고 팁에 '~의 오타'라고 적었다
 //   v8에서 바뀐 것: 뜻을 모국어로 쓰라는 말을 뜻 규칙과 입력 바로 앞에 다시 적는다. 지금 언어와 다른 언어의 단어만 보내면
 //   뜻이 영어나 그 언어로 나올 때가 있었다 (단어 48개를 두 번씩: v7 25개, v8 0개)
-//   비교는 supabase/scripts/eval-extract.ts, 오타는 eval-typo.ts
+//   v9에서 바뀐 것: 제 레벨의 단어는 배우는 중이라 추천한다. 전에는 A1 학습자가 A1 단어를 다 안다고 봐서 47개 중 46개가 '쉬움'이었고,
+//   자동 저장을 켠 입문자는 쉬운 글을 보내면 아무것도 저장되지 않았다
+//   비교는 supabase/scripts/eval-extract.ts, 오타는 eval-typo.ts, 레벨별 추천은 eval-level.ts
 // 프롬프트를 바꾸면 버전을 올리고 새 파일로 (captures.prompt_version·llm_calls.prompt_version에 남음)
 import { nullable } from "../anthropic.ts";
 import { joinLines, kataToHira, straightQuotes } from "../text.ts";
@@ -15,7 +17,7 @@ import { cleanGrammar, cleanTags, type Grammar, LANG_NAMES, LEVELS, TAG_SCHEMA, 
 
 export type { Grammar };
 
-export const PROMPT_VERSION = "extract-v8";
+export const PROMPT_VERSION = "extract-v9";
 
 /** 앱이 지원하는 학습 언어 — 이 밖의 언어는 "other" */
 export const SUPPORTED_LANGS = ["en", "es", "fr", "ja", "zh"] as const;
@@ -77,7 +79,7 @@ Fields
 - expression: the exact characters of the sentence, in the form they have there, without surrounding punctuation. Never turn it into the dictionary form: from 窓が閉まってて take 閉まってて, from 何も知らずに take 知らず, from 楽しかった take 楽しかった. Only a pattern whose parts stand apart is joined with … (不但…而且, not only … but also); list such patterns too. Lower-case the first letter when it is a capital only because it starts a sentence or line; keep capitals for names, the pronoun "I" and acronyms, and mark those with proper_noun.
 - base_form: the dictionary form (閉まる, 知る, 楽しい), or null if the expression already is that form. For an expression, the form a dictionary lists, with placeholders for the parts that depend on the sentence: made up my mind → make up one's mind, nadie dio su brazo a torcer → dar su brazo a torcer. Abbreviations stay as written.
 - kind: word, phrase (a fixed expression you can work out once you know it) or idiom (figurative). pos: the part of speech; for an expression that is not a verb, "phrase" or "idiom".
-- is_easy: the learner surely knows it already. recommended: they probably do not and it is worth saving; slang and idioms usually are. Never both.
+- is_easy: the learner surely knows it already. recommended: they probably do not and it is worth saving; slang and idioms usually are. Never both. A learner at a level is still learning the words of that level, so those are recommended, and words clearly below it are easy. An A1 learner has only just started: apart from greetings, numbers and the most basic function words, every word is new to them, however simple it looks (friend, rain, eat, 映画).
 - senses: the meaning used here first (the only one with in_context true), plus up to two other common meanings of the same word if a learner could confuse them. Easy words get only the meaning used here.
   - meaning: a short ${native} dictionary gloss of the base form (${native} also for a lone word), so positive even in a negative sentence. No notes in parentheses, except the full form of an abbreviation: "<meaning> (= I can't lie)".
   - reading: always given for Japanese and Chinese, for the base form. Japanese in hiragana, Chinese in pinyin with tone marks and spaces between syllables; null for other languages.

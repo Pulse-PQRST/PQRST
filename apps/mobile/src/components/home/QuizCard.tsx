@@ -75,7 +75,8 @@ function Lines({ card, finishedToday, onHowToSave }: { card: CardState; finished
     case 'first':
       return (
         <>
-          <Title>{t.home.quiz.firstTitle}</Title>
+          {/* 두 줄이라 숫자 줄에 맞춘 높이(Title)를 쓰면 줄 사이가 벌어진다 */}
+          <T v="title">{t.home.quiz.firstTitle}</T>
           <Pressable onPress={onHowToSave} accessibilityRole="button" hitSlop={8}>
             <T v="text" style={{ color: c.text, textDecorationLine: 'underline' }}>
               {t.home.quiz.howToSave}
