@@ -251,6 +251,10 @@ export async function imageUrl(path: string): Promise<string | null> {
   return data?.signedUrl ?? null;
 }
 
+/** 다시 분석해도 결과가 같은 실패인지. 지원하지 않는 언어이거나 읽을 수 없는 사진 (사진은 영역을 다시 지정하면 될 수 있다) */
+export const retryUseless = ({ error }: Pick<Capture, 'error'>): boolean =>
+  error === 'unsupported_language' || error === 'unsupported_image_type';
+
 /** 실패 이유 한 줄 — 사용자에게 키·코드 이름은 보여주지 않는다. now는 화면에서 useNow()로 */
 export function errorText({ error: code, analyzed_at }: Pick<Capture, 'error' | 'analyzed_at'>, now: number): string {
   if (!code) return t.errors.analysis.other;

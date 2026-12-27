@@ -1,13 +1,13 @@
 // 검토 상세에서 고를 게 없는 경우
 //   AlreadySaved: 서버가 이미 저장함(자동 저장·중복) — 결과만 보여 주고 '확인'
-//   Failed: 분석 실패·멈춤 — 다시 시도, 또는 표현 직접 입력해 저장
+//   Failed: 분석 실패·멈춤 — 다시 시도(해도 소용없으면 뺀다), 또는 표현 직접 입력해 저장
 import { useCallback, useEffect, useState } from 'react';
 import { StyleSheet, View } from 'react-native';
 
 import { AddRow, Button, Card, Checkbox, ErrorText, IconButton, Loading, Page, SectionLabel, T, useColors } from '@/components/ui';
 import { t } from '@/i18n';
 import { errorMessage } from '@/lib/errors';
-import { type Candidate, type ConfirmItem, errorText, retryAnalysis, savedSense } from '@/lib/review';
+import { type Candidate, type ConfirmItem, errorText, retryAnalysis, retryUseless, savedSense } from '@/lib/review';
 import { sentenceWith } from '@/lib/text-match';
 import { useReconnected } from '@/lib/use-connection';
 import { useNow } from '@/lib/use-now';
@@ -106,6 +106,8 @@ export function Failed({ capture, top, stuck, onClose, leaving, onDirty }: Outco
   const { save, saving, saveError, result } = useConfirmSave(capture.id, onClose);
   useDirty(!saving && manual.length > 0, onDirty);
   const sentenceOf = (expr: string) => sentenceWith(expr, [], capture.raw_text);
+  const canRetry = stuck || !retryUseless(capture);
+  const f = t.capture.failed;
 
   return (
     <>
@@ -118,7 +120,7 @@ export function Failed({ capture, top, stuck, onClose, leaving, onDirty }: Outco
               {saveError && <ErrorText>{saveError}</ErrorText>}
               <Button title={t.capture.saveSelected(manual.length)} loading={saving || leaving} onPress={() => save(manual.map(toSelection))} />
             </>
-          ) : (
+          ) : canRetry ? (
             <>
               {retryError && <ErrorText>{retryError}</ErrorText>}
               <Button
@@ -134,19 +136,17 @@ export function Failed({ capture, top, stuck, onClose, leaving, onDirty }: Outco
                 }}
               />
             </>
-          )
+          ) : undefined
         }
       >
         <SourceCard capture={capture} />
         {/* 실패는 빨간 테두리와 빨간 글씨로 */}
         <Card style={stuck ? undefined : { borderColor: c.error }}>
           <T v="item" style={stuck ? undefined : { color: c.error }}>
-            {stuck ? t.capture.failed.stuck : errorText(capture, now)}
+            {stuck ? f.stuck : errorText(capture, now)}
           </T>
           <T v="sub">
-            {capture.image_path
-              ? t.capture.failed.hintImage
-              : t.capture.failed.hint}
+            {capture.image_path ? (canRetry ? f.hintImage : f.hintImageNoRetry) : canRetry ? f.hint : f.hintNoRetry}
           </T>
         </Card>
         {manual.map((d) => (
@@ -158,12 +158,12 @@ export function Failed({ capture, top, stuck, onClose, leaving, onDirty }: Outco
             </View>
             <IconButton
               name="close"
-              label={t.capture.failed.remove}
+              label={f.remove}
               onPress={() => setManual((ms) => ms.filter((m) => m.key !== d.key))}
             />
           </View>
         ))}
-        <AddRow label={t.capture.failed.addManual} onPress={() => setSheet(true)} />
+        <AddRow label={f.addManual} onPress={() => setSheet(true)} />
       </Page>
       <ManualSheet
         visible={sheet}

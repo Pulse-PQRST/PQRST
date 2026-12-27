@@ -16,7 +16,7 @@ import { useInbox } from '@/lib/inbox';
 import { captureSourceLabel } from '@/lib/library';
 import { LANGUAGES, languageOf } from '@/lib/languages';
 import { useProfile } from '@/lib/profile';
-import { errorText, type InboxCapture, type InboxState, inboxState, retryAnalysis } from '@/lib/review';
+import { errorText, type InboxCapture, type InboxState, inboxState, retryAnalysis, retryUseless } from '@/lib/review';
 import { relativeTime } from '@/lib/dates';
 import { useNow } from '@/lib/use-now';
 
@@ -196,6 +196,8 @@ function Item({ capture, now, onChanged }: { capture: InboxCapture; now: number;
   const visible = pending.filter((x) => !(hideEasy && x.is_easy && !x.recommended)).length;
   const saved = capture.candidates.filter((x) => x.state === 'saved');
   const failed = state === 'failed' || state === 'stuck';
+  const canRetry = state === 'stuck' || !retryUseless(capture);
+  const reason = errorText(capture, now).replace(/\.$/, '');
   const source = captureSourceLabel(capture);
   // 실패해도 원문 한 줄은 그대로, 사유는 '다시 시도' 줄에
   const text = titleOf(capture);
@@ -228,14 +230,15 @@ function Item({ capture, now, onChanged }: { capture: InboxCapture; now: number;
       {(state === 'duplicate' || state === 'auto_saved') && (
         <T v="caption">{t.review.savedSummary(saved[0]?.base_form ?? saved[0]?.expression ?? '', saved.length - 1)}</T>
       )}
-      {failed && (
+      {failed && !canRetry && (
+        <T v="caption" style={{ color: c.error, fontWeight: '700' }}>
+          {reason}
+        </T>
+      )}
+      {failed && canRetry && (
         <Pressable onPress={retry} disabled={retrying} hitSlop={12} accessibilityRole="button">
           <T v="caption" style={state === 'failed' ? { color: c.error, fontWeight: '700' } : undefined}>
-            {retrying
-              ? t.review.retrying
-              : state === 'stuck'
-                ? t.review.stuckRetry
-                : t.review.failedRetry(errorText(capture, now).replace(/\.$/, ''))}
+            {retrying ? t.review.retrying : state === 'stuck' ? t.review.stuckRetry : t.review.failedRetry(reason)}
           </T>
         </Pressable>
       )}
