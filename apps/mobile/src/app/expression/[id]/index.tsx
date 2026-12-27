@@ -245,7 +245,7 @@ function Stat({ value, label }: { value: string; label: string }) {
       <T style={[styles.statValue, { color: c.text }]} numberOfLines={1} adjustsFontSizeToFit maxFontSizeMultiplier={1.5}>
         {value}
       </T>
-      <T v="tiny" style={{ color: c.sub }}>
+      <T v="tiny" style={{ color: c.sub, textAlign: 'center' }}>
         {label}
       </T>
     </View>

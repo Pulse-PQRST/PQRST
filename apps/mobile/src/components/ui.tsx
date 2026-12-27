@@ -752,6 +752,8 @@ export function Input({
     >
       <TextInput
         ref={ref}
+        // 한 줄 칸에 쓰면 넘치는 글이 '…' 없이 낱말째 사라진다
+        lineBreakStrategyIOS={props.multiline ? 'hangul-word' : undefined}
         // 글자를 적으면 placeholder가 사라져 어떤 칸인지 알 수 없다. 비어 있을 때는 iOS가 placeholder를 읽으므로 두 번 읽지 않게 뺀다
         accessibilityLabel={fieldLabel ?? (props.value ? props.placeholder : undefined)}
         placeholderTextColor={c.hint}
@@ -817,7 +819,7 @@ export function AccordionHeader({
     >
       {leading}
       {/* 줄 수를 막지 않는다. 큰 글씨에서 저장 안내 제목이 '텍스트: 선택 →…'로 잘렸다 */}
-      <T v="item" style={{ flex: 1 }}>
+      <T v="item" style={{ flex: 1, paddingVertical: 8 }}>
         {title}
       </T>
       <View style={styles.iconButton}>
