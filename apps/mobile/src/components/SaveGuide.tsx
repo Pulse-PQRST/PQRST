@@ -82,20 +82,26 @@ function Guide({
   );
 }
 
-// 0-5 사용법 영상 — 시뮬레이터 화면 녹화 → 애니메이션 WebP(가로 480, 12fps, 1MB 이하)
-//   파일이 생기면 assets/onboarding/{text,screenshot,in-app}.webp에 넣고 아래 null을 require(...)로 바꾼다
-//   예: text: require('@/assets/onboarding/text.webp'). 블록은 하나만 펼쳐서 영상도 한 번에 하나만 재생
+// 0-5 사용법 영상 — 화면 녹화 → GIF(가로 480, 12fps). 앱에 같이 들어가므로 되도록 1MB 이하
+//   파일이 생기면 assets/onboarding/{text,screenshot,in-app}.gif에 넣고 아래 null을 require(...)로 바꾼다
+//   예: text: require('@/assets/onboarding/text.gif'). 블록은 하나만 펼쳐서 영상도 한 번에 하나만 재생
 const GUIDE_VIDEOS: Record<'text' | 'screenshot' | 'in_app', number | null> = {
   text: null,
   screenshot: null,
   in_app: null,
 };
 
-/** 영상이 아직 없으면 아무것도 그리지 않는다 (글 안내만으로 충분하다) */
+/** GIF를 넣기 전까지는 자리만 보인다 */
 function GuideVideo({ kind }: { kind: keyof typeof GUIDE_VIDEOS }) {
+  const c = useColors();
   const source = GUIDE_VIDEOS[kind];
-  if (!source) return null;
-  return <Image source={source} style={styles.video} contentFit="contain" autoplay accessibilityLabel={t.guide.video} />;
+  if (source)
+    return <Image source={source} style={styles.video} contentFit="contain" autoplay accessibilityLabel={t.guide.video} />;
+  return (
+    <View style={[styles.video, styles.videoEmpty, { backgroundColor: c.fill }]}>
+      <T v="caption">{t.guide.videoPending}</T>
+    </View>
+  );
 }
 
 /** note: 순서가 아닌 도움말이라 번호를 붙이지 않는다 */
@@ -114,5 +120,6 @@ function Steps({ items, note }: { items: string[]; note: string }) {
 
 const styles = StyleSheet.create({
   video: { height: 280, borderRadius: 12, overflow: 'hidden' },
+  videoEmpty: { alignItems: 'center', justifyContent: 'center' },
   badge: { width: 24, height: 24, borderRadius: 12, alignItems: 'center', justifyContent: 'center' },
 });

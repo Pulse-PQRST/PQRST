@@ -533,6 +533,7 @@ async function loadCapture(
 ): Promise<{ capture: CaptureInfo; candidates: Map<string, CandidateRow> }> {
   const { data: capture, error: e1 } = await admin.from("captures")
     .select("id, user_id, lang, source, source_app, reviewed_at").eq("id", captureId).eq("user_id", userId)
+    .is("purged_at", null) // 다른 기기에서 지운 글. 후보의 내용이 비어 있다
     .maybeSingle();
   if (e1) throw e1;
   if (!capture) throw new HttpError(404, "capture_not_found");

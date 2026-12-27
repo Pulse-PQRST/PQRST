@@ -5,6 +5,7 @@ import { Platform } from 'react-native';
 import { clearImages } from './android-share';
 import { saveDeckFailure } from './deck-notice';
 import { clearNotifications } from './notifications';
+import { clearPhotoCache } from './photo-cache';
 import { LEGACY_KEY } from './prefs';
 import { dropEvents, readEvents, readToken, writeToken } from './share-store';
 import { supabase } from './supabase';
@@ -19,6 +20,7 @@ export async function forgetAccount(): Promise<void> {
   writeToken(null);
   dropEvents(readEvents().length);
   clearImages();
+  await clearPhotoCache();
   await saveDeckFailure([]).catch(() => {});
   await AsyncStorage.removeItem(LEGACY_KEY).catch(() => {});
   if (Platform.OS !== 'web') await clearNotifications().catch(() => {});
@@ -44,7 +46,7 @@ export async function logout(): Promise<void> {
   if (error) console.warn('logout', error.message);
 }
 
-/** 성공하면 로그아웃까지 끝나 첫 화면(온보딩)으로 돌아간다. 실패하면 false — 계정은 그대로라 다시 누를 수 있다 */
+/** 성공하면 로그아웃까지 끝나 처음 화면으로 돌아간다. 실패하면 false — 계정은 그대로라 다시 누를 수 있다 */
 export async function deleteAccount(): Promise<boolean> {
   const { error } = await supabase.functions.invoke('delete-account', { method: 'POST' });
   if (error) {

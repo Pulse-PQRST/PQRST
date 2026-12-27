@@ -42,7 +42,7 @@ Fill in the fields in this order:
   }
 "understandable": would a native speaker understand the sentence without guessing? Mistakes in the rest of the sentence are fine: articles (a urgent call), tense, agreement, comparatives (more cheap), prepositions, spelling, accents, kana for kanji, a plain, blunt or informal tone, a detail left unsaid. False only when the sentence falls apart.${
     i.translation
-      ? `\n"same_message": does it say roughly the same thing as MEANING TO EXPRESS? Different wording or a small missing detail is true; a sentence about something else is false.`
+      ? `\n"same_message": could it be about the same event as MEANING TO EXPRESS? Different wording, a simpler sentence and missing details are true; only a sentence about something else is false.`
       : `\nTASK only suggests a situation. A sentence about a different situation is just as good.`
   }
 "corrected": the learner's sentence with errors fixed (same as the answer if nothing to fix).

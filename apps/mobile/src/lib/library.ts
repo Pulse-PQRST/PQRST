@@ -5,10 +5,11 @@ import { t } from '@/i18n';
 import { localDate, shownDue, type TodayLog } from './dates';
 import { genderLabel, type Grammar } from './grammar';
 import { libraryChanged } from './library-changes';
-import { SenseExistsError } from './sense-save';
+import { sweepPhotos } from './purged-photos';
 import { supabase } from './supabase';
 import type { Tag } from './tags';
 import { type ContextForm, fold } from './text-match';
+import { UserError } from './user-error';
 
 interface CardRow {
   due: string;
@@ -23,6 +24,7 @@ interface SenseRow {
   grammar: Grammar | null;
   reading: string | null;
   pos: string | null;
+  created_at: string;
   deleted_at: string | null;
   cards: CardRow | CardRow[] | null;
   contexts: { id: string; capture_id: string | null; sentence: string | null; saved_at: string }[] | null;
@@ -58,7 +60,7 @@ function cardsOf(s: SenseRow) {
 // contexts는 senses 아래에서 가져온다 — contexts에는 expression_id가 없고 뜻을 거쳐 찾음
 //   앱에서 표현 단위로 펼침. 이 select는 supabase/scripts/smoke-capture.sh의 '앱 select' 단계가 그대로 읽어 호출한다
 export const LIST_COLUMNS =
-  'id, text, base_form, created_at, updated_at, senses(id, meaning, grammar, reading, pos, deleted_at, cards(due, reps, review_logs(rating, judged_by, quiz_sessions!inner(mode))), contexts(id, capture_id, sentence, saved_at)), expression_tags(tags(id, key, name))';
+  'id, text, base_form, created_at, updated_at, senses(id, meaning, grammar, reading, pos, created_at, deleted_at, cards(due, reps, review_logs(rating, judged_by, quiz_sessions!inner(mode))), contexts(id, capture_id, sentence, saved_at)), expression_tags(tags(id, key, name))';
 
 /** 카드 아래 채점 기록을 오늘 것만 남기는 필터의 칸 (값은 localDate()) */
 const TODAY_LOGS = 'senses.cards.review_logs.quiz_sessions.local_date';
@@ -66,6 +68,11 @@ const TODAY_LOGS = 'senses.cards.review_logs.quiz_sessions.local_date';
 /** 뜻별 문맥을 표현 단위로 — 최근 저장이 먼저. 지운 뜻의 문맥도 'N번 저장함'에 들어간다 */
 function flattenContexts<C extends { saved_at: string }>(senses: { contexts: C[] | null }[]): C[] {
   return senses.flatMap((s) => s.contexts ?? []).sort((a, b) => b.saved_at.localeCompare(a.saved_at));
+}
+
+/** 지우지 않은 뜻을 만든 순서로. DB는 순서를 정해 주지 않아 뜻을 고치면 뒤로 간다. 목록과 상세의 번호가 같아야 한다 */
+function sensesOf<S extends { id: string; created_at: string; deleted_at: string | null }>(senses: S[]): S[] {
+  return senses.filter((s) => !s.deleted_at).sort((a, b) => a.created_at.localeCompare(b.created_at) || a.id.localeCompare(b.id));
 }
 
 /** expression_tags 줄 → 태그. 기본 태그가 먼저 */
@@ -78,7 +85,7 @@ function toLibrary(rows: unknown[]): LibraryExpression[] {
     senses: SenseRow[];
     expression_tags: { tags: Tag }[];
   })[]).map(({ expression_tags, ...e }) => {
-    const senses = e.senses.filter((s) => !s.deleted_at);
+    const senses = sensesOf(e.senses);
     const dues = senses.flatMap((s) => cardsOf(s).map((c) => shownDue(c.due, c.review_logs))).sort();
     return {
       ...e,
@@ -241,43 +248,41 @@ export async function fetchExpression(id: string): Promise<ExpressionDetail | nu
       tip: string | null;
       cefr_level: string | null;
       created_by: string;
-      created_at: string;
       contexts: DetailContext[] | null;
     })[];
   };
   return {
     ...d,
     tags: tagsOf(expression_tags),
-    senses: d.senses
-      .filter((s) => !s.deleted_at)
-      .sort((a, b) => a.created_at.localeCompare(b.created_at))
-      .map((s) => {
-        const card = cardsOf(s)[0];
-        return {
-          id: s.id,
-          meaning: s.meaning,
-          grammar: s.grammar,
-          reading: s.reading,
-          tip: s.tip,
-          pos: s.pos,
-          cefr_level: s.cefr_level,
-          created_by: s.created_by,
-          due: card ? shownDue(card.due, card.review_logs) : null,
-          reps: card?.reps ?? 0,
-        };
-      }),
+    senses: sensesOf(d.senses).map((s) => {
+      const card = cardsOf(s)[0];
+      return {
+        id: s.id,
+        meaning: s.meaning,
+        grammar: s.grammar,
+        reading: s.reading,
+        tip: s.tip,
+        pos: s.pos,
+        cefr_level: s.cefr_level,
+        created_by: s.created_by,
+        due: card ? shownDue(card.due, card.review_logs) : null,
+        reps: card?.reps ?? 0,
+      };
+    }),
     contexts: flattenContexts(d.senses),
   };
 }
 
-/** 뜻 추가 — add_sense RPC 한 번에 뜻 + 카드 + 플래시카드 + (예문이 있으면) 문맥 (앱은 contexts에 직접 못 씀) */
-export async function addSense(expressionId: string, meaning: string, example?: string): Promise<string> {
+/** 뜻 추가 — add_sense RPC 한 번에 뜻 + 카드 + 플래시카드 + (예문이 있으면) 문맥 (앱은 contexts에 직접 못 씀)
+ *  replacing: 같이 지울 뜻. 이 뜻들과는 겹쳐도 된다 */
+export async function addSense(expressionId: string, meaning: string, example?: string, replacing: string[] = []): Promise<string> {
   const { data, error } = await supabase.rpc('add_sense', {
     p_expression_id: expressionId,
     p_meaning: meaning,
     p_example: example?.trim() || null,
+    p_replacing: replacing,
   });
-  if (error) throw error.message === 'sense_exists' ? new SenseExistsError(t.expression.addSense.exists(meaning)) : error;
+  if (error) throw error.message === 'sense_exists' ? new UserError(t.expression.addSense.exists(meaning)) : error;
   return data as string;
 }
 
@@ -287,10 +292,11 @@ export async function updateSense(id: string, patch: { meaning?: string; tip?: s
   if (error) throw error;
 }
 
-/** 9-4 편집: 뜻 하나 지우기 (soft delete — 카드·문제는 퀴즈 조회에서 빠짐) */
+/** 9-4 편집: 뜻 하나 지우기. 뜻·예문·문제·답의 내용은 DB 트리거(senses_purge)가 바로 지운다. 되돌릴 수 없다 */
 export async function deleteSense(id: string) {
   const { error } = await supabase.from('senses').update({ deleted_at: new Date().toISOString() }).eq('id', id);
   if (error) throw error;
+  sweepPhotos();
 }
 
 /** 추가하거나 고친 뜻의 문제 만들기 (/sense-items) — 예문 문제 + AI 문제. 기다리지 않음, 실패해도 플래시카드는 있음 */
@@ -298,17 +304,12 @@ export function requestSenseItems(senseId: string) {
   supabase.functions.invoke('sense-items', { body: { sense_id: senseId } }).catch(() => {});
 }
 
-/** 지운 뜻 되살리기 (편집 저장이 중간에 실패했을 때) */
-export async function restoreSense(id: string) {
-  const { error } = await supabase.from('senses').update({ deleted_at: null }).eq('id', id);
-  if (error) throw error;
-}
-
-/** soft delete — 퀴즈 조회에서 빠진다 */
+/** 표현 지우기. 내용은 DB 트리거(expressions_purge)가 바로 지운다. 이 표현만 저장한 글과 사진도 같이 지워진다 */
 export async function deleteExpression(id: string) {
   const { error } = await supabase.from('expressions').update({ deleted_at: new Date().toISOString() }).eq('id', id);
   if (error) throw error;
   libraryChanged({ deleted: id });
+  sweepPhotos();
 }
 
 /** 저장한 문장의 출처. Claude에서 저장했으면 그 앱 이름 */

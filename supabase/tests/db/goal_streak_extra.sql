@@ -57,14 +57,16 @@ reset role;
 set local role authenticated;
 select pg_temp.act_as('aaaaaaaa-0000-0000-0000-000000000001');
 update public.senses set tip = '내 팁' where id = '50000000-0000-0000-0000-000000000003';
+select pg_temp.check('own sense: tip edited',
+  (select tip = '내 팁' from public.senses where id = '50000000-0000-0000-0000-000000000003'));
 update public.senses set deleted_at = now() where id = '50000000-0000-0000-0000-000000000003';
 select pg_temp.expect_fail('senses.cefr_level not writable by app',
   $q$update public.senses set cefr_level = 'C2' where id = '50000000-0000-0000-0000-000000000001'$q$);
 select pg_temp.act_as('bbbbbbbb-0000-0000-0000-000000000002');
 update public.senses set tip = 'hack' where id = '50000000-0000-0000-0000-000000000001';
 reset role;
-select pg_temp.check('own sense: tip edited + soft-deleted',
-  (select tip = '내 팁' and deleted_at is not null from public.senses where id = '50000000-0000-0000-0000-000000000003'));
+select pg_temp.check('own sense: deleted',
+  (select tip is null and deleted_at is not null from public.senses where id = '50000000-0000-0000-0000-000000000003'));
 select pg_temp.check('other user cannot edit (RLS)',
   (select tip is null from public.senses where id = '50000000-0000-0000-0000-000000000001'));
 set local role authenticated;

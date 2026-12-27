@@ -18,6 +18,8 @@ insert into auth.users (id, raw_app_meta_data) values
   ('bbbbbbbb-0000-0000-0000-000000000002', '{"role":"dev"}'),
   ('cccccccc-0000-0000-0000-000000000003', '{"role":"admin"}');
 update auth.users set raw_user_meta_data = '{"role":"admin"}' where id = 'aaaaaaaa-0000-0000-0000-000000000001';
+-- 동의하지 않은 계정은 llm_reserve가 막는다 (ai_consent.sql)
+update public.profiles set ai_consent_at = now();
 
 -- AI 한도 ----------------------------------------------------------------------
 -- 100만 출력 토큰 = $0.5 → 10만 토큰 = $0.05
@@ -74,7 +76,7 @@ select pg_temp.check('큰 이벤트', pg_temp.refused($q$insert into public.even
 select pg_temp.check('긴 이벤트 이름', pg_temp.refused($q$insert into public.events (name) values (repeat('x', 65))$q$));
 select pg_temp.check('이벤트 기록 시각은 못 정함', pg_temp.refused($q$insert into public.events (name, created_at) values ('x', '2000-01-01')$q$));
 insert into public.events (name, props) values
-  ('share_selection', jsonb_build_object('sentences_selected', repeat('9', 5000), 'sentences_total', '4'));
+  ('share_selection', jsonb_build_object('sentences_selected', repeat('9', 1500), 'sentences_total', '4'));
 select pg_temp.check('AI 한도 함수는 앱이 못 부름', pg_temp.refused($q$select public.llm_reserve(null, 'x', 0, 0)$q$));
 select pg_temp.check('잡아 둔 금액 표는 앱이 못 봄', pg_temp.refused($q$select * from public.llm_holds$q$));
 reset role;

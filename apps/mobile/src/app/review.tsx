@@ -24,10 +24,17 @@ export default function Review() {
   const params = useLocalSearchParams<{ saved?: string }>();
   const { captures, loading, error, refresh } = useInbox();
   const [refreshing, setRefreshing] = useState(false);
+  /** [다시 시도]로 받는 중. 당겨서 새로 고침 표시까지 뜨지 않게 따로 둔다 */
+  const [retrying, setRetrying] = useState(false);
   const [lang, setLang] = useState<string | null>(null);
   const toast = useToast();
   const now = useNow();
   const { hidden, remove } = useDismiss(refresh);
+  const retry = async () => {
+    setRetrying(true);
+    await refresh();
+    setRetrying(false);
+  };
 
   useFocusEffect(
     useCallback(() => {
@@ -94,7 +101,7 @@ export default function Review() {
             })}
           </ScrollView>
         )}
-        {error && !list.length && <Button title={t.common.retry} kind="secondary" onPress={refresh} />}
+        {error && !list.length && <Button title={t.common.retry} kind="secondary" loading={retrying} onPress={retry} />}
         {!loading && !error && !list.length && (
           <EmptyState
             symbol="tray"

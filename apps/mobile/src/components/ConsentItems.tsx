@@ -1,0 +1,111 @@
+// 동의 항목 체크 — 회원가입(SignupPage)과 app/consent.tsx(이미 계정이 있는 사람)가 같이 쓴다
+//   항목마다 따로 체크하고, 무엇에 동의하는지 접지 않고 바로 보여 준다
+import * as WebBrowser from 'expo-web-browser';
+import { Pressable, StyleSheet, useWindowDimensions, View } from 'react-native';
+
+import { t } from '@/i18n';
+import type { ConsentKey } from '@/lib/consent';
+import { PRIVACY_URL } from '@/lib/legal';
+
+import { TextLink } from './FirstScreen';
+import { Card, Checkbox, T } from './ui';
+
+export function ConsentItems({
+  items,
+  checked,
+  disabled,
+  onChange,
+}: {
+  items: readonly ConsentKey[];
+  checked: ConsentKey[];
+  disabled?: boolean;
+  onChange: (checked: ConsentKey[]) => void;
+}) {
+  const all = items.every((k) => checked.includes(k));
+  return (
+    <>
+      <View style={{ gap: 12 }}>
+        {items.length > 1 && (
+          <Row label={t.consent.all} strong checked={all} disabled={disabled} onPress={() => onChange(all ? [] : [...items])} />
+        )}
+        {items.map((k) => {
+          const on = checked.includes(k);
+          return (
+            <Card key={k} style={{ gap: 8 }}>
+              <Row
+                label={t.consent.required(t.consent.items[k].title)}
+                checked={on}
+                disabled={disabled}
+                onPress={() => onChange(on ? checked.filter((x) => x !== k) : [...checked, k])}
+              />
+              {t.consent.items[k].details.length > 0 && (
+                <View style={{ gap: 8, paddingLeft: 32 }}>
+                  <ConsentDetails item={k} />
+                </View>
+              )}
+            </Card>
+          );
+        })}
+      </View>
+      <View style={{ gap: 8 }}>
+        <T v="caption">{t.consent.refusal}</T>
+        {items.includes('ai') && <T v="caption">{t.consent.warning}</T>}
+      </View>
+      {PRIVACY_URL && <TextLink label={t.consent.policyLink} onPress={() => WebBrowser.openBrowserAsync(PRIVACY_URL!)} />}
+    </>
+  );
+}
+
+/** 무엇에 동의하는지. 설정의 '개인정보 처리 동의'(ConsentSheet)도 쓴다 */
+export function ConsentDetails({ item }: { item: ConsentKey }) {
+  // 글씨를 키우면 이름 칸이 좁아 '이전받는 자'가 중간에서 끊긴다 → 위아래로 놓는다
+  const stacked = useWindowDimensions().fontScale > 1.3;
+  return t.consent.items[item].details.map(([name, body]) => (
+    <View key={name} style={[styles.detail, stacked && styles.stacked]}>
+      <T v="caption" style={stacked ? { fontWeight: '600' } : styles.name}>
+        {name}
+      </T>
+      <T v="caption" style={!stacked && { flex: 1 }}>
+        {body}
+      </T>
+    </View>
+  ));
+}
+
+function Row({
+  label,
+  strong,
+  checked,
+  disabled,
+  onPress,
+}: {
+  label: string;
+  strong?: boolean;
+  checked: boolean;
+  disabled?: boolean;
+  onPress: () => void;
+}) {
+  return (
+    <Pressable
+      onPress={onPress}
+      disabled={disabled}
+      hitSlop={8}
+      accessibilityRole="checkbox"
+      accessibilityState={{ checked, disabled: !!disabled }}
+      accessibilityLabel={label}
+      style={[styles.row, strong && { paddingHorizontal: 16 }]}
+    >
+      <Checkbox checked={checked} />
+      <T v={strong ? 'heading' : 'item'} style={{ flex: 1 }}>
+        {label}
+      </T>
+    </Pressable>
+  );
+}
+
+const styles = StyleSheet.create({
+  row: { flexDirection: 'row', alignItems: 'center', gap: 12, minHeight: 32 },
+  detail: { flexDirection: 'row', gap: 8 },
+  stacked: { flexDirection: 'column', gap: 2 },
+  name: { width: 72 },
+});

@@ -118,7 +118,7 @@ export const settings = {
     failed: '보내지 못했어요. 잠시 뒤 다시 시도해 주세요.',
   },
 
-  /** ID(이메일)·PW 입력 (EmailPasswordForm) — 설정의 이메일 연동, 온보딩의 회원가입·로그인 */
+  /** ID(이메일)·PW 입력 (EmailPasswordForm) — 설정의 이메일 연동, 처음 화면의 회원가입·로그인 */
   /** 계정 → 연결된 앱 (Claude에서 허용한 것). 하나도 없으면 메뉴가 안 보인다 */
   apps: {
     title: '연결된 앱',
@@ -153,6 +153,8 @@ export const settings = {
     /** 연동·가입은 됐는데 다시 로그인이 안 됐을 때 */
     relogin: '연동은 됐지만 로그인에는 실패했어요.\nID와 PW로 다시 로그인해 주세요.',
     signUpRelogin: '가입은 됐지만 로그인에는 실패했어요.\n다시 로그인 화면에서 시도해 주세요.',
+    /** 가입은 끝났는데 다른 ID나 PW로 다시 눌렀을 때 */
+    signUpAlready: '이미 가입이 끝났어요.\n처음에 적은 ID와 PW로 로그인해 주세요.',
     loginFailed: 'ID 또는 PW가 맞지 않아요.',
     /** ID·PW와 상관없는 서버 문제 */
     loginUnavailable: '지금은 로그인하지 못했어요. 잠시 뒤 다시 시도해 주세요.',

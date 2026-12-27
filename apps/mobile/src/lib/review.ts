@@ -4,6 +4,7 @@ import { t } from '@/i18n';
 import { isNetworkError } from './connection';
 import type { Grammar } from './grammar';
 import { libraryChanged } from './library-changes';
+import { sweepPhotos } from './purged-photos';
 import { serverNow } from './server-clock';
 import { supabase } from './supabase';
 import type { ContextForm } from './text-match';
@@ -122,18 +123,19 @@ function sortCandidates(c: Capture): Capture {
   return { ...c, candidates: [...(c.candidates ?? [])].sort((a, b) => a.position - b.position) };
 }
 
-async function stamp(id: string, column: 'reviewed_at' | 'dismissed_at', at: string | null = new Date().toISOString()) {
-  const { error } = await supabase.from('captures').update({ [column]: at }).eq('id', id);
+async function stamp(id: string, column: 'reviewed_at' | 'dismissed_at') {
+  const { error } = await supabase.from('captures').update({ [column]: new Date().toISOString() }).eq('id', id);
   if (error) throw error;
 }
 
 /** 검토 끝 표시 (F7 '확인', 자동 저장 확인) */
 export const markReviewed = (id: string) => stamp(id, 'reviewed_at');
 
-/** 목록에서 지우기 (실패한 것 등) */
-export const dismiss = (id: string) => stamp(id, 'dismissed_at');
-/** 지운 것 되돌리기 */
-export const undismiss = (id: string) => stamp(id, 'dismissed_at', null);
+/** 목록에서 지우기. 글과 분석 결과는 DB 트리거(captures_purge)가 바로 지운다. 되돌릴 수 없다 */
+export async function dismiss(id: string) {
+  await stamp(id, 'dismissed_at');
+  sweepPhotos();
+}
 
 /** 분석 중이던 것 가운데 끝난 것이 있는지. 기다리는 동안 목록 전체를 되풀이해 받지 않으려고 */
 export async function anyFinished(ids: string[]): Promise<boolean> {
@@ -244,6 +246,7 @@ export function errorText(code: string | null): string {
   // 키가 없거나 거절됨(401·403) → 사용자가 할 수 있는 게 없음
   if (code === 'llm_missing_api_key' || code === 'llm_http_401' || code === 'llm_http_403')
     return t.errors.analysis.serverConfig;
+  if (code === 'llm_consent_required') return t.errors.analysis.consentRequired;
   // 한 사람의 하루 AI 한도 → 내일 다시 됨
   if (code === 'llm_user_budget_exceeded') return t.errors.analysis.dailyLimit;
   // 시간 초과·네트워크·과부하·하루 예산 상한 → 다시 시도하면 될 수 있음

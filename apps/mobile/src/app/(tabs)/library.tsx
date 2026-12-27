@@ -86,6 +86,10 @@ export default function Library() {
     }
   }, [lang]);
   useReconnected(load);
+  const retry = () => {
+    setError(null);
+    load();
+  };
   useLibraryChanges((x) => setList((l) => applyChange(l, x)));
 
   // 다른 앱에서 공유하고 돌아오면 자동 저장된 것이 있을 수 있다 → 앱으로 돌아올 때도 새로 불러온다
@@ -235,7 +239,7 @@ export default function Library() {
               title={t.common.retry}
               kind="secondary"
               style={{ marginTop: 12 }}
-              onPress={load}
+              onPress={retry}
             />
           )}
           {!list && !error && <LoadingBlock />}

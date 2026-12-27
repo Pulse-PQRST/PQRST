@@ -526,25 +526,40 @@ export function Toggle({
   small = false,
 }: {
   value: boolean;
-  onChange: (v: boolean) => void;
+  /** 저장하지 못했으면 false → 전 값으로 되돌린다 */
+  onChange: (v: boolean) => Promise<boolean> | void;
   label?: string;
   /** 문제 화면처럼 보조로 두는 곳 — 32×18 */
   small?: boolean;
 }) {
   const c = useColors();
+  // 저장이 끝나기를 기다리지 않고 바로 움직인다. 느린 연결에서 안 눌린 것처럼 보이지 않게 (StepSlider와 같음)
+  const [on, setOn] = useState(value);
+  const [synced, setSynced] = useState(value);
+  if (synced !== value) {
+    setSynced(value);
+    setOn(value);
+  }
+  const press = async () => {
+    const next = !on;
+    setOn(next);
+    if ((await onChange(next)) !== false) return;
+    // 그사이 또 눌렀으면 그 값을 둔다
+    setOn((now) => (now === next ? value : now));
+  };
   const [anim] = useState(() => new Animated.Value(value ? 1 : 0));
   useEffect(() => {
-    Animated.timing(anim, { toValue: value ? 1 : 0, duration: 160, easing: Easing.out(Easing.cubic), useNativeDriver: true }).start();
-  }, [value, anim]);
+    Animated.timing(anim, { toValue: on ? 1 : 0, duration: 160, easing: Easing.out(Easing.cubic), useNativeDriver: true }).start();
+  }, [on, anim]);
   const x = anim.interpolate({ inputRange: [0, 1], outputRange: [0, small ? 14 : TOGGLE_W - TOGGLE_KNOB - 6] });
   return (
     <Pressable
-      onPress={() => onChange(!value)}
+      onPress={press}
       hitSlop={small ? 14 : 8}
       accessibilityRole="switch"
       accessibilityLabel={label}
-      accessibilityState={{ checked: value }}
-      style={[styles.toggle, small && styles.toggleSmall, { backgroundColor: value ? c.inverse : c.line }]}
+      accessibilityState={{ checked: on }}
+      style={[styles.toggle, small && styles.toggleSmall, { backgroundColor: on ? c.inverse : c.line }]}
     >
       <Animated.View style={[styles.toggleKnob, small && styles.toggleKnobSmall, { backgroundColor: c.bg, transform: [{ translateX: x }] }]} />
     </Pressable>
@@ -922,9 +937,13 @@ interface ToastInset {
   base: number;
   overKeyboard: number;
 }
-const ToastCtx = createContext<{ show: (message: string, kind?: ToastKind, action?: ToastAction) => void }>({
-  show: () => {},
-});
+interface ToastApi {
+  /** 띄운 토스트의 번호를 돌려준다 */
+  show: (message: string, kind?: ToastKind, action?: ToastAction) => number;
+  /** 그 토스트가 아직 보이면 내린다 */
+  hide: (id: number) => void;
+}
+const ToastCtx = createContext<ToastApi>({ show: () => 0, hide: () => {} });
 const ToastInsetCtx = createContext<(owner: number, inset: ToastInset | null) => void>(() => {});
 
 export const TOAST_MS = 2200;
@@ -941,7 +960,9 @@ export function ToastProvider({ children }: { children: ReactNode }) {
   const show = useCallback((message: string, kind: ToastKind = 'success', action?: ToastAction) => {
     seq.current += 1;
     setToast({ id: seq.current, message, kind, action });
+    return seq.current;
   }, []);
+  const hide = useCallback((id: number) => setToast((t) => (t?.id === id ? null : t)), []);
   const register = useCallback((owner: number, next: ToastInset | null) => {
     setInset((cur) => (next ? { owner, inset: next } : cur?.owner === owner ? null : cur));
   }, []);
@@ -955,8 +976,7 @@ export function ToastProvider({ children }: { children: ReactNode }) {
       b.remove();
     };
   }, []);
-  const value = useMemo(() => ({ show }), [show]);
-  const dismiss = (id: number) => setToast((t) => (t?.id === id ? null : t));
+  const value = useMemo(() => ({ show, hide }), [show, hide]);
   return (
     <ToastCtx.Provider value={value}>
       <ToastInsetCtx.Provider value={register}>
@@ -967,12 +987,12 @@ export function ToastProvider({ children }: { children: ReactNode }) {
             toast={toast}
             inset={inset?.inset ?? null}
             keyboard={keyboard}
-            onDone={() => dismiss(toast.id)}
+            onDone={() => hide(toast.id)}
             onAction={
               toast.action
                 ? () => {
                     toast.action?.onPress();
-                    dismiss(toast.id);
+                    hide(toast.id);
                   }
                 : undefined
             }

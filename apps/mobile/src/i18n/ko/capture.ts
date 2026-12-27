@@ -71,6 +71,8 @@ export const capture = {
     defining: '뜻을 찾고 있어요…',
     /** hasSentence: 원문에 나온 표현이면 그 문장도 저장된다는 말을 붙임 */
     defined: (hasSentence: boolean) => `뜻을 채웠어요 · 고칠 수 있어요${hasSentence ? ' (나온 문장도 같이 저장돼요)' : ''}`,
+    /** 입력한 표현의 오타를 고쳤을 때 defined 앞에 붙임 */
+    corrected: '오타를 바로잡았어요.',
     notDefined: (hasSentence: boolean) =>
       `뜻을 찾지 못했어요. 뜻을 적어 주세요${hasSentence ? ' (나온 문장도 같이 저장돼요)' : ''}`,
     prompt: '후보에 없는 표현을 적어 주세요',

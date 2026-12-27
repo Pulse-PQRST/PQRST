@@ -40,7 +40,9 @@ export interface Profile {
   onboarded_at: string | null;
   /** 검토할 표현이 남았는데 '학습 시작'을 누르면 먼저 안내 */
   review_reminder: boolean;
-  /** 외부 AI로 보내는 것에 동의한 시각. null이면 동의 화면(app/ai-consent)을 먼저 보인다 */
+  /** 개인정보 수집·이용에 동의하고 만 14세 이상이라고 확인한 시각. 둘 중 하나라도 null이면 동의 화면(app/consent)을 먼저 보인다 */
+  privacy_consent_at: string | null;
+  /** 외부 AI로 보내는 것에 동의한 시각 */
   ai_consent_at: string | null;
 }
 
@@ -76,7 +78,7 @@ const Ctx = createContext<{
 });
 
 const COLUMNS =
-  'id, native_lang, target_lang, auto_save, quiz_size, hide_easy, notification_settings, timezone, streak_days, last_study_date, onboarded_at, review_reminder, ai_consent_at';
+  'id, native_lang, target_lang, auto_save, quiz_size, hide_easy, notification_settings, timezone, streak_days, last_study_date, onboarded_at, review_reminder, privacy_consent_at, ai_consent_at';
 const RETRY_MS = 5000;
 const LANG_COLUMNS = 'lang, level, level_auto, level_changed_at, position';
 
@@ -125,7 +127,7 @@ export function ProfileProvider({ userId, children }: { userId: string; children
       ]);
     } while (saves.current !== before); // 받는 사이 저장했으면 옛 값일 수 있다
     const failed = p.error ?? l.error;
-    if (failed) return setState((s) => keepReady(s, { status: 'error', message: errorMessage(failed, t.errors.offline) }));
+    if (failed) return setState((s) => keepReady(s, { status: 'error', message: errorMessage(failed) }));
     if (!p.data) {
       // 다른 기기에서 계정을 지웠다 → 이 기기도 로그아웃해 첫 화면으로
       const { data, error } = await supabase.auth.getUser();

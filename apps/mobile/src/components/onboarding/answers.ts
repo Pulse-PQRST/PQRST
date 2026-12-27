@@ -3,7 +3,7 @@ import { LANGUAGES } from '@/lib/languages';
 import { DAILY_MIN } from '@/lib/notify-plan';
 import type { OnboardingResult } from '@/lib/onboarding';
 
-/** 온보딩에서 고른 것. 계정을 만들 때까지 화면 상태에만 둔다 */
+/** 온보딩에서 고른 것. 마지막 단계에서 저장할 때까지 화면 상태에만 둔다 */
 export interface Answers {
   /** 고른 순서 */
   langs: string[];

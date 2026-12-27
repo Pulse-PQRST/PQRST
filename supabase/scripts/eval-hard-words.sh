@@ -16,7 +16,7 @@ JWT=$(jq -r .access_token <<<"$SIGNUP"); UID_=$(jq -r .user.id <<<"$SIGNUP")
 set_lang() {
   curl -sS -o /dev/null -w '%{http_code}' -X PATCH "$API/rest/v1/profiles?id=eq.$UID_" \
     -H "apikey: $KEY" -H "authorization: Bearer $JWT" -H 'content-type: application/json' \
-    -d "{\"target_lang\":\"$1\",\"level\":\"$LEVEL\"}"; echo " profile lang=$1 level=$LEVEL"
+    -d "{\"target_lang\":\"$1\",\"level\":\"$LEVEL\",\"ai_consent_at\":\"$(date -u +%FT%TZ)\"}"; echo " profile lang=$1 level=$LEVEL"
 }
 send() {
   local body; body=$(jq -nc --arg t "$1" '{source:"in_app_text", text:$t}')

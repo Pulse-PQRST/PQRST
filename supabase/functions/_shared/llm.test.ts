@@ -1,5 +1,5 @@
 import { deepStrictEqual as assertEquals, ok as assert, rejects } from "node:assert";
-import { type LlmCallRow, type LlmLedger, metered, type Reservation, usageTokens } from "./llm.ts";
+import { createLedger, type LlmCallRow, type LlmLedger, metered, type Reservation, usageTokens } from "./llm.ts";
 import { type CallClaude, LlmError } from "./anthropic.ts";
 
 function fakeLedger(blocked: Reservation["blocked"] = null) {
@@ -74,7 +74,13 @@ Deno.test("metered: failure is recorded with error code (and usage if the API an
 });
 
 Deno.test("metered: over budget → LLM not called, 전체와 한 사람을 다른 코드로", async () => {
-  for (const [blocked, code] of [["total", "budget_exceeded"], ["user", "user_budget_exceeded"]] as const) {
+  for (
+    const [blocked, code] of [
+      ["total", "budget_exceeded"],
+      ["user", "user_budget_exceeded"],
+      ["consent", "consent_required"],
+    ] as const
+  ) {
     const { ledger, rows } = fakeLedger(blocked);
     let called = false;
     const base: CallClaude = () => {
@@ -112,4 +118,19 @@ Deno.test("metered: 한도를 확인하지 못하면 부르지 않고, 기록만
   const { ledger, released } = fakeLedger();
   assertEquals((await metered(base, { ...ledger, record: down })(req)).json, { a: 1 });
   assertEquals(released, []); // 비용을 남기지 못했으니 잡아 둔 금액은 그대로 둔다
+});
+
+Deno.test("ledger: 부르는 사이 계정이 지워지면 주인 없이 기록한다", async () => {
+  const rows: { user_id: string | null }[] = [];
+  const admin = {
+    from: () => ({
+      insert: (row: { user_id: string | null }) => {
+        rows.push(row);
+        return Promise.resolve({ error: row.user_id ? { code: "23503" } : null });
+      },
+    }),
+  };
+  // deno-lint-ignore no-explicit-any
+  await createLedger(admin as any).record({ user_id: "gone", fn: "define" } as any);
+  assertEquals(rows.map((r) => r.user_id), ["gone", null]);
 });

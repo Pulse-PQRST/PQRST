@@ -15,7 +15,6 @@ import {
   fetchExpression,
   posLabel,
   requestSenseItems,
-  restoreSense,
   sourceLabel,
   updateSense,
 } from '@/lib/library';
@@ -26,7 +25,6 @@ import { errorMessage } from '@/lib/errors';
 import { logEvent } from '@/lib/events';
 import { genderLabel } from '@/lib/grammar';
 import { editedSense, repeatedMeaning, type SenseEdit, sensePatch } from '@/lib/sense-edit';
-import { saveSenses } from '@/lib/sense-save';
 import { useReconnected } from '@/lib/use-connection';
 import { clearDraftSenses, type DraftSense, getDraftSenses, removeDraftSense } from '@/lib/sense-draft';
 
@@ -66,11 +64,13 @@ export default function EditExpression() {
     }, [id, data, load]),
   );
 
-  // 처음부터 못 불러온 경우만. 고치던 것은 건드리지 않는다
-  useReconnected(() => {
-    if (data !== undefined) return;
+  const retry = () => {
     setError(null);
     load();
+  };
+  // 처음부터 못 불러온 경우만. 고치던 것은 건드리지 않는다
+  useReconnected(() => {
+    if (data === undefined) retry();
   });
 
   // 저장하지 못한 까닭은 무엇이든 고치면 지운다. 문제가 된 뜻을 지운 뒤에도 남아 있지 않게
@@ -125,18 +125,18 @@ export default function EditExpression() {
         if (patch.meaning) requestSenseItems(senseId); // 옛 뜻으로 만든 AI 문제는 DB가 빼 두었다. 새로 만든다 (기다리지 않음)
         logEvent('sense_edited', { sense_id: senseId, where: 'detail', fields: Object.keys(patch) }); // H2
       }
-      await saveSenses(added, deleted, {
-        add: async (n) => {
-          const senseId = await addSense(id, n.meaning, n.example);
-          // 하나씩 초안에서 뺌 — 중간에 실패해 다시 저장해도 이미 들어간 뜻을 또 넣지 않게
-          removeDraftSense(id, n.key);
-          setAdded(getDraftSenses(id));
-          requestSenseItems(senseId); // 예문·AI 문제 (기다리지 않음)
-        },
-        remove: deleteSense,
-        restore: restoreSense,
-      });
-      for (const sid of deleted) logEvent('sense_deleted', { sense_id: sid });
+      for (const n of added) {
+        const senseId = await addSense(id, n.meaning, n.example, deleted);
+        // 하나씩 초안에서 뺌 — 중간에 실패해 다시 저장해도 이미 들어간 뜻을 또 넣지 않게
+        removeDraftSense(id, n.key);
+        setAdded(getDraftSenses(id));
+        requestSenseItems(senseId); // 예문·AI 문제 (기다리지 않음)
+      }
+      // 지운 뜻은 되살릴 수 없어서 맨 마지막에 지운다
+      for (const sid of deleted) {
+        await deleteSense(sid);
+        logEvent('sense_deleted', { sense_id: sid });
+      }
       clearDraftSenses(id);
       close();
     } catch (e) {
@@ -166,7 +166,7 @@ export default function EditExpression() {
         {error ? (
           <>
             <ErrorText>{error}</ErrorText>
-            <Button title={t.common.retry} kind="secondary" onPress={load} />
+            <Button title={t.common.retry} kind="secondary" onPress={retry} />
           </>
         ) : (
           <T v="sub">{t.errors.notFound}</T>

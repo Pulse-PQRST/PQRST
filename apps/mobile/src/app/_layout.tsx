@@ -5,11 +5,12 @@ import { AppState, StyleSheet, useColorScheme, View } from 'react-native';
 import { GestureHandlerRootView } from 'react-native-gesture-handler';
 
 import { AskHost } from '@/components/AskHost';
-import { OnboardingStart } from '@/components/OnboardingFlow';
+import { StartFlow } from '@/components/StartFlow';
 import { Button, Loading, T, ToastProvider, useColors } from '@/components/ui';
 import { forgetAccount } from '@/lib/account';
 import { useAndroidShare } from '@/lib/android-share';
 import { AppOpenedTracker } from '@/lib/app-opened';
+import { hasConsented } from '@/lib/consent';
 import { InboxProvider } from '@/lib/inbox';
 import { useLegacyPrefsUpload } from '@/lib/prefs';
 import { useNotificationSync } from '@/lib/notifications';
@@ -52,21 +53,21 @@ function Gate() {
 
   if (state.status === 'loading') return <Loading />;
   if (state.status === 'offline') return <ErrorView message={t.errors.offline} onRetry={retry} />;
-  // 아직 계정 없음 → 온보딩. 마지막 회원가입 단계에서 계정을 만든다 (session.tsx)
-  if (state.status === 'none') return <OnboardingStart />;
+  // 아직 계정 없음 → 처음 화면. 동의하고 가입을 눌러야 계정을 만든다 (session.tsx)
+  if (state.status === 'none') return <StartFlow />;
 
   return (
     // key: 계정이 바뀌면 전 계정의 프로필·검토 목록을 비우고 처음부터 불러온다
     <ProfileProvider key={state.session.user.id} userId={state.session.user.id}>
       <ShareBridge userId={state.session.user.id} />
-      <AppStack />
+      <AppStack anonymous={state.session.user.is_anonymous === true} />
     </ProfileProvider>
   );
 }
 
-// 온보딩(F0) 전에는 온보딩만, AI 전송에 동의하기 전에는 동의 화면만, 끝나면 탭(홈·저장 목록·설정) + 탭 밖 화면
+// 개인정보와 AI 전송 동의 → 온보딩(F0) → 탭 순서로 하나씩만 보인다. 탭(홈·저장 목록·설정) + 탭 밖 화면
 //   검토 목록(F5 5-1)·표현 고르기(5-2)·퀴즈(F6)·표현 상세(9-3)·편집(9-4). 화면 위 막대는 각 화면의 TopBar
-function AppStack() {
+function AppStack({ anonymous }: { anonymous: boolean }) {
   const { state, refresh } = useProfileState();
 
   useEffect(() => {
@@ -77,7 +78,10 @@ function AppStack() {
   if (state.status === 'error') return <ErrorView message={state.message} onRetry={refresh} />;
 
   const onboarded = !!state.profile.onboarded_at && !!state.profile.target_lang;
-  const ready = onboarded && !!state.profile.ai_consent_at;
+  const consented = hasConsented(state.profile);
+  const ready = onboarded && consented;
+  // 가입을 마치지 못한 익명 계정은 처음 화면부터
+  const unfinished = !consented && !onboarded && anonymous;
   return (
     <InboxProvider>
       {ready && <OnboardedEffects />}
@@ -94,10 +98,13 @@ function AppStack() {
           {/* Android 공유 받기. iOS는 공유 확장(targets/share)이 따로 있다 */}
           <Stack.Screen name="share" options={{ presentation: 'modal', gestureEnabled: false }} />
         </Stack.Protected>
-        <Stack.Protected guard={onboarded && !ready}>
-          <Stack.Screen name="ai-consent" />
+        <Stack.Protected guard={unfinished}>
+          <Stack.Screen name="start" />
         </Stack.Protected>
-        <Stack.Protected guard={!onboarded}>
+        <Stack.Protected guard={!consented && !unfinished}>
+          <Stack.Screen name="consent" />
+        </Stack.Protected>
+        <Stack.Protected guard={consented && !onboarded}>
           <Stack.Screen name="onboarding" />
         </Stack.Protected>
       </Stack>
@@ -133,7 +140,7 @@ function useTimezoneSync() {
 /** 앱이 열리거나 앞으로 올 때마다 공유 확장용 token·이벤트 동기화 (F1) */
 function ShareBridge({ userId }: { userId: string }) {
   const { state } = useProfileState();
-  const consented = state.status === 'ready' ? !!state.profile.ai_consent_at : null;
+  const consented = state.status === 'ready' ? hasConsented(state.profile) : null;
   useEffect(() => {
     if (consented === null) return; // 아직 모름 (불러오는 중, 연결 안 됨)
     const run = () => syncShareBridge(userId, consented).catch((e) => console.warn('share bridge', e));

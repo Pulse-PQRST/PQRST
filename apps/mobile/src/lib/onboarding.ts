@@ -1,6 +1,7 @@
-// 온보딩 결과 저장. 계정이 생긴 직후(계정은 온보딩 마지막 회원가입 단계에서 만든다) 한 번에 DB로
+// 회원가입 때의 동의 저장, 온보딩 결과 저장(마지막 단계에서 한 번에 DB로)
 //   user_languages(언어·순서·레벨) → 기본 덱 → profiles(지금 언어·자동 저장·알림·onboarded_at) 순서
 //   (profiles.target_lang 트리거가 기본 user_languages 행을 만들기 전에 언어별 레벨을 먼저 넣는다)
+import { consentPatch, CONSENTS } from './consent';
 import { saveDeckFailure } from './deck-notice';
 import { addDeck, type Topic } from './decks';
 import { errorMessage } from './errors';
@@ -22,6 +23,12 @@ export interface OnboardingResult {
   autoSave: boolean;
   notify: boolean;
   dailyCount: number;
+}
+
+/** 회원가입하면서 한 동의. 계정이 생긴 직후에 부른다. 실패하면 오류 문구 */
+export async function saveConsents(userId: string): Promise<string | null> {
+  const { error } = await supabase.from('profiles').update(consentPatch(CONSENTS, new Date().toISOString())).eq('id', userId);
+  return error ? errorMessage(error) : null;
 }
 
 export async function applyOnboarding(userId: string, r: OnboardingResult): Promise<string | null> {

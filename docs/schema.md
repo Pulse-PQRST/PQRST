@@ -44,6 +44,11 @@
 | `20261227170000_quiz_item_quality.sql` | 정답이 또 보이거나 낱말 가운데를 가린 빈칸 문제를 뺌, 뜻을 고치면 옛 뜻의 AI 문제와 플래시카드 AI 예문을 뺌(`senses_meaning_changed`) |
 | `20261227180000_server_limits.sql` | 하루에 보낼 수 있는 글과 사진(`capture_limit_reached`, 트리거 `captures_daily_limit`), 저장소 직접 올리기 권한 회수, `revoke_capture_token`, `connected_app_uris`, 가격을 모르는 모델은 가장 비싼 가격(`llm_price`), 관리자 view 3개와 `quiz_completed` 중복 바로잡기 |
 | `20261227190000_study_rules.sql` | 동작은 그대로 두고 겹친 규칙을 한 벌로. 그날 채점한 카드의 상태(`study_logs`), 퀴즈에 보내는 모양(`quiz_cards`). `today_quiz`·`extra_quiz`·`study_cards`·`study_goal`·`pick_today`·`pick_extra`를 다시 정의 |
+| `20261227200000_quiz_context.sql` | 저장한 문장으로 만든 문제에는 그 문장과 번역을 보냄(`quiz_cards`). 전에는 가장 최근 문장을 보내서, 같은 표현을 다시 저장하면 작문 문제의 번역이 사라졌다 |
+| `20261227210000_privacy_consent.sql` | 개인정보 수집·이용 동의와 나이 확인 시각 `profiles.privacy_consent_at`, AI 전송에 동의하지 않은 계정의 AI 호출을 `llm_reserve`에서 막음 |
+| `20261227220000_abuse_limits.sql` | AI를 부르는 중에 계정을 지워도 비용이 예산에 남게, 앱이 바로 쓰는 표(`events`, `feedback`, `quiz_sessions`)와 공유 토큰·Claude로 저장하기의 하루 상한, `capture_tokens`에 바로 쓰기 회수 |
+| `20261227230000_deck_content_es.sql` | 스페인어 덱 480개를 다시 검토해 빠진 정답과 번역의 굵은 표시를 고침. 이미 내 표현으로 복사된 것은 그대로 둔다 |
+| `20261227240000_real_delete.sql` | 지운 글·표현·뜻의 내용을 서버에서도 바로 지움('항목 삭제'), `captures.purged_at`, `purged_photos`, `add_sense`의 `p_replacing` |
 
 테스트는 `supabase/tests/db/`에 있다.
 
@@ -83,7 +88,8 @@
 | auto_save | bool | 기본 false. 온보딩 0-3에서 미리 고른다. |
 | quiz_size | smallint | 5~30, 5 단위, 기본 20 |
 | hide_easy | bool | 쉬운 단어 가리기. 기본 true |
-| ai_consent_at | timestamptz | 외부 AI로 보내는 것에 동의한 시각. null이면 앱이 동의 화면을 먼저 보이고 공유 저장을 막는다. 보내는 정보나 받는 곳이 바뀌면 null로 되돌려 다시 받는다. |
+| privacy_consent_at | timestamptz | 개인정보 수집·이용에 동의하고 만 14세 이상이라고 확인한 시각. null이면 앱이 동의 화면을 먼저 보이고 공유 저장을 막는다. 모으는 정보나 목적이 바뀌면 null로 되돌려 다시 받는다. |
+| ai_consent_at | timestamptz | 외부 AI로 보내는 것에 동의한 시각. null이면 앱은 위와 같이 하고, 서버도 AI를 부르지 않는다(`llm_reserve`). 보내는 정보나 받는 곳이 바뀌면 null로 되돌려 다시 받는다. |
 | review_reminder | bool | 검토할 표현이 남았는데 '학습 시작'을 누르면 먼저 안내한다. 기본 true |
 | notification_settings | jsonb | 아래 참고 |
 | timezone | text | 앱을 열 때 기기 값으로 갱신 |
@@ -127,6 +133,7 @@
 | error | 실패 코드 (`llm_http_401`, `no_expressions`, `unsupported_language`, `llm_budget_exceeded`, `llm_user_budget_exceeded` 등) |
 | model, prompt_version, llm_output | D8 |
 | created_at, analyzed_at, reviewed_at, dismissed_at | 검토 목록 상태 |
+| purged_at | 글과 분석 결과를 지운 시각. 이 값이 있으면 `raw_text`, `llm_output`은 비어 있다 |
 | analysis_started_at | 마지막 분석 시작 시각. 기본 now()이고, 다시 시도나 영역 다시 지정 때 /analyze가 갱신한다. 2분 넘게 분석 중이면 멈춘 것으로 보는 기준이다. 분석마다의 표시로도 쓴다. 끝났을 때 값이 달라져 있으면 늦게 끝난 옛 분석이라 후보를 남기지 않는다. |
 
 **candidates**: AI가 제안한 표현
@@ -162,7 +169,7 @@
 
 **expression_tags**: 표현에 붙은 태그. PK `(expression_id, tag_id)`
 `expression_id, tag_id, user_id, source(ai·user·deck), created_at`
-- 새 표현의 기본 태그는 추출(`extract_v6`)과 직접 입력(`define_v3`)이 제안하고, 검토에서 고친 대로 저장할 때 붙는다. 자동 저장이면 제안 그대로 붙는다. 제안이 없으면 새 문장을 만드는 호출(`quiz_items_v9`)이 표현마다 한 번 고른다. 주제는 하나까지, 슬랭이면 `slang`도 붙는다. 애매하면 붙이지 않는다. 사용자가 뗀 태그를 다시 붙이지 않는다.
+- 새 표현의 기본 태그는 추출(`extract_v7`)과 직접 입력(`define_v4`)이 제안하고, 검토에서 고친 대로 저장할 때 붙는다. 자동 저장이면 제안 그대로 붙는다. 제안이 없으면 새 문장을 만드는 호출(`quiz_items_v9`)이 표현마다 한 번 고른다. 주제는 하나까지, 슬랭이면 `slang`도 붙는다. 애매하면 붙이지 않는다. 사용자가 뗀 태그를 다시 붙이지 않는다.
 - 이미 있던 표현을 다시 저장하면 직접 붙인 태그만 더하고, 떼지 않는다. 검토 화면은 이미 저장한 표현인지 알려 주지 않는다.
 - 덱 표현에는 `deck`(기본 덱)과 `deck_cards.tags`에 정해 둔 태그가 붙는다. 덱 주제가 곧 태그는 아니다.
 - `deck`은 자동으로만 붙고 뗄 수만 있다. 그 표현을 다른 글에서 다시 저장하면(contexts의 source가 `deck`·`manual`이 아니면) 트리거 `contexts_untag_deck`이 뗀다.
@@ -178,7 +185,7 @@
 | reading | ja는 히라가나, zh는 성조 병음. 그 밖에는 null |
 | tip | 쓰임 팁. 없으면 null. 9-4 편집에서 사용자가 고칠 수 있다. |
 | created_by | `ai`, `user`, `deck`(기본 덱) |
-| deleted_at | soft delete. 9-4 편집의 '이 뜻 삭제' |
+| deleted_at | 9-4 편집의 '이 뜻 삭제'. 찍으면 뜻, 읽기, 팁은 비워진다 |
 
 **contexts**: 저장할 때마다 1행
 `id, sense_id, user_id, sentence, translation, is_truncated, source, capture_id, source_app, saved_at`
@@ -238,11 +245,18 @@
 
 ### 기록·운영
 
-**events**: `id(bigint), user_id, name, props jsonb, client_ts, created_at`. 이벤트 목록은 §6에 있다. 앱은 `name`(64자), `props`(8,000바이트), `client_ts`만 넣을 수 있다.
+**events**: `id(bigint), user_id, name, props jsonb, client_ts, created_at`. 이벤트 목록은 §6에 있다. 앱은 `name`(64자), `props`(2,000바이트), `client_ts`만 넣을 수 있다. 하루에 한 사람 1,000개, 전체 20,000개까지다(트리거 `events_daily_limit`). 서버와 DB 함수가 남기는 것은 막지 않는다.
 
 **install_events**: `id(bigint), install_id, user_id, name, props jsonb, client_ts, created_at`. 계정이 생기기 전(온보딩) 로그다. `install_id`는 앱이 설치마다 만든 임의의 값이고, 계정이 생기면 `user_id`가 채워진다. service_role만 읽고, 쓰기는 `log_install_events` RPC로만 한다. 설치마다 300행, 하루에 전체 20,000행까지다.
 
-**feedback**: `id(bigint), user_id, body, platform, app_version, created_at`. 설정의 '의견 보내기'다. 1000자까지. 앱은 쓰기만 하고 읽지 못한다. 관리자 웹 `/feedback`에서 본다. 계정을 지우면 같이 지워진다.
+**feedback**: `id(bigint), user_id, body, platform, app_version, created_at`. 설정의 '의견 보내기'다. 1000자까지, 하루에 한 사람 30개까지. 앱은 쓰기만 하고 읽지 못한다. 관리자 웹 `/feedback`에서 본다. 계정을 지우면 같이 지워진다.
+
+**항목 삭제**: 앱이 `dismissed_at`이나 `deleted_at`을 찍으면 DB 트리거가 내용을 바로 지운다. 되돌릴 수 없다.
+- 행, 점수, 날짜는 남긴다. 복습 기록까지 지우면 연속학습, 오늘 푼 문제 수, 자동 난이도, 하루 저장 한도, 지표가 틀어진다.
+- 검토 목록의 글: 원문, 분석 결과, 앱 이름, 저장하지 않은 후보. 자동 저장된 표현은 저장 목록에서 따로 지운다.
+- 표현과 뜻: 글자, 뜻, 읽기, 팁, 예문과 번역, 문제, 내 답과 피드백, 태그. 저장한 표현이 하나도 안 남은 글은 원문과 사진도 지운다.
+- 사진 파일은 SQL로 지울 수 없어 앱이 `purged_photos()`로 받아 지운다(`lib/purged-photos.ts`). 실패하면 다음에 앱을 켤 때 다시 한다.
+- 2026-12-27 전에 지운 것에는 내용이 남아 있다. 정리할지는 `questions/feat-real-delete-consent-view.md`에서 정한다.
 
 **계정 삭제**: `/delete-account`가 `captures` 버킷의 이미지를 먼저 지우고 `auth.users`를 지운다. 나머지 표는 `on delete cascade`로 같이 지워지고, `llm_calls`만 `user_id`가 비워진 채 남는다. 사용자 데이터를 담는 표를 새로 만들면 `auth.users`에 cascade로 잇는다.
 
@@ -254,7 +268,7 @@
 
 **app_settings**: `key, value jsonb`. `llm_daily_budget_usd`(1.0, 전체), `llm_user_daily_budget_usd`(0.2, 한 사람), `usd_krw`, `adaptive_level`(수치). `user_daily_captures`(100, 글과 사진), `user_daily_photos`(30)는 한 사람이 하루에 보낼 수 있는 수다. 네 한도는 null이면 제한이 없고, 한 사람 한도는 `app_metadata.role`이 dev·admin이면 걸리지 않는다.
 
-**llm_holds**: `id, user_id, amount_usd, created_at`. 부르는 중인 LLM 호출이 쓸 수 있는 가장 큰 금액이다. `llm_reserve`가 넣고, 호출이 끝나 `llm_calls`에 남기면 지운다. 5분이 지난 것은 세지 않는다. service_role만 접근한다.
+**llm_holds**: `id, user_id, amount_usd, created_at`. 부르는 중인 LLM 호출이 쓸 수 있는 가장 큰 금액이다. `llm_reserve`가 넣고, 호출이 끝나 `llm_calls`에 남기면 지운다. 그 사이 계정이 지워지면 `user_id`만 비우고, 끝난 호출도 주인 없이 남긴다. 5분이 지난 것은 세지 않는다. service_role만 접근한다.
 
 ### grammar 키
 
@@ -302,17 +316,18 @@ CHECK는 없다. 앱은 아는 키만 읽고, 성 표기는 `gender`만 본다.
 | `study_logs(user, date)` | `study_cards`, `study_goal` (RLS) | 그날 채점한 카드마다 끝냈는지, 하루 덱에서 풀었는지, 새 카드였는지, 마지막에 틀렸는지. '끝낸 카드'의 뜻은 여기서만 정한다 |
 | `study_cards(user, date, lang)`, `study_goal(user, date)` | 아래 RPC들 (RLS) | 하루 덱의 기준. 끝낸 카드는 그날 채점 기록 중 플래시카드 '오늘 다시'가 아닌 것이 있는 카드(모든 언어), 풀 카드는 기한이 오늘 안이고 끝내지 않은 카드(지금 언어). 남은 문제 = min(목표 - 끝낸 카드, 풀 카드). 목표 달성은 끝낸 카드가 `quiz_size` 이상이거나, 풀 카드가 없고 한 장 이상 끝낸 것 |
 | `today_status(date?)` | 앱 | 홈·결과·알림이 보는 값. `goal, done, remaining, fresh(남은 문제 중 새 카드), goal_met, overdue(덱에 못 넣은 것까지 합친 풀 카드), extra(추가 학습할 카드가 있는지)` |
-| `quiz_cards(card_ids)` | `today_quiz`, `extra_quiz` (RLS) | 고른 카드를 그 순서대로 앱의 퀴즈 화면이 받는 모양으로. 카드마다 `pick_quiz_item`으로 문제를 하나 고르고, 문제가 없는 카드는 뺀다 |
+| `quiz_cards(card_ids)` | `today_quiz`, `extra_quiz` (RLS) | 고른 카드를 그 순서대로 앱의 퀴즈 화면이 받는 모양으로. 카드마다 `pick_quiz_item`으로 문제를 하나 고르고, 문제가 없는 카드는 뺀다. `context`는 문제를 만든 문장이고, 그런 문장이 없는 문제(플래시카드, AI 문제)에는 가장 최근에 저장한 문장이다 |
 | `today_quiz(limit, date?)` | 앱 | 하루 덱의 남은 문제. '오늘 다시'로 미룬 카드 → 기한 순 복습, 그 사이에 새 카드(목표의 20% 이상, 오늘 푼 새 카드는 뺀다). date는 기기 날짜이고 서버 날짜와 하루 넘게 다르면 쓰지 않는다. 카드마다 문제 1개. New는 플래시카드, Learning은 빈칸, Review는 빈칸과 작문을 번갈아 낸다. 플래시카드에는 예문에 나온 형태 `form`(寝る → 寝ます)이 붙고, 앱이 그 자리를 형광으로 칠한다. |
 | `extra_quiz(limit, date?)` | 앱 | '추가 학습하기'. 오늘 틀린 카드 → 밀린 카드 → 기한이 안 된 카드 90%와 새 카드 10%(최소 1장). 모자라면 서로 채운다. 오늘 맞힌 카드는 뺀다. 문제 모양은 today_quiz와 같고, 채점도 같은 /grade로 해서 FSRS를 갱신한다. |
 | `sentence_form(sense, sentence)` | 앱 (`today_quiz`, `extra_quiz`) | 뜻의 예문에 나온 형태. 그 문장으로 만든 빈칸 문제의 정답, 없으면 그 문장을 저장한 캡처에서 추출한 표현. 둘 다 없으면 null |
 | `mark_study_day(user, date)` | service_role (`apply_review`, `complete_quiz_session`) | 그날 목표를 채웠으면 streak을 갱신한다. 이미 채운 날이거나 날짜가 뒤로 갔으면 그대로, 전날 채웠으면 +1, 아니면 1. 서버 날짜와 하루 넘게 다른 날짜는 받지 않는다. 홈은 어제도 오늘도 채우지 않았으면 0으로 보인다 |
 | `complete_quiz_session(session)` | 앱 (definer) | 완료 시각, 이벤트, 레벨 평가를 맡는다. `solved_today`(오늘 끝낸 카드 수. 12/27 전에는 채점 횟수), `goal`, `goal_met`, `remaining`, `streak_days`, `evaluate_level` 결과를 돌려준다. |
-| `add_sense(expression, meaning, example)` | 앱 (definer) | 9-4 뜻 추가. 뜻풀이가 하나라도 겹치는 뜻이 이미 있으면 `sense_exists`로 거절한다. 카드와 플래시카드를 만들고, 예문이 있으면 contexts도 만든다. 이어서 앱이 `/sense-items`를 불러 예문 문제(b·d)와 AI 문제(c·e)를 만든다. |
+| `purged_photos()` | 앱 (definer) | 글은 지웠는데 저장소에 남은 내 사진의 경로. 한 번에 100개까지 |
+| `add_sense(expression, meaning, example, replacing)` | 앱 (definer) | 9-4 뜻 추가. 뜻풀이가 하나라도 겹치는 뜻이 이미 있으면 `sense_exists`로 거절한다. 곧 지울 뜻(`replacing`)과는 겹쳐도 된다. 카드와 플래시카드를 만들고, 예문이 있으면 contexts도 만든다. 이어서 앱이 `/sense-items`를 불러 예문 문제(b·d)와 AI 문제(c·e)를 만든다. |
 | `evaluate_level(user, lang)` | service_role | 적응형 레벨을 한 단계 조정한다. 수치는 `plan.md` §7에 있다. |
-| `create_capture_token(label)` | 앱 | 원문 토큰을 한 번만 돌려준다. |
+| `create_capture_token(label)` | 앱 | 원문 토큰을 한 번만 돌려준다. 앱은 표에 바로 쓰지 못하고 이 함수로만 만든다. 하루 50개까지. |
 | `llm_budget_status()` | service_role | 오늘(서울 기준) 지출과 상한 |
-| `llm_reserve(user, model, input_tokens, output_tokens)` | service_role | LLM을 부르기 전에 예상 비용을 잡는다. 오늘(서울 기준) 쓴 돈과 잡아 둔 돈을 합쳐 전체나 한 사람 한도를 넘으면 `blocked`가 `total`이나 `user`다. 한 번에 하나씩 처리해서 동시에 불러도 넘지 않는다. `app_metadata.role`이 `admin`이나 `dev`면 한 사람 한도는 보지 않는다(`llm_limit_exempt`) |
+| `llm_reserve(user, model, input_tokens, output_tokens)` | service_role | LLM을 부르기 전에 예상 비용을 잡는다. 오늘(서울 기준) 쓴 돈과 잡아 둔 돈을 합쳐 전체나 한 사람 한도를 넘으면 `blocked`가 `total`이나 `user`다. AI 전송에 동의하지 않은 계정(`profiles.ai_consent_at`이 null)이면 `consent`다. 한 번에 하나씩 처리해서 동시에 불러도 넘지 않는다. `app_metadata.role`이 `admin`이나 `dev`면 한 사람 한도는 보지 않는다(`llm_limit_exempt`) |
 | `list_topic_decks(lang, level)`, `add_deck(lang, level, topics?, skip_owned?)` | 앱 | 기본 덱 목록과 추가. topics가 없으면 모든 주제를, 있으면 고른 주제를 고정 순서로 번갈아 30개. 하나라도 없는 주제면 `deck_not_found`. 이미 있는 표현은 건너뛰고 채우지 않는다. `skip_owned`가 true면(기본 덱 화면) 아직 없는 표현으로만 30개까지 채운다. 카드는 하루 10개씩 나오게 `due`를 나눈다. |
 | `save_tag(name, id?)` | 앱 (definer) | 태그를 만들거나(id 없음) 이름을 바꾼다. 오류는 `tag_exists`, `tag_limit`, `tag_name_invalid`, `tag_not_found` |
 | `set_expression_tags(expression, tag_ids)` | 앱 (definer) | 표현의 태그를 목록대로 맞춘다. AI보다 먼저 부르면 AI는 붙이지 않는다. |
@@ -335,7 +350,7 @@ RPC는 `user_id`를 인자로 받지 않고 부모 행에서 꺼내 쓴다. 앱�
 - `admin` 스키마 view는 service_role만 읽는다. 클라우드는 대시보드 Exposed schemas에 `admin`을 추가해야 한다.
 - Storage `captures` 버킷은 비공개다. 경로의 첫 폴더가 user_id다. 앱은 읽기와 지우기만 하고, 올리기는 `/capture`가 한다.
 - 삭제
-  - 표현과 뜻은 soft delete한다.
+  - 표현과 뜻은 `deleted_at`을 찍어 지운다. 내용은 트리거가 비운다.
   - 계정을 지우면 전부 cascade로 지워진다.
   - capture를 지우면 candidates도 같이 지워지고, `contexts.capture_id`만 null이 된다.
 
@@ -362,7 +377,7 @@ RPC는 `user_id`를 인자로 받지 않고 부모 행에서 꺼내 쓴다. 앱�
 | `notification_scheduled` | `count` | 복습 알림을 새로 예약할 때마다. 앱을 열 때도 다시 예약해서 횟수가 많다 |
 | `level_changed` | `lang, from, to, reason(auto·manual)` | 적응형 레벨 |
 
-계정이 생기기 전에는 `events`에 쓸 수 없어서 `install_events`에 남긴다(§2). 이름은 `install_opened`, `onboarding_view`(`step, index`. 12/23에 `topics` 단계가 3번으로 들어가 뒤 번호가 밀렸으니 `step`으로 비교한다), `account_submit`(`mode, result`), `onboarding_done`(`account`)이고, 모두 `platform`이 붙는다. 개발 빌드는 `dev: true`가 붙는다.
+계정이 생기기 전에는 `events`에 쓸 수 없어서 `install_events`에 남긴다(§2). 이름은 `install_opened`, `onboarding_view`(`step, index`. 12/23에 `topics` 단계가 3번으로 들어가 뒤 번호가 밀렸고, 12/27에 회원가입(`account`)이 1번으로 옮겨져 다시 밀렸으니 `step`으로 비교한다), `account_submit`(`mode, result`), `onboarding_done`(`account`)이고, 모두 `platform`이 붙는다. 개발 빌드는 `dev: true`가 붙는다.
 
 ---
 
@@ -378,7 +393,7 @@ RPC는 `user_id`를 인자로 받지 않고 부모 행에서 꺼내 쓴다. 앱�
 | `user_activity_days` | 사용자별로 활동한 날. 앱 열기, 공유 전송, 검토 확정, 퀴즈 완료, 캡처 중 하나가 있으면 활동으로 본다. |
 | `daily_overview` | 최근 90일의 신규, DAU, WAU, 캡처, 실패, 확정, 퀴즈 완료, 비용. 신규는 계정 생성 수다. 12/17부터 계정은 온보딩을 끝낼 때 만들어서 '온보딩을 끝낸 사람'과 같다. |
 | `retention_cohort` | 가입일 묶음별 D1·D3·D7 활동, q1·q3·q7 퀴즈 세션 완료(H4) |
-| `installs`, `install_funnel` | 설치마다 처음 연 날, 마지막으로 본 온보딩 단계, 끝냈는지, 가입 방식(`email`·`anonymous`). 퍼널은 처음 연 날·단계별 설치 수(step_no 0 앱 열기, 1~7 온보딩 단계, 9 완료. 12/23 전 기록은 1~6). 개발 빌드는 뺀다. |
+| `installs`, `install_funnel` | 설치마다 처음 연 날, 마지막으로 본 온보딩 단계, 끝냈는지, 가입 방식(`email`·`anonymous`). 퍼널은 처음 연 날·단계별 설치 수(step_no 0 앱 열기, 1 회원가입, 2~7 온보딩 단계, 9 완료. 12/27 전 기록은 1부터 온보딩이고 회원가입이 끝에 있다). 개발 빌드는 뺀다. |
 | `retention_weekly` | 가입한 주(월요일 시작) 묶음별 0주차부터의 활동 사용자(`active_users`), 퀴즈 완료 사용자(`quiz_users`)와 비율. 진행 중인 주는 `is_complete = false`다. |
 | `onboarding_funnel` | 단계·행동별 수. onboarding_step을 남기지 않아서 12/17부터 새 데이터가 없다. 관리자 웹이 읽고 있어서 view는 남겨 둔다. |
 | `share_funnel` | 공유 열기, 초과, 선택, 전송, 취소, 실패. 공유·알림으로 앱 열기. 1-3에서 고른 문장 수와 전체 문장 수 합, 직접 고침. 날짜는 `client_ts` 기준이다(서버가 7일 안에 받았을 때). 공유 시트 이벤트는 앱을 열 때 늦게 올라오기 때문이다. |

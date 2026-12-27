@@ -1,6 +1,6 @@
 // LLM 호출 기록 + 하루 예산 상한 (전체, 한 사람)
 //   - 호출 전: 이 호출이 쓸 수 있는 가장 큰 금액을 DB에 잡는다(llm_reserve). 오늘(Asia/Seoul) 쓴 돈과 잡아 둔 돈을 합쳐
-//     상한을 넘으면 LlmError("budget_exceeded" 전체 | "user_budget_exceeded" 한 사람). 동시에 불러도 상한을 넘지 않는다
+//     동의하지 않은 계정이면 LlmError("consent_required"), 상한을 넘으면 LlmError("budget_exceeded" 전체 | "user_budget_exceeded" 한 사람). 동시에 불러도 상한을 넘지 않는다
 //     → 호출부의 기존 LLM 실패 처리를 탄다 (analyze는 failed, grade는 규칙 채점)
 //   - 호출 뒤: usage·지연·성공 여부를 llm_calls에 1행 남기고 잡아 둔 금액을 지운다. cost_usd는 DB 트리거가 llm_prices로 계산
 //   - 한도를 확인하지 못하면 부르지 않는다(budget_unavailable). 기록만 실패하면 결과는 돌려주고, 잡은 금액은 5분 뒤 풀린다
@@ -26,7 +26,8 @@ export interface LlmCallRow {
 export interface Reservation {
   /** 잡아 둔 금액의 번호. 거절됐으면 null */
   hold: string | null;
-  blocked: "total" | "user" | null;
+  /** consent: AI 전송에 동의하지 않은 계정 (profiles.ai_consent_at) */
+  blocked: "total" | "user" | "consent" | null;
 }
 
 export interface LlmLedger {
@@ -73,6 +74,7 @@ export function metered(base: CallClaude, ledger: LlmLedger, opts: { now?: () =>
       console.error(JSON.stringify({ fn: "llm", budget_check_error: String(e) }));
       throw new LlmError("budget_unavailable", "예산을 확인하지 못했어요");
     }
+    if (reserved.blocked === "consent") throw new LlmError("consent_required", "AI 전송에 동의하지 않았어요");
     if (reserved.blocked === "user") throw new LlmError("user_budget_exceeded", "한 사람의 하루 AI 한도를 넘어요");
     if (reserved.blocked) throw new LlmError("budget_exceeded", "오늘 전체 LLM 예산을 넘어요");
 
@@ -124,7 +126,9 @@ export function createLedger(admin: SupabaseClient): LlmLedger {
       return data as Reservation;
     },
     async record(row) {
-      const { error } = await admin.from("llm_calls").insert(row);
+      let { error } = await admin.from("llm_calls").insert(row);
+      // 부르는 사이 계정이 지워졌으면(외래 키 오류) 주인 없이 남긴다. 안 남기면 그 비용이 전체 예산에서 빠진다
+      if (error?.code === "23503") ({ error } = await admin.from("llm_calls").insert({ ...row, user_id: null }));
       if (error) throw error;
     },
     async release(hold) {

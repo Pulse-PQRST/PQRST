@@ -34,10 +34,11 @@ export function LevelSheet({
     const before = languages.find((l) => l.lang === lang);
     const level = unknown ? (before?.level ?? 'A1') : code;
     const err = await setLevel(lang, level, unknown);
-    report(err);
-    if (!err && before && (before.level !== level || before.level_auto !== unknown)) {
+    const ok = report(err);
+    if (ok && before && (before.level !== level || before.level_auto !== unknown)) {
       logEvent('level_changed', { lang, from: before.level, to: level, reason: 'manual', auto: unknown });
     }
+    return ok;
   };
 
   return (
@@ -61,6 +62,7 @@ export function LevelSheet({
             sub={t.settings.learning.levelAutoSub}
             right={
               <Toggle
+                key={current.lang}
                 label={t.settings.learning.levelAuto}
                 value={current.level_auto}
                 onChange={(v) => pickLevel(current.lang, v ? LEVEL_UNKNOWN.code : current.level)}

@@ -92,11 +92,13 @@ export const quiz = {
     /** 오늘 풀 문제가 남았을 때 (건너뛴 문제, 목표를 채운 뒤 남은 다른 언어 문제) */
     setTitle: '이번 학습 끝!',
     extraTitle: '추가 학습 끝!',
-    stats: (solved: number, written: number) => `오늘 푼 문제 ${solved}개 · 쓴 문장 ${written}개`,
+    /** solved는 오늘 합계, written은 이번 세트. 쓴 문장이 없으면 뺀다 */
+    stats: (solved: number, written: number) => `오늘 푼 문제 ${solved}개${written ? ` · 이번에 쓴 문장 ${written}개` : ''}`,
     goalMet: (streak: number) => `오늘 목표 달성! 연속 ${streak}일째`,
-    goalLeft: (left: number) => `오늘 ${left}문제 남았어요.\n마저 풀어야 연속학습이 이어져요.`,
+    /** streak: 지금 이어지고 있는 날 수. 0이면 이어질 것이 없어 '시작돼요' */
+    goalLeft: (left: number, streak: number) => `오늘 ${left}문제 남았어요.\n${streak ? '마저 풀어야 연속학습이 이어져요.' : '마저 풀면 연속학습이 시작돼요.'}`,
     /** 오늘 풀 카드가 없는 날, 추가 학습에서 아직 끝낸 카드가 없을 때 */
-    goalOneMore: '한 문제만 끝내면 연속학습이 이어져요.',
+    goalOneMore: (streak: number) => `한 문제만 끝내면 연속학습이 ${streak ? '이어져요' : '시작돼요'}.`,
     /** 다음 세트 버튼 — 오늘 남은 문제가 있을 때 / 없을 때 */
     again: '이어서 학습',
     extra: '추가 학습하기',
@@ -105,7 +107,8 @@ export const quiz = {
     unsaved: '오늘 학습을 마무리하지 못했어요.\n인터넷 연결을 확인하고 다시 저장해 주세요.',
     saveAgain: '다시 저장',
     reviewSection: '틀린 문제 · 작문 피드백',
-    seenSection: '오늘 본 표현',
+    /** 이번 세트의 표현만. 오늘 앞서 푼 것은 없다 */
+    seenSection: '이번에 본 표현',
 
     /** 틀린 문제 한 줄의 유형 태그 */
     types: {

@@ -1,4 +1,4 @@
-// 6-5 퀴즈 결과 — '오늘 푼 문제 N개 · 만든 문장 N개' + 오늘 목표 달성 여부 + 틀린 문제·작문 피드백 + 오늘 본 표현
+// 6-5 퀴즈 결과 — '오늘 푼 문제 N개 · 이번에 쓴 문장 N개' + 오늘 목표 달성 여부 + 틀린 문제·작문 피드백 + 이번에 본 표현
 //   다음 세트: 오늘 남은 문제가 있으면 '이어서 학습', 없으면 더 풀 카드가 있을 때 '추가 학습하기'
 import { router } from 'expo-router';
 import { type ReactNode, useEffect, useState } from 'react';
@@ -6,7 +6,10 @@ import { AppState, StyleSheet, View } from 'react-native';
 
 import { Button, ErrorText, Icon, ListItem, Page, SectionLabel, T, useColors } from '@/components/ui';
 import { t } from '@/i18n';
+import { localDate } from '@/lib/dates';
+import { useProfile } from '@/lib/profile';
 import { expressionIdsBySense, fetchTodayStatus, type SessionSummary } from '@/lib/quiz';
+import { currentStreak } from '@/lib/streak';
 
 import { type Outcome, type Mode, correctedAnswer, isCompose, isUngraded, modelAnswer } from './model';
 import { firstAttempts } from './queue';
@@ -29,6 +32,8 @@ export function Result({
   onAgain: (mode: Mode) => void;
 }) {
   const c = useColors();
+  const { profile } = useProfile();
+  const streak = currentStreak(profile.streak_days, profile.last_study_date, localDate());
   // 다음 세트 버튼. 확인 전·실패면 숨김
   const [next, setNext] = useState<Mode | null>(null);
   const unsaved = !!onSaveAgain;
@@ -51,7 +56,7 @@ export function Result({
     3: t.quiz.rating.easy,
     4: t.quiz.rating.easy,
   };
-  // 정답·오답 수 대신 '오늘 푼 문제 N개 · 만든 문장 N개'. 푼 문제는 오늘 모든 세션의 합(서버 값), 없으면 이번 세트
+  // 정답·오답 수 대신 '오늘 푼 문제 N개 · 이번에 쓴 문장 N개'. 푼 문제는 오늘 모든 세션의 합(서버 값), 없으면 이번 세트. 쓴 문장은 이번 세트
   const seen = outcomes.filter((o, i) => outcomes.findIndex((x) => x.item.sense_id === o.item.sense_id) === i);
   const written = outcomes.filter((o) => isCompose(o.item) && (o.answer ?? '').trim()).length;
   const solvedHere = outcomes.filter((o) => o.rating || o.result).length;
@@ -108,7 +113,7 @@ export function Result({
               {t.quiz.result.goalMet(summary.streak_days)}
             </T>
           )}
-          {summary?.goal_met === false && <T v="text">{left ? t.quiz.result.goalLeft(left) : t.quiz.result.goalOneMore}</T>}
+          {summary?.goal_met === false && <T v="text">{left ? t.quiz.result.goalLeft(left, streak) : t.quiz.result.goalOneMore(streak)}</T>}
         </View>
       </View>
       {review.length > 0 && (

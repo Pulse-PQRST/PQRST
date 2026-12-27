@@ -84,3 +84,37 @@ Deno.test("define: Korean or emoji is not an expression to learn → 422 without
     await rejects(define({ expression, sentence: null, lang: "en" }, ctx, never), HttpError);
   }
 });
+
+Deno.test("define: a misspelled expression comes back corrected, without a tip about it", async () => {
+  const mk = (json: Record<string, unknown>): CallClaude => () =>
+    Promise.resolve({
+      json: { pos: "verb", kind: "word", reading: null, cefr: "A2", grammar: NULLG, meaning: "받다", ...json },
+      model: "m",
+      stopReason: null,
+      usage: null,
+    });
+  const ask = (
+    expression: string,
+    sentence: string | null,
+    json: Record<string, unknown>,
+    known: string | null = null,
+  ) => define({ expression, sentence, lang: "en" }, ctx, mk(json), known);
+
+  const fixed = await ask("recieve", null, { expression: "receive", base_form: null, tip: "recieve는 오타" });
+  assertEquals([fixed.expression, fixed.base_form, fixed.details.tip], ["receive", "receive", null]);
+  // 틀린 철자를 기본형이라고 해도 쓰지 않는다
+  assertEquals(
+    (await ask("recieve", null, { expression: "receive", base_form: "recieve", tip: null })).base_form,
+    "receive",
+  );
+  // 원문에 그대로 있는 글자와 이미 저장한 표현(뜻 추가)은 고치지 않는다
+  const inText = await ask("recieve", "Did you Recieve it?", { expression: "receive", base_form: "receive", tip: "t" });
+  assertEquals([inText.expression, inText.base_form, inText.details.tip], ["recieve", "receive", "t"]);
+  assertEquals(
+    (await ask("recieve", null, { expression: "receive", base_form: null, tip: null }, "받다")).expression,
+    "recieve",
+  );
+  // 맞게 적었으면 그대로
+  const same = await ask("receive", null, { expression: "receive", base_form: null, tip: "t" });
+  assertEquals([same.expression, same.base_form, same.details.tip], ["receive", null, "t"]);
+});

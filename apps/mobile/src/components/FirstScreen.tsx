@@ -1,4 +1,4 @@
-// 앱에 들어오기 전 화면(온보딩, AI 전송 동의)이 같이 쓰는 부품
+// 앱에 들어오기 전 화면(회원가입, 동의, 온보딩)이 같이 쓰는 부품
 import { Pressable, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
@@ -17,7 +17,7 @@ export function TextLink({ label, onPress }: { label: string; onPress: () => voi
 export function FirstTop() {
   const insets = useSafeAreaInsets();
   return (
-    <View style={{ paddingTop: insets.top + 16, paddingHorizontal: 20 }}>
+    <View style={{ paddingTop: insets.top + 16, paddingBottom: 8, paddingHorizontal: 20 }}>
       <Logo />
     </View>
   );
