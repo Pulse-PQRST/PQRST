@@ -2,7 +2,7 @@
 //   언어 칩(학습 언어들) → 검색(표현·뜻·문맥, 표현 일치가 맨 위) → 태그 칩(이 언어의 표현에 붙은 것만, 하나씩) → 'N개' + 정렬 → 표현 목록(다음 복습 '내일·3일 후')
 import { type Href, router, useFocusEffect } from 'expo-router';
 import { type ComponentRef, useCallback, useEffect, useMemo, useRef, useState } from 'react';
-import { AppState, Keyboard, Modal, Pressable, RefreshControl, ScrollView, StyleSheet, useWindowDimensions, View } from 'react-native';
+import { AppState, FlatList, Keyboard, Modal, Pressable, RefreshControl, ScrollView, StyleSheet, useWindowDimensions, View } from 'react-native';
 
 import { Button, Chip, EmptyState, ErrorText, Icon, Input, ListItem, LoadingBlock, T, TopBar, useColors, useTabToastInset } from '@/components/ui';
 import { fetchLibrary, type LibraryExpression, meaningsLine, searchLibrary, type SortKey, SORTS, sortLibrary } from '@/lib/library';
@@ -126,7 +126,9 @@ export default function Library() {
   return (
     <View style={{ flex: 1, backgroundColor: c.bg }}>
       <TopBar title={t.library.title} right={{ label: t.decks.link, onPress: () => open({ pathname: '/decks', params: lang ? { lang } : {} }) }} />
-      <ScrollView
+      <FlatList
+        data={shown}
+        keyExtractor={(e) => e.id}
         contentContainerStyle={styles.content}
         contentInsetAdjustmentBehavior="automatic" // 탭 막대 아래 inset (ui.tsx Page 참고)
         keyboardShouldPersistTaps="handled"
@@ -141,156 +143,148 @@ export default function Library() {
             }}
           />
         }
-      >
-        {langs.length > 1 && (
-          <ScrollView
-            key={`lang${fontScale}`} // 켜 둔 채 iOS 글씨 크기를 바꾸면 가로 ScrollView가 높이를 다시 재지 않아 글자가 잘린다
-            ref={chipRow}
-            horizontal
-            showsHorizontalScrollIndicator={false}
-            contentContainerStyle={styles.chips}
-            keyboardShouldPersistTaps="handled"
-            onLayout={(e) => {
-              rowWidth.current = e.nativeEvent.layout.width;
-            }}
-          >
-            {langs.map((code) => (
-              <View
-                key={code}
+        ListHeaderComponent={
+          <View style={styles.head}>
+            {langs.length > 1 && (
+              <ScrollView
+                key={`lang${fontScale}`} // 켜 둔 채 iOS 글씨 크기를 바꾸면 가로 ScrollView가 높이를 다시 재지 않아 글자가 잘린다
+                ref={chipRow}
+                horizontal
+                showsHorizontalScrollIndicator={false}
+                contentContainerStyle={styles.chips}
+                keyboardShouldPersistTaps="handled"
                 onLayout={(e) => {
-                  chipEnds.current[code] = e.nativeEvent.layout.x + e.nativeEvent.layout.width;
-                  if (code === lang) showChip(code);
+                  rowWidth.current = e.nativeEvent.layout.width;
                 }}
               >
-                <Chip
-                  label={`${languageOf(code)?.flag ?? ''} ${languageOf(code)?.label ?? code}`.trim()}
-                  selected={code === lang}
-                  onPress={() => {
-                    if (code === lang) return;
-                    setList(null);
-                    setError(null);
-                    setLang(code);
-                  }}
-                />
-              </View>
-            ))}
-          </ScrollView>
-        )}
+                {langs.map((code) => (
+                  <View
+                    key={code}
+                    onLayout={(e) => {
+                      chipEnds.current[code] = e.nativeEvent.layout.x + e.nativeEvent.layout.width;
+                      if (code === lang) showChip(code);
+                    }}
+                  >
+                    <Chip
+                      label={`${languageOf(code)?.flag ?? ''} ${languageOf(code)?.label ?? code}`.trim()}
+                      selected={code === lang}
+                      onPress={() => {
+                        if (code === lang) return;
+                        setList(null);
+                        setError(null);
+                        setLang(code);
+                      }}
+                    />
+                  </View>
+                ))}
+              </ScrollView>
+            )}
 
-        <Input
-          value={query}
-          onChangeText={setQuery}
-          placeholder={t.library.searchPlaceholder}
-          autoCapitalize="none"
-          autoCorrect={false}
-          clearButtonMode="always"
-          returnKeyType="search"
-        />
+            <Input
+              value={query}
+              onChangeText={setQuery}
+              placeholder={t.library.searchPlaceholder}
+              autoCapitalize="none"
+              autoCorrect={false}
+              clearButtonMode="always"
+              returnKeyType="search"
+            />
 
-        {tags.length > 0 && (
-          <ScrollView key={`tag${fontScale}`} horizontal showsHorizontalScrollIndicator={false} contentContainerStyle={styles.chips} keyboardShouldPersistTaps="handled">
-            {tags.map((x) => (
-              <Chip key={x.id} label={tagLabel(x)} selected={x.id === activeTag} onPress={() => setTag(x.id === activeTag ? null : x.id)} />
-            ))}
-          </ScrollView>
-        )}
+            {tags.length > 0 && (
+              <ScrollView key={`tag${fontScale}`} horizontal showsHorizontalScrollIndicator={false} contentContainerStyle={styles.chips} keyboardShouldPersistTaps="handled">
+                {tags.map((x) => (
+                  <Chip key={x.id} label={tagLabel(x)} selected={x.id === activeTag} onPress={() => setTag(x.id === activeTag ? null : x.id)} />
+                ))}
+              </ScrollView>
+            )}
 
-        <View style={styles.bar}>
-          <T v="meta" maxFontSizeMultiplier={1.5} style={{ fontSize: 13, flex: 1 }}>
-            {list ? t.common.count(shown.length) : ''}
-          </T>
-          {!query.trim() && (
-            <Pressable
-              ref={sortRef}
-              onPress={openMenu}
-              accessibilityRole="button"
-              {...a11yState({ expanded: !!menu })}
-              accessibilityLabel={t.library.sortLabel(SORTS.find((s) => s.key === sort)?.label ?? '')}
-              style={styles.sortButton}
-            >
-              <T v="label" maxFontSizeMultiplier={1.5} style={{ color: c.text }}>
-                {SORTS.find((s) => s.key === sort)?.label}
+            <View style={styles.bar}>
+              <T v="meta" maxFontSizeMultiplier={1.5} style={{ fontSize: 13, flex: 1 }}>
+                {list ? t.common.count(shown.length) : ''}
               </T>
-              <Icon name={menu ? 'up' : 'down'} size={20} />
-            </Pressable>
-          )}
-        </View>
-        <Modal visible={!!menu} transparent animationType="fade" onRequestClose={() => setMenu(null)}>
-          <Pressable style={StyleSheet.absoluteFill} onPress={() => setMenu(null)} accessibilityRole="button" accessibilityLabel={t.library.closeSortMenu} />
-          {menu && (
-            <View style={[styles.menu, { top: menu.top, backgroundColor: c.bg, borderColor: c.line }]}>
-              {SORTS.map((s) => (
+              {!query.trim() && (
                 <Pressable
-                  key={s.key}
-                  onPress={() => {
-                    setSort(s.key);
-                    setMenu(null);
-                  }}
-                  accessibilityRole="button" // menuitem은 iOS가 영어로 읽는다 (lib/a11y.ts)
-                  accessibilityState={{ selected: s.key === sort }}
-                  style={styles.menuItem}
+                  ref={sortRef}
+                  onPress={openMenu}
+                  accessibilityRole="button"
+                  {...a11yState({ expanded: !!menu })}
+                  accessibilityLabel={t.library.sortLabel(SORTS.find((s) => s.key === sort)?.label ?? '')}
+                  style={styles.sortButton}
                 >
-                  {/* 더 커지면 메뉴가 화면 아래로 넘쳐 뒤의 것을 고를 수 없다 */}
-                  <T v="text" maxFontSizeMultiplier={1.5} style={[{ flex: 1 }, s.key === sort && { fontWeight: '700' }]}>
-                    {s.label}
+                  <T v="label" maxFontSizeMultiplier={1.5} style={{ color: c.text }}>
+                    {SORTS.find((s) => s.key === sort)?.label}
                   </T>
-                  {s.key === sort && <Icon name="check" size={18} />}
+                  <Icon name={menu ? 'up' : 'down'} size={20} />
                 </Pressable>
-              ))}
+              )}
             </View>
-          )}
-        </Modal>
-
-        <View>
-          {error && <ErrorText>{error}</ErrorText>}
-          {error && !list && (
-            <Button
-              title={t.common.retry}
-              kind="secondary"
-              style={{ marginTop: 12 }}
-              onPress={retry}
-            />
-          )}
-          {!list && !error && <LoadingBlock />}
-          {list && !shown.length && (
-            picked && outside > 0 ? (
-              <EmptyState
-                symbol="magnifyingglass"
-                title={t.library.noMatchInTag(tagLabel(picked))}
-                caption={t.library.foundOutsideTag(outside)}
-              />
-            ) : query.trim() ? (
-              <EmptyState symbol="magnifyingglass" title={t.library.noMatch} />
+            {error && <ErrorText>{error}</ErrorText>}
+          </View>
+        }
+        ListEmptyComponent={
+          !list ? (
+            error ? (
+              <Button title={t.common.retry} kind="secondary" style={{ marginTop: 12 }} onPress={retry} />
             ) : (
-              <EmptyState
-                symbol="books.vertical"
-                title={t.library.emptyTitle}
-                caption={t.library.emptyCaption}
-              />
+              <LoadingBlock />
             )
-          )}
-          {shown.map((e, i) => (
-            <ListItem
-              key={e.id}
-              title={e.base_form ?? e.text}
-              sub={meaningsLine(e.senses)}
-              meta={dueLabel(e.nextDue)}
-              divider={i < shown.length - 1}
-              onPress={() => open({ pathname: '/expression/[id]', params: { id: e.id } })}
+          ) : picked && outside > 0 ? (
+            <EmptyState
+              symbol="magnifyingglass"
+              title={t.library.noMatchInTag(tagLabel(picked))}
+              caption={t.library.foundOutsideTag(outside)}
             />
-          ))}
-        </View>
-
-      </ScrollView>
+          ) : query.trim() ? (
+            <EmptyState symbol="magnifyingglass" title={t.library.noMatch} />
+          ) : (
+            <EmptyState symbol="books.vertical" title={t.library.emptyTitle} caption={t.library.emptyCaption} />
+          )
+        }
+        renderItem={({ item: e, index }) => (
+          <ListItem
+            title={e.base_form ?? e.text}
+            sub={meaningsLine(e.senses)}
+            meta={dueLabel(e.nextDue)}
+            divider={index < shown.length - 1}
+            onPress={() => open({ pathname: '/expression/[id]', params: { id: e.id } })}
+          />
+        )}
+      />
+      <Modal visible={!!menu} transparent animationType="fade" onRequestClose={() => setMenu(null)}>
+        <Pressable style={StyleSheet.absoluteFill} onPress={() => setMenu(null)} accessibilityRole="button" accessibilityLabel={t.library.closeSortMenu} />
+        {menu && (
+          <View style={[styles.menu, { top: menu.top, backgroundColor: c.bg, borderColor: c.line }]}>
+            {SORTS.map((s) => (
+              <Pressable
+                key={s.key}
+                onPress={() => {
+                  setSort(s.key);
+                  setMenu(null);
+                }}
+                accessibilityRole="button" // menuitem은 iOS가 영어로 읽는다 (lib/a11y.ts)
+                accessibilityState={{ selected: s.key === sort }}
+                style={styles.menuItem}
+              >
+                {/* 더 커지면 메뉴가 화면 아래로 넘쳐 뒤의 것을 고를 수 없다 */}
+                <T v="text" maxFontSizeMultiplier={1.5} style={[{ flex: 1 }, s.key === sort && { fontWeight: '700' }]}>
+                  {s.label}
+                </T>
+                {s.key === sort && <Icon name="check" size={18} />}
+              </Pressable>
+            ))}
+          </View>
+        )}
+      </Modal>
     </View>
   );
 }
 
 const styles = StyleSheet.create({
-  content: { paddingHorizontal: 20, paddingTop: 16, paddingBottom: 32, gap: 12 },
+  content: { paddingHorizontal: 20, paddingTop: 16, paddingBottom: 32 },
+  head: { gap: 12 },
   chips: { gap: 8 },
   // 검색하면 정렬 버튼이 사라진다. 줄 높이는 그대로 둬서 목록이 튀지 않게
-  bar: { minHeight: 44, flexDirection: 'row', alignItems: 'center', marginBottom: -8 },
+  bar: { minHeight: 44, flexDirection: 'row', alignItems: 'center' },
   sortButton: { minHeight: 44, flexDirection: 'row', alignItems: 'center', gap: 4 },
   menu: {
     position: 'absolute',
