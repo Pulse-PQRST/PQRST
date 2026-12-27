@@ -56,7 +56,7 @@ export function QuickAdd({ onSent }: { onSent: () => void }) {
       {image && (
         <View style={styles.thumbRow}>
           <View>
-            <Image source={{ uri: image }} style={[styles.thumb, { backgroundColor: c.fill }]} contentFit="cover" accessibilityLabel={t.home.quickAdd.pickedImage} />
+            <Image source={{ uri: image }} style={[styles.thumb, { backgroundColor: c.fill, borderColor: c.divider }]} contentFit="cover" accessibilityLabel={t.home.quickAdd.pickedImage} />
             <Pressable
               onPress={() => {
                 setImage(null);
@@ -117,7 +117,8 @@ export function QuickAdd({ onSent }: { onSent: () => void }) {
 const styles = StyleSheet.create({
   inputRow: { flexDirection: 'row', alignItems: 'center', gap: 8 },
   thumbRow: { flexDirection: 'row', alignItems: 'center', gap: 12 },
-  thumb: { width: 64, height: 64, borderRadius: 8 },
+  // 테두리: 흰 스크린샷이 바탕에 묻히지 않게
+  thumb: { width: 64, height: 64, borderRadius: 8, borderWidth: 1 },
   thumbClose: {
     position: 'absolute',
     top: -6,
