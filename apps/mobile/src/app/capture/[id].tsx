@@ -1,12 +1,13 @@
 // F5 검토 상세 — 캡처 상태에 따라 화면을 고른다
 //   고르기(Picker, 자동 저장 뒤 남은 후보도) · 실패·멈춤(Failed) · 분석 중 · 이미 저장됨(AlreadySaved). 스크린샷은 '인식 영역 다시 지정' → 잘라서 다시 분석
 //   화면 부품은 src/components/capture/
+import type { ImageRef } from 'expo-image-manipulator';
 import { router, useLocalSearchParams } from 'expo-router';
 import { useCallback, useEffect, useState } from 'react';
-import { ActivityIndicator, StyleSheet, View } from 'react-native';
+import { ActivityIndicator } from 'react-native';
 
 import { CropScreen } from '@/components/ImageTools';
-import { Button, Card, Center, ErrorText, Loading, Page, T, TopBar } from '@/components/ui';
+import { Button, Card, Center, ErrorText, Loading, Page, T, TopBar, useToast } from '@/components/ui';
 import { t } from '@/i18n';
 import { ask, tell } from '@/lib/ask';
 import { useClose } from '@/lib/back';
@@ -87,21 +88,21 @@ export default function CaptureDetail() {
   // 영역 다시 지정 → 다시 인식
   const [cropUri, setCropUri] = useState<string | null>(null);
   const [cropBusy, setCropBusy] = useState(false);
-  const [cropError, setCropError] = useState<string | null>(null);
-  const recrop = async (crop: CropRect) => {
+  const toast = useToast();
+  const recrop = async (crop: CropRect, image: ImageRef) => {
     if (!capture || !cropUri) return;
     setCropBusy(true);
-    const r = await reanalyzeWithCrop(await appAuth(), { captureId: capture.id, uri: cropUri, crop });
+    const r = await reanalyzeWithCrop(await appAuth(), { captureId: capture.id, image, crop });
     setCropBusy(false);
     if (!r.ok) {
       setCropUri(null);
-      return setCropError(
+      return toast.show(
         r.code === 'already_reviewed' || r.code === 'not_retryable' || r.code === 'already_saved'
           ? t.capture.detail.recropUnavailable
           : captureErrorMessage(r.code),
+        'error',
       );
     }
-    setCropError(null);
     setCropUri(null);
     refreshInbox();
     load();
@@ -152,23 +153,10 @@ export default function CaptureDetail() {
 
   return (
     <RecropCtx.Provider value={canRecrop ? setCropUri : null}>
-      {cropError ? (
-        <View style={{ flex: 1 }}>
-          {body}
-          <View style={styles.cropError}>
-            <ErrorText>{cropError}</ErrorText>
-          </View>
-        </View>
-      ) : (
-        body
-      )}
+      {body}
       {cropUri && (
         <CropScreen uri={cropUri} onClose={() => setCropUri(null)} onConfirm={recrop} busy={cropBusy} />
       )}
     </RecropCtx.Provider>
   );
 }
-
-const styles = StyleSheet.create({
-  cropError: { position: 'absolute', left: 20, right: 20, bottom: 96 },
-});
