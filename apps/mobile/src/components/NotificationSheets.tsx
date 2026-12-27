@@ -37,7 +37,7 @@ export function QuietSheet({
   onClose: () => void;
   quiet: [string, string];
   /** 저장하지 못했으면 false → 고른 시각을 되돌린다 */
-  onChange: (q: [string, string]) => Promise<boolean> | void;
+  onChange: (side: 'start' | 'end', hhmm: string) => Promise<boolean> | void;
   error?: string | null;
 }) {
   const c = useColors();
@@ -48,13 +48,13 @@ export function QuietSheet({
           <T v="item" style={{ flex: 1 }}>
             {t.settings.notifications.quietStart}
           </T>
-          <TimePicker value={quiet[0]} onChange={(v) => onChange([v, quiet[1]])} />
+          <TimePicker value={quiet[0]} onChange={(v) => onChange('start', v)} />
         </View>
         <View style={{ flexDirection: 'row', alignItems: 'center', minHeight: 52, borderTopWidth: 0.5, borderTopColor: c.line }}>
           <T v="item" style={{ flex: 1 }}>
             {t.settings.notifications.quietEnd}
           </T>
-          <TimePicker value={quiet[1]} onChange={(v) => onChange([quiet[0], v])} />
+          <TimePicker value={quiet[1]} onChange={(v) => onChange('end', v)} />
         </View>
       </View>
       <T v="caption">{t.settings.notifications.quietHint}</T>

@@ -5,8 +5,10 @@ import { useState } from 'react';
 import { Platform, useWindowDimensions } from 'react-native';
 
 import { t } from '@/i18n';
+import { isNetworkError } from '@/lib/connection';
 import { supabase } from '@/lib/supabase';
 
+import { useOnOpen } from './settings/use-on-open';
 import { Button, ErrorText, Input, Sheet, useToast } from './ui';
 
 /** 서버 제한과 같다 (feedback.body) */
@@ -17,20 +19,21 @@ export function FeedbackSheet({ visible, onClose }: { visible: boolean; onClose:
   const { fontScale } = useWindowDimensions();
   const [body, setBody] = useState('');
   const [sending, setSending] = useState(false);
-  const [failed, setFailed] = useState(false);
+  const [failed, setFailed] = useState<string | null>(null);
   const text = body.trim();
+  useOnOpen(visible, () => setFailed(null));
 
   const send = async () => {
     if (!text || sending) return;
     setSending(true);
-    setFailed(false);
+    setFailed(null);
     const { error } = await supabase
       .from('feedback')
       .insert({ body: text, platform: Platform.OS, app_version: Constants.expoConfig?.version ?? null });
     setSending(false);
     if (error) {
       console.warn('feedback', error.message);
-      return setFailed(true);
+      return setFailed(isNetworkError(error) ? t.errors.network : t.settings.feedback.failed);
     }
     setBody('');
     onClose();
@@ -52,7 +55,7 @@ export function FeedbackSheet({ visible, onClose }: { visible: boolean; onClose:
         containerStyle={{ minHeight: 96 * Math.min(Math.max(fontScale, 1), 2) }}
         style={{ maxHeight: 200 }}
       />
-      {failed && <ErrorText>{t.settings.feedback.failed}</ErrorText>}
+      {failed && <ErrorText>{failed}</ErrorText>}
       <Button title={t.settings.feedback.send} loading={sending} disabled={!text} onPress={send} />
     </Sheet>
   );

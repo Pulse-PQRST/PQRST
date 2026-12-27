@@ -1,12 +1,13 @@
 // profiles 행 + 학습 언어(user_languages) — 앱 전체에서 같이 쓴다
 //   학습 언어 목록·순서·언어별 레벨·출제량·쉬운 단어 가리기는 기기 대신 DB에 (익명 계정에 정식 로그인을 연결해도
 //   같은 user id라 이어짐). profiles.level은 안 씀 — 레벨은 user_languages
-import { createContext, type ReactNode, useCallback, useContext, useEffect, useState } from 'react';
+import { createContext, type ReactNode, useCallback, useContext, useEffect, useRef, useState } from 'react';
 
 import { t } from '@/i18n';
 
 import { isNetworkError } from './connection';
 import { errorMessage } from './errors';
+import { createQueue } from './in-order';
 import { learningLangs } from './languages';
 import { DAILY_MAX, DAILY_MIN, DEFAULT_QUIET } from './notify-plan';
 import { keepReady } from './profile-state';
@@ -56,14 +57,15 @@ type ProfileState =
   | { status: 'ready'; profile: Profile; languages: UserLanguage[] }
   | { status: 'error'; message: string };
 
-type LangInput = { lang: string; level?: string; level_auto?: boolean };
+type Patch = Partial<Omit<Profile, 'id'>>;
 
 const Ctx = createContext<{
   state: ProfileState;
   refresh: () => Promise<void>;
-  update: (patch: Partial<Omit<Profile, 'id'>>) => Promise<string | null>;
-  /** 학습 언어 목록을 이 순서로 (빠진 언어는 지움, 새 언어는 레벨 A1). 지금 언어가 빠지면 첫 언어로 */
-  saveLanguages: (list: LangInput[]) => Promise<string | null>;
+  /** 저장은 부른 순서대로 하나씩. 지금 값에 따라 바꾸려면 함수로 준다 (앞의 저장이 끝난 뒤의 값을 받는다) */
+  update: (patch: Patch | ((now: Profile) => Patch)) => Promise<string | null>;
+  /** 학습 언어 목록을 change가 돌려준 순서로 (빠진 언어는 지움, 새 언어는 레벨 A1). 지금 언어가 빠지면 첫 언어로 */
+  saveLanguages: (change: (now: string[]) => string[]) => Promise<string | null>;
   setLevel: (lang: string, level: string, auto: boolean) => Promise<string | null>;
 }>({
   state: { status: 'loading' },
@@ -93,42 +95,61 @@ export function normalizeSettings(raw: Partial<Record<string, unknown>> | null |
 }
 
 export function ProfileProvider({ userId, children }: { userId: string; children: ReactNode }) {
-  const [state, setState] = useState<ProfileState>({ status: 'loading' });
-
-  const refresh = useCallback(
-    () =>
-      Promise.all([
-        supabase.from('profiles').select(COLUMNS).eq('id', userId).maybeSingle(),
-        supabase.from('user_languages').select(LANG_COLUMNS).order('position').order('created_at'),
-      ]).then(async ([p, l]) => {
-        const failed = p.error ?? l.error;
-        if (failed) return setState((s) => keepReady(s, { status: 'error', message: errorMessage(failed, t.errors.offline) }));
-        if (!p.data) {
-          // 다른 기기에서 계정을 지웠다 → 이 기기도 로그아웃해 첫 화면으로
-          const { data, error } = await supabase.auth.getUser();
-          if (isNetworkError(error)) return setState((s) => keepReady(s, { status: 'error', message: t.errors.offline }));
-          if (!data.user) return void (await supabase.auth.signOut({ scope: 'local' }));
-        }
-        if (!p.data) return setState({ status: 'error', message: 'profiles 행이 없어요 (가입 트리거 확인).' }); // i18n-ignore 개발자용
-        const profile = p.data as Profile;
-        setState({
-          status: 'ready',
-          profile: { ...profile, notification_settings: normalizeSettings(profile.notification_settings as unknown as Record<string, unknown>) },
-          languages: (l.data ?? []) as UserLanguage[],
-        });
+  const [state, show] = useState<ProfileState>({ status: 'loading' });
+  // 화면이 다시 그려지기 전에도 다음 저장이 최신 값을 보도록 따로 들고 있는다
+  const latest = useRef(state);
+  const setState = useCallback((next: ProfileState | ((s: ProfileState) => ProfileState)) => {
+    latest.current = typeof next === 'function' ? next(latest.current) : next;
+    show(latest.current);
+  }, []);
+  // 저장이 끝나기 전에 다른 것을 또 바꾸면 옛 값으로 덮어쓰지 않게 하나씩 저장한다
+  const [queue] = useState(createQueue);
+  /** 끝난 저장 수 */
+  const saves = useRef(0);
+  const inOrder = useCallback(
+    <R,>(job: () => Promise<R>) =>
+      queue(job).finally(() => {
+        saves.current += 1;
       }),
-    [userId],
+    [queue],
   );
 
+  const refresh = useCallback(async () => {
+    let before: number;
+    let p, l;
+    do {
+      before = saves.current;
+      [p, l] = await Promise.all([
+        supabase.from('profiles').select(COLUMNS).eq('id', userId).maybeSingle(),
+        supabase.from('user_languages').select(LANG_COLUMNS).order('position').order('created_at'),
+      ]);
+    } while (saves.current !== before); // 받는 사이 저장했으면 옛 값일 수 있다
+    const failed = p.error ?? l.error;
+    if (failed) return setState((s) => keepReady(s, { status: 'error', message: errorMessage(failed, t.errors.offline) }));
+    if (!p.data) {
+      // 다른 기기에서 계정을 지웠다 → 이 기기도 로그아웃해 첫 화면으로
+      const { data, error } = await supabase.auth.getUser();
+      if (isNetworkError(error)) return setState((s) => keepReady(s, { status: 'error', message: t.errors.offline }));
+      if (!data.user) return void (await supabase.auth.signOut({ scope: 'local' }));
+    }
+    if (!p.data) return setState({ status: 'error', message: 'profiles 행이 없어요 (가입 트리거 확인).' }); // i18n-ignore 개발자용
+    const profile = p.data as Profile;
+    setState({
+      status: 'ready',
+      profile: { ...profile, notification_settings: normalizeSettings(profile.notification_settings as unknown as Record<string, unknown>) },
+      languages: (l.data ?? []) as UserLanguage[],
+    });
+  }, [userId, setState]);
+
   const reloadLanguages = useCallback(async () => {
-    const { data, error } = await supabase.from('user_languages').select(LANG_COLUMNS).order('position');
+    const { data, error } = await supabase.from('user_languages').select(LANG_COLUMNS).order('position').order('created_at');
     if (error) return errorMessage(error);
     setState((s) => (s.status === 'ready' ? { ...s, languages: (data ?? []) as UserLanguage[] } : s));
     return null;
-  }, []);
+  }, [setState]);
 
-  const update = useCallback(
-    async (patch: Partial<Omit<Profile, 'id'>>) => {
+  const write = useCallback(
+    async (patch: Patch) => {
       const { data, error } = await supabase.from('profiles').update(patch).eq('id', userId).select(COLUMNS).single();
       if (error) return errorMessage(error);
       const profile = data as Profile;
@@ -139,53 +160,68 @@ export function ProfileProvider({ userId, children }: { userId: string; children
       }));
       return null;
     },
-    [userId],
+    [userId, setState],
+  );
+
+  const update = useCallback(
+    (patch: Patch | ((now: Profile) => Patch)) =>
+      inOrder(async () => {
+        if (typeof patch !== 'function') return write(patch);
+        const now = latest.current;
+        return now.status === 'ready' ? write(patch(now.profile)) : t.errors.offline;
+      }),
+    [inOrder, write],
   );
 
   const saveLanguages = useCallback(
-    async (list: LangInput[]) => {
-      if (!list.length) return t.errors.needOneLanguage;
-      const current = state.status === 'ready' ? state.languages : [];
-      const rows = list.map((x, i) => {
-        const old = current.find((c) => c.lang === x.lang);
-        return {
-          user_id: userId,
-          lang: x.lang,
-          position: i,
-          level: x.level ?? old?.level ?? 'A1',
-          // 새로 넣은 언어는 A1에서 자동으로 맞추기 (온보딩 '잘 모르겠어요', 글을 저장해 들어온 언어와 같음)
-          level_auto: x.level_auto ?? old?.level_auto ?? true,
-        };
-      });
-      const up = await supabase.from('user_languages').upsert(rows, { onConflict: 'user_id,lang' });
-      if (up.error) return errorMessage(up.error);
-      const removed = current.map((c) => c.lang).filter((c) => !list.some((x) => x.lang === c));
-      if (removed.length) {
-        const del = await supabase.from('user_languages').delete().in('lang', removed);
-        if (del.error) return errorMessage(del.error);
-      }
-      const target = state.status === 'ready' ? state.profile.target_lang : null;
-      if (!target || !list.some((x) => x.lang === target)) {
-        const err = await update({ target_lang: list[0].lang });
-        if (err) return err;
-      }
-      return reloadLanguages();
-    },
-    [state, userId, update, reloadLanguages],
+    (change: (now: string[]) => string[]) =>
+      inOrder(async () => {
+        const now = latest.current;
+        if (now.status !== 'ready') return t.errors.offline;
+        const current = now.languages;
+        const target = now.profile.target_lang;
+        const list = change(learningLangs(current, target));
+        if (!list.length) return t.errors.needOneLanguage;
+        const rows = list.map((lang, i) => {
+          const old = current.find((c) => c.lang === lang);
+          return {
+            user_id: userId,
+            lang,
+            position: i,
+            level: old?.level ?? 'A1',
+            // 새로 넣은 언어는 A1에서 자동으로 맞추기 (온보딩 '잘 모르겠어요', 글을 저장해 들어온 언어와 같음)
+            level_auto: old?.level_auto ?? true,
+          };
+        });
+        const up = await supabase.from('user_languages').upsert(rows, { onConflict: 'user_id,lang' });
+        if (up.error) return errorMessage(up.error);
+        const removed = current.map((c) => c.lang).filter((c) => !list.includes(c));
+        if (removed.length) {
+          const del = await supabase.from('user_languages').delete().in('lang', removed);
+          if (del.error) return errorMessage(del.error);
+        }
+        if (!target || !list.includes(target)) {
+          const err = await write({ target_lang: list[0] });
+          if (err) return err;
+        }
+        return reloadLanguages();
+      }),
+    [inOrder, userId, write, reloadLanguages],
   );
 
   const setLevel = useCallback(
-    async (lang: string, level: string, auto: boolean) => {
-      const { error } = await supabase
-        .from('user_languages')
-        .upsert(
-          { user_id: userId, lang, level, level_auto: auto, level_changed_at: new Date().toISOString() },
-          { onConflict: 'user_id,lang' },
-        );
-      if (error) return errorMessage(error);
-      return reloadLanguages();
-    },
-    [userId, reloadLanguages],
+    (lang: string, level: string, auto: boolean) =>
+      inOrder(async () => {
+        const { error } = await supabase
+          .from('user_languages')
+          .upsert(
+            { user_id: userId, lang, level, level_auto: auto, level_changed_at: new Date().toISOString() },
+            { onConflict: 'user_id,lang' },
+          );
+        if (error) return errorMessage(error);
+        return reloadLanguages();
+      }),
+    [inOrder, userId, reloadLanguages],
   );
 
   useEffect(() => {

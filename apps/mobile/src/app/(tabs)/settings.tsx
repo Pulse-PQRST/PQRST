@@ -92,10 +92,17 @@ export default function Settings() {
     }, [hasEmail]),
   );
 
-  const save = async (patch: Parameters<typeof update>[0]) => report(await update(patch));
-  const saveNs = async (p: Partial<NotificationSettings>) => {
-    const ok = await save({ notification_settings: { ...ns, ...p } });
-    if (ok) for (const [k, v] of Object.entries(p)) logSettingChanged(`notification.${k}`, ns[k as keyof NotificationSettings], v);
+  // 알림 설정은 한 묶음으로 저장된다 → 저장할 때의 값에 바꾼 것만 합친다 (화면의 값에 합치면 방금 바꾼 다른 설정이 되돌아간다)
+  const saveNs = async (change: Partial<NotificationSettings> | ((now: NotificationSettings) => Partial<NotificationSettings>)) => {
+    let before = ns;
+    let p: Partial<NotificationSettings> = {};
+    const err = await update((now) => {
+      before = now.notification_settings;
+      p = typeof change === 'function' ? change(before) : change;
+      return { notification_settings: { ...before, ...p } };
+    });
+    const ok = report(err);
+    if (ok) for (const [k, v] of Object.entries(p)) logSettingChanged(`notification.${k}`, before[k as keyof NotificationSettings], v);
     return ok;
   };
 
@@ -250,7 +257,13 @@ export default function Settings() {
 
       <LanguagesSheet visible={sheet === 'langs'} onClose={() => setSheet(null)} error={error} report={report} />
       <LevelSheet visible={sheet === 'level'} onClose={() => setSheet(null)} error={error} report={report} />
-      <QuietSheet visible={sheet === 'quiet'} onClose={() => setSheet(null)} quiet={ns.quiet} onChange={(q) => saveNs({ quiet: q })} error={error} />
+      <QuietSheet
+        visible={sheet === 'quiet'}
+        onClose={() => setSheet(null)}
+        quiet={ns.quiet}
+        onChange={(side, v) => saveNs(({ quiet }) => ({ quiet: side === 'start' ? [v, quiet[1]] : [quiet[0], v] }))}
+        error={error}
+      />
 
       <Sheet visible={sheet === 'appLang'} onClose={() => setSheet(null)} title={t.settings.appLang.title}>
         <ListItem title={t.settings.appLang.korean} sub={t.settings.appLang.koreanSub} divider={false} selected right={<Radio selected />} />
