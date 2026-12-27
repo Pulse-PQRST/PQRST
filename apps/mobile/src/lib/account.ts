@@ -46,7 +46,7 @@ export async function logout(): Promise<void> {
   if (error) console.warn('logout', error.message);
 }
 
-/** 성공하면 로그아웃까지 끝나 첫 화면(온보딩)으로 돌아간다. 실패하면 false — 계정은 그대로라 다시 누를 수 있다 */
+/** 성공하면 로그아웃까지 끝나 처음 화면으로 돌아간다. 실패하면 false — 계정은 그대로라 다시 누를 수 있다 */
 export async function deleteAccount(): Promise<boolean> {
   const { error } = await supabase.functions.invoke('delete-account', { method: 'POST' });
   if (error) {

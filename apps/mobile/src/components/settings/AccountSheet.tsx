@@ -32,7 +32,7 @@ export function AccountSheet({ visible, onClose, title }: { visible: boolean; on
     if (!ok) return;
     setRemoving(true);
     setRemoveError(false);
-    // 성공하면 세션이 사라져 루트가 첫 화면(온보딩)으로 바꾼다
+    // 성공하면 세션이 사라져 루트가 처음 화면으로 바꾼다
     if (await deleteAccount()) return;
     setRemoving(false);
     setRemoveError(true);

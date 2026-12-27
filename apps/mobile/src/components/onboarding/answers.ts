@@ -1,10 +1,9 @@
 import type { Topic } from '@/lib/decks';
-import type { ConsentKey } from '@/lib/consent';
 import { LANGUAGES } from '@/lib/languages';
 import { DAILY_MIN } from '@/lib/notify-plan';
 import type { OnboardingResult } from '@/lib/onboarding';
 
-/** 온보딩에서 고른 것. 계정을 만들 때까지 화면 상태에만 둔다 */
+/** 온보딩에서 고른 것. 마지막 단계에서 저장할 때까지 화면 상태에만 둔다 */
 export interface Answers {
   /** 고른 순서 */
   langs: string[];
@@ -15,9 +14,6 @@ export interface Answers {
   topics: Record<string, Topic[]>;
   autoSave: boolean;
   dailyCount: number;
-  /** 가입 전 동의 단계에서 체크한 것. 뒤로 갔다 와도 남는다 */
-  consents: ConsentKey[];
-  consentedAt: string | null;
 }
 
 export const firstAnswers = (langs: string[]): Answers => ({
@@ -27,8 +23,6 @@ export const firstAnswers = (langs: string[]): Answers => ({
   topics: {},
   autoSave: true,
   dailyCount: DAILY_MIN,
-  consents: [],
-  consentedAt: null,
 });
 
 /** 고른 순서가 아니라 목록 순서 — 첫 언어가 지금 언어 (홈 우상단에서 바꿀 수 있음, 설정에서 순서 바꿈) */
@@ -44,6 +38,5 @@ export function toResult(a: Answers, notify: boolean): OnboardingResult {
     autoSave: a.autoSave,
     notify,
     dailyCount: a.dailyCount,
-    consentedAt: a.consentedAt,
   };
 }
