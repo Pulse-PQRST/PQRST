@@ -201,8 +201,7 @@ export function clashesAtBlank(lang: string, sentence: string, answer: string): 
   const a = answer.normalize("NFC").trim().toLowerCase();
   if (lang === "fr") {
     if (FR_ELIDED.test(b)) return /^[bcdfgj-np-tv-xz]/u.test(a);
-    const vowel = /^[aeiouàâæéèêëîïôœùû]/u.test(a) && !FR_NO_ELISION.test(a);
-    return (vowel || FR_MUTE_H.test(a)) && FR_ELIDES.test(b);
+    return elidesBefore(a) && FR_ELIDES.test(b);
   }
   if (lang === "en") {
     if (/(?:^|[^\p{L}])a $/u.test(b)) return /^[aeiou]/.test(a) && !EN_CONSONANT_SOUND.test(a);
@@ -216,6 +215,32 @@ export function clashesAtBlank(lang: string, sentence: string, answer: string): 
     return /^h?[oó]/u.test(a) && /[^¿¡.?!\s] o $/u.test(b);
   }
   return false;
+}
+
+const FR_VOWEL = /^[aeiouàâæéèêëîïôœùû]/u;
+/** 앞말이 줄어 붙는 낱말인지 (l'orage, l'hôtel). FR_MUTE_H에 없는 h 낱말은 false */
+const elidesBefore = (w: string) => (FR_VOWEL.test(w) && !FR_NO_ELISION.test(w)) || FR_MUTE_H.test(w);
+
+const DEFINITE: Record<string, Record<string, string>> = {
+  fr: { un: "le", une: "la", des: "les" },
+  es: { un: "el", una: "la", unos: "los", unas: "las" },
+};
+
+/**
+ * 카드 앞면의 관사는 정관사로 통일한다 (기본 덱과 같게). 모델이 가끔 un을 준다: un orage → l'orage, una mesa → la mesa
+ * 줄여 쓰는지 모르는 h 낱말(un hareng)은 le인지 l'인지 알 수 없어 그대로 둔다
+ */
+export function definiteArticle(lang: string, article: string, word: string): string {
+  const to = DEFINITE[lang];
+  if (!to) return article;
+  const w = word.normalize("NFC").trim().toLowerCase();
+  const a = straightQuotes(article);
+  if (lang === "fr") {
+    if (/^(?:l'|le|la|une?)(?:\/(?:le|la|une?))*$/i.test(a) && elidesBefore(w)) return "l'";
+    if (/^h/.test(w)) return a;
+  }
+  if (lang === "es" && ES_STRESSED_A.test(w) && /^(?:una?|la)$/i.test(a)) return "el";
+  return a.split("/").map((x) => to[x.toLowerCase()] ?? x).join("/");
 }
 
 /**

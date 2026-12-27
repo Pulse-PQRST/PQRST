@@ -191,3 +191,40 @@ Deno.test("prompt lists every supported language", () => {
   assert(system.includes(`(${SUPPORTED_LANGS.join(", ")})`));
   assert(system.includes("French (fr) at CEFR A2"));
 });
+
+Deno.test("cleanOutput: expressions from all-caps text are lower-cased, names and acronyms are kept", () => {
+  const forms = (texts: string[], list: [string, string | null, boolean?][]) =>
+    cleanOutput(
+      {
+        language: "en",
+        contexts: texts.map((text, i) => ({ id: `c${i + 1}`, text, translation: null, is_truncated: false })),
+        candidates: list.map(([expression, base_form, proper_noun = false]) => ({
+          context_id: "c1",
+          expression,
+          base_form,
+          proper_noun,
+          kind: "word",
+          pos: "noun",
+          recommended: true,
+          is_easy: false,
+          senses: [{ meaning: "뜻", in_context: true }],
+        })),
+      },
+      new Map(),
+      "en",
+    ).candidates.map((c) => [c.expression, c.base_form]);
+
+  assertEquals(forms(["THIS IS NOT A DRILL, SAYS NASA."], [["DRILL", null], ["NASA", null, true]]), [
+    ["drill", null],
+    ["NASA", null],
+  ]);
+  // 짧은 문장은 글 전체가 대문자일 때
+  assertEquals(forms(["NO WAY!", "YOU FORGOT THE KIDS."], [["NO WAY", null]]), [["no way", null]]);
+  assertEquals(forms(["I MADE UP MY MIND TODAY."], [["MADE UP MY MIND", "MAKE UP ONE'S MIND"]]), [
+    ["made up my mind", "make up one's mind"],
+  ]);
+  assertEquals(forms(["IF I MAY, I SAID SO."], [["IF I MAY", null]]), [["if I may", null]]);
+  // 보통 글 속의 약어는 그대로
+  assertEquals(forms(["Send it ASAP please."], [["ASAP", null]]), [["ASAP", null]]);
+  assertEquals(forms(["TV"], [["TV", null]]), [["TV", null]]);
+});

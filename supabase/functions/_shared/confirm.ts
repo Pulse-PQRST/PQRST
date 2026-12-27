@@ -8,6 +8,7 @@ import { type CardRow, Rating, review } from "./fsrs.ts";
 import {
   acceptedWithReading,
   blankOut,
+  definiteArticle,
   normalizeExpression,
   sameMeaning,
   straightQuotes,
@@ -277,6 +278,7 @@ function payloadSense(
   cand: CandidateRow | undefined,
   context: SavedContext,
   resave: PayloadSense["resave"],
+  lang: string,
 ): PayloadSense {
   const cs = cand && s.index != null ? cand.senses[s.index] : undefined;
   const d = s.details;
@@ -285,6 +287,7 @@ function payloadSense(
   // 뜻 글자를 고쳤으면 후보 뜻의 tip은 버림 — 다른 뜻 설명일 수 있음
   const meaningEdited = !!cs && cs.meaning !== s.meaning;
   const grammar = cleanGrammar(cs?.grammar ?? d?.grammar);
+  if (grammar.article) grammar.article = definiteArticle(lang, grammar.article, formOf(sel));
   const reading = cs?.reading ?? d?.reading ?? null;
   return {
     matched_sense_id: s.matched_sense_id ?? null,
@@ -340,7 +343,7 @@ export function buildPayload(
         manual: !cand,
         tags: tagsOf(sel, cand),
         senses: sel.senses.map((s) =>
-          payloadSense(sel, s, cand, context, resaveOf(cardsBySense.get(s.matched_sense_id ?? ""), now))
+          payloadSense(sel, s, cand, context, resaveOf(cardsBySense.get(s.matched_sense_id ?? ""), now), capture.lang)
         ),
       };
     }),

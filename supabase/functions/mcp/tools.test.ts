@@ -7,6 +7,7 @@ import {
   getLearner,
   getTodayReview,
   type Learner,
+  reviewText,
   saveExpressions,
   type SaveInput,
   SOURCE_APP,
@@ -220,4 +221,20 @@ Deno.test("save: auto_save on but nothing recommended → the answer does not cl
   };
   assert((await where(true)).startsWith("Saved to the library"));
   assert((await where(false)).startsWith("Waiting in the review list"));
+});
+
+Deno.test("reviewText: context sentences missing from the excerpt are appended, so the translation matches the text", () => {
+  assertEquals(
+    reviewText("Talking about work", ["We can't cut corners.", "He came clean."]),
+    [
+      "Talking about work",
+      "We can't cut corners.",
+      "He came clean.",
+    ].join("\n"),
+  );
+  // 띄어쓰기·아포스트로피 모양만 다르면 이미 있는 것
+  assertEquals(reviewText("Look: We can’t  cut corners.", ["We can't cut corners."]), "Look: We can’t  cut corners.");
+  assertEquals(reviewText(null, ["A.", "B."]), "A.\nB.");
+  assertEquals(reviewText("x".repeat(2000), ["We can't cut corners."]).slice(-23), "x\nWe can't cut corners.");
+  assertEquals(reviewText("  ", []), "");
 });
