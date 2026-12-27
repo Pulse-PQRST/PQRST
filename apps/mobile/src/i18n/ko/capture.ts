@@ -37,13 +37,19 @@ export const capture = {
     senseInContext: '이 문장에서 쓰인 뜻',
   },
 
-  /** 뜻 고치기 (Picker의 연필 버튼·시트) */
-  editMeaning: {
-    title: '뜻 고치기',
+  /** 표현과 뜻 고치기 (Picker의 연필 버튼·EditSheet) */
+  editCandidate: {
+    title: '표현과 뜻 고치기',
     /** 펼친 뜻마다 연필 버튼 — 화면 읽기 */
-    nth: (n: number) => `${n}번 뜻 고치기`,
-    placeholder: '뜻',
-    note: '고친 뜻은 새 뜻으로 저장돼요',
+    nth: (n: number) => `표현과 ${n}번 뜻 고치기`,
+    /** 입력칸 — 화면 읽기 */
+    word: '표현',
+    meaning: '뜻',
+    meaningNote: '고친 뜻은 새 뜻으로 저장돼요',
+    /** 표현을 고쳤을 때. multi: 뜻이 여럿인 후보 */
+    wordNote: (multi: boolean) =>
+      `표현을 고치면 뜻과 읽는 법을 새로 찾아요. 뜻도 고치면 적은 뜻으로 저장돼요${multi ? ' (뜻은 하나만 남아요)' : ''}`,
+    notFound: '뜻을 찾지 못했어요. 뜻을 확인하고 다시 저장을 눌러 주세요',
   },
 
   /** 자동 저장됨 (Outcomes.AlreadySaved) */

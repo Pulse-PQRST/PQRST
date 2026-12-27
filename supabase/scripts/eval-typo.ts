@@ -105,7 +105,7 @@ async function viaExtract(lang: string, text: string): Promise<Got | null> {
 
 async function viaDefine(lang: string, expression: string): Promise<Got | null> {
   const r = await define(
-    { expression, sentence: null, lang },
+    { expression, sentence: null, lang, meaning: null, original: null },
     { level: "B1", nativeLang: "ko", userId: "eval" },
     claude,
   );

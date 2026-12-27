@@ -35,7 +35,12 @@ export interface Draft {
   baseForm: string | null;
   pos: string | null;
   isEasy: boolean;
+  /** ''이면 문장 없이 저장한다 (문장에 없는 표현으로 고침) */
   contextSentence: string | null;
+  /** 검토에서 표현을 고쳤는지 */
+  renamed?: boolean;
+  /** 표현을 고치면서 문장의 철자도 고쳤을 때, 보낸 글에 있는 글자 (원문 카드의 형광) */
+  writtenAs?: string | null;
   senses: SenseDraft[];
   /** 붙일 태그. 제안이 없고 손대지 않았으면 null (서버가 저장 뒤에 고른다) */
   tags: Tag[] | null;
@@ -79,7 +84,7 @@ export function toSelection(d: Draft): Selection {
     expression: d.expression,
     base_form: d.baseForm,
     context_sentence: d.contextSentence,
-    edited: d.senses.some((s) => s.checked && s.edited),
+    edited: !!d.renamed || d.senses.some((s) => s.checked && s.edited),
     tags: d.tags?.map(tagRef) ?? null,
     senses: d.senses
       .filter((s) => s.checked)

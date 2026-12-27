@@ -1,4 +1,4 @@
-// 5-2 표현 고르기 · 5-3 뜻 펼치기 · 뜻 고치기 시트
+// 5-2 표현 고르기 · 5-3 뜻 펼치기 · 표현과 뜻 고치기(EditSheet)
 //   후보 행(왼쪽 체크, 오른쪽 CEFR) · 다의어는 눌러서 펼침, 문맥 뜻만 기본 체크 · '쉬운 단어 가리기' · '+ 직접 입력'(ManualSheet)
 //   자동 저장된 것이 있으면 위에 보여 주고, 남은 후보는 골라도 되고 [확인]만 눌러도 된다
 //   체크한 표현 아래에 제안한 태그 — 누르면 고치는 시트. 이미 저장한 표현인지는 검토에서 알려 주지 않는다 (잊었는지 스스로 판단하게)
@@ -6,21 +6,24 @@ import { useState } from 'react';
 import { Pressable, StyleSheet, View } from 'react-native';
 
 import { TagPicker } from '@/components/Tags';
-import { AddRow, Button, Card, Checkbox, Chip, ErrorText, Icon, IconButton, Input, Page, SectionLabel, Sheet, T, useColors } from '@/components/ui';
+import { AddRow, Button, Card, Checkbox, Chip, ErrorText, Icon, IconButton, Page, SectionLabel, T, useColors } from '@/components/ui';
 import { t } from '@/i18n';
 import { logEvent } from '@/lib/events';
 import { genderLabel } from '@/lib/grammar';
 import { useSaveSetting } from '@/lib/prefs';
 import { useProfile } from '@/lib/profile';
+import { defineEdited } from '@/lib/review';
 import { sentenceWith, shownReading } from '@/lib/text-match';
 import { tagLabel, tagRef } from '@/lib/tags';
 
 import { mainSense, setChecked } from './check';
 import { DuplicateDialog } from './DuplicateDialog';
+import { mergeInto, nameOf, renameDraft, sameDraft } from './edit';
+import { EditSheet, type EditTarget } from './EditSheet';
 import { ManualSheet } from './ManualSheet';
 import { SavedRows } from './SavedRows';
 import { SourceCard } from './SourceCard';
-import { type Draft, POS_KO, type OutcomeProps, toDraft, toSelection, useConfirmSave, useDirty } from './model';
+import { type Draft, POS_KO, type OutcomeProps, type SenseDraft, toDraft, toSelection, useConfirmSave, useDirty } from './model';
 
 export function Picker({ capture, top, onClose, leaving, onDirty }: OutcomeProps) {
   const c = useColors();
@@ -40,11 +43,15 @@ export function Picker({ capture, top, onClose, leaving, onDirty }: OutcomeProps
   const { save, saving, saveError, result } = useConfirmSave(capture.id, onClose);
   /** 태그를 고치는 후보의 key */
   const [tagging, setTagging] = useState<string | null>(null);
-  const [editing, setEditing] = useState<{ draftKey: string; senseKey: string } | null>(null);
+  const [editing, setEditing] = useState<({ draftKey: string; senseKey: string } & EditTarget) | null>(null);
 
   const patch = (key: string, f: (d: Draft) => Draft) => setDrafts((ds) => ds.map((d) => (d.key === key ? f(d) : d)));
   const editingDraft = editing ? drafts.find((d) => d.key === editing.draftKey) : undefined;
-  const editingSense = editingDraft?.senses.find((x) => x.key === editing?.senseKey);
+  /** 표현을 몇 번 고쳐도 AI가 처음 뽑은 글자와 문장에서 찾는다 */
+  const sourceOf = (d: Draft) => {
+    const k = capture.candidates.find((x) => x.id === d.candidateId);
+    return { expression: k?.expression ?? d.expression, sentence: k ? k.context_sentence : d.contextSentence };
+  };
   const sentenceOf = (expr: string) => sentenceWith(expr, drafts.map((d) => (d.candidateId ? d.contextSentence : null)), capture.raw_text);
   const visible = drafts.filter((d) => !(hideEasy && d.isEasy && !revealed.includes(d.key) && !d.checked));
   const selections = drafts
@@ -77,7 +84,7 @@ export function Picker({ capture, top, onClose, leaving, onDirty }: OutcomeProps
         contentStyle={{ gap: 32 }}
       >
         {/* 형광은 저장된 것과 지금 체크한 표현을 따라간다 */}
-        <SourceCard capture={capture} highlight={[...saved, ...drafts.filter((d) => d.checked)].map((x) => x.expression)} />
+        <SourceCard capture={capture} highlight={[...saved.map((x) => x.expression), ...drafts.filter((d) => d.checked).map((d) => d.writtenAs ?? d.expression)]} />
         {saved.length > 0 && (
           <View>
             <SectionLabel>{t.capture.autoSaved.title}</SectionLabel>
@@ -113,7 +120,7 @@ export function Picker({ capture, top, onClose, leaving, onDirty }: OutcomeProps
                   patch(d.key, f);
                 }}
                 onEditTags={() => setTagging(d.key)}
-                onEditSense={(senseKey) => setEditing({ draftKey: d.key, senseKey })}
+                onEditSense={(s) => setEditing({ draftKey: d.key, senseKey: s.key, word: nameOf(d), meaning: s.meaning, multi: d.senses.length > 1 })}
               />
             ))}
             {!visible.length && <T v="sub">{t.capture.picker.onlyEasy}</T>}
@@ -140,12 +147,30 @@ export function Picker({ capture, top, onClose, leaving, onDirty }: OutcomeProps
         }}
       />
 
-      <EditMeaningSheet
-        meaning={editingSense?.meaning ?? null}
+      <EditSheet
+        target={editing}
         onClose={() => setEditing(null)}
-        onSave={(meaning) => {
-          if (!editing || !editingSense) return;
-          if (meaning !== editingSense.meaning) {
+        find={async (word, meaning) => {
+          if (!editing || !editingDraft) return null;
+          const same = sameDraft(drafts, word, editing.draftKey);
+          if (same) {
+            setRevealed((r) => [...r, same.key]);
+            setDrafts((ds) => mergeInto(ds, editing.draftKey, same.key));
+            setEditing(null);
+            return 'merged';
+          }
+          const { expression, sentence } = sourceOf(editingDraft);
+          return defineEdited(word, expression, sentence || null, meaning, capture.lang).catch(() => null);
+        }}
+        onWord={(word, meaning, found) => {
+          if (!editing || !editingDraft) return;
+          patch(editing.draftKey, (d) => renameDraft(d, word, meaning, found, sourceOf(editingDraft)));
+          logEvent('sense_edited', { candidate_id: editingDraft.candidateId, where: 'review', fields: ['expression'] });
+          setEditing(null);
+        }}
+        onMeaning={(meaning) => {
+          if (!editing) return;
+          if (meaning !== editing.meaning) {
             patch(editing.draftKey, (d) => ({
               ...d,
               checked: true,
@@ -183,12 +208,12 @@ function CandidateRow({
   draft: Draft;
   onChange: (f: (d: Draft) => Draft) => void;
   onEditTags: () => void;
-  onEditSense: (senseKey: string) => void;
+  onEditSense: (sense: SenseDraft) => void;
 }) {
   const multi = d.senses.length > 1;
   const main = mainSense(d.senses);
   // 저장하면 보이는 이름과 같게 기본형으로. 읽는 법도 기본형 기준이다
-  const name = d.baseForm ?? d.expression;
+  const name = nameOf(d);
   const pos = d.pos ? (POS_KO[d.pos.toLowerCase()] ?? d.pos) : null;
   // 성은 뜻마다 다를 수 있어서(el capital / la capital) 문맥 뜻의 grammar.gender
   const g = genderLabel(main?.grammar, true);
@@ -210,8 +235,8 @@ function CandidateRow({
         accessibilityRole={multi ? 'button' : 'checkbox'}
         accessibilityState={multi ? { expanded: d.expanded } : { checked: d.checked }}
         // 줄 전체가 하나로 묶여 안의 버튼을 따로 누를 수 없다 (VoiceOver) → 동작으로 준다
-        accessibilityActions={multi ? [{ name: 'check', label: t.capture.picker.check }] : [{ name: 'edit', label: t.capture.editMeaning.title }]}
-        onAccessibilityAction={() => (multi ? toggle() : main && onEditSense(main.key))}
+        accessibilityActions={multi ? [{ name: 'check', label: t.capture.picker.check }] : [{ name: 'edit', label: t.capture.editCandidate.title }]}
+        onAccessibilityAction={() => (multi ? toggle() : main && onEditSense(main))}
         style={styles.candidate}
       >
         <Pressable onPress={toggle} hitSlop={12} accessibilityRole="checkbox" accessibilityState={{ checked: d.checked }}>
@@ -234,8 +259,8 @@ function CandidateRow({
           {!multi && main?.tip ? <T v="caption">{main.tip}</T> : null}
         </View>
         {cefr && <T v="meta">{cefr}</T>}
-        {/* 뜻 글자만 고칠 수 있음 — 뜻이 하나면 행에서, 여럿이면 펼친 뜻마다 */}
-        {!multi && main && <IconButton name="edit" label={t.capture.editMeaning.title} onPress={() => onEditSense(main.key)} />}
+        {/* 표현과 뜻 고치기 — 뜻이 하나면 행에서, 여럿이면 펼친 뜻마다 */}
+        {!multi && main && <IconButton name="edit" label={t.capture.editCandidate.title} onPress={() => onEditSense(main)} />}
         {multi && (
           <View style={styles.chevron}>
             <Icon name={d.expanded ? 'up' : 'down'} />
@@ -281,37 +306,12 @@ function CandidateRow({
                   </T>
                 )}
               </View>
-              <IconButton name="edit" label={t.capture.editMeaning.nth(i + 1)} onPress={() => onEditSense(s.key)} />
+              <IconButton name="edit" label={t.capture.editCandidate.nth(i + 1)} onPress={() => onEditSense(s)} />
             </Pressable>
           ))}
         </Card>
       )}
     </View>
-  );
-}
-
-/** 검토에서 뜻 글자 고치기 — 표현 글자는 안 고침 */
-function EditMeaningSheet({
-  meaning,
-  onClose,
-  onSave,
-}: {
-  meaning: string | null;
-  onClose: () => void;
-  onSave: (meaning: string) => void;
-}) {
-  const [text, setText] = useState(meaning ?? '');
-  const [shownFor, setShownFor] = useState(meaning);
-  if (shownFor !== meaning) {
-    setShownFor(meaning);
-    setText(meaning ?? '');
-  }
-  return (
-    <Sheet visible={meaning !== null} onClose={onClose} title={t.capture.editMeaning.title}>
-      <Input value={text} onChangeText={setText} placeholder={t.capture.editMeaning.placeholder} autoFocus maxLength={200} onSubmitEditing={() => text.trim() && onSave(text.trim())} />
-      <T v="caption">{t.capture.editMeaning.note}</T>
-      <Button title={t.common.save} disabled={!text.trim()} onPress={() => onSave(text.trim())} />
-    </Sheet>
   );
 }
 

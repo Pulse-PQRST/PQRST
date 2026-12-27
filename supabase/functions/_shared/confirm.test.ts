@@ -8,6 +8,7 @@ import {
   matchOwnedSenses,
   type OwnedMatch,
   parseSelections,
+  renamedCandidates,
   type Selection,
   splitRepeats,
 } from "./confirm.ts";
@@ -397,4 +398,57 @@ Deno.test("saved form is not in the example → blank the base form", () => {
     sentence: "I want to give up smoking.",
   });
   assertEquals(items.find((q) => q.type === "cloze_saved")?.prompt.sentence, "I want to ___ smoking.");
+});
+
+Deno.test("검토에서 고친 표현: 빈칸 문제가 나오고, 앞 표현의 품사·종류·읽기가 남지 않는다", () => {
+  const typo: CandidateRow = {
+    ...cand,
+    expression: "tubieron",
+    base_form: "tenir",
+    kind: "word",
+    pos: "noun",
+    context_sentence: "Ellos tubieron suerte.",
+    context_translation: "그들은 운이 있었다.",
+    senses: [{
+      meaning: "틀린 뜻",
+      reading: "r",
+      cefr: "C2",
+      grammar: {},
+      tip: "t",
+      in_context: true,
+      matched_sense_id: null,
+    }],
+  };
+  const map = new Map([[typo.id, typo]]);
+  const save = (item: Record<string, unknown>) => {
+    const sels = parseSelections({ items: [{ candidate_id: typo.id, edited: true, ...item }] });
+    return { sels, item: buildPayload(capture, sels, map, new Map(), { markReviewed: true }).items[0] };
+  };
+  const { sels, item } = save({
+    expression: "tuvieron",
+    base_form: "tener",
+    context_sentence: "Ellos tuvieron suerte.",
+    senses: [{ meaning: "가지다", index: null, details: { pos: "verb", cefr: "A1", grammar: {} } }],
+  });
+  assertEquals([item.expression, item.base_form, item.kind], ["tuvieron", "tener", null]);
+  assertEquals(
+    [item.sentence, item.translation],
+    ["Ellos tuvieron suerte.", "그들은 운이 있었다."],
+    "철자만 고친 문장은 번역을 둔다",
+  );
+  const sense = item.senses[0];
+  assertEquals([sense.pos, sense.cefr_level, sense.reading, sense.tip], ["verb", "A1", null, null]);
+  assertEquals(sense.quiz_items.find((q) => q.type === "cloze_saved")?.accepted_answers, ["tuvieron"]);
+  assertEquals(renamedCandidates(sels, map), [{ id: typo.id, expression: "tuvieron", base_form: "tener" }]);
+
+  // AI가 뜻을 채우지 못함: 적힌 뜻만. 문장에 없는 말이면 플래시카드만
+  const bare = save({ expression: "perro", context_sentence: "", senses: [{ meaning: "개", index: null }] }).item;
+  assertEquals([bare.sentence, bare.translation, bare.senses[0].pos], [null, null, null]);
+  assertEquals(bare.senses[0].quiz_items.map((q) => q.type), ["flashcard"]);
+
+  // 고치지 않은 후보는 그대로
+  const same = defaultSelection(typo);
+  assertEquals(renamedCandidates([same], map), []);
+  const kept = buildPayload(capture, [same], map, new Map(), { markReviewed: true }).items[0];
+  assertEquals([kept.kind, kept.senses[0].pos, kept.sentence], ["word", "noun", "Ellos tubieron suerte."]);
 });

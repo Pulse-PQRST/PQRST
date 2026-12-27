@@ -10,6 +10,7 @@ import {
   blankOut,
   definiteArticle,
   normalizeExpression,
+  respell,
   sameMeaning,
   straightQuotes,
   withArticle,
@@ -44,6 +45,7 @@ export interface Selection {
   candidate_id?: string | null; // 없으면 직접 입력
   expression: string;
   base_form?: string | null;
+  /** 없으면 후보의 문장. ""이면 문장 없이 (검토에서 문장에 없는 표현으로 고침) */
   context_sentence?: string | null;
   senses: SelectionSense[];
   edited?: boolean;
@@ -113,7 +115,7 @@ export function parseSelections(body: unknown): Selection[] {
       candidate_id: typeof it?.candidate_id === "string" ? it.candidate_id : null,
       expression,
       base_form: straightQuotes(s(it?.base_form)) || null,
-      context_sentence: s(it?.context_sentence, 500) || null,
+      context_sentence: typeof it?.context_sentence === "string" ? s(it.context_sentence, 500) : null,
       senses: senses.slice(0, 5),
       edited: it?.edited === true,
       tags: Array.isArray(it?.tags)
@@ -252,11 +254,14 @@ interface SavedContext {
   truncated: boolean;
 }
 
-/** 표현과 같이 저장할 문장. 앱이 문장을 따로 보내지 않으면 후보의 문맥 그대로, 앱이 고친 문장이면 번역은 버린다 */
+/** 표현과 같이 저장할 문장. 앱이 문장을 따로 보내지 않으면 후보의 문맥 그대로, 앱이 고친 문장이면 번역은 버린다 (철자만 고친 문장은 뜻이 같다) */
 function contextOf(sel: Selection, cand: CandidateRow | undefined, candidates: CandidateRow[]): SavedContext {
-  const sentence = sel.context_sentence ?? cand?.context_sentence ?? null;
+  const sentence = (sel.context_sentence ?? cand?.context_sentence) || null;
   // 직접 입력은 같은 문장에서 나온 후보의 번역을 쓴다
-  const from = (cand ? [cand] : sentence ? candidates : []).find((c) => c.context_sentence === sentence);
+  const from = (cand ? [cand] : sentence ? candidates : []).find((c) =>
+    c.context_sentence === sentence ||
+    (cand && sentence && respell(c.context_sentence ?? "", cand.expression, sel.expression) === sentence)
+  );
   return {
     sentence,
     translation: from?.context_translation ?? null,
@@ -293,7 +298,7 @@ function payloadSense(
     matched_sense_id: s.matched_sense_id ?? null,
     meaning: s.meaning,
     in_context: inContext,
-    pos: cand?.pos ?? d?.pos ?? null,
+    pos: (renamed(sel, cand) ? null : cand?.pos) ?? d?.pos ?? null,
     cefr_level: cs?.cefr ?? d?.cefr ?? null,
     grammar,
     reading,
@@ -335,7 +340,7 @@ export function buildPayload(
         candidate_id: cand?.id ?? null,
         expression: sel.expression,
         base_form: sel.base_form ?? null,
-        kind: cand?.kind ?? null,
+        kind: renamed(sel, cand) ? null : cand?.kind ?? null,
         sentence: context.sentence,
         translation: context.translation,
         is_truncated: context.truncated,
@@ -372,6 +377,16 @@ export interface OwnedMatch {
 }
 
 const formOf = (s: Selection) => s.base_form ?? s.expression;
+
+/** 검토에서 표현을 고쳤는지. 고치기 전 표현의 품사와 종류는 맞지 않을 수 있다 */
+const renamed = (s: Selection, cand: CandidateRow | undefined): boolean =>
+  !!cand && (s.expression !== cand.expression || (s.base_form ?? null) !== cand.base_form);
+
+/** 표현을 고친 후보. 잘린 문장과 다시 저장한 문장은 후보에 적힌 꼴로 형광을 칠하므로(sentence_form) 후보도 고친 대로 남긴다 */
+export function renamedCandidates(sels: Selection[], candidates: Map<string, CandidateRow>) {
+  return sels.filter((s) => s.candidate_id && renamed(s, candidates.get(s.candidate_id)))
+    .map((s) => ({ id: s.candidate_id!, expression: s.expression, base_form: s.base_form ?? null }));
+}
 
 /** 뜻의 읽기 (일본어 가나·한자를 맞출 때). 후보의 것이 먼저, 직접 입력은 define이 채운 것 */
 function readingsOf(s: Selection, candidates: Map<string, CandidateRow>): string[] {
@@ -578,6 +593,14 @@ async function saveSelections(
       p_payload: buildPayload(capture, rest, candidates, cards, opts),
     }),
   ) as { items: ConfirmSummaryItem[] };
+
+  // 저장은 끝났다. 남기지 못해도 형광만 빠진다
+  await Promise.all(
+    renamedCandidates(rest, candidates).map(async ({ id, ...form }) => {
+      const { error } = await admin.from("candidates").update(form).eq("id", id).eq("user_id", userId);
+      if (error) console.error(JSON.stringify({ fn: "confirm", error: error.message }));
+    }),
+  );
 
   // 새 뜻의 첫 AI 문제(c·e) — 저장 응답을 기다리게 하지 않음
   const newSenseIds = result.items.flatMap((it) => it.senses.filter((x) => x.outcome === "new").map((x) => x.sense_id));

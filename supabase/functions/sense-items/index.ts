@@ -111,10 +111,9 @@ async function fillDetails(
 ) {
   const lang: string = s.expressions?.lang;
   const { details } = await define(
-    { expression, sentence, lang },
+    { expression, sentence, lang, meaning: s.meaning, original: null },
     { ...(await loadLearner(admin, userId, lang)), userId },
     claude,
-    s.meaning,
   );
   // 저장(confirm)과 같은 정관사 규칙 (una mesa → la mesa, la agua → el agua)
   const g = details.grammar;

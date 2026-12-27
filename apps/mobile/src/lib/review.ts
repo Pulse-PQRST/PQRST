@@ -168,6 +168,7 @@ export interface Selection {
   candidate_id?: string | null;
   expression: string;
   base_form?: string | null;
+  /** ''이면 문장 없이 저장 */
   context_sentence?: string | null;
   senses: SelectionSense[];
   edited?: boolean;
@@ -192,6 +193,25 @@ export async function defineExpression(expression: string, sentence: string | nu
   const { data, error } = await supabase.functions.invoke('define', { body: { expression, sentence, lang } });
   if (error || !data?.meaning) return null;
   return data as DefineResult;
+}
+
+/** 검토에서 고친 표현. expression은 문장 속 꼴, base_form은 고친 표현(같으면 null) */
+export interface EditedWord extends DefineResult {
+  /** 같이 저장할 문장. 틀린 철자는 고쳐져 있고, 그 표현이 없는 문장이면 null */
+  sentence: string | null;
+}
+/** 고친 표현의 뜻 찾기. original은 고치기 전에 문장에서 뽑은 글자, meaning은 사용자가 적은 뜻. 실패하면 null */
+export async function defineEdited(
+  word: string,
+  original: string,
+  sentence: string | null,
+  meaning: string | null,
+  lang: string,
+): Promise<EditedWord | null> {
+  const { data, error } = await supabase.functions.invoke('define', { body: { expression: word, original, sentence, meaning, lang } });
+  // sentence가 없는 답은 표현 고치기를 모르는 옛 서버의 것이다
+  if (error || !data?.meaning || data.sentence === undefined) return null;
+  return data as EditedWord;
 }
 
 export async function confirm(captureId: string, items: Selection[]): Promise<ConfirmItem[]> {
