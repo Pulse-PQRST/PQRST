@@ -12,6 +12,18 @@ export const LANG_NAMES: Record<string, string> = {
   ko: "Korean",
 };
 
+/** 사용자에게 보이는 글에 쓰는 언어 이름 */
+export const LANG_KO: Record<string, string> = {
+  en: "영어",
+  es: "스페인어",
+  fr: "프랑스어",
+  de: "독일어",
+  it: "이탈리아어",
+  pt: "포르투갈어",
+  ja: "일본어",
+  zh: "중국어",
+};
+
 export const LEVELS = ["A1", "A2", "B1", "B2", "C1", "C2"];
 
 /** 주제 태그 — tags.key와 같다. 슬랭은 주제와 따로 붙는다 */

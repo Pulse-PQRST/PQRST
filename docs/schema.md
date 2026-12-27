@@ -225,7 +225,7 @@
 | 칸 | 비고 |
 | --- | --- |
 | card_id, quiz_item_id, session_id | 재저장이면 quiz_item과 session이 없다. |
-| rating | FSRS 1~4. 정답은 Good 3, 오답은 Again 1. 플래시카드의 다시·어려움·쉬움은 1·2·3 |
+| rating | FSRS 1~4. 정답은 Good 3, 오답은 Again 1. 뜻이 같은 다른 말로 맞힌 빈칸과 힌트를 보고 맞힌 작문은 Hard 2. 플래시카드의 다시·어려움·쉬움은 1·2·3 |
 | is_correct | 플래시카드와 AI가 채점하지 못한 작문은 null. 그런 작문은 어려움(2)으로 기록한다 |
 | judged_by | `rule`, `llm`, `self`, `resave` |
 | judge_status | `pending`, `done` |

@@ -6,8 +6,9 @@
 import type { SupabaseClient } from "@supabase/supabase-js";
 import { type CallClaude, WAITING_MS } from "./anthropic.ts";
 import { type CardRow, type Grade, Rating, review } from "./fsrs.ts";
-import { hasHan, looseKey, straightQuotes } from "./text.ts";
-import * as gradeP from "./prompts/grade_v1.ts";
+import { dropNeighbors, hasHan, hasHangul, looseKey, mostlyHangul, straightQuotes } from "./text.ts";
+import { LANG_KO } from "./prompts/common.ts";
+import * as gradeP from "./prompts/grade_v2.ts";
 import { HttpError } from "./http.ts";
 
 export type QuizType = "flashcard" | "cloze_saved" | "cloze_ai" | "compose_saved" | "compose_ai";
@@ -42,6 +43,8 @@ export interface GradeContext {
   lang: string;
   /** 뜻의 읽기 (ja 가나 · zh 병음) — 읽기로 맞힌 답에 원래 표기를 같이 보여줄 때 */
   reading?: string | null;
+  /** 저장한 문장 작문에서 앱이 보여 준 번역 */
+  translation?: string | null;
   userId?: string | null;
 }
 
@@ -56,6 +59,8 @@ export interface Verdict {
 }
 
 const UNGRADED_TEXT = "지금은 채점하지 못했어요. 모범 답안과 비교해 보세요. 곧 다시 나와요.";
+
+const writeIn = (lang: string) => `${LANG_KO[lang] ?? "배우는 언어"}로 입력해 주세요.`;
 
 const RATINGS: Grade[] = [Rating.Again, Rating.Hard, Rating.Good, Rating.Easy];
 
@@ -141,7 +146,17 @@ async function judgeCloze(ctx: GradeContext, answer: string, claude: CallClaude 
   if (needsHan(modelAnswer(item), ctx.lang) && !hasHan(answer)) {
     return { ...no, feedback: { text: "한자로 입력해 주세요." } };
   }
-  const m = ruleMatch(answer, item.accepted_answers, ctx.lang, item.model_answer);
+  // 뜻을 한국어로 적은 답. AI에 물으면 뜻이 맞다고 정답을 준다
+  if (ctx.lang !== "ko" && hasHangul(answer)) {
+    return { ...no, feedback: { text: writeIn(ctx.lang) } };
+  }
+  const sentence = String(item.prompt.sentence ?? "");
+  const match = (a: string) => ruleMatch(a, item.accepted_answers, ctx.lang, item.model_answer);
+  const first = match(answer);
+  // 빈칸 옆 글자까지 쓴 답 (会議を___に → えんかつに)
+  const cut = first.ok ? [] : dropNeighbors(sentence, answer);
+  const trimmed = cut.map(match).find((x) => x.ok);
+  const m = trimmed ?? first;
   if (m.ok) {
     // 읽기(가나·병음)로 맞혔으면 원래 표기(漢字)를 같이 보여줌: "食べる (たべる)"
     const model = modelAnswer(item) ?? m.match;
@@ -158,19 +173,24 @@ async function judgeCloze(ctx: GradeContext, answer: string, claude: CallClaude 
   try {
     const j = await askJudge(ctx, claude, {
       kind: "cloze",
-      prompt: String(item.prompt.sentence ?? ""),
+      prompt: sentence,
+      // 앱이 빈칸 문장 아래에 보여 주는 번역
+      translation: typeof item.prompt.translation === "string" ? item.prompt.translation : null,
       accepted: item.accepted_answers,
-      answer,
+      answer: cut.at(-1) ?? answer,
     });
-    const ok = j?.correct === true;
+    const ok = gradeP.isCorrect("cloze", j);
+    // 뜻이 같은 다른 말로 맞힌 답. 정답이지만 연습하는 표현을 떠올린 것은 아니라서 조금 일찍 다시 낸다 (작문의 힌트와 같다)
+    const other = ok && j.same_expression === false;
+    const feedback = other ? `맞는 답이에요. 연습하는 표현: ${modelAnswer(item)}` : ok ? "" : String(j?.feedback ?? "");
     return {
       ...no,
       is_correct: ok,
-      rating: ok ? Rating.Good : Rating.Again,
+      rating: !ok ? Rating.Again : other ? Rating.Hard : Rating.Good,
       judged_by: "llm",
       // AI가 정답을 비워 보내면 모범 답안을 보인다
       ...(typeof j?.correct_answer === "string" && j.correct_answer && { correct_answer: j.correct_answer }),
-      feedback: j?.feedback ? { text: String(j.feedback) } : null,
+      feedback: feedback ? { text: feedback } : null,
     };
   } catch {
     return no;
@@ -191,15 +211,19 @@ async function judgeCompose(
     rating: Rating.Hard,
     feedback: { text: UNGRADED_TEXT },
   };
+  if (ctx.lang !== "ko" && mostlyHangul(answer)) return { ...wrong(item), feedback: { text: writeIn(ctx.lang) } };
   if (!claude) return ungraded;
   try {
     const j = await askJudge(ctx, claude, {
       kind: "compose",
       prompt: String(item.prompt.instruction ?? ""),
+      // 저장한 문장 작문은 저장할 때의 뜻이 문제 글에 들어 있어서, 번역이 없으면 지금 뜻으로 다시 쓴다
+      ...(item.type === "compose_saved" &&
+        { prompt: `Write any sentence with "${ctx.expression}" (${ctx.meaning}).`, translation: ctx.translation }),
       accepted: [],
       answer,
     });
-    const ok = j?.correct === true;
+    const ok = gradeP.isCorrect("compose", j);
     return {
       is_correct: ok,
       // 힌트를 보고 쓴 작문은 표현을 떠올린 것이 아니라서 조금 일찍 다시 낸다
@@ -220,7 +244,7 @@ async function judgeCompose(
 async function askJudge(
   ctx: GradeContext,
   claude: CallClaude,
-  question: Pick<gradeP.GradeInput, "kind" | "prompt" | "accepted" | "answer">,
+  question: Pick<gradeP.GradeInput, "kind" | "prompt" | "translation" | "accepted" | "answer">,
 ) {
   const input: gradeP.GradeInput = {
     ...question,
@@ -232,7 +256,7 @@ async function askJudge(
   const res = await claude({
     system: gradeP.buildSystem(input),
     content: [{ type: "text", text: gradeP.buildUserText(input) }],
-    schema: input.kind === "cloze" ? gradeP.CLOZE_SCHEMA : gradeP.COMPOSE_SCHEMA,
+    schema: input.kind === "cloze" ? gradeP.CLOZE_SCHEMA : gradeP.composeSchema(input),
     effort: "low",
     maxTokens: input.kind === "cloze" ? 2000 : 3000,
     timeoutMs: WAITING_MS,
@@ -245,7 +269,7 @@ async function askJudge(
 // --- DB ---
 export async function loadContext(admin: SupabaseClient, userId: string, req: GradeRequest): Promise<GradeContext> {
   const { data: item, error } = await admin.from("quiz_items")
-    .select("id, type, sense_id, prompt, accepted_answers, model_answer, status")
+    .select("id, type, sense_id, prompt, accepted_answers, model_answer, status, contexts(sentence, translation)")
     .eq("id", req.quiz_item_id).eq("user_id", userId).maybeSingle();
   if (error) throw error;
   if (!item) throw new HttpError(404, "quiz_item_not_found");
@@ -259,8 +283,20 @@ export async function loadContext(admin: SupabaseClient, userId: string, req: Gr
   const { data: sense, error: e3 } = await admin.from("senses")
     .select("meaning, reading, expressions(text, base_form, lang)").eq("id", item.sense_id).single();
   if (e3) throw e3;
+  if (req.session_id) {
+    // 앱이 보낸 번호라서 내 학습인지 확인한다. 아니면 학습 없이 기록한다
+    const { data: mine, error: e4 } = await admin.from("quiz_sessions").select("id")
+      .eq("id", req.session_id).eq("user_id", userId).maybeSingle();
+    if (e4) throw e4;
+    if (!mine) req.session_id = null;
+  }
   // deno-lint-ignore no-explicit-any
   const ex = (sense as any).expressions;
+  // 앱이 번역을 보여 주는 조건과 같다 (lib/quiz.ts composeTranslation)
+  const shown = item.contexts as unknown as { sentence: string | null; translation: string | null } | null;
+  const translation = item.type === "compose_saved" && shown?.sentence && shown.sentence === item.prompt?.context
+    ? shown.translation
+    : null;
   return {
     item: item as QuizItemRow,
     card: card as GradeContext["card"],
@@ -268,6 +304,7 @@ export async function loadContext(admin: SupabaseClient, userId: string, req: Gr
     meaning: sense.meaning,
     lang: ex.lang,
     reading: (sense as { reading?: string | null }).reading ?? null,
+    translation,
     userId,
   };
 }

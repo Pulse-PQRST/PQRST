@@ -108,6 +108,40 @@ export function hasHan(s: string): boolean {
   return /\p{Script=Han}/u.test(s);
 }
 
+/** 한글이 하나라도 있는지 */
+export function hasHangul(s: string): boolean {
+  return /\p{Script=Hangul}/u.test(s);
+}
+
+/** 한국어로 쓴 문장인지. 영어 문장에 한국 이름이 섞인 것은 아니다 (I met 민수). 한글 한 글자는 로마자 두 글자로 친다 */
+export function mostlyHangul(s: string): boolean {
+  const letters = s.match(/\p{L}/gu) ?? [];
+  const hangul = letters.filter(hasHangul).length;
+  return hangul > 0 && hangul * 2 >= letters.length - hangul;
+}
+
+/**
+ * 빈칸 옆 글자까지 쓴 답에서 그 글자를 뗀 것들 (会議を___に + 円滑に → 円滑).
+ * 띄어 쓰는 언어는 낱말째로만 뗀다. 앞뒤로 4개까지
+ */
+export function dropNeighbors(sentence: string, answer: string): string[] {
+  const [before, after] = sentence.split("___");
+  if (after === undefined) return [];
+  const units = (s: string) =>
+    [...s.normalize("NFKC").matchAll(/[ぁ-ヿ㐀-鿿々〆]|[\p{L}\p{N}'’-]+/gu)].map((m) => ({ text: m[0], at: m.index }));
+  const text = answer.normalize("NFKC");
+  const a = units(text);
+  const [left, right] = [units(before), units(after)];
+  const same = (x: typeof a, y: typeof a) =>
+    x.length === y.length && x.every((u, i) => looseKey(u.text) === looseKey(y[i].text));
+  const out: string[] = [];
+  for (let n = 1; n <= 4 && n < a.length; n++) {
+    if (same(a.slice(-n), right.slice(0, n))) out.push(text.slice(0, a[a.length - n].at).trim());
+    if (same(a.slice(0, n), left.slice(-n))) out.push(text.slice(a[n].at).trim());
+  }
+  return out;
+}
+
 const WORD_CHAR = /[\p{L}\p{N}]/u;
 
 const KANA = /[\u3041-\u3096\u30a1-\u30fa]/;

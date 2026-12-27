@@ -15,7 +15,7 @@ import { meteredClaude } from "./llm.ts";
 import * as extract from "./prompts/extract_v6.ts";
 import * as match from "./prompts/match_v1.ts";
 import { ngrams, normalizeExpression } from "./text.ts";
-import { autoConfirm } from "./confirm.ts";
+import { autoConfirm, liveSenses } from "./confirm.ts";
 import { ensureLearning } from "./learner.ts";
 import { background } from "./background.ts";
 
@@ -419,13 +419,7 @@ export function createAnalyzeDeps(admin: SupabaseClient, claude: CallClaude = me
       ) as { reviewed_at: string | null; dismissed_at: string | null } | null;
       return !!c && !c.reviewed_at && !c.dismissed_at;
     },
-    async liveSenses(ids) {
-      const live = must(
-        await admin.from("senses").select("id, expressions!inner(id)")
-          .in("id", ids).is("deleted_at", null).is("expressions.deleted_at", null),
-      ) as { id: string }[];
-      return new Set(live.map((s) => s.id));
-    },
+    liveSenses: (ids) => liveSenses(admin, ids),
     async autoConfirm(userId, captureId, candidateIds, discardOthers) {
       await autoConfirm(admin, userId, captureId, { candidateIds, discardOthers }, {
         claude, // 새 뜻의 첫 AI 문제 — 분석 상태를 먼저 끝내도록 백그라운드

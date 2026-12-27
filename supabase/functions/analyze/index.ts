@@ -45,15 +45,21 @@ export default userEndpoint("analyze", async (req, { admin, userId }) => {
   let oldImage: string | null = null;
   const refused = retryRefusal(cap, { newImage: !!image });
   if (refused) return json(409, refused);
+  const { count: savedCount, error: e2 } = await admin.from("candidates").select("id", { count: "exact", head: true })
+    .eq("capture_id", captureId).eq("state", "saved");
+  if (e2) return json(500, { error: "internal" });
+  if (!image && savedCount) {
+    // 자동 저장까지 하고 마지막 상태만 못 남긴 분석. 다시 분석하면 같은 뜻이 또 재저장(Again)돼서 상태만 끝낸다
+    const done = await admin.from("captures")
+      .update({ status: "done", error: null, analyzed_at: new Date().toISOString() })
+      .eq("id", captureId).eq("user_id", userId).eq("status", cap.status).select("id");
+    if (done.error) return json(500, { error: "internal" });
+    if (!done.data.length) return json(409, { error: "not_retryable" });
+    return json(202, { capture_id: captureId, status: "done" });
+  }
   if (image) {
     // 이미 저장한 표현이 있으면(자동 저장·중복 재저장) 다시 분석하면 같은 뜻이 또 재저장(Again)돼서 막음
-    const { count: savedCount, error: e2 } = await admin.from("candidates").select("id", {
-      count: "exact",
-      head: true,
-    })
-      .eq("capture_id", captureId).eq("state", "saved");
-    if (e2) return json(500, { error: "internal" });
-    if (cap.status === "duplicate" || (savedCount ?? 0) > 0) return json(409, { error: "already_saved" });
+    if (cap.status === "duplicate" || savedCount) return json(409, { error: "already_saved" });
     const path = `${userId}/${captureId}-r${Date.now()}.${IMAGE_TYPES[image.type]}`;
     const up = await admin.storage.from("captures").upload(path, new Uint8Array(await image.arrayBuffer()), {
       contentType: image.type,

@@ -3,6 +3,7 @@ import {
   buildPayload,
   buildQuizItems,
   type CandidateRow,
+  clearRemoved,
   defaultSelection,
   matchOwnedSenses,
   type OwnedMatch,
@@ -278,6 +279,14 @@ const match = (sels: Selection[], saved: OwnedMatch[], cands = new Map<string, C
     }),
     cands,
   ));
+
+Deno.test("clearRemoved: a match to a deleted sense is dropped, a live one stays", () => {
+  const sel = {
+    expression: "give up",
+    senses: [{ meaning: "포기하다", matched_sense_id: "dead" }, { meaning: "넘기다", matched_sense_id: "live" }],
+  } as unknown as Parameters<typeof clearRemoved>[0][number];
+  assertEquals(clearRemoved([sel], new Set(["live"]))[0].senses.map((s) => s.matched_sense_id), [null, "live"]);
+});
 
 Deno.test("matchOwnedSenses: a typed-in meaning that is already saved becomes a re-save", () => {
   assertEquals(match([pick("give up", "포기하다")], giveUp), [["s1"]]);
