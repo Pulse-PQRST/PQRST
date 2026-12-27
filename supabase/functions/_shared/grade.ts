@@ -8,6 +8,7 @@ import { type CallClaude, WAITING_MS } from "./anthropic.ts";
 import { type CardRow, type Grade, Rating, review } from "./fsrs.ts";
 import { dropNeighbors, hasHan, hasHangul, looseKey, mostlyHangul, straightQuotes } from "./text.ts";
 import { LANG_KO } from "./prompts/common.ts";
+import * as accentsP from "./prompts/accents_v1.ts";
 import * as gradeP from "./prompts/grade_v2.ts";
 import { HttpError } from "./http.ts";
 
@@ -60,6 +61,9 @@ export interface Verdict {
 
 const UNGRADED_TEXT = "지금은 채점하지 못했어요. 모범 답안과 비교해 보세요. 곧 다시 나와요.";
 
+/** 악센트를 채우는 호출은 없어도 채점할 수 있어서 짧게만 기다린다 */
+const ACCENTS_MS = 6000;
+
 const writeIn = (lang: string) => `${LANG_KO[lang] ?? "배우는 언어"}로 입력해 주세요.`;
 
 const RATINGS: Grade[] = [Rating.Again, Rating.Hard, Rating.Good, Rating.Easy];
@@ -98,10 +102,11 @@ export function ruleMatch(
   if (!a) return { ok: false, exact: false, match: null };
   const pool = needsHan(model ?? accepted[0], lang) ? accepted.filter(hasHan) : accepted;
   const hit = pool.find((x) => looseKey(x) === a) ?? null;
-  // iPhone 키보드는 둥근 아포스트로피(l’eau)를 넣는다
-  const form = (x: string) => straightQuotes(x.normalize("NFC").trim());
-  return { ok: !!hit, exact: !!hit && form(hit) === form(answer), match: hit };
+  return { ok: !!hit, exact: !!hit && spelled(hit) === spelled(answer), match: hit };
 }
+
+/** 표기가 같은지 볼 때. iPhone 키보드는 둥근 아포스트로피(l’eau)를 넣는다 */
+const spelled = (x: string) => straightQuotes(x.normalize("NFC").trim());
 
 /** 한자로 써야 하는 중국어 문제인지. 모범 답안으로 정한다 (yyds의 다른 정답에 한자가 섞일 수 있다) */
 const needsHan = (model: string | undefined, lang?: string) => lang === "zh" && !!model && hasHan(model);
@@ -170,6 +175,8 @@ async function judgeCloze(ctx: GradeContext, answer: string, claude: CallClaude 
     };
   }
   if (!claude) return no;
+  const typed = cut.at(-1) ?? answer;
+  const asked = await withAccents(ctx, claude, sentence, typed);
   try {
     const j = await askJudge(ctx, claude, {
       kind: "cloze",
@@ -177,7 +184,7 @@ async function judgeCloze(ctx: GradeContext, answer: string, claude: CallClaude 
       // 앱이 빈칸 문장 아래에 보여 주는 번역
       translation: typeof item.prompt.translation === "string" ? item.prompt.translation : null,
       accepted: item.accepted_answers,
-      answer: cut.at(-1) ?? answer,
+      answer: asked,
     });
     const ok = gradeP.isCorrect("cloze", j);
     // 뜻이 같은 다른 말로 맞힌 답. 정답이지만 연습하는 표현을 떠올린 것은 아니라서 조금 일찍 다시 낸다 (작문의 힌트와 같다)
@@ -190,10 +197,32 @@ async function judgeCloze(ctx: GradeContext, answer: string, claude: CallClaude 
       judged_by: "llm",
       // AI가 정답을 비워 보내면 모범 답안을 보인다
       ...(typeof j?.correct_answer === "string" && j.correct_answer && { correct_answer: j.correct_answer }),
+      spelling_note: ok && asked !== typed ? asked : null,
       feedback: feedback ? { text: feedback } : null,
     };
   } catch {
     return no;
+  }
+}
+
+/** 빠진 악센트를 채운 답. 악센트는 틀려도 봐주므로 채운 답으로 채점한다. 악센트 말고 다른 것까지 바뀌었거나 실패하면 쓴 그대로 */
+async function withAccents(ctx: GradeContext, claude: CallClaude, sentence: string, answer: string): Promise<string> {
+  if (!accentsP.ACCENT_LANGS.includes(ctx.lang)) return answer;
+  try {
+    const res = await claude({
+      system: accentsP.buildSystem(ctx.lang),
+      content: [{ type: "text", text: accentsP.buildUserText(sentence, answer) }],
+      schema: accentsP.SCHEMA,
+      effort: "low",
+      maxTokens: 1000,
+      timeoutMs: ACCENTS_MS,
+      log: { fn: "grade", userId: ctx.userId ?? null, promptVersion: accentsP.PROMPT_VERSION },
+    });
+    // deno-lint-ignore no-explicit-any
+    const out = String((res.json as any)?.accented ?? "").trim();
+    return looseKey(out) === looseKey(answer) && spelled(out) !== spelled(answer) ? out : answer;
+  } catch {
+    return answer;
   }
 }
 
