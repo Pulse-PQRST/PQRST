@@ -8,7 +8,7 @@ import { Pressable, StyleSheet, useWindowDimensions, View } from 'react-native';
 import { TagPicker } from '@/components/Tags';
 import { AddRow, Button, Card, Checkbox, Chip, ErrorText, Icon, IconButton, Input, Page, SectionLabel, Sheet, T, useColors } from '@/components/ui';
 import { t } from '@/i18n';
-import { a11yCheckbox, a11yState } from '@/lib/a11y';
+import { a11yCheckbox, a11yState, spoken } from '@/lib/a11y';
 import { logEvent } from '@/lib/events';
 import { genderLabel } from '@/lib/grammar';
 import { useSaveSetting } from '@/lib/prefs';
@@ -304,9 +304,6 @@ function CandidateRow({
     </View>
   );
 }
-
-/** 화면 읽기 이름: 빈 것은 빼고 잇는다 */
-const spoken = (parts: (string | false | null | undefined)[]) => parts.filter(Boolean).join(', ');
 
 /** 검토에서 뜻 글자 고치기 — 표현 글자는 안 고침 */
 function EditMeaningSheet({

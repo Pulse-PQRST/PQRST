@@ -5,6 +5,7 @@ import { router, useFocusEffect, useLocalSearchParams } from 'expo-router';
 import { useCallback, useState } from 'react';
 import { Pressable, StyleSheet, View } from 'react-native';
 
+import { spoken } from '@/lib/a11y';
 import { ask } from '@/lib/ask';
 import { useClose } from '@/lib/back';
 import { BigWord } from '@/components/BigWord';
@@ -191,6 +192,7 @@ function SenseBlock({
   const [full, setFull] = useState(false);
   const [past, setPast] = useState(false);
   const [latest, ...older] = contexts;
+  const source = (x: DetailContext) => `${sourceLabel(x)} · ${shortDate(x.saved_at)}`;
 
   return (
     <View style={{ gap: 4 }}>
@@ -203,9 +205,11 @@ function SenseBlock({
           {(past ? contexts : [latest]).map((x, i) => (
             <Pressable
               key={x.id}
-              onPress={() => setFull((v) => !v)}
-              accessibilityRole="button"
-              accessibilityHint={full ? t.expression.detail.hideContext : t.expression.detail.showContext}
+              // 문장이 없으면 펼칠 것도 없다
+              onPress={x.sentence ? () => setFull((v) => !v) : undefined}
+              accessibilityRole={x.sentence ? 'button' : 'text'}
+              accessibilityLabel={spoken([x.sentence ?? t.common.noContext, full && x.translation, source(x)])}
+              accessibilityHint={!x.sentence ? undefined : full ? t.expression.detail.hideContext : t.expression.detail.showContext}
               style={{ gap: 2, paddingTop: i ? 8 : 0 }}
             >
               <View style={styles.sentenceRow}>
@@ -213,12 +217,10 @@ function SenseBlock({
                   {x.sentence ? <Marked sentence={x.sentence} expressions={[shownForm(x, expression, saved)]} /> : t.common.noContext}
                 </T>
                 {/* 문장이 길어 '…'로 줄어도 화살표는 남게 따로 둔다 */}
-                {!full && <T v="sub">›</T>}
+                {x.sentence && !full && <T v="sub">›</T>}
               </View>
               {full && x.translation && <T v="caption">{x.translation}</T>}
-              <T v="tiny">
-                {sourceLabel(x)} · {shortDate(x.saved_at)}
-              </T>
+              <T v="tiny">{source(x)}</T>
             </Pressable>
           ))}
           {older.length > 0 && (
@@ -241,7 +243,7 @@ function SenseBlock({
 function Stat({ value, label }: { value: string; label: string }) {
   const c = useColors();
   return (
-    <View style={{ flex: 1, alignItems: 'center', gap: 2 }}>
+    <View style={{ flex: 1, alignItems: 'center', gap: 2 }} accessible accessibilityLabel={spoken([label, value])}>
       {/* 큰 글씨에서 날짜가 두 줄로 잘리지 않게 */}
       <T style={[styles.statValue, { color: c.text }]} numberOfLines={1} adjustsFontSizeToFit maxFontSizeMultiplier={1.5}>
         {value}

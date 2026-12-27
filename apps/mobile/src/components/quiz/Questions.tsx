@@ -265,6 +265,7 @@ function Cloze({ item, sessionId, top, onNext, onLock }: QProps) {
         autoCapitalize="none"
         autoCorrect={false}
         autoFocus
+        maxLength={500} // 서버가 채점하는 길이
         returnKeyType="done"
         onSubmitEditing={() => answer.trim() && !result && submit(answer)}
         style={{ fontSize: 15, fontWeight: '500', color: c.text }}
@@ -455,7 +456,7 @@ function Compose({ item, sessionId, top, onNext, onLock }: QProps) {
       ) : (
         <>
           <Card tone="fill">
-            <T v="text">{answer}</T>
+            <T v="text">{answer.trim()}</T>
           </Card>
           <View style={styles.gradeRow}>
             {result ? (

@@ -66,6 +66,8 @@ export const home = {
     imageFirstHint: '사진부터 보내요. 쓴 글은 남아 있어요.',
     placeholder: '문장을 붙여넣으세요',
     addImage: '사진 추가',
+    /** 고른 사진을 읽지 못했을 때 (iCloud에서 받지 못함 등) */
+    pickFailed: '사진을 불러오지 못했어요. 다시 골라 주세요.',
     sendImage: '사진 보내기',
   },
 };
