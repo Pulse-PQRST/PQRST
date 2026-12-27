@@ -5,6 +5,18 @@ import { isWordChar, splitSentences } from './sentences.ts';
 /** 대소문자와 아포스트로피 모양, 줄바꿈을 무시하고 찾을 때 (글자 수는 그대로). iPhone 키보드는 둥근 ’를 넣고, 저장할 때는 곧은 '로 맞춘다 */
 export const fold = (x: string) => x.replace(/[’‘]/g, "'").replace(/\s/g, ' ').toLowerCase();
 
+/** 저장 목록에서 찾을 때 쓰는 꼴. 채점처럼 악센트(병음 성조 포함)와 하이픈을 무시한다. 일본어 탁점과 한글은 그대로 */
+const searchKey = (x: string) =>
+  fold(x).normalize('NFD').replace(/[\u0300-\u036f]/g, '').normalize('NFC').replace(/[\s\-‐‑–]+/g, ' ').trim();
+
+/** 검색어가 들어 있는지. 붙여 쓴 검색어는 맨 앞부터 맞을 때만 (e-mail의 email, nǐ hǎo의 nihao) */
+export function searchHit(text: string | null | undefined, query: string): boolean {
+  const s = searchKey(text ?? '');
+  const q = searchKey(query);
+  if (!q) return false;
+  return s.includes(q) || s.replaceAll(' ', '').startsWith(q.replaceAll(' ', ''));
+}
+
 /** 직접 입력한 표현이 나온 문장 하나. AI가 고른 문장(번역이 있다)을 먼저 보고, 없으면 원문에서. 낱말로 나온 문장이 먼저다 */
 export function sentenceWith(expression: string, contexts: (string | null)[], raw: string | null): string | null {
   const x = expression.trim();

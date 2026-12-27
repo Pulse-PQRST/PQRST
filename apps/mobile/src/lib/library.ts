@@ -8,7 +8,7 @@ import { libraryChanged } from './library-changes';
 import { sweepPhotos } from './purged-photos';
 import { supabase } from './supabase';
 import type { Tag } from './tags';
-import { type ContextForm, fold } from './text-match';
+import { type ContextForm, searchHit } from './text-match';
 import { UserError } from './user-error';
 
 interface CardRow {
@@ -168,14 +168,14 @@ export function sortLibrary(list: LibraryExpression[], key: SortKey): LibraryExp
   }
 }
 
-/** 표현·뜻·문맥 모두 검색, 표현이 맞는 것이 맨 위 */
+/** 표현(읽는 법 포함)·뜻·문맥 모두 검색, 표현이 맞는 것이 맨 위 */
 export function searchLibrary(list: LibraryExpression[], query: string): LibraryExpression[] {
-  const q = fold(query.trim());
-  if (!q) return list;
+  if (!query.trim()) return list;
+  const hit = (x: string | null) => searchHit(x, query);
   const score = (e: LibraryExpression) => {
-    if (fold(e.text).includes(q) || fold(e.base_form ?? '').includes(q)) return 0;
-    if (e.senses.some((s) => fold(s.meaning).includes(q))) return 1;
-    if (e.contexts.some((c) => fold(c.sentence ?? '').includes(q))) return 2;
+    if (hit(e.text) || hit(e.base_form) || e.senses.some((s) => hit(s.reading))) return 0;
+    if (e.senses.some((s) => hit(s.meaning))) return 1;
+    if (e.contexts.some((c) => hit(c.sentence))) return 2;
     return 3;
   };
   return list
