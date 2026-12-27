@@ -213,9 +213,14 @@ export function TopBar({
         <View style={styles.topSide}>
           {onBack ? <IconButton name="back" label={t.common.back} onPress={onBack} /> : left ? <BarText action={left} /> : null}
         </View>
-        <T v="item" style={styles.topTitle} numberOfLines={1} maxFontSizeMultiplier={1.5}>
-          {title}
-        </T>
+        {/* 제목이 없으면 자리만 둔다. 빈 글자를 그리면 VoiceOver가 빈 칸에 멈춘다 */}
+        {title ? (
+          <T v="item" style={styles.topTitle} numberOfLines={1} maxFontSizeMultiplier={1.5}>
+            {title}
+          </T>
+        ) : (
+          <View style={{ flex: 1 }} />
+        )}
         <View style={[styles.topSide, { alignItems: 'flex-end' }]}>{rightNode}</View>
       </View>
     </View>
@@ -331,20 +336,36 @@ export function Page({
   //   대신 본문이 줄어든 뒤에 입력칸이 가려졌을 때만 그만큼 올린다
   const scrollRef = useRef<ScrollViewInstance>(null);
   const scrollY = useRef(0);
-  const keepInputVisible = (height: number) => {
+  const viewHeight = useRef(0);
+  const fitToKeyboard = !!footer && Platform.OS === 'ios';
+  const keepInputVisible = useCallback(() => {
     const content = scrollRef.current?.getInnerViewRef();
     if (!content) return;
     TextInput.State.currentlyFocusedInput()?.measureLayout(content, (_x, y, _w, h) => {
-      const hidden = y + h + 24 - (scrollY.current + height);
+      const hidden = y + h + 24 - (scrollY.current + viewHeight.current);
       if (hidden > 0) scrollRef.current?.scrollTo({ y: scrollY.current + hidden });
     });
-  };
-  const fitToKeyboard = !!footer && Platform.OS === 'ios';
+  }, []);
+  // 본문은 키보드와 함께 서서히 줄고, 다 줄기 전에는 iOS가 예전 크기로 끝을 재서 내려가지 않는다 → 다 올라온 뒤 한 번 더
+  useEffect(() => {
+    if (!fitToKeyboard) return;
+    const sub = Keyboard.addListener('keyboardDidShow', () => requestAnimationFrame(keepInputVisible));
+    return () => sub.remove();
+  }, [fitToKeyboard, keepInputVisible]);
   const body = scroll ? (
     <ScrollView
       ref={scrollRef}
       style={{ flex: 1 }}
-      onLayout={fitToKeyboard ? (e) => keepInputVisible(e.nativeEvent.layout.height) : undefined}
+      onLayout={
+        fitToKeyboard
+          ? (e) => {
+              viewHeight.current = e.nativeEvent.layout.height;
+              keepInputVisible();
+            }
+          : undefined
+      }
+      // 여러 줄 입력칸은 쓰는 만큼 커진다. 커서가 있는 끝줄이 버튼 뒤로 숨지 않게
+      onContentSizeChange={fitToKeyboard ? () => requestAnimationFrame(keepInputVisible) : undefined}
       onScroll={fitToKeyboard ? (e) => (scrollY.current = e.nativeEvent.contentOffset.y) : undefined}
       scrollEventThrottle={16}
       contentInsetAdjustmentBehavior={inTab ? 'automatic' : undefined}

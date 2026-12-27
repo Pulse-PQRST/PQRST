@@ -96,16 +96,11 @@ const GUIDE_VIDEOS: Record<'text' | 'screenshot' | 'in_app', number | null> = {
   in_app: null,
 };
 
+/** 영상이 아직 없으면 아무것도 그리지 않는다 (글 안내만으로 충분하다) */
 function GuideVideo({ kind }: { kind: keyof typeof GUIDE_VIDEOS }) {
-  const c = useColors();
   const source = GUIDE_VIDEOS[kind];
-  if (source)
-    return <Image source={source} style={styles.video} contentFit="contain" autoplay accessibilityLabel={t.guide.video} />;
-  return (
-    <View style={[styles.video, styles.videoEmpty, { backgroundColor: c.fill }]}>
-      <T v="caption">{t.guide.videoPending}</T>
-    </View>
-  );
+  if (!source) return null;
+  return <Image source={source} style={styles.video} contentFit="contain" autoplay accessibilityLabel={t.guide.video} />;
 }
 
 function Steps({ items }: { items: string[] }) {
@@ -122,6 +117,5 @@ function Steps({ items }: { items: string[] }) {
 
 const styles = StyleSheet.create({
   video: { height: 280, borderRadius: 12, overflow: 'hidden' },
-  videoEmpty: { alignItems: 'center', justifyContent: 'center' },
   badge: { width: 24, height: 24, borderRadius: 12, alignItems: 'center', justifyContent: 'center' },
 });

@@ -8,6 +8,7 @@
 import { useEffect, useRef, useState } from 'react';
 import { AccessibilityInfo, Pressable, ScrollView, type StyleProp, StyleSheet, Text, type TextStyle, View } from 'react-native';
 
+import { BigWord } from '@/components/BigWord';
 import { highlightStyle, Marked } from '@/components/Marked';
 import { Button, Card, ErrorText, Icon, Input, Page, T, Toggle, useColors } from '@/components/ui';
 import { t } from '@/i18n';
@@ -22,8 +23,10 @@ import { clozeTranslation, composeTranslation, grade, type GradeResult } from '@
 
 import { type Outcome, type QProps, since, isCompose, correctedAnswer, modelAnswer, useStartTime, useRequestId } from './model';
 
-/** 카드의 큰 글자는 이미 커서, 글자를 크게 쓰는 기기에서도 단어 중간이 끊기지 않게 조금만 키운다 */
+/** 카드의 큰 글자는 이미 커서, 글자를 크게 쓰는 기기에서도 조금만 키운다 */
 const BIG_MAX_SCALE = 1.3;
+/** 화면 여백 20 + 카드 테두리 1 + 카드 안 여백 24 */
+const BIG_INSET = 45;
 
 export function QuestionView(props: QProps) {
   if (props.item.type === 'flashcard') return <Flashcard {...props} />;
@@ -94,7 +97,9 @@ function Flashcard({ item, reps, sessionId, top, onNext, onLock }: QProps) {
           {!flipped ? (
             <>
               <T v="meta">{t.quiz.flashcard.round(reps + 1)}</T>
-              <T style={[styles.big, { color: c.text }]} maxFontSizeMultiplier={BIG_MAX_SCALE}>{front}</T>
+              <BigWord size={36} maxScale={BIG_MAX_SCALE} inset={BIG_INSET} style={styles.center}>
+                {front}
+              </BigWord>
               {frontSentence &&
                 (furigana.parts ? (
                   <RubySentence
@@ -113,11 +118,13 @@ function Flashcard({ item, reps, sessionId, top, onNext, onLock }: QProps) {
             </>
           ) : (
             <>
-              <T v="heading" style={{ color: c.sub, fontSize: 20, textAlign: 'center' }}>
+              <BigWord size={20} inset={BIG_INSET} style={{ color: c.sub, textAlign: 'center' }}>
                 {front}
-              </T>
+              </BigWord>
               {reading && <T v="sub" style={styles.center}>{reading}</T>}
-              <T style={[styles.big, { color: c.text }]} maxFontSizeMultiplier={BIG_MAX_SCALE}>{item.meaning}</T>
+              <BigWord size={36} maxScale={BIG_MAX_SCALE} inset={BIG_INSET} style={styles.center}>
+                {item.meaning}
+              </BigWord>
               {frontSentence &&
                 (furigana.parts ? (
                   <RubySentence
@@ -466,7 +473,6 @@ function Compose({ item, sessionId, top, onNext, onLock }: QProps) {
 }
 
 const styles = StyleSheet.create({
-  big: { fontSize: 36, fontWeight: '700', lineHeight: 44, textAlign: 'center' },
   clozeSentence: { fontSize: 17, fontWeight: '700', lineHeight: 24 },
   center: { textAlign: 'center' },
   example: { fontSize: 14, lineHeight: 20, textAlign: 'center' },
