@@ -134,7 +134,8 @@ export default function ExpressionScreen() {
               n={i + 1}
               meaning={readings.length > 1 && s.reading ? `${s.meaning} (${s.reading})` : s.meaning}
               tip={s.tip}
-              expression={data.text}
+              expression={data.base_form ?? data.text}
+              saved={data.text}
               contexts={data.contexts.filter((x) => x.sense_id === s.id)}
             />
           ))}
@@ -172,13 +173,16 @@ function SenseBlock({
   meaning,
   tip,
   expression,
+  saved,
   contexts,
 }: {
   n: number;
   meaning: string;
   tip: string | null;
-  /** 예문에서 형광으로 칠할 표현 */
+  /** 예문에서 형광으로 칠할 표현 (사전형) */
   expression: string;
+  /** 처음 저장한 꼴 */
+  saved: string;
   contexts: DetailContext[];
 }) {
   const c = useColors();
@@ -204,7 +208,7 @@ function SenseBlock({
             >
               <View style={styles.sentenceRow}>
                 <T v="sub" style={{ color: c.text, flexShrink: 1 }} numberOfLines={full ? undefined : 1}>
-                  {x.sentence ? <Marked sentence={x.sentence} expressions={[shownForm(x, expression)]} /> : t.common.noContext}
+                  {x.sentence ? <Marked sentence={x.sentence} expressions={[shownForm(x, expression, saved)]} /> : t.common.noContext}
                 </T>
                 {/* 문장이 길어 '…'로 줄어도 화살표는 남게 따로 둔다 */}
                 {!full && <T v="sub">›</T>}

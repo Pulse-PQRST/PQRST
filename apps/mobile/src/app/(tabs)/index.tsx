@@ -126,11 +126,11 @@ export default function Home() {
 
   const startQuiz = async () => {
     if (profile.review_reminder && toPick > 0) {
-      const review = await ask(t.home.reviewFirst.title(toPick), t.home.reviewFirst.body, t.home.reviewFirst.go, {
+      const review = await ask(t.home.reviewFirst.title(toPick, lang?.label ?? ''), t.home.reviewFirst.body, t.home.reviewFirst.go, {
         cancel: t.home.reviewFirst.skip,
       });
       if (review === null) return; // 뒤로 버튼은 창만 닫는다
-      if (review) return router.push('/review');
+      if (review) return router.push({ pathname: '/review', params: { lang: profile.target_lang } });
     }
     router.push('/quiz');
   };

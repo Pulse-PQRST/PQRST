@@ -2,6 +2,7 @@
 import { t } from '@/i18n';
 
 import { isNetworkError } from './connection';
+import { limitReset } from './dates';
 import type { Grammar } from './grammar';
 import { libraryChanged } from './library-changes';
 import { sweepPhotos } from './purged-photos';
@@ -237,8 +238,8 @@ export async function imageUrl(path: string): Promise<string | null> {
   return data?.signedUrl ?? null;
 }
 
-/** 실패 이유 한 줄 — 사용자에게 키·코드 이름은 보여주지 않는다 */
-export function errorText(code: string | null): string {
+/** 실패 이유 한 줄 — 사용자에게 키·코드 이름은 보여주지 않는다. now는 화면에서 useNow()로 */
+export function errorText({ error: code, analyzed_at }: Pick<Capture, 'error' | 'analyzed_at'>, now: number): string {
   if (!code) return t.errors.analysis.other;
   if (code === 'no_expressions') return t.errors.analysis.noExpressions;
   if (code === 'unsupported_language') return t.errors.analysis.unsupportedLanguage;
@@ -247,8 +248,9 @@ export function errorText(code: string | null): string {
   if (code === 'llm_missing_api_key' || code === 'llm_http_401' || code === 'llm_http_403')
     return t.errors.analysis.serverConfig;
   if (code === 'llm_consent_required') return t.errors.analysis.consentRequired;
-  // 한 사람의 하루 AI 한도 → 내일 다시 됨
-  if (code === 'llm_user_budget_exceeded') return t.errors.analysis.dailyLimit;
+  // 한 사람의 하루 AI 한도 → 내일 다시 됨. 날이 지난 뒤에도 '내일'이라고 하면 하루를 더 기다린다
+  if (code === 'llm_user_budget_exceeded')
+    return limitReset(analyzed_at, now) ? t.errors.analysis.limitReset : t.errors.analysis.dailyLimit;
   // 시간 초과·네트워크·과부하·하루 예산 상한 → 다시 시도하면 될 수 있음
   if (
     code === 'llm_network' ||

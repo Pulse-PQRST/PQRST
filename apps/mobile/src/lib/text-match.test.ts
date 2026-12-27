@@ -48,6 +48,14 @@ test('shownForm: without a blank, the form extracted from the same capture', () 
   assert.equal(shownForm({ sentence: 'Je m’en suis rendu compte.', quiz_items: [], captures: { candidates: fr } }, 'se rendre compte'), "m'en suis rendu compte");
 });
 
+test('shownForm: saved again in another form, else the form first saved', () => {
+  const again = [{ expression: "s'est moqué de", base_form: 'se moquer de' }];
+  const x = { sentence: 'Il s’est moqué de son frère.', quiz_items: [], captures: { candidates: again } };
+  assert.equal(shownForm(x, 'se moquer de', "s'est moquée de"), "s'est moqué de");
+  const first = { sentence: 'Elle s’est moquée de moi.', quiz_items: [], captures: null };
+  assert.equal(shownForm(first, 'se moquer de', "s'est moquée de"), "s'est moquée de");
+});
+
 test('shownReading: hides a reading that repeats the word', () => {
   assert.equal(shownReading('うるさい', 'うるさい'), null);
   assert.equal(shownReading('おみやげ', 'お土産'), 'おみやげ');
