@@ -44,7 +44,9 @@ export const expression = {
     tipPlaceholder: '자주 쓰이는 형태 등',
     exampleSource: '예문 · 출처',
     /** 마지막 남은 뜻은 지울 수 없을 때 */
-    keepOneSense: '뜻은 1개 이상 선택해 주세요.',
+    keepOneSense: '뜻이 하나뿐이라 삭제할 수 없어요',
+    /** 뜻을 지운 뒤 새로 적은 뜻까지 빼서 하나도 안 남았을 때 */
+    needSense: '뜻이 하나는 있어야 저장할 수 있어요',
     deleteSense: '이 뜻 삭제',
     /** 아직 저장 안 한 새 뜻 */
     newSense: (meaning: string) => `새 뜻 · ${meaning}`,

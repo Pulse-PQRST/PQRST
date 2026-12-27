@@ -684,6 +684,7 @@ export function Input({
       style={[
         styles.input,
         { borderColor: c.line, backgroundColor: editable ? c.bg : c.fill },
+        right ? { paddingRight: 4 } : undefined, // 버튼은 스스로 여백이 있다
         // 입력 칸이 상자를 다 채워야 아래쪽 빈 곳을 눌러도 커서가 잡힌다
         props.multiline && { alignItems: 'stretch', minHeight: 96 },
         containerStyle,
@@ -1135,8 +1136,7 @@ const styles = StyleSheet.create({
     minHeight: 48,
     borderWidth: 1,
     borderRadius: 12,
-    paddingLeft: 16,
-    paddingRight: 4,
+    paddingHorizontal: 16,
     flexDirection: 'row',
     alignItems: 'center',
   },

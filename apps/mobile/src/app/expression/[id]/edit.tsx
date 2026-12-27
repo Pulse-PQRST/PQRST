@@ -80,12 +80,14 @@ export default function EditExpression() {
     return patch ? [{ id: s.id, patch }] : [];
   });
   const dirty = changed.length > 0 || deleted.length > 0 || added.length > 0;
+  /** 저장하면 남는 뜻 수 */
+  const count = kept.length + added.length;
   /** 고친 뜻이 이 표현의 다른 뜻과 같으면 그 뜻 */
   const repeated = repeatedMeaning(
     kept.map((s) => ({ meaning: editedSense(s, edits[s.id]).meaning, changed: changed.some((x) => x.id === s.id && x.patch.meaning !== undefined) })),
     added.map((n) => n.meaning),
   );
-  const invalid = repeated !== null || kept.some((s) => !editedSense(s, edits[s.id]).meaning.trim()) || kept.length + added.length === 0;
+  const invalid = repeated !== null || kept.some((s) => !editedSense(s, edits[s.id]).meaning.trim()) || count === 0;
 
   const cancel = async () => {
     if (saving) return; // 이미 보낸 것은 버릴 수 없다. 끝나면 스스로 닫힌다
@@ -161,7 +163,7 @@ export default function EditExpression() {
     );
 
   const first = data.senses[0];
-  const lastOne = kept.length + added.length <= 1;
+  const lastOne = count <= 1;
   return (
     <Page top={top}>
       {error && <ErrorText>{error}</ErrorText>}
@@ -217,7 +219,9 @@ export default function EditExpression() {
                         : t.expression.noExample
                     }
                     editable={false}
-                    numberOfLines={1}
+                    multiline // 문장이 길어도 뒤의 출처까지 보이게
+                    scrollEnabled={false}
+                    containerStyle={{ minHeight: 48 }}
                   />
                 </Field>
                 <Pressable
@@ -254,6 +258,7 @@ export default function EditExpression() {
           />
         </Card>
       ))}
+      {count === 0 && <ErrorText>{t.expression.edit.needSense}</ErrorText>}
       <AddRow
         label={t.expression.addSenseRow}
         onPress={() => router.push({ pathname: '/expression/[id]/add-sense', params: { id, draft: '1' } })}
