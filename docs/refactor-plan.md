@@ -43,10 +43,10 @@
 
 - [x] 문제 만들기(`generateSentences`), 저장(`confirmCandidates`, `buildPayload`), 채점(`judge`)을 역할별로
 
-## PR 21. DB
+## PR 21. DB — `refactor/db-functions`
 
-- [ ] '오늘 끝낸 카드' 규칙과 `today_quiz`·`extra_quiz`의 쿼리를 한 벌로
-- [ ] 살아 있는 함수 정의를 모아 보는 파일
+- [x] '오늘 끝낸 카드' 규칙과 `today_quiz`·`extra_quiz`의 쿼리를 한 벌로
+- [x] 살아 있는 함수 정의를 모아 보는 파일
 
 ## PR 22. 퀴즈·검토 화면
 
