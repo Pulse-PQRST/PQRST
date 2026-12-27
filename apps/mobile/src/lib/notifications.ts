@@ -15,6 +15,7 @@ import { DAYS_AHEAD, planNotifications } from './notify-plan';
 import { type NotificationSettings, useProfile } from './profile';
 import { fetchTodayStatus } from './quiz';
 import { localDate } from './dates';
+import { studiedOn } from './streak';
 import { supabase } from './supabase';
 
 /** 퀴즈를 푸는 중인지 (use-quiz-set). 그때는 "지금 복습하기" 배너를 띄우지 않고 알림 센터에만 둔다 */
@@ -113,7 +114,7 @@ export async function reschedule(p: {
     p.targetLang ? upcoming(p.targetLang) : { expressions: [], nextDue: null },
   ]);
   // 프로필은 조금 옛것일 수 있다 (마지막 문제를 풀고 바로 앱을 내림) → 서버의 달성 여부도 본다
-  const studiedToday = p.lastStudyDate === localDate() || status?.goal_met === true;
+  const studiedToday = studiedOn(p.lastStudyDate, localDate()) || status?.goal_met === true;
   const plan = planNotifications({
     now: new Date(),
     settings: p.settings,

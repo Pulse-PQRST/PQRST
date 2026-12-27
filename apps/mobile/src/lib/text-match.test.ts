@@ -17,6 +17,7 @@ test('findExpression: whole word first, curly apostrophe matches, else part of a
   assert.equal(findExpression("Le bateau est sur l'eau.", 'eau'), 20);
   assert.equal(findExpression('Dans un an, je pars.', 'AN'), 8);
   assert.equal(findExpression('Il a changé d’avis.', "d'avis"), 12);
+  assert.equal(findExpression('decided to put\noff the vote', 'put off'), 11);
   assert.equal(findExpression('Two cats.', 'cat'), 4);
   assert.equal(findExpression('昨日映画を見た。', '映画'), 2);
   assert.equal(findExpression('Hello.', 'bye'), -1);

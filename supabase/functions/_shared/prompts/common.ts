@@ -77,14 +77,26 @@ function cleanArticle(given: string): string {
   return (definite.length ? definite : all).join("/");
 }
 
+/**
+ * 읽는 법만 보고 확실히 아는 일본어 동사 갈래. 모델이 飲みすぎる를 5단으로 준 적이 있다. 모르면 null (いる·える 앞은 둘 다 있다)
+ *   する·くる·ずる·うる는 불규칙과 5단이 섞여 있어 건드리지 않는다. ます는 사전형이 아니다
+ */
+function sureVerbClass(reading: string): string | null {
+  if (/すぎる$/.test(reading)) return "ichidan";
+  if (/ます$/.test(reading)) return null;
+  if (/[うくぐすつぬぶむ]$/.test(reading)) return "godan";
+  return /[あかがさざただなはばまやらわおこごそぞとどのほぼもよろ]る$/.test(reading) ? "godan" : null;
+}
+
 /** 아는 키의 빈칸 아닌 글자만 남긴다. gender는 m·f·n만, 관사는 정관사만, 값은 40자까지 */
-export function cleanGrammar(v: unknown): Grammar {
+export function cleanGrammar(v: unknown, reading?: string | null): Grammar {
   const out: Grammar = {};
   if (!v || typeof v !== "object" || Array.isArray(v)) return out;
   for (const k of GRAMMAR_KEYS) {
     const x = (v as Record<string, unknown>)[k];
     if (typeof x === "string" && x.trim()) out[k] = x.trim().slice(0, 40);
   }
+  if (out.verb_class) out.verb_class = sureVerbClass(reading ?? "") ?? out.verb_class;
   if (out.gender && !["m", "f", "n"].includes(out.gender)) delete out.gender;
   if (out.article) out.article = cleanArticle(out.article);
   if (!out.article) delete out.article;

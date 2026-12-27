@@ -78,7 +78,7 @@ export async function define(
     details: {
       reading: needsReading ? s(j?.reading, 100) : null,
       cefr: LEVELS.includes(j?.cefr) ? j.cefr : null,
-      grammar: cleanGrammar(j?.grammar),
+      grammar: cleanGrammar(j?.grammar, s(j?.reading, 100)),
       // 오타를 고치면 팁에 그 이야기만 적는다. 저장한 표현에는 필요 없는 말이다
       tip: fixed ? null : s(j?.tip),
       pos: s(j?.pos, 20),

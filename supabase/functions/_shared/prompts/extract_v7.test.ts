@@ -227,4 +227,7 @@ Deno.test("cleanOutput: expressions from all-caps text are lower-cased, names an
   // 보통 글 속의 약어는 그대로
   assertEquals(forms(["Send it ASAP please."], [["ASAP", null]]), [["ASAP", null]]);
   assertEquals(forms(["TV"], [["TV", null]]), [["TV", null]]);
+  assertEquals(forms(["T&Cs APPLY."], [["T&Cs", null]]), [["T&Cs", null]]);
+  assertEquals(forms(["Wi-Fi is down."], [["Wi-Fi", null]]), [["Wi-Fi", null]]);
+  assertEquals(forms(["Hang in there, Rachel."], [["Hang in there", null]]), [["hang in there", null]]);
 });

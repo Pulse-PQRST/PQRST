@@ -8,7 +8,7 @@ import { errorMessage } from '@/lib/errors';
 import { setSolving } from '@/lib/notifications';
 import { useProfile } from '@/lib/profile';
 import { completeSession, fetchExtraQuiz, fetchReps, fetchTodayQuiz, type SessionSummary, startSession, subscribeGraded } from '@/lib/quiz';
-import { isStaleSession } from '@/lib/streak';
+import { isStaleSession, studiedOn } from '@/lib/streak';
 import { useReconnected } from '@/lib/use-connection';
 
 import type { Mode, Outcome } from './model';
@@ -109,7 +109,7 @@ export function useQuizSet(first: { mode: Mode; orExtra: boolean }) {
   }, [solving, mode]);
 
   // 목표는 채점하는 순간 채워진다. 마지막 문제를 풀고 바로 앱을 내려도 오늘 알림이 취소되게 프로필을 새로 부른다
-  const mayMeet = profile.last_study_date !== localDate() && (mode === 'extra' || !set || isLast(set));
+  const mayMeet = !studiedOn(profile.last_study_date, localDate()) && (mode === 'extra' || !set || isLast(set));
   useEffect(() => {
     if (mayMeet) return subscribeGraded(refreshProfile);
   }, [mayMeet, refreshProfile]);
