@@ -196,7 +196,7 @@ function Item({ capture, now, onChanged }: { capture: InboxCapture; now: number;
   const visible = pending.filter((x) => !(hideEasy && x.is_easy && !x.recommended)).length;
   const saved = capture.candidates.filter((x) => x.state === 'saved');
   const failed = state === 'failed' || state === 'stuck';
-  const canRetry = state === 'stuck' || !retryUseless(capture);
+  const canRetry = state === 'stuck' || !retryUseless(capture, now);
   const reason = errorText(capture, now).replace(/\.$/, '');
   const source = captureSourceLabel(capture);
   // 실패해도 원문 한 줄은 그대로, 사유는 '다시 시도' 줄에
