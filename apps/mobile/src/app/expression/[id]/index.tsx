@@ -14,7 +14,7 @@ import { AddRow, Button, Card, Chip, ErrorText, Loading, Page, T, TopBar, useCol
 import { t } from '@/i18n';
 import { type DetailContext, deleteExpression, type ExpressionDetail, fetchExpression, posLabel, savedCount, sourceLabel } from '@/lib/library';
 import { dueLabel, shortDate } from '@/lib/dates';
-import { keepKatakana, shownForm, shownReading } from '@/lib/text-match';
+import { dots, keepKatakana, shownForm, shownReading } from '@/lib/text-match';
 import { errorMessage } from '@/lib/errors';
 import { grammarExtras } from '@/lib/grammar';
 import { setExpressionTags, tagLabel } from '@/lib/tags';
@@ -121,7 +121,7 @@ export default function ExpressionScreen() {
               {data.base_form ?? data.text}
             </BigWord>
             {reading && <T v="sub">{reading}</T>}
-            {(pos || extras.length > 0) && <T v="sub">{[pos, ...extras].filter(Boolean).join(' · ')}</T>}
+            {(pos || extras.length > 0) && <T v="sub">{dots([pos, ...extras])}</T>}
           </View>
           <View style={styles.tags}>
             {data.tags.map((x) => (

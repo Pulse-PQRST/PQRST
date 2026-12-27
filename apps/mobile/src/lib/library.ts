@@ -8,7 +8,7 @@ import { libraryChanged } from './library-changes';
 import { sweepPhotos } from './purged-photos';
 import { supabase } from './supabase';
 import type { Tag } from './tags';
-import { type ContextForm, searchHit } from './text-match';
+import { type ContextForm, dots, searchHit } from './text-match';
 import { UserError } from './user-error';
 
 interface CardRow {
@@ -188,7 +188,7 @@ export function searchLibrary(list: LibraryExpression[], query: string): Library
 /** '1. 역할 · 2. 종이' (뜻이 하나면 번호 없이) */
 export function meaningsLine(senses: { meaning: string }[]): string {
   if (senses.length === 1) return senses[0].meaning;
-  return senses.map((s, i) => `${i + 1}. ${s.meaning}`).join(' · ');
+  return dots(senses.map((s, i) => `${i + 1}. ${s.meaning}`));
 }
 
 // 품사·성 표기 (analyze가 영어 품사 코드를 줌)

@@ -125,6 +125,13 @@ export default function CaptureDetail() {
   const [cropUri, setCropUri] = useState<string | null>(null);
   const [cropBusy, setCropBusy] = useState(false);
   const toast = useToast();
+  // 다시 인식하면 후보를 새로 받아 직접 적은 것이 사라진다 → 나갈 때처럼 먼저 묻는다
+  const openCrop = async (uri: string) => {
+    const ok =
+      !dirty ||
+      (await ask(t.capture.detail.recropTitle, t.capture.detail.discardBody, t.capture.detail.recrop, { destructive: true }));
+    if (ok) setCropUri(uri);
+  };
   const recrop = async (crop: CropRect, image: ImageRef) => {
     if (!capture || !cropUri) return;
     setCropBusy(true);
@@ -188,7 +195,7 @@ export default function CaptureDetail() {
     );
 
   return (
-    <RecropCtx.Provider value={canRecrop ? setCropUri : null}>
+    <RecropCtx.Provider value={canRecrop ? openCrop : null}>
       <Stack.Screen options={{ gestureEnabled: !dirty }} />
       {body}
       {cropUri && (
