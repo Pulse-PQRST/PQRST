@@ -146,7 +146,7 @@ export default function Review() {
               <Pressable
                 onPress={() => remove(cap.id)}
                 accessibilityRole="button"
-                accessibilityLabel={t.common.delete}
+                accessibilityLabel={t.review.deleteLabel(titleOf(cap))}
                 style={[styles.delete, { backgroundColor: c.inverse }]}
               >
                 <Text style={[styles.deleteText, { color: c.inverseText }]}>{t.common.delete}</Text>
@@ -179,7 +179,13 @@ const CHIP: Record<Exclude<InboxState, 'done'>, string> = {
   auto_saved: t.review.status.saved,
 };
 
-function Item({ capture, now, onChanged }: { capture: InboxCapture; now: number; onChanged: () => void }) {
+/** 글 한 줄. 사진은 읽어 낸 첫 문장으로 구분한다. 아직 못 읽었거나 실패했으면 '사진 1장' */
+function titleOf(capture: InboxCapture): string {
+  const read = capture.candidates.find((x) => x.context_sentence)?.context_sentence;
+  return (capture.raw_text ?? read ?? (capture.image_path ? t.review.screenshotOne : '')).replace(/\s+/g, ' ');
+}
+
+function Item({ capture, now, onChanged }: { capture: InboxCapture; now: number; onChanged: () => Promise<void> }) {
   const c = useColors();
   const toast = useToast();
   const state = inboxState(capture) as Exclude<InboxState, 'done'>;
@@ -191,17 +197,15 @@ function Item({ capture, now, onChanged }: { capture: InboxCapture; now: number;
   const saved = capture.candidates.filter((x) => x.state === 'saved');
   const failed = state === 'failed' || state === 'stuck';
   const source = captureSourceLabel(capture);
-  // 사진은 읽어 낸 첫 문장으로 구분한다. 아직 못 읽었거나 실패했으면 '사진 1장'
-  const read = capture.candidates.find((x) => x.context_sentence)?.context_sentence;
   // 실패해도 원문 한 줄은 그대로, 사유는 '다시 시도' 줄에
-  const text = (capture.raw_text ?? read ?? (capture.image_path ? t.review.screenshotOne : '')).replace(/\s+/g, ' ');
+  const text = titleOf(capture);
 
   const retry = async () => {
     setRetrying(true);
     const err = await retryAnalysis(capture.id);
-    setRetrying(false);
     if (err) toast.show(err, 'error');
-    onChanged();
+    await onChanged(); // 새 상태를 받기 전에 풀면 끝난 글에 '다시 시도'가 잠깐 보인다
+    setRetrying(false);
   };
 
   const open = () => router.push({ pathname: '/capture/[id]', params: { id: capture.id } });

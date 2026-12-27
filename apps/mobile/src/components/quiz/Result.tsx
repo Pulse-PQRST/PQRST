@@ -11,6 +11,7 @@ import { useProfile } from '@/lib/profile';
 import { expressionIdsBySense, fetchTodayStatus, type SessionSummary } from '@/lib/quiz';
 import { currentStreak } from '@/lib/streak';
 import { answerWithReading } from '@/lib/text-match';
+import { useReconnected } from '@/lib/use-connection';
 
 import { type Outcome, type Mode, correctedAnswer, isCompose, isUngraded, modelAnswer } from './model';
 import { firstAttempts } from './queue';
@@ -69,12 +70,19 @@ export function Result({
   // 남은 문제는 서버 값 (목표까지 남은 수와 풀 카드 수 중 작은 것). 옛 서버면 목표에서 뺀다
   const left = summary?.remaining ?? Math.max(0, (summary?.goal ?? 0) - solved);
   const [exprIds, setExprIds] = useState<Record<string, string>>({});
-  useEffect(() => {
+  // 못 받으면 '이번에 본 표현'을 눌러도 열리지 않는다 → 다시 연결되면 또 받는다
+  const loadIds = () => {
     expressionIdsBySense(seen.map((o) => o.item.sense_id))
       .then(setExprIds)
-      .catch(() => setExprIds({}));
+      .catch(() => {});
+  };
+  useEffect(() => {
+    loadIds();
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
+  useReconnected(() => {
+    if (seen.some((o) => !exprIds[o.item.sense_id])) loadIds();
+  });
   // 플래시카드 '다시'는 세트 뒤에 다시 나와 결과가 여러 개 생긴다 → 문제마다 첫 결과만 (첫 결과가 '다시'라 틀린 문제에 남음)
   const review = firstAttempts(outcomes).filter((o) => !correct(o) || (isCompose(o.item) && o.result?.feedback?.text));
 
