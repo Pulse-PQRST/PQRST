@@ -413,7 +413,8 @@
     "answer": "bebo",
     "accepted_answers": [
      "bebo",
-     "tomo"
+     "tomo",
+     "me tomo"
     ],
     "translation": "저는 아침에 커피를 한 잔 **마셔요**."
    },
@@ -550,7 +551,7 @@
     "accepted_answers": [
      "tiene sed"
     ],
-    "translation": "개가 **목말라 해요**."
+    "translation": "개가 **목말라해요**."
    },
    {
     "sentence": "Los niños ___ después de correr.",
@@ -558,7 +559,7 @@
     "accepted_answers": [
      "tienen sed"
     ],
-    "translation": "아이들은 달리고 나면 **목말라 해요**."
+    "translation": "아이들은 달리고 나면 **목말라해요**."
    },
    {
     "sentence": "Bebe algo si ___.",
@@ -1350,7 +1351,7 @@
     "accepted_answers": [
      "tienen sueño"
     ],
-    "translation": "우리 아이들은 아직 안 **졸려 해요**."
+    "translation": "우리 아이들은 아직 안 **졸려해요**."
    }
   ],
   "compose": {
@@ -1434,7 +1435,8 @@
     "sentence": "¿Quieres ___ de postre?",
     "answer": "fruta",
     "accepted_answers": [
-     "fruta"
+     "fruta",
+     "frutas"
     ],
     "translation": "후식으로 **과일** 먹을래?"
    },
@@ -2967,7 +2969,8 @@
     "answer": "acostarse",
     "accepted_answers": [
      "acostarse",
-     "dormir"
+     "dormir",
+     "la cama"
     ],
     "translation": "아빠는 내일 일찍 일하셔서 벌써 **잠자리에 드셨어요**."
    },
@@ -3524,7 +3527,8 @@
     "answer": "se casa",
     "accepted_answers": [
      "se casa",
-     "se va a casar"
+     "se va a casar",
+     "se casará"
     ],
     "translation": "언니는 6월에 **결혼해요**."
    },
@@ -3773,7 +3777,8 @@
     "accepted_answers": [
      "lo pasamos bien",
      "la pasamos bien",
-     "nos divertimos"
+     "nos divertimos",
+     "nos lo pasamos bien"
     ],
     "translation": "어젯밤에 우리는 루이스네 집에서 **즐거운 시간을 보냈어요**."
    },
@@ -3784,7 +3789,10 @@
      "Pásenlo bien",
      "Pásenla bien",
      "Diviértanse",
-     "Disfruten"
+     "Disfruten",
+     "Pasadlo bien",
+     "Pasáoslo bien",
+     "Divertíos"
     ],
     "translation": "얘들아, 해변에서 **즐거운 시간 보내**!"
    },
@@ -3794,7 +3802,8 @@
     "accepted_answers": [
      "lo paso bien",
      "la paso bien",
-     "me divierto"
+     "me divierto",
+     "me lo paso bien"
     ],
     "translation": "저는 사촌들과 있으면 늘 **즐거워요**."
    },
@@ -3804,7 +3813,8 @@
     "accepted_answers": [
      "lo pasaron bien",
      "la pasaron bien",
-     "se divirtieron"
+     "se divirtieron",
+     "se lo pasaron bien"
     ],
     "translation": "어제 아이들은 동물원에서 **즐거운 시간을 보냈어요**?"
    },
@@ -3814,7 +3824,8 @@
     "accepted_answers": [
      "pasarlo bien",
      "pasarla bien",
-     "divertirnos"
+     "divertirnos",
+     "pasárnoslo bien"
     ],
     "translation": "우리랑 같이 가자. **재미있을 거야**."
    },
@@ -3824,7 +3835,8 @@
     "accepted_answers": [
      "pasarlo bien",
      "pasarla bien",
-     "divertirse"
+     "divertirse",
+     "pasárselo bien"
     ],
     "translation": "**즐거운 시간을 보내는** 데 많은 돈은 필요 없어요."
    }
@@ -3867,7 +3879,8 @@
     "accepted_answers": [
      "quedó en",
      "quedó de",
-     "prometió"
+     "prometió",
+     "ha quedado en"
     ],
     "translation": "마르코스가 나한테 전화하**기로 했는데** 아직 아무 소식이 없어."
    },
@@ -3877,7 +3890,8 @@
     "accepted_answers": [
      "quedaron en",
      "quedaron de",
-     "acordaron"
+     "acordaron",
+     "han quedado en"
     ],
     "translation": "형제들은 돌아가며 엄마를 돌보**기로 했어요**."
    },
@@ -3885,7 +3899,9 @@
     "sentence": "Entonces, ¿___ que cada uno paga lo suyo?",
     "answer": "quedamos en",
     "accepted_answers": [
-     "quedamos en"
+     "quedamos en",
+     "hemos quedado en",
+     "acordamos"
     ],
     "translation": "그럼 각자 자기 것을 내**기로 한 거지**?"
    },
@@ -4140,7 +4156,9 @@
     "answer": "daba igual",
     "accepted_answers": [
      "daba igual",
-     "daba lo mismo"
+     "daba lo mismo",
+     "dio igual",
+     "dio lo mismo"
     ],
     "translation": "우리는 추위는 **상관없었어요**. 눈이 보고 싶었거든요."
    },
@@ -4193,7 +4211,8 @@
     "sentence": "¿Por qué no ___ en tu propio hijo?",
     "answer": "confías",
     "accepted_answers": [
-     "confías"
+     "confías",
+     "crees"
     ],
     "translation": "왜 네 아들을 **믿지 않아**?"
    },
@@ -4204,7 +4223,8 @@
      "confiaron",
      "confiaban",
      "han confiado",
-     "creyeron"
+     "creyeron",
+     "creían"
     ],
     "translation": "부모님은 늘 저를 **믿어 주셨어요**."
    },
@@ -4704,7 +4724,8 @@
     "accepted_answers": [
      "nos mudamos",
      "nos vamos a mudar",
-     "nos cambiamos"
+     "nos cambiamos",
+     "nos mudaremos"
     ],
     "translation": "다음 달에 우리는 더 큰 아파트로 **이사해요**."
    },
@@ -5219,7 +5240,7 @@
     "accepted_answers": [
      "ganga"
     ],
-    "translation": "**횡재한 건 아니지만** 이 코트는 몇 년은 입을 거예요."
+    "translation": "**횡재**한 건 아니지만 이 코트는 몇 년은 입을 거예요."
    }
   ],
   "compose": {
@@ -5469,7 +5490,8 @@
      "No pegaste ojo",
      "No has pegado ojo",
      "No pegaste un ojo",
-     "No dormiste nada"
+     "No dormiste nada",
+     "No has dormido nada"
     ],
     "translation": "안색이 안 좋네. **한숨도 못 잤어**?"
    },
@@ -5547,7 +5569,8 @@
     "sentence": "Le ___ a mi madre sobre mis notas.",
     "answer": "mentí",
     "accepted_answers": [
-     "mentí"
+     "mentí",
+     "he mentido"
     ],
     "translation": "저는 엄마에게 성적에 대해 **거짓말했어요**."
    },
@@ -5838,7 +5861,9 @@
     "sentence": "Guardo las ___ de los últimos dos años en esta caja.",
     "answer": "facturas",
     "accepted_answers": [
-     "facturas"
+     "facturas",
+     "boletas",
+     "cuentas"
     ],
     "translation": "저는 지난 2년 치 **청구서**를 이 상자에 보관해요."
    }
@@ -6033,7 +6058,10 @@
     "accepted_answers": [
      "me hice el tonto",
      "me hice el loco",
-     "me hice el desentendido"
+     "me hice el desentendido",
+     "me hice la tonta",
+     "me hice la loca",
+     "me hice la desentendida"
     ],
     "translation": "깜짝 파티를 이미 알고 있었지만 저는 **모르는 척하며** 놀란 얼굴을 했어요."
    }
@@ -6147,9 +6175,11 @@
     "answer": "guardarse rencor",
     "accepted_answers": [
      "guardarse rencor",
-     "tenerse rencor"
+     "tenerse rencor",
+     "guardar rencor",
+     "rencor"
     ],
-    "translation": "두 사람은 서로 **앙심 없이** 이혼했고 지금도 좋은 친구로 지내요."
+    "translation": "두 사람은 서로 **앙심을 품지** 않고 이혼했고 지금도 좋은 친구로 지내요."
    },
    {
     "sentence": "Aunque sus amigas la traicionaron, Eva nunca les ___.",
@@ -6430,7 +6460,7 @@
   ],
   "compose": {
    "prompt": "룸메이트의 이상한 버릇을 친구에게 이야기하는 상황입니다.",
-   "model_answer": "Mi compañera tiene la manía de contar las escaleras."
+   "model_answer": "Mi compañera tiene la manía de contar los escalones."
   }
  },
  {
@@ -6687,7 +6717,9 @@
     "accepted_answers": [
      "irnos por las ramas",
      "andarnos por las ramas",
-     "dar rodeos"
+     "dar rodeos",
+     "rodeos",
+     "irte por las ramas"
     ],
     "translation": "**말 빙빙 돌리지 말고**, 우리 집을 팔 거야, 말 거야?"
    }
@@ -6787,7 +6819,8 @@
     "answer": "quisquilloso",
     "accepted_answers": [
      "quisquilloso",
-     "tiquismiquis"
+     "tiquismiquis",
+     "exigente"
     ],
     "translation": "집주인은 어찌나 **까다로운지** 화분을 두고도 불평해요."
    },
@@ -6950,7 +6983,9 @@
     "answer": "hicieran la vista gorda",
     "accepted_answers": [
      "hicieran la vista gorda",
-     "se hicieran de la vista gorda"
+     "se hicieran de la vista gorda",
+     "hubieran hecho la vista gorda",
+     "hubiesen hecho la vista gorda"
     ],
     "translation": "이웃들이 **눈감아 주지 않았다면** 벌써 우리를 신고했을 거예요."
    }
@@ -7022,7 +7057,9 @@
     "answer": "apuro",
     "accepted_answers": [
      "apuro",
-     "aprieto"
+     "aprieto",
+     "lío",
+     "problema"
     ],
     "translation": "저는 외국에서 지갑을 잃어버려서 정말 **난처한 상황**에 놓였어요."
    }
@@ -7716,7 +7753,8 @@
     "answer": "puso los pelos de punta",
     "accepted_answers": [
      "puso los pelos de punta",
-     "puso la piel de gallina"
+     "puso la piel de gallina",
+     "dio escalofríos"
     ],
     "translation": "그 귀신 이야기에 저는 **소름이 돋았어요**."
    },
@@ -7725,7 +7763,8 @@
     "answer": "pone los pelos de punta",
     "accepted_answers": [
      "pone los pelos de punta",
-     "pone la piel de gallina"
+     "pone la piel de gallina",
+     "da escalofríos"
     ],
     "translation": "손톱으로 칠판 긁는 소리는 저를 **소름 돋게 해요**."
    },
@@ -7734,7 +7773,8 @@
     "answer": "pone los pelos de punta",
     "accepted_answers": [
      "pone los pelos de punta",
-     "pone la piel de gallina"
+     "pone la piel de gallina",
+     "da escalofríos"
     ],
     "translation": "그렇게 오래된 집에 혼자 있으면 **소름 돋지 않아**?"
    },
@@ -7743,7 +7783,8 @@
     "answer": "ponen los pelos de punta",
     "accepted_answers": [
      "ponen los pelos de punta",
-     "ponen la piel de gallina"
+     "ponen la piel de gallina",
+     "dan escalofríos"
     ],
     "translation": "공포 영화는 언니를 **소름 돋게 해요**."
    },
@@ -7752,7 +7793,8 @@
     "answer": "puso los pelos de punta",
     "accepted_answers": [
      "puso los pelos de punta",
-     "puso la piel de gallina"
+     "puso la piel de gallina",
+     "dio escalofríos"
     ],
     "translation": "아이가 노래를 시작하자 우리 모두 **소름이 돋았어요**."
    },
@@ -7830,7 +7872,8 @@
     "answer": "se había atragantado",
     "accepted_answers": [
      "se había atragantado",
-     "se había atorado"
+     "se había atorado",
+     "se atragantó"
     ],
     "translation": "할아버지는 생선 가시가 **목에 걸려서** 계속 기침을 하셨어요."
    }

@@ -96,7 +96,7 @@
     "accepted_answers": [
      "clases"
     ],
-    "translation": "저는 오후에 **수업이 두 개** 있어요."
+    "translation": "저는 오후에 **수업**이 두 개 있어요."
    },
    {
     "sentence": "Los niños están en ___ ahora.",
@@ -105,7 +105,7 @@
      "clase",
      "clases"
     ],
-    "translation": "아이들은 지금 **수업 중**이에요."
+    "translation": "아이들은 지금 **수업** 중이에요."
    },
    {
     "sentence": "Después de ___, vamos a comer.",
@@ -634,7 +634,7 @@
      "emails",
      "mails"
     ],
-    "translation": "선생님한테서 온 **이메일이 열 통** 있어요."
+    "translation": "선생님한테서 온 **이메일**이 열 통 있어요."
    }
   ],
   "compose": {
@@ -966,7 +966,7 @@
      "trabaja de",
      "trabaja como"
     ],
-    "translation": "제 남동생은 **요리사로 일해요**."
+    "translation": "제 남동생은 요리사**로 일해요**."
    },
    {
     "sentence": "¿Quieres ___ profesor?",
@@ -975,7 +975,7 @@
      "trabajar de",
      "trabajar como"
     ],
-    "translation": "**선생님으로 일하고** 싶어요?"
+    "translation": "선생님**으로 일하고** 싶어요?"
    },
    {
     "sentence": "Ya no ___ secretario.",
@@ -984,7 +984,7 @@
      "trabajo de",
      "trabajo como"
     ],
-    "translation": "저는 이제 **비서로 일하지 않아요**."
+    "translation": "저는 이제 비서**로 일하지** 않아요."
    },
    {
     "sentence": "Mi prima ___ enfermera en Perú.",
@@ -993,7 +993,7 @@
      "trabaja de",
      "trabaja como"
     ],
-    "translation": "제 사촌은 페루에서 **간호사로 일해요**."
+    "translation": "제 사촌은 페루에서 간호사**로 일해요**."
    },
    {
     "sentence": "Ana y yo ___ guías.",
@@ -1002,7 +1002,7 @@
      "trabajamos de",
      "trabajamos como"
     ],
-    "translation": "아나와 저는 **가이드로 일해요**."
+    "translation": "아나와 저는 가이드**로 일해요**."
    },
    {
     "sentence": "En verano voy a ___ recepcionista.",
@@ -1011,7 +1011,7 @@
      "trabajar de",
      "trabajar como"
     ],
-    "translation": "여름에 저는 **접수원으로 일할 거예요**."
+    "translation": "여름에 저는 접수원**으로 일할 거예요**."
    }
   ],
   "compose": {
@@ -1071,7 +1071,8 @@
     "sentence": "Todos mis ___ están en el patio.",
     "answer": "compañeros",
     "accepted_answers": [
-     "compañeros"
+     "compañeros",
+     "compañeros de clase"
     ],
     "translation": "제 **반 친구들**은 모두 운동장에 있어요."
    }
@@ -1174,7 +1175,8 @@
     "answer": "qué significa",
     "accepted_answers": [
      "qué significa",
-     "qué quiere decir"
+     "qué quiere decir",
+     "lo que significa"
     ],
     "translation": "\"reunión\"이 **무슨 뜻인지** 모르겠어요."
    },
@@ -1224,7 +1226,7 @@
      "pregunta",
      "duda"
     ],
-    "translation": "선생님, **질문이 하나** 있어요."
+    "translation": "선생님, **질문**이 하나 있어요."
    },
    {
     "sentence": "¿Puedo hacer una ___?",
@@ -1233,7 +1235,7 @@
      "pregunta",
      "consulta"
     ],
-    "translation": "**질문 하나** 해도 돼요?"
+    "translation": "**질문** 하나 해도 돼요?"
    },
    {
     "sentence": "No entiendo la ___ número cinco.",
@@ -1257,7 +1259,7 @@
     "accepted_answers": [
      "preguntas"
     ],
-    "translation": "그 시험에는 **질문이 스무 개** 있어요."
+    "translation": "그 시험에는 **질문**이 스무 개 있어요."
    },
    {
     "sentence": "¿Alguien tiene más ___?",
@@ -1266,7 +1268,7 @@
      "preguntas",
      "dudas"
     ],
-    "translation": "**질문 더** 있는 분 계세요?"
+    "translation": "**질문** 더 있는 분 계세요?"
    }
   ],
   "compose": {
@@ -1366,7 +1368,9 @@
     "sentence": "El señor López ___ en esta escuela.",
     "answer": "enseña",
     "accepted_answers": [
-     "enseña"
+     "enseña",
+     "da clases",
+     "da clase"
     ],
     "translation": "로페스 씨는 이 학교에서 **가르쳐요**."
    },
@@ -1383,7 +1387,9 @@
     "sentence": "Yo no ___ a niños pequeños.",
     "answer": "enseño",
     "accepted_answers": [
-     "enseño"
+     "enseño",
+     "doy clases",
+     "doy clase"
     ],
     "translation": "저는 어린아이들은 **안 가르쳐요**."
    }
@@ -1596,7 +1602,9 @@
     "sentence": "Mi ___ es de nueve a seis.",
     "answer": "horario",
     "accepted_answers": [
-     "horario"
+     "horario",
+     "horario de trabajo",
+     "jornada"
     ],
     "translation": "제 **근무 시간**은 아홉 시부터 여섯 시까지예요."
    },
@@ -2872,7 +2880,8 @@
     "accepted_answers": [
      "enseguida",
      "ahora",
-     "ahora mismo"
+     "ahora mismo",
+     "ya"
     ],
     "translation": "잠깐만 기다려, **금방** 돌아올게."
    },
@@ -3146,7 +3155,9 @@
     "answer": "te equivocas",
     "accepted_answers": [
      "te equivocas",
-     "te confundes"
+     "te confundes",
+     "estás equivocado",
+     "estás equivocada"
     ],
     "translation": "네가 **착각하는** 것 같아. 회의는 내일이야."
    },
@@ -3706,7 +3717,8 @@
     "accepted_answers": [
      "Hacemos una pausa",
      "Hacemos un descanso",
-     "Tomamos un descanso"
+     "Tomamos un descanso",
+     "Tomamos una pausa"
     ],
     "translation": "우리 커피 마시게 **잠깐 쉴까요**?"
    },
@@ -3726,7 +3738,8 @@
     "accepted_answers": [
      "hacemos una pausa",
      "hacemos un descanso",
-     "tomamos un descanso"
+     "tomamos un descanso",
+     "tomamos una pausa"
     ],
     "translation": "열한 시에 우리는 항상 10분 동안 **잠깐 쉬어요**."
    },
@@ -3745,7 +3758,9 @@
     "answer": "hizo una pausa",
     "accepted_answers": [
      "hizo una pausa",
-     "hizo un descanso"
+     "hizo un descanso",
+     "tomó una pausa",
+     "tomó un descanso"
     ],
     "translation": "선생님은 **잠깐 쉬고** 물을 조금 마셨어요."
    }
@@ -4212,7 +4227,7 @@
      "currículo",
      "CV"
     ],
-    "translation": "너 같은 **이력서**라면 곧 일자리를 찾을 거야."
+    "translation": "네 것 같은 **이력서**라면 곧 일자리를 찾을 거야."
    }
   ],
   "compose": {
@@ -5339,7 +5354,9 @@
     "answer": "matricularme",
     "accepted_answers": [
      "matricularme",
-     "inscribirme"
+     "inscribirme",
+     "registrarme",
+     "apuntarme"
     ],
     "translation": "저는 독일어 강좌에 **등록하고 싶어요**."
    },
@@ -5348,7 +5365,9 @@
     "answer": "matricularse",
     "accepted_answers": [
      "matricularse",
-     "inscribirse"
+     "inscribirse",
+     "registrarse",
+     "apuntarse"
     ],
     "translation": "**등록** 기간은 금요일에 끝나요."
    },
@@ -5375,7 +5394,9 @@
     "answer": "matricularte",
     "accepted_answers": [
      "matricularte",
-     "inscribirte"
+     "inscribirte",
+     "registrarte",
+     "apuntarte"
     ],
     "translation": "**등록하려면** 네 여권과 사진 두 장이 필요해."
    },
@@ -5481,7 +5502,7 @@
     "accepted_answers": [
      "jornada"
     ],
-    "translation": "**하루 종일 근무**하는 일자리를 찾고 있어요?"
+    "translation": "전일제 **근무** 일자리를 찾고 있어요?"
    },
    {
     "sentence": "La ___ laboral en esta fábrica es de ocho horas.",
@@ -6138,7 +6159,8 @@
     "accepted_answers": [
      "estoy al tanto de",
      "estoy al corriente de",
-     "conozco"
+     "conozco",
+     "sé"
     ],
     "translation": "저는 계약의 세부 사항은 **모르고 있어요**. 소니아에게 물어보세요."
    },
@@ -6378,7 +6400,8 @@
     "accepted_answers": [
      "minucioso",
      "meticuloso",
-     "cuidadoso"
+     "cuidadoso",
+     "detallista"
     ],
     "translation": "그는 너무 **꼼꼼해서** 청구서마다 세 번씩 확인해요."
    },
@@ -6388,7 +6411,8 @@
     "accepted_answers": [
      "minuciosa",
      "meticulosa",
-     "cuidadosa"
+     "cuidadosa",
+     "detallista"
     ],
     "translation": "이 자리에는 참을성 있고 **꼼꼼한** 사람이 필요해요."
    },
@@ -6398,7 +6422,8 @@
     "accepted_answers": [
      "minucioso",
      "meticuloso",
-     "detallado"
+     "detallado",
+     "cuidadoso"
     ],
     "translation": "장부를 **꼼꼼하게** 분석한 끝에 그들은 오류를 찾아냈어요."
    },
@@ -6407,7 +6432,8 @@
     "answer": "minucioso",
     "accepted_answers": [
      "minucioso",
-     "meticuloso"
+     "meticuloso",
+     "detallista"
     ],
     "translation": "그 검사관이 지나치게 **꼼꼼했다고** 생각하지 않아?"
    },
@@ -6416,7 +6442,8 @@
     "answer": "minuciosa",
     "accepted_answers": [
      "minuciosa",
-     "meticulosa"
+     "meticulosa",
+     "cuidadosa"
     ],
     "translation": "오래된 그림을 복원하는 일은 느리고 **꼼꼼한** 작업이에요."
    },
@@ -6591,7 +6618,8 @@
     "accepted_answers": [
      "ponencia",
      "conferencia",
-     "charla"
+     "charla",
+     "presentación"
     ],
     "translation": "학회의 첫 **발표**는 누가 하나요?"
    },
@@ -6600,7 +6628,8 @@
     "answer": "ponencia",
     "accepted_answers": [
      "ponencia",
-     "comunicación"
+     "comunicación",
+     "presentación"
     ],
     "translation": "키토에서 열리는 언어학 학회에서 제 **발표**가 채택됐어요."
    },
@@ -6610,7 +6639,8 @@
     "accepted_answers": [
      "ponencia",
      "comunicación",
-     "conferencia"
+     "conferencia",
+     "presentación"
     ],
     "translation": "각 **발표**의 전문은 학회 논문집에 실릴 거예요."
    },
@@ -6619,7 +6649,8 @@
     "answer": "ponencias",
     "accepted_answers": [
      "ponencias",
-     "comunicaciones"
+     "comunicaciones",
+     "presentaciones"
     ],
     "translation": "학술위원회는 접수된 200편 가운데 **발표** 30편만 선정했어요."
    },
@@ -7434,7 +7465,9 @@
     "answer": "subsana",
     "accepted_answers": [
      "subsana",
-     "corrige"
+     "corrige",
+     "subsanó",
+     "corrigió"
     ],
     "translation": "설명서 제2판은 여러 번역 오류를 **바로잡았어요**."
    },
@@ -7512,7 +7545,8 @@
     "answer": "ardua",
     "accepted_answers": [
      "ardua",
-     "dura"
+     "dura",
+     "difícil"
     ],
     "translation": "그 월급을 받고 누가 그렇게 **몹시 힘든** 일을 맡겠어요?"
    },
@@ -7521,7 +7555,8 @@
     "answer": "arduas",
     "accepted_answers": [
      "arduas",
-     "duras"
+     "duras",
+     "difíciles"
     ],
     "translation": "**몹시 힘든** 협상 끝에 노조는 4% 인상을 얻어 냈어요."
    },
@@ -7530,7 +7565,8 @@
     "answer": "arduos",
     "accepted_answers": [
      "arduos",
-     "duros"
+     "duros",
+     "difíciles"
     ],
     "translation": "**몹시 힘들었던** 몇 달간의 준비가 마침내 결실을 맺었어요."
    },
@@ -7691,7 +7727,8 @@
     "accepted_answers": [
      "cíñase",
      "limítese",
-     "aténgase"
+     "aténgase",
+     "cíñanse"
     ],
     "translation": "질문의 주제에서 **벗어나지 말아** 주세요."
    },

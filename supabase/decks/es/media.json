@@ -334,7 +334,8 @@
     "accepted_answers": [
      "Qué pasa",
      "Qué ocurre",
-     "Qué sucede"
+     "Qué sucede",
+     "Qué está pasando"
     ],
     "translation": "여기 **무슨 일이에요**? 사람이 많네요."
    },
@@ -344,7 +345,8 @@
     "accepted_answers": [
      "qué pasa",
      "qué ocurre",
-     "qué sucede"
+     "qué sucede",
+     "qué está pasando"
     ],
     "translation": "아빠, 길에 **무슨 일 있어요**?"
    },
@@ -926,7 +928,8 @@
     "sentence": "Elena, ¿___ conmigo?",
     "answer": "bailas",
     "accepted_answers": [
-     "bailas"
+     "bailas",
+     "quieres bailar"
     ],
     "translation": "엘레나, 나랑 **춤출래**?"
    },
@@ -1427,8 +1430,7 @@
     "sentence": "¿Quieres ___ las cartas conmigo?",
     "answer": "jugar a",
     "accepted_answers": [
-     "jugar a",
-     "jugar"
+     "jugar a"
     ],
     "translation": "나랑 카드놀이 **할래**?"
    },
@@ -1545,7 +1547,7 @@
   ],
   "compose": {
    "prompt": "절대 마시지 않는 음료를 말하는 상황입니다.",
-   "model_answer": "Nunca bebo café por la noche."
+   "model_answer": "Nunca bebo café, no me gusta."
   }
  },
  {
@@ -3920,7 +3922,8 @@
     "answer": "Me enteré",
     "accepted_answers": [
      "Me enteré",
-     "Me he enterado"
+     "Me he enterado",
+     "Supe"
     ],
     "translation": "저는 친구를 통해 그 소식을 **알게 됐어요**."
    },
@@ -3936,7 +3939,8 @@
     "sentence": "La actriz ___ del premio mientras hacía la compra.",
     "answer": "se enteró",
     "accepted_answers": [
-     "se enteró"
+     "se enteró",
+     "supo"
     ],
     "translation": "그 배우는 장을 보다가 수상 소식을 **들었어요**."
    },
@@ -4008,7 +4012,9 @@
     "sentence": "El director explicó que no ___ política, sino de amor.",
     "answer": "se trataba de",
     "accepted_answers": [
-     "se trataba de"
+     "se trataba de",
+     "trataba de",
+     "se trata de"
     ],
     "translation": "감독은 정치에 **관한 것이** 아니라 사랑에 관한 것이라고 설명했어요."
    },
@@ -4218,7 +4224,9 @@
     "answer": "emitió",
     "accepted_answers": [
      "emitió",
-     "transmitió"
+     "transmitió",
+     "emitía",
+     "transmitía"
     ],
     "translation": "폭풍이 부는 동안 라디오에서는 15분마다 안내를 **방송했어요**."
    },
@@ -4227,7 +4235,9 @@
     "answer": "emitirá",
     "accepted_answers": [
      "emitirá",
-     "transmitirá"
+     "transmitirá",
+     "va a emitir",
+     "va a transmitir"
     ],
     "translation": "이 드라마는 30개국이 넘는 나라에서 **방송될** 거예요."
    }
@@ -4516,7 +4526,8 @@
     "accepted_answers": [
      "se hizo viral",
      "se volvió viral",
-     "se viralizó"
+     "se viralizó",
+     "se ha hecho viral"
     ],
     "translation": "그 사진이 왜 인터넷에서 **확 퍼졌는지** 알아?"
    },
@@ -4937,7 +4948,8 @@
     "sentence": "El periodista escribió un artículo ___ datos de la policía.",
     "answer": "basado en",
     "accepted_answers": [
-     "basado en"
+     "basado en",
+     "a partir de"
     ],
     "translation": "그 기자는 경찰 자료를 **바탕으로** 기사를 썼어요."
    }
@@ -5821,7 +5833,8 @@
     "accepted_answers": [
      "difunde",
      "propaga",
-     "está difundiendo"
+     "está difundiendo",
+     "esparce"
     ],
     "translation": "그 가수에 관한 그런 소문은 누가 **퍼뜨리는** 거예요?"
    },
@@ -7240,7 +7253,8 @@
     "sentence": "La segunda parte superó en ___ a la primera.",
     "answer": "taquilla",
     "accepted_answers": [
-     "taquilla"
+     "taquilla",
+     "recaudación"
     ],
     "translation": "2편은 **흥행 수입**에서 1편을 넘어섰어요."
    },
@@ -7284,7 +7298,8 @@
     "answer": "en exclusiva",
     "accepted_answers": [
      "en exclusiva",
-     "exclusivamente"
+     "exclusivamente",
+     "en exclusividad"
     ],
     "translation": "그 드라마를 그 플랫폼에서 **독점으로** 볼 수 있다는 게 사실이에요?"
    },
@@ -7292,7 +7307,8 @@
     "sentence": "El canal compró los derechos para emitir la liga ___.",
     "answer": "en exclusiva",
     "accepted_answers": [
-     "en exclusiva"
+     "en exclusiva",
+     "en exclusividad"
     ],
     "translation": "그 채널은 리그를 **독점으로** 중계할 권리를 샀어요."
    },
@@ -7300,7 +7316,8 @@
     "sentence": "La pareja vendió las fotos de la boda ___ a una revista.",
     "answer": "en exclusiva",
     "accepted_answers": [
-     "en exclusiva"
+     "en exclusiva",
+     "en exclusividad"
     ],
     "translation": "그 커플은 결혼식 사진을 한 잡지에 **독점으로** 팔았어요."
    },
