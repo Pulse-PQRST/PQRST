@@ -68,6 +68,7 @@ Android
 - [ ] 팀원 계정 통계 제외
 - [ ] MCP 연결 테스트
 - [ ] 개인정보처리방침 빈칸 채우고 배포한 뒤 앱에 주소 넣기(`apps/oauth-consent/README.md`). 외부 테스트 전까지
+  - 할 일은 `docs/privacy-handoff.md`, 동의서 초안은 `docs/privacy-consent.md`에 있다. 삭제는 즉시 삭제로 한다(12/27)
 - [ ] 앱 다시 빌드(expo-haptics, Android share-intent)
 - [ ] 시뮬레이터에서 더 볼 화면: 설정 알림, 편집, 영역 다시 지정, 추가 학습, 5-4 뜻 자동 채움, 검토 연필, 6-5 간격, 공유 시트 1-3, 플래시카드 예문·읽기, 라이트·다크
 - [ ] 스토어에 정식으로 올릴 때: 가입을 강제하면 심사에서 걸릴 수 있다(`EXPO_PUBLIC_ALLOW_GUEST=1`로 풀 수 있음). Play 스토어는 계정 삭제를 요청하는 웹 페이지도 있어야 한다
