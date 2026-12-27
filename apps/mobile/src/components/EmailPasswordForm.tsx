@@ -130,7 +130,6 @@ export function EmailPasswordForm({
         }}
         onBlur={() => setIdTouched(true)}
         placeholder={t.settings.email.id}
-        accessibilityLabel={t.settings.email.id}
         autoCapitalize="none"
         autoCorrect={false}
         keyboardType="email-address"

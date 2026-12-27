@@ -6,6 +6,7 @@
 import type { SupabaseClient } from "@supabase/supabase-js";
 import { type CallClaude, WAITING_MS } from "./anthropic.ts";
 import { type CardRow, type Grade, Rating, review } from "./fsrs.ts";
+import { kanjiFor } from "./furigana.ts";
 import { dropNeighbors, hasHan, hasHangul, looseKey, mostlyHangul, straightQuotes } from "./text.ts";
 import { LANG_KO } from "./prompts/common.ts";
 import * as accentsP from "./prompts/accents_v1.ts";
@@ -42,7 +43,7 @@ export interface GradeContext {
   expression: string;
   meaning: string;
   lang: string;
-  /** 뜻의 읽기 (ja 가나 · zh 병음) — 읽기로 맞힌 답에 원래 표기를 같이 보여줄 때 */
+  /** 기본형의 읽기 (ja 가나 · zh 병음) — ja에서 가나로 맞힌 답에 한자 표기를 같이 보여줄 때 */
   reading?: string | null;
   /** 저장한 문장 작문에서 앱이 보여 준 번역 */
   translation?: string | null;
@@ -54,7 +55,7 @@ export interface Verdict {
   rating: Grade;
   judged_by: "rule" | "llm" | "self";
   correct_answer: string | null;
-  /** 악센트·대소문자만 달랐을 때 보여줄 올바른 표기 */
+  /** 악센트·대소문자·가나만 달랐을 때 보여줄 올바른 표기 */
   spelling_note: string | null;
   feedback: { text: string; corrected?: string } | null;
 }
@@ -163,15 +164,16 @@ async function judgeCloze(ctx: GradeContext, answer: string, claude: CallClaude 
   const trimmed = cut.map(match).find((x) => x.ok);
   const m = trimmed ?? first;
   if (m.ok) {
-    // 읽기(가나·병음)로 맞혔으면 원래 표기(漢字)를 같이 보여줌: "食べる (たべる)"
-    const model = modelAnswer(item) ?? m.match;
-    const byReading = !!ctx.reading && m.match === ctx.reading && model !== m.match;
+    // 가나로 맞혔으면 한자 표기를 같이 보여줌: "乗り換えて (のりかえて)"
+    const kanji = ctx.lang === "ja" && ctx.reading && m.match && !hasHan(m.match)
+      ? kanjiFor(m.match, item.accepted_answers, ctx.expression, ctx.reading)
+      : null;
     return {
       ...no,
       is_correct: true,
       rating: Rating.Good,
-      correct_answer: byReading ? model : m.match,
-      spelling_note: byReading ? `${model} (${ctx.reading})` : m.exact ? null : m.match,
+      correct_answer: kanji ?? m.match,
+      spelling_note: kanji ? `${kanji} (${m.match})` : m.exact ? null : m.match,
     };
   }
   if (!claude) return no;

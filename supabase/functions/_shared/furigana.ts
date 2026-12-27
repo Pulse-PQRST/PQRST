@@ -21,6 +21,21 @@ function trimKana(text: string, reading: string): { start: number; text: string;
 }
 
 /**
+ * 가나로 쓴 답의 한자 표기를 정답 목록(forms)에서 찾는다: のりかえて → 乗り換えて.
+ * 표현과 그 읽기(乗り換える/のりかえる)에서 한자마다의 읽기(乗=の, 換=か)를 뽑아 맞춰 본다.
+ * 목록에는 다른 낱말도 있어서(都合의 じじょう) 딱 맞는 것이 없으면 null
+ */
+export function kanjiFor(kana: string, forms: string[], expression: string, reading: string): string | null {
+  const han = /\p{Script=Han}+/gu;
+  const pattern = kataToHira(expression).replace(/[\\^$.*+?()[\]{}|]/g, "\\$&").replace(han, "(.+?)");
+  const parts = kataToHira(reading).match(new RegExp(`^${pattern}$`, "u"));
+  if (!parts) return null;
+  const readings = new Map((expression.match(han) ?? []).map((x, i) => [x, parts[i + 1]]));
+  const read = (x: string) => kataToHira(x.replace(han, (h) => readings.get(h) ?? h));
+  return forms.find((x) => hasHan(x) && read(x) === kataToHira(kana)) ?? null;
+}
+
+/**
  * 낱말별 읽기를 문장 앞에서부터 차례로 찾아 붙인다.
  * 문장에 없는 낱말, 한자가 없는 낱말, 가나가 아닌 읽기는 버린다. 붙은 것이 하나도 없으면 null
  */
