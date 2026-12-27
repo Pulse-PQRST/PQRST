@@ -1,4 +1,5 @@
 // 온보딩 단계마다의 본문. 순서와 버튼은 OnboardingFlow
+import { Image } from 'expo-image';
 import { StyleSheet, View } from 'react-native';
 
 import { Heading } from '@/components/FirstScreen';
@@ -192,7 +193,7 @@ function NotificationPreview({ lang }: { lang: string | undefined }) {
   return (
     <View style={[styles.preview, { backgroundColor: c.fill }]}>
       <View style={[styles.previewCard, { backgroundColor: c.bg, borderColor: c.line }]}>
-        <View style={[styles.appIcon, { backgroundColor: c.inverse }]} />
+        <Image source={require('@/assets/images/icon.png')} style={styles.appIcon} />
         <View style={{ flex: 1, gap: 2 }}>
           <T v="text" style={{ fontWeight: '700' }}>
             {t.notify.expressionTitle(PREVIEW_WORDS[lang ?? 'en'] ?? PREVIEW_WORDS.en)}

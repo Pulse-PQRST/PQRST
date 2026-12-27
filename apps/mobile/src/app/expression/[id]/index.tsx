@@ -7,6 +7,7 @@ import { Pressable, StyleSheet, View } from 'react-native';
 
 import { ask } from '@/lib/ask';
 import { useClose } from '@/lib/back';
+import { BigWord } from '@/components/BigWord';
 import { Marked } from '@/components/Marked';
 import { TagPicker } from '@/components/Tags';
 import { AddRow, Button, Card, Chip, ErrorText, Loading, Page, T, TopBar, useColors } from '@/components/ui';
@@ -21,7 +22,6 @@ import { useReconnected } from '@/lib/use-connection';
 
 export default function ExpressionScreen() {
   const { id } = useLocalSearchParams<{ id: string }>();
-  const c = useColors();
   const [data, setData] = useState<ExpressionDetail | null | undefined>(undefined);
   const [error, setError] = useState<string | null>(null);
   const [deleting, setDeleting] = useState(false);
@@ -101,7 +101,9 @@ export default function ExpressionScreen() {
       <Page top={top} footer={<Button title={t.common.delete} kind="ghost" loading={deleting} onPress={remove} />}>
         <Card tone="strong" style={{ gap: 12 }}>
           <View style={{ gap: 4 }}>
-            <T style={[styles.word, { color: c.text }]} maxFontSizeMultiplier={1.5}>{data.base_form ?? data.text}</T>
+            <BigWord size={28} maxScale={1.5} inset={37}>
+              {data.base_form ?? data.text}
+            </BigWord>
             {reading && <T v="sub">{reading}</T>}
             {(pos || extras.length > 0) && <T v="sub">{[pos, ...extras].filter(Boolean).join(' · ')}</T>}
           </View>
@@ -229,7 +231,6 @@ function Stat({ value, label }: { value: string; label: string }) {
 }
 
 const styles = StyleSheet.create({
-  word: { fontSize: 28, fontWeight: '700', lineHeight: 34 },
   tags: { flexDirection: 'row', flexWrap: 'wrap', gap: 8 },
   context: { borderRadius: 8, paddingHorizontal: 10, paddingVertical: 8 },
   sentenceRow: { flexDirection: 'row', gap: 4 },
