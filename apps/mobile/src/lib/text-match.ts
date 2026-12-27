@@ -67,3 +67,25 @@ export function shownForm(x: ContextForm, word: string, saved = word): string {
 /** 읽는 법. 표현과 똑같으면(うるさい) 두 번 보여 줄 필요가 없어 null */
 export const shownReading = (reading: string | null | undefined, ...shown: (string | null | undefined)[]): string | null =>
   reading && !shown.includes(reading) ? reading : null;
+
+const KANA_TAIL = /^[\u3041-\u3096\u30a1-\u30fcー]*$/;
+
+/** 정답의 읽는 법. 활용한 정답은 사전형과 한자 줄기가 같을 때만 만든다 (片付ける かたづける → 片付けて かたづけて). 모르면 null */
+function readingOf(answer: string, expression: string, reading: string): string | null {
+  if (answer === expression) return reading;
+  // 끝에서부터 표현과 읽기가 같은 가나를 떼면 한자 줄기와 그 읽기가 남는다
+  let n = 0;
+  while (n < expression.length && KANA_TAIL.test(expression.at(-1 - n)!) && expression.at(-1 - n) === reading.at(-1 - n)) n++;
+  const stem = expression.slice(0, expression.length - n);
+  const read = reading.slice(0, reading.length - n);
+  // 来る는 활용하면 줄기 읽기가 바뀐다 (くる → きた)
+  if (!n || !stem || !read || (stem.endsWith('来') && read.endsWith('く'))) return null;
+  const tail = answer.slice(stem.length);
+  return answer.startsWith(stem) && KANA_TAIL.test(tail) ? read + tail : null;
+}
+
+/** 빈칸의 정답에 읽는 법을 붙인다 (会議 (かいぎ)) */
+export function answerWithReading(answer: string, item: { expression: string; reading?: string | null }): string {
+  const reading = item.reading ? shownReading(readingOf(answer, item.expression, item.reading), answer) : null;
+  return reading ? `${answer} (${reading})` : answer;
+}

@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
 
-import { findExpression, formIn, sentenceWith, shownForm, shownReading } from './text-match.ts';
+import { answerWithReading, findExpression, formIn, sentenceWith, shownForm, shownReading } from './text-match.ts';
 
 test('sentenceWith: one sentence, the picked context first, a whole word before a part', () => {
   const raw = 'I ate at a great place. We eat late. Never give up. Give up now.';
@@ -61,4 +61,20 @@ test('shownReading: hides a reading that repeats the word', () => {
   assert.equal(shownReading('うるさい', 'うるさい'), null);
   assert.equal(shownReading('おみやげ', 'お土産'), 'おみやげ');
   assert.equal(shownReading(null, 'x'), null);
+});
+
+test('answerWithReading: 활용한 정답은 한자 줄기가 같을 때만 읽는 법을 붙인다', () => {
+  const show = (answer: string, expression: string, reading: string | null) => answerWithReading(answer, { expression, reading });
+  assert.equal(show('会議', '会議', 'かいぎ'), '会議 (かいぎ)');
+  assert.equal(show('片付けて', '片付ける', 'かたづける'), '片付けて (かたづけて)');
+  assert.equal(show('乗り換えて', '乗り換える', 'のりかえる'), '乗り換えて (のりかえて)');
+  assert.equal(show('予約した', '予約する', 'よやくする'), '予約した (よやくした)');
+  assert.equal(show('来た', '来る', 'くる'), '来た');
+  assert.equal(show('出来た', '出来る', 'できる'), '出来た (できた)');
+  assert.equal(show('かたづけて', '片付ける', 'かたづける'), 'かたづけて');
+  assert.equal(show('会議中', '会議', 'かいぎ'), '会議中');
+  assert.equal(show('うるさい', 'うるさい', 'うるさい'), 'うるさい');
+  assert.equal(show('加班了', '加班', 'jiābān'), '加班了');
+  assert.equal(show('加班', '加班', 'jiābān'), '加班 (jiābān)');
+  assert.equal(show('eau', 'eau', null), 'eau');
 });

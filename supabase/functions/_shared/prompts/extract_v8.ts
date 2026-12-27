@@ -1,10 +1,12 @@
-// 추출 프롬프트 v7. analyze가 캡처마다 한 번 호출한다
+// 추출 프롬프트 v8. analyze가 캡처마다 한 번 호출한다
 //   4·5차 피드백을 기준으로 처음부터 다시 썼다. 길게 늘이지 말고 짧은 원칙으로 유지한다.
 //   출력 모양(SCHEMA)과 검사(cleanOutput)는 v3와 같고, 후보 상한만 8 → 20이다.
 //   v5에서 바뀐 것: 프랑스어(지원 언어, 명사의 성·관사·복수), expression은 문장 속 형태 그대로.
 //   v4는 일본어 활용형을 가끔 기본형으로 내서(潰れてて → 潰れる) 저장한 문장으로 빈칸 문제를 못 만들었다
 //   v6에서 바뀐 것: 후보마다 기본 태그(주제 하나와 슬랭)도 제안한다. 검토 화면에서 보고 고친다
 //   v7에서 바뀐 것: 문장 없이 단어만 보내면 오타를 바로잡는다. 전에는 틀린 철자로 저장하고 팁에 '~의 오타'라고 적었다
+//   v8에서 바뀐 것: 뜻을 모국어로 쓰라는 말을 뜻 규칙과 입력 바로 앞에 다시 적는다. 지금 언어와 다른 언어의 단어만 보내면
+//   뜻이 영어나 그 언어로 나올 때가 있었다 (단어 48개를 두 번씩: v7 25개, v8 0개)
 //   비교는 supabase/scripts/eval-extract.ts, 오타는 eval-typo.ts
 // 프롬프트를 바꾸면 버전을 올리고 새 파일로 (captures.prompt_version·llm_calls.prompt_version에 남음)
 import { nullable } from "../anthropic.ts";
@@ -13,7 +15,7 @@ import { cleanGrammar, cleanTags, type Grammar, LANG_NAMES, LEVELS, TAG_SCHEMA, 
 
 export type { Grammar };
 
-export const PROMPT_VERSION = "extract-v7";
+export const PROMPT_VERSION = "extract-v8";
 
 /** 앱이 지원하는 학습 언어 — 이 밖의 언어는 "other" */
 export const SUPPORTED_LANGS = ["en", "es", "fr", "ja", "zh"] as const;
@@ -77,7 +79,7 @@ Fields
 - kind: word, phrase (a fixed expression you can work out once you know it) or idiom (figurative). pos: the part of speech; for an expression that is not a verb, "phrase" or "idiom".
 - is_easy: the learner surely knows it already. recommended: they probably do not and it is worth saving; slang and idioms usually are. Never both.
 - senses: the meaning used here first (the only one with in_context true), plus up to two other common meanings of the same word if a learner could confuse them. Easy words get only the meaning used here.
-  - meaning: a short dictionary gloss of the base form, so positive even in a negative sentence. No notes in parentheses, except the full form of an abbreviation: "<meaning> (= I can't lie)".
+  - meaning: a short ${native} dictionary gloss of the base form (${native} also for a lone word), so positive even in a negative sentence. No notes in parentheses, except the full form of an abbreviation: "<meaning> (= I can't lie)".
   - reading: always given for Japanese and Chinese, for the base form. Japanese in hiragana, Chinese in pinyin with tone marks and spaces between syllables; null for other languages.
   - cefr: the level of the word in this meaning on its own, the same whatever the sentence or the learner.
   - grammar: Spanish and French nouns gender, article (French le, la, or l' before a vowel sound) and plural (per meaning); Japanese verb_class or adj_class; Chinese nouns measure_word; everything else null.
@@ -92,7 +94,11 @@ export function buildUserText(i: ExtractInput): string {
   const saved = i.existing.length
     ? i.existing.map((e) => `- sense_id=${e.sense_id} | ${e.lang} | ${e.expression} | ${e.meaning}`).join("\n")
     : "(none)";
-  return `SAVED MEANINGS\n${saved}\n\nINPUT\n${i.text ?? "(see the image)"}`;
+  // 낱말 하나만 있는 글에는 뜻을 배우는 언어로 적을 때가 있어서 입력 바로 앞에 한 번 더 적는다
+  const native = LANG_NAMES[i.nativeLang] ?? i.nativeLang;
+  return `SAVED MEANINGS\n${saved}\n\nWrite every meaning, tip and translation in ${native}.\n\nINPUT\n${
+    i.text ?? "(see the image)"
+  }`;
 }
 
 const grammarSchema = {

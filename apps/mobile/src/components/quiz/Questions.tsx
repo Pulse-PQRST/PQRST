@@ -18,7 +18,7 @@ import { rubyUnits, type RubyUnit, sizedSentence, targetRanges } from '@/lib/clo
 import { composeSituation } from '@/lib/compose';
 import { errorMessage } from '@/lib/errors';
 import { flashcardSentence, flashcardWord, useFurigana } from '@/lib/furigana';
-import { shownReading } from '@/lib/text-match';
+import { answerWithReading, shownReading } from '@/lib/text-match';
 import { withArticle } from '@/lib/grammar';
 import { markedParts } from '@/lib/marks';
 import { clozeTranslation, composeTranslation, grade, type GradeResult } from '@/lib/quiz';
@@ -176,7 +176,7 @@ function Cloze({ item, sessionId, top, onNext, onLock }: QProps) {
       setAnswer(r.graded_answer ?? value);
       setResult(r);
       // 화면 읽기: 정답·오답은 색과 아래쪽 상자로만 보여서 말로도 알린다
-      const spoken = r.is_correct || !r.correct_answer ? [] : [t.quiz.cloze.correctAnswer(r.correct_answer)];
+      const spoken = r.is_correct || !r.correct_answer ? [] : [t.quiz.cloze.correctAnswer(answerWithReading(r.correct_answer, item))];
       AccessibilityInfo.announceForAccessibilityWithOptions([r.is_correct ? t.quiz.correct : t.quiz.wrong, ...spoken].join('. '), { queue: true });
     } catch (e) {
       setError(errorMessage(e, t.quiz.gradeFailed));
@@ -283,7 +283,7 @@ function Cloze({ item, sessionId, top, onNext, onLock }: QProps) {
             {ok ? t.quiz.correct : t.quiz.wrong}
           </T>
           {gradedFirst && <T v="sub">{t.quiz.cloze.gradedFirst}</T>}
-          {!ok && result.correct_answer && <T v="sub" style={{ color: c.text }}>{t.quiz.cloze.correctAnswer(result.correct_answer)}</T>}
+          {!ok && result.correct_answer && <T v="sub" style={{ color: c.text }}>{t.quiz.cloze.correctAnswer(answerWithReading(result.correct_answer, item))}</T>}
           {/* 정답이어도 비슷한말로 맞혔으면 연습하는 표현을 알려 준다 */}
           {answer.trim() && result.feedback?.text ? <T v="sub">{result.feedback.text}</T> : null}
           {result.spelling_note && <T v="sub" style={{ color: c.text }}>{t.quiz.cloze.spelling(result.spelling_note)}</T>}
