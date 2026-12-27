@@ -582,7 +582,9 @@ async function saveSelections(
   // 새 뜻의 첫 AI 문제(c·e) — 저장 응답을 기다리게 하지 않음
   const newSenseIds = result.items.flatMap((it) => it.senses.filter((x) => x.outcome === "new").map((x) => x.sense_id));
   if (ai.claude && newSenseIds.length) ai.schedule(generateSentences(admin, userId, newSenseIds, ai.claude));
-  return { items: result.items, repeated };
+  // 답은 저장한 순서와 같다. 이름은 앱의 다른 화면처럼 기본형으로 (brushed off → brush off)
+  const items = result.items.map((it, i) => ({ ...it, expression: formOf(rest[i]) }));
+  return { items, repeated };
 }
 
 async function dropRepeats(admin: SupabaseClient, capture: CaptureInfo, sels: Selection[]) {

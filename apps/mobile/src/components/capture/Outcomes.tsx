@@ -1,19 +1,19 @@
 // 검토 상세에서 고를 게 없는 경우
 //   AlreadySaved: 서버가 이미 저장함(자동 저장·중복) — 결과만 보여 주고 '확인'
 //   Failed: 분석 실패·멈춤 — 다시 시도, 또는 표현 직접 입력해 저장
-import { type ReactNode, useEffect, useState } from 'react';
+import { useEffect, useState } from 'react';
 import { StyleSheet, View } from 'react-native';
 
 import { AddRow, Button, Card, Checkbox, ErrorText, IconButton, Loading, Page, SectionLabel, T, useColors } from '@/components/ui';
 import { t } from '@/i18n';
-import { type Candidate, type Capture, type ConfirmItem, errorText, retryAnalysis, savedSense } from '@/lib/review';
+import { type Candidate, type ConfirmItem, errorText, retryAnalysis, savedSense } from '@/lib/review';
 import { sentenceWith } from '@/lib/text-match';
 
 import { DuplicateDialog } from './DuplicateDialog';
 import { ManualSheet } from './ManualSheet';
 import { SavedRows } from './SavedRows';
 import { SourceCard } from './SourceCard';
-import { type Draft, toSelection, type CloseFn, useConfirmSave } from './model';
+import { type Draft, type OutcomeProps, toSelection, useConfirmSave } from './model';
 
 /** 중복으로 다시 저장된 후보. 안내창에서 지난 문맥을 보려고 기존 표현의 id까지 찾는다 */
 async function fetchResaved(saved: Candidate[]): Promise<ConfirmItem[]> {
@@ -35,7 +35,7 @@ async function fetchResaved(saved: Candidate[]): Promise<ConfirmItem[]> {
 }
 
 /** 서버가 이미 저장한 것(자동 저장 켬 · 중복) — 결과만 보여주고 '확인' */
-export function AlreadySaved({ capture, top, onClose }: { capture: Capture; top: ReactNode; onClose: CloseFn }) {
+export function AlreadySaved({ capture, top, onClose, leaving }: OutcomeProps) {
   const saved = capture.candidates.filter((x) => x.state === 'saved');
   const duplicate = capture.status === 'duplicate';
   const [resaved, setResaved] = useState<ConfirmItem[] | null>(null);
@@ -49,16 +49,16 @@ export function AlreadySaved({ capture, top, onClose }: { capture: Capture; top:
     };
   }, [capture, duplicate]);
 
-  if (duplicate && !resaved) return <Loading />;
+  if (duplicate && !resaved) return <Loading top={top()} />;
   if (duplicate && resaved?.length)
     return (
-      <Page top={top}>
+      <Page top={top()}>
         <SourceCard capture={capture} />
-        <DuplicateDialog items={resaved} captureId={capture.id} onOk={() => onClose({ reviewed: true })} onBack={() => onClose()} />
+        <DuplicateDialog busy={leaving} items={resaved} captureId={capture.id} onOk={() => onClose({ reviewed: true })} onBack={() => onClose()} />
       </Page>
     );
   return (
-    <Page top={top} footer={<Button title={t.common.confirm} onPress={() => onClose({ reviewed: true })} />}>
+    <Page top={top()} locked={leaving} footer={<Button title={t.common.confirm} loading={leaving} onPress={() => onClose({ reviewed: true })} />}>
       <SourceCard capture={capture} />
       <SectionLabel>{t.capture.autoSaved.title}</SectionLabel>
       <View>
@@ -68,19 +68,7 @@ export function AlreadySaved({ capture, top, onClose }: { capture: Capture; top:
   );
 }
 
-export function Failed({
-  capture,
-  top,
-  stuck,
-  onClose,
-  onRetried,
-}: {
-  capture: Capture;
-  top: ReactNode;
-  stuck: boolean;
-  onClose: CloseFn;
-  onRetried: () => void;
-}) {
+export function Failed({ capture, top, stuck, onClose, leaving }: OutcomeProps & { stuck: boolean }) {
   const c = useColors();
   const [retrying, setRetrying] = useState(false);
   const [retryError, setRetryError] = useState<string | null>(null);
@@ -92,26 +80,27 @@ export function Failed({
   return (
     <>
       <Page
-        top={top}
+        top={top(saving || retrying)}
+        locked={saving || retrying || leaving}
         footer={
           manual.length ? (
             <>
               {saveError && <ErrorText>{saveError}</ErrorText>}
-              <Button title={t.capture.saveSelected(manual.length)} loading={saving} onPress={() => save(manual.map(toSelection))} />
+              <Button title={t.capture.saveSelected(manual.length)} loading={saving || leaving} onPress={() => save(manual.map(toSelection))} />
             </>
           ) : (
             <>
               {retryError && <ErrorText>{retryError}</ErrorText>}
               <Button
                 title={t.common.retry}
-                loading={retrying}
+                loading={retrying || leaving}
                 onPress={async () => {
                   setRetrying(true);
                   setRetryError(null);
                   const err = await retryAnalysis(capture.id);
                   setRetrying(false);
                   if (err) setRetryError(err);
-                  else onRetried();
+                  else onClose();
                 }}
               />
             </>

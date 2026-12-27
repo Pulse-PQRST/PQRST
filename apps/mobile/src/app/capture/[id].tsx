@@ -22,11 +22,11 @@ import { useReconnected } from '@/lib/use-connection';
 import { AlreadySaved, Failed } from '@/components/capture/Outcomes';
 import { Picker } from '@/components/capture/Picker';
 import { RecropCtx, SourceCard } from '@/components/capture/SourceCard';
-import type { CloseFn } from '@/components/capture/model';
+import type { CaptureTop, CloseFn } from '@/components/capture/model';
 
 export default function CaptureDetail() {
   const { id } = useLocalSearchParams<{ id: string }>();
-  const { refresh: refreshInbox } = useInbox();
+  const { refresh: refreshInbox, drop } = useInbox();
   const [capture, setCapture] = useState<Capture | null | undefined>(undefined);
   const [error, setError] = useState<string | null>(null);
 
@@ -54,17 +54,23 @@ export default function CaptureDetail() {
   }, [state, load]);
 
   const leave = useClose();
+  /** 지우거나 확인 표시를 남기고 나가는 중 */
+  const [leaving, setLeaving] = useState(false);
   const tellFailed = (title: string, e: unknown) =>
     tell(title, isNetworkError(e) ? t.errors.network : t.errors.generic, t.common.confirm);
   /** 목록으로 — saved가 있으면 5-5 토스트. 확인 표시를 남기지 못하면 알리고 나간다 (목록에 남아 다시 할 수 있다) */
   const close: CloseFn = async (opts = {}) => {
+    setLeaving(true);
+    let done = opts.saved !== undefined || opts.dismissed;
     if (opts.reviewed && capture) {
       try {
         await markReviewed(capture.id);
+        done = true;
       } catch (e) {
         await tellFailed(t.errors.saveFailed, e);
       }
     }
+    if (done) drop(id);
     refreshInbox();
     const { saved } = opts;
     leave(saved ? () => router.dismissTo({ pathname: '/review', params: { saved: String(saved) } }) : undefined);
@@ -74,16 +80,24 @@ export default function CaptureDetail() {
     const ok = await ask(t.capture.detail.deleteTitle, t.capture.detail.deleteBody, t.common.delete, {
       destructive: true,
     });
-    if (!ok) return;
+    if (!ok || !capture) return;
+    setLeaving(true);
     try {
-      if (capture) await dismiss(capture.id);
+      await dismiss(capture.id);
     } catch (e) {
+      setLeaving(false);
       return tellFailed(t.errors.deleteFailed, e);
     }
-    close();
+    close({ dismissed: true });
   };
 
-  const top = <TopBar title={t.capture.detail.title} onBack={() => router.back()} right={{ label: t.common.delete, onPress: remove }} />;
+  const top: CaptureTop = (busy) => (
+    <TopBar
+      title={t.capture.detail.title}
+      onBack={() => router.back()}
+      right={capture ? { label: t.common.delete, onPress: remove, disabled: busy || leaving } : undefined}
+    />
+  );
 
   // 영역 다시 지정 → 다시 인식
   const [cropUri, setCropUri] = useState<string | null>(null);
@@ -119,15 +133,15 @@ export default function CaptureDetail() {
   // 한 번 불러온 뒤에 확인이 실패한 것은 다음 확인을 기다린다
   if (error && !capture)
     return (
-      <Page top={top}>
+      <Page top={top()}>
         <ErrorText>{error}</ErrorText>
         <Button title={t.common.retry} kind="secondary" onPress={load} />
       </Page>
     );
-  if (capture === undefined) return <Loading />;
+  if (capture === undefined) return <Loading top={top()} />;
   if (capture === null)
     return (
-      <Page top={top}>
+      <Page top={top()}>
         <Center>
           <T v="sub">{t.errors.notFound}</T>
         </Center>
@@ -136,11 +150,11 @@ export default function CaptureDetail() {
 
   const body =
     state === 'pending' || (state === 'auto_saved' && capture.candidates.some((x) => x.state === 'pending')) ? (
-      <Picker capture={capture} top={top} onClose={close} />
+      <Picker capture={capture} top={top} onClose={close} leaving={leaving} />
     ) : state === 'failed' || state === 'stuck' ? (
-      <Failed capture={capture} top={top} stuck={state === 'stuck'} onClose={close} onRetried={() => close()} />
+      <Failed capture={capture} top={top} stuck={state === 'stuck'} onClose={close} leaving={leaving} />
     ) : state === 'analyzing' ? (
-      <Page top={top}>
+      <Page top={top()}>
         <SourceCard capture={capture} />
         <Card tone="fill" style={{ alignItems: 'center', paddingVertical: 24 }}>
           <ActivityIndicator />
@@ -148,7 +162,7 @@ export default function CaptureDetail() {
         </Card>
       </Page>
     ) : (
-      <AlreadySaved capture={capture} top={top} onClose={close} />
+      <AlreadySaved capture={capture} top={top} onClose={close} leaving={leaving} />
     );
 
   return (

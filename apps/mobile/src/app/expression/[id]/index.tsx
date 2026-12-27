@@ -52,13 +52,13 @@ export default function ExpressionScreen() {
       onBack={() => router.back()}
       right={
         data
-          ? { label: t.common.edit, onPress: () => router.push({ pathname: '/expression/[id]/edit', params: { id } }) }
+          ? { label: t.common.edit, onPress: () => router.push({ pathname: '/expression/[id]/edit', params: { id } }), disabled: deleting }
           : undefined
       }
     />
   );
 
-  if (data === undefined && !error) return <Loading />;
+  if (data === undefined && !error) return <Loading top={top} />;
   if (!data)
     return (
       <Page top={top}>
@@ -101,6 +101,7 @@ export default function ExpressionScreen() {
     <>
       <Page
         top={top}
+        locked={deleting}
         footer={
           <>
             {error && <ErrorText>{error}</ErrorText>}
@@ -150,6 +151,9 @@ export default function ExpressionScreen() {
             data.id,
             tags.map((x) => x.id),
           );
+          // 다시 받을 때까지 옛 태그가 보이면, 그사이 시트를 다시 열어 저장할 때 방금 고른 것이 빠진다. 순서는 있던 것 먼저
+          const kept = data.tags.filter((x) => tags.some((y) => y.id === x.id));
+          setData({ ...data, tags: [...kept, ...tags.filter((x) => !kept.some((y) => y.id === x.id))] });
           setTagging(false);
           load();
         }}

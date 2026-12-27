@@ -13,6 +13,8 @@ interface InboxValue {
   error: string | null;
   attentionCount: number;
   refresh: () => Promise<void>;
+  /** 저장하거나 지운 글을 바로 뺀다. 새로 받을 때까지 남아 있으면 다시 열어 또 저장할 수 있다 */
+  drop: (id: string) => void;
 }
 
 const Ctx = createContext<InboxValue>({
@@ -21,6 +23,7 @@ const Ctx = createContext<InboxValue>({
   error: null,
   attentionCount: 0,
   refresh: async () => {},
+  drop: () => {},
 });
 
 const POLL_MS = 4000;
@@ -31,6 +34,7 @@ export function InboxProvider({ children }: { children: ReactNode }) {
   const [error, setError] = useState<string | null>(null);
   const running = useRef<Promise<void> | null>(null);
   const again = useRef(false);
+  const dropped = useRef(new Set<string>());
 
   const refresh = useCallback(() => {
     // 받는 중에 또 부르면 끝난 뒤 한 번 더 받는다. 지금 받는 목록은 방금 지우거나 저장한 것보다 앞선 것일 수 있다
@@ -43,7 +47,7 @@ export function InboxProvider({ children }: { children: ReactNode }) {
         again.current = false;
         await fetchInbox()
           .then((list) => {
-            setCaptures(list);
+            setCaptures(list.filter((c) => !dropped.current.has(c.id))); // 빼기 전에 부른 목록일 수 있다
             setError(null);
           })
           .catch((e) => setError(errorMessage(e)));
@@ -53,6 +57,11 @@ export function InboxProvider({ children }: { children: ReactNode }) {
     };
     running.current = run();
     return running.current;
+  }, []);
+
+  const drop = useCallback((id: string) => {
+    dropped.current.add(id);
+    setCaptures((list) => list.filter((c) => c.id !== id));
   }, []);
 
   useEffect(() => {
@@ -80,7 +89,7 @@ export function InboxProvider({ children }: { children: ReactNode }) {
 
   const attentionCount = useMemo(() => captures.filter((c) => needsAttention(inboxState(c))).length, [captures]);
 
-  return <Ctx.Provider value={{ captures, loading, error, attentionCount, refresh }}>{children}</Ctx.Provider>;
+  return <Ctx.Provider value={{ captures, loading, error, attentionCount, refresh, drop }}>{children}</Ctx.Provider>;
 }
 
 export function useInbox() {

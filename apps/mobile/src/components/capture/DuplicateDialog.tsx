@@ -18,12 +18,14 @@ export function DuplicateDialog({
   captureId,
   onOk,
   onBack = onOk,
+  busy,
 }: {
   items: ConfirmItem[];
   /** 방금 저장한 글. 지난 문맥에서 뺀다 */
   captureId: string;
   onOk: () => void;
   onBack?: () => void;
+  busy?: boolean;
 }) {
   const c = useColors();
   const dup = items.filter((i) => i.outcome !== 'new');
@@ -54,7 +56,7 @@ export function DuplicateDialog({
         </View>
       </Pressable>
       {open && dup[0] && <PastContexts expressionId={dup[0].expression_id} expression={dup[0].expression} captureId={captureId} />}
-      <Button title={t.common.confirm} onPress={onOk} />
+      <Button title={t.common.confirm} loading={busy} onPress={onOk} />
     </Dialog>
   );
 }

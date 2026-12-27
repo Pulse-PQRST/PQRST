@@ -155,7 +155,7 @@ export default function EditExpression() {
     />
   );
 
-  if (data === undefined && !error) return <Loading />;
+  if (data === undefined && !error) return <Loading top={top} />;
   if (!data)
     return (
       <Page top={top}>
@@ -174,6 +174,7 @@ export default function EditExpression() {
   const lastOne = count <= 1;
   return (
     <Page
+      locked={saving}
       top={
         // 아래로 내려가 고치는 중에도 보이게 상단 바에 붙인다
         <>

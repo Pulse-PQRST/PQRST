@@ -314,6 +314,7 @@ export function Page({
   inTab = false,
   contentStyle,
   overlay,
+  locked = false,
 }: {
   top?: ReactNode;
   children: ReactNode;
@@ -322,9 +323,14 @@ export function Page({
   inTab?: boolean;
   contentStyle?: ViewStyle;
   overlay?: ReactNode;
+  /** 저장하는 동안 본문을 바꾸지 못하게. 이미 보낸 것과 화면이 달라진다 */
+  locked?: boolean;
 }) {
   const c = useColors();
   const insets = useSafeAreaInsets();
+  useEffect(() => {
+    if (locked) Keyboard.dismiss();
+  }, [locked]);
   const bottom = inTab ? 16 : Math.max(insets.bottom, 8) + 8;
   const [footerHeight, setFooterHeight] = useState(0);
   // 토스트가 탭 막대·하단 버튼 위에 뜨게
@@ -390,7 +396,9 @@ export function Page({
   const avoidKeyboard = !!footer || Platform.OS === 'android';
   const inner = (
     <>
-      {body}
+      <View style={{ flex: 1 }} pointerEvents={locked ? 'none' : 'auto'}>
+        {body}
+      </View>
       {footer ? (
         <View
           style={[styles.footer, { paddingBottom: bottom }]}
@@ -1104,11 +1112,15 @@ export function Center({ children }: { children: ReactNode }) {
   return <View style={styles.center}>{children}</View>;
 }
 
-export function Loading() {
+/** top: 상단 바. 연결이 느려도 기다리지 않고 나갈 수 있게 */
+export function Loading({ top }: { top?: ReactNode }) {
   const c = useColors();
   return (
-    <View style={[styles.center, { backgroundColor: c.bg }]}>
-      <ActivityIndicator />
+    <View style={{ flex: 1, backgroundColor: c.bg }}>
+      {top}
+      <View style={styles.center} accessible accessibilityLabel={t.common.loading}>
+        <ActivityIndicator />
+      </View>
     </View>
   );
 }

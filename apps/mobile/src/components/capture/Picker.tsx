@@ -2,7 +2,7 @@
 //   후보 행(왼쪽 체크, 오른쪽 CEFR) · 다의어는 눌러서 펼침, 문맥 뜻만 기본 체크 · '쉬운 단어 가리기' · '+ 직접 입력'(ManualSheet)
 //   자동 저장된 것이 있으면 위에 보여 주고, 남은 후보는 골라도 되고 [확인]만 눌러도 된다
 //   체크한 표현 아래에 제안한 태그 — 누르면 고치는 시트. 이미 저장한 표현인지는 검토에서 알려 주지 않는다 (잊었는지 스스로 판단하게)
-import { type ReactNode, useState } from 'react';
+import { useState } from 'react';
 import { Pressable, StyleSheet, View } from 'react-native';
 
 import { TagPicker } from '@/components/Tags';
@@ -12,7 +12,6 @@ import { logEvent } from '@/lib/events';
 import { genderLabel } from '@/lib/grammar';
 import { useSaveSetting } from '@/lib/prefs';
 import { useProfile } from '@/lib/profile';
-import type { Capture } from '@/lib/review';
 import { sentenceWith, shownReading } from '@/lib/text-match';
 import { tagLabel, tagRef } from '@/lib/tags';
 
@@ -21,9 +20,9 @@ import { DuplicateDialog } from './DuplicateDialog';
 import { ManualSheet } from './ManualSheet';
 import { SavedRows } from './SavedRows';
 import { SourceCard } from './SourceCard';
-import { type Draft, POS_KO, toDraft, toSelection, type CloseFn, useConfirmSave } from './model';
+import { type Draft, POS_KO, type OutcomeProps, toDraft, toSelection, useConfirmSave } from './model';
 
-export function Picker({ capture, top, onClose }: { capture: Capture; top: ReactNode; onClose: CloseFn }) {
+export function Picker({ capture, top, onClose, leaving }: OutcomeProps) {
   const c = useColors();
   const hideEasy = useProfile().profile.hide_easy;
   const saveSetting = useSaveSetting();
@@ -56,18 +55,19 @@ export function Picker({ capture, top, onClose }: { capture: Capture; top: React
   return (
     <>
       <Page
-        top={top}
+        top={top(saving)}
+        locked={saving || leaving}
         footer={
           <>
             {(saveError ?? hideError) && <ErrorText>{saveError ?? hideError}</ErrorText>}
             {saved.length > 0 && !selections.length ? (
-              <Button title={t.common.confirm} onPress={() => onClose({ reviewed: true })} />
+              <Button title={t.common.confirm} loading={leaving} onPress={() => onClose({ reviewed: true })} />
             ) : (
               <Button
                 title={selections.length ? t.capture.saveSelected(selections.length) : t.capture.picker.pickPrompt}
                 onPress={() => save(selections)}
                 disabled={!selections.length}
-                loading={saving}
+                loading={saving || leaving}
               />
             )}
           </>
