@@ -15,6 +15,7 @@ import {
 } from "./text.ts";
 import { cleanGrammar, type Grammar, LEVELS, TOPICS } from "./prompts/common.ts";
 import { generateSentences } from "./quiz_items.ts";
+import { must } from "./db.ts";
 import { HttpError } from "./http.ts";
 
 // --- 입력 (앱 → /confirm) ---
@@ -144,17 +145,23 @@ export interface QuizItemDraft {
   uses_context: boolean;
 }
 
-export function buildQuizItems(
-  expression: string,
-  displayForm: string,
-  meaning: string,
-  grammar: Grammar | null | undefined,
-  reading: string | null | undefined,
-  sentence: string | null,
-  truncated = false,
+export interface QuizItemSource {
+  /** 저장한 글자 그대로 (gave up) */
+  expression: string;
+  /** 기본형 (give up) */
+  displayForm: string;
+  meaning: string;
+  grammar?: Grammar | null;
+  reading?: string | null;
+  sentence?: string | null;
+  /** 화면에서 잘린 문장 */
+  truncated?: boolean;
   /** 문장 번역. 퀴즈에서 빈칸 문장 아래에 보인다 */
-  translation: string | null = null,
-): QuizItemDraft[] {
+  translation?: string | null;
+}
+
+export function buildQuizItems(source: QuizItemSource): QuizItemDraft[] {
+  const { expression, displayForm, meaning, grammar, reading, sentence = null, truncated, translation } = source;
   const items: QuizItemDraft[] = [{
     type: "flashcard",
     prompt: {
@@ -226,18 +233,86 @@ export interface ConfirmPayload {
   }[];
 }
 
+type PayloadItem = ConfirmPayload["items"][number];
+type PayloadSense = PayloadItem["senses"][number];
+type CardsBySense = Map<string, CardRow & { id: string }>;
+
 /** 저장할 태그. 이미 있던 표현에는 DB가 user만 더한다 (confirm_with_tags) */
-function tagsOf(sel: Selection, cand: CandidateRow | undefined): ConfirmPayload["items"][number]["tags"] {
+function tagsOf(sel: Selection, cand: CandidateRow | undefined): PayloadItem["tags"] {
   const suggested = cand ? cand.tags : sel.senses.find((s) => s.details?.tags)?.details?.tags;
   const refs = sel.tags ?? suggested;
   return refs?.map((ref) => ({ ref, source: suggested?.includes(ref) ? "ai" : "user" })) ?? null;
+}
+
+interface SavedContext {
+  sentence: string | null;
+  translation: string | null;
+  truncated: boolean;
+}
+
+/** 표현과 같이 저장할 문장. 앱이 문장을 따로 보내지 않으면 후보의 문맥 그대로, 앱이 고친 문장이면 번역은 버린다 */
+function contextOf(sel: Selection, cand: CandidateRow | undefined, candidates: CandidateRow[]): SavedContext {
+  const sentence = sel.context_sentence ?? cand?.context_sentence ?? null;
+  // 직접 입력은 같은 문장에서 나온 후보의 번역을 쓴다
+  const from = (cand ? [cand] : sentence ? candidates : []).find((c) => c.context_sentence === sentence);
+  return {
+    sentence,
+    translation: from?.context_translation ?? null,
+    truncated: from?.context_truncated === true,
+  };
+}
+
+/** 이미 있는 뜻을 또 저장할 때 그 카드에 남길 '다시'. 한 번도 안 본 카드는 잊은 것이 아니라서 문맥만 더하고 플래시카드부터 나오게 둔다 */
+function resaveOf(card: (CardRow & { id: string }) | undefined, now: Date): PayloadSense["resave"] {
+  if (!card || card.state === 0) return null;
+  const r = review(card, Rating.Again, now);
+  return { card_id: card.id, card: r.card as unknown as Record<string, unknown>, log: r.log };
+}
+
+/** 뜻 하나. 뜻 정보는 후보의 것이 먼저, 후보에 없는 뜻이면 define이 채운 것(details) */
+function payloadSense(
+  sel: Selection,
+  s: SelectionSense,
+  cand: CandidateRow | undefined,
+  context: SavedContext,
+  resave: PayloadSense["resave"],
+): PayloadSense {
+  const cs = cand && s.index != null ? cand.senses[s.index] : undefined;
+  const d = s.details;
+  // 후보의 '다른 뜻'(in_context=false)엔 원문 문장을 붙이지 않음. 직접 입력·재저장 뜻은 문맥 뜻으로 봄
+  const inContext = cs?.in_context ?? true;
+  // 뜻 글자를 고쳤으면 후보 뜻의 tip은 버림 — 다른 뜻 설명일 수 있음
+  const meaningEdited = !!cs && cs.meaning !== s.meaning;
+  const grammar = cleanGrammar(cs?.grammar ?? d?.grammar);
+  const reading = cs?.reading ?? d?.reading ?? null;
+  return {
+    matched_sense_id: s.matched_sense_id ?? null,
+    meaning: s.meaning,
+    in_context: inContext,
+    pos: cand?.pos ?? d?.pos ?? null,
+    cefr_level: cs?.cefr ?? d?.cefr ?? null,
+    grammar,
+    reading,
+    tip: meaningEdited ? null : cs?.tip ?? d?.tip ?? null,
+    resave,
+    quiz_items: buildQuizItems({
+      expression: sel.expression,
+      displayForm: formOf(sel),
+      meaning: s.meaning,
+      grammar,
+      reading,
+      sentence: inContext ? context.sentence : null,
+      truncated: context.truncated,
+      translation: inContext ? context.translation : null,
+    }),
+  };
 }
 
 export function buildPayload(
   capture: CaptureInfo,
   selections: Selection[],
   candidates: Map<string, CandidateRow>,
-  cardsBySense: Map<string, CardRow & { id: string }>,
+  cardsBySense: CardsBySense,
   opts: { markReviewed: boolean; discardOthers?: boolean; now?: Date },
 ): ConfirmPayload {
   const now = opts.now ?? new Date();
@@ -248,70 +323,24 @@ export function buildPayload(
     source_app: capture.source_app,
     mark_reviewed: opts.markReviewed,
     discard_others: opts.discardOthers ?? opts.markReviewed,
-    items: selections.map((sel) => {
+    items: selections.map((sel): PayloadItem => {
       const cand = sel.candidate_id ? candidates.get(sel.candidate_id) : undefined;
       if (sel.candidate_id && !cand) throw new HttpError(404, "candidate_not_found");
-      // 앱이 문장을 따로 보내지 않으면 후보의 문맥 그대로 (번역·잘림도). 앱이 고친 문장이면 번역은 버림
-      const sentence = sel.context_sentence ?? cand?.context_sentence ?? null;
-      const sameSentence = !!cand && sentence === cand.context_sentence;
-      // 직접 입력은 같은 문장에서 나온 후보의 번역을 쓴다
-      const from = sameSentence
-        ? cand
-        : cand || !sentence
-        ? undefined
-        : [...candidates.values()].find((c) => c.context_sentence === sentence);
-      const translation = from?.context_translation ?? null;
-      const truncated = from?.context_truncated === true;
-      const displayForm = sel.base_form ?? sel.expression;
+      const context = contextOf(sel, cand, [...candidates.values()]);
       return {
         candidate_id: cand?.id ?? null,
         expression: sel.expression,
         base_form: sel.base_form ?? null,
         kind: cand?.kind ?? null,
-        sentence,
-        translation,
-        is_truncated: truncated,
+        sentence: context.sentence,
+        translation: context.translation,
+        is_truncated: context.truncated,
         edited: sel.edited === true,
         manual: !cand,
         tags: tagsOf(sel, cand),
-        senses: sel.senses.map((s) => {
-          const cs = cand && s.index != null ? cand.senses[s.index] : undefined;
-          const d = s.details ?? null;
-          const card = s.matched_sense_id ? cardsBySense.get(s.matched_sense_id) : undefined;
-          let resave = null;
-          // 한 번도 안 본 카드는 잊은 것이 아니다. 문맥만 더하고 플래시카드부터 나오게 둔다
-          if (card && card.state !== 0) {
-            const r = review(card, Rating.Again, now);
-            resave = { card_id: card.id, card: r.card as unknown as Record<string, unknown>, log: r.log };
-          }
-          // 후보의 '다른 뜻'(in_context=false)엔 원문 문장을 붙이지 않음. 직접 입력·재저장 뜻은 문맥 뜻으로 봄
-          const inContext = cs ? (cs.in_context ?? true) : true;
-          // 뜻 글자를 고쳤으면 후보 뜻의 tip은 버림 — 다른 뜻 설명일 수 있음
-          const meaningEdited = !!cs && cs.meaning !== s.meaning;
-          const grammar = cleanGrammar(cs?.grammar ?? d?.grammar);
-          const reading = cs?.reading ?? d?.reading ?? null;
-          return {
-            matched_sense_id: s.matched_sense_id ?? null,
-            meaning: s.meaning,
-            in_context: inContext,
-            pos: cand?.pos ?? d?.pos ?? null,
-            cefr_level: cs?.cefr ?? d?.cefr ?? null,
-            grammar,
-            reading,
-            tip: meaningEdited ? null : cs?.tip ?? d?.tip ?? null,
-            resave,
-            quiz_items: buildQuizItems(
-              sel.expression,
-              displayForm,
-              s.meaning,
-              grammar,
-              reading,
-              inContext ? sentence : null,
-              truncated,
-              inContext ? translation : null,
-            ),
-          };
-        }),
+        senses: sel.senses.map((s) =>
+          payloadSense(sel, s, cand, context, resaveOf(cardsBySense.get(s.matched_sense_id ?? ""), now))
+        ),
       };
     }),
   };
@@ -420,97 +449,131 @@ export interface ConfirmSummaryItem {
   senses: { sense_id: string; meaning: string; outcome: "new" | "resaved" }[];
 }
 
-export interface ConfirmOptions {
-  markReviewed: boolean;
-  discardOthers?: boolean;
-  onlyCandidateIds?: string[];
-  /** 새 뜻의 첫 AI 문제(c·e)를 만들 LLM — 없으면 만들지 않음 (다음 next_item이 채움) */
-  claude?: CallClaude | null;
-  /** 응답 뒤 계속 돌릴 작업을 넘기는 곳 (EdgeRuntime.waitUntil). 없으면 기다림 */
-  schedule?: (task: Promise<unknown>) => void;
+interface AiOptions {
+  /** 새 뜻의 첫 AI 문제(c·e)를 만들 LLM — 없으면 만들지 않음 (다음 채점 때 채움) */
+  claude: CallClaude | null;
+  /** 응답 뒤 계속 돌릴 작업을 넘기는 곳 (EdgeRuntime.waitUntil) */
+  schedule: (task: Promise<unknown>) => void;
 }
 
-export async function confirmCandidates(
+/** 검토 탭의 [저장]. 고르지 않은 후보는 버리고 검토를 끝낸 것으로 표시한다 */
+export async function confirmReviewed(
   admin: SupabaseClient,
   userId: string,
   captureId: string,
-  selections: Selection[] | "default",
-  opts: ConfirmOptions,
+  selections: Selection[],
+  ai: AiOptions,
 ): Promise<{ items: ConfirmSummaryItem[] }> {
+  const { capture, candidates } = await loadCapture(admin, userId, captureId);
+  // 검토를 끝낸 글의 저장이 또 오면 앞의 저장이 이미 된 것이다 (응답을 못 받고 다시 누름)
+  const isSaved = (s: Selection) => !!s.candidate_id && candidates.get(s.candidate_id)?.state === "saved";
+  const saved = selections.filter(isSaved);
+  if (!capture.reviewed_at && saved.length) throw new HttpError(409, "already_saved");
+  const picked = selections.filter((s) => !isSaved(s));
+  const { items, repeated } = picked.length
+    ? await saveSelections(admin, capture, candidates, picked, { markReviewed: true, discardOthers: true }, ai)
+    : { items: [], repeated: [] };
+  // 이미 저장된 것도 답에 넣는다. 옛 앱은 답에 있는 수로 저장됐는지 본다
+  const already = [...saved, ...repeated].map((s): ConfirmSummaryItem => ({
+    expression_id: "",
+    expression: formOf(s),
+    outcome: "new",
+    senses: [],
+  }));
+  return { items: [...items, ...already] };
+}
+
+/** 분석 뒤 자동 저장. 검토를 기다리는 후보를 원문에서 쓰인 뜻으로 저장하고, 검토는 끝내지 않는다 */
+export async function autoConfirm(
+  admin: SupabaseClient,
+  userId: string,
+  captureId: string,
+  opts: { candidateIds?: string[]; discardOthers: boolean },
+  ai: AiOptions,
+): Promise<void> {
+  const { capture, candidates } = await loadCapture(admin, userId, captureId);
+  const picked = [...candidates.values()]
+    .filter((c) => c.state === "pending" && (!opts.candidateIds || opts.candidateIds.includes(c.id)))
+    .map(defaultSelection);
+  if (!picked.length) return;
+  const save = { markReviewed: false, discardOthers: opts.discardOthers };
+  await saveSelections(admin, capture, candidates, picked, save, ai);
+}
+
+async function loadCapture(
+  admin: SupabaseClient,
+  userId: string,
+  captureId: string,
+): Promise<{ capture: CaptureInfo; candidates: Map<string, CandidateRow> }> {
   const { data: capture, error: e1 } = await admin.from("captures")
     .select("id, user_id, lang, source, source_app, reviewed_at").eq("id", captureId).eq("user_id", userId)
     .maybeSingle();
   if (e1) throw e1;
   if (!capture) throw new HttpError(404, "capture_not_found");
-
-  const { data: cands, error: e2 } = await admin.from("candidates")
-    .select(
-      "id, expression, base_form, kind, pos, context_sentence, context_translation, context_truncated, senses, tags, state",
-    )
-    .eq("capture_id", captureId).eq("user_id", userId).order("position");
-  if (e2) throw e2;
-  const candidates = new Map((cands as CandidateRow[]).map((c) => [c.id, c]));
-  // 검토를 끝낸 글의 저장이 또 오면 앞의 저장이 이미 된 것이다 (응답을 못 받고 다시 누름)
-  const done: Selection[] = [];
-  if (selections !== "default") {
-    const isSaved = (s: Selection) => !!s.candidate_id && candidates.get(s.candidate_id)?.state === "saved";
-    if (!capture.reviewed_at && selections.some(isSaved)) throw new HttpError(409, "already_saved");
-    done.push(...selections.filter(isSaved));
-    selections = selections.filter((s) => !isSaved(s));
-  }
-  const already = (list: Selection[]): ConfirmSummaryItem[] =>
-    list.map((s) => ({ expression_id: "", expression: formOf(s), outcome: "new", senses: [] }));
-
-  const picked = selections === "default"
-    ? (cands as CandidateRow[])
-      .filter((c) => c.state === "pending" && (!opts.onlyCandidateIds || opts.onlyCandidateIds.includes(c.id)))
-      .map(defaultSelection)
-    : selections;
-  if (!picked.length) return { items: already(done) };
-
-  const { data: matches, error: eOwned } = await admin.rpc("find_owned_senses", {
-    p_user_id: userId,
-    p_lang: capture.lang,
-    p_items: picked.map((s) => ({ text: formOf(s), readings: readingsOf(s, candidates) })),
-  });
-  if (eOwned) throw eOwned;
-  let sels = matchOwnedSenses(picked, matches as OwnedMatch[], candidates);
-
-  const typed = sels.filter((s) => !s.candidate_id).flatMap((s) => s.senses.map((x) => x.matched_sense_id))
-    .filter(Boolean) as string[];
-  if (typed.length) {
-    const { data: here, error: eHere } = await admin.from("contexts").select("sense_id")
-      .eq("user_id", userId).eq("capture_id", captureId).in("sense_id", typed);
-    if (eHere) throw eHere;
-    const { rest, repeated } = splitRepeats(sels, new Set(here.map((c) => c.sense_id as string)));
-    sels = rest;
-    done.push(...repeated);
-  }
-
-  const matched = sels.flatMap((s) => s.senses.map((x) => x.matched_sense_id).filter(Boolean)) as string[];
-  const cardsBySense = new Map<string, CardRow & { id: string }>();
-  if (matched.length) {
-    const { data: cards, error: e3 } = await admin.from("cards")
+  const rows = must(
+    await admin.from("candidates")
       .select(
-        "id, sense_id, due, stability, difficulty, elapsed_days, scheduled_days, learning_steps, reps, lapses, state, last_review",
+        "id, expression, base_form, kind, pos, context_sentence, context_translation, context_truncated, senses, tags, state",
       )
-      .eq("user_id", userId).in("sense_id", matched);
-    if (e3) throw e3;
-    // deno-lint-ignore no-explicit-any
-    for (const c of cards as any[]) cardsBySense.set(c.sense_id, c);
-  }
+      .eq("capture_id", captureId).eq("user_id", userId).order("position"),
+  ) as CandidateRow[];
+  return { capture: capture as CaptureInfo, candidates: new Map(rows.map((c) => [c.id, c])) };
+}
 
-  const payload = buildPayload(capture as CaptureInfo, sels, candidates, cardsBySense, opts);
-  const { data, error } = await admin.rpc("confirm_with_tags", { p_user_id: userId, p_payload: payload });
-  if (error) throw error;
-  const result = data as { items: ConfirmSummaryItem[] };
+const matchedIds = (sels: Selection[]) =>
+  sels.flatMap((s) => s.senses.map((x) => x.matched_sense_id)).filter(Boolean) as string[];
+
+/** 이미 있는 뜻과 맞춰 보고 한 번에 저장한다. repeated는 이 캡처에서 이미 저장해서 뺀 것 (splitRepeats) */
+async function saveSelections(
+  admin: SupabaseClient,
+  capture: CaptureInfo,
+  candidates: Map<string, CandidateRow>,
+  picked: Selection[],
+  opts: { markReviewed: boolean; discardOthers: boolean },
+  ai: AiOptions,
+): Promise<{ items: ConfirmSummaryItem[]; repeated: Selection[] }> {
+  const userId = capture.user_id;
+  const matches = must(
+    await admin.rpc("find_owned_senses", {
+      p_user_id: userId,
+      p_lang: capture.lang,
+      p_items: picked.map((s) => ({ text: formOf(s), readings: readingsOf(s, candidates) })),
+    }),
+  ) as OwnedMatch[];
+  const { rest, repeated } = await dropRepeats(admin, capture, matchOwnedSenses(picked, matches, candidates));
+
+  const cards = await loadCards(admin, userId, matchedIds(rest));
+  const result = must(
+    await admin.rpc("confirm_with_tags", {
+      p_user_id: userId,
+      p_payload: buildPayload(capture, rest, candidates, cards, opts),
+    }),
+  ) as { items: ConfirmSummaryItem[] };
 
   // 새 뜻의 첫 AI 문제(c·e) — 저장 응답을 기다리게 하지 않음
   const newSenseIds = result.items.flatMap((it) => it.senses.filter((x) => x.outcome === "new").map((x) => x.sense_id));
-  if (opts.claude && newSenseIds.length) {
-    const task = generateSentences(admin, userId, newSenseIds, opts.claude);
-    if (opts.schedule) opts.schedule(task);
-    else await task.catch((e) => console.error(JSON.stringify({ fn: "quiz_items", error: String(e) })));
-  }
-  return { items: [...result.items, ...already(done)] };
+  if (ai.claude && newSenseIds.length) ai.schedule(generateSentences(admin, userId, newSenseIds, ai.claude));
+  return { items: result.items, repeated };
+}
+
+async function dropRepeats(admin: SupabaseClient, capture: CaptureInfo, sels: Selection[]) {
+  const typed = matchedIds(sels.filter((s) => !s.candidate_id));
+  if (!typed.length) return { rest: sels, repeated: [] };
+  const here = must(
+    await admin.from("contexts").select("sense_id")
+      .eq("user_id", capture.user_id).eq("capture_id", capture.id).in("sense_id", typed),
+  ) as { sense_id: string }[];
+  return splitRepeats(sels, new Set(here.map((c) => c.sense_id)));
+}
+
+async function loadCards(admin: SupabaseClient, userId: string, senseIds: string[]): Promise<CardsBySense> {
+  if (!senseIds.length) return new Map();
+  const cards = must(
+    await admin.from("cards")
+      .select(
+        "id, sense_id, due, stability, difficulty, elapsed_days, scheduled_days, learning_steps, reps, lapses, state, last_review",
+      )
+      .eq("user_id", userId).in("sense_id", senseIds),
+  ) as (CardRow & { id: string; sense_id: string })[];
+  return new Map(cards.map((c) => [c.sense_id, c]));
 }

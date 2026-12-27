@@ -7,11 +7,8 @@ import type { SupabaseClient } from "@supabase/supabase-js";
 import { type CallClaude, WAITING_MS } from "./anthropic.ts";
 import { type CardRow, type Grade, Rating, review } from "./fsrs.ts";
 import { hasHan, looseKey, straightQuotes } from "./text.ts";
-import { generateSentences } from "./quiz_items.ts";
 import * as gradeP from "./prompts/grade_v1.ts";
-import * as nextP from "./prompts/next_item_v2.ts";
 import { HttpError } from "./http.ts";
-import { loadLearner } from "./learner.ts";
 
 export type QuizType = "flashcard" | "cloze_saved" | "cloze_ai" | "compose_saved" | "compose_ai";
 
@@ -105,121 +102,144 @@ export function ruleMatch(
 const needsHan = (model: string | undefined, lang?: string) => lang === "zh" && !!model && hasHan(model);
 
 export async function judge(ctx: GradeContext, req: GradeRequest, claude: CallClaude | null): Promise<Verdict> {
-  const { item } = ctx;
-  if (item.type === "flashcard") {
-    const r = req.self_rating;
-    if (r == null || r < 1 || r > 4) throw new HttpError(400, "self_rating_required");
-    return {
-      is_correct: null,
-      rating: RATINGS[r - 1],
-      judged_by: "self",
-      correct_answer: null,
-      spelling_note: null,
-      feedback: null,
-    };
-  }
-
+  if (ctx.item.type === "flashcard") return judgeFlashcard(req);
   const answer = req.answer_text ?? "";
-  // 힌트를 보고 쓴 작문은 표현을 떠올린 것이 아니라서 조금 일찍 다시 낸다
-  const good = req.hint_used && item.type.startsWith("compose") ? Rating.Hard : Rating.Good;
-  const ask = async (input: gradeP.GradeInput, schema: Record<string, unknown>, maxTokens: number) => {
-    const res = await claude!({
-      system: gradeP.buildSystem(input),
-      content: [{ type: "text", text: gradeP.buildUserText(input) }],
-      schema,
-      effort: "low",
-      maxTokens,
-      timeoutMs: WAITING_MS,
-      log: { fn: "grade", userId: ctx.userId ?? null, promptVersion: gradeP.PROMPT_VERSION },
-    });
-    // deno-lint-ignore no-explicit-any
-    return res.json as any;
-  };
-  const verdict = (ok: boolean, by: Verdict["judged_by"], extra: Partial<Verdict> = {}): Verdict => ({
-    is_correct: ok,
-    rating: ok ? good : Rating.Again,
-    judged_by: by,
-    correct_answer: item.model_answer ?? item.accepted_answers[0] ?? null,
+  if (!answer) return wrong(ctx.item); // '모르겠어요'
+  if (ctx.item.type === "cloze_saved" || ctx.item.type === "cloze_ai") return await judgeCloze(ctx, answer, claude);
+  return await judgeCompose(ctx, answer, req.hint_used, claude);
+}
+
+const modelAnswer = (item: QuizItemRow) => item.model_answer ?? item.accepted_answers[0] ?? null;
+
+const wrong = (item: QuizItemRow): Verdict => ({
+  is_correct: false,
+  rating: Rating.Again,
+  judged_by: "rule",
+  correct_answer: modelAnswer(item),
+  spelling_note: null,
+  feedback: null,
+});
+
+function judgeFlashcard(req: GradeRequest): Verdict {
+  const r = req.self_rating;
+  if (r == null || r < 1 || r > 4) throw new HttpError(400, "self_rating_required");
+  return {
+    is_correct: null,
+    rating: RATINGS[r - 1],
+    judged_by: "self",
+    correct_answer: null,
     spelling_note: null,
     feedback: null,
-    ...extra,
-  });
+  };
+}
 
-  if (!answer) return verdict(false, "rule"); // '모르겠어요'
-
-  if (item.type === "cloze_saved" || item.type === "cloze_ai") {
-    // zh: 병음으로 쓴 답은 LLM에 묻지 않고 오답 + 한자 정답
-    if (needsHan(item.model_answer ?? item.accepted_answers[0], ctx.lang) && !hasHan(answer)) {
-      return verdict(false, "rule", { feedback: { text: "한자로 입력해 주세요." } });
-    }
-    const m = ruleMatch(answer, item.accepted_answers, ctx.lang, item.model_answer);
-    if (m.ok) {
-      // 읽기(가나·병음)로 맞혔으면 원래 표기(漢字)를 같이 보여줌: "食べる (たべる)"
-      const model = item.model_answer ?? item.accepted_answers[0] ?? m.match;
-      const byReading = !!ctx.reading && m.match === ctx.reading && model !== m.match;
-      return verdict(true, "rule", {
-        correct_answer: byReading ? model : m.match,
-        spelling_note: byReading ? `${model} (${ctx.reading})` : m.exact ? null : m.match,
-      });
-    }
-    if (!claude) return verdict(false, "rule");
-    try {
-      const j = await ask(
-        {
-          kind: "cloze",
-          targetLang: ctx.lang,
-          expression: ctx.expression,
-          meaning: ctx.meaning,
-          prompt: String(item.prompt.sentence ?? ""),
-          modelAnswer: item.model_answer,
-          accepted: item.accepted_answers,
-          answer,
-        },
-        gradeP.CLOZE_SCHEMA,
-        2000,
-      );
-      return verdict(j?.correct === true, "llm", {
-        // AI가 정답을 비워 보내면 모범 답안을 보인다
-        ...(typeof j?.correct_answer === "string" && j.correct_answer && { correct_answer: j.correct_answer }),
-        feedback: j?.feedback ? { text: String(j.feedback) } : null,
-      });
-    } catch {
-      return verdict(false, "rule");
-    }
+/** 규칙으로 맞으면 그대로, 아니면 AI에 묻는다. AI가 없거나 실패하면 오답 */
+async function judgeCloze(ctx: GradeContext, answer: string, claude: CallClaude | null): Promise<Verdict> {
+  const { item } = ctx;
+  const no = wrong(item);
+  // zh: 병음으로 쓴 답은 LLM에 묻지 않고 오답 + 한자 정답
+  if (needsHan(modelAnswer(item), ctx.lang) && !hasHan(answer)) {
+    return { ...no, feedback: { text: "한자로 입력해 주세요." } };
   }
+  const m = ruleMatch(answer, item.accepted_answers, ctx.lang, item.model_answer);
+  if (m.ok) {
+    // 읽기(가나·병음)로 맞혔으면 원래 표기(漢字)를 같이 보여줌: "食べる (たべる)"
+    const model = modelAnswer(item) ?? m.match;
+    const byReading = !!ctx.reading && m.match === ctx.reading && model !== m.match;
+    return {
+      ...no,
+      is_correct: true,
+      rating: Rating.Good,
+      correct_answer: byReading ? model : m.match,
+      spelling_note: byReading ? `${model} (${ctx.reading})` : m.exact ? null : m.match,
+    };
+  }
+  if (!claude) return no;
+  try {
+    const j = await askJudge(ctx, claude, {
+      kind: "cloze",
+      prompt: String(item.prompt.sentence ?? ""),
+      accepted: item.accepted_answers,
+      answer,
+    });
+    const ok = j?.correct === true;
+    return {
+      ...no,
+      is_correct: ok,
+      rating: ok ? Rating.Good : Rating.Again,
+      judged_by: "llm",
+      // AI가 정답을 비워 보내면 모범 답안을 보인다
+      ...(typeof j?.correct_answer === "string" && j.correct_answer && { correct_answer: j.correct_answer }),
+      feedback: j?.feedback ? { text: String(j.feedback) } : null,
+    };
+  } catch {
+    return no;
+  }
+}
 
-  // 작문 — LLM이 없거나 실패하면 맞았는지 알 수 없다. 글자로 짐작하지 않고 조금 일찍 다시 낸다
-  const ungraded = verdict(false, "rule", {
+/** AI가 없거나 실패하면 맞았는지 알 수 없다. 글자로 짐작하지 않고 조금 일찍 다시 낸다 */
+async function judgeCompose(
+  ctx: GradeContext,
+  answer: string,
+  hintUsed: boolean,
+  claude: CallClaude | null,
+): Promise<Verdict> {
+  const { item } = ctx;
+  const ungraded: Verdict = {
+    ...wrong(item),
     is_correct: null,
     rating: Rating.Hard,
     feedback: { text: UNGRADED_TEXT },
-  });
+  };
   if (!claude) return ungraded;
   try {
-    const j = await ask(
-      {
-        kind: "compose",
-        targetLang: ctx.lang,
-        expression: ctx.expression,
-        meaning: ctx.meaning,
-        prompt: String(item.prompt.instruction ?? ""),
-        modelAnswer: item.model_answer,
-        accepted: [],
-        answer,
-      },
-      gradeP.COMPOSE_SCHEMA,
-      3000,
-    );
-    return verdict(j?.correct === true, "llm", {
+    const j = await askJudge(ctx, claude, {
+      kind: "compose",
+      prompt: String(item.prompt.instruction ?? ""),
+      accepted: [],
+      answer,
+    });
+    const ok = j?.correct === true;
+    return {
+      is_correct: ok,
+      // 힌트를 보고 쓴 작문은 표현을 떠올린 것이 아니라서 조금 일찍 다시 낸다
+      rating: !ok ? Rating.Again : hintUsed ? Rating.Hard : Rating.Good,
+      judged_by: "llm",
       correct_answer: item.model_answer,
+      spelling_note: null,
       feedback: {
         text: String(j?.feedback ?? ""),
         corrected: typeof j?.corrected === "string" ? j.corrected : undefined,
       },
-    });
+    };
   } catch {
     return ungraded;
   }
+}
+
+async function askJudge(
+  ctx: GradeContext,
+  claude: CallClaude,
+  question: Pick<gradeP.GradeInput, "kind" | "prompt" | "accepted" | "answer">,
+) {
+  const input: gradeP.GradeInput = {
+    ...question,
+    targetLang: ctx.lang,
+    expression: ctx.expression,
+    meaning: ctx.meaning,
+    modelAnswer: ctx.item.model_answer,
+  };
+  const res = await claude({
+    system: gradeP.buildSystem(input),
+    content: [{ type: "text", text: gradeP.buildUserText(input) }],
+    schema: input.kind === "cloze" ? gradeP.CLOZE_SCHEMA : gradeP.COMPOSE_SCHEMA,
+    effort: "low",
+    maxTokens: input.kind === "cloze" ? 2000 : 3000,
+    timeoutMs: WAITING_MS,
+    log: { fn: "grade", userId: ctx.userId ?? null, promptVersion: gradeP.PROMPT_VERSION },
+  });
+  // deno-lint-ignore no-explicit-any
+  return res.json as any;
 }
 
 // --- DB ---
@@ -322,63 +342,4 @@ export async function applyVerdict(
   // 채점하는 사이 같은 요청이 먼저 기록됐으면 그 결과로
   const first = req.request_id && data !== logId ? await findGraded(admin, userId, req) : null;
   return first ? { result: first, repeated: true } : { result, repeated: false };
-}
-
-/**
- * 문제를 하나 풀면 백그라운드로: 새 문장이 5개가 안 되는 뜻은 채우고, 쓸 AI 작문이 없으면 하나 만든다.
- * 전에 만들다 실패했어도 다음에 어떤 문제든 풀 때 다시 만든다. 문장을 채울 때 첫 작문도 같이 만들어서 차례로 한다
- */
-export async function refillItems(
-  admin: SupabaseClient,
-  userId: string,
-  ctx: GradeContext,
-  claude: CallClaude,
-): Promise<void> {
-  try {
-    await generateSentences(admin, userId, [ctx.item.sense_id], claude);
-  } finally {
-    await generateNextCompose(admin, userId, ctx, claude);
-  }
-}
-
-async function generateNextCompose(
-  admin: SupabaseClient,
-  userId: string,
-  ctx: GradeContext,
-  claude: CallClaude,
-): Promise<void> {
-  const { data: items, error: e0 } = await admin.from("quiz_items").select("prompt, status")
-    .eq("sense_id", ctx.item.sense_id).eq("type", "compose_ai").order("created_at", { ascending: false });
-  if (e0) throw e0;
-  if ((items ?? []).some((q) => q.status === "ready")) return;
-
-  const { level } = await loadLearner(admin, userId, ctx.lang);
-  const input: nextP.NextItemInput = {
-    targetLang: ctx.lang,
-    level,
-    expression: ctx.expression,
-    meaning: ctx.meaning,
-    // deno-lint-ignore no-explicit-any
-    previous: (items ?? []).slice(0, 5).map((p: any) => String(p.prompt?.instruction ?? "")).filter(Boolean),
-  };
-  const res = await claude({
-    system: nextP.buildSystem(input),
-    content: [{ type: "text", text: nextP.buildUserText(input) }],
-    schema: nextP.SCHEMA,
-    effort: "low",
-    maxTokens: 2000,
-    log: { fn: "next_item", userId, promptVersion: nextP.PROMPT_VERSION },
-  });
-  // deno-lint-ignore no-explicit-any
-  const j = res.json as any;
-  if (!j?.prompt || !j?.model_answer) return;
-  const { error } = await admin.from("quiz_items").insert({
-    sense_id: ctx.item.sense_id,
-    user_id: userId,
-    type: "compose_ai",
-    prompt: { instruction: j.prompt, hint: `${ctx.expression} — ${ctx.meaning}` },
-    accepted_answers: [],
-    model_answer: j.model_answer,
-  });
-  if (error) throw error;
 }

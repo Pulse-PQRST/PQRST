@@ -8,9 +8,8 @@ import { startAnalysis } from "../_shared/analyze.ts";
 import { IMAGE_MAX_BYTES, IMAGE_TYPES } from "../capture/handler.ts";
 import { UUID_RE } from "../_shared/db.ts";
 import { json } from "../_shared/http.ts";
+import { retryRefusal } from "./retry.ts";
 import { userEndpoint } from "../_shared/user_endpoint.ts";
-
-const STUCK_MS = 2 * 60 * 1000;
 
 export default userEndpoint("analyze", async (req, { admin, userId }) => {
   let captureId: unknown;
@@ -36,9 +35,6 @@ export default userEndpoint("analyze", async (req, { admin, userId }) => {
   if (error) return json(500, { error: "internal" });
   if (!cap) return json(404, { error: "capture_not_found" });
 
-  // 멈춤 = 마지막 분석 시작(analysis_started_at)에서 2분 넘게 analyzing
-  const startedAt = new Date(cap.analysis_started_at ?? cap.created_at).getTime();
-  const stuck = cap.status === "analyzing" && Date.now() - startedAt > STUCK_MS;
   const patch: Record<string, unknown> = {
     status: "analyzing",
     error: null,
@@ -47,12 +43,9 @@ export default userEndpoint("analyze", async (req, { admin, userId }) => {
     analysis_started_at: new Date().toISOString(),
   };
   let oldImage: string | null = null;
-  // 지웠거나 검토를 끝낸 글은 다시 분석하지 않는다
-  if (cap.reviewed_at || cap.dismissed_at) return json(409, { error: "already_reviewed" });
+  const refused = retryRefusal(cap, { newImage: !!image });
+  if (refused) return json(409, refused);
   if (image) {
-    // 재인식: 스크린샷이고, 분석 중이 아님(멈춘 것은 됨)
-    if (!cap.image_path) return json(409, { error: "not_an_image_capture" });
-    if (cap.status === "analyzing" && !stuck) return json(409, { error: "not_retryable", status: cap.status });
     // 이미 저장한 표현이 있으면(자동 저장·중복 재저장) 다시 분석하면 같은 뜻이 또 재저장(Again)돼서 막음
     const { count: savedCount, error: e2 } = await admin.from("candidates").select("id", {
       count: "exact",
@@ -69,8 +62,6 @@ export default userEndpoint("analyze", async (req, { admin, userId }) => {
     if (up.error) return json(500, { error: "upload_failed" });
     patch.image_path = path;
     oldImage = cap.image_path;
-  } else if (cap.status !== "failed" && !stuck) {
-    return json(409, { error: "not_retryable", status: cap.status });
   }
 
   // 같은 캡처를 두 번 동시에 다시 분석하지 않게 — 읽은 상태 그대로일 때만 바꿈

@@ -9,6 +9,8 @@ import type { SupabaseClient } from "@supabase/supabase-js";
 import type { CallClaude } from "./anthropic.ts";
 import { blankFurigana, type FuriganaPart } from "./furigana.ts";
 import { acceptedWithReading, hasHan } from "./text.ts";
+import { must } from "./db.ts";
+import * as nextP from "./prompts/next_item_v2.ts";
 import * as qi from "./prompts/quiz_items_v7.ts";
 import { loadLearner } from "./learner.ts";
 
@@ -66,6 +68,17 @@ export function autoTags(senses: SenseForItems[], out: qi.QuizItemsOut[]): { exp
   return [...byExpression].map(([expression_id, keys]) => ({ expression_id, keys }));
 }
 
+const composeRow = (
+  s: { sense_id: string; expression: string; meaning: string },
+  made: { prompt: string; model_answer: string },
+): AiItemRow => ({
+  sense_id: s.sense_id,
+  type: "compose_ai",
+  prompt: { instruction: made.prompt, hint: `${s.expression} — ${s.meaning}` },
+  accepted_answers: [],
+  model_answer: made.model_answer,
+});
+
 /** LLM 출력 → quiz_items 행 */
 export function buildAiRows(senses: SenseForItems[], out: qi.QuizItemsOut[]): AiItemRow[] {
   const rows: AiItemRow[] = [];
@@ -93,13 +106,7 @@ export function buildAiRows(senses: SenseForItems[], out: qi.QuizItemsOut[]): Ai
       });
     });
     if (o.compose && s.needCompose) {
-      rows.push({
-        sense_id: s.sense_id,
-        type: "compose_ai",
-        prompt: { instruction: o.compose.prompt, hint: `${s.expression} — ${s.meaning}` },
-        accepted_answers: [],
-        model_answer: o.compose.model_answer,
-      });
+      rows.push(composeRow(s, o.compose));
     }
   }
   return rows;
@@ -134,6 +141,14 @@ async function stillNeeded(
   });
 }
 
+type Prompt = Record<string, unknown>;
+
+/** 읽어 온 뜻과, 새 문장을 만든 뒤 고칠 문제 */
+interface SenseWork extends SenseForItems {
+  flashcard: { id: string; prompt: Prompt } | null;
+  savedClozes: { id: string; prompt: Prompt }[];
+}
+
 /** 뜻마다 새 문장이 5개가 되게 채운다. 이미 5개면 아무것도 안 함 */
 export async function generateSentences(
   admin: SupabaseClient,
@@ -142,134 +157,225 @@ export async function generateSentences(
   claude: CallClaude,
 ): Promise<void> {
   if (!senseIds.length) return;
-  const { data, error } = await admin.from("senses")
-    .select(
-      "id, meaning, reading, expressions(id, text, base_form, lang, auto_tagged_at), contexts(sentence, saved_at), quiz_items(id, type, status, prompt, model_answer)",
-    )
-    .eq("user_id", userId).in("id", senseIds);
-  if (error) throw error;
-  // deno-lint-ignore no-explicit-any
-  const rows = (data ?? []) as any[];
-  if (!rows.length) return;
-  const lang: string = rows[0].expressions?.lang;
-
-  const flashcards = new Map<string, { id: string; prompt: Record<string, unknown> }>();
-  const savedClozes = new Map<string, { id: string; prompt: Record<string, unknown> }[]>();
-  const senses: SenseForItems[] = [];
-  for (const r of rows) {
-    if (r.expressions?.lang !== lang) continue;
-    // deno-lint-ignore no-explicit-any
-    const items = (r.quiz_items ?? []) as any[];
-    const clozes = items.filter((q) => q.type === "cloze_ai");
-    const need = SENTENCES_PER_SENSE - clozes.filter((q) => q.status === "ready").length;
-    if (need <= 0) continue;
-    const fc = items.find((q) => q.type === "flashcard");
-    if (fc) flashcards.set(r.id, fc);
-    const saves = items.filter((q) => q.type === "cloze_saved");
-    savedClozes.set(r.id, saves);
-    const saved = lang === "ja" ? savedSentence(r.contexts) : null;
-    senses.push({
-      sense_id: r.id,
-      expression_id: r.expressions.id,
-      expression: r.expressions.base_form ?? r.expressions.text,
-      meaning: r.meaning,
-      reading: r.reading ?? null,
-      previous: [
-        // deno-lint-ignore no-explicit-any
-        ...new Set<string>((r.contexts ?? []).map((c: any) => c.sentence).filter(Boolean)),
-        ...clozes.map((q) => qi.filled({ sentence: String(q.prompt?.sentence ?? ""), answer: q.model_answer ?? "" })),
-      ].slice(0, 12),
-      saved: saved && hasHan(saved) ? saved : null,
-      savedTranslation: saves.map((q) => q.prompt?.translation).find((x) => typeof x === "string" && x.trim()) ?? null,
-      made: clozes.length,
-      need,
-      needCompose: !items.some((q) => q.type === "compose_ai" && q.status !== "retired"),
-      needTags: !r.expressions.auto_tagged_at,
-    });
-  }
+  const { lang, senses } = await loadSenses(admin, userId, senseIds);
   if (!senses.length) return;
+  const learner = { ...(await loadLearner(admin, userId, lang)), userId, lang };
 
-  const learner = await loadLearner(admin, userId, lang);
+  const fill = async (part: SenseWork[]) => {
+    const made = await requestItems(claude, learner, part);
+    const out = await stillNeeded(admin, part, made.items);
+    await saveNewItems(admin, userId, part, out);
+    await patchExistingPrompts(admin, part, out, made.readings);
+  };
+  const parts: SenseWork[][] = [];
+  for (let i = 0; i < senses.length; i += CHUNK) parts.push(senses.slice(i, i + CHUNK));
+  // 하나가 실패해도 나머지는 끝까지 넣는다
+  const failed = (await Promise.allSettled(parts.map(fill))).find((r) => r.status === "rejected");
+  if (failed) throw failed.reason;
+}
 
-  const update = async (id: string, prompt: Record<string, unknown>) => {
-    const { error } = await admin.from("quiz_items").update({ prompt }).eq("id", id);
+/** 새 문장이 모자란 뜻. 한 번에 한 언어만 만들어서 첫 뜻과 언어가 다른 것은 뺀다 */
+async function loadSenses(
+  admin: SupabaseClient,
+  userId: string,
+  senseIds: string[],
+): Promise<{ lang: string; senses: SenseWork[] }> {
+  const rows = (must(
+    await admin.from("senses")
+      .select(
+        "id, meaning, reading, expressions(id, text, base_form, lang, auto_tagged_at), contexts(sentence, saved_at), quiz_items(id, type, status, prompt, model_answer)",
+      )
+      .eq("user_id", userId).in("id", senseIds),
+    // deno-lint-ignore no-explicit-any
+  ) ?? []) as any[];
+  const lang: string = rows[0]?.expressions?.lang;
+  const senses = rows.filter((r) => r.expressions?.lang === lang).map((r) => toWork(r, lang)).filter((s) => s.need > 0);
+  return { lang, senses };
+}
+
+// deno-lint-ignore no-explicit-any
+function toWork(r: any, lang: string): SenseWork {
+  // deno-lint-ignore no-explicit-any
+  const items = (r.quiz_items ?? []) as any[];
+  const clozes = items.filter((q) => q.type === "cloze_ai");
+  const savedClozes = items.filter((q) => q.type === "cloze_saved");
+  const saved = lang === "ja" ? savedSentence(r.contexts) : null;
+  return {
+    sense_id: r.id,
+    expression_id: r.expressions.id,
+    expression: r.expressions.base_form ?? r.expressions.text,
+    meaning: r.meaning,
+    reading: r.reading ?? null,
+    previous: [
+      // deno-lint-ignore no-explicit-any
+      ...new Set<string>((r.contexts ?? []).map((c: any) => c.sentence).filter(Boolean)),
+      ...clozes.map((q) => qi.filled({ sentence: String(q.prompt?.sentence ?? ""), answer: q.model_answer ?? "" })),
+    ].slice(0, 12),
+    saved: saved && hasHan(saved) ? saved : null,
+    savedTranslation: savedClozes.map((q) => q.prompt?.translation).find((x) => typeof x === "string" && x.trim()) ??
+      null,
+    made: clozes.length,
+    need: SENTENCES_PER_SENSE - clozes.filter((q) => q.status === "ready").length,
+    needCompose: !items.some((q) => q.type === "compose_ai" && q.status !== "retired"),
+    needTags: !r.expressions.auto_tagged_at,
+    flashcard: items.find((q) => q.type === "flashcard") ?? null,
+    savedClozes,
+  };
+}
+
+interface Learner {
+  userId: string;
+  lang: string;
+  level: string;
+  nativeLang: string;
+}
+
+/** 새 문장·작문·태그(items)와 저장한 문장의 요미가나(readings, 문장 → 요미가나)를 한 번에 받는다 */
+async function requestItems(claude: CallClaude, learner: Learner, part: SenseForItems[]) {
+  // 한 문장에서 표현을 여러 개 저장하면 문장은 한 번만 보낸다
+  const saved = [...new Set(part.map((s) => s.saved).filter((s) => s !== null))];
+  const input: qi.QuizItemsInput = {
+    targetLang: learner.lang,
+    nativeLang: learner.nativeLang,
+    level: learner.level,
+    compose: part.some((s) => s.needCompose),
+    tags: part.some((s) => s.needTags),
+    senses: part.map((s, k) => ({
+      key: `s${k}`,
+      expression: s.expression,
+      meaning: s.meaning,
+      reading: s.reading,
+      count: s.need,
+      previous: s.previous,
+      savedTranslation: s.savedTranslation,
+    })),
+    saved,
+  };
+  const res = await claude({
+    system: qi.buildSystem(input),
+    content: [{ type: "text", text: qi.buildUserText(input) }],
+    schema: qi.buildSchema(input),
+    effort: "low",
+    // 요미가나 몫: 새 문장은 뜻마다, 저장한 문장은 길이만큼
+    maxTokens: 1500 + (learner.lang === "ja" ? 2500 : 1500) * part.length +
+      saved.reduce((n, s) => n + 200 + 10 * s.length, 0),
+    log: { fn: "next_item", userId: learner.userId, promptVersion: qi.PROMPT_VERSION },
+  });
+  return { items: qi.cleanOutput(res.json, input.senses), readings: qi.cleanSaved(res.json, saved) };
+}
+
+async function saveNewItems(
+  admin: SupabaseClient,
+  userId: string,
+  part: SenseForItems[],
+  out: qi.QuizItemsOut[],
+): Promise<void> {
+  const items = buildAiRows(part, out);
+  if (items.length) must(await admin.from("quiz_items").insert(items.map((r) => ({ ...r, user_id: userId }))));
+  const tags = autoTags(part, out);
+  if (!tags.length) return;
+  const { error } = await admin.rpc("apply_auto_tags", { p_user_id: userId, p_items: tags });
+  if (error) console.error(JSON.stringify({ fn: "auto_tags", error: error.message }));
+}
+
+/** 저장할 때 이미 만든 문제(플래시카드, 저장한 문장의 빈칸)에 예문·요미가나·번역 속 정답 자리를 붙인다 */
+async function patchExistingPrompts(
+  admin: SupabaseClient,
+  part: SenseWork[],
+  out: qi.QuizItemsOut[],
+  readings: Map<string, FuriganaPart[]>,
+): Promise<void> {
+  const update = async (item: { id: string; prompt: Prompt }, add: Prompt) => {
+    if (!Object.keys(add).length) return;
+    const { error } = await admin.from("quiz_items").update({ prompt: { ...item.prompt, ...add } }).eq("id", item.id);
     if (error) console.error(JSON.stringify({ fn: "quiz_items", error: error.message }));
   };
+  for (const [k, s] of part.entries()) {
+    const made = out.find((o) => o.key === `s${k}`);
+    const reading = s.saved ? readings.get(s.saved) : undefined;
+    if (s.flashcard) await update(s.flashcard, flashcardExample(s.flashcard.prompt, made?.clozes[0], reading));
+    for (const q of s.savedClozes) {
+      // 다른 문장으로 만든 문제면 blankFurigana가 null
+      const furigana = blankFurigana(reading, String(q.prompt?.sentence ?? ""));
+      // 번역이 다른 저장 문제에는 자리가 맞지 않는다
+      const marks = q.prompt?.translation === s.savedTranslation ? made?.savedMarks : null;
+      await update(q, { ...(furigana ? { furigana } : {}), ...(marks ? { translation_marks: marks } : {}) });
+    }
+  }
+}
 
-  const run = async (part: SenseForItems[]) => {
-    // 한 문장에서 표현을 여러 개 저장하면 문장은 한 번만 보낸다
-    const saved = [...new Set(part.map((s) => s.saved).filter((s) => s !== null))];
-    const input: qi.QuizItemsInput = {
-      targetLang: lang,
-      nativeLang: learner.nativeLang,
-      level: learner.level,
-      compose: part.some((s) => s.needCompose),
-      tags: part.some((s) => s.needTags),
-      senses: part.map((s, k) => ({
-        key: `s${k}`,
-        expression: s.expression,
-        meaning: s.meaning,
-        reading: s.reading,
-        count: s.need,
-        previous: s.previous,
-        savedTranslation: s.savedTranslation,
-      })),
-      saved,
-    };
-    const res = await claude({
-      system: qi.buildSystem(input),
-      content: [{ type: "text", text: qi.buildUserText(input) }],
-      schema: qi.buildSchema(input),
-      effort: "low",
-      // 요미가나 몫: 새 문장은 뜻마다, 저장한 문장은 길이만큼
-      maxTokens: 1500 + (lang === "ja" ? 2500 : 1500) * part.length +
-        saved.reduce((n, s) => n + 200 + 10 * s.length, 0),
-      log: { fn: "next_item", userId, promptVersion: qi.PROMPT_VERSION },
-    });
-    const out = await stillNeeded(admin, part, qi.cleanOutput(res.json, input.senses));
-    const items = buildAiRows(part, out);
-    if (items.length) {
-      const { error: e2 } = await admin.from("quiz_items").insert(items.map((r) => ({ ...r, user_id: userId })));
-      if (e2) throw e2;
-    }
-    const tags = autoTags(part, out);
-    if (tags.length) {
-      const { error: e3 } = await admin.rpc("apply_auto_tags", { p_user_id: userId, p_items: tags });
-      if (e3) console.error(JSON.stringify({ fn: "auto_tags", error: e3.message }));
-    }
-    const readings = qi.cleanSaved(res.json, saved);
-    for (const [k, s] of part.entries()) {
-      // 플래시카드 앞면 예문 = 첫 새 문장 (저장한 문장이 없을 때만 앱이 쓴다)
-      const fc = flashcards.get(s.sense_id);
-      const made = out.find((o) => o.key === `s${k}`);
-      const first = made?.clozes[0];
-      const reading: FuriganaPart[] | undefined = s.saved ? readings.get(s.saved) : undefined;
-      const add: Record<string, unknown> = {};
-      if (fc && first && !fc.prompt?.example) {
-        add.example = qi.filled(first);
-        add.example_translation = first.translation;
-        if (first.furigana) add.furigana = first.furigana;
-      }
-      // 저장한 문장이 있으면 앱은 그 문장을 보여 주므로 그쪽 것으로
-      if (reading) add.furigana = reading;
-      if (fc && Object.keys(add).length) await update(fc.id, { ...fc.prompt, ...add });
-      // 저장한 문장의 빈칸 문제. 다른 문장으로 만든 문제면 blankFurigana가 null
-      for (const q of savedClozes.get(s.sense_id) ?? []) {
-        const furigana = blankFurigana(reading, String(q.prompt?.sentence ?? ""));
-        // 번역이 다른 저장 문제에는 자리가 맞지 않는다
-        const marks = q.prompt?.translation === s.savedTranslation ? made?.savedMarks : null;
-        if (!furigana && !marks) continue;
-        await update(q.id, {
-          ...q.prompt,
-          ...(furigana ? { furigana } : {}),
-          ...(marks ? { translation_marks: marks } : {}),
-        });
-      }
-    }
+/** 플래시카드 앞면 예문 = 첫 새 문장 (저장한 문장이 없을 때만 앱이 쓴다) */
+function flashcardExample(
+  prompt: Prompt | null,
+  first: qi.QuizItemsOut["clozes"][number] | undefined,
+  reading: FuriganaPart[] | undefined,
+): Prompt {
+  const add: Prompt = {};
+  if (first && !prompt?.example) {
+    add.example = qi.filled(first);
+    add.example_translation = first.translation;
+    if (first.furigana) add.furigana = first.furigana;
+  }
+  // 저장한 문장이 있으면 앱은 그 문장을 보여 주므로 그쪽 것으로
+  if (reading) add.furigana = reading;
+  return add;
+}
+
+/** 방금 푼 문제의 뜻 (채점 뒤 채울 때) */
+export interface PlayedSense {
+  sense_id: string;
+  expression: string;
+  meaning: string;
+  lang: string;
+}
+
+/**
+ * 문제를 하나 풀면 백그라운드로: 새 문장이 5개가 안 되는 뜻은 채우고, 쓸 AI 작문이 없으면 하나 만든다.
+ * 전에 만들다 실패했어도 다음에 어떤 문제든 풀 때 다시 만든다. 문장을 채울 때 첫 작문도 같이 만들어서 차례로 한다
+ */
+export async function refillItems(
+  admin: SupabaseClient,
+  userId: string,
+  sense: PlayedSense,
+  claude: CallClaude,
+): Promise<void> {
+  try {
+    await generateSentences(admin, userId, [sense.sense_id], claude);
+  } finally {
+    await generateNextCompose(admin, userId, sense, claude);
+  }
+}
+
+async function generateNextCompose(
+  admin: SupabaseClient,
+  userId: string,
+  sense: PlayedSense,
+  claude: CallClaude,
+): Promise<void> {
+  const items = (must(
+    await admin.from("quiz_items").select("prompt, status")
+      .eq("sense_id", sense.sense_id).eq("type", "compose_ai").order("created_at", { ascending: false }),
+  ) ?? []) as { prompt: Prompt | null; status: string }[];
+  if (items.some((q) => q.status === "ready")) return;
+
+  const { level } = await loadLearner(admin, userId, sense.lang);
+  const input: nextP.NextItemInput = {
+    targetLang: sense.lang,
+    level,
+    expression: sense.expression,
+    meaning: sense.meaning,
+    previous: items.slice(0, 5).map((q) => String(q.prompt?.instruction ?? "")).filter(Boolean),
   };
-
-  const parts: SenseForItems[][] = [];
-  for (let i = 0; i < senses.length; i += CHUNK) parts.push(senses.slice(i, i + CHUNK));
-  const failed = (await Promise.allSettled(parts.map(run))).find((r) => r.status === "rejected");
-  if (failed) throw (failed as PromiseRejectedResult).reason;
+  const res = await claude({
+    system: nextP.buildSystem(input),
+    content: [{ type: "text", text: nextP.buildUserText(input) }],
+    schema: nextP.SCHEMA,
+    effort: "low",
+    maxTokens: 2000,
+    log: { fn: "next_item", userId, promptVersion: nextP.PROMPT_VERSION },
+  });
+  const made = res.json as { prompt?: string; model_answer?: string } | null;
+  if (!made?.prompt || !made.model_answer) return;
+  const row = composeRow(sense, { prompt: made.prompt, model_answer: made.model_answer });
+  must(await admin.from("quiz_items").insert({ ...row, user_id: userId }));
 }

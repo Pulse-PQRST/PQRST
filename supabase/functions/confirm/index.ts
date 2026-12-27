@@ -4,7 +4,7 @@
 //   응답 200 { items: [{ expression_id, expression, outcome: new|new_sense|resaved, senses }] }
 //   선택하지 않은 후보는 버려지고 capture.reviewed_at이 찍힌다. 새 뜻의 첫 AI 문제는 응답 뒤 백그라운드.
 import { background } from "../_shared/background.ts";
-import { confirmCandidates, parseSelections } from "../_shared/confirm.ts";
+import { confirmReviewed, parseSelections } from "../_shared/confirm.ts";
 import { meteredClaude } from "../_shared/llm.ts";
 import { UUID_RE } from "../_shared/db.ts";
 import { json } from "../_shared/http.ts";
@@ -16,8 +16,7 @@ export default userEndpoint("confirm", async (req, { admin, userId }) => {
   if (typeof captureId !== "string" || !UUID_RE.test(captureId)) return json(400, { error: "invalid_capture_id" });
   const selections = parseSelections(body);
   const claude = Deno.env.get("ANTHROPIC_API_KEY") ? meteredClaude(admin) : null;
-  const result = await confirmCandidates(admin, userId, captureId, selections, {
-    markReviewed: true,
+  const result = await confirmReviewed(admin, userId, captureId, selections, {
     claude,
     schedule: (task) => background(task, "quiz_items"),
   });

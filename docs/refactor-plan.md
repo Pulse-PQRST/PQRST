@@ -39,9 +39,9 @@
 
 - [x] 함수마다 복사된 오류 처리와 로그인 확인, 난이도 조회
 
-## PR 20. 서버 핵심 함수
+## PR 20. 서버 핵심 함수 — `refactor/server-core`
 
-- [ ] 문제 만들기(`generateSentences`), 저장(`confirmCandidates`, `buildPayload`), 채점(`judge`)을 역할별로
+- [x] 문제 만들기(`generateSentences`), 저장(`confirmCandidates`, `buildPayload`), 채점(`judge`)을 역할별로
 
 ## PR 21. DB
 
