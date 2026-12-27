@@ -73,7 +73,15 @@ export default function EditExpression() {
     load();
   });
 
-  const edit = (senseId: string, e: SenseEdit) => setEdits((all) => ({ ...all, [senseId]: { ...all[senseId], ...e } }));
+  // 저장하지 못한 까닭은 무엇이든 고치면 지운다. 문제가 된 뜻을 지운 뒤에도 남아 있지 않게
+  const edit = (senseId: string, e: SenseEdit) => {
+    setError(null);
+    setEdits((all) => ({ ...all, [senseId]: { ...all[senseId], ...e } }));
+  };
+  const changeDeleted = (next: (d: string[]) => string[]) => {
+    setError(null);
+    setDeleted(next);
+  };
   const kept = data ? data.senses.filter((s) => !deleted.includes(s.id)) : [];
   const changed = kept.flatMap((s) => {
     const patch = sensePatch(s, edits[s.id]);
@@ -196,7 +204,7 @@ export default function EditExpression() {
               <T v="sub" style={{ flex: 1, textDecorationLine: 'line-through' }}>
                 {t.expression.edit.senseTitle(i + 1, s.meaning)}
               </T>
-              <Pressable onPress={() => setDeleted((d) => d.filter((x) => x !== s.id))} hitSlop={8} accessibilityRole="button">
+              <Pressable onPress={() => changeDeleted((d) => d.filter((x) => x !== s.id))} hitSlop={8} accessibilityRole="button">
                 <T v="meta" style={{ color: c.text, textDecorationLine: 'underline' }}>
                   {t.common.undo}
                 </T>
@@ -236,7 +244,7 @@ export default function EditExpression() {
                   />
                 </Field>
                 <Pressable
-                  onPress={() => setDeleted((d) => [...d, s.id])}
+                  onPress={() => changeDeleted((d) => [...d, s.id])}
                   disabled={lastOne}
                   accessibilityRole="button"
                   accessibilityState={{ disabled: lastOne }}
@@ -263,6 +271,7 @@ export default function EditExpression() {
             name="close"
             label={t.expression.edit.removeNewSense(n.meaning)}
             onPress={() => {
+              setError(null);
               removeDraftSense(id, n.key);
               setAdded(getDraftSenses(id));
             }}

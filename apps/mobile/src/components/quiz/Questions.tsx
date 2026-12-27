@@ -243,7 +243,8 @@ function Cloze({ item, sessionId, top, onNext, onLock }: QProps) {
         value={answer}
         onChangeText={setAnswer}
         editable={!result && !checking}
-        placeholder={t.quiz.cloze.placeholder}
+        // '모르겠어요'로 낸 답은 결과 화면과 같은 말로
+        placeholder={result ? t.quiz.result.unknown : t.quiz.cloze.placeholder}
         autoCapitalize="none"
         autoCorrect={false}
         autoFocus

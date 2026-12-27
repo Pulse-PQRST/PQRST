@@ -121,7 +121,10 @@ function PickerBody({ selected, onSave }: { selected: Tag[]; onSave: (tags: Tag[
       </ScrollView>
       <Input
         value={name}
-        onChangeText={setName}
+        onChangeText={(v) => {
+          setName(v);
+          setError(null); // 앞에 적은 이름에 대한 오류
+        }}
         placeholder={t.tags.newName}
         maxLength={TAG_NAME_MAX}
         editable={!busy}
@@ -198,7 +201,10 @@ function ManagerBody() {
       )}
       <Input
         value={name}
-        onChangeText={setName}
+        onChangeText={(v) => {
+          setName(v);
+          setError(null); // 앞에 적은 이름에 대한 오류
+        }}
         placeholder={editing ? t.tags.name : t.tags.newName}
         maxLength={TAG_NAME_MAX}
         editable={!busy}

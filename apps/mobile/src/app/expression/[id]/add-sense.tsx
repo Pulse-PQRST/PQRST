@@ -56,7 +56,17 @@ export default function AddSense() {
     >
       {error && <ErrorText>{error}</ErrorText>}
       <Field label={t.expression.meaning}>
-        <Input value={meaning} onChangeText={setMeaning} placeholder={t.expression.addSense.meaningPlaceholder} autoFocus nextRef={exampleRef} maxLength={200} />
+        <Input
+          value={meaning}
+          onChangeText={(v) => {
+            setMeaning(v);
+            setError(null); // 앞에 적은 뜻에 대한 오류
+          }}
+          placeholder={t.expression.addSense.meaningPlaceholder}
+          autoFocus
+          nextRef={exampleRef}
+          maxLength={200}
+        />
       </Field>
       <Field label={t.expression.addSense.exampleLabel}>
         <Input
