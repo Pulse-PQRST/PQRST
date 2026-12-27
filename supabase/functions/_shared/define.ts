@@ -1,5 +1,5 @@
 // 직접 입력 → 뜻 하나 (low). 결과는 /confirm의 senses[].details로 그대로 돌아온다 (SenseDetails)
-import type { CallClaude } from "./anthropic.ts";
+import { type CallClaude, WAITING_MS } from "./anthropic.ts";
 import { cleanGrammar, LEVELS, type SenseDetails } from "./confirm.ts";
 import { cleanTags } from "./prompts/common.ts";
 import * as p from "./prompts/define_v3.ts";
@@ -55,6 +55,7 @@ export async function define(
     schema: p.SCHEMA,
     effort: "low",
     maxTokens: 2000,
+    timeoutMs: WAITING_MS,
     log: { fn: "define", userId: ctx.userId, promptVersion: p.PROMPT_VERSION },
   });
   // deno-lint-ignore no-explicit-any

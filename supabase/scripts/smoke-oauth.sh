@@ -32,8 +32,10 @@ curl -sS -o "$OUT" -X POST "$API/auth/v1/signup" -H "apikey: $KEY" "${JSON[@]}" 
 APP=$(jq -r '.access_token // empty' "$OUT"); UID_=$(jq -r '.user.id // empty' "$OUT")
 [[ -n "$APP" ]] || { echo "FAIL: $(cat "$OUT")"; exit 1; }
 call "$APP" PATCH "/rest/v1/profiles?id=eq.$UID_" "${JSON[@]}" -d '{"target_lang":"es","level":"B1"}'; expect 204 "앱 토큰: 프로필 수정"
-FILE="captures/$UID_/smoke.png"
-call "$APP" POST "/storage/v1/object/$FILE" -H 'content-type: image/png' --data-binary 'smoke'; expect 200 "앱 토큰: 사진 올리기"
+call "$APP" POST "/storage/v1/object/captures/$UID_/direct.png" -H 'content-type: image/png' --data-binary 'smoke'; expect '400|403' "저장소에 바로 올리기는 막힘"
+printf smoke >"$OUT.png"
+call "$APP" POST /functions/v1/capture -F source=in_app_image -F "image=@$OUT.png;type=image/png"; rm -f "$OUT.png"; expect 202 "앱 토큰: 사진 보내기"
+FILE="captures/$UID_/$(jq -r .capture_id "$OUT").png"
 
 step "OAuth 로그인 (클라이언트 등록 → 허용 → 토큰)"
 VERIFIER=$(openssl rand -hex 32)
@@ -79,6 +81,8 @@ call "$OAUTH" POST /functions/v1/delete-account "${JSON[@]}" -d '{}'; expect 403
 call "$OAUTH" PUT /auth/v1/user "${JSON[@]}" -d '{"password":"changed-by-oauth"}'; expect '401|403' "비밀번호 바꾸기"
 
 step "앱에서 연결 끊기 → 만료 전 토큰도 바로 막힘"
+call "$APP" POST /rest/v1/rpc/connected_app_uris "${JSON[@]}" -d '{}'; expect 200 "연결된 앱의 주소"
+[[ "$(jq -r '.[0].redirect_uris' "$OUT")" == *"$REDIRECT"* ]] || { echo "FAIL: $(cat "$OUT")"; exit 1; }
 call "$APP" GET /auth/v1/user/oauth/grants; expect 200 "연결 목록"
 [[ "$(jq -r '.[0].client.name' "$OUT")" == smoke && "$(jq -r '.[0].granted_at' "$OUT")" == 20* ]] || { echo "FAIL: $(cat "$OUT")"; exit 1; }
 call "$APP" DELETE "/auth/v1/user/oauth/grants?client_id=$CLIENT"; expect '200|204' "연결 끊기"
@@ -88,7 +92,7 @@ call "$OAUTH" POST /rest/v1/rpc/review_due "${JSON[@]}" -d '{}'; expect 403 "끊
 
 step "앱 토큰은 그대로"
 call "$APP" GET "/rest/v1/captures?select=id"; expect 200 "표 읽기"
-[[ "$(jq length "$OUT")" == 1 ]] || { echo "FAIL: MCP로 저장한 캡처가 1개여야 함: $(cat "$OUT")"; exit 1; }
+[[ "$(jq length "$OUT")" == 2 ]] || { echo "FAIL: 앱과 MCP로 저장한 캡처가 2개여야 함: $(cat "$OUT")"; exit 1; }
 call "$APP" GET "/storage/v1/object/authenticated/$FILE"; expect 200 "사진 보기"
 call "$APP" POST /functions/v1/delete-account "${JSON[@]}" -d '{}'; expect 200 "계정 삭제 (뒷정리)"
 printf '\nOK\n'

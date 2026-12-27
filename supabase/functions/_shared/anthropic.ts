@@ -20,12 +20,17 @@ export interface LlmLogMeta {
   promptVersion?: string | null;
 }
 
+/** 사용자가 화면을 보며 기다리는 호출(채점, 뜻 찾기) */
+export const WAITING_MS = 20_000;
+
 export interface ClaudeRequest {
   system: string;
   content: ContentBlock[];
   schema: Record<string, unknown>;
   effort: Effort;
   maxTokens: number;
+  /** 기다릴 시간. 화면 앞에서 기다리는 호출은 짧게 (WAITING_MS). 없으면 100초 */
+  timeoutMs?: number;
   log?: LlmLogMeta;
 }
 
@@ -63,7 +68,7 @@ export function claudeFromEnv(fetchImpl: typeof fetch = fetch): CallClaude {
 
 export async function callClaude(
   req: ClaudeRequest,
-  opts: { key: string; model: string; fetchImpl?: typeof fetch; timeoutMs?: number },
+  opts: { key: string; model: string; fetchImpl?: typeof fetch },
 ): Promise<ClaudeResult> {
   const doFetch = opts.fetchImpl ?? fetch;
   const body = JSON.stringify({
@@ -74,7 +79,7 @@ export async function callClaude(
     output_config: { effort: req.effort, format: { type: "json_schema", schema: req.schema } },
   });
 
-  // 네트워크 오류·429·5xx만 한 번 더 시도
+  // 네트워크 오류·429·5xx만 한 번 더 시도. 시간 초과는 다시 해도 또 그만큼 기다리므로 그만둔다
   let lastError: unknown = null;
   for (let attempt = 0; attempt < 2; attempt++) {
     let res: Response;
@@ -87,9 +92,10 @@ export async function callClaude(
           "content-type": "application/json",
         },
         body,
-        signal: AbortSignal.timeout(opts.timeoutMs ?? 100_000),
+        signal: AbortSignal.timeout(req.timeoutMs ?? 100_000),
       });
     } catch (e) {
+      if ((e as Error)?.name === "TimeoutError") throw new LlmError("timeout", String(e));
       lastError = new LlmError("network", String(e));
       continue;
     }

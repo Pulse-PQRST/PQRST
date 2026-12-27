@@ -335,7 +335,7 @@ export default function Settings() {
             <ListItem
               key={a.id}
               title={a.name}
-              sub={t.settings.apps.connectedAt(shortDate(a.connectedAt))}
+              sub={[t.settings.apps.connectedAt(shortDate(a.connectedAt)), a.from && t.settings.apps.unverified(a.from)].filter(Boolean).join('\n')}
               divider={i < apps.length - 1}
               right={
                 <Button title={t.settings.apps.disconnect} kind="ghost" loading={disconnecting === a.id} onPress={() => disconnect(a)} />

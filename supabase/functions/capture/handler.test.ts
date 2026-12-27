@@ -1,6 +1,6 @@
 // deno test supabase/functions/capture/
 import { deepStrictEqual as assertEquals } from "node:assert";
-import { type Auth, type CaptureDeps, type CaptureRow, handleCapture } from "./handler.ts";
+import { type Auth, type CaptureDeps, type CaptureRow, DailyLimitError, handleCapture } from "./handler.ts";
 import { sha256Hex } from "../_shared/crypto.ts";
 
 const USER = "aaaaaaaa-0000-4000-8000-000000000001";
@@ -16,6 +16,7 @@ function fakeDeps(opts: { lang?: string | null | undefined; tokenRevoked?: boole
     touched: [] as string[],
     analyzed: [] as string[],
     failInsert: false,
+    limit: "" as "" | "before" | "race",
   };
   let n = 0;
   const lang = "lang" in opts ? opts.lang : "es";
@@ -25,10 +26,12 @@ function fakeDeps(opts: { lang?: string | null | undefined; tokenRevoked?: boole
     },
     getTargetLang: async () => lang,
     findCapture: async (id) => state.captures.get(id) ?? null,
+    limitReached: async () => state.limit === "before",
     uploadImage: async (path, bytes) => void state.uploads.set(path, bytes.byteLength),
     removeImage: async (path) => void state.removed.push(path),
     insertCapture: async (row) => {
       if (state.failInsert) throw new Error("db down");
+      if (state.limit === "race") throw new DailyLimitError();
       state.captures.set(row.id, { ...row, status: "analyzing" });
     },
     logEvent: async (userId, name, props) => void state.events.push({ userId, name, props }),
@@ -227,4 +230,21 @@ Deno.test("a resend that loses the race keeps the first photo", async () => {
   const r = await call(imageReq({ source: "in_app_image", client_capture_id: cid }, file), user, deps);
   assertEquals(r.status, 202);
   assertEquals(state.removed, []);
+});
+
+Deno.test("daily limit → 429, no photo left behind; a repeated request still gets its row", async () => {
+  const { deps, state } = fakeDeps();
+  const photo = () => imageReq({ source: "in_app_image" }, new File(["x"], "a.png", { type: "image/png" }));
+  const id = "cccccccc-0000-4000-8000-000000000003";
+  const text = () => jsonReq({ source: "in_app_text", text: "hola", client_capture_id: id });
+  assertEquals((await call(text(), user, deps)).status, 202);
+
+  state.limit = "before";
+  assertEquals(await call(photo(), user, deps), { status: 429, body: { error: "daily_limit" } });
+  assertEquals(state.uploads.size, 0);
+  assertEquals((await call(text(), user, deps)).status, 202, "already sent");
+
+  state.limit = "race";
+  assertEquals((await call(photo(), user, deps)).status, 429);
+  assertEquals(state.removed.length, 1);
 });

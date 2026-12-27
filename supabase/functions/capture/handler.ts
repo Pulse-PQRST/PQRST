@@ -11,7 +11,7 @@
 //   - 이미지: multipart/form-data  source, image(File), source_app?, client_capture_id?
 //   client_capture_id(uuid)를 주면 재시도해도 행이 하나만 생긴다 (공유 확장 네트워크 재시도용).
 //
-// 응답: 202 { capture_id, status }  ·  오류: { error: <code> }
+// 응답: 202 { capture_id, status }  ·  오류: { error: <code> } (하루 상한을 넘으면 429 daily_limit)
 
 import { sha256Hex } from "../_shared/crypto.ts";
 
@@ -49,8 +49,11 @@ export interface CaptureDeps {
   /** undefined = profiles 행 없음, null = 온보딩 전 */
   getTargetLang(userId: string): Promise<string | null | undefined>;
   findCapture(id: string): Promise<{ user_id: string; status: string } | null>;
+  /** 오늘 보낼 수 있는 만큼 다 보냈는지 (사진은 따로 더 적다) */
+  limitReached(userId: string, image: boolean): Promise<boolean>;
   uploadImage(path: string, bytes: Uint8Array, contentType: string): Promise<void>;
   removeImage(path: string): Promise<void>;
+  /** 동시에 온 요청으로 하루 상한을 넘으면 DailyLimitError */
   insertCapture(row: CaptureRow): Promise<void>;
   logEvent(userId: string, name: string, props: Record<string, unknown>): Promise<void>;
   touchToken(tokenId: string): Promise<void>;
@@ -58,6 +61,8 @@ export interface CaptureDeps {
   background(task: Promise<unknown>): void;
   newId(): string;
 }
+
+export class DailyLimitError extends Error {}
 
 class HttpError extends Error {
   constructor(readonly status: number, readonly code: string) {
@@ -105,6 +110,8 @@ export async function handleCapture(req: Request, auth: Auth, deps: CaptureDeps)
     if (lang === undefined) throw new HttpError(404, "profile_not_found");
     if (!lang) throw new HttpError(409, "onboarding_required");
 
+    if (await deps.limitReached(userId, !!input.image)) throw new HttpError(429, "daily_limit");
+
     // 5. 이미지는 먼저 올리고, 행 생성이 실패하면 지운다
     let imagePath: string | null = null;
     if (input.image) {
@@ -129,6 +136,7 @@ export async function handleCapture(req: Request, auth: Auth, deps: CaptureDeps)
         return json(202, { capture_id: id, status: made.status, duplicate_request: true });
       }
       if (imagePath) await deps.removeImage(imagePath).catch(() => {});
+      if (e instanceof DailyLimitError) throw new HttpError(429, "daily_limit");
       throw e;
     }
 
