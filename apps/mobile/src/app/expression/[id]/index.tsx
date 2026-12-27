@@ -13,6 +13,7 @@ import { AddRow, Button, Card, Chip, ErrorText, Loading, Page, T, TopBar, useCol
 import { t } from '@/i18n';
 import { type DetailContext, deleteExpression, type ExpressionDetail, fetchExpression, posLabel, savedCount, sourceLabel } from '@/lib/library';
 import { dueLabel, shortDate } from '@/lib/dates';
+import { formIn, shownReading } from '@/lib/text-match';
 import { errorMessage } from '@/lib/errors';
 import { grammarExtras } from '@/lib/grammar';
 import { setExpressionTags, tagLabel } from '@/lib/tags';
@@ -77,6 +78,7 @@ export default function ExpressionScreen() {
   const extras = first ? grammarExtras(first.grammar) : [];
   // 읽기(ja·zh)는 뜻마다 다를 수 있음 — 같으면 표현 옆에 한 번, 다르면 뜻마다
   const readings = [...new Set(data.senses.map((s) => s.reading).filter((r): r is string => !!r))];
+  const reading = readings.length === 1 ? shownReading(readings[0], data.base_form ?? data.text) : null;
   const dues = data.senses.map((s) => s.due).filter((d): d is string => !!d).sort();
 
   const remove = async () => {
@@ -100,7 +102,7 @@ export default function ExpressionScreen() {
         <Card tone="strong" style={{ gap: 12 }}>
           <View style={{ gap: 4 }}>
             <T style={[styles.word, { color: c.text }]}>{data.base_form ?? data.text}</T>
-            {readings.length === 1 && <T v="sub">{readings[0]}</T>}
+            {reading && <T v="sub">{reading}</T>}
             {(pos || extras.length > 0) && <T v="sub">{[pos, ...extras].filter(Boolean).join(' · ')}</T>}
           </View>
           <View style={styles.tags}>
@@ -183,7 +185,7 @@ function SenseBlock({
             >
               <View style={styles.sentenceRow}>
                 <T v="sub" style={{ color: c.text, flexShrink: 1 }} numberOfLines={full ? undefined : 1}>
-                  {x.sentence ? <Marked sentence={x.sentence} expressions={[expression]} /> : t.common.noContext}
+                  {x.sentence ? <Marked sentence={x.sentence} expressions={[formIn(x.sentence, x.quiz_items) ?? expression]} /> : t.common.noContext}
                 </T>
                 {/* 문장이 길어 '…'로 줄어도 화살표는 남게 따로 둔다 */}
                 {!full && <T v="sub">›</T>}

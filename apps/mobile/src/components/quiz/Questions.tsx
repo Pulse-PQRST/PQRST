@@ -15,6 +15,7 @@ import { rubyUnits, type RubyUnit, sizedSentence, targetRanges } from '@/lib/clo
 import { composeSituation } from '@/lib/compose';
 import { errorMessage } from '@/lib/errors';
 import { flashcardSentence, flashcardWord, useFurigana } from '@/lib/furigana';
+import { shownReading } from '@/lib/text-match';
 import { withArticle } from '@/lib/grammar';
 import { markedParts } from '@/lib/marks';
 import { clozeTranslation, composeTranslation, grade, type GradeResult } from '@/lib/quiz';
@@ -36,7 +37,7 @@ function Flashcard({ item, reps, sessionId, top, onNext, onLock }: QProps) {
   const started = useStartTime();
   const requestId = useRequestId();
   const front = item.prompt.front ?? withArticle(item.expression, item.grammar ?? (item.article ? { article: item.article } : null));
-  const reading = item.prompt.reading ?? item.reading ?? null;
+  const reading = shownReading(item.prompt.reading ?? item.reading, front);
   const frontSentence = flashcardSentence(item);
   const furigana = useFurigana(item);
   // 예문 속 문제 단어: 앞면에서는 읽기를 가리고(읽기도 떠올려야 함), 뒷면에서는 모두 보여 준다

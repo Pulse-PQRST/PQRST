@@ -150,6 +150,8 @@ function ManagerBody() {
 
   if (!tags) return error ? <ErrorText>{error}</ErrorText> : <LoadingBlock />;
   const mine = tags.filter((x) => !x.key);
+  const canSave = !!name.trim() && name.trim() !== editing?.name;
+  const save = () => run(() => saveTag(name, editing?.id));
   return (
     <>
       <T v="caption">{mine.length ? t.tags.manageHint : t.tags.manageEmpty}</T>
@@ -172,6 +174,8 @@ function ManagerBody() {
         accessibilityLabel={editing ? t.tags.name : t.tags.newName}
         maxLength={TAG_NAME_MAX}
         editable={!busy}
+        returnKeyType="done"
+        onSubmitEditing={() => canSave && save()}
       />
       {error && <ErrorText>{error}</ErrorText>}
       <View style={styles.buttons}>
@@ -180,8 +184,8 @@ function ManagerBody() {
           title={editing ? t.common.save : t.common.add}
           style={{ flex: 1 }}
           loading={busy}
-          disabled={!name.trim() || name.trim() === editing?.name}
-          onPress={() => run(() => saveTag(name, editing?.id))}
+          disabled={!canSave}
+          onPress={save}
         />
       </View>
     </>

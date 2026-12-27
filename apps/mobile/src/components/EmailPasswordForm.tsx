@@ -126,6 +126,7 @@ export function EmailPasswordForm({
         onChangeText={(v) => {
           setEmail(v);
           onEmail?.(v);
+          setError(null); // 전에 적은 ID에 대한 오류라 고치면 지운다
         }}
         onBlur={() => setIdTouched(true)}
         placeholder={t.settings.email.id}

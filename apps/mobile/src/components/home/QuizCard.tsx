@@ -36,6 +36,7 @@ export function QuizCard({
         <MainButton card={card} onStart={onStart} onRetry={onRetry} />
         <Button
           title={reviewCount ? t.home.quiz.reviewWithCount(reviewCount) : t.home.quiz.review}
+          label={reviewCount ? t.home.quiz.reviewCountLabel(reviewCount) : undefined}
           kind="secondary"
           onPress={() => router.push('/review')}
         />

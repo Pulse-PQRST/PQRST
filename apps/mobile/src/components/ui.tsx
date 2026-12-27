@@ -398,6 +398,7 @@ export function Button({
   loading,
   settle,
   style,
+  label,
 }: {
   title: string;
   onPress: () => void;
@@ -408,6 +409,8 @@ export function Button({
   /** 다른 버튼이 있던 자리에 나타나는 버튼. 나온 직후의 누름을 무시한다 */
   settle?: boolean;
   style?: ViewStyle;
+  /** 화면 읽기가 읽을 이름. 제목에 ● 같은 기호가 있을 때만 */
+  label?: string;
 }) {
   const c = useColors();
   const settled = useSettled();
@@ -417,6 +420,7 @@ export function Button({
   return (
     <Pressable
       accessibilityRole="button"
+      accessibilityLabel={label}
       accessibilityState={{ disabled: !!disabled }}
       disabled={disabled || loading}
       onPress={() => (!settle || settled()) && onPress()}
@@ -569,11 +573,14 @@ export function Card({
   style,
   tone = 'outline',
   onPress,
+  selected,
 }: {
   children: ReactNode;
   style?: ViewStyle;
   tone?: 'outline' | 'fill' | 'strong';
   onPress?: () => void;
+  /** 여럿 중 하나를 고르는 카드 — 화면 읽기가 고른 것을 알게 */
+  selected?: boolean;
 }) {
   const c = useColors();
   const look: ViewStyle =
@@ -585,6 +592,7 @@ export function Card({
       <Pressable
         onPress={onPress}
         accessibilityRole="button"
+        accessibilityState={selected === undefined ? undefined : { selected }}
         // 눌림은 투명도 대신 바탕색으로 — 카드가 항상 불투명해야 Swipeable 뒤의 '삭제' 버튼이 비치지 않음.
         //   style의 backgroundColor보다 뒤에 둬서 눌림 색이 이김
         style={({ pressed }) => [

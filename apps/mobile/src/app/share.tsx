@@ -136,7 +136,7 @@ export default function ShareScreen() {
     return true;
   });
 
-  const top = <TopBar title="PQRST" left={{ label: t.common.cancel, onPress: cancel }} />;
+  const top = <TopBar title="PQRST" left={{ label: phase.kind === 'sent' ? t.common.close : t.common.cancel, onPress: cancel }} />;
 
   if (phase.kind === 'sending' || phase.kind === 'sent')
     return (

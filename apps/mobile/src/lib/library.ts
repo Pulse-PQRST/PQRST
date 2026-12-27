@@ -7,7 +7,7 @@ import { genderLabel, type Grammar } from './grammar';
 import { SenseExistsError } from './sense-save';
 import { supabase } from './supabase';
 import type { Tag } from './tags';
-import { fold } from './text-match';
+import { type ContextCloze, fold } from './text-match';
 
 interface CardRow {
   due: string;
@@ -191,6 +191,8 @@ export interface DetailContext {
   source: string;
   source_app: string | null;
   saved_at: string;
+  /** 예문에 나온 꼴을 찾을 때 (text-match.ts formIn) */
+  quiz_items: ContextCloze[];
 }
 export interface DetailSense {
   id: string;
@@ -220,7 +222,7 @@ export interface ExpressionDetail {
 export const DETAIL_COLUMNS =
   'id, text, base_form, kind, lang, created_at, ' +
   'senses(id, meaning, grammar, reading, tip, pos, cefr_level, created_by, created_at, deleted_at, cards(due, reps, review_logs(rating, judged_by, quiz_sessions!inner(mode))), ' +
-  'contexts(id, sense_id, capture_id, sentence, translation, is_truncated, source, source_app, saved_at)), expression_tags(tags(id, key, name))';
+  'contexts(id, sense_id, capture_id, sentence, translation, is_truncated, source, source_app, saved_at, quiz_items(model_answer, blank:prompt->>sentence))), expression_tags(tags(id, key, name))';
 
 export async function fetchExpression(id: string): Promise<ExpressionDetail | null> {
   const { data, error } = await supabase

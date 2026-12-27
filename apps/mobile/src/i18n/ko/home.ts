@@ -33,6 +33,8 @@ export const home = {
     review: '검토할 표현',
     /** 검토할 표현이 있을 때 — ●는 배지 */
     reviewWithCount: (n: number) => `검토할 표현 ${n} ●`,
+    /** 화면 읽기용 — 기호를 뺀 이름 */
+    reviewCountLabel: (n: number) => `검토할 표현 ${n}개`,
   },
 
   /** 학습 시작 전 검토 안내 (설정 '학습 전 검토 안내') */

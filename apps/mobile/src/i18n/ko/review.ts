@@ -21,7 +21,7 @@ export const review = {
   },
 
   /** 원문이 없고 이미지만 있을 때 원문 줄 */
-  screenshotOne: '스크린샷 1장',
+  screenshotOne: '사진 1장',
   /** 고를 후보 수 */
   candidates: (n: number) => `후보 ${n}개`,
   /** 이미 저장된 항목 — 'take off 외 2개 저장됨' */
