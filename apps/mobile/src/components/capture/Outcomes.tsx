@@ -16,7 +16,7 @@ import { DuplicateDialog } from './DuplicateDialog';
 import { ManualSheet } from './ManualSheet';
 import { SavedRows } from './SavedRows';
 import { SourceCard } from './SourceCard';
-import { type Draft, type OutcomeProps, toSelection, useConfirmSave, useDirty } from './model';
+import { type Draft, type OutcomeProps, draftLine, toSelection, useConfirmSave, useDirty } from './model';
 
 /** 중복으로 다시 저장된 후보. 안내창에서 지난 문맥을 보려고 기존 표현의 id까지 찾는다 */
 async function fetchResaved(saved: Candidate[]): Promise<ConfirmItem[]> {
@@ -161,7 +161,7 @@ export function Failed({ capture, top, stuck, onClose, leaving, onDirty }: Outco
           <View key={d.key} style={styles.candidate}>
             <View style={{ flex: 1, gap: 2 }}>
               <T v="item">{d.baseForm ?? d.expression}</T>
-              <T v="caption">{d.senses[0].meaning}</T>
+              <T v="caption">{draftLine(d, d.senses[0])}</T>
             </View>
             <IconButton
               name="close"

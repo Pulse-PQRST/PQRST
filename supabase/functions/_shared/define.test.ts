@@ -76,6 +76,16 @@ Deno.test("define: zh keeps reading; empty meaning → 422 no_meaning", async ()
   );
 });
 
+Deno.test("define: a stray Chinese character is taken out of a Korean meaning", async () => {
+  const mk = (meaning: string): CallClaude => () =>
+    Promise.resolve({ json: { meaning, base_form: "mind" }, model: "m", stopReason: null, usage: null });
+  const of = async (meaning: string) =>
+    (await define({ expression: "didn't mind", sentence: null, lang: "en" }, ctx, mk(meaning))).meaning;
+  assertEquals(await of("开 신경 쓰다"), "신경 쓰다");
+  assertEquals(await of("신경 쓰다"), "신경 쓰다");
+  assertEquals(await of("한자(漢字)"), "한자(漢字)");
+});
+
 Deno.test("define: Korean or emoji is not an expression to learn → 422 without calling the model", async () => {
   const never: CallClaude = () => {
     throw new Error("must not call");

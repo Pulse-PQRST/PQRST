@@ -4,10 +4,11 @@ import { type ReactNode, useEffect, useState } from 'react';
 
 import { t } from '@/i18n';
 import { errorMessage } from '@/lib/errors';
-import type { Grammar } from '@/lib/grammar';
+import { genderLabel, type Grammar } from '@/lib/grammar';
 import { resyncNotifications } from '@/lib/notifications';
 import { type Candidate, type Capture, type ConfirmItem, confirm, type Selection, type SenseDetails } from '@/lib/review';
 import { suggestedTag, type Tag, tagRef } from '@/lib/tags';
+import { dots, shownReading } from '@/lib/text-match';
 
 export interface SenseDraft {
   key: string;
@@ -43,7 +44,19 @@ export interface Draft {
 
 /** 후보 편집에서 고를 수 있는 품사 — 이름은 t.lang.pos */
 const POS_OPTIONS = ['noun', 'verb', 'adjective', 'adverb', 'phrase', 'idiom', 'preposition', 'conjunction', 'pronoun'];
-export const POS_KO: Record<string, string> = Object.fromEntries(POS_OPTIONS.map((k) => [k, t.lang.pos[k]]));
+const POS_KO: Record<string, string> = Object.fromEntries(POS_OPTIONS.map((k) => [k, t.lang.pos[k]]));
+
+/** 표현 아래 줄: 읽는 법 · 품사(성) · 뜻. 뜻이 여럿이면 뜻 앞에 번호를 붙인다 */
+export function draftLine(d: Draft, sense: SenseDraft | null | undefined): string {
+  const pos = d.pos ? (POS_KO[d.pos.toLowerCase()] ?? d.pos) : null;
+  // 성은 뜻마다 다를 수 있어서(el capital / la capital) 그 뜻의 grammar.gender
+  const g = genderLabel(sense?.grammar, true);
+  return dots([
+    shownReading(sense?.reading, d.baseForm ?? d.expression),
+    pos ? `${pos}${g ? `(${g})` : ''}` : null,
+    sense ? `${d.senses.length > 1 ? `${(sense.index ?? 0) + 1}. ` : ''}${sense.meaning}` : null,
+  ]);
+}
 
 export function toDraft(c: Candidate): Draft {
   return {

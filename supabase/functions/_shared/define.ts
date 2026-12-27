@@ -3,7 +3,7 @@ import { type CallClaude, WAITING_MS } from "./anthropic.ts";
 import { MAX_READING, MAX_TEXT, type SenseDetails } from "./confirm.ts";
 import { cleanGrammar, LEVELS } from "./prompts/common.ts";
 import { cleanTags } from "./prompts/common.ts";
-import * as p from "./prompts/define_v6.ts";
+import * as p from "./prompts/define_v7.ts";
 import { HttpError } from "./http.ts";
 import { hasHangul } from "./text.ts";
 
@@ -60,7 +60,11 @@ export async function define(
   // deno-lint-ignore no-explicit-any
   const j = res.json as any;
   const s = (v: unknown, max = MAX_TEXT) => (typeof v === "string" && v.trim() ? v.trim().slice(0, max) : null);
-  const meaning = s(j?.meaning);
+  // 한국어 뜻에 외톨이 한자가 섞일 때가 있다 ('开 신경 쓰다')
+  const said = s(j?.meaning);
+  const meaning = said && known === null && hasHangul(said)
+    ? s(said.replace(/(^|\s)\p{Script=Han}(?=\s|$)/gu, "$1"))
+    : said;
   if (!meaning) throw new HttpError(422, "no_meaning");
   const needsReading = req.lang === "ja" || req.lang === "zh";
   // 오타를 바로잡은 표현. 원문에 그대로 있는 글자는 고치지 않는다 (문맥에서 찾아 칠하고 빈칸을 만든다)
@@ -68,8 +72,8 @@ export async function define(
   const kept = known !== null || !!req.sentence?.toLowerCase().includes(typed.toLowerCase());
   const expression = (kept ? null : s(j?.expression)) ?? typed;
   const fixed = expression.toLowerCase() !== typed.toLowerCase();
-  const said = s(j?.base_form);
-  const base = fixed && said === typed ? null : said; // 틀린 철자를 기본형이라고 할 때가 있다
+  const listed = s(j?.base_form);
+  const base = fixed && listed === typed ? null : listed; // 틀린 철자를 기본형이라고 할 때가 있다
   return {
     expression,
     // expression을 읽지 않는 옛 앱도 바른 철자를 기본형으로 보여 주게, 고쳤으면 기본형을 비우지 않는다

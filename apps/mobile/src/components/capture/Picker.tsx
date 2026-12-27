@@ -10,11 +10,10 @@ import { AddRow, Button, Card, Checkbox, Chip, ErrorText, Icon, IconButton, Inpu
 import { t } from '@/i18n';
 import { a11yCheckbox, a11yState, spoken } from '@/lib/a11y';
 import { logEvent } from '@/lib/events';
-import { genderLabel } from '@/lib/grammar';
 import { useSaveSetting } from '@/lib/prefs';
 import { useProfile } from '@/lib/profile';
 import { wasSaved } from '@/lib/review';
-import { dots, sentenceWith, shownReading } from '@/lib/text-match';
+import { dots, sentenceWith } from '@/lib/text-match';
 import { tagLabel, tagRef } from '@/lib/tags';
 
 import { mainSense, setChecked, startWith, toggleSense } from './check';
@@ -22,7 +21,7 @@ import { DuplicateDialog } from './DuplicateDialog';
 import { ManualSheet } from './ManualSheet';
 import { SavedRows } from './SavedRows';
 import { SourceCard } from './SourceCard';
-import { type Draft, POS_KO, type OutcomeProps, toDraft, toSelection, useConfirmSave, useDirty } from './model';
+import { type Draft, draftLine, type OutcomeProps, toDraft, toSelection, useConfirmSave, useDirty } from './model';
 
 export function Picker({ capture, top, onClose, leaving, onDirty }: OutcomeProps) {
   const c = useColors();
@@ -210,15 +209,7 @@ function CandidateRow({
   const main = (d.checked && mainSense(d.senses.filter((s) => s.checked))) || mainSense(d.senses);
   // 저장하면 보이는 이름과 같게 기본형으로. 읽는 법도 기본형 기준이다
   const name = d.baseForm ?? d.expression;
-  const pos = d.pos ? (POS_KO[d.pos.toLowerCase()] ?? d.pos) : null;
-  // 성은 뜻마다 다를 수 있어서(el capital / la capital) 문맥 뜻의 grammar.gender
-  const g = genderLabel(main?.grammar, true);
-  const gender = g ? `(${g})` : '';
-  const subParts = dots([
-    shownReading(main?.reading, name),
-    pos ? `${pos}${gender}` : null,
-    main ? `${multi ? `${(main.index ?? 0) + 1}. ` : ''}${main.meaning}` : null,
-  ]);
+  const subParts = draftLine(d, main);
   const cefr = main?.cefr ?? null;
   const toggle = () => onChange((x) => setChecked(x, !x.checked));
 
