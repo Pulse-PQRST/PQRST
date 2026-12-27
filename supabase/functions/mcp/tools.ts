@@ -201,6 +201,7 @@ export async function saveExpressions(deps: ToolDeps, userId: string, input: Sav
       lang: input.language,
       knownKeys: new Set(),
       autoSave: learner.auto_save,
+      requested: true,
       llmOutput,
       log: { userId, captureId },
     });

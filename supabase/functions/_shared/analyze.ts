@@ -199,6 +199,8 @@ export interface StoreInput {
   /** 이미 기존 뜻을 찾아 본 norm_key (analyze는 원문 n-gram으로 미리 찾음) — 여기 없는 것만 다시 찾음 */
   knownKeys: Set<string>;
   autoSave: boolean;
+  /** 사용자가 저장해 달라고 고른 표현들이다(MCP). 추천이 아닌 것도 새 표현이면 '이미 저장됨'으로 버리지 않는다 */
+  requested?: boolean;
   /** match 결과를 여기에 남긴다 (captures.llm_output) */
   llmOutput: Record<string, unknown>;
   log: { userId: string; captureId: string };
@@ -285,7 +287,7 @@ export async function storeCandidates(deps: StoreDeps, input: StoreInput): Promi
   const ids = await deps.insertCandidates(rows, input.run);
 
   const recommended = ids.filter((_, i) => rows[i].recommended);
-  const target = recommended.length ? recommended : ids;
+  const target = recommended.length && !input.requested ? recommended : ids;
   const matched = (id: string) =>
     rows[ids.indexOf(id)].senses.flatMap((s) => (s.in_context && s.matched_sense_id ? [s.matched_sense_id] : []));
   // 분석하는 동안 지운 뜻은 저장된 것이 아니다. 자동으로 되살리지 않고 검토에서 고르게 한다

@@ -1,8 +1,8 @@
 // F9 9-4 편집 — TopBar('취소' · 편집 · '저장') · 기본형(수정 불가) · 품사·성 · 뜻별 아코디언(뜻 · 팁 / 예문·출처 수정 불가)
 //   바꾼 것은 모두 '저장'을 눌러야 반영된다: 뜻·팁 고치기, 뜻 삭제, '+ 뜻 추가'(적은 뜻은 아래에 '새 뜻'으로 쌓임).
-//          '취소'하면 전부 버림. 바꾼 게 있으면 버리기 전에 한 번 묻는다('저장'은 묻지 않음). 뜻은 1개 이상 남아야 함 (다 지우려면 표현 삭제)
+//          '취소'하면 전부 버림. 바꾼 게 있으면 버리기 전에 한 번 묻고('저장'은 묻지 않음), 아래로 밀어 닫지는 못한다. 뜻은 1개 이상 남아야 함 (다 지우려면 표현 삭제)
 //   팁(AI가 단 쓰임 팁)도 여기서 고침. 품사·성은 DB 칸이 없거나 뜻마다 달라서 보기만
-import { router, useFocusEffect, useLocalSearchParams } from 'expo-router';
+import { router, Stack, useFocusEffect, useLocalSearchParams } from 'expo-router';
 import { useCallback, useState } from 'react';
 import { Pressable, View } from 'react-native';
 
@@ -36,7 +36,7 @@ export default function EditExpression() {
   const [data, setData] = useState<ExpressionDetail | null | undefined>(undefined);
   const [edits, setEdits] = useState<Record<string, SenseEdit>>({});
   const [deleted, setDeleted] = useState<string[]>([]);
-  // 지난번에 밀어서 닫은 편집의 초안은 버리고 시작 (초안은 이 편집 화면이 떠 있는 동안만)
+  // 지난번 편집에서 남은 초안은 버리고 시작 (초안은 이 편집 화면이 떠 있는 동안만)
   const [added, setAdded] = useState<DraftSense[]>(() => {
     clearDraftSenses(id);
     return [];
@@ -147,12 +147,16 @@ export default function EditExpression() {
   };
 
   const top = (
-    <TopBar
-      inModal
-      title={t.common.edit}
-      left={{ label: t.common.cancel, onPress: cancel, disabled: saving }}
-      right={{ label: saving ? t.expression.edit.saving : t.common.save, bold: true, onPress: save, disabled: saving || invalid || !dirty }}
-    />
+    <>
+      {/* 바꾼 것이 있으면 아래로 밀어도 닫히지 않는다. 고친 것이 묻지도 않고 사라지지 않게 '취소'로만 나간다 */}
+      <Stack.Screen options={{ gestureEnabled: !dirty && !saving }} />
+      <TopBar
+        inModal
+        title={t.common.edit}
+        left={{ label: t.common.cancel, onPress: cancel, disabled: saving }}
+        right={{ label: saving ? t.expression.edit.saving : t.common.save, bold: true, onPress: save, disabled: saving || invalid || !dirty }}
+      />
+    </>
   );
 
   if (data === undefined && !error) return <Loading top={top} />;

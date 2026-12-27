@@ -152,18 +152,28 @@ Deno.test("save: auto_save on → recommended ones confirmed right away", async 
   assertEquals(calls.autoConfirm, [{ ids: ["d0"], discard: false }]);
 });
 
-Deno.test("save: expression already saved → match_v1 (low) → duplicate when all recommended are known", async () => {
-  const { deps, calls } = fake({
-    saved: [{
-      expression_id: "e1",
-      lang: "es",
-      text: "quedarse en blanco",
-      norm_key: "quedarse en blanco",
-      senses: [{ id: SAVED_SENSE, meaning: "머리가 하얘지다" }],
-    }],
-    matchSense: SAVED_SENSE,
-  });
+const BLANCO_SAVED = {
+  saved: [{
+    expression_id: "e1",
+    lang: "es",
+    text: "quedarse en blanco",
+    norm_key: "quedarse en blanco",
+    senses: [{ id: SAVED_SENSE, meaning: "머리가 하얘지다" }],
+  }],
+  matchSense: SAVED_SENSE,
+};
+
+Deno.test("save: a new expression sent as easy is not dropped when the others are already saved", async () => {
+  const { deps, calls } = fake(BLANCO_SAVED);
   const r = await saveExpressions(deps, USER, INPUT);
+  assertEquals(calls.autoConfirm, []);
+  assertEquals(r.status, "done");
+  assertEquals(r.expressions.map((e) => e.already_saved), [true, false]);
+});
+
+Deno.test("save: expression already saved → match_v1 (low) → duplicate when all of them are known", async () => {
+  const { deps, calls } = fake(BLANCO_SAVED);
+  const r = await saveExpressions(deps, USER, { ...INPUT, expressions: INPUT.expressions.slice(0, 1) });
   assertEquals(calls.claude.length, 1);
   assertEquals(calls.claude[0].effort, "low");
   assertEquals(calls.candidates[0].senses[0].matched_sense_id, SAVED_SENSE);

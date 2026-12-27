@@ -408,7 +408,7 @@ const styles = StyleSheet.create({
   headerButton: { fontSize: 15 },
   logo: { flexDirection: 'row', alignItems: 'baseline', gap: 4 },
   logoText: { fontSize: 18, fontWeight: '700' },
-  center: { alignItems: 'center', justifyContent: 'center', gap: 10, padding: 24, flex: 1 },
+  center: { alignItems: 'center', justifyContent: 'center', gap: 10, paddingHorizontal: 20, paddingVertical: 24, flex: 1 },
   toast: { minHeight: 49, borderRadius: 12, paddingHorizontal: 24, justifyContent: 'center' },
   toastText: { fontSize: 14, fontWeight: '700' },
   small: { fontSize: 12 },

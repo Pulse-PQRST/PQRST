@@ -65,7 +65,7 @@ MCP 도구가 새 RPC를 사용자 토큰으로 부르게 되면 `check_request`
 - 이후는 analyze와 같은 `storeCandidates`를 탄다.
   - 기존 표현과 `norm_key`가 겹치면 match_v1(low)로 뜻을 매칭한다. LLM 호출은 이때만 한다.
   - candidates를 저장한다.
-  - 추천 후보가 모두 저장된 뜻이면 재저장(`duplicate`)으로 처리한다.
+  - 받은 표현이 모두 저장된 뜻이면 재저장(`duplicate`)으로 처리한다. 앱의 분석은 추천 후보만 보지만, 여기서는 사용자가 고른 표현이라 추천이 아닌 새 표현도 버리지 않고 검토 목록에 남긴다.
   - 자동 저장이 켜져 있으면 추천 후보를 바로 저장한다.
   - 둘 다 아니면 검토 목록으로 간다.
 - 결과는 홈 배지와 검토 목록에 보인다. `prompt_version`은 `mcp-save-v1`이고 매칭했으면 `+match-v1`이 붙는다. `llm_output.mcp_input`에 받은 입력을 남긴다.
