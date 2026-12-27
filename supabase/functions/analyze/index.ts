@@ -1,13 +1,16 @@
 // POST /analyze — 검토 탭 "다시 시도" · "영역 다시 지정"(스크린샷 재인식)
 //   - JSON { capture_id }: failed 이거나, analyzing에 2분 넘게 머문 capture만 다시 분석
 //   - multipart capture_id + image(File): 스크린샷 capture의 이미지를 사용자가 자른 것으로 바꾸고 다시 분석
-//       (검토가 끝나지 않았고 분석 중이 아닐 때. 이미 저장된 후보는 그대로, 검토 전 후보만 지움)
+//       (검토가 끝나지 않았고 분석 중이 아닐 때. 이미 저장된 후보는 그대로, 검토 전 후보만 지움.
+//        AI 한도를 다 썼으면 아무것도 바꾸지 않고 429 llm_*)
 //   202 즉시 응답 → 백그라운드 분석. 인증: apikey(publishable) + Authorization: Bearer <사용자 JWT>
 import { background } from "../_shared/background.ts";
-import { startAnalysis } from "../_shared/analyze.ts";
+import { PHOTO_BUDGET, startAnalysis } from "../_shared/analyze.ts";
 import { IMAGE_MAX_BYTES, IMAGE_TYPES } from "../capture/handler.ts";
 import { UUID_RE } from "../_shared/db.ts";
 import { json } from "../_shared/http.ts";
+import { LlmError } from "../_shared/anthropic.ts";
+import { checkBudget, createLedger } from "../_shared/llm.ts";
 import { retryRefusal } from "./retry.ts";
 import { userEndpoint } from "../_shared/user_endpoint.ts";
 
@@ -60,6 +63,13 @@ export default userEndpoint("analyze", async (req, { admin, userId }) => {
   if (image) {
     // 이미 저장한 표현이 있으면(자동 저장·중복 재저장) 다시 분석하면 같은 뜻이 또 재저장(Again)돼서 막음
     if (cap.status === "duplicate" || savedCount) return json(409, { error: "already_saved" });
+    // 아래에서 원본 사진과 후보를 지운다. 오늘 한도를 다 썼으면 분석도 못 하고 후보만 잃으므로 먼저 본다
+    try {
+      await checkBudget(createLedger(admin), { userId, ...PHOTO_BUDGET });
+    } catch (e) {
+      if (e instanceof LlmError) return json(429, { error: `llm_${e.code}` });
+      throw e;
+    }
     const path = `${userId}/${captureId}-r${Date.now()}.${IMAGE_TYPES[image.type]}`;
     const up = await admin.storage.from("captures").upload(path, new Uint8Array(await image.arrayBuffer()), {
       contentType: image.type,

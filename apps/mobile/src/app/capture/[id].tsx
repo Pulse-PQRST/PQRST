@@ -15,7 +15,7 @@ import { captureErrorMessage, type CropRect, reanalyzeWithCrop } from '@/lib/cap
 import { isNetworkError } from '@/lib/connection';
 import { errorMessage } from '@/lib/errors';
 import { useInbox } from '@/lib/inbox';
-import { type Capture, dismiss, fetchCapture, inboxState, markReviewed } from '@/lib/review';
+import { type Capture, dismiss, errorText, fetchCapture, inboxState, markReviewed } from '@/lib/review';
 import { appAuth } from '@/lib/app-auth';
 import { useReconnected } from '@/lib/use-connection';
 
@@ -142,7 +142,9 @@ export default function CaptureDetail() {
       return toast.show(
         r.code === 'already_reviewed' || r.code === 'not_retryable' || r.code === 'already_saved'
           ? t.capture.detail.recropUnavailable
-          : captureErrorMessage(r.code),
+          : r.code.startsWith('llm_')
+            ? errorText({ error: r.code, analyzed_at: null }, Date.now())
+            : captureErrorMessage(r.code),
         'error',
       );
     }

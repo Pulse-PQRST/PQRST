@@ -8,6 +8,11 @@ export function localDate(d = new Date()): string {
   return `${d.getFullYear()}-${p(d.getMonth() + 1)}-${p(d.getDate())}`;
 }
 
+/** 다음 날 0시까지 남은 시간 (밀리초, 기기 시간대) */
+export function msToNextDay(now = new Date()): number {
+  return new Date(now.getFullYear(), now.getMonth(), now.getDate() + 1).getTime() - now.getTime();
+}
+
 /** '12/27' */
 export function shortDate(iso: string): string {
   const d = new Date(iso);

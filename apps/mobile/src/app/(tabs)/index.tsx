@@ -33,6 +33,7 @@ import { fetchRecent, type LibraryExpression, meaningsLine, RECENT_LIMIT } from 
 import { applyChange, useLibraryChanges } from '@/lib/library-changes';
 import { dueLabel, localDate } from '@/lib/dates';
 import { useLevelNotice } from '@/lib/level-notice';
+import { onNewDay } from '@/lib/new-day';
 import { resyncNotifications } from '@/lib/notifications';
 import { openScreen } from '@/lib/open-screen';
 import { useProfile } from '@/lib/profile';
@@ -108,9 +109,11 @@ export default function Home() {
       const sub = AppState.addEventListener('change', (s) => s === 'active' && load());
       // 퀴즈에서 나온 뒤 끝난 작문 채점
       const graded = subscribeGraded(load);
+      const newDay = onNewDay(load);
       return () => {
         sub.remove();
         graded();
+        newDay();
       };
     }, [loadOnFocus, load]),
   );
