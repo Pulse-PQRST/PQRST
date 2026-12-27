@@ -18,3 +18,11 @@ export function sensePatch(s: { meaning: string; tip: string | null }, edit?: Se
   if (tip !== (s.tip ?? '')) patch.tip = tip || null;
   return Object.keys(patch).length ? patch : null;
 }
+
+/** 고친 뜻 가운데 다른 뜻과 똑같은 것. 고치지 않은 뜻끼리 겹친 것은 막지 않는다 (편집을 못 하게 되니까) */
+export function repeatedMeaning(kept: { meaning: string; changed: boolean }[], added: string[]): string | null {
+  const key = (s: string) => s.normalize('NFKC').trim().replace(/\s+/g, ' ').toLowerCase();
+  const all = [...kept.map((x) => x.meaning), ...added].map(key);
+  const hit = kept.find((x, i) => x.changed && key(x.meaning) && all.some((k, j) => j !== i && k === key(x.meaning)));
+  return hit ? hit.meaning.trim() : null;
+}

@@ -16,6 +16,7 @@ import * as extract from "./prompts/extract_v6.ts";
 import * as match from "./prompts/match_v1.ts";
 import { ngrams, normalizeExpression } from "./text.ts";
 import { autoConfirm } from "./confirm.ts";
+import { ensureLearning } from "./learner.ts";
 import { background } from "./background.ts";
 
 export interface CaptureForAnalysis {
@@ -89,6 +90,8 @@ export interface AnalyzeDeps {
   autoConfirm(userId: string, captureId: string, candidateIds: string[], discardOthers: boolean): Promise<void>;
   /** 아직 검토할 캡처인지. 분석하는 동안 지웠거나 검토를 끝냈으면 false */
   isOpen(captureId: string): Promise<boolean>;
+  /** 이 뜻들 가운데 지금도 저장돼 있는 것 */
+  liveSenses(ids: string[]): Promise<Set<string>>;
 }
 
 const ANALYSIS_IMAGE_TYPES = ["image/jpeg", "image/png", "image/webp", "image/gif"];
@@ -204,7 +207,10 @@ export interface StoreInput {
 }
 
 /** storeCandidates가 쓰는 것만 */
-export type StoreDeps = Pick<AnalyzeDeps, "findSaved" | "claude" | "insertCandidates" | "autoConfirm" | "isOpen">;
+export type StoreDeps = Pick<
+  AnalyzeDeps,
+  "findSaved" | "claude" | "insertCandidates" | "autoConfirm" | "isOpen" | "liveSenses"
+>;
 
 /**
  * 추출 결과(후보) 저장 — 3·4단계. analyze와 MCP save_expressions가 같이 쓴다
@@ -280,8 +286,14 @@ export async function storeCandidates(deps: StoreDeps, input: StoreInput): Promi
 
   const recommended = ids.filter((_, i) => rows[i].recommended);
   const target = recommended.length ? recommended : ids;
-  const inContextMatched = (i: number) => rows[i].senses.some((s) => s.in_context && s.matched_sense_id);
-  const allDuplicate = target.every((id) => inContextMatched(ids.indexOf(id)));
+  const matched = (id: string) =>
+    rows[ids.indexOf(id)].senses.flatMap((s) => (s.in_context && s.matched_sense_id ? [s.matched_sense_id] : []));
+  // 분석하는 동안 지운 뜻은 저장된 것이 아니다. 자동으로 되살리지 않고 검토에서 고르게 한다
+  const hits = target.flatMap(matched);
+  const live = hits.length ? await deps.liveSenses(hits) : new Set<string>();
+  const removed = (id: string) => matched(id).some((s) => !live.has(s));
+  const allDuplicate = target.every((id) => matched(id).some((s) => live.has(s)));
+  const fresh = recommended.filter((id) => !removed(id));
 
   let status: FinishPatch["status"] = "done";
   // 분석하는 동안 지운 글의 표현이 저장되지 않게. 후보는 남지만 지운 글이라 화면에 나오지 않는다
@@ -289,8 +301,8 @@ export async function storeCandidates(deps: StoreDeps, input: StoreInput): Promi
   if (allDuplicate) {
     await deps.autoConfirm(input.userId, input.captureId, target, true);
     status = "duplicate";
-  } else if (input.autoSave && recommended.length) {
-    await deps.autoConfirm(input.userId, input.captureId, recommended, false);
+  } else if (input.autoSave && fresh.length) {
+    await deps.autoConfirm(input.userId, input.captureId, fresh, false);
   }
   return status;
 }
@@ -372,21 +384,7 @@ export function createAnalyzeDeps(admin: SupabaseClient, claude: CallClaude = me
     },
     async setLanguage(userId, captureId, lang) {
       must(await admin.from("captures").update({ lang }).eq("id", captureId).eq("user_id", userId));
-      const have = must(
-        await admin.from("user_languages").select("lang, position").eq("user_id", userId),
-      ) as { lang: string; position: number }[];
-      if (have.some((x) => x.lang === lang)) return;
-      // 처음 보는 언어: 목록 끝에, 레벨은 A1에서 자동으로 맞추기 (온보딩 '잘 모르겠어요'와 같음)
-      //   두 캡처가 동시에 같은 새 언어를 넣어도 실패하지 않게 (PK user_id·lang)
-      must(
-        await admin.from("user_languages").upsert({
-          user_id: userId,
-          lang,
-          level: "A1",
-          level_auto: true,
-          position: have.reduce((m, x) => Math.max(m, x.position + 1), 0),
-        }, { onConflict: "user_id,lang", ignoreDuplicates: true }),
-      );
+      await ensureLearning(admin, userId, lang);
     },
     async loadImage(path) {
       const blob = must(await admin.storage.from("captures").download(path)) as Blob;
@@ -420,6 +418,13 @@ export function createAnalyzeDeps(admin: SupabaseClient, claude: CallClaude = me
         await admin.from("captures").select("reviewed_at, dismissed_at").eq("id", captureId).maybeSingle(),
       ) as { reviewed_at: string | null; dismissed_at: string | null } | null;
       return !!c && !c.reviewed_at && !c.dismissed_at;
+    },
+    async liveSenses(ids) {
+      const live = must(
+        await admin.from("senses").select("id, expressions!inner(id)")
+          .in("id", ids).is("deleted_at", null).is("expressions.deleted_at", null),
+      ) as { id: string }[];
+      return new Set(live.map((s) => s.id));
     },
     async autoConfirm(userId, captureId, candidateIds, discardOthers) {
       await autoConfirm(admin, userId, captureId, { candidateIds, discardOthers }, {

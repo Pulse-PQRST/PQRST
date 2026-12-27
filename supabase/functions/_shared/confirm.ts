@@ -17,6 +17,7 @@ import { cleanGrammar, type Grammar, LEVELS, TOPICS } from "./prompts/common.ts"
 import { generateSentences } from "./quiz_items.ts";
 import { must } from "./db.ts";
 import { HttpError } from "./http.ts";
+import { ensureLearning } from "./learner.ts";
 
 // --- 입력 (앱 → /confirm) ---
 /** 직접 입력에서 define 함수가 채운 뜻 정보 — 후보 뜻이 아니면 여기서만 받는다 */
@@ -543,6 +544,8 @@ async function saveSelections(
   const { rest, repeated } = await dropRepeats(admin, capture, matchOwnedSenses(picked, matches, candidates));
 
   const cards = await loadCards(admin, userId, matchedIds(rest));
+  // 검토를 기다리는 사이 설정에서 뺀 언어일 수 있다
+  await ensureLearning(admin, userId, capture.lang);
   const result = must(
     await admin.rpc("confirm_with_tags", {
       p_user_id: userId,

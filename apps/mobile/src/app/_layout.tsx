@@ -115,13 +115,18 @@ function OnboardedEffects() {
   return <AppOpenedTracker />;
 }
 
-/** 서버용(나중의 원격 푸시·통계) 시간대 — 앱 열 때 기기 값으로. 로컬 알림은 기기 시계를 따라서 이 값이 필요 없음 */
+/** 서버용(나중의 원격 푸시·통계) 시간대 — 앱을 열거나 앞으로 올 때 기기 값으로 (켜 둔 채 여행). 로컬 알림은 기기 시계를 따라서 이 값이 필요 없음 */
 function useTimezoneSync() {
   const { state, update } = useProfileState();
   const saved = state.status === 'ready' ? state.profile.timezone : null;
   useEffect(() => {
-    const tz = Intl.DateTimeFormat().resolvedOptions().timeZone;
-    if (saved && tz && tz !== saved) update({ timezone: tz }).catch(() => {});
+    const sync = () => {
+      const tz = Intl.DateTimeFormat().resolvedOptions().timeZone;
+      if (saved && tz && tz !== saved) update({ timezone: tz }).catch(() => {});
+    };
+    sync();
+    const sub = AppState.addEventListener('change', (s) => s === 'active' && sync());
+    return () => sub.remove();
   }, [saved, update]);
 }
 

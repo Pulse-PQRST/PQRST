@@ -376,6 +376,11 @@ async function generateNextCompose(
   });
   const made = res.json as { prompt?: string; model_answer?: string } | null;
   if (!made?.prompt || !made.model_answer) return;
+  // 만드는 사이 뜻을 고쳤거나 지웠으면 옛 뜻의 문제다
+  const now = must(
+    await admin.from("senses").select("meaning, deleted_at").eq("id", sense.sense_id).maybeSingle(),
+  ) as { meaning: string; deleted_at: string | null } | null;
+  if (!now || now.deleted_at || now.meaning !== sense.meaning) return;
   const row = composeRow(sense, { prompt: made.prompt, model_answer: made.model_answer });
   must(await admin.from("quiz_items").insert({ ...row, user_id: userId }));
 }

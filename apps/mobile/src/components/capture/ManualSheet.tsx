@@ -98,11 +98,12 @@ export function ManualSheet({
         autoCapitalize="none"
         autoCorrect={false}
         autoFocus
+        maxLength={200}
         returnKeyType="next"
         onSubmitEditing={submit}
       />
       {needMeaning && (
-        <Input value={meaning} onChangeText={setMeaning} placeholder={t.capture.manual.meaningPlaceholder} autoFocus={phase === 'manual'} onSubmitEditing={submit} />
+        <Input value={meaning} onChangeText={setMeaning} placeholder={t.capture.manual.meaningPlaceholder} maxLength={200} autoFocus={phase === 'manual'} onSubmitEditing={submit} />
       )}
       <T v="caption">
         {phase === 'defining'

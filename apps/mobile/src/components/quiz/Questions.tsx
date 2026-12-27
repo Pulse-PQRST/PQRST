@@ -156,10 +156,9 @@ function Cloze({ item, sessionId, top, onNext, onLock }: QProps) {
     try {
       const r = await grade({ item, sessionId, requestId, answer: value, latencyMs: since(started.current) });
       // 응답을 못 받은 답이 서버에는 남아 있었다. 고쳐 낸 답이 아니라 채점된 답을 보인다
-      if (r.graded_answer !== undefined && r.graded_answer.trim() !== value.trim()) {
-        setAnswer(r.graded_answer);
-        setGradedFirst(true);
-      }
+      setGradedFirst(r.graded_answer !== undefined && r.graded_answer.trim() !== value.trim());
+      // '모르겠어요'면 적다 만 글자도 지운다. 결과 화면에 내 답으로 나온다
+      setAnswer(r.graded_answer ?? value);
       setResult(r);
       // 화면 읽기: 정답·오답은 색과 아래쪽 상자로만 보여서 말로도 알린다
       const spoken = r.is_correct || !r.correct_answer ? [] : [t.quiz.cloze.correctAnswer(r.correct_answer)];
