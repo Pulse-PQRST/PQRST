@@ -149,7 +149,8 @@ export function savedCount(e: { contexts: { id: string; capture_id: string | nul
 }
 
 function isPhrase(e: LibraryExpression): boolean {
-  return (e.base_form ?? e.text).trim().includes(' ') || e.senses.some((s) => s.pos === 'phrase' || s.pos === 'idiom');
+  // 프랑스어 재귀동사(se laver)는 띄어 써도 한 단어다
+  return (e.base_form ?? e.text).trim().replace(/^se /i, '').includes(' ') || e.senses.some((s) => s.pos === 'phrase' || s.pos === 'idiom');
 }
 
 export function sortLibrary(list: LibraryExpression[], key: SortKey): LibraryExpression[] {
