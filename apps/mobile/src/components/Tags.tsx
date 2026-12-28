@@ -133,6 +133,18 @@ function PickerBody({ selected, onSave }: { selected: Tag[]; onSave: (tags: Tag[
   // '기본 덱'은 덱 표현에만 자동으로 붙는다. 붙어 있을 때 떼기만 할 수 있다
   const choicesOf = (all: Tag[]) => all.filter((x) => x.key !== 'deck' || selected.some((s) => s.key === 'deck'));
   const choices = choicesOf(tags ?? []);
+  const make = async (text: string): Promise<[string, Tag[]]> => {
+    try {
+      const id = await saveTag(text);
+      return [id, choicesOf(add(id, text))];
+    } catch (e) {
+      // 목록을 받은 뒤 생긴 같은 이름의 태그 (다른 기기에서 만들었거나, 앞서 만들고 답을 받지 못했다) → 그 태그를 고른다
+      const all = e instanceof UserError ? choicesOf(await load().catch(() => [])) : [];
+      const made = all.find(named(text));
+      if (!made) throw e;
+      return [tagRef(made), all];
+    }
+  };
   // 적은 이름이 이미 있으면 그 태그를 고르고, 없으면 만든다
   const withNew = async (): Promise<Tag[]> => {
     const text = oneSpace(name);
@@ -140,12 +152,12 @@ function PickerBody({ selected, onSave }: { selected: Tag[]; onSave: (tags: Tag[
     const same = choices.find(named(text));
     // 고를 수 없는 '기본 덱'
     if (!same && tags?.some(named(text))) throw new UserError(t.tags.existsBasic);
-    const ref = same ? tagRef(same) : await saveTag(text);
+    const [ref, all] = same ? [tagRef(same), choices] : await make(text);
     const next = picked.includes(ref) ? picked : [...picked, ref];
     setPicked(next);
     setName('');
     setReveal({ ref });
-    return (same ? choices : choicesOf(add(ref, text))).filter((x) => next.includes(tagRef(x)));
+    return all.filter((x) => next.includes(tagRef(x)));
   };
   const run = async (work: () => Promise<unknown>) => {
     setBusy(true);

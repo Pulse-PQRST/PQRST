@@ -125,9 +125,23 @@ export default function EditExpression() {
   });
 
   const close = useClose();
+  const finish = () => {
+    clearDraftSenses(id);
+    libraryChanged({ edited: id });
+    close();
+  };
   const save = async () => {
     setSaving(true);
     setError(null);
+    /** 고친 것을 하나라도 보냈는지 */
+    let sent = false;
+    /** 저장된 것을 확인한 뜻 */
+    const done = new Set<string>();
+    const saved = ({ id: senseId, patch }: (typeof changed)[number]) => {
+      done.add(senseId);
+      if (patch.meaning) requestSenseItems(senseId); // 옛 뜻으로 만든 AI 문제는 DB가 빼 두었다. 새로 만든다 (기다리지 않음)
+      logEvent('sense_edited', { sense_id: senseId, where: 'detail', fields: Object.keys(patch) }); // H2
+    };
     try {
       // 그사이 다른 기기에서 지운 뜻은 고쳐도 조용히 버려지고, 남은 뜻까지 지우면 뜻이 없는 표현이 된다
       const now = await fetchExpression(id);
@@ -137,10 +151,10 @@ export default function EditExpression() {
         setSaving(false);
         return;
       }
-      for (const { id: senseId, patch } of changed) {
-        await updateSense(senseId, patch);
-        if (patch.meaning) requestSenseItems(senseId); // 옛 뜻으로 만든 AI 문제는 DB가 빼 두었다. 새로 만든다 (기다리지 않음)
-        logEvent('sense_edited', { sense_id: senseId, where: 'detail', fields: Object.keys(patch) }); // H2
+      sent = true;
+      for (const x of changed) {
+        await updateSense(x.id, x.patch);
+        saved(x);
       }
       for (const n of added) {
         const senseId = await addSense(id, n.meaning, n.example, deleted);
@@ -154,13 +168,26 @@ export default function EditExpression() {
         await deleteSense(sid);
         logEvent('sense_deleted', { sense_id: sid });
       }
-      clearDraftSenses(id);
-      libraryChanged({ edited: id });
-      close();
+      finish();
     } catch (e) {
+      const reload = load();
+      // 서버에는 저장됐는데 답만 받지 못했을 수 있다. 그대로 두면 더 저장할 것이 없어 '저장'이 꺼진 채 오류만 남는다
+      const now = sent ? await reload : null;
+      if (now) {
+        const applied = changed.filter((x) => now.senses.some((s) => s.id === x.id && !sensePatch(s, edits[x.id])));
+        applied.filter((x) => !done.has(x.id)).forEach(saved);
+        for (const n of getDraftSenses(id)) {
+          const made = now.senses.find((s) => s.meaning === n.meaning.trim() && !data?.senses.some((x) => x.id === s.id));
+          if (!made) continue;
+          removeDraftSense(id, n.key);
+          requestSenseItems(made.id);
+        }
+        setAdded(getDraftSenses(id));
+        const toDelete = now.senses.some((s) => deleted.includes(s.id));
+        if (applied.length === changed.length && !toDelete && !getDraftSenses(id).length) return finish();
+      }
       setError(errorMessage(e, t.errors.saveFailedRetry));
       setSaving(false);
-      load();
     }
   };
 

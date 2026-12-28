@@ -2,6 +2,7 @@
 //   9-1 오른쪽 '내일·3일 후' = 뜻 카드 중 가장 빠른 다음 복습(cards.due)
 import { t } from '@/i18n';
 
+import { isNetworkError } from './connection';
 import { localDate, shownDue, type TodayLog } from './dates';
 import { genderLabel, type Grammar } from './grammar';
 import { libraryChanged } from './library-changes';
@@ -296,15 +297,31 @@ export async function fetchExpression(id: string): Promise<ExpressionDetail | nu
   };
 }
 
+/** 보냈는데 답을 받지 못한 뜻. 서버에는 들어갔을 수 있다 */
+const unsureSenses = new Set<string>();
+
 /** 뜻 추가 — add_sense RPC 한 번에 뜻 + 카드 + 플래시카드 + (예문이 있으면) 문맥 (앱은 contexts에 직접 못 씀)
  *  replacing: 같이 지울 뜻. 이 뜻들과는 겹쳐도 된다 */
 export async function addSense(expressionId: string, meaning: string, example?: string, replacing: string[] = []): Promise<string> {
+  const key = JSON.stringify([expressionId, meaning, example]);
   const { data, error } = await supabase.rpc('add_sense', {
     p_expression_id: expressionId,
     p_meaning: meaning,
     p_example: example?.trim() || null,
     p_replacing: replacing,
   });
+  if (isNetworkError(error)) unsureSenses.add(key);
+  else if (unsureSenses.delete(key) && error?.message === 'sense_exists') {
+    // 앞서 보낸 것이 이미 들어갔다 → 그 뜻으로 이어서 한다
+    const { data: saved } = await supabase
+      .from('senses')
+      .select('id')
+      .eq('expression_id', expressionId)
+      .eq('meaning', meaning)
+      .is('deleted_at', null)
+      .limit(1);
+    if (saved?.[0]) return saved[0].id as string;
+  }
   if (error?.message === 'sense_exists') throw new UserError(t.expression.addSense.exists(meaning));
   if (error?.message === 'expression_not_found') throw new UserError(t.errors.notFound);
   if (error) throw error;
