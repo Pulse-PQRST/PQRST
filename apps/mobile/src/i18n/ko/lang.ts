@@ -39,5 +39,5 @@ export const lang = {
 
   /** 레벨을 앱이 자동으로 바꿨을 때 (level-notice) */
   levelChanged: (name: string, from: string, to: string) =>
-    `${name} 난이도를 ${from} → ${to}으로 변경했어요\n설정에서 바꿀 수 있어요`,
+    `${name} 난이도를 ${from} → ${to}으로 변경했어요.\n설정에서 바꿀 수 있어요.`,
 };
