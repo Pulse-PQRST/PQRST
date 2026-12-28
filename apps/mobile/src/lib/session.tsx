@@ -169,14 +169,8 @@ export function SessionProvider({ children }: { children: ReactNode }) {
         // 가입은 끝났고 동의 저장만 실패했던 경우에는 다시 붙이지 않음
         if (session.user.email?.toLowerCase() !== email) {
           const linked = await linkEmail(email, password);
-          if ('session' in linked) {
-            session = linked.session;
-          } else {
-            // 전에 눌렀을 때 서버에서는 붙었는데 답을 받지 못했다 → 같은 ID·PW로 로그인되면 이어서 한다
-            const again = linked.code === 'already_linked' ? await supabase.auth.signInWithPassword({ email, password }) : null;
-            if (!again?.data.session) return linked;
-            session = again.data.session;
-          }
+          if ('code' in linked) return linked;
+          session = linked.session;
           createdId.current = session.user.id;
         }
         const err = afterCreate ? await afterCreate(session.user.id) : null;

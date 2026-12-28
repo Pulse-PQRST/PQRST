@@ -63,7 +63,8 @@ type Patch = Partial<Omit<Profile, 'id'>>;
 
 const Ctx = createContext<{
   state: ProfileState;
-  refresh: () => Promise<void>;
+  /** 다시 불러온다. 불러오지 못했으면 그 이유 (전에 불러온 값은 그대로 둔다) */
+  refresh: () => Promise<string | null>;
   /** 저장은 부른 순서대로 하나씩. 지금 값에 따라 바꾸려면 함수로 준다 (앞의 저장이 끝난 뒤의 값을 받는다) */
   update: (patch: Patch | ((now: Profile) => Patch)) => Promise<string | null>;
   /** 학습 언어 목록을 change가 돌려준 순서로 (빠진 언어는 지움, 새 언어는 레벨 A1). 지금 언어가 빠지면 첫 언어로 */
@@ -71,7 +72,7 @@ const Ctx = createContext<{
   setLevel: (lang: string, level: string, auto: boolean) => Promise<string | null>;
 }>({
   state: { status: 'loading' },
-  refresh: async () => {},
+  refresh: async () => null,
   update: async () => null,
   saveLanguages: async () => null,
   setLevel: async () => null,
@@ -116,7 +117,11 @@ export function ProfileProvider({ userId, children }: { userId: string; children
     [queue],
   );
 
-  const refresh = useCallback(async () => {
+  const refresh = useCallback(async (): Promise<string | null> => {
+    const fail = (message: string) => {
+      setState((s) => keepReady(s, { status: 'error', message }));
+      return message;
+    };
     let before: number;
     let p, l;
     do {
@@ -127,25 +132,30 @@ export function ProfileProvider({ userId, children }: { userId: string; children
       ]);
     } while (saves.current !== before); // 받는 사이 저장했으면 옛 값일 수 있다
     const failed = p.error ?? l.error;
-    if (failed) return setState((s) => keepReady(s, { status: 'error', message: errorMessage(failed) }));
+    if (failed) return fail(errorMessage(failed));
     if (!p.data) {
       // 다른 기기에서 계정을 지웠다 → 이 기기도 로그아웃해 첫 화면으로
       const { data, error } = await supabase.auth.getUser();
       // 서버가 없는 계정이라고 답했을 때만. 연결이나 서버 문제로 확인하지 못한 것이면 로그아웃하지 않는다
       const status = error?.status ?? 0;
       if (error && (status < 400 || status >= 500 || status === 429)) {
-        const message = isNetworkError(error) ? t.errors.offline : errorMessage(error);
-        return setState((s) => keepReady(s, { status: 'error', message }));
+        return fail(isNetworkError(error) ? t.errors.offline : errorMessage(error));
       }
-      if (!data.user) return void (await supabase.auth.signOut({ scope: 'local' }));
+      if (!data.user) {
+        await supabase.auth.signOut({ scope: 'local' });
+        return null;
+      }
+      const message = 'profiles 행이 없어요 (가입 트리거 확인).'; // i18n-ignore 개발자용
+      setState({ status: 'error', message });
+      return message;
     }
-    if (!p.data) return setState({ status: 'error', message: 'profiles 행이 없어요 (가입 트리거 확인).' }); // i18n-ignore 개발자용
     const profile = p.data as Profile;
     setState({
       status: 'ready',
       profile: { ...profile, notification_settings: normalizeSettings(profile.notification_settings as unknown as Record<string, unknown>) },
       languages: (l.data ?? []) as UserLanguage[],
     });
+    return null;
   }, [userId, setState]);
 
   /** 저장하지 못한 이유. 내 행이 없으면 다른 기기에서 계정을 지운 것일 수 있어 다시 불러온다 (지웠으면 refresh가 로그아웃한다) */

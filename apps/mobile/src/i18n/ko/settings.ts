@@ -152,7 +152,7 @@ export const settings = {
     /** 회원가입에서 — 아래에 [로그인하기] */
     emailTakenLogin: '이미 가입한 ID예요. 로그인해 주세요.',
     goLogin: '로그인하기',
-    alreadyLinked: '이미 이메일이 연동된 계정이에요.',
+    alreadyLinked: '이미 이메일이 연동된 계정이에요.\n연동한 ID와 PW를 입력해 주세요.',
     invalidPassword: (min: number) => `PW는 ${min}자 이상으로 정해 주세요.`,
     linkFailed: '연동하지 못했어요. 잠시 뒤 다시 시도해 주세요.',
     signUpFailed: '가입하지 못했어요. 잠시 뒤 다시 시도해 주세요.',
