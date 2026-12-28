@@ -182,7 +182,7 @@ function wordProblems(words: Word[], seen: Map<string, string>): string[] {
     const deck = words.filter((w) => w.level === level);
     const name = `${lang}/${topic} ${level}`;
     const single = deck.filter((w) => w.kind === "word").length;
-    if (deck.length !== 30) out.push(`${name}: ${deck.length}개 (30개여야 함)`);
+    if (deck.length < 30) out.push(`${name}: ${deck.length}개 (30개 이상이어야 함)`);
     if (single < 10) out.push(`${name}: 단어 ${single}개 (10개 이상)`);
     if (deck.length - single < 5) out.push(`${name}: 어구·숙어 ${deck.length - single}개 (5개 이상)`);
     // 주제를 여러 개 고르면 앞쪽만 뽑히니 앞 6개에 품사를 섞는다
