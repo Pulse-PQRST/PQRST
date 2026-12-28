@@ -1,6 +1,6 @@
 // 태그 시트 두 개 — 붙이고 떼기(TagPicker — 표현 상세, 검토), 내가 만든 태그 관리(TagManager)
 //   Modal은 닫히면 안쪽을 없애므로 열 때마다 새로 불러오고 처음 상태에서 시작한다
-import { useCallback, useEffect, useState } from 'react';
+import { type ComponentRef, useCallback, useEffect, useRef, useState } from 'react';
 import { ScrollView, StyleSheet, View } from 'react-native';
 
 import { t } from '@/i18n';
@@ -59,6 +59,44 @@ function NotLoaded({ error, onRetry }: { error: string | null; onRetry: () => vo
   );
 }
 
+/** 태그 목록. reveal을 새로 주면 그 태그가 보이게 민다. 태그가 많으면 방금 만든 것이 아래에 가려져 만들어지지 않은 것처럼 보인다 */
+function TagChips({
+  tags,
+  isSelected,
+  onPress,
+  reveal,
+}: {
+  tags: Tag[];
+  isSelected: (ref: string) => boolean;
+  onPress?: (tag: Tag) => void;
+  reveal: { ref: string } | null;
+}) {
+  const list = useRef<ComponentRef<typeof ScrollView>>(null);
+  const tops = useRef<Record<string, number>>({});
+  const show = (y: number | undefined) => y !== undefined && list.current?.scrollTo({ y, animated: false });
+  useEffect(() => {
+    if (reveal) show(tops.current[reveal.ref]);
+  }, [reveal]);
+  return (
+    <ScrollView ref={list} nestedScrollEnabled style={styles.chipArea} contentContainerStyle={styles.chips} keyboardShouldPersistTaps="handled">
+      {tags.map((x) => {
+        const ref = tagRef(x);
+        return (
+          <View
+            key={x.id}
+            onLayout={(e) => {
+              tops.current[ref] = e.nativeEvent.layout.y;
+              if (ref === reveal?.ref) show(tops.current[ref]); // 방금 만든 태그는 자리가 이제 정해진다
+            }}
+          >
+            <Chip label={tagLabel(x)} selected={isSelected(ref)} onPress={onPress && (() => onPress(x))} />
+          </View>
+        );
+      })}
+    </ScrollView>
+  );
+}
+
 export function TagPicker({
   visible,
   onClose,
@@ -82,6 +120,7 @@ export function TagPicker({
 function PickerBody({ selected, onSave }: { selected: Tag[]; onSave: (tags: Tag[]) => void | Promise<void> }) {
   const { tags, load, error, setError, retry } = useTags();
   const [picked, setPicked] = useState(() => selected.map(tagRef));
+  const [reveal, setReveal] = useState<{ ref: string } | null>(null);
   const [name, setName] = useState('');
   const [busy, setBusy] = useState(false);
 
@@ -99,6 +138,7 @@ function PickerBody({ selected, onSave }: { selected: Tag[]; onSave: (tags: Tag[
     const next = picked.includes(ref) ? picked : [...picked, ref];
     setPicked(next);
     setName('');
+    setReveal({ ref });
     return (same ? choices : choicesOf(await load())).filter((x) => next.includes(tagRef(x)));
   };
   const run = async (work: () => Promise<unknown>) => {
@@ -118,18 +158,14 @@ function PickerBody({ selected, onSave }: { selected: Tag[]; onSave: (tags: Tag[
   if (!tags) return <NotLoaded error={error} onRetry={retry} />;
   return (
     <>
-      <ScrollView nestedScrollEnabled style={styles.chipArea} contentContainerStyle={styles.chips} keyboardShouldPersistTaps="handled">
-        {choices.map((x) => (
-          <Chip
-            key={x.id}
-            label={tagLabel(x)}
-            selected={picked.includes(tagRef(x))}
-            onPress={
-              busy ? undefined : () => setPicked((p) => (p.includes(tagRef(x)) ? p.filter((r) => r !== tagRef(x)) : [...p, tagRef(x)]))
-            }
-          />
-        ))}
-      </ScrollView>
+      <TagChips
+        tags={choices}
+        isSelected={(ref) => picked.includes(ref)}
+        onPress={
+          busy ? undefined : (x) => setPicked((p) => (p.includes(tagRef(x)) ? p.filter((r) => r !== tagRef(x)) : [...p, tagRef(x)]))
+        }
+        reveal={reveal}
+      />
       <Input
         value={name}
         onChangeText={(v) => {
@@ -166,6 +202,7 @@ function ManagerBody() {
   const { tags, load, error, setError, retry } = useTags();
   /** 고치는 태그. null이면 새로 만들기 */
   const [editing, setEditing] = useState<Tag | null>(null);
+  const [reveal, setReveal] = useState<{ ref: string } | null>(null);
   const [name, setName] = useState('');
   const [busy, setBusy] = useState(false);
 
@@ -199,21 +236,17 @@ function ManagerBody() {
   const canSave = !!name.trim() && oneSpace(name) !== editing?.name;
   // 기본 태그는 이 목록에 없다. '같은 이름이 있다'고만 하면 어디 있는지 알 수 없다
   const isBasic = tags.some((x) => x.key && named(name)(x));
-  const save = () => (isBasic ? setError(t.tags.existsBasic) : run(() => saveTag(name, editing?.id)));
+  const save = () => (isBasic ? setError(t.tags.existsBasic) : run(async () => setReveal({ ref: await saveTag(name, editing?.id) })));
   return (
     <>
       <T v="caption">{mine.length ? t.tags.manageHint : t.tags.manageEmpty}</T>
       {mine.length > 0 && (
-        <ScrollView nestedScrollEnabled style={styles.chipArea} contentContainerStyle={styles.chips} keyboardShouldPersistTaps="handled">
-          {mine.map((x) => (
-            <Chip
-              key={x.id}
-              label={x.name}
-              selected={x.id === editing?.id}
-              onPress={busy ? undefined : () => edit(x.id === editing?.id ? null : x)}
-            />
-          ))}
-        </ScrollView>
+        <TagChips
+          tags={mine}
+          isSelected={(ref) => ref === editing?.id}
+          onPress={busy ? undefined : (x) => edit(x.id === editing?.id ? null : x)}
+          reveal={reveal}
+        />
       )}
       <Input
         value={name}
