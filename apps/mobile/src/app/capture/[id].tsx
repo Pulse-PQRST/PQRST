@@ -154,7 +154,7 @@ export default function CaptureDetail() {
       );
       // 답만 못 받고 서버는 다시 분석하고 있을 수 있다. 그러면 지금 보이는 후보는 지워져서 저장되지 않는다
       const latest = await load();
-      if (latest?.status === 'analyzing') toast.hide(shown);
+      if (latest && inboxState(latest) === 'analyzing') toast.hide(shown);
       return;
     }
     setCropUri(null);

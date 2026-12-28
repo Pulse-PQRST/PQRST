@@ -17,7 +17,7 @@ import { captureSourceLabel } from '@/lib/library';
 import { LANGUAGES, languageOf } from '@/lib/languages';
 import { useProfile } from '@/lib/profile';
 import { openScreen } from '@/lib/open-screen';
-import { errorText, type InboxCapture, type InboxState, inboxState, retryAnalysis, retryUseless } from '@/lib/review';
+import { analyzingNow, errorText, type InboxCapture, type InboxState, inboxState, retryAnalysis, retryUseless } from '@/lib/review';
 import { relativeTime } from '@/lib/dates';
 import { useNow } from '@/lib/use-now';
 
@@ -248,8 +248,9 @@ function Item({ capture, now, onChanged }: { capture: InboxCapture; now: number;
   const retry = async () => {
     setRetrying(true);
     const err = await retryAnalysis(capture.id);
-    if (err) toast.show(err, 'error');
-    await onChanged(); // 새 상태를 받기 전에 풀면 끝난 글에 '다시 시도'가 잠깐 보인다
+    const shown = err ? toast.show(err, 'error') : null;
+    const reached = shown !== null && analyzingNow(capture.id).then((yes) => yes && toast.hide(shown));
+    await Promise.all([reached, onChanged()]); // 새 상태를 받기 전에 풀면 끝난 글에 '다시 시도'가 잠깐 보인다
     setRetrying(false);
   };
 
