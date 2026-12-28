@@ -45,6 +45,7 @@ export default function Library() {
     if (profile.target_lang && profile.target_lang !== lang) {
       setLang(profile.target_lang);
       setList(null);
+      setError(null);
       setQuery('');
       setTag(null);
     }
@@ -53,6 +54,7 @@ export default function Library() {
   if (lang && profile.target_lang && !langs.includes(lang)) {
     setLang(profile.target_lang);
     setList(null);
+    setError(null);
     setQuery('');
     setTag(null);
   }
