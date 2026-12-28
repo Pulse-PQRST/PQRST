@@ -373,30 +373,34 @@ export function Page({
   const scrollBottom = inTab ? 16 : bottom + 16;
   // iOS + footer: KeyboardAvoidingView가 본문을 이미 줄이므로 automaticallyAdjustKeyboardInsets까지 켜면 두 번 밀려 위쪽 글이 가려진다.
   //   대신 본문이 줄어든 뒤에 입력칸이 가려졌을 때만 그만큼 올린다
+  // iOS + footer 없음: 처음 누를 때는 iOS가 올려 주지만, 여러 줄 칸이 쓰는 만큼 커지면 따라오지 않아 같은 방법으로 올린다
   const scrollRef = useRef<ScrollViewInstance>(null);
   const scrollY = useRef(0);
   const viewHeight = useRef(0);
   const contentHeight = useRef(0);
   const dragged = useRef(false);
-  const fitToKeyboard = !!footer && Platform.OS === 'ios';
+  const ios = Platform.OS === 'ios';
+  const fitToKeyboard = !!footer && ios;
   const keepInputVisible = useCallback(() => {
     const content = scrollRef.current?.getInnerViewRef();
     if (!content) return;
     TextInput.State.currentlyFocusedInput()?.measureLayout(content, (_x, y, _w, h) => {
-      const hidden = y + h + 24 - (scrollY.current + viewHeight.current);
+      // 본문이 줄지 않는 화면은 화면 끝까지 닿아 있어서 키보드 높이만큼 가려진다
+      const covered = !fitToKeyboard && Keyboard.isVisible() ? (Keyboard.metrics()?.height ?? 0) : 0;
+      const hidden = y + h + 24 - (scrollY.current + viewHeight.current - covered);
       if (hidden > 0) scrollRef.current?.scrollTo({ y: scrollY.current + hidden });
     });
-  }, []);
+  }, [fitToKeyboard]);
   // 본문은 키보드와 함께 서서히 줄고, 다 줄기 전에는 iOS가 예전 크기로 끝을 재서 내려가지 않는다 → 다 올라온 뒤 한 번 더
   useEffect(() => {
-    if (!fitToKeyboard) return;
+    if (!ios) return;
     const sub = Keyboard.addListener('keyboardDidShow', () => requestAnimationFrame(keepInputVisible));
     return () => sub.remove();
-  }, [fitToKeyboard, keepInputVisible]);
+  }, [ios, keepInputVisible]);
   // 결과가 붙거나 키보드가 내려가 높이가 바뀔 때마다 다시 맞춘다
   const settle = () => {
     if (!showEnd) {
-      if (fitToKeyboard) keepInputVisible();
+      if (ios) keepInputVisible();
     } else if (!dragged.current && contentHeight.current > viewHeight.current) {
       scrollRef.current?.scrollTo({ y: contentHeight.current - viewHeight.current });
     }
@@ -415,7 +419,7 @@ export function Page({
         requestAnimationFrame(settle);
       }}
       onScrollBeginDrag={() => (dragged.current = showEnd)}
-      onScroll={fitToKeyboard ? (e) => (scrollY.current = e.nativeEvent.contentOffset.y) : undefined}
+      onScroll={ios ? (e) => (scrollY.current = e.nativeEvent.contentOffset.y) : undefined}
       scrollEventThrottle={16}
       contentInsetAdjustmentBehavior={inTab ? 'automatic' : undefined}
       contentContainerStyle={[styles.content, !footer && { paddingBottom: scrollBottom }, contentStyle]}
