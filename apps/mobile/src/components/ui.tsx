@@ -1055,7 +1055,9 @@ const useBottomInset = () => {
 };
 const ToastInsetCtx = createContext<(owner: number, inset: ToastInset | null) => void>(() => {});
 
-export const TOAST_MS = 2200;
+const TOAST_MS = 2200;
+/** 긴 안내를 다 읽을 수 있게 글자마다 더하는 시간. 두 문장짜리(약 45자)가 4초쯤 된다 */
+const TOAST_MS_PER_CHAR = 90;
 /** 버튼이 있는 토스트(되돌리기)가 보이는 시간 */
 export const TOAST_ACTION_MS = 3000;
 // iOS 26 떠 있는 탭 막대가 safe area 아래 경계에서 차지하는 높이(대략). NativeTabs는 높이를 주는 API가 없어서 상수
@@ -1160,7 +1162,7 @@ function ToastView({
   useEffect(() => {
     const seqAnim = Animated.sequence([
       Animated.timing(anim, { toValue: 1, duration: 220, easing: Easing.out(Easing.cubic), useNativeDriver: true }),
-      Animated.delay(toast.action ? TOAST_ACTION_MS : TOAST_MS),
+      Animated.delay(toast.action ? TOAST_ACTION_MS : Math.max(TOAST_MS, toast.message.length * TOAST_MS_PER_CHAR)),
       Animated.timing(anim, { toValue: 0, duration: 180, easing: Easing.in(Easing.cubic), useNativeDriver: true }),
     ]);
     seqAnim.start(({ finished }) => finished && onDone());
