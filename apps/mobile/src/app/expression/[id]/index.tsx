@@ -19,6 +19,7 @@ import { dueLabel, shortDate } from '@/lib/dates';
 import { dots, keepKatakana, shownForm, shownReading } from '@/lib/text-match';
 import { errorMessage } from '@/lib/errors';
 import { grammarExtras } from '@/lib/grammar';
+import { resyncNotifications } from '@/lib/notifications';
 import { openScreen } from '@/lib/open-screen';
 import { setExpressionTags, tagLabel } from '@/lib/tags';
 import { useReconnected } from '@/lib/use-connection';
@@ -113,6 +114,7 @@ export default function ExpressionScreen() {
     setError(null);
     try {
       await deleteExpression(data.id);
+      resyncNotifications(); // 예약해 둔 알림에 지운 표현이 나오지 않게
       close();
     } catch (e) {
       setError(errorMessage(e));
