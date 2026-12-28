@@ -21,6 +21,7 @@ import { grammarExtras } from '@/lib/grammar';
 import { openScreen } from '@/lib/open-screen';
 import { setExpressionTags, tagLabel } from '@/lib/tags';
 import { useReconnected } from '@/lib/use-connection';
+import { useNow } from '@/lib/use-now';
 
 export default function ExpressionScreen() {
   const { id } = useLocalSearchParams<{ id: string }>();
@@ -28,6 +29,7 @@ export default function ExpressionScreen() {
   const [error, setError] = useState<string | null>(null);
   const [deleting, setDeleting] = useState(false);
   const [tagging, setTagging] = useState(false);
+  const now = useNow(); // 켜 둔 채 날이 바뀌면 '내일'이 '오늘'로
 
   const load = useCallback(
     () =>
@@ -147,7 +149,7 @@ export default function ExpressionScreen() {
 
         <Card style={styles.stats}>
           <Stat value={t.expression.detail.savedTimes(savedCount(data))} label={t.expression.detail.savedLabel} />
-          <Stat value={dueLabel(dues[0] ?? null) ?? '—'} label={t.expression.detail.nextReview} />
+          <Stat value={dueLabel(dues[0] ?? null, new Date(now)) ?? '—'} label={t.expression.detail.nextReview} />
           <Stat value={shortDate(data.created_at)} label={t.expression.detail.savedDate} />
         </Card>
       </Page>

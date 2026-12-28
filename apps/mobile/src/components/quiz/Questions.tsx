@@ -64,7 +64,7 @@ function Flashcard({ item, reps, sessionId, top, onNext, onLock }: QProps) {
       // 응답을 못 받고 다른 버튼을 눌렀으면 서버에 남은 첫 평가를 따른다
       onNext({ item, answer: null, rating: result.rating as Outcome['rating'], result });
     } catch (e) {
-      setError(errorMessage(e, t.errors.saveFailed));
+      setError(errorMessage(e, t.errors.saveFailedRetry));
       setBusy(false);
       onLock(false);
     }

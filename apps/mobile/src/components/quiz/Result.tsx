@@ -63,7 +63,7 @@ export function Result({
     3: t.quiz.rating.easy,
     4: t.quiz.rating.easy,
   };
-  // 정답·오답 수 대신 '오늘 푼 문제 N개 · 이번에 쓴 문장 N개'. 푼 문제는 오늘 모든 세션의 합(서버 값), 없으면 이번 세트. 쓴 문장은 이번 세트
+  // 정답·오답 수 대신 '오늘 푼 문제 N개 · 이번에 쓴 문장 N개'. 푼 문제는 오늘 모든 세션의 합(서버 값). 못 받았으면 이번 세트의 수를 '이번에 푼 문제'로. 쓴 문장은 이번 세트
   const seen = outcomes.filter((o, i) => outcomes.findIndex((x) => x.item.sense_id === o.item.sense_id) === i);
   const written = outcomes.filter((o) => isCompose(o.item) && (o.answer ?? '').trim()).length;
   const solvedHere = outcomes.filter((o) => o.rating || o.result).length;
@@ -121,7 +121,7 @@ export function Result({
         <View style={{ gap: 8 }}>
           <T v="display">{mode === 'extra' ? t.quiz.result.extraTitle : !summary?.goal_met || left ? t.quiz.result.setTitle : t.quiz.result.title}</T>
           <T v="text" style={{ color: c.sub }}>
-            {t.quiz.result.stats(solved, written, stacked)}
+            {t.quiz.result.stats(solved, written, summary?.solved_today != null, stacked)}
           </T>
           {summary?.goal_met === true && (
             <T v="text" style={{ color: c.success, fontWeight: '700' }}>

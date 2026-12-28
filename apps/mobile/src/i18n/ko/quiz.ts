@@ -96,10 +96,10 @@ export const quiz = {
     /** 오늘 풀 문제가 남았을 때 (건너뛴 문제, 목표를 채운 뒤 남은 다른 언어 문제), 세션을 닫지 못해 목표를 채웠는지 모를 때 */
     setTitle: '이번 학습 끝!',
     extraTitle: '추가 학습 끝!',
-    /** solved는 오늘 합계, written은 이번 세트. 쓴 문장이 없으면 뺀다 */
+    /** solved는 오늘 합계, written은 이번 세트. 쓴 문장이 없으면 뺀다. 세션을 닫지 못해 오늘 합계를 모르면(today: false) solved도 이번 세트 */
     /** stacked: 글씨가 커서 한 줄에 안 들어갈 때. 둘째 줄이 '·'로 시작하지 않게 줄을 나눈다 */
-    stats: (solved: number, written: number, stacked = false) =>
-      `오늘 푼 문제 ${solved}개${written ? `${stacked ? '\n' : ' · '}이번에 쓴 문장 ${written}개` : ''}`,
+    stats: (solved: number, written: number, today: boolean, stacked = false) =>
+      `${today ? '오늘' : '이번에'} 푼 문제 ${solved}개${written ? `${stacked ? '\n' : ' · '}${today ? '이번에 ' : ''}쓴 문장 ${written}개` : ''}`,
     goalMet: (streak: number) => `오늘 목표 달성! 연속 ${streak}일째`,
     /** 목표는 채웠는데 다른 언어나 새로 저장한 표현의 문제가 남았을 때. '이어서 학습' 위에 '목표 달성'이라고 하지 않는다 */
     goalMetLeft: (left: number, streak: number) => `연속 ${streak}일째 달성!\n오늘 ${left}문제 더 남았어요.`,
@@ -112,7 +112,7 @@ export const quiz = {
     extra: '추가 학습하기',
     home: '홈으로',
     /** 답은 저장됐는데 세션을 닫지 못해 오늘 목표와 연속 학습이 반영되지 않았을 때 */
-    unsaved: '오늘 학습을 마무리하지 못했어요.\n인터넷 연결을 확인하고 다시 저장해 주세요.',
+    unsaved: '오늘 학습을 마무리하지 못했어요.\n잠시 뒤 다시 저장해 주세요.',
     saveAgain: '다시 저장',
     /** 있는 것만 적는다. 작문은 맞아도 피드백이 있으면 나온다 */
     reviewSection: { wrong: '틀린 문제', compose: '작문 피드백', both: '틀린 문제 · 작문 피드백' },

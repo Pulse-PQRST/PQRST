@@ -176,7 +176,7 @@ export function useConfirmSave(captureId: string, onClose: CloseFn) {
       if (items.some((i) => i.outcome !== 'new')) setResult(items);
       else onClose({ saved: items.length });
     } catch (e) {
-      setSaveError(errorMessage(e, t.errors.saveFailed));
+      setSaveError(errorMessage(e, t.errors.saveFailedRetry));
     } finally {
       setSaving(false);
     }

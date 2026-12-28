@@ -156,7 +156,7 @@ export default function EditExpression() {
       clearDraftSenses(id);
       close();
     } catch (e) {
-      setError(errorMessage(e, t.errors.saveFailed));
+      setError(errorMessage(e, t.errors.saveFailedRetry));
       setSaving(false);
       load();
     }

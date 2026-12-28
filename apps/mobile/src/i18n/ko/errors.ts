@@ -7,11 +7,14 @@ export const errors = {
   offlineBand: '인터넷에 연결되지 않았어요. 연결되면 다시 불러올게요.',
   loadFailed: '불러오지 못했어요',
   retryFailed: '다시 분석하지 못했어요.\n잠시 뒤 다시 시도해 주세요.',
+  /** 알림 창 제목 */
   saveFailed: '저장하지 못했어요',
+  /** 버튼 위 오류 글 */
+  saveFailedRetry: '저장하지 못했어요. 잠시 뒤 다시 시도해 주세요.',
   deleteFailed: '삭제하지 못했어요',
   notFound: '찾을 수 없어요. 이미 지웠을 수 있어요.',
   accountGone: '계정을 찾을 수 없어요. 다시 로그인해 주세요.',
-  sessionFailed: '세션을 만들지 못했어요.',
+  sessionFailed: '시작하지 못했어요. 잠시 뒤 다시 시도해 주세요.',
   serverUnreachable: '서버에 연결하지 못했어요',
   /** 토큰이 만료된 채 인터넷 없이 앱을 열었을 때 */
   offline: '인터넷 연결을 확인해 주세요.\n연결되면 바로 들어가요.',
