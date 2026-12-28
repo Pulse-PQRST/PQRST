@@ -108,6 +108,11 @@ test('typingRank: every step of typing a word finds it', () => {
   for (const [word, typed] of steps) for (const q of typed) assert.equal(typingRank(word, q), 1, `${word} ${q}`);
   assert.equal(typingRank('맛있게 먹다', '먹ㄷ'), 2);
   assert.equal(typingRank('たべる', 'たb'), 1);
+  // 일본어를 로마자로 칠 때 첫 자음
+  for (const [word, q] of [['たべる', 't'], ['つくえ', 'ts'], ['しゃわー', 'sh'], ['シャワー', 's'], ['きょう', 'ky'], ['じかん', 'j']]) assert.equal(typingRank(word, q), 1, `${word} ${q}`);
+  assert.equal(typingRank('たべる', 'k'), null);
+  assert.equal(typingRank('たべる', 'tv'), null);
+  assert.equal(typingRank('いたい', 't'), null);
   assert.equal(typingRank('먹다', '먹ㄴ'), null);
   assert.equal(typingRank('마시다', '먹'), null);
   assert.equal(typingRank('が', 'か'), null);
