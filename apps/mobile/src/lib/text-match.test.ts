@@ -180,6 +180,21 @@ test('oneSpace: 서버 save_tag처럼 앞뒤를 떼고 이어진 빈칸을 하�
   assert.equal(oneSpace('   '), '');
 });
 
+test('bareExpression: a quoted word inside the expression keeps both quotes', () => {
+  for (const [typed, bare] of [
+    ['say "cheese"', 'say "cheese"'],
+    ['say “cheese”!', 'say “cheese”'],
+    ['「はい」と言う', '「はい」と言う'],
+    ['«oui» ou «non»', '«oui» ou «non»'],
+    ['“give up”.', 'give up'],
+    ['“give up.”', 'give up'],
+    ['“give up', 'give up'],
+    ['give up"', 'give up'],
+  ]) {
+    assert.equal(bareExpression(typed), bare);
+  }
+});
+
 test('bareExpression: marks around a typed expression go, marks that belong to it stay', () => {
   for (const [typed, bare] of [
     ['加油！', '加油'],

@@ -195,11 +195,29 @@ export function answerWithReading(answer: string, item: { expression: string; re
 /** 앞뒤 빈칸을 떼고 이어진 빈칸은 하나로 (서버 save_tag와 같다) */
 export const oneSpace = (s: string) => s.trim().replace(/\s+/g, ' ');
 
+const QUOTES = ['""', '“”', '«»', '「」', '『』'];
+
+/** 글을 통째로 감싼 따옴표나 짝이 없는 따옴표를 뗀다. 안쪽 낱말의 것(say "cheese")은 둔다 */
+function unquote(s: string): string {
+  for (const [open, close] of QUOTES) {
+    const has = (x: string) => x.includes(open) || x.includes(close);
+    if (s.length > 1 && s.startsWith(open) && s.endsWith(close) && !has(s.slice(1, -1))) return s.slice(1, -1);
+    if (s.startsWith(open) && !s.slice(1).includes(close)) return s.slice(1);
+    if (s.endsWith(close) && !s.slice(0, -1).includes(open)) return s.slice(0, -1);
+  }
+  return s;
+}
+
 /**
  * 직접 입력한 표현의 앞뒤 문장부호를 뗀다 (加油！, ¿Qué tal?, give up.). 남기면 이미 저장한 加油와 다른 표현이 된다
  *   끝의 마침표는 여러 낱말일 때만. 한 낱말(etc.)이나 안에 마침표가 더 있으면(a.m.) 줄임말일 수 있다
  */
 export function bareExpression(x: string): string {
-  const s = x.trim().replace(/^[\s¿¡"“”«»「『]+|[\s!?！？。，、,;:"“”«»」』]+$/g, '');
-  return (/^[^.]*\s[^.]*\.$/.test(s) ? s.slice(0, -1) : s) || x.trim();
+  let s = x.trim();
+  for (let before = ''; s !== before; ) {
+    before = s;
+    s = unquote(s.replace(/^[\s¿¡]+|[\s!?！？。，、,;:]+$/g, ''));
+    if (/^[^.]*\s[^.]*\.$/.test(s)) s = s.slice(0, -1);
+  }
+  return s || x.trim();
 }
