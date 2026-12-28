@@ -1,4 +1,4 @@
-// 연결된 앱 — Claude에서 PQRST 계정을 허용한 것(OAuth). 목록과 끊기는 Supabase Auth가 준다 (docs/mcp.md)
+// 연결된 앱 — Claude에서 Pullin’ 계정을 허용한 것(OAuth). 목록과 끊기는 Supabase Auth가 준다 (docs/mcp.md)
 //   끊으면 그 앱은 로그인을 연장하지 못하고, 이미 받은 토큰도 서버가 바로 막는다 (마이그레이션 20261227150000)
 import { unknownHosts } from './oauth-hosts';
 import { supabase } from './supabase';

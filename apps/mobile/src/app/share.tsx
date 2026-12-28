@@ -136,14 +136,14 @@ export default function ShareScreen() {
     router.back();
     returnToSourceApp();
   };
-  // Android 뒤로 버튼도 '취소'처럼 원래 앱으로 (안 그러면 PQRST 홈이 남음)
+  // Android 뒤로 버튼도 '취소'처럼 원래 앱으로 (안 그러면 Pullin’ 홈이 남음)
   useScreenBack(() => {
     cancel();
     return true;
   });
 
   const closing = phase.kind === 'sent' || (phase.kind === 'error' && !phase.retry);
-  const top = <TopBar title="PQRST" left={{ label: closing ? t.common.close : t.common.cancel, onPress: cancel }} />;
+  const top = <TopBar title="Pullin’" left={{ label: closing ? t.common.close : t.common.cancel, onPress: cancel }} />;
 
   if (phase.kind === 'sending' || phase.kind === 'sent')
     return (

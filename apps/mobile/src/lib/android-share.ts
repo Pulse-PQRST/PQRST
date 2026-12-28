@@ -1,4 +1,4 @@
-// Android 공유 받기: 다른 앱의 공유 시트(텍스트·사진 한 장)와 텍스트 선택 메뉴 'PQRST에 저장'(PROCESS_TEXT)
+// Android 공유 받기: 다른 앱의 공유 시트(텍스트·사진 한 장)와 텍스트 선택 메뉴 'Pullin’에 저장'(PROCESS_TEXT)
 //   네이티브는 modules/share-intent (ShareReceiverActivity → MainActivity singleTask). 받은 내용은 여기 잠깐 두고 /share 화면을 띄운다
 //   /share가 보내면 returnToSourceApp()으로 원래 앱에 돌아감. iOS는 공유 확장(targets/share)이라 여기선 아무것도 안 함
 import { router } from 'expo-router';

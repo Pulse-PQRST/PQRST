@@ -56,6 +56,7 @@
 | `20261228113000_quality_consent.sql` | 품질 개선용 열람 동의(선택) 시각 `profiles.quality_consent_at`. 이미 동의한 계정(팀원뿐)의 다른 동의는 그대로 둠 |
 | `20261228120000_review_after_delete.sql` | 채점하는 사이 표현을 지우거나 뜻을 고친 경우(`apply_review`). 지운 표현의 답·피드백은 다시 남기지 않고, 빼 둔 AI 작문은 `retired`로 둔다 |
 | `20261228130000_feedback_once.sql` | 같은 사람이 한 시간 안에 다시 보낸 같은 의견은 하나만 남김 (답을 받지 못해 다시 누른 것) |
+| `20261228140000_llm_daily_budget_2usd.sql` | 전체 하루 LLM 상한을 $1에서 $2로 올림 |
 
 테스트는 `supabase/tests/db/`에 있다.
 
@@ -265,7 +266,7 @@
 - 검토 목록의 글: 원문, 분석 결과, 앱 이름, 저장하지 않은 후보. 자동 저장된 표현은 저장 목록에서 따로 지운다.
 - 표현과 뜻: 글자, 뜻, 읽기, 팁, 예문과 번역, 문제, 내 답과 피드백, 태그. 저장한 표현이 하나도 안 남은 글은 원문과 사진도 지운다.
 - 사진 파일은 SQL로 지울 수 없어 앱이 `purged_photos()`로 받아 지운다(`lib/purged-photos.ts`). 실패하면 다음에 앱을 켤 때 다시 한다.
-- 2026-12-27 전에 지운 것에는 내용이 남아 있다. 정리할지는 `questions/feat-real-delete-consent-view.md`에서 정한다.
+- 이 트리거가 생기기 전(2026-12-27)에 지운 것도 12/28에 한 번 정리했다.
 
 **계정 삭제**: `/delete-account`가 `captures` 버킷의 이미지를 먼저 지우고 `auth.users`를 지운다. 나머지 표는 `on delete cascade`로 같이 지워지고, `llm_calls`만 `user_id`가 비워진 채 남는다. 사용자 데이터를 담는 표를 새로 만들면 `auth.users`에 cascade로 잇는다.
 
@@ -275,7 +276,7 @@
 
 **llm_prices**: PK `(model, effective_from)`, 단위는 USD/100만 토큰. 시드는 `claude-haiku-5-5` 입력 0.10, 출력 0.50(캐시 읽기 0.01, 쓰기 0.125)이고, 10만 토큰을 넘으면 0.50, 2.50이다. 표에 없는 모델은 가장 비싼 행의 가격으로 센다.
 
-**app_settings**: `key, value jsonb`. `llm_daily_budget_usd`(1.0, 전체), `llm_user_daily_budget_usd`(0.2, 한 사람), `usd_krw`, `adaptive_level`(수치). `user_daily_captures`(100, 글과 사진), `user_daily_photos`(30)는 한 사람이 하루에 보낼 수 있는 수다. 네 한도는 null이면 제한이 없고, 한 사람 한도는 `app_metadata.role`이 dev·admin이면 걸리지 않는다.
+**app_settings**: `key, value jsonb`. `llm_daily_budget_usd`(2.0, 전체. 12/28에 1.0에서 올림), `llm_user_daily_budget_usd`(0.2, 한 사람), `usd_krw`, `adaptive_level`(수치). `user_daily_captures`(100, 글과 사진), `user_daily_photos`(30)는 한 사람이 하루에 보낼 수 있는 수다. 네 한도는 null이면 제한이 없고, 한 사람 한도는 `app_metadata.role`이 dev·admin이면 걸리지 않는다.
 
 **llm_holds**: `id, user_id, amount_usd, created_at`. 부르는 중인 LLM 호출이 쓸 수 있는 가장 큰 금액이다. `llm_reserve`가 넣고, 호출이 끝나 `llm_calls`에 남기면 지운다. 그 사이 계정이 지워지면 `user_id`만 비우고, 끝난 호출도 주인 없이 남긴다. 5분이 지난 것은 세지 않는다. service_role만 접근한다.
 

@@ -1,4 +1,4 @@
-# apps/mobile: PQRST 앱 (Expo SDK 58, Expo Router)
+# apps/mobile: Pullin’ 앱 (Expo SDK 58, Expo Router)
 
 ## 처음 한 번
 ```bash
@@ -43,7 +43,7 @@ Expo Go는 공유 확장이 안 돼서 쓰지 않는다. `ios/`, `android/`는 �
 `expo-targets`로 만든 iOS 공유 확장이다. 화면은 React Native로 그린다. `npx expo run:ios`가 앱과 확장을 같이 빌드한다.
 - 앱을 한 번 열어야 확장이 쓸 capture token이 App Group(`group.com.pqrst.app.<APP_VARIANT>`)에 생긴다.
 - Xcode에서 직접 빌드할 때는 `ios/.xcode.env.local`에 `export APP_VARIANT=<이름>`을 넣는다. 빠지면 앱만 `dev` App Group을 써서, 확장이 토큰을 못 찾거나 전에 로그인한 계정으로 보낸다. `ios/`를 새로 만들면 다시 넣는다.
-- 시뮬레이터 Safari에서 문장을 골라 공유하고 PQRST를 누른다. 처음에는 공유 시트 맨 끝 "더 보기"에서 켜야 한다.
+- 시뮬레이터 Safari에서 문장을 골라 공유하고 Pullin’을 누른다. 처음에는 공유 시트 맨 끝 "더 보기"에서 켜야 한다.
   - 300자 이하는 "보냈어요"를 띄우고 저절로 닫힌다.
   - 300자를 넘으면 시트에서 줄인 뒤 보낸다.
   - 아무것도 고르지 않고 공유하면 붙여넣기 입력창이 뜬다.
@@ -52,7 +52,7 @@ Expo Go는 공유 확장이 안 돼서 쓰지 않는다. `ios/`, `android/`는 �
 
 ## 시뮬레이터에서 Must 흐름 한 바퀴
 1. 처음 실행하면 온보딩(언어 → 레벨 → 저장하는 법 → 자동 저장 → 알림 → '시작하기')을 지나 홈으로 간다.
-2. 홈 붙여넣기 칸에 문장을 넣고 보낸다. Safari에서 PQRST로 공유해도 된다. 분석이 끝나면 홈 탭에 배지가 붙는다.
+2. 홈 붙여넣기 칸에 문장을 넣고 보낸다. Safari에서 Pullin’으로 공유해도 된다. 분석이 끝나면 홈 탭에 배지가 붙는다.
    - `ANTHROPIC_API_KEY`가 없으면 분석은 "분석 서버 설정이 안 돼 있어요"로 실패한다. 이때도 직접 입력으로 저장할 수 있다.
 3. 검토 상세를 본다.
    - 추천 표현만 체크돼 있다. 행을 누르면 뜻이 보이고, 원문 뜻만 체크돼 있다.
@@ -78,7 +78,7 @@ APP_VARIANT=hyeonu npx expo run:ios --device <UDID> --configuration Release   # 
 - `eas build -p android --profile preview`를 돌리면 설치 링크가 나온다. Expo 계정 로그인이 필요하고, 무료라 대기열이 있다.
 - `.env`는 EAS에 올라가지 않는다. 처음 한 번 `EXPO_PUBLIC_SUPABASE_*`를 EAS 환경변수로 넣는다. 방법은 루트 `README.md`의 Android 절에 있다.
 - 공유 받기
-  - 다른 앱의 공유 시트(텍스트, 사진 한 장)와 텍스트 선택 메뉴 'PQRST에 저장'으로 받는다.
+  - 다른 앱의 공유 시트(텍스트, 사진 한 장)와 텍스트 선택 메뉴 'Pullin’에 저장'으로 받는다.
   - 받은 내용은 앱의 /share 화면으로 가고, 보낸 뒤 원래 앱으로 돌아간다.
   - 코드는 `modules/share-intent`, `plugins/withShareIntent.js`에 있다.
 - 로컬 알림이 있다. Android 13 이상은 온보딩 알림 단계에서 권한을 요청한다.

@@ -194,7 +194,7 @@ function Sheet(props: ShareProps) {
           </Pressable>
           <View style={styles.logo}>
             <Text style={[styles.logoText, { color: c.text }]}>
-              PQRST
+              Pullin’
             </Text>
           </View>
           <View style={{ width: 48 }} />

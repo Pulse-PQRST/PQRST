@@ -935,7 +935,7 @@ export function Logo() {
   return (
     <View style={{ flexDirection: 'row', alignItems: 'baseline', gap: 4 }}>
       <T v="heading" maxFontSizeMultiplier={1.5}>
-        PQRST
+        Pullin’
       </T>
     </View>
   );

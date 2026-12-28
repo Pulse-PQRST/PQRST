@@ -82,7 +82,7 @@ function Welcome({ onSignup, onLogin }: { onSignup: () => void; onLogin: () => v
           accessible={false}
         />
         <T v="display" style={{ marginTop: -36 }}>
-          PQRST
+          Pullin’
         </T>
       </View>
     </Page>

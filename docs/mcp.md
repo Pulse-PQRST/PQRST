@@ -1,6 +1,6 @@
 # MCP 서버 (Claude 연결)
 
-Claude(claude.ai, 데스크톱, 모바일, Claude Code)에서 PQRST를 쓸 수 있게 하는 원격 MCP 서버다. 두 가지를 한다.
+Claude(claude.ai, 데스크톱, 모바일, Claude Code)에서 Pullin’을 쓸 수 있게 하는 원격 MCP 서버다. 두 가지를 한다.
 
 1. 대화에서 나온 표현을 저장한다. Claude가 직접 정리해서 보내고, 서버는 LLM으로 다시 분석하지 않는다.
 2. 오늘 복습할 카드를 Claude에게 준다. Claude는 대화로 퀴즈를 낸다. 채점과 FSRS 기록은 하지 않는다.

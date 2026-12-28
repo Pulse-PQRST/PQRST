@@ -1,4 +1,6 @@
-# PQRST(가칭) 구현 세션 안내
+# Pullin’ 구현 세션 안내
+
+서비스 이름은 12/28에 PQRST(가칭)에서 Pullin’으로 정했다. 작은따옴표는 `’`(U+2019)다. 레포 이름, 번들 ID(`com.pqrst.app`), `slug`, `scheme`은 PQRST 그대로다.
 
 외국어 학습자가 다른 앱에서 본 표현을 공유 시트로 저장하면 AI가 표현을 뽑고 FSRS로 복습시키는 앱의 MVP다. MVP 마감(2026-12-19)은 지났고, 지금은 Cycle 3(배포·지표 측정)이다. 일정은 `docs/plan.md`에 있다.
 
@@ -23,7 +25,7 @@
 - 늦어지면 F3, F4, 앱 안 사진 추가, F2 순서로 뺀다. F1, F5, F6, F7, F8은 지킨다.
 
 ## Git
-- 레포는 `Pulse-PQRST/PQRST`(org, private)다. 옛 주소 `HYE0NU/PQRST`는 자동으로 연결된다.
+- 레포는 `Pulse-PQRST/PQRST`(org, public)다. 누구나 볼 수 있으니 전화번호 같은 개인정보도 넣지 않는다. 옛 주소 `HYE0NU/PQRST`는 자동으로 연결된다.
 - `main`은 직접 고치지 않는다. `feat/F1-share-text`, `fix/...` 같은 브랜치에서 PR을 올린다.
 - 비밀값(.env*, 키, 토큰)은 커밋하지 않는다. 먼저 `.gitignore`를 확인한다.
 

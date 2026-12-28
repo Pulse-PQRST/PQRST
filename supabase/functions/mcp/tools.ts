@@ -78,7 +78,7 @@ async function requireLearner(deps: ToolDeps, userId: string): Promise<Learner> 
   if (!learner || !learner.target_lang) {
     throw new ToolError(
       "not_onboarded",
-      "This account has not finished setup in the PQRST app. Ask the user to open the app and finish the first-run setup.",
+      "This account has not finished setup in the Pullin’ app. Ask the user to open the app and finish the first-run setup.",
     );
   }
   return learner;

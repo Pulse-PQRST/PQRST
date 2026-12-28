@@ -1,6 +1,6 @@
 # OAuth 동의 페이지, 개인정보처리방침
 
-Claude가 PQRST MCP 서버(`supabase/functions/mcp`)에 연결할 때 사용자가 로그인하고 허용하는 페이지다. Supabase Auth OAuth 2.1 서버가 `site_url + /oauth/consent?authorization_id=…`로 보낸다. 설계는 `docs/mcp.md`에 있다.
+Claude가 Pullin’ MCP 서버(`supabase/functions/mcp`)에 연결할 때 사용자가 로그인하고 허용하는 페이지다. Supabase Auth OAuth 2.1 서버가 `site_url + /oauth/consent?authorization_id=…`로 보낸다. 설계는 `docs/mcp.md`에 있다.
 
 - 정적 파일뿐이다: `public/`(HTML·CSS·JS). supabase-js는 `public/vendor/`에 받아 둔 고정 버전이다. 올릴 때는 npm 패키지의 `dist/umd/supabase.js`를 새 버전 이름으로 넣고 `index.html`의 주소를 바꾼다.
 - `node build.mjs`가 `dist/`를 만들고, 환경변수로 `config.js`를 쓴다.
