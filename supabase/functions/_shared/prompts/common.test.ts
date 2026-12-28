@@ -9,6 +9,14 @@ Deno.test("cleanGrammar: indefinite articles are dropped, el/la is kept", () => 
   assertEquals(cleanGrammar({ article: "la" }).article, "la");
 });
 
+Deno.test("cleanGrammar: the plural is kept without its article", () => {
+  const is = (given: string, want: string) => assertEquals(cleanGrammar({ plural: given }).plural, want);
+  is("les poêles", "poêles");
+  is("Las aguas", "aguas");
+  is("lesiones", "lesiones");
+  is("eaux", "eaux");
+});
+
 Deno.test("cleanGrammar: only the article is kept when the model adds an explanation", () => {
   const is = (given: string, want: string | undefined) => assertEquals(cleanGrammar({ article: given }).article, want);
   is("el (el agua, las aguas)", "el");
