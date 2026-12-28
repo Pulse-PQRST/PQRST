@@ -4,7 +4,7 @@ import { type ReactNode, useEffect, useState } from 'react';
 
 import { t } from '@/i18n';
 import { errorMessage } from '@/lib/errors';
-import { genderLabel, type Grammar } from '@/lib/grammar';
+import { genderLabel, type Grammar, posName } from '@/lib/grammar';
 import { resyncNotifications } from '@/lib/notifications';
 import { type Candidate, type Capture, type ConfirmItem, confirm, type Selection, type SenseDetails } from '@/lib/review';
 import { suggestedTag, type Tag, tagRef } from '@/lib/tags';
@@ -42,13 +42,9 @@ export interface Draft {
   tags: Tag[] | null;
 }
 
-/** 후보 편집에서 고를 수 있는 품사 — 이름은 t.lang.pos */
-const POS_OPTIONS = ['noun', 'verb', 'adjective', 'adverb', 'phrase', 'idiom', 'preposition', 'conjunction', 'pronoun'];
-const POS_KO: Record<string, string> = Object.fromEntries(POS_OPTIONS.map((k) => [k, t.lang.pos[k]]));
-
 /** 표현 아래 줄: 읽는 법 · 품사(성) · 뜻. 뜻이 여럿이면 뜻 앞에 번호를 붙인다 */
 export function draftLine(d: Draft, sense: SenseDraft | null | undefined): string {
-  const pos = d.pos ? (POS_KO[d.pos.toLowerCase()] ?? d.pos) : null;
+  const pos = posName(d.pos);
   // 성은 뜻마다 다를 수 있어서(el capital / la capital) 그 뜻의 grammar.gender
   const g = genderLabel(sense?.grammar, true);
   return dots([
@@ -147,8 +143,8 @@ export interface OutcomeProps {
   capture: Capture;
   top: CaptureTop;
   onClose: CloseFn;
-  /** 이 화면을 닫는 중. 다시 누르지 못하게 */
-  leaving: boolean;
+  /** 이 화면을 닫는 중. 다시 누르지 못하게. 지우는 중이면 아래 버튼에 로딩을 보이지 않는다 (저장하는 것처럼 보인다) */
+  leaving: 'close' | 'delete' | null;
   /** 직접 적은 표현·뜻이 있는지 알린다. 있으면 나가기 전에 묻는다 */
   onDirty: (dirty: boolean) => void;
 }

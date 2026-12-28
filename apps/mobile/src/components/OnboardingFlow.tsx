@@ -33,7 +33,8 @@ export function OnboardingFlow({
   const [step, setStep] = useState(0);
   const [answers, setAnswers] = useState(() => firstAnswers(initialLangs));
   const set = (patch: Partial<Answers>) => setAnswers((a) => ({ ...a, ...patch }));
-  const [saving, setSaving] = useState(false);
+  /** 저장하는 동안 누른 버튼 */
+  const [saving, setSaving] = useState<'allow' | 'skip' | null>(null);
   const [error, setError] = useState<string | null>(null);
 
   const langs = orderedLangs(answers);
@@ -54,19 +55,19 @@ export function OnboardingFlow({
     return true;
   });
 
-  const finish = async (allowed: boolean) => {
-    setSaving(true);
+  const finish = async (allowed: boolean, by: 'allow' | 'skip') => {
+    setSaving(by);
     setError(null);
     const err = await onFinish(toResult(answers, allowed));
     if (err) {
-      setSaving(false);
+      setSaving(null);
       setError(err);
     }
     // 성공하면 루트가 탭으로 바꾼다
   };
   const allow = async () => {
-    setSaving(true); // 허용 창이 뜨기 전에 또 누르면 저장도 두 번 된다
-    finish(await requestPermission().catch(() => false));
+    setSaving('allow'); // 허용 창이 뜨기 전에 또 누르면 저장도 두 번 된다
+    finish(await requestPermission().catch(() => false), 'allow');
   };
   const top = <TopBar title={`${step + 1}/${STEPS.length}`} onBack={step === 0 ? undefined : () => !saving && back()} />;
   const nextButton = (disabled = false) => <Button title={t.common.next} disabled={disabled} onPress={() => settled() && next()} />;
@@ -117,7 +118,7 @@ export function OnboardingFlow({
                   {errorLine}
                 </>
               ),
-              footer: <Button title={t.onboarding.notify.start} loading={saving} onPress={() => finish(false)} />,
+              footer: <Button title={t.onboarding.notify.start} loading={!!saving} onPress={() => finish(false, 'skip')} />,
             }
           : {
               body: (
@@ -130,10 +131,17 @@ export function OnboardingFlow({
                 <>
                   <Button
                     title={t.onboarding.notify.allow}
-                    loading={saving}
+                    loading={saving === 'allow'}
+                    disabled={saving === 'skip'}
                     onPress={() => settled() && allow()}
                   />
-                  <Button title={t.onboarding.notify.skip} kind="ghost" disabled={saving} onPress={() => settled() && finish(false)} />
+                  <Button
+                    title={t.onboarding.notify.skip}
+                    kind="ghost"
+                    loading={saving === 'skip'}
+                    disabled={saving === 'allow'}
+                    onPress={() => settled() && finish(false, 'skip')}
+                  />
                 </>
               ),
             };

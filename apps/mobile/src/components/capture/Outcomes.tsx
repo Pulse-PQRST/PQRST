@@ -83,11 +83,11 @@ export function AlreadySaved({ capture, top, onClose, leaving }: Omit<OutcomePro
     return (
       <Page top={top()}>
         <SourceCard capture={capture} />
-        <DuplicateDialog busy={leaving} items={resaved} captureId={capture.id} onOk={() => onClose({ reviewed: true })} onBack={() => onClose()} />
+        <DuplicateDialog busy={!!leaving} items={resaved} captureId={capture.id} onOk={() => onClose({ reviewed: true })} onBack={() => onClose()} />
       </Page>
     );
   return (
-    <Page top={top()} locked={leaving} footer={<Button title={t.common.confirm} loading={leaving} onPress={() => onClose({ reviewed: true })} />}>
+    <Page top={top()} locked={!!leaving} footer={<Button title={t.common.confirm} loading={leaving === 'close'} disabled={leaving === 'delete'} onPress={() => onClose({ reviewed: true })} />}>
       <SourceCard capture={capture} />
       {saved.length ? (
         <View>
@@ -131,19 +131,25 @@ export function Failed({
     <>
       <Page
         top={top(saving || retrying)}
-        locked={saving || retrying || leaving}
+        locked={saving || retrying || !!leaving}
         footer={
           manual.length ? (
             <>
               {saveError && <ErrorText>{saveError}</ErrorText>}
-              <Button title={t.capture.saveSelected(manual.length)} loading={saving || leaving} onPress={() => save(manual.map(toSelection))} />
+              <Button
+                title={t.capture.saveSelected(manual.length)}
+                loading={saving || leaving === 'close'}
+                disabled={leaving === 'delete'}
+                onPress={() => save(manual.map(toSelection))}
+              />
             </>
           ) : canRetry ? (
             <>
               {retryError && <ErrorText>{retryError}</ErrorText>}
               <Button
                 title={t.common.retry}
-                loading={retrying || leaving}
+                loading={retrying || leaving === 'close'}
+                disabled={leaving === 'delete'}
                 onPress={async () => {
                   setRetrying(true);
                   setRetryError(null);
@@ -181,6 +187,7 @@ export function Failed({
               <T v="caption">{draftLine(d, d.senses[0])}</T>
             </View>
             <IconButton
+              flush
               name="close"
               label={f.remove(d.baseForm ?? d.expression)}
               onPress={() => setManual((ms) => ms.filter((m) => m.key !== d.key))}

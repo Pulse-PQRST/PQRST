@@ -16,6 +16,11 @@ const GENDER_SHORT = t.lang.genderShort;
 const VERB_CLASS = t.lang.verbClass;
 const ADJ_CLASS = t.lang.adjClass;
 
+/** 품사 이름. 우리말 이름이 없는 코드(other)는 보이지 않는다 */
+export function posName(pos?: string | null): string | null {
+  return (pos && t.lang.pos[pos.toLowerCase()]) || null;
+}
+
 export function genderLabel(g?: Grammar | null, short = false): string | null {
   const k = g?.gender?.toLowerCase();
   if (!k) return null;

@@ -45,13 +45,16 @@ function useTags() {
     setError(null);
     open();
   };
-  /** 방금 만든 태그를 목록에 넣는다. 다시 받다가 실패하면 만든 태그를 고를 수 없다 */
-  const add = (id: string, name: string) => {
-    const all = [...(tags ?? []), { id, key: null, name }];
+  /** 방금 만들거나 이름을 바꾼 태그를 목록에 넣는다. 다시 받다가 실패하면 저장되지 않은 것처럼 보인다 */
+  const put = (id: string, name: string) => {
+    const now = tags ?? [];
+    const tag: Tag = { id, key: null, name };
+    const all = now.some((x) => x.id === id) ? now.map((x) => (x.id === id ? tag : x)) : [...now, tag];
     setTags(all);
     return all;
   };
-  return { tags, load, add, error, setError, retry };
+  const drop = (id: string) => setTags((now) => now && now.filter((x) => x.id !== id));
+  return { tags, load, put, drop, error, setError, retry };
 }
 
 /** 태그를 아직 못 불러왔을 때 */
@@ -133,7 +136,7 @@ export function TagPicker({
 }
 
 function PickerBody({ selected, onSave }: { selected: Tag[]; onSave: (tags: Tag[]) => void | Promise<void> }) {
-  const { tags, load, add, error, setError, retry } = useTags();
+  const { tags, load, put, error, setError, retry } = useTags();
   const [picked, setPicked] = useState(() => selected.map(tagRef));
   const [reveal, setReveal] = useState<{ ref: string } | null>(null);
   const [name, setName] = useState('');
@@ -145,7 +148,7 @@ function PickerBody({ selected, onSave }: { selected: Tag[]; onSave: (tags: Tag[
   const make = async (text: string): Promise<[string, Tag[]]> => {
     try {
       const id = await saveTag(text);
-      return [id, choicesOf(add(id, text))];
+      return [id, choicesOf(put(id, text))];
     } catch (e) {
       // 목록을 받은 뒤 생긴 같은 이름의 태그 (다른 기기에서 만들었거나, 앞서 만들고 답을 받지 못했다) → 그 태그를 고른다
       const all = e instanceof UserError ? choicesOf(await load().catch(() => [])) : [];
@@ -226,7 +229,7 @@ export function TagManager({ visible, onClose }: { visible: boolean; onClose: ()
 }
 
 function ManagerBody() {
-  const { tags, load, error, setError, retry } = useTags();
+  const { tags, load, put, drop, error, setError, retry } = useTags();
   /** 고치는 태그. null이면 새로 만들기 */
   const [editing, setEditing] = useState<Tag | null>(null);
   const [reveal, setReveal] = useState<{ ref: string } | null>(null);
@@ -244,7 +247,7 @@ function ManagerBody() {
     try {
       await work();
       edit(null);
-      await load();
+      await load().catch(() => {}); // 바꾼 것은 이미 목록에 넣었다. 실패했다고 하면 저장되지 않은 줄 안다
     } catch (e) {
       // 다른 기기에서 만들거나 지운 태그일 수 있다
       const now = e instanceof UserError ? await load().catch(() => null) : null;
@@ -255,7 +258,7 @@ function ManagerBody() {
     }
   };
   const remove = async (tag: Tag) => {
-    if (await ask(t.tags.removeTitle(tag.name), t.tags.removeBody, t.common.delete, { destructive: true })) run(() => deleteTag(tag.id));
+    if (await ask(t.tags.removeTitle(tag.name), t.tags.removeBody, t.common.delete, { destructive: true })) run(() => deleteTag(tag.id).then(() => drop(tag.id)));
   };
 
   if (!tags) return <NotLoaded error={error} onRetry={retry} />;
@@ -263,7 +266,14 @@ function ManagerBody() {
   const canSave = !!name.trim() && oneSpace(name) !== editing?.name;
   // 기본 태그는 이 목록에 없다. '같은 이름이 있다'고만 하면 어디 있는지 알 수 없다
   const isBasic = tags.some((x) => x.key && named(name)(x));
-  const save = () => (isBasic ? setError(t.tags.existsBasic) : run(async () => setReveal({ ref: await saveTag(name, editing?.id) })));
+  const save = () => {
+    if (isBasic) return setError(t.tags.existsBasic);
+    run(async () => {
+      const id = await saveTag(name, editing?.id);
+      put(id, oneSpace(name));
+      setReveal({ ref: id });
+    });
+  };
   return (
     <>
       <T v="caption">{mine.length ? t.tags.manageHint : t.tags.manageEmpty}</T>

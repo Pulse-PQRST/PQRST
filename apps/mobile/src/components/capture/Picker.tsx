@@ -63,18 +63,18 @@ export function Picker({ capture, top, onClose, leaving, onDirty }: OutcomeProps
     <>
       <Page
         top={top(saving)}
-        locked={saving || leaving}
+        locked={saving || !!leaving}
         footer={
           <>
             {(saveError ?? hideError) && <ErrorText>{saveError ?? hideError}</ErrorText>}
             {settled && !selections.length ? (
-              <Button title={t.common.confirm} loading={leaving} onPress={() => onClose({ reviewed: true })} />
+              <Button title={t.common.confirm} loading={leaving === 'close'} disabled={leaving === 'delete'} onPress={() => onClose({ reviewed: true })} />
             ) : (
               <Button
                 title={selections.length ? t.capture.saveSelected(selections.length) : t.capture.picker.pickPrompt}
                 onPress={() => save(selections)}
-                disabled={!selections.length}
-                loading={saving || leaving}
+                disabled={!selections.length || leaving === 'delete'}
+                loading={saving || leaving === 'close'}
               />
             )}
           </>
@@ -246,7 +246,7 @@ function CandidateRow({
         </View>
         {cefr && <T v="meta" maxFontSizeMultiplier={1.5}>{cefr}</T>}
         {/* 뜻 글자만 고칠 수 있음 — 뜻이 하나면 행에서, 여럿이면 펼친 뜻마다 */}
-        {!multi && main && <IconButton name="edit" label={t.capture.editMeaning.title} onPress={() => onEditSense(main.key)} />}
+        {!multi && main && <IconButton flush name="edit" label={t.capture.editMeaning.title} onPress={() => onEditSense(main.key)} />}
         {multi && (
           <View style={styles.chevron}>
             <Icon name={d.expanded ? 'up' : 'down'} />
@@ -287,7 +287,7 @@ function CandidateRow({
                   </T>
                 )}
               </View>
-              <IconButton name="edit" label={t.capture.editMeaning.nth(i + 1)} onPress={() => onEditSense(s.key)} />
+              <IconButton flush name="edit" label={t.capture.editMeaning.nth(i + 1)} onPress={() => onEditSense(s.key)} />
             </Pressable>
           ))}
         </Card>
