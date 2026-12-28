@@ -7,12 +7,11 @@ import { t } from '@/i18n';
 
 import { base64ToBytes } from './base64';
 import { trackedFetch } from './connection';
+import { MAX_SIDE, uploadMaxSide } from './image-size';
 import { TEXT_MAX_CHARS } from './text-limit';
 
 export const SUPABASE_URL = process.env.EXPO_PUBLIC_SUPABASE_URL ?? '';
 export const PUBLISHABLE_KEY = process.env.EXPO_PUBLIC_SUPABASE_PUBLISHABLE_KEY ?? '';
-
-const IMAGE_MAX_SIDE = 1600;
 
 export type CaptureAuth = { kind: 'token'; token: string } | { kind: 'jwt'; jwt: string };
 export type CaptureResult =
@@ -59,12 +58,16 @@ export function sendCaptureText(
 }
 
 /**
- * 스크린샷을 긴 변 1600px JPEG로 줄인다 (HEIC는 분석 API가 못 읽어서 항상 JPEG로).
+ * 스크린샷을 긴 변 1600px(아주 긴 것은 2576px) JPEG로 줄인다 (HEIC는 분석 API가 못 읽어서 항상 JPEG로).
  * 확장 메모리 한도 때문에 원본은 메모리에 올리지 않고 파일 URI로만 다룬다. 줄인 JPEG(보통 수백 KB)만 base64로 받는다.
  */
 export async function prepareImage(uri: string): Promise<{ uri: string; base64: string | null }> {
   // 읽을 때부터 줄인다. 카메라 사진(4,800만 화소)을 그대로 펼치면 200MB 가까이 써서 확장이 꺼진다
-  const ref = await ImageManipulator.manipulate(uri, { maxWidth: IMAGE_MAX_SIDE, maxHeight: IMAGE_MAX_SIDE }).renderAsync();
+  const load = (side: number) => ImageManipulator.manipulate(uri, { maxWidth: side, maxHeight: side }).renderAsync();
+  let ref = await load(MAX_SIDE);
+  // 긴 사진인지는 읽어 봐야 안다. 폭이 좁아서 크게 다시 읽어도 메모리를 많이 쓰지 않는다
+  const side = uploadMaxSide(ref.width, ref.height);
+  if (side > MAX_SIDE) ref = await load(side);
   const saved = await ref.saveAsync({ format: SaveFormat.JPEG, compress: 0.7, base64: Platform.OS !== 'web' });
   return { uri: saved.uri, base64: saved.base64 ?? null };
 }
@@ -113,7 +116,7 @@ export interface CropRect {
 }
 
 /**
- * 인식 영역 다시 지정: 스크린샷을 crop만큼 잘라 긴 변 1600px JPEG로 /analyze(멀티파트)에 보낸다.
+ * 인식 영역 다시 지정: 스크린샷을 crop만큼 잘라 보낼 크기(uploadMaxSide)의 JPEG로 /analyze(멀티파트)에 보낸다.
  * image는 자르기 화면이 받아 둔 원본. 주소로 다시 받으면 연결이 끊겼을 때 '보낼 수 없는 사진'으로 잘못 알린다. 서버가 capture의 이미지를 바꾸고 검토 전 후보를 지운 뒤 다시 분석한다
  */
 export async function reanalyzeWithCrop(
@@ -123,7 +126,7 @@ export async function reanalyzeWithCrop(
   let base64: string | null;
   try {
     const cropped = await ImageManipulator.manipulate(input.image).crop(input.crop).renderAsync();
-    const scale = Math.min(1, IMAGE_MAX_SIDE / Math.max(cropped.width, cropped.height));
+    const scale = Math.min(1, uploadMaxSide(cropped.width, cropped.height) / Math.max(cropped.width, cropped.height));
     const ref =
       scale < 1
         ? await ImageManipulator.manipulate(input.image)

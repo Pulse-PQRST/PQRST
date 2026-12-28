@@ -1,6 +1,6 @@
 // 기본 덱 추가 — 저장 목록에서 고른 언어(?lang), 없으면 지금 학습 언어. 온보딩처럼 난이도와 주제를 뱃지로 고르고 버튼 하나로 추가한다
 //   아직 없는 표현만 한 번에 30개까지. 추가하면 저장 목록에 들어가고 퀴즈가 생긴다
-//   들어오는 곳: 홈(저장한 표현이 없을 때) '기본 덱으로 시작하기', 저장 목록 오른쪽 위 '기본 덱'
+//   들어오는 곳: 홈 '기본 덱으로 시작하기'(저장한 표현이 없을 때)·'기본 덱 추가하기'(더 풀 카드가 없을 때), 저장 목록 오른쪽 위 '기본 덱'
 import { router, useLocalSearchParams } from 'expo-router';
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { StyleSheet, View } from 'react-native';
@@ -40,7 +40,12 @@ export default function Decks() {
     const n = ++latest.current;
     return fetchTopicDecks(lang, level)
       .then((r) => n === latest.current && setDecks(r))
-      .catch((e) => n === latest.current && setError(errorMessage(e)));
+      .catch((e) => {
+        if (n !== latest.current) return;
+        // 추가한 뒤 새로 받지 못한 것일 수 있다. 옛 목록을 두면 오류를 보고 추가 버튼을 또 눌러 30개가 더 들어간다
+        setDecks(null);
+        setError(errorMessage(e));
+      });
   }, [lang, level]);
   useEffect(() => {
     load();

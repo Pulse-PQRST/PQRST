@@ -439,7 +439,7 @@
     "accepted_answers": [
      "sings"
     ],
-    "translation": "그는 춤은 못 추지만 **노래는 아주 잘해요**."
+    "translation": "그는 춤은 못 추지만 노래는 아주 잘 **불러요**."
    }
   ],
   "compose": {
@@ -1477,7 +1477,7 @@
      "got",
      "received"
     ],
-    "translation": "그녀는 자기 노래로 **상을 탔어요**."
+    "translation": "그녀는 자기 노래로 상을 **탔어요**."
    },
    {
     "sentence": "We ___ the game by one point.",
@@ -1503,7 +1503,7 @@
      "get",
      "receive"
     ],
-    "translation": "그 영화가 **상을 탔어요**?"
+    "translation": "그 영화가 상을 **탔어요**?"
    },
    {
     "sentence": "Our team lost yesterday, but we'll ___ tomorrow.",
@@ -1595,7 +1595,7 @@
      "is named",
      "is titled"
     ],
-    "translation": "그 영화는 **제목이 '붉은 집'이에요**."
+    "translation": "그 영화는 **제목이** '붉은 집'**이에요**."
    },
    {
     "sentence": "I don't know what this ___.",
@@ -1612,7 +1612,7 @@
      "is called",
      "is named"
     ],
-    "translation": "우리 개 **이름은 코코예요**."
+    "translation": "우리 개 **이름은** 코코**예요**."
    },
    {
     "sentence": "In England, this sport ___ football.",
@@ -3993,7 +3993,7 @@
     "accepted_answers": [
      "released"
     ],
-    "translation": "그 게임의 원작은 언제 **출시됐어요**, 1998년이에요, 1999년이에요?"
+    "translation": "원작 게임은 언제 **출시됐어요**, 1998년이에요, 1999년이에요?"
    },
    {
     "sentence": "The studio ___ the first trailer this morning.",
@@ -4057,7 +4057,7 @@
     "accepted_answers": [
      "addictive"
     ],
-    "translation": "**중독성**이 너무 강해서 그 앱을 지웠어요."
+    "translation": "**중독성이** 너무 **강해서** 그 앱을 지웠어요."
    },
    {
     "sentence": "What makes these shows so ___?",
@@ -4065,7 +4065,7 @@
     "accepted_answers": [
      "addictive"
     ],
-    "translation": "이런 프로그램들은 왜 이렇게 **중독성**이 있을까요?"
+    "translation": "이런 프로그램들은 왜 이렇게 **중독성이 있을까요**?"
    },
    {
     "sentence": "Short videos can be ___, especially for teenagers.",
@@ -4073,7 +4073,7 @@
     "accepted_answers": [
      "addictive"
     ],
-    "translation": "짧은 영상은 특히 십 대에게 **중독성**이 있을 수 있어요."
+    "translation": "짧은 영상은 특히 십 대에게 **중독성이 있을** 수 있어요."
    },
    {
     "sentence": "The song is so ___ that I've played it fifty times today.",
@@ -4082,7 +4082,7 @@
      "addictive",
      "catchy"
     ],
-    "translation": "그 노래는 **중독성**이 너무 강해서 오늘 쉰 번이나 틀었어요."
+    "translation": "그 노래는 **중독성이** 너무 **강해서** 오늘 쉰 번이나 틀었어요."
    },
    {
     "sentence": "She writes ___ crime novels that you can't put down.",
@@ -4300,7 +4300,7 @@
     "accepted_answers": [
      "hilarious"
     ],
-    "translation": "웨딩 케이크 장면은 정말 배꼽 빠지게 **웃겨요**."
+    "translation": "웨딩 케이크 장면은 정말 **배꼽 빠지게 웃겨요**."
    },
    {
     "sentence": "You have to watch this clip. It's ___!",
@@ -4311,7 +4311,7 @@
      "really funny",
      "so funny"
     ],
-    "translation": "이 영상 꼭 보세요. 진짜 **웃겨요**!"
+    "translation": "이 영상 꼭 보세요. **진짜 웃겨요**!"
    },
    {
     "sentence": "My uncle told us a ___ story about his first job.",
@@ -4321,7 +4321,7 @@
      "very funny",
      "really funny"
     ],
-    "translation": "삼촌은 첫 직장에 관한 아주 **웃긴** 이야기를 해 주셨어요."
+    "translation": "삼촌은 첫 직장에 관한 **아주 웃긴** 이야기를 해 주셨어요."
    },
    {
     "sentence": "What's so ___ about my new haircut?",
@@ -4339,7 +4339,7 @@
      "hilarious",
      "very funny"
     ],
-    "translation": "비평가들은 그게 아주 **웃기다고** 했지만 저는 한 번도 안 웃었어요."
+    "translation": "비평가들은 그게 **아주 웃기다고** 했지만 저는 한 번도 안 웃었어요."
    },
    {
     "sentence": "He looks shy, but on stage he's absolutely ___.",
@@ -4347,7 +4347,7 @@
     "accepted_answers": [
      "hilarious"
     ],
-    "translation": "그는 수줍어 보이지만 무대에서는 정말 엄청나게 **웃겨요**."
+    "translation": "그는 수줍어 보이지만 무대에서는 정말 **엄청나게 웃겨요**."
    }
   ],
   "compose": {
@@ -5680,7 +5680,8 @@
      "skips ahead",
      "skips forward",
      "jumps ahead",
-     "fast-forwards"
+     "fast-forwards",
+     "skips"
     ],
     "translation": "그는 항상 싸우는 장면으로 **건너뛰어요**."
    },
@@ -5701,7 +5702,8 @@
      "skip ahead",
      "skip forward",
      "jump ahead",
-     "fast-forward"
+     "fast-forward",
+     "skip"
     ],
     "translation": "두 사람이 드디어 만나는 부분으로 **건너뛰면** 안 돼요?"
    }
@@ -7219,7 +7221,7 @@
     "accepted_answers": [
      "cliffhangers"
     ],
-    "translation": "작가들은 **다음이 궁금해지는 결말**을 좋아하는데, 사람들이 일주일 내내 그 얘기를 하게 되기 때문이에요."
+    "translation": "작가들이 **다음이 궁금해지는 결말**을 좋아하는 건 사람들이 일주일 내내 그 얘기를 하게 되기 때문이에요."
    },
    {
     "sentence": "The show was canceled, so that ___ will never be resolved.",

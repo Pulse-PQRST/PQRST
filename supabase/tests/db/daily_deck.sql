@@ -37,8 +37,8 @@ create function pg_temp.solve(s int, k text, n int, p_rating int, p_self boolean
     'card_id', pg_temp.id('c', k, n), 'quiz_item_id', pg_temp.id('q', k, n), 'session_id', md5('session' || s)::uuid,
     'rating', p_rating, 'judged_by', case when p_self then 'self' else 'rule' end, 'is_correct', case when not p_self then p_rating > 1 end,
     'fsrs_log', (select jsonb_build_object('before', jsonb_build_object('state', state)) from public.cards where id = pg_temp.id('c', k, n)),
-    -- 다시·오답은 10분 뒤, 맞히면 3일 뒤
-    'card', jsonb_build_object('due', now() + case when p_rating = 1 then interval '10 minutes' else interval '3 days' end,
+    -- 다시·오답은 10분 뒤(자정 직전에 돌려도 오늘을 넘기지 않게), 맞히면 3일 뒤
+    'card', jsonb_build_object('due', case when p_rating = 1 then least(now() + interval '10 minutes', public.local_day_end('UTC') - interval '1 second') else now() + interval '3 days' end,
       'stability', 3, 'difficulty', 5, 'elapsed_days', 0, 'scheduled_days', 3, 'learning_steps', 0, 'reps', 2, 'lapses', 0,
       'state', case when p_rating = 1 then 1 else 2 end, 'last_review', now())));
   -- 한 트랜잭션의 now()는 모두 같아서 순서를 벌려 둔다

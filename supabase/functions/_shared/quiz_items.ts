@@ -68,6 +68,9 @@ export function autoTags(senses: SenseForItems[], out: qi.QuizItemsOut[]): { exp
   return [...byExpression].map(([expression_id, keys]) => ({ expression_id, keys }));
 }
 
+/** "사용할 단어는 앱에 따로 표시됩니다."처럼 프롬프트의 말을 옮긴 문장 */
+const ABOUT_THE_APP = /따로 (?:표시|안내|보여|나오|나옵|제공)/;
+
 /** "'发现'을 쓰세요.", "스페인어로 써 보세요."처럼 시키는 문장 */
 const TELLS_TO_WRITE =
   /(?:쓰|써 ?보|써 ?주|적으|적어 ?보|말하|말해 ?보|답하|표현하|표현해 ?보|사용하|사용해 ?보|이용하|넣으|넣어 ?보|만드|만들어 ?보)(?:세요|시오|십시오)[.!]?$/;
@@ -79,7 +82,7 @@ const TELLS_TO_WRITE =
 export function situationOnly(prompt: string, expression: string): string {
   const plain = (s: string) => straightQuotes(s.normalize("NFC")).toLowerCase();
   const kept = prompt.trim().split(/(?<=[.!?])\s+/)
-    .filter((s) => !plain(s).includes(plain(expression)) && !TELLS_TO_WRITE.test(s));
+    .filter((s) => !plain(s).includes(plain(expression)) && !TELLS_TO_WRITE.test(s) && !ABOUT_THE_APP.test(s));
   return kept.join(" ") || prompt.trim();
 }
 

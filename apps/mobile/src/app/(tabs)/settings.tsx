@@ -31,6 +31,7 @@ import { requestPermission } from '@/lib/notifications';
 import { useSaveSetting } from '@/lib/prefs';
 import { learningRows, type NotificationSettings, type UserLanguage, useProfile } from '@/lib/profile';
 import { useSession } from '@/lib/session';
+import { dots } from '@/lib/text-match';
 
 type SheetKind = 'account' | 'apps' | 'langs' | 'level' | 'quiet' | 'appLang' | 'feedback' | 'tags' | 'consent' | null;
 
@@ -40,7 +41,9 @@ const OS_OFF = Platform.OS === 'android' ? t.settings.notifications.osOffAndroid
 /** '영어 중급' · 자동이면 '영어 자동(입문)' */
 function levelText(l: UserLanguage): string {
   const name = languageOf(l.lang)?.label ?? l.lang;
-  return l.level_auto ? t.settings.learning.langLevelAuto(name, levelLabel(l.level)) : t.settings.learning.langLevel(name, levelLabel(l.level));
+  const text = l.level_auto ? t.settings.learning.langLevelAuto(name, levelLabel(l.level)) : t.settings.learning.langLevel(name, levelLabel(l.level));
+  // 언어가 많아 줄이 바뀔 때 한 언어의 난이도가 갈라지지 않게. iOS는 빈칸이 없어도 괄호 앞에서 줄을 바꾼다
+  return text.replace(/ /g, '\u00a0').replace('(', '\u2060(');
 }
 
 export default function Settings() {
@@ -147,7 +150,7 @@ export default function Settings() {
           {apps.length > 0 && (
             <Row
               title={t.settings.apps.title}
-              sub={apps.map((a) => a.name).join(' · ')}
+              sub={dots(apps.map((a) => a.name))}
               onPress={() => setSheet('apps')}
               last
             />
@@ -186,12 +189,12 @@ export default function Settings() {
           </View>
           <Row
             title={t.settings.learning.langs}
-            sub={langs.map((x) => languageOf(x)?.label ?? x).join(' · ')}
+            sub={dots(langs.map((x) => languageOf(x)?.label ?? x))}
             onPress={() => setSheet('langs')}
           />
           <Row
             title={t.settings.learning.level}
-            sub={learningRows(languages, profile.target_lang).map(levelText).join(' · ')}
+            sub={dots(learningRows(languages, profile.target_lang).map(levelText))}
             onPress={() => setSheet('level')}
           />
           <Row title={t.tags.manage} sub={t.tags.manageSub} onPress={() => setSheet('tags')} />

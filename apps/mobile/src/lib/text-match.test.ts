@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
 
-import { findExpression, formIn, sentenceWith, shownForm, shownReading } from './text-match.ts';
+import { answerWithReading, dots, findExpression, formIn, joinTranslations, keepKatakana, keepTogether, searchHit, sentenceWith, shownForm, shownReading } from './text-match.ts';
 
 test('sentenceWith: one sentence, the picked context first, a whole word before a part', () => {
   const raw = 'I ate at a great place. We eat late. Never give up. Give up now.';
@@ -17,6 +17,7 @@ test('findExpression: whole word first, curly apostrophe matches, else part of a
   assert.equal(findExpression("Le bateau est sur l'eau.", 'eau'), 20);
   assert.equal(findExpression('Dans un an, je pars.', 'AN'), 8);
   assert.equal(findExpression('Il a changé d’avis.', "d'avis"), 12);
+  assert.equal(findExpression('decided to put\noff the vote', 'put off'), 11);
   assert.equal(findExpression('Two cats.', 'cat'), 4);
   assert.equal(findExpression('昨日映画を見た。', '映画'), 2);
   assert.equal(findExpression('Hello.', 'bye'), -1);
@@ -43,10 +44,81 @@ test('shownForm: without a blank, the form extracted from the same capture', () 
   // 그 글의 다른 문장이거나 글이 없으면 표현 그대로
   assert.equal(shownForm({ ...x, sentence: 'Come on.' }, 'come clean'), 'come clean');
   assert.equal(shownForm({ ...x, captures: null }, 'come clean'), 'come clean');
+  // 원문은 둥근 아포스트로피, 추출한 표현은 곧은 것
+  const fr = [{ expression: "m'en suis rendu compte", base_form: 'se rendre compte' }];
+  assert.equal(shownForm({ sentence: 'Je m’en suis rendu compte.', quiz_items: [], captures: { candidates: fr } }, 'se rendre compte'), "m'en suis rendu compte");
+});
+
+test('shownForm: saved again in another form, else the form first saved', () => {
+  const again = [{ expression: "s'est moqué de", base_form: 'se moquer de' }];
+  const x = { sentence: 'Il s’est moqué de son frère.', quiz_items: [], captures: { candidates: again } };
+  assert.equal(shownForm(x, 'se moquer de', "s'est moquée de"), "s'est moqué de");
+  const first = { sentence: 'Elle s’est moquée de moi.', quiz_items: [], captures: null };
+  assert.equal(shownForm(first, 'se moquer de', "s'est moquée de"), "s'est moquée de");
 });
 
 test('shownReading: hides a reading that repeats the word', () => {
   assert.equal(shownReading('うるさい', 'うるさい'), null);
   assert.equal(shownReading('おみやげ', 'お土産'), 'おみやげ');
   assert.equal(shownReading(null, 'x'), null);
+  assert.equal(shownReading('しゃわーをあびる', 'シャワーを浴びる'), 'シャワーをあびる');
+  assert.equal(shownReading('じゅぎょうをさぼる', '授業をサボる'), 'じゅぎょうをサボる');
+  assert.equal(shownReading('ふせいアクセス', '不正アクセス'), 'ふせいアクセス');
+  assert.equal(shownReading('てれびをつける', 'テレビをつける'), null);
+  assert.equal(shownReading('いっかげつ', '一ヶ月'), 'いっかげつ');
+  assert.equal(keepKatakana('シャワーを浴びて (しゃわーをあびて)', 'シャワーを浴びる'), 'シャワーを浴びて (シャワーをあびて)');
+});
+
+test('answerWithReading: 활용한 정답은 한자 줄기가 같을 때만 읽는 법을 붙인다', () => {
+  const show = (answer: string, expression: string, reading: string | null) => answerWithReading(answer, { expression, reading });
+  assert.equal(show('会議', '会議', 'かいぎ'), '会議 (かいぎ)');
+  assert.equal(show('片付けて', '片付ける', 'かたづける'), '片付けて (かたづけて)');
+  assert.equal(show('乗り換えて', '乗り換える', 'のりかえる'), '乗り換えて (のりかえて)');
+  assert.equal(show('予約した', '予約する', 'よやくする'), '予約した (よやくした)');
+  assert.equal(show('来た', '来る', 'くる'), '来た');
+  assert.equal(show('出来た', '出来る', 'できる'), '出来た (できた)');
+  assert.equal(show('良かった', '良い', 'いい'), '良かった');
+  assert.equal(show('良かった', '良い', 'よい'), '良かった (よかった)');
+  assert.equal(show('シャワーを浴びて', 'シャワーを浴びる', 'しゃわーをあびる'), 'シャワーを浴びて (シャワーをあびて)');
+  assert.equal(show('サボって', 'サボる', 'さぼる'), 'サボって');
+  assert.equal(show('かたづけて', '片付ける', 'かたづける'), 'かたづけて');
+  assert.equal(show('会議中', '会議', 'かいぎ'), '会議中');
+  assert.equal(show('うるさい', 'うるさい', 'うるさい'), 'うるさい');
+  assert.equal(show('加班了', '加班', 'jiābān'), '加班了');
+  assert.equal(show('加班', '加班', 'jiābān'), '加班 (jiābān)');
+  assert.equal(show('eau', 'eau', null), 'eau');
+});
+
+test('searchHit: accents, hyphens and spacing typed another way still find the expression', () => {
+  assert.equal(searchHit('faire demi-tour', 'demi tour'), true);
+  assert.equal(searchHit('éclater', 'eclater'), true);
+  assert.equal(searchHit('eclater', 'Éclater'), true);
+  assert.equal(searchHit("changer d'avis", 'd’avis'), true);
+  assert.equal(searchHit('e-mail', 'email'), true);
+  assert.equal(searchHit('nǐ hǎo', 'nihao'), true);
+  assert.equal(searchHit('かいぎ', 'かいぎ'), true);
+  // 낱말 사이에 걸친 글자로는 찾지 않는다. 탁점과 한글 받침은 다른 글자다
+  assert.equal(searchHit('look into', 'kin'), false);
+  assert.equal(searchHit('かいき', 'かいぎ'), false);
+  assert.equal(searchHit('학교', '하교'), false);
+  assert.equal(searchHit(null, 'a'), false);
+  assert.equal(searchHit('a', '-'), false);
+});
+
+test('dots: 빈 것은 뺀다', () => {
+  assert.equal(dots(['영어', null, '', '일본어']), '영어 · 일본어');
+  assert.equal(dots(['명사']), '명사');
+});
+
+test('keepTogether: 점은 앞말에, 숫자와 영문은 뒤의 한글에 붙인다', () => {
+  assert.equal(keepTogether('사진 입력 · 12분 전'), '사진 입력\u00a0· 12\u2060분 전');
+  assert.equal(keepTogether('AI가 만든 3 문제'), 'AI\u2060가 만든 3 문제');
+  assert.equal(keepTogether('“로그인”으로'), '“로그인”\u2060으로');
+  assert.equal(keepTogether('come clean'), 'come clean');
+});
+
+test('joinTranslations: a sentence without an end mark is followed by a new line', () => {
+  assert.equal(joinTranslations(['나는 갔다.', '좋았다!', '끝']), '나는 갔다. 좋았다! 끝');
+  assert.equal(joinTranslations(['드디어 취직했어요', '빨리 시작하고 싶어요']), '드디어 취직했어요\n빨리 시작하고 싶어요');
+  assert.equal(joinTranslations([]), '');
 });

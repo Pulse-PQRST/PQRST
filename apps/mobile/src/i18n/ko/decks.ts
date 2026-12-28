@@ -14,6 +14,9 @@ export const decks = {
   addedToast: (n: number) => `표현 ${n}개를 추가했어요`,
   /** 온보딩에서 못 넣었을 때 홈에서 한 번 (deck-notice) */
   failedToast: (langs: string) => `${langs} 기본 덱을 추가하지 못했어요.\n저장 목록에서 다시 추가할 수 있어요`,
+  /** 홈 버튼. 저장한 표현이 하나도 없을 때 */
   open: '기본 덱으로 시작하기',
+  /** 홈 버튼. 이미 학습하던 사람에게 더 풀 카드가 없을 때 */
+  openMore: '기본 덱 추가하기',
   link: '기본 덱',
 };

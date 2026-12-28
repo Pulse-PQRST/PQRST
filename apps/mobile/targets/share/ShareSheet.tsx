@@ -20,6 +20,7 @@ import {
   View,
 } from 'react-native';
 
+import { a11yCheckbox } from '../../src/lib/a11y';
 import { captureErrorMessage, sendCaptureImage, sendCaptureText, type CaptureResult } from '../../src/lib/capture-client';
 import { newClientId } from '../../src/lib/id';
 
@@ -205,8 +206,7 @@ function Sheet(props: ShareProps) {
                 <Pressable
                   key={i}
                   onPress={() => pick.toggle(i)}
-                  accessibilityRole="checkbox"
-                  accessibilityState={{ checked: pick.picked[i] }}
+                  {...a11yCheckbox(pick.picked[i])}
                   style={[
                     styles.block,
                     { borderColor: pick.picked[i] ? c.inverse : c.border, borderWidth: pick.picked[i] ? 2 : 1 },

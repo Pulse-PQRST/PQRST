@@ -4,29 +4,36 @@
 //   위쪽 언어 칩으로 언어별로 볼 수 있다('전체' 포함). 홈 숫자와 탭 배지는 언어와 상관없이 전체 수
 //   분석 실패는 빨간 테두리와 빨간 사유 글씨
 import { router, useFocusEffect, useLocalSearchParams } from 'expo-router';
-import { useCallback, useEffect, useState } from 'react';
-import { Pressable, RefreshControl, ScrollView, StyleSheet, Text, View } from 'react-native';
+import { type ComponentRef, useCallback, useEffect, useRef, useState } from 'react';
+import { FlatList, Pressable, RefreshControl, ScrollView, StyleSheet, useWindowDimensions, View } from 'react-native';
 import Swipeable from 'react-native-gesture-handler/ReanimatedSwipeable';
 
 import { useDismiss } from '@/components/review/use-dismiss';
+import { Text } from '@/components/Text';
 import { Button, Card, Chip, EmptyState, ErrorText, T, TopBar, useColors, useToast } from '@/components/ui';
 import { t } from '@/i18n';
 import { useInbox } from '@/lib/inbox';
 import { captureSourceLabel } from '@/lib/library';
 import { LANGUAGES, languageOf } from '@/lib/languages';
 import { useProfile } from '@/lib/profile';
-import { type Capture, errorText, type InboxState, inboxState, retryAnalysis } from '@/lib/review';
+import { openScreen } from '@/lib/open-screen';
+import { errorText, type InboxCapture, type InboxState, inboxState, retryAnalysis, retryUseless } from '@/lib/review';
 import { relativeTime } from '@/lib/dates';
 import { useNow } from '@/lib/use-now';
 
 export default function Review() {
   const c = useColors();
-  const params = useLocalSearchParams<{ saved?: string }>();
+  const { fontScale } = useWindowDimensions();
+  const params = useLocalSearchParams<{ saved?: string; lang?: string }>();
   const { captures, loading, error, refresh } = useInbox();
   const [refreshing, setRefreshing] = useState(false);
   /** [다시 시도]로 받는 중. 당겨서 새로 고침 표시까지 뜨지 않게 따로 둔다 */
   const [retrying, setRetrying] = useState(false);
-  const [lang, setLang] = useState<string | null>(null);
+  // 학습 전 안내에서 왔으면 그 언어부터
+  const [lang, setLang] = useState<string | null>(params.lang ?? null);
+  // 뒤쪽 언어면 칩이 줄 오른쪽 밖에 있다 → 자리가 정해질 때 보이게 민다 (저장 목록과 같다)
+  const chipRow = useRef<ComponentRef<typeof ScrollView>>(null);
+  const rowWidth = useRef(0);
   const toast = useToast();
   const now = useNow();
   const { hidden, remove } = useDismiss(refresh);
@@ -64,13 +71,16 @@ export default function Review() {
         onBack={() => router.back()}
         right={
           list.length > 0 && (
-            <T v="meta" style={{ paddingHorizontal: 12, fontSize: 14 }}>
+            <T v="meta" maxFontSizeMultiplier={1.5} style={{ paddingHorizontal: 12, fontSize: 14 }}>
               {list.length}
             </T>
           )
         }
       />
-      <ScrollView
+      <FlatList
+        data={list}
+        keyExtractor={(cap) => cap.id}
+        extraData={now}
         contentContainerStyle={styles.content}
         refreshControl={
           <RefreshControl
@@ -82,36 +92,54 @@ export default function Review() {
             }}
           />
         }
-      >
-        {error && <ErrorText>{error}</ErrorText>}
-        {langs.length > 1 && (
-          <ScrollView horizontal showsHorizontalScrollIndicator={false} style={styles.chipRow} contentContainerStyle={styles.chips}>
-            <Chip label={t.review.allChip(all.length)} selected={!filter} onPress={() => setLang(null)} />
-            {langs.map((code) => {
-              const l = languageOf(code);
-              const n = all.filter((x) => x.lang === code).length;
-              return (
-                <Chip
-                  key={code}
-                  label={`${l?.flag ?? ''} ${l?.label ?? code} ${n}`}
-                  selected={filter === code}
-                  onPress={() => setLang(code)}
-                />
-              );
-            })}
-          </ScrollView>
-        )}
-        {error && !list.length && <Button title={t.common.retry} kind="secondary" loading={retrying} onPress={retry} />}
-        {!loading && !error && !list.length && (
-          <EmptyState
-            symbol="tray"
-            title={t.review.emptyTitle}
-            caption={t.review.emptyCaption}
-          />
-        )}
-        {list.map((cap) => (
+        // 간격을 content의 gap으로 주면 화면 밖 줄을 뺄 때 자리가 어긋난다
+        ItemSeparatorComponent={Gap}
+        ListHeaderComponent={
+          error || langs.length > 1 ? (
+            <View style={styles.head}>
+              {error && <ErrorText>{error}</ErrorText>}
+              {langs.length > 1 && (
+                <ScrollView
+                  key={fontScale} // 켜 둔 채 글씨 크기를 바꾸면 높이를 다시 재지 않는다 (library.tsx와 같음)
+                  ref={chipRow}
+                  horizontal
+                  showsHorizontalScrollIndicator={false}
+                  style={styles.chipRow}
+                  contentContainerStyle={styles.chips}
+                  onLayout={(e) => {
+                    rowWidth.current = e.nativeEvent.layout.width;
+                  }}
+                >
+                  <Chip label={t.review.allChip(all.length)} selected={!filter} onPress={() => setLang(null)} />
+                  {langs.map((code) => {
+                    const l = languageOf(code);
+                    const n = all.filter((x) => x.lang === code).length;
+                    return (
+                      <View
+                        key={code}
+                        onLayout={(e) => {
+                          const { x, width } = e.nativeEvent.layout;
+                          if (code === filter) chipRow.current?.scrollTo({ x: Math.max(0, x + width - rowWidth.current), animated: false });
+                        }}
+                      >
+                        <Chip label={`${l?.flag ?? ''} ${l?.label ?? code} ${n}`} selected={filter === code} onPress={() => setLang(code)} />
+                      </View>
+                    );
+                  })}
+                </ScrollView>
+              )}
+            </View>
+          ) : undefined
+        }
+        ListEmptyComponent={
+          error ? (
+            <Button title={t.common.retry} kind="secondary" loading={retrying} onPress={retry} />
+          ) : loading ? undefined : (
+            <EmptyState symbol="tray" title={t.review.emptyTitle} caption={t.review.emptyCaption} />
+          )
+        }
+        renderItem={({ item: cap }) => (
           <Swipeable
-            key={cap.id}
             friction={2}
             rightThreshold={48}
             overshootRight={false}
@@ -119,7 +147,7 @@ export default function Review() {
               <Pressable
                 onPress={() => remove(cap.id)}
                 accessibilityRole="button"
-                accessibilityLabel={t.common.delete}
+                accessibilityLabel={t.review.deleteLabel(titleOf(cap))}
                 style={[styles.delete, { backgroundColor: c.inverse }]}
               >
                 <Text style={[styles.deleteText, { color: c.inverseText }]}>{t.common.delete}</Text>
@@ -128,16 +156,20 @@ export default function Review() {
           >
             <Item capture={cap} now={now} onChanged={refresh} />
           </Swipeable>
-        ))}
-        {list.length > 0 && (
-          <T v="tiny" style={{ textAlign: 'center', marginTop: 4 }}>
-            {t.review.swipeHint}
-          </T>
         )}
-      </ScrollView>
+        ListFooterComponent={
+          list.length > 0 ? (
+            <T v="tiny" style={{ textAlign: 'center', marginTop: 16 }}>
+              {t.review.swipeHint}
+            </T>
+          ) : undefined
+        }
+      />
     </View>
   );
 }
+
+const Gap = () => <View style={{ height: 12 }} />;
 
 const CHIP: Record<Exclude<InboxState, 'done'>, string> = {
   analyzing: t.review.status.analyzing,
@@ -148,7 +180,19 @@ const CHIP: Record<Exclude<InboxState, 'done'>, string> = {
   auto_saved: t.review.status.saved,
 };
 
-function Item({ capture, now, onChanged }: { capture: Capture; now: number; onChanged: () => void }) {
+/** 한 줄에 다 안 보이는 길이. 더 긴 글은 VoiceOver가 끝까지 읽지 않게 자른다 */
+const TITLE_MAX = 80;
+
+/** 글 한 줄. 사진은 읽어 낸 첫 문장으로 구분한다. 아직 못 읽었거나 실패했으면 '사진 1장' */
+function titleOf(capture: InboxCapture): string {
+  const read = capture.candidates.find((x) => x.context_sentence)?.context_sentence;
+  const text = (capture.raw_text ?? read ?? (capture.image_path ? t.review.screenshotOne : '')).replace(/\s+/g, ' ');
+  const chars = [...text];
+  // 띄어 쓰는 언어는 낱말 중간에서 끊지 않는다
+  return chars.length > TITLE_MAX ? `${chars.slice(0, TITLE_MAX).join('').replace(/\s\S{0,20}$/, '')}…` : text;
+}
+
+function Item({ capture, now, onChanged }: { capture: InboxCapture; now: number; onChanged: () => Promise<void> }) {
   const c = useColors();
   const toast = useToast();
   const state = inboxState(capture) as Exclude<InboxState, 'done'>;
@@ -159,19 +203,21 @@ function Item({ capture, now, onChanged }: { capture: Capture; now: number; onCh
   const visible = pending.filter((x) => !(hideEasy && x.is_easy && !x.recommended)).length;
   const saved = capture.candidates.filter((x) => x.state === 'saved');
   const failed = state === 'failed' || state === 'stuck';
+  const canRetry = state === 'stuck' || !retryUseless(capture, now);
+  const reason = errorText(capture, now).replace(/\.$/, '');
   const source = captureSourceLabel(capture);
   // 실패해도 원문 한 줄은 그대로, 사유는 '다시 시도' 줄에
-  const text = (capture.raw_text ?? (capture.image_path ? t.review.screenshotOne : '')).replace(/\s+/g, ' ');
+  const text = titleOf(capture);
 
   const retry = async () => {
     setRetrying(true);
     const err = await retryAnalysis(capture.id);
-    setRetrying(false);
     if (err) toast.show(err, 'error');
-    onChanged();
+    await onChanged(); // 새 상태를 받기 전에 풀면 끝난 글에 '다시 시도'가 잠깐 보인다
+    setRetrying(false);
   };
 
-  const open = () => router.push({ pathname: '/capture/[id]', params: { id: capture.id } });
+  const open = () => openScreen({ pathname: '/capture/[id]', params: { id: capture.id } });
 
   return (
     <Card
@@ -191,14 +237,15 @@ function Item({ capture, now, onChanged }: { capture: Capture; now: number; onCh
       {(state === 'duplicate' || state === 'auto_saved') && (
         <T v="caption">{t.review.savedSummary(saved[0]?.base_form ?? saved[0]?.expression ?? '', saved.length - 1)}</T>
       )}
-      {failed && (
+      {failed && !canRetry && (
+        <T v="caption" style={{ color: c.error, fontWeight: '700' }}>
+          {reason}
+        </T>
+      )}
+      {failed && canRetry && (
         <Pressable onPress={retry} disabled={retrying} hitSlop={12} accessibilityRole="button">
           <T v="caption" style={state === 'failed' ? { color: c.error, fontWeight: '700' } : undefined}>
-            {retrying
-              ? t.review.retrying
-              : state === 'stuck'
-                ? t.review.stuckRetry
-                : t.review.failedRetry(errorText(capture.error).replace(/\.$/, ''))}
+            {retrying ? t.review.retrying : state === 'stuck' ? t.review.stuckRetry : t.review.failedRetry(reason)}
           </T>
         </Pressable>
       )}
@@ -207,7 +254,8 @@ function Item({ capture, now, onChanged }: { capture: Capture; now: number; onCh
 }
 
 const styles = StyleSheet.create({
-  content: { padding: 20, paddingTop: 16, gap: 12, flexGrow: 1 },
+  content: { padding: 20, paddingTop: 16, flexGrow: 1 },
+  head: { gap: 12, marginBottom: 12 },
   itemTop: { flexDirection: 'row', alignItems: 'center', gap: 8 },
   // 가로 ScrollView는 남는 높이를 다 차지한다 → 글이 적으면 칩과 목록 사이가 벌어진다
   chipRow: { flexGrow: 0 },

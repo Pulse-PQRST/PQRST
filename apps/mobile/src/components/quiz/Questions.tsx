@@ -6,17 +6,19 @@
 //   작문: 저장한 문장의 번역(d)이나 상황(e)과 뜻을 보고 쓴다. 써야 할 표현은 힌트를 열어야 나온다
 //     제출하면 AI 채점을 기다리지 않고 '다음'. 채점 결과는 결과 화면에 붙는다
 import { useEffect, useRef, useState } from 'react';
-import { AccessibilityInfo, Pressable, ScrollView, type StyleProp, StyleSheet, Text, type TextStyle, View } from 'react-native';
+import { AccessibilityInfo, Pressable, ScrollView, type StyleProp, StyleSheet, type TextStyle, useWindowDimensions, View } from 'react-native';
 
 import { BigWord } from '@/components/BigWord';
 import { highlightStyle, Marked } from '@/components/Marked';
+import { Text } from '@/components/Text';
 import { Button, Card, ErrorText, Icon, Input, Page, T, Toggle, useColors } from '@/components/ui';
 import { t } from '@/i18n';
+import { a11yState } from '@/lib/a11y';
 import { rubyUnits, type RubyUnit, sizedSentence, targetRanges } from '@/lib/cloze';
 import { composeSituation } from '@/lib/compose';
 import { errorMessage } from '@/lib/errors';
 import { flashcardSentence, flashcardWord, useFurigana } from '@/lib/furigana';
-import { shownReading } from '@/lib/text-match';
+import { answerWithReading, keepKatakana, shownReading } from '@/lib/text-match';
 import { withArticle } from '@/lib/grammar';
 import { markedParts } from '@/lib/marks';
 import { clozeTranslation, composeTranslation, grade, type GradeResult } from '@/lib/quiz';
@@ -93,8 +95,9 @@ function Flashcard({ item, reps, sessionId, top, onNext, onLock }: QProps) {
       }
     >
       <Card style={styles.quizCard}>
-        {/* 뜻이나 예문이 길면 카드 안에서 스크롤 (버튼을 덮지 않게) */}
-        <ScrollView style={styles.quizCardScroll} contentContainerStyle={styles.quizCardBody}>
+        {/* 뜻이나 예문이 길면 카드 안에서 스크롤 (버튼을 덮지 않게).
+            key: 앞면을 내려 읽고 뒤집어도 뒷면은 맨 위의 뜻부터 보이게 */}
+        <ScrollView key={flipped ? 'back' : 'front'} style={styles.quizCardScroll} contentContainerStyle={styles.quizCardBody}>
           {!flipped ? (
             <>
               <T v="meta">{t.quiz.flashcard.round(reps + 1)}</T>
@@ -119,7 +122,8 @@ function Flashcard({ item, reps, sessionId, top, onNext, onLock }: QProps) {
             </>
           ) : (
             <>
-              <BigWord size={20} inset={BIG_INSET} style={{ color: c.sub, textAlign: 'center' }}>
+              {/* 아주 큰 글씨에서도 아래의 뜻보다 커지지 않게 */}
+              <BigWord size={20} maxScale={2} inset={BIG_INSET} style={{ color: c.sub, textAlign: 'center' }}>
                 {front}
               </BigWord>
               {reading && <T v="sub" style={styles.center}>{reading}</T>}
@@ -174,7 +178,7 @@ function Cloze({ item, sessionId, top, onNext, onLock }: QProps) {
       setAnswer(r.graded_answer ?? value);
       setResult(r);
       // 화면 읽기: 정답·오답은 색과 아래쪽 상자로만 보여서 말로도 알린다
-      const spoken = r.is_correct || !r.correct_answer ? [] : [t.quiz.cloze.correctAnswer(r.correct_answer)];
+      const spoken = r.is_correct || !r.correct_answer ? [] : [t.quiz.cloze.correctAnswer(answerWithReading(r.correct_answer, item))];
       AccessibilityInfo.announceForAccessibilityWithOptions([r.is_correct ? t.quiz.correct : t.quiz.wrong, ...spoken].join('. '), { queue: true });
     } catch (e) {
       setError(errorMessage(e, t.quiz.gradeFailed));
@@ -191,6 +195,7 @@ function Cloze({ item, sessionId, top, onNext, onLock }: QProps) {
   return (
     <Page
       top={top}
+      showEnd={!!result} // 문장이 길면 정답이 버튼 아래에 가려진다
       footer={
         <>
           {error && <ErrorText>{error}</ErrorText>}
@@ -255,6 +260,8 @@ function Cloze({ item, sessionId, top, onNext, onLock }: QProps) {
         editable={!result && !checking}
         // '모르겠어요'로 낸 답은 결과 화면과 같은 말로
         placeholder={result ? t.quiz.result.unknown : t.quiz.cloze.placeholder}
+        // 이름이 없으면 iOS가 안내 글을 이름으로 읽는다 — 맞힌 답을 '(모름), 답'으로 읽는다
+        accessibilityLabel={t.quiz.result.myAnswer}
         autoCapitalize="none"
         autoCorrect={false}
         autoFocus
@@ -279,10 +286,10 @@ function Cloze({ item, sessionId, top, onNext, onLock }: QProps) {
             {ok ? t.quiz.correct : t.quiz.wrong}
           </T>
           {gradedFirst && <T v="sub">{t.quiz.cloze.gradedFirst}</T>}
-          {!ok && result.correct_answer && <T v="sub" style={{ color: c.text }}>{t.quiz.cloze.correctAnswer(result.correct_answer)}</T>}
+          {!ok && result.correct_answer && <T v="sub" style={{ color: c.text }}>{t.quiz.cloze.correctAnswer(answerWithReading(result.correct_answer, item))}</T>}
           {/* 정답이어도 비슷한말로 맞혔으면 연습하는 표현을 알려 준다 */}
           {answer.trim() && result.feedback?.text ? <T v="sub">{result.feedback.text}</T> : null}
-          {result.spelling_note && <T v="sub" style={{ color: c.text }}>{t.quiz.cloze.spelling(result.spelling_note)}</T>}
+          {result.spelling_note && <T v="sub" style={{ color: c.text }}>{t.quiz.cloze.spelling(keepKatakana(result.spelling_note, item.expression))}</T>}
         </View>
       )}
     </Page>
@@ -337,6 +344,10 @@ function Compose({ item, sessionId, top, onNext, onLock }: QProps) {
   const [submitted, setSubmitted] = useState(false);
   const [result, setResult] = useState<GradeResult | null>(null);
   const [failed, setFailed] = useState(false);
+  // 화면이 짧거나 글씨가 크면 키보드 위에 문제와 입력 칸이 같이 안 들어가 문제 첫 줄이 위로 밀린다.
+  //   입력 칸은 쓰는 만큼 커지므로 한 줄 높이로 시작한다
+  const { height, fontScale } = useWindowDimensions();
+  const short = height / fontScale < 700;
   const started = useStartTime();
   const requestId = useRequestId();
   // 결과 화면에서 채점이 끝난 값을 읽도록 같은 객체를 넘긴다
@@ -346,7 +357,8 @@ function Compose({ item, sessionId, top, onNext, onLock }: QProps) {
   const saved = item.type === 'compose_saved';
   const translation = saved ? composeTranslation(item) : null;
   const situation = saved ? null : composeSituation(item.prompt.instruction ?? '', item.expression);
-  const reading = item.reading && item.reading !== item.expression ? ` (${item.reading})` : '';
+  const shown = shownReading(item.reading, item.expression);
+  const reading = shown ? ` (${shown})` : '';
 
   const answerText = modelAnswer({ item, result });
   const corrected = correctedAnswer({ item, result, answer });
@@ -417,7 +429,7 @@ function Compose({ item, sessionId, top, onNext, onLock }: QProps) {
                 setHintUsed(true);
               }}
               accessibilityRole="button"
-              accessibilityState={{ expanded: hintOpen }}
+              {...a11yState({ expanded: hintOpen })}
               hitSlop={12} // 보이는 높이는 20, 누르는 높이는 44
               style={styles.hintButton}
             >
@@ -436,6 +448,7 @@ function Compose({ item, sessionId, top, onNext, onLock }: QProps) {
           autoCapitalize="sentences"
           autoCorrect={false}
           multiline
+          containerStyle={short ? { minHeight: 48 } : undefined}
           autoFocus
           maxLength={500} // 서버가 채점하는 길이
         />

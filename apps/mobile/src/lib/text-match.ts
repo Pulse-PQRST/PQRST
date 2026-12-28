@@ -2,8 +2,34 @@
 import { cutsKanji } from './cloze.ts';
 import { isWordChar, splitSentences } from './sentences.ts';
 
-/** 대소문자와 아포스트로피 모양을 무시하고 찾을 때. iPhone 키보드는 둥근 ’를 넣고, 저장할 때는 곧은 '로 맞춘다 */
-export const fold = (x: string) => x.replace(/[’‘]/g, "'").toLowerCase();
+/** 대소문자와 아포스트로피 모양, 줄바꿈을 무시하고 찾을 때 (글자 수는 그대로). iPhone 키보드는 둥근 ’를 넣고, 저장할 때는 곧은 '로 맞춘다 */
+export const fold = (x: string) => x.replace(/[’‘]/g, "'").replace(/\s/g, ' ').toLowerCase();
+
+/**
+ * 줄이 바뀔 때 떨어지면 안 되는 것을 붙인다. 화면에 그릴 때만 쓴다 (components/Text)
+ *   가운뎃점은 앞말에 (다음 줄 맨 앞에 점만 떨어지지 않게), 숫자·영문·닫는 따옴표와 괄호는 뒤의 한글에
+ *   (iOS가 '1/분', 'AI/가', '“로그인”/으로'로 끊는다)
+ */
+export const keepTogether = (x: string) => x.replaceAll(' · ', '\u00a0· ').replace(/([A-Za-z0-9”’)])(?=[가-힣])/g, '$1\u2060');
+
+/** 문장 번역 잇기. 마침표 없이 끝난 문장(SNS 글) 뒤는 줄을 바꾼다. 띄어쓰기만 하면 어디서 끊기는지 안 보인다 */
+export const joinTranslations = (list: string[]) =>
+  list.reduce((acc, x, i) => (i === 0 ? x : acc + (/[가-힣A-Za-z0-9]$/.test(acc) ? '\n' : ' ') + x), '');
+
+/** 빈 것을 빼고 가운뎃점으로 잇는다 */
+export const dots = (parts: (string | null | undefined)[]) => parts.filter(Boolean).join(' · ');
+
+/** 저장 목록에서 찾을 때 쓰는 꼴. 채점처럼 악센트(병음 성조 포함)와 하이픈을 무시한다. 일본어 탁점과 한글은 그대로 */
+const searchKey = (x: string) =>
+  fold(x).normalize('NFD').replace(/[\u0300-\u036f]/g, '').normalize('NFC').replace(/[\s\-‐‑–]+/g, ' ').trim();
+
+/** 검색어가 들어 있는지. 붙여 쓴 검색어는 맨 앞부터 맞을 때만 (e-mail의 email, nǐ hǎo의 nihao) */
+export function searchHit(text: string | null | undefined, query: string): boolean {
+  const s = searchKey(text ?? '');
+  const q = searchKey(query);
+  if (!q) return false;
+  return s.includes(q) || s.replaceAll(' ', '').startsWith(q.replaceAll(' ', ''));
+}
 
 /** 직접 입력한 표현이 나온 문장 하나. AI가 고른 문장(번역이 있다)을 먼저 보고, 없으면 원문에서. 낱말로 나온 문장이 먼저다 */
 export function sentenceWith(expression: string, contexts: (string | null)[], raw: string | null): string | null {
@@ -53,14 +79,56 @@ export interface ContextForm {
   captures: { candidates: { expression: string; base_form: string | null }[] } | null;
 }
 
-/** 문맥 문장에서 형광을 칠할 말. 다시 저장한 문장과 잘린 문장은 빈칸 문제가 없어서, 그 글에서 추출한 꼴로 찾는다 (서버의 sentence_form과 같다) */
-export function shownForm(x: ContextForm, word: string): string {
+/** 문맥 문장에서 형광을 칠할 말. 다시 저장한 문장과 잘린 문장은 빈칸 문제가 없어서, 그 글에서 추출한 꼴로 찾는다 (서버의 sentence_form과 같다).
+ *  word는 사전형(없으면 저장한 꼴), saved는 처음 저장한 꼴 — 글에서 못 찾으면 이걸로 한 번 더 본다 */
+export function shownForm(x: ContextForm, word: string, saved = word): string {
   const form = formIn(x.sentence, x.quiz_items);
   if (form) return form;
   const same = (w: string) => w.toLowerCase() === word.toLowerCase();
-  return x.captures?.candidates.find((k) => same(k.base_form ?? k.expression) && x.sentence?.includes(k.expression))?.expression ?? word;
+  const inSentence = (w: string) => findExpression(x.sentence ?? '', w) >= 0;
+  const found = x.captures?.candidates.find((k) => same(k.base_form ?? k.expression) && inSentence(k.expression));
+  return found?.expression ?? (inSentence(saved) ? saved : word);
+}
+
+/** 읽는 법의 가타카나를 표현에 쓴 대로 되돌린다 (シャワーを浴びる: しゃわーをあびる → シャワーをあびる) */
+export function keepKatakana(reading: string, word: string): string {
+  let at = 0;
+  for (const run of word.match(/[\u30a1-\u30fa][\u30a1-\u30faー]+/g) ?? []) {
+    const hira = run.replace(/[\u30a1-\u30f6]/g, (ch) => String.fromCharCode(ch.charCodeAt(0) - 0x60));
+    const i = reading.indexOf(hira, at);
+    if (i < 0) continue;
+    at = i + run.length;
+    reading = reading.slice(0, i) + run + reading.slice(at);
+  }
+  return reading;
 }
 
 /** 읽는 법. 표현과 똑같으면(うるさい) 두 번 보여 줄 필요가 없어 null */
-export const shownReading = (reading: string | null | undefined, ...shown: (string | null | undefined)[]): string | null =>
-  reading && !shown.includes(reading) ? reading : null;
+export function shownReading(reading: string | null | undefined, ...shown: (string | null | undefined)[]): string | null {
+  if (!reading) return null;
+  const out = shown.reduce<string>((r, word) => (word ? keepKatakana(r, word) : r), reading);
+  return shown.includes(out) ? null : out;
+}
+
+const KANA_TAIL = /^[\u3041-\u3096\u30a1-\u30fcー]*$/;
+
+/** 정답의 읽는 법. 활용한 정답은 사전형과 한자 줄기가 같을 때만 만든다 (片付ける かたづける → 片付けて かたづけて). 모르면 null */
+function readingOf(answer: string, expression: string, reading: string): string | null {
+  if (answer === expression) return reading;
+  // 끝에서부터 표현과 읽기가 같은 가나를 떼면 한자 줄기와 그 읽기가 남는다
+  let n = 0;
+  while (n < expression.length && KANA_TAIL.test(expression.at(-1 - n)!) && expression.at(-1 - n) === reading.at(-1 - n)) n++;
+  const stem = expression.slice(0, expression.length - n);
+  const read = reading.slice(0, reading.length - n);
+  // 来る와 良い는 활용하면 줄기 읽기가 바뀐다 (くる → きた, いい → よかった)
+  const irregular = (stem.endsWith('来') && read.endsWith('く')) || (stem.endsWith('良') && read.endsWith('い'));
+  if (!n || !stem || !read || irregular) return null;
+  const tail = answer.slice(stem.length);
+  return answer.startsWith(stem) && KANA_TAIL.test(tail) ? read + tail : null;
+}
+
+/** 빈칸의 정답에 읽는 법을 붙인다 (会議 (かいぎ)) */
+export function answerWithReading(answer: string, item: { expression: string; reading?: string | null }): string {
+  const reading = item.reading ? shownReading(readingOf(answer, item.expression, item.reading), answer) : null;
+  return reading ? `${answer} (${reading})` : answer;
+}

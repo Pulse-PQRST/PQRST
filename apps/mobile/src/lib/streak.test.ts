@@ -2,7 +2,7 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
 
-import { currentStreak, isStaleSession } from './streak.ts';
+import { currentStreak, isStaleSession, studiedOn } from './streak.ts';
 
 test('오늘이나 어제까지 했으면 그대로, 그보다 오래됐으면 0', () => {
   assert.equal(currentStreak(5, '2026-12-27', '2026-12-27'), 5);
@@ -13,6 +13,10 @@ test('오늘이나 어제까지 했으면 그대로, 그보다 오래됐으면 0
 
 test('날짜가 뒤로 가도(시간대 이동) 끊긴 것으로 보지 않는다', () => {
   assert.equal(currentStreak(5, '2026-12-28', '2026-12-27'), 5);
+  assert.equal(studiedOn('2026-12-28', '2026-12-27'), true);
+  assert.equal(studiedOn('2026-12-27', '2026-12-27'), true);
+  assert.equal(studiedOn('2026-12-26', '2026-12-27'), false);
+  assert.equal(studiedOn(null, '2026-12-27'), false);
 });
 
 test('자정을 넘긴 퀴즈는 그대로, 이틀이 지나면 오늘로 잇는다', () => {

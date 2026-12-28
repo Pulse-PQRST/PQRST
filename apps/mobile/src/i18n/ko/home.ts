@@ -16,14 +16,14 @@ export const home = {
   /** 오늘의 학습 카드 */
   quiz: {
     title: '오늘의 학습',
-    breakdown: (review: number, fresh: number) => `복습 ${review} · 새 카드 ${fresh}`,
+    breakdown: (review: number, fresh: number) => `복습\u00a0${review} · 새\u00a0카드\u00a0${fresh}`,
     /** 저장한 표현이 하나도 없는 처음 쓰는 사람 */
     firstTitle: '표현을 저장하면\n학습을 시작할 수 있어요',
     howToSave: '저장하는 법 보기',
     doneTitle: '오늘 학습 완료!',
     restTitle: '오늘 복습은 없어요',
     emptyCaption: '더 풀고 싶으면 추가로 학습할 수 있어요',
-    /** 더 풀 카드가 없을 때 — 아래에 [기본 덱으로 시작하기] */
+    /** 더 풀 카드가 없을 때 — 아래에 [기본 덱 추가하기] */
     noExtraCaption: '새 표현을 저장하거나 기본 덱을 추가해 보세요',
     /** 오늘 몇 문제 풀고 나왔을 때 */
     left: (n: number) => `${n}문제 남음`,
@@ -40,7 +40,8 @@ export const home = {
 
   /** 학습 시작 전 검토 안내 (설정 '학습 전 검토 안내') */
   reviewFirst: {
-    title: (n: number) => `검토할 표현이 ${n}개 남았어요`,
+    /** 지금 언어 것만 센다. 홈 버튼과 배지는 모든 언어라, 언어를 밝히지 않으면 숫자가 어긋나 보인다 */
+    title: (n: number, lang: string) => `검토할 ${lang} 표현이 ${n}개 남았어요`,
     body: '학습 전에 우선 쌓인 표현을 처리할까요?',
     go: '검토하러 가기',
     skip: '바로 학습하기',

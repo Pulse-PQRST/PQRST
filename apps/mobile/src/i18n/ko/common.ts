@@ -30,4 +30,12 @@ export const common = {
   /** 끌어서 순서 바꾸기 (DragList) — 화면 읽기 */
   reorder: (label: string) => `${label} 순서`,
   position: (index: number, count: number) => `${count}개 중 ${index}번째`,
+  /** 화면 읽기가 읽는 상태 (lib/a11y.ts) */
+  a11y: {
+    checked: '선택됨',
+    unchecked: '선택 안 됨',
+    expanded: '펼쳐짐',
+    collapsed: '접힘',
+    busy: '기다리는 중',
+  },
 };

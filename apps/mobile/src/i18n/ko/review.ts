@@ -9,6 +9,8 @@ export const review = {
   emptyTitle: '검토할 표현이 없어요',
   emptyCaption: '문장이나 스크린샷을 공유하면\n여기에서 확인할 수 있어요.',
   swipeHint: '왼쪽으로 밀어서 삭제',
+  /** 밀었을 때 나오는 버튼의 화면 읽기 이름 */
+  deleteLabel: (text: string) => `삭제, ${text}`,
 
   /** 항목 오른쪽 상태 칩 */
   status: {
@@ -29,7 +31,7 @@ export const review = {
   /** 이미 저장된 항목 — 'take off 외 2개 저장됨' */
   savedSummary: (expression: string, more: number) => `${expression}${more > 0 ? ` 외 ${more}개` : ''} 저장됨`,
   retrying: '다시 시도하는 중…',
-  stuckRetry: '오래 걸려요 · 다시 시도 ›',
+  stuckRetry: '오래 걸려요 · 다시\u00a0시도\u00a0›',
   /** 실패 사유(끝 마침표 뺀 것) + 다시 시도 */
-  failedRetry: (reason: string) => `${reason} · 다시 시도 ›`,
+  failedRetry: (reason: string) => `${reason} · 다시\u00a0시도\u00a0›`,
 };

@@ -20,6 +20,7 @@ import { planShareText, selectionProps } from '@/lib/share-text';
 import { charCount, TEXT_MAX_CHARS } from '@/lib/text-limit';
 import { useSentencePick } from '@/lib/use-sentence-pick';
 import { t } from '@/i18n';
+import { a11yCheckbox } from '@/lib/a11y';
 
 const AUTO_CLOSE_MS = 900;
 
@@ -209,8 +210,7 @@ export default function ShareScreen() {
             <Pressable
               key={i}
               onPress={() => pick.toggle(i)}
-              accessibilityRole="checkbox"
-              accessibilityState={{ checked: picked[i] }}
+              {...a11yCheckbox(picked[i])}
               style={[
                 styles.sentence,
                 picked[i] ? { borderColor: c.pen, borderWidth: 2 } : { borderColor: c.line },

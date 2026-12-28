@@ -1,6 +1,6 @@
 // capture 1건 분석: 추출 1회(high) + 필요할 때만 뜻 매칭 보조 1회(low)
 //   1. 원문의 1~4단어(한자·가나는 글자) 묶음 ↔ 기존 norm_key(모든 학습 언어) → 이미 저장한 뜻 목록
-//   2. 추출(prompts/extract_v7.ts) → 언어 자동 인식 + 문맥·후보·뜻. 첫 AI 문제는 저장 뒤 백그라운드(quiz_items.ts)
+//   2. 추출(prompts/extract_v10.ts) → 언어 자동 인식 + 문맥·후보·뜻. 첫 AI 문제는 저장 뒤 백그라운드(quiz_items.ts)
 //      인식한 언어가 보낼 때 고른 학습 언어와 다르면 captures.lang을 바꾸고, 학습 언어에 없으면 추가(A1·자동 레벨)
 //   3. norm_key가 기존 표현과 겹치는데 1에서 못 찾았던 후보만 match_v1로 다시 매칭
 //   4. candidates 저장 → status
@@ -12,10 +12,11 @@ import type { SupabaseClient } from "@supabase/supabase-js";
 import { type CallClaude, type ContentBlock, type Effort, LlmError } from "./anthropic.ts";
 import { must } from "./db.ts";
 import { meteredClaude } from "./llm.ts";
-import * as extract from "./prompts/extract_v7.ts";
+import * as extract from "./prompts/extract_v10.ts";
 import * as match from "./prompts/match_v1.ts";
 import { ngrams, normalizeExpression } from "./text.ts";
 import { autoConfirm, liveSenses } from "./confirm.ts";
+import { askSameSense, type MatchItem } from "./sense_match.ts";
 import { ensureLearning } from "./learner.ts";
 import { background } from "./background.ts";
 
@@ -98,6 +99,10 @@ const ANALYSIS_IMAGE_TYPES = ["image/jpeg", "image/png", "image/webp", "image/gi
 const PROMPT_VERSION = `${extract.PROMPT_VERSION}+${match.PROMPT_VERSION}`;
 /** 12/13 #28에서 medium으로 내렸다가 12/19 high로 되돌림 (medium이 1건에 약 1초 빠를 뿐이라). 비교는 scripts/eval-hard-words.sh */
 const EXTRACT_EFFORT: Effort = "high";
+/** 생각하는 토큰까지 센다. 새 단어가 많은 300자 글이나 기사 사진은 1만~2만이 나와서, 16000이면 가끔 잘려 분석이 실패했다 */
+const EXTRACT_MAX_TOKENS = 24000;
+/** 사진 하나를 분석할 때 잡는 양의 어림. 다시 분석하기 전에 한도가 남았는지 볼 때 쓴다 */
+export const PHOTO_BUDGET = { inputTokens: 15000, outputTokens: EXTRACT_MAX_TOKENS };
 
 export type AnalyzeOutcome = FinishPatch["status"] | "skipped";
 
@@ -154,7 +159,7 @@ export async function runAnalysis(deps: AnalyzeDeps, captureId: string): Promise
       content,
       schema: extract.SCHEMA,
       effort: EXTRACT_EFFORT,
-      maxTokens: 16000,
+      maxTokens: EXTRACT_MAX_TOKENS,
       log: { fn: "analyze", promptVersion: extract.PROMPT_VERSION, ...log },
     });
     model = res.model;
@@ -225,7 +230,7 @@ export async function storeCandidates(deps: StoreDeps, input: StoreInput): Promi
   const postSaved = missedKeys.length ? await deps.findSaved(input.userId, input.lang, missedKeys) : [];
   if (postSaved.length) {
     const byKey = new Map(postSaved.map((e) => [e.norm_key, e]));
-    const items: match.MatchItem[] = [];
+    const items: MatchItem[] = [];
     input.candidates.forEach((c, ci) => {
       const saved = byKey.get(keys[ci]);
       if (!saved) return;
@@ -242,27 +247,14 @@ export async function storeCandidates(deps: StoreDeps, input: StoreInput): Promi
       });
     });
     if (items.length) {
-      const m = await deps.claude({
-        system: match.SYSTEM,
-        content: [{ type: "text", text: match.buildUserText(items) }],
-        schema: match.SCHEMA,
-        effort: "low",
-        maxTokens: 8000,
-        log: { fn: "sense_match", promptVersion: match.PROMPT_VERSION, ...input.log },
-      }).catch((e) => {
-        // 뜻을 맞추지 못했다고 뽑은 표현까지 버리지 않는다. 글자가 같은 뜻은 저장할 때 다시 맞춘다
-        if (e instanceof LlmError) return null; // 실패는 llm_calls에 남는다
-        throw e;
-      });
+      // 뜻을 맞추지 못했다고 뽑은 표현까지 버리지 않는다. 글자가 같은 뜻은 저장할 때 다시 맞춘다
+      const m = await askSameSense(deps.claude, items, input.log);
       if (m) input.llmOutput.match = m.json;
-      // deno-lint-ignore no-explicit-any
-      for (const r of ((m?.json as any)?.matches ?? []) as { key: string; sense_id: string | null }[]) {
-        const item = items.find((i) => i.key === r.key);
-        if (!item || !r.sense_id || !item.saved.some((s) => s.sense_id === r.sense_id)) continue;
-        const [ci, si] = r.key.split(":").map(Number);
+      for (const [key, senseId] of m?.found ?? []) {
+        const [ci, si] = key.split(":").map(Number);
         const c = input.candidates[ci];
-        if (c.senses.some((s) => s.matched_sense_id === r.sense_id)) continue;
-        c.senses[si].matched_sense_id = r.sense_id;
+        if (c.senses.some((s) => s.matched_sense_id === senseId)) continue;
+        c.senses[si].matched_sense_id = senseId;
       }
     }
   }

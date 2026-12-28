@@ -62,7 +62,8 @@ export function LevelStep({
                 />
               ))}
             </View>
-            {picked && <T v="sub">{picked.sub}</T>}
+            {/* 고르기 전에도 자리를 비워 둔다. 설명이 끼어들면 다음 언어의 칩이 내려가 잘못 누른다 */}
+            <T v="sub" accessible={!!picked}>{picked?.sub ?? ' '}</T>
           </View>
         );
       })}
@@ -94,16 +95,18 @@ export function TopicsStep({
         return (
           <View key={lang} style={{ gap: 12 }}>
             <View style={styles.topicHead}>
-              <T v="heading" style={{ flex: 1 }}>
+              <T v="heading" style={{ flexGrow: 1 }}>
                 {/* '잘 모르겠어요'는 입문 덱으로 시작한다 */}
                 {t.onboarding.topics.langLevel(flagName(lang), levelLabel(answers.levels[lang] === LEVEL_UNKNOWN.code ? 'A1' : answers.levels[lang]))}
               </T>
-              <T v="sub">{t.onboarding.topics.deck}</T>
-              <Toggle
-                label={t.onboarding.topics.deckOf(languageOf(lang)?.label ?? '')}
-                value={on}
-                onChange={(v) => onChange((a) => ({ ...a, noDeck: v ? a.noDeck.filter((x) => x !== lang) : [...a.noDeck, lang] }))}
-              />
+              <View style={styles.deckToggle}>
+                <T v="sub">{t.onboarding.topics.deck}</T>
+                <Toggle
+                  label={t.onboarding.topics.deckOf(languageOf(lang)?.label ?? '')}
+                  value={on}
+                  onChange={(v) => onChange((a) => ({ ...a, noDeck: v ? a.noDeck.filter((x) => x !== lang) : [...a.noDeck, lang] }))}
+                />
+              </View>
             </View>
             {on && (
               <>
@@ -211,7 +214,9 @@ function NotificationPreview({ lang }: { lang: string | undefined }) {
 
 const styles = StyleSheet.create({
   chips: { flexDirection: 'row', flexWrap: 'wrap', gap: 8 },
-  topicHead: { flexDirection: 'row', alignItems: 'center', gap: 8 },
+  // 큰 글씨에서 한 줄에 안 들어가면 스위치를 다음 줄로. 안 넘기면 언어 이름이 한 글자씩 세로로 떨어진다
+  topicHead: { flexDirection: 'row', flexWrap: 'wrap', alignItems: 'center', gap: 8 },
+  deckToggle: { flexDirection: 'row', alignItems: 'center', gap: 8 },
   preview: { borderRadius: 12, padding: 16, gap: 8 },
   previewCard: { borderWidth: 1, borderRadius: 18, padding: 15, flexDirection: 'row', gap: 10, alignItems: 'flex-start' },
   appIcon: { width: 32, height: 32, borderRadius: 8 },

@@ -49,7 +49,10 @@
 | `20261227220000_abuse_limits.sql` | AI를 부르는 중에 계정을 지워도 비용이 예산에 남게, 앱이 바로 쓰는 표(`events`, `feedback`, `quiz_sessions`)와 공유 토큰·Claude로 저장하기의 하루 상한, `capture_tokens`에 바로 쓰기 회수 |
 | `20261227230000_deck_content_es.sql` | 스페인어 덱 480개를 다시 검토해 빠진 정답과 번역의 굵은 표시를 고침. 이미 내 표현으로 복사된 것은 그대로 둔다 |
 | `20261227240000_real_delete.sql` | 지운 글·표현·뜻의 내용을 서버에서도 바로 지움('항목 삭제'), `captures.purged_at`, `purged_photos`, `add_sense`의 `p_replacing` |
-| `20261227250000_deck_content_es.sql` | 스페인어 덱을 점수로 검토해 난이도 이동 등 51개, 새 표현 20개, 제외 2개, 뜻풀이·예문·정답을 고침. 498개(B2만 30개를 넘음). 이미 내 표현으로 복사된 것은 그대로 둔다 |
+| `20261228100000_deck_content_fr.sql` | 프랑스어 덱 480개를 다시 검토해 번역의 굵은 표시, 빠지거나 틀린 정답을 고침. 이미 내 표현으로 복사된 것은 그대로 둔다 |
+| `20261228100001_deck_es_enseguida.sql` | 스페인어 덱 `enseguida`의 맞지 않는 정답 하나를 뺌 |
+| `20261228100002_deck_content_en.sql` · `…03_…_ja.sql` · `…04_…_zh.sql` | 영어·일본어·중국어 덱도 같은 방법으로 다시 검토해 고침. 뜻이 늘어난 것은 넷(`生气` 등)이고 앞의 뜻은 그대로라 이미 추가한 사람에게 다시 들어가지 않는다 |
+| `20261228110000_deck_content_es.sql` | 스페인어 덱을 점수로 검토해 난이도 이동 등 51개, 새 표현 20개, 제외 2개, 뜻풀이·예문·정답을 고침. 498개(B2만 30개를 넘음). 이미 내 표현으로 복사된 것은 그대로 둔다 |
 
 테스트는 `supabase/tests/db/`에 있다.
 
@@ -143,7 +146,7 @@
 | capture_id, position | |
 | expression, base_form, norm_key | `norm_key`는 DB가 계산한다(generated). |
 | kind, pos | kind는 `word`, `phrase`, `idiom` |
-| recommended, is_easy | 추천 여부, 쉬운 단어(접힘) 여부 |
+| recommended, is_easy | 추천 여부, 쉬운 단어(접힘) 여부. 제 난이도의 단어부터 추천하고, 그보다 쉬우면 접는다 |
 | senses jsonb | `[{meaning, reading, cefr, grammar, tip, in_context, matched_sense_id}]` |
 | tags text[] | 추출이 제안한 기본 태그의 key. `{}`는 맞는 태그 없음, null은 제안 없음(MCP, 2026-12-26 이 칸이 생기기 전) |
 | context_sentence, context_translation, context_truncated | 원문 속 문장 |
@@ -170,7 +173,7 @@
 
 **expression_tags**: 표현에 붙은 태그. PK `(expression_id, tag_id)`
 `expression_id, tag_id, user_id, source(ai·user·deck), created_at`
-- 새 표현의 기본 태그는 추출(`extract_v7`)과 직접 입력(`define_v4`)이 제안하고, 검토에서 고친 대로 저장할 때 붙는다. 자동 저장이면 제안 그대로 붙는다. 제안이 없으면 새 문장을 만드는 호출(`quiz_items_v9`)이 표현마다 한 번 고른다. 주제는 하나까지, 슬랭이면 `slang`도 붙는다. 애매하면 붙이지 않는다. 사용자가 뗀 태그를 다시 붙이지 않는다.
+- 새 표현의 기본 태그는 추출(`extract_v10`)과 직접 입력(`define_v5`)이 제안하고, 검토에서 고친 대로 저장할 때 붙는다. 자동 저장이면 제안 그대로 붙는다. 제안이 없으면 새 문장을 만드는 호출(`quiz_items_v9`)이 표현마다 한 번 고른다. 주제는 하나까지, 슬랭이면 `slang`도 붙는다. 애매하면 붙이지 않는다. 사용자가 뗀 태그를 다시 붙이지 않는다.
 - 이미 있던 표현을 다시 저장하면 직접 붙인 태그만 더하고, 떼지 않는다. 검토 화면은 이미 저장한 표현인지 알려 주지 않는다.
 - 덱 표현에는 `deck`(기본 덱)과 `deck_cards.tags`에 정해 둔 태그가 붙는다. 덱 주제가 곧 태그는 아니다.
 - `deck`은 자동으로만 붙고 뗄 수만 있다. 그 표현을 다른 글에서 다시 저장하면(contexts의 source가 `deck`·`manual`이 아니면) 트리거 `contexts_untag_deck`이 뗀다.
@@ -291,7 +294,7 @@ CHECK는 없다. 앱은 아는 키만 읽고, 성 표기는 `gender`만 본다.
 | 공유 1번 | captures 1, 분석 뒤 candidates N |
 | 새 표현 저장 | expressions 1. 뜻마다 senses, contexts, cards 1. quiz_items는 a·b·d를 바로, c·e는 백그라운드로 |
 | 같은 표현, 새 뜻 | senses, contexts, cards +1. "새 뜻이 추가됐어요" |
-| 같은 뜻 재저장 | contexts +1, 그 카드 Again, review_logs 1(`resave`). "이미 저장된 표현이에요." |
+| 같은 뜻 재저장 | contexts +1, 그 카드 Again, review_logs 1(`resave`). "이미 저장된 표현이에요" |
 | 퀴즈 한 문제 | review_logs 1, cards 갱신, quiz_items.status 갱신 |
 | LLM 호출 | llm_calls 1 |
 
@@ -300,6 +303,7 @@ CHECK는 없다. 앱은 아는 키만 읽고, 성 표기는 `gender`만 본다.
 2. Haiku가 뜻마다 `matched_sense_id`나 null을 준다. 애매하면 새 뜻으로 본다.
 3. 활용형이라 1번에서 못 찾았는데 추출 뒤 `norm_key`가 겹치면, 그 후보만 low 호출로 다시 매칭한다.
 4. 저장 직전(`confirm.ts`의 `matchOwnedSenses`)에 짝이 없는 뜻을 지금 목록과 글자로 한 번 더 비교한다. 직접 입력과, 검토를 기다리는 동안 다른 캡처에서 저장한 뜻을 잡는다. 뜻풀이를 쉼표·가운뎃점·쌍반점으로 나눠 하나라도 같으면 재저장으로 본다. 검토에서 고친 뜻은 전체가 같을 때만이다.
+   글자로 못 찾았는데 이 글의 분석이 시작된 뒤에 같은 표현이 저장됐으면, 그 후보 뜻만 low 호출(`sense_match`)로 한 번 더 묻는다. AI가 답하지 못하면 새 뜻으로 저장한다. 직접 입력과 검토에서 고친 뜻은 묻지 않는다.
 5. 이때 표기만 다른 표현도 함께 찾는다(`find_owned_senses`). `match_key`가 같으면 뜻이 달라도 먼저 저장한 표현 밑에 새 뜻으로 넣는다. 일본어 가나와 한자(`たべる`와 `食べる`)는 읽기와 뜻이 모두 같을 때만 재저장으로 본다. 기본 덱도 같은 기준으로 건너뛴다.
 
 검토 화면에는 이미 있는 표현이라고 미리 알리지 않는다. 잊었는지 스스로 판단하게 하려는 것이고, 안내는 저장한 뒤에 한다.

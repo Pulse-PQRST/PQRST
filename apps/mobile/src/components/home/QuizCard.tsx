@@ -1,9 +1,9 @@
 // 홈 '오늘의 퀴즈' 카드 — 무엇을 보일지는 lib/home-card.ts
-import { router } from 'expo-router';
 import { Pressable, StyleSheet, View } from 'react-native';
 
 import { Button, Card, Skeleton, T, useColors } from '@/components/ui';
 import { t } from '@/i18n';
+import { openScreen } from '@/lib/open-screen';
 import type { QuizCard as CardState } from '@/lib/home-card';
 
 export function QuizCard({
@@ -38,7 +38,7 @@ export function QuizCard({
           title={reviewCount ? t.home.quiz.reviewWithCount(reviewCount) : t.home.quiz.review}
           label={reviewCount ? t.home.quiz.reviewCountLabel(reviewCount) : undefined}
           kind="secondary"
-          onPress={() => router.push('/review')}
+          onPress={() => openScreen('/review')}
         />
       </View>
     </Card>
@@ -75,7 +75,8 @@ function Lines({ card, finishedToday, onHowToSave }: { card: CardState; finished
     case 'first':
       return (
         <>
-          <Title>{t.home.quiz.firstTitle}</Title>
+          {/* 두 줄이라 숫자 줄에 맞춘 높이(Title)를 쓰면 줄 사이가 벌어진다 */}
+          <T v="title">{t.home.quiz.firstTitle}</T>
           <Pressable onPress={onHowToSave} accessibilityRole="button" hitSlop={8}>
             <T v="text" style={{ color: c.text, textDecorationLine: 'underline' }}>
               {t.home.quiz.howToSave}
@@ -96,7 +97,7 @@ function Lines({ card, finishedToday, onHowToSave }: { card: CardState; finished
 }
 
 function MainButton({ card, onStart, onRetry }: { card: CardState; onStart: () => void; onRetry: () => void }) {
-  const decks = <Button title={t.decks.open} onPress={() => router.push('/decks')} />;
+  const decks = (title: string) => <Button title={title} onPress={() => openScreen('/decks')} />;
   switch (card.kind) {
     case 'loading':
       return <Button title={t.home.quiz.start} disabled onPress={onStart} />;
@@ -105,12 +106,12 @@ function MainButton({ card, onStart, onRetry }: { card: CardState; onStart: () =
     case 'left':
       return <Button title={startTitle(card.quiz.done)} onPress={onStart} />;
     case 'first':
-      return decks;
+      return decks(t.decks.open);
     case 'finished':
-      if (card.next === 'decks') return decks;
+      if (card.next === 'decks') return decks(t.decks.openMore);
       // 오늘 남은 문제가 없어도 더 풀 수 있게 (Anki 맞춤 공부처럼)
       if (card.next === 'extra')
-        return <Button title={t.home.quiz.extra} onPress={() => router.push({ pathname: '/quiz', params: { mode: 'extra' } })} />;
+        return <Button title={t.home.quiz.extra} onPress={() => openScreen({ pathname: '/quiz', params: { mode: 'extra' } })} />;
       return <Button title={startTitle(card.quiz.done)} disabled onPress={onStart} />;
   }
 }

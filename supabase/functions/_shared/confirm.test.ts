@@ -10,6 +10,8 @@ import {
   parseSelections,
   type Selection,
   splitRepeats,
+  unseenMatches,
+  withMatches,
 } from "./confirm.ts";
 import { acceptedWithReading, normalizeExpression } from "./text.ts";
 import { emptyCardRow, Rating, review } from "./fsrs.ts";
@@ -315,6 +317,30 @@ Deno.test("matchOwnedSenses: an edited meaning only matches the whole text", () 
   assertEquals(match([sel("포기하다, 단념하다")], giveUp, map), [[null]]);
 });
 
+Deno.test("unseenMatches: only a reviewed candidate whose expression was saved after its analysis is asked about", () => {
+  const c = { ...cand, expression: "give up", base_form: null, senses: [{ ...cand.senses[0], meaning: "그만두다" }] };
+  const map = new Map([[c.id, c]]);
+  const sel = pick("give up", "", { candidate_id: c.id, senses: [{ meaning: "그만두다", index: 0 }] });
+  const ask = (s: Selection, newer: string[]) => unseenMatches([s], [s], giveUp, map, new Set(newer));
+  assertEquals(ask(sel, ["s1"]).map((x) => [x.key, x.saved]), [[`${c.id}:0`, [{
+    sense_id: "s1",
+    meaning: "포기하다",
+  }]]]);
+  assertEquals(ask(sel, []), [], "분석이 이미 본 뜻");
+  assertEquals(ask({ ...sel, senses: [{ meaning: "내려놓다", index: 0 }] }, ["s1"]), [], "검토에서 고친 뜻");
+  assertEquals(ask({ ...sel, candidate_id: null }, ["s1"]), [], "직접 입력");
+  assertEquals(ask({ ...sel, senses: [{ meaning: "그만두다", index: 0, matched_sense_id: "s1" }] }, ["s1"]), []);
+});
+
+Deno.test("withMatches: a saved meaning is given to one sense only", () => {
+  const sel = pick("give up", "", {
+    candidate_id: "c1",
+    senses: [{ meaning: "그만두다", index: 0 }, { meaning: "단념하다", index: 1 }],
+  });
+  assertEquals(ids(withMatches([sel], new Map([["c1:0", "s1"], ["c1:1", "s1"]]))), [["s1", null]]);
+  assertEquals(ids(withMatches([sel], new Map())), [[null, null]]);
+});
+
 Deno.test("matchOwnedSenses: a match under another spelling is left alone", () => {
   const sel = pick("give up", "", {
     senses: [{ meaning: "단념하다", matched_sense_id: "other" }, { meaning: "포기하다" }],
@@ -397,4 +423,22 @@ Deno.test("saved form is not in the example → blank the base form", () => {
     sentence: "I want to give up smoking.",
   });
   assertEquals(items.find((q) => q.type === "cloze_saved")?.prompt.sentence, "I want to ___ smoking.");
+});
+
+Deno.test("buildQuizItems: 한국어 문장에서 저장한 표현은 그 문장을 모범 답안으로 쓰는 작문을 만들지 않는다", () => {
+  const types = (sentence: string, expression: string) =>
+    buildQuizItems({ expression, displayForm: expression, meaning: "뜻", sentence, translation: "번역" }).map((q) =>
+      q.type
+    );
+  assertEquals(types("오늘 회의에서 'low-hanging fruit'부터 처리하자는 얘기가 나왔다", "low-hanging fruit"), [
+    "flashcard",
+    "cloze_saved",
+  ]);
+  assertEquals(types("이런 걸 忖度라고 한다", "忖度"), ["flashcard", "cloze_saved"]);
+  // 외국어 문장에 한국 이름이 섞인 것은 그대로
+  assertEquals(types("I finally met 민수 at the station yesterday.", "station"), [
+    "flashcard",
+    "cloze_saved",
+    "compose_saved",
+  ]);
 });

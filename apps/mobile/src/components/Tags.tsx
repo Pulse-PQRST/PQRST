@@ -185,7 +185,9 @@ function ManagerBody() {
   if (!tags) return <NotLoaded error={error} onRetry={retry} />;
   const mine = tags.filter((x) => !x.key);
   const canSave = !!name.trim() && name.trim() !== editing?.name;
-  const save = () => run(() => saveTag(name, editing?.id));
+  // 기본 태그는 이 목록에 없다. '같은 이름이 있다'고만 하면 어디 있는지 알 수 없다
+  const isBasic = tags.some((x) => x.key && tagLabel(x).toLowerCase() === name.trim().toLowerCase());
+  const save = () => (isBasic ? setError(t.tags.existsBasic) : run(() => saveTag(name, editing?.id)));
   return (
     <>
       <T v="caption">{mine.length ? t.tags.manageHint : t.tags.manageEmpty}</T>

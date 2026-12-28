@@ -1,7 +1,7 @@
-// 추출 출력 검사(extract_v7 cleanOutput): 개수 제한, 중복, 추천·쉬운 단어, ja·zh 읽기
+// 추출 출력 검사(extract_v10 cleanOutput): 개수 제한, 중복, 추천·쉬운 단어, ja·zh 읽기
 //   deno test --config capture/deno.json _shared/
 import { deepStrictEqual as assertEquals, ok as assert } from "node:assert";
-import { buildSystem, cleanOutput, MAX_CANDIDATES, SUPPORTED_LANGS } from "./extract_v7.ts";
+import { buildSystem, buildUserText, cleanOutput, MAX_CANDIDATES, SUPPORTED_LANGS } from "./extract_v10.ts";
 
 Deno.test("cleanOutput caps to MAX_CANDIDATES (20), dedupes by base form, never recommended+easy", () => {
   const many = Array.from({ length: 30 }, (_, i) => ({
@@ -227,4 +227,27 @@ Deno.test("cleanOutput: expressions from all-caps text are lower-cased, names an
   // 보통 글 속의 약어는 그대로
   assertEquals(forms(["Send it ASAP please."], [["ASAP", null]]), [["ASAP", null]]);
   assertEquals(forms(["TV"], [["TV", null]]), [["TV", null]]);
+  assertEquals(forms(["T&Cs APPLY."], [["T&Cs", null]]), [["T&Cs", null]]);
+  assertEquals(forms(["Wi-Fi is down."], [["Wi-Fi", null]]), [["Wi-Fi", null]]);
+  assertEquals(forms(["Hang in there, Rachel."], [["Hang in there", null]]), [["hang in there", null]]);
+});
+
+Deno.test("모국어로 쓰라는 말이 입력 바로 앞에도 있다 (단어만 보내면 뜻이 다른 언어로 나오던 것)", () => {
+  const text = buildUserText({
+    targetLang: "ja",
+    nativeLang: "ko",
+    levels: { en: "B1", ja: "A2" },
+    text: "glasses",
+    hasImage: false,
+    existing: [],
+  });
+  assert(text.endsWith("Write every meaning, tip and translation in Korean.\n\nINPUT\nglasses"));
+});
+
+Deno.test("20개가 넘으면 학습자의 레벨에 가까운 것을 남기라고 한다 (입문자에게 어려운 단어만 남던 것)", () => {
+  const input = { targetLang: "en", nativeLang: "ko", levels: { en: "A1" }, text: "x", hasImage: false, existing: [] };
+  const prompt = buildSystem(input);
+  assert(prompt.includes(`At most ${MAX_CANDIDATES}.`));
+  assert(prompt.includes("keep the ones closest to the learner's level"));
+  assert(!prompt.includes("drop the easiest"));
 });

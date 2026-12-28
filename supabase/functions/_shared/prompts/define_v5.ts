@@ -1,12 +1,13 @@
-// 직접 입력 뜻 만들기 v4 (effort low) — 후보에 없는 표현을 넣으면 뜻 하나를 채운다
+// 직접 입력 뜻 만들기 v5 (effort low) — 후보에 없는 표현을 넣으면 뜻 하나를 채운다
 //   추출 프롬프트의 뜻 모양(cefr·grammar·reading·tip)을 그대로 써서 저장 경로가 같다
 //   v2에서 바뀐 것: 기본 태그도 제안한다
 //   v3에서 바뀐 것: 사용자가 뜻을 적었으면(뜻 추가) 그 뜻으로 나머지를 채운다. 뜻이 없으면 v2와 같다
 //   v4에서 바뀐 것: 오타를 바로잡은 expression을 돌려준다. 전에는 뜻이나 팁에 '~의 오타'라고 적었다
+//   v5에서 바뀐 것: 뜻을 정말 하나만 준다. 전에는 문장 없이 적은 다의어에 '이륙하다; 옷을 벗다; 떠나다'처럼 다른 뜻을 한 뜻에 섞었다
 import { nullable } from "../anthropic.ts";
 import { LANG_NAMES, TAG_RULES, TAG_SCHEMA } from "./common.ts";
 
-export const PROMPT_VERSION = "define-v4";
+export const PROMPT_VERSION = "define-v5";
 
 export interface DefineInput {
   targetLang: string;
@@ -30,14 +31,14 @@ export function buildSystem(i: DefineInput): string {
 ${
     i.meaning
       ? `The learner already wrote the MEANING. Copy it as "meaning" and fill in the other fields for the expression in that meaning.`
-      : `Give the one meaning it has in the sentence (or its most common meaning if there is no sentence), in ${native}, short like a dictionary gloss.`
+      : `Give the one meaning it has in the sentence (or, without a sentence, only its single most common meaning), in ${native}, short like a dictionary gloss, with no notes in parentheses. It becomes one flashcard, so never join different meanings ("bat" → "박쥐", not "박쥐, 방망이"; "la mode/le mode" → "유행", not "유행, 방식"). Use a comma only between two words that mean the same here ("힘든, 어려운"). The other fields are for that one meaning.`
   }
 - "expression": EXPRESSION copied, or, if the learner misspelled it, the word they meant in its correct spelling with its accents (recieve → receive, corazon → corazón, brake the ice → break the ice, こんにちわ → こんにちは). Fill in the other fields as if they had typed it correctly, and never mention the mistake in "meaning" or "tip". Slang, abbreviations, deliberate spellings (thicc, gonna), regional spellings (colour) and rare words are not mistakes. If what they typed is itself a word, or stands in the SENTENCE, copy it.
 - "base_form": the dictionary form, or null if the same as "expression".
 - "pos": one of noun, verb, adjective, adverb, phrase, idiom, other. "kind": word, phrase or idiom.
 - ${reading}
 - "cefr": your estimate of its level in this meaning.
-- "grammar": for nouns in languages with gender "gender" (m/f/n) and "article"; zh nouns "measure_word"; ja verbs "verb_class" (godan/ichidan/irregular); other keys null.
+- "grammar": for nouns in languages with gender "gender" (m/f/n) and "article" (some nouns change meaning with gender: give the gender the noun has in your "meaning", es el cura = priest, la cura = cure); zh nouns "measure_word"; ja verbs "verb_class" (godan/ichidan/irregular); other keys null.
 - "tip": one short ${native} note if it helps, otherwise null.${TAG_RULES}
 - If it is not ${lang} or not a real expression, set "meaning" to an empty string.`;
 }

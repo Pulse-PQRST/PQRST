@@ -114,5 +114,5 @@ export default function Quiz() {
 
 const styles = StyleSheet.create({
   emptyButtons: { alignSelf: 'stretch', gap: 8, marginTop: 16 },
-  progress: { paddingHorizontal: 20, paddingTop: 16, gap: 8 },
+  progress: { paddingHorizontal: 20, paddingTop: 16, paddingBottom: 4, gap: 8 },
 });

@@ -93,7 +93,9 @@ export const quiz = {
     setTitle: '이번 학습 끝!',
     extraTitle: '추가 학습 끝!',
     /** solved는 오늘 합계, written은 이번 세트. 쓴 문장이 없으면 뺀다 */
-    stats: (solved: number, written: number) => `오늘 푼 문제 ${solved}개${written ? ` · 이번에 쓴 문장 ${written}개` : ''}`,
+    /** stacked: 글씨가 커서 한 줄에 안 들어갈 때. 둘째 줄이 '·'로 시작하지 않게 줄을 나눈다 */
+    stats: (solved: number, written: number, stacked = false) =>
+      `오늘 푼 문제 ${solved}개${written ? `${stacked ? '\n' : ' · '}이번에 쓴 문장 ${written}개` : ''}`,
     goalMet: (streak: number) => `오늘 목표 달성! 연속 ${streak}일째`,
     /** streak: 지금 이어지고 있는 날 수. 0이면 이어질 것이 없어 '시작돼요' */
     goalLeft: (left: number, streak: number) => `오늘 ${left}문제 남았어요.\n${streak ? '마저 풀어야 연속학습이 이어져요.' : '마저 풀면 연속학습이 시작돼요.'}`,
