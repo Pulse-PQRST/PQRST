@@ -11,7 +11,7 @@ import { ActivityIndicator, AppState, Pressable, StyleSheet, View } from 'react-
 import { Button, Center, ErrorText, Icon, Input, Page, T, TopBar, useColors } from '@/components/ui';
 import { deleteImage, returnToSourceApp, type SharePayload, takePendingShare } from '@/lib/android-share';
 import { appAuth } from '@/lib/app-auth';
-import { captureErrorMessage, type CaptureResult, sendCaptureImage, sendCaptureText } from '@/lib/capture-client';
+import { captureErrorMessage, type CaptureResult, resendUseless, sendCaptureImage, sendCaptureText } from '@/lib/capture-client';
 import { newClientId } from '@/lib/id';
 import { useScreenBack } from '@/lib/back';
 import { logEvent } from '@/lib/events';
@@ -101,7 +101,7 @@ export default function ShareScreen() {
       return;
     }
     logEvent('share_failed', { code: r.code, status: r.status, platform_share: 'android' });
-    setPhase({ kind: 'error', message: captureErrorMessage(r.code), retry: resend });
+    setPhase({ kind: 'error', message: captureErrorMessage(r.code), retry: resendUseless(r.code) ? undefined : resend });
   };
 
   const sendText = async (text: string) => {
@@ -142,7 +142,8 @@ export default function ShareScreen() {
     return true;
   });
 
-  const top = <TopBar title="PQRST" left={{ label: phase.kind === 'sent' ? t.common.close : t.common.cancel, onPress: cancel }} />;
+  const closing = phase.kind === 'sent' || (phase.kind === 'error' && !phase.retry);
+  const top = <TopBar title="PQRST" left={{ label: closing ? t.common.close : t.common.cancel, onPress: cancel }} />;
 
   if (phase.kind === 'sending' || phase.kind === 'sent')
     return (

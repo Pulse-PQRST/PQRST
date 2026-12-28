@@ -179,7 +179,7 @@ function PickerBody({ selected, onSave }: { selected: Tag[]; onSave: (tags: Tag[
     } catch (e) {
       // 다른 기기에서 만든 태그와 이름이 같으면 그 태그가 목록에 보이게
       if (e instanceof UserError) await load().catch(() => {});
-      setError(errorMessage(e));
+      setError(errorMessage(e, t.errors.saveFailedRetry));
     } finally {
       setBusy(false);
     }
@@ -241,7 +241,7 @@ function ManagerBody() {
     setName(tag?.name ?? '');
     setError(null);
   };
-  const run = async (work: () => Promise<unknown>) => {
+  const run = async (work: () => Promise<unknown>, failed: string) => {
     setBusy(true);
     setError(null);
     try {
@@ -252,13 +252,14 @@ function ManagerBody() {
       // 다른 기기에서 만들거나 지운 태그일 수 있다
       const now = e instanceof UserError ? await load().catch(() => null) : null;
       if (now && editing && !now.some((x) => x.id === editing.id)) edit(null);
-      setError(errorMessage(e));
+      setError(errorMessage(e, failed));
     } finally {
       setBusy(false);
     }
   };
   const remove = async (tag: Tag) => {
-    if (await ask(t.tags.removeTitle(tag.name), t.tags.removeBody, t.common.delete, { destructive: true })) run(() => deleteTag(tag.id).then(() => drop(tag.id)));
+    if (await ask(t.tags.removeTitle(tag.name), t.tags.removeBody, t.common.delete, { destructive: true }))
+      run(() => deleteTag(tag.id).then(() => drop(tag.id)), t.errors.deleteFailedRetry);
   };
 
   if (!tags) return <NotLoaded error={error} onRetry={retry} />;
@@ -272,7 +273,7 @@ function ManagerBody() {
       const id = await saveTag(name, editing?.id);
       put(id, oneSpace(name));
       setReveal({ ref: id });
-    });
+    }, t.errors.saveFailedRetry);
   };
   return (
     <>

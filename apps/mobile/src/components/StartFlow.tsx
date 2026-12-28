@@ -22,6 +22,7 @@ export function StartFlow({ onReady }: { onReady?: () => Promise<string | null> 
   const [email, setEmail] = useState('');
   const [consents, setConsents] = useState<ConsentKey[]>([]);
   const [saving, setSaving] = useState(false);
+  const [loggingIn, setLoggingIn] = useState(false);
 
   useEffect(() => {
     logInstall({ name: 'install_opened' });
@@ -50,10 +51,11 @@ export function StartFlow({ onReady }: { onReady?: () => Promise<string | null> 
       ) : (
         <Welcome onSignup={() => setSignup(true)} onLogin={() => setLogin('')} />
       )}
-      <Sheet visible={login !== null} onClose={() => setLogin(null)} title={t.start.login}>
+      {/* 로그인하는 중에 닫으면 실패해도 알 수 없고, 닫았는데 로그인되기도 한다 */}
+      <Sheet visible={login !== null} onClose={() => !loggingIn && setLogin(null)} title={t.start.login}>
         <T v="text">{t.start.loginBody}</T>
         {/* 성공하면 세션이 바뀌어 루트가 그 계정의 화면으로 바꾼다 */}
-        <EmailPasswordForm mode="login" initialEmail={login ?? ''} onDone={() => setLogin(null)} />
+        <EmailPasswordForm mode="login" initialEmail={login ?? ''} onBusy={setLoggingIn} onDone={() => setLogin(null)} />
       </Sheet>
     </>
   );

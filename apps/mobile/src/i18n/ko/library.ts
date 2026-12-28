@@ -7,7 +7,7 @@ export const library = {
   noMatch: '검색된 표현이 없어요',
   /** 고른 태그에는 없지만 다른 표현에서는 찾았을 때 */
   noMatchInTag: (tag: string) => `'${tag}' 태그에는 없어요`,
-  foundOutsideTag: (n: number) => `다른 표현에서 ${n}개를 찾았어요.\n고른 태그를 다시 누르면 볼 수 있어요.`,
+  foundOutsideTag: (n: number) => `태그를 끄면 ${n}개가 보여요`,
   emptyTitle: '저장한 표현이 없어요',
   emptyCaption: '다른 앱에서 공유하거나 기본 덱을 추가하면\u2028여기에 모여요.',
 

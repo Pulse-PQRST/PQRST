@@ -165,7 +165,7 @@ export function ProfileProvider({ userId, children }: { userId: string; children
   /** 저장하지 못한 이유. 내 행이 없으면 다른 기기에서 계정을 지운 것일 수 있어 다시 불러온다 (지웠으면 refresh가 로그아웃한다) */
   const saveFailed = useCallback(
     (error: { code?: string }) => {
-      if (error.code !== 'PGRST116' && error.code !== '23503') return errorMessage(error);
+      if (error.code !== 'PGRST116' && error.code !== '23503') return errorMessage(error, t.errors.saveFailedRetry);
       refresh();
       return t.errors.accountGone;
     },
@@ -240,7 +240,7 @@ export function ProfileProvider({ userId, children }: { userId: string; children
         const removed = current.map((c) => c.lang).filter((c) => !list.includes(c));
         if (removed.length) {
           const del = await supabase.from('user_languages').delete().in('lang', removed);
-          if (del.error) return errorMessage(del.error);
+          if (del.error) return errorMessage(del.error, t.errors.saveFailedRetry);
         }
         if (!target || !list.includes(target)) {
           const err = await write({ target_lang: list[0] });

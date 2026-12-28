@@ -26,14 +26,20 @@ export function LevelSheet({
   const { profile, languages, setLevel } = useProfile();
   const rows = learningRows(languages, profile.target_lang);
   const [lang, setLang] = useState<string | null>(profile.target_lang);
+  /** 저장하는 중인 것. 끝나기를 기다리지 않고 바로 보인다 (Toggle과 같음) */
+  const [saving, setSaving] = useState<{ lang: string; level: string; level_auto: boolean } | null>(null);
   useOnOpen(visible, () => setLang(profile.target_lang));
-  const current = rows.find((l) => l.lang === lang) ?? rows[0];
+  const saved = rows.find((l) => l.lang === lang) ?? rows[0];
+  const current = saved && saving?.lang === saved.lang ? { ...saved, ...saving } : saved;
 
   const pickLevel = async (lang: string, code: string) => {
     const unknown = code === LEVEL_UNKNOWN.code;
     const before = languages.find((l) => l.lang === lang);
-    const level = unknown ? (before?.level ?? 'A1') : code;
+    const level = unknown ? (current?.level ?? 'A1') : code;
+    const mine = { lang, level, level_auto: unknown };
+    setSaving(mine);
     const err = await setLevel(lang, level, unknown);
+    setSaving((now) => (now === mine ? null : now)); // 그사이 또 골랐으면 그 값을 둔다
     const ok = report(err);
     if (ok && before && (before.level !== level || before.level_auto !== unknown)) {
       logEvent('level_changed', { lang, from: before.level, to: level, reason: 'manual', auto: unknown });

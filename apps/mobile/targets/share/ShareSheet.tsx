@@ -21,7 +21,7 @@ import {
 } from 'react-native';
 
 import { a11yCheckbox } from '../../src/lib/a11y';
-import { captureErrorMessage, sendCaptureImage, sendCaptureText, type CaptureResult } from '../../src/lib/capture-client';
+import { captureErrorMessage, resendUseless, sendCaptureImage, sendCaptureText, type CaptureResult } from '../../src/lib/capture-client';
 import { newClientId } from '../../src/lib/id';
 
 import { DARK, LIGHT } from '../../src/components/palette';
@@ -38,7 +38,8 @@ type Phase =
   | { kind: 'sent' }
   | { kind: 'edit'; reason: 'over_limit' | 'no_text' }
   | { kind: 'needs_app'; message: string }
-  | { kind: 'error'; message: string; retry: () => void };
+  /** retry가 없으면 다시 보내도 안 되는 것 */
+  | { kind: 'error'; message: string; retry?: () => void };
 
 const AUTO_CLOSE_MS = 900;
 
@@ -134,7 +135,7 @@ function Sheet(props: ShareProps) {
     if (['onboarding_required', 'invalid_capture_token', 'missing_capture_token'].includes(result.code)) {
       setPhase({ kind: 'needs_app', message: captureErrorMessage(result.code) });
     } else {
-      setPhase({ kind: 'error', message: captureErrorMessage(result.code), retry: resend });
+      setPhase({ kind: 'error', message: captureErrorMessage(result.code), retry: resendUseless(result.code) ? undefined : resend });
     }
   };
 
@@ -188,7 +189,7 @@ function Sheet(props: ShareProps) {
         <View style={styles.header}>
           <Pressable onPress={cancel} hitSlop={12} accessibilityRole="button" style={{ minWidth: 48 }}>
             <Text style={[styles.headerButton, { color: c.sub }]}>
-              {phase.kind === 'sent' ? t.common.close : t.common.cancel}
+              {phase.kind === 'sent' || (phase.kind === 'error' && !phase.retry) ? t.common.close : t.common.cancel}
             </Text>
           </Pressable>
           <View style={styles.logo}>
@@ -351,11 +352,13 @@ function Sheet(props: ShareProps) {
             <Text lineBreakStrategyIOS="hangul-word" style={[styles.title, { color: c.text }]}>
               {phase.message}
             </Text>
-            <Pressable style={[styles.button, { backgroundColor: c.inverse }]} onPress={phase.retry} accessibilityRole="button">
-              <Text style={[styles.buttonText, { color: c.inverseText }]}>
-                {t.common.resend}
-              </Text>
-            </Pressable>
+            {phase.retry && (
+              <Pressable style={[styles.button, { backgroundColor: c.inverse }]} onPress={phase.retry} accessibilityRole="button">
+                <Text style={[styles.buttonText, { color: c.inverseText }]}>
+                  {t.common.resend}
+                </Text>
+              </Pressable>
+            )}
           </View>
         )}
       </View>

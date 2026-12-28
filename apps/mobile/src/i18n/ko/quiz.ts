@@ -79,11 +79,11 @@ export const quiz = {
     /** AI가 채점하지 못했을 때 (연결 문제 등). 이유는 서버가 보낸 글로 아래에 보인다. 결과 화면에서도 쓴다 */
     ungraded: '채점 못 함',
     /** 문장을 보내지 못했을 때 — 아래에 [다시 보내기] */
-    gradeFailed: '채점하지 못했어요. 다시 보내거나 모범 답안을 참고해 주세요.',
+    gradeFailed: '채점하지 못했어요. 다시 보내 주세요.',
     /** 푸는 사이 다른 기기에서 지운 표현. 다시 보내도 채점되지 않는다 */
     removed: '이미 지운 표현이라 채점하지 않았어요.',
     grading: 'AI 채점 중…',
-    canSkip: '기다리지 않고 다음 문제로 넘어가도 돼요.\n채점 결과는 마지막에 보여 드려요.',
+    canSkip: '먼저 넘어가도 돼요. 결과는 마지막에 보여 드려요.',
     modelAnswer: '모범 답안',
     /** AI가 내 문장을 고친 것. 고칠 것이 있을 때만 */
     corrected: '고친 문장',
@@ -102,7 +102,7 @@ export const quiz = {
       `${today ? '오늘' : '이번에'} 푼 문제 ${solved}개${written ? `${stacked ? '\n' : ' · '}${today ? '이번에 ' : ''}쓴 문장 ${written}개` : ''}`,
     goalMet: (streak: number) => `오늘 목표 달성! 연속 ${streak}일째`,
     /** 목표는 채웠는데 다른 언어나 새로 저장한 표현의 문제가 남았을 때. '이어서 학습' 위에 '목표 달성'이라고 하지 않는다 */
-    goalMetLeft: (left: number, streak: number) => `연속 ${streak}일째 달성!\n오늘 ${left}문제 더 남았어요.`,
+    goalMetLeft: (left: number, streak: number) => `연속 ${streak}일째예요.\n오늘 ${left}문제 남았어요.`,
     /** streak: 지금 이어지고 있는 날 수. 0이면 이어질 것이 없어 '시작돼요' */
     goalLeft: (left: number, streak: number) => `오늘 ${left}문제 남았어요.\n${streak ? '마저 풀어야 연속학습이 이어져요.' : '마저 풀면 연속학습이 시작돼요.'}`,
     /** 오늘 풀 카드가 없는 날, 추가 학습에서 아직 끝낸 카드가 없을 때 */

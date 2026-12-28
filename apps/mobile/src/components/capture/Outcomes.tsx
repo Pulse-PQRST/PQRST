@@ -8,7 +8,7 @@ import { AddRow, Button, Card, ErrorText, IconButton, Loading, Page, SectionLabe
 import { t } from '@/i18n';
 import { errorMessage } from '@/lib/errors';
 import { useInbox } from '@/lib/inbox';
-import { type Candidate, type ConfirmItem, errorText, limitedToday, retryAnalysis, retryUseless, savedSense } from '@/lib/review';
+import { type Candidate, type ConfirmItem, errorText, retryAnalysis, retryUseless, savedSense } from '@/lib/review';
 import { sentenceWith } from '@/lib/text-match';
 import { useReconnected } from '@/lib/use-connection';
 import { useNow } from '@/lib/use-now';
@@ -172,13 +172,6 @@ export function Failed({
           <T v="item" style={stuck ? undefined : { color: c.error }}>
             {stuck ? f.stuck : errorText(capture, now)}
           </T>
-          {/* 직접 입력한 것이 있으면 버튼이 '저장'으로 바뀌어 '다시 시도'가 없다 */}
-          {!manual.length && (
-            <T v="sub">
-              {/* 한도를 다 쓴 날은 영역을 다시 지정해도 분석할 수 없다 */}
-              {capture.image_path && !limitedToday(capture, now) ? (canRetry ? f.hintImage : f.hintImageNoRetry) : canRetry ? f.hint : f.hintNoRetry}
-            </T>
-          )}
         </Card>
         {manual.map((d) => (
           <View key={d.key} style={styles.candidate}>

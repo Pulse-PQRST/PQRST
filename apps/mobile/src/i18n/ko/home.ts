@@ -42,7 +42,7 @@ export const home = {
   reviewFirst: {
     /** 지금 언어 것만 센다. 홈 버튼과 배지는 모든 언어라, 언어를 밝히지 않으면 숫자가 어긋나 보인다 */
     title: (n: number, lang: string) => `검토할 ${lang} 표현이 ${n}개 남았어요`,
-    body: '학습 전에 우선 쌓인 표현을 처리할까요?',
+    body: '먼저 저장된 단어를 확인할까요?',
     go: '검토하러 가기',
     skip: '바로 학습하기',
   },
