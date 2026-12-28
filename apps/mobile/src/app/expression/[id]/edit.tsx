@@ -319,6 +319,7 @@ export default function EditExpression() {
             <T v="caption">{n.example ? t.expression.edit.newSenseExample(n.example) : t.expression.edit.addedOnSave}</T>
           </View>
           <IconButton
+            flush
             name="close"
             label={t.expression.edit.removeNewSense(n.meaning)}
             onPress={() => {

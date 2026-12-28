@@ -246,11 +246,7 @@ function CandidateRow({
         </View>
         {cefr && <T v="meta" maxFontSizeMultiplier={1.5}>{cefr}</T>}
         {/* 뜻 글자만 고칠 수 있음 — 뜻이 하나면 행에서, 여럿이면 펼친 뜻마다 */}
-        {!multi && main && (
-          <View style={styles.edit}>
-            <IconButton name="edit" label={t.capture.editMeaning.title} onPress={() => onEditSense(main.key)} />
-          </View>
-        )}
+        {!multi && main && <IconButton flush name="edit" label={t.capture.editMeaning.title} onPress={() => onEditSense(main.key)} />}
         {multi && (
           <View style={styles.chevron}>
             <Icon name={d.expanded ? 'up' : 'down'} />
@@ -291,7 +287,7 @@ function CandidateRow({
                   </T>
                 )}
               </View>
-              <IconButton name="edit" label={t.capture.editMeaning.nth(i + 1)} onPress={() => onEditSense(s.key)} />
+              <IconButton flush name="edit" label={t.capture.editMeaning.nth(i + 1)} onPress={() => onEditSense(s.key)} />
             </Pressable>
           ))}
         </Card>
@@ -328,7 +324,6 @@ function EditMeaningSheet({
 const styles = StyleSheet.create({
   candidate: { minHeight: 58, flexDirection: 'row', alignItems: 'center', gap: 12, paddingVertical: 6 },
   chevron: { width: 44, height: 44, alignItems: 'center', justifyContent: 'center', marginRight: -12 },
-  edit: { marginRight: -12 }, // 꺾쇠가 있는 줄과 난이도·아이콘 자리를 맞춘다
   senseRow: { minHeight: 52, flexDirection: 'row', alignItems: 'center', gap: 12, paddingVertical: 6 },
   tags: { flexDirection: 'row', flexWrap: 'wrap', gap: 8, paddingLeft: 32, paddingBottom: 10 },
   subLine: { flexDirection: 'row', alignItems: 'center', gap: 8 },

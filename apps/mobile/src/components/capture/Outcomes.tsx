@@ -187,6 +187,7 @@ export function Failed({
               <T v="caption">{draftLine(d, d.senses[0])}</T>
             </View>
             <IconButton
+              flush
               name="close"
               label={f.remove(d.baseForm ?? d.expression)}
               onPress={() => setManual((ms) => ms.filter((m) => m.key !== d.key))}

@@ -172,12 +172,15 @@ export function IconButton({
   label,
   color,
   disabled,
+  flush,
 }: {
   name: IconName;
   onPress?: () => void;
   label: string;
   color?: string;
   disabled?: boolean;
+  /** 줄 오른쪽 끝에 놓을 때. 누르는 자리(44)의 여백만큼 밀어 그림을 본문 오른쪽 선에 맞춘다 */
+  flush?: boolean;
 }) {
   return (
     <Pressable
@@ -185,7 +188,7 @@ export function IconButton({
       disabled={disabled || !onPress}
       accessibilityRole="button"
       accessibilityLabel={label}
-      style={({ pressed }) => [styles.iconButton, pressed && { opacity: 0.5 }]}
+      style={({ pressed }) => [styles.iconButton, flush && styles.iconFlush, pressed && { opacity: 0.5 }]}
     >
       <Icon name={name} color={color} />
     </Pressable>
@@ -910,7 +913,7 @@ export function AccordionHeader({
       <T v="item" style={{ flex: 1, paddingVertical: 8 }}>
         {title}
       </T>
-      <View style={styles.iconButton}>
+      <View style={[styles.iconButton, styles.iconFlush]}>
         <Icon name={open ? 'up' : 'down'} />
       </View>
     </Pressable>
@@ -1283,6 +1286,7 @@ const styles = StyleSheet.create({
   content: { paddingHorizontal: 20, paddingTop: 16, gap: 16 },
   footer: { paddingHorizontal: 20, paddingTop: 12, gap: 8 },
   iconButton: { width: 44, height: 44, alignItems: 'center', justifyContent: 'center' },
+  iconFlush: { marginRight: -12 },
   button: {
     minHeight: 52,
     paddingVertical: 6,
