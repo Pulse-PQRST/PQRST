@@ -81,7 +81,7 @@ Spelling
 - Never mention a spelling mistake in a meaning or a tip.
 
 Fields
-- expression: the exact characters of the sentence, in the form they have there, without surrounding punctuation. Never turn it into the dictionary form: from 窓が閉まってて take 閉まってて, from 何も知らずに take 知らず, from 楽しかった take 楽しかった. Only a pattern whose parts stand apart is joined with … (不但…而且, not only … but also); list such patterns too. Lower-case the first letter when it is a capital only because it starts a sentence or line; keep capitals for names, the pronoun "I" and acronyms, and mark those with proper_noun.
+- expression: the exact characters of the sentence, in the form they have there, without surrounding punctuation. Never turn it into the dictionary form: from 窓が閉まってて take 閉まってて, from 何も知らずに take 知らず, from 楽しかった take 楽しかった. Only a pattern whose parts stand apart is joined with … (不但…而且, not only … but also); list such patterns too. Lower-case capitals that are there only because of a sentence or line start, a title or button, or emphasis (REALLY good → really); keep capitals for names, the pronoun "I" and acronyms, and mark those with proper_noun.
 - base_form: the headword a dictionary lists (閉まる, 知る, 楽しい), or null if the expression already is one. The card shows this form with the fields below, so they must describe it: if going back to the headword would change the meaning, the gender or the tone, the expression itself is the headword (null). For an expression, use one's for a possessive (made up my mind → make up one's mind) and leave objects out (handed the keys over → hand over). Abbreviations stay as written.
 - kind: word, phrase (a fixed expression you can work out once you know it) or idiom (figurative). pos: the part of speech; for an expression that is not a verb, "phrase" or "idiom".
 - is_easy: the learner surely knows it already. recommended: they probably do not and it is worth saving; slang and idioms usually are. Never both. A learner at a level is still learning the words of that level, so those are recommended, and words clearly below it are easy. An A1 learner has only just started: apart from greetings, numbers and the most basic function words, every word is new to them, however simple it looks (friend, rain, eat, 映画).
@@ -251,18 +251,19 @@ export function lowerInitial(s: string, lang: string, properNoun: boolean): stri
   return lead + first.toLowerCase() + rest.slice(first.length);
 }
 
-/** 문장에 적힌 대소문자 그대로. 문장 가운데의 Friday를 friday라고 줄 때가 있다. 못 찾으면 받은 그대로 */
+/** 문장에 적힌 대소문자 그대로. 문장 가운데의 Friday를 friday라고 줄 때가 있다. 못 찾거나 낱말이 여럿이면(Turn Off, Get lost) 받은 그대로 */
 function asWritten(expression: string, sentence: string): string {
+  if (/\s/.test(expression)) return expression;
   const at = sentence.toLowerCase().indexOf(expression.toLowerCase());
   const written = at < 0 ? "" : sentence.slice(at, at + expression.length);
   return isCapitalized(written, sentence) ? written : expression;
 }
 
-/** 문장 가운데서 대문자로 쓴 말인지 (See you on Friday의 Friday). 제목처럼 낱말마다 대문자인 문장은 알 수 없어 아니라고 본다 */
+/** 문장 가운데서 대문자로 쓴 말인지 (See you on Friday의 Friday). 강조한 말(I am SO tired)과 제목처럼 낱말마다 대문자인 문장은 알 수 없어 아니라고 본다 */
 export function isCapitalized(expression: string, sentence: string): boolean {
   const words = sentence.match(/\p{L}[\p{L}'’-]*/gu) ?? [];
   const capitals = words.filter((w) => /^\p{Lu}/u.test(w)).length;
-  if (!/^\p{Lu}/u.test(expression) || capitals * 2 > words.length) return false;
+  if (!/^\p{Lu}/u.test(expression) || /^\p{Lu}{2}/u.test(expression) || capitals * 2 > words.length) return false;
   const at = sentence.indexOf(expression);
   return at > 0 && /[\p{L}\p{N}][,;]?\s+$/u.test(sentence.slice(0, at));
 }
@@ -319,7 +320,9 @@ export function cleanOutput(
   for (const c of language === "other" ? [] : Array.isArray(r?.candidates) ? r.candidates : []) {
     const sentence = contexts.get(str(c?.context_id))?.text ?? "";
     const written = asWritten(str(c?.expression), sentence);
-    const proper = c?.proper_noun === true || isCapitalized(written, sentence);
+    // 낱말이 여럿이고 기본형이 소문자면 버튼 이름처럼 대문자로 쓴 것이다 (Please Turn Off your phone)
+    const lowered = /\s/.test(written) && str(c?.base_form) === written.toLowerCase();
+    const proper = c?.proper_noun === true || (!lowered && isCapitalized(written, sentence));
     const shouting = allShouting || isShouting(sentence);
     const tidy = (x: unknown) => {
       const form = straightQuotes(joinLines(str(x)));
@@ -328,7 +331,8 @@ export function cleanOutput(
     const expression = tidy(written);
     if (!expression) continue;
     const lowerBase = optStr(c?.base_form) ? tidy(c.base_form) : null;
-    const baseForm = lowerBase && lowerBase !== expression && lowerBase !== expression.toLowerCase() ? lowerBase : null;
+    const sameBase = lowerBase === expression || (proper && lowerBase === expression.toLowerCase());
+    const baseForm = sameBase ? null : lowerBase;
     const key = (baseForm ?? expression).toLowerCase();
     if (seen.has(key)) continue;
 

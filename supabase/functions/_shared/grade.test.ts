@@ -203,6 +203,11 @@ Deno.test("cloze: a kana answer the LLM accepts also shows its kanji; a dakuten 
   const slip = (await gradeJa("頑張る", "がんばる", "頑張った", "みんなよく___。", "かんばりました")).v;
   assertEquals([slip.is_correct, slip.rating], [false, Rating.Again]);
   assert(slip.feedback?.text.includes("탁점"));
+  // 所와 階는 두 가지로 읽는 말이 많다. AI가 맞다고 하면 탁점이 달라도 정답이다
+  const both = async (...a: [string, string, string, string, string]) => (await gradeJa(...a)).v.is_correct;
+  assertEquals(await both("研究所", "けんきゅうじょ", "研究所", "___で働く。", "けんきゅうしょ"), true);
+  assertEquals(await both("三階", "さんがい", "三階", "___に住む。", "さんかい"), true);
+  assertEquals(await both("研究所", "けんきゅうじょ", "研究所", "___で働く。", "げんきゅうじょ"), false);
 });
 
 Deno.test("romaji and pinyin are wrong without LLM, in blanks and compositions", async () => {

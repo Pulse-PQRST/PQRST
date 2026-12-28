@@ -140,7 +140,7 @@ const undotted = (s: string) => s.normalize("NFD").replace(/[\u3099\u309a]/g, ""
 
 /**
  * AI가 맞다고 한 가나 답을 연습하는 표현의 한자로 (たべました → 食べました). 탁점만 틀렸으면(がんばる에 かんばった) typo.
- * 표현의 활용형이 아니면 null
+ * 끝의 所(しょ·じょ)와 階(かい·がい)는 두 가지로 읽는 말이 많아 틀렸다고 보지 않는다. 표현의 활용형이 아니면 null
  */
 function kanjiOf(ctx: GradeContext, answer: string): { spelling: string; typo: boolean } | null {
   const head = ctx.lang === "ja" && ctx.reading && !hasHan(answer) ? kanjiHead(ctx.expression, ctx.reading) : null;
@@ -148,7 +148,8 @@ function kanjiOf(ctx: GradeContext, answer: string): { spelling: string; typo: b
   const kana = kataToHira(answer.normalize("NFKC").trim());
   const typed = kana.slice(0, head.reading.length);
   if (undotted(typed) !== undotted(head.reading)) return null;
-  return { spelling: head.text + kana.slice(head.reading.length), typo: typed !== head.reading };
+  const either = /[所階]$/u.test(head.text) && typed.slice(0, -2) === head.reading.slice(0, -2);
+  return { spelling: head.text + kana.slice(head.reading.length), typo: typed !== head.reading && !either };
 }
 
 /**

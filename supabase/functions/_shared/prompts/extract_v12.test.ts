@@ -290,6 +290,7 @@ Deno.test("isCapitalized: a capital in the middle of a sentence belongs to the w
   assertEquals(isCapitalized("Nobody", "He left. Nobody knew."), false);
   assertEquals(isCapitalized("Coffee", "The Best Coffee Shop in Town"), false); // 제목
   assertEquals(isCapitalized("friday", "see you on friday"), false);
+  assertEquals(isCapitalized("SO", "I am SO tired today."), false); // 강조
 });
 
 Deno.test("cleanOutput: a day or month keeps its capital even when the model lowers it", () => {
@@ -308,4 +309,10 @@ Deno.test("cleanOutput: a day or month keeps its capital even when the model low
   assertEquals(form("friday", null, "See you on Friday!"), ["Friday", null]);
   assertEquals(form("Friday", "friday", "See you on Friday!"), ["Friday", null]);
   assertEquals(form("Ostensibly", null, "Ostensibly, he agreed."), ["ostensibly", null]);
+  // 강조하거나 버튼 이름이라서 대문자인 것은 낱말의 대문자가 아니다
+  assertEquals(form("so", null, "I am SO tired today."), ["so", null]);
+  assertEquals(form("SO", "so", "I am SO tired today."), ["SO", "so"]);
+  assertEquals(form("turn off", null, "Please Turn Off your phone now."), ["turn off", null]);
+  assertEquals(form("Turn Off", "turn off", "Please Turn Off your phone now.")[1], "turn off");
+  assertEquals(form("get lost", null, "She said, Get lost and left the room."), ["get lost", null]);
 });

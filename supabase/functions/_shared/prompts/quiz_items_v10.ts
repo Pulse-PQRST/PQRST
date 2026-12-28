@@ -233,11 +233,11 @@ export function unrelatedAnswer(lang: string, expression: string, answer: string
   return own.length > 1 && !heads(answer).some((h) => own.includes(h));
 }
 
-/** 프랑스어 재귀 표현에서 주어 nous·vous가 빠졌는지 — "Au restaurant, ___ plat"+"nous sommes trompés de". 동사원형은 주어 없이 쓴다 (il faut nous dépêcher) */
+/** 프랑스어 재귀 표현에서 주어 nous·vous가 빠졌는지 — "Au restaurant, ___ plat"+"nous sommes trompés de". 동사원형과 명령문은 주어 없이 쓴다 (il faut nous dépêcher, ne vous trompez pas) */
 export function missesSubject(lang: string, expression: string, c: { sentence: string; answer: string }): boolean {
   if (lang !== "fr" || !/^s(?:e |['’])/iu.test(expression)) return false;
   const [, pronoun, verb = ""] = c.answer.toLowerCase().match(/^(nous|vous) (\p{L}+)/u) ?? [];
-  return !!pronoun && !/(?:er|ir|re)$/.test(verb) &&
+  return !!pronoun && !/(?:er|ir|re)$/.test(verb) && !/^\P{L}*ne ___/iu.test(c.sentence) &&
     !(c.sentence.toLowerCase().split("___")[0].match(/\p{L}+/gu) ?? []).some((w) => w === pronoun);
 }
 
@@ -247,7 +247,14 @@ export function missesSubject(lang: string, expression: string, c: { sentence: s
  */
 export function doubtfulAnswer(lang: string, c: { sentence: string; answer: string }, other: string): boolean {
   const x = { sentence: c.sentence, answer: other };
-  if (repeatsAtBlank(x) || badBlank(x.sentence, other) || clashesAtBlank(lang, x.sentence, other)) return true;
+  // 가나로 쓴 답의 첫 글자는 앞 조사와 우연히 같을 수 있다 (昨日は___ + はやく)
+  const kana = lang === "ja" && /^(?!を)[\p{Script=Hiragana}ー]+$/u.test(other) &&
+    !c.sentence.split("___")[0].endsWith(other.slice(0, 2));
+  const beside = kana && c.sentence.includes(`${other[0]}___`) ? c.sentence.replace(/.___/u, "___") : c.sentence;
+  if (
+    repeatsAtBlank({ sentence: beside, answer: other }) || badBlank(x.sentence, other) ||
+    clashesAtBlank(lang, x.sentence, other)
+  ) return true;
   if (repeatsPronoun(lang, x)) return true;
   if (!["en", "es", "fr"].includes(lang)) return false;
   const words = (s: string): string[] => bare(s).match(/[\p{L}\p{N}]+/gu) ?? [];

@@ -330,6 +330,7 @@ Deno.test("겹쳐 쓰는 것이 맞는 말은 버리지 않는다 (nous nous, �
   assertEquals(subject("Au restaurant, ___ plat.", "nous sommes trompés de"), true);
   assertEquals(subject("Nous ___ plat.", "nous sommes trompés de"), false);
   assertEquals(subject("Il ne faut pas ___ porte.", "nous tromper de"), false);
+  assertEquals(subject("Ne ___ jamais heure.", "vous trompez de"), false, "imperative");
 });
 
 Deno.test("의심스러운 다른 정답은 뺀다", () => {
@@ -342,6 +343,11 @@ Deno.test("의심스러운 다른 정답은 뺀다", () => {
   assertEquals(off("en", "We had to ___ the meeting.", "put off", "postpone"), false);
   assertEquals(off("en", "He ___ smoking.", "gave up", "quit"), false);
   assertEquals(off("es", "Quiero ___ la mesa.", "poner", "preparar"), false);
+  // 가나로 쓴 답의 첫 글자가 앞 조사와 우연히 같은 것은 겹친 게 아니다
+  assertEquals(off("ja", "昨日は___寝ました。", "早く", "はやく"), false);
+  assertEquals(off("ja", "駅に___場所がある。", "荷物を預ける", "にもつをあずける"), false);
+  assertEquals(off("ja", "昨日、すしを___。", "食べた", "をたべた"), true);
+  assertEquals(off("ja", "会議を___進めたい。", "円滑に", "えんかつに進め"), true);
 });
 
 Deno.test("먼저 쓴 온전한 문장과 다른 빈칸은 버린다", () => {
