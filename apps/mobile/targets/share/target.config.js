@@ -1,5 +1,5 @@
 // iOS 공유 확장 (F1 텍스트 · F2 스크린샷) — expo-targets 커스텀 뷰 확장
-// App Group은 app.config.ts의 extra.appGroup (APP_VARIANT별 group.com.pqrst.app.<이름>)과 같게.
+// App Group은 app.config.ts의 extra.appGroup (APP_VARIANT별 group.com.pullin.app.<이름>)과 같게.
 /** @param {import('expo/config').ExpoConfig} config */
 module.exports = (config) => ({
   type: 'share',

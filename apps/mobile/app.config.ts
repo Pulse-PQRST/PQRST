@@ -1,11 +1,11 @@
 import type { ConfigContext, ExpoConfig } from 'expo/config';
 
 // 무료 Apple Personal Team은 사람마다 분리돼 있어서 번들 ID·App Group을 같이 쓸 수 없다.
-//   APP_VARIANT=hyeonu npx expo run:ios  →  com.pqrst.app.hyeonu / group.com.pqrst.app.hyeonu
-// 유료 계정이 생기면 APP_VARIANT=production → 접미사 없이 com.pqrst.app
+//   APP_VARIANT=hyeonu npx expo run:ios  →  com.pullin.app.hyeonu / group.com.pullin.app.hyeonu
+// 유료 계정이 생기면 APP_VARIANT=production → 접미사 없이 com.pullin.app
 const variant = process.env.APP_VARIANT?.trim() || 'dev';
 const isProd = variant === 'production';
-const bundleId = isProd ? 'com.pqrst.app' : `com.pqrst.app.${variant}`;
+const bundleId = isProd ? 'com.pullin.app' : `com.pullin.app.${variant}`;
 
 // 앱 문구는 한국어뿐이라 iOS가 넣는 문구(복사·붙여넣기 메뉴, 사진 선택창, 지우기 버튼)도 한국어로. 없으면 영어로 나온다
 //   공유 확장도 같은 값 (targets/share/target.config.js). 다른 언어를 더하면 여기에도 더한다

@@ -1,6 +1,6 @@
 # Pullin’ 구현 세션 안내
 
-서비스 이름은 12/28에 PQRST(가칭)에서 Pullin’으로 정했다. 작은따옴표는 `’`(U+2019)다. 레포 이름, 번들 ID(`com.pqrst.app`), `slug`, `scheme`은 PQRST 그대로다.
+서비스 이름은 12/28에 PQRST(가칭)에서 Pullin’으로 정했다. 작은따옴표는 `’`(U+2019)다. 번들 ID도 `com.pullin.app`으로 바꿨다. 레포 이름, `slug`, `scheme`은 PQRST 그대로다.
 
 외국어 학습자가 다른 앱에서 본 표현을 공유 시트로 저장하면 AI가 표현을 뽑고 FSRS로 복습시키는 앱의 MVP다. MVP 마감(2026-12-19)은 지났고, 지금은 Cycle 3(배포·지표 측정)이다. 일정은 `docs/plan.md`에 있다.
 
@@ -33,7 +33,7 @@
 - 앱: Expo(React Native), TypeScript, Expo Router. 위치는 `apps/mobile/`.
 - iOS가 우선이다. 개발은 iOS 시뮬레이터에서 한다(`npx expo run:ios`). Expo Go는 공유 확장이 안 돼서 쓰지 않는다.
 - 공유 시트는 시트 안에 UI가 있어야 하고, 보낸 뒤 원래 앱으로 돌아가야 한다. 그래서 앱을 여는 방식인 `expo-sharing` 대신 커스텀 뷰 확장(`expo-targets`, `apps/mobile/targets/share`)을 쓴다. Expo SDK는 58이다.
-- 번들 ID: 개발 빌드는 각자 Xcode 무료 Personal Team을 쓴다. `app.config.ts`가 `APP_VARIANT` 환경변수로 접미사를 붙인다(`com.pqrst.app.<이름>`). App Group도 같은 규칙이다.
+- 번들 ID: 개발 빌드는 각자 Xcode 무료 Personal Team을 쓴다. `app.config.ts`가 `APP_VARIANT` 환경변수로 접미사를 붙인다(`com.pullin.app.<이름>`). App Group도 같은 규칙이다.
 - 배포: iOS는 TestFlight(유료 Apple 계정 가진 사람이 있음, `APP_VARIANT=production`), Android는 APK다. 방법은 `docs/plan.md` §9에 있다.
 - 원격 푸시는 없다. 개발 빌드의 무료 계정에서는 쓸 수 없고, MVP 범위에서도 뺐다. 분석이 끝나면 홈 탭 배지로 알린다. 검토 목록은 홈 버튼으로 들어가는 화면이다. 복습 알림은 `expo-notifications`로 로컬 예약한다.
 - 백엔드: Supabase(Postgres + RLS, Auth 익명 로그인, Edge Functions, Storage). 위치는 `supabase/`.

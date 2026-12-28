@@ -14,7 +14,7 @@
   },
   "submit": {
     "production": {
-      "ios": { "bundleIdentifier": "com.pqrst.app" }
+      "ios": { "bundleIdentifier": "com.pullin.app" }
     }
   }
 }

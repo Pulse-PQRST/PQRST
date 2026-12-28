@@ -103,10 +103,10 @@ cp supabase/functions/.env.example supabase/functions/.env
 무료 Apple Personal Team은 사람마다 번들 ID를 따로 써야 한다. 그래서 env 파일이 아니라 실행 명령에 붙인다.
 
 ```
-APP_VARIANT=<이름>  →  번들 ID com.pqrst.app.<이름>, App Group group.com.pqrst.app.<이름>
+APP_VARIANT=<이름>  →  번들 ID com.pullin.app.<이름>, App Group group.com.pullin.app.<이름>
 ```
 
-빼면 `dev`가 된다. `production`이면 접미사 없는 `com.pqrst.app`이다(`app.config.ts`).
+빼면 `dev`가 된다. `production`이면 접미사 없는 `com.pullin.app`이다(`app.config.ts`).
 
 ## iOS 설치·빌드
 

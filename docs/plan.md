@@ -216,7 +216,7 @@ PQRST/
 ### iPhone 우선
 - 개발은 iOS 시뮬레이터(`npx expo run:ios`)에서 한다. Expo Go는 공유 확장이 안 돼서 쓰지 않는다.
 - 개발 빌드는 각자 무료 Personal Team으로 한다. 그래서 생기는 제약
-  - 번들 ID와 App Group에 `APP_VARIANT` 접미사를 붙인다(`com.pqrst.app.<이름>`).
+  - 번들 ID와 App Group에 `APP_VARIANT` 접미사를 붙인다(`com.pullin.app.<이름>`).
   - 7일마다 다시 설치해야 한다.
   - 원격 푸시를 못 쓴다. 배포본에도 넣지 않는다. 분석 완료는 홈 탭 배지로 알린다.
   - App Group은 Personal Team 서명에서도 동작하는 것을 확인했다.
@@ -296,7 +296,7 @@ PQRST/
 ## 9. 배포 (EAS Build)
 
 ### iOS TestFlight
-팀원은 내부 테스트로, 테스터는 외부 테스트의 공개 링크로 받는다(12/26 결정). 모르는 사람을 한 명씩 App Store Connect 사용자로 초대하기는 번거롭고, 초대가 3일이면 만료돼서다. 둘 다 같은 `production` 빌드를 쓴다. 유료 Apple 계정을 가진 사람의 팀으로 올리고, 번들 ID는 접미사 없는 `com.pqrst.app`이다.
+팀원은 내부 테스트로, 테스터는 외부 테스트의 공개 링크로 받는다(12/26 결정). 모르는 사람을 한 명씩 App Store Connect 사용자로 초대하기는 번거롭고, 초대가 3일이면 만료돼서다. 둘 다 같은 `production` 빌드를 쓴다. 유료 Apple 계정을 가진 사람의 팀으로 올리고, 번들 ID는 접미사 없는 `com.pullin.app`이다.
 
 | | 내부 테스트 | 외부 테스트 |
 | --- | --- | --- |
@@ -309,7 +309,7 @@ PQRST/
 - [ ] 계정 종류(개인, 조직)를 확인한다. 주인은 프로젝트 보조 개발자다(12/25 확정). 개인 계정이면 추가한 사용자는 인증서와 번들 ID를 다룰 수 없어서([Apple 역할 안내](https://developer.apple.com/support/roles/)) 첫 빌드의 Apple 로그인은 계정 주인이 한다.
 - [ ] EAS 프로젝트를 둘 Expo 계정을 정하고 `eas init`으로 연결한다. 빌드할 사람의 계정을 권한다. `app.config.ts`에 아직 `projectId`가 없고, 자동으로 적히지도 않는다. 나온 값을 `extra.eas.projectId`에 손으로 넣고 커밋한다(공개해도 되는 값).
 - [ ] EAS 환경변수 `EXPO_PUBLIC_SUPABASE_URL`, `EXPO_PUBLIC_SUPABASE_PUBLISHABLE_KEY`를 production 환경에 넣는다. 방법은 루트 `README.md`의 Android 절과 같고 `--environment production`만 다르다.
-- [ ] 앱과 공유 확장의 번들 ID, App Group을 그 Apple 팀에 등록한다.
+- [ ] 앱과 공유 확장의 번들 ID, App Group을 그 Apple 팀에 등록한다. `com.pullin.app`을 다른 개발자가 쓰고 있어 막히면 `com.pullinapp.app`으로 바꾼다(`app.config.ts`, `eas.json`).
 
 #### 내부 테스트 (팀원)
 1. `apps/mobile`에서 `eas build -p ios --profile production`을 돌린 뒤 `APP_VARIANT=production eas submit -p ios --profile production`으로 올린다. `APP_VARIANT`를 빼면 앱 설정이 개발용 ID로 읽힌다. App Store Connect에 앱이 생기면 그 숫자 ID를 `eas.json`의 `submit.production.ios.ascAppId`에 넣는다.
@@ -415,7 +415,7 @@ PQRST/
 - 12/27: 품질 개선을 위해 팀원이 글과 사진을 보는 것은 선택 동의로 받는다(`feat/quality-consent`). 지표와 오류·문의 확인은 선택 동의와 상관없이 한다.
 - 12/27: 앱 아이콘을 흑백(먹색 바탕, 흰 따옴표)으로 바꾼다. 앱 전체를 흑백으로 두고, 레몬색은 AI가 찾아 준 표현의 형광에만 쓴다.
 - 12/28 회의
-  - 서비스 이름을 Pullin’으로 정한다. 레포 이름과 번들 ID는 그대로 둔다.
+  - 서비스 이름을 Pullin’으로 정한다. 번들 ID도 `com.pqrst.app`에서 `com.pullin.app`으로 바꾼다. 첫 빌드를 올린 뒤에는 바꿀 수 없어서 지금 한다. 레포 이름, `slug`, `scheme`은 그대로 둔다.
   - 가설 1·2와 Key Result 3의 기준을 모두 성공 30%, 실패 15%로 한다.
   - 전체 하루 LLM 상한을 $2로 올린다. 한 사람 상한 $0.2는 그대로다.
   - 검토 목록에서 삭제한 글은 내용을 DB에서 지우고 삭제 기록(행, 시각)만 남긴다. 12/27 `real_delete`가 이미 이렇게 한다.
