@@ -1,4 +1,4 @@
-// 추출 프롬프트 v12. analyze가 캡처마다 한 번 호출한다
+// 추출 프롬프트 v13. analyze가 캡처마다 한 번 호출한다
 //   4·5차 피드백을 기준으로 처음부터 다시 썼다. 길게 늘이지 말고 짧은 원칙으로 유지한다.
 //   출력 모양(SCHEMA)과 검사(cleanOutput)는 v3와 같고, 후보 상한만 8 → 20이다.
 //   v5에서 바뀐 것: 프랑스어(지원 언어, 명사의 성·관사·복수), expression은 문장 속 형태 그대로.
@@ -14,6 +14,8 @@
 //   v11에서 바뀐 것: 팁은 해요체로 쓴다 (앱의 나머지 문구와 채점 설명이 해요체인데 '~다', '~니다', 명사형이 섞여 나왔다).
 //   v12에서 바뀐 것: 이름(base_form)과 뜻·성·읽기가 한 낱말을 가리키게 한다. actrice가 이름은 acteur, 뜻은 '여배우'로 저장됐다.
 //   중국어 결과보어(吃饱)는 붙여서 뽑고, 줄 끝에서 하이픈으로 끊긴 낱말은 잇고, 다른 뜻은 그 언어에서 쓰는 뜻만 적는다
+//   v13에서 바뀐 것: 쓴 꼴을 이름으로 두는 것은 여성을 가리키는 명사와 뜻·말투가 달라지는 말만. v12는 '성이 바뀌면'이라고 적어서
+//   형용사까지 simpática, sautées로 저장됐다
 //   비교는 supabase/scripts/eval-extract.ts, 오타는 eval-typo.ts, 레벨별 추천은 eval-level.ts
 // 프롬프트를 바꾸면 버전을 올리고 새 파일로 (captures.prompt_version·llm_calls.prompt_version에 남음)
 import { nullable } from "../anthropic.ts";
@@ -22,7 +24,7 @@ import { cleanGrammar, cleanTags, type Grammar, LANG_NAMES, LEVELS, TAG_SCHEMA, 
 
 export type { Grammar };
 
-export const PROMPT_VERSION = "extract-v12";
+export const PROMPT_VERSION = "extract-v13";
 
 /** 앱이 지원하는 학습 언어 — 이 밖의 언어는 "other" */
 export const SUPPORTED_LANGS = ["en", "es", "fr", "ja", "zh"] as const;
@@ -82,7 +84,7 @@ Spelling
 
 Fields
 - expression: the exact characters of the sentence, in the form they have there, without surrounding punctuation. Never turn it into the dictionary form: from 窓が閉まってて take 閉まってて, from 何も知らずに take 知らず, from 楽しかった take 楽しかった. Only a pattern whose parts stand apart is joined with … (不但…而且, not only … but also); list such patterns too. Lower-case capitals that are there only because of a sentence or line start, a title or button, or emphasis (REALLY good → really); keep capitals for names, the pronoun "I" and acronyms, and mark those with proper_noun.
-- base_form: the headword a dictionary lists (閉まる, 知る, 楽しい), or null if the expression already is one. The card shows this form with the fields below, so they must describe it: if going back to the headword would change the meaning, the gender or the tone, the expression itself is the headword (null). For an expression, use one's for a possessive (made up my mind → make up one's mind) and leave objects out (handed the keys over → hand over). Abbreviations stay as written.
+- base_form: the headword a dictionary lists (閉まる, 知る, 楽しい), or null if the expression already is one. The card shows this form with the fields below, so they must describe it: a noun for a woman is its own headword (waitress, not waiter), and so is a word whose meaning or tone the headword would lose. For an expression, use one's for a possessive (made up my mind → make up one's mind) and leave objects out (handed the keys over → hand over). Abbreviations stay as written.
 - kind: word, phrase (a fixed expression you can work out once you know it) or idiom (figurative). pos: the part of speech; for an expression that is not a verb, "phrase" or "idiom".
 - is_easy: the learner surely knows it already. recommended: they probably do not and it is worth saving; slang and idioms usually are. Never both. A learner at a level is still learning the words of that level, so those are recommended, and words clearly below it are easy. An A1 learner has only just started: apart from greetings, numbers and the most basic function words, every word is new to them, however simple it looks (friend, rain, eat, 映画).
 - senses: the meaning used here first (the only one with in_context true), plus up to two other meanings common in that language if a learner could confuse them. Easy words get only the meaning used here.

@@ -33,7 +33,7 @@ export const TOPICS = ["daily", "travel", "work", "media", "news"];
 export const TOPIC_HELP =
   `"daily": set phrases said directly to another person, such as greetings, thanks, encouragement and replies. "travel": transport, airports, hotels, ordering and paying on a trip. "work": jobs, offices, meetings, deadlines, classes and assignments. "media": shows, films, music, games and fan activity. "news": economy, politics and social issues.`;
 
-/** '없음'이 정상인 답이어야 억지로 붙이지 않는다. 추출은 원문 전체를 보므로 문구가 조금 다르다 (extract_v12) */
+/** '없음'이 정상인 답이어야 억지로 붙이지 않는다. 추출은 원문 전체를 보므로 문구가 조금 다르다 (extract_v13) */
 export const TAG_RULES = `
 - "topic": the one topic this expression belongs to, or "none". "none" is a normal answer and the right one for most everyday words. Choose a topic only if the expression itself, in this meaning, clearly belongs to it wherever it appears. Judge the expression, not its sentence: a general word saved from an airport or office sentence is still "none" (make, important, busy, although). If you hesitate, answer "none".
   ${TOPIC_HELP}
