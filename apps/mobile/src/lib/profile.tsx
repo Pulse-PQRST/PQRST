@@ -120,8 +120,10 @@ export function ProfileProvider({ userId, children }: { userId: string; children
   );
 
   const refresh = useCallback(async (): Promise<string | null> => {
-    const fail = (message: string) => {
-      setState((s) => keepReady(s, { status: 'error', message }));
+    const fail = (e: unknown) => {
+      const message = errorMessage(e);
+      // 처음부터 불러오지 못한 화면은 연결되면 저절로 들어간다 (아래 RETRY_MS). 세션을 확인하지 못했을 때와 같은 문구로
+      setState((s) => keepReady(s, { status: 'error', message: isNetworkError(e) ? t.errors.offline : message }));
       return message;
     };
     let before: number;
@@ -134,14 +136,14 @@ export function ProfileProvider({ userId, children }: { userId: string; children
       ]);
     } while (saves.current !== before); // 받는 사이 저장했으면 옛 값일 수 있다
     const failed = p.error ?? l.error;
-    if (failed) return fail(errorMessage(failed));
+    if (failed) return fail(failed);
     if (!p.data) {
       // 다른 기기에서 계정을 지웠다 → 이 기기도 로그아웃해 첫 화면으로
       const { data, error } = await supabase.auth.getUser();
       // 서버가 없는 계정이라고 답했을 때만. 연결이나 서버 문제로 확인하지 못한 것이면 로그아웃하지 않는다
       const status = error?.status ?? 0;
       if (error && (status < 400 || status >= 500 || status === 429)) {
-        return fail(isNetworkError(error) ? t.errors.offline : errorMessage(error));
+        return fail(error);
       }
       if (!data.user) {
         await supabase.auth.signOut({ scope: 'local' });
@@ -170,12 +172,17 @@ export function ProfileProvider({ userId, children }: { userId: string; children
     [refresh],
   );
 
-  const reloadLanguages = useCallback(async () => {
-    const { data, error } = await supabase.from('user_languages').select(LANG_COLUMNS).order('position').order('created_at');
-    if (error) return errorMessage(error);
-    setState((s) => (s.status === 'ready' ? { ...s, languages: (data ?? []) as UserLanguage[] } : s));
-    return null;
-  }, [setState]);
+  /** 저장한 학습 언어를 먼저 화면에 넣고 다시 받는다. 다시 받지 못한 것은 오류로 알리지 않는다 (저장은 됐는데 안 된 것처럼 보인다) */
+  const showLanguages = useCallback(
+    async (change: (now: UserLanguage[]) => UserLanguage[]) => {
+      const put = (next: (now: UserLanguage[]) => UserLanguage[]) =>
+        setState((s) => (s.status === 'ready' ? { ...s, languages: next(s.languages) } : s));
+      put(change);
+      const { data } = await supabase.from('user_languages').select(LANG_COLUMNS).order('position').order('created_at');
+      if (data) put(() => data as UserLanguage[]);
+    },
+    [setState],
+  );
 
   const write = useCallback(
     async (patch: Patch) => {
@@ -239,30 +246,39 @@ export function ProfileProvider({ userId, children }: { userId: string; children
           const err = await write({ target_lang: list[0] });
           if (err) return err;
         }
-        return reloadLanguages();
+        await showLanguages(() =>
+          rows.map(({ user_id: _, ...row }) => ({ ...row, level_changed_at: current.find((c) => c.lang === row.lang)?.level_changed_at ?? null })),
+        );
+        return null;
       }),
-    [inOrder, userId, write, reloadLanguages, saveFailed],
+    [inOrder, userId, write, showLanguages, saveFailed],
   );
 
   const setLevel = useCallback(
     (lang: string, level: string, auto: boolean) =>
       inOrder(async () => {
         const row = { level, level_auto: auto, level_changed_at: new Date().toISOString() };
-        const { data, error } = await supabase.from('user_languages').update(row).eq('user_id', userId).eq('lang', lang).select('lang');
+        const { data, error } = await supabase.from('user_languages').update(row).eq('user_id', userId).eq('lang', lang).select(LANG_COLUMNS);
         if (error) return saveFailed(error);
-        if (!data.length) {
+        let saved = data as UserLanguage[];
+        if (!saved.length) {
           // 다른 기기에서 뺀 언어면 되살리지 않는다. 지금 언어는 행이 없어도 화면에 보이므로 새로 넣는다
           const now = latest.current;
           if (now.status === 'ready' && now.profile.target_lang !== lang) {
             await refresh();
             return t.errors.notFound;
           }
-          const add = await supabase.from('user_languages').upsert({ user_id: userId, lang, ...row }, { onConflict: 'user_id,lang' });
+          const add = await supabase
+            .from('user_languages')
+            .upsert({ user_id: userId, lang, ...row }, { onConflict: 'user_id,lang' })
+            .select(LANG_COLUMNS);
           if (add.error) return saveFailed(add.error);
+          saved = add.data as UserLanguage[];
         }
-        return reloadLanguages();
+        await showLanguages((now) => (now.some((x) => x.lang === lang) ? now.map((x) => saved.find((y) => y.lang === x.lang) ?? x) : [...now, ...saved]));
+        return null;
       }),
-    [inOrder, userId, reloadLanguages, refresh, saveFailed],
+    [inOrder, userId, showLanguages, refresh, saveFailed],
   );
 
   useEffect(() => {

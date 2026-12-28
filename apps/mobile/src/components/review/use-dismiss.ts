@@ -3,6 +3,7 @@ import { AppState } from 'react-native';
 
 import { TOAST_ACTION_MS, useToast } from '@/components/ui';
 import { t } from '@/i18n';
+import { useInbox } from '@/lib/inbox';
 import { dismiss } from '@/lib/review';
 
 /**
@@ -10,7 +11,8 @@ import { dismiss } from '@/lib/review';
  *   화면을 떠나거나 앱을 내리면 바로 지우고 '되돌리기'도 내린다 (그대로 끄면 되살아난다)
  * hidden: 목록에서 뺄 id
  */
-export function useDismiss(refresh: () => Promise<void>) {
+export function useDismiss() {
+  const { refresh, drop } = useInbox();
   const toast = useToast();
   const [hidden, setHidden] = useState<string[]>([]);
   /** 아직 보내지 않은 삭제 */
@@ -29,6 +31,8 @@ export function useDismiss(refresh: () => Promise<void>) {
   const send = (id: string) => {
     cancel(id);
     dismiss(id)
+      // 목록을 새로 받지 못해도 지운 글이 다시 나타나지 않게
+      .then(() => drop(id))
       .catch(() => {
         unhide(id);
         toast.show(t.errors.deleteFailed, 'error');

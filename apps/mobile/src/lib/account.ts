@@ -4,6 +4,7 @@ import { Platform } from 'react-native';
 
 import { clearImages } from './android-share';
 import { saveDeckFailure } from './deck-notice';
+import { forgetLevelNotice } from './level-notice';
 import { clearNotifications } from './notifications';
 import { clearPhotoCache } from './photo-cache';
 import { LEGACY_KEY } from './prefs';
@@ -13,7 +14,6 @@ import { supabase } from './supabase';
 /**
  * 기기에 남은 계정의 것을 치운다. 로그아웃·계정 삭제·만료로 세션이 없어진 뒤 루트(_layout)가 부른다
  *   세션이 있는 동안 지우면 화면이 살아 있어 알림이나 공유 토큰이 다시 생길 수 있다
- *   level_notice(마지막으로 본 레벨 이벤트)는 둔다. 이벤트 번호는 모든 계정이 같이 써서 섞이지 않고, 지우면 옛 알림이 또 뜬다
  */
 export async function forgetAccount(): Promise<void> {
   // 공유 확장이 전 계정으로 보내지 않게, 다음 계정에 옛 이벤트가 섞이지 않게
@@ -22,6 +22,7 @@ export async function forgetAccount(): Promise<void> {
   clearImages();
   await clearPhotoCache();
   await saveDeckFailure([]).catch(() => {});
+  await forgetLevelNotice().catch(() => {});
   await AsyncStorage.removeItem(LEGACY_KEY).catch(() => {});
   if (Platform.OS !== 'web') await clearNotifications().catch(() => {});
 }

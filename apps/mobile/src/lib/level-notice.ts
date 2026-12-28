@@ -15,6 +15,9 @@ import { supabase } from './supabase';
 
 const KEY = 'level_notice.last_event_id';
 
+/** 로그아웃·계정 삭제 때. 남겨 두면 다음에 로그인한 계정의 옛 변경을 방금 바뀐 것처럼 알린다 */
+export const forgetLevelNotice = () => AsyncStorage.removeItem(KEY);
+
 function levelNoticeText(p: { lang: string; from: string; to: string }): string {
   const name = languageOf(p.lang)?.label ?? p.lang;
   return t.lang.levelChanged(name, levelLabel(p.from), levelLabel(p.to));
@@ -38,7 +41,7 @@ export function useLevelNotice() {
     const row = data?.[0] as { id: number; props: { lang: string; from: string; to: string } } | undefined;
     if (error || (!row && saved !== null)) return;
     await AsyncStorage.setItem(KEY, String(row?.id ?? 0)).catch(() => {});
-    // 새로 깔았거나 새 기기: 옛 변경은 알리지 않고 어디까지 있었는지만 적는다
+    // 새로 깔았거나 새 기기, 막 로그인한 계정: 옛 변경은 알리지 않고 어디까지 있었는지만 적는다
     if (!row || saved === null) return;
     show(levelNoticeText(row.props));
     refresh(); // 설정 화면 레벨 표시
