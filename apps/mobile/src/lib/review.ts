@@ -141,6 +141,12 @@ export async function fetchCapture(id: string): Promise<Capture | null> {
   return data ? toCapture(data as unknown as Row<Capture>) : null;
 }
 
+/** 서버가 지금 분석하고 있는지. 다시 분석하는 요청이 실패했을 때, 답만 못 받은 것인지 가린다 */
+export async function analyzingNow(id: string): Promise<boolean> {
+  const latest = await fetchCapture(id).catch(() => null);
+  return !!latest && inboxState(latest) === 'analyzing';
+}
+
 type Row<C> = C & { contexts: SavedFrom[] | null };
 
 function toCapture<C extends InboxCapture>({ contexts, ...c }: Row<C>): C {

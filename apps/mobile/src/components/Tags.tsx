@@ -1,7 +1,7 @@
 // 태그 시트 두 개 — 붙이고 떼기(TagPicker — 표현 상세, 검토), 내가 만든 태그 관리(TagManager)
 //   Modal은 닫히면 안쪽을 없애므로 열 때마다 새로 불러오고 처음 상태에서 시작한다
 import { type ComponentRef, useCallback, useEffect, useRef, useState } from 'react';
-import { ScrollView, StyleSheet, View } from 'react-native';
+import { ScrollView, StyleSheet, useWindowDimensions, View } from 'react-native';
 
 import { t } from '@/i18n';
 import { ask } from '@/lib/ask';
@@ -65,6 +65,14 @@ function NotLoaded({ error, onRetry }: { error: string | null; onRetry: () => vo
   );
 }
 
+/** 목록의 높이. 태그가 많아도 키보드 위에 입력칸과 저장 버튼이 다 보이게 작은 화면(iPhone SE, mini)에서는 줄 수를 줄인다.
+ *  마지막 줄은 반쯤 잘려 보여서 더 있는 것을 알 수 있다 */
+const useChipArea = () => {
+  const { height } = useWindowDimensions();
+  const rows = height < 700 ? 3 : height < 830 ? 4 : 5;
+  return { maxHeight: rows * 40 + 12 };
+};
+
 /** 태그 목록. reveal을 새로 주면 그 태그가 보이게 민다. 태그가 많으면 방금 만든 것이 아래에 가려져 만들어지지 않은 것처럼 보인다 */
 function TagChips({
   tags,
@@ -77,6 +85,7 @@ function TagChips({
   onPress?: (tag: Tag) => void;
   reveal: { ref: string } | null;
 }) {
+  const area = useChipArea();
   const list = useRef<ComponentRef<typeof ScrollView>>(null);
   const tops = useRef<Record<string, number>>({});
   const show = (y: number | undefined) => y !== undefined && list.current?.scrollTo({ y, animated: false });
@@ -84,7 +93,7 @@ function TagChips({
     if (reveal) show(tops.current[reveal.ref]);
   }, [reveal]);
   return (
-    <ScrollView ref={list} nestedScrollEnabled style={styles.chipArea} contentContainerStyle={styles.chips} keyboardShouldPersistTaps="handled">
+    <ScrollView ref={list} nestedScrollEnabled style={[styles.chipArea, area]} contentContainerStyle={styles.chips} keyboardShouldPersistTaps="handled">
       {tags.map((x) => {
         const ref = tagRef(x);
         return (
@@ -294,8 +303,7 @@ function ManagerBody() {
 }
 
 const styles = StyleSheet.create({
-  // 태그가 많아도 입력칸과 저장 버튼이 화면 안에 남게. 다섯 줄 반이 보여서 더 있는 것을 알 수 있다
-  chipArea: { flexGrow: 0, maxHeight: 212 },
+  chipArea: { flexGrow: 0 },
   chips: { flexDirection: 'row', flexWrap: 'wrap', gap: 8 },
   buttons: { flexDirection: 'row', gap: 8 },
 });

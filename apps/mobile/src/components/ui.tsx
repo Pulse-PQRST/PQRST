@@ -24,6 +24,7 @@ import {
   useColorScheme,
   useWindowDimensions,
   View,
+  type ViewInstance,
   type ViewStyle,
 } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
@@ -328,6 +329,13 @@ function KeyboardPadding({ enabled, children }: { enabled: boolean; children: Re
   );
 }
 
+/** 입력칸 위에 있는 이름(Field)의 높이. 큰 글씨까지 넉넉하게 */
+const LABEL_ROOM = 44;
+
+const RevealCtx = createContext<(part: ViewInstance | null) => void>(() => {});
+/** 본문의 한 부분이 새로 커졌을 때, 그 아래쪽이 탭 막대 뒤에 숨어 있으면 보이는 데까지 내린다 (Page 안에서) */
+export const useReveal = () => useContext(RevealCtx);
+
 /** 탭 화면이 아닌 곳은 footer가 홈 인디케이터 위로 올라간다 */
 export function Page({
   top,
@@ -358,12 +366,12 @@ export function Page({
     if (locked) Keyboard.dismiss();
   }, [locked]);
   const bottom = inTab ? 16 : Math.max(insets.bottom, 8) + 8;
-  const homeBar = useBottomInset();
+  const tabBar = useTabBarRoom();
   const [footerHeight, setFooterHeight] = useState(0);
   // 토스트가 탭 막대·하단 버튼 위에 뜨게
   useToastInset(
     inTab
-      ? { base: homeBar + TAB_BAR_HEIGHT, overKeyboard: 0 }
+      ? { base: tabBar, overKeyboard: 0 }
       : footer
         ? { base: footerHeight, overKeyboard: Math.max(footerHeight - bottom, 0) }
         : { base: 0, overKeyboard: 0 },
@@ -381,20 +389,36 @@ export function Page({
   const dragged = useRef(false);
   const ios = Platform.OS === 'ios';
   const fitToKeyboard = !!footer && ios;
-  const keepInputVisible = useCallback(() => {
+  const keepInputVisible = useCallback((opened = false) => {
     const content = scrollRef.current?.getInnerViewRef();
     if (!content) return;
     TextInput.State.currentlyFocusedInput()?.measureLayout(content, (_x, y, _w, h) => {
       // 본문이 줄지 않는 화면은 화면 끝까지 닿아 있어서 키보드 높이만큼 가려진다
       const covered = !fitToKeyboard && Keyboard.isVisible() ? (Keyboard.metrics()?.height ?? 0) : 0;
-      const hidden = y + h + 24 - (scrollY.current + viewHeight.current - covered);
+      const visible = viewHeight.current - covered;
+      const hidden = y + h + 24 - (scrollY.current + visible);
       if (hidden > 0) scrollRef.current?.scrollTo({ y: scrollY.current + hidden });
+      // iOS의 암호 제안 판은 키보드보다 높다. 그만큼 올라간 채로 판을 닫으면 칸의 이름이 위로 숨어 있다 → 이름까지 보이게 내린다
+      else if (opened && y - LABEL_ROOM < scrollY.current && LABEL_ROOM + h + 24 <= visible)
+        scrollRef.current?.scrollTo({ y: Math.max(0, y - LABEL_ROOM) });
     });
   }, [fitToKeyboard]);
+  const reveal = useCallback(
+    (part: ViewInstance | null) => {
+      const content = scrollRef.current?.getInnerViewRef();
+      if (!content) return;
+      part?.measureLayout(content, (_x, y, _w, h) => {
+        const covered = Math.max(inTab ? tabBar : 0, !fitToKeyboard && Keyboard.isVisible() ? (Keyboard.metrics()?.height ?? 0) : 0);
+        const hidden = y + h + 16 - (scrollY.current + viewHeight.current - covered);
+        if (hidden > 0) scrollRef.current?.scrollTo({ y: scrollY.current + hidden });
+      });
+    },
+    [fitToKeyboard, inTab, tabBar],
+  );
   // 본문은 키보드와 함께 서서히 줄고, 다 줄기 전에는 iOS가 예전 크기로 끝을 재서 내려가지 않는다 → 다 올라온 뒤 한 번 더
   useEffect(() => {
     if (!ios) return;
-    const sub = Keyboard.addListener('keyboardDidShow', () => requestAnimationFrame(keepInputVisible));
+    const sub = Keyboard.addListener('keyboardDidShow', () => requestAnimationFrame(() => keepInputVisible(true)));
     return () => sub.remove();
   }, [ios, keepInputVisible]);
   // 결과가 붙거나 키보드가 내려가 높이가 바뀔 때마다 다시 맞춘다
@@ -419,7 +443,7 @@ export function Page({
         requestAnimationFrame(settle);
       }}
       onScrollBeginDrag={() => (dragged.current = showEnd)}
-      onScroll={ios ? (e) => (scrollY.current = e.nativeEvent.contentOffset.y) : undefined}
+      onScroll={ios || inTab ? (e) => (scrollY.current = e.nativeEvent.contentOffset.y) : undefined}
       scrollEventThrottle={16}
       contentInsetAdjustmentBehavior={inTab ? 'automatic' : undefined}
       contentContainerStyle={[styles.content, !footer && { paddingBottom: scrollBottom }, contentStyle]}
@@ -428,7 +452,7 @@ export function Page({
       keyboardDismissMode={inTab ? 'on-drag' : 'none'}
       automaticallyAdjustKeyboardInsets={!fitToKeyboard}
     >
-      {children}
+      <RevealCtx.Provider value={reveal}>{children}</RevealCtx.Provider>
     </ScrollView>
   ) : (
     <View style={[styles.content, { flex: 1 }, contentStyle]}>{children}</View>
@@ -1036,6 +1060,11 @@ export const TOAST_MS = 2200;
 export const TOAST_ACTION_MS = 3000;
 // iOS 26 떠 있는 탭 막대가 safe area 아래 경계에서 차지하는 높이(대략). NativeTabs는 높이를 주는 API가 없어서 상수
 const TAB_BAR_HEIGHT = 56;
+/** 탭 막대가 화면 끝에서부터 차지하는 높이. 홈 버튼이 있는 iPhone(SE)은 아래 inset이 0이어도 막대가 같은 높이에 떠 있다 */
+const useTabBarRoom = () => {
+  const homeBar = useBottomInset();
+  return (Platform.OS === 'ios' ? Math.max(homeBar, 34) : homeBar) + TAB_BAR_HEIGHT;
+};
 
 export function ToastProvider({ children }: { children: ReactNode }) {
   const [toast, setToast] = useState<ToastState | null>(null);
@@ -1095,7 +1124,7 @@ export function useToast() {
 
 /** Page를 쓰지 않는 탭 화면(저장 목록·설정)에서 토스트가 탭 막대를 덮지 않게 */
 export function useTabToastInset() {
-  useToastInset({ base: useBottomInset() + TAB_BAR_HEIGHT, overKeyboard: 0 });
+  useToastInset({ base: useTabBarRoom(), overKeyboard: 0 });
 }
 
 let insetOwnerSeq = 0;

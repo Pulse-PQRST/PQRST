@@ -24,6 +24,7 @@ import { Text } from './Text';
 import { Button, IconButton, OnBlack } from './ui';
 
 const MAX_ZOOM = 4;
+const DOUBLE_TAP_ZOOM = 2.5;
 
 type Size = { w: number; h: number };
 
@@ -91,12 +92,20 @@ export function ZoomViewer({ uri, visible, onClose }: { uri: string; visible: bo
   });
   const doubleTap = useTapGesture({
     numberOfTaps: 2,
-    onDeactivate: () => {
+    onDeactivate: (e) => {
       'worklet';
       if (savedScale.get() > 1) reset();
       else {
-        scale.set(withTiming(2.5));
-        savedScale.set(2.5);
+        // 누른 곳이 그 자리에서 커지게. 긴 캡처는 가운데를 키우면 읽으려던 글이 화면 밖으로 나간다
+        const v = view.get();
+        const x = limited((v.w / 2 - e.x) * (DOUBLE_TAP_ZOOM - 1), v, img.get(), DOUBLE_TAP_ZOOM, 'w');
+        const y = limited((v.h / 2 - e.y) * (DOUBLE_TAP_ZOOM - 1), v, img.get(), DOUBLE_TAP_ZOOM, 'h');
+        scale.set(withTiming(DOUBLE_TAP_ZOOM));
+        savedScale.set(DOUBLE_TAP_ZOOM);
+        tx.set(withTiming(x));
+        ty.set(withTiming(y));
+        savedTx.set(x);
+        savedTy.set(y);
       }
     },
   });
@@ -258,22 +267,28 @@ type Edges = {
   bounds: SharedValue<{ x: number; y: number; w: number; h: number }>;
 };
 
+/** 사진 가장자리는 소수점 자리라 덮개와 반올림이 어긋나면 흰 줄이 남는다. 바깥은 검은 바탕이라 조금 넓게 덮어도 된다 */
+function widened(b: { x: number; y: number; w: number; h: number }) {
+  'worklet';
+  return { x: b.x - 1, y: b.y - 1, w: b.w + 2, h: b.h + 2 };
+}
+
 /** 고르지 않은 바깥쪽을 어둡게 — 흰 사진에서도 어디를 골랐는지 보이게 */
 function Outside({ x1, y1, x2, y2, bounds }: Edges) {
   const top = useAnimatedStyle(() => {
-    const b = bounds.get();
+    const b = widened(bounds.get());
     return { left: b.x, top: b.y, width: b.w, height: Math.max(0, y1.get() - b.y) };
   });
   const bottom = useAnimatedStyle(() => {
-    const b = bounds.get();
+    const b = widened(bounds.get());
     return { left: b.x, top: y2.get(), width: b.w, height: Math.max(0, b.y + b.h - y2.get()) };
   });
   const left = useAnimatedStyle(() => {
-    const b = bounds.get();
+    const b = widened(bounds.get());
     return { left: b.x, top: y1.get(), width: Math.max(0, x1.get() - b.x), height: y2.get() - y1.get() };
   });
   const right = useAnimatedStyle(() => {
-    const b = bounds.get();
+    const b = widened(bounds.get());
     return { left: x2.get(), top: y1.get(), width: Math.max(0, b.x + b.w - x2.get()), height: y2.get() - y1.get() };
   });
   return (
