@@ -1,5 +1,5 @@
 import { deepStrictEqual as assertEquals } from "node:assert";
-import { cleanGrammar } from "./common.ts";
+import { cleanGrammar, plainGloss } from "./common.ts";
 
 Deno.test("cleanGrammar: indefinite articles are dropped, el/la is kept", () => {
   assertEquals(cleanGrammar({ article: "le/un" }).article, "le");
@@ -44,4 +44,21 @@ Deno.test("cleanGrammar: a Japanese verb class that the reading settles is corre
   is("たべます", "ichidan", "ichidan");
   is(null, "ichidan", "ichidan");
   assertEquals("verb_class" in cleanGrammar({}, "かく"), false);
+});
+
+Deno.test("plainGloss: a comparative or plural gloss follows the headword", () => {
+  const g = plainGloss;
+  assertEquals(g("더 좋은", "adjective", "better", "good"), "좋은");
+  assertEquals(g("더 좋은, 더 나은", "adjective", "better", "good"), "좋은");
+  assertEquals(g("더 좋은", "adjective", "meilleures", "meilleur"), "더 좋은");
+  assertEquals(g("더 높은", "adjective", "supérieure", "supérieur"), "더 높은");
+  assertEquals(g("더 싼", "adjective", "más barato", "barato"), "싼");
+  assertEquals(g("사람들", "noun", "people", "person"), "사람");
+  assertEquals(g("아들", "noun", "sons", "son"), "아들");
+  assertEquals(g("아들들", "noun", "sons", "son"), "아들");
+  assertEquals(g("더 좋아하다", "verb", "prefers", "prefer"), "더 좋아하다");
+  assertEquals(g("더 이상", "adverb", "pus", "plus"), "더 이상");
+  assertEquals(g("더 많은", "adjective", "mores", "more"), "더 많은");
+  assertEquals(g("더 좋은", "adjective", "mejor", null), "더 좋은");
+  assertEquals(g("모두, 다들", "noun", "大家", null), "모두, 다들");
 });

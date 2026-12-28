@@ -199,3 +199,12 @@ Deno.test("define: a noun typed with its article is saved without it (es, fr)", 
   assertEquals(await ask("es", "la mesa", {}, "탁자"), [null, undefined]);
   assertEquals(await ask("en", "la mesa"), [null, undefined]);
 });
+
+Deno.test("define: the gloss follows the headword; the learner's own meaning is kept", async () => {
+  const json = { expression: "better", meaning: "더 좋은", base_form: "good", pos: "adjective", grammar: NULLG };
+  const claude: CallClaude = () => Promise.resolve({ json, model: "m", stopReason: null, usage: null });
+  const r = await define({ expression: "better", sentence: null, lang: "en" }, ctx, claude);
+  assertEquals([r.base_form, r.meaning], ["good", "좋은"]);
+  const own = await define({ expression: "better", sentence: null, lang: "en" }, ctx, claude, "더 좋은");
+  assertEquals(own.meaning, "더 좋은");
+});

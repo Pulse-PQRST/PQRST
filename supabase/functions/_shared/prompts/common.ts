@@ -104,3 +104,25 @@ export function cleanGrammar(v: unknown, reading?: string | null): Grammar {
   if (out.plural) out.plural = out.plural.replace(/^(?:los|las|les|des|unos|unas)\s+/i, "");
   return out;
 }
+
+/** 사전형의 뜻에 이미 '더'가 있는 말 (meilleures의 이름은 meilleur '더 좋은'). 떼지 않는다 */
+const COMPARATIVE = new Set(
+  ("more most plus más less moins menos better mejor meilleur mieux worse peor pire pis mayor menor moindre " +
+    "superior inferior supérieur inférieur further farther latter").split(" "),
+);
+
+/**
+ * 이름이 사전형으로 바뀐 말의 뜻에서 비교와 복수를 뗀다 (better의 이름은 good인데 뜻이 '더 좋은', people은 person인데 '사람들').
+ * 형용사·부사의 '더 ~'와 명사의 '~들'만. prefer '더 좋아하다', '더 이상', '아들'은 그대로
+ */
+export function plainGloss(meaning: string, pos: string | null, expression: string, base: string | null): string {
+  if (!base || base.toLowerCase() === expression.toLowerCase() || COMPARATIVE.has(base.toLowerCase())) return meaning;
+  const parts = meaning.split(/,\s*/).map((x) =>
+    pos === "adjective" || pos === "adverb"
+      ? x.replace(/^더 나은$/, "좋은").replace(/^(?:더|가장|제일)\s+(?!이상)(?=\S)/, "")
+      : pos === "noun"
+      ? x.replace(/(?<=\p{Script=Hangul})(?<!아)들$/u, "")
+      : x
+  );
+  return [...new Set(parts)].join(", ");
+}

@@ -22,7 +22,16 @@
 // 프롬프트를 바꾸면 버전을 올리고 새 파일로 (captures.prompt_version·llm_calls.prompt_version에 남음)
 import { nullable } from "../anthropic.ts";
 import { joinLines, kataToHira, straightQuotes } from "../text.ts";
-import { cleanGrammar, cleanTags, type Grammar, LANG_NAMES, LEVELS, TAG_SCHEMA, TOPIC_HELP } from "./common.ts";
+import {
+  cleanGrammar,
+  cleanTags,
+  type Grammar,
+  LANG_NAMES,
+  LEVELS,
+  plainGloss,
+  TAG_SCHEMA,
+  TOPIC_HELP,
+} from "./common.ts";
 
 export type { Grammar };
 
@@ -343,7 +352,7 @@ export function cleanOutput(
     let senses: SenseOut[] = (Array.isArray(c?.senses) ? c.senses : [])
       // deno-lint-ignore no-explicit-any
       .map((s: any) => ({
-        meaning: str(s?.meaning),
+        meaning: plainGloss(str(s?.meaning), optStr(c?.pos), expression, baseForm),
         reading: optStr(s?.reading),
         cefr: LEVELS.includes(str(s?.cefr)) ? str(s.cefr) : null,
         grammar: cleanGrammar(s?.grammar, optStr(s?.reading)),
