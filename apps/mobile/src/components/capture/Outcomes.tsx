@@ -7,6 +7,7 @@ import { StyleSheet, View } from 'react-native';
 import { AddRow, Button, Card, ErrorText, IconButton, Loading, Page, SectionLabel, T, useColors } from '@/components/ui';
 import { t } from '@/i18n';
 import { errorMessage } from '@/lib/errors';
+import { useInbox } from '@/lib/inbox';
 import { type Candidate, type ConfirmItem, errorText, limitedToday, retryAnalysis, retryUseless, savedSense } from '@/lib/review';
 import { sentenceWith } from '@/lib/text-match';
 import { useReconnected } from '@/lib/use-connection';
@@ -103,6 +104,7 @@ export function AlreadySaved({ capture, top, onClose, leaving }: Omit<OutcomePro
 export function Failed({ capture, top, stuck, onClose, leaving, onDirty }: OutcomeProps & { stuck: boolean }) {
   const c = useColors();
   const now = useNow();
+  const { refresh: refreshInbox } = useInbox();
   const [retrying, setRetrying] = useState(false);
   const [retryError, setRetryError] = useState<string | null>(null);
   const [manual, setManual] = useState<Draft[]>([]);
@@ -134,6 +136,7 @@ export function Failed({ capture, top, stuck, onClose, leaving, onDirty }: Outco
                   setRetrying(true);
                   setRetryError(null);
                   const err = await retryAnalysis(capture.id);
+                  if (!err) await refreshInbox(); // 새 상태를 받기 전에 닫으면 목록에 '실패'가 남아 있다
                   setRetrying(false);
                   if (err) setRetryError(err);
                   else onClose();

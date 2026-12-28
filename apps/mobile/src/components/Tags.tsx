@@ -45,7 +45,13 @@ function useTags() {
     setError(null);
     open();
   };
-  return { tags, load, error, setError, retry };
+  /** 방금 만든 태그를 목록에 넣는다. 다시 받다가 실패하면 만든 태그를 고를 수 없다 */
+  const add = (id: string, name: string) => {
+    const all = [...(tags ?? []), { id, key: null, name }];
+    setTags(all);
+    return all;
+  };
+  return { tags, load, add, error, setError, retry };
 }
 
 /** 태그를 아직 못 불러왔을 때 */
@@ -118,7 +124,7 @@ export function TagPicker({
 }
 
 function PickerBody({ selected, onSave }: { selected: Tag[]; onSave: (tags: Tag[]) => void | Promise<void> }) {
-  const { tags, load, error, setError, retry } = useTags();
+  const { tags, load, add, error, setError, retry } = useTags();
   const [picked, setPicked] = useState(() => selected.map(tagRef));
   const [reveal, setReveal] = useState<{ ref: string } | null>(null);
   const [name, setName] = useState('');
@@ -139,7 +145,7 @@ function PickerBody({ selected, onSave }: { selected: Tag[]; onSave: (tags: Tag[
     setPicked(next);
     setName('');
     setReveal({ ref });
-    return (same ? choices : choicesOf(await load())).filter((x) => next.includes(tagRef(x)));
+    return (same ? choices : choicesOf(add(ref, text))).filter((x) => next.includes(tagRef(x)));
   };
   const run = async (work: () => Promise<unknown>) => {
     setBusy(true);
