@@ -328,6 +328,9 @@ function KeyboardPadding({ enabled, children }: { enabled: boolean; children: Re
   );
 }
 
+/** 입력칸 위에 있는 이름(Field)의 높이. 큰 글씨까지 넉넉하게 */
+const LABEL_ROOM = 44;
+
 /** 탭 화면이 아닌 곳은 footer가 홈 인디케이터 위로 올라간다 */
 export function Page({
   top,
@@ -381,20 +384,24 @@ export function Page({
   const dragged = useRef(false);
   const ios = Platform.OS === 'ios';
   const fitToKeyboard = !!footer && ios;
-  const keepInputVisible = useCallback(() => {
+  const keepInputVisible = useCallback((opened = false) => {
     const content = scrollRef.current?.getInnerViewRef();
     if (!content) return;
     TextInput.State.currentlyFocusedInput()?.measureLayout(content, (_x, y, _w, h) => {
       // 본문이 줄지 않는 화면은 화면 끝까지 닿아 있어서 키보드 높이만큼 가려진다
       const covered = !fitToKeyboard && Keyboard.isVisible() ? (Keyboard.metrics()?.height ?? 0) : 0;
-      const hidden = y + h + 24 - (scrollY.current + viewHeight.current - covered);
+      const visible = viewHeight.current - covered;
+      const hidden = y + h + 24 - (scrollY.current + visible);
       if (hidden > 0) scrollRef.current?.scrollTo({ y: scrollY.current + hidden });
+      // iOS의 암호 제안 판은 키보드보다 높다. 그만큼 올라간 채로 판을 닫으면 칸의 이름이 위로 숨어 있다 → 이름까지 보이게 내린다
+      else if (opened && y - LABEL_ROOM < scrollY.current && LABEL_ROOM + h + 24 <= visible)
+        scrollRef.current?.scrollTo({ y: Math.max(0, y - LABEL_ROOM) });
     });
   }, [fitToKeyboard]);
   // 본문은 키보드와 함께 서서히 줄고, 다 줄기 전에는 iOS가 예전 크기로 끝을 재서 내려가지 않는다 → 다 올라온 뒤 한 번 더
   useEffect(() => {
     if (!ios) return;
-    const sub = Keyboard.addListener('keyboardDidShow', () => requestAnimationFrame(keepInputVisible));
+    const sub = Keyboard.addListener('keyboardDidShow', () => requestAnimationFrame(() => keepInputVisible(true)));
     return () => sub.remove();
   }, [ios, keepInputVisible]);
   // 결과가 붙거나 키보드가 내려가 높이가 바뀔 때마다 다시 맞춘다
