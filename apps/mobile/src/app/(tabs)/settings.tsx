@@ -259,7 +259,7 @@ export default function Settings() {
       />
       <TagManager visible={sheet === 'tags'} onClose={() => setSheet(null)} />
 
-      <ConsentSheet visible={sheet === 'consent'} onClose={() => setSheet(null)} />
+      <ConsentSheet visible={sheet === 'consent'} onClose={() => setSheet(null)} error={error} report={report} />
       <FeedbackSheet visible={sheet === 'feedback'} onClose={() => setSheet(null)} />
 
       <LanguagesSheet visible={sheet === 'langs'} onClose={() => setSheet(null)} error={error} report={report} />
