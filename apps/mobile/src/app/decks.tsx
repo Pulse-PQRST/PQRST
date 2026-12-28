@@ -117,7 +117,7 @@ export default function Decks() {
       }
       await load();
     } catch (e) {
-      setError(errorMessage(e));
+      setError(errorMessage(e, t.decks.addFailed));
     } finally {
       setAdding(false);
     }

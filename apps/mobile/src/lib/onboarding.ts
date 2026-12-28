@@ -1,6 +1,8 @@
 // 회원가입 때의 동의 저장, 온보딩 결과 저장(마지막 단계에서 한 번에 DB로)
 //   user_languages(언어·순서·레벨) → 기본 덱 → profiles(지금 언어·자동 저장·알림·onboarded_at) 순서
 //   (profiles.target_lang 트리거가 기본 user_languages 행을 만들기 전에 언어별 레벨을 먼저 넣는다)
+import { t } from '@/i18n';
+
 import { type ConsentKey, consentPatch, CONSENTS } from './consent';
 import { saveDeckFailure } from './deck-notice';
 import { addDeck, type Topic } from './decks';
@@ -28,7 +30,7 @@ export interface OnboardingResult {
 /** 회원가입하면서 한 동의. 계정이 생긴 직후에 부른다. 실패하면 오류 문구 */
 export async function saveConsents(userId: string, checked: readonly ConsentKey[]): Promise<string | null> {
   const { error } = await supabase.from('profiles').update(consentPatch(CONSENTS, checked, new Date().toISOString())).eq('id', userId);
-  return error ? errorMessage(error) : null;
+  return error ? errorMessage(error, t.settings.email.signUpFailed) : null;
 }
 
 export async function applyOnboarding(userId: string, r: OnboardingResult): Promise<string | null> {
@@ -43,14 +45,14 @@ export async function applyOnboarding(userId: string, r: OnboardingResult): Prom
     };
   });
   const up = await supabase.from('user_languages').upsert(rows, { onConflict: 'user_id,lang' });
-  if (up.error) return errorMessage(up.error);
+  if (up.error) return errorMessage(up.error, t.errors.saveFailedRetry);
   // 이번에 고르지 않은 언어는 지움 — 저장 실패 뒤 언어를 바꿔 다시 누르거나, 이미 행이 있던 계정
   const del = await supabase
     .from('user_languages')
     .delete()
     .eq('user_id', userId)
     .not('lang', 'in', `(${r.langs.join(',')})`);
-  if (del.error) return errorMessage(del.error);
+  if (del.error) return errorMessage(del.error, t.errors.saveFailedRetry);
   // 기본 덱. 실패해도 시작은 막지 않고 홈에서 한 번 알린다 (저장 목록에서 다시 추가할 수 있음). 같은 선택으로 다시 불러도 겹치지 않는다
   //   아래 profiles 저장보다 먼저 한다. 반대로 하면 그 사이 앱이 꺼졌을 때 덱도 알림도 없이 끝난다
   const failed: string[] = [];
@@ -79,7 +81,7 @@ export async function applyOnboarding(userId: string, r: OnboardingResult): Prom
       onboarded_at: new Date().toISOString(),
     })
     .eq('id', userId);
-  if (error) return errorMessage(error);
+  if (error) return errorMessage(error, t.errors.saveFailedRetry);
   logEvent('onboarding_completed', {
     langs: r.langs,
     levels: r.levels,

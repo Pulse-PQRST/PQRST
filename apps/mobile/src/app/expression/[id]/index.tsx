@@ -117,7 +117,7 @@ export default function ExpressionScreen() {
       resyncNotifications(); // 예약해 둔 알림에 지운 표현이 나오지 않게
       close();
     } catch (e) {
-      setError(errorMessage(e));
+      setError(errorMessage(e, t.errors.deleteFailedRetry));
       setDeleting(false);
     }
   };

@@ -21,7 +21,7 @@ export const settings = {
     backingUp: (email: string) => `${email} · 백업 중`,
     /** 시트 — 익명일 때 설명 */
     anonymousInfo:
-      '지금은 이메일 연동 없이 쓰고 있어서\u2028앱을 지우면 기록이 사라져요.\n이메일과 PW를 정해두면 학습 기록이 백업되고,\u2028앱을 지우거나 기기를 바꿔도 다시 불러올 수 있어요.',
+      '지금은 앱을 지우면 기록이 사라져요.\n이메일과 PW를 정해 두면 앱을 지우거나\u2028기기를 바꿔도 다시 불러올 수 있어요.',
     linkedTitle: '이메일을 연동했어요',
     linkedBody: (email: string) => `${email}로\u2028학습 기록을 백업해요.`,
     /** 시트 — 연동됐을 때 */
@@ -51,7 +51,7 @@ export const settings = {
     langs: '학습 언어',
     /** 학습 언어 빼기 확인. 언어 이름은 모두 '어'로 끝난다 */
     removeLangTitle: (label: string) => `${label}를 뺄까요?`,
-    removeLangBody: '저장한 표현은 목록과 학습에 나오지 않고,\u2028다시 추가하면 그대로 돌아와요.\n난이도 설정은 지워져요.',
+    removeLangBody: '저장한 표현은 숨겨지고, 다시 추가하면 돌아와요.\n난이도 설정은 지워져요.',
     removeLang: '빼기',
     langsHint: '1개 이상 골라 주세요. ≡를 끌어 순서를 바꿀 수 있어요.',
     level: '난이도',
@@ -91,7 +91,7 @@ export const settings = {
     quiet: '방해 금지 시간',
     quietStart: '시작',
     quietEnd: '끝',
-    quietHint: '이 시간에는 알림을 보내지 않아요.\n복습 알림은 방해 금지 시간을 제외하고 21시 이전에 보내요.',
+    quietHint: '이 시간에는 알림을 보내지 않아요.\n복습 알림은 늦어도 21시 전에 보내요.',
 
     streakNudge: '연속학습 지키기 알림',
     streakNudgeSub: '3일 이상 이어 온 날, 아직 학습 전이면 밤에 알려드려요',
@@ -146,7 +146,7 @@ export const settings = {
     login: '로그인',
     signUp: '가입하기',
     /** ID 칸을 벗어났을 때·제출할 때 — 입력 검사는 이메일 형식만 */
-    invalidId: 'ID는 이메일 주소 형식(예: name@example.com)으로\u2028입력해 주세요.',
+    invalidId: 'ID는 이메일 주소로 입력해 주세요.',
     /** 서버 오류 코드별 (link-email) */
     emailTaken: '이미 사용 중인 ID예요.\n기존 계정을 사용하려면 처음 화면에서 로그인해 주세요.',
     /** 회원가입에서 — 아래에 [로그인하기] */

@@ -274,7 +274,7 @@ export const retryUseless = (capture: Pick<Capture, 'error' | 'analyzed_at'>, no
   capture.error === 'unsupported_language' || capture.error === 'unsupported_image_type' || limitedToday(capture, now);
 
 /** 한 사람의 하루 AI 한도를 다 써서 내일까지 분석할 수 없는지. 언제 실패했는지 모르면 막지 않는다 */
-export const limitedToday = ({ error, analyzed_at }: Pick<Capture, 'error' | 'analyzed_at'>, now: number): boolean =>
+const limitedToday = ({ error, analyzed_at }: Pick<Capture, 'error' | 'analyzed_at'>, now: number): boolean =>
   error === 'llm_user_budget_exceeded' && !!analyzed_at && !limitReset(analyzed_at, now);
 
 /** 실패 이유 한 줄 — 사용자에게 키·코드 이름은 보여주지 않는다. now는 화면에서 useNow()로 */

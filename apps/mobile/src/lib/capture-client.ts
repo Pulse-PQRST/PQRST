@@ -150,6 +150,10 @@ export async function reanalyzeWithCrop(
   return post('analyze', auth, form);
 }
 
+/** 똑같이 다시 보내도 안 되는 오류. 공유 화면에서 '다시 보내기'를 보이지 않는다 */
+export const resendUseless = (code: string): boolean =>
+  ['daily_limit', 'text_too_long', 'image_too_large', 'unsupported_image_type', 'image_prepare_failed'].includes(code);
+
 /** 서버 오류 코드 → 사용자 문구 */
 export function captureErrorMessage(code: string): string {
   switch (code) {

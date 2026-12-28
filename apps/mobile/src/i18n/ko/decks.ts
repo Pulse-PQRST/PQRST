@@ -12,6 +12,8 @@ export const decks = {
   pickedAllAdded: '모두 추가했어요. 다른 난이도나 주제를 골라 보세요.',
   noneAllAdded: '모두 추가했어요. 다른 난이도를 골라 보세요.',
   addedToast: (n: number) => `표현 ${n}개를 추가했어요`,
+  /** 이 화면의 버튼 위 */
+  addFailed: '추가하지 못했어요. 잠시 뒤 다시 시도해 주세요.',
   /** 온보딩에서 못 넣었을 때 홈에서 한 번 (deck-notice) */
   failedToast: (langs: string) => `${langs} 기본 덱을 추가하지 못했어요.\n저장 목록에서 다시 추가할 수 있어요.`,
   /** 홈 버튼. 저장한 표현이 하나도 없을 때 */

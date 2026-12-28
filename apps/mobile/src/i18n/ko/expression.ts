@@ -46,7 +46,7 @@ export const expression = {
     tipPlaceholder: '자주 쓰이는 형태 등',
     exampleSource: '예문 · 출처',
     /** 저장하려는데 다른 기기에서 뜻을 지웠을 때 */
-    changedElsewhere: '다른 기기에서 지운 뜻이 있어 새로 불러왔어요. 확인해 주세요.',
+    changedElsewhere: '다른 기기에서 지운 뜻이 있어 새로 불러왔어요.',
     /** 마지막 남은 뜻은 지울 수 없을 때 */
     keepOneSense: '뜻이 하나뿐이라 삭제할 수 없어요',
     /** 뜻을 지운 뒤 새로 적은 뜻까지 빼서 하나도 안 남았을 때 */

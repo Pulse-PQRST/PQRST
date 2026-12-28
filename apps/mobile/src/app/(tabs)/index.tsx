@@ -58,7 +58,10 @@ export default function Home() {
   const toast = useToast();
   useLevelNotice();
   useDeckNotice();
-  const lang = languageOf(profile.target_lang);
+  /** 저장하는 중인 새 언어. 칩에 바로 보이고, 끝날 때까지 또 바꾸지 못한다 (그사이 원래 언어를 다시 고르면 '이미 그 언어'로 보고 무시된다) */
+  const [changingTo, setChangingTo] = useState<string | null>(null);
+  const langCode = changingTo ?? profile.target_lang;
+  const lang = languageOf(langCode);
   const langs = learningLangs(languages, profile.target_lang);
 
   // 언어를 빨리 바꾸면 먼저 부른 응답이 늦게 올 수 있다 → 마지막에 부른 것만 쓴다
@@ -152,9 +155,10 @@ export default function Home() {
             <Logo />
             <Pressable
               onPress={() => setLangSheet(true)}
+              disabled={changingTo !== null}
               accessibilityRole="button"
               accessibilityLabel={t.home.changeLang(lang?.label ?? '')}
-              style={[styles.langButton, { borderColor: c.line }]}
+              style={[styles.langButton, { borderColor: c.line }, changingTo !== null && { opacity: 0.5 }]}
             >
               <T v="meta" maxFontSizeMultiplier={1.5} style={{ color: c.text, fontWeight: '700' }}>
                 {lang ? `${lang.flag} ${lang.short}` : '—'}
@@ -245,16 +249,18 @@ export default function Home() {
                 title={l ? `${l.flag}  ${l.label}` : code}
                 sub={l?.native}
                 divider={i < langs.length - 1}
-                selected={code === profile.target_lang}
-                right={<Radio selected={code === profile.target_lang} />}
+                selected={code === langCode}
+                right={<Radio selected={code === langCode} />}
                 onPress={async () => {
                   setLangSheet(false);
-                  if (code !== profile.target_lang) {
+                  if (code !== langCode && changingTo === null) {
                     latest.current++; // 앞서 부른 응답이 새 언어 아래에 채워지지 않게
                     const before = { recent, quiz };
                     setRecent(null);
                     setQuiz(null);
+                    setChangingTo(code);
                     const err = await update({ target_lang: code });
+                    setChangingTo(null);
                     // 바꾸지 못했으면 보던 것을 되돌리고 새로 부른다 (연결이 없으면 되돌린 것이 남는다)
                     if (err) {
                       toast.show(err, 'error');

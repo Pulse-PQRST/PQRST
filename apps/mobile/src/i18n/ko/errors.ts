@@ -12,7 +12,8 @@ export const errors = {
   /** 버튼 위 오류 글 */
   saveFailedRetry: '저장하지 못했어요. 잠시 뒤 다시 시도해 주세요.',
   deleteFailed: '삭제하지 못했어요',
-  notFound: '찾을 수 없어요. 이미 지웠을 수 있어요.',
+  deleteFailedRetry: '삭제하지 못했어요. 잠시 뒤 다시 시도해 주세요.',
+  notFound: '이미 지웠거나 찾을 수 없어요.',
   accountGone: '계정을 찾을 수 없어요. 다시 로그인해 주세요.',
   sessionFailed: '시작하지 못했어요. 잠시 뒤 다시 시도해 주세요.',
   serverUnreachable: '서버에 연결하지 못했어요',

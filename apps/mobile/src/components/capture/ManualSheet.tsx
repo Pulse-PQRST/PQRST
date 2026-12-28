@@ -4,7 +4,7 @@ import { useRef, useState } from 'react';
 import { Button, Input, Sheet, T } from '@/components/ui';
 import { t } from '@/i18n';
 import { defineExpression, type SenseDetails } from '@/lib/review';
-import { bareExpression, fold, sameText } from '@/lib/text-match';
+import { bareExpression, fold } from '@/lib/text-match';
 
 import { type Draft, manualDraft } from './model';
 
@@ -98,9 +98,6 @@ export function ManualSheet({
     reset();
   };
 
-  /** 문장도 저장되는지. 표현 그 자체인 문장은 서버가 문맥으로 남기지 않는다 (confirm.ts contextOf) */
-  const sentence = sentenceOf(expr);
-  const withSentence = !!sentence && !sameText(sentence, defined?.baseForm ?? expr);
   const needMeaning = phase === 'defined' || phase === 'manual';
   return (
     <Sheet
@@ -132,17 +129,19 @@ export function ManualSheet({
       {needMeaning && (
         <Input value={meaning} onChangeText={setMeaning} placeholder={t.capture.manual.meaningPlaceholder} maxLength={200} autoFocus={phase === 'manual'} onSubmitEditing={submit} />
       )}
-      <T v="caption">
-        {phase === 'defining'
-          ? t.capture.manual.defining
-          : phase === 'defined'
-            ? `${corrected ? `${t.capture.manual.corrected} ` : ''}${t.capture.manual.defined(withSentence)}`
-            : phase === 'manual'
-              ? t.capture.manual.notDefined(withSentence)
-              : noCandidates
-                ? t.capture.manual.promptNoCandidates
-                : t.capture.manual.prompt}
-      </T>
+      {(phase !== 'defined' || corrected) && (
+        <T v="caption">
+          {phase === 'defining'
+            ? t.capture.manual.defining
+            : phase === 'defined'
+              ? t.capture.manual.corrected
+              : phase === 'manual'
+                ? t.capture.manual.notDefined
+                : noCandidates
+                  ? t.capture.manual.promptNoCandidates
+                  : t.capture.manual.prompt}
+        </T>
+      )}
       <Button
         title={t.common.add}
         loading={phase === 'defining'}
