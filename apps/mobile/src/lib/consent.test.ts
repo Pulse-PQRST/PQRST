@@ -38,8 +38,15 @@ test('필수 항목이 하나라도 빠지면 시작할 수 없다. 체크한 �
   assert.equal(canStart(['ai', 'quality'], ['quality']), false);
 });
 
-test('체크한 것만 저장한다. 묻지 않았거나 체크하지 않은 칸은 건드리지 않는다', () => {
-  assert.deepEqual(consentPatch(CONSENTS, AT), { privacy_consent_at: AT, ai_consent_at: AT, quality_consent_at: AT });
-  assert.deepEqual(consentPatch(['age', 'privacy', 'ai'], AT), { privacy_consent_at: AT, ai_consent_at: AT });
-  assert.deepEqual(consentPatch(['ai'], AT), { ai_consent_at: AT });
+test('체크한 것만 저장한다. 묻지 않은 칸은 건드리지 않는다', () => {
+  assert.deepEqual(consentPatch(CONSENTS, [...CONSENTS], AT), { privacy_consent_at: AT, ai_consent_at: AT, quality_consent_at: AT });
+  assert.deepEqual(consentPatch(['ai'], ['ai'], AT), { ai_consent_at: AT });
+});
+
+test('물었는데 체크하지 않은 선택 동의는 비운다', () => {
+  assert.deepEqual(consentPatch(CONSENTS, ['age', 'privacy', 'ai'], AT), {
+    privacy_consent_at: AT,
+    ai_consent_at: AT,
+    quality_consent_at: null,
+  });
 });
