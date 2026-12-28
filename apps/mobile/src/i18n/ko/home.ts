@@ -11,7 +11,7 @@ export const home = {
   studiedToday: '오늘 연속학습 달성!',
   keepGoing: '오늘도 이어가요',
   /** 이어 온 날이 없을 때 (0일) */
-  startStreak: '오늘부터 시작해요',
+  startStreak: '오늘 첫 학습을 시작해 보세요',
 
   /** 오늘의 학습 카드 */
   quiz: {
@@ -67,7 +67,7 @@ export const home = {
     placeholder: '문장을 붙여넣으세요',
     addImage: '사진 추가',
     /** 고른 사진을 읽지 못했을 때 (iCloud에서 받지 못함 등) */
-    pickFailed: '사진을 불러오지 못했어요. 다시 골라 주세요.',
+    pickFailed: '사진을 불러오지 못했어요. 다시 시도해 주세요.',
     sendImage: '사진 보내기',
   },
 };

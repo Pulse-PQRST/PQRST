@@ -40,7 +40,7 @@ export const expression = {
     undoLabel: (n: number) => `${n}번 뜻 되돌리기`,
     /** 뜻 아코디언 제목 — 뜻 1 · meaning */
     senseTitle: (n: number, meaning: string) => `뜻 ${n}${meaning.trim() ? ` · ${meaning}` : ''}`,
-    /** 뜻을 비우면 저장할 수 없다 */
+    /** 여러 뜻 중 하나를 비웠을 때. 비우면 저장할 수 없다. 뜻이 하나뿐이면 needSense */
     meaningRequired: '뜻을 적어 주세요.',
     tipLabel: '팁 (선택)',
     tipPlaceholder: '자주 쓰이는 형태 등',
@@ -49,8 +49,8 @@ export const expression = {
     changedElsewhere: '다른 기기에서 지운 뜻이 있어 새로 불러왔어요.',
     /** 마지막 남은 뜻은 지울 수 없을 때 */
     keepOneSense: '뜻이 하나뿐이라 삭제할 수 없어요',
-    /** 뜻을 지운 뒤 새로 적은 뜻까지 빼서 하나도 안 남았을 때 */
-    needSense: '뜻이 하나는 있어야 저장할 수 있어요.',
+    /** 뜻을 지운 뒤 새로 적은 뜻까지 빼서 하나도 안 남았거나, 하나뿐인 뜻을 비웠을 때 */
+    needSense: '뜻이 하나 이상 필요해요.',
     deleteSense: '이 뜻 삭제',
     /** 아직 저장 안 한 새 뜻 */
     newSense: (meaning: string) => `새 뜻 · ${meaning}`,

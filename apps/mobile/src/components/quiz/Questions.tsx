@@ -489,7 +489,7 @@ function Compose({ item, sessionId, top, onNext, onLock }: QProps) {
               </T>
             ) : failed || removed ? (
               <T v="body" style={{ fontSize: 13, color: c.error }}>
-                {removed ? t.quiz.compose.removed : t.quiz.compose.gradeFailed}
+                {removed ? t.quiz.removed : t.quiz.gradeFailed}
               </T>
             ) : (
               <T v="body" style={{ fontSize: 13 }}>
