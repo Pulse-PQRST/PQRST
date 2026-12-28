@@ -1,4 +1,4 @@
-// 추출 출력 검사(extract_v12 cleanOutput): 개수 제한, 중복, 추천·쉬운 단어, ja·zh 읽기
+// 추출 출력 검사(extract_v13 cleanOutput): 개수 제한, 중복, 추천·쉬운 단어, ja·zh 읽기
 //   deno test --config capture/deno.json _shared/
 import { deepStrictEqual as assertEquals, ok as assert } from "node:assert";
 import { buildSystem as buildDefineSystem } from "./define_v8.ts";
@@ -9,7 +9,7 @@ import {
   isCapitalized,
   MAX_CANDIDATES,
   SUPPORTED_LANGS,
-} from "./extract_v12.ts";
+} from "./extract_v13.ts";
 
 Deno.test("cleanOutput caps to MAX_CANDIDATES (20), dedupes by base form, never recommended+easy", () => {
   const many = Array.from({ length: 30 }, (_, i) => ({

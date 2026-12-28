@@ -2,14 +2,14 @@
 //   4·5차 피드백 사례(숙어 아닌 묶음, 적게 뽑기, 팁, 기본형, 줄임말, 난이도 일관성)를 넣어 두었다
 //   set -a; . supabase/functions/.env; set +a
 //   deno run --allow-net --allow-env --allow-read supabase/scripts/eval-extract.ts [프롬프트 모듈 경로] [이미지 …]
-//     프롬프트 모듈 기본값: functions/_shared/prompts/extract_v12.ts (buildSystem·buildUserText·SCHEMA·cleanOutput을 내보내는 파일)
+//     프롬프트 모듈 기본값: functions/_shared/prompts/extract_v13.ts (buildSystem·buildUserText·SCHEMA·cleanOutput을 내보내는 파일)
 //     이미지(.png·.jpg)를 주면 스크린샷 사례로 같이 돌린다
 //   환경변수: ANTHROPIC_API_KEY(필수), EVAL_EFFORT(기본 high), EVAL_LEVEL(기본 B1), EVAL_ONLY(사례 이름 일부)
 import { callClaude, type ContentBlock, type Effort, modelFromEnv } from "../functions/_shared/anthropic.ts";
 
 const modPath = Deno.args[0] && !/\.(png|jpe?g|webp)$/i.test(Deno.args[0])
   ? new URL(Deno.args[0], `file://${Deno.cwd()}/`).href
-  : new URL("../functions/_shared/prompts/extract_v12.ts", import.meta.url).href;
+  : new URL("../functions/_shared/prompts/extract_v13.ts", import.meta.url).href;
 const images = Deno.args.filter((a) => /\.(png|jpe?g|webp)$/i.test(a));
 const mod = await import(modPath);
 const key = Deno.env.get("ANTHROPIC_API_KEY");
