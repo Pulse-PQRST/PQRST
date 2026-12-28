@@ -12,7 +12,7 @@ import {
 import { emptyCardRow, Rating } from "./fsrs.ts";
 import type { CallClaude, ClaudeRequest } from "./anthropic.ts";
 import { HttpError } from "./http.ts";
-import { buildSystem, composeFeedback, composeSchema, type GradeInput, isSentence } from "./prompts/grade_v4.ts";
+import { buildSystem, composeFeedback, composeSchema, type GradeInput, isSentence } from "./prompts/grade_v5.ts";
 
 const ID = "11111111-1111-1111-1111-111111111111";
 function ctx(type: GradeContext["item"]["type"], accepted: string[] = [], model: string | null = null): GradeContext {
@@ -129,6 +129,96 @@ Deno.test("cloze: another right answer without its accents is graded with them (
   assertEquals(await grade("bloque", "bloqueé"), [true, null, "bloque"], "changed more than accents");
   assertEquals(await grade("bloquee", new Error("timeout")), [true, null, "bloquee"], "accent call failed");
   assertEquals(await grade("naive", "naïve", "en"), [true, null, "naive"], "not asked in English");
+});
+
+Deno.test("cloze: when the answer with accents fails, the answer as typed is graded", async () => {
+  const graded: string[] = [];
+  const claude: CallClaude = async (r) => {
+    const text = (r.content[0] as { text: string }).text;
+    const fix = "accented" in (r.schema.properties as object);
+    const answer = text.match(/^ANSWER: (.*)$/m)![1];
+    if (!fix) graded.push(answer);
+    else assert(text.includes("TRANSLATION: 어렸을 때"), text);
+    return {
+      json: fix ? { accented: "Cuándo" } : clozeOk({ same_meaning: answer === "Cuando" }),
+      model: "m",
+      stopReason: "end_turn",
+      usage: null,
+    };
+  };
+  const c = ctx("cloze_ai", ["Mientras"]);
+  c.item.prompt = { sentence: "___ era niño, vivía aquí.", translation: "어렸을 때 여기 살았다." };
+  const v = await judge(c, req({ answer_text: "Cuando" }), claude);
+  assertEquals([v.is_correct, v.spelling_note, ...graded], [true, null, "Cuándo", "Cuando"]);
+});
+
+Deno.test("ruleMatch: a missing accent is forgiven, an added one makes another word (es, fr)", () => {
+  const ok = (answer: string, right: string, lang = "es") => ruleMatch(answer, [right], lang).ok;
+  assertEquals([ok("hablo", "habló"), ok("ano", "año"), ok("celebre", "célèbre", "fr")], [true, true, true]);
+  assertEquals([ok("habló", "hablo"), ok("papá", "papa"), ok("où", "ou", "fr")], [false, false, false]);
+  assertEquals(ok("célébre", "célèbre", "fr"), true, "wrong direction, same place");
+  assertEquals(ok("coeur", "cœur", "fr"), true);
+  assertEquals(ruleMatch("habló", ["hablo", "habló"], "es").ok, true, "another accepted answer");
+  assertEquals(ok("naïve", "naive", "en"), true);
+});
+
+/** 일본어 빈칸 하나를 채점하고 결과와 AI가 받은 답을 돌려준다 */
+async function gradeJa(
+  expression: string,
+  reading: string,
+  model: string,
+  sentence: string,
+  answer: string,
+  over = {},
+) {
+  const calls: ClaudeRequest[] = [];
+  const c = { ...ctx("cloze_ai", [model], model), lang: "ja", expression, reading };
+  c.item.prompt = { sentence };
+  const v = await judge(
+    c,
+    req({ answer_text: answer }),
+    fakeClaude(clozeOk({ same_expression: true, ...over }), calls),
+  );
+  return { v, asked: (calls[0]?.content[0] as { text: string } | undefined)?.text.match(/^ANSWER: (.*)$/m)?.[1] };
+}
+
+Deno.test("cloze: a first kana that happens to equal the particle before the blank stays (ja)", async () => {
+  const asked = async (...a: [string, string, string, string, string]) => (await gradeJa(...a)).asked;
+  assertEquals(await asked("似る", "にる", "似ている", "弟は父に___。", "にている"), "にている");
+  assertEquals(await asked("晴れる", "はれる", "晴れた", "今日は___。", "はれた"), "はれた");
+  assertEquals(await asked("帰る", "かえる", "帰りたい", "いつか___。", "かえりたい"), "かえりたい");
+  // 조사까지 쓴 답은 뗀다
+  assertEquals(await asked("食べる", "たべる", "食べた", "昨日、すしを___。", "をたべました"), "たべました");
+  assertEquals(await asked("行く", "いく", "行った", "海に___。", "に行きました"), "行きました");
+  assertEquals(await asked("会う", "あう", "会った", "友達に___。", "にあいました"), "あいました");
+  assertEquals(await asked("似る", "にる", "似ている", "弟は父に___。", "弟は父ににています。"), "にています。");
+});
+
+Deno.test("cloze: a kana answer the LLM accepts also shows its kanji; a dakuten slip is wrong (ja)", async () => {
+  const eat = ["食べる", "たべる", "食べた", "昨日、すしを___。"] as const;
+  const kana = (await gradeJa(...eat, "たべました")).v;
+  assertEquals([kana.is_correct, kana.spelling_note], [true, "食べました (たべました)"]);
+  assertEquals((await gradeJa(...eat, "食べました")).v.spelling_note, null);
+  assertEquals((await gradeJa(...eat, "いただいた", { same_expression: false })).v.spelling_note, null);
+  const slip = (await gradeJa("頑張る", "がんばる", "頑張った", "みんなよく___。", "かんばりました")).v;
+  assertEquals([slip.is_correct, slip.rating], [false, Rating.Again]);
+  assert(slip.feedback?.text.includes("탁점"));
+});
+
+Deno.test("romaji and pinyin are wrong without LLM, in blanks and compositions", async () => {
+  const calls: ClaudeRequest[] = [];
+  const grade = async (type: "cloze_ai" | "compose_ai", lang: string, expression: string, answer: string) => {
+    const c = { ...ctx(type, [expression], expression), lang, expression };
+    const v = await judge(c, req({ answer_text: answer }), fakeClaude({ ...clozeOk(), ...composeOk() }, calls));
+    return [v.is_correct, v.feedback?.text];
+  };
+  const [han, kana] = [[false, "한자로 입력해 주세요."], [false, "가나나 한자로 입력해 주세요."]];
+  assertEquals(await grade("compose_ai", "zh", "帮忙", "ni xuyao wo bangmang ma"), han);
+  assertEquals(await grade("cloze_ai", "ja", "諦める", "akirameta"), kana);
+  assertEquals(await grade("compose_ai", "ja", "迷惑", "meiwaku wo kakete sumimasen"), kana);
+  assertEquals(calls.length, 0);
+  assertEquals((await grade("compose_ai", "zh", "yyds", "ta zhen shi yyds"))[0], true, "no Han in the expression");
+  assertEquals((await grade("cloze_ai", "ja", "パソコン", "PC"))[0], true, "an abbreviation");
 });
 
 Deno.test("cloze: another word with the same meaning is correct but comes back sooner (Hard)", async () => {
@@ -480,16 +570,24 @@ Deno.test("작문 채점: 문장을 통째로 저장한 표현은 핵심 문형�
 });
 
 Deno.test("작문 설명: 맞게 썼고 고친 것도 없으면 '고칠 점'은 뺀다", () => {
+  const meet = { expression: "put off", meaning: "미루다" };
   const j = composeOk({ good: "잘 썼어요.", problem: "어순을 바꾸세요.", corrected: "We put the meeting off." });
-  assertEquals(composeFeedback(j, "we put the meeting off"), "잘 썼어요.");
-  assertEquals(composeFeedback({ ...j, corrected: "" }, "We put the meeting off."), "잘 썼어요.");
+  assertEquals(composeFeedback(j, "we put the meeting off", meet), "잘 썼어요.");
+  assertEquals(composeFeedback({ ...j, corrected: "" }, "We put the meeting off.", meet), "잘 썼어요.");
   // 고친 것이 있거나 오답이면 이유를 보여 준다
-  assertEquals(composeFeedback(j, "We put the meetings off."), "잘 썼어요. 어순을 바꾸세요.");
+  assertEquals(composeFeedback(j, "We put the meetings off.", meet), "잘 썼어요. 어순을 바꾸세요.");
   assertEquals(
-    composeFeedback({ ...j, uses_expression: false }, "We put the meeting off."),
+    composeFeedback({ ...j, uses_expression: false }, "We put the meeting off.", meet),
     "잘 썼어요. 어순을 바꾸세요.",
   );
-  assertEquals(composeFeedback(null, "x"), "");
+  assertEquals(composeFeedback(null, "x", meet), "");
+  // 오답인데 AI가 이유를 비웠으면 걸린 항목으로 채운다
+  const why = (over: Record<string, unknown>) =>
+    composeFeedback({ ...j, problem: "", ...over }, "We put the meeting off.", meet);
+  assertEquals(why({ uses_expression: false }), "잘 썼어요. 'put off' 표현을 쓰지 않았어요.");
+  assertEquals(why({ right_meaning: false }), "잘 썼어요. 여기서는 '미루다'의 뜻으로 쓰이지 않았어요.");
+  assertEquals(why({ understandable: false }), "잘 썼어요. 무슨 뜻인지 알기 어려운 문장이에요.");
+  assertEquals(why({ same_message: false }), "잘 썼어요. 보여 준 뜻과 다른 내용이에요.");
 });
 
 Deno.test("푸는 사이 지운 뜻은 채점하지 않는다", async () => {

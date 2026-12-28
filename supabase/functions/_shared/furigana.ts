@@ -35,6 +35,15 @@ export function kanjiFor(kana: string, forms: string[], expression: string, read
   return forms.find((x) => hasHan(x) && read(x) === kataToHira(kana)) ?? null;
 }
 
+/** 표현을 한자로 끝나는 앞부분과 그 읽기로 나눈다: 間違える/まちがえる → 間違, まちが. 한자가 없거나 읽기와 맞지 않으면 null */
+export function kanjiHead(expression: string, reading: string): { text: string; reading: string } | null {
+  const text = expression.match(/^.*\p{Script=Han}/u)?.[0];
+  if (!text) return null;
+  const [tail, read] = [kataToHira(expression.slice(text.length)), kataToHira(reading)];
+  if (!read.endsWith(tail) || read.length <= tail.length) return null;
+  return { text, reading: read.slice(0, read.length - tail.length) };
+}
+
 /**
  * 낱말별 읽기를 문장 앞에서부터 차례로 찾아 붙인다.
  * 문장에 없는 낱말, 한자가 없는 낱말, 가나가 아닌 읽기는 버린다. 붙은 것이 하나도 없으면 null
