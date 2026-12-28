@@ -119,7 +119,7 @@ export function Result({
           <Icon name="check" size={56} color={c.success} />
         </View>
         <View style={{ gap: 8 }}>
-          <T v="display">{mode === 'extra' ? t.quiz.result.extraTitle : summary?.goal_met === false || left ? t.quiz.result.setTitle : t.quiz.result.title}</T>
+          <T v="display">{mode === 'extra' ? t.quiz.result.extraTitle : !summary?.goal_met || left ? t.quiz.result.setTitle : t.quiz.result.title}</T>
           <T v="text" style={{ color: c.sub }}>
             {t.quiz.result.stats(solved, written, stacked)}
           </T>

@@ -129,7 +129,8 @@ export function useQuizSet(first: { mode: Mode; orExtra: boolean }) {
       console.warn('complete session', errorMessage(e));
       saveAgain = () => finish(sessionId);
     }
-    setPhase({ kind: 'done', outcomes: [...outcomes.current], summary, saveAgain });
+    // 다시 보낸 작문의 결과는 같은 객체 안에 채워진다. 새 객체로 넘겨야 결과 화면이 피드백을 다시 그린다
+    setPhase({ kind: 'done', outcomes: outcomes.current.map((o) => ({ ...o })), summary, saveAgain });
   };
 
   /** outcome이 없으면 건너뛰기 */
