@@ -36,7 +36,7 @@ export default function Review() {
   const rowWidth = useRef(0);
   const toast = useToast();
   const now = useNow();
-  const { hidden, remove } = useDismiss(refresh);
+  const { hidden, remove } = useDismiss();
   /** '삭제'가 나와 있는 줄 */
   const openedRef = useRef<SwipeableMethods>(null);
   const retry = async () => {
