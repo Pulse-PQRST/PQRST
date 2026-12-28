@@ -195,6 +195,11 @@ export function IconButton({
 // ---------------------------------------------------------------------------
 export type BarAction = { label: string; onPress: () => void; disabled?: boolean; bold?: boolean };
 
+/** iOS 모달 카드의 위 여백 */
+const CARD_TOP = 8;
+/** 연결 끊김 띠의 위아래 여백 */
+const BAND_PAD = 6;
+
 export function TopBar({
   title,
   onBack,
@@ -217,9 +222,10 @@ export function TopBar({
     ) : (
       (right as ReactNode)
     );
+  const card = inModal && Platform.OS === 'ios';
   return (
-    <View style={{ paddingTop: inModal && Platform.OS === 'ios' ? 8 : insets.top, backgroundColor: c.bg }}>
-      <OfflineBand />
+    <View style={{ paddingTop: card ? CARD_TOP : insets.top, backgroundColor: c.bg }}>
+      <OfflineBand card={card} />
       <View style={[styles.topBar, { borderBottomColor: c.divider }]}>
         <View style={styles.topSide}>
           {onBack ? <IconButton name="back" label={t.common.back} onPress={onBack} /> : left ? <BarText action={left} /> : null}
@@ -239,11 +245,16 @@ export function TopBar({
 }
 
 /** 연결이 끊긴 동안 화면 맨 위에 보이는 얇은 띠. TopBar와 홈 머리에 들어간다 (루트에 하나만 두면 iOS 네이티브 모달에 가려짐) */
-export function OfflineBand() {
+//   card: 모달 카드 안. 카드 위 끝까지 채운다. 여백을 남기면 띠 위에 흰 조각이 보인다
+export function OfflineBand({ card = false }: { card?: boolean }) {
   const c = useColors();
   if (!useOffline()) return null;
   return (
-    <View style={[styles.offlineBand, { backgroundColor: c.inverse }]} accessibilityLiveRegion="polite" accessibilityRole="alert">
+    <View
+      style={[styles.offlineBand, { backgroundColor: c.inverse }, card && { marginTop: -CARD_TOP, paddingTop: CARD_TOP + BAND_PAD }]}
+      accessibilityLiveRegion="polite"
+      accessibilityRole="alert"
+    >
       <Text lineBreakStrategyIOS="hangul-word" style={[styles.offlineText, { color: c.inverseText }]}>
         {t.errors.offlineBand}
       </Text>
@@ -1209,7 +1220,7 @@ export function ErrorText({ children }: { children: ReactNode }) {
 }
 
 const styles = StyleSheet.create({
-  offlineBand: { paddingHorizontal: 20, paddingVertical: 6 },
+  offlineBand: { paddingHorizontal: 20, paddingVertical: BAND_PAD },
   offlineText: { fontSize: 12, lineHeight: 16, fontWeight: '700', textAlign: 'center' },
   topBar: {
     height: 52,
