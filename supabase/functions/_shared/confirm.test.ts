@@ -470,6 +470,7 @@ Deno.test("buildQuizItems: 한국어 문장에서 저장한 표현은 그 문장
     "flashcard",
     "cloze_saved",
   ]);
+  assertEquals(types("그건 deal breaker야", "deal breaker"), ["flashcard", "cloze_saved"]);
   assertEquals(types("이런 걸 忖度라고 한다", "忖度"), ["flashcard", "cloze_saved"]);
   // 외국어 문장에 한국 이름이 섞인 것은 그대로
   assertEquals(types("I finally met 민수 at the station yesterday.", "station"), [
