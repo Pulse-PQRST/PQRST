@@ -251,6 +251,14 @@ const FR_VOWEL = /^[aeiouàâæéèêëîïôœùû]/u;
 /** 앞말이 줄어 붙는 낱말인지 (l'orage, l'hôtel). FR_MUTE_H에 없는 h 낱말은 false */
 const elidesBefore = (w: string) => (FR_VOWEL.test(w) && !FR_NO_ELISION.test(w)) || FR_MUTE_H.test(w);
 
+/** 정관사와 낱말 하나로 된 표현을 나눈다: la mesa → la, mesa · l'eau → l', eau. 지명(La Paz)과 여러 낱말은 null */
+export function bareNoun(lang: string, text: string): { article: string; word: string } | null {
+  const pattern = { es: /^(el|la|los|las) (\p{L}[\p{L}-]*)$/iu, fr: /^(?:(le|la|les) |(l'))(\p{L}[\p{L}-]*)$/iu }[lang];
+  const parts = pattern && straightQuotes(text.normalize("NFC").trim()).match(pattern)?.slice(1).filter(Boolean);
+  if (!parts || parts[1][0] !== parts[1][0].toLowerCase()) return null;
+  return { article: parts[0].toLowerCase(), word: parts[1] };
+}
+
 const DEFINITE: Record<string, Record<string, string>> = {
   fr: { un: "le", une: "la", des: "les" },
   es: { un: "el", una: "la", unos: "los", unas: "las" },
