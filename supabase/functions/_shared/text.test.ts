@@ -130,6 +130,13 @@ Deno.test("blankOut: never blanks part of a word, CJK has no word edges", () => 
   assertEquals(blankOut("Hello.", "bye"), null);
 });
 
+Deno.test("blankOut: a Korean particle right after the expression is not part of the word", () => {
+  assertEquals(blankOut("이건 low-hanging fruit부터 하자.", "low-hanging fruit")?.text, "이건 ___부터 하자.");
+  assertEquals(blankOut("그건 deal breaker야", "deal breaker")?.text, "그건 ___야");
+  assertEquals(blankOut("이 déjà vu는 뭐지", "déjà vu")?.answer, "déjà vu");
+  assertEquals(blankOut("vibes가 좋다", "vibe"), null);
+});
+
 Deno.test("blankOut: Japanese kanji inside another word comes last", () => {
   assertEquals(blankOut("日本でこの本を買った。", "本"), { text: "日本でこの___を買った。", answer: "本" });
   assertEquals(blankOut("日本に行く。", "本"), { text: "日___に行く。", answer: "本" });
@@ -250,14 +257,23 @@ Deno.test("dropNeighbors: cuts text that repeats what is next to the blank, whol
   assertEquals(dropNeighbors("We had to ___ the meeting.", "to put off the meeting"), [
     "put off the meeting",
     "to put off",
+    "put off",
   ]);
+  // 문장을 통째로 쓴 답
+  assertEquals(
+    dropNeighbors("We had to ___ the meeting until next week.", "We had to put off the meeting until next week.").at(
+      -1,
+    ),
+    "put off",
+  );
+  assertEquals(dropNeighbors("昨日、友達とすしを___。", "昨日、友達とすしを食べた。").at(-1), "食べた。");
   assertEquals(dropNeighbors("We had to ___ the meeting.", "put off"), []);
   assertEquals(dropNeighbors("I ___ on it.", "carry on"), ["carry"]);
   assertEquals(dropNeighbors("I ___ on it.", "salon"), []);
   assertEquals(dropNeighbors("no blank", "no"), []);
   // 줄여 쓴 관사도 낱말로 친다
   assertEquals(dropNeighbors("pendant l'___, il pleut", "l’entretien"), ["entretien"]);
-  assertEquals(dropNeighbors("Il n’___ rien.", "n'oublie rien"), ["n'oublie", "oublie rien"]);
+  assertEquals(dropNeighbors("Il n’___ rien.", "n'oublie rien"), ["n'oublie", "oublie rien", "oublie"]);
   assertEquals(dropNeighbors("C’est l’___.", "eau"), []);
   assertEquals(dropNeighbors("I don't ___ it.", "don't like"), ["like"]);
   assertEquals(dropNeighbors("Je l’___.", "l’"), []);

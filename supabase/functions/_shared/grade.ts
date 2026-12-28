@@ -6,11 +6,20 @@
 import type { SupabaseClient } from "@supabase/supabase-js";
 import { type CallClaude, WAITING_MS } from "./anthropic.ts";
 import { type CardRow, type Grade, Rating, review } from "./fsrs.ts";
-import { kanjiFor } from "./furigana.ts";
-import { dropNeighbors, hasHan, hasHangul, looseKey, mostlyHangul, straightQuotes } from "./text.ts";
+import { kanjiFor, kanjiHead } from "./furigana.ts";
+import {
+  addsAccent,
+  dropNeighbors,
+  hasHan,
+  hasHangul,
+  kataToHira,
+  looseKey,
+  mostlyHangul,
+  straightQuotes,
+} from "./text.ts";
 import { LANG_KO } from "./prompts/common.ts";
-import * as accentsP from "./prompts/accents_v1.ts";
-import * as gradeP from "./prompts/grade_v4.ts";
+import * as accentsP from "./prompts/accents_v2.ts";
+import * as gradeP from "./prompts/grade_v5.ts";
 import { HttpError } from "./http.ts";
 
 export type QuizType = "flashcard" | "cloze_saved" | "cloze_ai" | "compose_saved" | "compose_ai";
@@ -89,6 +98,7 @@ export function parseGradeRequest(body: unknown): GradeRequest {
 /**
  * 규칙 채점 — 악센트·대소문자·띄어쓰기·문장부호·전각/반각 무시
  *   ja: 가타카나 = 히라가나, accepted에 읽기(reading)가 들어 있으면 가나로 쓴 답도 정답
+ *   es·fr: 악센트가 빠진 것만 봐준다. 정답에 없는 악센트를 더 쓰면 다른 말이라(hablo → habló) AI에 묻는다
  *   zh: 한자로 쓴 답만 정답. 병음 답·accepted 안의 병음(옛 문제에 남은 읽기)은 보지 않음
  *       표현에 한자가 없으면(KTV, yyds) 그대로 맞춰 본다
  */
@@ -102,7 +112,8 @@ export function ruleMatch(
   const a = looseKey(answer);
   if (!a) return { ok: false, exact: false, match: null };
   const pool = needsHan(model ?? accepted[0], lang) ? accepted.filter(hasHan) : accepted;
-  const hit = pool.find((x) => looseKey(x) === a) ?? null;
+  const accents = accentsP.ACCENT_LANGS.includes(lang ?? "");
+  const hit = pool.find((x) => looseKey(x) === a && !(accents && addsAccent(answer, x))) ?? null;
   return { ok: !!hit, exact: !!hit && sameSpelling(hit, answer), match: hit };
 }
 
@@ -114,7 +125,47 @@ const sameSpelling = (right: string, answer: string) =>
   [spelled(answer), spelled(answer).replace(/[\s.,!?…。．、，！？]+$/, "")].includes(spelled(right));
 
 /** 한자로 써야 하는 중국어 문제인지. 모범 답안으로 정한다 (yyds의 다른 정답에 한자가 섞일 수 있다) */
-const needsHan = (model: string | undefined, lang?: string) => lang === "zh" && !!model && hasHan(model);
+const needsHan = (model: string | null | undefined, lang?: string) => lang === "zh" && !!model && hasHan(model);
+
+/** 중국어를 병음으로, 일본어를 로마자로만 쓴 답이면 그 언어의 글자로 쓰라는 말. 대문자뿐인 약어(PC, SNS)와 원래 로마자인 표현은 아니다 */
+function wrongScript(right: string | null, answer: string, lang: string): string | null {
+  if (needsHan(right, lang)) return hasHan(answer) ? null : "한자로 입력해 주세요.";
+  if (lang !== "ja" || !right || !JA_SCRIPT.test(right) || JA_SCRIPT.test(answer)) return null;
+  return /\p{Script=Latin}/u.test(answer) && answer !== answer.toUpperCase() ? "가나나 한자로 입력해 주세요." : null;
+}
+const JA_SCRIPT = /[\p{Script=Han}\p{Script=Hiragana}\p{Script=Katakana}]/u;
+
+/** 탁점·반탁점을 뗀 글자 (が → か) */
+const undotted = (s: string) => s.normalize("NFD").replace(/[\u3099\u309a]/g, "");
+
+/**
+ * AI가 맞다고 한 가나 답을 연습하는 표현의 한자로 (たべました → 食べました). 탁점만 틀렸으면(がんばる에 かんばった) typo.
+ * 끝의 所(しょ·じょ)와 階(かい·がい)는 두 가지로 읽는 말이 많아 틀렸다고 보지 않는다. 표현의 활용형이 아니면 null
+ */
+function kanjiOf(ctx: GradeContext, answer: string): { spelling: string; typo: boolean } | null {
+  const head = ctx.lang === "ja" && ctx.reading && !hasHan(answer) ? kanjiHead(ctx.expression, ctx.reading) : null;
+  if (!head) return null;
+  const kana = kataToHira(answer.normalize("NFKC").trim());
+  const typed = kana.slice(0, head.reading.length);
+  if (undotted(typed) !== undotted(head.reading)) return null;
+  const either = /[所階]$/u.test(head.text) && typed.slice(0, -2) === head.reading.slice(0, -2);
+  return { spelling: head.text + kana.slice(head.reading.length), typo: typed !== head.reading && !either };
+}
+
+/**
+ * AI에 물을 답. 빈칸 옆 글자를 가장 많이 뗀 것이지만, 앞 조사와 첫 글자가 우연히 같은 것은 떼지 않는다
+ * (父に___ + にている). 뗀 나머지가 한자나 표현의 읽기로 시작하면 조사를 같이 쓴 것이다
+ */
+function answerToAsk(ctx: GradeContext, answer: string, cut: string[]): string {
+  const typed = cut.at(-1) ?? answer;
+  const extra = answer.normalize("NFKC").trim();
+  if (ctx.lang !== "ja" || !extra.endsWith(typed) || extra.length - typed.length !== 1) return typed;
+  const head = ctx.reading
+    ? kanjiHead(ctx.expression, ctx.reading)?.reading ?? kataToHira(ctx.reading).slice(0, 1)
+    : "";
+  const starts = (s: string) => !!head && kataToHira(s).startsWith(head);
+  return extra[0] === "を" || hasHan(typed[0]) || (starts(typed) && !starts(extra)) ? typed : answer;
+}
 
 export async function judge(ctx: GradeContext, req: GradeRequest, claude: CallClaude | null): Promise<Verdict> {
   if (ctx.item.type === "flashcard") return judgeFlashcard(req);
@@ -152,10 +203,6 @@ function judgeFlashcard(req: GradeRequest): Verdict {
 async function judgeCloze(ctx: GradeContext, answer: string, claude: CallClaude | null): Promise<Verdict> {
   const { item } = ctx;
   const no = wrong(item);
-  // zh: 병음으로 쓴 답은 LLM에 묻지 않고 오답 + 한자 정답
-  if (needsHan(modelAnswer(item), ctx.lang) && !hasHan(answer)) {
-    return { ...no, feedback: { text: "한자로 입력해 주세요." } };
-  }
   // 뜻을 한국어로 적은 답. AI에 물으면 뜻이 맞다고 정답을 준다
   if (ctx.lang !== "ko" && hasHangul(answer)) {
     return { ...no, feedback: { text: writeIn(ctx.lang) } };
@@ -180,18 +227,24 @@ async function judgeCloze(ctx: GradeContext, answer: string, claude: CallClaude 
       spelling_note: kanji ? `${kanji} (${m.match})` : m.exact ? null : m.match,
     };
   }
+  // 병음·로마자로 쓴 답은 AI에 묻지 않고 오답 + 정답
+  const script = wrongScript(modelAnswer(item), answer, ctx.lang);
+  if (script) return { ...no, feedback: { text: script } };
   if (!claude) return no;
-  const typed = cut.at(-1) ?? answer;
-  const asked = await withAccents(ctx, claude, sentence, typed);
+  // 앱이 빈칸 문장 아래에 보여 주는 번역
+  const translation = typeof item.prompt.translation === "string" ? item.prompt.translation : null;
+  const ask = (a: string) =>
+    askJudge(ctx, claude, { kind: "cloze", prompt: sentence, translation, accepted: item.accepted_answers, answer: a });
+  const typed = answerToAsk(ctx, answer, cut);
+  let asked = await withAccents(ctx, claude, sentence, typed, translation);
   try {
-    const j = await askJudge(ctx, claude, {
-      kind: "cloze",
-      prompt: sentence,
-      // 앱이 빈칸 문장 아래에 보여 주는 번역
-      translation: typeof item.prompt.translation === "string" ? item.prompt.translation : null,
-      accepted: item.accepted_answers,
-      answer: asked,
-    });
+    let j = await ask(asked);
+    // 악센트를 채운 말이 틀렸으면 쓴 그대로 한 번 더 본다. 쓰지 않은 말로 틀렸다고 하지 않게 (cuando를 cuándo로)
+    if (asked !== typed && !gradeP.isCorrect("cloze", j)) j = await ask(asked = typed);
+    const kanji = j?.same_expression === true ? kanjiOf(ctx, asked) : null;
+    if (kanji?.typo && gradeP.isCorrect("cloze", j)) {
+      return { ...no, judged_by: "llm", feedback: { text: "탁점(゛)이나 반탁점(゜)을 다시 확인해 주세요." } };
+    }
     const ok = gradeP.isCorrect("cloze", j);
     // 뜻이 같은 다른 말로 맞힌 답. 정답이지만 연습하는 표현을 떠올린 것은 아니라서 조금 일찍 다시 낸다 (작문의 힌트와 같다)
     const other = ok && j.same_expression === false;
@@ -203,7 +256,7 @@ async function judgeCloze(ctx: GradeContext, answer: string, claude: CallClaude 
       is_correct: ok,
       rating: !ok ? Rating.Again : other ? Rating.Hard : Rating.Good,
       judged_by: "llm",
-      spelling_note: ok && asked !== typed ? asked : null,
+      spelling_note: !ok ? null : kanji ? `${kanji.spelling} (${asked})` : asked !== typed ? asked : null,
       feedback: feedback && !confused ? { text: feedback } : null,
     };
   } catch {
@@ -212,12 +265,18 @@ async function judgeCloze(ctx: GradeContext, answer: string, claude: CallClaude 
 }
 
 /** 빠진 악센트를 채운 답. 악센트는 틀려도 봐주므로 채운 답으로 채점한다. 악센트 말고 다른 것까지 바뀌었거나 실패하면 쓴 그대로 */
-async function withAccents(ctx: GradeContext, claude: CallClaude, sentence: string, answer: string): Promise<string> {
+async function withAccents(
+  ctx: GradeContext,
+  claude: CallClaude,
+  sentence: string,
+  answer: string,
+  translation: string | null,
+): Promise<string> {
   if (!accentsP.ACCENT_LANGS.includes(ctx.lang)) return answer;
   try {
     const res = await claude({
       system: accentsP.buildSystem(ctx.lang),
-      content: [{ type: "text", text: accentsP.buildUserText(sentence, answer) }],
+      content: [{ type: "text", text: accentsP.buildUserText(sentence, answer, translation) }],
       schema: accentsP.SCHEMA,
       effort: "low",
       maxTokens: 1000,
@@ -247,6 +306,8 @@ async function judgeCompose(
     feedback: { text: UNGRADED_TEXT },
   };
   if (ctx.lang !== "ko" && mostlyHangul(answer)) return { ...wrong(item), feedback: { text: writeIn(ctx.lang) } };
+  const script = wrongScript(ctx.expression, answer, ctx.lang);
+  if (script) return { ...wrong(item), feedback: { text: script } };
   if (!claude) return ungraded;
   try {
     const j = await askJudge(ctx, claude, {
@@ -267,7 +328,7 @@ async function judgeCompose(
       correct_answer: item.model_answer,
       spelling_note: null,
       feedback: {
-        text: gradeP.composeFeedback(j, answer),
+        text: gradeP.composeFeedback(j, answer, ctx),
         corrected: typeof j?.corrected === "string" ? j.corrected : undefined,
       },
     };

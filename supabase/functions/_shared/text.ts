@@ -133,6 +133,15 @@ export function looseKey(s: string): string {
     .replace(/[^\p{L}\p{N}]+/gu, "");
 }
 
+/** 정답에 없는 악센트를 더 썼는지 (hablo에 habló). 빠졌거나 모양만 다른 것(è와 é)은 아니다. looseKey가 같은 둘을 비교한다 */
+export function addsAccent(answer: string, right: string): boolean {
+  const marks = (s: string) =>
+    [...s.normalize("NFKC").toLowerCase().replace(/œ/g, "oe").replace(/æ/g, "ae").replace(/[^\p{L}\p{N}]+/gu, "")]
+      .map((ch) => /\p{M}/u.test(ch.normalize("NFD")));
+  const want = marks(right);
+  return marks(answer).some((has, i) => has && !want[i]);
+}
+
 /** 한자가 하나라도 있는지. zh 채점은 한자로 쓴 답만 정답으로 받는다 (병음 답은 오답) */
 export function hasHan(s: string): boolean {
   return /\p{Script=Han}/u.test(s);
@@ -151,8 +160,8 @@ export function mostlyHangul(s: string): boolean {
 }
 
 /**
- * 빈칸 옆 글자까지 쓴 답에서 그 글자를 뗀 것들 (会議を___に + 円滑に → 円滑).
- * 띄어 쓰는 언어는 낱말째로만 뗀다. 줄여 쓴 관사(l’)도 한 낱말로 친다. 앞뒤로 4개까지
+ * 빈칸 옆 글자까지 쓴 답에서 그 글자를 뗀 것들. 적게 뗀 것부터 (会議を___に + 円滑に → 円滑).
+ * 앞뒤를 같이 떼므로 문장을 통째로 쓴 답도 된다. 띄어 쓰는 언어는 낱말째로만 떼고, 줄여 쓴 관사(l’)도 한 낱말로 친다
  */
 export function dropNeighbors(sentence: string, answer: string): string[] {
   const [before, after] = sentence.split("___");
@@ -167,12 +176,13 @@ export function dropNeighbors(sentence: string, answer: string): string[] {
   const [left, right] = [units(before), units(after)];
   const same = (x: typeof a, y: typeof a) =>
     x.length === y.length && x.every((u, i) => looseKey(u.text) === looseKey(y[i].text));
-  const out: string[] = [];
-  for (let n = 1; n <= 4 && n < a.length; n++) {
-    if (same(a.slice(-n), right.slice(0, n))) out.push(text.slice(0, a[a.length - n].at).trim());
-    if (same(a.slice(0, n), left.slice(-n))) out.push(text.slice(a[n].at).trim());
-  }
-  return out;
+  const lengths = [...a.keys()];
+  const heads = lengths.filter((n) => same(a.slice(0, n), left.slice(left.length - n)));
+  const tails = lengths.filter((n) => same(a.slice(a.length - n), right.slice(0, n)));
+  return heads.flatMap((h) => tails.map((t) => ({ h, t })))
+    .filter(({ h, t }) => h + t > 0 && h + t < a.length)
+    .sort((x, y) => x.h + x.t - y.h - y.t || y.t - x.t)
+    .map(({ h, t }) => text.slice(a[h].at, t ? a[a.length - t].at : undefined).trim());
 }
 
 const WORD_CHAR = /[\p{L}\p{N}]/u;
@@ -182,6 +192,10 @@ const HAN = /[\u3400-\u4dbf\u4e00-\u9fff\uf900-\ufaff々〆]/;
 
 /** 띄어 쓰는 언어의 글자나 숫자인지. 한자·가나는 낱말 경계를 따지지 않는다 */
 const isWordChar = (ch: string | undefined) => !!ch && WORD_CHAR.test(ch) && !CJK_CHAR.test(ch);
+
+/** 두 글자가 한 낱말로 이어지는지. 외국어에 바로 붙은 한글은 조사다 (deal breaker야, 이런 vibe가) */
+const sameWord = (a: string | undefined, b: string | undefined) =>
+  isWordChar(a) && isWordChar(b) && hasHangul(a!) === hasHangul(b!);
 
 /**
  * 문장에서 표현이 낱말로 나온 자리들 (l'eau의 eau). 다른 낱말 속 글자(started의 art, cats의 cat)는 세지 않는다.
@@ -193,9 +207,7 @@ function places(sentence: string, expression: string): { at: number; inKanji: bo
   const han = (i: number) => KANA.test(s) && HAN.test(s[i] ?? "");
   const out: { at: number; inKanji: boolean }[] = [];
   for (let i = e ? s.indexOf(e) : -1; i >= 0; i = s.indexOf(e, i + 1)) {
-    const cutsStart = isWordChar(s[i - 1]) && isWordChar(e[0]);
-    const cutsEnd = isWordChar(s[i + e.length]) && isWordChar(e[e.length - 1]);
-    if (cutsStart || cutsEnd) continue;
+    if (sameWord(s[i - 1], e[0]) || sameWord(e[e.length - 1], s[i + e.length])) continue;
     out.push({ at: i, inKanji: (han(i - 1) && han(i)) || (han(i + e.length) && han(i + e.length - 1)) });
   }
   return out;
@@ -206,7 +218,7 @@ export function badBlank(sentence: string, answer: string): boolean {
   const s = sentence.normalize("NFC");
   const a = answer.normalize("NFC").trim();
   const i = s.indexOf("___");
-  const cuts = (isWordChar(s[i - 1]) && isWordChar(a[0])) || (isWordChar(s[i + 3]) && isWordChar(a[a.length - 1]));
+  const cuts = sameWord(s[i - 1], a[0]) || sameWord(a[a.length - 1], s[i + 3]);
   return cuts || places(s.replace("___", "\n"), a).some((p) => !p.inKanji);
 }
 
@@ -224,8 +236,31 @@ const ES_STRESSED_A = /^(?:agua|águila|ala|alba|alma|ancla|área|arma|arpa|asma
 /** 모음 글자로 시작하지만 자음 소리라 a가 오는 영어 낱말 (a university, a useful, a one-way) */
 const EN_CONSONANT_SOUND = /^(?:eu|on(?:e|ce)(?!\p{L})|uni|u[^aeiou][aeiou])/u;
 
-/** 빈칸 바로 앞말이 정답과 어울리지 않는지 — "Le ___"+"hôtel"(l’hôtel), "la ___"+"agua"(el agua). 확실히 틀린 것만 */
+/** 전치사와 관사가 줄어 붙는지: de el → del, à le → au. 프랑스어는 뒤가 동사원형이면 대명사라서 그대로 쓴다 (envie de le voir) */
+const CONTRACTS: Record<string, RegExp> = {
+  es: /(?:^|[^\p{L}])(?:de|a) el(?!\p{L})/u,
+  fr: /(?:^|[^\p{L}])(?:de|à) les? (?!\p{L}*(?:er|ir|re)(?!\p{L}))/u,
+};
+/** 전치사로 끝난 정답 뒤에 올 수 없는 말. 목적어가 빠졌거나(j'y tiens beaucoup) 전치사가 겹친다(de del error) */
+const DANGLES: Record<string, RegExp> = {
+  es: /^(?:de|a|en|con) (?:del|al|hasta|pero|porque|aunque|y)(?!\p{L})|^(?:de|a|en|con)\s*(?:[.,;:!?]|$)/u,
+  fr: /^(?:de|à) (?:du|au|aux|mais|car|et|parce|beaucoup(?! d[e'])|pas)(?!\p{L})|^(?:de|à)\s*(?:[.,;:!?]|$)/u,
+};
+
+/** 정답이 빈칸 앞뒤의 말과 어울리지 않는지 — "Le ___"+"hôtel"(l’hôtel), "la ___"+"agua"(el agua), "avons besoin de"+"une"(d’une). 확실히 틀린 것만 */
 export function clashesAtBlank(lang: string, sentence: string, answer: string): boolean {
+  const [left, right] = straightQuotes(sentence.normalize("NFC")).toLowerCase().split("___");
+  const typed = straightQuotes(answer.normalize("NFC")).trim().toLowerCase();
+  const tail = (typed.match(/[\p{L}']+$/u)?.[0] ?? "") + (right ?? "");
+  if (DANGLES[lang]?.test(tail)) return true;
+  // 이음매를 걸친 것만 본다. 정답 안의 de le는 따지지 않는다
+  if (CONTRACTS[lang]?.test(tail) || CONTRACTS[lang]?.test(`${left.match(/\S*\s*$/)?.[0]}${typed} `)) return true;
+  if (
+    lang === "fr" && FR_ELIDES.test(` ${tail.split(" ")[0]} `) &&
+    elidesBefore((right ?? "").match(/^ (.*)/u)?.[1] ?? "")
+  ) {
+    return true;
+  }
   const before = straightQuotes(sentence.normalize("NFC").split("___")[0]).replace(/\s+$/, " ");
   const b = before.toLowerCase();
   const a = answer.normalize("NFC").trim().toLowerCase();
@@ -250,6 +285,14 @@ export function clashesAtBlank(lang: string, sentence: string, answer: string): 
 const FR_VOWEL = /^[aeiouàâæéèêëîïôœùû]/u;
 /** 앞말이 줄어 붙는 낱말인지 (l'orage, l'hôtel). FR_MUTE_H에 없는 h 낱말은 false */
 const elidesBefore = (w: string) => (FR_VOWEL.test(w) && !FR_NO_ELISION.test(w)) || FR_MUTE_H.test(w);
+
+/** 정관사와 낱말 하나로 된 표현을 나눈다: la mesa → la, mesa · l'eau → l', eau. 지명(La Paz)과 여러 낱말은 null */
+export function bareNoun(lang: string, text: string): { article: string; word: string } | null {
+  const pattern = { es: /^(el|la|los|las) (\p{L}[\p{L}-]*)$/iu, fr: /^(?:(le|la|les) |(l'))(\p{L}[\p{L}-]*)$/iu }[lang];
+  const parts = pattern && straightQuotes(text.normalize("NFC").trim()).match(pattern)?.slice(1).filter(Boolean);
+  if (!parts || parts[1][0] !== parts[1][0].toLowerCase()) return null;
+  return { article: parts[0].toLowerCase(), word: parts[1] };
+}
 
 const DEFINITE: Record<string, Record<string, string>> = {
   fr: { un: "le", une: "la", des: "les" },

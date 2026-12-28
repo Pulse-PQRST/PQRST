@@ -1,7 +1,7 @@
 // deno test supabase/functions/_shared/
 import { deepStrictEqual as assertEquals, rejects } from "node:assert";
 import { callClaude, type ClaudeRequest, LlmError } from "./anthropic.ts";
-import { SCHEMA } from "./prompts/extract_v11.ts";
+import { SCHEMA } from "./prompts/extract_v12.ts";
 
 const req: ClaudeRequest = { system: "s", content: [], schema: {}, effort: "low", maxTokens: 10 };
 const ok = () => Response.json({ content: [{ type: "text", text: "{}" }], stop_reason: "end_turn", model: "m" });

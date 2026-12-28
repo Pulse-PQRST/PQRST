@@ -20,7 +20,7 @@ import {
   looseKey,
   normalizeExpression,
 } from "../functions/_shared/text.ts";
-import * as qi from "../functions/_shared/prompts/quiz_items_v9.ts";
+import * as qi from "../functions/_shared/prompts/quiz_items_v10.ts";
 
 const LANGS = ["en", "es", "fr", "ja", "zh"];
 const TOPICS = ["daily", "travel", "work", "media"];

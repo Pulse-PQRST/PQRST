@@ -1,8 +1,8 @@
 // MCP 서버 정의 — 도구 이름·설명(=Claude에게 주는 규칙)·입력 스키마. 동작은 tools.ts
-//   규칙은 추출 프롬프트(extract_v11)와 같은 기준으로 적는다 (앱 공유로 저장한 것과 품질을 맞추려고)
+//   규칙은 추출 프롬프트(extract_v12)와 같은 기준으로 적는다 (앱 공유로 저장한 것과 품질을 맞추려고)
 import { McpServer } from "@modelcontextprotocol/server";
 import { z } from "zod";
-import { SUPPORTED_LANGS } from "../_shared/prompts/extract_v11.ts";
+import { SUPPORTED_LANGS } from "../_shared/prompts/extract_v12.ts";
 import { getLearner, getTodayReview, MAX_EXPRESSIONS, saveExpressions, type ToolDeps, ToolError } from "./tools.ts";
 
 const INSTRUCTIONS =
@@ -18,7 +18,7 @@ Rules (same as the app's own extraction)
 - One call per language. "language": ${SUPPORTED_LANGS.join(", ")}.
 - Up to ${MAX_EXPRESSIONS} expressions. Prefer multi-word expressions (idioms, phrasal verbs, collocations) over their single words when the phrase carries the meaning; do not list both the phrase and its parts unless each is useful alone.
 - "expression": in the exact form it has in "context", not the dictionary form (食べた, not 食べる; keep accents, no surrounding punctuation), spelled correctly if the user mistyped a word on its own, first letter lower case unless capitals are always required (proper nouns, English "I", acronyms; then "proper_noun": true).
-- "base_form": the dictionary form (infinitive, singular, reflexive verb with "se", 食べる for 食べた), or null if the same.
+- "base_form": the dictionary form (infinitive, singular, reflexive verb with "se", 食べる for 食べた), or null if the same. The card shows this form, so the meaning, reading and grammar must describe it; if it would change the meaning or the gender (actrice, abogada), use null.
 - "kind": word, phrase (collocation, phrasal verb) or idiom (meaning not from its parts). "pos": noun, verb, adjective, adverb, phrase, idiom or other.
 - "context": one natural example sentence in the foreign language, ideally the one from the conversation, with its translation in the native language. Optional but strongly preferred.
 - "senses": 1 to 3 meanings. The meaning used in the context comes first with "in_context": true (exactly one). Add others only if a learner would confuse them.

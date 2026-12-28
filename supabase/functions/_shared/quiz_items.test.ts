@@ -1,7 +1,8 @@
 import { deepStrictEqual as assertEquals, ok as assert } from "node:assert";
 import type { SupabaseClient } from "@supabase/supabase-js";
 import type { CallClaude } from "./anthropic.ts";
-import * as qi from "./prompts/quiz_items_v9.ts";
+import { clashesAtBlank } from "./text.ts";
+import * as qi from "./prompts/quiz_items_v10.ts";
 import { buildAiRows, generateSentences, situationOnly } from "./quiz_items.ts";
 
 type Item = { id?: string; type: string; status: string; prompt?: Record<string, unknown>; model_answer?: string };
@@ -251,13 +252,13 @@ Deno.test("여러 낱말 표현인데 정답이 전혀 다른 말이면 버린�
   assertEquals(out.clozes.map((c) => c.answer), ["shrug off"]);
 });
 
-Deno.test("quiz_items_v9: 작문의 모범 답안에 배우는 표현을 쓰라고 한다", () => {
+Deno.test("quiz_items_v10: 작문의 모범 답안에 배우는 표현을 쓰라고 한다", () => {
   const input = { targetLang: "en", nativeLang: "ko", level: "B1", tags: false, senses: [], saved: [] };
   assert(qi.buildSystem({ ...input, compose: true }).includes("must contain the expression itself"));
   assert(!qi.buildSystem({ ...input, compose: false }).includes("model_answer"));
 });
 
-Deno.test("quiz_items_v9: 빈칸의 정답은 배우는 표현이고, 비슷한 말은 accepted_answers로만 받는다", () => {
+Deno.test("quiz_items_v10: 빈칸의 정답은 배우는 표현이고, 비슷한 말은 accepted_answers로만 받는다", () => {
   const input = { targetLang: "en", nativeLang: "ko", level: "B1", tags: false, senses: [], saved: [], compose: false };
   const system = qi.buildSystem(input);
   assert(system.includes("the listed expression itself (inflected if needed), never a synonym"));
@@ -297,4 +298,66 @@ Deno.test("quotes in AI sentences are paired, a translation in quotes is unwrapp
   assertEquals(out.clozes[0].sentence, '"Are you coming?" "___, I\'ll be there."');
   assertEquals(out.clozes[0].translation, "물론이지, 거기 갈게.");
   assertEquals(out.clozes[0].translation_marks, [[0, 4]]);
+});
+
+Deno.test("clashesAtBlank: 전치사로 끝난 정답이 뒷말과 줄어 붙거나 겹치면 버린다", () => {
+  const bad = (lang: string, sentence: string, answer: string) =>
+    assertEquals(clashesAtBlank(lang, sentence, answer), true, sentence);
+  const ok = (lang: string, sentence: string, answer: string) =>
+    assertEquals(clashesAtBlank(lang, sentence, answer), false, sentence);
+  bad("es", "No ___ del error.", "se dieron cuenta de");
+  bad("es", "Vivo cerca de ___.", "el agua");
+  bad("es", "Mis padres no ___ hasta la noche.", "se enteraron de");
+  bad("fr", "Nous ___ une douche.", "avons besoin de");
+  bad("fr", "Je ___ beaucoup.", "tiens à");
+  bad("fr", "Elle ___ le nom de la rue.", "se souvient de");
+  bad("fr", "Tu ___ aller au cinéma ?", "as envie de");
+  bad("fr", "Cette bague, j'y ___.", "tiens à");
+  ok("es", "Ella ___ la noticia.", "se enteró de");
+  ok("es", "Voy a ___ mañana.", "enterarme");
+  ok("fr", "J'___ le voir.", "ai envie de");
+  ok("fr", "Je ___ beaucoup de choses.", "tiens à");
+  ok("fr", "Il ___ la pluie.", "a peur de");
+  ok("en", "I'm ___.", "tired of");
+});
+
+Deno.test("겹쳐 쓰는 것이 맞는 말은 버리지 않는다 (nous nous, 受不了了)", () => {
+  const rep = (sentence: string, answer: string) => qi.repeatsAtBlank({ sentence, answer });
+  assertEquals(rep("Nous ___ nos vacances.", "nous souvenons de"), false);
+  assertEquals(rep("我快___了。", "受不了"), false);
+  assertEquals(rep("他已经___了。", "走了"), true);
+  const subject = (sentence: string, answer: string) => qi.missesSubject("fr", "se tromper de", { sentence, answer });
+  assertEquals(subject("Au restaurant, ___ plat.", "nous sommes trompés de"), true);
+  assertEquals(subject("Nous ___ plat.", "nous sommes trompés de"), false);
+  assertEquals(subject("Il ne faut pas ___ porte.", "nous tromper de"), false);
+  assertEquals(subject("Ne ___ jamais heure.", "vous trompez de"), false, "imperative");
+});
+
+Deno.test("의심스러운 다른 정답은 뺀다", () => {
+  const off = (lang: string, sentence: string, answer: string, other: string) =>
+    qi.doubtfulAnswer(lang, { sentence, answer }, other);
+  assertEquals(off("en", "My sister ___ a magic trick.", "pulled off", "pull off"), true);
+  assertEquals(off("es", "Hay ___ gente en la playa.", "apenas", "casi no hay"), true);
+  assertEquals(off("es", "Ayer ___ la noticia.", "me enteré de", "me enteré"), true);
+  assertEquals(off("fr", "Elle ___ porte.", "s'est trompée de", "s'est trompé de"), true);
+  assertEquals(off("en", "We had to ___ the meeting.", "put off", "postpone"), false);
+  assertEquals(off("en", "He ___ smoking.", "gave up", "quit"), false);
+  assertEquals(off("es", "Quiero ___ la mesa.", "poner", "preparar"), false);
+  // 가나로 쓴 답의 첫 글자가 앞 조사와 우연히 같은 것은 겹친 게 아니다
+  assertEquals(off("ja", "昨日は___寝ました。", "早く", "はやく"), false);
+  assertEquals(off("ja", "駅に___場所がある。", "荷物を預ける", "にもつをあずける"), false);
+  assertEquals(off("ja", "昨日、すしを___。", "食べた", "をたべた"), true);
+  assertEquals(off("ja", "会議を___進めたい。", "円滑に", "えんかつに進め"), true);
+});
+
+Deno.test("먼저 쓴 온전한 문장과 다른 빈칸은 버린다", () => {
+  const clozes = (full: string | undefined, sentence: string, answer: string) =>
+    qi.cleanOutput(
+      { items: [{ key: "s0", clozes: [{ full, sentence, answer, accepted_answers: [], translation: "뜻" }] }] },
+      [{ key: "s0", count: 1, previous: [], savedTranslation: null, expression: "echar de menos" }],
+      "es",
+    )[0].clozes.length;
+  assertEquals(clozes("La echo de menos cada día.", "La ___ cada día.", "echo de menos"), 1);
+  assertEquals(clozes("La echo de menos cada día.", "___ cada día.", "Echo de menos"), 0);
+  assertEquals(clozes(undefined, "La ___ cada día.", "echo de menos"), 1);
 });

@@ -1,4 +1,4 @@
-// 요미가나 — 문장을 만들 때 받은 낱말별 읽기를 문장 조각에 맞춘다 (quiz_items_v9, scripts/build-decks.ts)
+// 요미가나 — 문장을 만들 때 받은 낱말별 읽기를 문장 조각에 맞춘다 (quiz_items_v10, scripts/build-decks.ts)
 import { hasHan, kataToHira } from "./text.ts";
 
 /** 문장 조각. 이어 붙이면 원래 문장이고, 한자 조각에만 reading이 있다. quiz_items.prompt.furigana에 이 모양으로 남는다 */
@@ -33,6 +33,15 @@ export function kanjiFor(kana: string, forms: string[], expression: string, read
   const readings = new Map((expression.match(han) ?? []).map((x, i) => [x, parts[i + 1]]));
   const read = (x: string) => kataToHira(x.replace(han, (h) => readings.get(h) ?? h));
   return forms.find((x) => hasHan(x) && read(x) === kataToHira(kana)) ?? null;
+}
+
+/** 표현을 한자로 끝나는 앞부분과 그 읽기로 나눈다: 間違える/まちがえる → 間違, まちが. 한자가 없거나 읽기와 맞지 않으면 null */
+export function kanjiHead(expression: string, reading: string): { text: string; reading: string } | null {
+  const text = expression.match(/^.*\p{Script=Han}/u)?.[0];
+  if (!text) return null;
+  const [tail, read] = [kataToHira(expression.slice(text.length)), kataToHira(reading)];
+  if (!read.endsWith(tail) || read.length <= tail.length) return null;
+  return { text, reading: read.slice(0, read.length - tail.length) };
 }
 
 /**
