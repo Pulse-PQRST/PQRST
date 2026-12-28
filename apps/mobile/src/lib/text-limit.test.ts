@@ -17,4 +17,9 @@ test('limitText: pasted text is cut, not the text around it', () => {
   assert.equal(limitText('ab', 'ab😀', 3), 'ab');
 });
 
+test('limitText: a longer text pasted over a selection replaces it, even in a full field', () => {
+  assert.equal(limitText('abc', 'WXYZ', 3), 'WXY');
+  assert.equal(limitText('abcd', 'aXYZd', 4), 'aXYd');
+});
+
 test('charCount: an emoji is one character', () => assert.equal(charCount(' a😀 '), 2));

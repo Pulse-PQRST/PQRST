@@ -12,9 +12,12 @@ export function charCount(s: string): number {
  */
 export function limitText(prev: string, next: string, max: number): string {
   if (next.length <= max) return next;
-  if (prev.length >= max) return prev;
   let tail = 0;
   while (tail < prev.length && prev.at(-1 - tail) === next.at(-1 - tail)) tail++;
+  let start = 0;
+  while (start < prev.length - tail && prev[start] === next[start]) start++;
+  // 바뀐 것이 한 글자까지면 친 것이다 (각 → 가가). 그보다 많으면 골라 둔 글 위에 붙여넣은 것이라 받는다
+  if (prev.length >= max && prev.length - tail - start <= 1) return prev;
   const head = next.slice(0, max - tail).replace(/[\ud800-\udbff]$/, ''); // 이모지를 반으로 자르지 않게
   return head + next.slice(next.length - tail);
 }
