@@ -1,8 +1,8 @@
 // MCP 서버 정의 — 도구 이름·설명(=Claude에게 주는 규칙)·입력 스키마. 동작은 tools.ts
-//   규칙은 추출 프롬프트(extract_v10)와 같은 기준으로 적는다 (앱 공유로 저장한 것과 품질을 맞추려고)
+//   규칙은 추출 프롬프트(extract_v11)와 같은 기준으로 적는다 (앱 공유로 저장한 것과 품질을 맞추려고)
 import { McpServer } from "@modelcontextprotocol/server";
 import { z } from "zod";
-import { SUPPORTED_LANGS } from "../_shared/prompts/extract_v10.ts";
+import { SUPPORTED_LANGS } from "../_shared/prompts/extract_v11.ts";
 import { getLearner, getTodayReview, MAX_EXPRESSIONS, saveExpressions, type ToolDeps, ToolError } from "./tools.ts";
 
 const INSTRUCTIONS =

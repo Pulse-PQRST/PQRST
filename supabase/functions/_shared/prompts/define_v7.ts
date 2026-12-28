@@ -6,6 +6,7 @@
 //   v5에서 바뀐 것: 뜻을 정말 하나만 준다. 전에는 문장 없이 적은 다의어에 '이륙하다; 옷을 벗다; 떠나다'처럼 다른 뜻을 한 뜻에 섞었다
 //   v6에서 바뀐 것: 원문에 없는 표현과 문장 전체도 뜻을 준다. 전에는 '진짜 표현이 아니면 비운다'를 넓게 봐서 rizz나 긴 문장에 자주 빈 뜻을 줬다
 //   v7에서 바뀐 것: 뜻과 읽는 법을 기본형의 것으로 준다. 카드 앞면은 기본형인데 전에는 활용형의 것을 줘서 忘れる 뒤에 '잊었습니다, わすれました'가 나왔다
+//   팁은 해요체로 쓴다 (추출 v11과 같음)
 import { nullable } from "../anthropic.ts";
 import { LANG_NAMES, TAG_RULES, TAG_SCHEMA } from "./common.ts";
 
@@ -45,7 +46,7 @@ ${
 - ${reading}
 - "cefr": your estimate of its level in this meaning.
 - "grammar": for nouns in languages with gender "gender" (m/f/n) and "article" (some nouns change meaning with gender: give the gender the noun has in your "meaning", es el cura = priest, la cura = cure); zh nouns "measure_word"; ja verbs "verb_class" (godan/ichidan/irregular); other keys null.
-- "tip": one short ${native} note if it helps, otherwise null.${TAG_RULES}
+- "tip": one short ${native} sentence if it helps, otherwise null. In Korean always 해요체 (~해요, ~예요, ~하세요), never ending in ~다, ~니다 or a noun.${TAG_RULES}
 - If it is not ${lang} or only random letters, set "meaning" to an empty string. A whole sentence is fine: its "meaning" is its natural translation. It does not have to appear in the SENTENCE.`;
 }
 

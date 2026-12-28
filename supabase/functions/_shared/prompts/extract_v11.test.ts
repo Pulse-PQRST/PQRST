@@ -1,7 +1,8 @@
-// 추출 출력 검사(extract_v10 cleanOutput): 개수 제한, 중복, 추천·쉬운 단어, ja·zh 읽기
+// 추출 출력 검사(extract_v11 cleanOutput): 개수 제한, 중복, 추천·쉬운 단어, ja·zh 읽기
 //   deno test --config capture/deno.json _shared/
 import { deepStrictEqual as assertEquals, ok as assert } from "node:assert";
-import { buildSystem, buildUserText, cleanOutput, MAX_CANDIDATES, SUPPORTED_LANGS } from "./extract_v10.ts";
+import { buildSystem as buildDefineSystem } from "./define_v7.ts";
+import { buildSystem, buildUserText, cleanOutput, MAX_CANDIDATES, SUPPORTED_LANGS } from "./extract_v11.ts";
 
 Deno.test("cleanOutput caps to MAX_CANDIDATES (20), dedupes by base form, never recommended+easy", () => {
   const many = Array.from({ length: 30 }, (_, i) => ({
@@ -250,4 +251,26 @@ Deno.test("20개가 넘으면 학습자의 레벨에 가까운 것을 남기라�
   assert(prompt.includes(`At most ${MAX_CANDIDATES}.`));
   assert(prompt.includes("keep the ones closest to the learner's level"));
   assert(!prompt.includes("drop the easiest"));
+});
+
+Deno.test("v11: 팁은 해요체로 쓰라고 한다 (직접 입력도 같음)", () => {
+  const extract = buildSystem({
+    targetLang: "es",
+    nativeLang: "ko",
+    levels: { es: "A2" },
+    text: "hola",
+    hasImage: false,
+    existing: [],
+  });
+  const define = buildDefineSystem({
+    targetLang: "es",
+    nativeLang: "ko",
+    level: "A2",
+    expression: "darse prisa",
+    sentence: null,
+    meaning: null,
+  });
+  for (const prompt of [extract, define]) {
+    assert(prompt.includes("In Korean always 해요체") || prompt.includes("in Korean always 해요체"));
+  }
 });
