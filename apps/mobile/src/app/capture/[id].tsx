@@ -23,7 +23,7 @@ import { useInOrder } from '@/lib/use-in-order';
 import { AlreadySaved, Failed } from '@/components/capture/Outcomes';
 import { Picker } from '@/components/capture/Picker';
 import { RecropCtx, SourceCard } from '@/components/capture/SourceCard';
-import type { CaptureTop, CloseFn } from '@/components/capture/model';
+import type { CaptureTop, CloseFn, OutcomeProps } from '@/components/capture/model';
 
 export default function CaptureDetail() {
   const { id } = useLocalSearchParams<{ id: string }>();
@@ -65,12 +65,12 @@ export default function CaptureDetail() {
 
   const leave = useClose();
   /** 지우거나 확인 표시를 남기고 나가는 중 */
-  const [leaving, setLeaving] = useState(false);
+  const [leaving, setLeaving] = useState<OutcomeProps['leaving']>(null);
   const tellFailed = (title: string, e: unknown) =>
     tell(title, isNetworkError(e) ? t.errors.network : t.errors.generic, t.common.confirm);
   /** 목록으로 — saved가 있으면 5-5 토스트. 확인 표시를 남기지 못하면 알리고 나간다 (목록에 남아 다시 할 수 있다) */
   const close: CloseFn = async (opts = {}) => {
-    setLeaving(true);
+    setLeaving(opts.dismissed ? 'delete' : 'close');
     let done = opts.saved !== undefined || opts.dismissed;
     if (opts.reviewed && capture) {
       try {
@@ -91,11 +91,11 @@ export default function CaptureDetail() {
       destructive: true,
     });
     if (!ok || !capture) return;
-    setLeaving(true);
+    setLeaving('delete');
     try {
       await dismiss(capture.id);
     } catch (e) {
-      setLeaving(false);
+      setLeaving(null);
       return tellFailed(t.errors.deleteFailed, e);
     }
     close({ dismissed: true });
@@ -122,7 +122,7 @@ export default function CaptureDetail() {
     <TopBar
       title={t.capture.detail.title}
       onBack={back}
-      right={capture ? { label: t.common.delete, onPress: remove, disabled: busy || leaving } : undefined}
+      right={capture ? { label: t.common.delete, onPress: remove, disabled: busy || !!leaving } : undefined}
     />
   );
 

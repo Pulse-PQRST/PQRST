@@ -63,18 +63,18 @@ export function Picker({ capture, top, onClose, leaving, onDirty }: OutcomeProps
     <>
       <Page
         top={top(saving)}
-        locked={saving || leaving}
+        locked={saving || !!leaving}
         footer={
           <>
             {(saveError ?? hideError) && <ErrorText>{saveError ?? hideError}</ErrorText>}
             {settled && !selections.length ? (
-              <Button title={t.common.confirm} loading={leaving} onPress={() => onClose({ reviewed: true })} />
+              <Button title={t.common.confirm} loading={leaving === 'close'} disabled={leaving === 'delete'} onPress={() => onClose({ reviewed: true })} />
             ) : (
               <Button
                 title={selections.length ? t.capture.saveSelected(selections.length) : t.capture.picker.pickPrompt}
                 onPress={() => save(selections)}
-                disabled={!selections.length}
-                loading={saving || leaving}
+                disabled={!selections.length || leaving === 'delete'}
+                loading={saving || leaving === 'close'}
               />
             )}
           </>
@@ -246,7 +246,11 @@ function CandidateRow({
         </View>
         {cefr && <T v="meta" maxFontSizeMultiplier={1.5}>{cefr}</T>}
         {/* 뜻 글자만 고칠 수 있음 — 뜻이 하나면 행에서, 여럿이면 펼친 뜻마다 */}
-        {!multi && main && <IconButton name="edit" label={t.capture.editMeaning.title} onPress={() => onEditSense(main.key)} />}
+        {!multi && main && (
+          <View style={styles.edit}>
+            <IconButton name="edit" label={t.capture.editMeaning.title} onPress={() => onEditSense(main.key)} />
+          </View>
+        )}
         {multi && (
           <View style={styles.chevron}>
             <Icon name={d.expanded ? 'up' : 'down'} />
@@ -324,6 +328,7 @@ function EditMeaningSheet({
 const styles = StyleSheet.create({
   candidate: { minHeight: 58, flexDirection: 'row', alignItems: 'center', gap: 12, paddingVertical: 6 },
   chevron: { width: 44, height: 44, alignItems: 'center', justifyContent: 'center', marginRight: -12 },
+  edit: { marginRight: -12 }, // 꺾쇠가 있는 줄과 난이도·아이콘 자리를 맞춘다
   senseRow: { minHeight: 52, flexDirection: 'row', alignItems: 'center', gap: 12, paddingVertical: 6 },
   tags: { flexDirection: 'row', flexWrap: 'wrap', gap: 8, paddingLeft: 32, paddingBottom: 10 },
   subLine: { flexDirection: 'row', alignItems: 'center', gap: 8 },

@@ -4,7 +4,7 @@ import { t } from '@/i18n';
 
 import { isNetworkError } from './connection';
 import { localDate, shownDue, type TodayLog } from './dates';
-import { genderLabel, type Grammar } from './grammar';
+import { genderLabel, type Grammar, posName } from './grammar';
 import { libraryChanged } from './library-changes';
 import { sweepPhotos } from './purged-photos';
 import { supabase } from './supabase';
@@ -207,14 +207,10 @@ export function meaningsLine(senses: { meaning: string }[]): string {
   return dots(senses.map((s, i) => `${i + 1}. ${s.meaning}`));
 }
 
-// 품사·성 표기 (analyze가 영어 품사 코드를 줌)
-const POS = t.lang.pos;
 /** '명사 · 여성' — 성은 grammar.gender */
 export function posLabel(pos: string | null, grammar?: Grammar | null): string | null {
   const g = genderLabel(grammar);
-  if (!pos) return g;
-  const p = POS[pos.toLowerCase()] ?? pos;
-  return g ? `${p} · ${g}` : p;
+  return dots([posName(pos), g]) || null;
 }
 
 // ---------------------------------------------------------------------------
