@@ -39,7 +39,8 @@ export function AccountSheet({ visible, onClose, title }: { visible: boolean; on
   };
 
   return (
-    <Sheet visible={visible} onClose={() => !removing && !leaving && onClose()} title={title}>
+    // 연결하는 중에 닫으면 실패해도 알 수 없다
+    <Sheet visible={visible} onClose={() => !linking && !removing && !leaving && onClose()} title={title}>
       {user.is_anonymous ? (
         <>
           <T v="text">{t.settings.account.anonymousInfo}</T>
