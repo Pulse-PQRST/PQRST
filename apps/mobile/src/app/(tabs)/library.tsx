@@ -242,11 +242,7 @@ export default function Library() {
               <LoadingBlock />
             )
           ) : picked && outside > 0 ? (
-            <EmptyState
-              symbol="magnifyingglass"
-              title={t.library.noMatchInTag(tagLabel(picked))}
-              caption={t.library.foundOutsideTag(outside)}
-            />
+            <EmptyState symbol="magnifyingglass" title={t.library.noMatchInTag(tagLabel(picked), outside)} />
           ) : query.trim() ? (
             <EmptyState symbol="magnifyingglass" title={t.library.noMatch} />
           ) : (

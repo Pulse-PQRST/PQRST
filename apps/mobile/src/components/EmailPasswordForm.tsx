@@ -70,7 +70,7 @@ export function useEmailPassword({ mode, onDone, afterCreate, onBusy, ready = tr
     onBusy?.(b);
   };
   const [error, setError] = useState<string | null>(null);
-  /** 이미 있어서 가입하지 못한 이메일 */
+  /** 이미 가입돼 있어 가입하지 못한 이메일. [로그인하기]를 보인다 */
   const [taken, setTaken] = useState<string | null>(null);
   // ID 형식 안내는 칸을 벗어난 뒤부터 — 치는 도중에 빨간 글씨가 뜨지 않게
   const [idTouched, setIdTouched] = useState(false);
@@ -92,7 +92,10 @@ export function useEmailPassword({ mode, onDone, afterCreate, onBusy, ready = tr
       logInstall({ name: 'account_submit', mode, result: err?.code ?? 'ok' });
       setBusy(false);
       if (err?.code === 'relogin') return setError(t.settings.email.signUpRelogin);
-      if (err?.code === 'already_linked') return setError(t.settings.email.signUpAlready);
+      if (err?.code === 'already_linked') {
+        setTaken(e);
+        return setError(t.settings.email.signUpAlready);
+      }
       if (err?.code === 'save_failed') return setError(err.detail ?? t.settings.email.signUpFailed);
       if (err?.code === 'email_taken' && onLogin) {
         setTaken(e);
@@ -124,7 +127,8 @@ export function useEmailPassword({ mode, onDone, afterCreate, onBusy, ready = tr
         setError(null); // 전에 적은 ID에 대한 오류라 고치면 지운다
       }}
       onBlur={() => setIdTouched(true)}
-      placeholder={mode === 'signup' ? t.start.emailExample : t.settings.email.id}
+      placeholder={t.settings.email.idExample}
+      accessibilityLabel={t.settings.email.id}
       autoCapitalize="none"
       autoCorrect={false}
       keyboardType="email-address"

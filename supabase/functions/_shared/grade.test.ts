@@ -217,7 +217,7 @@ Deno.test("romaji and pinyin are wrong without LLM, in blanks and compositions",
     const v = await judge(c, req({ answer_text: answer }), fakeClaude({ ...clozeOk(), ...composeOk() }, calls));
     return [v.is_correct, v.feedback?.text];
   };
-  const [han, kana] = [[false, "한자로 입력해 주세요."], [false, "가나나 한자로 입력해 주세요."]];
+  const [han, kana] = [[false, "한자로 입력해 주세요."], [false, "히라가나나 한자로 입력해 주세요."]];
   assertEquals(await grade("compose_ai", "zh", "帮忙", "ni xuyao wo bangmang ma"), han);
   assertEquals(await grade("cloze_ai", "ja", "諦める", "akirameta"), kana);
   assertEquals(await grade("compose_ai", "ja", "迷惑", "meiwaku wo kakete sumimasen"), kana);

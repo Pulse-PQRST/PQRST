@@ -273,7 +273,7 @@ export default function EditExpression() {
               <View style={{ gap: 16, paddingBottom: 16 }}>
                 <Field label={t.expression.meaning}>
                   <Input value={now.meaning} onChangeText={(meaning) => edit(s.id, { meaning })} maxLength={200} />
-                  {!now.meaning.trim() && <ErrorText>{t.expression.edit.meaningRequired}</ErrorText>}
+                  {!now.meaning.trim() && <ErrorText>{lastOne ? t.expression.edit.needSense : t.expression.edit.meaningRequired}</ErrorText>}
                 </Field>
                 <Field label={t.expression.edit.tipLabel}>
                   <Input

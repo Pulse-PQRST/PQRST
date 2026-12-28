@@ -51,6 +51,7 @@ export function Picker({ capture, top, onClose, leaving, onDirty }: OutcomeProps
   const editingDraft = editing ? drafts.find((d) => d.key === editing.draftKey) : undefined;
   const editingSense = editingDraft?.senses.find((x) => x.key === editing?.senseKey);
   const sentenceOf = (expr: string) => sentenceWith(expr, drafts.map((d) => (d.candidateId ? d.contextSentence : null)), capture.raw_text);
+  const easy = drafts.filter((d) => d.isEasy).length;
   const visible = drafts.filter((d) => !(hideEasy && d.isEasy && !revealed.includes(d.key) && !d.checked));
   const selections = drafts
     .filter((d) => d.checked)
@@ -104,11 +105,11 @@ export function Picker({ capture, top, onClose, leaving, onDirty }: OutcomeProps
                   onPress={async () => setHideError(await saveSetting('hide_easy', !hideEasy))}
                   hitSlop={12}
                   accessibilityRole="switch"
-                  accessibilityLabel={t.capture.picker.hideEasyLabel}
+                  accessibilityLabel={t.capture.picker.hideEasy(easy)}
                   accessibilityState={{ checked: hideEasy }}
                 >
                   <T v="meta" style={{ color: c.text }}>
-                    {t.capture.picker.hideEasy(hideEasy)}
+                    {`${t.capture.picker.hideEasy(easy)} ${hideEasy ? '●' : '○'}`}
                   </T>
                 </Pressable>
               )

@@ -91,7 +91,7 @@ export const settings = {
     quiet: '방해 금지 시간',
     quietStart: '시작',
     quietEnd: '끝',
-    quietHint: '이 시간에는 알림을 보내지 않아요.\n복습 알림은 늦어도 21시 전에 보내요.',
+    quietHint: '이 시간에는 알림을 보내지 않아요.',
 
     streakNudge: '연속학습 지키기 알림',
     streakNudgeSub: '3일 이상 이어 온 날, 아직 학습 전이면 밤에 알려드려요',
@@ -139,6 +139,8 @@ export const settings = {
   /** ID(이메일)·PW 입력 (EmailPasswordForm) — 설정의 이메일 연동, 처음 화면의 회원가입·로그인 */
   email: {
     id: 'ID (이메일)',
+    /** ID 칸 안의 예시 */
+    idExample: 'name@example.com',
     password: 'PW',
     /** 새로 정하는 PW 칸 (연동·회원가입) */
     newPassword: (min: number) => `PW (${min}자 이상)`,
@@ -152,15 +154,15 @@ export const settings = {
     /** 회원가입에서 — 아래에 [로그인하기] */
     emailTakenLogin: '이미 가입한 ID예요. 로그인해 주세요.',
     goLogin: '로그인하기',
-    alreadyLinked: '이미 이메일이 연동된 계정이에요.\n연동한 ID와 PW를 입력해 주세요.',
+    alreadyLinked: '이미 가입된 계정이에요.\n가입된 ID/PW를 입력해 주세요.',
     invalidPassword: (min: number) => `PW는 ${min}자 이상으로 정해 주세요.`,
     linkFailed: '연동하지 못했어요. 잠시 뒤 다시 시도해 주세요.',
     signUpFailed: '가입하지 못했어요. 잠시 뒤 다시 시도해 주세요.',
     /** 연동·가입은 됐는데 다시 로그인이 안 됐을 때 */
     relogin: '연동은 됐지만 로그인에는 실패했어요.\nID와 PW로 다시 로그인해 주세요.',
     signUpRelogin: '가입은 됐지만 로그인에는 실패했어요.\n다시 로그인 화면에서 시도해 주세요.',
-    /** 가입은 끝났는데 다른 ID나 PW로 다시 눌렀을 때 */
-    signUpAlready: '이미 가입이 끝났어요.\n처음에 적은 ID와 PW로 로그인해 주세요.',
+    /** 가입은 끝났는데 다른 ID나 PW로 다시 눌렀을 때 — 아래에 [로그인하기] */
+    signUpAlready: '이미 가입된 계정이 있습니다.',
     loginFailed: 'ID 또는 PW가 맞지 않아요.',
     /** ID·PW와 상관없는 서버 문제 */
     loginUnavailable: '지금은 로그인하지 못했어요. 잠시 뒤 다시 시도해 주세요.',

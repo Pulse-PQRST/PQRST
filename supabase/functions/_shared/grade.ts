@@ -131,7 +131,9 @@ const needsHan = (model: string | null | undefined, lang?: string) => lang === "
 function wrongScript(right: string | null, answer: string, lang: string): string | null {
   if (needsHan(right, lang)) return hasHan(answer) ? null : "한자로 입력해 주세요.";
   if (lang !== "ja" || !right || !JA_SCRIPT.test(right) || JA_SCRIPT.test(answer)) return null;
-  return /\p{Script=Latin}/u.test(answer) && answer !== answer.toUpperCase() ? "가나나 한자로 입력해 주세요." : null;
+  return /\p{Script=Latin}/u.test(answer) && answer !== answer.toUpperCase()
+    ? "히라가나나 한자로 입력해 주세요."
+    : null;
 }
 const JA_SCRIPT = /[\p{Script=Han}\p{Script=Hiragana}\p{Script=Katakana}]/u;
 
@@ -248,7 +250,7 @@ async function judgeCloze(ctx: GradeContext, answer: string, claude: CallClaude 
     const ok = gradeP.isCorrect("cloze", j);
     // 뜻이 같은 다른 말로 맞힌 답. 정답이지만 연습하는 표현을 떠올린 것은 아니라서 조금 일찍 다시 낸다 (작문의 힌트와 같다)
     const other = ok && j.same_expression === false;
-    const feedback = other ? `맞는 답이에요. 연습하는 표현: ${modelAnswer(item)}` : ok ? "" : String(j?.feedback ?? "");
+    const feedback = other ? `원래 표현: ${modelAnswer(item)}` : ok ? "" : String(j?.feedback ?? "");
     // 틀렸다면서 정답으로 그 답을 다시 적었으면 설명도 거꾸로다 ('me가 맞아요'). 설명은 빼고 정답만 보인다
     const confused = !ok && looseKey(String(j?.correct_answer ?? "")) === looseKey(asked);
     return {

@@ -6,8 +6,7 @@ export const library = {
   closeSortMenu: '정렬 메뉴 닫기',
   noMatch: '검색된 표현이 없어요',
   /** 고른 태그에는 없지만 다른 표현에서는 찾았을 때 */
-  noMatchInTag: (tag: string) => `'${tag}' 태그에는 없어요`,
-  foundOutsideTag: (n: number) => `태그를 끄면 ${n}개가 보여요`,
+  noMatchInTag: (tag: string, all: number) => `'${tag}' 태그에는 없어요. (전체: ${all}개)`,
   emptyTitle: '저장한 표현이 없어요',
   emptyCaption: '다른 앱에서 공유하거나 기본 덱을 추가하면\u2028여기에 모여요.',
 
