@@ -250,14 +250,23 @@ Deno.test("dropNeighbors: cuts text that repeats what is next to the blank, whol
   assertEquals(dropNeighbors("We had to ___ the meeting.", "to put off the meeting"), [
     "put off the meeting",
     "to put off",
+    "put off",
   ]);
+  // 문장을 통째로 쓴 답
+  assertEquals(
+    dropNeighbors("We had to ___ the meeting until next week.", "We had to put off the meeting until next week.").at(
+      -1,
+    ),
+    "put off",
+  );
+  assertEquals(dropNeighbors("昨日、友達とすしを___。", "昨日、友達とすしを食べた。").at(-1), "食べた。");
   assertEquals(dropNeighbors("We had to ___ the meeting.", "put off"), []);
   assertEquals(dropNeighbors("I ___ on it.", "carry on"), ["carry"]);
   assertEquals(dropNeighbors("I ___ on it.", "salon"), []);
   assertEquals(dropNeighbors("no blank", "no"), []);
   // 줄여 쓴 관사도 낱말로 친다
   assertEquals(dropNeighbors("pendant l'___, il pleut", "l’entretien"), ["entretien"]);
-  assertEquals(dropNeighbors("Il n’___ rien.", "n'oublie rien"), ["n'oublie", "oublie rien"]);
+  assertEquals(dropNeighbors("Il n’___ rien.", "n'oublie rien"), ["n'oublie", "oublie rien", "oublie"]);
   assertEquals(dropNeighbors("C’est l’___.", "eau"), []);
   assertEquals(dropNeighbors("I don't ___ it.", "don't like"), ["like"]);
   assertEquals(dropNeighbors("Je l’___.", "l’"), []);

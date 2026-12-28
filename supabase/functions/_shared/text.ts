@@ -133,6 +133,15 @@ export function looseKey(s: string): string {
     .replace(/[^\p{L}\p{N}]+/gu, "");
 }
 
+/** 정답에 없는 악센트를 더 썼는지 (hablo에 habló). 빠졌거나 모양만 다른 것(è와 é)은 아니다. looseKey가 같은 둘을 비교한다 */
+export function addsAccent(answer: string, right: string): boolean {
+  const marks = (s: string) =>
+    [...s.normalize("NFKC").toLowerCase().replace(/œ/g, "oe").replace(/æ/g, "ae").replace(/[^\p{L}\p{N}]+/gu, "")]
+      .map((ch) => /\p{M}/u.test(ch.normalize("NFD")));
+  const want = marks(right);
+  return marks(answer).some((has, i) => has && !want[i]);
+}
+
 /** 한자가 하나라도 있는지. zh 채점은 한자로 쓴 답만 정답으로 받는다 (병음 답은 오답) */
 export function hasHan(s: string): boolean {
   return /\p{Script=Han}/u.test(s);
@@ -151,8 +160,8 @@ export function mostlyHangul(s: string): boolean {
 }
 
 /**
- * 빈칸 옆 글자까지 쓴 답에서 그 글자를 뗀 것들 (会議を___に + 円滑に → 円滑).
- * 띄어 쓰는 언어는 낱말째로만 뗀다. 줄여 쓴 관사(l’)도 한 낱말로 친다. 앞뒤로 4개까지
+ * 빈칸 옆 글자까지 쓴 답에서 그 글자를 뗀 것들. 적게 뗀 것부터 (会議を___に + 円滑に → 円滑).
+ * 앞뒤를 같이 떼므로 문장을 통째로 쓴 답도 된다. 띄어 쓰는 언어는 낱말째로만 떼고, 줄여 쓴 관사(l’)도 한 낱말로 친다
  */
 export function dropNeighbors(sentence: string, answer: string): string[] {
   const [before, after] = sentence.split("___");
@@ -167,12 +176,13 @@ export function dropNeighbors(sentence: string, answer: string): string[] {
   const [left, right] = [units(before), units(after)];
   const same = (x: typeof a, y: typeof a) =>
     x.length === y.length && x.every((u, i) => looseKey(u.text) === looseKey(y[i].text));
-  const out: string[] = [];
-  for (let n = 1; n <= 4 && n < a.length; n++) {
-    if (same(a.slice(-n), right.slice(0, n))) out.push(text.slice(0, a[a.length - n].at).trim());
-    if (same(a.slice(0, n), left.slice(-n))) out.push(text.slice(a[n].at).trim());
-  }
-  return out;
+  const lengths = [...a.keys()];
+  const heads = lengths.filter((n) => same(a.slice(0, n), left.slice(left.length - n)));
+  const tails = lengths.filter((n) => same(a.slice(a.length - n), right.slice(0, n)));
+  return heads.flatMap((h) => tails.map((t) => ({ h, t })))
+    .filter(({ h, t }) => h + t > 0 && h + t < a.length)
+    .sort((x, y) => x.h + x.t - y.h - y.t || y.t - x.t)
+    .map(({ h, t }) => text.slice(a[h].at, t ? a[a.length - t].at : undefined).trim());
 }
 
 const WORD_CHAR = /[\p{L}\p{N}]/u;

@@ -1,5 +1,6 @@
-// 채점 보조 프롬프트 v4 (effort low) — 규칙 채점으로 못 정한 빈칸, 그리고 작문
+// 채점 보조 프롬프트 v5 (effort low) — 규칙 채점으로 못 정한 빈칸, 그리고 작문
 // 기준을 바꾸면 supabase/scripts/eval-grade.ts로 확인한다
+// v5에서 바뀐 것: 빈칸은 번역에 보이는 시제도 보고, 높이는 대상이 틀리면 오답, 탁점도 철자로 본다. 작문이 오답인데 이유가 없으면 코드에서 채운다
 // v4에서 바뀐 것: 문장을 통째로 저장한 표현은 작문에서 핵심 문형만 써도 '표현을 썼다'고 본다. 문장을 그대로 옮겨 적지 않으면
 //   앱이 보여 주는 모범 답안도 오답이었다. 짧은 표현의 지시는 v3과 같다
 // v3에서 바뀐 것: 맞게 쓴 문장은 고치지 않고 지적도 하지 않는다. "que tu m'aides는 que tu m'aides처럼 써야 해요" 같은 말이 나와서
@@ -8,7 +9,7 @@
 import { straightQuotes } from "../text.ts";
 import { LANG_NAMES } from "./common.ts";
 
-export const PROMPT_VERSION = "grade-v4";
+export const PROMPT_VERSION = "grade-v5";
 
 export interface GradeInput {
   kind: "cloze" | "compose";
@@ -51,11 +52,11 @@ export function buildSystem(i: GradeInput): string {
     return `You grade a ${lang} fill-in-the-blank answer from a Korean learner practicing "${i.expression}" (${i.meaning}).
 Fill in the fields in this order:
 "sentence": copy FILLED letter by letter, with its mistakes.
-"grammatical": is that sentence grammatical? Check the form of the answer against the words you can see: subject, number, time words, prepositions, auxiliaries. An infinitive where a conjugated verb is needed, or a form that does not agree with a visible subject, is false. If the subject or the time is not visible, every form that could fit is true: a headline or fragment such as "___ on coffee" accepts run, runs and ran, and a present or a past verb both fit when nothing shows the time. Politeness level does not matter.
-"same_meaning": translate the sentence into Korean with the answer in it. Does it still say the same as with the target expression${
+"grammatical": is that sentence grammatical? Check the form of the answer against the words you can see: subject, number, time words, prepositions, auxiliaries. An infinitive where a conjugated verb is needed, or a form that does not agree with a visible subject, is false. If neither the sentence nor TRANSLATION shows the subject or the time, every form that could fit is true: a headline or fragment such as "___ on coffee" accepts run, runs and ran. Plain or polite does not matter. Ask whether a native speaker would write it, not whether it matches the target.
+"same_meaning": translate the sentence into Korean with the answer in it. Does it still say the same (what happens, who does it to whom, and when) as with the target expression${
       i.translation ? " (TRANSLATION)" : ""
-    }? Another inflection, another script (kana for kanji) or a different expression that leaves the message unchanged is true ("postpone" and "delay" for "put off"); small differences in nuance or formality do not matter. A word that changes what happens or who does it, is only related or broader, or does not combine naturally with the words around the blank is false.
-"misspelled": true if the answer has a spelling mistake. Missing accent marks, capitalization, spacing, punctuation and writing kana for kanji are not mistakes.
+    }? Another inflection, another script (kana for kanji) or a different expression that leaves the message unchanged is true ("postpone" and "delay" for "put off"); small differences in nuance or formality do not matter. A word that changes what happens, when, or who does it (an honorific or humble verb for the wrong person too), is only related or broader, or does not combine naturally with the words around the blank is false.
+"misspelled": true if the answer has a spelling mistake, a wrong or missing dakuten included. Missing accent marks, capitalization, spacing, punctuation and writing kana for kanji are not mistakes.
 "same_expression": true if the answer is the target expression in any form or script, false if it is a different expression.
 "correct_answer": the target expression in the form that fits the blank.
 "feedback": if the answer is wrong, one short Korean sentence in 해요체 that says why (else empty). Never say it is wrong just because another expression was expected.`;
@@ -126,11 +127,30 @@ const plain = (s: unknown) =>
   straightQuotes(String(s ?? "").normalize("NFC")).toLowerCase().replace(/[.,!?。！？、，…"]/g, "").replace(/\s+/g, " ")
     .trim();
 
+/** 작문이 오답인 까닭. 문장에 고칠 곳이 없으면 AI가 problem을 비워서 칭찬만 보였다 */
+function composeReason(j: Record<string, unknown>, i: Pick<GradeInput, "expression" | "meaning">): string {
+  if (j.uses_expression !== true) {
+    return isSentence(i.expression)
+      ? "저장한 문장의 핵심 표현을 쓰지 않았어요."
+      : `'${i.expression}' 표현을 쓰지 않았어요.`;
+  }
+  if (j.right_meaning !== true) return `여기서는 '${i.meaning}'의 뜻으로 쓰이지 않았어요.`;
+  if (j.understandable !== true) return "무슨 뜻인지 알기 어려운 문장이에요.";
+  return j.same_message === false ? "보여 준 뜻과 다른 내용이에요." : "";
+}
+
 /** 작문 설명. 맞게 썼고 고친 것도 없으면 잘한 점만 — 그래도 '고칠 점'을 지어내는 일이 있어서 뺀다 */
-export function composeFeedback(j: Record<string, unknown> | null, answer: string): string {
+export function composeFeedback(
+  j: Record<string, unknown> | null,
+  answer: string,
+  i: Pick<GradeInput, "expression" | "meaning">,
+): string {
   const text = (v: unknown) => typeof v === "string" ? v.trim() : "";
-  const clean = isCorrect("compose", j) && plain(j?.corrected || answer) === plain(answer);
-  return [text(j?.good), clean ? "" : text(j?.problem)].filter(Boolean).join(" ");
+  if (!j) return "";
+  const ok = isCorrect("compose", j);
+  const clean = ok && plain(j.corrected || answer) === plain(answer);
+  const problem = clean ? "" : text(j.problem) || (ok ? "" : composeReason(j, i));
+  return [text(j.good), problem].filter(Boolean).join(" ");
 }
 
 /** 항목별 답 → 정답 여부 */
