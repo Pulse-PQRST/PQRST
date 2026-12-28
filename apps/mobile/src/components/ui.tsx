@@ -420,6 +420,8 @@ export function Page({
       contentInsetAdjustmentBehavior={inTab ? 'automatic' : undefined}
       contentContainerStyle={[styles.content, !footer && { paddingBottom: scrollBottom }, contentStyle]}
       keyboardShouldPersistTaps="handled"
+      // 탭 화면은 키보드가 탭 막대를 가린다. 저장 목록처럼 화면을 끌면 내린다
+      keyboardDismissMode={inTab ? 'on-drag' : 'none'}
       automaticallyAdjustKeyboardInsets={!fitToKeyboard}
     >
       {children}
