@@ -1,4 +1,4 @@
-// 직접 입력 뜻 만들기 v8 (effort low) — 후보에 없는 표현을 넣으면 뜻 하나를 채운다
+// 직접 입력 뜻 만들기 v9 (effort low) — 후보에 없는 표현을 넣으면 뜻 하나를 채운다
 //   추출 프롬프트의 뜻 모양(cefr·grammar·reading·tip)을 그대로 써서 저장 경로가 같다
 //   v2에서 바뀐 것: 기본 태그도 제안한다
 //   v3에서 바뀐 것: 사용자가 뜻을 적었으면(뜻 추가) 그 뜻으로 나머지를 채운다. 뜻이 없으면 v2와 같다
@@ -9,10 +9,11 @@
 //   팁은 해요체로 쓴다 (추출 v11과 같음)
 //   v8에서 바뀐 것: 관사를 적으면 그 성의 뜻을 준다(le tour 차례, la tour 탑). 문장과 인사말은 줄이지 않고 옮긴다. 이름을 먼저 정하고
 //   뜻·읽기·문법이 그 이름을 설명한다. 이름에서 관사를 떼는 것은 define.ts가 한다
+//   v9에서 바뀐 것: 사투리와 거친 말은 표준어로 바꾸지 않는다 (おもろい의 이름이 おもしろい였다). 추출 v14와 같음
 import { nullable } from "../anthropic.ts";
 import { LANG_NAMES, TAG_RULES, TAG_SCHEMA } from "./common.ts";
 
-export const PROMPT_VERSION = "define-v8";
+export const PROMPT_VERSION = "define-v9";
 
 export interface DefineInput {
   targetLang: string;
@@ -36,6 +37,10 @@ export function buildSystem(i: DefineInput): string {
     : i.targetLang === "zh"
     ? `"reading": Hanyu Pinyin with tone marks, syllables separated by spaces. Always given: ${readingOf}.`
     : `"reading": null.`;
+  // 일본어는 축약형(〜ちゃう)을 사투리로 보고 남길 때가 있어 따로 적는다
+  const casual = i.targetLang === "ja"
+    ? `(ちゃうかった → ちゃう, not 違う); but a contracted or helper-verb ending is only conjugation (言っちゃった → 言う)`
+    : `(cuppa → null, not cup of tea)`;
   return `A ${native}-speaking learner of ${lang} (CEFR ${i.level}) wants to save the ${lang} expression below.
 ${
     i.meaning
@@ -43,7 +48,7 @@ ${
       : `Give the one meaning it has in the sentence (or, if there is no sentence or the expression is not in it, only its single most common meaning), in ${native}, short like a dictionary gloss, with no notes in parentheses. It becomes one flashcard, so never join different meanings ("bat" → "박쥐", not "박쥐, 방망이"). If the learner typed an article, take the meaning the noun has with that gender (es el cura → "신부", la cura → "치료"). Use a comma only between two words that mean the same here ("힘든, 어려운"). The flashcard shows "base_form", so decide it first; the gloss, reading and grammar all describe that word, not the form that was typed. Put the gloss in its own dictionary form too: no tense, negation, plural, comparison, politeness or connective ending from it (giving up → "포기하다", fui → "가다", 楽しかった → "즐겁다", 食べられない → "먹을 수 있다", children → "아이", harder → "어려운"). Only something said as a whole (a sentence, a greeting) is different: its "meaning" is a natural translation of all of it, in the same tense and politeness. The other fields are for that one meaning.`
   }
 - "expression": EXPRESSION copied, or, if the learner misspelled it, the word they meant in its correct spelling with its accents (recieve → receive, corazon → corazón, brake the ice → break the ice, こんにちわ → こんにちは). Fill in the other fields as if they had typed it correctly, and never mention the mistake in "meaning" or "tip". Slang, abbreviations, deliberate spellings (thicc, gonna), regional spellings (colour) and rare words are not mistakes. If what they typed is itself a word, or stands in the SENTENCE, copy it.
-- "base_form": the form a dictionary lists it under (fui → ir, 忘れました → 忘れる, made up my mind → make up one's mind), with a capital letter only if the dictionary has one (Serendipity → serendipity, Monday stays), or null if that is the same as "expression". A word or set phrase with its own entry is already the base form (interesting, used to, お疲れ様でした), and so is a whole sentence: null. Keep the negative when the meaning needs it (can't stand → null, "참을 수 없다"; つまらない → null), drop it when it only negates (気にしない → 気にする).
+- "base_form": the form a dictionary lists it under (fui → ir, 忘れました → 忘れる, made up my mind → make up one's mind), with a capital letter only if the dictionary has one (Serendipity → serendipity, Monday stays), or null if that is the same as "expression". A dialect, slang or casual word keeps its own dictionary form, never the standard word ${casual}. A word or set phrase with its own entry is already the base form (interesting, used to, お疲れ様でした), and so is a whole sentence: null. Keep the negative when the meaning needs it (can't stand → null, "참을 수 없다"; つまらない → null), drop it when it only negates (気にしない → 気にする).
 - "pos": one of noun, verb, adjective, adverb, phrase, idiom, other. "kind": word, phrase or idiom.
 - ${reading}
 - "cefr": your estimate of its level in this meaning.
