@@ -8,9 +8,11 @@ import { ZoomViewer } from '@/components/ImageTools';
 import { Marked } from '@/components/Marked';
 import { Button, Card, T, useColors } from '@/components/ui';
 import { t } from '@/i18n';
+import type { HighlightTarget } from '@/lib/highlight';
 import { captureSourceLabel } from '@/lib/library';
 import { type Capture, imageUrl } from '@/lib/review';
 import { relativeTime } from '@/lib/dates';
+import { joinTranslations } from '@/lib/text-match';
 import { useReconnected } from '@/lib/use-connection';
 import { useNow } from '@/lib/use-now';
 
@@ -18,7 +20,7 @@ import { useNow } from '@/lib/use-now';
 export const RecropCtx = createContext<((uri: string) => void) | null>(null);
 
 /** 원문 카드 (회색) + 문장 번역 + '출처 · 시간'. highlight는 형광으로 칠할 표현 (없으면 저장했거나 AI가 추천한 것) */
-export function SourceCard({ capture, highlight }: { capture: Capture; highlight?: string[] }) {
+export function SourceCard({ capture, highlight }: { capture: Capture; highlight?: HighlightTarget[] }) {
   const c = useColors();
   const [uri, setUri] = useState<string | null>(null);
   const [zoom, setZoom] = useState(false);
@@ -81,19 +83,19 @@ export function SourceCard({ capture, highlight }: { capture: Capture; highlight
               sentence={capture.raw_text ?? ''}
               expressions={
                 highlight ??
-                capture.candidates.filter((x) => x.state === 'saved' || (x.state === 'pending' && x.recommended)).map((x) => x.expression)
+                capture.candidates.filter((x) => x.state === 'saved' || (x.state === 'pending' && x.recommended)).map((x) => ({ expression: x.expression, within: x.context_sentence }))
               }
             />
           </T>
         )}
         {translations.length > 0 && (
           <T v="sub" style={{ color: c.sub }}>
-            {translations.join(' ')}
+            {joinTranslations(translations)}
           </T>
         )}
       </Card>
-      <View style={{ flexDirection: 'row', alignItems: 'center' }}>
-        <T v="tiny" style={{ flex: 1 }}>
+      <View style={styles.foot}>
+        <T v="tiny" style={{ flexGrow: 1 }}>
           {source} · {relativeTime(capture.created_at, now)}
         </T>
         {uri && openCrop && (
@@ -114,4 +116,6 @@ const IMAGE_MAX_HEIGHT = 240;
 const styles = StyleSheet.create({
   // 세로로 긴 사진은 높이에 맞춰 폭이 줄어든다 → 가운데
   image: { width: '100%', maxHeight: IMAGE_MAX_HEIGHT, alignSelf: 'center', borderRadius: 8 },
+  // 큰 글씨에서 한 줄에 안 들어가면 링크가 다음 줄로 내려간다
+  foot: { flexDirection: 'row', flexWrap: 'wrap', alignItems: 'center', columnGap: 8, rowGap: 4 },
 });

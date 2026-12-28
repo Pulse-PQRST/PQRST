@@ -14,9 +14,10 @@ import { AddRow, Button, Card, Chip, ErrorText, Loading, Page, T, TopBar, useCol
 import { t } from '@/i18n';
 import { type DetailContext, deleteExpression, type ExpressionDetail, fetchExpression, posLabel, savedCount, sourceLabel } from '@/lib/library';
 import { dueLabel, shortDate } from '@/lib/dates';
-import { shownForm, shownReading } from '@/lib/text-match';
+import { dots, keepKatakana, shownForm, shownReading } from '@/lib/text-match';
 import { errorMessage } from '@/lib/errors';
 import { grammarExtras } from '@/lib/grammar';
+import { openScreen } from '@/lib/open-screen';
 import { setExpressionTags, tagLabel } from '@/lib/tags';
 import { useReconnected } from '@/lib/use-connection';
 
@@ -57,7 +58,7 @@ export default function ExpressionScreen() {
       onBack={() => router.back()}
       right={
         data
-          ? { label: t.common.edit, onPress: () => router.push({ pathname: '/expression/[id]/edit', params: { id } }), disabled: deleting }
+          ? { label: t.common.edit, onPress: () => openScreen({ pathname: '/expression/[id]/edit', params: { id } }), disabled: deleting }
           : undefined
       }
     />
@@ -82,8 +83,9 @@ export default function ExpressionScreen() {
   const pos = first ? posLabel(first.pos, first.grammar) : null;
   const extras = first ? grammarExtras(first.grammar) : [];
   // 읽기(ja·zh)는 뜻마다 다를 수 있음 — 같으면 표현 옆에 한 번, 다르면 뜻마다
-  const readings = [...new Set(data.senses.map((s) => s.reading).filter((r): r is string => !!r))];
-  const reading = readings.length === 1 ? shownReading(readings[0], data.base_form ?? data.text) : null;
+  const word = data.base_form ?? data.text;
+  const readings = [...new Set(data.senses.flatMap((s) => (s.reading ? [keepKatakana(s.reading, word)] : [])))];
+  const reading = readings.length === 1 ? shownReading(readings[0], word) : null;
   const dues = data.senses.map((s) => s.due).filter((d): d is string => !!d).sort();
 
   const remove = async () => {
@@ -120,7 +122,7 @@ export default function ExpressionScreen() {
               {data.base_form ?? data.text}
             </BigWord>
             {reading && <T v="sub">{reading}</T>}
-            {(pos || extras.length > 0) && <T v="sub">{[pos, ...extras].filter(Boolean).join(' · ')}</T>}
+            {(pos || extras.length > 0) && <T v="sub">{dots([pos, ...extras])}</T>}
           </View>
           <View style={styles.tags}>
             {data.tags.map((x) => (
@@ -132,13 +134,14 @@ export default function ExpressionScreen() {
             <SenseBlock
               key={s.id}
               n={i + 1}
-              meaning={readings.length > 1 && s.reading ? `${s.meaning} (${s.reading})` : s.meaning}
+              meaning={readings.length > 1 && s.reading ? `${s.meaning} (${keepKatakana(s.reading, word)})` : s.meaning}
               tip={s.tip}
-              expression={data.text}
+              expression={data.base_form ?? data.text}
+              saved={data.text}
               contexts={data.contexts.filter((x) => x.sense_id === s.id)}
             />
           ))}
-          <AddRow label={t.expression.addSenseRow} onPress={() => router.push({ pathname: '/expression/[id]/add-sense', params: { id } })} />
+          <AddRow label={t.expression.addSenseRow} onPress={() => openScreen({ pathname: '/expression/[id]/add-sense', params: { id } })} />
         </Card>
 
         <Card style={styles.stats}>
@@ -172,13 +175,16 @@ function SenseBlock({
   meaning,
   tip,
   expression,
+  saved,
   contexts,
 }: {
   n: number;
   meaning: string;
   tip: string | null;
-  /** 예문에서 형광으로 칠할 표현 */
+  /** 예문에서 형광으로 칠할 표현 (사전형) */
   expression: string;
+  /** 처음 저장한 꼴 */
+  saved: string;
   contexts: DetailContext[];
 }) {
   const c = useColors();
@@ -204,7 +210,7 @@ function SenseBlock({
             >
               <View style={styles.sentenceRow}>
                 <T v="sub" style={{ color: c.text, flexShrink: 1 }} numberOfLines={full ? undefined : 1}>
-                  {x.sentence ? <Marked sentence={x.sentence} expressions={[shownForm(x, expression)]} /> : t.common.noContext}
+                  {x.sentence ? <Marked sentence={x.sentence} expressions={[shownForm(x, expression, saved)]} /> : t.common.noContext}
                 </T>
                 {/* 문장이 길어 '…'로 줄어도 화살표는 남게 따로 둔다 */}
                 {!full && <T v="sub">›</T>}
@@ -240,7 +246,7 @@ function Stat({ value, label }: { value: string; label: string }) {
       <T style={[styles.statValue, { color: c.text }]} numberOfLines={1} adjustsFontSizeToFit maxFontSizeMultiplier={1.5}>
         {value}
       </T>
-      <T v="tiny" style={{ color: c.sub }}>
+      <T v="tiny" style={{ color: c.sub, textAlign: 'center' }}>
         {label}
       </T>
     </View>

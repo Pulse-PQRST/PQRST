@@ -33,13 +33,15 @@ import { fetchRecent, type LibraryExpression, meaningsLine, RECENT_LIMIT } from 
 import { applyChange, useLibraryChanges } from '@/lib/library-changes';
 import { dueLabel, localDate } from '@/lib/dates';
 import { useLevelNotice } from '@/lib/level-notice';
+import { onNewDay } from '@/lib/new-day';
 import { resyncNotifications } from '@/lib/notifications';
+import { openScreen } from '@/lib/open-screen';
 import { useProfile } from '@/lib/profile';
 import { languageOf, learningLangs } from '@/lib/languages';
 import { fetchTodayStatus, subscribeGraded, type TodayStatus } from '@/lib/quiz';
 import { ask } from '@/lib/ask';
 import { inboxState } from '@/lib/review';
-import { currentStreak } from '@/lib/streak';
+import { currentStreak, studiedOn } from '@/lib/streak';
 import { useReconnected } from '@/lib/use-connection';
 
 export default function Home() {
@@ -107,9 +109,11 @@ export default function Home() {
       const sub = AppState.addEventListener('change', (s) => s === 'active' && load());
       // 퀴즈에서 나온 뒤 끝난 작문 채점
       const graded = subscribeGraded(load);
+      const newDay = onNewDay(load);
       return () => {
         sub.remove();
         graded();
+        newDay();
       };
     }, [loadOnFocus, load]),
   );
@@ -118,7 +122,7 @@ export default function Home() {
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
-  const studiedToday = profile.last_study_date === localDate();
+  const studiedToday = studiedOn(profile.last_study_date, localDate());
   const streak = currentStreak(profile.streak_days, profile.last_study_date, localDate());
   const card = quizCard(quiz, failed, recent && recent.length);
   // 고를 표현이 남은 지금 언어 캡처 (분석 실패·자동 저장 확인은 빼고 '고르기'만) — 오늘 퀴즈도 지금 언어만이라
@@ -126,13 +130,13 @@ export default function Home() {
 
   const startQuiz = async () => {
     if (profile.review_reminder && toPick > 0) {
-      const review = await ask(t.home.reviewFirst.title(toPick), t.home.reviewFirst.body, t.home.reviewFirst.go, {
+      const review = await ask(t.home.reviewFirst.title(toPick, lang?.label ?? ''), t.home.reviewFirst.body, t.home.reviewFirst.go, {
         cancel: t.home.reviewFirst.skip,
       });
       if (review === null) return; // 뒤로 버튼은 창만 닫는다
-      if (review) return router.push('/review');
+      if (review) return openScreen({ pathname: '/review', params: { lang: profile.target_lang } });
     }
-    router.push('/quiz');
+    openScreen('/quiz');
   };
 
   return (
@@ -203,7 +207,7 @@ export default function Home() {
                 sub={meaningsLine(e.senses)}
                 meta={dueLabel(e.nextDue)}
                 divider={i < recent.length - 1}
-                onPress={() => router.push({ pathname: '/expression/[id]', params: { id: e.id } })}
+                onPress={() => openScreen({ pathname: '/expression/[id]', params: { id: e.id } })}
               />
             ))}
             {/* 꽉 차면 더 있을 수 있음 → 저장 목록 탭으로 */}

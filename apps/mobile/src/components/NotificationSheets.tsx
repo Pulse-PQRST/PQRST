@@ -43,18 +43,19 @@ export function QuietSheet({
   const c = useColors();
   return (
     <Sheet visible={visible} onClose={onClose} title={t.settings.notifications.quiet}>
+      {/* 시간 버튼이 커서, 가장 큰 글씨에서 라벨이 버튼에 붙지 않게 조금만 키운다 */}
       <View style={{ gap: 4 }}>
-        <View style={{ flexDirection: 'row', alignItems: 'center', minHeight: 52 }}>
-          <T v="item" style={{ flex: 1 }}>
+        <View style={{ flexDirection: 'row', alignItems: 'center', minHeight: 52, paddingVertical: 6 }}>
+          <T v="item" maxFontSizeMultiplier={2.5} style={{ flex: 1 }}>
             {t.settings.notifications.quietStart}
           </T>
-          <TimePicker value={quiet[0]} onChange={(v) => onChange('start', v)} />
+          <TimePicker label={t.settings.notifications.quietStart} value={quiet[0]} onChange={(v) => onChange('start', v)} />
         </View>
-        <View style={{ flexDirection: 'row', alignItems: 'center', minHeight: 52, borderTopWidth: 0.5, borderTopColor: c.line }}>
-          <T v="item" style={{ flex: 1 }}>
+        <View style={{ flexDirection: 'row', alignItems: 'center', minHeight: 52, paddingVertical: 6, borderTopWidth: 0.5, borderTopColor: c.line }}>
+          <T v="item" maxFontSizeMultiplier={2.5} style={{ flex: 1 }}>
             {t.settings.notifications.quietEnd}
           </T>
-          <TimePicker value={quiet[1]} onChange={(v) => onChange('end', v)} />
+          <TimePicker label={t.settings.notifications.quietEnd} value={quiet[1]} onChange={(v) => onChange('end', v)} />
         </View>
       </View>
       <T v="caption">{t.settings.notifications.quietHint}</T>

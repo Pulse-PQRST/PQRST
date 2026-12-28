@@ -16,7 +16,6 @@ import {
   ScrollView,
   type ScrollViewInstance,
   StyleSheet,
-  Text,
   TextInput,
   type TextInputInstance,
   type TextInputProps,
@@ -35,6 +34,7 @@ import { useOffline } from '@/lib/use-connection';
 import { useSettled } from '@/lib/use-settled';
 
 import { type Colors, DARK, inSheet, LIGHT } from './palette';
+import { Text } from './Text';
 
 export type { Colors };
 
@@ -280,7 +280,7 @@ function BarText({ action }: { action: BarAction }) {
  * KeyboardAvoidingView는 그려진 뒤에 온 '키보드 열림' 신호만 안다. 키보드가 열린 채 화면이 바뀌면(퀴즈 '건너뛰기')
  * 신호가 다시 오지 않아 버튼이 가려진다 → 처음부터 열려 있었으면 다음 신호가 올 때까지 그만큼 직접 비운다
  */
-function KeyboardPadding({ children }: { children: ReactNode }) {
+function KeyboardPadding({ enabled, children }: { enabled: boolean; children: ReactNode }) {
   const [opened] = useState(() => (Keyboard.isVisible() ? Keyboard.metrics() : undefined));
   const [waiting, setWaiting] = useState(!!opened);
   const [covered, setCovered] = useState(0);
@@ -299,13 +299,14 @@ function KeyboardPadding({ children }: { children: ReactNode }) {
     <KeyboardAvoidingView
       style={{ flex: 1 }}
       behavior="padding"
+      enabled={enabled}
       onLayout={(e) => {
         const { y, height } = e.nativeEvent.layout;
         if (waiting && opened) setCovered(Math.max(y + height - opened.screenY, 0));
       }}
     >
       {children}
-      {waiting && covered > 0 && <View style={{ height: covered }} />}
+      {enabled && waiting && covered > 0 && <View style={{ height: covered }} />}
     </KeyboardAvoidingView>
   );
 }
@@ -320,6 +321,7 @@ export function Page({
   contentStyle,
   overlay,
   locked = false,
+  showEnd = false,
 }: {
   top?: ReactNode;
   children: ReactNode;
@@ -330,6 +332,8 @@ export function Page({
   overlay?: ReactNode;
   /** 저장하는 동안 본문을 바꾸지 못하게. 이미 보낸 것과 화면이 달라진다 */
   locked?: boolean;
+  /** 본문 끝에 결과가 나왔을 때 그 끝까지 내린다. 손으로 움직이면 그만둔다 */
+  showEnd?: boolean;
 }) {
   const c = useColors();
   const insets = useSafeAreaInsets();
@@ -337,11 +341,12 @@ export function Page({
     if (locked) Keyboard.dismiss();
   }, [locked]);
   const bottom = inTab ? 16 : Math.max(insets.bottom, 8) + 8;
+  const homeBar = useBottomInset();
   const [footerHeight, setFooterHeight] = useState(0);
   // 토스트가 탭 막대·하단 버튼 위에 뜨게
   useToastInset(
     inTab
-      ? { base: insets.bottom + TAB_BAR_HEIGHT, overKeyboard: 0 }
+      ? { base: homeBar + TAB_BAR_HEIGHT, overKeyboard: 0 }
       : footer
         ? { base: footerHeight, overKeyboard: Math.max(footerHeight - bottom, 0) }
         : { base: 0, overKeyboard: 0 },
@@ -354,6 +359,8 @@ export function Page({
   const scrollRef = useRef<ScrollViewInstance>(null);
   const scrollY = useRef(0);
   const viewHeight = useRef(0);
+  const contentHeight = useRef(0);
+  const dragged = useRef(false);
   const fitToKeyboard = !!footer && Platform.OS === 'ios';
   const keepInputVisible = useCallback(() => {
     const content = scrollRef.current?.getInnerViewRef();
@@ -369,20 +376,28 @@ export function Page({
     const sub = Keyboard.addListener('keyboardDidShow', () => requestAnimationFrame(keepInputVisible));
     return () => sub.remove();
   }, [fitToKeyboard, keepInputVisible]);
+  // 결과가 붙거나 키보드가 내려가 높이가 바뀔 때마다 다시 맞춘다
+  const settle = () => {
+    if (!showEnd) {
+      if (fitToKeyboard) keepInputVisible();
+    } else if (!dragged.current && contentHeight.current > viewHeight.current) {
+      scrollRef.current?.scrollTo({ y: contentHeight.current - viewHeight.current });
+    }
+  };
   const body = scroll ? (
     <ScrollView
       ref={scrollRef}
       style={{ flex: 1 }}
-      onLayout={
-        fitToKeyboard
-          ? (e) => {
-              viewHeight.current = e.nativeEvent.layout.height;
-              keepInputVisible();
-            }
-          : undefined
-      }
+      onLayout={(e) => {
+        viewHeight.current = e.nativeEvent.layout.height;
+        settle();
+      }}
       // 여러 줄 입력칸은 쓰는 만큼 커진다. 커서가 있는 끝줄이 버튼 뒤로 숨지 않게
-      onContentSizeChange={fitToKeyboard ? () => requestAnimationFrame(keepInputVisible) : undefined}
+      onContentSizeChange={(_w, h) => {
+        contentHeight.current = h;
+        requestAnimationFrame(settle);
+      }}
+      onScrollBeginDrag={() => (dragged.current = showEnd)}
       onScroll={fitToKeyboard ? (e) => (scrollY.current = e.nativeEvent.contentOffset.y) : undefined}
       scrollEventThrottle={16}
       contentInsetAdjustmentBehavior={inTab ? 'automatic' : undefined}
@@ -417,11 +432,8 @@ export function Page({
   return (
     <View style={{ flex: 1, backgroundColor: c.bg }}>
       {top}
-      {avoidKeyboard ? (
-        <KeyboardPadding>{inner}</KeyboardPadding>
-      ) : (
-        inner
-      )}
+      {/* 쓰지 않을 때도 감싼다. 아래 버튼이 생길 때 감싸기 시작하면 본문을 새로 그려 스크롤이 맨 위로 간다 */}
+      <KeyboardPadding enabled={avoidKeyboard}>{inner}</KeyboardPadding>
       {overlay}
     </View>
   );
@@ -595,6 +607,8 @@ export function ListItem({
   selected?: boolean;
 }) {
   const c = useColors();
+  // 글씨를 키우면 한 줄에 몇 글자 안 들어가 난이도 설명이나 긴 표현이 '…'로 잘린다
+  const large = useWindowDimensions().fontScale > 1.3;
   return (
     <Pressable
       onPress={onPress}
@@ -609,11 +623,11 @@ export function ListItem({
       ]}
     >
       <View style={{ flex: 1, gap: 4 }}>
-        <T v="item" numberOfLines={1}>
+        <T v="item" numberOfLines={large ? 3 : 1}>
           {title}
         </T>
         {sub ? (
-          <T v="caption" numberOfLines={2}>
+          <T v="caption" numberOfLines={large ? 4 : 2}>
             {sub}
           </T>
         ) : null}
@@ -700,8 +714,9 @@ export function Chip({
 
 export function SectionLabel({ children, right }: { children: ReactNode; right?: ReactNode }) {
   return (
-    <View style={styles.sectionLabel}>
-      <T v="label" style={{ flex: 1 }}>
+    // 글씨가 커서 한 줄에 안 들어가면 오른쪽 것을 아래로 내린다. 이름이 한 글자씩 세로로 늘어서지 않게
+    <View style={[styles.sectionLabel, { flexWrap: 'wrap' }]}>
+      <T v="label" style={{ flexGrow: 1, maxWidth: '100%' }}>
         {children}
       </T>
       {right}
@@ -726,6 +741,7 @@ export function Input({
   nextRef?: RefObject<TextInputInstance | null>;
 }) {
   const c = useColors();
+  const { fontScale } = useWindowDimensions();
   const editable = props.editable !== false;
   const fieldLabel = useContext(FieldLabelCtx);
   // 시트 안의 autoFocus는 시트가 다 올라온 뒤(Modal onShow)로 미룸 — 올라오는 도중에 키보드가 뜨면 두 애니메이션이 제각각 겹침
@@ -748,7 +764,11 @@ export function Input({
       ]}
     >
       <TextInput
+        // 여러 줄 칸은 열어 둔 채 iOS 글씨 크기를 바꾸면 적힌 글이 옛 크기로 남는다
+        key={props.multiline ? fontScale : undefined}
         ref={ref}
+        // 한 줄 칸에 쓰면 넘치는 글이 '…' 없이 낱말째 사라진다
+        lineBreakStrategyIOS={props.multiline ? 'hangul-word' : undefined}
         // 글자를 적으면 placeholder가 사라져 어떤 칸인지 알 수 없다. 비어 있을 때는 iOS가 placeholder를 읽으므로 두 번 읽지 않게 뺀다
         accessibilityLabel={fieldLabel ?? (props.value ? props.placeholder : undefined)}
         placeholderTextColor={c.hint}
@@ -814,7 +834,7 @@ export function AccordionHeader({
     >
       {leading}
       {/* 줄 수를 막지 않는다. 큰 글씨에서 저장 안내 제목이 '텍스트: 선택 →…'로 잘렸다 */}
-      <T v="item" style={{ flex: 1 }}>
+      <T v="item" style={{ flex: 1, paddingVertical: 8 }}>
         {title}
       </T>
       <View style={styles.iconButton}>
@@ -861,6 +881,7 @@ export function Sheet({
 }) {
   const c = useColors();
   const insets = useSafeAreaInsets();
+  const bottom = useBottomInset();
   const [shown, setShown] = useState(false);
   if (!visible && shown) setShown(false);
   return (
@@ -871,7 +892,7 @@ export function Sheet({
         <Pressable accessible={false} style={[StyleSheet.absoluteFill, { backgroundColor: c.dim }]} onPress={onClose} />
         {/* 위쪽 빈 자리 — 내용이 길어도 상태 막대 아래에서 멈추고, 넘치는 만큼은 시트 안에서 스크롤 */}
         <View style={{ flexGrow: 1, minHeight: insets.top + 12 }} pointerEvents="none" />
-        <View style={[styles.sheet, { backgroundColor: c.sheet, paddingBottom: Math.max(insets.bottom, 12) + 8 }]}>
+        <View style={[styles.sheet, { backgroundColor: c.sheet, paddingBottom: Math.max(bottom, 12) + 8 }]}>
           {/* 시트 아래를 같은 색으로 채움 — iOS 키보드 위 모서리가 둥글어서 그 틈으로 뒤 화면이 비침. 키보드가 없을 땐 화면 밖 */}
           <View pointerEvents="none" style={[styles.sheetUnder, { backgroundColor: c.sheet }]} />
           {/* 손잡이(grabber) 없음 — 끌어서 닫히지 않으므로. 닫기는 X 또는 바깥 탭 */}
@@ -912,8 +933,9 @@ export function Dialog({ visible, onClose, children }: { visible: boolean; onClo
 export function DialogBox({ children }: { children: ReactNode }) {
   const c = useColors();
   const insets = useSafeAreaInsets();
+  const bottom = useBottomInset();
   return (
-    <View style={[styles.dialogDim, { backgroundColor: c.dim, paddingTop: insets.top + 20, paddingBottom: insets.bottom + 20 }]}>
+    <View style={[styles.dialogDim, { backgroundColor: c.dim, paddingTop: insets.top + 20, paddingBottom: bottom + 20 }]}>
       <View style={[styles.dialog, { backgroundColor: c.sheet }]}>
         <ScrollView style={{ flexGrow: 0 }} contentContainerStyle={styles.dialogBody} bounces={false} keyboardShouldPersistTaps="handled">
           <SheetCtx.Provider value>{children}</SheetCtx.Provider>
@@ -952,6 +974,12 @@ interface ToastApi {
   hide: (id: number) => void;
 }
 const ToastCtx = createContext<ToastApi>({ show: () => 0, hide: () => {} });
+/** 홈 인디케이터 높이. 탭 화면 안의 useSafeAreaInsets().bottom은 탭 막대까지 더한 값(83)이라, 탭 막대를 덮는 시트와 팝업은 이것을 쓴다 */
+const BottomInsetCtx = createContext<number | null>(null);
+const useBottomInset = () => {
+  const { bottom } = useSafeAreaInsets();
+  return useContext(BottomInsetCtx) ?? bottom;
+};
 const ToastInsetCtx = createContext<(owner: number, inset: ToastInset | null) => void>(() => {});
 
 export const TOAST_MS = 2200;
@@ -985,10 +1013,11 @@ export function ToastProvider({ children }: { children: ReactNode }) {
     };
   }, []);
   const value = useMemo(() => ({ show, hide }), [show, hide]);
+  const homeBar = useSafeAreaInsets().bottom;
   return (
     <ToastCtx.Provider value={value}>
       <ToastInsetCtx.Provider value={register}>
-        {children}
+        <BottomInsetCtx.Provider value={homeBar}>{children}</BottomInsetCtx.Provider>
         {toast && (
           <ToastView
             key={toast.id}
@@ -1017,7 +1046,7 @@ export function useToast() {
 
 /** Page를 쓰지 않는 탭 화면(저장 목록·설정)에서 토스트가 탭 막대를 덮지 않게 */
 export function useTabToastInset() {
-  useToastInset({ base: useSafeAreaInsets().bottom + TAB_BAR_HEIGHT, overKeyboard: 0 });
+  useToastInset({ base: useBottomInset() + TAB_BAR_HEIGHT, overKeyboard: 0 });
 }
 
 let insetOwnerSeq = 0;

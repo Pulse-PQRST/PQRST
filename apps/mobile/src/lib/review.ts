@@ -2,6 +2,7 @@
 import { t } from '@/i18n';
 
 import { isNetworkError } from './connection';
+import { limitReset } from './dates';
 import type { Grammar } from './grammar';
 import { libraryChanged } from './library-changes';
 import { sweepPhotos } from './purged-photos';
@@ -56,6 +57,14 @@ export interface Capture {
   candidates: Candidate[];
 }
 
+/** 목록 한 줄. 뜻·번역·태그는 글을 열 때 받는다 */
+export type InboxCapture = Omit<Capture, 'candidates'> & {
+  candidates: Pick<
+    Candidate,
+    'id' | 'position' | 'expression' | 'base_form' | 'recommended' | 'is_easy' | 'context_sentence' | 'state'
+  >[];
+};
+
 /** 화면에 보이는 상태 (5-1) */
 export type InboxState =
   | 'analyzing' // 분석 중
@@ -68,7 +77,7 @@ export type InboxState =
 
 const STUCK_MS = 2 * 60 * 1000;
 
-export function inboxState(c: Capture, now = serverNow()): InboxState {
+export function inboxState(c: InboxCapture, now = serverNow()): InboxState {
   if (c.reviewed_at || c.dismissed_at) return 'done';
   if (c.status === 'analyzing')
     return now - new Date(c.analysis_started_at ?? c.created_at).getTime() > STUCK_MS ? 'stuck' : 'analyzing';
@@ -85,32 +94,36 @@ export function needsAttention(s: InboxState): boolean {
   return s === 'pending' || s === 'failed' || s === 'stuck' || s === 'duplicate';
 }
 
+const ROW_COLUMNS =
+  'id, lang, source, raw_text, image_path, source_app, status, error, created_at, analysis_started_at, analyzed_at, reviewed_at, dismissed_at';
+const INBOX_COLUMNS = `${ROW_COLUMNS}, candidates(id, position, expression, base_form, recommended, is_easy, context_sentence, state)`;
 const CAPTURE_COLUMNS =
-  'id, lang, source, raw_text, image_path, source_app, status, error, created_at, analysis_started_at, analyzed_at, reviewed_at, dismissed_at, ' +
+  `${ROW_COLUMNS}, ` +
   'candidates(id, position, expression, base_form, kind, pos, recommended, is_easy, senses, tags, context_sentence, context_translation, context_truncated, state)';
 
 /**
- * 자동 저장된 글은 확인하지 않아도 되어 계속 쌓인다. 한 번에 부르면 할 일(고르기·실패)이 50개 밖으로 밀리므로 따로 부르고, 할 일을 위에 둔다.
+ * 자동 저장된 글은 확인하지 않아도 되어 계속 쌓인다. 한 번에 부르면 할 일(고르기·실패)이 상한 밖으로 밀리므로 따로 부르고, 할 일을 위에 둔다.
+ * 할 일은 홈 숫자와 배지로도 세므로 넉넉히 받는다. 50개에서 자르면 하나를 끝내도 숫자가 50에서 줄지 않는다
  * 이미 저장한 표현이 든 글(duplicate)은 저장된 후보가 있어도 할 일이다 (배지에도 센다)
  * saved는 저장된 후보가 있는 글인지 가르는 데만 쓴다
  */
-export async function fetchInbox(): Promise<Capture[]> {
-  const open = (saved: string) =>
+export async function fetchInbox(): Promise<InboxCapture[]> {
+  const open = (saved: string, limit: number) =>
     supabase
       .from('captures')
-      .select(`${CAPTURE_COLUMNS}, ${saved}`)
+      .select(`${INBOX_COLUMNS}, ${saved}`)
       .eq('saved.state', 'saved')
       .is('reviewed_at', null)
       .is('dismissed_at', null)
       .order('created_at', { ascending: false })
-      .limit(50);
+      .limit(limit);
   const [todo, saved] = await Promise.all([
-    open('saved:candidates(id)').or('status.eq.duplicate,saved.is.null'),
-    open('saved:candidates!inner(id)').neq('status', 'duplicate'),
+    open('saved:candidates(id)', 300).or('status.eq.duplicate,saved.is.null'),
+    open('saved:candidates!inner(id)', 50).neq('status', 'duplicate'),
   ]);
   if (todo.error) throw todo.error;
   if (saved.error) throw saved.error;
-  return [...todo.data, ...saved.data].map((x) => sortCandidates(x as unknown as Capture));
+  return [...todo.data, ...saved.data].map((x) => sortCandidates(x as unknown as InboxCapture));
 }
 
 export async function fetchCapture(id: string): Promise<Capture | null> {
@@ -119,7 +132,7 @@ export async function fetchCapture(id: string): Promise<Capture | null> {
   return data ? sortCandidates(data as unknown as Capture) : null;
 }
 
-function sortCandidates(c: Capture): Capture {
+function sortCandidates<C extends InboxCapture>(c: C): C {
   return { ...c, candidates: [...(c.candidates ?? [])].sort((a, b) => a.position - b.position) };
 }
 
@@ -226,9 +239,10 @@ export async function fetchContexts(expressionId: string) {
   })[];
 }
 
-/** 매칭된 기존 뜻 (7-2 안내용). 표현 id는 지난 문맥을 볼 때 쓴다 */
+/** 매칭된 기존 뜻 (7-2 안내용). 표현 id는 지난 문맥을 볼 때 쓴다. 그 사이 지웠으면 null */
 export async function savedSense(senseId: string): Promise<{ expression_id: string; meaning: string } | null> {
-  const { data } = await supabase.from('senses').select('expression_id, meaning').eq('id', senseId).maybeSingle();
+  const { data, error } = await supabase.from('senses').select('expression_id, meaning').eq('id', senseId).maybeSingle();
+  if (error) throw error;
   return data;
 }
 
@@ -237,8 +251,16 @@ export async function imageUrl(path: string): Promise<string | null> {
   return data?.signedUrl ?? null;
 }
 
-/** 실패 이유 한 줄 — 사용자에게 키·코드 이름은 보여주지 않는다 */
-export function errorText(code: string | null): string {
+/** 다시 분석해도 결과가 같은 실패인지. 지원하지 않는 언어이거나 읽을 수 없는 사진 (사진은 영역을 다시 지정하면 될 수 있다) */
+export const retryUseless = (capture: Pick<Capture, 'error' | 'analyzed_at'>, now: number): boolean =>
+  capture.error === 'unsupported_language' || capture.error === 'unsupported_image_type' || limitedToday(capture, now);
+
+/** 한 사람의 하루 AI 한도를 다 써서 내일까지 분석할 수 없는지. 언제 실패했는지 모르면 막지 않는다 */
+export const limitedToday = ({ error, analyzed_at }: Pick<Capture, 'error' | 'analyzed_at'>, now: number): boolean =>
+  error === 'llm_user_budget_exceeded' && !!analyzed_at && !limitReset(analyzed_at, now);
+
+/** 실패 이유 한 줄 — 사용자에게 키·코드 이름은 보여주지 않는다. now는 화면에서 useNow()로 */
+export function errorText({ error: code, analyzed_at }: Pick<Capture, 'error' | 'analyzed_at'>, now: number): string {
   if (!code) return t.errors.analysis.other;
   if (code === 'no_expressions') return t.errors.analysis.noExpressions;
   if (code === 'unsupported_language') return t.errors.analysis.unsupportedLanguage;
@@ -247,8 +269,9 @@ export function errorText(code: string | null): string {
   if (code === 'llm_missing_api_key' || code === 'llm_http_401' || code === 'llm_http_403')
     return t.errors.analysis.serverConfig;
   if (code === 'llm_consent_required') return t.errors.analysis.consentRequired;
-  // 한 사람의 하루 AI 한도 → 내일 다시 됨
-  if (code === 'llm_user_budget_exceeded') return t.errors.analysis.dailyLimit;
+  // 한 사람의 하루 AI 한도 → 내일 다시 됨. 날이 지난 뒤에도 '내일'이라고 하면 하루를 더 기다린다
+  if (code === 'llm_user_budget_exceeded')
+    return limitReset(analyzed_at, now) ? t.errors.analysis.limitReset : t.errors.analysis.dailyLimit;
   // 시간 초과·네트워크·과부하·하루 예산 상한 → 다시 시도하면 될 수 있음
   if (
     code === 'llm_network' ||

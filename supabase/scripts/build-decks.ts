@@ -116,7 +116,8 @@ function problem(w: Word, c: qi.Cloze): string | null {
   if (/___/.test(c.translation)) return "번역에 빈칸";
   if (c.translation.includes("*")) return "번역의 ** 표시가 잘못됨";
   if (qi.repeatsAtBlank(c)) return "정답이 빈칸 옆에 겹침";
-  if (clashesAtBlank(w.lang, c.sentence, c.answer)) return "앞의 관사가 정답과 안 맞음";
+  const clash = [c.answer, ...c.accepted_answers].find((a) => clashesAtBlank(w.lang, c.sentence, a));
+  if (clash) return `앞말이 정답과 안 맞음 (${clash})`;
   const answer = looseKey(c.answer);
   const rest = looseKey(c.sentence);
   if (answer.length > 2 && rest.includes(answer)) return "정답이 문장에 또 나옴";
@@ -181,7 +182,7 @@ function wordProblems(words: Word[], seen: Map<string, string>): string[] {
     const deck = words.filter((w) => w.level === level);
     const name = `${lang}/${topic} ${level}`;
     const single = deck.filter((w) => w.kind === "word").length;
-    if (deck.length !== 30) out.push(`${name}: ${deck.length}개 (30개여야 함)`);
+    if (deck.length < 30) out.push(`${name}: ${deck.length}개 (30개 이상이어야 함)`);
     if (single < 10) out.push(`${name}: 단어 ${single}개 (10개 이상)`);
     if (deck.length - single < 5) out.push(`${name}: 어구·숙어 ${deck.length - single}개 (5개 이상)`);
     // 주제를 여러 개 고르면 앞쪽만 뽑히니 앞 6개에 품사를 섞는다

@@ -358,7 +358,7 @@
      "Qué ocurre",
      "Qué sucede"
     ],
-    "translation": "텔레비전에 **무슨 일 있어요**? 작동을 안 해요."
+    "translation": "텔레비전이 **왜 이래요**? 작동을 안 해요."
    },
    {
     "sentence": "Oye, ¿___? Estás muy serio.",
@@ -442,10 +442,9 @@
     "sentence": "Los niños no ___ a la profesora.",
     "answer": "escuchan",
     "accepted_answers": [
-     "escuchan",
-     "obedecen"
+     "escuchan"
     ],
-    "translation": "아이들이 선생님 말씀을 안 **들어요**."
+    "translation": "아이들이 선생님 말씀을 귀 기울여 **듣지** 않아요."
    },
    {
     "sentence": "Ayer ___ tu voz en la radio.",
@@ -529,74 +528,64 @@
  },
  {
   "level": "A1",
-  "expression": "en línea",
-  "tags": [],
+  "expression": "música",
+  "tags": [
+   "media"
+  ],
   "sentences": [
    {
-    "sentence": "Compro mi ropa ___.",
-    "answer": "en línea",
+    "sentence": "Me gusta la ___ de esta película.",
+    "answer": "música",
     "accepted_answers": [
-     "en línea",
-     "online",
-     "por internet",
-     "en internet"
+     "música",
+     "banda sonora"
     ],
-    "translation": "저는 옷을 **온라인**으로 사요."
+    "translation": "이 영화의 **음악**이 마음에 들어요."
    },
    {
-    "sentence": "Sin internet no puedo jugar ___.",
-    "answer": "en línea",
+    "sentence": "¿Qué ___ escuchas en casa?",
+    "answer": "música",
     "accepted_answers": [
-     "en línea",
-     "online"
+     "música"
     ],
-    "translation": "인터넷이 없으면 **온라인**으로 게임을 할 수 없어요."
+    "translation": "집에서 어떤 **음악** 들어?"
    },
    {
-    "sentence": "¿Tu clase es ___ o aquí?",
-    "answer": "en línea",
+    "sentence": "La ___ está muy alta.",
+    "answer": "música",
     "accepted_answers": [
-     "en línea",
-     "online",
-     "por internet"
+     "música"
     ],
-    "translation": "네 수업은 **온라인**으로 해, 아니면 여기서 해?"
+    "translation": "**음악** 소리가 너무 커요."
    },
    {
-    "sentence": "Mi hermano lee las noticias ___.",
-    "answer": "en línea",
+    "sentence": "Tengo mucha ___ en mi teléfono.",
+    "answer": "música",
     "accepted_answers": [
-     "en línea",
-     "online",
-     "por internet",
-     "en internet"
+     "música"
     ],
-    "translation": "우리 형은 뉴스를 **온라인**으로 읽어요."
+    "translation": "제 휴대폰에는 **음악**이 많아요."
    },
    {
-    "sentence": "Puedes ver esta película ___.",
-    "answer": "en línea",
+    "sentence": "No estudio con ___.",
+    "answer": "música",
     "accepted_answers": [
-     "en línea",
-     "online",
-     "por internet",
-     "en internet"
+     "música"
     ],
-    "translation": "이 영화는 **온라인**으로 볼 수 있어."
+    "translation": "저는 **음악**을 틀고 공부하지 않아요."
    },
    {
-    "sentence": "Mi internet es malo para trabajar ___.",
-    "answer": "en línea",
+    "sentence": "En la fiesta hay ___ y comida.",
+    "answer": "música",
     "accepted_answers": [
-     "en línea",
-     "online"
+     "música"
     ],
-    "translation": "제 인터넷은 **온라인**으로 일하기에 안 좋아요."
+    "translation": "파티에는 **음악**과 음식이 있어요."
    }
   ],
   "compose": {
-   "prompt": "친구에게 콘서트 표를 어디서 사는지 알려 주는 상황입니다.",
-   "model_answer": "Puedes comprar las entradas en línea."
+   "prompt": "친구에게 팝 음악을 좋아하는지 묻는 상황입니다.",
+   "model_answer": "¿Te gusta la música pop?"
   }
  },
  {
@@ -667,65 +656,70 @@
  },
  {
   "level": "A1",
-  "expression": "noticia",
+  "expression": "televisión",
   "tags": [
-   "news"
+   "media"
   ],
   "sentences": [
    {
-    "sentence": "Tengo una buena ___ para ti.",
-    "answer": "noticia",
+    "sentence": "Veo la ___ por la noche.",
+    "answer": "televisión",
     "accepted_answers": [
-     "noticia"
+     "televisión",
+     "tele"
     ],
-    "translation": "너에게 좋은 **소식**이 있어."
+    "translation": "저는 밤에 **텔레비전**을 봐요."
    },
    {
-    "sentence": "Mi padre ve las ___ en la tele.",
-    "answer": "noticias",
+    "sentence": "¿Qué hay hoy en la ___?",
+    "answer": "televisión",
     "accepted_answers": [
-     "noticias"
+     "televisión",
+     "tele"
     ],
-    "translation": "우리 아버지는 텔레비전으로 **뉴스**를 보세요."
+    "translation": "오늘 **텔레비전**에서 뭐 해요?"
    },
    {
-    "sentence": "¿Leíste la ___ del accidente?",
-    "answer": "noticia",
+    "sentence": "La ___ está en la sala.",
+    "answer": "televisión",
     "accepted_answers": [
-     "noticia",
-     "nota"
+     "televisión",
+     "tele"
     ],
-    "translation": "그 사고 **뉴스** 읽었어?"
+    "translation": "**텔레비전**은 거실에 있어요."
    },
    {
-    "sentence": "Las ___ de hoy son muy malas.",
-    "answer": "noticias",
+    "sentence": "Mis abuelos no tienen ___ en casa.",
+    "answer": "televisión",
     "accepted_answers": [
-     "noticias"
+     "televisión",
+     "tele",
+     "televisor"
     ],
-    "translation": "오늘 **뉴스**는 아주 안 좋아요."
+    "translation": "우리 조부모님 댁에는 **텔레비전**이 없어요."
    },
    {
-    "sentence": "Esta ___ está en todos los periódicos.",
-    "answer": "noticia",
+    "sentence": "Esa actriz sale mucho en la ___.",
+    "answer": "televisión",
     "accepted_answers": [
-     "noticia",
-     "nota"
+     "televisión",
+     "tele"
     ],
-    "translation": "이 **소식**은 모든 신문에 실려 있어요."
+    "translation": "저 배우는 **텔레비전**에 자주 나와요."
    },
    {
-    "sentence": "No quiero oír más ___ de política.",
-    "answer": "noticias",
+    "sentence": "Niños, no más ___ por hoy.",
+    "answer": "televisión",
     "accepted_answers": [
-     "noticias"
+     "televisión",
+     "tele"
     ],
-    "translation": "정치 **뉴스**는 더 듣고 싶지 않아요."
+    "translation": "얘들아, 오늘 **텔레비전**은 그만 보자."
    }
   ],
   "compose": {
-   "prompt": "새 직장을 구했다고 가족에게 알리는 상황입니다.",
-   "model_answer": "Mamá, tengo una gran noticia: ¡ya tengo trabajo!"
+   "prompt": "룸메이트에게 텔레비전을 꺼 달라고 부탁하는 상황입니다.",
+   "model_answer": "Por favor, apaga la televisión, quiero dormir."
   }
  },
  {
@@ -815,7 +809,7 @@
     "translation": "\"저 배우는 누구야?\" \"**모르겠어**.\""
    },
    {
-    "sentence": "___, pregunta a tu hermana.",
+    "sentence": "___, pregúntale a tu hermana.",
     "answer": "No lo sé",
     "accepted_answers": [
      "No lo sé",
@@ -834,14 +828,14 @@
     "translation": "\"콘서트가 언제야?\" \"아직 **모르겠어**.\""
    },
    {
-    "sentence": "¿Dónde está mi teléfono? ¡___!",
+    "sentence": "—¿Dónde está mi teléfono? —¡___!",
     "answer": "No lo sé",
     "accepted_answers": [
      "No lo sé",
      "No sé",
      "Ni idea"
     ],
-    "translation": "내 휴대폰이 어디 있지? **모르겠어**!"
+    "translation": "\"내 휴대폰 어디 있어?\" \"**모르겠어**!\""
    },
    {
     "sentence": "Mi hijo siempre dice \"___\".",
@@ -854,8 +848,8 @@
    }
   ],
   "compose": {
-   "prompt": "친구가 영화 시작 시간을 물었는데 모르는 상황입니다.",
-   "model_answer": "No lo sé, pero empieza por la tarde."
+   "prompt": "친구가 영화 시작 시간을 물었는데 정확히는 모르고 오후일 것 같다고 답하는 상황입니다.",
+   "model_answer": "No lo sé, pero creo que empieza por la tarde."
   }
  },
  {
@@ -1506,7 +1500,7 @@
      "Nunca",
      "Jamás"
     ],
-    "translation": "너는 고기를 **절대 안** 먹어?"
+    "translation": "너는 고기를 **전혀 안** 먹어?"
    },
    {
     "sentence": "Ese actor ___ habla de su familia.",
@@ -1781,12 +1775,12 @@
     "translation": "너는 첫눈에 빠지는 **사랑**을 믿어?"
    },
    {
-    "sentence": "Él escribe cartas de ___ a su novia.",
+    "sentence": "Para mí, el ___ es lo más importante.",
     "answer": "amor",
     "accepted_answers": [
      "amor"
     ],
-    "translation": "그는 여자 친구에게 **사랑**의 편지를 써요."
+    "translation": "저한테는 **사랑**이 가장 중요해요."
    }
   ],
   "compose": {
@@ -2361,63 +2355,63 @@
  },
  {
   "level": "A2",
-  "expression": "personaje",
+  "expression": "programa",
   "tags": [
    "media"
   ],
   "sentences": [
    {
-    "sentence": "¿Qué ___ de la serie te gusta más?",
-    "answer": "personaje",
+    "sentence": "Mi ___ favorito empieza a las nueve.",
+    "answer": "programa",
     "accepted_answers": [
-     "personaje"
+     "programa"
     ],
-    "translation": "그 드라마에서 어떤 **등장인물**이 제일 좋아?"
+    "translation": "제가 가장 좋아하는 **프로그램**은 아홉 시에 시작해요."
    },
    {
-    "sentence": "Mi ___ favorito muere en el primer capítulo.",
-    "answer": "personaje",
+    "sentence": "¿Viste anoche el ___ de cocina?",
+    "answer": "programa",
     "accepted_answers": [
-     "personaje"
+     "programa"
     ],
-    "translation": "제가 가장 좋아하는 **등장인물**은 1화에서 죽어요."
+    "translation": "어젯밤에 요리 **프로그램** 봤어?"
    },
    {
-    "sentence": "Esta historia tiene demasiados ___.",
-    "answer": "personajes",
+    "sentence": "Este ___ de radio tiene muchos oyentes jóvenes.",
+    "answer": "programa",
     "accepted_answers": [
-     "personajes"
+     "programa"
     ],
-    "translation": "이 이야기에는 **등장인물**이 너무 많아요."
+    "translation": "이 라디오 **프로그램**은 젊은 청취자가 많아요."
    },
    {
-    "sentence": "El ___ del abuelo es muy divertido.",
-    "answer": "personaje",
+    "sentence": "Invitaron a mi profesora a un ___ de televisión.",
+    "answer": "programa",
     "accepted_answers": [
-     "personaje"
+     "programa"
     ],
-    "translation": "할아버지로 나오는 **등장인물**이 아주 재미있어요."
+    "translation": "우리 선생님이 텔레비전 **프로그램**에 초대받으셨어요."
    },
    {
-    "sentence": "En el libro, el ___ principal es una niña.",
-    "answer": "personaje",
+    "sentence": "No me gustan los ___ con mucha publicidad.",
+    "answer": "programas",
     "accepted_answers": [
-     "personaje"
+     "programas"
     ],
-    "translation": "책에서는 중심 **등장인물**이 여자아이예요."
+    "translation": "저는 광고가 많은 **프로그램**은 안 좋아해요."
    },
    {
-    "sentence": "La actriz no se parece nada a su ___.",
-    "answer": "personaje",
+    "sentence": "El ___ de esta noche es en vivo.",
+    "answer": "programa",
     "accepted_answers": [
-     "personaje"
+     "programa"
     ],
-    "translation": "그 배우는 자기가 맡은 **등장인물**과 전혀 닮지 않았어요."
+    "translation": "오늘 밤 **프로그램**은 생방송이에요."
    }
   ],
   "compose": {
-   "prompt": "만화 영화에서 가장 마음에 드는 등장인물을 말하는 상황입니다.",
-   "model_answer": "El personaje que más me gusta es el perro."
+   "prompt": "친구에게 재미있는 텔레비전 프로그램을 추천하는 상황입니다.",
+   "model_answer": "Tienes que ver este programa, es muy divertido."
   }
  },
  {
@@ -2616,70 +2610,75 @@
  },
  {
   "level": "A2",
-  "expression": "no me digas",
-  "tags": [
-   "daily"
-  ],
+  "expression": "en línea",
+  "tags": [],
   "sentences": [
    {
-    "sentence": "¡___ que perdiste las entradas!",
-    "answer": "No me digas",
+    "sentence": "Compro mi ropa ___.",
+    "answer": "en línea",
     "accepted_answers": [
-     "No me digas"
+     "en línea",
+     "online",
+     "por internet",
+     "en internet"
     ],
-    "translation": "**설마** 표를 잃어버린 건 **아니지**!"
+    "translation": "저는 옷을 **온라인**으로 사요."
    },
    {
-    "sentence": "—Ganamos el premio. —¡___! ¡Qué alegría!",
-    "answer": "No me digas",
+    "sentence": "Sin internet no puedo jugar ___.",
+    "answer": "en línea",
     "accepted_answers": [
-     "No me digas",
-     "En serio",
-     "De verdad"
+     "en línea",
+     "online"
     ],
-    "translation": "\"우리가 상을 탔어.\" \"**정말이야**? 너무 기쁘다!\""
+    "translation": "인터넷이 없으면 **온라인**으로 게임을 할 수 없어요."
    },
    {
-    "sentence": "___ que todavía no conoces esta canción.",
-    "answer": "No me digas",
+    "sentence": "¿Tu clase es ___ o aquí?",
+    "answer": "en línea",
     "accepted_answers": [
-     "No me digas"
+     "en línea",
+     "online",
+     "por internet"
     ],
-    "translation": "**설마** 아직도 이 노래를 모르는 건 **아니지**?"
+    "translation": "네 수업은 **온라인**으로 해, 아니면 여기서 해?"
    },
    {
-    "sentence": "—Mi vecino sale en la tele. —¡___! ¿En qué programa?",
-    "answer": "No me digas",
+    "sentence": "Mi hermano lee las noticias ___.",
+    "answer": "en línea",
     "accepted_answers": [
-     "No me digas",
-     "En serio",
-     "De verdad"
+     "en línea",
+     "online",
+     "por internet",
+     "en internet"
     ],
-    "translation": "\"우리 이웃이 텔레비전에 나와.\" \"**정말이야**? 무슨 프로그램에?\""
+    "translation": "우리 형은 뉴스를 **온라인**으로 읽어요."
    },
    {
-    "sentence": "¡___ que ese actor es tu hermano!",
-    "answer": "No me digas",
+    "sentence": "Puedes ver esta película ___.",
+    "answer": "en línea",
     "accepted_answers": [
-     "No me digas"
+     "en línea",
+     "online",
+     "por internet",
+     "en internet"
     ],
-    "translation": "**설마** 그 배우가 네 오빠야?"
+    "translation": "이 영화는 **온라인**으로 볼 수 있어."
    },
    {
-    "sentence": "¿Ya no hay concierto? ¡___!",
-    "answer": "No me digas",
+    "sentence": "Mi conexión es mala para trabajar ___.",
+    "answer": "en línea",
     "accepted_answers": [
-     "No me digas",
-     "No puede ser",
-     "En serio",
-     "De verdad"
+     "en línea",
+     "online",
+     "por internet"
     ],
-    "translation": "콘서트가 없어졌다고? **설마**!"
+    "translation": "제 인터넷 연결은 **온라인**으로 일하기에 안 좋아요."
    }
   ],
   "compose": {
-   "prompt": "친구가 비행기에서 유명한 배우를 만났다고 하는 상황입니다.",
-   "model_answer": "¡No me digas! ¿Y hablaste con él?"
+   "prompt": "친구에게 콘서트 표를 어디서 사는지 알려 주는 상황입니다.",
+   "model_answer": "Puedes comprar las entradas en línea."
   }
  },
  {
@@ -2994,67 +2993,65 @@
  },
  {
   "level": "A2",
-  "expression": "contraseña",
-  "tags": [],
+  "expression": "noticia",
+  "tags": [
+   "news"
+  ],
   "sentences": [
    {
-    "sentence": "¿Cuál es la ___ del wifi?",
-    "answer": "contraseña",
+    "sentence": "Tengo una buena ___ para ti.",
+    "answer": "noticia",
     "accepted_answers": [
-     "contraseña",
-     "clave"
+     "noticia"
     ],
-    "translation": "와이파이 **비밀번호**가 뭐예요?"
+    "translation": "너에게 좋은 **소식**이 있어."
    },
    {
-    "sentence": "Olvidé mi ___ y no puedo entrar en mi cuenta.",
-    "answer": "contraseña",
+    "sentence": "Mi padre ve las ___ en la tele.",
+    "answer": "noticias",
     "accepted_answers": [
-     "contraseña",
-     "clave"
+     "noticias"
     ],
-    "translation": "**비밀번호**를 잊어버려서 제 계정에 들어갈 수 없어요."
+    "translation": "우리 아버지는 텔레비전으로 **뉴스**를 보세요."
    },
    {
-    "sentence": "Tu ___ debe tener ocho letras o números.",
-    "answer": "contraseña",
+    "sentence": "¿Leíste la ___ del accidente?",
+    "answer": "noticia",
     "accepted_answers": [
-     "contraseña",
-     "clave"
+     "noticia",
+     "nota"
     ],
-    "translation": "**비밀번호**는 글자나 숫자로 여덟 자리여야 해요."
+    "translation": "그 사고 **뉴스** 읽었어?"
    },
    {
-    "sentence": "Cambia la ___ de tu correo cada tres meses.",
-    "answer": "contraseña",
+    "sentence": "Las ___ de hoy son muy malas.",
+    "answer": "noticias",
     "accepted_answers": [
-     "contraseña",
-     "clave"
+     "noticias"
     ],
-    "translation": "석 달마다 메일 **비밀번호**를 바꿔."
+    "translation": "오늘 **뉴스**는 아주 안 좋아요."
    },
    {
-    "sentence": "No uses tu fecha de cumpleaños como ___.",
-    "answer": "contraseña",
+    "sentence": "Esta ___ está en todos los periódicos.",
+    "answer": "noticia",
     "accepted_answers": [
-     "contraseña",
-     "clave"
+     "noticia",
+     "nota"
     ],
-    "translation": "생일을 **비밀번호**로 쓰지 마."
+    "translation": "이 **소식**은 모든 신문에 실려 있어요."
    },
    {
-    "sentence": "Mi hermano adivinó mi ___ y leyó mis mensajes.",
-    "answer": "contraseña",
+    "sentence": "No quiero oír más ___ de política.",
+    "answer": "noticias",
     "accepted_answers": [
-     "contraseña",
-     "clave"
+     "noticias"
     ],
-    "translation": "오빠가 제 **비밀번호**를 알아맞히고 제 메시지를 읽었어요."
+    "translation": "정치 **뉴스**는 더 듣고 싶지 않아요."
    }
   ],
   "compose": {
-   "prompt": "계정을 같이 쓰던 동생에게 비밀번호를 바꿨다고 말하는 상황입니다.",
-   "model_answer": "Cambié la contraseña porque muchas personas usaban la cuenta."
+   "prompt": "새 직장을 구했다고 가족에게 알리는 상황입니다.",
+   "model_answer": "Mamá, tengo una gran noticia: ¡ya tengo trabajo!"
   }
  },
  {
@@ -3176,7 +3173,7 @@
     "accepted_answers": [
      "pantalla"
     ],
-    "translation": "우리가 **화면**에서 너무 가까이 앉아서 저는 목이 아팠어요."
+    "translation": "우리가 **화면**에 너무 가까이 앉아서 저는 목이 아팠어요."
    }
   ],
   "compose": {
@@ -3452,67 +3449,71 @@
  },
  {
   "level": "A2",
-  "expression": "tener éxito",
-  "tags": [],
+  "expression": "dibujos animados",
+  "tags": [
+   "media"
+  ],
   "sentences": [
    {
-    "sentence": "La película ___ en todo el mundo.",
-    "answer": "tuvo éxito",
+    "sentence": "Mis hijos ven ___ antes de cenar.",
+    "answer": "dibujos animados",
     "accepted_answers": [
-     "tuvo éxito",
-     "triunfó"
+     "dibujos animados",
+     "caricaturas",
+     "dibujos"
     ],
-    "translation": "그 영화는 전 세계에서 **인기를 끌었어요**."
+    "translation": "우리 아이들은 저녁을 먹기 전에 **만화 영화**를 봐요."
    },
    {
-    "sentence": "Para ___, tienes que trabajar mucho.",
-    "answer": "tener éxito",
+    "sentence": "De pequeña, me encantaban los ___.",
+    "answer": "dibujos animados",
     "accepted_answers": [
-     "tener éxito",
-     "triunfar"
+     "dibujos animados",
+     "dibujos"
     ],
-    "translation": "**성공하려면** 일을 많이 해야 해."
+    "translation": "어릴 때 저는 **만화 영화**를 정말 좋아했어요."
    },
    {
-    "sentence": "¿Por qué ___ una serie tan simple?",
-    "answer": "tiene éxito",
+    "sentence": "¿A qué hora empiezan los ___?",
+    "answer": "dibujos animados",
     "accepted_answers": [
-     "tiene éxito",
-     "triunfa"
+     "dibujos animados",
+     "dibujos"
     ],
-    "translation": "그렇게 단순한 드라마가 왜 **인기를 끌어요**?"
+    "translation": "**만화 영화**는 몇 시에 시작해요?"
    },
    {
-    "sentence": "Muchos actores nunca ___ en el cine.",
-    "answer": "tienen éxito",
+    "sentence": "Aprendo español con ___ para niños.",
+    "answer": "dibujos animados",
     "accepted_answers": [
-     "tienen éxito",
-     "triunfan"
+     "dibujos animados",
+     "caricaturas",
+     "dibujos"
     ],
-    "translation": "많은 배우가 영화계에서 끝내 **성공하지 못해요**."
+    "translation": "저는 어린이 **만화 영화**로 스페인어를 배워요."
    },
    {
-    "sentence": "Su segunda canción no ___, pero la tercera sí.",
-    "answer": "tuvo éxito",
+    "sentence": "Los ___ también pueden ser para adultos.",
+    "answer": "dibujos animados",
     "accepted_answers": [
-     "tuvo éxito",
-     "triunfó"
+     "dibujos animados",
+     "dibujos"
     ],
-    "translation": "그의 두 번째 노래는 **인기를 끌지 못했지만** 세 번째는 인기를 끌었어요."
+    "translation": "**만화 영화**는 어른을 위한 것일 수도 있어요."
    },
    {
-    "sentence": "El restaurante ___ porque la comida es buena y barata.",
-    "answer": "tiene éxito",
+    "sentence": "Ese actor pone voz a un personaje de unos ___ muy famosos.",
+    "answer": "dibujos animados",
     "accepted_answers": [
-     "tiene éxito",
-     "triunfa"
+     "dibujos animados",
+     "dibujos"
     ],
-    "translation": "그 식당은 음식이 맛있고 싸서 **인기를 끌어요**."
+    "translation": "그 배우는 아주 유명한 **만화 영화** 등장인물의 목소리를 맡고 있어요."
    }
   ],
   "compose": {
-   "prompt": "가게를 여는 친구를 응원하는 상황입니다.",
-   "model_answer": "Estoy seguro de que tu tienda va a tener éxito."
+   "prompt": "조카가 텔레비전으로 무엇을 보는지 말하는 상황입니다.",
+   "model_answer": "Mi sobrino ve dibujos animados todas las mañanas."
   }
  },
  {
@@ -3705,73 +3706,66 @@
  },
  {
   "level": "A2",
-  "expression": "déjame en paz",
+  "expression": "canal",
   "tags": [
-   "daily"
+   "media"
   ],
   "sentences": [
    {
-    "sentence": "¡___! No quiero hablar contigo.",
-    "answer": "Déjame en paz",
+    "sentence": "¿En qué ___ dan el partido?",
+    "answer": "canal",
     "accepted_answers": [
-     "Déjame en paz",
-     "Déjame tranquilo",
-     "Déjame tranquila"
+     "canal",
+     "cadena"
     ],
-    "translation": "**날 좀 내버려 둬**! 너랑 말하고 싶지 않아."
+    "translation": "그 경기는 어느 **채널**에서 해요?"
    },
    {
-    "sentence": "Estoy cansada; ___, por favor.",
-    "answer": "déjame en paz",
+    "sentence": "Cambia de ___, por favor, esta película es aburrida.",
+    "answer": "canal",
     "accepted_answers": [
-     "déjame en paz",
-     "déjame tranquila"
+     "canal",
+     "cadena"
     ],
-    "translation": "나 피곤해. 제발 **날 좀 내버려 둬**."
+    "translation": "**채널** 좀 돌려 줘. 이 영화 지루해."
    },
    {
-    "sentence": "___ un rato, estoy viendo mi serie.",
-    "answer": "Déjame en paz",
+    "sentence": "Mi prima tiene un ___ de cocina en internet.",
+    "answer": "canal",
     "accepted_answers": [
-     "Déjame en paz",
-     "Déjame tranquilo",
-     "Déjame tranquila"
+     "canal"
     ],
-    "translation": "잠깐만 **날 좀 내버려 둬**, 드라마 보고 있잖아."
+    "translation": "제 사촌은 인터넷에서 요리 **채널**을 운영해요."
    },
    {
-    "sentence": "La chica gritó \"___\" y cerró la puerta.",
-    "answer": "déjame en paz",
+    "sentence": "Este ___ solo pone noticias.",
+    "answer": "canal",
     "accepted_answers": [
-     "déjame en paz",
-     "déjame tranquila"
+     "canal"
     ],
-    "translation": "여자는 \"**날 좀 내버려 둬**!\"라고 소리치고 문을 닫았어요."
+    "translation": "이 **채널**에서는 뉴스만 나와요."
    },
    {
-    "sentence": "Ya te dije que no. ¿Por qué no me escuchas? ___.",
-    "answer": "Déjame en paz",
+    "sentence": "Vi todos los videos de su ___ en una semana.",
+    "answer": "canal",
     "accepted_answers": [
-     "Déjame en paz",
-     "Déjame tranquilo",
-     "Déjame tranquila"
+     "canal"
     ],
-    "translation": "싫다고 벌써 말했잖아. 왜 내 말을 안 들어? **날 좀 내버려 둬**."
+    "translation": "저는 그의 **채널**에 있는 영상을 일주일 만에 다 봤어요."
    },
    {
-    "sentence": "No necesito tu ayuda, así que ___.",
-    "answer": "déjame en paz",
+    "sentence": "En el hotel hay más de cien ___ de televisión.",
+    "answer": "canales",
     "accepted_answers": [
-     "déjame en paz",
-     "déjame tranquilo",
-     "déjame tranquila"
+     "canales",
+     "cadenas"
     ],
-    "translation": "네 도움은 필요 없으니까 **날 좀 내버려 둬**."
+    "translation": "호텔에는 텔레비전 **채널**이 백 개도 넘게 있어요."
    }
   ],
   "compose": {
-   "prompt": "공부하는데 동생이 자꾸 장난을 치는 상황입니다.",
-   "model_answer": "Déjame en paz, mañana tengo un examen."
+   "prompt": "친구에게 음악 채널을 추천하는 상황입니다.",
+   "model_answer": "Hay un canal de música muy bueno, te va a gustar."
   }
  },
  {
@@ -4035,293 +4029,264 @@
  },
  {
   "level": "B1",
-  "expression": "polémico",
-  "tags": [],
-  "sentences": [
-   {
-    "sentence": "¿Por qué es tan ___ esta película?",
-    "answer": "polémica",
-    "accepted_answers": [
-     "polémica",
-     "controvertida",
-     "controversial"
-    ],
-    "translation": "이 영화는 왜 그렇게 **논란이 돼요**?"
-   },
-   {
-    "sentence": "El presidente hizo unas declaraciones muy ___.",
-    "answer": "polémicas",
-    "accepted_answers": [
-     "polémicas",
-     "controvertidas",
-     "controversiales"
-    ],
-    "translation": "대통령이 크게 **논란이 되는** 발언을 했어요."
-   },
-   {
-    "sentence": "Es un tema ___, así que mejor no hablemos de eso en la cena.",
-    "answer": "polémico",
-    "accepted_answers": [
-     "polémico",
-     "controvertido",
-     "controversial"
-    ],
-    "translation": "**논란이 되는** 주제니까 저녁 식사 때는 그 이야기를 하지 말자."
-   },
-   {
-    "sentence": "La decisión más ___ del árbitro llegó en el último minuto.",
-    "answer": "polémica",
-    "accepted_answers": [
-     "polémica",
-     "controvertida",
-     "controversial"
-    ],
-    "translation": "심판의 가장 **논란이 된** 판정은 마지막 순간에 나왔어요."
-   },
-   {
-    "sentence": "Su libro fue tan ___ que lo prohibieron en varios países.",
-    "answer": "polémico",
-    "accepted_answers": [
-     "polémico",
-     "controvertido",
-     "controversial"
-    ],
-    "translation": "그의 책은 너무 **논란이 되어** 여러 나라에서 금지됐어요."
-   },
-   {
-    "sentence": "El programa invita cada semana a un político ___.",
-    "answer": "polémico",
-    "accepted_answers": [
-     "polémico",
-     "controvertido",
-     "controversial"
-    ],
-    "translation": "그 프로그램은 매주 **논란이 되는** 정치인을 한 명씩 초대해요."
-   }
-  ],
-  "compose": {
-   "prompt": "어제 방송에서 출연자가 한 말이 비판받는다고 전하는 상황입니다.",
-   "model_answer": "El invitado dijo algo polémico y todos lo critican."
-  }
- },
- {
-  "level": "B1",
-  "expression": "titular",
-  "tags": [],
-  "sentences": [
-   {
-    "sentence": "Solo leí el ___, no la noticia completa.",
-    "answer": "titular",
-    "accepted_answers": [
-     "titular",
-     "título",
-     "encabezado"
-    ],
-    "translation": "저는 기사 전체가 아니라 **헤드라인**만 읽었어요."
-   },
-   {
-    "sentence": "¿Quién escribe estos ___ tan exagerados?",
-    "answer": "titulares",
-    "accepted_answers": [
-     "titulares",
-     "títulos",
-     "encabezados"
-    ],
-    "translation": "이렇게 과장된 **헤드라인**은 누가 쓰는 거예요?"
-   },
-   {
-    "sentence": "Los ___ de hoy hablan del terremoto.",
-    "answer": "titulares",
-    "accepted_answers": [
-     "titulares",
-     "encabezados"
-    ],
-    "translation": "오늘 신문 **헤드라인**은 지진 이야기예요."
-   },
-   {
-    "sentence": "Un buen ___ resume la noticia en pocas palabras.",
-    "answer": "titular",
-    "accepted_answers": [
-     "titular",
-     "título",
-     "encabezado"
-    ],
-    "translation": "좋은 **헤드라인**은 기사를 몇 마디로 요약해요."
-   },
-   {
-    "sentence": "Cambiaron el ___ del artículo porque tenía un error.",
-    "answer": "titular",
-    "accepted_answers": [
-     "titular",
-     "título",
-     "encabezado"
-    ],
-    "translation": "오류가 있어서 그 기사의 **헤드라인**을 바꿨어요."
-   },
-   {
-    "sentence": "Su divorcio ocupó los ___ de toda la prensa.",
-    "answer": "titulares",
-    "accepted_answers": [
-     "titulares",
-     "encabezados"
-    ],
-    "translation": "그의 이혼은 모든 신문의 **헤드라인**을 차지했어요."
-   }
-  ],
-  "compose": {
-   "prompt": "기사 제목과 내용이 다르다고 불평하는 상황입니다.",
-   "model_answer": "El titular no tiene nada que ver con la noticia."
-  }
- },
- {
-  "level": "B1",
-  "expression": "emitir",
+  "expression": "personaje",
   "tags": [
    "media"
   ],
   "sentences": [
    {
-    "sentence": "El canal va a ___ la final este domingo.",
-    "answer": "emitir",
+    "sentence": "¿Qué ___ de la serie te gusta más?",
+    "answer": "personaje",
     "accepted_answers": [
-     "emitir",
-     "transmitir",
-     "retransmitir",
-     "televisar"
+     "personaje"
     ],
-    "translation": "그 채널은 이번 일요일에 결승전을 **방송할** 거예요."
+    "translation": "그 드라마에서 어떤 **등장인물**이 제일 좋아?"
    },
    {
-    "sentence": "¿Sabes en qué canal se ___ el debate?",
-    "answer": "emite",
+    "sentence": "Mi ___ favorito muere en el primer capítulo.",
+    "answer": "personaje",
     "accepted_answers": [
-     "emite",
-     "transmite",
-     "retransmite"
+     "personaje"
     ],
-    "translation": "그 토론회가 어느 채널에서 **방송되는지** 알아?"
+    "translation": "제가 가장 좋아하는 **등장인물**은 1화에서 죽어요."
    },
    {
-    "sentence": "La entrevista se ___ ayer sin ningún corte.",
-    "answer": "emitió",
+    "sentence": "Esta historia tiene demasiados ___.",
+    "answer": "personajes",
     "accepted_answers": [
-     "emitió",
-     "transmitió"
+     "personajes"
     ],
-    "translation": "그 인터뷰는 어제 편집 없이 **방송됐어요**."
+    "translation": "이 이야기에는 **등장인물**이 너무 많아요."
    },
    {
-    "sentence": "Dejaron de ___ el programa porque casi nadie lo veía.",
-    "answer": "emitir",
+    "sentence": "El ___ del abuelo es muy divertido.",
+    "answer": "personaje",
     "accepted_answers": [
-     "emitir",
-     "transmitir"
+     "personaje"
     ],
-    "translation": "보는 사람이 거의 없어서 그 프로그램 **방송**을 중단했어요."
+    "translation": "할아버지로 나오는 **등장인물**이 아주 재미있어요."
    },
    {
-    "sentence": "Durante la tormenta, la radio ___ avisos cada quince minutos.",
-    "answer": "emitió",
+    "sentence": "En el libro, el ___ principal es una niña.",
+    "answer": "personaje",
     "accepted_answers": [
-     "emitió",
-     "transmitió",
-     "emitía",
-     "transmitía"
+     "personaje"
     ],
-    "translation": "폭풍이 부는 동안 라디오에서는 15분마다 안내를 **방송했어요**."
+    "translation": "책에서 중심**인물**은 여자아이예요."
    },
    {
-    "sentence": "Esta serie se ___ en más de treinta países.",
-    "answer": "emitirá",
+    "sentence": "La actriz no se parece nada a su ___.",
+    "answer": "personaje",
     "accepted_answers": [
-     "emitirá",
-     "transmitirá",
-     "va a emitir",
-     "va a transmitir"
+     "personaje"
     ],
-    "translation": "이 드라마는 30개국이 넘는 나라에서 **방송될** 거예요."
+    "translation": "그 배우는 자기가 맡은 **등장인물**과 전혀 닮지 않았어요."
    }
   ],
   "compose": {
-   "prompt": "어제 텔레비전에서 본 다큐멘터리에 대해 말하는 상황입니다.",
-   "model_answer": "Anoche emitieron un documental muy interesante sobre el océano."
+   "prompt": "만화 영화에서 가장 마음에 드는 등장인물을 말하는 상황입니다.",
+   "model_answer": "El personaje que más me gusta es el perro."
   }
  },
  {
   "level": "B1",
-  "expression": "al parecer",
+  "expression": "tener éxito",
   "tags": [],
   "sentences": [
    {
-    "sentence": "___, la pareja se separó hace meses.",
-    "answer": "Al parecer",
+    "sentence": "La película ___ en todo el mundo.",
+    "answer": "tuvo éxito",
     "accepted_answers": [
-     "Al parecer",
-     "Por lo visto",
-     "Aparentemente",
-     "Según parece"
+     "tuvo éxito",
+     "triunfó"
     ],
-    "translation": "**듣자 하니** 그 커플은 몇 달 전에 헤어졌대요."
+    "translation": "그 영화는 전 세계에서 **인기를 끌었어요**."
    },
    {
-    "sentence": "El cantante, ___, no va a venir.",
-    "answer": "al parecer",
+    "sentence": "Para ___, tienes que trabajar mucho.",
+    "answer": "tener éxito",
     "accepted_answers": [
-     "al parecer",
-     "por lo visto",
-     "aparentemente",
-     "según parece"
+     "tener éxito",
+     "triunfar"
     ],
-    "translation": "**듣자 하니** 그 가수는 안 올 모양이에요."
+    "translation": "**성공하려면** 일을 많이 해야 해."
    },
    {
-    "sentence": "—¿Dónde está Leo? —___, está enfermo.",
-    "answer": "Al parecer",
+    "sentence": "¿Por qué ___ una serie tan simple?",
+    "answer": "tiene éxito",
     "accepted_answers": [
-     "Al parecer",
-     "Por lo visto",
-     "Aparentemente",
-     "Según parece"
+     "tiene éxito",
+     "triunfa"
     ],
-    "translation": "\"레오는 어디 있어?\" \"**듣자 하니** 아픈가 봐.\""
+    "translation": "그렇게 단순한 드라마가 왜 **인기를 끌어요**?"
    },
    {
-    "sentence": "Nadie abre la puerta; ___, ya se fueron.",
-    "answer": "al parecer",
+    "sentence": "Muchos actores nunca ___ en el cine.",
+    "answer": "tienen éxito",
     "accepted_answers": [
-     "al parecer",
-     "por lo visto",
-     "aparentemente",
-     "según parece"
+     "tienen éxito",
+     "triunfan"
     ],
-    "translation": "아무도 문을 안 열어요. 벌써 떠난 **모양이에요**."
+    "translation": "많은 배우가 영화계에서 끝내 **성공하지 못해요**."
    },
    {
-    "sentence": "¿Supiste lo de Marta? ___, dejó la universidad para ser actriz.",
-    "answer": "Al parecer",
+    "sentence": "Su segunda canción no ___, pero la tercera sí.",
+    "answer": "tuvo éxito",
     "accepted_answers": [
-     "Al parecer",
-     "Por lo visto",
-     "Aparentemente",
-     "Según parece"
+     "tuvo éxito",
+     "triunfó"
     ],
-    "translation": "마르타 소식 들었어? **듣자 하니** 배우가 되려고 대학을 그만뒀대."
+    "translation": "그의 두 번째 노래는 **인기를 끌지 못했지만** 세 번째는 인기를 끌었어요."
    },
    {
-    "sentence": "La película costó muchísimo y, ___, nadie la vio.",
-    "answer": "al parecer",
+    "sentence": "El restaurante ___ porque la comida es buena y barata.",
+    "answer": "tiene éxito",
     "accepted_answers": [
-     "al parecer",
-     "por lo visto",
-     "aparentemente",
-     "según parece"
+     "tiene éxito",
+     "triunfa"
     ],
-    "translation": "그 영화는 돈이 엄청나게 들었는데 **듣자 하니** 아무도 안 봤대요."
+    "translation": "그 식당은 음식이 맛있고 싸서 **인기를 끌어요**."
    }
   ],
   "compose": {
-   "prompt": "좋아하는 드라마의 새 시즌 소식을 친구에게 전하는 상황입니다.",
-   "model_answer": "Al parecer, van a hacer una segunda temporada."
+   "prompt": "가게를 여는 친구를 응원하는 상황입니다.",
+   "model_answer": "Estoy seguro de que tu tienda va a tener éxito."
+  }
+ },
+ {
+  "level": "B1",
+  "expression": "presentador",
+  "tags": [
+   "media"
+  ],
+  "sentences": [
+   {
+    "sentence": "El ___ del concurso siempre cuenta chistes.",
+    "answer": "presentador",
+    "accepted_answers": [
+     "presentador",
+     "conductor"
+    ],
+    "translation": "그 퀴즈 쇼의 **진행자**는 늘 농담을 해요."
+   },
+   {
+    "sentence": "¿Quién va a ser la ___ de la gala este año?",
+    "answer": "presentadora",
+    "accepted_answers": [
+     "presentadora",
+     "conductora"
+    ],
+    "translation": "올해 시상식 **진행자**는 누구예요?"
+   },
+   {
+    "sentence": "La ___ de las noticias se equivocó de nombre en directo.",
+    "answer": "presentadora",
+    "accepted_answers": [
+     "presentadora",
+     "conductora"
+    ],
+    "translation": "뉴스 **진행자**가 생방송에서 이름을 잘못 말했어요."
+   },
+   {
+    "sentence": "Mi hermano trabaja como ___ en una radio local.",
+    "answer": "presentador",
+    "accepted_answers": [
+     "presentador",
+     "locutor",
+     "conductor"
+    ],
+    "translation": "제 남동생은 지역 라디오에서 **진행자**로 일해요."
+   },
+   {
+    "sentence": "Los ___ saludaron al público y empezó el programa.",
+    "answer": "presentadores",
+    "accepted_answers": [
+     "presentadores",
+     "conductores"
+    ],
+    "translation": "**진행자**들이 관객에게 인사하고 프로그램이 시작됐어요."
+   },
+   {
+    "sentence": "Quiero que la ___ le haga preguntas más difíciles al ministro.",
+    "answer": "presentadora",
+    "accepted_answers": [
+     "presentadora",
+     "conductora"
+    ],
+    "translation": "저는 **진행자**가 장관에게 더 어려운 질문을 했으면 좋겠어요."
+   }
+  ],
+  "compose": {
+   "prompt": "좋아하는 프로그램이 왜 인기 있는지 말하는 상황입니다.",
+   "model_answer": "El programa tiene éxito gracias a su presentador, que es muy simpático."
+  }
+ },
+ {
+  "level": "B1",
+  "expression": "no me digas",
+  "tags": [
+   "daily"
+  ],
+  "sentences": [
+   {
+    "sentence": "¡___ que perdiste las entradas!",
+    "answer": "No me digas",
+    "accepted_answers": [
+     "No me digas"
+    ],
+    "translation": "**설마** 표를 잃어버린 건 **아니지**!"
+   },
+   {
+    "sentence": "—Ganamos el premio. —¡___! ¡Qué alegría!",
+    "answer": "No me digas",
+    "accepted_answers": [
+     "No me digas",
+     "En serio",
+     "De verdad"
+    ],
+    "translation": "\"우리가 상을 탔어.\" \"**정말이야**? 너무 기쁘다!\""
+   },
+   {
+    "sentence": "___ que todavía no conoces esta canción.",
+    "answer": "No me digas",
+    "accepted_answers": [
+     "No me digas"
+    ],
+    "translation": "**설마** 아직도 이 노래를 모르는 건 **아니지**?"
+   },
+   {
+    "sentence": "—Mi vecino sale en la tele. —¡___! ¿En qué programa?",
+    "answer": "No me digas",
+    "accepted_answers": [
+     "No me digas",
+     "En serio",
+     "De verdad"
+    ],
+    "translation": "\"우리 이웃이 텔레비전에 나와.\" \"**정말이야**? 무슨 프로그램에?\""
+   },
+   {
+    "sentence": "¡___ que ese actor es tu hermano!",
+    "answer": "No me digas",
+    "accepted_answers": [
+     "No me digas"
+    ],
+    "translation": "**설마** 그 배우가 네 오빠야?"
+   },
+   {
+    "sentence": "¿Ya no hay concierto? ¡___!",
+    "answer": "No me digas",
+    "accepted_answers": [
+     "No me digas",
+     "No puede ser",
+     "En serio",
+     "De verdad"
+    ],
+    "translation": "콘서트가 없어졌다고? **설마**!"
+   }
+  ],
+  "compose": {
+   "prompt": "친구가 비행기에서 유명한 배우를 만났다고 하는 상황입니다.",
+   "model_answer": "¡No me digas! ¿Y hablaste con él?"
   }
  },
  {
@@ -4385,65 +4350,67 @@
  },
  {
   "level": "B1",
-  "expression": "traicionar",
+  "expression": "contraseña",
   "tags": [],
   "sentences": [
    {
-    "sentence": "Su mejor amigo lo ___ por dinero.",
-    "answer": "traicionó",
+    "sentence": "¿Cuál es la ___ del wifi?",
+    "answer": "contraseña",
     "accepted_answers": [
-     "traicionó",
-     "ha traicionado"
+     "contraseña",
+     "clave"
     ],
-    "translation": "가장 친한 친구가 돈 때문에 그를 **배신했어요**."
+    "translation": "와이파이 **비밀번호**가 뭐예요?"
    },
    {
-    "sentence": "Nunca voy a ___ a mi familia.",
-    "answer": "traicionar",
+    "sentence": "Olvidé mi ___ y no puedo entrar en mi cuenta.",
+    "answer": "contraseña",
     "accepted_answers": [
-     "traicionar"
+     "contraseña",
+     "clave"
     ],
-    "translation": "저는 절대 가족을 **배신하지 않을** 거예요."
+    "translation": "**비밀번호**를 잊어버려서 제 계정에 들어갈 수 없어요."
    },
    {
-    "sentence": "¿Cómo pudiste ___ así? Yo confiaba en ti.",
-    "answer": "traicionarme",
+    "sentence": "Tu ___ debe tener ocho letras o números.",
+    "answer": "contraseña",
     "accepted_answers": [
-     "traicionarme"
+     "contraseña",
+     "clave"
     ],
-    "translation": "어떻게 나를 이렇게 **배신할** 수 있어? 나는 너를 믿었어."
+    "translation": "**비밀번호**는 글자나 숫자로 여덟 자리여야 해요."
    },
    {
-    "sentence": "Al final, la reina descubre quién la ___.",
-    "answer": "traicionó",
+    "sentence": "Cambia la ___ de tu correo cada tres meses.",
+    "answer": "contraseña",
     "accepted_answers": [
-     "traicionó",
-     "ha traicionado",
-     "había traicionado"
+     "contraseña",
+     "clave"
     ],
-    "translation": "마지막에 여왕은 누가 자신을 **배신했는지** 알게 돼요."
+    "translation": "석 달마다 메일 **비밀번호**를 바꿔."
    },
    {
-    "sentence": "Algunos fans piensan que el grupo los ___ al cambiar de estilo.",
-    "answer": "traicionó",
+    "sentence": "No uses tu fecha de cumpleaños como ___.",
+    "answer": "contraseña",
     "accepted_answers": [
-     "traicionó",
-     "ha traicionado"
+     "contraseña",
+     "clave"
     ],
-    "translation": "일부 팬들은 그 그룹이 스타일을 바꾸면서 자신들을 **배신했다고** 생각해요."
+    "translation": "생일을 **비밀번호**로 쓰지 마."
    },
    {
-    "sentence": "No confíes en él: ya ha ___ a dos socios.",
-    "answer": "traicionado",
+    "sentence": "Mi hermano adivinó mi ___ y leyó mis mensajes.",
+    "answer": "contraseña",
     "accepted_answers": [
-     "traicionado"
+     "contraseña",
+     "clave"
     ],
-    "translation": "그를 믿지 마. 벌써 동업자를 두 명이나 **배신했어**."
+    "translation": "오빠가 제 **비밀번호**를 알아맞히고 제 메시지를 읽었어요."
    }
   ],
   "compose": {
-   "prompt": "역사 드라마에서 왕자가 한 일을 친구에게 설명하는 상황입니다.",
-   "model_answer": "El príncipe traiciona a su hermano para ser rey."
+   "prompt": "계정을 같이 쓰던 동생에게 비밀번호를 바꿨다고 말하는 상황입니다.",
+   "model_answer": "Cambié la contraseña porque muchas personas usaban la cuenta."
   }
  },
  {
@@ -5025,68 +4992,63 @@
  },
  {
   "level": "B1",
-  "expression": "guion",
+  "expression": "subtítulo",
   "tags": [
    "media"
   ],
   "sentences": [
    {
-    "sentence": "Los actores todavía no han leído el ___.",
-    "answer": "guion",
+    "sentence": "Veo las series en español con ___ en coreano.",
+    "answer": "subtítulos",
     "accepted_answers": [
-     "guion",
-     "libreto"
+     "subtítulos"
     ],
-    "translation": "배우들은 아직 **대본**을 읽지 않았어요."
+    "translation": "저는 스페인어 드라마를 한국어 **자막**으로 봐요."
    },
    {
-    "sentence": "Ganó el premio al mejor ___ original.",
-    "answer": "guion",
+    "sentence": "¿Puedes poner los ___? No entiendo nada.",
+    "answer": "subtítulos",
     "accepted_answers": [
-     "guion"
+     "subtítulos"
     ],
-    "translation": "그는 최우수 오리지널 **각본**상을 받았어요."
+    "translation": "**자막** 좀 켜 줄래? 하나도 못 알아듣겠어."
    },
    {
-    "sentence": "¿Es difícil escribir un ___ para la televisión?",
-    "answer": "guion",
+    "sentence": "Los ___ aparecen demasiado tarde y es difícil seguir la historia.",
+    "answer": "subtítulos",
     "accepted_answers": [
-     "guion",
-     "libreto"
+     "subtítulos"
     ],
-    "translation": "텔레비전 **대본**을 쓰는 건 어려워요?"
+    "translation": "**자막**이 너무 늦게 나와서 이야기를 따라가기 힘들어요."
    },
    {
-    "sentence": "El director cambió el ___ el último día.",
-    "answer": "guion",
+    "sentence": "Si quitas los ___, vas a entrenar mejor el oído.",
+    "answer": "subtítulos",
     "accepted_answers": [
-     "guion",
-     "libreto"
+     "subtítulos"
     ],
-    "translation": "감독이 마지막 날에 **대본**을 바꿨어요."
+    "translation": "**자막**을 끄면 듣기 연습이 더 잘될 거야."
    },
    {
-    "sentence": "Ese chiste no estaba en el ___; el actor lo inventó.",
-    "answer": "guion",
+    "sentence": "En el segundo ___ hay un error de traducción.",
+    "answer": "subtítulo",
     "accepted_answers": [
-     "guion",
-     "libreto"
+     "subtítulo"
     ],
-    "translation": "그 농담은 **대본**에 없었어요. 배우가 지어낸 거예요."
+    "translation": "두 번째 **자막**에 번역 오류가 있어요."
    },
    {
-    "sentence": "Escribió el ___ de la película en solo dos semanas.",
-    "answer": "guion",
+    "sentence": "El documental está en alemán y todavía no tiene ___.",
+    "answer": "subtítulos",
     "accepted_answers": [
-     "guion",
-     "libreto"
+     "subtítulos"
     ],
-    "translation": "그녀는 그 영화의 **시나리오**를 단 2주 만에 썼어요."
+    "translation": "그 다큐멘터리는 독일어로 되어 있고 아직 **자막**이 없어요."
    }
   ],
   "compose": {
-   "prompt": "배우가 어떤 영화에 출연하기로 한 이유를 말하는 상황입니다.",
-   "model_answer": "La actriz aceptó el papel porque le encantó el guion."
+   "prompt": "친구에게 외국 영화를 어떻게 볼지 제안하는 상황입니다.",
+   "model_answer": "¿La vemos en versión original con subtítulos?"
   }
  },
  {
@@ -5360,63 +5322,73 @@
  },
  {
   "level": "B1",
-  "expression": "vengarse",
-  "tags": [],
+  "expression": "déjame en paz",
+  "tags": [
+   "daily"
+  ],
   "sentences": [
    {
-    "sentence": "Juró ___ de los asesinos de su padre.",
-    "answer": "vengarse",
+    "sentence": "¡___! No quiero hablar contigo.",
+    "answer": "Déjame en paz",
     "accepted_answers": [
-     "vengarse"
+     "Déjame en paz",
+     "Déjame tranquilo",
+     "Déjame tranquila"
     ],
-    "translation": "그는 아버지를 죽인 자들에게 **복수하겠다고** 맹세했어요."
+    "translation": "**날 좀 내버려 둬**! 너랑 말하고 싶지 않아."
    },
    {
-    "sentence": "No quiero ___, solo quiero saber la verdad.",
-    "answer": "vengarme",
+    "sentence": "Estoy cansada; ___, por favor.",
+    "answer": "déjame en paz",
     "accepted_answers": [
-     "vengarme"
+     "déjame en paz",
+     "déjame tranquila"
     ],
-    "translation": "저는 **복수하고** 싶은 게 아니라 진실을 알고 싶을 뿐이에요."
+    "translation": "나 피곤해. 제발 **날 좀 내버려 둬**."
    },
    {
-    "sentence": "¿Cómo ___ la reina de sus enemigos?",
-    "answer": "se vengó",
+    "sentence": "___ un rato, estoy viendo mi serie.",
+    "answer": "Déjame en paz",
     "accepted_answers": [
-     "se vengó"
+     "Déjame en paz",
+     "Déjame tranquilo",
+     "Déjame tranquila"
     ],
-    "translation": "여왕은 적들에게 어떻게 **복수했어요**?"
+    "translation": "잠깐만 **날 좀 내버려 둬**, 드라마 보고 있잖아."
    },
    {
-    "sentence": "La protagonista vuelve al pueblo para ___ de su exmarido.",
-    "answer": "vengarse",
+    "sentence": "La chica gritó \"___\" y cerró la puerta.",
+    "answer": "déjame en paz",
     "accepted_answers": [
-     "vengarse"
+     "déjame en paz",
+     "déjame tranquila"
     ],
-    "translation": "주인공은 전남편에게 **복수하려고** 마을로 돌아와요."
+    "translation": "여자는 \"**날 좀 내버려 둬**!\"라고 소리치고 문을 닫았어요."
    },
    {
-    "sentence": "\"Algún día ___ de ustedes\", gritó el ladrón.",
-    "answer": "me vengaré",
+    "sentence": "Ya te dije que no. ¿Por qué no me escuchas? ___.",
+    "answer": "Déjame en paz",
     "accepted_answers": [
-     "me vengaré",
-     "voy a vengarme",
-     "me voy a vengar"
+     "Déjame en paz",
+     "Déjame tranquilo",
+     "Déjame tranquila"
     ],
-    "translation": "\"언젠가 너희에게 **복수할** 거야!\" 도둑이 소리쳤어요."
+    "translation": "싫다고 벌써 말했잖아. 왜 내 말을 안 들어? **날 좀 내버려 둬**."
    },
    {
-    "sentence": "Me escondió las llaves y yo ___ escondiéndole el teléfono.",
-    "answer": "me vengué",
+    "sentence": "No necesito tu ayuda, así que ___.",
+    "answer": "déjame en paz",
     "accepted_answers": [
-     "me vengué"
+     "déjame en paz",
+     "déjame tranquilo",
+     "déjame tranquila"
     ],
-    "translation": "그가 제 열쇠를 숨겨서 저는 그의 휴대폰을 숨겨 **복수했어요**."
+    "translation": "네 도움은 필요 없으니까 **날 좀 내버려 둬**."
    }
   ],
   "compose": {
-   "prompt": "게임에서 진 뒤 친구에게 내일 복수하겠다고 농담하는 상황입니다.",
-   "model_answer": "Hoy ganaste tú, pero mañana me voy a vengar."
+   "prompt": "공부하는데 동생이 자꾸 장난을 치는 상황입니다.",
+   "model_answer": "Déjame en paz, mañana tengo un examen."
   }
  },
  {
@@ -5759,8 +5731,7 @@
     "sentence": "Los guionistas están en ___ desde mayo.",
     "answer": "huelga",
     "accepted_answers": [
-     "huelga",
-     "paro"
+     "huelga"
     ],
     "translation": "시나리오 작가들은 5월부터 **파업 중이에요**."
    },
@@ -5865,7 +5836,7 @@
      "difundir",
      "divulgar"
     ],
-    "translation": "그 단체는 소셜 미디어를 이용해 환자의 권리에 관한 정보를 널리 **퍼뜨려요**."
+    "translation": "그 단체는 소셜 미디어를 이용해 환자의 권리에 관한 정보를 **널리 알려요**."
    }
   ],
   "compose": {
@@ -6006,67 +5977,73 @@
  },
  {
   "level": "B2",
-  "expression": "sesgado",
+  "expression": "polémico",
   "tags": [],
   "sentences": [
    {
-    "sentence": "El reportaje me pareció muy ___.",
-    "answer": "sesgado",
+    "sentence": "¿Por qué es tan ___ esta película?",
+    "answer": "polémica",
     "accepted_answers": [
-     "sesgado",
-     "tendencioso",
-     "parcial"
+     "polémica",
+     "controvertida",
+     "controversial"
     ],
-    "translation": "그 보도는 아주 **편향된** 것 같았어요."
+    "translation": "이 영화는 왜 그렇게 **논란이 돼요**?"
    },
    {
-    "sentence": "Una pregunta ___ puede alterar el resultado de una encuesta.",
-    "answer": "sesgada",
+    "sentence": "El presidente hizo unas declaraciones muy ___.",
+    "answer": "polémicas",
     "accepted_answers": [
-     "sesgada",
-     "tendenciosa"
+     "polémicas",
+     "controvertidas",
+     "controversiales"
     ],
-    "translation": "**편향된** 질문은 설문 조사 결과를 바꿔 놓을 수 있어요."
+    "translation": "대통령이 크게 **논란이 되는** 발언을 했어요."
    },
    {
-    "sentence": "¿Cómo sabes que tu fuente no está ___?",
-    "answer": "sesgada",
+    "sentence": "Es un tema ___, así que mejor no hablemos de eso en la cena.",
+    "answer": "polémico",
     "accepted_answers": [
-     "sesgada"
+     "polémico",
+     "controvertido",
+     "controversial"
     ],
-    "translation": "네 정보원이 **편향되지 않았다는** 걸 어떻게 알아?"
+    "translation": "**논란이 되는** 주제니까 저녁 식사 때는 그 이야기를 하지 말자."
    },
    {
-    "sentence": "El algoritmo nos ofrece una visión ___ de la realidad.",
-    "answer": "sesgada",
+    "sentence": "La decisión más ___ del árbitro llegó en el último minuto.",
+    "answer": "polémica",
     "accepted_answers": [
-     "sesgada",
-     "parcial"
+     "polémica",
+     "controvertida",
+     "controversial"
     ],
-    "translation": "알고리즘은 우리에게 현실에 대한 **편향된** 시각을 보여 줘요."
+    "translation": "심판의 가장 **논란이 된** 판정은 마지막 순간에 나왔어요."
    },
    {
-    "sentence": "Acusaron al canal de dar una información ___ sobre la huelga.",
-    "answer": "sesgada",
+    "sentence": "Su libro fue tan ___ que lo prohibieron en varios países.",
+    "answer": "polémico",
     "accepted_answers": [
-     "sesgada",
-     "tendenciosa",
-     "parcial"
+     "polémico",
+     "controvertido",
+     "controversial"
     ],
-    "translation": "그 채널은 파업에 관해 **편향된** 정보를 전한다는 비난을 받았어요."
+    "translation": "그의 책은 너무 **논란이 되어** 여러 나라에서 금지됐어요."
    },
    {
-    "sentence": "Si solo entrevistas a tus amigos, los datos estarán ___.",
-    "answer": "sesgados",
+    "sentence": "El programa invita cada semana a un político ___.",
+    "answer": "polémico",
     "accepted_answers": [
-     "sesgados"
+     "polémico",
+     "controvertido",
+     "controversial"
     ],
-    "translation": "네 친구들만 인터뷰하면 자료가 **편향될** 거야."
+    "translation": "그 프로그램은 매주 **논란이 되는** 정치인을 한 명씩 초대해요."
    }
   ],
   "compose": {
-   "prompt": "어떤 신문을 더는 읽지 않는 이유를 말하는 상황입니다.",
-   "model_answer": "Dejé de leer ese periódico porque sus artículos están muy sesgados."
+   "prompt": "어제 방송에서 출연자가 한 말이 비판받는다고 전하는 상황입니다.",
+   "model_answer": "El invitado dijo algo polémico y todos lo critican."
   }
  },
  {
@@ -6364,13 +6341,14 @@
      "a escondidas",
      "en secreto"
     ],
-    "translation": "왜 초콜릿을 **몰래** 먹어? 아무도 못 먹게 안 하는데."
+    "translation": "왜 초콜릿을 **몰래** 먹어? 아무도 먹지 말라고 안 하는데."
    },
    {
     "sentence": "De adolescente, fumaba ___ de mis padres.",
     "answer": "a escondidas",
     "accepted_answers": [
-     "a escondidas"
+     "a escondidas",
+     "a espaldas"
     ],
     "translation": "저는 십 대 때 부모님 **몰래** 담배를 피웠어요."
    },
@@ -6468,68 +6446,76 @@
  },
  {
   "level": "B2",
-  "expression": "tergiversar",
-  "tags": [],
+  "expression": "emitir",
+  "tags": [
+   "media"
+  ],
   "sentences": [
    {
-    "sentence": "El periodista ___ mis palabras.",
-    "answer": "tergiversó",
+    "sentence": "El canal va a ___ la final este domingo.",
+    "answer": "emitir",
     "accepted_answers": [
-     "tergiversó",
-     "distorsionó"
+     "emitir",
+     "transmitir",
+     "retransmitir",
+     "televisar"
     ],
-    "translation": "그 기자는 제 말을 **왜곡했어요**."
+    "translation": "그 채널은 이번 일요일에 결승전을 **방송할** 거예요."
    },
    {
-    "sentence": "No ___ lo que dije: solo pedí más tiempo.",
-    "answer": "tergiverses",
+    "sentence": "¿Sabes en qué canal se ___ el debate?",
+    "answer": "emite",
     "accepted_answers": [
-     "tergiverses",
-     "distorsiones"
+     "emite",
+     "transmite",
+     "retransmite"
     ],
-    "translation": "내가 한 말을 **왜곡하지 마**. 난 시간을 더 달라고 했을 뿐이야."
+    "translation": "그 토론회가 어느 채널에서 **방송되는지** 알아?"
    },
    {
-    "sentence": "La película ___ los hechos históricos para que haya más drama.",
-    "answer": "tergiversa",
+    "sentence": "La entrevista se ___ ayer sin ningún corte.",
+    "answer": "emitió",
     "accepted_answers": [
-     "tergiversa",
-     "distorsiona"
+     "emitió",
+     "transmitió"
     ],
-    "translation": "그 영화는 더 극적으로 만들려고 역사적 사실을 **왜곡해요**."
+    "translation": "그 인터뷰는 어제 편집 없이 **방송됐어요**."
    },
    {
-    "sentence": "¿Se puede resumir una entrevista sin ___?",
-    "answer": "tergiversarla",
+    "sentence": "Dejaron de ___ el programa porque casi nadie lo veía.",
+    "answer": "emitir",
     "accepted_answers": [
-     "tergiversarla",
-     "distorsionarla"
+     "emitir",
+     "transmitir"
     ],
-    "translation": "인터뷰를 **왜곡하지 않고** 요약할 수 있을까요?"
+    "translation": "보는 사람이 거의 없어서 그 프로그램 **방송**을 중단했어요."
    },
    {
-    "sentence": "Los dos partidos ___ los datos a su favor.",
-    "answer": "tergiversan",
+    "sentence": "Durante la tormenta, la radio ___ avisos cada quince minutos.",
+    "answer": "emitió",
     "accepted_answers": [
-     "tergiversan",
-     "distorsionan",
-     "manipulan"
+     "emitió",
+     "transmitió",
+     "emitía",
+     "transmitía"
     ],
-    "translation": "두 정당은 자료를 자기들에게 유리하게 **왜곡해요**."
+    "translation": "폭풍이 부는 동안 라디오에서는 15분마다 안내를 **방송했어요**."
    },
    {
-    "sentence": "El portavoz se quejó de que la prensa había ___ sus declaraciones.",
-    "answer": "tergiversado",
+    "sentence": "Esta serie se ___ en más de treinta países.",
+    "answer": "emitirá",
     "accepted_answers": [
-     "tergiversado",
-     "distorsionado"
+     "emitirá",
+     "transmitirá",
+     "va a emitir",
+     "va a transmitir"
     ],
-    "translation": "대변인은 언론이 자신의 발언을 **왜곡했다고** 항의했어요."
+    "translation": "이 드라마는 30개국이 넘는 나라에서 **방송될** 거예요."
    }
   ],
   "compose": {
-   "prompt": "감독의 말을 잘못 전한 기사에 대해 불평하는 상황입니다.",
-   "model_answer": "El titular tergiversa lo que dijo el entrenador."
+   "prompt": "어제 텔레비전에서 본 다큐멘터리에 대해 말하는 상황입니다.",
+   "model_answer": "Anoche emitieron un documental muy interesante sobre el océano."
   }
  },
  {
@@ -6809,138 +6795,148 @@
  },
  {
   "level": "B2",
-  "expression": "verosímil",
+  "expression": "titular",
   "tags": [],
   "sentences": [
    {
-    "sentence": "La historia no es muy ___, pero engancha.",
-    "answer": "verosímil",
+    "sentence": "Solo leí el ___, no la noticia completa.",
+    "answer": "titular",
     "accepted_answers": [
-     "verosímil",
-     "creíble"
+     "titular",
+     "título",
+     "encabezado"
     ],
-    "translation": "이야기가 그다지 **그럴듯하지는** 않지만 빠져들게 돼요."
+    "translation": "저는 기사 전체가 아니라 **헤드라인**만 읽었어요."
    },
    {
-    "sentence": "¿Te parece ___ que nadie la reconociera?",
-    "answer": "verosímil",
+    "sentence": "¿Quién escribe estos ___ tan exagerados?",
+    "answer": "titulares",
     "accepted_answers": [
-     "verosímil",
-     "creíble"
+     "titulares",
+     "títulos",
+     "encabezados"
     ],
-    "translation": "아무도 그녀를 알아보지 못했다는 게 **그럴듯해** 보여?"
+    "translation": "이렇게 과장된 **헤드라인**은 누가 쓰는 거예요?"
    },
    {
-    "sentence": "El sospechoso dio una explicación ___.",
-    "answer": "verosímil",
+    "sentence": "Los ___ de hoy hablan del terremoto.",
+    "answer": "titulares",
     "accepted_answers": [
-     "verosímil",
-     "creíble",
-     "plausible"
+     "titulares",
+     "encabezados"
     ],
-    "translation": "용의자는 **그럴듯한** 설명을 내놓았어요."
+    "translation": "오늘 신문 **헤드라인**은 지진 이야기예요."
    },
    {
-    "sentence": "Una mentira ___ es más peligrosa que una absurda.",
-    "answer": "verosímil",
+    "sentence": "Un buen ___ resume la noticia en pocas palabras.",
+    "answer": "titular",
     "accepted_answers": [
-     "verosímil",
-     "creíble"
+     "titular",
+     "título",
+     "encabezado"
     ],
-    "translation": "**그럴듯한** 거짓말이 터무니없는 거짓말보다 더 위험해요."
+    "translation": "좋은 **헤드라인**은 기사를 몇 마디로 요약해요."
    },
    {
-    "sentence": "Los diálogos resultan ___ porque la autora escucha a la gente en el metro.",
-    "answer": "verosímiles",
+    "sentence": "Cambiaron el ___ del artículo porque tenía un error.",
+    "answer": "titular",
     "accepted_answers": [
-     "verosímiles",
-     "creíbles"
+     "titular",
+     "título",
+     "encabezado"
     ],
-    "translation": "작가가 지하철에서 사람들의 말을 듣기 때문에 대사가 **그럴듯해요**."
+    "translation": "오류가 있어서 그 기사의 **헤드라인**을 바꿨어요."
    },
    {
-    "sentence": "Incluso en la ciencia ficción, los personajes deben actuar de manera ___.",
-    "answer": "verosímil",
+    "sentence": "Su divorcio ocupó los ___ de toda la prensa.",
+    "answer": "titulares",
     "accepted_answers": [
-     "verosímil",
-     "creíble"
+     "titulares",
+     "encabezados"
     ],
-    "translation": "공상 과학물에서도 등장인물은 **개연성 있게** 행동해야 해요."
+    "translation": "그의 이혼은 모든 신문의 **헤드라인**을 차지했어요."
    }
   ],
   "compose": {
-   "prompt": "우연이 너무 많은 영화를 비판하는 상황입니다.",
-   "model_answer": "El argumento sería más verosímil sin tantas casualidades."
+   "prompt": "기사 제목과 내용이 다르다고 불평하는 상황입니다.",
+   "model_answer": "El titular no tiene nada que ver con la noticia."
   }
  },
  {
   "level": "B2",
-  "expression": "hacerse eco de",
+  "expression": "al parecer",
   "tags": [],
   "sentences": [
    {
-    "sentence": "Toda la prensa ___ la noticia.",
-    "answer": "se hizo eco de",
+    "sentence": "___, la pareja se separó hace meses.",
+    "answer": "Al parecer",
     "accepted_answers": [
-     "se hizo eco de",
-     "recogió",
-     "difundió"
+     "Al parecer",
+     "Por lo visto",
+     "Aparentemente",
+     "Según parece"
     ],
-    "translation": "모든 언론이 그 소식을 **전했어요**."
+    "translation": "**듣자 하니** 그 커플은 몇 달 전에 헤어졌대요."
    },
    {
-    "sentence": "Varios medios extranjeros ___ las críticas de la escritora.",
-    "answer": "se hicieron eco de",
+    "sentence": "El cantante, ___, no va a venir.",
+    "answer": "al parecer",
     "accepted_answers": [
-     "se hicieron eco de",
-     "recogieron"
+     "al parecer",
+     "por lo visto",
+     "aparentemente",
+     "según parece"
     ],
-    "translation": "여러 외국 언론이 그 작가의 비판을 **전했어요**."
+    "translation": "**듣자 하니** 그 가수는 안 올 모양이에요."
    },
    {
-    "sentence": "Ningún periódico ___ la protesta.",
-    "answer": "se ha hecho eco de",
+    "sentence": "—¿Dónde está Leo? —___, está enfermo.",
+    "answer": "Al parecer",
     "accepted_answers": [
-     "se ha hecho eco de",
-     "se hizo eco de",
-     "ha informado de",
-     "informó de"
+     "Al parecer",
+     "Por lo visto",
+     "Aparentemente",
+     "Según parece"
     ],
-    "translation": "어떤 신문도 그 시위 소식을 **전하지 않았어요**."
+    "translation": "\"레오는 어디 있어?\" \"**듣자 하니** 아픈가 봐.\""
    },
    {
-    "sentence": "¿Por qué la televisión no ___ este problema?",
-    "answer": "se hace eco de",
+    "sentence": "Nadie abre la puerta; ___, ya se fueron.",
+    "answer": "al parecer",
     "accepted_answers": [
-     "se hace eco de",
-     "informa de",
-     "habla de"
+     "al parecer",
+     "por lo visto",
+     "aparentemente",
+     "según parece"
     ],
-    "translation": "텔레비전은 왜 이 문제를 **전하지 않아요**?"
+    "translation": "아무도 문을 안 열어요. 벌써 떠난 **모양이에요**."
    },
    {
-    "sentence": "Antes de ___ un rumor, un buen periodista lo comprueba.",
-    "answer": "hacerse eco de",
+    "sentence": "¿Supiste lo de Marta? ___, dejó la universidad para ser actriz.",
+    "answer": "Al parecer",
     "accepted_answers": [
-     "hacerse eco de",
-     "difundir"
+     "Al parecer",
+     "Por lo visto",
+     "Aparentemente",
+     "Según parece"
     ],
-    "translation": "좋은 기자는 소문을 **전하기** 전에 확인해요."
+    "translation": "마르타 소식 들었어? **듣자 하니** 배우가 되려고 대학을 그만뒀대."
    },
    {
-    "sentence": "La revista ___ un estudio reciente sobre el sueño infantil.",
-    "answer": "se hace eco de",
+    "sentence": "La película costó muchísimo y, ___, nadie la vio.",
+    "answer": "al parecer",
     "accepted_answers": [
-     "se hace eco de",
-     "recoge",
-     "informa de"
+     "al parecer",
+     "por lo visto",
+     "aparentemente",
+     "según parece"
     ],
-    "translation": "그 잡지는 아이들의 수면에 관한 최근 연구를 **전해요**."
+    "translation": "그 영화는 돈이 엄청나게 들었는데 **듣자 하니** 아무도 안 봤대요."
    }
   ],
   "compose": {
-   "prompt": "지역 언론이 자선 콘서트 소식을 전했다고 말하는 상황입니다.",
-   "model_answer": "Los medios locales se hicieron eco de nuestro concierto benéfico."
+   "prompt": "좋아하는 드라마의 새 시즌 소식을 친구에게 전하는 상황입니다.",
+   "model_answer": "Al parecer, van a hacer una segunda temporada."
   }
  },
  {
@@ -7230,7 +7226,7 @@
     "accepted_answers": [
      "taquilla"
     ],
-    "translation": "그 영화는 **흥행에 성공했어요**."
+    "translation": "그 영화는 **흥행**에 성공했어요."
    },
    {
     "sentence": "Recogimos las entradas en la ___ media hora antes de la función.",
@@ -7247,7 +7243,7 @@
     "accepted_answers": [
      "taquilla"
     ],
-    "translation": "좋은 평에도 불구하고 그 코미디는 **흥행에 실패했어요**."
+    "translation": "좋은 평에도 불구하고 그 코미디는 **흥행**에 실패했어요."
    },
    {
     "sentence": "La segunda parte superó en ___ a la primera.",
@@ -7403,144 +7399,131 @@
  },
  {
   "level": "B2",
-  "expression": "a bombo y platillo",
+  "expression": "traicionar",
   "tags": [],
   "sentences": [
    {
-    "sentence": "Anunciaron su boda ___.",
-    "answer": "a bombo y platillo",
+    "sentence": "Su mejor amigo lo ___ por dinero.",
+    "answer": "traicionó",
     "accepted_answers": [
-     "a bombo y platillo",
-     "con bombo y platillo",
-     "con bombos y platillos"
+     "traicionó",
+     "ha traicionado"
     ],
-    "translation": "그들은 결혼을 **떠들썩하게** 발표했어요."
+    "translation": "가장 친한 친구가 돈 때문에 그를 **배신했어요**."
    },
    {
-    "sentence": "El estudio presentó la película ___, pero fracasó.",
-    "answer": "a bombo y platillo",
+    "sentence": "Nunca voy a ___ a mi familia.",
+    "answer": "traicionar",
     "accepted_answers": [
-     "a bombo y platillo",
-     "con bombo y platillo",
-     "con bombos y platillos"
+     "traicionar"
     ],
-    "translation": "영화사는 그 영화를 **대대적으로** 선보였지만 실패했어요."
+    "translation": "저는 절대 가족을 **배신하지 않을** 거예요."
    },
    {
-    "sentence": "¿Por qué lanzaron ___ un producto sin terminar?",
-    "answer": "a bombo y platillo",
+    "sentence": "¿Cómo pudiste ___ así? Yo confiaba en ti.",
+    "answer": "traicionarme",
     "accepted_answers": [
-     "a bombo y platillo",
-     "con bombo y platillo",
-     "con bombos y platillos"
+     "traicionarme"
     ],
-    "translation": "왜 완성되지도 않은 제품을 **떠들썩하게** 출시했어요?"
+    "translation": "어떻게 나를 이렇게 **배신할** 수 있어? 나는 너를 믿었어."
    },
    {
-    "sentence": "No hace falta celebrarlo ___; una cena tranquila basta.",
-    "answer": "a bombo y platillo",
+    "sentence": "Al final, la reina descubre quién la ___.",
+    "answer": "traicionó",
     "accepted_answers": [
-     "a bombo y platillo",
-     "por todo lo alto",
-     "con bombo y platillo",
-     "con bombos y platillos"
+     "traicionó",
+     "ha traicionado",
+     "había traicionado"
     ],
-    "translation": "**떠들썩하게** 축하할 필요 없어요. 조용한 저녁 식사면 충분해요."
+    "translation": "마지막에 여왕은 누가 자신을 **배신했는지** 알게 돼요."
    },
    {
-    "sentence": "El alcalde inauguró ___ un puente que llevaba meses abierto.",
-    "answer": "a bombo y platillo",
+    "sentence": "Algunos fans piensan que el grupo los ___ al cambiar de estilo.",
+    "answer": "traicionó",
     "accepted_answers": [
-     "a bombo y platillo",
-     "con bombo y platillo",
-     "con bombos y platillos"
+     "traicionó",
+     "ha traicionado"
     ],
-    "translation": "시장은 이미 몇 달 전에 개통된 다리의 개통식을 **떠들썩하게** 열었어요."
+    "translation": "일부 팬들은 그 그룹이 스타일을 바꾸면서 자신들을 **배신했다고** 생각해요."
    },
    {
-    "sentence": "Lo ficharon ___ y apenas jugó tres partidos.",
-    "answer": "a bombo y platillo",
+    "sentence": "No confíes en él: ya ha ___ a dos socios.",
+    "answer": "traicionado",
     "accepted_answers": [
-     "a bombo y platillo",
-     "con bombo y platillo",
-     "con bombos y platillos"
+     "traicionado"
     ],
-    "translation": "그 선수는 **대대적으로** 영입됐지만 겨우 세 경기를 뛰었어요."
+    "translation": "그를 믿지 마. 벌써 동업자를 두 명이나 **배신했어**."
    }
   ],
   "compose": {
-   "prompt": "새 휴대폰을 크게 홍보한 회사에 대해 말하는 상황입니다.",
-   "model_answer": "La empresa anunció a bombo y platillo su nuevo teléfono."
+   "prompt": "역사 드라마에서 왕자가 한 일을 친구에게 설명하는 상황입니다.",
+   "model_answer": "El príncipe traiciona a su hermano para ser rey."
   }
  },
  {
   "level": "B2",
-  "expression": "trepidante",
-  "tags": [],
+  "expression": "guion",
+  "tags": [
+   "media"
+  ],
   "sentences": [
    {
-    "sentence": "La novela avanza a un ritmo ___.",
-    "answer": "trepidante",
+    "sentence": "Los actores todavía no han leído el ___.",
+    "answer": "guion",
     "accepted_answers": [
-     "trepidante",
-     "vertiginoso",
-     "frenético"
+     "guion",
+     "libreto"
     ],
-    "translation": "그 소설은 **숨 가쁜** 속도로 전개돼요."
+    "translation": "배우들은 아직 **대본**을 읽지 않았어요."
    },
    {
-    "sentence": "¿Buscas acción ___? Esta serie es para ti.",
-    "answer": "trepidante",
+    "sentence": "Ganó el premio al mejor ___ original.",
+    "answer": "guion",
     "accepted_answers": [
-     "trepidante",
-     "frenética",
-     "vertiginosa"
+     "guion"
     ],
-    "translation": "**숨 가쁜** 액션을 찾고 있어? 이 드라마가 딱이야."
+    "translation": "그는 최우수 오리지널 **각본**상을 받았어요."
    },
    {
-    "sentence": "El libro narra las ___ aventuras de una joven espía.",
-    "answer": "trepidantes",
+    "sentence": "¿Es difícil escribir un ___ para la televisión?",
+    "answer": "guion",
     "accepted_answers": [
-     "trepidantes",
-     "vertiginosas"
+     "guion",
+     "libreto"
     ],
-    "translation": "그 책은 젊은 스파이의 **숨 가쁜** 모험을 그려요."
+    "translation": "텔레비전 **대본**을 쓰는 건 어려워요?"
    },
    {
-    "sentence": "Los últimos diez minutos del partido fueron ___.",
-    "answer": "trepidantes",
+    "sentence": "El director cambió el ___ el último día.",
+    "answer": "guion",
     "accepted_answers": [
-     "trepidantes",
-     "vertiginosos",
-     "frenéticos"
+     "guion",
+     "libreto"
     ],
-    "translation": "경기의 마지막 10분은 **숨 가쁘게** 흘러갔어요."
+    "translation": "감독이 마지막 날에 **대본**을 바꿨어요."
    },
    {
-    "sentence": "Es un thriller ___ que no te deja ni pestañear.",
-    "answer": "trepidante",
+    "sentence": "Ese chiste no estaba en el ___; el actor lo inventó.",
+    "answer": "guion",
     "accepted_answers": [
-     "trepidante",
-     "vertiginoso",
-     "frenético"
+     "guion",
+     "libreto"
     ],
-    "translation": "눈도 깜빡이지 못하게 하는 **숨 가쁜** 스릴러예요."
+    "translation": "그 농담은 **대본**에 없었어요. 배우가 지어낸 거예요."
    },
    {
-    "sentence": "Gracias a un montaje ___, las dos horas parecen veinte minutos.",
-    "answer": "trepidante",
+    "sentence": "Escribió el ___ de la película en solo dos semanas.",
+    "answer": "guion",
     "accepted_answers": [
-     "trepidante",
-     "vertiginoso",
-     "frenético"
+     "guion",
+     "libreto"
     ],
-    "translation": "**숨 가쁜** 편집 덕분에 두 시간이 20분처럼 느껴져요."
+    "translation": "그녀는 그 영화의 **시나리오**를 단 2주 만에 썼어요."
    }
   ],
   "compose": {
-   "prompt": "하룻밤에 다 본 드라마에 대해 말하는 상황입니다.",
-   "model_answer": "La serie es tan trepidante que la vi entera en una noche."
+   "prompt": "배우가 어떤 영화에 출연하기로 한 이유를 말하는 상황입니다.",
+   "model_answer": "La actriz aceptó el papel porque le encantó el guion."
   }
  },
  {
@@ -7728,14 +7711,486 @@
     "sentence": "Los reporteros lo ___ a preguntas a la salida del juzgado.",
     "answer": "acosaron",
     "accepted_answers": [
-     "acosaron"
+     "acosaron",
+     "asediaron",
+     "bombardearon"
     ],
-    "translation": "기자들은 법원 출구에서 질문을 퍼부으며 그를 **집요하게 괴롭혔어요**."
+    "translation": "기자들은 법원 출구에서 그를 **집요하게 따라다니며** 질문을 퍼부었어요."
    }
   ],
   "compose": {
    "prompt": "온라인에서 의견이 다르다고 남을 괴롭히는 일을 비판하는 상황입니다.",
    "model_answer": "Nadie debería acosar a otra persona por sus opiniones."
+  }
+ },
+ {
+  "level": "B2",
+  "expression": "vengarse",
+  "tags": [],
+  "sentences": [
+   {
+    "sentence": "Juró ___ de los asesinos de su padre.",
+    "answer": "vengarse",
+    "accepted_answers": [
+     "vengarse"
+    ],
+    "translation": "그는 아버지를 죽인 자들에게 **복수하겠다고** 맹세했어요."
+   },
+   {
+    "sentence": "No quiero ___, solo quiero saber la verdad.",
+    "answer": "vengarme",
+    "accepted_answers": [
+     "vengarme"
+    ],
+    "translation": "저는 **복수하고** 싶은 게 아니라 진실을 알고 싶을 뿐이에요."
+   },
+   {
+    "sentence": "¿Cómo ___ la reina de sus enemigos?",
+    "answer": "se vengó",
+    "accepted_answers": [
+     "se vengó"
+    ],
+    "translation": "여왕은 적들에게 어떻게 **복수했어요**?"
+   },
+   {
+    "sentence": "La protagonista vuelve al pueblo para ___ de su exmarido.",
+    "answer": "vengarse",
+    "accepted_answers": [
+     "vengarse"
+    ],
+    "translation": "주인공은 전남편에게 **복수하려고** 마을로 돌아와요."
+   },
+   {
+    "sentence": "\"Algún día ___ de ustedes\", gritó el ladrón.",
+    "answer": "me vengaré",
+    "accepted_answers": [
+     "me vengaré",
+     "voy a vengarme",
+     "me voy a vengar"
+    ],
+    "translation": "\"언젠가 너희에게 **복수할** 거야!\" 도둑이 소리쳤어요."
+   },
+   {
+    "sentence": "Me escondió las llaves y yo ___ escondiéndole el teléfono.",
+    "answer": "me vengué",
+    "accepted_answers": [
+     "me vengué"
+    ],
+    "translation": "그가 제 열쇠를 숨겨서 저는 그의 휴대폰을 숨겨 **복수했어요**."
+   }
+  ],
+  "compose": {
+   "prompt": "게임에서 진 뒤 친구에게 내일 복수하겠다고 농담하는 상황입니다.",
+   "model_answer": "Hoy ganaste tú, pero mañana me voy a vengar."
+  }
+ },
+ {
+  "level": "B2",
+  "expression": "sesgado",
+  "tags": [],
+  "sentences": [
+   {
+    "sentence": "El reportaje me pareció muy ___.",
+    "answer": "sesgado",
+    "accepted_answers": [
+     "sesgado",
+     "tendencioso",
+     "parcial"
+    ],
+    "translation": "그 보도는 아주 **편향된** 것 같았어요."
+   },
+   {
+    "sentence": "Una pregunta ___ puede alterar el resultado de una encuesta.",
+    "answer": "sesgada",
+    "accepted_answers": [
+     "sesgada",
+     "tendenciosa"
+    ],
+    "translation": "**편향된** 질문은 설문 조사 결과를 바꿔 놓을 수 있어요."
+   },
+   {
+    "sentence": "¿Cómo sabes que tu fuente no está ___?",
+    "answer": "sesgada",
+    "accepted_answers": [
+     "sesgada"
+    ],
+    "translation": "네 정보원이 **편향되지 않았다는** 걸 어떻게 알아?"
+   },
+   {
+    "sentence": "El algoritmo nos ofrece una visión ___ de la realidad.",
+    "answer": "sesgada",
+    "accepted_answers": [
+     "sesgada",
+     "parcial"
+    ],
+    "translation": "알고리즘은 우리에게 현실에 대한 **편향된** 시각을 보여 줘요."
+   },
+   {
+    "sentence": "Acusaron al canal de dar una información ___ sobre la huelga.",
+    "answer": "sesgada",
+    "accepted_answers": [
+     "sesgada",
+     "tendenciosa",
+     "parcial"
+    ],
+    "translation": "그 채널은 파업에 관해 **편향된** 정보를 전한다는 비난을 받았어요."
+   },
+   {
+    "sentence": "Si solo entrevistas a tus amigos, los datos estarán ___.",
+    "answer": "sesgados",
+    "accepted_answers": [
+     "sesgados"
+    ],
+    "translation": "네 친구들만 인터뷰하면 자료가 **편향될** 거야."
+   }
+  ],
+  "compose": {
+   "prompt": "어떤 신문을 더는 읽지 않는 이유를 말하는 상황입니다.",
+   "model_answer": "Dejé de leer ese periódico porque sus artículos están muy sesgados."
+  }
+ },
+ {
+  "level": "B2",
+  "expression": "tergiversar",
+  "tags": [],
+  "sentences": [
+   {
+    "sentence": "El periodista ___ mis palabras.",
+    "answer": "tergiversó",
+    "accepted_answers": [
+     "tergiversó",
+     "distorsionó"
+    ],
+    "translation": "그 기자는 제 말을 **왜곡했어요**."
+   },
+   {
+    "sentence": "No ___ lo que dije: solo pedí más tiempo.",
+    "answer": "tergiverses",
+    "accepted_answers": [
+     "tergiverses",
+     "distorsiones"
+    ],
+    "translation": "내가 한 말을 **왜곡하지 마**. 난 시간을 더 달라고 했을 뿐이야."
+   },
+   {
+    "sentence": "La película ___ los hechos históricos para que haya más drama.",
+    "answer": "tergiversa",
+    "accepted_answers": [
+     "tergiversa",
+     "distorsiona"
+    ],
+    "translation": "그 영화는 더 극적으로 만들려고 역사적 사실을 **왜곡해요**."
+   },
+   {
+    "sentence": "¿Se puede resumir una entrevista sin ___?",
+    "answer": "tergiversarla",
+    "accepted_answers": [
+     "tergiversarla",
+     "distorsionarla"
+    ],
+    "translation": "인터뷰를 **왜곡하지 않고** 요약할 수 있을까요?"
+   },
+   {
+    "sentence": "Los dos partidos ___ los datos a su favor.",
+    "answer": "tergiversan",
+    "accepted_answers": [
+     "tergiversan",
+     "distorsionan",
+     "manipulan"
+    ],
+    "translation": "두 정당은 자료를 자기들에게 유리하게 **왜곡해요**."
+   },
+   {
+    "sentence": "El portavoz se quejó de que la prensa había ___ sus declaraciones.",
+    "answer": "tergiversado",
+    "accepted_answers": [
+     "tergiversado",
+     "distorsionado"
+    ],
+    "translation": "대변인은 언론이 자신의 발언을 **왜곡했다고** 항의했어요."
+   }
+  ],
+  "compose": {
+   "prompt": "감독의 말을 잘못 전한 기사에 대해 불평하는 상황입니다.",
+   "model_answer": "El titular tergiversa lo que dijo el entrenador."
+  }
+ },
+ {
+  "level": "B2",
+  "expression": "hacerse eco de",
+  "tags": [],
+  "sentences": [
+   {
+    "sentence": "Toda la prensa ___ la noticia.",
+    "answer": "se hizo eco de",
+    "accepted_answers": [
+     "se hizo eco de",
+     "recogió",
+     "difundió"
+    ],
+    "translation": "모든 언론이 그 소식을 **전했어요**."
+   },
+   {
+    "sentence": "Varios medios extranjeros ___ las críticas de la escritora.",
+    "answer": "se hicieron eco de",
+    "accepted_answers": [
+     "se hicieron eco de",
+     "recogieron"
+    ],
+    "translation": "여러 외국 언론이 그 작가의 비판을 **전했어요**."
+   },
+   {
+    "sentence": "Ningún periódico ___ la protesta.",
+    "answer": "se ha hecho eco de",
+    "accepted_answers": [
+     "se ha hecho eco de",
+     "se hizo eco de",
+     "ha informado de",
+     "informó de"
+    ],
+    "translation": "어떤 신문도 그 시위 소식을 **전하지 않았어요**."
+   },
+   {
+    "sentence": "¿Por qué la televisión no ___ este problema?",
+    "answer": "se hace eco de",
+    "accepted_answers": [
+     "se hace eco de",
+     "informa de",
+     "habla de"
+    ],
+    "translation": "텔레비전은 왜 이 문제를 **전하지 않아요**?"
+   },
+   {
+    "sentence": "Antes de ___ un rumor, un buen periodista lo comprueba.",
+    "answer": "hacerse eco de",
+    "accepted_answers": [
+     "hacerse eco de",
+     "difundir"
+    ],
+    "translation": "좋은 기자는 소문을 **전하기** 전에 확인해요."
+   },
+   {
+    "sentence": "La revista ___ un estudio reciente sobre el sueño infantil.",
+    "answer": "se hace eco de",
+    "accepted_answers": [
+     "se hace eco de",
+     "recoge",
+     "informa de"
+    ],
+    "translation": "그 잡지는 아이들의 수면에 관한 최근 연구를 **전해요**."
+   }
+  ],
+  "compose": {
+   "prompt": "지역 언론이 자선 콘서트 소식을 전했다고 말하는 상황입니다.",
+   "model_answer": "Los medios locales se hicieron eco de nuestro concierto benéfico."
+  }
+ },
+ {
+  "level": "B2",
+  "expression": "verosímil",
+  "tags": [],
+  "sentences": [
+   {
+    "sentence": "La historia no es muy ___, pero engancha.",
+    "answer": "verosímil",
+    "accepted_answers": [
+     "verosímil",
+     "creíble"
+    ],
+    "translation": "이야기가 그다지 **그럴듯하지는** 않지만 빠져들게 돼요."
+   },
+   {
+    "sentence": "¿Te parece ___ que nadie la reconociera?",
+    "answer": "verosímil",
+    "accepted_answers": [
+     "verosímil",
+     "creíble"
+    ],
+    "translation": "아무도 그녀를 알아보지 못했다는 게 **그럴듯해** 보여?"
+   },
+   {
+    "sentence": "El sospechoso dio una explicación ___.",
+    "answer": "verosímil",
+    "accepted_answers": [
+     "verosímil",
+     "creíble",
+     "plausible"
+    ],
+    "translation": "용의자는 **그럴듯한** 설명을 내놓았어요."
+   },
+   {
+    "sentence": "Una mentira ___ es más peligrosa que una absurda.",
+    "answer": "verosímil",
+    "accepted_answers": [
+     "verosímil",
+     "creíble"
+    ],
+    "translation": "**그럴듯한** 거짓말이 터무니없는 거짓말보다 더 위험해요."
+   },
+   {
+    "sentence": "Los diálogos resultan ___ porque la autora escucha a la gente en el metro.",
+    "answer": "verosímiles",
+    "accepted_answers": [
+     "verosímiles",
+     "creíbles"
+    ],
+    "translation": "작가가 지하철에서 사람들의 말을 듣기 때문에 대사가 **그럴듯해요**."
+   },
+   {
+    "sentence": "Incluso en la ciencia ficción, los personajes deben actuar de manera ___.",
+    "answer": "verosímil",
+    "accepted_answers": [
+     "verosímil",
+     "creíble"
+    ],
+    "translation": "공상 과학물에서도 등장인물은 **개연성 있게** 행동해야 해요."
+   }
+  ],
+  "compose": {
+   "prompt": "우연이 너무 많은 영화를 비판하는 상황입니다.",
+   "model_answer": "El argumento sería más verosímil sin tantas casualidades."
+  }
+ },
+ {
+  "level": "B2",
+  "expression": "trepidante",
+  "tags": [],
+  "sentences": [
+   {
+    "sentence": "La novela avanza a un ritmo ___.",
+    "answer": "trepidante",
+    "accepted_answers": [
+     "trepidante",
+     "vertiginoso",
+     "frenético"
+    ],
+    "translation": "그 소설은 **숨 가쁜** 속도로 전개돼요."
+   },
+   {
+    "sentence": "¿Buscas acción ___? Esta serie es para ti.",
+    "answer": "trepidante",
+    "accepted_answers": [
+     "trepidante",
+     "frenética",
+     "vertiginosa"
+    ],
+    "translation": "**숨 가쁜** 액션을 찾고 있어? 이 드라마가 딱이야."
+   },
+   {
+    "sentence": "El libro narra las ___ aventuras de una joven espía.",
+    "answer": "trepidantes",
+    "accepted_answers": [
+     "trepidantes",
+     "vertiginosas"
+    ],
+    "translation": "그 책은 젊은 스파이의 **숨 가쁜** 모험을 그려요."
+   },
+   {
+    "sentence": "Los últimos diez minutos del partido fueron ___.",
+    "answer": "trepidantes",
+    "accepted_answers": [
+     "trepidantes",
+     "vertiginosos",
+     "frenéticos"
+    ],
+    "translation": "경기의 마지막 10분은 **숨 가쁘게** 흘러갔어요."
+   },
+   {
+    "sentence": "Es un thriller ___ que no te deja ni pestañear.",
+    "answer": "trepidante",
+    "accepted_answers": [
+     "trepidante",
+     "vertiginoso",
+     "frenético"
+    ],
+    "translation": "눈도 깜빡이지 못하게 하는 **숨 가쁜** 스릴러예요."
+   },
+   {
+    "sentence": "Gracias a un montaje ___, las dos horas parecen veinte minutos.",
+    "answer": "trepidante",
+    "accepted_answers": [
+     "trepidante",
+     "vertiginoso",
+     "frenético"
+    ],
+    "translation": "**숨 가쁜** 편집 덕분에 두 시간이 20분처럼 느껴져요."
+   }
+  ],
+  "compose": {
+   "prompt": "하룻밤에 다 본 드라마에 대해 말하는 상황입니다.",
+   "model_answer": "La serie es tan trepidante que la vi entera en una noche."
+  }
+ },
+ {
+  "level": "B2",
+  "expression": "a bombo y platillo",
+  "tags": [],
+  "sentences": [
+   {
+    "sentence": "Anunciaron su boda ___.",
+    "answer": "a bombo y platillo",
+    "accepted_answers": [
+     "a bombo y platillo",
+     "con bombo y platillo",
+     "con bombos y platillos"
+    ],
+    "translation": "그들은 결혼을 **떠들썩하게** 발표했어요."
+   },
+   {
+    "sentence": "El estudio presentó la película ___, pero fracasó.",
+    "answer": "a bombo y platillo",
+    "accepted_answers": [
+     "a bombo y platillo",
+     "con bombo y platillo",
+     "con bombos y platillos"
+    ],
+    "translation": "영화사는 그 영화를 **대대적으로** 선보였지만 실패했어요."
+   },
+   {
+    "sentence": "¿Por qué lanzaron ___ un producto sin terminar?",
+    "answer": "a bombo y platillo",
+    "accepted_answers": [
+     "a bombo y platillo",
+     "con bombo y platillo",
+     "con bombos y platillos"
+    ],
+    "translation": "왜 완성되지도 않은 제품을 **떠들썩하게** 출시했어요?"
+   },
+   {
+    "sentence": "No hace falta celebrarlo ___; una cena tranquila basta.",
+    "answer": "a bombo y platillo",
+    "accepted_answers": [
+     "a bombo y platillo",
+     "por todo lo alto",
+     "con bombo y platillo",
+     "con bombos y platillos"
+    ],
+    "translation": "**떠들썩하게** 축하할 필요 없어요. 조용한 저녁 식사면 충분해요."
+   },
+   {
+    "sentence": "El alcalde inauguró ___ un puente que llevaba meses abierto.",
+    "answer": "a bombo y platillo",
+    "accepted_answers": [
+     "a bombo y platillo",
+     "con bombo y platillo",
+     "con bombos y platillos"
+    ],
+    "translation": "시장은 이미 몇 달 전에 개통된 다리의 개통식을 **떠들썩하게** 열었어요."
+   },
+   {
+    "sentence": "Lo ficharon ___ y apenas jugó tres partidos.",
+    "answer": "a bombo y platillo",
+    "accepted_answers": [
+     "a bombo y platillo",
+     "con bombo y platillo",
+     "con bombos y platillos"
+    ],
+    "translation": "그 선수는 **대대적으로** 영입됐지만 겨우 세 경기를 뛰었어요."
+   }
+  ],
+  "compose": {
+   "prompt": "새 휴대폰을 크게 홍보한 회사에 대해 말하는 상황입니다.",
+   "model_answer": "La empresa anunció a bombo y platillo su nuevo teléfono."
   }
  },
  {

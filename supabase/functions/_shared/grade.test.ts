@@ -11,7 +11,7 @@ import {
 import { emptyCardRow, Rating } from "./fsrs.ts";
 import type { CallClaude, ClaudeRequest } from "./anthropic.ts";
 import { HttpError } from "./http.ts";
-import { buildSystem, composeSchema } from "./prompts/grade_v2.ts";
+import { buildSystem, composeFeedback, composeSchema } from "./prompts/grade_v3.ts";
 
 const ID = "11111111-1111-1111-1111-111111111111";
 function ctx(type: GradeContext["item"]["type"], accepted: string[] = [], model: string | null = null): GradeContext {
@@ -56,7 +56,8 @@ const composeOk = (over = {}) => ({
   uses_expression: true,
   right_meaning: true,
   understandable: true,
-  feedback: "",
+  good: "",
+  problem: "",
   corrected: "",
   ...over,
 });
@@ -72,6 +73,14 @@ Deno.test("ruleMatch ignores accents/case/spaces and reports exactness", () => {
   assertEquals(ruleMatch("quedé en blanco", ["quedé en blanco"]).exact, true);
   assertEquals(ruleMatch("l’eau", ["l'eau"]).exact, true, "iPhone keyboard apostrophe");
   assertEquals(ruleMatch("Quedé  en   blanco!", ["quedé en blanco"]).ok, true);
+  assertEquals(
+    ruleMatch("お先に失礼します。", ["お先に失礼します"], "ja").exact,
+    true,
+    "sentence mark after the answer",
+  );
+  assertEquals(ruleMatch("quedé en blanco. ", ["quedé en blanco"]).exact, true, "iPhone double space");
+  assertEquals(ruleMatch("quede en blanco.", ["quedé en blanco"]).exact, false);
+  assertEquals(ruleMatch("a.m.", ["a.m."]).exact, true);
   assertEquals(ruleMatch("", ["x"]).ok, false);
 });
 
@@ -240,7 +249,7 @@ Deno.test("compose: LLM verdict + feedback; LLM failure is ungraded (Hard), neve
   const v = await judge(
     ctx("compose_ai", [], "Me quedé en blanco."),
     req({ answer_text: "Ayer me quede en blanco" }),
-    fakeClaude(composeOk({ feedback: "좋아요", corrected: "Ayer me quedé en blanco." })),
+    fakeClaude(composeOk({ good: "좋아요", corrected: "Ayer me quedé en blanco." })),
   );
   assertEquals([v.is_correct, v.judged_by, v.feedback?.corrected], [true, "llm", "Ayer me quedé en blanco."]);
 
@@ -431,10 +440,23 @@ Deno.test("작문 채점은 표현을 찾아 옮겨 쓴 다음에 썼는지 답�
   };
   assertEquals(composeSchema({ translation: null }).required.slice(0, 2), ["found", "uses_expression"]);
   // 고친 문장이 설명보다 먼저여야 이유가 고친 것과 맞는다
-  assertEquals(composeSchema({ translation: null }).required.slice(-2), ["corrected", "feedback"]);
+  assertEquals(composeSchema({ translation: null }).required.slice(-3), ["corrected", "good", "problem"]);
   const system = buildSystem(q);
   assert(system.indexOf('"found"') < system.indexOf('"uses_expression"'));
   // 번역을 보여 준 문제는 그 뜻이 되어야 해서 상황 안내를 넣지 않는다
   assert(system.includes("fits TASK does not matter"));
   assert(!buildSystem({ ...q, translation: "치워 줘" }).includes("TASK"));
+});
+
+Deno.test("작문 설명: 맞게 썼고 고친 것도 없으면 '고칠 점'은 뺀다", () => {
+  const j = composeOk({ good: "잘 썼어요.", problem: "어순을 바꾸세요.", corrected: "We put the meeting off." });
+  assertEquals(composeFeedback(j, "we put the meeting off"), "잘 썼어요.");
+  assertEquals(composeFeedback({ ...j, corrected: "" }, "We put the meeting off."), "잘 썼어요.");
+  // 고친 것이 있거나 오답이면 이유를 보여 준다
+  assertEquals(composeFeedback(j, "We put the meetings off."), "잘 썼어요. 어순을 바꾸세요.");
+  assertEquals(
+    composeFeedback({ ...j, uses_expression: false }, "We put the meeting off."),
+    "잘 썼어요. 어순을 바꾸세요.",
+  );
+  assertEquals(composeFeedback(null, "x"), "");
 });

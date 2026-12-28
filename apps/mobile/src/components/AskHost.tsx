@@ -1,6 +1,6 @@
 // 확인 창 (lib/ask.ts) — 루트에 하나. 제목 + 본문 + 취소·확인 버튼, 두 플랫폼 같은 모양
 //   바깥을 눌러도 닫히지 않는다 (iOS 기본 확인 창과 같음). Android 뒤로 버튼은 취소
-import { useEffect, useSyncExternalStore } from 'react';
+import { useEffect, useState, useSyncExternalStore } from 'react';
 import { Keyboard, Platform, StyleSheet, useWindowDimensions, View } from 'react-native';
 import { FullWindowOverlay } from 'react-native-screens';
 
@@ -15,17 +15,27 @@ export function AskHost() {
   useEffect(() => {
     if (id) Keyboard.dismiss(); // 키보드가 팝업을 가리지 않게
   }, [id]);
-  if (!req) return null;
+  // 닫을 때 한 프레임 늦게 뗀다. '이 창만 읽기'가 켜진 채로 떼면, 앱을 켜고 처음 여는 전체 화면(퀴즈)을 화면 읽기가 하나도 못 읽는다
+  //   늘 띄워 두면 나중에 뜬 모달 아래에 깔리므로, 띄울 때마다 새로 올린다
+  const [mounted, setMounted] = useState(false);
+  const open = !!req;
+  useEffect(() => {
+    const frame = requestAnimationFrame(() => setMounted(open));
+    return () => cancelAnimationFrame(frame);
+  }, [open]);
 
   // iOS의 Modal은 이미 떠 있는 모달(퀴즈·편집·시트) 위에 루트에서 띄울 수 없어서 창 맨 위에 직접 그린다
   if (Platform.OS === 'ios')
-    return (
-      <FullWindowOverlay>
-        <DialogBox key={req.id}>
-          <AskContent req={req} />
-        </DialogBox>
+    return open || mounted ? (
+      <FullWindowOverlay unstable_accessibilityContainerViewIsModal={open}>
+        {req && (
+          <DialogBox key={req.id}>
+            <AskContent req={req} />
+          </DialogBox>
+        )}
       </FullWindowOverlay>
-    );
+    ) : null;
+  if (!req) return null;
   return (
     <Dialog key={req.id} visible onClose={() => req.answer(null)}>
       <AskContent req={req} />

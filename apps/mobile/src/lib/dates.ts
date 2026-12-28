@@ -8,6 +8,11 @@ export function localDate(d = new Date()): string {
   return `${d.getFullYear()}-${p(d.getMonth() + 1)}-${p(d.getDate())}`;
 }
 
+/** 다음 날 0시까지 남은 시간 (밀리초, 기기 시간대) */
+export function msToNextDay(now = new Date()): number {
+  return new Date(now.getFullYear(), now.getMonth(), now.getDate() + 1).getTime() - now.getTime();
+}
+
 /** '12/27' */
 export function shortDate(iso: string): string {
   const d = new Date(iso);
@@ -28,6 +33,14 @@ export function relativeTime(iso: string, now: number): string {
   const h = Math.floor(m / 60);
   if (h < 24) return t.time.hoursAgo(h);
   return t.time.daysAgo(Math.floor(h / 24));
+}
+
+const SEOUL_MS = 9 * 60 * 60 * 1000;
+const DAY_MS = 24 * 60 * 60 * 1000;
+/** 하루 AI 한도가 그 뒤로 다시 찼는지. 한도는 기기가 아니라 서울의 자정에 찬다 (서버 llm_reserve) */
+export function limitReset(iso: string | null, now: number): boolean {
+  const day = (ms: number) => Math.floor((ms + SEOUL_MS) / DAY_MS);
+  return !!iso && day(now) > day(new Date(iso).getTime());
 }
 
 /** 다음 복습 날짜 → '오늘·내일·3일 후' */

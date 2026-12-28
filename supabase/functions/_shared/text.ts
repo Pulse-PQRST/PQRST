@@ -21,6 +21,27 @@ export function straightQuotes(s: string): string {
 }
 
 /**
+ * AI가 쓴 문장의 큰따옴표 짝 맞추기. 대화문에서 맨 앞이나 맨 뒤 따옴표를 빼먹는 일이 있다 (Are you coming?" "___, I'll be there.)
+ * 문장 전체를 감싼 따옴표는 뗀다. 둥근 따옴표와 인치 표시(5")는 건드리지 않는다
+ */
+export function balanceQuotes(s: string): string {
+  if (!s.includes('"') || /\d"/.test(s)) return s;
+  let out = "";
+  let open = false;
+  for (let i = 0; i < s.length; i++) {
+    if (s[i] === '"') {
+      // 연 적이 없는데 닫는 자리(앞에 글자가 붙어 있다)면 맨 앞 것이 빠졌다
+      if (!open && !/(^|[\s(*—-])$/.test(s.slice(0, i))) out = `"${out}`;
+      else open = !open;
+    }
+    out += s[i];
+  }
+  if (open) out += '"';
+  const inner = out.slice(1, -1);
+  return /^".+"$/.test(out) && !inner.includes('"') ? inner.trim() : out;
+}
+
+/**
  * 관사 + 표현. 아포스트로피로 끝나는 관사(l')는 띄지 않는다 (l'eau). 앱 lib/grammar.ts와 add_deck도 같은 규칙
  * 표현에 그 관사가 이미 있으면 다시 붙이지 않는다
  */
@@ -76,6 +97,15 @@ export function ngrams(text: string, maxN = 4, limit = 400): string[] {
     }
   }
   return [...out];
+}
+
+/** 문장 가운데서 바뀐 줄을 잇는다 (PDF에서 복사한 글). 한자·가나 사이는 띄지 않는다. 그대로 두면 put⏎off에서 put off를 못 찾는다 */
+export function joinLines(s: string): string {
+  return s.replace(/\s*[\r\n]\s*/g, (_, at: number, all: string) => {
+    const [before, after] = [all[at - 1] ?? "", all.slice(at).trimStart()[0] ?? ""];
+    const tight = (ch: string) => CJK_CHAR.test(ch) || /[、。，！？：；「」『』（）]/.test(ch);
+    return tight(before) && tight(after) ? "" : " ";
+  });
 }
 
 /** 가타카나 → 히라가나 (ァ U+30A1 … ヶ U+30F6 → ぁ U+3041 …) */

@@ -2,17 +2,23 @@
 //   다음 세트: 오늘 남은 문제가 있으면 '이어서 학습', 없으면 더 풀 카드가 있을 때 '추가 학습하기'
 import { router } from 'expo-router';
 import { type ReactNode, useEffect, useState } from 'react';
-import { AppState, StyleSheet, View } from 'react-native';
+import { AppState, StyleSheet, useWindowDimensions, View } from 'react-native';
 
 import { Button, ErrorText, Icon, ListItem, Page, SectionLabel, T, useColors } from '@/components/ui';
 import { t } from '@/i18n';
 import { localDate } from '@/lib/dates';
 import { useProfile } from '@/lib/profile';
+import { openScreen } from '@/lib/open-screen';
 import { expressionIdsBySense, fetchTodayStatus, type SessionSummary } from '@/lib/quiz';
 import { currentStreak } from '@/lib/streak';
+import { answerWithReading } from '@/lib/text-match';
+import { useReconnected } from '@/lib/use-connection';
 
 import { type Outcome, type Mode, correctedAnswer, isCompose, isUngraded, modelAnswer } from './model';
 import { firstAttempts } from './queue';
+
+/** 글씨가 크면 라벨 칸(58)에 한 글자씩 들어가므로 위아래로 쌓는다 */
+const useStacked = () => useWindowDimensions().fontScale > 1.3;
 
 // 6-5 퀴즈 완료 · 결과
 export function Result({
@@ -32,6 +38,7 @@ export function Result({
   onAgain: (mode: Mode) => void;
 }) {
   const c = useColors();
+  const stacked = useStacked();
   const { profile } = useProfile();
   const streak = currentStreak(profile.streak_days, profile.last_study_date, localDate());
   // 다음 세트 버튼. 확인 전·실패면 숨김
@@ -64,12 +71,19 @@ export function Result({
   // 남은 문제는 서버 값 (목표까지 남은 수와 풀 카드 수 중 작은 것). 옛 서버면 목표에서 뺀다
   const left = summary?.remaining ?? Math.max(0, (summary?.goal ?? 0) - solved);
   const [exprIds, setExprIds] = useState<Record<string, string>>({});
-  useEffect(() => {
+  // 못 받으면 '이번에 본 표현'을 눌러도 열리지 않는다 → 다시 연결되면 또 받는다
+  const loadIds = () => {
     expressionIdsBySense(seen.map((o) => o.item.sense_id))
       .then(setExprIds)
-      .catch(() => setExprIds({}));
+      .catch(() => {});
+  };
+  useEffect(() => {
+    loadIds();
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
+  useReconnected(() => {
+    if (seen.some((o) => !exprIds[o.item.sense_id])) loadIds();
+  });
   // 플래시카드 '다시'는 세트 뒤에 다시 나와 결과가 여러 개 생긴다 → 문제마다 첫 결과만 (첫 결과가 '다시'라 틀린 문제에 남음)
   const review = firstAttempts(outcomes).filter((o) => !correct(o) || (isCompose(o.item) && o.result?.feedback?.text));
 
@@ -106,7 +120,7 @@ export function Result({
         <View style={{ gap: 8 }}>
           <T v="display">{mode === 'extra' ? t.quiz.result.extraTitle : summary?.goal_met === false || left ? t.quiz.result.setTitle : t.quiz.result.title}</T>
           <T v="text" style={{ color: c.sub }}>
-            {t.quiz.result.stats(solved, written)}
+            {t.quiz.result.stats(solved, written, stacked)}
           </T>
           {summary?.goal_met === true && (
             <T v="text" style={{ color: c.success, fontWeight: '700' }}>
@@ -144,8 +158,8 @@ export function Result({
                 onPress={
                   id
                     ? () => {
-                        router.back(); // 퀴즈는 전체 화면 모달이라 닫고 상세로
-                        router.push({ pathname: '/expression/[id]', params: { id } });
+                        // 퀴즈는 전체 화면 모달이라 닫고 상세로
+                        openScreen({ pathname: '/expression/[id]', params: { id } }, { closeFirst: true });
                       }
                     : undefined
                 }
@@ -163,6 +177,7 @@ export function Result({
 //   값은 라벨 오른쪽 칸 안에서만 줄바꿈 → 길어져도 라벨과 섞이지 않음
 function ReviewRow({ o, wrong, rateLabel, divider }: { o: Outcome; wrong: boolean; rateLabel?: string; divider: boolean }) {
   const c = useColors();
+  const stacked = useStacked();
   const compose = isCompose(o.item);
   const type = o.rating ? t.quiz.result.types.flashcard : compose ? t.quiz.result.types.compose : t.quiz.result.types.cloze;
   const rows: { label: string; value: string; tone?: 'error' | 'success' | 'sub' }[] = o.rating
@@ -176,7 +191,7 @@ function ReviewRow({ o, wrong, rateLabel, divider }: { o: Outcome; wrong: boolea
         ]
       : [
           { label: t.quiz.result.myAnswer, value: o.answer?.trim() || t.quiz.result.unknown, tone: 'error' },
-          { label: t.quiz.correct, value: o.result?.correct_answer ?? o.item.expression, tone: 'success' },
+          { label: t.quiz.correct, value: answerWithReading(o.result?.correct_answer ?? o.item.expression, o.item), tone: 'success' },
         ];
   const toneColor = { error: c.error, success: c.success, sub: c.sub } as const;
   return (
@@ -187,10 +202,13 @@ function ReviewRow({ o, wrong, rateLabel, divider }: { o: Outcome; wrong: boolea
       ]}
       accessible
     >
+      {stacked && <T v="item">{o.item.expression}</T>}
       <View style={styles.reviewHead}>
-        <T v="item" style={{ flexShrink: 1 }}>
-          {o.item.expression}
-        </T>
+        {!stacked && (
+          <T v="item" style={{ flexShrink: 1 }}>
+            {o.item.expression}
+          </T>
+        )}
         <View style={[styles.typeTag, { backgroundColor: c.fill }]}>
           <T v="tiny" style={{ color: c.sub }}>
             {type}
@@ -205,13 +223,13 @@ function ReviewRow({ o, wrong, rateLabel, divider }: { o: Outcome; wrong: boolea
       {rows
         .filter((r) => r.value)
         .map((r) => (
-          <View key={r.label} style={styles.reviewLine}>
-            <T v="caption" style={styles.reviewLabel}>
+          <View key={r.label} style={stacked ? undefined : styles.reviewLine}>
+            <T v="caption" style={!stacked && styles.reviewLabel}>
               {r.label}
             </T>
             <T
               v="text"
-              style={[{ flex: 1 }, r.tone && { color: toneColor[r.tone] }, r.tone === 'success' && { fontWeight: '700' }]}
+              style={[!stacked && { flex: 1 }, r.tone && { color: toneColor[r.tone] }, r.tone === 'success' && { fontWeight: '700' }]}
             >
               {r.value}
             </T>

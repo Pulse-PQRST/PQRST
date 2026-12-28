@@ -1,5 +1,5 @@
 // F5 검토 상세 — 캡처 상태에 따라 화면을 고른다
-//   고르기(Picker, 자동 저장 뒤 남은 후보도) · 실패·멈춤(Failed) · 분석 중 · 이미 저장됨(AlreadySaved). 스크린샷은 '인식 영역 다시 지정' → 잘라서 다시 분석
+//   고르기(Picker, 자동 저장한 뒤에도) · 실패·멈춤(Failed) · 분석 중 · 이미 저장됨(AlreadySaved). 스크린샷은 '인식 영역 다시 지정' → 잘라서 다시 분석
 //   화면 부품은 src/components/capture/
 import type { ImageRef } from 'expo-image-manipulator';
 import { router, Stack, useLocalSearchParams } from 'expo-router';
@@ -15,7 +15,7 @@ import { captureErrorMessage, type CropRect, reanalyzeWithCrop } from '@/lib/cap
 import { isNetworkError } from '@/lib/connection';
 import { errorMessage } from '@/lib/errors';
 import { useInbox } from '@/lib/inbox';
-import { type Capture, dismiss, fetchCapture, inboxState, markReviewed } from '@/lib/review';
+import { type Capture, dismiss, errorText, fetchCapture, inboxState, markReviewed } from '@/lib/review';
 import { appAuth } from '@/lib/app-auth';
 import { useReconnected } from '@/lib/use-connection';
 
@@ -125,6 +125,13 @@ export default function CaptureDetail() {
   const [cropUri, setCropUri] = useState<string | null>(null);
   const [cropBusy, setCropBusy] = useState(false);
   const toast = useToast();
+  // 다시 인식하면 후보를 새로 받아 직접 적은 것이 사라진다 → 나갈 때처럼 먼저 묻는다
+  const openCrop = async (uri: string) => {
+    const ok =
+      !dirty ||
+      (await ask(t.capture.detail.recropTitle, t.capture.detail.discardBody, t.capture.detail.recrop, { destructive: true }));
+    if (ok) setCropUri(uri);
+  };
   const recrop = async (crop: CropRect, image: ImageRef) => {
     if (!capture || !cropUri) return;
     setCropBusy(true);
@@ -135,7 +142,9 @@ export default function CaptureDetail() {
       return toast.show(
         r.code === 'already_reviewed' || r.code === 'not_retryable' || r.code === 'already_saved'
           ? t.capture.detail.recropUnavailable
-          : captureErrorMessage(r.code),
+          : r.code.startsWith('llm_')
+            ? errorText({ error: r.code, analyzed_at: null }, Date.now())
+            : captureErrorMessage(r.code),
         'error',
       );
     }
@@ -171,7 +180,7 @@ export default function CaptureDetail() {
     );
 
   const body =
-    state === 'pending' || (state === 'auto_saved' && capture.candidates.some((x) => x.state === 'pending')) ? (
+    state === 'pending' || state === 'auto_saved' ? (
       <Picker capture={capture} top={top} onClose={close} leaving={leaving} onDirty={setDirty} />
     ) : state === 'failed' || state === 'stuck' ? (
       <Failed capture={capture} top={top} stuck={state === 'stuck'} onClose={close} leaving={leaving} onDirty={setDirty} />
@@ -188,7 +197,7 @@ export default function CaptureDetail() {
     );
 
   return (
-    <RecropCtx.Provider value={canRecrop ? setCropUri : null}>
+    <RecropCtx.Provider value={canRecrop ? openCrop : null}>
       <Stack.Screen options={{ gestureEnabled: !dirty }} />
       {body}
       {cropUri && (

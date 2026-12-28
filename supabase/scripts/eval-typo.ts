@@ -5,7 +5,7 @@
 //   환경변수: ANTHROPIC_API_KEY(필수), EVAL_RUNS(기본 3), EVAL_PATH(extract·define 하나만), EVAL_ONLY(입력 일부)
 import { callClaude, modelFromEnv } from "../functions/_shared/anthropic.ts";
 import { define } from "../functions/_shared/define.ts";
-import * as extract from "../functions/_shared/prompts/extract_v7.ts";
+import * as extract from "../functions/_shared/prompts/extract_v10.ts";
 
 const key = Deno.env.get("ANTHROPIC_API_KEY");
 if (!key) throw new Error("ANTHROPIC_API_KEY가 없어요");
@@ -73,7 +73,7 @@ async function viaExtract(lang: string, text: string): Promise<Got | null> {
     content: [{ type: "text", text: extract.buildUserText(input) }],
     schema: extract.SCHEMA,
     effort: "high",
-    maxTokens: 16000,
+    maxTokens: 24000,
     timeoutMs: 150_000,
   });
   const c = extract.cleanOutput(res.json, new Map(), lang).candidates[0];

@@ -1,9 +1,12 @@
-// 채점 보조 프롬프트 v2 (effort low) — 규칙 채점으로 못 정한 빈칸, 그리고 작문
+// 채점 보조 프롬프트 v3 (effort low) — 규칙 채점으로 못 정한 빈칸, 그리고 작문
 // 기준을 바꾸면 supabase/scripts/eval-grade.ts로 확인한다
+// v3에서 바뀐 것: 맞게 쓴 문장은 고치지 않고 지적도 하지 않는다. "que tu m'aides는 que tu m'aides처럼 써야 해요" 같은 말이 나와서
+//   잘한 점(good)과 고칠 점(problem)을 따로 받고, 고칠 것이 없으면 코드에서 고칠 점을 뺀다
 // 정답/오답 2단계 ('거의 정답' 없음). 작문 피드백도 같은 호출에서 받는다 (feedback 함수 대신)
+import { straightQuotes } from "../text.ts";
 import { LANG_NAMES } from "./common.ts";
 
-export const PROMPT_VERSION = "grade-v2";
+export const PROMPT_VERSION = "grade-v3";
 
 export interface GradeInput {
   kind: "cloze" | "compose";
@@ -45,8 +48,10 @@ Fill in the fields in this order:
       ? `\n"same_message": could it be about the same event as MEANING TO EXPRESS? Different wording, a simpler sentence and missing details are true; only a sentence about something else is false.`
       : `\nTASK only suggests a situation. A sentence about a different situation is just as good.`
   }
-"corrected": the learner's sentence with errors fixed (same as the answer if nothing to fix).
-"feedback": one or two short Korean sentences in 해요체: what was good, or the main problem. When you explain a fix, the reason must match "corrected".`;
+"corrected": the learner's sentence with every mistake fixed. Check verb agreement (Me gustan los perros), verb forms, articles, prepositions and particles, spelling. Leave what is already right as the learner wrote it: another correct word order ("shrugged the backlash off"), other words, a casual tone. The same as ANSWER if nothing is wrong.
+"good": one short Korean sentence in 해요체: what was good.
+"problem": one or two short Korean sentences in 해요체: the main problem. The reason must match "corrected". Empty if there is nothing to fix.
+Write "good" and "problem" in Korean, never in ${lang}; quote only the ${lang} words you talk about.`;
 }
 
 export function buildUserText(i: GradeInput): string {
@@ -89,8 +94,21 @@ export function composeSchema(i: Pick<GradeInput, "translation">) {
     ...(i.translation && { same_message: bool }),
     // 고친 문장을 먼저 쓰게 한다. 설명부터 쓰면 '여성 명사라 le' 같은 반대 이유를 댄다
     corrected: str,
-    feedback: str,
+    good: str,
+    problem: str,
   });
+}
+
+/** 문장부호·대소문자 말고 같은 문장인지 */
+const plain = (s: unknown) =>
+  straightQuotes(String(s ?? "").normalize("NFC")).toLowerCase().replace(/[.,!?。！？、，…"]/g, "").replace(/\s+/g, " ")
+    .trim();
+
+/** 작문 설명. 맞게 썼고 고친 것도 없으면 잘한 점만 — 그래도 '고칠 점'을 지어내는 일이 있어서 뺀다 */
+export function composeFeedback(j: Record<string, unknown> | null, answer: string): string {
+  const text = (v: unknown) => typeof v === "string" ? v.trim() : "";
+  const clean = isCorrect("compose", j) && plain(j?.corrected || answer) === plain(answer);
+  return [text(j?.good), clean ? "" : text(j?.problem)].filter(Boolean).join(" ");
 }
 
 /** 항목별 답 → 정답 여부 */

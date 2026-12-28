@@ -306,7 +306,7 @@
      "go straight on",
      "drive straight"
     ],
-    "translation": "이 길에서는 **곧장 갈 수 없어요**."
+    "translation": "이 길에서는 **곧장 갈** 수 없어요."
    },
    {
     "sentence": "Don't turn. ___ at the lights.",
@@ -847,7 +847,7 @@
      "board",
      "ride"
     ],
-    "translation": "민호는 표가 없으면 **탈 수 없어요**."
+    "translation": "민호는 표가 없으면 **탈** 수 없어요."
    },
    {
     "sentence": "She was the last person to ___.",
@@ -974,7 +974,7 @@
     "accepted_answers": [
      "order"
     ],
-    "translation": "그는 아직 영어로 **주문을 못 해요**."
+    "translation": "그는 아직 영어로 **주문하지** 못해요."
    }
   ],
   "compose": {
@@ -1225,7 +1225,7 @@
      "take a left",
      "make a left"
     ],
-    "translation": "이 길에서는 **왼쪽으로 돌 수 없어요**."
+    "translation": "이 길에서는 **왼쪽으로 돌** 수 없어요."
    },
    {
     "sentence": "My phone says to ___.",
@@ -1251,7 +1251,7 @@
    }
   ],
   "compose": {
-   "prompt": "택시 기사에게 병원 앞에서 돌아 달라고 하는 상황입니다.",
+   "prompt": "택시 기사에게 병원 앞에서 왼쪽으로 돌아 달라고 하는 상황입니다.",
    "model_answer": "Please turn left in front of the hospital."
   }
  },
@@ -1284,7 +1284,7 @@
     "accepted_answers": [
      "fly"
     ],
-    "translation": "**비행기**로 제주도에 가는 데 얼마예요?"
+    "translation": "**비행기로** 제주도에 **가는** 데 얼마예요?"
    },
    {
     "sentence": "She ___ to Tokyo every month.",
@@ -1815,7 +1815,7 @@
     "accepted_answers": [
      "swim"
     ],
-    "translation": "남동생은 **수영할 줄 알아요**?"
+    "translation": "남동생은 **수영할** 줄 알아요?"
    }
   ],
   "compose": {
@@ -3127,7 +3127,7 @@
      "go to",
      "reach"
     ],
-    "translation": "여기서 **박물관까지** 어떻게 **가요**?"
+    "translation": "여기서 박물관**까지** 어떻게 **가요**?"
    },
    {
     "sentence": "It takes an hour to ___ the beach.",
@@ -3137,7 +3137,7 @@
      "go to",
      "reach"
     ],
-    "translation": "**해변까지 가는** 데 한 시간이 걸려요."
+    "translation": "해변**까지 가는** 데 한 시간이 걸려요."
    },
    {
     "sentence": "When they ___ the gate, it was already closed.",
@@ -3987,7 +3987,7 @@
      "be stuck in traffic",
      "get caught in traffic"
     ],
-    "translation": "여섯 시에 시내로 운전해서 가는 사람은 누구나 **교통 체증에 갇힐 거예요**."
+    "translation": "여섯 시에 시내로 운전해서 가는 사람은 누구나 **교통 체증에 갇힐** 거예요."
    },
    {
     "sentence": "My parents missed their flight because they ___.",
@@ -4777,7 +4777,7 @@
     "accepted_answers": [
      "jet lag"
     ],
-    "translation": "저는 아직 **시차** 때문에 피곤해요."
+    "translation": "저는 아직 **시차 때문에 피곤해요**."
    },
    {
     "sentence": "How do you deal with ___?",
@@ -5452,7 +5452,7 @@
     "accepted_answers": [
      "pull over"
     ],
-    "translation": "저는 운전하기에 너무 피곤해서 **길가**에 차를 **대야 했어요**."
+    "translation": "저는 운전하기에 너무 피곤해서 **길가**에 차를 **대야** 했어요."
    },
    {
     "sentence": "A police officer told us to ___.",
@@ -5468,7 +5468,7 @@
     "accepted_answers": [
      "pull over"
     ],
-    "translation": "이 도로에 **길가**에 안전하게 차를 **댈** 만한 곳이 있나요?"
+    "translation": "이 도로에서 안전하게 **길가**에 차를 **댈** 만한 곳이 있나요?"
    }
   ],
   "compose": {
@@ -6448,7 +6448,7 @@
      "are headed for",
      "are going to"
     ],
-    "translation": "이 오렌지 상자들은 북유럽의 **슈퍼마켓행**이에요."
+    "translation": "이 오렌지 상자들은 북유럽의 슈퍼마켓으로 **갈 거예요**."
    },
    {
     "sentence": "The plane ___ Tokyo, but it had to land in Osaka.",
@@ -6470,7 +6470,7 @@
      "are heading for",
      "are going to"
     ],
-    "translation": "오늘의 마지막 여객선 두 편은 **북쪽 섬들로 가는** 배예요."
+    "translation": "오늘의 마지막 여객선 두 편은 북쪽 섬들로 **가는** 배예요."
    }
   ],
   "compose": {
@@ -6487,8 +6487,7 @@
     "sentence": "I think the taxi driver ___ us.",
     "answer": "overcharged",
     "accepted_answers": [
-     "overcharged",
-     "ripped off"
+     "overcharged"
     ],
     "translation": "택시 기사가 우리에게 **바가지를 씌운** 것 같아요."
    },
@@ -6514,8 +6513,7 @@
     "sentence": "My friend speaks the language, so nobody tries to ___ her.",
     "answer": "overcharge",
     "accepted_answers": [
-     "overcharge",
-     "rip off"
+     "overcharge"
     ],
     "translation": "제 친구는 그 나라 말을 해서 아무도 친구에게 **바가지를 씌우려** 하지 않아요."
    },
@@ -6733,7 +6731,7 @@
     "accepted_answers": [
      "detour"
     ],
-    "translation": "다리를 수리하는 동안 버스들은 **멀리 우회해야** 해요."
+    "translation": "다리를 수리하는 동안 버스들은 멀리 **우회해야** 해요."
    }
   ],
   "compose": {
@@ -7310,7 +7308,7 @@
      "venture",
      "go"
     ],
-    "translation": "저라면 이런 폭풍 속에 **감히 밖으로 나가지** 않을 거예요."
+    "translation": "저라면 이런 폭풍 속에 **감히** 밖으로 **나가지** 않을 거예요."
    },
    {
     "sentence": "We finally ___ into the jungle with a guide.",
@@ -7319,7 +7317,7 @@
      "ventured",
      "went"
     ],
-    "translation": "우리는 마침내 가이드와 함께 **과감히 정글로 들어갔어요**."
+    "translation": "우리는 마침내 가이드와 함께 **과감히** 정글로 **들어갔어요**."
    },
    {
     "sentence": "Have you ever ___ outside the city on your own?",
@@ -7328,7 +7326,7 @@
      "ventured",
      "gone"
     ],
-    "translation": "혼자서 **과감히 도시 밖으로 나가 본** 적 있어요?"
+    "translation": "혼자서 **과감히** 도시 밖으로 **나가 본** 적 있어요?"
    },
    {
     "sentence": "The hikers ___ too far from the trail and had to be rescued.",
@@ -7566,7 +7564,7 @@
     "accepted_answers": [
      "surcharge"
     ],
-    "translation": "가격에 **유류 할증료**가 포함돼 있나요?"
+    "translation": "가격에 유류 **할증료**가 포함돼 있나요?"
    },
    {
     "sentence": "Taxis add a 20 percent ___ after midnight.",

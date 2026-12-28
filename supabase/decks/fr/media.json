@@ -151,7 +151,7 @@
      "à la télé",
      "à la télévision"
     ],
-    "translation": "이 가수는 **텔레비전**에 자주 **나와요**."
+    "translation": "이 가수는 **텔레비전**에 자주 나와요."
    },
    {
     "sentence": "Maman, je suis ___ !",
@@ -160,7 +160,7 @@
      "à la télé",
      "à la télévision"
     ],
-    "translation": "엄마, 나 **텔레비전에 나와**!"
+    "translation": "엄마, 나 **텔레비전**에 나와!"
    },
    {
     "sentence": "Tu as vu le match ___ ?",
@@ -1148,7 +1148,7 @@
     "accepted_answers": [
      "amour"
     ],
-    "translation": "그는 **연애편지**를 쓰고 있어요."
+    "translation": "그는 **연애**편지를 쓰고 있어요."
    },
    {
     "sentence": "Son premier ___ est dans sa classe.",
@@ -1156,7 +1156,7 @@
     "accepted_answers": [
      "amour"
     ],
-    "translation": "그의 **첫사랑**은 같은 반에 있어요."
+    "translation": "그의 첫**사랑**은 같은 반에 있어요."
    },
    {
     "sentence": "Roméo est mort par ___.",
@@ -1906,7 +1906,7 @@
     "accepted_answers": [
      "émission"
     ],
-    "translation": "이 **요리 프로그램**은 토요일마다 해요."
+    "translation": "이 요리 **프로그램**은 토요일마다 해요."
    },
    {
     "sentence": "L'___ commence juste après les informations.",
@@ -1922,7 +1922,7 @@
     "accepted_answers": [
      "émission"
     ],
-    "translation": "그 가수는 **라디오 프로그램**에 초대 손님으로 나왔어요."
+    "translation": "그 가수는 라디오 **프로그램**에 초대 손님으로 나왔어요."
    },
    {
     "sentence": "Mes parents ne ratent jamais cette ___ politique.",
@@ -1930,7 +1930,7 @@
     "accepted_answers": [
      "émission"
     ],
-    "translation": "부모님은 이 **정치 프로그램**을 절대 놓치지 않으세요."
+    "translation": "부모님은 이 정치 **프로그램**을 절대 놓치지 않으세요."
    }
   ],
   "compose": {
@@ -2545,7 +2545,7 @@
     "accepted_answers": [
      "épisodes"
     ],
-    "translation": "이번 시즌은 **6회**밖에 안 돼요."
+    "translation": "이번 시즌은 6**회**밖에 안 돼요."
    },
    {
     "sentence": "J'ai raté l'___ d'hier soir.",
@@ -2648,7 +2648,8 @@
     "answer": "faire peur à",
     "accepted_answers": [
      "faire peur à",
-     "effrayer"
+     "terrifier",
+     "terroriser"
     ],
     "translation": "동생 좀 그만 **무섭게 해**!"
    },
@@ -4156,8 +4157,7 @@
     "sentence": "L'inspecteur refuse de ___ cette affaire.",
     "answer": "laisser tomber",
     "accepted_answers": [
-     "laisser tomber",
-     "abandonner"
+     "laisser tomber"
     ],
     "translation": "형사는 이 사건을 **포기하려** 하지 않아요."
    },
@@ -4332,7 +4332,7 @@
      "D'après",
      "Selon"
     ],
-    "translation": "네 생각에 **따르면** 누가 범인이야?"
+    "translation": "네 **생각에는** 누가 범인이야?"
    },
    {
     "sentence": "___ la presse, le couple s'est séparé cet été.",
@@ -5036,7 +5036,10 @@
      "tirés d'une histoire vraie",
      "inspirés d'une histoire vraie",
      "basés sur une histoire vraie",
-     "inspirés de faits réels"
+     "inspirés de faits réels",
+     "tirés d'histoires vraies",
+     "inspirés d'histoires vraies",
+     "basés sur des histoires vraies"
     ],
     "translation": "저는 **실화를 바탕으로 한** 소설을 더 좋아해요."
    },
@@ -5201,7 +5204,7 @@
      "passionnante",
      "fascinante"
     ],
-    "translation": "가이드는 성의 역사를 **마음을 사로잡게** 이야기해요."
+    "translation": "가이드는 성의 역사를 **마음을 사로잡는** 방식으로 이야기해요."
    },
    {
     "sentence": "Les premiers épisodes sont ___, mais la suite est décevante.",
@@ -5316,7 +5319,7 @@
     "accepted_answers": [
      "grève"
     ],
-    "translation": "시나리오 작가들은 다섯 달 동안 **파업했어요**."
+    "translation": "시나리오 작가들은 다섯 달 동안 **파업**했어요."
    },
    {
     "sentence": "Les syndicats appellent à la ___ jeudi prochain.",
@@ -5324,7 +5327,7 @@
     "accepted_answers": [
      "grève"
     ],
-    "translation": "노조는 다음 주 목요일에 **파업하자고** 호소하고 있어요."
+    "translation": "노조는 다음 주 목요일에 **파업**하자고 호소하고 있어요."
    },
    {
     "sentence": "Le journal consacre deux pages à la ___ des professeurs.",
@@ -5659,7 +5662,7 @@
      "incendies",
      "feux"
     ],
-    "translation": "날씨가 아주 건조했고 **산불**이 점점 늘어났어요."
+    "translation": "날씨가 아주 건조했고 산**불**이 점점 늘어났어요."
    }
   ],
   "compose": {
@@ -5695,8 +5698,7 @@
     "answer": "mettre fin à",
     "accepted_answers": [
      "mettre fin à",
-     "mettre un terme à",
-     "arrêter"
+     "mettre un terme à"
     ],
     "translation": "그 그룹은 투어를 **끝내기로** 했어요."
    },
@@ -6104,7 +6106,7 @@
     "accepted_answers": [
      "à l'affiche"
     ],
-    "translation": "이 연극은 20년 동안 **계속 공연됐어요**."
+    "translation": "이 연극은 20년 동안 계속 **공연됐어요**."
    },
    {
     "sentence": "Elle est ___ de deux comédies ce printemps.",
@@ -6131,7 +6133,7 @@
     "accepted_answers": [
      "à l'affiche"
     ],
-    "translation": "혹평에도 불구하고 그 뮤지컬은 6월까지 **계속 공연돼요**."
+    "translation": "혹평에도 불구하고 그 뮤지컬은 6월까지 계속 **공연돼요**."
    }
   ],
   "compose": {
@@ -6721,7 +6723,7 @@
      "révéler le secret",
      "cracher le morceau"
     ],
-    "translation": "비밀을 **누설하지** 않겠다고 약속해 줘!"
+    "translation": "**비밀을 누설하지** 않겠다고 약속해 줘!"
    },
    {
     "sentence": "La surprise est gâchée : quelqu'un ___.",
@@ -6731,7 +6733,7 @@
      "a révélé le secret",
      "a craché le morceau"
     ],
-    "translation": "깜짝 이벤트는 망했어요. 누군가 비밀을 **누설했어요**."
+    "translation": "깜짝 이벤트는 망했어요. 누군가 **비밀을 누설했어요**."
    },
    {
     "sentence": "L'acteur ___ pendant une interview.",
@@ -6741,7 +6743,7 @@
      "a révélé le secret",
      "a craché le morceau"
     ],
-    "translation": "그 배우는 인터뷰 중에 비밀을 **누설했어요**."
+    "translation": "그 배우는 인터뷰 중에 **비밀을 누설했어요**."
    },
    {
     "sentence": "Si tu ___, plus personne ne te fera confiance.",
@@ -6751,7 +6753,7 @@
      "révèles le secret",
      "craches le morceau"
     ],
-    "translation": "네가 비밀을 **누설하면** 이제 아무도 널 믿지 않을 거야."
+    "translation": "네가 **비밀을 누설하면** 이제 아무도 널 믿지 않을 거야."
    },
    {
     "sentence": "Qui ___ en premier, le mari ou la femme ?",
@@ -6761,7 +6763,7 @@
      "révélera le secret",
      "crachera le morceau"
     ],
-    "translation": "남편과 아내 중 누가 먼저 비밀을 **누설할까요**?"
+    "translation": "남편과 아내 중 누가 먼저 **비밀을 누설할까요**?"
    },
    {
     "sentence": "C'est en souriant à la caméra qu'elle ___.",
@@ -6771,7 +6773,7 @@
      "a révélé le secret",
      "a craché le morceau"
     ],
-    "translation": "그녀는 카메라를 보고 웃는 바람에 비밀을 **누설하고 말았어요**."
+    "translation": "그녀는 카메라를 보고 웃는 바람에 **비밀을 누설하고 말았어요**."
    }
   ],
   "compose": {

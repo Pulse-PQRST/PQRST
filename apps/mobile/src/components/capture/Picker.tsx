@@ -1,9 +1,9 @@
 // 5-2 표현 고르기 · 5-3 뜻 펼치기 · 뜻 고치기 시트
 //   후보 행(왼쪽 체크, 오른쪽 CEFR) · 다의어는 눌러서 펼침, 문맥 뜻만 기본 체크 · '쉬운 단어 가리기' · '+ 직접 입력'(ManualSheet)
-//   자동 저장된 것이 있으면 위에 보여 주고, 남은 후보는 골라도 되고 [확인]만 눌러도 된다
+//   자동 저장된 것이 있으면 위에 보여 주고, 남은 후보는 골라도 되고 [확인]만 눌러도 된다. 다 저장했어도 빠진 표현은 직접 입력할 수 있다
 //   체크한 표현 아래에 제안한 태그 — 누르면 고치는 시트. 이미 저장한 표현인지는 검토에서 알려 주지 않는다 (잊었는지 스스로 판단하게)
 import { useState } from 'react';
-import { Pressable, StyleSheet, View } from 'react-native';
+import { Pressable, StyleSheet, useWindowDimensions, View } from 'react-native';
 
 import { TagPicker } from '@/components/Tags';
 import { AddRow, Button, Card, Checkbox, Chip, ErrorText, Icon, IconButton, Input, Page, SectionLabel, Sheet, T, useColors } from '@/components/ui';
@@ -13,7 +13,7 @@ import { logEvent } from '@/lib/events';
 import { genderLabel } from '@/lib/grammar';
 import { useSaveSetting } from '@/lib/prefs';
 import { useProfile } from '@/lib/profile';
-import { sentenceWith, shownReading } from '@/lib/text-match';
+import { dots, sentenceWith, shownReading } from '@/lib/text-match';
 import { tagLabel, tagRef } from '@/lib/tags';
 
 import { mainSense, setChecked } from './check';
@@ -34,6 +34,8 @@ export function Picker({ capture, top, onClose, leaving, onDirty }: OutcomeProps
       .map(toDraft)
       .map((d) => (saved.length ? { ...d, checked: false } : d)),
   );
+  /** 고를 후보가 있었는지. 자동으로 다 저장했으면 직접 입력만 남는다 */
+  const hasCandidates = capture.candidates.some((x) => x.state === 'pending');
   /** '쉬운 단어 가리기'를 저장하지 못한 이유 */
   const [hideError, setHideError] = useState<string | null>(null);
   const [revealed, setRevealed] = useState<string[]>([]);
@@ -78,7 +80,13 @@ export function Picker({ capture, top, onClose, leaving, onDirty }: OutcomeProps
         contentStyle={{ gap: 32 }}
       >
         {/* 형광은 저장된 것과 지금 체크한 표현을 따라간다 */}
-        <SourceCard capture={capture} highlight={[...saved, ...drafts.filter((d) => d.checked)].map((x) => x.expression)} />
+        <SourceCard
+          capture={capture}
+          highlight={[
+            ...saved.map((x) => ({ expression: x.expression, within: x.context_sentence })),
+            ...drafts.filter((d) => d.checked).map((d) => ({ expression: d.expression, within: d.contextSentence })),
+          ]}
+        />
         {saved.length > 0 && (
           <View>
             <SectionLabel>{t.capture.autoSaved.title}</SectionLabel>
@@ -88,38 +96,42 @@ export function Picker({ capture, top, onClose, leaving, onDirty }: OutcomeProps
         <View style={{ gap: 12 }}>
           <SectionLabel
             right={
-              <Pressable
-                onPress={async () => setHideError(await saveSetting('hide_easy', !hideEasy))}
-                hitSlop={12}
-                accessibilityRole="switch"
-                accessibilityLabel={t.capture.picker.hideEasyLabel}
-                accessibilityState={{ checked: hideEasy }}
-              >
-                <T v="meta" style={{ color: c.text }}>
-                  {t.capture.picker.hideEasy(hideEasy)}
-                </T>
-              </Pressable>
+              hasCandidates && (
+                <Pressable
+                  onPress={async () => setHideError(await saveSetting('hide_easy', !hideEasy))}
+                  hitSlop={12}
+                  accessibilityRole="switch"
+                  accessibilityLabel={t.capture.picker.hideEasyLabel}
+                  accessibilityState={{ checked: hideEasy }}
+                >
+                  <T v="meta" style={{ color: c.text }}>
+                    {t.capture.picker.hideEasy(hideEasy)}
+                  </T>
+                </Pressable>
+              )
             }
           >
             {saved.length ? t.capture.autoSaved.more : t.capture.picker.candidatesLabel}
           </SectionLabel>
-          <View>
-            {visible.map((d) => (
-              <CandidateRow
-                key={d.key}
-                draft={d}
-                onChange={(f) => {
-                  // 가리기를 켰어도 손댄 줄은 남긴다. 체크를 푸는 순간 사라지면 다른 뜻을 고를 수 없다
-                  if (hideEasy && d.isEasy) setRevealed((r) => (r.includes(d.key) ? r : [...r, d.key]));
-                  patch(d.key, f);
-                }}
-                onEditTags={() => setTagging(d.key)}
-                onEditSense={(senseKey) => setEditing({ draftKey: d.key, senseKey })}
-              />
-            ))}
-            {!visible.length && <T v="sub">{t.capture.picker.onlyEasy}</T>}
-          </View>
-          <AddRow label={t.capture.picker.addManual} onPress={() => setManualOpen(true)} />
+          {(hasCandidates || visible.length > 0) && (
+            <View>
+              {visible.map((d) => (
+                <CandidateRow
+                  key={d.key}
+                  draft={d}
+                  onChange={(f) => {
+                    // 가리기를 켰어도 손댄 줄은 남긴다. 체크를 푸는 순간 사라지면 다른 뜻을 고를 수 없다
+                    if (hideEasy && d.isEasy) setRevealed((r) => (r.includes(d.key) ? r : [...r, d.key]));
+                    patch(d.key, f);
+                  }}
+                  onEditTags={() => setTagging(d.key)}
+                  onEditSense={(senseKey) => setEditing({ draftKey: d.key, senseKey })}
+                />
+              ))}
+              {!visible.length && <T v="sub">{t.capture.picker.onlyEasy}</T>}
+            </View>
+          )}
+          <AddRow label={hasCandidates ? t.capture.picker.addManual : t.capture.picker.addManualOnly} onPress={() => setManualOpen(true)} />
         </View>
       </Page>
 
@@ -127,6 +139,7 @@ export function Picker({ capture, top, onClose, leaving, onDirty }: OutcomeProps
         visible={manualOpen}
         onClose={() => setManualOpen(false)}
         drafts={drafts}
+        noCandidates={!hasCandidates}
         sentenceOf={sentenceOf}
         source={capture.raw_text}
         lang={capture.lang}
@@ -187,6 +200,8 @@ function CandidateRow({
   onEditSense: (senseKey: string) => void;
 }) {
   const multi = d.senses.length > 1;
+  // 글씨가 크면 뜻과 '뜻 N개'가 한 줄에 안 들어가 품사만 남는다 → 뜻을 두 줄까지 보이고 개수는 아래로
+  const large = useWindowDimensions().fontScale > 1.3;
   const main = mainSense(d.senses);
   // 저장하면 보이는 이름과 같게 기본형으로. 읽는 법도 기본형 기준이다
   const name = d.baseForm ?? d.expression;
@@ -194,13 +209,11 @@ function CandidateRow({
   // 성은 뜻마다 다를 수 있어서(el capital / la capital) 문맥 뜻의 grammar.gender
   const g = genderLabel(main?.grammar, true);
   const gender = g ? `(${g})` : '';
-  const subParts = [
+  const subParts = dots([
     shownReading(main?.reading, name),
     pos ? `${pos}${gender}` : null,
     main ? `${multi ? `${(main.index ?? 0) + 1}. ` : ''}${main.meaning}` : null,
-  ]
-    .filter(Boolean)
-    .join(' · ');
+  ]);
   const cefr = main?.cefr ?? null;
   const toggle = () => onChange((x) => setChecked(x, !x.checked));
 
@@ -221,8 +234,8 @@ function CandidateRow({
           <T v="item">{name}</T>
           {/* 뜻이 여럿이면 한 줄: 앞은 '…'로 줄이고 '뜻 N개'는 잘리지 않게 고정 (전체는 펼쳐서 봄).
               뜻이 하나면 펼칠 곳이 없으므로 뜻을 자르지 않고, 팁도 아래에 같이 보임 */}
-          <View style={styles.subLine}>
-            <T v="caption" numberOfLines={multi ? 1 : undefined} style={{ flex: 1 }}>
+          <View style={large ? undefined : styles.subLine}>
+            <T v="caption" numberOfLines={multi ? (large ? 2 : 1) : undefined} style={large ? undefined : { flex: 1 }}>
               {subParts}
             </T>
             {multi && (
@@ -233,7 +246,7 @@ function CandidateRow({
           </View>
           {!multi && main?.tip ? <T v="caption">{main.tip}</T> : null}
         </View>
-        {cefr && <T v="meta">{cefr}</T>}
+        {cefr && <T v="meta" maxFontSizeMultiplier={1.5}>{cefr}</T>}
         {/* 뜻 글자만 고칠 수 있음 — 뜻이 하나면 행에서, 여럿이면 펼친 뜻마다 */}
         {!multi && main && <IconButton name="edit" label={t.capture.editMeaning.title} onPress={() => onEditSense(main.key)} />}
         {multi && (
@@ -276,9 +289,7 @@ function CandidateRow({
                 {/* 다른 뜻은 상태 문구 없음 — 기본 체크는 체크 표시로 이미 보임 */}
                 {(s.inContext || s.tip) && (
                   <T v="caption">
-                    {[s.inContext ? t.capture.picker.senseInContext : null, s.tip]
-                      .filter(Boolean)
-                      .join(' · ')}
+                    {dots([s.inContext ? t.capture.picker.senseInContext : null, s.tip])}
                   </T>
                 )}
               </View>

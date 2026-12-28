@@ -10,9 +10,12 @@ export const capture = {
     discardBody: '직접 적은 내용이 사라져요.',
     discard: '나가기',
     keepPicking: '계속',
+    /** 직접 적은 표현이나 고친 뜻이 있는데 영역을 다시 지정할 때. 본문은 discardBody */
+    recropTitle: '영역을 다시 지정할까요?',
+    recrop: '다시 지정',
     /** 영역 다시 지정 → 서버가 거절 (이미 검토·저장함) */
     recropUnavailable: '지금은 다시 인식할 수 없어요.',
-    analyzing: '분석 중이에요 · 길면 30초 정도 걸릴 수 있어요',
+    analyzing: '분석 중이에요 · 길면 1분 정도 걸릴 수 있어요',
   },
 
   /** 저장 버튼 — 고르기·실패 화면 공통 */
@@ -29,6 +32,8 @@ export const capture = {
     candidatesLabel: '후보 표현',
     onlyEasy: '쉬운 단어라서 모두 가려졌어요.\n‘쉬운 단어 가리기’를 꺼 보세요.',
     addManual: '+ 후보에 없으면 직접 입력',
+    /** 자동으로 다 저장해서 남은 후보가 없을 때 */
+    addManualOnly: '+ 직접 입력',
     /** 화면 읽기 동작: 펼치지 않고 고르기 */
     check: '고르기',
     /** 다의어 행 오른쪽 '뜻 3개' */
@@ -46,10 +51,10 @@ export const capture = {
     note: '고친 뜻은 새 뜻으로 저장돼요',
   },
 
-  /** 자동 저장됨 (Outcomes.AlreadySaved) */
+  /** 자동 저장됨 (Picker 위쪽) */
   autoSaved: {
     title: '자동 저장된 표현',
-    /** 추천하지 않아 저장하지 않은 후보 위 */
+    /** 추천하지 않아 저장하지 않은 후보와 직접 입력 위 */
     more: '더 저장할 표현이 있나요?',
   },
 
@@ -58,6 +63,9 @@ export const capture = {
     stuck: '분석이 오래 걸리고 있어요',
     hintImage: '다시 시도하거나, 인식 영역을 다시 지정하거나,\n저장할 표현을 직접 입력할 수 있어요',
     hint: '다시 시도하거나, 저장할 표현을 직접 입력할 수 있어요',
+    /** 다시 시도해도 결과가 같을 때 (지원하지 않는 언어 등) */
+    hintImageNoRetry: '인식 영역을 다시 지정하거나,\n저장할 표현을 직접 입력할 수 있어요',
+    hintNoRetry: '저장할 표현이 있으면 직접 입력할 수 있어요',
     /** 직접 입력한 표현 빼기 — 화면 읽기 */
     remove: '빼기',
     addManual: '+ 직접 입력',
@@ -82,7 +90,7 @@ export const capture = {
 
   /** F7 저장 뒤 중복 안내 (DuplicateDialog) */
   duplicate: {
-    resaved: '이미 저장된 표현이에요.',
+    resaved: '이미 저장된 표현이에요',
     newSense: '새 뜻이 추가됐어요',
     showPast: '지난 문맥 보기',
     hidePast: '지난 문맥 접기',

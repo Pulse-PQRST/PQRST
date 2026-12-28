@@ -1,13 +1,16 @@
 // 검토 상세에서 고를 게 없는 경우
-//   AlreadySaved: 서버가 이미 저장함(자동 저장·중복) — 결과만 보여 주고 '확인'
-//   Failed: 분석 실패·멈춤 — 다시 시도, 또는 표현 직접 입력해 저장
-import { useEffect, useState } from 'react';
+//   AlreadySaved: 중복이라 서버가 이미 저장함, 또는 검토가 끝난 글 — 결과만 보여 주고 '확인'
+//   Failed: 분석 실패·멈춤 — 다시 시도(해도 소용없으면 뺀다), 또는 표현 직접 입력해 저장
+import { useCallback, useEffect, useState } from 'react';
 import { StyleSheet, View } from 'react-native';
 
 import { AddRow, Button, Card, Checkbox, ErrorText, IconButton, Loading, Page, SectionLabel, T, useColors } from '@/components/ui';
 import { t } from '@/i18n';
-import { type Candidate, type ConfirmItem, errorText, retryAnalysis, savedSense } from '@/lib/review';
+import { errorMessage } from '@/lib/errors';
+import { type Candidate, type ConfirmItem, errorText, limitedToday, retryAnalysis, retryUseless, savedSense } from '@/lib/review';
 import { sentenceWith } from '@/lib/text-match';
+import { useReconnected } from '@/lib/use-connection';
+import { useNow } from '@/lib/use-now';
 
 import { DuplicateDialog } from './DuplicateDialog';
 import { ManualSheet } from './ManualSheet';
@@ -17,38 +20,63 @@ import { type Draft, type OutcomeProps, toSelection, useConfirmSave, useDirty } 
 
 /** 중복으로 다시 저장된 후보. 안내창에서 지난 문맥을 보려고 기존 표현의 id까지 찾는다 */
 async function fetchResaved(saved: Candidate[]): Promise<ConfirmItem[]> {
-  const out: ConfirmItem[] = [];
-  for (const x of saved) {
-    const sense = x.senses.find((s) => s.in_context) ?? x.senses[0];
-    const id = sense?.matched_sense_id;
-    const old = id ? await savedSense(id) : null;
-    if (id && old)
-      out.push({
+  const found = await Promise.all(
+    saved.map(async (x): Promise<ConfirmItem | null> => {
+      const id = (x.senses.find((s) => s.in_context) ?? x.senses[0])?.matched_sense_id;
+      const old = id ? await savedSense(id) : null;
+      if (!id || !old) return null;
+      return {
         expression_id: old.expression_id,
         expression: x.base_form ?? x.expression,
         outcome: 'resaved',
         // 이번에 분석한 뜻이 아니라 저장해 둔 뜻
         senses: [{ sense_id: id, meaning: old.meaning, outcome: 'resaved' }],
-      });
-  }
-  return out;
+      };
+    }),
+  );
+  return found.filter((x) => x !== null);
 }
 
-/** 서버가 이미 저장한 것(자동 저장 켬 · 중복) — 결과만 보여주고 '확인' */
+/** 이미 저장한 것(중복 · 검토가 끝난 글) — 결과만 보여주고 '확인' */
 export function AlreadySaved({ capture, top, onClose, leaving }: Omit<OutcomeProps, 'onDirty'>) {
   const saved = capture.candidates.filter((x) => x.state === 'saved');
   const duplicate = capture.status === 'duplicate';
   const [resaved, setResaved] = useState<ConfirmItem[] | null>(null);
+  const [error, setError] = useState<string | null>(null);
 
+  const load = useCallback(
+    () =>
+      fetchResaved(capture.candidates.filter((x) => x.state === 'saved')).then(
+        (r) => {
+          setResaved(r);
+          setError(null);
+        },
+        (e) => setError(errorMessage(e)),
+      ),
+    [capture],
+  );
   useEffect(() => {
-    if (!duplicate) return;
-    let alive = true;
-    fetchResaved(capture.candidates.filter((x) => x.state === 'saved')).then((r) => alive && setResaved(r));
-    return () => {
-      alive = false;
-    };
-  }, [capture, duplicate]);
+    if (duplicate) load();
+  }, [duplicate, load]);
+  useReconnected(() => {
+    if (duplicate && !resaved) load();
+  });
 
+  if (duplicate && !resaved && error)
+    return (
+      <Page top={top()}>
+        <SourceCard capture={capture} />
+        <ErrorText>{error}</ErrorText>
+        <Button
+          title={t.common.retry}
+          kind="secondary"
+          onPress={() => {
+            setError(null);
+            load();
+          }}
+        />
+      </Page>
+    );
   if (duplicate && !resaved) return <Loading top={top()} />;
   if (duplicate && resaved?.length)
     return (
@@ -70,6 +98,7 @@ export function AlreadySaved({ capture, top, onClose, leaving }: Omit<OutcomePro
 
 export function Failed({ capture, top, stuck, onClose, leaving, onDirty }: OutcomeProps & { stuck: boolean }) {
   const c = useColors();
+  const now = useNow();
   const [retrying, setRetrying] = useState(false);
   const [retryError, setRetryError] = useState<string | null>(null);
   const [manual, setManual] = useState<Draft[]>([]);
@@ -77,6 +106,8 @@ export function Failed({ capture, top, stuck, onClose, leaving, onDirty }: Outco
   const { save, saving, saveError, result } = useConfirmSave(capture.id, onClose);
   useDirty(!saving && manual.length > 0, onDirty);
   const sentenceOf = (expr: string) => sentenceWith(expr, [], capture.raw_text);
+  const canRetry = stuck || !retryUseless(capture, now);
+  const f = t.capture.failed;
 
   return (
     <>
@@ -89,7 +120,7 @@ export function Failed({ capture, top, stuck, onClose, leaving, onDirty }: Outco
               {saveError && <ErrorText>{saveError}</ErrorText>}
               <Button title={t.capture.saveSelected(manual.length)} loading={saving || leaving} onPress={() => save(manual.map(toSelection))} />
             </>
-          ) : (
+          ) : canRetry ? (
             <>
               {retryError && <ErrorText>{retryError}</ErrorText>}
               <Button
@@ -105,20 +136,22 @@ export function Failed({ capture, top, stuck, onClose, leaving, onDirty }: Outco
                 }}
               />
             </>
-          )
+          ) : undefined
         }
       >
         <SourceCard capture={capture} />
         {/* 실패는 빨간 테두리와 빨간 글씨로 */}
         <Card style={stuck ? undefined : { borderColor: c.error }}>
           <T v="item" style={stuck ? undefined : { color: c.error }}>
-            {stuck ? t.capture.failed.stuck : errorText(capture.error)}
+            {stuck ? f.stuck : errorText(capture, now)}
           </T>
-          <T v="sub">
-            {capture.image_path
-              ? t.capture.failed.hintImage
-              : t.capture.failed.hint}
-          </T>
+          {/* 직접 입력한 것이 있으면 버튼이 '저장'으로 바뀌어 '다시 시도'가 없다 */}
+          {!manual.length && (
+            <T v="sub">
+              {/* 한도를 다 쓴 날은 영역을 다시 지정해도 분석할 수 없다 */}
+              {capture.image_path && !limitedToday(capture, now) ? (canRetry ? f.hintImage : f.hintImageNoRetry) : canRetry ? f.hint : f.hintNoRetry}
+            </T>
+          )}
         </Card>
         {manual.map((d) => (
           <View key={d.key} style={styles.candidate}>
@@ -129,12 +162,12 @@ export function Failed({ capture, top, stuck, onClose, leaving, onDirty }: Outco
             </View>
             <IconButton
               name="close"
-              label={t.capture.failed.remove}
+              label={f.remove}
               onPress={() => setManual((ms) => ms.filter((m) => m.key !== d.key))}
             />
           </View>
         ))}
-        <AddRow label={t.capture.failed.addManual} onPress={() => setSheet(true)} />
+        <AddRow label={f.addManual} onPress={() => setSheet(true)} />
       </Page>
       <ManualSheet
         visible={sheet}

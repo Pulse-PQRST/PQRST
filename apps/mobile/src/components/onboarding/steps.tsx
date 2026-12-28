@@ -62,7 +62,8 @@ export function LevelStep({
                 />
               ))}
             </View>
-            {picked && <T v="sub">{picked.sub}</T>}
+            {/* 고르기 전에도 자리를 비워 둔다. 설명이 끼어들면 다음 언어의 칩이 내려가 잘못 누른다 */}
+            <T v="sub" accessible={!!picked}>{picked?.sub ?? ' '}</T>
           </View>
         );
       })}

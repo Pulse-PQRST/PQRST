@@ -313,7 +313,7 @@
     "accepted_answers": [
      "oficinas"
     ],
-    "translation": "저희 **사무실들**은 시내에 있어요."
+    "translation": "저희 **사무실**은 시내에 있어요."
    }
   ],
   "compose": {
@@ -703,61 +703,67 @@
  },
  {
   "level": "A1",
-  "expression": "en punto",
+  "expression": "examen",
   "tags": [],
   "sentences": [
    {
-    "sentence": "Son las tres ___.",
-    "answer": "en punto",
+    "sentence": "Mañana tengo un ___ de español.",
+    "answer": "examen",
     "accepted_answers": [
-     "en punto"
+     "examen",
+     "test"
     ],
-    "translation": "세 시 **정각**이에요."
+    "translation": "저는 내일 스페인어 **시험**이 있어요."
    },
    {
-    "sentence": "La clase empieza a las ocho ___.",
-    "answer": "en punto",
+    "sentence": "¿A qué hora es el ___?",
+    "answer": "examen",
     "accepted_answers": [
-     "en punto"
+     "examen",
+     "test"
     ],
-    "translation": "수업은 여덟 시 **정각**에 시작해요."
+    "translation": "**시험**은 몇 시예요?"
    },
    {
-    "sentence": "¿Nos vemos a la una ___?",
-    "answer": "en punto",
+    "sentence": "El ___ es muy difícil.",
+    "answer": "examen",
     "accepted_answers": [
-     "en punto"
+     "examen",
+     "test"
     ],
-    "translation": "우리 한 시 **정각**에 만날까요?"
+    "translation": "**시험**이 아주 어려워요."
    },
    {
-    "sentence": "Salgo del trabajo a las seis ___.",
-    "answer": "en punto",
+    "sentence": "Estudio mucho para el ___.",
+    "answer": "examen",
     "accepted_answers": [
-     "en punto"
+     "examen",
+     "test"
     ],
-    "translation": "저는 여섯 시 **정각**에 퇴근해요."
+    "translation": "저는 **시험**을 위해 공부를 많이 해요."
    },
    {
-    "sentence": "Mañana a las diez ___, por favor.",
-    "answer": "en punto",
+    "sentence": "En agosto no hay ___.",
+    "answer": "exámenes",
     "accepted_answers": [
-     "en punto"
+     "exámenes",
+     "tests"
     ],
-    "translation": "내일 열 시 **정각**에 부탁해요."
+    "translation": "8월에는 **시험**이 없어요."
    },
    {
-    "sentence": "El tren llegó a las cinco ___.",
-    "answer": "en punto",
+    "sentence": "Marta está nerviosa por el ___.",
+    "answer": "examen",
     "accepted_answers": [
-     "en punto"
+     "examen",
+     "test"
     ],
-    "translation": "기차는 다섯 시 **정각**에 도착했어요."
+    "translation": "마르타는 **시험** 때문에 긴장했어요."
    }
   ],
   "compose": {
-   "prompt": "동료에게 회의가 두 시 정각이라고 알려 주는 상황입니다.",
-   "model_answer": "La reunión es a las dos en punto."
+   "prompt": "친구에게 영어 시험이 무슨 요일인지 묻는 상황입니다.",
+   "model_answer": "¿Qué día es el examen de inglés?"
   }
  },
  {
@@ -954,69 +960,61 @@
  },
  {
   "level": "A1",
-  "expression": "trabajar de",
-  "tags": [
-   "work"
-  ],
+  "expression": "biblioteca",
+  "tags": [],
   "sentences": [
    {
-    "sentence": "Mi hermano ___ cocinero.",
-    "answer": "trabaja de",
+    "sentence": "Estudio en la ___ por la tarde.",
+    "answer": "biblioteca",
     "accepted_answers": [
-     "trabaja de",
-     "trabaja como"
+     "biblioteca"
     ],
-    "translation": "제 남동생은 요리사**로 일해요**."
+    "translation": "저는 오후에 **도서관**에서 공부해요."
    },
    {
-    "sentence": "¿Quieres ___ profesor?",
-    "answer": "trabajar de",
+    "sentence": "Hay muchos libros en la ___.",
+    "answer": "biblioteca",
     "accepted_answers": [
-     "trabajar de",
-     "trabajar como"
+     "biblioteca"
     ],
-    "translation": "선생님**으로 일하고** 싶어요?"
+    "translation": "**도서관**에는 책이 많이 있어요."
    },
    {
-    "sentence": "Ya no ___ secretario.",
-    "answer": "trabajo de",
+    "sentence": "¿Dónde está la ___?",
+    "answer": "biblioteca",
     "accepted_answers": [
-     "trabajo de",
-     "trabajo como"
+     "biblioteca"
     ],
-    "translation": "저는 이제 비서**로 일하지** 않아요."
+    "translation": "**도서관**은 어디에 있어요?"
    },
    {
-    "sentence": "Mi prima ___ enfermera en Perú.",
-    "answer": "trabaja de",
+    "sentence": "La ___ abre a las nueve.",
+    "answer": "biblioteca",
     "accepted_answers": [
-     "trabaja de",
-     "trabaja como"
+     "biblioteca"
     ],
-    "translation": "제 사촌은 페루에서 간호사**로 일해요**."
+    "translation": "**도서관**은 아홉 시에 열어요."
    },
    {
-    "sentence": "Ana y yo ___ guías.",
-    "answer": "trabajamos de",
+    "sentence": "Los domingos no voy a la ___.",
+    "answer": "biblioteca",
     "accepted_answers": [
-     "trabajamos de",
-     "trabajamos como"
+     "biblioteca"
     ],
-    "translation": "아나와 저는 가이드**로 일해요**."
+    "translation": "저는 일요일에는 **도서관**에 안 가요."
    },
    {
-    "sentence": "En verano voy a ___ recepcionista.",
-    "answer": "trabajar de",
+    "sentence": "Nuestra escuela tiene una ___ grande.",
+    "answer": "biblioteca",
     "accepted_answers": [
-     "trabajar de",
-     "trabajar como"
+     "biblioteca"
     ],
-    "translation": "여름에 저는 접수원**으로 일할 거예요**."
+    "translation": "우리 학교에는 큰 **도서관**이 있어요."
    }
   ],
   "compose": {
-   "prompt": "처음 만난 사람에게 아버지의 직업을 말하는 상황입니다.",
-   "model_answer": "Mi padre trabaja de taxista en Busan."
+   "prompt": "시험 기간에 친구에게 같이 공부하자고 하는 상황입니다.",
+   "model_answer": "¿Estudiamos juntas en la biblioteca mañana?"
   }
  },
  {
@@ -1243,7 +1241,7 @@
     "accepted_answers": [
      "pregunta"
     ],
-    "translation": "저는 5번 **질문**이 이해가 안 돼요."
+    "translation": "저는 5번 **문제**가 이해가 안 돼요."
    },
    {
     "sentence": "Es una ___ muy buena.",
@@ -1259,7 +1257,7 @@
     "accepted_answers": [
      "preguntas"
     ],
-    "translation": "그 시험에는 **질문**이 스무 개 있어요."
+    "translation": "그 시험에는 **문제**가 스무 개 있어요."
    },
    {
     "sentence": "¿Alguien tiene más ___?",
@@ -1553,7 +1551,7 @@
     "accepted_answers": [
      "repite"
     ],
-    "translation": "선생님은 모든 것을 두 번 **반복하세요**."
+    "translation": "선생님은 모든 것을 두 번씩 **반복해서 말씀하세요**."
    },
    {
     "sentence": "En casa ___ las palabras nuevas.",
@@ -1579,63 +1577,64 @@
  },
  {
   "level": "A1",
-  "expression": "horario",
+  "expression": "cuaderno",
   "tags": [],
   "sentences": [
    {
-    "sentence": "Este es el ___ de clases.",
-    "answer": "horario",
+    "sentence": "Escribo las palabras nuevas en mi ___.",
+    "answer": "cuaderno",
     "accepted_answers": [
-     "horario"
+     "cuaderno",
+     "libreta"
     ],
-    "translation": "이것이 수업 **시간표**예요."
+    "translation": "저는 새 단어를 제 **공책**에 써요."
    },
    {
-    "sentence": "¿Cuál es tu ___ de trabajo?",
-    "answer": "horario",
+    "sentence": "¿De quién es este ___?",
+    "answer": "cuaderno",
     "accepted_answers": [
-     "horario"
+     "cuaderno"
     ],
-    "translation": "당신 **근무 시간**은 어떻게 돼요?"
+    "translation": "이 **공책**은 누구 거예요?"
    },
    {
-    "sentence": "Mi ___ es de nueve a seis.",
-    "answer": "horario",
+    "sentence": "El ___ azul es de Pablo.",
+    "answer": "cuaderno",
     "accepted_answers": [
-     "horario",
-     "horario de trabajo",
-     "jornada"
+     "cuaderno"
     ],
-    "translation": "제 **근무 시간**은 아홉 시부터 여섯 시까지예요."
+    "translation": "파란 **공책**은 파블로 거예요."
    },
    {
-    "sentence": "No me gusta mi nuevo ___.",
-    "answer": "horario",
+    "sentence": "Necesito dos ___ para la clase.",
+    "answer": "cuadernos",
     "accepted_answers": [
-     "horario"
+     "cuadernos",
+     "libretas"
     ],
-    "translation": "저는 새 **시간표**가 마음에 안 들어요."
+    "translation": "저는 수업에 쓸 **공책** 두 권이 필요해요."
    },
    {
-    "sentence": "Con este ___ no puedo estudiar.",
-    "answer": "horario",
+    "sentence": "Abran los ___, por favor.",
+    "answer": "cuadernos",
     "accepted_answers": [
-     "horario"
+     "cuadernos"
     ],
-    "translation": "저는 이 **근무 시간**으로는 공부할 수 없어요."
+    "translation": "여러분, **공책**을 펴 주세요."
    },
    {
-    "sentence": "Los profesores tienen ___ diferentes.",
-    "answer": "horarios",
+    "sentence": "No tengo mi ___ aquí.",
+    "answer": "cuaderno",
     "accepted_answers": [
-     "horarios"
+     "cuaderno",
+     "libreta"
     ],
-    "translation": "선생님들은 **시간표**가 서로 달라요."
+    "translation": "제 **공책**은 여기 없어요."
    }
   ],
   "compose": {
-   "prompt": "학교 사무실에서 수업 시간표를 달라고 하는 상황입니다.",
-   "model_answer": "Necesito el horario del curso, por favor."
+   "prompt": "문구점에서 공책을 사는 상황입니다.",
+   "model_answer": "Buenos días, quiero un cuaderno grande."
   }
  },
  {
@@ -1795,7 +1794,7 @@
     "accepted_answers": [
      "nueva"
     ],
-    "translation": "이 책상은 **새로운** 거예요?"
+    "translation": "이 책상은 **새** 거예요?"
    },
    {
     "sentence": "Las alumnas ___ son de Chile.",
@@ -1803,7 +1802,7 @@
     "accepted_answers": [
      "nuevas"
     ],
-    "translation": "**새로운** 여학생들은 칠레 출신이에요."
+    "translation": "**새로 온** 여학생들은 칠레 출신이에요."
    },
    {
     "sentence": "No es un libro viejo, es ___.",
@@ -2063,7 +2062,8 @@
     "sentence": "Mi vecino siempre paga el alquiler ___.",
     "answer": "a tiempo",
     "accepted_answers": [
-     "a tiempo"
+     "a tiempo",
+     "puntualmente"
     ],
     "translation": "제 이웃은 항상 월세를 **제때에** 내요."
    },
@@ -2213,71 +2213,69 @@
  },
  {
   "level": "A2",
-  "expression": "tomar apuntes",
+  "expression": "trabajar de",
   "tags": [
    "work"
   ],
   "sentences": [
    {
-    "sentence": "En clase ___ y en casa los leo otra vez.",
-    "answer": "tomo apuntes",
+    "sentence": "Mi hermano ___ cocinero.",
+    "answer": "trabaja de",
     "accepted_answers": [
-     "tomo apuntes",
-     "cojo apuntes"
+     "trabaja de",
+     "trabaja como"
     ],
-    "translation": "저는 수업 시간에 **필기하고** 집에서 그걸 다시 읽어요."
+    "translation": "제 남동생은 요리사**로 일해요**."
    },
    {
-    "sentence": "¿Siempre ___ o usas los de tus compañeros?",
-    "answer": "tomas apuntes",
+    "sentence": "¿Quieres ___ profesor?",
+    "answer": "trabajar de",
     "accepted_answers": [
-     "tomas apuntes",
-     "coges apuntes"
+     "trabajar de",
+     "trabajar como"
     ],
-    "translation": "항상 **필기해요**, 아니면 반 친구들 것을 써요?"
+    "translation": "선생님**으로 일하고** 싶어요?"
    },
    {
-    "sentence": "Ella ___ en su tableta y después los comparte con todos.",
-    "answer": "toma apuntes",
+    "sentence": "Ya no ___ secretario.",
+    "answer": "trabajo de",
     "accepted_answers": [
-     "toma apuntes",
-     "coge apuntes"
+     "trabajo de",
+     "trabajo como"
     ],
-    "translation": "그녀는 태블릿에 **필기하고** 나중에 그걸 모두와 공유해요."
+    "translation": "저는 이제 비서**로 일하지** 않아요."
    },
    {
-    "sentence": "Escuchen primero y no ___ todavía.",
-    "answer": "tomen apuntes",
+    "sentence": "Mi prima ___ enfermera en Perú.",
+    "answer": "trabaja de",
     "accepted_answers": [
-     "tomen apuntes",
-     "tomen notas",
-     "cojan apuntes"
+     "trabaja de",
+     "trabaja como"
     ],
-    "translation": "먼저 듣고, 아직 **필기하지 마세요**."
+    "translation": "제 사촌은 페루에서 간호사**로 일해요**."
    },
    {
-    "sentence": "Ayer no ___. ¿Me dejas los tuyos?",
-    "answer": "tomé apuntes",
+    "sentence": "Ana y yo ___ guías.",
+    "answer": "trabajamos de",
     "accepted_answers": [
-     "tomé apuntes",
-     "cogí apuntes"
+     "trabajamos de",
+     "trabajamos como"
     ],
-    "translation": "저는 어제 **필기를 안 했어요**. 당신 것 좀 빌려줄래요?"
+    "translation": "아나와 저는 가이드**로 일해요**."
    },
    {
-    "sentence": "Durante la charla, Diego ___ y yo miraba las fotos.",
-    "answer": "tomaba apuntes",
+    "sentence": "En verano voy a ___ recepcionista.",
+    "answer": "trabajar de",
     "accepted_answers": [
-     "tomaba apuntes",
-     "tomaba notas",
-     "cogía apuntes"
+     "trabajar de",
+     "trabajar como"
     ],
-    "translation": "강연 동안 디에고는 **필기를 했고** 저는 사진을 봤어요."
+    "translation": "여름에 저는 접수원**으로 일할 거예요**."
    }
   ],
   "compose": {
-   "prompt": "수업에 빠진 친구에게 필기를 했다고 알려 주는 상황입니다.",
-   "model_answer": "No te preocupes, yo tomé apuntes para ti."
+   "prompt": "처음 만난 사람에게 아버지의 직업을 말하는 상황입니다.",
+   "model_answer": "Mi padre trabaja de taxista en Busan."
   }
  },
  {
@@ -2320,7 +2318,7 @@
      "han aprobado",
      "pasaron"
     ],
-    "translation": "올해 수학은 학생 몇 명이 **합격했어요**?"
+    "translation": "올해 수학은 학생 몇 명이 **통과했어요**?"
    },
    {
     "sentence": "Estudias muy poco; así no vas a ___.",
@@ -2338,7 +2336,7 @@
      "aprobar",
      "pasar"
     ],
-    "translation": "수업에 오지 않고 이 과목에 **합격하는** 건 불가능해요."
+    "translation": "수업에 오지 않고 이 과목을 **통과하는** 건 불가능해요."
    }
   ],
   "compose": {
@@ -2669,77 +2667,61 @@
  },
  {
   "level": "A2",
-  "expression": "sacar buenas notas",
-  "tags": [
-   "work"
-  ],
+  "expression": "en punto",
+  "tags": [],
   "sentences": [
    {
-    "sentence": "Mi hija siempre ___ en ciencias.",
-    "answer": "saca buenas notas",
+    "sentence": "Son las tres ___.",
+    "answer": "en punto",
     "accepted_answers": [
-     "saca buenas notas",
-     "tiene buenas notas",
-     "saca buenas calificaciones"
+     "en punto"
     ],
-    "translation": "제 딸은 과학에서 항상 **좋은 성적을 받아요**."
+    "translation": "세 시 **정각**이에요."
    },
    {
-    "sentence": "Para ___, tienes que estudiar cada día.",
-    "answer": "sacar buenas notas",
+    "sentence": "La clase empieza a las ocho ___.",
+    "answer": "en punto",
     "accepted_answers": [
-     "sacar buenas notas",
-     "tener buenas notas",
-     "obtener buenas notas",
-     "sacar buenas calificaciones"
+     "en punto"
     ],
-    "translation": "**좋은 성적을 받으려면** 매일 공부해야 해요."
+    "translation": "수업은 여덟 시 **정각**에 시작해요."
    },
    {
-    "sentence": "Si ___, te compro una bici.",
-    "answer": "sacas buenas notas",
+    "sentence": "¿Nos vemos a la una ___?",
+    "answer": "en punto",
     "accepted_answers": [
-     "sacas buenas notas",
-     "tienes buenas notas",
-     "sacas buenas calificaciones"
+     "en punto"
     ],
-    "translation": "**좋은 성적을 받으면** 자전거를 사 줄게."
+    "translation": "우리 한 시 **정각**에 만날까요?"
    },
    {
-    "sentence": "¿Tu hermano ___ en la universidad?",
-    "answer": "saca buenas notas",
+    "sentence": "Salgo del trabajo a las seis ___.",
+    "answer": "en punto",
     "accepted_answers": [
-     "saca buenas notas",
-     "tiene buenas notas",
-     "saca buenas calificaciones"
+     "en punto"
     ],
-    "translation": "당신 동생은 대학에서 **좋은 성적을 받아요**?"
+    "translation": "저는 여섯 시 **정각**에 퇴근해요."
    },
    {
-    "sentence": "El año pasado no ___ porque trabajaba mucho.",
-    "answer": "saqué buenas notas",
+    "sentence": "Mañana a las diez ___, por favor.",
+    "answer": "en punto",
     "accepted_answers": [
-     "saqué buenas notas",
-     "tuve buenas notas",
-     "saqué buenas calificaciones"
+     "en punto"
     ],
-    "translation": "저는 작년에 일을 많이 해서 **좋은 성적을 못 받았어요**."
+    "translation": "내일 열 시 **정각**에 부탁해요."
    },
    {
-    "sentence": "Es difícil ___ con esta profesora.",
-    "answer": "sacar buenas notas",
+    "sentence": "El tren llegó a las cinco ___.",
+    "answer": "en punto",
     "accepted_answers": [
-     "sacar buenas notas",
-     "tener buenas notas",
-     "obtener buenas notas",
-     "sacar buenas calificaciones"
+     "en punto"
     ],
-    "translation": "이 선생님한테서 **좋은 성적을 받기**는 어려워요."
+    "translation": "기차는 다섯 시 **정각**에 도착했어요."
    }
   ],
   "compose": {
-   "prompt": "새 학기에 이루고 싶은 목표를 말하는 상황입니다.",
-   "model_answer": "Este año quiero sacar buenas notas en todo."
+   "prompt": "동료에게 회의가 두 시 정각이라고 알려 주는 상황입니다.",
+   "model_answer": "La reunión es a las dos en punto."
   }
  },
  {
@@ -2931,7 +2913,6 @@
     "answer": "enseguida",
     "accepted_answers": [
      "enseguida",
-     "inmediatamente",
      "de inmediato"
     ],
     "translation": "저는 그녀를 보고 **즉시** 당신 동생인 걸 알았어요."
@@ -3192,7 +3173,7 @@
   ],
   "compose": {
    "prompt": "전화를 잘못 건 사람에게 번호를 착각했다고 알려 주는 상황입니다.",
-   "model_answer": "Creo que usted se equivoca de número."
+   "model_answer": "Creo que se ha equivocado de número."
   }
  },
  {
@@ -3262,181 +3243,188 @@
  },
  {
   "level": "A2",
-  "expression": "imprimir",
+  "expression": "explicar",
   "tags": [],
   "sentences": [
    {
-    "sentence": "¿Puedes ___ cinco copias para la reunión?",
-    "answer": "imprimir",
+    "sentence": "¿Me puedes ___ este ejercicio, por favor?",
+    "answer": "explicar",
     "accepted_answers": [
-     "imprimir"
+     "explicar"
     ],
-    "translation": "회의에 쓸 사본을 다섯 부 **인쇄해** 줄 수 있어요?"
+    "translation": "이 연습 문제 좀 **설명해** 줄래?"
    },
    {
-    "sentence": "Esta máquina no ___ en color.",
-    "answer": "imprime",
+    "sentence": "La profesora ___ la lección dos veces.",
+    "answer": "explicó",
     "accepted_answers": [
-     "imprime"
+     "explicó",
+     "ha explicado"
     ],
-    "translation": "이 기계는 컬러로 **인쇄하지 못해요**."
+    "translation": "선생님은 그 과를 두 번 **설명하셨어요**."
    },
    {
-    "sentence": "Ayer ___ mi trabajo, pero lo olvidé en casa.",
-    "answer": "imprimí",
+    "sentence": "Mi jefe siempre ___ bien lo que tenemos que hacer.",
+    "answer": "explica",
     "accepted_answers": [
-     "imprimí"
+     "explica"
     ],
-    "translation": "저는 어제 과제를 **인쇄했는데** 집에 두고 왔어요."
+    "translation": "제 상사는 우리가 해야 할 일을 항상 잘 **설명해 줘요**."
    },
    {
-    "sentence": "No ___ el documento, léelo en la pantalla.",
-    "answer": "imprimas",
+    "sentence": "No entendí nada, ¿me lo ___ otra vez?",
+    "answer": "explicas",
     "accepted_answers": [
-     "imprimas"
+     "explicas",
+     "puedes explicar"
     ],
-    "translation": "문서를 **인쇄하지 말고** 화면으로 읽어."
+    "translation": "하나도 못 알아들었어. 다시 한번 **설명해 줄래**?"
    },
    {
-    "sentence": "Voy a ___ las entradas del concierto en la oficina.",
-    "answer": "imprimir",
+    "sentence": "En la reunión, Ana va a ___ el nuevo horario.",
+    "answer": "explicar",
     "accepted_answers": [
-     "imprimir"
+     "explicar"
     ],
-    "translation": "저는 사무실에서 콘서트 입장권을 **인쇄할 거예요**."
+    "translation": "회의에서 아나가 새 근무 시간표를 **설명할** 거예요."
    },
    {
-    "sentence": "Mis abuelos siempre ___ las fotos de sus viajes.",
-    "answer": "imprimen",
+    "sentence": "Les ___ el problema a mis compañeros por correo.",
+    "answer": "expliqué",
     "accepted_answers": [
-     "imprimen"
+     "expliqué",
+     "he explicado"
     ],
-    "translation": "저희 조부모님은 항상 여행 사진을 **인쇄하세요**."
+    "translation": "저는 동료들에게 이메일로 문제를 **설명했어요**."
    }
   ],
   "compose": {
-   "prompt": "도서관 직원에게 문서를 인쇄하고 싶다고 말하는 상황입니다.",
-   "model_answer": "Buenos días, necesito imprimir dos páginas."
+   "prompt": "수업이 끝난 뒤 선생님에게 이해하지 못한 부분을 물어보는 상황입니다.",
+   "model_answer": "Profesor, ¿puede explicar otra vez la última parte?"
   }
  },
  {
   "level": "A2",
-  "expression": "pedir permiso",
+  "expression": "documento",
   "tags": [],
   "sentences": [
    {
-    "sentence": "Tienes que ___ para salir antes.",
-    "answer": "pedir permiso",
+    "sentence": "Tienes que firmar este ___ antes del viernes.",
+    "answer": "documento",
     "accepted_answers": [
-     "pedir permiso"
+     "documento",
+     "papel"
     ],
-    "translation": "일찍 나가려면 **허락을 구해야 해요**."
+    "translation": "금요일 전에 이 **서류**에 서명해야 해."
    },
    {
-    "sentence": "Los alumnos ___ para ir al baño.",
-    "answer": "piden permiso",
+    "sentence": "¿Dónde guardaste los ___ de la empresa?",
+    "answer": "documentos",
     "accepted_answers": [
-     "piden permiso"
+     "documentos",
+     "papeles"
     ],
-    "translation": "학생들은 화장실에 가려고 **허락을 구해요**."
+    "translation": "회사 **서류** 어디에 뒀어?"
    },
    {
-    "sentence": "¿Les ___ a tus padres?",
-    "answer": "pediste permiso",
+    "sentence": "Mi jefa me envió el ___ por correo electrónico.",
+    "answer": "documento",
     "accepted_answers": [
-     "pediste permiso",
-     "has pedido permiso"
+     "documento"
     ],
-    "translation": "부모님께 **허락을 구했어**?"
+    "translation": "제 상사가 이메일로 **문서**를 보내 줬어요."
    },
    {
-    "sentence": "Ayer Ana ___ para usar la sala grande.",
-    "answer": "pidió permiso",
+    "sentence": "Para pedir la beca necesito tres ___.",
+    "answer": "documentos",
     "accepted_answers": [
-     "pidió permiso"
+     "documentos",
+     "papeles"
     ],
-    "translation": "어제 아나는 큰 방을 쓰려고 **허락을 구했어요**."
+    "translation": "장학금을 신청하려면 **서류** 세 가지가 필요해요."
    },
    {
-    "sentence": "Mi hermano usó mi coche sin ___.",
-    "answer": "pedir permiso",
+    "sentence": "El ___ tiene diez páginas, pero es fácil de leer.",
+    "answer": "documento",
     "accepted_answers": [
-     "pedir permiso",
-     "pedirme permiso"
+     "documento"
     ],
-    "translation": "제 동생은 **허락을 구하지 않고** 제 차를 썼어요."
+    "translation": "그 **문서**는 10쪽이지만 읽기 쉬워요."
    },
    {
-    "sentence": "Voy a ___ para no trabajar el viernes.",
-    "answer": "pedir permiso",
+    "sentence": "Olvidé los ___ en casa y no pude inscribirme.",
+    "answer": "documentos",
     "accepted_answers": [
-     "pedir permiso"
+     "documentos",
+     "papeles"
     ],
-    "translation": "저는 금요일에 일을 쉬려고 **허락을 구할 거예요**."
+    "translation": "**서류**를 집에 두고 와서 등록을 못 했어요."
    }
   ],
   "compose": {
-   "prompt": "수업 중에 전화를 받으러 나가려는 친구에게 조언하는 상황입니다.",
-   "model_answer": "Primero pide permiso a la profesora."
+   "prompt": "동료에게 회의에 쓸 서류를 복사해 달라고 부탁하는 상황입니다.",
+   "model_answer": "¿Puedes hacer una copia de este documento para la reunión?"
   }
  },
  {
   "level": "A2",
-  "expression": "biblioteca",
+  "expression": "horario",
   "tags": [],
   "sentences": [
    {
-    "sentence": "Voy a la ___ porque en casa hay mucho ruido.",
-    "answer": "biblioteca",
+    "sentence": "Este es el ___ de clases.",
+    "answer": "horario",
     "accepted_answers": [
-     "biblioteca"
+     "horario"
     ],
-    "translation": "저는 집이 너무 시끄러워서 **도서관**에 가요."
+    "translation": "이것이 수업 **시간표**예요."
    },
    {
-    "sentence": "En la ___ hay que hablar en voz baja.",
-    "answer": "biblioteca",
+    "sentence": "¿Cuál es tu ___ de trabajo?",
+    "answer": "horario",
     "accepted_answers": [
-     "biblioteca"
+     "horario"
     ],
-    "translation": "**도서관**에서는 작은 목소리로 말해야 해요."
+    "translation": "당신 **근무 시간**은 어떻게 돼요?"
    },
    {
-    "sentence": "¿Hasta qué hora está abierta la ___ de la universidad?",
-    "answer": "biblioteca",
+    "sentence": "Mi ___ es de nueve a seis.",
+    "answer": "horario",
     "accepted_answers": [
-     "biblioteca"
+     "horario",
+     "horario de trabajo",
+     "jornada"
     ],
-    "translation": "대학 **도서관**은 몇 시까지 열려 있어요?"
+    "translation": "제 **근무 시간**은 아홉 시부터 여섯 시까지예요."
    },
    {
-    "sentence": "Tengo que devolver estos libros a la ___.",
-    "answer": "biblioteca",
+    "sentence": "No me gusta mi nuevo ___.",
+    "answer": "horario",
     "accepted_answers": [
-     "biblioteca"
+     "horario"
     ],
-    "translation": "저는 이 책들을 **도서관**에 돌려줘야 해요."
+    "translation": "저는 새 **시간표**가 마음에 안 들어요."
    },
    {
-    "sentence": "Mi barrio tiene una ___ nueva con sala para niños.",
-    "answer": "biblioteca",
+    "sentence": "Con este ___ no puedo estudiar.",
+    "answer": "horario",
     "accepted_answers": [
-     "biblioteca"
+     "horario"
     ],
-    "translation": "우리 동네에는 어린이 방이 있는 새 **도서관**이 있어요."
+    "translation": "저는 이 **근무 시간**으로는 공부할 수 없어요."
    },
    {
-    "sentence": "Nos vemos en la puerta de la ___ a las cuatro.",
-    "answer": "biblioteca",
+    "sentence": "Los profesores tienen ___ diferentes.",
+    "answer": "horarios",
     "accepted_answers": [
-     "biblioteca"
+     "horarios"
     ],
-    "translation": "우리 네 시에 **도서관** 문 앞에서 만나요."
+    "translation": "선생님들은 **시간표**가 서로 달라요."
    }
   ],
   "compose": {
-   "prompt": "시험 기간에 친구에게 같이 공부하자고 하는 상황입니다.",
-   "model_answer": "¿Estudiamos juntas en la biblioteca mañana?"
+   "prompt": "학교 사무실에서 수업 시간표를 달라고 하는 상황입니다.",
+   "model_answer": "Necesito el horario del curso, por favor."
   }
  },
  {
@@ -3622,7 +3610,7 @@
      "asignatura",
      "materia"
     ],
-    "translation": "저는 수업에 안 가서 그 **과목**에 합격하지 못했어요."
+    "translation": "저는 수업에 안 가서 그 **과목**을 통과하지 못했어요."
    }
   ],
   "compose": {
@@ -4408,7 +4396,7 @@
     "translation": "저는 **자격 요건**을 다 갖추지는 못했지만 지원할 거예요."
    },
    {
-    "sentence": "Este año, la universidad cambió los ___ de entrada.",
+    "sentence": "Este año, la universidad cambió los ___ de admisión.",
     "answer": "requisitos",
     "accepted_answers": [
      "requisitos"
@@ -4491,74 +4479,77 @@
  },
  {
   "level": "B1",
-  "expression": "estar a cargo de",
-  "tags": [],
+  "expression": "sacar buenas notas",
+  "tags": [
+   "work"
+  ],
   "sentences": [
    {
-    "sentence": "¿Quién ___ este proyecto?",
-    "answer": "está a cargo de",
+    "sentence": "Mi hija siempre ___ en ciencias.",
+    "answer": "saca buenas notas",
     "accepted_answers": [
-     "está a cargo de",
-     "se encarga de",
-     "es responsable de"
+     "saca buenas notas",
+     "tiene buenas notas",
+     "saca buenas calificaciones"
     ],
-    "translation": "누가 이 프로젝트를 **담당해요**?"
+    "translation": "제 딸은 과학에서 항상 **좋은 성적을 받아요**."
    },
    {
-    "sentence": "Marta ___ las ventas en México.",
-    "answer": "está a cargo de",
+    "sentence": "Para ___, tienes que estudiar cada día.",
+    "answer": "sacar buenas notas",
     "accepted_answers": [
-     "está a cargo de",
-     "se encarga de",
-     "es responsable de",
-     "es la encargada de"
+     "sacar buenas notas",
+     "tener buenas notas",
+     "obtener buenas notas",
+     "sacar buenas calificaciones"
     ],
-    "translation": "마르타는 멕시코 영업을 **담당해요**."
+    "translation": "**좋은 성적을 받으려면** 매일 공부해야 해요."
    },
    {
-    "sentence": "Desde enero, yo ___ la formación de los empleados.",
-    "answer": "estoy a cargo de",
+    "sentence": "Si ___, te compro una bici.",
+    "answer": "sacas buenas notas",
     "accepted_answers": [
-     "estoy a cargo de",
-     "me encargo de",
-     "soy responsable de"
+     "sacas buenas notas",
+     "tienes buenas notas",
+     "sacas buenas calificaciones"
     ],
-    "translation": "1월부터 제가 직원 교육을 **담당하고 있어요**."
+    "translation": "**좋은 성적을 받으면** 자전거를 사 줄게."
    },
    {
-    "sentence": "Cuando la directora viaje, Luis va a ___ todo.",
-    "answer": "estar a cargo de",
+    "sentence": "¿Tu hermano ___ en la universidad?",
+    "answer": "saca buenas notas",
     "accepted_answers": [
-     "estar a cargo de",
-     "encargarse de",
-     "hacerse cargo de"
+     "saca buenas notas",
+     "tiene buenas notas",
+     "saca buenas calificaciones"
     ],
-    "translation": "이사님이 출장을 가시면 루이스가 모든 것을 **담당할 거예요**."
+    "translation": "당신 동생은 대학에서 **좋은 성적을 받아요**?"
    },
    {
-    "sentence": "Nadie quería ___ un grupo tan difícil.",
-    "answer": "estar a cargo de",
+    "sentence": "El año pasado no ___ porque trabajaba mucho.",
+    "answer": "saqué buenas notas",
     "accepted_answers": [
-     "estar a cargo de",
-     "encargarse de",
-     "hacerse cargo de"
+     "saqué buenas notas",
+     "tuve buenas notas",
+     "saqué buenas calificaciones"
     ],
-    "translation": "아무도 그렇게 어려운 그룹을 **담당하고** 싶어 하지 않았어요."
+    "translation": "저는 작년에 일을 많이 해서 **좋은 성적을 못 받았어요**."
    },
    {
-    "sentence": "Antes, mi madre ___ la biblioteca del pueblo.",
-    "answer": "estaba a cargo de",
+    "sentence": "Es difícil ___ con esta profesora.",
+    "answer": "sacar buenas notas",
     "accepted_answers": [
-     "estaba a cargo de",
-     "se encargaba de",
-     "era responsable de"
+     "sacar buenas notas",
+     "tener buenas notas",
+     "obtener buenas notas",
+     "sacar buenas calificaciones"
     ],
-    "translation": "예전에 저희 어머니는 마을 도서관을 **담당하셨어요**."
+    "translation": "이 선생님한테서 **좋은 성적을 받기**는 어려워요."
    }
   ],
   "compose": {
-   "prompt": "새 동료에게 자기가 맡은 일을 설명하는 상황입니다.",
-   "model_answer": "Yo estoy a cargo de las redes sociales de la empresa."
+   "prompt": "새 학기에 이루고 싶은 목표를 말하는 상황입니다.",
+   "model_answer": "Este año quiero sacar buenas notas en todo."
   }
  },
  {
@@ -4698,62 +4689,71 @@
  },
  {
   "level": "B1",
-  "expression": "ponerse al día",
-  "tags": [],
+  "expression": "tomar apuntes",
+  "tags": [
+   "work"
+  ],
   "sentences": [
    {
-    "sentence": "Falté una semana y necesito ___.",
-    "answer": "ponerme al día",
+    "sentence": "En clase ___ y en casa los leo otra vez.",
+    "answer": "tomo apuntes",
     "accepted_answers": [
-     "ponerme al día"
+     "tomo apuntes",
+     "cojo apuntes"
     ],
-    "translation": "저는 일주일을 빠져서 **밀린 것을 따라잡아야 해요**."
+    "translation": "저는 수업 시간에 **필기하고** 집에서 그걸 다시 읽어요."
    },
    {
-    "sentence": "Te presto mis apuntes para que ___.",
-    "answer": "te pongas al día",
+    "sentence": "¿Siempre ___ o usas los de tus compañeros?",
+    "answer": "tomas apuntes",
     "accepted_answers": [
-     "te pongas al día"
+     "tomas apuntes",
+     "coges apuntes"
     ],
-    "translation": "**밀린 걸 따라잡을** 수 있게 내 필기를 빌려줄게."
+    "translation": "항상 **필기해요**, 아니면 반 친구들 것을 써요?"
    },
    {
-    "sentence": "¿Cómo lograste ___ tan rápido?",
-    "answer": "ponerte al día",
+    "sentence": "Ella ___ en su tableta y después los comparte con todos.",
+    "answer": "toma apuntes",
     "accepted_answers": [
-     "ponerte al día"
+     "toma apuntes",
+     "coge apuntes"
     ],
-    "translation": "어떻게 그렇게 빨리 **밀린 걸 따라잡았어**?"
+    "translation": "그녀는 태블릿에 **필기하고** 나중에 그걸 모두와 공유해요."
    },
    {
-    "sentence": "Después de las vacaciones, me costó ___ en el trabajo.",
-    "answer": "ponerme al día",
+    "sentence": "Escuchen primero y no ___ todavía.",
+    "answer": "tomen apuntes",
     "accepted_answers": [
-     "ponerme al día"
+     "tomen apuntes",
+     "tomen notas",
+     "cojan apuntes"
     ],
-    "translation": "휴가가 끝난 뒤 저는 **밀린** 업무를 **따라잡느라** 힘들었어요."
+    "translation": "먼저 듣고, 아직 **필기하지 마세요**."
    },
    {
-    "sentence": "El alumno nuevo ___ en solo dos semanas.",
-    "answer": "se puso al día",
+    "sentence": "Ayer no ___. ¿Me dejas los tuyos?",
+    "answer": "tomé apuntes",
     "accepted_answers": [
-     "se puso al día",
-     "se ha puesto al día"
+     "tomé apuntes",
+     "cogí apuntes"
     ],
-    "translation": "새로 온 학생은 겨우 2주 만에 **밀린 것을 따라잡았어요**."
+    "translation": "저는 어제 **필기를 안 했어요**. 당신 것 좀 빌려줄래요?"
    },
    {
-    "sentence": "Los viernes por la tarde ___ con los correos.",
-    "answer": "me pongo al día",
+    "sentence": "Durante la charla, Diego ___ y yo miraba las fotos.",
+    "answer": "tomaba apuntes",
     "accepted_answers": [
-     "me pongo al día"
+     "tomaba apuntes",
+     "tomaba notas",
+     "cogía apuntes"
     ],
-    "translation": "금요일 오후에 저는 **밀린** 이메일을 **몰아서 처리해요**."
+    "translation": "강연 동안 디에고는 **필기를 했고** 저는 사진을 봤어요."
    }
   ],
   "compose": {
-   "prompt": "아파서 수업에 빠진 뒤 친구에게 도움을 부탁하는 상황입니다.",
-   "model_answer": "¿Me ayudas a ponerme al día en matemáticas?"
+   "prompt": "수업에 빠진 친구에게 필기를 했다고 알려 주는 상황입니다.",
+   "model_answer": "No te preocupes, yo tomé apuntes para ti."
   }
  },
  {
@@ -4850,7 +4850,7 @@
     "accepted_answers": [
      "exigente"
     ],
-    "translation": "**요구가 많은** 일이지만 보수가 좋아요."
+    "translation": "**까다로운** 일이지만 보수가 좋아요."
    },
    {
     "sentence": "No seas tan ___ contigo, nadie es perfecto.",
@@ -4860,7 +4860,7 @@
      "duro",
      "dura"
     ],
-    "translation": "너 자신에게 그렇게 **까다롭게 굴지 마**, 완벽한 사람은 없어."
+    "translation": "너 자신에게 그렇게 **엄격하게** 굴지 마, 완벽한 사람은 없어."
    },
    {
     "sentence": "Los lectores de esta revista son cada vez más ___.",
@@ -5494,7 +5494,7 @@
     "accepted_answers": [
      "jornada"
     ],
-    "translation": "저는 공부도 하고 있어서 **반일 근무**를 해요."
+    "translation": "저는 공부도 하고 있어서 반일 **근무**를 해요."
    },
    {
     "sentence": "¿Buscas un empleo de ___ completa?",
@@ -5677,127 +5677,122 @@
  },
  {
   "level": "B1",
-  "expression": "tener en mente",
+  "expression": "pedir permiso",
   "tags": [],
   "sentences": [
    {
-    "sentence": "¿___ a alguien para el puesto?",
-    "answer": "Tienes en mente",
+    "sentence": "Tienes que ___ para salir antes.",
+    "answer": "pedir permiso",
     "accepted_answers": [
-     "Tienes en mente"
+     "pedir permiso"
     ],
-    "translation": "그 자리에 **염두에 둔** 사람이 있어?"
+    "translation": "일찍 나가려면 **허락을 구해야 해요**."
    },
    {
-    "sentence": "___ un proyecto para el año que viene.",
-    "answer": "Tengo en mente",
+    "sentence": "Los alumnos ___ para ir al baño.",
+    "answer": "piden permiso",
     "accepted_answers": [
-     "Tengo en mente"
+     "piden permiso"
     ],
-    "translation": "저는 내년에 할 프로젝트를 **구상하고 있어요**."
+    "translation": "학생들은 화장실에 가려고 **허락을 구해요**."
    },
    {
-    "sentence": "Esto no es lo que yo ___.",
-    "answer": "tenía en mente",
+    "sentence": "¿Les ___ a tus padres?",
+    "answer": "pediste permiso",
     "accepted_answers": [
-     "tenía en mente",
-     "tenía pensado"
+     "pediste permiso",
+     "has pedido permiso"
     ],
-    "translation": "이건 제가 **구상했던** 게 아니에요."
+    "translation": "부모님께 **허락을 구했어**?"
    },
    {
-    "sentence": "Cuando escribas, ___ a tus lectores.",
-    "answer": "ten en mente",
+    "sentence": "Ayer Ana ___ para usar la sala grande.",
+    "answer": "pidió permiso",
     "accepted_answers": [
-     "ten en mente",
-     "ten en cuenta"
+     "pidió permiso"
     ],
-    "translation": "글을 쓸 때는 독자를 **염두에 두세요**."
+    "translation": "어제 아나는 큰 방을 쓰려고 **허락을 구했어요**."
    },
    {
-    "sentence": "La directora ya ___ un nombre para la nueva empresa.",
-    "answer": "tiene en mente",
+    "sentence": "Mi hermano usó mi coche sin ___.",
+    "answer": "pedir permiso",
     "accepted_answers": [
-     "tiene en mente"
+     "pedir permiso",
+     "pedirme permiso"
     ],
-    "translation": "이사님은 이미 새 회사의 이름을 **염두에 두고 계세요**."
+    "translation": "제 동생은 **허락을 구하지 않고** 제 차를 썼어요."
    },
    {
-    "sentence": "Es importante ___ el objetivo durante todo el curso.",
-    "answer": "tener en mente",
+    "sentence": "Voy a ___ para no trabajar el viernes.",
+    "answer": "pedir permiso",
     "accepted_answers": [
-     "tener en mente",
-     "tener en cuenta",
-     "tener presente"
+     "pedir permiso"
     ],
-    "translation": "과정 내내 목표를 **염두에 두는** 것이 중요해요."
+    "translation": "저는 금요일에 일을 쉬려고 **허락을 구할 거예요**."
    }
   ],
   "compose": {
-   "prompt": "팀 회의에서 새로운 아이디어가 있다고 말하는 상황입니다.",
-   "model_answer": "Tengo en mente una idea para el próximo evento."
+   "prompt": "수업 중에 전화를 받으러 나가려는 친구에게 조언하는 상황입니다.",
+   "model_answer": "Primero pide permiso a la profesora."
   }
  },
  {
   "level": "B1",
-  "expression": "ascenso",
-  "tags": [
-   "work"
-  ],
+  "expression": "imprimir",
+  "tags": [],
   "sentences": [
    {
-    "sentence": "Después de tres años, por fin consiguió un ___.",
-    "answer": "ascenso",
+    "sentence": "¿Puedes ___ cinco copias para la reunión?",
+    "answer": "imprimir",
     "accepted_answers": [
-     "ascenso"
+     "imprimir"
     ],
-    "translation": "3년 만에 그는 드디어 **승진**을 했어요."
+    "translation": "회의에 쓸 사본을 다섯 부 **인쇄해** 줄 수 있어요?"
    },
    {
-    "sentence": "Felicidades por tu ___, te lo mereces.",
-    "answer": "ascenso",
+    "sentence": "Esta máquina no ___ en color.",
+    "answer": "imprime",
     "accepted_answers": [
-     "ascenso",
-     "promoción"
+     "imprime"
     ],
-    "translation": "**승진** 축하해, 넌 그럴 자격이 있어."
+    "translation": "이 기계는 컬러로 **인쇄하지 못해요**."
    },
    {
-    "sentence": "¿Vas a pedir un ___ este año?",
-    "answer": "ascenso",
+    "sentence": "Ayer ___ mi trabajo, pero lo olvidé en casa.",
+    "answer": "imprimí",
     "accepted_answers": [
-     "ascenso"
+     "imprimí"
     ],
-    "translation": "올해 **승진**을 요청할 거예요?"
+    "translation": "저는 어제 과제를 **인쇄했는데** 집에 두고 왔어요."
    },
    {
-    "sentence": "Con el ___ viene también un aumento de sueldo.",
-    "answer": "ascenso",
+    "sentence": "No ___ el documento, léelo en la pantalla.",
+    "answer": "imprimas",
     "accepted_answers": [
-     "ascenso"
+     "imprimas"
     ],
-    "translation": "**승진**을 하면 월급도 같이 올라요."
+    "translation": "문서를 **인쇄하지 말고** 화면으로 읽어."
    },
    {
-    "sentence": "No le dieron el ___ por su falta de experiencia.",
-    "answer": "ascenso",
+    "sentence": "Voy a ___ las entradas del concierto en la oficina.",
+    "answer": "imprimir",
     "accepted_answers": [
-     "ascenso"
+     "imprimir"
     ],
-    "translation": "그녀는 경험이 부족해서 **승진**하지 못했어요."
+    "translation": "저는 사무실에서 콘서트 입장권을 **인쇄할 거예요**."
    },
    {
-    "sentence": "Su rápido ___ sorprendió a todos en la oficina.",
-    "answer": "ascenso",
+    "sentence": "Mis abuelos siempre ___ las fotos de sus viajes.",
+    "answer": "imprimen",
     "accepted_answers": [
-     "ascenso"
+     "imprimen"
     ],
-    "translation": "그의 빠른 **승진**은 사무실의 모두를 놀라게 했어요."
+    "translation": "저희 조부모님은 항상 여행 사진을 **인쇄하세요**."
    }
   ],
   "compose": {
-   "prompt": "가족에게 승진했다는 소식을 전하는 상황입니다.",
-   "model_answer": "¡Tengo buenas noticias! Me dieron el ascenso."
+   "prompt": "도서관 직원에게 문서를 인쇄하고 싶다고 말하는 상황입니다.",
+   "model_answer": "Buenos días, necesito imprimir dos páginas."
   }
  },
  {
@@ -5965,7 +5960,7 @@
      "a corto plazo",
      "en el corto plazo"
     ],
-    "translation": "우리는 이익이 **단기적으로**가 아니라 4~5년 뒤에 날 것으로 예상해요."
+    "translation": "우리는 **단기적으로는** 이익을 기대하지 않고 4~5년 뒤를 보고 있어요."
    },
    {
     "sentence": "Es una solución ___ para un problema que llevamos años arrastrando.",
@@ -6123,7 +6118,7 @@
   ],
   "compose": {
    "prompt": "비자를 신청하려는 친구에게 절차가 복잡하다고 알려 주는 상황입니다.",
-   "model_answer": "El trámite del visado es largo, así que empieza ya."
+   "model_answer": "El trámite del visado es complicado, así que empieza ya."
   }
  },
  {
@@ -6199,8 +6194,8 @@
    }
   ],
   "compose": {
-   "prompt": "휴가에서 돌아와 동료에게 그동안 있었던 일을 알고 싶다고 말하는 상황입니다.",
-   "model_answer": "Quiero estar al tanto de todo lo que pasó esta semana."
+   "prompt": "휴가 중에도 회사 일을 계속 알고 싶다고 동료에게 말하는 상황입니다.",
+   "model_answer": "Quiero estar al tanto de todo lo que pasa en la oficina."
   }
  },
  {
@@ -6474,8 +6469,7 @@
     "accepted_answers": [
      "dar el visto bueno",
      "dar su visto bueno",
-     "dar luz verde",
-     "aprobarla"
+     "dar luz verde"
     ],
     "translation": "제안서를 보내기 전에 누가 **승인해야** 해요?"
    },
@@ -6536,67 +6530,64 @@
  },
  {
   "level": "B2",
-  "expression": "rescindir",
-  "tags": [],
+  "expression": "ascenso",
+  "tags": [
+   "work"
+  ],
   "sentences": [
    {
-    "sentence": "La empresa decidió ___ el contrato con su proveedor.",
-    "answer": "rescindir",
+    "sentence": "Después de tres años, por fin consiguió un ___.",
+    "answer": "ascenso",
     "accepted_answers": [
-     "rescindir",
-     "cancelar"
+     "ascenso"
     ],
-    "translation": "그 회사는 공급업체와의 계약을 **해지하기로** 했어요."
+    "translation": "3년 만에 그는 드디어 **승진**을 했어요."
    },
    {
-    "sentence": "¿Qué pasa si ___ el contrato antes de la fecha prevista?",
-    "answer": "rescindo",
+    "sentence": "Felicidades por tu ___, te lo mereces.",
+    "answer": "ascenso",
     "accepted_answers": [
-     "rescindo",
-     "cancelo"
+     "ascenso",
+     "promoción"
     ],
-    "translation": "제가 예정일 전에 계약을 **해지하면** 어떻게 되나요?"
+    "translation": "**승진** 축하해, 넌 그럴 자격이 있어."
    },
    {
-    "sentence": "Si vuelven a retrasarse con el pago, ___ el contrato.",
-    "answer": "rescindiremos",
+    "sentence": "¿Vas a pedir un ___ este año?",
+    "answer": "ascenso",
     "accepted_answers": [
-     "rescindiremos",
-     "cancelaremos"
+     "ascenso"
     ],
-    "translation": "또 대금 지급이 늦어지면 우리는 계약을 **해지할** 거예요."
+    "translation": "올해 **승진**을 요청할 거예요?"
    },
    {
-    "sentence": "El club ___ el contrato del jugador tras el escándalo.",
-    "answer": "rescindió",
+    "sentence": "Con el ___ viene también un aumento de sueldo.",
+    "answer": "ascenso",
     "accepted_answers": [
-     "rescindió",
-     "canceló"
+     "ascenso"
     ],
-    "translation": "구단은 스캔들 이후 그 선수의 계약을 **해지했어요**."
+    "translation": "**승진**을 하면 월급도 같이 올라요."
    },
    {
-    "sentence": "Ambas partes aceptaron ___ el contrato de alquiler sin ninguna penalización.",
-    "answer": "rescindir",
+    "sentence": "No le dieron el ___ por su falta de experiencia.",
+    "answer": "ascenso",
     "accepted_answers": [
-     "rescindir",
-     "cancelar"
+     "ascenso"
     ],
-    "translation": "양측은 위약금 없이 임대 계약을 **해지하는** 데 동의했어요."
+    "translation": "그녀는 경험이 부족해서 **승진**하지 못했어요."
    },
    {
-    "sentence": "Para ___ el seguro, debe avisarnos con un mes de antelación.",
-    "answer": "rescindir",
+    "sentence": "Su rápido ___ sorprendió a todos en la oficina.",
+    "answer": "ascenso",
     "accepted_answers": [
-     "rescindir",
-     "cancelar"
+     "ascenso"
     ],
-    "translation": "보험을 **해지하시려면** 한 달 전에 저희에게 알려 주셔야 합니다."
+    "translation": "그의 빠른 **승진**은 사무실의 모두를 놀라게 했어요."
    }
   ],
   "compose": {
-   "prompt": "서비스가 나쁜 청소 업체와의 계약을 끝내자고 동료에게 제안하는 상황입니다.",
-   "model_answer": "Creo que deberíamos rescindir el contrato con la empresa de limpieza."
+   "prompt": "가족에게 승진했다는 소식을 전하는 상황입니다.",
+   "model_answer": "¡Tengo buenas noticias! Me dieron el ascenso."
   }
  },
  {
@@ -7447,73 +7438,65 @@
  },
  {
   "level": "B2",
-  "expression": "subsanar",
+  "expression": "tener en mente",
   "tags": [],
   "sentences": [
    {
-    "sentence": "Tiene diez días para ___ los errores de la solicitud.",
-    "answer": "subsanar",
+    "sentence": "¿___ a alguien para el puesto?",
+    "answer": "Tienes en mente",
     "accepted_answers": [
-     "subsanar",
-     "corregir",
-     "rectificar"
+     "Tienes en mente"
     ],
-    "translation": "신청서의 오류를 **바로잡을** 수 있는 기간은 열흘입니다."
+    "translation": "그 자리에 **염두에 둔** 사람이 있어?"
    },
    {
-    "sentence": "La segunda edición del manual ___ varios errores de traducción.",
-    "answer": "subsana",
+    "sentence": "___ un proyecto para el año que viene.",
+    "answer": "Tengo en mente",
     "accepted_answers": [
-     "subsana",
-     "corrige",
-     "subsanó",
-     "corrigió"
+     "Tengo en mente"
     ],
-    "translation": "설명서 제2판은 여러 번역 오류를 **바로잡았어요**."
+    "translation": "저는 내년에 할 프로젝트를 **구상하고 있어요**."
    },
    {
-    "sentence": "¿Cómo piensan ___ las deficiencias que señaló el inspector?",
-    "answer": "subsanar",
+    "sentence": "Esto no es lo que yo ___.",
+    "answer": "tenía en mente",
     "accepted_answers": [
-     "subsanar",
-     "corregir",
-     "solucionar"
+     "tenía en mente",
+     "tenía pensado"
     ],
-    "translation": "검사관이 지적한 결함을 어떻게 **바로잡을** 생각이신가요?"
+    "translation": "이건 제가 **구상했던** 게 아니에요."
    },
    {
-    "sentence": "El abogado ya ha ___ las irregularidades del contrato.",
-    "answer": "subsanado",
+    "sentence": "Cuando escribas, ___ a tus lectores.",
+    "answer": "ten en mente",
     "accepted_answers": [
-     "subsanado",
-     "corregido",
-     "rectificado"
+     "ten en mente",
+     "ten en cuenta"
     ],
-    "translation": "변호사가 계약서의 하자를 이미 **바로잡았어요**."
+    "translation": "글을 쓸 때는 독자를 **염두에 두세요**."
    },
    {
-    "sentence": "Me devolvieron el informe porque no ___ todas las omisiones.",
-    "answer": "subsané",
+    "sentence": "La directora ya ___ un nombre para la nueva empresa.",
+    "answer": "tiene en mente",
     "accepted_answers": [
-     "subsané",
-     "corregí"
+     "tiene en mente"
     ],
-    "translation": "제가 누락된 부분을 전부 **바로잡지 않아서** 보고서가 반려됐어요."
+    "translation": "이사님은 이미 새 회사의 이름을 **염두에 두고 계세요**."
    },
    {
-    "sentence": "Si no se ___ estos defectos, el cliente rechazará la entrega.",
-    "answer": "subsanan",
+    "sentence": "Es importante ___ el objetivo durante todo el curso.",
+    "answer": "tener en mente",
     "accepted_answers": [
-     "subsanan",
-     "corrigen",
-     "solucionan"
+     "tener en mente",
+     "tener en cuenta",
+     "tener presente"
     ],
-    "translation": "이 결함들을 **바로잡지 않으면** 고객은 납품을 거부할 거예요."
+    "translation": "과정 내내 목표를 **염두에 두는** 것이 중요해요."
    }
   ],
   "compose": {
-   "prompt": "서류에 빠진 정보가 있다는 연락을 받고 답하는 상황입니다.",
-   "model_answer": "Mañana mismo subsanaré el error en el formulario."
+   "prompt": "팀 회의에서 새로운 아이디어가 있다고 말하는 상황입니다.",
+   "model_answer": "Tengo en mente una idea para el próximo evento."
   }
  },
  {
@@ -7548,7 +7531,7 @@
      "dura",
      "difícil"
     ],
-    "translation": "그 월급을 받고 누가 그렇게 **몹시 힘든** 일을 맡겠어요?"
+    "translation": "그 월급을 받고 누가 그렇게 **힘든** 일을 맡겠어요?"
    },
    {
     "sentence": "Después de ___ negociaciones, el sindicato logró un aumento del cuatro por ciento.",
@@ -7578,7 +7561,7 @@
      "duro",
      "difícil"
     ],
-    "translation": "임금 평등으로 가는 길은 여전히 멀고 **몹시 힘들어요**."
+    "translation": "임금 평등으로 가는 길은 여전히 멀고 **험난해요**."
    }
   ],
   "compose": {
@@ -7588,67 +7571,62 @@
  },
  {
   "level": "B2",
-  "expression": "tener la sartén por el mango",
+  "expression": "ponerse al día",
   "tags": [],
   "sentences": [
    {
-    "sentence": "En esta negociación, el cliente ___.",
-    "answer": "tiene la sartén por el mango",
+    "sentence": "Falté una semana y necesito ___.",
+    "answer": "ponerme al día",
     "accepted_answers": [
-     "tiene la sartén por el mango",
-     "tiene el sartén por el mango"
+     "ponerme al día"
     ],
-    "translation": "이 협상에서는 고객이 **주도권을 쥐고 있어요**."
+    "translation": "저는 일주일을 빠져서 **밀린 것을 따라잡아야 해요**."
    },
    {
-    "sentence": "Con dos ofertas de trabajo, ahora yo ___.",
-    "answer": "tengo la sartén por el mango",
+    "sentence": "Te presto mis apuntes para que ___.",
+    "answer": "te pongas al día",
     "accepted_answers": [
-     "tengo la sartén por el mango",
-     "tengo el sartén por el mango"
+     "te pongas al día"
     ],
-    "translation": "일자리 제안이 두 개나 있으니 이제 제가 **주도권을 쥐고 있어요**."
+    "translation": "**밀린 걸 따라잡을** 수 있게 내 필기를 빌려줄게."
    },
    {
-    "sentence": "¿Quién ___ en tu empresa, los dueños o los inversores?",
-    "answer": "tiene la sartén por el mango",
+    "sentence": "¿Cómo lograste ___ tan rápido?",
+    "answer": "ponerte al día",
     "accepted_answers": [
-     "tiene la sartén por el mango",
-     "tiene el sartén por el mango"
+     "ponerte al día"
     ],
-    "translation": "너희 회사에서는 누가 **주도권을 쥐고 있어**, 소유주들이야 투자자들이야?"
+    "translation": "어떻게 그렇게 빨리 **밀린 걸 따라잡았어**?"
    },
    {
-    "sentence": "Le gusta ___, por eso nunca delega nada.",
-    "answer": "tener la sartén por el mango",
+    "sentence": "Después de las vacaciones, me costó ___ en el trabajo.",
+    "answer": "ponerme al día",
     "accepted_answers": [
-     "tener la sartén por el mango",
-     "tener el sartén por el mango"
+     "ponerme al día"
     ],
-    "translation": "그는 **주도권을 쥐는** 걸 좋아해서 절대 아무것도 위임하지 않아요."
+    "translation": "휴가가 끝난 뒤 저는 **밀린** 업무를 **따라잡느라** 힘들었어요."
    },
    {
-    "sentence": "Mientras dependamos de un solo proveedor, él ___.",
-    "answer": "tendrá la sartén por el mango",
+    "sentence": "El alumno nuevo ___ en solo dos semanas.",
+    "answer": "se puso al día",
     "accepted_answers": [
-     "tendrá la sartén por el mango",
-     "tendrá el sartén por el mango"
+     "se puso al día",
+     "se ha puesto al día"
     ],
-    "translation": "우리가 공급업체 한 곳에만 의존하는 한, 그쪽이 **주도권을 쥐게 될 거예요**."
+    "translation": "새로 온 학생은 겨우 2주 만에 **밀린 것을 따라잡았어요**."
    },
    {
-    "sentence": "No muestres tanta prisa, o creerán que ___.",
-    "answer": "tienen la sartén por el mango",
+    "sentence": "Los viernes por la tarde ___ con los correos.",
+    "answer": "me pongo al día",
     "accepted_answers": [
-     "tienen la sartén por el mango",
-     "tienen el sartén por el mango"
+     "me pongo al día"
     ],
-    "translation": "그렇게 급한 티를 내지 마. 안 그러면 그들은 자기들이 **주도권을 쥐고 있다고** 생각할 거야."
+    "translation": "금요일 오후에 저는 **밀린** 이메일을 **몰아서 처리해요**."
    }
   ],
   "compose": {
-   "prompt": "연봉 협상을 앞둔 친구에게 유리한 입장이라고 말해 주는 상황입니다.",
-   "model_answer": "Te necesitan mucho, así que tú tienes la sartén por el mango."
+   "prompt": "아파서 수업에 빠진 뒤 친구에게 도움을 부탁하는 상황입니다.",
+   "model_answer": "¿Me ayudas a ponerme al día en matemáticas?"
   }
  },
  {
@@ -7718,6 +7696,143 @@
  },
  {
   "level": "B2",
+  "expression": "estar a cargo de",
+  "tags": [],
+  "sentences": [
+   {
+    "sentence": "¿Quién ___ este proyecto?",
+    "answer": "está a cargo de",
+    "accepted_answers": [
+     "está a cargo de",
+     "se encarga de",
+     "es responsable de"
+    ],
+    "translation": "누가 이 프로젝트를 **담당해요**?"
+   },
+   {
+    "sentence": "Marta ___ las ventas en México.",
+    "answer": "está a cargo de",
+    "accepted_answers": [
+     "está a cargo de",
+     "se encarga de",
+     "es responsable de",
+     "es la encargada de"
+    ],
+    "translation": "마르타는 멕시코 영업을 **담당해요**."
+   },
+   {
+    "sentence": "Desde enero, yo ___ la formación de los empleados.",
+    "answer": "estoy a cargo de",
+    "accepted_answers": [
+     "estoy a cargo de",
+     "me encargo de",
+     "soy responsable de"
+    ],
+    "translation": "1월부터 제가 직원 교육을 **담당하고 있어요**."
+   },
+   {
+    "sentence": "Cuando la directora viaje, Luis va a ___ todo.",
+    "answer": "estar a cargo de",
+    "accepted_answers": [
+     "estar a cargo de",
+     "encargarse de",
+     "hacerse cargo de"
+    ],
+    "translation": "이사님이 출장을 가시면 루이스가 모든 것을 **담당할 거예요**."
+   },
+   {
+    "sentence": "Nadie quería ___ un grupo tan difícil.",
+    "answer": "estar a cargo de",
+    "accepted_answers": [
+     "estar a cargo de",
+     "encargarse de",
+     "hacerse cargo de"
+    ],
+    "translation": "아무도 그렇게 어려운 그룹을 **담당하고** 싶어 하지 않았어요."
+   },
+   {
+    "sentence": "Antes, mi madre ___ la biblioteca del pueblo.",
+    "answer": "estaba a cargo de",
+    "accepted_answers": [
+     "estaba a cargo de",
+     "se encargaba de",
+     "era responsable de"
+    ],
+    "translation": "예전에 저희 어머니는 마을 도서관을 **담당하셨어요**."
+   }
+  ],
+  "compose": {
+   "prompt": "새 동료에게 자기가 맡은 일을 설명하는 상황입니다.",
+   "model_answer": "Yo estoy a cargo de las redes sociales de la empresa."
+  }
+ },
+ {
+  "level": "B2",
+  "expression": "hacer la vista gorda",
+  "tags": [],
+  "sentences": [
+   {
+    "sentence": "El jefe sabe que salimos antes los viernes, pero ___.",
+    "answer": "hace la vista gorda",
+    "accepted_answers": [
+     "hace la vista gorda",
+     "se hace de la vista gorda"
+    ],
+    "translation": "상사는 우리가 금요일마다 일찍 퇴근하는 걸 알지만 **눈감아 줘요**."
+   },
+   {
+    "sentence": "La profesora vio que copiaban en el examen, pero ___.",
+    "answer": "hizo la vista gorda",
+    "accepted_answers": [
+     "hizo la vista gorda",
+     "se hizo de la vista gorda"
+    ],
+    "translation": "선생님은 학생들이 시험에서 커닝하는 걸 봤지만 **눈감아 줬어요**."
+   },
+   {
+    "sentence": "Por esta vez voy a ___, pero que no se repita.",
+    "answer": "hacer la vista gorda",
+    "accepted_answers": [
+     "hacer la vista gorda",
+     "hacerme de la vista gorda"
+    ],
+    "translation": "이번 한 번은 **눈감아 주겠지만** 다시는 이런 일 없도록 해."
+   },
+   {
+    "sentence": "No podemos ___ ante un error tan grave en las cuentas.",
+    "answer": "hacer la vista gorda",
+    "accepted_answers": [
+     "hacer la vista gorda",
+     "hacernos de la vista gorda"
+    ],
+    "translation": "회계에 이렇게 심각한 오류가 있는데 **눈감아 줄** 수는 없어요."
+   },
+   {
+    "sentence": "¿Hasta cuándo va a ___ la empresa con sus retrasos?",
+    "answer": "hacer la vista gorda",
+    "accepted_answers": [
+     "hacer la vista gorda",
+     "hacerse de la vista gorda"
+    ],
+    "translation": "회사는 언제까지 그 사람의 지각을 **눈감아 줄** 건가요?"
+   },
+   {
+    "sentence": "El conserje ___ cuando dejamos las bicicletas en la entrada.",
+    "answer": "hace la vista gorda",
+    "accepted_answers": [
+     "hace la vista gorda",
+     "se hace de la vista gorda"
+    ],
+    "translation": "우리가 현관에 자전거를 두면 관리인은 **눈감아 줘요**."
+   }
+  ],
+  "compose": {
+   "prompt": "회의에 늦었는데 팀장이 아무 말도 하지 않은 일을 말하는 상황입니다.",
+   "model_answer": "Llegué tarde a la reunión, pero mi jefa hizo la vista gorda."
+  }
+ },
+ {
+  "level": "B2",
   "expression": "ceñirse",
   "tags": [],
   "sentences": [
@@ -7762,7 +7877,7 @@
      "atenerse",
      "limitarse"
     ],
-    "translation": "팀이 그렇게 적은 예산 안에서 **해낼** 수 있을 거라고 생각해?"
+    "translation": "팀이 그렇게 적은 예산에서 **벗어나지 않을** 수 있을 거라고 생각해?"
    },
    {
     "sentence": "Un buen árbitro ___ al reglamento, aunque el público proteste.",
@@ -7789,6 +7904,213 @@
   "compose": {
    "prompt": "토론에서 딴 이야기를 하는 팀원들에게 주의를 주는 상황입니다.",
    "model_answer": "Chicos, vamos a ceñirnos al tema principal."
+  }
+ },
+ {
+  "level": "B2",
+  "expression": "rescindir",
+  "tags": [],
+  "sentences": [
+   {
+    "sentence": "La empresa decidió ___ el contrato con su proveedor.",
+    "answer": "rescindir",
+    "accepted_answers": [
+     "rescindir",
+     "cancelar",
+     "anular"
+    ],
+    "translation": "그 회사는 공급업체와의 계약을 **해지하기로** 했어요."
+   },
+   {
+    "sentence": "¿Qué pasa si ___ el contrato antes de la fecha prevista?",
+    "answer": "rescindo",
+    "accepted_answers": [
+     "rescindo",
+     "cancelo",
+     "anulo"
+    ],
+    "translation": "제가 예정일 전에 계약을 **해지하면** 어떻게 되나요?"
+   },
+   {
+    "sentence": "Si vuelven a retrasarse con el pago, ___ el contrato.",
+    "answer": "rescindiremos",
+    "accepted_answers": [
+     "rescindiremos",
+     "cancelaremos",
+     "anularemos"
+    ],
+    "translation": "또 대금 지급이 늦어지면 우리는 계약을 **해지할** 거예요."
+   },
+   {
+    "sentence": "El club ___ el contrato del jugador tras el escándalo.",
+    "answer": "rescindió",
+    "accepted_answers": [
+     "rescindió",
+     "canceló",
+     "anuló"
+    ],
+    "translation": "구단은 스캔들 이후 그 선수의 계약을 **해지했어요**."
+   },
+   {
+    "sentence": "Ambas partes aceptaron ___ el contrato de alquiler sin ninguna penalización.",
+    "answer": "rescindir",
+    "accepted_answers": [
+     "rescindir",
+     "cancelar",
+     "anular"
+    ],
+    "translation": "양측은 위약금 없이 임대 계약을 **해지하는** 데 동의했어요."
+   },
+   {
+    "sentence": "Para ___ el seguro, debe avisarnos con un mes de antelación.",
+    "answer": "rescindir",
+    "accepted_answers": [
+     "rescindir",
+     "cancelar",
+     "anular"
+    ],
+    "translation": "보험을 **해지하시려면** 한 달 전에 저희에게 알려 주셔야 합니다."
+   }
+  ],
+  "compose": {
+   "prompt": "서비스가 나쁜 청소 업체와의 계약을 끝내자고 동료에게 제안하는 상황입니다.",
+   "model_answer": "Creo que deberíamos rescindir el contrato con la empresa de limpieza."
+  }
+ },
+ {
+  "level": "B2",
+  "expression": "tener la sartén por el mango",
+  "tags": [],
+  "sentences": [
+   {
+    "sentence": "En esta negociación, el cliente ___.",
+    "answer": "tiene la sartén por el mango",
+    "accepted_answers": [
+     "tiene la sartén por el mango",
+     "tiene el sartén por el mango"
+    ],
+    "translation": "이 협상에서는 고객이 **주도권을 쥐고 있어요**."
+   },
+   {
+    "sentence": "Con dos ofertas de trabajo, ahora yo ___.",
+    "answer": "tengo la sartén por el mango",
+    "accepted_answers": [
+     "tengo la sartén por el mango",
+     "tengo el sartén por el mango"
+    ],
+    "translation": "일자리 제안이 두 개나 있으니 이제 제가 **주도권을 쥐고 있어요**."
+   },
+   {
+    "sentence": "¿Quién ___ en tu empresa, los dueños o los inversores?",
+    "answer": "tiene la sartén por el mango",
+    "accepted_answers": [
+     "tiene la sartén por el mango",
+     "tiene el sartén por el mango"
+    ],
+    "translation": "너희 회사에서는 누가 **주도권을 쥐고 있어**, 소유주들이야 투자자들이야?"
+   },
+   {
+    "sentence": "Le gusta ___, por eso nunca delega nada.",
+    "answer": "tener la sartén por el mango",
+    "accepted_answers": [
+     "tener la sartén por el mango",
+     "tener el sartén por el mango"
+    ],
+    "translation": "그는 **주도권을 쥐는** 걸 좋아해서 절대 아무것도 위임하지 않아요."
+   },
+   {
+    "sentence": "Mientras dependamos de un solo proveedor, él ___.",
+    "answer": "tendrá la sartén por el mango",
+    "accepted_answers": [
+     "tendrá la sartén por el mango",
+     "tendrá el sartén por el mango"
+    ],
+    "translation": "우리가 공급업체 한 곳에만 의존하는 한, 그쪽이 **주도권을 쥐게 될 거예요**."
+   },
+   {
+    "sentence": "No muestres tanta prisa, o creerán que ___.",
+    "answer": "tienen la sartén por el mango",
+    "accepted_answers": [
+     "tienen la sartén por el mango",
+     "tienen el sartén por el mango"
+    ],
+    "translation": "그렇게 급한 티를 내지 마. 안 그러면 그들은 자기들이 **주도권을 쥐고 있다고** 생각할 거야."
+   }
+  ],
+  "compose": {
+   "prompt": "연봉 협상을 앞둔 친구에게 유리한 입장이라고 말해 주는 상황입니다.",
+   "model_answer": "Te necesitan mucho, así que tú tienes la sartén por el mango."
+  }
+ },
+ {
+  "level": "B2",
+  "expression": "subsanar",
+  "tags": [],
+  "sentences": [
+   {
+    "sentence": "Tiene diez días para ___ los errores de la solicitud.",
+    "answer": "subsanar",
+    "accepted_answers": [
+     "subsanar",
+     "corregir",
+     "rectificar"
+    ],
+    "translation": "신청서의 오류를 **바로잡을** 수 있는 기간은 열흘입니다."
+   },
+   {
+    "sentence": "La segunda edición del manual ___ varios errores de traducción.",
+    "answer": "subsana",
+    "accepted_answers": [
+     "subsana",
+     "corrige",
+     "subsanó",
+     "corrigió"
+    ],
+    "translation": "설명서 제2판은 여러 번역 오류를 **바로잡았어요**."
+   },
+   {
+    "sentence": "¿Cómo piensan ___ las deficiencias que señaló el inspector?",
+    "answer": "subsanar",
+    "accepted_answers": [
+     "subsanar",
+     "corregir",
+     "solucionar"
+    ],
+    "translation": "검사관이 지적한 결함을 어떻게 **바로잡을** 생각이신가요?"
+   },
+   {
+    "sentence": "El abogado ya ha ___ las irregularidades del contrato.",
+    "answer": "subsanado",
+    "accepted_answers": [
+     "subsanado",
+     "corregido",
+     "rectificado"
+    ],
+    "translation": "변호사가 계약서의 하자를 이미 **바로잡았어요**."
+   },
+   {
+    "sentence": "Me devolvieron el informe porque no ___ todas las omisiones.",
+    "answer": "subsané",
+    "accepted_answers": [
+     "subsané",
+     "corregí"
+    ],
+    "translation": "제가 누락된 부분을 전부 **바로잡지 않아서** 보고서가 반려됐어요."
+   },
+   {
+    "sentence": "Si no se ___ estos defectos, el cliente rechazará la entrega.",
+    "answer": "subsanan",
+    "accepted_answers": [
+     "subsanan",
+     "corrigen",
+     "solucionan"
+    ],
+    "translation": "이 결함들을 **바로잡지 않으면** 고객은 납품을 거부할 거예요."
+   }
+  ],
+  "compose": {
+   "prompt": "서류에 빠진 정보가 있다는 연락을 받고 답하는 상황입니다.",
+   "model_answer": "Mañana mismo subsanaré el error en el formulario."
   }
  }
 ]

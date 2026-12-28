@@ -58,25 +58,38 @@ export function usageTokens(usage: unknown) {
   };
 }
 
+/** 이 호출의 금액을 잡는다. 한도를 넘거나 확인하지 못하면 LlmError */
+async function reserve(ledger: LlmLedger, r: Parameters<LlmLedger["reserve"]>[0]): Promise<Reservation> {
+  let reserved: Reservation;
+  try {
+    reserved = await ledger.reserve(r);
+  } catch (e) {
+    console.error(JSON.stringify({ fn: "llm", budget_check_error: String(e) }));
+    throw new LlmError("budget_unavailable", "예산을 확인하지 못했어요");
+  }
+  if (reserved.blocked === "consent") throw new LlmError("consent_required", "AI 전송에 동의하지 않았어요");
+  if (reserved.blocked === "user") throw new LlmError("user_budget_exceeded", "한 사람의 하루 AI 한도를 넘어요");
+  if (reserved.blocked) throw new LlmError("budget_exceeded", "오늘 전체 LLM 예산을 넘어요");
+  return reserved;
+}
+
+/** 지금 이만큼 부를 수 있는지만 본다. 없으면 LlmError. 되돌릴 수 없는 일을 하기 전에 부른다 */
+export async function checkBudget(ledger: LlmLedger, r: Parameters<LlmLedger["reserve"]>[0]): Promise<void> {
+  const { hold } = await reserve(ledger, r);
+  // 못 지운 금액은 5분 뒤 풀린다
+  if (hold) await ledger.release(hold).catch(() => {});
+}
+
 /** base 호출을 감싸서 예산 확인·기록을 붙인다. req.log가 없으면 fn 'other' */
 export function metered(base: CallClaude, ledger: LlmLedger, opts: { now?: () => number } = {}): CallClaude {
   const now = opts.now ?? (() => Date.now());
 
   return async (req: ClaudeRequest) => {
-    let reserved: Reservation;
-    try {
-      reserved = await ledger.reserve({
-        userId: req.log?.userId ?? null,
-        inputTokens: estimateInputTokens(req),
-        outputTokens: req.maxTokens,
-      });
-    } catch (e) {
-      console.error(JSON.stringify({ fn: "llm", budget_check_error: String(e) }));
-      throw new LlmError("budget_unavailable", "예산을 확인하지 못했어요");
-    }
-    if (reserved.blocked === "consent") throw new LlmError("consent_required", "AI 전송에 동의하지 않았어요");
-    if (reserved.blocked === "user") throw new LlmError("user_budget_exceeded", "한 사람의 하루 AI 한도를 넘어요");
-    if (reserved.blocked) throw new LlmError("budget_exceeded", "오늘 전체 LLM 예산을 넘어요");
+    const reserved = await reserve(ledger, {
+      userId: req.log?.userId ?? null,
+      inputTokens: estimateInputTokens(req),
+      outputTokens: req.maxTokens,
+    });
 
     const started = now();
     const meta = req.log ?? { fn: "other" as const };
