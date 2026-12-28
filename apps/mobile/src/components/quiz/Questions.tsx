@@ -154,6 +154,15 @@ function Flashcard({ item, reps, sessionId, top, onNext, onLock }: QProps) {
   );
 }
 
+/**
+ * 문제가 뜰 때 키보드도 같이 올릴지. 글씨가 아주 크면 키보드 위에 문제와 입력 칸이 같이 안 들어가 문제가 위로 밀려 안 보인다.
+ *   그때는 문제부터 읽게 두고, 입력 칸을 누르면 올린다
+ */
+function useRoomForKeyboard(): boolean {
+  const { height, fontScale } = useWindowDimensions();
+  return height / fontScale >= 600;
+}
+
 // 6-3 빈칸 단답형 · 즉시 채점
 function Cloze({ item, sessionId, top, onNext, onLock }: QProps) {
   const c = useColors();
@@ -193,6 +202,7 @@ function Cloze({ item, sessionId, top, onNext, onLock }: QProps) {
   const translation = clozeTranslation(item);
   const sentence = item.prompt.sentence ?? '';
   const furigana = useFurigana(item);
+  const roomForKeyboard = useRoomForKeyboard();
   return (
     <Page
       top={top}
@@ -274,7 +284,7 @@ function Cloze({ item, sessionId, top, onNext, onLock }: QProps) {
           accessibilityLabel={t.quiz.result.myAnswer}
           autoCapitalize="none"
           autoCorrect={false}
-          autoFocus
+          autoFocus={roomForKeyboard}
           maxLength={500} // 서버가 채점하는 길이
           returnKeyType="done"
           onSubmitEditing={() => answer.trim() && submit(answer)}
@@ -359,6 +369,7 @@ function Compose({ item, sessionId, top, onNext, onLock }: QProps) {
   //   입력 칸은 쓰는 만큼 커지므로 한 줄 높이로 시작한다
   const { height, fontScale } = useWindowDimensions();
   const short = height / fontScale < 700;
+  const roomForKeyboard = useRoomForKeyboard();
   const started = useStartTime();
   const requestId = useRequestId();
   // 결과 화면에서 채점이 끝난 값을 읽도록 같은 객체를 넘긴다
@@ -463,7 +474,7 @@ function Compose({ item, sessionId, top, onNext, onLock }: QProps) {
           autoCorrect={false}
           multiline
           containerStyle={short ? { minHeight: 48 } : undefined}
-          autoFocus
+          autoFocus={roomForKeyboard}
           maxLength={500} // 서버가 채점하는 길이
         />
       ) : (
