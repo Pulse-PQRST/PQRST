@@ -1,15 +1,16 @@
 // 동의 항목 체크 — 회원가입(SignupPage)과 app/consent.tsx(이미 계정이 있는 사람)가 같이 쓴다
-//   항목마다 따로 체크하고, 무엇에 동의하는지 접지 않고 바로 보여 준다
+//   항목마다 따로 체크한다. 무엇에 동의하는지는 접어 두고, 항목마다 있는 '자세히 보기'를 누르면 펼친다
 import * as WebBrowser from 'expo-web-browser';
+import { useState } from 'react';
 import { Pressable, StyleSheet, useWindowDimensions, View } from 'react-native';
 
 import { t } from '@/i18n';
-import { a11yCheckbox } from '@/lib/a11y';
+import { a11yCheckbox, a11yState } from '@/lib/a11y';
 import { type ConsentKey, isRequired } from '@/lib/consent';
 import { PRIVACY_URL } from '@/lib/legal';
 
 import { TextLink } from './FirstScreen';
-import { Card, Checkbox, T } from './ui';
+import { Card, Checkbox, Icon, T, useColors } from './ui';
 
 export function ConsentItems({
   items,
@@ -32,18 +33,14 @@ export function ConsentItems({
         {items.map((k) => {
           const on = checked.includes(k);
           return (
-            <Card key={k} style={{ gap: 8 }}>
+            <Card key={k} style={{ gap: 0 }}>
               <Row
                 label={(isRequired(k) ? t.consent.required : t.consent.optional)(t.consent.items[k].title)}
                 checked={on}
                 disabled={disabled}
                 onPress={() => onChange(on ? checked.filter((x) => x !== k) : [...checked, k])}
               />
-              {t.consent.items[k].details.length > 0 && (
-                <View style={{ gap: 8, paddingLeft: 32 }}>
-                  <ConsentDetails item={k} />
-                </View>
-              )}
+              {t.consent.items[k].details.length > 0 && <Details item={k} />}
             </Card>
           );
         })}
@@ -55,6 +52,32 @@ export function ConsentItems({
       </View>
       {PRIVACY_URL && <TextLink label={t.consent.policyLink} onPress={() => WebBrowser.openBrowserAsync(PRIVACY_URL!)} />}
     </>
+  );
+}
+
+/** 접어 둔 내용. 체크하는 중(disabled)에도 읽을 수 있다 */
+function Details({ item }: { item: ConsentKey }) {
+  const c = useColors();
+  const [open, setOpen] = useState(false);
+  const label = open ? t.consent.less : t.consent.more;
+  return (
+    <View style={styles.details}>
+      <Pressable
+        onPress={() => setOpen(!open)}
+        accessibilityRole="button"
+        accessibilityLabel={`${t.consent.items[item].title} ${label}`}
+        {...a11yState({ expanded: open })}
+        style={styles.more}
+      >
+        <T v="sub">{label}</T>
+        <Icon name={open ? 'up' : 'down'} size={16} color={c.sub} />
+      </Pressable>
+      {open && (
+        <View style={{ gap: 8, paddingBottom: 8 }}>
+          <ConsentDetails item={item} />
+        </View>
+      )}
+    </View>
   );
 }
 
@@ -108,6 +131,9 @@ const styles = StyleSheet.create({
   row: { flexDirection: 'row', alignItems: 'center', gap: 12, minHeight: 32 },
   // 아래 카드의 안쪽 여백 16 + 테두리 1 → 체크 상자가 한 줄로 선다
   all: { paddingHorizontal: 17 },
+  // 체크 상자 20 + 간격 12 → 제목 글자와 같은 자리에서 시작한다. 버튼 높이 44의 아래 여백은 카드 여백과 겹친다
+  details: { paddingLeft: 32, marginBottom: -8 },
+  more: { flexDirection: 'row', alignItems: 'center', alignSelf: 'flex-start', gap: 4, minHeight: 44 },
   detail: { flexDirection: 'row', gap: 8 },
   stacked: { flexDirection: 'column', gap: 2 },
   name: { width: 72 },

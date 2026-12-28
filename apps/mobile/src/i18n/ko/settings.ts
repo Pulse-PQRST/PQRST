@@ -146,7 +146,7 @@ export const settings = {
     login: '로그인',
     signUp: '가입하기',
     /** ID 칸을 벗어났을 때·제출할 때 — 입력 검사는 이메일 형식만 */
-    invalidId: 'ID는 이메일 주소 형식(예: example@domain.com)으로\n입력해 주세요.',
+    invalidId: 'ID는 이메일 주소 형식(예: name@example.com)으로\n입력해 주세요.',
     /** 서버 오류 코드별 (link-email) */
     emailTaken: '이미 사용 중인 ID예요.\n기존 계정을 사용하려면 처음 화면에서 로그인해 주세요.',
     /** 회원가입에서 — 아래에 [로그인하기] */
