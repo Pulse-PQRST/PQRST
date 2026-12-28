@@ -70,10 +70,11 @@ const ROMAJI: Record<string, string> = {
 /**
  * 아직 치는 중인 검색어로 보면 맞는지 (searchRank와 같은 값, 0은 없다). 먹다를 치면 머 → 먹 → 먹ㄷ을, 가구를 치면 각을 지난다
  *   일본어를 로마자로 칠 때 끝에 남은 글자(たb)는 뺀다. 첫 자음만 쳤으면(t, sh) 그 행으로 시작하는 말을 찾는다
+ *   병음 키보드에서는 ü를 v로 친다 (lǚyóu → lvyou)
  */
 export function typingRank(text: string | null | undefined, query: string): 1 | 2 | null {
   const s = hangulKeys(searchKey(text ?? ''));
-  const q = hangulKeys(searchKey(query).replace(/([ぁ-ゖー々一-鿿])[a-z]{1,2}$/, '$1'));
+  const q = hangulKeys(searchKey(query).replace(/([ぁ-ゖー々一-鿿])[a-z]{1,2}$/, '$1').replace(/([ln])v/g, '$1u'));
   if (!q) return null;
   if (/^[a-z][hsy]?$/.test(q) && s && ROMAJI[q[0]]?.includes(s[0])) return 1;
   if (s.replaceAll(' ', '').startsWith(q.replaceAll(' ', ''))) return 1;

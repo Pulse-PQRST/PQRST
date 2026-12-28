@@ -113,6 +113,8 @@ test('typingRank: every step of typing a word finds it', () => {
   assert.equal(typingRank('たべる', 'k'), null);
   assert.equal(typingRank('たべる', 'tv'), null);
   assert.equal(typingRank('いたい', 't'), null);
+  // 병음 키보드에서는 ü를 v로 친다
+  for (const [word, q] of [['lǚyóu', 'lv'], ['lǚyóu', 'lv you'], ['nǚ ér', 'nver'], ['shōushìlǜ', 'shou shi lv']]) assert.equal(typingRank(word, q), 1, `${word} ${q}`);
   assert.equal(typingRank('먹다', '먹ㄴ'), null);
   assert.equal(typingRank('마시다', '먹'), null);
   assert.equal(typingRank('が', 'か'), null);
