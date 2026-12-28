@@ -12,13 +12,13 @@ p|a pie|걸어서
 n|maleta|여행 가방|f
 a|libre|비어 있는
 r|lejos|멀리
-n|cuenta|계산서|f
-p|para llevar|포장해서 (가져갈 것)
+n|autobús|버스|m
+p|todo recto|똑바로, 곧장
 v|tomar|(교통수단을) 타다
 n|baño|화장실|m
 a|abierto|열린, 영업 중인
-r|aquí|여기
-p|cómo se llega a|~에 어떻게 가나요?
+r|cerca|가까이
+p|buen viaje|여행 잘 다녀오세요
 n|tren|기차|m
 v|salir|출발하다, 나가다
 n|playa|해변|f
@@ -26,21 +26,21 @@ p|no entiendo|이해가 안 돼요
 a|turístico|관광의, 관광객이 많은
 v|visitar|방문하다, 구경하다
 n|mapa|지도|m
-p|ida y vuelta|왕복
+v|llegar|도착하다
 n|museo|박물관, 미술관|m
 p|hace sol|날씨가 맑다, 해가 나다
 v|nadar|수영하다
 ## A2
 v|reservar|예약하다
 n|vuelo|항공편, 비행|m
-p|hacer cola|줄을 서다
+p|cómo se llega a|~에 어떻게 가나요?
 a|lleno|가득 찬, 만석인
 n|parada|정류장|f
 p|al lado de|~ 옆에
-v|perderse|길을 잃다
+v|alquilar|(돈을 내고) 빌리다
 n|pasaporte|여권|m
 p|en efectivo|현금으로
-a|incluido|포함된
+n|cuenta|계산서|f
 n|retraso|지연|m
 r|enfrente|맞은편에
 p|sacar fotos|사진을 찍다
@@ -56,11 +56,11 @@ a|antiguo|오래된, 옛날의
 p|hacer la maleta|짐을 싸다
 n|esquina|모퉁이|f
 v|disfrutar|즐기다
-n|andén|승강장|m
+p|ida y vuelta|왕복
 p|por aquí|이 근처에, 이쪽으로
 a|peligroso|위험한
 n|isla|섬|f
-p|buen viaje|즐거운 여행 되세요
+p|para llevar|포장해서 (가져갈 것)
 ## B1
 v|alojarse|묵다, 숙박하다
 n|tarjeta de embarque|탑승권|f
@@ -71,26 +71,26 @@ n|aduana|세관|f
 p|valer la pena|~할 가치가 있다
 n|seguro|보험|m
 v|recorrer|두루 돌아다니다
-a|agotado|매진된
+a|agotado|매진된, 품절된
 n|paisaje|풍경|m
 p|con vistas a|~이 보이는, ~ 전망의
 v|despegar|이륙하다
 n|temporada alta|성수기|f
-p|quedarse sin|~이 다 떨어지다
+n|andén|승강장|m
 a|impresionante|인상적인, 굉장한
 v|robar|훔치다
 n|comisaría|경찰서|f
-p|presentar una denuncia|(경찰에) 신고하다
+p|hacer cola|줄을 서다
 v|aterrizar|착륙하다
 n|carretera|도로|f
 p|al aire libre|야외에서
-a|costero|해안의, 바닷가의
+a|incluido|포함된
 v|marearse|멀미하다, 어지럽다
 p|ir de excursión|소풍 가다, 당일 여행을 가다
 n|albergue|호스텔|m
 p|por adelantado|선불로
 n|folleto|안내 책자|m
-p|a mitad de camino|가는 도중에, 중간 지점에
+v|perderse|길을 잃다
 n|atasco|교통 체증|m
 ## B2
 v|regatear|흥정하다, 값을 깎다
@@ -108,18 +108,21 @@ v|extraviar|분실하다
 p|dar un rodeo|빙 돌아서 가다
 n|recargo|추가 요금|m
 v|desplazarse|이동하다
-a|recóndito|외진, 깊숙이 숨은
+p|presentar una denuncia|(경찰에) 신고하다
 n|patrimonio|(문화) 유산|m
 p|a última hora|막판에, 임박해서
-v|deambular|정처 없이 거닐다
+p|a mitad de camino|가는 도중에, 중간 지점에
 p|a orillas de|~ 물가에, ~ 강변에
 n|huésped|투숙객|m
 a|accidentado|(지형이) 험한
 v|degustar|맛보다, 음미하다
 p|de paso|지나는 길에, 가는 김에
 n|mirador|전망대|m
-a|inhóspito|황량한, 사람이 지내기 힘든
+a|costero|해안의, 바닷가의
 v|adentrarse|깊숙이 들어가다
 p|a la intemperie|한데에서, 지붕 없는 곳에서
 n|travesía|횡단, 항해|f
 p|tomarse un respiro|한숨 돌리다
+v|deambular|정처 없이 거닐다
+a|recóndito|외진, 깊숙이 숨은
+a|inhóspito|황량한, 사람이 지내기 힘든

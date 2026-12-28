@@ -44,6 +44,8 @@ export interface Profile {
   privacy_consent_at: string | null;
   /** 외부 AI로 보내는 것에 동의한 시각 */
   ai_consent_at: string | null;
+  /** 품질 개선을 위해 팀이 글과 사진을 보는 것에 동의한 시각 (선택). 설정에서 끄면 null */
+  quality_consent_at: string | null;
 }
 
 export interface UserLanguage {
@@ -78,7 +80,7 @@ const Ctx = createContext<{
 });
 
 const COLUMNS =
-  'id, native_lang, target_lang, auto_save, quiz_size, hide_easy, notification_settings, timezone, streak_days, last_study_date, onboarded_at, review_reminder, privacy_consent_at, ai_consent_at';
+  'id, native_lang, target_lang, auto_save, quiz_size, hide_easy, notification_settings, timezone, streak_days, last_study_date, onboarded_at, review_reminder, privacy_consent_at, ai_consent_at, quality_consent_at';
 const RETRY_MS = 5000;
 const LANG_COLUMNS = 'lang, level, level_auto, level_changed_at, position';
 

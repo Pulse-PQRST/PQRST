@@ -7,8 +7,9 @@ begin;
 grant execute on all functions in schema pg_temp to authenticated;
 
 select pg_temp.check('80 decks', (select count(*) = 5 * 4 * 4 from (select distinct lang, level, topic from public.deck_cards) x));
-select pg_temp.check('30 cards each, positions 0-29', not exists (
-  select 1 from public.deck_cards group by lang, level, topic having count(*) <> 30 or min(position) <> 0 or max(position) <> 29));
+-- 30개를 넘는 덱은 뒤의 것이 다시 추가할 때 나온다
+select pg_temp.check('30 cards or more each, positions without gaps', not exists (
+  select 1 from public.deck_cards group by lang, level, topic having count(*) < 30 or min(position) <> 0 or max(position) <> count(*) - 1));
 -- 겹치면 여러 주제를 골랐을 때 30개가 안 된다.
 select pg_temp.check('no expression twice in a language', not exists (
   select 1 from public.deck_cards group by lang, public.normalize_expression(expression) having count(*) > 1));

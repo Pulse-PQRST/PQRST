@@ -5,7 +5,7 @@ import { Pressable, StyleSheet, useWindowDimensions, View } from 'react-native';
 
 import { t } from '@/i18n';
 import { a11yCheckbox } from '@/lib/a11y';
-import type { ConsentKey } from '@/lib/consent';
+import { type ConsentKey, isRequired } from '@/lib/consent';
 import { PRIVACY_URL } from '@/lib/legal';
 
 import { TextLink } from './FirstScreen';
@@ -34,7 +34,7 @@ export function ConsentItems({
           return (
             <Card key={k} style={{ gap: 8 }}>
               <Row
-                label={t.consent.required(t.consent.items[k].title)}
+                label={(isRequired(k) ? t.consent.required : t.consent.optional)(t.consent.items[k].title)}
                 checked={on}
                 disabled={disabled}
                 onPress={() => onChange(on ? checked.filter((x) => x !== k) : [...checked, k])}
@@ -50,6 +50,7 @@ export function ConsentItems({
       </View>
       <View style={{ gap: 8 }}>
         <T v="caption">{t.consent.refusal}</T>
+        {items.includes('quality') && <T v="caption">{t.consent.optionalNote}</T>}
         {items.includes('ai') && <T v="caption">{t.consent.warning}</T>}
       </View>
       {PRIVACY_URL && <TextLink label={t.consent.policyLink} onPress={() => WebBrowser.openBrowserAsync(PRIVACY_URL!)} />}
