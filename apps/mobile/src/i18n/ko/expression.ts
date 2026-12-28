@@ -41,7 +41,7 @@ export const expression = {
     /** 뜻 아코디언 제목 — 뜻 1 · meaning */
     senseTitle: (n: number, meaning: string) => `뜻 ${n}${meaning.trim() ? ` · ${meaning}` : ''}`,
     /** 뜻을 비우면 저장할 수 없다 */
-    meaningRequired: '뜻을 적어 주세요',
+    meaningRequired: '뜻을 적어 주세요.',
     tipLabel: '팁 (선택)',
     tipPlaceholder: '자주 쓰이는 형태 등',
     exampleSource: '예문 · 출처',
@@ -50,7 +50,7 @@ export const expression = {
     /** 마지막 남은 뜻은 지울 수 없을 때 */
     keepOneSense: '뜻이 하나뿐이라 삭제할 수 없어요',
     /** 뜻을 지운 뒤 새로 적은 뜻까지 빼서 하나도 안 남았을 때 */
-    needSense: '뜻이 하나는 있어야 저장할 수 있어요',
+    needSense: '뜻이 하나는 있어야 저장할 수 있어요.',
     deleteSense: '이 뜻 삭제',
     /** 아직 저장 안 한 새 뜻 */
     newSense: (meaning: string) => `새 뜻 · ${meaning}`,

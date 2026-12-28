@@ -28,13 +28,13 @@ export const tags = {
   manageHint: '태그를 누르면 이름을 바꾸거나 지울 수 있어요',
   manageEmpty: '아직 직접 만든 태그가 없어요',
   name: '태그 이름',
-  existsBasic: '기본 태그에 같은 이름이 있어요',
+  existsBasic: '기본 태그에 같은 이름이 있어요.',
   removeTitle: (name: string) => `'${name}' 태그를 삭제할까요?`,
   removeBody: '태그만 지워지고 표현은 그대로 남아요.',
 
   errors: {
-    tag_exists: '같은 이름의 태그가 있어요',
-    tag_not_found: '이미 지워진 태그예요',
-    tag_limit: '태그는 30개까지 만들 수 있어요',
+    tag_exists: '같은 이름의 태그가 있어요.',
+    tag_not_found: '이미 지워진 태그예요.',
+    tag_limit: '태그는 30개까지 만들 수 있어요.',
   } as Record<string, string>,
 };
