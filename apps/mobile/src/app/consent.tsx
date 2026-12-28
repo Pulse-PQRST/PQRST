@@ -27,7 +27,7 @@ export default function Consent() {
     if (busy) return;
     setBusy('agree');
     setError(null);
-    const err = await update(consentPatch(checked, new Date().toISOString()));
+    const err = await update(consentPatch(items, checked, new Date().toISOString()));
     // 성공하면 이 화면이 사라진다
     if (!err) return;
     console.warn('consent', err);

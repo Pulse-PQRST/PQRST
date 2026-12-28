@@ -4,9 +4,9 @@
 //   위쪽 언어 칩으로 언어별로 볼 수 있다('전체' 포함). 홈 숫자와 탭 배지는 언어와 상관없이 전체 수
 //   분석 실패는 빨간 테두리와 빨간 사유 글씨
 import { router, useFocusEffect, useLocalSearchParams } from 'expo-router';
-import { type ComponentRef, useCallback, useEffect, useRef, useState } from 'react';
+import { type ComponentRef, type ReactNode, type RefObject, useCallback, useEffect, useRef, useState } from 'react';
 import { FlatList, Pressable, RefreshControl, ScrollView, StyleSheet, useWindowDimensions, View } from 'react-native';
-import Swipeable from 'react-native-gesture-handler/ReanimatedSwipeable';
+import Swipeable, { type SwipeableMethods } from 'react-native-gesture-handler/ReanimatedSwipeable';
 
 import { useDismiss } from '@/components/review/use-dismiss';
 import { Text } from '@/components/Text';
@@ -37,6 +37,8 @@ export default function Review() {
   const toast = useToast();
   const now = useNow();
   const { hidden, remove } = useDismiss(refresh);
+  /** '삭제'가 나와 있는 줄 */
+  const openedRef = useRef<SwipeableMethods>(null);
   const retry = async () => {
     setRetrying(true);
     await refresh();
@@ -46,6 +48,7 @@ export default function Review() {
   useFocusEffect(
     useCallback(() => {
       refresh();
+      return () => openedRef.current?.close(); // 다른 화면에 다녀오면 닫혀 있게
     }, [refresh]),
   );
 
@@ -82,6 +85,7 @@ export default function Review() {
         keyExtractor={(cap) => cap.id}
         extraData={now}
         contentContainerStyle={styles.content}
+        onScrollBeginDrag={() => openedRef.current?.close()}
         refreshControl={
           <RefreshControl
             refreshing={refreshing}
@@ -139,23 +143,9 @@ export default function Review() {
           )
         }
         renderItem={({ item: cap }) => (
-          <Swipeable
-            friction={2}
-            rightThreshold={48}
-            overshootRight={false}
-            renderRightActions={() => (
-              <Pressable
-                onPress={() => remove(cap.id)}
-                accessibilityRole="button"
-                accessibilityLabel={t.review.deleteLabel(titleOf(cap))}
-                style={[styles.delete, { backgroundColor: c.inverse }]}
-              >
-                <Text style={[styles.deleteText, { color: c.inverseText }]}>{t.common.delete}</Text>
-              </Pressable>
-            )}
-          >
+          <SwipeRow openedRef={openedRef} label={t.review.deleteLabel(titleOf(cap))} onDelete={() => remove(cap.id)}>
             <Item capture={cap} now={now} onChanged={refresh} />
-          </Swipeable>
+          </SwipeRow>
         )}
         ListFooterComponent={
           list.length > 0 ? (
@@ -166,6 +156,50 @@ export default function Review() {
         }
       />
     </View>
+  );
+}
+
+/** 왼쪽으로 밀면 '삭제'가 나오는 줄. iOS 목록처럼 한 번에 하나만 열린다 */
+function SwipeRow({
+  openedRef,
+  label,
+  onDelete,
+  children,
+}: {
+  /** 지금 열린 줄. 모든 줄이 같이 쓴다 */
+  openedRef: RefObject<SwipeableMethods | null>;
+  label: string;
+  onDelete: () => void;
+  children: ReactNode;
+}) {
+  const c = useColors();
+  const row = useRef<SwipeableMethods>(null);
+  return (
+    <Swipeable
+      ref={row}
+      friction={2}
+      rightThreshold={48}
+      overshootRight={false}
+      onSwipeableOpenStartDrag={() => {
+        if (openedRef.current !== row.current) openedRef.current?.close();
+        openedRef.current = row.current;
+      }}
+      renderRightActions={() => (
+        <Pressable
+          onPress={() => {
+            openedRef.current = null;
+            onDelete();
+          }}
+          accessibilityRole="button"
+          accessibilityLabel={label}
+          style={[styles.delete, { backgroundColor: c.inverse }]}
+        >
+          <Text style={[styles.deleteText, { color: c.inverseText }]}>{t.common.delete}</Text>
+        </Pressable>
+      )}
+    >
+      {children}
+    </Swipeable>
   );
 }
 
@@ -202,6 +236,8 @@ function Item({ capture, now, onChanged }: { capture: InboxCapture; now: number;
   const pending = capture.candidates.filter((x) => x.state === 'pending');
   const visible = pending.filter((x) => !(hideEasy && x.is_easy && !x.recommended)).length;
   const saved = capture.candidates.filter((x) => x.state === 'saved');
+  /** 저장했던 것을 모두 지운 글 */
+  const removed = (state === 'duplicate' || state === 'auto_saved') && !saved.length;
   const failed = state === 'failed' || state === 'stuck';
   const canRetry = state === 'stuck' || !retryUseless(capture, now);
   const reason = errorText(capture, now).replace(/\.$/, '');
@@ -228,14 +264,14 @@ function Item({ capture, now, onChanged }: { capture: InboxCapture; now: number;
         <T v="meta" style={{ flex: 1 }}>
           {source} · {relativeTime(capture.created_at, now)}
         </T>
-        <Chip label={state === 'auto_saved' ? t.review.status.savedCount(saved.length) : CHIP[state]} tone={state === 'failed' ? 'error' : 'default'} />
+        <Chip label={state === 'auto_saved' && saved.length ? t.review.status.savedCount(saved.length) : removed ? t.review.status.removed : CHIP[state]} tone={state === 'failed' ? 'error' : 'default'} />
       </View>
       <T v="text" numberOfLines={1} style={state === 'analyzing' ? { color: c.hint } : undefined}>
         {text}
       </T>
       {state === 'pending' && <T v="caption">{visible ? t.review.candidates(visible) : t.review.onlyEasy(pending.length)}</T>}
       {(state === 'duplicate' || state === 'auto_saved') && (
-        <T v="caption">{t.review.savedSummary(saved[0]?.base_form ?? saved[0]?.expression ?? '', saved.length - 1)}</T>
+        <T v="caption">{removed ? t.capture.autoSaved.removed : t.review.savedSummary(saved[0].base_form ?? saved[0].expression, saved.length - 1)}</T>
       )}
       {failed && !canRetry && (
         <T v="caption" style={{ color: c.error, fontWeight: '700' }}>

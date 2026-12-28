@@ -6,6 +6,7 @@ import { limitReset } from './dates';
 import type { Grammar } from './grammar';
 import { libraryChanged } from './library-changes';
 import { sweepPhotos } from './purged-photos';
+import { markRemoved, type SavedFrom } from './removed-candidates';
 import { serverNow } from './server-clock';
 import { supabase } from './supabase';
 import type { ContextForm } from './text-match';
@@ -26,6 +27,7 @@ export interface Candidate {
   position: number;
   expression: string;
   base_form: string | null;
+  norm_key: string;
   kind: string | null;
   pos: string | null;
   recommended: boolean;
@@ -36,7 +38,8 @@ export interface Candidate {
   context_sentence: string | null;
   context_translation: string | null;
   context_truncated: boolean;
-  state: 'pending' | 'saved' | 'discarded';
+  /** removed: 저장했다가 저장 목록에서 지운 것. DB에는 saved로 남아 있고 앱이 가린다 (removed-candidates.ts) */
+  state: 'pending' | 'saved' | 'discarded' | 'removed';
 }
 
 export interface Capture {
@@ -61,7 +64,7 @@ export interface Capture {
 export type InboxCapture = Omit<Capture, 'candidates'> & {
   candidates: Pick<
     Candidate,
-    'id' | 'position' | 'expression' | 'base_form' | 'recommended' | 'is_easy' | 'context_sentence' | 'state'
+    'id' | 'position' | 'expression' | 'base_form' | 'norm_key' | 'recommended' | 'is_easy' | 'context_sentence' | 'state'
   >[];
 };
 
@@ -75,6 +78,9 @@ export type InboxState =
   | 'auto_saved' // 자동 저장됨 (추천하지 않아 안 고른 후보가 남아 있을 수 있다)
   | 'done'; // 검토 끝 (목록에서 숨김)
 
+/** 저장한 적이 있는 후보. 그 뒤에 지웠어도 할 일은 아니다 */
+export const wasSaved = (x: Pick<Candidate, 'state'>) => x.state === 'saved' || x.state === 'removed';
+
 const STUCK_MS = 2 * 60 * 1000;
 
 export function inboxState(c: InboxCapture, now = serverNow()): InboxState {
@@ -84,7 +90,7 @@ export function inboxState(c: InboxCapture, now = serverNow()): InboxState {
   if (c.status === 'failed') return 'failed';
   if (c.status === 'duplicate') return 'duplicate';
   // 하나라도 자동 저장됐으면 할 일이 아니다. 나머지는 원할 때만 고른다
-  if (c.candidates.some((x) => x.state === 'saved')) return 'auto_saved';
+  if (c.candidates.some(wasSaved)) return 'auto_saved';
   if (c.candidates.some((x) => x.state === 'pending')) return 'pending';
   return 'done';
 }
@@ -96,10 +102,12 @@ export function needsAttention(s: InboxState): boolean {
 
 const ROW_COLUMNS =
   'id, lang, source, raw_text, image_path, source_app, status, error, created_at, analysis_started_at, analyzed_at, reviewed_at, dismissed_at';
-const INBOX_COLUMNS = `${ROW_COLUMNS}, candidates(id, position, expression, base_form, recommended, is_easy, context_sentence, state)`;
+/** 이 글에서 저장한 뜻이 지워졌는지 */
+const SAVED_FROM = 'contexts(senses(deleted_at, expressions(norm_key)))';
+const INBOX_COLUMNS = `${ROW_COLUMNS}, ${SAVED_FROM}, candidates(id, position, expression, base_form, norm_key, recommended, is_easy, context_sentence, state)`;
 const CAPTURE_COLUMNS =
-  `${ROW_COLUMNS}, ` +
-  'candidates(id, position, expression, base_form, kind, pos, recommended, is_easy, senses, tags, context_sentence, context_translation, context_truncated, state)';
+  `${ROW_COLUMNS}, ${SAVED_FROM}, ` +
+  'candidates(id, position, expression, base_form, norm_key, kind, pos, recommended, is_easy, senses, tags, context_sentence, context_translation, context_truncated, state)';
 
 /**
  * 자동 저장된 글은 확인하지 않아도 되어 계속 쌓인다. 한 번에 부르면 할 일(고르기·실패)이 상한 밖으로 밀리므로 따로 부르고, 할 일을 위에 둔다.
@@ -123,17 +131,21 @@ export async function fetchInbox(): Promise<InboxCapture[]> {
   ]);
   if (todo.error) throw todo.error;
   if (saved.error) throw saved.error;
-  return [...todo.data, ...saved.data].map((x) => sortCandidates(x as unknown as InboxCapture));
+  return [...todo.data, ...saved.data].map((x) => toCapture(x as unknown as Row<InboxCapture>));
 }
 
 export async function fetchCapture(id: string): Promise<Capture | null> {
-  const { data, error } = await supabase.from('captures').select(CAPTURE_COLUMNS).eq('id', id).maybeSingle();
+  // 다른 기기에서 지운 글은 내용이 비어 있다
+  const { data, error } = await supabase.from('captures').select(CAPTURE_COLUMNS).eq('id', id).is('purged_at', null).maybeSingle();
   if (error) throw error;
-  return data ? sortCandidates(data as unknown as Capture) : null;
+  return data ? toCapture(data as unknown as Row<Capture>) : null;
 }
 
-function sortCandidates<C extends InboxCapture>(c: C): C {
-  return { ...c, candidates: [...(c.candidates ?? [])].sort((a, b) => a.position - b.position) };
+type Row<C> = C & { contexts: SavedFrom[] | null };
+
+function toCapture<C extends InboxCapture>({ contexts, ...c }: Row<C>): C {
+  const candidates = markRemoved<InboxCapture['candidates'][number]>(c.candidates ?? [], contexts ?? []);
+  return { ...c, candidates: [...candidates].sort((a, b) => a.position - b.position) } as unknown as C;
 }
 
 async function stamp(id: string, column: 'reviewed_at' | 'dismissed_at') {
@@ -241,7 +253,7 @@ export async function fetchContexts(expressionId: string) {
 
 /** 매칭된 기존 뜻 (7-2 안내용). 표현 id는 지난 문맥을 볼 때 쓴다. 그 사이 지웠으면 null */
 export async function savedSense(senseId: string): Promise<{ expression_id: string; meaning: string } | null> {
-  const { data, error } = await supabase.from('senses').select('expression_id, meaning').eq('id', senseId).maybeSingle();
+  const { data, error } = await supabase.from('senses').select('expression_id, meaning').eq('id', senseId).is('deleted_at', null).maybeSingle();
   if (error) throw error;
   return data;
 }

@@ -30,11 +30,14 @@ export const consentsToAsk = (p: Consented): ConsentKey[] => CONSENTS.filter((k)
 export const canStart = (asked: readonly ConsentKey[], checked: readonly ConsentKey[]): boolean =>
   asked.every((k) => !isRequired(k) || checked.includes(k));
 
-/** 체크한 동의를 저장할 칸. 나머지 칸은 건드리지 않는다 */
-export function consentPatch(checked: readonly ConsentKey[], at: string): Partial<Consented> {
+/**
+ * 저장할 칸. 묻지 않은 칸은 건드리지 않는다.
+ * 물었는데 체크하지 않은 선택 항목은 비운다 — 저장은 됐는데 답을 받지 못한 뒤 체크를 풀고 다시 누를 수 있다
+ */
+export function consentPatch(asked: readonly ConsentKey[], checked: readonly ConsentKey[], at: string): Partial<Consented> {
   return {
     ...(checked.includes('privacy') && { privacy_consent_at: at }),
     ...(checked.includes('ai') && { ai_consent_at: at }),
-    ...(checked.includes('quality') && { quality_consent_at: at }),
+    ...(asked.includes('quality') && { quality_consent_at: checked.includes('quality') ? at : null }),
   };
 }

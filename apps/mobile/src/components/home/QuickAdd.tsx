@@ -43,9 +43,15 @@ export function QuickAdd({ onSent }: { onSent: () => void }) {
 
   const pickImage = async () => {
     setError(null);
-    const picked = await ImagePicker.launchImageLibraryAsync({ mediaTypes: ['images'], quality: 1 });
-    if (picked.canceled || !picked.assets[0]) return;
-    setImage(picked.assets[0].uri);
+    try {
+      const picked = await ImagePicker.launchImageLibraryAsync({ mediaTypes: ['images'], quality: 1 });
+      if (picked.canceled || !picked.assets[0]) return;
+      setImage(picked.assets[0].uri);
+    } catch (e) {
+      // iCloud에만 있는 사진을 받지 못했거나 사진 파일이 깨졌을 때
+      console.warn('pick image', e);
+      setError(t.home.quickAdd.pickFailed);
+    }
   };
 
   const canSend = image ? !busy : !!count && !over && !busy;

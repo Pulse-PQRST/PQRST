@@ -21,7 +21,9 @@ function fail(msg) {
   $("error").hidden = false;
 }
 const OFFLINE = "연결하지 못했어요. 인터넷 연결을 확인하고 다시 시도하세요.";
-const isOffline = (e) => e?.name === "AuthRetryableFetchError";
+/** 다시 해 볼 만한 오류의 안내. 서버 오류(500번대)도 같은 이름으로 오고, 연결이 안 된 것은 status가 0이다 */
+const retryText = (e) =>
+  e?.name !== "AuthRetryableFetchError" ? null : e.status ? "서버에 문제가 생겼어요. 잠시 뒤 다시 시도하세요." : OFFLINE;
 function busy(on) {
   for (const b of document.querySelectorAll("button")) b.disabled = on;
 }
@@ -45,11 +47,11 @@ if (!cfg.supabaseUrl || !cfg.publishableKey) {
   async function load() {
     $("error").hidden = true;
     const { data: { user }, error: userError } = await supabase.auth.getUser();
-    if (isOffline(userError)) return fail(OFFLINE);
+    if (retryText(userError)) return fail(retryText(userError));
     if (!user || user.is_anonymous) return show("login");
 
     const { data, error } = await supabase.auth.oauth.getAuthorizationDetails(authorizationId);
-    if (isOffline(error)) return fail(OFFLINE);
+    if (retryText(error)) return fail(retryText(error));
     if (error) {
       $("login").hidden = true; // 다시 로그인해도 소용없다
       return fail("연결 요청을 찾을 수 없어요. 만료됐을 수 있으니 Claude에서 다시 시작하세요.");
@@ -75,15 +77,17 @@ if (!cfg.supabaseUrl || !cfg.publishableKey) {
       email: String(form.get("email")).trim(),
       password: String(form.get("password")),
     });
-    busy(false);
     if (error) {
+      busy(false);
       return fail(
         error.code === "invalid_credentials"
           ? "이메일이나 비밀번호가 맞지 않아요."
           : "로그인하지 못했어요. 인터넷 연결을 확인하고 잠시 뒤 다시 시도하세요.",
       );
     }
-    await load();
+    // 연결 요청을 불러올 때까지 버튼을 잠가 둔다
+    await load().catch(() => fail("불러오지 못했어요. 새로고침해 보세요."));
+    busy(false);
   });
 
   async function decide(approve) {
@@ -107,7 +111,9 @@ if (!cfg.supabaseUrl || !cfg.publishableKey) {
   $("switch").addEventListener("click", async (ev) => {
     ev.preventDefault();
     await supabase.auth.signOut({ scope: "local" });
-    show("login");
+    // 연결 요청은 처음 확인한 계정에 묶인다. 여기서 다시 로그인해도 그 요청을 찾지 못한다
+    $("consent").hidden = true;
+    fail("다른 계정으로 연결하려면 Claude에서 연결을 다시 시작한 뒤, 그 계정으로 로그인하세요.");
   });
 
   load().catch(() => fail("불러오지 못했어요. 새로고침해 보세요."));

@@ -2,13 +2,14 @@
 //   9-1 오른쪽 '내일·3일 후' = 뜻 카드 중 가장 빠른 다음 복습(cards.due)
 import { t } from '@/i18n';
 
+import { isNetworkError } from './connection';
 import { localDate, shownDue, type TodayLog } from './dates';
 import { genderLabel, type Grammar } from './grammar';
 import { libraryChanged } from './library-changes';
 import { sweepPhotos } from './purged-photos';
 import { supabase } from './supabase';
 import type { Tag } from './tags';
-import { type ContextForm, dots, searchHit } from './text-match';
+import { type ContextForm, dots, searchRank, typingRank } from './text-match';
 import { UserError } from './user-error';
 
 interface CardRow {
@@ -168,19 +169,34 @@ export function sortLibrary(list: LibraryExpression[], key: SortKey): LibraryExp
   }
 }
 
-/** 표현(읽는 법 포함)·뜻·문맥 모두 검색, 표현이 맞는 것이 맨 위 */
+/** 표현(읽는 법 포함)·뜻·문맥 모두 검색. 표현, 뜻, 문맥 순서로 놓고, 그 안에서는 검색어와 똑같은 것이 위 */
 export function searchLibrary(list: LibraryExpression[], query: string): LibraryExpression[] {
   if (!query.trim()) return list;
-  const hit = (x: string | null) => searchHit(x, query);
+  const found = rankedBy(list, (x) => searchRank(x, query));
+  // 치는 도중의 글자(먹ㄷ)에 맞는 것이 없다고 목록을 비우면, 다 칠 때까지 '없어요'가 번쩍인다
+  return found.length ? found : rankedBy(list, (x) => typingRank(x, query));
+}
+
+function rankedBy(list: LibraryExpression[], rank: (x: string | null) => number | null): LibraryExpression[] {
+  /** 여러 글 가운데 가장 잘 맞는 정도 (0~2). 하나도 안 맞으면 3 */
+  const best = (xs: (string | null)[]) => Math.min(3, ...xs.map((x) => rank(x) ?? 3));
   const score = (e: LibraryExpression) => {
-    if (hit(e.text) || hit(e.base_form) || e.senses.some((s) => hit(s.reading))) return 0;
-    if (e.senses.some((s) => hit(s.meaning))) return 1;
-    if (e.contexts.some((c) => hit(c.sentence))) return 2;
-    return 3;
+    const tiers = [
+      [e.text, e.base_form, ...e.senses.map((s) => s.reading)],
+      e.senses.map((s) => s.meaning),
+      e.contexts.map((c) => c.sentence),
+    ];
+    for (const [i, xs] of tiers.entries()) {
+      const b = best(xs);
+      if (b < 3) return i * 3 + b;
+    }
+    return null;
   };
   return list
-    .map((e) => ({ e, s: score(e) }))
-    .filter((x) => x.s < 3)
+    .flatMap((e) => {
+      const s = score(e);
+      return s === null ? [] : [{ e, s }];
+    })
     .sort((a, b) => a.s - b.s)
     .map((x) => x.e);
 }
@@ -252,6 +268,7 @@ export async function fetchExpression(id: string): Promise<ExpressionDetail | nu
     .select(DETAIL_COLUMNS)
     .eq(TODAY_LOGS, localDate())
     .eq('id', id)
+    .is('deleted_at', null) // 다른 기기에서 지운 표현은 내용이 비어 있다
     .maybeSingle();
   if (error) throw error;
   if (!data) return null;
@@ -286,16 +303,34 @@ export async function fetchExpression(id: string): Promise<ExpressionDetail | nu
   };
 }
 
+/** 보냈는데 답을 받지 못한 뜻. 서버에는 들어갔을 수 있다 */
+const unsureSenses = new Set<string>();
+
 /** 뜻 추가 — add_sense RPC 한 번에 뜻 + 카드 + 플래시카드 + (예문이 있으면) 문맥 (앱은 contexts에 직접 못 씀)
  *  replacing: 같이 지울 뜻. 이 뜻들과는 겹쳐도 된다 */
 export async function addSense(expressionId: string, meaning: string, example?: string, replacing: string[] = []): Promise<string> {
+  const key = JSON.stringify([expressionId, meaning, example]);
   const { data, error } = await supabase.rpc('add_sense', {
     p_expression_id: expressionId,
     p_meaning: meaning,
     p_example: example?.trim() || null,
     p_replacing: replacing,
   });
-  if (error) throw error.message === 'sense_exists' ? new UserError(t.expression.addSense.exists(meaning)) : error;
+  if (isNetworkError(error)) unsureSenses.add(key);
+  else if (unsureSenses.delete(key) && error?.message === 'sense_exists') {
+    // 앞서 보낸 것이 이미 들어갔다 → 그 뜻으로 이어서 한다
+    const { data: saved } = await supabase
+      .from('senses')
+      .select('id')
+      .eq('expression_id', expressionId)
+      .eq('meaning', meaning)
+      .is('deleted_at', null)
+      .limit(1);
+    if (saved?.[0]) return saved[0].id as string;
+  }
+  if (error?.message === 'sense_exists') throw new UserError(t.expression.addSense.exists(meaning));
+  if (error?.message === 'expression_not_found') throw new UserError(t.errors.notFound);
+  if (error) throw error;
   return data as string;
 }
 

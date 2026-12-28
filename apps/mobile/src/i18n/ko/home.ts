@@ -18,7 +18,7 @@ export const home = {
     title: '오늘의 학습',
     breakdown: (review: number, fresh: number) => `복습\u00a0${review} · 새\u00a0카드\u00a0${fresh}`,
     /** 저장한 표현이 하나도 없는 처음 쓰는 사람 */
-    firstTitle: '표현을 저장하면\n학습을 시작할 수 있어요',
+    firstTitle: '표현을 저장하면\u2028학습을 시작할 수 있어요',
     howToSave: '저장하는 법 보기',
     doneTitle: '오늘 학습 완료!',
     restTitle: '오늘 복습은 없어요',
@@ -61,11 +61,13 @@ export const home = {
     title: '앱에서 바로 저장',
     pickedImage: '고른 사진',
     removeImage: '사진 빼기',
-    imageHint: '사진은 통째로 분석해요. 보내기를 눌러 주세요',
+    imageHint: '사진은 통째로 분석해요. 보내기를 눌러 주세요.',
     /** 글을 쓰다가 사진을 골랐을 때 — 사진만 보내고 글은 입력창에 남는다 */
-    imageFirstHint: '사진부터 보내요. 쓴 글은 남아 있어요',
+    imageFirstHint: '사진부터 보내요. 쓴 글은 남아 있어요.',
     placeholder: '문장을 붙여넣으세요',
     addImage: '사진 추가',
+    /** 고른 사진을 읽지 못했을 때 (iCloud에서 받지 못함 등) */
+    pickFailed: '사진을 불러오지 못했어요. 다시 골라 주세요.',
     sendImage: '사진 보내기',
   },
 };

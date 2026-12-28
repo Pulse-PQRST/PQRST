@@ -18,7 +18,7 @@ const RUN = "2026-12-27T00:00:00.123456+00:00";
 const USER = "aaaaaaaa-0000-0000-0000-000000000001";
 const SAVED_SENSE = "50000000-0000-0000-0000-000000000001";
 
-// extract_v10 출력 모양 (v3와 같음: v2 + language·proper_noun)
+// extract_v11 출력 모양 (v3와 같음: v2 + language·proper_noun)
 const NULL_GRAMMAR = {
   gender: null,
   article: null,
@@ -106,6 +106,7 @@ function setup(over: {
     findSaved: async (_u, l, keys) => {
       lookups.push(keys);
       lookupLangs.push(l);
+      if (l && l !== "es") return []; // 저장된 것은 모두 es
       return (over.saved ?? []).filter((s) => keys.includes(s.norm_key)).map((s) => ({
         expression_id: "e1",
         lang: "es",
@@ -172,7 +173,7 @@ Deno.test("text capture → candidates + done (effort high, schema, existing sen
   assertEquals(t.inserted[0].context_translation, "머리가 하얘졌어.");
   assert(!("quiz_seed" in t.inserted[0]), "#28: no quiz seeds from analyze");
   assertEquals(t.finished[0].status, "done");
-  assertEquals(t.finished[0].prompt_version, "extract-v10+match-v1");
+  assertEquals(t.finished[0].prompt_version, "extract-v11+match-v1");
   assertEquals(t.lookupLangs[0], null, "pre-lookup across all languages (language not known yet)");
   assertEquals(t.languageSet, [], "same language → capture.lang unchanged");
   assertEquals(t.confirmed.length, 0);
@@ -329,7 +330,7 @@ for (const code of ["user_budget_exceeded", "invalid_json", "timeout"]) {
   Deno.test(`matching failed (${code}) → the extracted expressions are kept`, async () => {
     const t = setup({
       output: { source_text: "x", candidates: [cand("quedé en blanco", { base_form: "quedarse en blanco" })] },
-      saved: [{ norm_key: "quedarse en blanco", senseId: SAVED_SENSE, meaning: "머리가 하얘지다" }],
+      saved: [{ norm_key: "quedarse en blanco", senseId: SAVED_SENSE, meaning: "말문이 막히다" }],
       throwMatch: new LlmError(code, "x"),
     });
     assertEquals(await runAnalysis(t.deps, CAP), "done");
@@ -340,12 +341,32 @@ for (const code of ["user_budget_exceeded", "invalid_json", "timeout"]) {
 Deno.test("match call cannot invent a sense id", async () => {
   const t = setup({
     output: { source_text: "x", candidates: [cand("quedé en blanco", { base_form: "quedarse en blanco" })] },
-    saved: [{ norm_key: "quedarse en blanco", senseId: SAVED_SENSE, meaning: "머리가 하얘지다" }],
+    saved: [{ norm_key: "quedarse en blanco", senseId: SAVED_SENSE, meaning: "말문이 막히다" }],
     matchOutput: { matches: [{ key: "0:0", sense_id: "made-up" }] },
   });
   assertEquals(await runAnalysis(t.deps, CAP), "done");
   assertEquals(t.inserted[0].senses[0].matched_sense_id, null);
 });
+
+for (const code of ["user_budget_exceeded", "timeout"]) {
+  Deno.test(`matching failed (${code}) but the meaning is spelled the same → already saved`, async () => {
+    const t = setup({
+      output: {
+        source_text: "x",
+        candidates: [
+          cand("quedé en blanco", {
+            base_form: "quedarse en blanco",
+            senses: [sense("멍해지다, 머리가 하얘지다", true)],
+          }),
+        ],
+      },
+      saved: [{ norm_key: "quedarse en blanco", senseId: SAVED_SENSE, meaning: "머리가 하얘지다" }],
+      throwMatch: new LlmError(code, "x"),
+    });
+    assertEquals(await runAnalysis(t.deps, CAP), "duplicate");
+    assertEquals(t.inserted[0].senses[0].matched_sense_id, SAVED_SENSE);
+  });
+}
 
 Deno.test("no expressions → failed no_expressions", async () => {
   const t = setup({ output: { source_text: "", candidates: [] } });
@@ -446,7 +467,7 @@ Deno.test("not analyzing (already done / retried twice) → skipped", async () =
   assertEquals(t.calls.length, 0);
 });
 
-Deno.test("extract_v10: per-sense grammar/reading/tip kept, truncated context, unknown context_id falls back", async () => {
+Deno.test("extract_v11: per-sense grammar/reading/tip kept, truncated context, unknown context_id falls back", async () => {
   const t = setup({
     output: {
       source_text: "…la capital del",

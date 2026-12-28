@@ -1,9 +1,9 @@
 // 직접 입력 → 뜻 하나 (low). 결과는 /confirm의 senses[].details로 그대로 돌아온다 (SenseDetails)
 import { type CallClaude, WAITING_MS } from "./anthropic.ts";
-import type { SenseDetails } from "./confirm.ts";
+import { MAX_READING, MAX_TEXT, type SenseDetails } from "./confirm.ts";
 import { cleanGrammar, LEVELS } from "./prompts/common.ts";
 import { cleanTags } from "./prompts/common.ts";
-import * as p from "./prompts/define_v5.ts";
+import * as p from "./prompts/define_v7.ts";
 import { HttpError } from "./http.ts";
 import { hasHangul } from "./text.ts";
 
@@ -23,7 +23,7 @@ export interface DefineResult {
 export function parseDefineRequest(body: unknown): DefineRequest {
   // deno-lint-ignore no-explicit-any
   const b = body as any;
-  const expression = typeof b?.expression === "string" ? b.expression.trim().slice(0, 100) : "";
+  const expression = typeof b?.expression === "string" ? b.expression.trim().slice(0, MAX_TEXT) : "";
   if (!expression) throw new HttpError(400, "empty_expression");
   const lang = typeof b?.lang === "string" && /^[a-z]{2}$/.test(b.lang) ? b.lang : "";
   if (!lang) throw new HttpError(400, "invalid_lang");
@@ -59,26 +59,30 @@ export async function define(
   });
   // deno-lint-ignore no-explicit-any
   const j = res.json as any;
-  const s = (v: unknown, max = 200) => (typeof v === "string" && v.trim() ? v.trim().slice(0, max) : null);
-  const meaning = s(j?.meaning);
+  const s = (v: unknown, max = MAX_TEXT) => (typeof v === "string" && v.trim() ? v.trim().slice(0, max) : null);
+  // 한국어 뜻에 외톨이 한자가 섞일 때가 있다 ('开 신경 쓰다')
+  const said = s(j?.meaning);
+  const meaning = said && known === null && hasHangul(said)
+    ? s(said.replace(/(^|\s)\p{Script=Han}(?=\s|$)/gu, "$1"))
+    : said;
   if (!meaning) throw new HttpError(422, "no_meaning");
   const needsReading = req.lang === "ja" || req.lang === "zh";
   // 오타를 바로잡은 표현. 원문에 그대로 있는 글자는 고치지 않는다 (문맥에서 찾아 칠하고 빈칸을 만든다)
   const typed = req.expression;
   const kept = known !== null || !!req.sentence?.toLowerCase().includes(typed.toLowerCase());
-  const expression = (kept ? null : s(j?.expression, 100)) ?? typed;
+  const expression = (kept ? null : s(j?.expression)) ?? typed;
   const fixed = expression.toLowerCase() !== typed.toLowerCase();
-  const said = s(j?.base_form, 100);
-  const base = fixed && said === typed ? null : said; // 틀린 철자를 기본형이라고 할 때가 있다
+  const listed = s(j?.base_form);
+  const base = fixed && listed === typed ? null : listed; // 틀린 철자를 기본형이라고 할 때가 있다
   return {
     expression,
     // expression을 읽지 않는 옛 앱도 바른 철자를 기본형으로 보여 주게, 고쳤으면 기본형을 비우지 않는다
     base_form: base ?? (fixed ? expression : null),
     meaning,
     details: {
-      reading: needsReading ? s(j?.reading, 100) : null,
+      reading: needsReading ? s(j?.reading, MAX_READING) : null,
       cefr: LEVELS.includes(j?.cefr) ? j.cefr : null,
-      grammar: cleanGrammar(j?.grammar, s(j?.reading, 100)),
+      grammar: cleanGrammar(j?.grammar, s(j?.reading, MAX_READING)),
       // 오타를 고치면 팁에 그 이야기만 적는다. 저장한 표현에는 필요 없는 말이다
       tip: fixed ? null : s(j?.tip),
       pos: s(j?.pos, 20),

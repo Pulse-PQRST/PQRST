@@ -8,31 +8,33 @@ import { Pressable, StyleSheet, useWindowDimensions, View } from 'react-native';
 import { TagPicker } from '@/components/Tags';
 import { AddRow, Button, Card, Checkbox, Chip, ErrorText, Icon, IconButton, Input, Page, SectionLabel, Sheet, T, useColors } from '@/components/ui';
 import { t } from '@/i18n';
-import { a11yCheckbox, a11yState } from '@/lib/a11y';
+import { a11yCheckbox, a11yState, spoken } from '@/lib/a11y';
 import { logEvent } from '@/lib/events';
-import { genderLabel } from '@/lib/grammar';
 import { useSaveSetting } from '@/lib/prefs';
 import { useProfile } from '@/lib/profile';
-import { dots, sentenceWith, shownReading } from '@/lib/text-match';
+import { wasSaved } from '@/lib/review';
+import { dots, sentenceWith } from '@/lib/text-match';
 import { tagLabel, tagRef } from '@/lib/tags';
 
-import { mainSense, setChecked } from './check';
+import { mainSense, setChecked, startWith, toggleSense } from './check';
 import { DuplicateDialog } from './DuplicateDialog';
 import { ManualSheet } from './ManualSheet';
 import { SavedRows } from './SavedRows';
 import { SourceCard } from './SourceCard';
-import { type Draft, POS_KO, type OutcomeProps, toDraft, toSelection, useConfirmSave, useDirty } from './model';
+import { type Draft, draftLine, type OutcomeProps, toDraft, toSelection, useConfirmSave, useDirty } from './model';
 
 export function Picker({ capture, top, onClose, leaving, onDirty }: OutcomeProps) {
   const c = useColors();
   const hideEasy = useProfile().profile.hide_easy;
   const saveSetting = useSaveSetting();
   const saved = capture.candidates.filter((x) => x.state === 'saved');
+  /** 자동 저장이 끝난 글. 저장된 것을 모두 지웠어도 더 고르지 않고 확인할 수 있다 */
+  const settled = capture.candidates.some(wasSaved);
   const [drafts, setDrafts] = useState<Draft[]>(() =>
     capture.candidates
       .filter((x) => x.state === 'pending')
       .map(toDraft)
-      .map((d) => (saved.length ? { ...d, checked: false } : d)),
+      .map((d) => (settled ? { ...d, checked: false } : d)),
   );
   /** 고를 후보가 있었는지. 자동으로 다 저장했으면 직접 입력만 남는다 */
   const hasCandidates = capture.candidates.some((x) => x.state === 'pending');
@@ -65,7 +67,7 @@ export function Picker({ capture, top, onClose, leaving, onDirty }: OutcomeProps
         footer={
           <>
             {(saveError ?? hideError) && <ErrorText>{saveError ?? hideError}</ErrorText>}
-            {saved.length > 0 && !selections.length ? (
+            {settled && !selections.length ? (
               <Button title={t.common.confirm} loading={leaving} onPress={() => onClose({ reviewed: true })} />
             ) : (
               <Button
@@ -87,6 +89,7 @@ export function Picker({ capture, top, onClose, leaving, onDirty }: OutcomeProps
             ...drafts.filter((d) => d.checked).map((d) => ({ expression: d.expression, within: d.contextSentence })),
           ]}
         />
+        {settled && !saved.length && <T v="sub">{t.capture.autoSaved.removed}</T>}
         {saved.length > 0 && (
           <View>
             <SectionLabel>{t.capture.autoSaved.title}</SectionLabel>
@@ -111,7 +114,7 @@ export function Picker({ capture, top, onClose, leaving, onDirty }: OutcomeProps
               )
             }
           >
-            {saved.length ? t.capture.autoSaved.more : t.capture.picker.candidatesLabel}
+            {settled ? t.capture.autoSaved.more : t.capture.picker.candidatesLabel}
           </SectionLabel>
           {(hasCandidates || visible.length > 0) && (
             <View>
@@ -163,7 +166,7 @@ export function Picker({ capture, top, onClose, leaving, onDirty }: OutcomeProps
             patch(editing.draftKey, (d) => ({
               ...d,
               checked: true,
-              senses: d.senses.map((x) =>
+              senses: startWith(d, editing.senseKey).senses.map((x) =>
                 x.key === editing.senseKey ? { ...x, meaning, edited: true, matched: null, tip: null, checked: true } : x,
               ),
             }));
@@ -202,18 +205,11 @@ function CandidateRow({
   const multi = d.senses.length > 1;
   // 글씨가 크면 뜻과 '뜻 N개'가 한 줄에 안 들어가 품사만 남는다 → 뜻을 두 줄까지 보이고 개수는 아래로
   const large = useWindowDimensions().fontScale > 1.3;
-  const main = mainSense(d.senses);
+  // 접어도 저장할 뜻을 알 수 있게, 켜진 후보는 고른 뜻 중에서 보인다
+  const main = (d.checked && mainSense(d.senses.filter((s) => s.checked))) || mainSense(d.senses);
   // 저장하면 보이는 이름과 같게 기본형으로. 읽는 법도 기본형 기준이다
   const name = d.baseForm ?? d.expression;
-  const pos = d.pos ? (POS_KO[d.pos.toLowerCase()] ?? d.pos) : null;
-  // 성은 뜻마다 다를 수 있어서(el capital / la capital) 문맥 뜻의 grammar.gender
-  const g = genderLabel(main?.grammar, true);
-  const gender = g ? `(${g})` : '';
-  const subParts = dots([
-    shownReading(main?.reading, name),
-    pos ? `${pos}${gender}` : null,
-    main ? `${multi ? `${(main.index ?? 0) + 1}. ` : ''}${main.meaning}` : null,
-  ]);
+  const subParts = draftLine(d, main);
   const cefr = main?.cefr ?? null;
   const toggle = () => onChange((x) => setChecked(x, !x.checked));
 
@@ -222,7 +218,9 @@ function CandidateRow({
       <Pressable
         onPress={multi ? () => onChange((x) => ({ ...x, expanded: !x.expanded })) : toggle}
         {...(multi ? { accessibilityRole: 'button', ...a11yState({ checked: d.checked, expanded: d.expanded }) } : a11yCheckbox(d.checked))}
-        // 줄 전체가 하나로 묶여 안의 버튼을 따로 누를 수 없다 (VoiceOver) → 동작으로 준다
+        // 줄 전체가 하나로 묶여 안의 버튼을 따로 누를 수 없다 (VoiceOver) → 동작으로 준다.
+        //   이름을 안 주면 연필의 '뜻 고치기'까지 이어 읽어, 누르면 뜻을 고치는 줄처럼 들린다
+        accessibilityLabel={spoken([name, subParts, multi ? t.capture.picker.senseCount(d.senses.length) : main?.tip, cefr])}
         accessibilityActions={multi ? [{ name: 'check', label: t.capture.picker.check }] : [{ name: 'edit', label: t.capture.editMeaning.title }]}
         onAccessibilityAction={() => (multi ? toggle() : main && onEditSense(main.key))}
         style={styles.candidate}
@@ -261,7 +259,7 @@ function CandidateRow({
           {d.tags?.map((x) => (
             <Chip key={tagRef(x)} label={tagLabel(x)} onPress={onEditTags} />
           ))}
-          <Chip tone="add" label={t.tags.add} accessibilityLabel={t.tags.edit} onPress={onEditTags} />
+          <Chip tone="add" label={t.tags.add} accessibilityLabel={t.tags.editOf(name)} onPress={onEditTags} />
         </View>
       )}
 
@@ -270,18 +268,14 @@ function CandidateRow({
           {d.senses.map((s, i) => (
             <Pressable
               key={s.key}
-              {...a11yCheckbox(s.checked)}
+              {...a11yCheckbox(d.checked && s.checked)}
+              accessibilityLabel={spoken([`${i + 1}. ${s.meaning}`, s.inContext && t.capture.picker.senseInContext, s.tip])}
               accessibilityActions={[{ name: 'edit', label: t.capture.editMeaning.title }]}
               onAccessibilityAction={() => onEditSense(s.key)}
-              onPress={() =>
-                onChange((x) => {
-                  const senses = x.senses.map((y) => (y.key === s.key ? { ...y, checked: !y.checked } : y));
-                  return { ...x, senses, checked: senses.some((y) => y.checked) };
-                })
-              }
+              onPress={() => onChange((x) => toggleSense(x, s.key))}
               style={styles.senseRow}
             >
-              <Checkbox checked={s.checked} />
+              <Checkbox checked={d.checked && s.checked} />
               <View style={{ flex: 1, gap: 2 }}>
                 <T v="text" style={{ fontWeight: '700' }}>
                   {i + 1}. {s.meaning}

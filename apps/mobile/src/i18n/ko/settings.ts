@@ -21,12 +21,12 @@ export const settings = {
     backingUp: (email: string) => `${email} · 백업 중`,
     /** 시트 — 익명일 때 설명 */
     anonymousInfo:
-      '지금은 이메일 연동 없이 쓰고 있어서\n앱을 지우면 기록이 사라져요.\n이메일과 PW를 정해두면 학습 기록이 백업되고,\n앱을 지우거나 기기를 바꿔도 다시 불러올 수 있어요.',
+      '지금은 이메일 연동 없이 쓰고 있어서\u2028앱을 지우면 기록이 사라져요.\n이메일과 PW를 정해두면 학습 기록이 백업되고,\u2028앱을 지우거나 기기를 바꿔도 다시 불러올 수 있어요.',
     linkedTitle: '이메일을 연동했어요',
-    linkedBody: (email: string) => `${email}로\n학습 기록을 백업해요.`,
+    linkedBody: (email: string) => `${email}로\u2028학습 기록을 백업해요.`,
     /** 시트 — 연동됐을 때 */
-    backedUp: (email: string) => `${email} 계정에\n학습 기록을 백업하고 있어요.`,
-    restoreHint: '앱을 다시 깔거나 기기를 바꾸면\n처음 화면의 “로그인”으로 들어오세요.',
+    backedUp: (email: string) => `${email} 계정에\u2028학습 기록을 백업하고 있어요.`,
+    restoreHint: '앱을 다시 깔거나 기기를 바꾸면\u2028처음 화면의 “로그인”으로 들어오세요.',
     /** 내부 계정 번호(user id) 앞 8자리 — 로그인 ID(이메일)와 헷갈리지 않게 'ID'라고 쓰지 않는다 */
     userId: (id: string) => `계정 번호 ${id}…`,
     /** 시트 — 로그아웃 (이메일이 있는 계정만) */
@@ -36,7 +36,7 @@ export const settings = {
     /** 시트 맨 아래 — 계정 삭제 (빨간 글씨)와 확인 창 */
     remove: '계정 삭제',
     removeTitle: '계정을 삭제할까요?',
-    removeBody: '저장한 표현과 학습 기록이 모두 지워지고,\n되돌릴 수 없어요.',
+    removeBody: '저장한 표현과 학습 기록이 모두 지워지고,\u2028되돌릴 수 없어요.',
     removeFailed: '계정을 삭제하지 못했어요. 잠시 뒤 다시 시도해 주세요.',
   },
 
@@ -51,9 +51,9 @@ export const settings = {
     langs: '학습 언어',
     /** 학습 언어 빼기 확인. 언어 이름은 모두 '어'로 끝난다 */
     removeLangTitle: (label: string) => `${label}를 뺄까요?`,
-    removeLangBody: '저장한 표현은 목록과 학습에 나오지 않고,\n다시 추가하면 그대로 돌아와요.\n난이도 설정은 지워져요.',
+    removeLangBody: '저장한 표현은 목록과 학습에 나오지 않고,\u2028다시 추가하면 그대로 돌아와요.\n난이도 설정은 지워져요.',
     removeLang: '빼기',
-    langsHint: '1개 이상 골라 주세요. ≡를 끌어 순서를 바꿀 수 있어요',
+    langsHint: '1개 이상 골라 주세요. ≡를 끌어 순서를 바꿀 수 있어요.',
     level: '난이도',
     /** '영어 중급' */
     langLevel: (name: string, level: string) => `${name} ${level}`,
@@ -81,7 +81,7 @@ export const settings = {
     openSettings: '설정 열기',
 
     dailyCount: '하루 알림 횟수',
-    dailyCountSub: '하루 최대 횟수예요. 학습한 날은 알림을 더 적게 보내요',
+    dailyCountSub: '하루 최대 횟수예요. 학습한 날은 알림을 더 적게 보내요.',
     /** 슬라이더 값 — '하루 3번' */
     dailyCountValue: (n: number) => `하루 ${n}번`,
     /** 슬라이더 양 끝 */
@@ -91,7 +91,7 @@ export const settings = {
     quiet: '방해 금지 시간',
     quietStart: '시작',
     quietEnd: '끝',
-    quietHint: '이 시간에는 알림을 보내지 않아요.\n복습 알림은 방해 금지 시간을 제외하고 21시 이전에 보내요',
+    quietHint: '이 시간에는 알림을 보내지 않아요.\n복습 알림은 방해 금지 시간을 제외하고 21시 이전에 보내요.',
 
     streakNudge: '연속학습 지키기 알림',
     streakNudgeSub: '3일 이상 이어 온 날, 아직 학습 전이면 밤에 알려드려요',
@@ -127,7 +127,11 @@ export const settings = {
     connectedAt: (date: string) => `${date}에 연결`,
     /** 받는 곳이 Claude가 아닌 앱. 이름은 그 앱이 스스로 적은 것이라 믿을 수 없다 */
     unverified: (host: string) => `확인되지 않은 앱 · ${host}`,
+    /** 컴퓨터에 설치된 앱 (Claude Code 등) */
+    local: '컴퓨터에 설치된 앱',
     disconnect: '연결 끊기',
+    /** 화면 읽기용. 앱마다 같은 버튼이 있다 */
+    disconnectLabel: (name: string) => `${name} 연결 끊기`,
     disconnectTitle: (name: string) => `${name} 연결을 끊을까요?`,
     disconnectBody: '바로 쓸 수 없게 돼요.\n다시 쓰려면 그 앱에서 새로 연결해 주세요.',
     disconnectFailed: '연결을 끊지 못했어요. 잠시 뒤 다시 시도해 주세요.',
@@ -142,13 +146,13 @@ export const settings = {
     login: '로그인',
     signUp: '가입하기',
     /** ID 칸을 벗어났을 때·제출할 때 — 입력 검사는 이메일 형식만 */
-    invalidId: 'ID는 이메일 주소 형식(예: example@domain.com)으로\n입력해 주세요.',
+    invalidId: 'ID는 이메일 주소 형식(예: name@example.com)으로\u2028입력해 주세요.',
     /** 서버 오류 코드별 (link-email) */
     emailTaken: '이미 사용 중인 ID예요.\n기존 계정을 사용하려면 처음 화면에서 로그인해 주세요.',
     /** 회원가입에서 — 아래에 [로그인하기] */
     emailTakenLogin: '이미 가입한 ID예요. 로그인해 주세요.',
     goLogin: '로그인하기',
-    alreadyLinked: '이미 이메일이 연동된 계정이에요.',
+    alreadyLinked: '이미 이메일이 연동된 계정이에요.\n연동한 ID와 PW를 입력해 주세요.',
     invalidPassword: (min: number) => `PW는 ${min}자 이상으로 정해 주세요.`,
     linkFailed: '연동하지 못했어요. 잠시 뒤 다시 시도해 주세요.',
     signUpFailed: '가입하지 못했어요. 잠시 뒤 다시 시도해 주세요.',

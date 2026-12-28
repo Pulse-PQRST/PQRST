@@ -611,6 +611,136 @@ const G: Group[] = [
       ["离开这个家，我很难过。", false, "표현을 안 씀"],
     ],
   },
+  // --- 문장을 통째로 저장한 표현: 핵심 문형만 써도 정답 ---
+  {
+    lang: "en",
+    expr:
+      "I would have come to the party if you had told me a little earlier, but by then I had already made other plans with my family",
+    meaning: "네가 조금만 일찍 말해줬더라면 파티에 왔을 텐데, 그때는 이미 가족과 다른 약속을 잡아 둔 상태였어",
+    situation: "친구가 생일 파티에 왜 안 왔냐고 묻자, 미리 말해 줬으면 갔을 거라고 아쉬워하는 상황입니다.",
+    model: "I would have come to your birthday party if you had invited me earlier.",
+    cases: [
+      ["I would have come to your birthday party if you had invited me earlier.", true, "모범 답안"],
+      ["I would have come if you had told me earlier.", true, "핵심만"],
+      ["I would have helped you if you had asked me.", true, "같은 꼴, 다른 동사"],
+      ["I am sorry I could not come to your party.", false, "표현 안 씀"],
+      ["I like parties.", false, "딴소리"],
+    ],
+  },
+  {
+    lang: "en",
+    expr: "Could you tell me how to get to the nearest station?",
+    meaning: "가장 가까운 역에 가는 길을 알려 주시겠어요?",
+    situation: "길에서 낯선 사람에게 가장 가까운 역을 물어보는 상황입니다.",
+    model: "Excuse me, could you tell me how to get to the nearest station?",
+    cases: [
+      ["Excuse me, could you tell me how to get to the nearest station?", true, "모범 답안"],
+      ["Could you tell me how to get to the museum?", true, "장소만 바꿈"],
+      ["Where is the station?", false, "다른 말"],
+    ],
+  },
+  {
+    lang: "en",
+    expr: "I haven't had time to finish my homework",
+    meaning: "나는 아직 숙제를 끝낼 시간이 없었다",
+    situation: "친구가 숙제를 다 했냐고 물을 때, 아직 끝내지 못했다고 대답하는 상황입니다.",
+    model: "I haven't had time to finish my science report yet.",
+    cases: [
+      ["I haven't had time to finish my science report yet.", true, "모범 답안"],
+      ["I haven't had time to clean my room.", true, "뒤만 바꿈"],
+      ["I did not finish my homework.", false, "다른 말"],
+    ],
+  },
+  {
+    lang: "ja",
+    expr:
+      "昨日の会議で部長が言っていたことについて、もう一度よく考えてみたのですが、やはり来月の新しいプロジェクトを始める前に、お客様の意見をもっと詳しく聞いてから計画を立て直したほうがいいのではないかと思っています",
+    meaning:
+      "어제 회의에서 부장님이 말씀하신 것에 대해 다시 생각해 봤는데, 역시 다음 달 새 프로젝트를 시작하기 전에 고객의 의견을 더 자세히 듣고 계획을 다시 세우는 편이 좋지 않을까 생각합니다",
+    situation: "회의에서 다른 사람의 의견에 조심스럽게 자신의 제안을 덧붙여 말하는 상황입니다.",
+    model: "私は、もう一度お客様に確認したほうがいいのではないかと思っています。",
+    cases: [
+      ["私は、もう一度お客様に確認したほうがいいのではないかと思っています。", true, "모범 답안"],
+      ["明日もう一度話したほうがいいのではないかと思います。", true, "핵심만"],
+      ["私は会議が好きです。", false, "딴소리"],
+    ],
+  },
+  {
+    lang: "ja",
+    expr: "明日は雨が降るかもしれないから、傘を持って行ったほうがいいよ",
+    meaning: "내일 비가 올지도 모르니 우산을 가져가는 게 좋아",
+    situation: "비가 올지도 모르는 아침에 친구에게 우산을 챙기라고 권하는 상황입니다.",
+    model: "雨が降るかもしれないから、傘を持って行ってね。",
+    cases: [
+      ["雨が降るかもしれないから、傘を持って行ってね。", true, "모범 답안"],
+      ["寒いかもしれないから、コートを着たほうがいいよ。", true, "같은 꼴"],
+      ["傘が好きです。", false, "딴소리"],
+    ],
+  },
+  {
+    lang: "zh",
+    expr: "虽然我已经学了三年中文，但是跟中国人聊天的时候还是常常听不懂他们在说什么，所以我打算明年去北京住一段时间",
+    meaning:
+      "나는 3년 동안 중국어를 배웠지만, 중국인과 대화할 때 여전히 자주 그들이 무슨 말을 하는지 알아듣지 못해서, 내년에 베이징에 가서 얼마 동안 살 계획이다.",
+    situation: "비가 오는데도 친구와 공원에 가고 싶은 마음을 말하는 상황입니다.",
+    model: "虽然今天下雨，但是我还是想和朋友去公园。",
+    cases: [
+      ["虽然今天下雨，但是我还是想和朋友去公园。", true, "모범 답안"],
+      ["虽然很累，但是我想去。", true, "핵심만"],
+      ["我喜欢公园。", false, "딴소리"],
+    ],
+  },
+  {
+    lang: "zh",
+    expr: "我昨天没有时间去超市买东西",
+    meaning: "나는 어제 슈퍼에 가서 물건을 살 시간이 없었다",
+    situation: "어제 바빠서 마트에 가지 못한 일을 말하는 상황입니다.",
+    model: "我今天没有时间吃早饭。",
+    cases: [
+      ["我今天没有时间吃早饭。", true, "모범 답안"],
+      ["我没有时间看电影。", true, "핵심만"],
+      ["我去超市。", false, "딴소리"],
+    ],
+  },
+  {
+    lang: "en",
+    expr:
+      "I would have come to the party if you had told me a little earlier, but by then I had already made other plans with my family",
+    meaning: "네가 조금만 일찍 말해줬더라면 파티에 왔을 텐데, 그때는 이미 가족과 다른 약속을 잡아 둔 상태였어",
+    cloze: "I ___ to the concert if you had invited me sooner.",
+    translation: "더 일찍 초대해 줬더라면 콘서트에 왔을 텐데.",
+    accepted: ["would have come", "would've come"],
+    model: "would have come",
+    cases: [
+      ["would have gone", null, "같은 뜻의 다른 동사"],
+      ["would come", false, "시제"],
+      ["had come", false, "꼴"],
+    ],
+  },
+  {
+    lang: "zh",
+    expr: "我昨天没有时间去超市买东西",
+    meaning: "나는 어제 슈퍼에 가서 물건을 살 시간이 없었다",
+    cloze: "我早上起得太晚，___吃早饭，只好买面包。",
+    translation: "아침에 너무 늦게 일어나서 아침 먹을 시간이 없어, 할 수 없이 빵을 샀다.",
+    accepted: ["没有时间", "没时间"],
+    model: "没有时间",
+    cases: [
+      ["没空", true, "같은 뜻"],
+      ["不想", false, "다른 뜻"],
+    ],
+  },
+  {
+    lang: "en",
+    expr: "don't count your chickens before they hatch",
+    meaning: "김칫국부터 마시지 마라",
+    situation: "친구가 아직 합격 발표도 안 났는데 축하 파티를 준비하는 상황입니다.",
+    model: "Don't count your chickens before they hatch; wait for the results.",
+    cases: [
+      ["You should not count your chickens before they hatch.", true, "꼴을 바꿔 씀"],
+      ["Don't plan the party before they call you.", false, "긴 속담은 문형만 빌리면 안 됨"],
+    ],
+  },
   // --- 일본어 상황 작문: 활용형을 '표현을 안 썼다'고 하지 않는지 ---
   {
     lang: "ja",

@@ -63,7 +63,7 @@ export function Result({
     3: t.quiz.rating.easy,
     4: t.quiz.rating.easy,
   };
-  // 정답·오답 수 대신 '오늘 푼 문제 N개 · 이번에 쓴 문장 N개'. 푼 문제는 오늘 모든 세션의 합(서버 값), 없으면 이번 세트. 쓴 문장은 이번 세트
+  // 정답·오답 수 대신 '오늘 푼 문제 N개 · 이번에 쓴 문장 N개'. 푼 문제는 오늘 모든 세션의 합(서버 값). 못 받았으면 이번 세트의 수를 '이번에 푼 문제'로. 쓴 문장은 이번 세트
   const seen = outcomes.filter((o, i) => outcomes.findIndex((x) => x.item.sense_id === o.item.sense_id) === i);
   const written = outcomes.filter((o) => isCompose(o.item) && (o.answer ?? '').trim()).length;
   const solvedHere = outcomes.filter((o) => o.rating || o.result).length;
@@ -86,6 +86,7 @@ export function Result({
   });
   // 플래시카드 '다시'는 세트 뒤에 다시 나와 결과가 여러 개 생긴다 → 문제마다 첫 결과만 (첫 결과가 '다시'라 틀린 문제에 남음)
   const review = firstAttempts(outcomes).filter((o) => !correct(o) || (isCompose(o.item) && o.result?.feedback?.text));
+  const composed = review.filter((o) => isCompose(o.item)).length;
 
   return (
     // 덩어리 구분은 간격(32) + 섹션 제목. 구분선·블록 안 씀
@@ -118,13 +119,13 @@ export function Result({
           <Icon name="check" size={56} color={c.success} />
         </View>
         <View style={{ gap: 8 }}>
-          <T v="display">{mode === 'extra' ? t.quiz.result.extraTitle : summary?.goal_met === false || left ? t.quiz.result.setTitle : t.quiz.result.title}</T>
+          <T v="display">{mode === 'extra' ? t.quiz.result.extraTitle : !summary?.goal_met || left ? t.quiz.result.setTitle : t.quiz.result.title}</T>
           <T v="text" style={{ color: c.sub }}>
-            {t.quiz.result.stats(solved, written, stacked)}
+            {t.quiz.result.stats(solved, written, summary?.solved_today != null, stacked)}
           </T>
           {summary?.goal_met === true && (
             <T v="text" style={{ color: c.success, fontWeight: '700' }}>
-              {t.quiz.result.goalMet(summary.streak_days)}
+              {left ? t.quiz.result.goalMetLeft(left, summary.streak_days) : t.quiz.result.goalMet(summary.streak_days)}
             </T>
           )}
           {summary?.goal_met === false && <T v="text">{left ? t.quiz.result.goalLeft(left, streak) : t.quiz.result.goalOneMore(streak)}</T>}
@@ -132,7 +133,7 @@ export function Result({
       </View>
       {review.length > 0 && (
         <View style={{ gap: 8 }}>
-          <SectionLabel>{t.quiz.result.reviewSection}</SectionLabel>
+          <SectionLabel>{t.quiz.result.reviewSection[!composed ? 'wrong' : composed === review.length ? 'compose' : 'both']}</SectionLabel>
           {review.map((o, i) => (
             <ReviewRow
               key={o.item.quiz_item_id}

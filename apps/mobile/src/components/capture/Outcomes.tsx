@@ -4,9 +4,10 @@
 import { useCallback, useEffect, useState } from 'react';
 import { StyleSheet, View } from 'react-native';
 
-import { AddRow, Button, Card, Checkbox, ErrorText, IconButton, Loading, Page, SectionLabel, T, useColors } from '@/components/ui';
+import { AddRow, Button, Card, ErrorText, IconButton, Loading, Page, SectionLabel, T, useColors } from '@/components/ui';
 import { t } from '@/i18n';
 import { errorMessage } from '@/lib/errors';
+import { useInbox } from '@/lib/inbox';
 import { type Candidate, type ConfirmItem, errorText, limitedToday, retryAnalysis, retryUseless, savedSense } from '@/lib/review';
 import { sentenceWith } from '@/lib/text-match';
 import { useReconnected } from '@/lib/use-connection';
@@ -16,7 +17,7 @@ import { DuplicateDialog } from './DuplicateDialog';
 import { ManualSheet } from './ManualSheet';
 import { SavedRows } from './SavedRows';
 import { SourceCard } from './SourceCard';
-import { type Draft, type OutcomeProps, toSelection, useConfirmSave, useDirty } from './model';
+import { type Draft, type OutcomeProps, draftLine, toSelection, useConfirmSave, useDirty } from './model';
 
 /** 중복으로 다시 저장된 후보. 안내창에서 지난 문맥을 보려고 기존 표현의 id까지 찾는다 */
 async function fetchResaved(saved: Candidate[]): Promise<ConfirmItem[]> {
@@ -88,10 +89,14 @@ export function AlreadySaved({ capture, top, onClose, leaving }: Omit<OutcomePro
   return (
     <Page top={top()} locked={leaving} footer={<Button title={t.common.confirm} loading={leaving} onPress={() => onClose({ reviewed: true })} />}>
       <SourceCard capture={capture} />
-      <SectionLabel>{t.capture.autoSaved.title}</SectionLabel>
-      <View>
-        <SavedRows candidates={saved} />
-      </View>
+      {saved.length ? (
+        <View>
+          <SectionLabel>{t.capture.autoSaved.title}</SectionLabel>
+          <SavedRows candidates={saved} />
+        </View>
+      ) : (
+        <T v="sub">{t.capture.autoSaved.removed}</T>
+      )}
     </Page>
   );
 }
@@ -99,6 +104,7 @@ export function AlreadySaved({ capture, top, onClose, leaving }: Omit<OutcomePro
 export function Failed({ capture, top, stuck, onClose, leaving, onDirty }: OutcomeProps & { stuck: boolean }) {
   const c = useColors();
   const now = useNow();
+  const { refresh: refreshInbox } = useInbox();
   const [retrying, setRetrying] = useState(false);
   const [retryError, setRetryError] = useState<string | null>(null);
   const [manual, setManual] = useState<Draft[]>([]);
@@ -130,6 +136,7 @@ export function Failed({ capture, top, stuck, onClose, leaving, onDirty }: Outco
                   setRetrying(true);
                   setRetryError(null);
                   const err = await retryAnalysis(capture.id);
+                  if (!err) await refreshInbox(); // 새 상태를 받기 전에 닫으면 목록에 '실패'가 남아 있다
                   setRetrying(false);
                   if (err) setRetryError(err);
                   else onClose();
@@ -139,7 +146,7 @@ export function Failed({ capture, top, stuck, onClose, leaving, onDirty }: Outco
           ) : undefined
         }
       >
-        <SourceCard capture={capture} />
+        <SourceCard capture={capture} highlight={manual.map((d) => ({ expression: d.expression, within: d.contextSentence }))} />
         {/* 실패는 빨간 테두리와 빨간 글씨로 */}
         <Card style={stuck ? undefined : { borderColor: c.error }}>
           <T v="item" style={stuck ? undefined : { color: c.error }}>
@@ -155,14 +162,13 @@ export function Failed({ capture, top, stuck, onClose, leaving, onDirty }: Outco
         </Card>
         {manual.map((d) => (
           <View key={d.key} style={styles.candidate}>
-            <Checkbox checked />
             <View style={{ flex: 1, gap: 2 }}>
               <T v="item">{d.baseForm ?? d.expression}</T>
-              <T v="caption">{d.senses[0].meaning}</T>
+              <T v="caption">{draftLine(d, d.senses[0])}</T>
             </View>
             <IconButton
               name="close"
-              label={f.remove}
+              label={f.remove(d.baseForm ?? d.expression)}
               onPress={() => setManual((ms) => ms.filter((m) => m.key !== d.key))}
             />
           </View>

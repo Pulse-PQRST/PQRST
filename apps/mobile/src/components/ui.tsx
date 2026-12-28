@@ -29,7 +29,8 @@ import {
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 import { t } from '@/i18n';
-import { a11yState } from '@/lib/a11y';
+import { a11yState, spoken } from '@/lib/a11y';
+import { limitText } from '@/lib/text-limit';
 import { useOffline } from '@/lib/use-connection';
 import { useSettled } from '@/lib/use-settled';
 
@@ -195,6 +196,11 @@ export function IconButton({
 // ---------------------------------------------------------------------------
 export type BarAction = { label: string; onPress: () => void; disabled?: boolean; bold?: boolean };
 
+/** iOS 모달 카드의 위 여백 */
+const CARD_TOP = 8;
+/** 연결 끊김 띠의 위아래 여백 */
+const BAND_PAD = 6;
+
 export function TopBar({
   title,
   onBack,
@@ -217,9 +223,10 @@ export function TopBar({
     ) : (
       (right as ReactNode)
     );
+  const card = inModal && Platform.OS === 'ios';
   return (
-    <View style={{ paddingTop: inModal && Platform.OS === 'ios' ? 8 : insets.top, backgroundColor: c.bg }}>
-      <OfflineBand />
+    <View style={{ paddingTop: card ? CARD_TOP : insets.top, backgroundColor: c.bg }}>
+      <OfflineBand card={card} />
       <View style={[styles.topBar, { borderBottomColor: c.divider }]}>
         <View style={styles.topSide}>
           {onBack ? <IconButton name="back" label={t.common.back} onPress={onBack} /> : left ? <BarText action={left} /> : null}
@@ -239,11 +246,16 @@ export function TopBar({
 }
 
 /** 연결이 끊긴 동안 화면 맨 위에 보이는 얇은 띠. TopBar와 홈 머리에 들어간다 (루트에 하나만 두면 iOS 네이티브 모달에 가려짐) */
-export function OfflineBand() {
+//   card: 모달 카드 안. 카드 위 끝까지 채운다. 여백을 남기면 띠 위에 흰 조각이 보인다
+export function OfflineBand({ card = false }: { card?: boolean }) {
   const c = useColors();
   if (!useOffline()) return null;
   return (
-    <View style={[styles.offlineBand, { backgroundColor: c.inverse }]} accessibilityLiveRegion="polite" accessibilityRole="alert">
+    <View
+      style={[styles.offlineBand, { backgroundColor: c.inverse }, card && { marginTop: -CARD_TOP, paddingTop: CARD_TOP + BAND_PAD }]}
+      accessibilityLiveRegion="polite"
+      accessibilityRole="alert"
+    >
       <Text lineBreakStrategyIOS="hangul-word" style={[styles.offlineText, { color: c.inverseText }]}>
         {t.errors.offlineBand}
       </Text>
@@ -276,22 +288,27 @@ function BarText({ action }: { action: BarAction }) {
   );
 }
 
+// iOS: 닫히는 중인 키보드도 다 닫힐 때까지는 isVisible()이 true다
+let keyboardClosing = false;
+if (Platform.OS === 'ios') {
+  Keyboard.addListener('keyboardWillHide', () => (keyboardClosing = true));
+  Keyboard.addListener('keyboardDidHide', () => (keyboardClosing = false));
+  Keyboard.addListener('keyboardWillShow', () => (keyboardClosing = false));
+}
+
 /**
  * KeyboardAvoidingView는 그려진 뒤에 온 '키보드 열림' 신호만 안다. 키보드가 열린 채 화면이 바뀌면(퀴즈 '건너뛰기')
  * 신호가 다시 오지 않아 버튼이 가려진다 → 처음부터 열려 있었으면 다음 신호가 올 때까지 그만큼 직접 비운다
  */
 function KeyboardPadding({ enabled, children }: { enabled: boolean; children: ReactNode }) {
-  const [opened] = useState(() => (Keyboard.isVisible() ? Keyboard.metrics() : undefined));
+  const [opened] = useState(() => (Keyboard.isVisible() && !keyboardClosing ? Keyboard.metrics() : undefined));
   const [waiting, setWaiting] = useState(!!opened);
   const [covered, setCovered] = useState(0);
   useEffect(() => {
     if (!waiting) return;
     const done = () => setWaiting(false);
-    // iOS: 키보드가 닫히는 중에 화면이 바뀌면(가입 직후) WillHide는 이미 지나갔다 → DidHide도 듣는다
     const names =
-      Platform.OS === 'ios'
-        ? (['keyboardWillShow', 'keyboardWillHide', 'keyboardDidHide'] as const)
-        : (['keyboardDidShow', 'keyboardDidHide'] as const);
+      Platform.OS === 'ios' ? (['keyboardWillShow', 'keyboardWillHide'] as const) : (['keyboardDidShow', 'keyboardDidHide'] as const);
     const subs = names.map((n) => Keyboard.addListener(n, done));
     return () => subs.forEach((x) => x.remove());
   }, [waiting]);
@@ -356,30 +373,34 @@ export function Page({
   const scrollBottom = inTab ? 16 : bottom + 16;
   // iOS + footer: KeyboardAvoidingView가 본문을 이미 줄이므로 automaticallyAdjustKeyboardInsets까지 켜면 두 번 밀려 위쪽 글이 가려진다.
   //   대신 본문이 줄어든 뒤에 입력칸이 가려졌을 때만 그만큼 올린다
+  // iOS + footer 없음: 처음 누를 때는 iOS가 올려 주지만, 여러 줄 칸이 쓰는 만큼 커지면 따라오지 않아 같은 방법으로 올린다
   const scrollRef = useRef<ScrollViewInstance>(null);
   const scrollY = useRef(0);
   const viewHeight = useRef(0);
   const contentHeight = useRef(0);
   const dragged = useRef(false);
-  const fitToKeyboard = !!footer && Platform.OS === 'ios';
+  const ios = Platform.OS === 'ios';
+  const fitToKeyboard = !!footer && ios;
   const keepInputVisible = useCallback(() => {
     const content = scrollRef.current?.getInnerViewRef();
     if (!content) return;
     TextInput.State.currentlyFocusedInput()?.measureLayout(content, (_x, y, _w, h) => {
-      const hidden = y + h + 24 - (scrollY.current + viewHeight.current);
+      // 본문이 줄지 않는 화면은 화면 끝까지 닿아 있어서 키보드 높이만큼 가려진다
+      const covered = !fitToKeyboard && Keyboard.isVisible() ? (Keyboard.metrics()?.height ?? 0) : 0;
+      const hidden = y + h + 24 - (scrollY.current + viewHeight.current - covered);
       if (hidden > 0) scrollRef.current?.scrollTo({ y: scrollY.current + hidden });
     });
-  }, []);
+  }, [fitToKeyboard]);
   // 본문은 키보드와 함께 서서히 줄고, 다 줄기 전에는 iOS가 예전 크기로 끝을 재서 내려가지 않는다 → 다 올라온 뒤 한 번 더
   useEffect(() => {
-    if (!fitToKeyboard) return;
+    if (!ios) return;
     const sub = Keyboard.addListener('keyboardDidShow', () => requestAnimationFrame(keepInputVisible));
     return () => sub.remove();
-  }, [fitToKeyboard, keepInputVisible]);
+  }, [ios, keepInputVisible]);
   // 결과가 붙거나 키보드가 내려가 높이가 바뀔 때마다 다시 맞춘다
   const settle = () => {
     if (!showEnd) {
-      if (fitToKeyboard) keepInputVisible();
+      if (ios) keepInputVisible();
     } else if (!dragged.current && contentHeight.current > viewHeight.current) {
       scrollRef.current?.scrollTo({ y: contentHeight.current - viewHeight.current });
     }
@@ -398,11 +419,13 @@ export function Page({
         requestAnimationFrame(settle);
       }}
       onScrollBeginDrag={() => (dragged.current = showEnd)}
-      onScroll={fitToKeyboard ? (e) => (scrollY.current = e.nativeEvent.contentOffset.y) : undefined}
+      onScroll={ios ? (e) => (scrollY.current = e.nativeEvent.contentOffset.y) : undefined}
       scrollEventThrottle={16}
       contentInsetAdjustmentBehavior={inTab ? 'automatic' : undefined}
       contentContainerStyle={[styles.content, !footer && { paddingBottom: scrollBottom }, contentStyle]}
       keyboardShouldPersistTaps="handled"
+      // 탭 화면은 키보드가 탭 막대를 가린다. 저장 목록처럼 화면을 끌면 내린다
+      keyboardDismissMode={inTab ? 'on-drag' : 'none'}
       automaticallyAdjustKeyboardInsets={!fitToKeyboard}
     >
       {children}
@@ -461,7 +484,7 @@ export function Button({
   /** 다른 버튼이 있던 자리에 나타나는 버튼. 나온 직후의 누름을 무시한다 */
   settle?: boolean;
   style?: ViewStyle;
-  /** 화면 읽기가 읽을 이름. 제목에 ● 같은 기호가 있을 때만 */
+  /** 화면 읽기가 읽을 이름. 제목에 ● 같은 기호가 있거나, 같은 제목의 버튼이 여럿일 때만 */
   label?: string;
 }) {
   const c = useColors();
@@ -592,6 +615,7 @@ const TOGGLE_KNOB = 22;
 export function ListItem({
   title,
   sub,
+  subLines = 2,
   meta,
   right,
   onPress,
@@ -600,6 +624,8 @@ export function ListItem({
 }: {
   title: string;
   sub?: string | null;
+  /** sub를 자르는 줄 수. 잘리면 안 되는 글이면 0 */
+  subLines?: number;
   meta?: string | null;
   right?: ReactNode;
   onPress?: () => void;
@@ -627,7 +653,7 @@ export function ListItem({
           {title}
         </T>
         {sub ? (
-          <T v="caption" numberOfLines={large ? 4 : 2}>
+          <T v="caption" numberOfLines={large ? subLines && 4 : subLines}>
             {sub}
           </T>
         ) : null}
@@ -749,9 +775,16 @@ export function Input({
   const deferFocus = !!props.autoFocus && sheetShown !== null;
   const ownRef = useRef<TextInputInstance>(null);
   const ref = inputRef ?? ownRef;
+  // 여러 줄 칸은 열어 둔 채 iOS 글씨 크기나 다크 모드를 바꾸면 적힌 글이 옛 크기·옛 색으로 남는다 (검은 바탕에 검은 글씨)
+  //   → 바뀔 때마다 칸을 새로 만든다
+  const redraw = props.multiline ? `${fontScale} ${c.text}` : undefined;
+  // iOS의 maxLength는 자모를 합치기 전에 막아서, 마지막 글자를 치면 'ㄱ'에서 멈춘다 → 한 글자 더 받아 합쳐진 뒤 넘친 것만 되돌린다
+  const { value = '', maxLength: max, onChangeText } = props;
+  const limited =
+    Platform.OS === 'ios' && max ? { maxLength: max + 1, onChangeText: (v: string) => onChangeText?.(limitText(value, v, max)) } : undefined;
   useEffect(() => {
     if (deferFocus && sheetShown) ref.current?.focus();
-  }, [deferFocus, sheetShown, ref]);
+  }, [deferFocus, sheetShown, ref, redraw]);
   return (
     <View
       style={[
@@ -764,8 +797,7 @@ export function Input({
       ]}
     >
       <TextInput
-        // 여러 줄 칸은 열어 둔 채 iOS 글씨 크기를 바꾸면 적힌 글이 옛 크기로 남는다
-        key={props.multiline ? fontScale : undefined}
+        key={redraw}
         ref={ref}
         // 한 줄 칸에 쓰면 넘치는 글이 '…' 없이 낱말째 사라진다
         lineBreakStrategyIOS={props.multiline ? 'hangul-word' : undefined}
@@ -774,6 +806,7 @@ export function Input({
         placeholderTextColor={c.hint}
         {...(nextRef && { returnKeyType: 'next', submitBehavior: 'submit', onSubmitEditing: () => nextRef.current?.focus() })}
         {...props}
+        {...limited}
         autoFocus={deferFocus ? false : props.autoFocus}
         style={[
           { flex: 1, fontSize: 14, color: editable ? c.text : c.hint, paddingVertical: 12 },
@@ -782,6 +815,22 @@ export function Input({
         ]}
       />
       {right}
+    </View>
+  );
+}
+
+/** 고칠 수 없는 칸. 입력창과 같은 모양의 글자 상자다. 다 보이게 높이가 글에 맞춰 늘어난다 */
+//   입력칸(editable={false})으로 두면 iOS가 일본어 문장의 높이를 실제보다 낮게 재서 마지막 줄이 통째로 안 보인다
+export function ReadOnly({ value }: { value: string }) {
+  const c = useColors();
+  const label = useContext(FieldLabelCtx);
+  return (
+    <View
+      style={[styles.input, { borderColor: c.line, backgroundColor: c.fill, paddingVertical: 12 }]}
+      accessible
+      accessibilityLabel={spoken([label, value])}
+    >
+      <T style={{ flex: 1, fontSize: 14, color: c.hint }}>{value}</T>
     </View>
   );
 }
@@ -1188,7 +1237,7 @@ export function ErrorText({ children }: { children: ReactNode }) {
 }
 
 const styles = StyleSheet.create({
-  offlineBand: { paddingHorizontal: 20, paddingVertical: 6 },
+  offlineBand: { paddingHorizontal: 20, paddingVertical: BAND_PAD },
   offlineText: { fontSize: 12, lineHeight: 16, fontWeight: '700', textAlign: 'center' },
   topBar: {
     height: 52,

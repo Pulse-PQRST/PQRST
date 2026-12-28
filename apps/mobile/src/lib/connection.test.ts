@@ -59,12 +59,19 @@ test('a request we cancelled ourselves is not a connection problem', async () =>
 
 test('isNetworkError', () => {
   for (const e of [
-    { name: 'AuthRetryableFetchError', message: '' },
+    { name: 'AuthRetryableFetchError', message: '', status: 0 },
     { name: 'FunctionsFetchError', message: 'Failed to send a request to the Edge Function' },
     { message: 'TypeError: Network request failed' },
     'TypeError: Failed to fetch',
   ])
     strictEqual(isNetworkError(e), true);
-  for (const e of [{ name: 'AuthApiError', message: 'Invalid login credentials' }, { message: 'permission denied' }, null, undefined, ''])
+  for (const e of [
+    { name: 'AuthRetryableFetchError', message: 'HTTP 503', status: 503 },
+    { name: 'AuthApiError', message: 'Invalid login credentials' },
+    { message: 'permission denied' },
+    null,
+    undefined,
+    '',
+  ])
     strictEqual(isNetworkError(e), false);
 });

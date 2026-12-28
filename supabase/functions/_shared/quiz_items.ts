@@ -140,7 +140,7 @@ async function stillNeeded(
   out: qi.QuizItemsOut[],
 ): Promise<qi.QuizItemsOut[]> {
   const { data, error } = await admin.from("senses").select("id, meaning, quiz_items(type, status)")
-    .in("id", part.map((s) => s.sense_id));
+    .in("id", part.map((s) => s.sense_id)).is("deleted_at", null);
   if (error) throw error;
   // deno-lint-ignore no-explicit-any
   const now = new Map(((data ?? []) as any[]).map((r) => [r.id, r]));
@@ -203,7 +203,7 @@ async function loadSenses(
       .select(
         "id, meaning, reading, expressions(id, text, base_form, lang, auto_tagged_at), contexts(sentence, saved_at), quiz_items(id, type, status, prompt, model_answer)",
       )
-      .eq("user_id", userId).in("id", senseIds),
+      .eq("user_id", userId).in("id", senseIds).is("deleted_at", null),
     // deno-lint-ignore no-explicit-any
   ) ?? []) as any[];
   const lang: string = rows[0]?.expressions?.lang;
@@ -307,7 +307,9 @@ async function patchExistingPrompts(
 ): Promise<void> {
   const update = async (item: { id: string; prompt: Prompt }, add: Prompt) => {
     if (!Object.keys(add).length) return;
-    const { error } = await admin.from("quiz_items").update({ prompt: { ...item.prompt, ...add } }).eq("id", item.id);
+    // 만드는 사이 지운 표현의 문제는 비워져 있다(retired). 읽어 둔 내용을 다시 써 넣지 않는다
+    const { error } = await admin.from("quiz_items").update({ prompt: { ...item.prompt, ...add } }).eq("id", item.id)
+      .neq("status", "retired");
     if (error) console.error(JSON.stringify({ fn: "quiz_items", error: error.message }));
   };
   for (const [k, s] of part.entries()) {

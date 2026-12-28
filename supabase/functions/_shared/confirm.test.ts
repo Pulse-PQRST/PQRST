@@ -415,6 +415,42 @@ Deno.test("manual entry: translation comes from the candidate with the same sent
   assertEquals(manual("Otro examen.").translation, null);
 });
 
+Deno.test("문장을 통째로 저장하면 문맥이 없는 것으로 둔다. 기본형이 다르면 문장을 남긴다", () => {
+  const saved = (expression: string, base_form: string | null, context_sentence: string) =>
+    buildPayload(
+      capture,
+      [{
+        candidate_id: null,
+        expression,
+        base_form,
+        context_sentence,
+        senses: [{ meaning: "뜻", index: null }],
+      }] as never,
+      new Map(),
+      new Map(),
+      { markReviewed: true },
+    ).items[0];
+  const whole = saved("No way", null, "No way!");
+  assertEquals([whole.sentence, whole.senses[0].quiz_items.map((q) => q.type)], [null, ["flashcard"]]);
+  assertEquals(whole.senses[0].quiz_items[0].prompt.hint, null);
+  assertEquals(saved("No way", null, "No way, really?").sentence, "No way, really?");
+  assertEquals(
+    saved("Me quedé en blanco", "quedarse en blanco", "Me quedé en blanco.").sentence,
+    "Me quedé en blanco.",
+  );
+});
+
+Deno.test("예문에 표현 말고 남는 글자가 없으면 빈칸 문제를 내지 않는다", () => {
+  const types = (expression: string, displayForm: string, sentence: string) =>
+    buildQuizItems({ expression, displayForm, meaning: "뜻", sentence }).map((q) => q.type);
+  assertEquals(types("No way", "No way", "No way!"), ["flashcard"]);
+  assertEquals(types("Me quedé en blanco", "quedarse en blanco", "Me quedé en blanco."), [
+    "flashcard",
+    "compose_saved",
+  ]);
+  assertEquals(types("No way", "No way", "No way, really?"), ["flashcard", "cloze_saved", "compose_saved"]);
+});
+
 Deno.test("saved form is not in the example → blank the base form", () => {
   const items = buildQuizItems({
     expression: "gave up",

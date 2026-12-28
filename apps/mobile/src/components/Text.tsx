@@ -4,15 +4,14 @@
 import type { ReactNode } from 'react';
 import { Text as RNText, type TextProps, useWindowDimensions } from 'react-native';
 
-import { keepTogether } from '@/lib/text-match';
+import { keepTogether, softBreaks } from '@/lib/text-match';
 
 export function Text({ children, ...props }: TextProps) {
   const { fontScale } = useWindowDimensions();
+  const keep = (x: ReactNode) => (typeof x === 'string' ? keepTogether(softBreaks(x, fontScale > 1.3)) : x);
   return (
     <RNText key={fontScale} {...props}>
       {Array.isArray(children) ? children.map(keep) : keep(children)}
     </RNText>
   );
 }
-
-const keep = (x: ReactNode) => (typeof x === 'string' ? keepTogether(x) : x);

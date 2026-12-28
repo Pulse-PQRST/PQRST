@@ -11,8 +11,8 @@ export default function Onboarding() {
       initialLangs={profile.target_lang ? [profile.target_lang] : []}
       onFinish={async (r) => {
         const err = await applyOnboarding(profile.id, r);
-        if (!err) await refresh();
-        return err;
+        // 새 프로필을 받아야 탭으로 바뀐다. 받지 못하면 알려서 다시 누르게 한다 (다시 저장해도 겹치지 않는다)
+        return err ?? (await refresh());
       }}
     />
   );

@@ -10,7 +10,7 @@ export const expression = {
   /** 9-3 상세 */
   detail: {
     deleteTitle: '이 표현을 삭제할까요?',
-    deleteMessage: '저장한 뜻과 문맥, 학습 기록이 함께 사라지고\n되돌릴 수 없어요.',
+    deleteMessage: '저장한 뜻과 문맥, 학습 기록이 함께 사라지고\u2028되돌릴 수 없어요.',
     /** 학습 기록 칸 — 값 `3회` + 이름 '저장 횟수' */
     savedTimes: (n: number) => `${n}회`,
     savedLabel: '저장 횟수',
@@ -36,17 +36,21 @@ export const expression = {
     /** 잠긴 칸 이름 — 성(grammar.gender)이 있으면 posGender, 없으면 pos */
     posGender: '품사 · 성',
     pos: '품사',
+    /** 지우기로 한 뜻의 '되돌리기' — 화면 읽기 */
+    undoLabel: (n: number) => `${n}번 뜻 되돌리기`,
     /** 뜻 아코디언 제목 — 뜻 1 · meaning */
     senseTitle: (n: number, meaning: string) => `뜻 ${n}${meaning.trim() ? ` · ${meaning}` : ''}`,
     /** 뜻을 비우면 저장할 수 없다 */
-    meaningRequired: '뜻을 적어 주세요',
+    meaningRequired: '뜻을 적어 주세요.',
     tipLabel: '팁 (선택)',
     tipPlaceholder: '자주 쓰이는 형태 등',
     exampleSource: '예문 · 출처',
+    /** 저장하려는데 다른 기기에서 뜻을 지웠을 때 */
+    changedElsewhere: '다른 기기에서 지운 뜻이 있어 새로 불러왔어요. 확인해 주세요.',
     /** 마지막 남은 뜻은 지울 수 없을 때 */
     keepOneSense: '뜻이 하나뿐이라 삭제할 수 없어요',
     /** 뜻을 지운 뒤 새로 적은 뜻까지 빼서 하나도 안 남았을 때 */
-    needSense: '뜻이 하나는 있어야 저장할 수 있어요',
+    needSense: '뜻이 하나는 있어야 저장할 수 있어요.',
     deleteSense: '이 뜻 삭제',
     /** 아직 저장 안 한 새 뜻 */
     newSense: (meaning: string) => `새 뜻 · ${meaning}`,

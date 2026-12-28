@@ -54,6 +54,8 @@
 | `20261228100002_deck_content_en.sql` · `…03_…_ja.sql` · `…04_…_zh.sql` | 영어·일본어·중국어 덱도 같은 방법으로 다시 검토해 고침. 뜻이 늘어난 것은 넷(`生气` 등)이고 앞의 뜻은 그대로라 이미 추가한 사람에게 다시 들어가지 않는다 |
 | `20261228110000_deck_content_es.sql` | 스페인어 덱을 점수로 검토해 난이도 이동 등 51개, 새 표현 20개, 제외 2개, 뜻풀이·예문·정답을 고침. 498개(B2만 30개를 넘음). 이미 내 표현으로 복사된 것은 그대로 둔다 |
 | `20261228113000_quality_consent.sql` | 품질 개선용 열람 동의(선택) 시각 `profiles.quality_consent_at`. 이미 동의한 계정(팀원뿐)의 다른 동의는 그대로 둠 |
+| `20261228120000_review_after_delete.sql` | 채점하는 사이 표현을 지우거나 뜻을 고친 경우(`apply_review`). 지운 표현의 답·피드백은 다시 남기지 않고, 빼 둔 AI 작문은 `retired`로 둔다 |
+| `20261228130000_feedback_once.sql` | 같은 사람이 한 시간 안에 다시 보낸 같은 의견은 하나만 남김 (답을 받지 못해 다시 누른 것) |
 
 테스트는 `supabase/tests/db/`에 있다.
 
@@ -175,7 +177,7 @@
 
 **expression_tags**: 표현에 붙은 태그. PK `(expression_id, tag_id)`
 `expression_id, tag_id, user_id, source(ai·user·deck), created_at`
-- 새 표현의 기본 태그는 추출(`extract_v10`)과 직접 입력(`define_v5`)이 제안하고, 검토에서 고친 대로 저장할 때 붙는다. 자동 저장이면 제안 그대로 붙는다. 제안이 없으면 새 문장을 만드는 호출(`quiz_items_v9`)이 표현마다 한 번 고른다. 주제는 하나까지, 슬랭이면 `slang`도 붙는다. 애매하면 붙이지 않는다. 사용자가 뗀 태그를 다시 붙이지 않는다.
+- 새 표현의 기본 태그는 추출(`extract_v11`)과 직접 입력(`define_v7`)이 제안하고, 검토에서 고친 대로 저장할 때 붙는다. 자동 저장이면 제안 그대로 붙는다. 제안이 없으면 새 문장을 만드는 호출(`quiz_items_v9`)이 표현마다 한 번 고른다. 주제는 하나까지, 슬랭이면 `slang`도 붙는다. 애매하면 붙이지 않는다. 사용자가 뗀 태그를 다시 붙이지 않는다.
 - 이미 있던 표현을 다시 저장하면 직접 붙인 태그만 더하고, 떼지 않는다. 검토 화면은 이미 저장한 표현인지 알려 주지 않는다.
 - 덱 표현에는 `deck`(기본 덱)과 `deck_cards.tags`에 정해 둔 태그가 붙는다. 덱 주제가 곧 태그는 아니다.
 - `deck`은 자동으로만 붙고 뗄 수만 있다. 그 표현을 다른 글에서 다시 저장하면(contexts의 source가 `deck`·`manual`이 아니면) 트리거 `contexts_untag_deck`이 뗀다.
@@ -197,6 +199,7 @@
 `id, sense_id, user_id, sentence, translation, is_truncated, source, capture_id, source_app, saved_at`
 - 원문에서 쓰이지 않은 '다른 뜻'은 `sentence = null`이다. 출처를 남기려고 행은 만든다.
 - 잘린 문장(`is_truncated`)이면 저장 문맥 문제(b·d)를 만들지 않는다.
+- 문장이 표현 그 자체면(문장을 통째로 저장) `sentence`를 비워 둔다. 글과의 연결(`capture_id`)은 남는다.
 
 **cards**: 뜻마다 1장 (ts-fsrs 5.4)
 `id, sense_id(unique), user_id, due, stability, difficulty, elapsed_days, scheduled_days, learning_steps, reps, lapses, state(0 New, 1 Learning, 2 Review, 3 Relearning), last_review, created_at`. 인덱스는 `(user_id, due)`.
@@ -255,7 +258,7 @@
 
 **install_events**: `id(bigint), install_id, user_id, name, props jsonb, client_ts, created_at`. 계정이 생기기 전(온보딩) 로그다. `install_id`는 앱이 설치마다 만든 임의의 값이고, 계정이 생기면 `user_id`가 채워진다. service_role만 읽고, 쓰기는 `log_install_events` RPC로만 한다. 설치마다 300행, 하루에 전체 20,000행까지다.
 
-**feedback**: `id(bigint), user_id, body, platform, app_version, created_at`. 설정의 '의견 보내기'다. 1000자까지, 하루에 한 사람 30개까지. 앱은 쓰기만 하고 읽지 못한다. 관리자 웹 `/feedback`에서 본다. 계정을 지우면 같이 지워진다.
+**feedback**: `id(bigint), user_id, body, platform, app_version, created_at`. 설정의 '의견 보내기'다. 1000자까지, 하루에 한 사람 30개까지. 한 시간 안에 같은 글을 다시 보내면 하나만 남는다. 앱은 쓰기만 하고 읽지 못한다. 관리자 웹 `/feedback`에서 본다. 계정을 지우면 같이 지워진다.
 
 **항목 삭제**: 앱이 `dismissed_at`이나 `deleted_at`을 찍으면 DB 트리거가 내용을 바로 지운다. 되돌릴 수 없다.
 - 행, 점수, 날짜는 남긴다. 복습 기록까지 지우면 연속학습, 오늘 푼 문제 수, 자동 난이도, 하루 저장 한도, 지표가 틀어진다.
@@ -318,7 +321,7 @@ CHECK는 없다. 앱은 아는 키만 읽고, 성 표기는 `gender`만 본다.
 | --- | --- | --- |
 | `apply_confirm(user, payload)` | service_role (`confirm_with_tags`) | 새 표현, 새 뜻, 재저장, 문제 생성, 후보 상태, 이벤트를 한 번에 처리한다. |
 | `confirm_with_tags(user, payload)` | service_role (`/confirm`, `analyze`) | `apply_confirm`을 부르고 `items[].tags`를 같은 트랜잭션에서 붙인다. 지운 태그와 `deck`은 건너뛴다. |
-| `apply_review(user, payload)` | service_role (`/grade`) | 카드 갱신, review_logs, 문제 사용 처리, 세션 집계. 세션이 있으면 그날 목표를 확인해 streak도 갱신한다(`mark_study_day`). 이미 있는 `request_id`면 아무것도 바꾸지 않고 처음 행의 id를 돌려준다. |
+| `apply_review(user, payload)` | service_role (`/grade`) | 카드 갱신, review_logs, 문제 사용 처리, 세션 집계. 세션이 있으면 그날 목표를 확인해 streak도 갱신한다(`mark_study_day`). 이미 있는 `request_id`면 아무것도 바꾸지 않고 처음 행의 id를 돌려준다. 그사이 지운 뜻이면 점수와 날짜만 남긴다. |
 | `local_day_end(tz, date?)` | 아래 RPC들 | 그 시간대에서 오늘(또는 date)이 끝나는 시각. 카드는 상태와 상관없이 이 시각 전이 기한이면 오늘 낸다. 모르는 시간대면 서울로 본다 |
 | `study_logs(user, date)` | `study_cards`, `study_goal` (RLS) | 그날 채점한 카드마다 끝냈는지, 하루 덱에서 풀었는지, 새 카드였는지, 마지막에 틀렸는지. '끝낸 카드'의 뜻은 여기서만 정한다 |
 | `study_cards(user, date, lang)`, `study_goal(user, date)` | 아래 RPC들 (RLS) | 하루 덱의 기준. 끝낸 카드는 그날 채점 기록 중 플래시카드 '오늘 다시'가 아닌 것이 있는 카드(모든 언어), 풀 카드는 기한이 오늘 안이고 끝내지 않은 카드(지금 언어). 남은 문제 = min(목표 - 끝낸 카드, 풀 카드). 목표 달성은 끝낸 카드가 `quiz_size` 이상이거나, 풀 카드가 없고 한 장 이상 끝낸 것 |
@@ -367,7 +370,7 @@ RPC는 `user_id`를 인자로 받지 않고 부모 행에서 꺼내 쓴다. 앱�
 
 | 이름 | props | 쓰는 곳 |
 | --- | --- | --- |
-| `app_opened` | `from: notification·share·direct`, `platform` | 활성 사용자, H1 |
+| `app_opened` | `from: notification·share·direct`, `cold`, `platform` | 활성 사용자, H1. 앱을 켰을 때와 뒤로 갔다가 돌아왔을 때 남긴다. 12/28에 고치기 전 빌드는 더 많이 남겼다(iPhone은 제어 센터나 시스템 창이 떴다 사라져도, Android는 켤 때마다 한 번 더). 그래서 횟수는 고친 빌드와 바로 비교하지 않는다. 날마다 활동했는지만 보는 지표는 영향이 없다. Android는 사진 고르기나 권한 창에서 돌아온 것도 여전히 센다 |
 | `onboarding_step` | `step, action(next·back·skip), lang?` | 온보딩 퍼널. 익명 계정을 온보딩 끝에 만들게 되면서 지금은 남기지 않는다. 12/17 이전 데이터만 있다. |
 | `onboarding_completed` | `langs, levels, decks, topics, auto_save, notifications, daily_count` | 온보딩 끝에 한 번 |
 | `share_opened`, `share_over_limit`, `share_cancelled` | | H1. iPhone은 확장이 모아 두었다가 앱을 열 때, Android는 그때 바로 보낸다. 12/27 전의 Android `share_opened`에는 문장 고르기와 직접 붙여넣기로 시작한 공유가 빠져 있고, `share_over_limit`은 없다. |

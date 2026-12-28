@@ -4,7 +4,7 @@ import { useRef, useState } from 'react';
 import { Button, Input, Sheet, T } from '@/components/ui';
 import { t } from '@/i18n';
 import { defineExpression, type SenseDetails } from '@/lib/review';
-import { fold } from '@/lib/text-match';
+import { bareExpression, fold, sameText } from '@/lib/text-match';
 
 import { type Draft, manualDraft } from './model';
 
@@ -57,7 +57,7 @@ export function ManualSheet({
   /** 이미 있는 후보면 그것을 고르고 닫는다 */
   const pickExisting = (q: string): boolean => {
     const lq = fold(q);
-    const hit = drafts.find((d) => fold(d.expression) === lq || fold(d.baseForm ?? '') === lq);
+    const hit = drafts.find((d) => fold(bareExpression(d.expression)) === lq || fold(bareExpression(d.baseForm ?? '')) === lq);
     if (!hit) return false;
     onPick(hit.key);
     reset();
@@ -65,10 +65,11 @@ export function ManualSheet({
   };
 
   const submit = async () => {
-    const q = expr.trim();
+    const q = bareExpression(expr);
     if (!q || phase === 'defining') return;
     if (phase === 'input') {
       if (pickExisting(q)) return;
+      setExpr(q);
       setPhase('defining');
       const mine = ++request.current;
       const r = await defineExpression(q, sentenceOf(q) ?? source, lang).catch(() => null);
@@ -80,6 +81,8 @@ export function ManualSheet({
           setExpr(r.expression);
           setCorrected(fold(r.expression) !== fold(q));
         }
+        // 후보와 기본형이 같은 다른 꼴이면(harder와 hardest) 한 표현에 같은 뜻이 둘 저장되지 않게 그 후보를 고른다
+        if (r.base_form && pickExisting(r.base_form)) return;
         setDefined({ meaning: r.meaning, details: r.details, baseForm: r.base_form === r.expression ? null : r.base_form });
         setMeaning(r.meaning);
         setPhase('defined');
@@ -95,6 +98,9 @@ export function ManualSheet({
     reset();
   };
 
+  /** 문장도 저장되는지. 표현 그 자체인 문장은 서버가 문맥으로 남기지 않는다 (confirm.ts contextOf) */
+  const sentence = sentenceOf(expr);
+  const withSentence = !!sentence && !sameText(sentence, defined?.baseForm ?? expr);
   const needMeaning = phase === 'defined' || phase === 'manual';
   return (
     <Sheet
@@ -130,9 +136,9 @@ export function ManualSheet({
         {phase === 'defining'
           ? t.capture.manual.defining
           : phase === 'defined'
-            ? `${corrected ? `${t.capture.manual.corrected} ` : ''}${t.capture.manual.defined(!!sentenceOf(expr))}`
+            ? `${corrected ? `${t.capture.manual.corrected} ` : ''}${t.capture.manual.defined(withSentence)}`
             : phase === 'manual'
-              ? t.capture.manual.notDefined(!!sentenceOf(expr))
+              ? t.capture.manual.notDefined(withSentence)
               : noCandidates
                 ? t.capture.manual.promptNoCandidates
                 : t.capture.manual.prompt}

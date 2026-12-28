@@ -15,9 +15,10 @@ import { captureErrorMessage, type CropRect, reanalyzeWithCrop } from '@/lib/cap
 import { isNetworkError } from '@/lib/connection';
 import { errorMessage } from '@/lib/errors';
 import { useInbox } from '@/lib/inbox';
-import { type Capture, dismiss, errorText, fetchCapture, inboxState, markReviewed } from '@/lib/review';
+import { type Capture, dismiss, errorText, fetchCapture, inboxState, markReviewed, wasSaved } from '@/lib/review';
 import { appAuth } from '@/lib/app-auth';
 import { useReconnected } from '@/lib/use-connection';
+import { useInOrder } from '@/lib/use-in-order';
 
 import { AlreadySaved, Failed } from '@/components/capture/Outcomes';
 import { Picker } from '@/components/capture/Picker';
@@ -30,16 +31,19 @@ export default function CaptureDetail() {
   const [capture, setCapture] = useState<Capture | null | undefined>(undefined);
   const [error, setError] = useState<string | null>(null);
 
-  const load = useCallback(
-    () =>
-      fetchCapture(id)
-        .then((x) => {
-          setCapture(x);
-          setError(null);
-        })
-        .catch((e) => setError(errorMessage(e))),
-    [id],
-  );
+  const { begin, dropPending } = useInOrder();
+  const load = useCallback(() => {
+    const late = begin();
+    return fetchCapture(id)
+      .then((x) => {
+        if (late()) return;
+        setCapture(x);
+        setError(null);
+      })
+      .catch((e) => {
+        if (!late()) setError(errorMessage(e));
+      });
+  }, [id, begin]);
 
   useEffect(() => {
     load();
@@ -150,6 +154,10 @@ export default function CaptureDetail() {
     }
     setCropUri(null);
     refreshInbox();
+    // 새로 받을 때까지 비운다. 옛 후보는 서버에서 지워져 골라도 저장되지 않는다
+    dropPending();
+    setCapture(undefined);
+    setError(null);
     load();
   };
   // 이미 저장한 표현이 있으면(자동 저장·중복 재저장) 다시 분석하면 같은 뜻이 또 재저장(Again)돼서 막음 (서버도 409)
@@ -159,7 +167,7 @@ export default function CaptureDetail() {
     !capture?.reviewed_at &&
     !capture?.dismissed_at &&
     capture?.status !== 'duplicate' &&
-    !capture?.candidates.some((x) => x.state === 'saved');
+    !capture?.candidates.some(wasSaved);
 
   // 한 번 불러온 뒤에 확인이 실패한 것은 다음 확인을 기다린다
   if (error && !capture)

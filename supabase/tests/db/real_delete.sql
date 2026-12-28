@@ -99,6 +99,20 @@ update public.expressions set deleted_at = now() where id = 'e0000000-0000-0000-
 select pg_temp.check('then it goes too',
   (select bool_and(expression = '') from public.candidates where capture_id = 'c0000000-0000-0000-0000-000000000003'));
 
+-- ---------- 지운 뒤에 채점이 끝남 ----------
+reset role;
+select public.apply_review('aaaaaaaa-0000-0000-0000-000000000001', jsonb_build_object(
+  'card_id', 'd0000000-0000-0000-0000-000000000001', 'quiz_item_id', '90000000-0000-0000-0000-000000000001',
+  'rating', 3, 'is_correct', true, 'judged_by', 'llm', 'answer_text', 'secret answer',
+  'feedback', '{"text":"secret"}'::jsonb, 'result', '{"correct_answer":"secret"}'::jsonb,
+  'request_id', 'f0000000-0000-0000-0000-000000000001',
+  'card', jsonb_build_object('due', now(), 'stability', 1, 'difficulty', 5, 'elapsed_days', 0, 'scheduled_days', 1,
+                             'learning_steps', 0, 'reps', 1, 'lapses', 0, 'state', 2, 'last_review', now())));
+select pg_temp.check('late grading keeps the score, not the answer',
+  (select rating = 3 and is_correct and answer_text is null and feedback is null and result is null
+     from public.review_logs where request_id = 'f0000000-0000-0000-0000-000000000001'));
+set local role authenticated;
+
 -- ---------- 남의 것 ----------
 select pg_temp.act_as('bbbbbbbb-0000-0000-0000-000000000002');
 select pg_temp.check('photos of someone else are not listed', (select count(*) = 0 from public.purged_photos()));

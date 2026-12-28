@@ -15,6 +15,7 @@ import { onNewDay } from '@/lib/new-day';
 import { openScreen } from '@/lib/open-screen';
 import { type Tag, tagLabel } from '@/lib/tags';
 import { useReconnected } from '@/lib/use-connection';
+import { useFreshProfile } from '@/lib/use-fresh-profile';
 import { t } from '@/i18n';
 import { a11yState } from '@/lib/a11y';
 
@@ -23,6 +24,7 @@ export default function Library() {
   const { fontScale } = useWindowDimensions();
   useTabToastInset();
   const { profile, languages } = useProfile();
+  useFreshProfile();
   const langs = learningLangs(languages, profile.target_lang);
   const [lang, setLang] = useState<string | null>(profile.target_lang);
   const [list, setList] = useState<LibraryExpression[] | null>(null);
@@ -96,7 +98,10 @@ export default function Library() {
     setError(null);
     load();
   };
-  useLibraryChanges((x) => setList((l) => applyChange(l, x)));
+  useLibraryChanges((x) => {
+    setList((l) => applyChange(l, x));
+    if ('edited' in x) load(); // 돌아왔을 때 옛 뜻이 보이지 않게 미리
+  });
 
   // 다른 앱에서 공유하고 돌아오면 자동 저장된 것이 있을 수 있다 → 앱으로 돌아올 때도 새로 불러온다
   useFocusEffect(

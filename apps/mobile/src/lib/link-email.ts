@@ -14,7 +14,12 @@ export async function linkEmail(email: string, password: string): Promise<{ sess
     if (isNetworkError(error)) return { code: 'network' };
     // 서버가 준 오류 코드 (FunctionsHttpError.context는 응답)
     const body = await (error as { context?: Response }).context?.json?.().catch(() => null);
-    return { code: typeof body?.error === 'string' ? body.error : 'internal' };
+    const code = typeof body?.error === 'string' ? body.error : 'internal';
+    // 전에 눌렀을 때 서버에서는 붙었는데 답을 받지 못했거나 다시 로그인하지 못했다 → 같은 ID·PW로 로그인되면 이어서 한다
+    if (code !== 'already_linked') return { code };
+    const again = await supabase.auth.signInWithPassword({ email, password });
+    if (again.data.session) return { session: again.data.session, email };
+    return { code: isNetworkError(again.error) ? 'network' : code };
   }
   const signIn = await supabase.auth.signInWithPassword({ email, password });
   if (signIn.error || !signIn.data.session) return { code: 'relogin' };

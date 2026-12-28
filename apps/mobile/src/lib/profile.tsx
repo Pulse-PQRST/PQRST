@@ -65,7 +65,8 @@ type Patch = Partial<Omit<Profile, 'id'>>;
 
 const Ctx = createContext<{
   state: ProfileState;
-  refresh: () => Promise<void>;
+  /** 다시 불러온다. 불러오지 못했으면 그 이유 (전에 불러온 값은 그대로 둔다) */
+  refresh: () => Promise<string | null>;
   /** 저장은 부른 순서대로 하나씩. 지금 값에 따라 바꾸려면 함수로 준다 (앞의 저장이 끝난 뒤의 값을 받는다) */
   update: (patch: Patch | ((now: Profile) => Patch)) => Promise<string | null>;
   /** 학습 언어 목록을 change가 돌려준 순서로 (빠진 언어는 지움, 새 언어는 레벨 A1). 지금 언어가 빠지면 첫 언어로 */
@@ -73,7 +74,7 @@ const Ctx = createContext<{
   setLevel: (lang: string, level: string, auto: boolean) => Promise<string | null>;
 }>({
   state: { status: 'loading' },
-  refresh: async () => {},
+  refresh: async () => null,
   update: async () => null,
   saveLanguages: async () => null,
   setLevel: async () => null,
@@ -118,7 +119,11 @@ export function ProfileProvider({ userId, children }: { userId: string; children
     [queue],
   );
 
-  const refresh = useCallback(async () => {
+  const refresh = useCallback(async (): Promise<string | null> => {
+    const fail = (message: string) => {
+      setState((s) => keepReady(s, { status: 'error', message }));
+      return message;
+    };
     let before: number;
     let p, l;
     do {
@@ -129,21 +134,41 @@ export function ProfileProvider({ userId, children }: { userId: string; children
       ]);
     } while (saves.current !== before); // 받는 사이 저장했으면 옛 값일 수 있다
     const failed = p.error ?? l.error;
-    if (failed) return setState((s) => keepReady(s, { status: 'error', message: errorMessage(failed) }));
+    if (failed) return fail(errorMessage(failed));
     if (!p.data) {
       // 다른 기기에서 계정을 지웠다 → 이 기기도 로그아웃해 첫 화면으로
       const { data, error } = await supabase.auth.getUser();
-      if (isNetworkError(error)) return setState((s) => keepReady(s, { status: 'error', message: t.errors.offline }));
-      if (!data.user) return void (await supabase.auth.signOut({ scope: 'local' }));
+      // 서버가 없는 계정이라고 답했을 때만. 연결이나 서버 문제로 확인하지 못한 것이면 로그아웃하지 않는다
+      const status = error?.status ?? 0;
+      if (error && (status < 400 || status >= 500 || status === 429)) {
+        return fail(isNetworkError(error) ? t.errors.offline : errorMessage(error));
+      }
+      if (!data.user) {
+        await supabase.auth.signOut({ scope: 'local' });
+        return null;
+      }
+      const message = 'profiles 행이 없어요 (가입 트리거 확인).'; // i18n-ignore 개발자용
+      setState({ status: 'error', message });
+      return message;
     }
-    if (!p.data) return setState({ status: 'error', message: 'profiles 행이 없어요 (가입 트리거 확인).' }); // i18n-ignore 개발자용
     const profile = p.data as Profile;
     setState({
       status: 'ready',
       profile: { ...profile, notification_settings: normalizeSettings(profile.notification_settings as unknown as Record<string, unknown>) },
       languages: (l.data ?? []) as UserLanguage[],
     });
+    return null;
   }, [userId, setState]);
+
+  /** 저장하지 못한 이유. 내 행이 없으면 다른 기기에서 계정을 지운 것일 수 있어 다시 불러온다 (지웠으면 refresh가 로그아웃한다) */
+  const saveFailed = useCallback(
+    (error: { code?: string }) => {
+      if (error.code !== 'PGRST116' && error.code !== '23503') return errorMessage(error);
+      refresh();
+      return t.errors.accountGone;
+    },
+    [refresh],
+  );
 
   const reloadLanguages = useCallback(async () => {
     const { data, error } = await supabase.from('user_languages').select(LANG_COLUMNS).order('position').order('created_at');
@@ -155,7 +180,7 @@ export function ProfileProvider({ userId, children }: { userId: string; children
   const write = useCallback(
     async (patch: Patch) => {
       const { data, error } = await supabase.from('profiles').update(patch).eq('id', userId).select(COLUMNS).single();
-      if (error) return errorMessage(error);
+      if (error) return saveFailed(error);
       const profile = data as Profile;
       setState((s) => ({
         status: 'ready',
@@ -164,7 +189,7 @@ export function ProfileProvider({ userId, children }: { userId: string; children
       }));
       return null;
     },
-    [userId, setState],
+    [userId, setState, saveFailed],
   );
 
   const update = useCallback(
@@ -180,10 +205,16 @@ export function ProfileProvider({ userId, children }: { userId: string; children
   const saveLanguages = useCallback(
     (change: (now: string[]) => string[]) =>
       inOrder(async () => {
-        const now = latest.current;
-        if (now.status !== 'ready') return t.errors.offline;
-        const current = now.languages;
-        const target = now.profile.target_lang;
+        if (latest.current.status !== 'ready') return t.errors.offline;
+        // 이 기기가 들고 있는 목록은 옛것일 수 있다. 그대로 쓰면 다른 기기에서 뺀 언어가 돌아오고, 바꾼 난이도가 되돌아간다
+        const [p, l] = await Promise.all([
+          supabase.from('profiles').select('target_lang').eq('id', userId).single(),
+          supabase.from('user_languages').select(LANG_COLUMNS).order('position').order('created_at'),
+        ]);
+        const failed = p.error ?? l.error;
+        if (failed) return saveFailed(failed);
+        const current = l.data as UserLanguage[];
+        const target = p.data?.target_lang as string | null;
         const list = change(learningLangs(current, target));
         if (!list.length) return t.errors.needOneLanguage;
         const rows = list.map((lang, i) => {
@@ -198,7 +229,7 @@ export function ProfileProvider({ userId, children }: { userId: string; children
           };
         });
         const up = await supabase.from('user_languages').upsert(rows, { onConflict: 'user_id,lang' });
-        if (up.error) return errorMessage(up.error);
+        if (up.error) return saveFailed(up.error);
         const removed = current.map((c) => c.lang).filter((c) => !list.includes(c));
         if (removed.length) {
           const del = await supabase.from('user_languages').delete().in('lang', removed);
@@ -210,22 +241,28 @@ export function ProfileProvider({ userId, children }: { userId: string; children
         }
         return reloadLanguages();
       }),
-    [inOrder, userId, write, reloadLanguages],
+    [inOrder, userId, write, reloadLanguages, saveFailed],
   );
 
   const setLevel = useCallback(
     (lang: string, level: string, auto: boolean) =>
       inOrder(async () => {
-        const { error } = await supabase
-          .from('user_languages')
-          .upsert(
-            { user_id: userId, lang, level, level_auto: auto, level_changed_at: new Date().toISOString() },
-            { onConflict: 'user_id,lang' },
-          );
-        if (error) return errorMessage(error);
+        const row = { level, level_auto: auto, level_changed_at: new Date().toISOString() };
+        const { data, error } = await supabase.from('user_languages').update(row).eq('user_id', userId).eq('lang', lang).select('lang');
+        if (error) return saveFailed(error);
+        if (!data.length) {
+          // 다른 기기에서 뺀 언어면 되살리지 않는다. 지금 언어는 행이 없어도 화면에 보이므로 새로 넣는다
+          const now = latest.current;
+          if (now.status === 'ready' && now.profile.target_lang !== lang) {
+            await refresh();
+            return t.errors.notFound;
+          }
+          const add = await supabase.from('user_languages').upsert({ user_id: userId, lang, ...row }, { onConflict: 'user_id,lang' });
+          if (add.error) return saveFailed(add.error);
+        }
         return reloadLanguages();
       }),
-    [inOrder, userId, reloadLanguages],
+    [inOrder, userId, reloadLanguages, refresh, saveFailed],
   );
 
   useEffect(() => {

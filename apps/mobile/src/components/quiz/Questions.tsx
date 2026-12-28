@@ -13,15 +13,16 @@ import { highlightStyle, Marked } from '@/components/Marked';
 import { Text } from '@/components/Text';
 import { Button, Card, ErrorText, Icon, Input, Page, T, Toggle, useColors } from '@/components/ui';
 import { t } from '@/i18n';
-import { a11yState } from '@/lib/a11y';
+import { a11yState, spoken } from '@/lib/a11y';
 import { rubyUnits, type RubyUnit, sizedSentence, targetRanges } from '@/lib/cloze';
 import { composeSituation } from '@/lib/compose';
 import { errorMessage } from '@/lib/errors';
-import { flashcardSentence, flashcardWord, useFurigana } from '@/lib/furigana';
-import { answerWithReading, keepKatakana, shownReading } from '@/lib/text-match';
+import { flashcardWord, useFurigana } from '@/lib/furigana';
+import { answerWithReading, flashcardSentence, keepKatakana, shownReading } from '@/lib/text-match';
 import { withArticle } from '@/lib/grammar';
 import { markedParts } from '@/lib/marks';
 import { clozeTranslation, composeTranslation, grade, type GradeResult } from '@/lib/quiz';
+import { UserError } from '@/lib/user-error';
 
 import { type Outcome, type QProps, since, isCompose, correctedAnswer, modelAnswer, useStartTime, useRequestId } from './model';
 
@@ -51,7 +52,7 @@ function Flashcard({ item, reps, sessionId, top, onNext, onLock }: QProps) {
   // 예문 속 문제 단어: 앞면에서는 읽기를 가리고(읽기도 떠올려야 함), 뒷면에서는 모두 보여 준다
   const word = flashcardWord(item);
   const target = frontSentence ? targetRanges(frontSentence, word) : [];
-  const sentenceTranslation = item.context ? item.context_translation : item.prompt.example_translation;
+  const sentenceTranslation = item.context === frontSentence ? item.context_translation : item.prompt.example_translation;
 
   // 어느 버튼이든 채점(review_logs)은 보낸다. '다시'를 세트 뒤에 붙이는 건 onNext를 받은 quiz.tsx
   const rate = async (r: 1 | 2 | 3) => {
@@ -63,7 +64,7 @@ function Flashcard({ item, reps, sessionId, top, onNext, onLock }: QProps) {
       // 응답을 못 받고 다른 버튼을 눌렀으면 서버에 남은 첫 평가를 따른다
       onNext({ item, answer: null, rating: result.rating as Outcome['rating'], result });
     } catch (e) {
-      setError(errorMessage(e, t.errors.saveFailed));
+      setError(errorMessage(e, t.errors.saveFailedRetry));
       setBusy(false);
       onLock(false);
     }
@@ -101,7 +102,7 @@ function Flashcard({ item, reps, sessionId, top, onNext, onLock }: QProps) {
           {!flipped ? (
             <>
               <T v="meta">{t.quiz.flashcard.round(reps + 1)}</T>
-              <BigWord size={36} maxScale={BIG_MAX_SCALE} inset={BIG_INSET} style={styles.center}>
+              <BigWord size={36} longSize={24} maxScale={BIG_MAX_SCALE} inset={BIG_INSET} style={styles.center}>
                 {front}
               </BigWord>
               {frontSentence &&
@@ -127,7 +128,7 @@ function Flashcard({ item, reps, sessionId, top, onNext, onLock }: QProps) {
                 {front}
               </BigWord>
               {reading && <T v="sub" style={styles.center}>{reading}</T>}
-              <BigWord size={36} maxScale={BIG_MAX_SCALE} inset={BIG_INSET} style={styles.center}>
+              <BigWord size={36} longSize={24} maxScale={BIG_MAX_SCALE} inset={BIG_INSET} style={styles.center}>
                 {item.meaning}
               </BigWord>
               {frontSentence &&
@@ -151,6 +152,15 @@ function Flashcard({ item, reps, sessionId, top, onNext, onLock }: QProps) {
       </Card>
     </Page>
   );
+}
+
+/**
+ * 문제가 뜰 때 키보드도 같이 올릴지. 글씨가 아주 크면 키보드 위에 문제와 입력 칸이 같이 안 들어가 문제가 위로 밀려 안 보인다.
+ *   그때는 문제부터 읽게 두고, 입력 칸을 누르면 올린다
+ */
+function useRoomForKeyboard(): boolean {
+  const { height, fontScale } = useWindowDimensions();
+  return height / fontScale >= 600;
 }
 
 // 6-3 빈칸 단답형 · 즉시 채점
@@ -178,8 +188,8 @@ function Cloze({ item, sessionId, top, onNext, onLock }: QProps) {
       setAnswer(r.graded_answer ?? value);
       setResult(r);
       // 화면 읽기: 정답·오답은 색과 아래쪽 상자로만 보여서 말로도 알린다
-      const spoken = r.is_correct || !r.correct_answer ? [] : [t.quiz.cloze.correctAnswer(answerWithReading(r.correct_answer, item))];
-      AccessibilityInfo.announceForAccessibilityWithOptions([r.is_correct ? t.quiz.correct : t.quiz.wrong, ...spoken].join('. '), { queue: true });
+      const solution = r.is_correct || !r.correct_answer ? [] : [t.quiz.cloze.correctAnswer(answerWithReading(r.correct_answer, item))];
+      AccessibilityInfo.announceForAccessibilityWithOptions([r.is_correct ? t.quiz.correct : t.quiz.wrong, ...solution].join('. '), { queue: true });
     } catch (e) {
       setError(errorMessage(e, t.quiz.gradeFailed));
       onLock(false);
@@ -192,6 +202,7 @@ function Cloze({ item, sessionId, top, onNext, onLock }: QProps) {
   const translation = clozeTranslation(item);
   const sentence = item.prompt.sentence ?? '';
   const furigana = useFurigana(item);
+  const roomForKeyboard = useRoomForKeyboard();
   return (
     <Page
       top={top}
@@ -254,24 +265,32 @@ function Cloze({ item, sessionId, top, onNext, onLock }: QProps) {
         {/* 어느 뜻을 묻는지 (D2) */}
         <T v="caption">{t.quiz.cloze.meaning(item.meaning)}</T>
       </View>
-      <Input
-        value={answer}
-        onChangeText={setAnswer}
-        editable={!result && !checking}
-        // '모르겠어요'로 낸 답은 결과 화면과 같은 말로
-        placeholder={result ? t.quiz.result.unknown : t.quiz.cloze.placeholder}
-        // 이름이 없으면 iOS가 안내 글을 이름으로 읽는다 — 맞힌 답을 '(모름), 답'으로 읽는다
-        accessibilityLabel={t.quiz.result.myAnswer}
-        autoCapitalize="none"
-        autoCorrect={false}
-        autoFocus
-        returnKeyType="done"
-        onSubmitEditing={() => answer.trim() && !result && submit(answer)}
-        style={{ fontSize: 15, fontWeight: '500', color: c.text }}
-        right={result ? <View style={{ paddingHorizontal: 12 }}>
+      {result ? (
+        // 입력 칸은 채점한 뒤에는 밀어 볼 수 없어서 긴 답이 잘린 채로 남는다. 정답과 견주게 다 보이는 상자로 바꾼다
+        <View
+          style={[styles.answer, { borderColor: c.line, backgroundColor: c.fill }]}
+          accessible
+          accessibilityLabel={spoken([t.quiz.result.myAnswer, answer.trim() || t.quiz.result.unknown])}
+        >
+          <T style={[styles.answerText, { color: answer.trim() ? c.text : c.hint }]}>{answer.trim() || t.quiz.result.unknown}</T>
           <Icon name={ok ? 'check' : 'close'} size={20} color={ok ? c.success : c.error} />
-        </View> : undefined}
-      />
+        </View>
+      ) : (
+        <Input
+          value={answer}
+          onChangeText={setAnswer}
+          editable={!checking}
+          placeholder={t.quiz.cloze.placeholder}
+          accessibilityLabel={t.quiz.result.myAnswer}
+          autoCapitalize="none"
+          autoCorrect={false}
+          autoFocus={roomForKeyboard}
+          maxLength={500} // 서버가 채점하는 길이
+          returnKeyType="done"
+          onSubmitEditing={() => answer.trim() && submit(answer)}
+          style={{ fontSize: 15, fontWeight: '500', color: c.text }}
+        />
+      )}
       <FuriganaToggle furigana={furigana} />
       {result && (
         <View
@@ -313,8 +332,8 @@ function RubySentence({
   return (
     <View style={[styles.ruby, center && { justifyContent: 'center' }]} accessible accessibilityLabel={label}>
       {units.map((u, i) => (
-        <View key={i} style={styles.rubyUnit}>
-          <View style={{ alignItems: 'center' }}>
+        <View key={i} style={[styles.rubyUnit, (u.tail ? u.tailMark : u.mark) && units[i + 1]?.mark && styles.rubyJoined]}>
+          <View style={[{ alignItems: 'center' }, u.mark && u.tailMark && styles.rubyJoined]}>
             <T v="tiny" style={styles.rubyReading}>{u.reading ?? ' '}</T>
             {/* 읽기가 글자보다 넓어도 형광이 옆 조각과 이어지게 칸을 채운다 */}
             <Text style={[style, u.mark && marked, styles.rubyText]}>{u.text}</Text>
@@ -344,10 +363,13 @@ function Compose({ item, sessionId, top, onNext, onLock }: QProps) {
   const [submitted, setSubmitted] = useState(false);
   const [result, setResult] = useState<GradeResult | null>(null);
   const [failed, setFailed] = useState(false);
+  /** 푸는 사이 지운 표현. 건너뛴 것으로 친다 */
+  const [removed, setRemoved] = useState(false);
   // 화면이 짧거나 글씨가 크면 키보드 위에 문제와 입력 칸이 같이 안 들어가 문제 첫 줄이 위로 밀린다.
   //   입력 칸은 쓰는 만큼 커지므로 한 줄 높이로 시작한다
   const { height, fontScale } = useWindowDimensions();
   const short = height / fontScale < 700;
+  const roomForKeyboard = useRoomForKeyboard();
   const started = useStartTime();
   const requestId = useRequestId();
   // 결과 화면에서 채점이 끝난 값을 읽도록 같은 객체를 넘긴다
@@ -383,8 +405,11 @@ function Compose({ item, sessionId, top, onNext, onLock }: QProps) {
           setResult(r);
           return r;
         })
-        .catch(() => {
-          setFailed(true);
+        .catch((e) => {
+          if (e instanceof UserError) {
+            o.resend = undefined;
+            setRemoved(true);
+          } else setFailed(true);
           return null;
         });
       return o.pending;
@@ -403,7 +428,7 @@ function Compose({ item, sessionId, top, onNext, onLock }: QProps) {
             {failed && (
               <Button title={t.common.resend} kind="secondary" style={{ flex: 1 }} onPress={() => outcome.current?.resend?.()} />
             )}
-            <Button title={t.common.next} style={{ flex: 1 }} settle onPress={() => outcome.current && onNext(outcome.current)} />
+            <Button title={t.common.next} style={{ flex: 1 }} settle onPress={() => outcome.current && onNext(removed ? undefined : outcome.current)} />
           </View>
         ) : (
           <Button title={t.quiz.compose.submit} disabled={!answer.trim()} onPress={submit} />
@@ -449,22 +474,22 @@ function Compose({ item, sessionId, top, onNext, onLock }: QProps) {
           autoCorrect={false}
           multiline
           containerStyle={short ? { minHeight: 48 } : undefined}
-          autoFocus
+          autoFocus={roomForKeyboard}
           maxLength={500} // 서버가 채점하는 길이
         />
       ) : (
         <>
           <Card tone="fill">
-            <T v="text">{answer}</T>
+            <T v="text">{answer.trim()}</T>
           </Card>
           <View style={styles.gradeRow}>
             {result ? (
               <T v="item" style={{ color: result.is_correct === null ? c.sub : result.is_correct ? c.success : c.error }}>
                 {result.is_correct === null ? t.quiz.compose.ungraded : result.is_correct ? t.quiz.correct : t.quiz.compose.notQuite}
               </T>
-            ) : failed ? (
+            ) : failed || removed ? (
               <T v="body" style={{ fontSize: 13, color: c.error }}>
-                {t.quiz.compose.gradeFailed}
+                {removed ? t.quiz.compose.removed : t.quiz.compose.gradeFailed}
               </T>
             ) : (
               <T v="body" style={{ fontSize: 13 }}>
@@ -473,7 +498,7 @@ function Compose({ item, sessionId, top, onNext, onLock }: QProps) {
             )}
           </View>
           {result?.feedback?.text ? <T v="sub">{result.feedback.text}</T> : null}
-          {!result && !failed && <T v="caption">{t.quiz.compose.canSkip}</T>}
+          {!result && !failed && !removed && <T v="caption">{t.quiz.compose.canSkip}</T>}
           {[
             { label: t.quiz.compose.corrected, text: corrected },
             { label: t.quiz.compose.modelAnswer, text: answerText },
@@ -510,6 +535,11 @@ const styles = StyleSheet.create({
   rubyReading: { fontSize: 10, lineHeight: 12 },
   rubyText: { alignSelf: 'stretch', textAlign: 'center' },
   rubyUnit: { flexDirection: 'row', alignItems: 'flex-end' },
+  // 이어진 형광 사이에 1픽셀 틈이 보이지 않게 겹친다
+  rubyJoined: { marginRight: -StyleSheet.hairlineWidth },
   sentence: { fontSize: 15, lineHeight: 21, textAlign: 'center' },
   verdict: { borderWidth: 1, borderRadius: 12, padding: 16, gap: 4 },
+  /** 채점한 답 — 입력 칸(ui.tsx의 Input)과 같은 크기·여백 */
+  answer: { minHeight: 48, borderWidth: 1, borderRadius: 12, paddingHorizontal: 16, paddingVertical: 12, flexDirection: 'row', alignItems: 'center', gap: 12 },
+  answerText: { flex: 1, fontSize: 15, fontWeight: '500' },
 });

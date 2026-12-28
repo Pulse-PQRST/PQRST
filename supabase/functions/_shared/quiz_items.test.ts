@@ -21,7 +21,7 @@ async function run(states: ReturnType<typeof row>[], sentences: string[]) {
   const chain = (data: unknown) => {
     // deno-lint-ignore no-explicit-any
     const c: any = { then: (ok: (v: unknown) => unknown) => Promise.resolve({ data, error: null }).then(ok) };
-    for (const k of ["select", "eq", "in", "update", "maybeSingle", "single"]) c[k] = () => c;
+    for (const k of ["select", "eq", "neq", "is", "in", "update", "maybeSingle", "single"]) c[k] = () => c;
     return c;
   };
   const admin = {
@@ -58,6 +58,58 @@ Deno.test("sentences: another request filled them while we waited → only what 
 
 Deno.test("sentences: the meaning changed while we waited → nothing for the old meaning", async () => {
   assertEquals((await run([row("포기하다", []), row("그만두다", [])], five)).compose, 0);
+});
+
+Deno.test("sentences: an expression deleted while we waited stays blank, one deleted before is not asked about", async () => {
+  const sense = {
+    ...row("지키다", []),
+    expressions: { id: "e1", text: "守る", base_form: null, lang: "ja", auto_tagged_at: "x" },
+    contexts: [{ sentence: "約束を守る。", saved_at: "2026-12-28" }],
+    quiz_items: [{ id: "f", type: "flashcard", status: "ready", prompt: { front: "守る", back: "지키다" } }],
+  };
+  const cards = [{ id: "f", status: "ready", prompt: sense.quiz_items[0].prompt as Record<string, unknown> }];
+  let deleted = false;
+  let asked = 0;
+  /** 걸러 읽고 고치는 것까지 흉내 낸 DB. 지우면 문제를 비운다 (senses_purge) */
+  const from = (table: string) => {
+    let patch: { prompt: Record<string, unknown> } | null = null;
+    let live = false;
+    let id = "";
+    let not = "";
+    // deno-lint-ignore no-explicit-any
+    const c: any = {
+      select: () => c,
+      in: () => c,
+      single: () => c,
+      maybeSingle: () => c,
+      insert: () => Promise.resolve({ error: null }),
+      update: (p: typeof patch) => (patch = p, c),
+      eq: (k: string, v: string) => (k === "id" && (id = v), c),
+      neq: (_: string, v: string) => (not = v, c),
+      is: () => (live = true, c),
+      then: (ok: (v: unknown) => unknown) => {
+        if (patch) { for (const q of cards) if (q.id === id && q.status !== not) q.prompt = patch.prompt; }
+        const data = table === "senses" ? (deleted && live ? [] : [sense]) : { level: "B1", native_lang: "ko" };
+        return Promise.resolve({ data, error: null }).then(ok);
+      },
+    };
+    return c;
+  };
+  const claude = (() => {
+    asked++;
+    deleted = true;
+    cards[0] = { id: "f", status: "retired", prompt: {} };
+    const saved = [{
+      key: "c0",
+      furigana: [{ text: "約束", reading: "やくそく" }, { text: "守る", reading: "まもる" }],
+    }];
+    return Promise.resolve({ json: { items: [], saved }, model: "m", stopReason: null, usage: null });
+  }) as unknown as CallClaude;
+  const admin = { from } as unknown as SupabaseClient;
+  await generateSentences(admin, "u", ["s1"], claude);
+  assertEquals(cards[0].prompt, {});
+  await generateSentences(admin, "u", ["s1"], claude);
+  assertEquals(asked, 1);
 });
 
 Deno.test("sentences: retired items do not count", async () => {

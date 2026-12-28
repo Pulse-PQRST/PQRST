@@ -5,6 +5,7 @@ import { router, useFocusEffect, useLocalSearchParams } from 'expo-router';
 import { useCallback, useState } from 'react';
 import { Pressable, StyleSheet, View } from 'react-native';
 
+import { spoken } from '@/lib/a11y';
 import { ask } from '@/lib/ask';
 import { useClose } from '@/lib/back';
 import { BigWord } from '@/components/BigWord';
@@ -13,6 +14,7 @@ import { TagPicker } from '@/components/Tags';
 import { AddRow, Button, Card, Chip, ErrorText, Loading, Page, T, TopBar, useColors } from '@/components/ui';
 import { t } from '@/i18n';
 import { type DetailContext, deleteExpression, type ExpressionDetail, fetchExpression, posLabel, savedCount, sourceLabel } from '@/lib/library';
+import { useLibraryChanges } from '@/lib/library-changes';
 import { dueLabel, shortDate } from '@/lib/dates';
 import { dots, keepKatakana, shownForm, shownReading } from '@/lib/text-match';
 import { errorMessage } from '@/lib/errors';
@@ -20,6 +22,8 @@ import { grammarExtras } from '@/lib/grammar';
 import { openScreen } from '@/lib/open-screen';
 import { setExpressionTags, tagLabel } from '@/lib/tags';
 import { useReconnected } from '@/lib/use-connection';
+import { useInOrder } from '@/lib/use-in-order';
+import { useNow } from '@/lib/use-now';
 
 export default function ExpressionScreen() {
   const { id } = useLocalSearchParams<{ id: string }>();
@@ -27,17 +31,29 @@ export default function ExpressionScreen() {
   const [error, setError] = useState<string | null>(null);
   const [deleting, setDeleting] = useState(false);
   const [tagging, setTagging] = useState(false);
+  const now = useNow(); // 켜 둔 채 날이 바뀌면 '내일'이 '오늘'로
 
-  const load = useCallback(
-    () =>
-      fetchExpression(id)
-        .then((x) => {
-          setData(x);
-          setError(null);
-        })
-        .catch((e) => setError(errorMessage(e))),
-    [id],
-  );
+  const { begin, dropPending } = useInOrder();
+  const load = useCallback(() => {
+    const late = begin();
+    return fetchExpression(id)
+      .then((x) => {
+        if (late()) return;
+        setData(x);
+        setError(null);
+      })
+      .catch((e) => {
+        if (!late()) setError(errorMessage(e));
+      });
+  }, [id, begin]);
+  // 편집이나 뜻 추가를 저장하면 새로 받을 때까지 비운다. 옛 뜻이 남으면 저장되지 않은 것처럼 보인다
+  useLibraryChanges((x) => {
+    if (!('edited' in x) || x.edited !== id) return;
+    dropPending();
+    setData(undefined);
+    setError(null);
+    load();
+  });
 
   useFocusEffect(
     useCallback(() => {
@@ -146,7 +162,7 @@ export default function ExpressionScreen() {
 
         <Card style={styles.stats}>
           <Stat value={t.expression.detail.savedTimes(savedCount(data))} label={t.expression.detail.savedLabel} />
-          <Stat value={dueLabel(dues[0] ?? null) ?? '—'} label={t.expression.detail.nextReview} />
+          <Stat value={dueLabel(dues[0] ?? null, new Date(now)) ?? '—'} label={t.expression.detail.nextReview} />
           <Stat value={shortDate(data.created_at)} label={t.expression.detail.savedDate} />
         </Card>
       </Page>
@@ -161,6 +177,7 @@ export default function ExpressionScreen() {
           );
           // 다시 받을 때까지 옛 태그가 보이면, 그사이 시트를 다시 열어 저장할 때 방금 고른 것이 빠진다. 순서는 있던 것 먼저
           const kept = data.tags.filter((x) => tags.some((y) => y.id === x.id));
+          dropPending();
           setData({ ...data, tags: [...kept, ...tags.filter((x) => !kept.some((y) => y.id === x.id))] });
           setTagging(false);
           load();
@@ -191,6 +208,7 @@ function SenseBlock({
   const [full, setFull] = useState(false);
   const [past, setPast] = useState(false);
   const [latest, ...older] = contexts;
+  const source = (x: DetailContext) => `${sourceLabel(x)} · ${shortDate(x.saved_at)}`;
 
   return (
     <View style={{ gap: 4 }}>
@@ -203,9 +221,11 @@ function SenseBlock({
           {(past ? contexts : [latest]).map((x, i) => (
             <Pressable
               key={x.id}
-              onPress={() => setFull((v) => !v)}
-              accessibilityRole="button"
-              accessibilityHint={full ? t.expression.detail.hideContext : t.expression.detail.showContext}
+              // 문장이 없으면 펼칠 것도 없다
+              onPress={x.sentence ? () => setFull((v) => !v) : undefined}
+              accessibilityRole={x.sentence ? 'button' : 'text'}
+              accessibilityLabel={spoken([x.sentence ?? t.common.noContext, full && x.translation, source(x)])}
+              accessibilityHint={!x.sentence ? undefined : full ? t.expression.detail.hideContext : t.expression.detail.showContext}
               style={{ gap: 2, paddingTop: i ? 8 : 0 }}
             >
               <View style={styles.sentenceRow}>
@@ -213,12 +233,10 @@ function SenseBlock({
                   {x.sentence ? <Marked sentence={x.sentence} expressions={[shownForm(x, expression, saved)]} /> : t.common.noContext}
                 </T>
                 {/* 문장이 길어 '…'로 줄어도 화살표는 남게 따로 둔다 */}
-                {!full && <T v="sub">›</T>}
+                {x.sentence && !full && <T v="sub">›</T>}
               </View>
               {full && x.translation && <T v="caption">{x.translation}</T>}
-              <T v="tiny">
-                {sourceLabel(x)} · {shortDate(x.saved_at)}
-              </T>
+              <T v="tiny">{source(x)}</T>
             </Pressable>
           ))}
           {older.length > 0 && (
@@ -241,7 +259,7 @@ function SenseBlock({
 function Stat({ value, label }: { value: string; label: string }) {
   const c = useColors();
   return (
-    <View style={{ flex: 1, alignItems: 'center', gap: 2 }}>
+    <View style={{ flex: 1, alignItems: 'center', gap: 2 }} accessible accessibilityLabel={spoken([label, value])}>
       {/* 큰 글씨에서 날짜가 두 줄로 잘리지 않게 */}
       <T style={[styles.statValue, { color: c.text }]} numberOfLines={1} adjustsFontSizeToFit maxFontSizeMultiplier={1.5}>
         {value}

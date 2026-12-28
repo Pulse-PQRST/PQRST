@@ -54,6 +54,7 @@ export const capture = {
   /** 자동 저장됨 (Picker 위쪽) */
   autoSaved: {
     title: '자동 저장된 표현',
+    removed: '저장한 표현을 지웠어요',
     /** 추천하지 않아 저장하지 않은 후보와 직접 입력 위 */
     more: '더 저장할 표현이 있나요?',
   },
@@ -61,13 +62,13 @@ export const capture = {
   /** 분석 실패·멈춤 (Outcomes.Failed) */
   failed: {
     stuck: '분석이 오래 걸리고 있어요',
-    hintImage: '다시 시도하거나, 인식 영역을 다시 지정하거나,\n저장할 표현을 직접 입력할 수 있어요',
+    hintImage: '다시 시도하거나, 인식 영역을 다시 지정하거나,\u2028저장할 표현을 직접 입력할 수 있어요',
     hint: '다시 시도하거나, 저장할 표현을 직접 입력할 수 있어요',
     /** 다시 시도해도 결과가 같을 때 (지원하지 않는 언어 등) */
-    hintImageNoRetry: '인식 영역을 다시 지정하거나,\n저장할 표현을 직접 입력할 수 있어요',
+    hintImageNoRetry: '인식 영역을 다시 지정하거나,\u2028저장할 표현을 직접 입력할 수 있어요',
     hintNoRetry: '저장할 표현이 있으면 직접 입력할 수 있어요',
     /** 직접 입력한 표현 빼기 — 화면 읽기 */
-    remove: '빼기',
+    remove: (expression: string) => `${expression} 빼기`,
     addManual: '+ 직접 입력',
   },
 
@@ -82,7 +83,7 @@ export const capture = {
     /** 입력한 표현의 오타를 고쳤을 때 defined 앞에 붙임 */
     corrected: '오타를 바로잡았어요.',
     notDefined: (hasSentence: boolean) =>
-      `뜻을 찾지 못했어요. 뜻을 적어 주세요${hasSentence ? ' (나온 문장도 같이 저장돼요)' : ''}`,
+      `뜻을 찾지 못했어요. 뜻을 적어 주세요.${hasSentence ? ' (나온 문장도 같이 저장돼요)' : ''}`,
     prompt: '후보에 없는 표현을 적어 주세요',
     /** 표현을 찾지 못해 후보가 없을 때 */
     promptNoCandidates: '저장할 표현을 적어 주세요',

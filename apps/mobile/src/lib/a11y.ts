@@ -28,6 +28,9 @@ export function a11yState({
   return { accessibilityState: { disabled }, accessibilityValue: words.length ? { text: words.join(', ') } : undefined };
 }
 
+/** 줄 하나를 통째로 읽는 이름. 빈 것은 뺀다 */
+export const spoken = (parts: (string | false | null | undefined)[]) => parts.filter(Boolean).join(', ');
+
 /** 체크하는 줄·상자 */
 export function a11yCheckbox(checked: boolean, disabled?: boolean): AccessibilityProps {
   return { accessibilityRole: IOS ? 'button' : 'checkbox', ...a11yState({ checked, disabled }) };

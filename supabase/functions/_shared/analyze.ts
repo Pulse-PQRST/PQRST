@@ -1,6 +1,6 @@
 // capture 1건 분석: 추출 1회(high) + 필요할 때만 뜻 매칭 보조 1회(low)
 //   1. 원문의 1~4단어(한자·가나는 글자) 묶음 ↔ 기존 norm_key(모든 학습 언어) → 이미 저장한 뜻 목록
-//   2. 추출(prompts/extract_v10.ts) → 언어 자동 인식 + 문맥·후보·뜻. 첫 AI 문제는 저장 뒤 백그라운드(quiz_items.ts)
+//   2. 추출(prompts/extract_v11.ts) → 언어 자동 인식 + 문맥·후보·뜻. 첫 AI 문제는 저장 뒤 백그라운드(quiz_items.ts)
 //      인식한 언어가 보낼 때 고른 학습 언어와 다르면 captures.lang을 바꾸고, 학습 언어에 없으면 추가(A1·자동 레벨)
 //   3. norm_key가 기존 표현과 겹치는데 1에서 못 찾았던 후보만 match_v1로 다시 매칭
 //   4. candidates 저장 → status
@@ -12,9 +12,9 @@ import type { SupabaseClient } from "@supabase/supabase-js";
 import { type CallClaude, type ContentBlock, type Effort, LlmError } from "./anthropic.ts";
 import { must } from "./db.ts";
 import { meteredClaude } from "./llm.ts";
-import * as extract from "./prompts/extract_v10.ts";
+import * as extract from "./prompts/extract_v11.ts";
 import * as match from "./prompts/match_v1.ts";
-import { ngrams, normalizeExpression } from "./text.ts";
+import { ngrams, normalizeExpression, sameMeaning } from "./text.ts";
 import { autoConfirm, liveSenses } from "./confirm.ts";
 import { askSameSense, type MatchItem } from "./sense_match.ts";
 import { ensureLearning } from "./learner.ts";
@@ -247,7 +247,7 @@ export async function storeCandidates(deps: StoreDeps, input: StoreInput): Promi
       });
     });
     if (items.length) {
-      // 뜻을 맞추지 못했다고 뽑은 표현까지 버리지 않는다. 글자가 같은 뜻은 저장할 때 다시 맞춘다
+      // 뜻을 맞추지 못했다고 뽑은 표현까지 버리지 않는다
       const m = await askSameSense(deps.claude, items, input.log);
       if (m) input.llmOutput.match = m.json;
       for (const [key, senseId] of m?.found ?? []) {
@@ -255,6 +255,16 @@ export async function storeCandidates(deps: StoreDeps, input: StoreInput): Promi
         const c = input.candidates[ci];
         if (c.senses.some((s) => s.matched_sense_id === senseId)) continue;
         c.senses[si].matched_sense_id = senseId;
+      }
+      // AI가 못 물어봤거나(한도) 놓쳤어도 글자가 같은 뜻은 저장할 때 합쳐진다(confirm). 여기서도 '이미 저장됨'으로 본다
+      for (const { key, meaning, saved } of items) {
+        const [ci, si] = key.split(":").map(Number);
+        const { senses } = input.candidates[ci];
+        if (senses[si].matched_sense_id) continue;
+        const same = saved.find((x) =>
+          sameMeaning(x.meaning, meaning) && !senses.some((s) => s.matched_sense_id === x.sense_id)
+        );
+        if (same) senses[si].matched_sense_id = same.sense_id;
       }
     }
   }

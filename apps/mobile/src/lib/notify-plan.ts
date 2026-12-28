@@ -16,6 +16,7 @@
 //   같은 날 여러 번 울리면 회차마다 다른 표현. iOS 로컬 알림 대기 64개 한도: 7일 × 5 + Streak 6 = 41개
 
 import { t } from '../i18n/index.ts';
+import { shorten } from './fit-text.ts';
 
 export interface PlanSettings {
   enabled: boolean;
@@ -225,7 +226,7 @@ export function planNotifications(input: PlanInput): PlannedNotification[] {
     if (i === 0 && input.studiedToday) times = input.dueCount >= BACKLOG_CARDS ? times.slice(0, 1) : [];
     for (const date of times) {
       const expr = expressions[n++ % expressions.length];
-      out.push({ kind: 'expression', date, title: t.notify.expressionTitle(expr), body: t.notify.expressionBody });
+      out.push({ kind: 'expression', date, title: t.notify.expressionTitle(shorten(expr)), body: t.notify.expressionBody });
     }
   }
   return out.sort((a, b) => a.date.getTime() - b.date.getTime());

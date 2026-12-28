@@ -9,6 +9,7 @@ import {
   acceptedWithReading,
   blankOut,
   definiteArticle,
+  looseKey,
   mostlyHangul,
   normalizeExpression,
   sameMeaning,
@@ -89,7 +90,10 @@ export interface CaptureInfo {
 }
 
 const MAX_ITEMS = 60;
-const MAX_TEXT = 200;
+/** 표현·뜻의 길이. 앱의 직접 입력 칸도 이만큼 받는다 */
+export const MAX_TEXT = 200;
+/** 읽는 법. 한자를 가나로 풀면 표현보다 길다 */
+export const MAX_READING = 400;
 /** 기본 태그 6개와 내 태그 30개 */
 const MAX_TAGS = 36;
 
@@ -133,7 +137,7 @@ function parseDetails(v: unknown): SenseDetails | null {
   const d = v as any;
   const opt = (x: unknown, max = 200) => (typeof x === "string" && x.trim() ? x.trim().slice(0, max) : null);
   return {
-    reading: opt(d.reading, 100),
+    reading: opt(d.reading, MAX_READING),
     cefr: LEVELS.includes(d.cefr) ? d.cefr : null,
     grammar: cleanGrammar(d.grammar),
     tip: opt(d.tip),
@@ -182,9 +186,12 @@ export function buildQuizItems(source: QuizItemSource): QuizItemDraft[] {
   }];
   // 잘린 문장(스크린샷)은 저장 문맥 문제를 만들지 않음
   if (!sentence || truncated) return items;
+  // 예문이 표현 그 자체면(뜻 추가) 빈칸도 작문도 되지 못한다
+  if (looseKey(sentence) === looseKey(displayForm)) return items;
   // 저장한 글자 그대로 먼저, 없으면 기본형 (gave up으로 저장한 표현에 give up 예문)
   const blank = blankOut(sentence, expression) ?? blankOut(sentence, displayForm);
-  if (blank) {
+  // 빈칸 말고 남는 글자가 없으면 내지 않는다 (Me quedé en blanco. → ___.)
+  if (blank && looseKey(blank.text)) {
     items.push({
       type: "cloze_saved",
       prompt: { sentence: blank.text, hint: meaning, ...(translation ? { translation } : {}) },
@@ -261,6 +268,10 @@ interface SavedContext {
 /** 표현과 같이 저장할 문장. 앱이 문장을 따로 보내지 않으면 후보의 문맥 그대로, 앱이 고친 문장이면 번역은 버린다 */
 function contextOf(sel: Selection, cand: CandidateRow | undefined, candidates: CandidateRow[]): SavedContext {
   const sentence = sel.context_sentence ?? cand?.context_sentence ?? null;
+  // 문장을 통째로 저장했으면 문맥이 없는 것으로 둔다. 문장 전체가 빈칸인 문제가 생기고 플래시카드에 같은 문장이 두 번 나온다
+  if (sentence && looseKey(sentence) === looseKey(formOf(sel))) {
+    return { sentence: null, translation: null, truncated: false };
+  }
   // 직접 입력은 같은 문장에서 나온 후보의 번역을 쓴다
   const from = (cand ? [cand] : sentence ? candidates : []).find((c) => c.context_sentence === sentence);
   return {

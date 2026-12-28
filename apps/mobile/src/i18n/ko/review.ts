@@ -7,7 +7,7 @@ export const review = {
   /** 언어 칩 '전체 3' */
   allChip: (n: number) => `전체 ${n}`,
   emptyTitle: '검토할 표현이 없어요',
-  emptyCaption: '문장이나 스크린샷을 공유하면\n여기에서 확인할 수 있어요.',
+  emptyCaption: '문장이나 스크린샷을 공유하면\u2028여기에서 확인할 수 있어요.',
   swipeHint: '왼쪽으로 밀어서 삭제',
   /** 밀었을 때 나오는 버튼의 화면 읽기 이름 */
   deleteLabel: (text: string) => `삭제, ${text}`,
@@ -18,6 +18,8 @@ export const review = {
     failed: '실패',
     pending: '고르기',
     saved: '저장됨',
+    /** 저장했던 표현을 저장 목록에서 모두 지움 */
+    removed: '지움',
     /** 자동 저장 — 고를 필요 없음 */
     savedCount: (n: number) => `저장됨 · ${n}개`,
   },

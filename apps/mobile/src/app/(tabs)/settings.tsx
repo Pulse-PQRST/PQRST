@@ -32,6 +32,7 @@ import { useSaveSetting } from '@/lib/prefs';
 import { learningRows, type NotificationSettings, type UserLanguage, useProfile } from '@/lib/profile';
 import { useSession } from '@/lib/session';
 import { dots } from '@/lib/text-match';
+import { useFreshProfile } from '@/lib/use-fresh-profile';
 
 type SheetKind = 'account' | 'apps' | 'langs' | 'level' | 'quiet' | 'appLang' | 'feedback' | 'tags' | 'consent' | null;
 
@@ -51,6 +52,7 @@ export default function Settings() {
   useTabToastInset();
   const session = useSession();
   const { profile, languages, update } = useProfile();
+  useFreshProfile();
   const saveSetting = useSaveSetting();
   const [sheet, showSheet] = useState<SheetKind>(null);
   /** 저장하지 못한 이유. 시트가 열려 있으면 그 안에, 아니면 토스트로 */

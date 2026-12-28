@@ -1,11 +1,11 @@
 // MCP 도구의 동작 (SDK·zod 없이 — 테스트는 이 파일만 부른다). 도구 등록·입력 스키마는 server.ts
 //   get_learner         학습자 정보 (모국어 = 뜻을 쓸 언어, 학습 언어·레벨)
 //   save_expressions    Claude가 정리한 표현을 저장 — 서버는 LLM으로 다시 분석하지 않는다.
-//                       extract_v10의 출력 모양으로 바꿔 같은 검사(cleanOutput)·저장(storeCandidates)을 탄다
+//                       extract_v11의 출력 모양으로 바꿔 같은 검사(cleanOutput)·저장(storeCandidates)을 탄다
 //                       → captures(source llm_import) 1행 + candidates → 검토 목록 (자동 저장 켬이면 바로 저장)
 //   get_today_review    복습할 카드 (review_due RPC, 언어 선택). 채점·FSRS 기록은 하지 않는다
 import { type AnalyzeDeps, type FinishPatch, storeCandidates, type StoreDeps } from "../_shared/analyze.ts";
-import { cleanOutput, SUPPORTED_LANGS } from "../_shared/prompts/extract_v10.ts";
+import { cleanOutput, SUPPORTED_LANGS } from "../_shared/prompts/extract_v11.ts";
 import * as match from "../_shared/prompts/match_v1.ts";
 import { straightQuotes } from "../_shared/text.ts";
 
@@ -95,7 +95,7 @@ export async function getLearner(deps: ToolDeps, userId: string) {
   };
 }
 
-/** SaveInput → extract_v10 SCHEMA 모양 (문맥은 표현마다 하나, 같은 문장은 합침) */
+/** SaveInput → extract_v11 SCHEMA 모양 (문맥은 표현마다 하나, 같은 문장은 합침) */
 export function toExtractShape(input: SaveInput) {
   const contexts: { id: string; text: string; translation: string | null; is_truncated: boolean }[] = [];
   const idOf = new Map<string, string>();
@@ -114,6 +114,9 @@ export function toExtractShape(input: SaveInput) {
           is_truncated: false,
         });
       }
+      // 같은 문장의 번역을 뒤의 표현에만 적기도 한다
+      const same = contexts.find((c) => c.id === contextId);
+      if (same && !same.translation?.trim()) same.translation = e.context?.translation ?? null;
     }
     return {
       context_id: contextId,
@@ -139,6 +142,17 @@ export function toExtractShape(input: SaveInput) {
   return { language: input.language, source_text: input.source_text ?? "", contexts, candidates };
 }
 
+/** 앞에서 max자까지. 이모지가 반으로 잘리면 DB가 받지 않는다 */
+const cut = (s: string, max: number) => s.slice(0, max).replace(/[\uD800-\uDBFF]$/, "");
+
+/** max자를 넘으면 낱말 끝에서 자르고 '…'를 붙인다. 띄어 쓰지 않는 글은 그 자리에서 자른다 */
+function shorten(s: string, max: number): string {
+  if (s.length <= max) return s;
+  const part = cut(s, Math.max(0, max - 1));
+  const whole = /\s/.test(s[part.length]) ? part : part.replace(/\s\S{0,30}$/, "");
+  return whole.trim() && `${whole.trimEnd()}…`;
+}
+
 /**
  * 검토 화면에 보일 원문. 앱은 그 아래에 문맥 문장의 번역을 보이고 원문 속 표현을 칠하므로,
  * 준 원문에 없는 문맥 문장은 뒤에 붙인다. 원문을 안 줬으면 문맥 문장들
@@ -146,11 +160,18 @@ export function toExtractShape(input: SaveInput) {
 export function reviewText(sourceText: string | null | undefined, sentences: string[]): string {
   const flat = (t: string) => straightQuotes(t).toLowerCase().replace(/\s+/g, " ");
   const given = sourceText?.trim() ?? "";
-  const missing = sentences.filter((x) => !flat(given).includes(flat(x)));
-  // 길면 준 원문을 줄이고 문맥 문장을 남긴다
-  const tail = missing.join("\n").slice(0, SOURCE_TEXT_MAX);
-  const head = given.slice(0, Math.max(0, SOURCE_TEXT_MAX - tail.length - 1)).trimEnd();
-  return [head, tail].filter(Boolean).join("\n");
+  let head = shorten(given, SOURCE_TEXT_MAX);
+  let tail = "";
+  let missing: string[] = [];
+  // 길면 준 원문을 줄이고 문맥 문장을 남긴다. 줄이면서 빠지는 문장도 뒤에 붙이므로, 더 빠지지 않을 때까지 다시 줄인다
+  while (true) {
+    const kept = flat(head);
+    const now = sentences.filter((x) => missing.includes(x) || !kept.includes(flat(x)));
+    if (now.length === missing.length) return [head, tail].filter(Boolean).join("\n");
+    missing = now;
+    tail = cut(missing.join("\n"), SOURCE_TEXT_MAX);
+    head = shorten(given, Math.max(0, SOURCE_TEXT_MAX - tail.length - 1));
+  }
 }
 
 export async function saveExpressions(deps: ToolDeps, userId: string, input: SaveInput) {
@@ -167,7 +188,7 @@ export async function saveExpressions(deps: ToolDeps, userId: string, input: Sav
   if (!out.candidates.length) throw new ToolError("no_expressions", "No usable expressions (each needs a meaning).");
 
   const sourceText = reviewText(input.source_text, raw.contexts.map((c) => c.text)) ||
-    out.candidates.map((c) => c.expression).join(", ").slice(0, SOURCE_TEXT_MAX);
+    cut(out.candidates.map((c) => c.expression).join(", "), SOURCE_TEXT_MAX);
 
   const captureId = deps.newId();
   await deps.insertCapture({

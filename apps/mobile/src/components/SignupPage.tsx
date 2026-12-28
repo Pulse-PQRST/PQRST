@@ -32,7 +32,7 @@ export function SignupPage({
   onConsents: (consents: ConsentKey[]) => void;
   saving: boolean;
   onSaving: (saving: boolean) => void;
-  onReady?: () => Promise<void>;
+  onReady?: () => Promise<string | null>;
   onLogin: (email: string) => void;
   onBack: () => void;
 }) {
@@ -45,8 +45,7 @@ export function SignupPage({
   const agreed = canStart(CONSENTS, consents);
   const save = async (userId: string) => {
     const err = await saveConsents(userId, consents);
-    if (!err) await onReady?.();
-    return err;
+    return err ?? (await onReady?.()) ?? null;
   };
   const { fields, notice, submit, busy, valid } = useEmailPassword({
     mode: 'signup',

@@ -32,7 +32,7 @@ insert into public.events (name) select 'x' from generate_series(1, 1000);
 select pg_temp.check('이벤트는 하루 1,000개까지', pg_temp.fails($$insert into public.events (name) values ('x')$$, 'daily_limit'));
 select pg_temp.check('긴 이벤트는 거절',
   pg_temp.fails($$insert into public.events (name, props) values ('x', jsonb_build_object('a', repeat('x', 2000)))$$, '%events_props_len%'));
-insert into public.feedback (body) select 'x' from generate_series(1, 30);
+insert into public.feedback (body) select 'x' || i from generate_series(1, 30) i;
 select pg_temp.check('의견은 하루 30개까지', pg_temp.fails($$insert into public.feedback (body) values ('x')$$, 'daily_limit'));
 insert into public.quiz_sessions (local_date, started_at) select current_date, '2020-01-01' from generate_series(1, 300);
 select pg_temp.check('학습은 하루 300번까지, 시작 시각을 속여도 셈',

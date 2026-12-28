@@ -5,6 +5,7 @@ import { router } from 'expo-router';
 import { useEffect, useRef } from 'react';
 import { AppState } from 'react-native';
 
+import { returnDetector } from './app-return';
 import { logEvent } from './events';
 
 type From = 'notification' | 'share' | 'direct';
@@ -85,15 +86,16 @@ export function AppOpenedTracker() {
       if (e.url.includes('from=share')) pending = 'share';
     });
     // 백그라운드에서 앞으로 올 때 — 알림·링크 이벤트가 먼저 오도록 잠깐 기다린다
-    let prev = AppState.currentState;
+    const returned = returnDetector();
     const onState = AppState.addEventListener('change', (s) => {
-      if (s === 'active' && prev !== 'active') {
+      // 앱을 보는 중에 누른 알림은 연 것이 아니다. 남겨 두면 다음에 그냥 연 것이 알림으로 기록된다
+      if (s === 'background') pending = null;
+      if (returned(s)) {
         setTimeout(() => {
           logEvent('app_opened', { from: pending ?? 'direct', cold: false });
           pending = null;
         }, 600);
       }
-      prev = s;
     });
 
     return () => {

@@ -1,7 +1,8 @@
-import { deepStrictEqual as assertEquals, rejects, throws } from "node:assert";
+import { deepStrictEqual as assertEquals, ok as assert, rejects, throws } from "node:assert";
 import { define, parseDefineRequest } from "./define.ts";
 import type { CallClaude, ClaudeRequest } from "./anthropic.ts";
 import { HttpError } from "./http.ts";
+import { buildSystem } from "./prompts/define_v7.ts";
 
 const ctx = { level: "B1", nativeLang: "ko", userId: "u1" };
 const NULLG = { gender: null, article: null, plural: null, verb_class: null, adj_class: null, measure_word: null };
@@ -76,6 +77,16 @@ Deno.test("define: zh keeps reading; empty meaning → 422 no_meaning", async ()
   );
 });
 
+Deno.test("define: a stray Chinese character is taken out of a Korean meaning", async () => {
+  const mk = (meaning: string): CallClaude => () =>
+    Promise.resolve({ json: { meaning, base_form: "mind" }, model: "m", stopReason: null, usage: null });
+  const of = async (meaning: string) =>
+    (await define({ expression: "didn't mind", sentence: null, lang: "en" }, ctx, mk(meaning))).meaning;
+  assertEquals(await of("开 신경 쓰다"), "신경 쓰다");
+  assertEquals(await of("신경 쓰다"), "신경 쓰다");
+  assertEquals(await of("한자(漢字)"), "한자(漢字)");
+});
+
 Deno.test("define: Korean or emoji is not an expression to learn → 422 without calling the model", async () => {
   const never: CallClaude = () => {
     throw new Error("must not call");
@@ -117,4 +128,34 @@ Deno.test("define: a misspelled expression comes back corrected, without a tip a
   // 맞게 적었으면 그대로
   const same = await ask("receive", null, { expression: "receive", base_form: null, tip: "t" });
   assertEquals([same.expression, same.base_form, same.details.tip], ["receive", null, "t"]);
+});
+
+Deno.test("define: a sentence as long as the app's input is not cut, nor is its reading", async () => {
+  const typed = "計".repeat(200);
+  const reading = "けい".repeat(200);
+  const claude: CallClaude = () =>
+    Promise.resolve({
+      json: {
+        expression: typed,
+        meaning: "뜻",
+        base_form: null,
+        reading,
+        cefr: "B1",
+        grammar: NULLG,
+        tip: null,
+        pos: null,
+      },
+      model: "m",
+      stopReason: null,
+      usage: null,
+    });
+  const r = await define(parseDefineRequest({ expression: typed, lang: "ja" }), ctx, claude);
+  assertEquals([r.expression, r.base_form, r.details.reading], [typed, null, reading]);
+});
+
+Deno.test("define: 뜻을 이미 적었으면(뜻 추가) 기본형이 아니라 적은 글자의 읽는 법을 묻는다", () => {
+  const input = { targetLang: "ja", nativeLang: "ko", level: "A2", expression: "忘れました", sentence: null };
+  assert(buildSystem({ ...input, meaning: null }).includes("忘れました → わすれる)."));
+  const known = buildSystem({ ...input, meaning: "잊었습니다" });
+  assert(known.includes("忘れました → わすれました).") && !known.includes("→ わすれる)."));
 });

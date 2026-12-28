@@ -14,7 +14,7 @@ import type { ConsentKey } from '@/lib/consent';
 import { logInstall } from '@/lib/install-log';
 
 /** onReady — 이미 만들어 둔 익명 계정으로 가입했을 때. 계정이 그대로라 프로필을 다시 읽어야 온보딩으로 넘어간다 */
-export function StartFlow({ onReady }: { onReady?: () => Promise<void> }) {
+export function StartFlow({ onReady }: { onReady?: () => Promise<string | null> }) {
   const [signup, setSignup] = useState(false);
   /** 로그인 시트에 미리 넣을 이메일. null이면 닫힘 */
   const [login, setLogin] = useState<string | null>(null);

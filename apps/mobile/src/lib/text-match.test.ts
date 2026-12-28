@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
 
-import { answerWithReading, dots, findExpression, formIn, joinTranslations, keepKatakana, keepTogether, searchHit, sentenceWith, shownForm, shownReading } from './text-match.ts';
+import { answerWithReading, bareExpression, dots, findExpression, flashcardSentence, formIn, joinTranslations, keepKatakana, keepTogether, oneSpace, sameText, searchRank, sentenceWith, shownForm, shownReading, softBreaks, typingRank } from './text-match.ts';
 
 test('sentenceWith: one sentence, the picked context first, a whole word before a part', () => {
   const raw = 'I ate at a great place. We eat late. Never give up. Give up now.';
@@ -89,7 +89,48 @@ test('answerWithReading: 활용한 정답은 한자 줄기가 같을 때만 읽�
   assert.equal(show('eau', 'eau', null), 'eau');
 });
 
-test('searchHit: accents, hyphens and spacing typed another way still find the expression', () => {
+test('searchRank: the same word first, then a word that starts with it, then the rest', () => {
+  assert.equal(searchRank('so', 'So'), 0);
+  assert.equal(searchRank('e-mail', 'email'), 0);
+  assert.equal(searchRank('solve', 'so'), 1);
+  assert.equal(searchRank('give someone a heads up', 'so'), 2);
+  assert.equal(searchRank('up', 'so'), null);
+});
+
+test('typingRank: every step of typing a word finds it', () => {
+  const steps: [string, string[]][] = [
+    ['먹다', ['ㅁ', '머', '먹', '먹ㄷ', '먹다']],
+    ['가구', ['ㄱ', '가', '각', '가구']],
+    ['샤워하다', ['샤', '샹', '샤우', '샤워', '샤웧', '샤워하', '샤워핟']],
+    ['닭고기', ['다', '달', '닭', '닭ㄱ', '닭고', '닭곡']],
+    ['저녁 식사', ['저녁ㅅ', '저녁 ㅅ', '저녁 식']],
+  ];
+  for (const [word, typed] of steps) for (const q of typed) assert.equal(typingRank(word, q), 1, `${word} ${q}`);
+  assert.equal(typingRank('맛있게 먹다', '먹ㄷ'), 2);
+  assert.equal(typingRank('たべる', 'たb'), 1);
+  // 일본어를 로마자로 칠 때 첫 자음
+  for (const [word, q] of [['たべる', 't'], ['つくえ', 'ts'], ['しゃわー', 'sh'], ['シャワー', 's'], ['きょう', 'ky'], ['じかん', 'j']]) assert.equal(typingRank(word, q), 1, `${word} ${q}`);
+  assert.equal(typingRank('たべる', 'k'), null);
+  assert.equal(typingRank('たべる', 'tv'), null);
+  assert.equal(typingRank('いたい', 't'), null);
+  // 병음 키보드에서는 ü를 v로 친다
+  for (const [word, q] of [['lǚyóu', 'lv'], ['lǚyóu', 'lv you'], ['nǚ ér', 'nver'], ['shōushìlǜ', 'shou shi lv']]) assert.equal(typingRank(word, q), 1, `${word} ${q}`);
+  assert.equal(typingRank('먹다', '먹ㄴ'), null);
+  assert.equal(typingRank('마시다', '먹'), null);
+  assert.equal(typingRank('が', 'か'), null);
+  assert.equal(typingRank('eat', ''), null);
+});
+
+test('searchRank: marks around the word do not matter', () => {
+  assert.equal(searchRank('qué tal', '¿Qué tal?'), 0);
+  assert.equal(searchRank('¡Vamos!', 'vamos'), 0);
+  assert.equal(searchRank('～てから', '〜てから'), 0);
+  assert.equal(searchRank('「てから」', 'てから'), 0);
+  assert.equal(searchRank('(말·일을) 방해하다, 끊다', '말 일을 방해하다'), 1);
+});
+
+test('searchRank: accents, hyphens and spacing typed another way still find the expression', () => {
+  const searchHit = (text: string | null, query: string) => searchRank(text, query) !== null;
   assert.equal(searchHit('faire demi-tour', 'demi tour'), true);
   assert.equal(searchHit('éclater', 'eclater'), true);
   assert.equal(searchHit('eclater', 'Éclater'), true);
@@ -97,12 +138,23 @@ test('searchHit: accents, hyphens and spacing typed another way still find the e
   assert.equal(searchHit('e-mail', 'email'), true);
   assert.equal(searchHit('nǐ hǎo', 'nihao'), true);
   assert.equal(searchHit('かいぎ', 'かいぎ'), true);
+  assert.equal(searchHit("can't even", 'cant even'), true);
+  assert.equal(searchHit("what's up", 'What’s up?'), true);
+  assert.equal(searchHit("l'eau", 'eau'), true);
+  assert.equal(searchHit('5 p.m.', '5 pm'), true);
+  assert.equal(searchHit('겨우, 간신히', '겨우 간신히'), true);
+  assert.equal(searchHit('cœur', 'coeur'), true);
+  assert.equal(searchHit('ギターをひく', 'ぎたーをひく'), true);
+  assert.equal(searchHit('ふせいアクセス', 'フセイ'), true);
+  assert.equal(searchHit('ラーメン', 'ﾗｰﾒﾝ'), true);
   // 낱말 사이에 걸친 글자로는 찾지 않는다. 탁점과 한글 받침은 다른 글자다
   assert.equal(searchHit('look into', 'kin'), false);
   assert.equal(searchHit('かいき', 'かいぎ'), false);
+  assert.equal(searchHit('カイキ', 'かいぎ'), false);
   assert.equal(searchHit('학교', '하교'), false);
   assert.equal(searchHit(null, 'a'), false);
   assert.equal(searchHit('a', '-'), false);
+  assert.equal(searchHit("can't", "'"), false);
 });
 
 test('dots: 빈 것은 뺀다', () => {
@@ -117,8 +169,63 @@ test('keepTogether: 점은 앞말에, 숫자와 영문은 뒤의 한글에 붙�
   assert.equal(keepTogether('come clean'), 'come clean');
 });
 
+test('softBreaks: 문장 중간의 줄바꿈은 큰 글씨에서 띄어쓰기로, 문장 끝의 줄바꿈은 그대로', () => {
+  const x = '개수에 맞춰\u2028나와요.\n끝';
+  assert.equal(softBreaks(x, false), '개수에 맞춰\n나와요.\n끝');
+  assert.equal(softBreaks(x, true), '개수에 맞춰 나와요.\n끝');
+});
+
 test('joinTranslations: a sentence without an end mark is followed by a new line', () => {
   assert.equal(joinTranslations(['나는 갔다.', '좋았다!', '끝']), '나는 갔다. 좋았다! 끝');
   assert.equal(joinTranslations(['드디어 취직했어요', '빨리 시작하고 싶어요']), '드디어 취직했어요\n빨리 시작하고 싶어요');
   assert.equal(joinTranslations([]), '');
+});
+
+test('oneSpace: 서버 save_tag처럼 앞뒤를 떼고 이어진 빈칸을 하나로', () => {
+  assert.equal(oneSpace('  여행  중국어 '), '여행 중국어');
+  assert.equal(oneSpace('   '), '');
+});
+
+test('bareExpression: a quoted word inside the expression keeps both quotes', () => {
+  for (const [typed, bare] of [
+    ['say "cheese"', 'say "cheese"'],
+    ['say “cheese”!', 'say “cheese”'],
+    ['「はい」と言う', '「はい」と言う'],
+    ['«oui» ou «non»', '«oui» ou «non»'],
+    ['“give up”.', 'give up'],
+    ['“give up.”', 'give up'],
+    ['“give up', 'give up'],
+    ['give up"', 'give up'],
+  ]) {
+    assert.equal(bareExpression(typed), bare);
+  }
+});
+
+test('bareExpression: marks around a typed expression go, marks that belong to it stay', () => {
+  for (const [typed, bare] of [
+    ['加油！', '加油'],
+    ['¿Qué tal?', 'Qué tal'],
+    ['ça va ?', 'ça va'],
+    ['give up. ', 'give up'],
+    ['“heads up.”', 'heads up'],
+    ['「お疲れ様」。', 'お疲れ様'],
+    ['etc.', 'etc.'],
+    ['7 a.m.', '7 a.m.'],
+    ['C++', 'C++'],
+    ["lookin'", "lookin'"],
+    ['～てから', '～てから'],
+    ['not only … but also', 'not only … but also'],
+    ['?!', '?!'],
+  ])
+    assert.equal(bareExpression(typed), bare);
+});
+
+test('플래시카드 예문: 저장한 문장이 표현 그 자체면 AI 예문을 쓴다', () => {
+  assert.ok(sameText('No way!', 'no way'));
+  assert.ok(!sameText('No way, really?', 'No way'));
+  const card = (context: string | null, example?: string) => flashcardSentence({ expression: 'No way', context, prompt: { example } });
+  assert.equal(card('No way!', 'You won? No way!'), 'You won? No way!');
+  assert.equal(card('No way!'), null);
+  assert.equal(card('No way, really?', 'You won? No way!'), 'No way, really?');
+  assert.equal(card(null, 'You won? No way!'), 'You won? No way!');
 });
