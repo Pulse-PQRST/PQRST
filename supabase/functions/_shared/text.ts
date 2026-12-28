@@ -224,8 +224,31 @@ const ES_STRESSED_A = /^(?:agua|águila|ala|alba|alma|ancla|área|arma|arpa|asma
 /** 모음 글자로 시작하지만 자음 소리라 a가 오는 영어 낱말 (a university, a useful, a one-way) */
 const EN_CONSONANT_SOUND = /^(?:eu|on(?:e|ce)(?!\p{L})|uni|u[^aeiou][aeiou])/u;
 
-/** 빈칸 바로 앞말이 정답과 어울리지 않는지 — "Le ___"+"hôtel"(l’hôtel), "la ___"+"agua"(el agua). 확실히 틀린 것만 */
+/** 전치사와 관사가 줄어 붙는지: de el → del, à le → au. 프랑스어는 뒤가 동사원형이면 대명사라서 그대로 쓴다 (envie de le voir) */
+const CONTRACTS: Record<string, RegExp> = {
+  es: /(?:^|[^\p{L}])(?:de|a) el(?!\p{L})/u,
+  fr: /(?:^|[^\p{L}])(?:de|à) les? (?!\p{L}*(?:er|ir|re)(?!\p{L}))/u,
+};
+/** 전치사로 끝난 정답 뒤에 올 수 없는 말. 목적어가 빠졌거나(j'y tiens beaucoup) 전치사가 겹친다(de del error) */
+const DANGLES: Record<string, RegExp> = {
+  es: /^(?:de|a|en|con) (?:del|al|hasta|pero|porque|aunque|y)(?!\p{L})|^(?:de|a|en|con)\s*(?:[.,;:!?]|$)/u,
+  fr: /^(?:de|à) (?:du|au|aux|mais|car|et|parce|beaucoup(?! d[e'])|pas)(?!\p{L})|^(?:de|à)\s*(?:[.,;:!?]|$)/u,
+};
+
+/** 정답이 빈칸 앞뒤의 말과 어울리지 않는지 — "Le ___"+"hôtel"(l’hôtel), "la ___"+"agua"(el agua), "avons besoin de"+"une"(d’une). 확실히 틀린 것만 */
 export function clashesAtBlank(lang: string, sentence: string, answer: string): boolean {
+  const [left, right] = straightQuotes(sentence.normalize("NFC")).toLowerCase().split("___");
+  const typed = straightQuotes(answer.normalize("NFC")).trim().toLowerCase();
+  const tail = (typed.match(/[\p{L}']+$/u)?.[0] ?? "") + (right ?? "");
+  if (DANGLES[lang]?.test(tail)) return true;
+  // 이음매를 걸친 것만 본다. 정답 안의 de le는 따지지 않는다
+  if (CONTRACTS[lang]?.test(tail) || CONTRACTS[lang]?.test(`${left.match(/\S*\s*$/)?.[0]}${typed} `)) return true;
+  if (
+    lang === "fr" && FR_ELIDES.test(` ${tail.split(" ")[0]} `) &&
+    elidesBefore((right ?? "").match(/^ (.*)/u)?.[1] ?? "")
+  ) {
+    return true;
+  }
   const before = straightQuotes(sentence.normalize("NFC").split("___")[0]).replace(/\s+$/, " ");
   const b = before.toLowerCase();
   const a = answer.normalize("NFC").trim().toLowerCase();

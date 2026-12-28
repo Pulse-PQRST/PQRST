@@ -11,7 +11,7 @@ import { blankFurigana, type FuriganaPart } from "./furigana.ts";
 import { acceptedWithReading, hasHan, straightQuotes } from "./text.ts";
 import { must } from "./db.ts";
 import * as nextP from "./prompts/next_item_v2.ts";
-import * as qi from "./prompts/quiz_items_v9.ts";
+import * as qi from "./prompts/quiz_items_v10.ts";
 import { loadLearner } from "./learner.ts";
 
 /** 뜻마다 갖고 있을 새 문장 수 */
