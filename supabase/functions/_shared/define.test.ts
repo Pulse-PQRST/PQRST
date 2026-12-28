@@ -2,7 +2,7 @@ import { deepStrictEqual as assertEquals, ok as assert, rejects, throws } from "
 import { define, parseDefineRequest } from "./define.ts";
 import type { CallClaude, ClaudeRequest } from "./anthropic.ts";
 import { HttpError } from "./http.ts";
-import { buildSystem } from "./prompts/define_v8.ts";
+import { buildSystem } from "./prompts/define_v9.ts";
 
 const ctx = { level: "B1", nativeLang: "ko", userId: "u1" };
 const NULLG = { gender: null, article: null, plural: null, verb_class: null, adj_class: null, measure_word: null };

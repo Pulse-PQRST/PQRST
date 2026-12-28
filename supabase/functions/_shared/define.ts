@@ -3,7 +3,7 @@ import { type CallClaude, WAITING_MS } from "./anthropic.ts";
 import { MAX_READING, MAX_TEXT, type SenseDetails } from "./confirm.ts";
 import { cleanGrammar, LEVELS, plainGloss } from "./prompts/common.ts";
 import { cleanTags } from "./prompts/common.ts";
-import * as p from "./prompts/define_v8.ts";
+import * as p from "./prompts/define_v9.ts";
 import { HttpError } from "./http.ts";
 import { bareNoun, hasHangul } from "./text.ts";
 

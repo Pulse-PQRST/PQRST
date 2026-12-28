@@ -1,7 +1,7 @@
 // 추출 출력 검사(extract_v14 cleanOutput): 개수 제한, 중복, 추천·쉬운 단어, ja·zh 읽기
 //   deno test --config capture/deno.json _shared/
 import { deepStrictEqual as assertEquals, ok as assert } from "node:assert";
-import { buildSystem as buildDefineSystem } from "./define_v8.ts";
+import { buildSystem as buildDefineSystem } from "./define_v9.ts";
 import {
   buildSystem,
   buildUserText,
@@ -315,4 +315,43 @@ Deno.test("cleanOutput: a day or month keeps its capital even when the model low
   assertEquals(form("turn off", null, "Please Turn Off your phone now."), ["turn off", null]);
   assertEquals(form("Turn Off", "turn off", "Please Turn Off your phone now.")[1], "turn off");
   assertEquals(form("get lost", null, "She said, Get lost and left the room."), ["get lost", null]);
+});
+
+Deno.test("an idiom gets back the it its base form lost; a phrasal verb does not; glosses of the other language are dropped", () => {
+  const run = (language: string, expression: string, base_form: string | null, kind: string, meanings: string[]) =>
+    cleanOutput(
+      {
+        language,
+        source_text: "",
+        contexts: [{ id: "c1", text: expression, translation: "t", is_truncated: false }],
+        candidates: [{
+          context_id: "c1",
+          expression,
+          base_form,
+          kind,
+          pos: "verb",
+          recommended: true,
+          is_easy: false,
+          senses: meanings.map((meaning, i) => ({
+            meaning,
+            reading: "x",
+            cefr: "B1",
+            grammar: {},
+            in_context: i === 0,
+          })),
+        }],
+      },
+      new Map(),
+      language,
+    ).candidates[0];
+  const base = (e: string, b: string, kind = "idiom") => run("en", e, b, kind, ["m"]).base_form;
+  assertEquals(base("got it off her chest", "get off one's chest"), "get it off one's chest");
+  assertEquals(base("knock it off", "knock off"), null, "the same as the expression");
+  assertEquals(base("switch it off", "switch off", "phrase"), "switch off");
+  assertEquals(base("nailed it", "nail it"), "nail it");
+  const glosses = (lang: string, e: string, m: string[]) => run(lang, e, null, "word", m).senses.map((s) => s.meaning);
+  assertEquals(glosses("zh", "手纸", ["화장지", "편지"]), ["화장지"]);
+  assertEquals(glosses("ja", "手紙", ["편지"]), ["편지"]);
+  assertEquals(glosses("zh", "手纸", ["편지"]), ["편지"], "the meaning in the sentence is never dropped");
+  assertEquals(glosses("zh", "老", ["늘", "늙은"]), ["늘", "늙은"]);
 });
