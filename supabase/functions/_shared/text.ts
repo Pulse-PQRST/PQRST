@@ -183,6 +183,10 @@ const HAN = /[\u3400-\u4dbf\u4e00-\u9fff\uf900-\ufaff々〆]/;
 /** 띄어 쓰는 언어의 글자나 숫자인지. 한자·가나는 낱말 경계를 따지지 않는다 */
 const isWordChar = (ch: string | undefined) => !!ch && WORD_CHAR.test(ch) && !CJK_CHAR.test(ch);
 
+/** 두 글자가 한 낱말로 이어지는지. 외국어에 바로 붙은 한글은 조사다 (deal breaker야, 이런 vibe가) */
+const sameWord = (a: string | undefined, b: string | undefined) =>
+  isWordChar(a) && isWordChar(b) && hasHangul(a!) === hasHangul(b!);
+
 /**
  * 문장에서 표현이 낱말로 나온 자리들 (l'eau의 eau). 다른 낱말 속 글자(started의 art, cats의 cat)는 세지 않는다.
  * 일본어 한자가 다른 한자에 붙은 자리(日本의 本)는 inKanji. 중국어는 늘 붙어 있어 따지지 않는다
@@ -193,9 +197,7 @@ function places(sentence: string, expression: string): { at: number; inKanji: bo
   const han = (i: number) => KANA.test(s) && HAN.test(s[i] ?? "");
   const out: { at: number; inKanji: boolean }[] = [];
   for (let i = e ? s.indexOf(e) : -1; i >= 0; i = s.indexOf(e, i + 1)) {
-    const cutsStart = isWordChar(s[i - 1]) && isWordChar(e[0]);
-    const cutsEnd = isWordChar(s[i + e.length]) && isWordChar(e[e.length - 1]);
-    if (cutsStart || cutsEnd) continue;
+    if (sameWord(s[i - 1], e[0]) || sameWord(e[e.length - 1], s[i + e.length])) continue;
     out.push({ at: i, inKanji: (han(i - 1) && han(i)) || (han(i + e.length) && han(i + e.length - 1)) });
   }
   return out;
@@ -206,7 +208,7 @@ export function badBlank(sentence: string, answer: string): boolean {
   const s = sentence.normalize("NFC");
   const a = answer.normalize("NFC").trim();
   const i = s.indexOf("___");
-  const cuts = (isWordChar(s[i - 1]) && isWordChar(a[0])) || (isWordChar(s[i + 3]) && isWordChar(a[a.length - 1]));
+  const cuts = sameWord(s[i - 1], a[0]) || sameWord(a[a.length - 1], s[i + 3]);
   return cuts || places(s.replace("___", "\n"), a).some((p) => !p.inKanji);
 }
 

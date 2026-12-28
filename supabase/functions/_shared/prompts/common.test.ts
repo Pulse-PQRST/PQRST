@@ -26,6 +26,7 @@ Deno.test("cleanGrammar: a Japanese verb class that the reading settles is corre
   const is = (reading: string | null, given: string, want: string) =>
     assertEquals(cleanGrammar({ verb_class: given }, reading).verb_class, want);
   is("のみすぎる", "godan", "ichidan");
+  is("くれる", "godan", "ichidan");
   is("はたらく", "ichidan", "godan");
   is("きまる", "ichidan", "godan");
   is("はしる", "godan", "godan"); // いる·える 앞은 그대로

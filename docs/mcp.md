@@ -59,8 +59,8 @@ MCP 도구가 새 RPC를 사용자 토큰으로 부르게 되면 `check_request`
 서버 `instructions`에 순서가 적혀 있다: `get_learner`를 먼저 부른다 → 사용자가 저장해 달라고 할 때만 `save_expressions`를 부른다.
 
 ### 저장 (`save_expressions`)
-- 품질 규칙은 도구 설명에 있다(`mcp/server.ts`의 `SAVE_RULES`). 추출 프롬프트(extract_v11)와 같은 기준이다.
-- 입력은 zod로 모양을 확인한다. 이어서 extract_v11 출력 모양으로 바꿔 `cleanOutput`(소문자화, `in_context` 1개, 읽기, 쉬운 단어 tip 제거, grammar 정리)을 거친다.
+- 품질 규칙은 도구 설명에 있다(`mcp/server.ts`의 `SAVE_RULES`). 추출 프롬프트(extract_v12)와 같은 기준이다.
+- 입력은 zod로 모양을 확인한다. 이어서 extract_v12 출력 모양으로 바꿔 `cleanOutput`(소문자화, `in_context` 1개, 읽기, 쉬운 단어 tip 제거, grammar 정리)을 거친다.
 - `captures` 1행을 만든다(`source = llm_import`, `source_app = Claude`, `raw_text` = 준 원문 + 거기에 없는 문맥 문장, 1000자까지. 넘으면 준 원문을 줄이고 끝에 `…`를 붙인다).
 - 이후는 analyze와 같은 `storeCandidates`를 탄다.
   - 기존 표현과 `norm_key`가 겹치면 match_v1(low)로 뜻을 매칭한다. LLM 호출은 이때만 한다.

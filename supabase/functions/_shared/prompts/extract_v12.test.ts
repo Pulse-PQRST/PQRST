@@ -1,8 +1,15 @@
-// 추출 출력 검사(extract_v11 cleanOutput): 개수 제한, 중복, 추천·쉬운 단어, ja·zh 읽기
+// 추출 출력 검사(extract_v12 cleanOutput): 개수 제한, 중복, 추천·쉬운 단어, ja·zh 읽기
 //   deno test --config capture/deno.json _shared/
 import { deepStrictEqual as assertEquals, ok as assert } from "node:assert";
 import { buildSystem as buildDefineSystem } from "./define_v7.ts";
-import { buildSystem, buildUserText, cleanOutput, MAX_CANDIDATES, SUPPORTED_LANGS } from "./extract_v11.ts";
+import {
+  buildSystem,
+  buildUserText,
+  cleanOutput,
+  isCapitalized,
+  MAX_CANDIDATES,
+  SUPPORTED_LANGS,
+} from "./extract_v12.ts";
 
 Deno.test("cleanOutput caps to MAX_CANDIDATES (20), dedupes by base form, never recommended+easy", () => {
   const many = Array.from({ length: 30 }, (_, i) => ({
@@ -273,4 +280,32 @@ Deno.test("v11: 팁은 해요체로 쓰라고 한다 (직접 입력도 같음)",
   for (const prompt of [extract, define]) {
     assert(prompt.includes("In Korean always 해요체") || prompt.includes("in Korean always 해요체"));
   }
+});
+
+Deno.test("isCapitalized: a capital in the middle of a sentence belongs to the word", () => {
+  assertEquals(isCapitalized("Friday", "See you on Friday!"), true);
+  assertEquals(isCapitalized("French class", "The French class starts soon."), true);
+  assertEquals(isCapitalized("Ostensibly", "Ostensibly, he agreed."), false);
+  assertEquals(isCapitalized("Coffee", "How to Make Coffee at Home"), false);
+  assertEquals(isCapitalized("Nobody", "He left. Nobody knew."), false);
+  assertEquals(isCapitalized("Coffee", "The Best Coffee Shop in Town"), false); // 제목
+  assertEquals(isCapitalized("friday", "see you on friday"), false);
+});
+
+Deno.test("cleanOutput: a day or month keeps its capital even when the model lowers it", () => {
+  const form = (expression: string, base_form: string | null, text: string) => {
+    const c = cleanOutput(
+      {
+        language: "en",
+        contexts: [{ id: "c1", text, translation: null, is_truncated: false }],
+        candidates: [{ context_id: "c1", expression, base_form, senses: [{ meaning: "뜻", in_context: true }] }],
+      },
+      new Map(),
+      "en",
+    ).candidates[0];
+    return [c.expression, c.base_form];
+  };
+  assertEquals(form("friday", null, "See you on Friday!"), ["Friday", null]);
+  assertEquals(form("Friday", "friday", "See you on Friday!"), ["Friday", null]);
+  assertEquals(form("Ostensibly", null, "Ostensibly, he agreed."), ["ostensibly", null]);
 });
