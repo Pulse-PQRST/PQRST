@@ -1,9 +1,9 @@
 import { Image } from 'expo-image';
 import * as ImagePicker from 'expo-image-picker';
 import { useRef, useState } from 'react';
-import { ActivityIndicator, Pressable, StyleSheet, View } from 'react-native';
+import { ActivityIndicator, Pressable, StyleSheet, View, type ViewInstance } from 'react-native';
 
-import { ErrorText, Icon, IconButton, Input, T, useColors } from '@/components/ui';
+import { ErrorText, Icon, IconButton, Input, T, useColors, useReveal } from '@/components/ui';
 import { t } from '@/i18n';
 import { appAuth } from '@/lib/app-auth';
 import { captureErrorMessage, sendCaptureImage, sendCaptureText } from '@/lib/capture-client';
@@ -17,6 +17,9 @@ export function QuickAdd({ onSent }: { onSent: () => void }) {
   const [image, setImage] = useState<string | null>(null); // 고른 사진 — 보내기 버튼으로 보냄
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState<string | null>(null);
+  const reveal = useReveal();
+  const box = useRef<ViewInstance>(null);
+  const height = useRef(0);
   const count = charCount(text);
   const over = count > TEXT_MAX_CHARS;
   // 같은 내용을 다시 보내면 같은 번호 → 앞서 보낸 것이 서버에 남았어도 1건만 생긴다. 내용마다 번호를 기억하고 성공하면 지운다
@@ -57,7 +60,16 @@ export function QuickAdd({ onSent }: { onSent: () => void }) {
   const canSend = image ? !busy : !!count && !over && !busy;
 
   return (
-    <View style={{ gap: 12 }}>
+    <View
+      ref={box}
+      style={{ gap: 12 }}
+      // 사진을 고르거나 보내지 못해 커지면 보내기 버튼·오류 글이 탭 막대 뒤로 숨을 수 있다 (작은 화면)
+      onLayout={(e) => {
+        const grew = e.nativeEvent.layout.height > height.current;
+        height.current = e.nativeEvent.layout.height;
+        if (grew && (image || error)) reveal(box.current);
+      }}
+    >
       <T v="item">{t.home.quickAdd.title}</T>
       {image && (
         <View style={styles.thumbRow}>
@@ -77,7 +89,7 @@ export function QuickAdd({ onSent }: { onSent: () => void }) {
               <Icon name="close" size={14} color={c.inverseText} />
             </Pressable>
           </View>
-          <T v="caption">{count ? t.home.quickAdd.imageFirstHint : t.home.quickAdd.imageHint}</T>
+          <T v="caption" style={{ flex: 1 }}>{count ? t.home.quickAdd.imageFirstHint : t.home.quickAdd.imageHint}</T>
         </View>
       )}
       <View style={styles.inputRow}>
