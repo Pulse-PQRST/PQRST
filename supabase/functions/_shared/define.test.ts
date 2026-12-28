@@ -1,7 +1,8 @@
-import { deepStrictEqual as assertEquals, rejects, throws } from "node:assert";
+import { deepStrictEqual as assertEquals, ok as assert, rejects, throws } from "node:assert";
 import { define, parseDefineRequest } from "./define.ts";
 import type { CallClaude, ClaudeRequest } from "./anthropic.ts";
 import { HttpError } from "./http.ts";
+import { buildSystem } from "./prompts/define_v7.ts";
 
 const ctx = { level: "B1", nativeLang: "ko", userId: "u1" };
 const NULLG = { gender: null, article: null, plural: null, verb_class: null, adj_class: null, measure_word: null };
@@ -150,4 +151,11 @@ Deno.test("define: a sentence as long as the app's input is not cut, nor is its 
     });
   const r = await define(parseDefineRequest({ expression: typed, lang: "ja" }), ctx, claude);
   assertEquals([r.expression, r.base_form, r.details.reading], [typed, null, reading]);
+});
+
+Deno.test("define: 뜻을 이미 적었으면(뜻 추가) 기본형이 아니라 적은 글자의 읽는 법을 묻는다", () => {
+  const input = { targetLang: "ja", nativeLang: "ko", level: "A2", expression: "忘れました", sentence: null };
+  assert(buildSystem({ ...input, meaning: null }).includes("忘れました → わすれる)."));
+  const known = buildSystem({ ...input, meaning: "잊었습니다" });
+  assert(known.includes("忘れました → わすれました).") && !known.includes("→ わすれる)."));
 });

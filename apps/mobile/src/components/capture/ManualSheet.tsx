@@ -57,7 +57,7 @@ export function ManualSheet({
   /** 이미 있는 후보면 그것을 고르고 닫는다 */
   const pickExisting = (q: string): boolean => {
     const lq = fold(q);
-    const hit = drafts.find((d) => fold(d.expression) === lq || fold(d.baseForm ?? '') === lq);
+    const hit = drafts.find((d) => fold(bareExpression(d.expression)) === lq || fold(bareExpression(d.baseForm ?? '')) === lq);
     if (!hit) return false;
     onPick(hit.key);
     reset();

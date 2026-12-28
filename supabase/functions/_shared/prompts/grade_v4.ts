@@ -23,8 +23,12 @@ export interface GradeInput {
   answer: string;
 }
 
-/** 문장을 통째로 저장한 것으로 볼 만큼 긴 표현. 관용구(have a lot on one's plate)는 보통 6낱말까지다 */
+/**
+ * 문장을 통째로 저장한 것으로 볼 만큼 긴 표현. 관용구(have a lot on one's plate)는 보통 6낱말까지다.
+ * 가타카나가 있고 히라가나가 없으면 긴 낱말이다 (コミュニケーション能力)
+ */
 export function isSentence(expression: string): boolean {
+  if (/\p{sc=Katakana}/u.test(expression) && !/\p{sc=Hiragana}/u.test(expression)) return false;
   return expression.trim().split(/\s+/).length >= 7 ||
     (expression.match(/[\p{sc=Han}\p{sc=Hiragana}\p{sc=Katakana}]/gu) ?? []).length >= 10;
 }
@@ -36,7 +40,7 @@ const wordFields = (i: GradeInput, lang: string) =>
 
 /** 문장을 통째로 저장한 표현. 새 문장에 그대로 넣을 수 없으니 핵심 문형을 썼는지 본다 */
 const sentenceFields = (lang: string) =>
-  `The target is a whole sentence the learner saved. Nobody can put it word for word into a new sentence, so look for a KEY PART of it: a grammar pattern or a phrase of two or more words, such as the one MODEL ANSWER takes from it. For the target "It is too cold to go outside", "This bag is too heavy to carry" is built on a KEY PART (too ... to ...). If the target is a proverb or a fixed idiom, the KEY PART is all of it.
+  `The target is a whole sentence the learner saved. Nobody can put it word for word into a new sentence, so look for a KEY PART of it: a grammar pattern or a phrase of two or more words, such as the one MODEL ANSWER takes from it. For the target "It is too cold to go outside", "This bag is too heavy to carry" is built on a KEY PART (too ... to ...). If the target is a proverb, a fixed idiom or a set phrase said as a whole (よろしくお願いします, お手数をおかけします), the KEY PART is all of it, in any inflection or politeness level.
 "found": the KEY PART as the learner used it, mistakes included (empty if there is none).
 "uses_expression": is the answer a ${lang} sentence built on a KEY PART? One is enough, and other people, things, verbs, times and situations are expected. False if it only shares the topic or single common words (a noun, "I", "go"), says it another way without a KEY PART, or is in another language.
 "right_meaning": is the KEY PART used correctly, with the sense it has in the target sentence? The rest of the answer is expected to say something different. Never mention in "problem" what was left out of the target sentence, and never ask for the whole sentence.`;

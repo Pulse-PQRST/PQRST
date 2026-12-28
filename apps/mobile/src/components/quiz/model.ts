@@ -22,7 +22,7 @@ export type QProps = {
   sessionId: string;
   /** 제목·진행 막대. Page 안에 넣어야 키보드가 가린 높이를 맞게 잰다 (밖에 두면 그 높이만큼 버튼이 가려짐) */
   top: ReactNode;
-  onNext: (o: Outcome) => void;
+  onNext: (o?: Outcome) => void;
   /** 채점을 보냈거나 답을 냈으면 true. 그동안 '건너뛰기'를 막는다 (채점이 실패하면 false) */
   onLock: (locked: boolean) => void;
 };

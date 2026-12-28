@@ -22,6 +22,7 @@ import { answerWithReading, flashcardSentence, keepKatakana, shownReading } from
 import { withArticle } from '@/lib/grammar';
 import { markedParts } from '@/lib/marks';
 import { clozeTranslation, composeTranslation, grade, type GradeResult } from '@/lib/quiz';
+import { UserError } from '@/lib/user-error';
 
 import { type Outcome, type QProps, since, isCompose, correctedAnswer, modelAnswer, useStartTime, useRequestId } from './model';
 
@@ -352,6 +353,8 @@ function Compose({ item, sessionId, top, onNext, onLock }: QProps) {
   const [submitted, setSubmitted] = useState(false);
   const [result, setResult] = useState<GradeResult | null>(null);
   const [failed, setFailed] = useState(false);
+  /** 푸는 사이 지운 표현. 건너뛴 것으로 친다 */
+  const [removed, setRemoved] = useState(false);
   // 화면이 짧거나 글씨가 크면 키보드 위에 문제와 입력 칸이 같이 안 들어가 문제 첫 줄이 위로 밀린다.
   //   입력 칸은 쓰는 만큼 커지므로 한 줄 높이로 시작한다
   const { height, fontScale } = useWindowDimensions();
@@ -391,8 +394,11 @@ function Compose({ item, sessionId, top, onNext, onLock }: QProps) {
           setResult(r);
           return r;
         })
-        .catch(() => {
-          setFailed(true);
+        .catch((e) => {
+          if (e instanceof UserError) {
+            o.resend = undefined;
+            setRemoved(true);
+          } else setFailed(true);
           return null;
         });
       return o.pending;
@@ -411,7 +417,7 @@ function Compose({ item, sessionId, top, onNext, onLock }: QProps) {
             {failed && (
               <Button title={t.common.resend} kind="secondary" style={{ flex: 1 }} onPress={() => outcome.current?.resend?.()} />
             )}
-            <Button title={t.common.next} style={{ flex: 1 }} settle onPress={() => outcome.current && onNext(outcome.current)} />
+            <Button title={t.common.next} style={{ flex: 1 }} settle onPress={() => outcome.current && onNext(removed ? undefined : outcome.current)} />
           </View>
         ) : (
           <Button title={t.quiz.compose.submit} disabled={!answer.trim()} onPress={submit} />
@@ -470,9 +476,9 @@ function Compose({ item, sessionId, top, onNext, onLock }: QProps) {
               <T v="item" style={{ color: result.is_correct === null ? c.sub : result.is_correct ? c.success : c.error }}>
                 {result.is_correct === null ? t.quiz.compose.ungraded : result.is_correct ? t.quiz.correct : t.quiz.compose.notQuite}
               </T>
-            ) : failed ? (
+            ) : failed || removed ? (
               <T v="body" style={{ fontSize: 13, color: c.error }}>
-                {t.quiz.compose.gradeFailed}
+                {removed ? t.quiz.compose.removed : t.quiz.compose.gradeFailed}
               </T>
             ) : (
               <T v="body" style={{ fontSize: 13 }}>
@@ -481,7 +487,7 @@ function Compose({ item, sessionId, top, onNext, onLock }: QProps) {
             )}
           </View>
           {result?.feedback?.text ? <T v="sub">{result.feedback.text}</T> : null}
-          {!result && !failed && <T v="caption">{t.quiz.compose.canSkip}</T>}
+          {!result && !failed && !removed && <T v="caption">{t.quiz.compose.canSkip}</T>}
           {[
             { label: t.quiz.compose.corrected, text: corrected },
             { label: t.quiz.compose.modelAnswer, text: answerText },

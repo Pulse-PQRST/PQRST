@@ -24,10 +24,14 @@ export interface DefineInput {
 export function buildSystem(i: DefineInput): string {
   const lang = LANG_NAMES[i.targetLang] ?? i.targetLang;
   const native = LANG_NAMES[i.nativeLang] ?? i.nativeLang;
+  // 뜻 추가·고치기에서는 카드 앞면이 이미 저장한 글자 그대로다. 기본형의 읽기를 주면 앞면과 어긋난다
+  const readingOf = i.meaning
+    ? `of EXPRESSION exactly as typed, not of the base form`
+    : `of the base form, or of EXPRESSION itself if "base_form" is null`;
   const reading = i.targetLang === "ja"
-    ? `"reading": always given, in hiragana: of the base form (忘れました → わすれる), or of EXPRESSION itself if "base_form" is null.`
+    ? `"reading": always given, in hiragana: ${readingOf} (忘れました → ${i.meaning ? "わすれました" : "わすれる"}).`
     : i.targetLang === "zh"
-    ? `"reading": Hanyu Pinyin with tone marks, syllables separated by spaces. Always given: of the base form, or of EXPRESSION itself if "base_form" is null.`
+    ? `"reading": Hanyu Pinyin with tone marks, syllables separated by spaces. Always given: ${readingOf}.`
     : `"reading": null.`;
   return `A ${native}-speaking learner of ${lang} (CEFR ${i.level}) wants to save the ${lang} expression below.
 ${

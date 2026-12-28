@@ -453,7 +453,16 @@ Deno.test("작문 채점: 문장을 통째로 저장한 표현은 핵심 문형�
   for (const x of ["have a lot on one's plate", "take it for granted", "お先に失礼します", "你吃饭了吗"]) {
     assert(!isSentence(x), x);
   }
-  for (const x of ["I haven't had time to finish my homework", "我昨天没有时间去超市买东西"]) assert(isSentence(x), x);
+  for (const x of ["コミュニケーション能力", "インターネットバンキング"]) assert(!isSentence(x), x);
+  for (
+    const x of [
+      "I haven't had time to finish my homework",
+      "我昨天没有时间去超市买东西",
+      "レストランを予約しておきました",
+    ]
+  ) {
+    assert(isSentence(x), x);
+  }
   const q: GradeInput = {
     kind: "compose",
     targetLang: "en",
