@@ -12,6 +12,12 @@ export const fold = (x: string) => x.replace(/[’‘]/g, "'").replace(/\s/g, ' 
  */
 export const keepTogether = (x: string) => x.replaceAll(' · ', '\u00a0· ').replace(/([A-Za-z0-9”’)])(?=[가-힣])/g, '$1\u2060');
 
+/**
+ * 문구에서 문장 중간에 넣은 줄바꿈(\u2028). 보통 글씨에서는 줄을 바꾸고, 큰 글씨에서는 띄어쓰기로 바꾼다
+ *   (줄이 이미 바뀐 뒤에 또 바뀌어 '맞춰' 같은 한 낱말만 한 줄에 남는다). 문장이 끝난 자리는 \n이라 그대로 둔다
+ */
+export const softBreaks = (x: string, large: boolean) => x.replaceAll('\u2028', large ? ' ' : '\n');
+
 /** 문장 번역 잇기. 마침표 없이 끝난 문장(SNS 글) 뒤는 줄을 바꾼다. 띄어쓰기만 하면 어디서 끊기는지 안 보인다 */
 export const joinTranslations = (list: string[]) =>
   list.reduce((acc, x, i) => (i === 0 ? x : acc + (/[가-힣A-Za-z0-9]$/.test(acc) ? '\n' : ' ') + x), '');

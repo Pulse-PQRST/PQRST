@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
 
-import { answerWithReading, bareExpression, dots, findExpression, flashcardSentence, formIn, joinTranslations, keepKatakana, keepTogether, oneSpace, sameText, searchRank, sentenceWith, shownForm, shownReading, typingRank } from './text-match.ts';
+import { answerWithReading, bareExpression, dots, findExpression, flashcardSentence, formIn, joinTranslations, keepKatakana, keepTogether, oneSpace, sameText, searchRank, sentenceWith, shownForm, shownReading, softBreaks, typingRank } from './text-match.ts';
 
 test('sentenceWith: one sentence, the picked context first, a whole word before a part', () => {
   const raw = 'I ate at a great place. We eat late. Never give up. Give up now.';
@@ -167,6 +167,12 @@ test('keepTogether: 점은 앞말에, 숫자와 영문은 뒤의 한글에 붙�
   assert.equal(keepTogether('AI가 만든 3 문제'), 'AI\u2060가 만든 3 문제');
   assert.equal(keepTogether('“로그인”으로'), '“로그인”\u2060으로');
   assert.equal(keepTogether('come clean'), 'come clean');
+});
+
+test('softBreaks: 문장 중간의 줄바꿈은 큰 글씨에서 띄어쓰기로, 문장 끝의 줄바꿈은 그대로', () => {
+  const x = '개수에 맞춰\u2028나와요.\n끝';
+  assert.equal(softBreaks(x, false), '개수에 맞춰\n나와요.\n끝');
+  assert.equal(softBreaks(x, true), '개수에 맞춰 나와요.\n끝');
 });
 
 test('joinTranslations: a sentence without an end mark is followed by a new line', () => {

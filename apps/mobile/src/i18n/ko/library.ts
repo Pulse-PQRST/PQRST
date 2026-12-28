@@ -9,7 +9,7 @@ export const library = {
   noMatchInTag: (tag: string) => `'${tag}' 태그에는 없어요`,
   foundOutsideTag: (n: number) => `다른 표현에서 ${n}개를 찾았어요.\n고른 태그를 다시 누르면 볼 수 있어요.`,
   emptyTitle: '저장한 표현이 없어요',
-  emptyCaption: '다른 앱에서 공유하거나 기본 덱을 추가하면\n여기에 모여요.',
+  emptyCaption: '다른 앱에서 공유하거나 기본 덱을 추가하면\u2028여기에 모여요.',
 
   sorts: {
     /** 단어 먼저, 그다음 숙어·구 */

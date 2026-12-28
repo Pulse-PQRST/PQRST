@@ -11,7 +11,7 @@ export const notify = {
   restStartBody: '추가 학습으로 연속학습을 시작해 보세요',
 
   /** 연속학습 지키기 — 21:00 · 22:30 · 23:30 */
-  streak1Title: '아직 오늘 학습을 완료하지 않았어요.',
+  streak1Title: '아직 오늘 학습을 완료하지 않았어요',
   streak1Body: (n: number) => `연속 ${n}일째 — 오늘도 이어가요`,
   streak2Title: (n: number) => `${n}일 연속학습이 곧 끊겨요`,
   streak2Body: '자정 전에 오늘 목표를 완료해 주세요',

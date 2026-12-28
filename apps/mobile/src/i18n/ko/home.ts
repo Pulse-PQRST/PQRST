@@ -18,7 +18,7 @@ export const home = {
     title: '오늘의 학습',
     breakdown: (review: number, fresh: number) => `복습\u00a0${review} · 새\u00a0카드\u00a0${fresh}`,
     /** 저장한 표현이 하나도 없는 처음 쓰는 사람 */
-    firstTitle: '표현을 저장하면\n학습을 시작할 수 있어요',
+    firstTitle: '표현을 저장하면\u2028학습을 시작할 수 있어요',
     howToSave: '저장하는 법 보기',
     doneTitle: '오늘 학습 완료!',
     restTitle: '오늘 복습은 없어요',
