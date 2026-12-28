@@ -52,6 +52,8 @@
 | `20261228100000_deck_content_fr.sql` | 프랑스어 덱 480개를 다시 검토해 번역의 굵은 표시, 빠지거나 틀린 정답을 고침. 이미 내 표현으로 복사된 것은 그대로 둔다 |
 | `20261228100001_deck_es_enseguida.sql` | 스페인어 덱 `enseguida`의 맞지 않는 정답 하나를 뺌 |
 | `20261228100002_deck_content_en.sql` · `…03_…_ja.sql` · `…04_…_zh.sql` | 영어·일본어·중국어 덱도 같은 방법으로 다시 검토해 고침. 뜻이 늘어난 것은 넷(`生气` 등)이고 앞의 뜻은 그대로라 이미 추가한 사람에게 다시 들어가지 않는다 |
+| `20261228110000_deck_content_es.sql` | 스페인어 덱을 점수로 검토해 난이도 이동 등 51개, 새 표현 20개, 제외 2개, 뜻풀이·예문·정답을 고침. 498개(B2만 30개를 넘음). 이미 내 표현으로 복사된 것은 그대로 둔다 |
+| `20261228113000_quality_consent.sql` | 품질 개선용 열람 동의(선택) 시각 `profiles.quality_consent_at`. 이미 동의한 계정(팀원뿐)의 다른 동의는 그대로 둠 |
 | `20261228120000_review_after_delete.sql` | 채점하는 사이 표현을 지우거나 뜻을 고친 경우(`apply_review`). 지운 표현의 답·피드백은 다시 남기지 않고, 빼 둔 AI 작문은 `retired`로 둔다 |
 
 테스트는 `supabase/tests/db/`에 있다.
@@ -94,6 +96,7 @@
 | hide_easy | bool | 쉬운 단어 가리기. 기본 true |
 | privacy_consent_at | timestamptz | 개인정보 수집·이용에 동의하고 만 14세 이상이라고 확인한 시각. null이면 앱이 동의 화면을 먼저 보이고 공유 저장을 막는다. 모으는 정보나 목적이 바뀌면 null로 되돌려 다시 받는다. |
 | ai_consent_at | timestamptz | 외부 AI로 보내는 것에 동의한 시각. null이면 앱은 위와 같이 하고, 서버도 AI를 부르지 않는다(`llm_reserve`). 보내는 정보나 받는 곳이 바뀌면 null로 되돌려 다시 받는다. |
+| quality_consent_at | timestamptz | 팀이 글과 사진을 보고 품질을 높이는 데 동의한 시각(선택). null이면 동의하지 않은 것이고 앱은 똑같이 동작한다. 설정에서 끄면 null이 된다. null인 사람의 글과 사진은 오류와 문의를 확인할 때만 본다. |
 | review_reminder | bool | 검토할 표현이 남았는데 '학습 시작'을 누르면 먼저 안내한다. 기본 true |
 | notification_settings | jsonb | 아래 참고 |
 | timezone | text | 앱을 열 때 기기 값으로 갱신 |
@@ -216,7 +219,7 @@
 - 틀리면 `stability`가 떨어져서 저장한 문장으로 돌아간다.
 - 저장한 문장이 없는 뜻은 처음에 새 문장 중 첫 번째만 쓴다.
 
-**deck_cards**: 기본 덱 내용. 언어 5개 × 레벨 A1~B2 × 덱 4개, 30개씩
+**deck_cards**: 기본 덱 내용. 언어 5개 × 레벨 A1~B2 × 덱 4개, 30개 이상씩. 30개를 넘는 것(지금은 스페인어 B2)은 뒤에 두고, 한 번에 30개까지만 추가되므로 다시 추가할 때 나온다
 - `topic`: `daily`, `travel`, `work`, `media`. `general`(주제 없는 덱)과 `exam`은 2026-12-26에 지웠다.
 - `tags`: 표현에 붙일 기본 태그의 key. 주제와 상관없이 표현마다 정하고, 애매하면 비운다. 한 언어의 주제 덱끼리는 표현이 겹치지 않는다.
 
@@ -428,6 +431,7 @@ RPC는 `user_id`를 인자로 받지 않고 부모 행에서 꺼내 쓴다. 앱�
 | Auth | 사용자 목록(이메일, `app_metadata`) | 사용자 |
 | Storage | `captures` 버킷 (signed URL 5분) | 로그 상세 이미지 |
 
+- `captures`, `candidates`, `contexts`의 글과 `captures` 버킷의 사진은 오류나 문의를 확인할 때만 연다. 품질을 보려고 읽는 것은 `profiles.quality_consent_at`이 있는 사람 것만 한다. 관리자 웹에는 아직 가리는 기능이 없어 팀 규칙으로 지킨다.
 - `admin` view를 SQL이 아니라 API로 읽으려면 `admin` 스키마가 클라우드 대시보드 Exposed schemas에 들어 있어야 한다. 로컬은 `supabase/config` 설정으로 된다.
 
 ---

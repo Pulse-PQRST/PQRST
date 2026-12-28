@@ -7,7 +7,7 @@ begin;
 grant execute on all functions in schema pg_temp to authenticated, anon, service_role;
 
 -- ---------------- 내용 ----------------
-select pg_temp.check('every language has 4 levels × 30', (select count(*) >= 16 and count(*) % 4 = 0 and min(n) = 30 and max(n) = 30
+select pg_temp.check('every language has 4 levels × 30 or more', (select count(*) >= 16 and count(*) % 4 = 0 and min(n) >= 30
   from (select count(*) as n from public.deck_cards where topic = 'travel' group by lang, level) x));
 select pg_temp.check('every deck mixes words and idioms/phrases', (select bool_and(w >= 10 and p >= 5) from (
   select count(*) filter (where kind = 'word') as w, count(*) filter (where kind <> 'word') as p from public.deck_cards where topic = 'travel' group by lang, level) x));
