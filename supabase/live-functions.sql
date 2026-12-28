@@ -1601,6 +1601,21 @@ begin
 end;
 $function$;
 
+CREATE OR REPLACE FUNCTION public.skip_repeated_feedback()
+ RETURNS trigger
+ LANGUAGE plpgsql
+ SECURITY DEFINER
+ SET search_path TO ''
+AS $function$
+begin
+  if exists (select 1 from public.feedback f
+              where f.user_id = new.user_id and f.body = new.body and f.created_at > now() - interval '1 hour') then
+    return null;
+  end if;
+  return new;
+end;
+$function$;
+
 CREATE OR REPLACE FUNCTION public.study_cards(p_user uuid, p_date date, p_lang text)
  RETURNS TABLE(card_id uuid, sense_id uuid, lang text, state smallint, due timestamp with time zone, due_today boolean, postponed boolean, finished boolean, last_wrong boolean, has_item boolean)
  LANGUAGE sql

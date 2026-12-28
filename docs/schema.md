@@ -55,6 +55,7 @@
 | `20261228110000_deck_content_es.sql` | 스페인어 덱을 점수로 검토해 난이도 이동 등 51개, 새 표현 20개, 제외 2개, 뜻풀이·예문·정답을 고침. 498개(B2만 30개를 넘음). 이미 내 표현으로 복사된 것은 그대로 둔다 |
 | `20261228113000_quality_consent.sql` | 품질 개선용 열람 동의(선택) 시각 `profiles.quality_consent_at`. 이미 동의한 계정(팀원뿐)의 다른 동의는 그대로 둠 |
 | `20261228120000_review_after_delete.sql` | 채점하는 사이 표현을 지우거나 뜻을 고친 경우(`apply_review`). 지운 표현의 답·피드백은 다시 남기지 않고, 빼 둔 AI 작문은 `retired`로 둔다 |
+| `20261228130000_feedback_once.sql` | 같은 사람이 한 시간 안에 다시 보낸 같은 의견은 하나만 남김 (답을 받지 못해 다시 누른 것) |
 
 테스트는 `supabase/tests/db/`에 있다.
 
@@ -257,7 +258,7 @@
 
 **install_events**: `id(bigint), install_id, user_id, name, props jsonb, client_ts, created_at`. 계정이 생기기 전(온보딩) 로그다. `install_id`는 앱이 설치마다 만든 임의의 값이고, 계정이 생기면 `user_id`가 채워진다. service_role만 읽고, 쓰기는 `log_install_events` RPC로만 한다. 설치마다 300행, 하루에 전체 20,000행까지다.
 
-**feedback**: `id(bigint), user_id, body, platform, app_version, created_at`. 설정의 '의견 보내기'다. 1000자까지, 하루에 한 사람 30개까지. 앱은 쓰기만 하고 읽지 못한다. 관리자 웹 `/feedback`에서 본다. 계정을 지우면 같이 지워진다.
+**feedback**: `id(bigint), user_id, body, platform, app_version, created_at`. 설정의 '의견 보내기'다. 1000자까지, 하루에 한 사람 30개까지. 한 시간 안에 같은 글을 다시 보내면 하나만 남는다. 앱은 쓰기만 하고 읽지 못한다. 관리자 웹 `/feedback`에서 본다. 계정을 지우면 같이 지워진다.
 
 **항목 삭제**: 앱이 `dismissed_at`이나 `deleted_at`을 찍으면 DB 트리거가 내용을 바로 지운다. 되돌릴 수 없다.
 - 행, 점수, 날짜는 남긴다. 복습 기록까지 지우면 연속학습, 오늘 푼 문제 수, 자동 난이도, 하루 저장 한도, 지표가 틀어진다.
