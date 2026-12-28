@@ -2,7 +2,7 @@
 //   · 학습 기록(n번 저장함 · 다음 복습 · 저장일) · 아래 '삭제'
 //   문맥은 잘라서 한 줄, 누르면 전체 · '+k 이전 ›'을 누르면 지난 문맥까지
 import { router, useFocusEffect, useLocalSearchParams } from 'expo-router';
-import { useCallback, useState } from 'react';
+import { useCallback, useRef, useState } from 'react';
 import { Pressable, StyleSheet, View } from 'react-native';
 
 import { spoken } from '@/lib/a11y';
@@ -14,6 +14,7 @@ import { TagPicker } from '@/components/Tags';
 import { AddRow, Button, Card, Chip, ErrorText, Loading, Page, T, TopBar, useColors } from '@/components/ui';
 import { t } from '@/i18n';
 import { type DetailContext, deleteExpression, type ExpressionDetail, fetchExpression, posLabel, savedCount, sourceLabel } from '@/lib/library';
+import { useLibraryChanges } from '@/lib/library-changes';
 import { dueLabel, shortDate } from '@/lib/dates';
 import { dots, keepKatakana, shownForm, shownReading } from '@/lib/text-match';
 import { errorMessage } from '@/lib/errors';
@@ -31,16 +32,34 @@ export default function ExpressionScreen() {
   const [tagging, setTagging] = useState(false);
   const now = useNow(); // 켜 둔 채 날이 바뀌면 '내일'이 '오늘'로
 
-  const load = useCallback(
-    () =>
-      fetchExpression(id)
-        .then((x) => {
-          setData(x);
-          setError(null);
-        })
-        .catch((e) => setError(errorMessage(e))),
-    [id],
-  );
+  // 먼저 부른 응답이 늦게 와서 고치기 전 내용으로 되돌리지 않게, 이미 받은 것보다 앞서 부른 것은 버린다
+  const asked = useRef(0);
+  const got = useRef(0);
+  const load = useCallback(() => {
+    const n = ++asked.current;
+    const late = () => {
+      if (n <= got.current) return true;
+      got.current = n;
+      return false;
+    };
+    return fetchExpression(id)
+      .then((x) => {
+        if (late()) return;
+        setData(x);
+        setError(null);
+      })
+      .catch((e) => {
+        if (!late()) setError(errorMessage(e));
+      });
+  }, [id]);
+  // 편집이나 뜻 추가를 저장하면 새로 받을 때까지 비운다. 옛 뜻이 남으면 저장되지 않은 것처럼 보인다
+  useLibraryChanges((x) => {
+    if (!('edited' in x) || x.edited !== id) return;
+    got.current = asked.current;
+    setData(undefined);
+    setError(null);
+    load();
+  });
 
   useFocusEffect(
     useCallback(() => {
@@ -164,6 +183,7 @@ export default function ExpressionScreen() {
           );
           // 다시 받을 때까지 옛 태그가 보이면, 그사이 시트를 다시 열어 저장할 때 방금 고른 것이 빠진다. 순서는 있던 것 먼저
           const kept = data.tags.filter((x) => tags.some((y) => y.id === x.id));
+          got.current = asked.current;
           setData({ ...data, tags: [...kept, ...tags.filter((x) => !kept.some((y) => y.id === x.id))] });
           setTagging(false);
           load();

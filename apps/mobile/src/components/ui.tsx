@@ -287,22 +287,27 @@ function BarText({ action }: { action: BarAction }) {
   );
 }
 
+// iOS: 닫히는 중인 키보드도 다 닫힐 때까지는 isVisible()이 true다
+let keyboardClosing = false;
+if (Platform.OS === 'ios') {
+  Keyboard.addListener('keyboardWillHide', () => (keyboardClosing = true));
+  Keyboard.addListener('keyboardDidHide', () => (keyboardClosing = false));
+  Keyboard.addListener('keyboardWillShow', () => (keyboardClosing = false));
+}
+
 /**
  * KeyboardAvoidingView는 그려진 뒤에 온 '키보드 열림' 신호만 안다. 키보드가 열린 채 화면이 바뀌면(퀴즈 '건너뛰기')
  * 신호가 다시 오지 않아 버튼이 가려진다 → 처음부터 열려 있었으면 다음 신호가 올 때까지 그만큼 직접 비운다
  */
 function KeyboardPadding({ enabled, children }: { enabled: boolean; children: ReactNode }) {
-  const [opened] = useState(() => (Keyboard.isVisible() ? Keyboard.metrics() : undefined));
+  const [opened] = useState(() => (Keyboard.isVisible() && !keyboardClosing ? Keyboard.metrics() : undefined));
   const [waiting, setWaiting] = useState(!!opened);
   const [covered, setCovered] = useState(0);
   useEffect(() => {
     if (!waiting) return;
     const done = () => setWaiting(false);
-    // iOS: 키보드가 닫히는 중에 화면이 바뀌면(가입 직후) WillHide는 이미 지나갔다 → DidHide도 듣는다
     const names =
-      Platform.OS === 'ios'
-        ? (['keyboardWillShow', 'keyboardWillHide', 'keyboardDidHide'] as const)
-        : (['keyboardDidShow', 'keyboardDidHide'] as const);
+      Platform.OS === 'ios' ? (['keyboardWillShow', 'keyboardWillHide'] as const) : (['keyboardDidShow', 'keyboardDidHide'] as const);
     const subs = names.map((n) => Keyboard.addListener(n, done));
     return () => subs.forEach((x) => x.remove());
   }, [waiting]);

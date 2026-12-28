@@ -18,6 +18,7 @@ import {
   sourceLabel,
   updateSense,
 } from '@/lib/library';
+import { libraryChanged } from '@/lib/library-changes';
 import { shortDate } from '@/lib/dates';
 import { ask } from '@/lib/ask';
 import { useClose, useScreenBack } from '@/lib/back';
@@ -154,6 +155,7 @@ export default function EditExpression() {
         logEvent('sense_deleted', { sense_id: sid });
       }
       clearDraftSenses(id);
+      libraryChanged({ edited: id });
       close();
     } catch (e) {
       setError(errorMessage(e, t.errors.saveFailedRetry));

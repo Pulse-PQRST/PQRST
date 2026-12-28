@@ -10,6 +10,7 @@ import { ErrorText, Field, Input, Page, T, TopBar } from '@/components/ui';
 import { t } from '@/i18n';
 import { useClose, useScreenBack } from '@/lib/back';
 import { addSense, requestSenseItems } from '@/lib/library';
+import { libraryChanged } from '@/lib/library-changes';
 import { addDraftSense } from '@/lib/sense-draft';
 import { errorMessage } from '@/lib/errors';
 
@@ -36,6 +37,7 @@ export default function AddSense() {
     try {
       const senseId = await addSense(id, meaning.trim(), example);
       requestSenseItems(senseId);
+      libraryChanged({ edited: id });
       close();
     } catch (e) {
       setError(errorMessage(e, t.expression.addSense.addFailed));
