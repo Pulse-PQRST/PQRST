@@ -64,6 +64,10 @@ export function OnboardingFlow({
     }
     // 성공하면 루트가 탭으로 바꾼다
   };
+  const allow = async () => {
+    setSaving(true); // 허용 창이 뜨기 전에 또 누르면 저장도 두 번 된다
+    finish(await requestPermission().catch(() => false));
+  };
   const top = <TopBar title={`${step + 1}/${STEPS.length}`} onBack={step === 0 ? undefined : () => !saving && back()} />;
   const nextButton = (disabled = false) => <Button title={t.common.next} disabled={disabled} onPress={() => settled() && next()} />;
   const errorLine = error && <ErrorText>{error}</ErrorText>;
@@ -127,7 +131,7 @@ export function OnboardingFlow({
                   <Button
                     title={t.onboarding.notify.allow}
                     loading={saving}
-                    onPress={async () => settled() && finish(await requestPermission().catch(() => false))}
+                    onPress={() => settled() && allow()}
                   />
                   <Button title={t.onboarding.notify.skip} kind="ghost" disabled={saving} onPress={() => settled() && finish(false)} />
                 </>
