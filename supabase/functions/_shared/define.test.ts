@@ -2,7 +2,7 @@ import { deepStrictEqual as assertEquals, ok as assert, rejects, throws } from "
 import { define, parseDefineRequest } from "./define.ts";
 import type { CallClaude, ClaudeRequest } from "./anthropic.ts";
 import { HttpError } from "./http.ts";
-import { buildSystem } from "./prompts/define_v7.ts";
+import { buildSystem } from "./prompts/define_v8.ts";
 
 const ctx = { level: "B1", nativeLang: "ko", userId: "u1" };
 const NULLG = { gender: null, article: null, plural: null, verb_class: null, adj_class: null, measure_word: null };
@@ -158,4 +158,44 @@ Deno.test("define: 뜻을 이미 적었으면(뜻 추가) 기본형이 아니라
   assert(buildSystem({ ...input, meaning: null }).includes("忘れました → わすれる)."));
   const known = buildSystem({ ...input, meaning: "잊었습니다" });
   assert(known.includes("忘れました → わすれました).") && !known.includes("→ わすれる)."));
+});
+
+Deno.test("define: a noun typed with its article is saved without it (es, fr)", async () => {
+  const ask = async (
+    lang: string,
+    expression: string,
+    json: Record<string, unknown> = {},
+    known: string | null = null,
+  ) => {
+    const claude: CallClaude = () =>
+      Promise.resolve({
+        json: {
+          expression,
+          base_form: null,
+          pos: "noun",
+          kind: "word",
+          reading: null,
+          cefr: "A1",
+          grammar: NULLG,
+          meaning: "뜻",
+          tip: null,
+          ...json,
+        },
+        model: "m",
+        stopReason: null,
+        usage: null,
+      });
+    const r = await define({ expression, sentence: null, lang }, ctx, claude, known);
+    return [r.base_form, r.details.grammar?.article];
+  };
+  assertEquals(await ask("es", "la mesa"), ["mesa", "la"]);
+  assertEquals(await ask("fr", "L’eau"), ["eau", "l'"]);
+  assertEquals(await ask("fr", "les manches", { base_form: "la manche" }), ["manche", "la"]);
+  assertEquals(await ask("es", "el agua", { grammar: { ...NULLG, article: "el" } }), ["agua", "el"]);
+  // 지명, 여러 낱말, 명사가 아닌 것, 이미 저장한 표현(뜻 추가)은 그대로
+  assertEquals(await ask("es", "La Paz"), [null, undefined]);
+  assertEquals(await ask("es", "la vuelta al mundo"), [null, undefined]);
+  assertEquals(await ask("fr", "la suivre", { pos: "verb" }), [null, undefined]);
+  assertEquals(await ask("es", "la mesa", {}, "탁자"), [null, undefined]);
+  assertEquals(await ask("en", "la mesa"), [null, undefined]);
 });

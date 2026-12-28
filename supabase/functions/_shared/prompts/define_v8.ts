@@ -1,4 +1,4 @@
-// 직접 입력 뜻 만들기 v7 (effort low) — 후보에 없는 표현을 넣으면 뜻 하나를 채운다
+// 직접 입력 뜻 만들기 v8 (effort low) — 후보에 없는 표현을 넣으면 뜻 하나를 채운다
 //   추출 프롬프트의 뜻 모양(cefr·grammar·reading·tip)을 그대로 써서 저장 경로가 같다
 //   v2에서 바뀐 것: 기본 태그도 제안한다
 //   v3에서 바뀐 것: 사용자가 뜻을 적었으면(뜻 추가) 그 뜻으로 나머지를 채운다. 뜻이 없으면 v2와 같다
@@ -7,10 +7,12 @@
 //   v6에서 바뀐 것: 원문에 없는 표현과 문장 전체도 뜻을 준다. 전에는 '진짜 표현이 아니면 비운다'를 넓게 봐서 rizz나 긴 문장에 자주 빈 뜻을 줬다
 //   v7에서 바뀐 것: 뜻과 읽는 법을 기본형의 것으로 준다. 카드 앞면은 기본형인데 전에는 활용형의 것을 줘서 忘れる 뒤에 '잊었습니다, わすれました'가 나왔다
 //   팁은 해요체로 쓴다 (추출 v11과 같음)
+//   v8에서 바뀐 것: 관사를 적으면 그 성의 뜻을 준다(le tour 차례, la tour 탑). 문장과 인사말은 줄이지 않고 옮긴다. 이름을 먼저 정하고
+//   뜻·읽기·문법이 그 이름을 설명한다. 이름에서 관사를 떼는 것은 define.ts가 한다
 import { nullable } from "../anthropic.ts";
 import { LANG_NAMES, TAG_RULES, TAG_SCHEMA } from "./common.ts";
 
-export const PROMPT_VERSION = "define-v7";
+export const PROMPT_VERSION = "define-v8";
 
 export interface DefineInput {
   targetLang: string;
@@ -28,7 +30,7 @@ export function buildSystem(i: DefineInput): string {
   // 뜻 추가·고치기에서는 카드 앞면이 이미 저장한 글자 그대로다. 기본형의 읽기를 주면 앞면과 어긋난다
   const readingOf = i.meaning
     ? `of EXPRESSION exactly as typed, not of the base form`
-    : `of the base form, or of EXPRESSION itself if "base_form" is null`;
+    : `of the base form, or of EXPRESSION itself if "base_form" is null, as it is read in the SENTENCE`;
   const reading = i.targetLang === "ja"
     ? `"reading": always given, in hiragana: ${readingOf} (忘れました → ${i.meaning ? "わすれました" : "わすれる"}).`
     : i.targetLang === "zh"
@@ -38,16 +40,16 @@ export function buildSystem(i: DefineInput): string {
 ${
     i.meaning
       ? `The learner already wrote the MEANING. Copy it as "meaning" and fill in the other fields for the expression in that meaning.`
-      : `Give the one meaning it has in the sentence (or, if there is no sentence or the expression is not in it, only its single most common meaning), in ${native}, short like a dictionary gloss, with no notes in parentheses. It becomes one flashcard, so never join different meanings ("bat" → "박쥐", not "박쥐, 방망이"; "la mode/le mode" → "유행", not "유행, 방식"). Use a comma only between two words that mean the same here ("힘든, 어려운"). The flashcard shows the base form, so gloss the base form, not the inflected form that was typed, and put the gloss in its own dictionary form too: no tense, negation, plural, comparison, politeness or connective ending from it (giving up → "포기하다", fui → "가다", 楽しかった → "즐겁다", 食べられない → "먹을 수 있다", wasn't able to → "~할 수 있다", children → "아이", harder → "어려운"). The other fields are for that one meaning.`
+      : `Give the one meaning it has in the sentence (or, if there is no sentence or the expression is not in it, only its single most common meaning), in ${native}, short like a dictionary gloss, with no notes in parentheses. It becomes one flashcard, so never join different meanings ("bat" → "박쥐", not "박쥐, 방망이"). If the learner typed an article, take the meaning the noun has with that gender (es el cura → "신부", la cura → "치료"). Use a comma only between two words that mean the same here ("힘든, 어려운"). The flashcard shows "base_form", so decide it first; the gloss, reading and grammar all describe that word, not the form that was typed. Put the gloss in its own dictionary form too: no tense, negation, plural, comparison, politeness or connective ending from it (giving up → "포기하다", fui → "가다", 楽しかった → "즐겁다", 食べられない → "먹을 수 있다", children → "아이", harder → "어려운"). Only something said as a whole (a sentence, a greeting) is different: its "meaning" is a natural translation of all of it, in the same tense and politeness. The other fields are for that one meaning.`
   }
 - "expression": EXPRESSION copied, or, if the learner misspelled it, the word they meant in its correct spelling with its accents (recieve → receive, corazon → corazón, brake the ice → break the ice, こんにちわ → こんにちは). Fill in the other fields as if they had typed it correctly, and never mention the mistake in "meaning" or "tip". Slang, abbreviations, deliberate spellings (thicc, gonna), regional spellings (colour) and rare words are not mistakes. If what they typed is itself a word, or stands in the SENTENCE, copy it.
 - "base_form": the form a dictionary lists it under (fui → ir, 忘れました → 忘れる, made up my mind → make up one's mind), with a capital letter only if the dictionary has one (Serendipity → serendipity, Monday stays), or null if that is the same as "expression". A word or set phrase with its own entry is already the base form (interesting, used to, お疲れ様でした), and so is a whole sentence: null. Keep the negative when the meaning needs it (can't stand → null, "참을 수 없다"; つまらない → null), drop it when it only negates (気にしない → 気にする).
 - "pos": one of noun, verb, adjective, adverb, phrase, idiom, other. "kind": word, phrase or idiom.
 - ${reading}
 - "cefr": your estimate of its level in this meaning.
-- "grammar": for nouns in languages with gender "gender" (m/f/n) and "article" (some nouns change meaning with gender: give the gender the noun has in your "meaning", es el cura = priest, la cura = cure); zh nouns "measure_word"; ja verbs "verb_class" (godan/ichidan/irregular); other keys null.
+- "grammar": for nouns in languages with gender "gender" (m/f/n) and "article" (the gender the noun has in your "meaning"); zh nouns "measure_word"; ja verbs "verb_class" (godan/ichidan/irregular); other keys null.
 - "tip": one short ${native} sentence if it helps, otherwise null. In Korean always 해요체 (~해요, ~예요, ~하세요), never ending in ~다, ~니다 or a noun.${TAG_RULES}
-- If it is not ${lang} or only random letters, set "meaning" to an empty string. A whole sentence is fine: its "meaning" is its natural translation. It does not have to appear in the SENTENCE.`;
+- If it is not ${lang} or only random letters, set "meaning" to an empty string. It does not have to appear in the SENTENCE.`;
 }
 
 export function buildUserText(i: DefineInput): string {

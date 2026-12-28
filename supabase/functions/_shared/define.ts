@@ -3,9 +3,9 @@ import { type CallClaude, WAITING_MS } from "./anthropic.ts";
 import { MAX_READING, MAX_TEXT, type SenseDetails } from "./confirm.ts";
 import { cleanGrammar, LEVELS } from "./prompts/common.ts";
 import { cleanTags } from "./prompts/common.ts";
-import * as p from "./prompts/define_v7.ts";
+import * as p from "./prompts/define_v8.ts";
 import { HttpError } from "./http.ts";
-import { hasHangul } from "./text.ts";
+import { bareNoun, hasHangul } from "./text.ts";
 
 export interface DefineRequest {
   expression: string;
@@ -74,15 +74,19 @@ export async function define(
   const fixed = expression.toLowerCase() !== typed.toLowerCase();
   const listed = s(j?.base_form);
   const base = fixed && listed === typed ? null : listed; // 틀린 철자를 기본형이라고 할 때가 있다
+  const grammar = cleanGrammar(j?.grammar, s(j?.reading, MAX_READING));
+  // 관사까지 적은 명사(la mesa)는 관사를 떼고 저장한다. 그대로 두면 새 문장의 빈칸에 관사가 들어간다 (cerca de + el agua)
+  const noun = known === null && j?.pos === "noun" ? bareNoun(req.lang, base ?? expression) : null;
+  if (noun) grammar.article ??= noun.article;
   return {
     expression,
     // expression을 읽지 않는 옛 앱도 바른 철자를 기본형으로 보여 주게, 고쳤으면 기본형을 비우지 않는다
-    base_form: base ?? (fixed ? expression : null),
+    base_form: noun?.word ?? base ?? (fixed ? expression : null),
     meaning,
     details: {
       reading: needsReading ? s(j?.reading, MAX_READING) : null,
       cefr: LEVELS.includes(j?.cefr) ? j.cefr : null,
-      grammar: cleanGrammar(j?.grammar, s(j?.reading, MAX_READING)),
+      grammar,
       // 오타를 고치면 팁에 그 이야기만 적는다. 저장한 표현에는 필요 없는 말이다
       tip: fixed ? null : s(j?.tip),
       pos: s(j?.pos, 20),
