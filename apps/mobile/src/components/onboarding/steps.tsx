@@ -12,6 +12,9 @@ import { LANGUAGES, LEVEL_UNKNOWN, languageOf, levelLabel, LEVELS } from '@/lib/
 import type { Answers } from './answers';
 
 const LEVEL_CHOICES = [...LEVELS, LEVEL_UNKNOWN];
+const longest = (xs: string[]) => xs.reduce((a, b) => (b.length > a.length ? b : a));
+const LONGEST_SUB = longest(LEVEL_CHOICES.map((l) => l.sub));
+const LONGEST_TOPIC_SUB = longest([t.onboarding.topics.picked, t.onboarding.topics.none]);
 const flagName = (lang: string) => `${languageOf(lang)?.flag ?? ''} ${languageOf(lang)?.label ?? lang}`;
 
 export function LanguageStep({ langs, onChange }: { langs: string[]; onChange: (langs: string[]) => void }) {
@@ -32,6 +35,21 @@ export function LanguageStep({ langs, onChange }: { langs: string[]; onChange: (
         ))}
       </View>
     </>
+  );
+}
+
+/**
+ * 고른 것에 따라 바뀌는 설명. 고르기 전에도 가장 긴 설명만큼 자리를 비워 둔다.
+ *   설명이 끼어들거나 줄 수가 바뀌면 다음 언어의 칩이 움직여 잘못 누른다
+ */
+function SubSlot({ room, children }: { room: string; children?: string }) {
+  return (
+    <View>
+      <T v="sub" style={{ opacity: 0 }} accessibilityElementsHidden importantForAccessibility="no">
+        {room}
+      </T>
+      {children ? <T v="sub" style={StyleSheet.absoluteFill}>{children}</T> : null}
+    </View>
   );
 }
 
@@ -62,8 +80,7 @@ export function LevelStep({
                 />
               ))}
             </View>
-            {/* 고르기 전에도 자리를 비워 둔다. 설명이 끼어들면 다음 언어의 칩이 내려가 잘못 누른다 */}
-            <T v="sub" accessible={!!picked}>{picked?.sub ?? ' '}</T>
+            <SubSlot room={LONGEST_SUB}>{picked?.sub}</SubSlot>
           </View>
         );
       })}
@@ -120,7 +137,7 @@ export function TopicsStep({
                     />
                   ))}
                 </View>
-                <T v="sub">{picked.length ? t.onboarding.topics.picked : t.onboarding.topics.none}</T>
+                <SubSlot room={LONGEST_TOPIC_SUB}>{picked.length ? t.onboarding.topics.picked : t.onboarding.topics.none}</SubSlot>
               </>
             )}
           </View>
