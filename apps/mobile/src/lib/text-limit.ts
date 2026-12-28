@@ -5,3 +5,16 @@ export const TEXT_MAX_CHARS = 300;
 export function charCount(s: string): number {
   return [...s.trim()].length;
 }
+
+/**
+ * 입력칸에 max자까지만 남긴다 (next.length와 같은 단위). 이미 꽉 찼으면 새로 친 것을 받지 않고, 붙여넣은 것이 넘치면 그 뒤쪽을 자른다
+ *   커서가 가운데여도 원래 있던 글은 잘리지 않는다
+ */
+export function limitText(prev: string, next: string, max: number): string {
+  if (next.length <= max) return next;
+  if (prev.length >= max) return prev;
+  let tail = 0;
+  while (tail < prev.length && prev.at(-1 - tail) === next.at(-1 - tail)) tail++;
+  const head = next.slice(0, max - tail).replace(/[\ud800-\udbff]$/, ''); // 이모지를 반으로 자르지 않게
+  return head + next.slice(next.length - tail);
+}

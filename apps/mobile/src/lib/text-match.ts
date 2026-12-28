@@ -49,6 +49,30 @@ export function searchRank(text: string | null | undefined, query: string): 0 | 
   return s.includes(q) ? 2 : null;
 }
 
+const CHO = [...'ㄱㄲㄴㄷㄸㄹㅁㅂㅃㅅㅆㅇㅈㅉㅊㅋㅌㅍㅎ']; // i18n-ignore 자판
+const JUNG = 'ㅏ ㅐ ㅑ ㅒ ㅓ ㅔ ㅕ ㅖ ㅗ ㅗㅏ ㅗㅐ ㅗㅣ ㅛ ㅜ ㅜㅓ ㅜㅔ ㅜㅣ ㅠ ㅡ ㅡㅣ ㅣ'.split(' '); // i18n-ignore 자판
+const JONG = 'ㄱ ㄲ ㄱㅅ ㄴ ㄴㅈ ㄴㅎ ㄷ ㄹ ㄹㄱ ㄹㅁ ㄹㅂ ㄹㅅ ㄹㅌ ㄹㅍ ㄹㅎ ㅁ ㅂ ㅂㅅ ㅅ ㅆ ㅇ ㅈ ㅊ ㅋ ㅌ ㅍ ㅎ'.split(' '); // i18n-ignore 자판
+
+/** 한글을 누른 자판 순서로 (닭 → ㄷㅏㄹㄱ, 워 → ㅇㅜㅓ) */
+const hangulKeys = (key: string) =>
+  key
+    .replace(/[가-힣]/g, (c) => c.normalize('NFD'))
+    .replace(/[\u1100-\u1112]/g, (c) => CHO[c.charCodeAt(0) - 0x1100])
+    .replace(/[\u1161-\u1175]/g, (c) => JUNG[c.charCodeAt(0) - 0x1161])
+    .replace(/[\u11a8-\u11c2]/g, (c) => JONG[c.charCodeAt(0) - 0x11a8]);
+
+/**
+ * 아직 치는 중인 검색어로 보면 맞는지 (searchRank와 같은 값, 0은 없다). 먹다를 치면 머 → 먹 → 먹ㄷ을, 가구를 치면 각을 지난다
+ *   일본어를 로마자로 칠 때 끝에 남은 글자(たb)는 뺀다
+ */
+export function typingRank(text: string | null | undefined, query: string): 1 | 2 | null {
+  const s = hangulKeys(searchKey(text ?? ''));
+  const q = hangulKeys(searchKey(query).replace(/([ぁ-ゖー々一-鿿])[a-z]{1,2}$/, '$1'));
+  if (!q) return null;
+  if (s.replaceAll(' ', '').startsWith(q.replaceAll(' ', ''))) return 1;
+  return s.includes(q) ? 2 : null;
+}
+
 /** 부호와 악센트, 대소문자를 빼면 같은 글인지 */
 export const sameText = (a: string, b: string): boolean => searchKey(a) === searchKey(b);
 

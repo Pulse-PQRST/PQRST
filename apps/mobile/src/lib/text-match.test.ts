@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
 
-import { answerWithReading, bareExpression, dots, findExpression, flashcardSentence, formIn, joinTranslations, keepKatakana, keepTogether, oneSpace, sameText, searchRank, sentenceWith, shownForm, shownReading } from './text-match.ts';
+import { answerWithReading, bareExpression, dots, findExpression, flashcardSentence, formIn, joinTranslations, keepKatakana, keepTogether, oneSpace, sameText, searchRank, sentenceWith, shownForm, shownReading, typingRank } from './text-match.ts';
 
 test('sentenceWith: one sentence, the picked context first, a whole word before a part', () => {
   const raw = 'I ate at a great place. We eat late. Never give up. Give up now.';
@@ -95,6 +95,23 @@ test('searchRank: the same word first, then a word that starts with it, then the
   assert.equal(searchRank('solve', 'so'), 1);
   assert.equal(searchRank('give someone a heads up', 'so'), 2);
   assert.equal(searchRank('up', 'so'), null);
+});
+
+test('typingRank: every step of typing a word finds it', () => {
+  const steps: [string, string[]][] = [
+    ['먹다', ['ㅁ', '머', '먹', '먹ㄷ', '먹다']],
+    ['가구', ['ㄱ', '가', '각', '가구']],
+    ['샤워하다', ['샤', '샹', '샤우', '샤워', '샤웧', '샤워하', '샤워핟']],
+    ['닭고기', ['다', '달', '닭', '닭ㄱ', '닭고', '닭곡']],
+    ['저녁 식사', ['저녁ㅅ', '저녁 ㅅ', '저녁 식']],
+  ];
+  for (const [word, typed] of steps) for (const q of typed) assert.equal(typingRank(word, q), 1, `${word} ${q}`);
+  assert.equal(typingRank('맛있게 먹다', '먹ㄷ'), 2);
+  assert.equal(typingRank('たべる', 'たb'), 1);
+  assert.equal(typingRank('먹다', '먹ㄴ'), null);
+  assert.equal(typingRank('마시다', '먹'), null);
+  assert.equal(typingRank('が', 'か'), null);
+  assert.equal(typingRank('eat', ''), null);
 });
 
 test('searchRank: marks around the word do not matter', () => {

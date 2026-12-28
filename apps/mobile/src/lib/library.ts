@@ -9,7 +9,7 @@ import { libraryChanged } from './library-changes';
 import { sweepPhotos } from './purged-photos';
 import { supabase } from './supabase';
 import type { Tag } from './tags';
-import { type ContextForm, dots, searchRank } from './text-match';
+import { type ContextForm, dots, searchRank, typingRank } from './text-match';
 import { UserError } from './user-error';
 
 interface CardRow {
@@ -172,8 +172,14 @@ export function sortLibrary(list: LibraryExpression[], key: SortKey): LibraryExp
 /** 표현(읽는 법 포함)·뜻·문맥 모두 검색. 표현, 뜻, 문맥 순서로 놓고, 그 안에서는 검색어와 똑같은 것이 위 */
 export function searchLibrary(list: LibraryExpression[], query: string): LibraryExpression[] {
   if (!query.trim()) return list;
+  const found = rankedBy(list, (x) => searchRank(x, query));
+  // 치는 도중의 글자(먹ㄷ)에 맞는 것이 없다고 목록을 비우면, 다 칠 때까지 '없어요'가 번쩍인다
+  return found.length ? found : rankedBy(list, (x) => typingRank(x, query));
+}
+
+function rankedBy(list: LibraryExpression[], rank: (x: string | null) => number | null): LibraryExpression[] {
   /** 여러 글 가운데 가장 잘 맞는 정도 (0~2). 하나도 안 맞으면 3 */
-  const best = (xs: (string | null)[]) => Math.min(3, ...xs.map((x) => searchRank(x, query) ?? 3));
+  const best = (xs: (string | null)[]) => Math.min(3, ...xs.map((x) => rank(x) ?? 3));
   const score = (e: LibraryExpression) => {
     const tiers = [
       [e.text, e.base_form, ...e.senses.map((s) => s.reading)],

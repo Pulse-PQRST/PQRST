@@ -30,6 +30,7 @@ import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 import { t } from '@/i18n';
 import { a11yState, spoken } from '@/lib/a11y';
+import { limitText } from '@/lib/text-limit';
 import { useOffline } from '@/lib/use-connection';
 import { useSettled } from '@/lib/use-settled';
 
@@ -771,6 +772,10 @@ export function Input({
   // 여러 줄 칸은 열어 둔 채 iOS 글씨 크기나 다크 모드를 바꾸면 적힌 글이 옛 크기·옛 색으로 남는다 (검은 바탕에 검은 글씨)
   //   → 바뀔 때마다 칸을 새로 만든다
   const redraw = props.multiline ? `${fontScale} ${c.text}` : undefined;
+  // iOS의 maxLength는 자모를 합치기 전에 막아서, 마지막 글자를 치면 'ㄱ'에서 멈춘다 → 한 글자 더 받아 합쳐진 뒤 넘친 것만 되돌린다
+  const { value = '', maxLength: max, onChangeText } = props;
+  const limited =
+    Platform.OS === 'ios' && max ? { maxLength: max + 1, onChangeText: (v: string) => onChangeText?.(limitText(value, v, max)) } : undefined;
   useEffect(() => {
     if (deferFocus && sheetShown) ref.current?.focus();
   }, [deferFocus, sheetShown, ref, redraw]);
@@ -795,6 +800,7 @@ export function Input({
         placeholderTextColor={c.hint}
         {...(nextRef && { returnKeyType: 'next', submitBehavior: 'submit', onSubmitEditing: () => nextRef.current?.focus() })}
         {...props}
+        {...limited}
         autoFocus={deferFocus ? false : props.autoFocus}
         style={[
           { flex: 1, fontSize: 14, color: editable ? c.text : c.hint, paddingVertical: 12 },
