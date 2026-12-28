@@ -101,7 +101,19 @@ export function AlreadySaved({ capture, top, onClose, leaving }: Omit<OutcomePro
   );
 }
 
-export function Failed({ capture, top, stuck, onClose, leaving, onDirty }: OutcomeProps & { stuck: boolean }) {
+export function Failed({
+  capture,
+  top,
+  stuck,
+  onClose,
+  leaving,
+  onDirty,
+  onRetryFailed,
+}: OutcomeProps & {
+  stuck: boolean;
+  /** 다시 분석하는 요청이 실패했을 때 */
+  onRetryFailed: () => void;
+}) {
   const c = useColors();
   const now = useNow();
   const { refresh: refreshInbox } = useInbox();
@@ -138,8 +150,10 @@ export function Failed({ capture, top, stuck, onClose, leaving, onDirty }: Outco
                   const err = await retryAnalysis(capture.id);
                   if (!err) await refreshInbox(); // 새 상태를 받기 전에 닫으면 목록에 '실패'가 남아 있다
                   setRetrying(false);
-                  if (err) setRetryError(err);
-                  else onClose();
+                  if (err) {
+                    setRetryError(err);
+                    onRetryFailed();
+                  } else onClose();
                 }}
               />
             </>

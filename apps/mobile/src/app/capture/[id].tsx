@@ -39,6 +39,7 @@ export default function CaptureDetail() {
         if (late()) return;
         setCapture(x);
         setError(null);
+        return x;
       })
       .catch((e) => {
         if (!late()) setError(errorMessage(e));
@@ -143,7 +144,7 @@ export default function CaptureDetail() {
     setCropBusy(false);
     if (!r.ok) {
       setCropUri(null);
-      return toast.show(
+      const shown = toast.show(
         r.code === 'already_reviewed' || r.code === 'not_retryable' || r.code === 'already_saved'
           ? t.capture.detail.recropUnavailable
           : r.code.startsWith('llm_')
@@ -151,6 +152,10 @@ export default function CaptureDetail() {
             : captureErrorMessage(r.code),
         'error',
       );
+      // 답만 못 받고 서버는 다시 분석하고 있을 수 있다. 그러면 지금 보이는 후보는 지워져서 저장되지 않는다
+      const latest = await load();
+      if (latest?.status === 'analyzing') toast.hide(shown);
+      return;
     }
     setCropUri(null);
     refreshInbox();
@@ -187,11 +192,22 @@ export default function CaptureDetail() {
       </Page>
     );
 
+  // 고른 것은 처음 받은 후보로 만들어 둔다. 그사이 다시 분석됐으면 새 후보로 처음부터
+  const analysis = capture.analyzed_at;
   const body =
     state === 'pending' || state === 'auto_saved' ? (
-      <Picker capture={capture} top={top} onClose={close} leaving={leaving} onDirty={setDirty} />
+      <Picker key={analysis} capture={capture} top={top} onClose={close} leaving={leaving} onDirty={setDirty} />
     ) : state === 'failed' || state === 'stuck' ? (
-      <Failed capture={capture} top={top} stuck={state === 'stuck'} onClose={close} leaving={leaving} onDirty={setDirty} />
+      <Failed
+        key={analysis}
+        capture={capture}
+        top={top}
+        stuck={state === 'stuck'}
+        onClose={close}
+        leaving={leaving}
+        onDirty={setDirty}
+        onRetryFailed={load}
+      />
     ) : state === 'analyzing' ? (
       <Page top={top()}>
         <SourceCard capture={capture} />
