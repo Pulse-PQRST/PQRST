@@ -1,11 +1,16 @@
 import { strictEqual } from 'node:assert';
 import { test } from 'node:test';
 
-import { limitReset, msToNextDay, relativeTime, shownDue } from './dates.ts';
+import { limitReset, msToNextDay, relativeTime, shortDate, shownDue } from './dates.ts';
 
 const now = new Date(2026, 11, 27, 15);
 const at = (d: number, h: number, m = 0) => new Date(2026, 11, d, h, m).toISOString();
 const log = (rating: number, judged_by: string, mode = 'today') => ({ rating, judged_by, quiz_sessions: { mode } });
+
+test('올해가 아닌 날짜에는 연도를 붙인다', () => {
+  strictEqual(shortDate(at(5, 9), now), '12/05');
+  strictEqual(shortDate(at(31, 23, 59), new Date(2027, 0, 1, 0, 1)), '2026/12/31');
+});
 
 test('counts down to local midnight', () => {
   strictEqual(msToNextDay(new Date(2026, 11, 31, 23, 59, 30)), 30_000); // 해가 바뀔 때

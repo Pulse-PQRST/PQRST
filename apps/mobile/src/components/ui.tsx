@@ -29,7 +29,7 @@ import {
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 import { t } from '@/i18n';
-import { a11yState } from '@/lib/a11y';
+import { a11yState, spoken } from '@/lib/a11y';
 import { useOffline } from '@/lib/use-connection';
 import { useSettled } from '@/lib/use-settled';
 
@@ -787,6 +787,22 @@ export function Input({
         ]}
       />
       {right}
+    </View>
+  );
+}
+
+/** 고칠 수 없는 칸. 입력창과 같은 모양의 글자 상자다. 다 보이게 높이가 글에 맞춰 늘어난다 */
+//   입력칸(editable={false})으로 두면 iOS가 일본어 문장의 높이를 실제보다 낮게 재서 마지막 줄이 통째로 안 보인다
+export function ReadOnly({ value }: { value: string }) {
+  const c = useColors();
+  const label = useContext(FieldLabelCtx);
+  return (
+    <View
+      style={[styles.input, { borderColor: c.line, backgroundColor: c.fill, paddingVertical: 12 }]}
+      accessible
+      accessibilityLabel={spoken([label, value])}
+    >
+      <T style={{ flex: 1, fontSize: 14, color: c.hint }}>{value}</T>
     </View>
   );
 }

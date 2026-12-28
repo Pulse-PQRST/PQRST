@@ -6,7 +6,7 @@ import { router, Stack, useFocusEffect, useLocalSearchParams } from 'expo-router
 import { useCallback, useState } from 'react';
 import { Pressable, View } from 'react-native';
 
-import { AccordionHeader, AddRow, Button, Card, ErrorText, Field, IconButton, Input, Loading, Page, T, TopBar, useColors } from '@/components/ui';
+import { AccordionHeader, AddRow, Button, Card, ErrorText, Field, IconButton, Input, Loading, Page, ReadOnly, T, TopBar, useColors } from '@/components/ui';
 import { t } from '@/i18n';
 import {
   addSense,
@@ -209,11 +209,10 @@ export default function EditExpression() {
       }
     >
       <Field label={t.expression.edit.baseForm} locked>
-        {/* 고칠 수 없는 칸은 밀어 볼 수 없어서 긴 표현도 다 보이게 */}
-        <Input value={data.base_form ?? data.text} editable={false} multiline scrollEnabled={false} containerStyle={{ minHeight: 48 }} style={{ paddingVertical: 14 }} />
+        <ReadOnly value={data.base_form ?? data.text} />
       </Field>
       <Field label={genderLabel(first?.grammar) ? t.expression.edit.posGender : t.expression.edit.pos} locked>
-        <Input value={(first && posLabel(first.pos, first.grammar)) || '—'} editable={false} />
+        <ReadOnly value={(first && posLabel(first.pos, first.grammar)) || '—'} />
       </Field>
 
       {data.senses.map((s, i) => {
@@ -258,16 +257,12 @@ export default function EditExpression() {
                   />
                 </Field>
                 <Field label={t.expression.edit.exampleSource} locked>
-                  <Input
+                  <ReadOnly
                     value={
                       ctx
                         ? `${ctx.sentence ?? t.common.noContext} · ${sourceLabel(ctx)} ${shortDate(ctx.saved_at)}`
                         : t.expression.noExample
                     }
-                    editable={false}
-                    multiline // 문장이 길어도 뒤의 출처까지 보이게
-                    scrollEnabled={false}
-                    containerStyle={{ minHeight: 48 }}
                   />
                 </Field>
                 <Pressable

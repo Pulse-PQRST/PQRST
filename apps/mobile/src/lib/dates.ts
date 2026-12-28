@@ -13,10 +13,11 @@ export function msToNextDay(now = new Date()): number {
   return new Date(now.getFullYear(), now.getMonth(), now.getDate() + 1).getTime() - now.getTime();
 }
 
-/** '12/27' */
-export function shortDate(iso: string): string {
+/** '12/27'. 올해가 아니면 '2026/12/27' — 해가 바뀌면 월·일만으로는 언제 것인지 알 수 없다 */
+export function shortDate(iso: string, now = new Date()): string {
   const d = new Date(iso);
-  return `${String(d.getMonth() + 1).padStart(2, '0')}/${String(d.getDate()).padStart(2, '0')}`;
+  const day = `${String(d.getMonth() + 1).padStart(2, '0')}/${String(d.getDate()).padStart(2, '0')}`;
+  return d.getFullYear() === now.getFullYear() ? day : `${d.getFullYear()}/${day}`;
 }
 
 /** '2026. 12. 27.' */
