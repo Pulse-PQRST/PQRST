@@ -16,6 +16,7 @@ import { useReconnected } from '@/lib/use-connection';
 
 import { type Outcome, type Mode, correctedAnswer, isCompose, isUngraded, modelAnswer } from './model';
 import { firstAttempts } from './queue';
+import { StreakRoll } from './StreakRoll';
 
 /** 글씨가 크면 라벨 칸(58)에 한 글자씩 들어가므로 위아래로 쌓는다 */
 const useStacked = () => useWindowDimensions().fontScale > 1.3;
@@ -24,6 +25,7 @@ const useStacked = () => useWindowDimensions().fontScale > 1.3;
 export function Result({
   outcomes,
   summary,
+  firstGoal,
   onSaveAgain,
   mode,
   top,
@@ -31,6 +33,8 @@ export function Result({
 }: {
   outcomes: Outcome[];
   summary: SessionSummary | null;
+  /** 이 세트로 오늘 목표를 처음 채웠다 → 체크 대신 연속 일수가 넘어간다 */
+  firstGoal: boolean;
   /** 세션을 닫지 못했을 때만: 다시 저장 */
   onSaveAgain?: () => Promise<void>;
   mode: Mode;
@@ -115,9 +119,13 @@ export function Result({
       }
     >
       <View style={{ gap: 16 }}>
-        <View style={[styles.celebrate, { backgroundColor: c.fill }]}>
-          <Icon name="check" size={56} color={c.success} />
-        </View>
+        {firstGoal && summary ? (
+          <StreakRoll streak={summary.streak_days} />
+        ) : (
+          <View style={[styles.celebrate, { backgroundColor: c.fill }]}>
+            <Icon name="check" size={56} color={c.success} />
+          </View>
+        )}
         <View style={{ gap: 8 }}>
           <T v="display">{mode === 'extra' ? t.quiz.result.extraTitle : !summary?.goal_met || left ? t.quiz.result.setTitle : t.quiz.result.title}</T>
           <T v="text" style={{ color: c.sub }}>

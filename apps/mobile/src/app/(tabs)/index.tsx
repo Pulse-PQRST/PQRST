@@ -9,10 +9,10 @@ import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 import { QuickAdd } from '@/components/home/QuickAdd';
 import { QuizCard } from '@/components/home/QuizCard';
+import { StreakCard } from '@/components/home/StreakCard';
 import { SaveGuide } from '@/components/SaveGuide';
 import {
   Button,
-  Card,
   EmptyState,
   Icon,
   ListItem,
@@ -41,7 +41,7 @@ import { languageOf, learningLangs } from '@/lib/languages';
 import { fetchTodayStatus, subscribeGraded, type TodayStatus } from '@/lib/quiz';
 import { ask } from '@/lib/ask';
 import { inboxState } from '@/lib/review';
-import { currentStreak, studiedOn } from '@/lib/streak';
+import { studiedOn } from '@/lib/streak';
 import { useReconnected } from '@/lib/use-connection';
 
 export default function Home() {
@@ -127,7 +127,6 @@ export default function Home() {
   }, []);
 
   const studiedToday = studiedOn(profile.last_study_date, localDate());
-  const streak = currentStreak(profile.streak_days, profile.last_study_date, localDate());
   const card = quizCard(quiz, failed, recent && recent.length);
   // 고를 표현이 남은 지금 언어 캡처 (분석 실패·자동 저장 확인은 빼고 '고르기'만) — 오늘 퀴즈도 지금 언어만이라
   const toPick = captures.filter((x) => x.lang === profile.target_lang && inboxState(x) === 'pending').length;
@@ -170,12 +169,7 @@ export default function Home() {
       }
     >
       <View style={{ gap: 16 }}>
-        <Card tone="fill" style={styles.streak}>
-          <View style={{ flex: 1, gap: 4 }}>
-            <T v="title">{t.home.streakDays(streak)}</T>
-            <T v="sub">{studiedToday ? t.home.studiedToday : streak ? t.home.keepGoing : t.home.startStreak}</T>
-          </View>
-        </Card>
+        <StreakCard userId={profile.id} streakDays={profile.streak_days} lastStudyDate={profile.last_study_date} />
 
         <QuizCard
           card={card}
@@ -305,7 +299,6 @@ const styles = StyleSheet.create({
     alignItems: 'center',
     gap: 4,
   },
-  streak: { flexDirection: 'row', alignItems: 'center', padding: 20 },
   loadFailed: { gap: 8 },
   seeAll: { minHeight: 44, justifyContent: 'center', alignSelf: 'flex-end' },
 });
