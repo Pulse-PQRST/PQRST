@@ -56,8 +56,8 @@
 | `20261228113000_quality_consent.sql` | 품질 개선용 열람 동의(선택) 시각 `profiles.quality_consent_at`. 이미 동의한 계정(팀원뿐)의 다른 동의는 그대로 둠 |
 | `20261228120000_review_after_delete.sql` | 채점하는 사이 표현을 지우거나 뜻을 고친 경우(`apply_review`). 지운 표현의 답·피드백은 다시 남기지 않고, 빼 둔 AI 작문은 `retired`로 둔다 |
 | `20261228130000_feedback_once.sql` | 같은 사람이 한 시간 안에 다시 보낸 같은 의견은 하나만 남김 (답을 받지 못해 다시 누른 것) |
-| `20261228140000_llm_daily_budget_2usd.sql` | 전체 하루 LLM 상한을 $1에서 $2로 올림 |
 | `20261229110000_new_account_defaults.sql` | 새 계정의 기본값. 하루 알림 2 → 3번, 하루 문제 20 → 15개. 이미 있는 계정은 그대로 둔다 |
+| `20261229120000_llm_daily_budget_2usd.sql` | 전체 하루 LLM 상한을 $1에서 $2로 올림 |
 
 테스트는 `supabase/tests/db/`에 있다.
 
