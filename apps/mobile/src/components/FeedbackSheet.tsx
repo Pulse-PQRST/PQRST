@@ -14,6 +14,8 @@ import { Button, DialogBox, ErrorText, Input, Sheet, T, useToast } from './ui';
 
 /** 서버 제한과 같다 (feedback.body) */
 const MAX = 1000;
+/** 신고 글 앞에 붙는 화면 정보의 자리. 화면마다 길이가 달라서, 쓰던 글을 다른 화면에서 보내도 넘치지 않게 떼어 둔다 */
+const HEAD_MAX = 200;
 
 export function FeedbackSheet({
   visible,
@@ -28,7 +30,7 @@ export function FeedbackSheet({
   /** 토스트 대신. 퀴즈 같은 네이티브 모달 위에는 토스트가 안 보인다 */
   onSent?: () => void;
 }) {
-  const head = report ? `[신고] ${report}\n` : ''; // i18n-ignore 팀이 읽는 표시
+  const head = report ? `${`[신고] ${report}`.slice(0, HEAD_MAX - 1)}\n` : ''; // i18n-ignore 팀이 읽는 표시
   const title = report ? t.settings.report.title : t.settings.feedback.title;
   const { show } = useToast();
   const { fontScale } = useWindowDimensions();
@@ -64,7 +66,7 @@ export function FeedbackSheet({
         onChangeText={setBody}
         placeholder={report ? t.settings.report.placeholder : fontScale > 2 ? t.settings.feedback.placeholderShort : t.settings.feedback.placeholder}
         accessibilityLabel={title}
-        maxLength={MAX - head.length}
+        maxLength={report ? MAX - HEAD_MAX : MAX}
         multiline
         autoFocus
         editable={!sending}

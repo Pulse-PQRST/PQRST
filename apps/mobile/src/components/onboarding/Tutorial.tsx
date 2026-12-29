@@ -22,6 +22,9 @@ interface Props {
   /** 몇 번째 장면 */
   at: number;
   lang: string | undefined;
+  /** 고른 표현. 저장 목록 장면에 그대로 나온다. null이면 문제로 낼 표현 하나 */
+  picks: string[] | null;
+  onPick: (picks: string[]) => void;
   onNext: () => void;
   /** 없으면 뒤로 버튼을 숨긴다 (첫 장면) */
   onBack?: () => void;
@@ -32,11 +35,10 @@ interface Props {
 }
 
 export function Tutorial(props: Props) {
-  const { at, lang, onNext, onSkip, saving } = props;
+  const { at, lang, onPick, onNext, onSkip, saving } = props;
   const scene = SCENES[at];
   const word = t.tutorial.samples[lang ?? 'en'] ?? t.tutorial.samples.en;
-  /** 고른 표현. 저장 목록 장면에 그대로 나온다 */
-  const [picks, setPicks] = useState([word.word]);
+  const picks = props.picks ?? [word.word];
   const settled = useSettled(scene); // 장면이 바뀐 직후의 누름은 무시한다
   const next = () => settled() && onNext();
   const frame = { ...props, scene, onSkip: () => settled() && onSkip() };
@@ -58,7 +60,7 @@ export function Tutorial(props: Props) {
             )
           }>
           {scene === 'inbox' && <HomeCard pending onPress={next} />}
-          {scene === 'pick' && <Pick word={word} picks={picks} onChange={setPicks} onSave={next} />}
+          {scene === 'pick' && <Pick word={word} picks={picks} onChange={onPick} onSave={next} />}
           {scene === 'start' && <HomeCard onPress={next} />}
           {scene === 'library' && <Library word={word} picks={picks} />}
         </Frame>

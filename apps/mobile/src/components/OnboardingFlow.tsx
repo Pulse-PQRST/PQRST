@@ -60,8 +60,10 @@ export function OnboardingFlow({
   const [saved, setSaved] = useState(tutorialOnly);
   /** 튜토리얼 장면. 끝까지 봤으면 SCENES.length */
   const [scene, setScene] = useState(0);
+  /** 튜토리얼에서 고른 표현. 신고 안내에서 뒤로 와도 남아 있게 여기 둔다. 고르기 전에는 null */
+  const [picks, setPicks] = useState<string[] | null>(null);
   // 단계가 바뀐 직후의 누름은 무시한다. '다음'을 두 번 누르면 같은 자리의 '알림 안 받기'가 눌린다
-  const settled = useSettled(!saved ? cur : 'report');
+  const settled = useSettled(saved ? scene : cur);
   const next = () => setStep((s) => Math.min(STEPS.length - 1, s + 1));
   const back = () => {
     if (!saved) return setStep((s) => Math.max(0, s - 1));
@@ -193,6 +195,8 @@ export function OnboardingFlow({
       <Tutorial
         at={scene}
         lang={langs[0]}
+        picks={picks}
+        onPick={setPicks}
         onNext={() => (scene === SCENES.length - 1 ? end() : setScene(scene + 1))}
         onBack={scene ? back : undefined}
         onSkip={end}

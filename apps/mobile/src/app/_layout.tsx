@@ -20,6 +20,7 @@ import { ProfileProvider, useProfileState } from '@/lib/profile';
 import { REPORT_ON } from '@/lib/report-context';
 import { SessionProvider, useSessionState } from '@/lib/session';
 import { syncShareBridge } from '@/lib/share-bridge';
+import { useTouring } from '@/lib/touring';
 import { t } from '@/i18n';
 
 SplashScreen.preventAutoHideAsync();
@@ -72,6 +73,7 @@ function Gate() {
 //   검토 목록(F5 5-1)·표현 고르기(5-2)·퀴즈(F6)·표현 상세(9-3)·편집(9-4). 화면 위 막대는 각 화면의 TopBar
 function AppStack({ anonymous }: { anonymous: boolean }) {
   const { state, refresh } = useProfileState();
+  const touring = useTouring();
 
   useEffect(() => {
     if (state.status !== 'loading') SplashScreen.hideAsync();
@@ -80,7 +82,7 @@ function AppStack({ anonymous }: { anonymous: boolean }) {
   if (state.status === 'loading') return <Loading />;
   if (state.status === 'error') return <ErrorView message={state.message} onRetry={refresh} />;
 
-  const onboarded = !!state.profile.onboarded_at && !!state.profile.target_lang;
+  const onboarded = !!state.profile.onboarded_at && !!state.profile.target_lang && !touring;
   const consented = hasConsented(state.profile);
   const ready = onboarded && consented;
   // 가입을 마치지 못한 익명 계정은 처음 화면부터
