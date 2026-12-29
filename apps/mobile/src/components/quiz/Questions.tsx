@@ -10,6 +10,7 @@ import { AccessibilityInfo, Pressable, ScrollView, type StyleProp, StyleSheet, t
 
 import { BigWord } from '@/components/BigWord';
 import { highlightStyle, Marked } from '@/components/Marked';
+import { Pop, Rise } from '@/components/Pop';
 import { Text } from '@/components/Text';
 import { Button, Card, ErrorText, Icon, Input, Page, T, Toggle, useColors } from '@/components/ui';
 import { t } from '@/i18n';
@@ -20,6 +21,7 @@ import { errorMessage } from '@/lib/errors';
 import { flashcardWord, useFurigana } from '@/lib/furigana';
 import { answerWithReading, flashcardSentence, keepKatakana, shownReading } from '@/lib/text-match';
 import { withArticle } from '@/lib/grammar';
+import { softHaptic, successHaptic, tapHaptic } from '@/lib/haptics';
 import { markedParts } from '@/lib/marks';
 import { clozeTranslation, composeTranslation, grade, type GradeResult } from '@/lib/quiz';
 import { UserError } from '@/lib/user-error';
@@ -56,6 +58,7 @@ function Flashcard({ item, reps, sessionId, top, onNext, onLock }: QProps) {
 
   // 어느 버튼이든 채점(review_logs)은 보낸다. '다시'를 세트 뒤에 붙이는 건 onNext를 받은 quiz.tsx
   const rate = async (r: 1 | 2 | 3) => {
+    tapHaptic();
     setBusy(true);
     setError(null);
     onLock(true);
@@ -90,7 +93,14 @@ function Flashcard({ item, reps, sessionId, top, onNext, onLock }: QProps) {
               ))}
             </View>
           ) : (
-            <Button title={t.quiz.flashcard.flip} settle onPress={() => setFlipped(true)} />
+            <Button
+              title={t.quiz.flashcard.flip}
+              settle
+              onPress={() => {
+                tapHaptic();
+                setFlipped(true);
+              }}
+            />
           )}
         </>
       }
@@ -187,6 +197,9 @@ function Cloze({ item, sessionId, top, onNext, onLock }: QProps) {
       // '모르겠어요'면 적다 만 글자도 지운다. 결과 화면에 내 답으로 나온다
       setAnswer(r.graded_answer ?? value);
       setResult(r);
+      // '모르겠어요'는 스스로 넘긴 것이라 울리지 않는다
+      if (r.is_correct) successHaptic();
+      else if ((r.graded_answer ?? value).trim()) softHaptic();
       // 화면 읽기: 정답·오답은 색과 아래쪽 상자로만 보여서 말로도 알린다
       const solution = r.is_correct || !r.correct_answer ? [] : [t.quiz.cloze.correctAnswer(answerWithReading(r.correct_answer, item))];
       AccessibilityInfo.announceForAccessibilityWithOptions([r.is_correct ? t.quiz.correct : t.quiz.wrong, ...solution].join('. '), { queue: true });
@@ -273,7 +286,13 @@ function Cloze({ item, sessionId, top, onNext, onLock }: QProps) {
           accessibilityLabel={spoken([t.quiz.result.myAnswer, answer.trim() || t.quiz.result.unknown])}
         >
           <T style={[styles.answerText, { color: answer.trim() ? c.text : c.hint }]}>{answer.trim() || t.quiz.result.unknown}</T>
-          <Icon name={ok ? 'check' : 'close'} size={20} color={ok ? c.success : c.error} />
+          {ok ? (
+            <Pop>
+              <Icon name="check" size={22} color={c.success} />
+            </Pop>
+          ) : (
+            <Icon name="close" size={20} color={c.error} />
+          )}
         </View>
       ) : (
         <Input
@@ -293,7 +312,7 @@ function Cloze({ item, sessionId, top, onNext, onLock }: QProps) {
       )}
       <FuriganaToggle furigana={furigana} />
       {result && (
-        <View
+        <Rise
           style={[
             styles.verdict,
             ok
@@ -309,7 +328,7 @@ function Cloze({ item, sessionId, top, onNext, onLock }: QProps) {
           {/* 정답이어도 비슷한말로 맞혔으면 연습하는 표현을 알려 준다 */}
           {answer.trim() && result.feedback?.text ? <T v="sub">{result.feedback.text}</T> : null}
           {result.spelling_note && <T v="sub" style={{ color: c.text }}>{t.quiz.cloze.spelling(keepKatakana(result.spelling_note, item.expression))}</T>}
-        </View>
+        </Rise>
       )}
     </Page>
   );
@@ -388,6 +407,9 @@ function Compose({ item, sessionId, top, onNext, onLock }: QProps) {
   // 화면 읽기: 채점이 늦게 끝나도 알린다. 이미 다음 문제로 넘어갔으면 이 화면이 없어서 읽지 않는다
   useEffect(() => {
     if (!result) return;
+    // 채점하지 못했으면(null) 울리지 않는다
+    if (result.is_correct) successHaptic();
+    else if (result.is_correct === false) softHaptic();
     const verdict = result.is_correct === null ? t.quiz.compose.ungraded : result.is_correct ? t.quiz.correct : t.quiz.compose.notQuite;
     AccessibilityInfo.announceForAccessibilityWithOptions([verdict, result.feedback?.text].filter(Boolean).join('. '), { queue: true });
   }, [result]);
@@ -483,6 +505,11 @@ function Compose({ item, sessionId, top, onNext, onLock }: QProps) {
             <T v="text">{answer.trim()}</T>
           </Card>
           <View style={styles.gradeRow}>
+            {result?.is_correct && (
+              <Pop>
+                <Icon name="check" size={22} color={c.success} />
+              </Pop>
+            )}
             {result ? (
               <T v="item" style={{ color: result.is_correct === null ? c.sub : result.is_correct ? c.success : c.error }}>
                 {result.is_correct === null ? t.quiz.compose.ungraded : result.is_correct ? t.quiz.correct : t.quiz.compose.notQuite}
@@ -497,7 +524,11 @@ function Compose({ item, sessionId, top, onNext, onLock }: QProps) {
               </T>
             )}
           </View>
-          {result?.feedback?.text ? <T v="sub">{result.feedback.text}</T> : null}
+          {result?.feedback?.text ? (
+            <Rise>
+              <T v="sub">{result.feedback.text}</T>
+            </Rise>
+          ) : null}
           {!result && !failed && !removed && <T v="caption">{t.quiz.compose.canSkip}</T>}
           {[
             { label: t.quiz.compose.corrected, text: corrected },

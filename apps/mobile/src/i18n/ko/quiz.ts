@@ -97,6 +97,10 @@ export const quiz = {
     /** stacked: 글씨가 커서 한 줄에 안 들어갈 때. 둘째 줄이 '·'로 시작하지 않게 줄을 나눈다 */
     stats: (solved: number, written: number, today: boolean, stacked = false) =>
       `${today ? '오늘' : '이번에'} 푼 문제 ${solved}개${written ? `${stacked ? '\n' : ' · '}${today ? '이번에 ' : ''}쓴 문장 ${written}개` : ''}`,
+    /** 연속 일수 아래 요일. 일요일부터 */
+    weekdays: ['일', '월', '화', '수', '목', '금', '토'],
+    /** 넘어가는 숫자 — 화면 읽기 */
+    streakRoll: (n: number) => `연속 ${n}일`,
     goalMet: (streak: number) => `오늘 목표 달성! 연속 ${streak}일째`,
     /** 목표는 채웠는데 다른 언어나 새로 저장한 표현의 문제가 남았을 때. '이어서 학습' 위에 '목표 달성'이라고 하지 않는다 */
     goalMetLeft: (left: number, streak: number) => `연속 ${streak}일째예요.\n오늘 ${left}문제 남았어요.`,

@@ -2,10 +2,12 @@
 //   (palette.test.ts가 node로 바로 읽어서 대비를 검사 — 색을 바꾸면 `npm test`)
 // 기준: 글자 4.5:1(bg·fill 위), 입력창·카드·칩 테두리 3:1(bg 위). divider는 장식이라 대상 아님
 // 먹 & 레몬 (12/26): 펜(먹색)은 내가 하는 일 — 공유한 문장의 밑줄, 버튼, 체크. 형광(레몬)은 AI가 찾아 준 표현에만
+//   예외는 홈의 연속 일수 하나 (12/29, streakPen). 오늘 목표를 채운 날만 글자 아래쪽에 긋는다
 //   회색은 살짝 따뜻하게. 다크는 형광을 그대로 두고 펜만 밝게 바꾼다
 export const LIGHT = {
   pen: '#1a1a1a', // 밑줄
   highlight: '#ffe14a', // 형광 — 문장 속 표현에만. 버튼·배지에는 쓰지 않는다
+  streakPen: '#ffe14a', // 홈 연속 일수 아래쪽 형광펜. 글자색은 그대로(text)
   highlightAlt: '#ffe14b', // 형광 조각을 나눌 때만 (Marked.tsx). 눈으로는 같은 색
   onHighlight: '#1a1a1a',
   text: '#1a1a1a',
@@ -35,6 +37,7 @@ export type Colors = typeof LIGHT;
 export const DARK: Colors = {
   pen: '#f4f4ef',
   highlight: '#ffe14a',
+  streakPen: '#a68900', // 흰 글자가 읽히게 어둡게
   highlightAlt: '#ffe14b',
   onHighlight: '#1a1a1a',
   text: '#f4f4ef',

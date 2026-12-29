@@ -52,7 +52,15 @@ export default function Quiz() {
 
   if (phase.kind === 'done')
     return (
-      <Result outcomes={phase.outcomes} summary={phase.summary} onSaveAgain={phase.saveAgain} mode={mode} top={top} onAgain={again} />
+      <Result
+        outcomes={phase.outcomes}
+        summary={phase.summary}
+        firstGoal={phase.firstGoal}
+        onSaveAgain={phase.saveAgain}
+        mode={mode}
+        top={top}
+        onAgain={again}
+      />
     );
 
   return (

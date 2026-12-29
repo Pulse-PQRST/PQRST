@@ -9,6 +9,7 @@ import { setSolving } from '@/lib/notifications';
 import { useProfile } from '@/lib/profile';
 import { completeSession, fetchExtraQuiz, fetchReps, fetchTodayQuiz, type SessionSummary, startSession, subscribeGraded } from '@/lib/quiz';
 import { isStaleSession, studiedOn } from '@/lib/streak';
+import { firstGoal, laterDay } from '@/lib/streak-reward';
 import { useReconnected } from '@/lib/use-connection';
 
 import type { Mode, Outcome } from './model';
@@ -20,8 +21,8 @@ type Phase =
   | { kind: 'error'; message: string }
   | { kind: 'running'; set: QuizSet }
   | { kind: 'finishing' }
-  /** saveAgain: 세션을 닫지 못했을 때만. 다시 닫아 본다 */
-  | { kind: 'done'; outcomes: Outcome[]; summary: SessionSummary | null; saveAgain?: () => Promise<void> };
+  /** firstGoal: 이 세트로 오늘 목표를 처음 채웠다. saveAgain: 세션을 닫지 못했을 때만. 다시 닫아 본다 */
+  | { kind: 'done'; outcomes: Outcome[]; summary: SessionSummary | null; firstGoal: boolean; saveAgain?: () => Promise<void> };
 
 type Prepared =
   | { kind: 'running'; mode: Mode; set: QuizSet }
@@ -53,6 +54,10 @@ export function useQuizSet(first: { mode: Mode; orExtra: boolean }) {
   /** 이미 넘어간 칸. 같은 문제에서 두 번 넘어가지 않게 */
   const passed = useRef(-1);
   const startedAt = useRef(new Date());
+  /** 세트를 시작할 때 알던 마지막 학습일. 이 세트로 처음 목표를 채웠는지 본다 */
+  const metBefore = useRef(profile.last_study_date);
+  /** 앞 세트로 목표를 채운 날. 프로필을 다시 받기 전에 다음 세트를 시작할 수 있다 */
+  const metDay = useRef<string | null>(null);
   /** 마지막에 부른 것. 실패하면 그대로 다시 부른다 */
   const asked = useRef(first);
   const set = phase.kind === 'running' ? phase.set : null;
@@ -73,6 +78,7 @@ export function useQuizSet(first: { mode: Mode; orExtra: boolean }) {
 
   const again = (next: Mode, orExtra = false) => {
     asked.current = { mode: next, orExtra };
+    metBefore.current = laterDay(profile.last_study_date, metDay.current);
     outcomes.current = [];
     passed.current = -1;
     setLocked(false);
@@ -124,13 +130,20 @@ export function useQuizSet(first: { mode: Mode; orExtra: boolean }) {
     let saveAgain: (() => Promise<void>) | undefined;
     try {
       summary = await completeSession(sessionId);
+      if (summary.goal_met) metDay.current = laterDay(metDay.current, localDate(startedAt.current));
       refreshProfile(); // streak·마지막 학습일 → 알림 다시 예약 (오늘 목표를 채웠으면 남은 알림 취소)
     } catch (e) {
       console.warn('complete session', errorMessage(e));
       saveAgain = () => finish(sessionId);
     }
     // 다시 보낸 작문의 결과는 같은 객체 안에 채워진다. 새 객체로 넘겨야 결과 화면이 피드백을 다시 그린다
-    setPhase({ kind: 'done', outcomes: outcomes.current.map((o) => ({ ...o })), summary, saveAgain });
+    setPhase({
+      kind: 'done',
+      outcomes: outcomes.current.map((o) => ({ ...o })),
+      summary,
+      firstGoal: firstGoal(summary?.goal_met, metBefore.current, startedAt.current),
+      saveAgain,
+    });
   };
 
   /** outcome이 없으면 건너뛰기 */

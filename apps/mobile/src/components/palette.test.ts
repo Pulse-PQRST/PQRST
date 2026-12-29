@@ -36,6 +36,9 @@ for (const [name, p] of [
     ])
       for (const bg of [p.bg, tint]) assert.ok(contrast(fg, bg) >= 4.5, `${fg} on ${bg}: ${contrast(fg, bg).toFixed(2)}`);
   });
+  test(`${name}: 연속 일수(큰 글자)와 형광펜 3:1`, () => {
+    assert.ok(contrast(p.text, p.streakPen) >= 3, `text on streakPen: ${contrast(p.text, p.streakPen).toFixed(2)}`);
+  });
   test(`${name}: 비활성 메인 버튼 글자가 읽힘 (3:1)`, () => {
     assert.ok(contrast(p.hint, p.disabledBg) >= 3, `hint on disabledBg: ${contrast(p.hint, p.disabledBg).toFixed(2)}`);
   });
