@@ -13,8 +13,10 @@ import { FeedbackSheet } from './FeedbackSheet';
 
 const WIDTH = 18;
 const HEIGHT = 40;
-/** 보이는 것보다 넓게 눌리는 자리 */
+/** 위아래로 보이는 것보다 넓게 눌리는 자리 */
 const REACH = 16;
+/** 왼쪽은 화면 여백(20) 안에서만. 넘으면 줄 오른쪽 끝의 체크박스를 눌러도 신고 창이 열린다 */
+const REACH_LEFT = 20 - WIDTH;
 /** 이만큼 움직이면 누른 것이 아니라 끈 것 */
 const SLOP = 6;
 // 앱 색과 상관없는 안전 표지 색. 테스트용이라 레몬색 규칙(palette.ts)의 대상이 아니다
@@ -88,9 +90,15 @@ export function ReportTab() {
   const { height } = useWindowDimensions();
   const { top } = useReportPlace();
   const [open, setOpen] = useState(false);
+  /** 연 순간의 화면과 문제 번호. 그리면서 읽으면 React Compiler가 path만 보고 옛 값을 다시 써서 번호가 빠진다 */
+  const [report, setReport] = useState('');
   const [sent, setSent] = useState(false);
   const [pressed, setPressed] = useState(false);
   const drag = useRef({ y: 0, top: 0, moved: false });
+  const openSheet = () => {
+    setReport(reportContext(path));
+    setOpen(true);
+  };
 
   return (
     <>
@@ -101,7 +109,7 @@ export function ReportTab() {
               accessible
               accessibilityRole="button"
               accessibilityLabel={t.settings.report.title}
-              onAccessibilityTap={() => setOpen(true)}
+              onAccessibilityTap={openSheet}
               onStartShouldSetResponder={() => true}
               onResponderTerminationRequest={() => false}
               onResponderGrant={(e) => {
@@ -115,7 +123,7 @@ export function ReportTab() {
               }}
               onResponderRelease={() => {
                 setPressed(false);
-                if (!drag.current.moved) setOpen(true);
+                if (!drag.current.moved) openSheet();
               }}
               onResponderTerminate={() => setPressed(false)}
               style={[styles.reach, { top: top - REACH }]}
@@ -132,7 +140,7 @@ export function ReportTab() {
       <FeedbackSheet
         visible={open}
         onClose={() => setOpen(false)}
-        report={reportContext(path)}
+        report={report}
         onSent={() => {
           setSent(true);
           setTimeout(() => setSent(false), 2000);
@@ -143,7 +151,7 @@ export function ReportTab() {
 }
 
 const styles = StyleSheet.create({
-  reach: { position: 'absolute', right: 0, paddingVertical: REACH, paddingLeft: REACH },
+  reach: { position: 'absolute', right: 0, paddingVertical: REACH, paddingLeft: REACH_LEFT },
   handle: {
     width: WIDTH,
     height: HEIGHT,

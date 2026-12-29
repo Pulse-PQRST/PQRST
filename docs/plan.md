@@ -18,7 +18,7 @@
 
 ---
 
-## 0. 지금 상태 (12/26 기준)
+## 0. 지금 상태 (12/29 기준)
 
 Must 범위 코드는 모두 들어갔고, 시뮬레이터와 실기기(iPhone 16 Pro)에서 주요 흐름을 확인했다.
 
@@ -26,7 +26,7 @@ Must 범위 코드는 모두 들어갔고, 시뮬레이터와 실기기(iPhone 1
 | --- | --- |
 | DB | `schema.md` 표의 마이그레이션. main에 머지하면 CI가 클라우드에 올린다. |
 | Edge Functions | `capture`, `analyze`, `confirm`, `grade`, `define`, `sense-items`, `link-email`, `delete-account`, `mcp`. `main`에 머지하면 CI가 DB와 함께 배포한다(12/25부터) |
-| 앱 (Expo SDK 58) | F0, F1, F2, F5~F9, 앱 안 추가, 태그(12/26). 12/25~26 변경은 Android 폰에서만 봤고 iOS는 아직이다 |
+| 앱 (Expo SDK 58) | F0, F1, F2, F5~F9, 앱 안 추가, 태그(12/26). 12/29에 #177까지의 main을 iOS 시뮬레이터에서 돌려 봤다(온보딩·튜토리얼, 퀴즈, Safari 글 공유, 신고, 다크 모드). 실기기에서 진동·알림 도착·스크린샷 공유를 보는 일이 남았다 |
 | 앱 배포 | 아직 없음. EAS 프로젝트도 연결 전이다(`app.config.ts`에 `projectId` 없음) |
 | 관리자 웹 | 별도 개인 레포 `HYE0NU/PQRST_admin`. 가설 판정, 온보딩 퍼널, 주 단위 리텐션, 받은 의견 |
 | 사용자 웹 | 배포 안 함. 임시 버전은 보관 레포 `HYE0NU/PQRST_web_legacy`에만 |
@@ -59,8 +59,8 @@ Android
 
 ### 남은 일
 - [ ] 12/29 점심까지 코드 마무리
-- [ ] EAS 프로젝트 연결하고 `projectId` 커밋하기(현우, §9)
-- [ ] iOS 첫 빌드를 올려 팀원끼리 써 보기(TestFlight 내부, §9). 12/29에 코드를 마무리한 뒤 선재에게 부탁한다
+- [ ] EAS 프로젝트 연결하고 `projectId` 커밋하기(선재가 `eas init`, 나온 값은 현우가 커밋, §9)
+- [ ] iOS 첫 빌드를 올려 팀원끼리 써 보기(TestFlight 내부, §9). 선재가 GitHub 레포를 받아 자기 Apple 계정으로 빌드하는 쪽으로 간다(12/29, 선재 확인 전)
 - [ ] 바로 베타 심사를 넣고, 통과하면 테스터에게 공개 링크 보내기(TestFlight 외부, §9). 7일을 지켜보고 1/9에 발표하려면 테스터가 1/2까지는 깔아야 한다
 - [ ] Android APK 빌드와 설치 확인(은석, §9). GitHub에 올린다
 - [ ] 설치 안내(`install-guide/install-guide.html`)에 TestFlight 링크와 APK 링크를 넣고 `build.sh`로 PDF를 다시 만들어 테스터에게 보내기
@@ -239,6 +239,7 @@ PQRST/
 
 - Key Result 3은 며칠 뒤에도 기억하는지를 본다. 원래 알던 표현도 섞이고 비교할 집단이 없어서, 앱 덕분이라고까지 말하지는 못한다. 되돌아갈지는 가설 1·2로 정한다.
 - 12/28 회의에서 세 기준을 모두 성공 30%, 실패 15%로 맞췄다. 전에는 가설 2와 Key Result 3이 40%, 20%였다.
+- 12/29 멘토 피드백은 12/28 전 기준(40%, 20%)을 보고 쓴 것이다. 가설 1과 2는 조금 높고, Key Result 3은 한 번 공부한 표현이라 40%보다 높여도 되고 나머지보다 부수적이라고 했다. 집중할 KPI를 하나만 정하고, 못 채웠을 때 무엇을 바꿀지도 미리 정하라고 했다. 아직 정하지 않았다(`questions/fix-ios-check-1229.md`).
 - 성공과 실패 사이는 보류다. 기본 덱 표현은 세지 않고, 같은 표현은 하나로 센다.
 - 관리자 웹 첫 화면이 이 기준으로 판정한다. 기준값은 관리자 웹 설정에서 바꾼다.
 - 배포 대상, 채널, 되돌아가기 규칙은 노션 '출시 준비하기'에 있다.
@@ -306,8 +307,8 @@ PQRST/
 | Apple 베타 심사 | 없음 | 첫 빌드는 필요. 같은 버전의 다음 빌드는 생략될 수 있음 |
 
 #### 처음 한 번 준비할 것
-- [ ] 계정 종류(개인, 조직)를 확인한다. 주인은 프로젝트 보조 개발자다(12/25 확정). 개인 계정이면 추가한 사용자는 인증서와 번들 ID를 다룰 수 없어서([Apple 역할 안내](https://developer.apple.com/support/roles/)) 첫 빌드의 Apple 로그인은 계정 주인이 한다.
-- [ ] EAS 프로젝트를 둘 Expo 계정을 정하고 `eas init`으로 연결한다. 빌드할 사람의 계정을 권한다. `app.config.ts`에 아직 `projectId`가 없고, 자동으로 적히지도 않는다. 나온 값을 `extra.eas.projectId`에 손으로 넣고 커밋한다(공개해도 되는 값).
+- [ ] 계정 종류(개인, 조직)를 확인한다. 주인은 프로젝트 보조 개발자다(12/25 확정). 개인 계정이면 추가한 사용자는 인증서와 번들 ID를 다룰 수 없어서([Apple 역할 안내](https://developer.apple.com/support/roles/)) 첫 빌드의 Apple 로그인은 계정 주인이 한다. API 키만으로는 App Group이 등록되지 않는다([Expo 문서](https://docs.expo.dev/build-reference/ios-capabilities/)). 그래서 주인이 이 레포를 받아 직접 빌드한다(12/29). 비밀번호나 인증서를 주고받을 일이 없다.
+- [ ] 빌드할 사람의 Expo 계정으로 `eas init`을 돌려 EAS 프로젝트를 연결한다. EAS 빌드는 클라우드에서 돌아서 Mac이 없어도 된다. `app.config.ts`에 아직 `projectId`가 없고, 자동으로 적히지도 않는다. 나온 값을 `extra.eas.projectId`에 손으로 넣고 커밋한다(공개해도 되는 값).
 - [ ] EAS 환경변수 `EXPO_PUBLIC_SUPABASE_URL`, `EXPO_PUBLIC_SUPABASE_PUBLISHABLE_KEY`를 production 환경에 넣는다. 방법은 루트 `README.md`의 Android 절과 같고 `--environment production`만 다르다.
 - [ ] 앱과 공유 확장의 번들 ID, App Group을 그 Apple 팀에 등록한다. `com.pullin.app`을 다른 개발자가 쓰고 있어 막히면 `com.pullinapp.app`으로 바꾼다(`app.config.ts`, `eas.json`).
 
@@ -351,6 +352,7 @@ PQRST/
 
 | 리스크 | 대응 |
 | --- | --- |
+| 테스터가 TestFlight를 낯설어함 | 공개 링크 하나로 받게 하고, 설치 안내 PDF에 순서를 적는다. 웹(PWA)으로는 바꾸지 않는다. iPhone에서는 웹앱이 공유 시트에 나오지 않아([지원 현황](https://caniuse.com/mdn-manifests_webapp_share_target)) F1과 F2를 쓸 수 없다 |
 | TestFlight 베타 심사가 늦어짐 | 빌드를 먼저 올린다. 심사 전에는 팀원(내부 테스터)과 Android APK로 시작 |
 | 발표장 같은 IP에서 익명 로그인이 몰림 | 익명 로그인은 IP당 150/h다. 청중이 몰리면 LLM 하루 상한($2)이 먼저 걸릴 수 있으니, 발표 날 관리자 웹 비용 화면을 본다. |
 | 시뮬레이터와 실기기 차이(확장 메모리) | 실기기에서 확인. 이미지는 업로드 전에 긴 변 1600px로 줄인다. 스크롤 캡처처럼 비율이 3배를 넘으면 2576px이다(모델 상한). |
