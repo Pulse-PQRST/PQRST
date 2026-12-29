@@ -14,8 +14,8 @@ insert into auth.users (id) values
 -- ---------------- profiles: 새 칸·새 알림 설정 기본값 ----------------
 select pg_temp.check('profiles.review_reminder default true',
   (select review_reminder from public.profiles where id = 'aaaaaaaa-0000-0000-0000-000000000001'));
-select pg_temp.check('notification_settings v3 default (daily_count 2, quiet 23–08, streak_nudge)',
-  (select notification_settings ->> 'daily_count' = '2'
+select pg_temp.check('notification_settings v3 default (daily_count 3, quiet 23–08, streak_nudge)',
+  (select notification_settings ->> 'daily_count' = '3'
       and notification_settings -> 'quiet' = '["23:00", "08:00"]'::jsonb
       and (notification_settings ->> 'streak_nudge')::boolean
      from public.profiles where id = 'aaaaaaaa-0000-0000-0000-000000000001'));

@@ -4,6 +4,7 @@ import { StyleSheet, View } from 'react-native';
 
 import { Heading } from '@/components/FirstScreen';
 import { DailyCountSlider } from '@/components/NotificationSheets';
+import { QuizSizeSlider } from '@/components/StepSlider';
 import { Card, Checkbox, Chip, ListItem, Radio, T, Toggle, useColors } from '@/components/ui';
 import { t } from '@/i18n';
 import { TOPICS, type Topic } from '@/lib/decks';
@@ -147,23 +148,37 @@ export function TopicsStep({
   );
 }
 
-export function AutoSaveStep({ on, onChange }: { on: boolean; onChange: (on: boolean) => void }) {
+export function AutoSaveStep({ on, onChange }: { on: boolean | null; onChange: (on: boolean) => void }) {
   return (
     <>
       <Heading title={t.onboarding.autosave.title} />
       <Choice
-        selected={on}
+        selected={on === true}
         title={t.onboarding.autosave.autoTitle}
         sub={t.onboarding.autosave.autoSub}
         onPress={() => onChange(true)}
       />
       <Choice
-        selected={!on}
+        selected={on === false}
         title={t.onboarding.autosave.manualTitle}
         sub={t.onboarding.autosave.manualSub}
         onPress={() => onChange(false)}
       />
       <T v="sub">{t.onboarding.autosave.changeLater}</T>
+    </>
+  );
+}
+
+/** 하루 문제 개수. hasDeck: 기본 덱을 받는 언어가 있으면 첫날 문제가 더 적은 이유를 적는다 (덱은 10개씩 사흘에 나눠 나온다) */
+export function GoalStep({ value, onChange, hasDeck }: { value: number; onChange: (n: number) => void; hasDeck: boolean }) {
+  return (
+    <>
+      <Heading title={t.onboarding.goal.title} sub={t.onboarding.goal.sub} />
+      <View>
+        <T v="item">{t.common.quizSize}</T>
+        <QuizSizeSlider value={value} onCommit={onChange} />
+      </View>
+      {hasDeck && <T v="caption">{t.onboarding.goal.deckNote}</T>}
     </>
   );
 }
@@ -216,9 +231,9 @@ function NotificationPreview({ lang }: { lang: string | undefined }) {
         <Image source={require('@/assets/images/icon.png')} style={styles.appIcon} />
         <View style={{ flex: 1, gap: 2 }}>
           <T v="text" style={{ fontWeight: '700' }}>
-            {t.notify.expressionTitle(PREVIEW_WORDS[lang ?? 'en'] ?? PREVIEW_WORDS.en)}
+            {t.notify.review[0].title(PREVIEW_WORDS[lang ?? 'en'] ?? PREVIEW_WORDS.en)}
           </T>
-          <T v="sub">{t.notify.expressionBody}</T>
+          <T v="sub">{t.notify.review[0].body('')}</T>
         </View>
         <T v="tiny">{t.onboarding.preview.time}</T>
       </View>

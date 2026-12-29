@@ -10,6 +10,8 @@ import { LANGUAGES } from './languages';
 export const QUIZ_MIN = 5;
 export const QUIZ_MAX = 30;
 export const QUIZ_STEP = 5;
+/** 온보딩에서 처음 보이는 하루 문제 개수. DB 기본값과 같게 */
+export const QUIZ_DEFAULT = 15;
 
 type Setting = 'auto_save' | 'review_reminder' | 'quiz_size' | 'hide_easy';
 
