@@ -20,11 +20,26 @@ export function Pop({ children }: { children: ReactNode }) {
   return <Animated.View style={style}>{children}</Animated.View>;
 }
 
-export function Rise({ children, style }: { children: ReactNode; style?: StyleProp<ViewStyle> }) {
+/** x, y: 처음에 얼마나 떨어져 있는지 */
+export function Rise({
+  children,
+  style,
+  delay = 100,
+  duration = 260,
+  x = 0,
+  y = 8,
+}: {
+  children: ReactNode;
+  style?: StyleProp<ViewStyle>;
+  delay?: number;
+  duration?: number;
+  x?: number;
+  y?: number;
+}) {
   const t = useSharedValue(0);
   useEffect(() => {
-    t.value = withDelay(100, withTiming(1, { duration: 260, easing: Easing.out(Easing.quad) }));
-  }, [t]);
-  const rise = useAnimatedStyle(() => ({ opacity: t.value, transform: [{ translateY: (1 - t.value) * 8 }] }));
+    t.value = withDelay(delay, withTiming(1, { duration, easing: Easing.out(Easing.quad) }));
+  }, [t, delay, duration]);
+  const rise = useAnimatedStyle(() => ({ opacity: t.value, transform: [{ translateX: (1 - t.value) * x }, { translateY: (1 - t.value) * y }] }));
   return <Animated.View style={[style, rise]}>{children}</Animated.View>;
 }

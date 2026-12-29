@@ -24,6 +24,7 @@ import { withArticle } from '@/lib/grammar';
 import { softHaptic, successHaptic, tapHaptic } from '@/lib/haptics';
 import { markedParts } from '@/lib/marks';
 import { clozeTranslation, composeTranslation, grade, type GradeResult } from '@/lib/quiz';
+import { useReportContext } from '@/lib/report-context';
 import { UserError } from '@/lib/user-error';
 
 import { type Outcome, type QProps, since, isCompose, correctedAnswer, modelAnswer, useStartTime, useRequestId } from './model';
@@ -34,6 +35,7 @@ const BIG_MAX_SCALE = 1.3;
 const BIG_INSET = 45;
 
 export function QuestionView(props: QProps) {
+  useReportContext(`${props.item.type} ${props.item.quiz_item_id}`);
   if (props.item.type === 'flashcard') return <Flashcard {...props} />;
   if (isCompose(props.item)) return <Compose {...props} />;
   return <Cloze {...props} />;

@@ -19,6 +19,7 @@ import { start } from './start.ts';
 import { tabs } from './tabs.ts';
 import { tags } from './tags.ts';
 import { time } from './time.ts';
+import { tutorial } from './tutorial.ts';
 
 export const ko = {
   common,
@@ -33,6 +34,7 @@ export const ko = {
   guide,
   start,
   onboarding,
+  tutorial,
   consent,
   settings,
   quiz,

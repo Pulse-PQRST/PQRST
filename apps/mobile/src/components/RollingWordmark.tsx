@@ -14,7 +14,8 @@ const WORDS = [
   { text: 'Пуллин', hold: 1100 },
 ];
 const COUNT = WORDS.length;
-const ROLL = { duration: 360, easing: Easing.bezier(0.3, 0, 0.1, 1) };
+/** 튜토리얼 첫 인사도 같은 움직임을 쓴다 */
+export const ROLL = { duration: 360, easing: Easing.bezier(0.3, 0, 0.1, 1) };
 const SIZE = 56;
 
 export function RollingWordmark() {

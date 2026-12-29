@@ -1,0 +1,142 @@
+// 신고 손잡이 (테스트용) — 모든 화면의 오른쪽 가장자리에 붙은 검정 바탕, 노랑 느낌표. 누르면 그 자리에서 의견 창이 열린다
+//   가리는 것이 있으면 위아래로 끌어 옮긴다. 쓰던 답은 그대로 남는다
+import { usePathname } from 'expo-router';
+import { type ReactNode, useEffect, useRef, useState, useSyncExternalStore } from 'react';
+import { Keyboard, Platform, StyleSheet, Text, useWindowDimensions, View } from 'react-native';
+import { useSafeAreaInsets } from 'react-native-safe-area-context';
+import { FullWindowOverlay } from 'react-native-screens';
+
+import { t } from '@/i18n';
+import { reportContext } from '@/lib/report-context';
+
+import { FeedbackSheet } from './FeedbackSheet';
+
+const WIDTH = 18;
+const HEIGHT = 40;
+/** 보이는 것보다 넓게 눌리는 자리 */
+const REACH = 16;
+/** 이만큼 움직이면 누른 것이 아니라 끈 것 */
+const SLOP = 6;
+// 앱 색과 상관없는 안전 표지 색. 테스트용이라 레몬색 규칙(palette.ts)의 대상이 아니다
+const YELLOW = '#ffc400';
+const BLACK = '#111111';
+
+/** iOS는 네이티브 모달(퀴즈·편집)이 루트를 덮어서 그 위의 창에 띄운다 */
+const OnTop = ({ children }: { children: ReactNode }) => (Platform.OS === 'ios' ? <FullWindowOverlay>{children}</FullWindowOverlay> : children);
+
+/** 화면 높이에서 차지하는 자리 (0~1). 온보딩 안내가 손잡이를 따라가게 밖에 둔다 */
+let place = 0.5;
+const watchers = new Set<() => void>();
+const move = (y: number) => {
+  place = y;
+  watchers.forEach((f) => f());
+};
+const watch = (f: () => void) => {
+  watchers.add(f);
+  return () => {
+    watchers.delete(f);
+  };
+};
+
+/** 올라온 키보드의 높이. 없으면 0 */
+function useKeyboardHeight() {
+  const [kb, setKb] = useState(() => (Keyboard.isVisible() ? (Keyboard.metrics()?.height ?? 0) : 0));
+  useEffect(() => {
+    const show = Keyboard.addListener('keyboardDidShow', (e) => setKb(e.endCoordinates.height));
+    const hide = Keyboard.addListener('keyboardDidHide', () => setKb(0));
+    return () => {
+      show.remove();
+      hide.remove();
+    };
+  }, []);
+  return kb;
+}
+
+/** 손잡이의 위쪽 끝과 가운데. 키보드가 올라오면 그 위로 비켰다가, 내려가면 제자리로 돌아온다 */
+export function useReportPlace() {
+  const at = useSyncExternalStore(watch, () => place);
+  const { height } = useWindowDimensions();
+  const insets = useSafeAreaInsets();
+  const kb = useKeyboardHeight();
+  // Android의 키보드 높이에는 아래 내비게이션 막대가 빠져 있다
+  const floor = kb ? height - kb - insets.bottom - 12 : height - insets.bottom - 60;
+  const top = Math.min(floor - HEIGHT, Math.max(insets.top + 60, at * height));
+  return { top, center: top + HEIGHT / 2, width: WIDTH };
+}
+
+export function ReportTab() {
+  const path = usePathname();
+  const { height } = useWindowDimensions();
+  const { top } = useReportPlace();
+  const [open, setOpen] = useState(false);
+  const [sent, setSent] = useState(false);
+  const [pressed, setPressed] = useState(false);
+  const drag = useRef({ y: 0, top: 0, moved: false });
+
+  return (
+    <>
+      {!open && (
+        <OnTop>
+          <View pointerEvents="box-none" style={StyleSheet.absoluteFill}>
+            <View
+              accessible
+              accessibilityRole="button"
+              accessibilityLabel={t.settings.report.title}
+              onAccessibilityTap={() => setOpen(true)}
+              onStartShouldSetResponder={() => true}
+              onResponderTerminationRequest={() => false}
+              onResponderGrant={(e) => {
+                drag.current = { y: e.nativeEvent.pageY, top, moved: false };
+                setPressed(true);
+              }}
+              onResponderMove={(e) => {
+                const dy = e.nativeEvent.pageY - drag.current.y;
+                if (Math.abs(dy) > SLOP) drag.current.moved = true;
+                if (drag.current.moved) move((drag.current.top + dy) / height);
+              }}
+              onResponderRelease={() => {
+                setPressed(false);
+                if (!drag.current.moved) setOpen(true);
+              }}
+              onResponderTerminate={() => setPressed(false)}
+              style={[styles.reach, { top: top - REACH }]}
+            >
+              <View style={[styles.handle, pressed && styles.pressed]}>
+                <Text allowFontScaling={false} style={styles.mark}>
+                  {sent ? '✓' : '!'}
+                </Text>
+              </View>
+            </View>
+          </View>
+        </OnTop>
+      )}
+      <FeedbackSheet
+        visible={open}
+        onClose={() => setOpen(false)}
+        report={reportContext(path)}
+        onSent={() => {
+          setSent(true);
+          setTimeout(() => setSent(false), 2000);
+        }}
+      />
+    </>
+  );
+}
+
+const styles = StyleSheet.create({
+  reach: { position: 'absolute', right: 0, paddingVertical: REACH, paddingLeft: REACH },
+  handle: {
+    width: WIDTH,
+    height: HEIGHT,
+    backgroundColor: BLACK,
+    borderTopLeftRadius: 7,
+    borderBottomLeftRadius: 7,
+    borderWidth: 1.5,
+    borderRightWidth: 0,
+    borderColor: YELLOW,
+    alignItems: 'center',
+    justifyContent: 'center',
+  },
+  pressed: { width: WIDTH + 6 },
+  mark: { color: YELLOW, fontSize: 14, lineHeight: 18, fontWeight: '900', includeFontPadding: false },
+});

@@ -1,4 +1,4 @@
-// F0 온보딩 화면 흐름: 학습 언어, 난이도, 관심사, 저장하는 법, 자동 저장, 하루 문제 개수, 알림 순서
+// F0 온보딩 화면 흐름: 학습 언어, 난이도, 관심사, 저장하는 법, 자동 저장, 하루 문제 개수, 알림 순서. 끝에 튜토리얼(가짜 화면)
 //   회원가입과 개인정보 동의는 이보다 먼저 한다 (components/StartFlow)
 //   난이도와 관심사는 언어를 몇 개 골라도 한 페이지씩이다 (docs/onboarding-topics.md)
 //   고른 값은 화면 상태에만 두고 마지막 알림 단계에서 한 번에 저장한다
@@ -9,7 +9,9 @@ import { Platform } from 'react-native';
 
 import { Heading } from '@/components/FirstScreen';
 import { type Answers, firstAnswers, orderedLangs, toResult } from '@/components/onboarding/answers';
+import { ReportStep } from '@/components/onboarding/ReportStep';
 import { AutoSaveStep, GoalStep, LanguageStep, LevelStep, NotifyStep, TopicsStep } from '@/components/onboarding/steps';
+import { SCENES, Tutorial } from '@/components/onboarding/Tutorial';
 import { SaveGuide } from '@/components/SaveGuide';
 import { Button, ErrorText, Page, T, TopBar } from '@/components/ui';
 import { t } from '@/i18n';
@@ -17,6 +19,7 @@ import { useBack } from '@/lib/back';
 import { logInstall } from '@/lib/install-log';
 import { requestPermission } from '@/lib/notifications';
 import type { OnboardingResult } from '@/lib/onboarding';
+import { REPORT_ON } from '@/lib/report-context';
 import { useSettled } from '@/lib/use-settled';
 
 const STEPS = ['lang', 'level', 'topics', 'guide', 'autosave', 'goal', 'notify'] as const;
@@ -25,10 +28,16 @@ const IS_WEB = Platform.OS === 'web';
 export function OnboardingFlow({
   initialLangs = [],
   onFinish,
+  replay = false,
+  tutorialOnly = false,
 }: {
   initialLangs?: string[];
   /** 저장 실패면 오류 문구 */
   onFinish: (r: OnboardingResult) => Promise<string | null>;
+  /** 다시 보기 (개발용, app/onboarding-replay). 본 단계를 기록하지 않고 알림 권한도 묻지 않는다 */
+  replay?: boolean;
+  /** 다시 보기에서 튜토리얼부터 */
+  tutorialOnly?: boolean;
 }) {
   const [step, setStep] = useState(0);
   const [answers, setAnswers] = useState(() => firstAnswers(initialLangs));
@@ -40,13 +49,23 @@ export function OnboardingFlow({
   const langs = orderedLangs(answers);
   const cur = STEPS[Math.min(step, STEPS.length - 1)];
   useEffect(() => {
+    if (replay) return;
     // 1번은 회원가입 (SignupPage)
     logInstall({ name: 'onboarding_view', step: cur, index: STEPS.indexOf(cur) + 2 });
-  }, [cur]);
+  }, [cur, replay]);
   // 단계가 바뀐 직후의 누름은 무시한다. '다음'을 두 번 누르면 같은 자리의 '알림 안 받기'가 눌린다
-  const settled = useSettled(cur);
+  /** 알림 단계에서 고른 것. 정해지면 튜토리얼이 나오고, 신고 손잡이 안내(REPORT_ON일 때만)로 끝난다 */
+  const [allowed, setAllowed] = useState<boolean | null>(tutorialOnly ? false : null);
+  /** 튜토리얼 장면. 끝까지 봤으면 SCENES.length */
+  const [scene, setScene] = useState(0);
+  const settled = useSettled(allowed === null ? cur : 'report');
   const next = () => setStep((s) => Math.min(STEPS.length - 1, s + 1));
-  const back = () => setStep((s) => Math.max(0, s - 1));
+  const back = () => {
+    if (allowed === null) return setStep((s) => Math.max(0, s - 1));
+    setError(null);
+    if (scene === 0) setAllowed(null);
+    else setScene(scene - 1);
+  };
   // Android 뒤로 버튼은 이전 단계로 (첫 단계에서만 앱을 나간다).
   useBack(() => {
     if (saving) return true;
@@ -65,9 +84,15 @@ export function OnboardingFlow({
     }
     // 성공하면 루트가 탭으로 바꾼다
   };
+  /** 알림 단계를 마쳤다 */
+  const decide = (ok: boolean) => {
+    setSaving(null);
+    setScene(0);
+    setAllowed(ok);
+  };
   const allow = async () => {
     setSaving('allow'); // 허용 창이 뜨기 전에 또 누르면 저장도 두 번 된다
-    finish(await requestPermission().catch(() => false), 'allow');
+    decide(replay || (await requestPermission().catch(() => false)));
   };
   const top = <TopBar title={`${step + 1}/${STEPS.length}`} onBack={step === 0 ? undefined : () => !saving && back()} />;
   const nextButton = (disabled = false) => <Button title={t.common.next} disabled={disabled} onPress={() => settled() && next()} />;
@@ -151,13 +176,44 @@ export function OnboardingFlow({
                     kind="ghost"
                     loading={saving === 'skip'}
                     disabled={saving === 'allow'}
-                    onPress={() => settled() && finish(false, 'skip')}
+                    onPress={() => settled() && decide(false)}
                   />
                 </>
               ),
             };
     }
   };
+  if (allowed !== null && scene < SCENES.length) {
+    const end = () => (REPORT_ON ? setScene(SCENES.length) : finish(allowed, 'allow'));
+    return (
+      <Tutorial
+        at={scene}
+        lang={langs[0]}
+        onNext={() => (scene === SCENES.length - 1 ? end() : setScene(scene + 1))}
+        onBack={back}
+        onSkip={end}
+        saving={!!saving}
+        error={errorLine}
+      />
+    );
+  }
+  if (allowed !== null)
+    return (
+      <Page
+        key="report"
+        scroll={false}
+        top={<TopBar onBack={() => !saving && back()} />}
+        overlay={<ReportStep />}
+        footer={
+          <>
+            {errorLine}
+            <Button title={t.onboarding.notify.start} loading={!!saving} onPress={() => settled() && finish(allowed, 'allow')} />
+          </>
+        }
+      >
+        {null}
+      </Page>
+    );
   const { body, footer } = page();
 
   return (
