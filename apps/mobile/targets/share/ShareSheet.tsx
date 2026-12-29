@@ -25,6 +25,7 @@ import { captureErrorMessage, resendUseless, sendCaptureImage, sendCaptureText, 
 import { newClientId } from '../../src/lib/id';
 
 import { DARK, LIGHT } from '../../src/components/palette';
+import { Wordmark } from '../../src/components/Wordmark';
 import { t } from '../../src/i18n';
 import { stripSharedUrls } from '../../src/lib/sentences';
 import { queueEvent, readToken, writeToken } from '../../src/lib/share-store';
@@ -192,11 +193,7 @@ function Sheet(props: ShareProps) {
               {phase.kind === 'sent' || (phase.kind === 'error' && !phase.retry) ? t.common.close : t.common.cancel}
             </Text>
           </Pressable>
-          <View style={styles.logo}>
-            <Text style={[styles.logoText, { color: c.text }]}>
-              Pullin’
-            </Text>
-          </View>
+          <Wordmark size={18 * scale} color={c.text} />
           <View style={{ width: 48 }} />
         </View>
 
@@ -411,8 +408,6 @@ const styles = StyleSheet.create({
     paddingVertical: 14,
   },
   headerButton: { fontSize: 15 },
-  logo: { flexDirection: 'row', alignItems: 'baseline', gap: 4 },
-  logoText: { fontSize: 18, fontWeight: '700' },
   center: { alignItems: 'center', justifyContent: 'center', gap: 10, paddingHorizontal: 20, paddingVertical: 24, flex: 1 },
   toast: { minHeight: 49, borderRadius: 12, paddingHorizontal: 24, justifyContent: 'center' },
   toastText: { fontSize: 14, fontWeight: '700' },

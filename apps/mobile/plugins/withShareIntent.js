@@ -4,7 +4,7 @@
 // 받는 쪽 코드는 modules/share-intent (로컬 Expo 모듈).
 const { AndroidConfig, withAndroidManifest } = require('expo/config-plugins');
 
-// 텍스트 선택 메뉴(PROCESS_TEXT)에 보이는 이름 — 공유 시트에는 앱 이름(Pullin’)이 그대로 보인다
+// 텍스트 선택 메뉴(PROCESS_TEXT)에 보이는 이름 — 공유 시트에는 앱 이름(Pullin)이 그대로 보인다
 const PROCESS_TEXT_LABEL = 'Pullin’에 저장';
 
 const SEND = 'android.intent.action.SEND';

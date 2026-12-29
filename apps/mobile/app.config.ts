@@ -13,8 +13,8 @@ const KOREAN = { CFBundleDevelopmentRegion: 'ko', CFBundleLocalizations: ['ko'] 
 
 export default ({ config }: ConfigContext): ExpoConfig => ({
   ...config,
-  // 홈 화면 이름은 모두 Pullin’ — 사람마다 달라야 하는 건 번들 ID·App Group뿐. 버전 줄(설정 맨 아래)에 variant가 보임
-  name: 'Pullin’',
+  // 홈 화면 이름은 모두 Pullin(기호 없이) — 사람마다 달라야 하는 건 번들 ID·App Group뿐. 버전 줄(설정 맨 아래)에 variant가 보임
+  name: 'Pullin',
   slug: 'pqrst',
   version: '0.1.0',
   orientation: 'portrait',

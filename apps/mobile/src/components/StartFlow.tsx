@@ -1,11 +1,11 @@
 // 계정이 없을 때의 처음 화면: 로고와 [회원가입] [로그인]. 회원가입(개인정보 동의 포함)을 마치면 온보딩(app/onboarding.tsx)으로 간다
 //   동의하고 가입을 누르기 전에는 계정을 만들지 않는다. 봇이나 바로 나간 방문자마다 빈 계정이 생기지 않는다
 //   로그인으로 들어오면 그 계정에 남은 것부터 이어진다 (동의 → 온보딩 → 홈)
-import { Image } from 'expo-image';
 import { useEffect, useState } from 'react';
-import { StyleSheet, useColorScheme, View } from 'react-native';
+import { StyleSheet, View } from 'react-native';
 
 import { EmailPasswordForm } from '@/components/EmailPasswordForm';
+import { RollingWordmark } from '@/components/RollingWordmark';
 import { SignupPage } from '@/components/SignupPage';
 import { Button, Page, Sheet, T } from '@/components/ui';
 import { t } from '@/i18n';
@@ -61,9 +61,8 @@ export function StartFlow({ onReady }: { onReady?: () => Promise<string | null> 
   );
 }
 
-/** 로고는 스플래시와 같은 그림과 크기. 그림에 여백이 있어 이름을 당겨 붙인다 */
+/** 가운데에는 이름만 둔다. 따옴표 그림은 바로 앞 스플래시에서 이미 보인다 */
 function Welcome({ onSignup, onLogin }: { onSignup: () => void; onLogin: () => void }) {
-  const dark = useColorScheme() === 'dark';
   return (
     <Page
       scroll={false}
@@ -75,15 +74,7 @@ function Welcome({ onSignup, onLogin }: { onSignup: () => void; onLogin: () => v
       }
     >
       <View style={styles.center}>
-        <Image
-          source={dark ? require('@/assets/images/splash-icon-dark.png') : require('@/assets/images/splash-icon.png')}
-          style={styles.logo}
-          contentFit="contain"
-          accessible={false}
-        />
-        <T v="display" style={{ marginTop: -36 }}>
-          Pullin’
-        </T>
+        <RollingWordmark />
       </View>
     </Page>
   );
@@ -91,5 +82,4 @@ function Welcome({ onSignup, onLogin }: { onSignup: () => void; onLogin: () => v
 
 const styles = StyleSheet.create({
   center: { flex: 1, alignItems: 'center', justifyContent: 'center' },
-  logo: { width: 200, height: 200 },
 });
