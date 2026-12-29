@@ -1,4 +1,4 @@
-// F0 온보딩 화면 흐름: 학습 언어, 난이도, 관심사, 저장하는 법, 자동 저장, 알림 순서
+// F0 온보딩 화면 흐름: 학습 언어, 난이도, 관심사, 저장하는 법, 자동 저장, 하루 문제 개수, 알림 순서
 //   회원가입과 개인정보 동의는 이보다 먼저 한다 (components/StartFlow)
 //   난이도와 관심사는 언어를 몇 개 골라도 한 페이지씩이다 (docs/onboarding-topics.md)
 //   고른 값은 화면 상태에만 두고 마지막 알림 단계에서 한 번에 저장한다
@@ -9,7 +9,7 @@ import { Platform } from 'react-native';
 
 import { Heading } from '@/components/FirstScreen';
 import { type Answers, firstAnswers, orderedLangs, toResult } from '@/components/onboarding/answers';
-import { AutoSaveStep, LanguageStep, LevelStep, NotifyStep, TopicsStep } from '@/components/onboarding/steps';
+import { AutoSaveStep, GoalStep, LanguageStep, LevelStep, NotifyStep, TopicsStep } from '@/components/onboarding/steps';
 import { SaveGuide } from '@/components/SaveGuide';
 import { Button, ErrorText, Page, T, TopBar } from '@/components/ui';
 import { t } from '@/i18n';
@@ -19,7 +19,7 @@ import { requestPermission } from '@/lib/notifications';
 import type { OnboardingResult } from '@/lib/onboarding';
 import { useSettled } from '@/lib/use-settled';
 
-const STEPS = ['lang', 'level', 'topics', 'guide', 'autosave', 'notify'] as const;
+const STEPS = ['lang', 'level', 'topics', 'guide', 'autosave', 'goal', 'notify'] as const;
 const IS_WEB = Platform.OS === 'web';
 
 export function OnboardingFlow({
@@ -107,7 +107,18 @@ export function OnboardingFlow({
           footer: nextButton(),
         };
       case 'autosave':
-        return { body: <AutoSaveStep on={answers.autoSave} onChange={(autoSave) => set({ autoSave })} />, footer: nextButton() };
+        return { body: <AutoSaveStep on={answers.autoSave} onChange={(autoSave) => set({ autoSave })} />, footer: nextButton(answers.autoSave === null) };
+      case 'goal':
+        return {
+          body: (
+            <GoalStep
+              value={answers.quizSize}
+              onChange={(quizSize) => set({ quizSize })}
+              hasDeck={langs.some((lang) => !answers.noDeck.includes(lang))}
+            />
+          ),
+          footer: nextButton(),
+        };
       case 'notify':
         return IS_WEB
           ? {

@@ -56,6 +56,7 @@
 | `20261228113000_quality_consent.sql` | 품질 개선용 열람 동의(선택) 시각 `profiles.quality_consent_at`. 이미 동의한 계정(팀원뿐)의 다른 동의는 그대로 둠 |
 | `20261228120000_review_after_delete.sql` | 채점하는 사이 표현을 지우거나 뜻을 고친 경우(`apply_review`). 지운 표현의 답·피드백은 다시 남기지 않고, 빼 둔 AI 작문은 `retired`로 둔다 |
 | `20261228130000_feedback_once.sql` | 같은 사람이 한 시간 안에 다시 보낸 같은 의견은 하나만 남김 (답을 받지 못해 다시 누른 것) |
+| `20261229110000_new_account_defaults.sql` | 새 계정의 기본값. 하루 알림 2 → 3번, 하루 문제 20 → 15개. 이미 있는 계정은 그대로 둔다 |
 
 테스트는 `supabase/tests/db/`에 있다.
 
@@ -92,8 +93,8 @@
 | id | uuid PK | = auth.users.id |
 | native_lang | text | 뜻 풀이 언어. 기본 'ko'. 'ko', 'en', 'ja', 'zh', 'es', 'fr'만 된다 |
 | target_lang | text | 지금 보고 있는 언어. 온보딩 전에는 null |
-| auto_save | bool | 기본 false. 온보딩 0-3에서 미리 고른다. |
-| quiz_size | smallint | 5~30, 5 단위, 기본 20 |
+| auto_save | bool | 기본 false. 온보딩에서 직접 고른다 (미리 골라 둔 것 없음). |
+| quiz_size | smallint | 5~30, 5 단위, 기본 15. 온보딩에서 고른다 |
 | hide_easy | bool | 쉬운 단어 가리기. 기본 true |
 | privacy_consent_at | timestamptz | 개인정보 수집·이용에 동의하고 만 14세 이상이라고 확인한 시각. null이면 앱이 동의 화면을 먼저 보이고 공유 저장을 막는다. 모으는 정보나 목적이 바뀌면 null로 되돌려 다시 받는다. |
 | ai_consent_at | timestamptz | 외부 AI로 보내는 것에 동의한 시각. null이면 앱은 위와 같이 하고, 서버도 AI를 부르지 않는다(`llm_reserve`). 보내는 정보나 받는 곳이 바뀌면 null로 되돌려 다시 받는다. |
@@ -106,10 +107,10 @@
 | level, freeze_available | | 안 쓴다. 다음 정리 때 지운다. |
 
 ```json
-{ "enabled": true, "skipped": false, "daily_count": 2, "quiet": ["23:00", "08:00"], "streak_nudge": true }
+{ "enabled": true, "skipped": false, "daily_count": 3, "quiet": ["23:00", "08:00"], "streak_nudge": true }
 ```
 지금 쓰는 v3 모양이다.
-- `daily_count`: 하루 최대 일반 알림 수, 2~5
+- `daily_count`: 하루 최대 일반 알림 수, 2~5, 기본 3
 - `quiet`: 방해 금지 [시작, 끝]. 항상 있다.
 - `streak_nudge`: Streak 지키기 알림
 - 보내는 시각은 앱이 최근 14일 학습 시작 시각으로 계산한다(`apps/mobile/src/lib/notify-plan.ts`).
@@ -370,9 +371,9 @@ RPC는 `user_id`를 인자로 받지 않고 부모 행에서 꺼내 쓴다. 앱�
 
 | 이름 | props | 쓰는 곳 |
 | --- | --- | --- |
-| `app_opened` | `from: notification·share·direct`, `cold`, `platform` | 활성 사용자, H1. 앱을 켰을 때와 뒤로 갔다가 돌아왔을 때 남긴다. 12/28에 고치기 전 빌드는 더 많이 남겼다(iPhone은 제어 센터나 시스템 창이 떴다 사라져도, Android는 켤 때마다 한 번 더). 그래서 횟수는 고친 빌드와 바로 비교하지 않는다. 날마다 활동했는지만 보는 지표는 영향이 없다. Android는 사진 고르기나 권한 창에서 돌아온 것도 여전히 센다 |
+| `app_opened` | `from: notification·share·direct`, `cold`, `platform`, `copy`(누른 알림의 문구 번호) | 활성 사용자, H1. 앱을 켰을 때와 뒤로 갔다가 돌아왔을 때 남긴다. 12/28에 고치기 전 빌드는 더 많이 남겼다(iPhone은 제어 센터나 시스템 창이 떴다 사라져도, Android는 켤 때마다 한 번 더). 그래서 횟수는 고친 빌드와 바로 비교하지 않는다. 날마다 활동했는지만 보는 지표는 영향이 없다. Android는 사진 고르기나 권한 창에서 돌아온 것도 여전히 센다 |
 | `onboarding_step` | `step, action(next·back·skip), lang?` | 온보딩 퍼널. 익명 계정을 온보딩 끝에 만들게 되면서 지금은 남기지 않는다. 12/17 이전 데이터만 있다. |
-| `onboarding_completed` | `langs, levels, decks, topics, auto_save, notifications, daily_count` | 온보딩 끝에 한 번 |
+| `onboarding_completed` | `langs, levels, decks, topics, auto_save, quiz_size, notifications, daily_count` | 온보딩 끝에 한 번 |
 | `share_opened`, `share_over_limit`, `share_cancelled` | | H1. iPhone은 확장이 모아 두었다가 앱을 열 때, Android는 그때 바로 보낸다. 12/27 전의 Android `share_opened`에는 문장 고르기와 직접 붙여넣기로 시작한 공유가 빠져 있고, `share_over_limit`은 없다. |
 | `share_failed` | `code, status` | 공유를 보내지 못한 이유. 사진을 받지 못한 것도 여기에 남는다(`status: 0`) |
 | `share_selection` | `sentences_total, sentences_selected, chars, edited` | 1-3 |

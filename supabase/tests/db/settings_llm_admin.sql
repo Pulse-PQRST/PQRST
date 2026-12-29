@@ -32,8 +32,8 @@ update public.profiles set target_lang = 'en', level = 'B1';
 select pg_temp.check('notification_settings: default is an object with enabled',
   (select jsonb_typeof(notification_settings) = 'object' and (notification_settings ->> 'enabled')::boolean
      from public.profiles where id = 'aaaaaaaa-0000-0000-0000-000000000001'));
-select pg_temp.check('profiles: quiz_size 20 · hide_easy true by default',
-  (select quiz_size = 20 and hide_easy from public.profiles where id = 'aaaaaaaa-0000-0000-0000-000000000001'));
+select pg_temp.check('profiles: quiz_size 15 · hide_easy true by default',
+  (select quiz_size = 15 and hide_easy from public.profiles where id = 'aaaaaaaa-0000-0000-0000-000000000001'));
 
 -- ---------------- 앱(authenticated) ----------------
 set local role authenticated;
