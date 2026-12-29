@@ -24,6 +24,7 @@ import { Button, Icon, ListItem, Radio, Sheet, T, Toggle, TopBar, useColors, use
 import { t } from '@/i18n';
 import { ask } from '@/lib/ask';
 import { type ConnectedApp, fetchConnectedApps } from '@/lib/connected-apps';
+import { useHapticsSetting } from '@/lib/haptics';
 import { logSettingChanged } from '@/lib/events';
 import { languageOf, learningLangs, levelLabel } from '@/lib/languages';
 import { PRIVACY_URL } from '@/lib/legal';
@@ -54,6 +55,7 @@ export default function Settings() {
   const { profile, languages, update } = useProfile();
   useFreshProfile();
   const saveSetting = useSaveSetting();
+  const haptics = useHapticsSetting();
   const [sheet, showSheet] = useState<SheetKind>(null);
   /** 저장하지 못한 이유. 시트가 열려 있으면 그 안에, 아니면 토스트로 */
   const [error, setError] = useState<string | null>(null);
@@ -241,6 +243,11 @@ export default function Settings() {
         )}
 
         <Group title={t.settings.groups.app}>
+          <Row
+            title={t.settings.haptics.title}
+            sub={t.settings.haptics.sub}
+            right={<Toggle label={t.settings.haptics.title} value={haptics.value} onChange={haptics.change} />}
+          />
           <Row title={t.settings.appLang.title} sub={t.settings.appLang.current} onPress={() => setSheet('appLang')} />
           <Row title={t.consent.title} sub={t.consent.viewSub} onPress={() => setSheet('consent')} />
           {PRIVACY_URL && <Row title={t.consent.policy} onPress={() => WebBrowser.openBrowserAsync(PRIVACY_URL!)} />}

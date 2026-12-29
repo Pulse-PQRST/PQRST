@@ -2,13 +2,13 @@
 //   막대 + 칸마다 눈금 + 동그란 손잡이. 끌거나 막대를 누르면 가장 가까운 칸으로, 칸이 바뀔 때마다 가벼운 햅틱
 //   값은 손을 뗄 때 한 번 onCommit (드래그 중 DB 쓰기 없음)
 //   제스처는 gesture-handler v3(usePanGesture) — DragList와 같은 방식. 시트(Modal) 안에서도 잡히게 RootView로 감쌈
-import * as Haptics from 'expo-haptics';
 import { useEffect, useRef, useState } from 'react';
-import { Platform, StyleSheet, View } from 'react-native';
+import { StyleSheet, View } from 'react-native';
 import { GestureDetector, GestureHandlerRootView, useCompetingGestures, usePanGesture, useTapGesture } from 'react-native-gesture-handler';
 import { useSharedValue } from 'react-native-reanimated';
 import { scheduleOnRN } from 'react-native-worklets';
 
+import { stepHaptic } from '@/lib/haptics';
 import { QUIZ_MAX, QUIZ_MIN, QUIZ_STEP } from '@/lib/prefs';
 import { t } from '@/i18n';
 
@@ -63,7 +63,7 @@ export function StepSlider({
 
   const onLive = (v: number) => {
     setLive(v);
-    if (Platform.OS !== 'web') Haptics.selectionAsync().catch(() => {});
+    stepHaptic();
   };
   const onRelease = async (v: number) => {
     if (v === asked.current) return;

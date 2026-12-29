@@ -97,6 +97,12 @@ export const settings = {
     streakNudgeSub: '3일 이상 이어 온 날, 아직 학습 전이면 밤에 알려드려요',
   },
 
+  /** 진동 — 이 기기에만 저장한다 */
+  haptics: {
+    title: '진동',
+    sub: '문제를 풀거나 목표를 채우면 가볍게 울려요',
+  },
+
   /** 앱 언어 */
   appLang: {
     title: '앱 언어 (Language)',
