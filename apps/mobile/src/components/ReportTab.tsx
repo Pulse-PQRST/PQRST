@@ -21,8 +21,27 @@ const SLOP = 6;
 const YELLOW = '#ffc400';
 const BLACK = '#111111';
 
-/** iOS는 네이티브 모달(퀴즈·편집)이 루트를 덮어서 그 위의 창에 띄운다 */
-const OnTop = ({ children }: { children: ReactNode }) => (Platform.OS === 'ios' ? <FullWindowOverlay>{children}</FullWindowOverlay> : children);
+/** 모달이 다 올라오는 시간 */
+const MODAL_MS = 700;
+
+/**
+ * iOS는 네이티브 모달(퀴즈·편집)이 루트를 덮어서 창 맨 위에 띄운다.
+ *   나중에 뜬 모달은 그 위를 또 덮으므로 화면이 바뀔 때마다 새로 올린다. '이 창만 읽기'는 꺼야 화면 읽기가 앱을 읽는다
+ */
+function OnTop({ path, children }: { path: string; children: ReactNode }) {
+  const [layer, setLayer] = useState(0);
+  useEffect(() => {
+    if (Platform.OS !== 'ios') return;
+    const timer = setTimeout(() => setLayer((n) => n + 1), MODAL_MS);
+    return () => clearTimeout(timer);
+  }, [path]);
+  if (Platform.OS !== 'ios') return children;
+  return (
+    <FullWindowOverlay key={layer} unstable_accessibilityContainerViewIsModal={false}>
+      {children}
+    </FullWindowOverlay>
+  );
+}
 
 /** 화면 높이에서 차지하는 자리 (0~1). 온보딩 안내가 손잡이를 따라가게 밖에 둔다 */
 let place = 0.5;
@@ -76,7 +95,7 @@ export function ReportTab() {
   return (
     <>
       {!open && (
-        <OnTop>
+        <OnTop path={path}>
           <View pointerEvents="box-none" style={StyleSheet.absoluteFill}>
             <View
               accessible

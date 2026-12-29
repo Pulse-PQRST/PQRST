@@ -13,6 +13,7 @@ export default function OnboardingReplay() {
       key={run}
       replay
       tutorialOnly={from === 'tutorial'}
+      onSave={async () => null}
       onFinish={async () => {
         await closeCurtain();
         router.replace('/');

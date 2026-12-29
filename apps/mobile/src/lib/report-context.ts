@@ -4,8 +4,8 @@ import * as Device from 'expo-device';
 import { useEffect } from 'react';
 import { Platform } from 'react-native';
 
-/** 신고 손잡이를 보일지. 개발 앱에서만 (테스트 배포에 넣을지는 써 보고 정한다) */
-export const REPORT_ON = __DEV__;
+/** 신고 손잡이와 온보딩의 안내를 보일지. 테스트 기간에는 TestFlight·APK에도 보인다. 스토어에 내기 전에 false로 바꾼다 */
+export const REPORT_ON: boolean = true;
 
 let current: string | null = null;
 

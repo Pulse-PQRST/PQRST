@@ -10,11 +10,10 @@ export default function Onboarding() {
   return (
     <OnboardingFlow
       initialLangs={profile.target_lang ? [profile.target_lang] : []}
-      onFinish={async (r) => {
-        const err = await applyOnboarding(profile.id, r);
-        if (err) return err;
+      onSave={(r) => applyOnboarding(profile.id, r)}
+      onFinish={async () => {
         await closeCurtain();
-        // 새 프로필을 받아야 탭으로 바뀐다. 받지 못하면 알려서 다시 누르게 한다 (다시 저장해도 겹치지 않는다)
+        // 새 프로필을 받아야 탭으로 바뀐다. 받지 못하면 알려서 다시 누르게 한다
         return refresh().finally(openCurtain);
       }}
     />

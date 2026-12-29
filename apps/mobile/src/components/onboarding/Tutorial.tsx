@@ -23,7 +23,8 @@ interface Props {
   at: number;
   lang: string | undefined;
   onNext: () => void;
-  onBack: () => void;
+  /** 없으면 뒤로 버튼을 숨긴다 (첫 장면) */
+  onBack?: () => void;
   onSkip: () => void;
   saving: boolean;
   /** 저장하지 못했을 때의 안내 */
@@ -86,7 +87,7 @@ function Intro({ onNext, onBack, onSkip, saving, error }: Props) {
   return (
     <Page
       scroll={false}
-      top={<TopBar onBack={() => !saving && onBack()} />}
+      top={<TopBar onBack={onBack && (() => !saving && onBack())} />}
       footer={
         <Animated.View
           style={[{ gap: 8 }, buttons]}
@@ -148,7 +149,7 @@ function Frame({
         <>
           <TopBar
             title={t.tutorial.title}
-            onBack={() => !saving && onBack()}
+            onBack={onBack && (() => !saving && onBack())}
             right={{ label: t.tutorial.skip, onPress: onSkip, disabled: saving }}
           />
           <View style={styles.progress}>

@@ -2,14 +2,15 @@
 //   보내지 않고 닫으면 쓰던 글은 앱을 끌 때까지 남아 있다
 import Constants from 'expo-constants';
 import { useState } from 'react';
-import { Platform, useWindowDimensions } from 'react-native';
+import { KeyboardAvoidingView, Platform, StyleSheet, useWindowDimensions } from 'react-native';
+import { FullWindowOverlay } from 'react-native-screens';
 
 import { t } from '@/i18n';
 import { isNetworkError } from '@/lib/connection';
 import { supabase } from '@/lib/supabase';
 
 import { useOnOpen } from './settings/use-on-open';
-import { Button, ErrorText, Input, Sheet, T, useToast } from './ui';
+import { Button, DialogBox, ErrorText, Input, Sheet, T, useToast } from './ui';
 
 /** 서버 제한과 같다 (feedback.body) */
 const MAX = 1000;
@@ -55,8 +56,9 @@ export function FeedbackSheet({
     else show(t.settings.feedback.sent);
   };
 
-  return (
-    <Sheet visible={visible} onClose={() => !sending && onClose()} title={title}>
+  const close = () => !sending && onClose();
+  const form = (
+    <>
       <Input
         value={body}
         onChangeText={setBody}
@@ -73,6 +75,24 @@ export function FeedbackSheet({
       {report && <T v="caption">{t.settings.report.attached(report)}</T>}
       {failed && <ErrorText>{failed}</ErrorText>}
       <Button title={t.settings.feedback.send} loading={sending} disabled={!text} onPress={send} />
+    </>
+  );
+  // iOS의 Modal(Sheet)은 퀴즈·편집 같은 네이티브 모달 위에 루트에서 띄울 수 없다 (AskHost와 같음) → 창 맨 위에 직접 그린다
+  if (report && Platform.OS === 'ios')
+    return visible ? (
+      <FullWindowOverlay>
+        <KeyboardAvoidingView behavior="padding" style={StyleSheet.absoluteFill}>
+          <DialogBox>
+            <T v="heading">{title}</T>
+            {form}
+            <Button title={t.common.cancel} kind="ghost" disabled={sending} onPress={close} />
+          </DialogBox>
+        </KeyboardAvoidingView>
+      </FullWindowOverlay>
+    ) : null;
+  return (
+    <Sheet visible={visible} onClose={close} title={title}>
+      {form}
     </Sheet>
   );
 }
