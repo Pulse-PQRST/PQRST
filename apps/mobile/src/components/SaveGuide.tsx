@@ -2,7 +2,8 @@
 //   하나를 펼치면 나머지는 접힌다. 공유 안내는 iOS 공유 확장, Android 공유·텍스트 선택 메뉴. 웹은 '앱에서 바로 저장하기'만
 import { Image } from 'expo-image';
 import { type ReactNode, useState } from 'react';
-import { Platform, StyleSheet, View } from 'react-native';
+import { Platform, StyleSheet, useColorScheme, View } from 'react-native';
+import { useReducedMotion } from 'react-native-reanimated';
 
 import { AccordionHeader, Card, T, useColors } from '@/components/ui';
 import { t } from '@/i18n';
@@ -82,26 +83,60 @@ function Guide({
   );
 }
 
-// 0-5 사용법 영상 — 화면 녹화 → GIF(가로 480, 12fps). 앱에 같이 들어가므로 되도록 1MB 이하
-//   파일이 생기면 assets/onboarding/{text,screenshot,in-app}.gif에 넣고 아래 null을 require(...)로 바꾼다
-//   예: text: require('@/assets/onboarding/text.gif'). 블록은 하나만 펼쳐서 영상도 한 번에 하나만 재생
-const GUIDE_VIDEOS: Record<'text' | 'screenshot' | 'in_app', number | null> = {
-  text: null,
-  screenshot: null,
-  in_app: null,
+// 0-5 사용법 영상 — 반복 재생되는 WebP(960×840, 25fps, 하나에 1MB 이하). 블록은 하나만 펼쳐서 영상도 한 번에 하나만 재생
+//   still은 '동작 줄이기'를 켰을 때 대신 보이는 한 장면(누르는 순간)
+//   Platform.OS를 그 자리에 바로 써야 빌드에 그 기기용 파일만 들어간다
+const VIDEOS =
+  Platform.OS === 'android'
+    ? {
+        text: {
+          light: { video: require('@/assets/onboarding/text_android_light.webp'), still: require('@/assets/onboarding/text_android_light_still.webp') },
+          dark: { video: require('@/assets/onboarding/text_android_dark.webp'), still: require('@/assets/onboarding/text_android_dark_still.webp') },
+        },
+        screenshot: {
+          light: { video: require('@/assets/onboarding/screenshot_android_light.webp'), still: require('@/assets/onboarding/screenshot_android_light_still.webp') },
+          dark: { video: require('@/assets/onboarding/screenshot_android_dark.webp'), still: require('@/assets/onboarding/screenshot_android_dark_still.webp') },
+        },
+      }
+    : {
+        text: {
+          light: { video: require('@/assets/onboarding/text_ios_light.webp'), still: require('@/assets/onboarding/text_ios_light_still.webp') },
+          dark: { video: require('@/assets/onboarding/text_ios_dark.webp'), still: require('@/assets/onboarding/text_ios_dark_still.webp') },
+        },
+        screenshot: {
+          light: { video: require('@/assets/onboarding/screenshot_ios_light.webp'), still: require('@/assets/onboarding/screenshot_ios_light_still.webp') },
+          dark: { video: require('@/assets/onboarding/screenshot_ios_dark.webp'), still: require('@/assets/onboarding/screenshot_ios_dark_still.webp') },
+        },
+      };
+const IN_APP = {
+  light: { video: require('@/assets/onboarding/in_app_light.webp'), still: require('@/assets/onboarding/in_app_light_still.webp') },
+  dark: { video: require('@/assets/onboarding/in_app_dark.webp'), still: require('@/assets/onboarding/in_app_dark_still.webp') },
 };
 
-/** GIF를 넣기 전까지는 자리만 보인다 */
-function GuideVideo({ kind }: { kind: keyof typeof GUIDE_VIDEOS }) {
+function GuideVideo({ kind }: { kind: 'text' | 'screenshot' | 'in_app' }) {
   const c = useColors();
-  const source = GUIDE_VIDEOS[kind];
-  if (source)
-    return <Image source={source} style={styles.video} contentFit="contain" autoplay accessibilityLabel={t.guide.video} />;
+  const theme = useColorScheme() === 'dark' ? 'dark' : 'light';
+  const reduceMotion = useReducedMotion();
+  const { video, still } = (kind === 'in_app' ? IN_APP : VIDEOS[kind])[theme];
   return (
-    <View style={[styles.video, styles.videoEmpty, { backgroundColor: c.fill }]}>
-      <T v="caption">{t.guide.videoPending}</T>
-    </View>
+    <Image
+      source={reduceMotion ? still : video}
+      style={[styles.video, { backgroundColor: c.fill }]}
+      contentFit="cover"
+      autoplay={!reduceMotion}
+      pointerEvents="none"
+      accessible
+      accessibilityRole="image"
+      accessibilityLabel={videoLabel(kind)}
+    />
   );
+}
+
+/** 화면 읽기: 그림 대신 순서를 읽어 준다 */
+function videoLabel(kind: 'text' | 'screenshot' | 'in_app') {
+  if (kind === 'in_app') return t.guide.video.inApp;
+  if (kind === 'text') return ANDROID ? t.guide.video.textAndroid : t.guide.video.textIos;
+  return ANDROID ? t.guide.video.screenshotAndroid : t.guide.video.screenshotIos;
 }
 
 /** note: 순서가 아닌 도움말이라 번호를 붙이지 않는다 */
@@ -119,7 +154,7 @@ function Steps({ items, note }: { items: string[]; note: string }) {
 }
 
 const styles = StyleSheet.create({
-  video: { height: 280, borderRadius: 12, overflow: 'hidden' },
-  videoEmpty: { alignItems: 'center', justifyContent: 'center' },
+  // 영상과 같은 비율. 390 폭 iPhone에서 높이가 280쯤 된다
+  video: { width: '100%', aspectRatio: 960 / 840, borderRadius: 12, overflow: 'hidden' },
   badge: { width: 24, height: 24, borderRadius: 12, alignItems: 'center', justifyContent: 'center' },
 });

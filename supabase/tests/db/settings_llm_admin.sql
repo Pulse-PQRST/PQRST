@@ -102,7 +102,7 @@ select pg_temp.expect_fail('app cannot read admin schema', $q$select * from admi
 reset role;
 set local role service_role;
 select pg_temp.check('service_role reads admin schema', (select one from admin.v2_test) = 1);
-select pg_temp.check('service_role reads app_settings', (select value::numeric from public.app_settings where key = 'llm_daily_budget_usd') = 1.0);
+select pg_temp.check('service_role reads app_settings', (select value::numeric from public.app_settings where key = 'llm_daily_budget_usd') = 2.0);
 insert into public.llm_calls (user_id, fn, model, input_tokens, output_tokens, ok, cost_usd)
   values ('aaaaaaaa-0000-0000-0000-000000000001', 'define', 'claude-haiku-5-5', 1000, 200, true, 0.0002);
 select pg_temp.expect_fail('llm_calls: unknown fn', $q$insert into public.llm_calls (fn, model, ok) values ('chat', 'x', true)$q$);

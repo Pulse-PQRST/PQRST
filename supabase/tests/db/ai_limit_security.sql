@@ -32,8 +32,8 @@ select pg_temp.check('끝나지 않은 호출도 세서 다섯 번째는 거절'
 select pg_temp.check('user_metadata의 role로는 면제되지 않음', not public.llm_limit_exempt('aaaaaaaa-0000-0000-0000-000000000001'));
 select pg_temp.check('dev는 한 사람 한도 없음', (select bool_and(pg_temp.reserve('bbbbbbbb-0000-0000-0000-000000000002', 100000) = 'ok') from generate_series(1, 6)));
 select pg_temp.check('admin도 한 사람 한도 없음', (select bool_and(pg_temp.reserve('cccccccc-0000-0000-0000-000000000003', 100000) = 'ok') from generate_series(1, 6)));
-select pg_temp.check('전체 상한($1)은 dev에게도 적용', (select bool_or(pg_temp.reserve('bbbbbbbb-0000-0000-0000-000000000002', 100000) = 'total') from generate_series(1, 5)));
-select pg_temp.check('잡은 금액 합이 전체 상한을 넘지 않음', (select sum(amount_usd) <= 1 from public.llm_holds));
+select pg_temp.check('전체 상한($2)은 dev에게도 적용', (select bool_or(pg_temp.reserve('bbbbbbbb-0000-0000-0000-000000000002', 100000) = 'total') from generate_series(1, 25)));
+select pg_temp.check('잡은 금액 합이 전체 상한을 넘지 않음', (select sum(amount_usd) <= 2 from public.llm_holds));
 
 update public.llm_holds set created_at = now() - interval '6 minutes';
 select pg_temp.check('5분 지난 것은 풀림', pg_temp.reserve('aaaaaaaa-0000-0000-0000-000000000001', 100000) = 'ok');

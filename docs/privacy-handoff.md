@@ -46,13 +46,13 @@
 - [x] "팀은 오류를 확인하고 분석 품질을 높이기 위해 … 볼 수 있습니다"를 고친다. 품질을 위한 열람은 선택 동의한 사람 것만이라고 적는다
 - [x] 국외 이전 근거(별도 동의, 법 제28조의8 제1항 제1호)를 적는다. 시행령 제31조가 요구한다
 - [x] Anthropic: 저장은 미국, 처리는 미국·유럽·아시아·호주의 일부 국가. 연락처 privacy@anthropic.com. 보관 기간은 A와 같게
-- [ ] 관리자 웹 범위: 이메일, 저장한 글과 사진, 학습 기록, 앱 사용 기록, 의견(`schema.md` §7.1 기준)
+- [x] 관리자 웹 범위(12/28 확인, 서버는 미국 `iad1`): 이메일, 저장한 글과 사진, 학습 기록, 앱 사용 기록, 의견(`schema.md` §7.1 기준)
 - [x] 백업 문장을 "자동 백업을 하지 않습니다"로 바꾼다
 - [x] 파기 방법과 법정대리인의 권리를 짧게 넣는다
-- [ ] 아래 '팀이 채울 빈칸'을 채운다
+- [x] 아래 '팀이 채울 빈칸'을 채운다
 
-### E. 옛 데이터 정리 (나중에)
-- [ ] #125 전에 지운 글과 표현의 내용을 서버에서 지운다. 하기로 정했지만 **되돌릴 수 없으니 실행 직전에 지울 개수를 보이고 다시 확인받는다**
+### E. 옛 데이터 정리
+- [x] #125 전에 지운 글과 표현의 내용을 서버에서 지운다. 12/28에 개수를 보이고 확인받은 뒤 글 28개, 표현 1개, 뜻 3개, 사진 5개를 지웠다
 
 ### F. 공개
 1. 학교 담당 부서나 교수님께 동의 문구와 처리방침을 보여 준다
@@ -64,18 +64,10 @@
 
 ## 팀이 채울 빈칸
 
-GitHub에서 파일을 열고 연필 버튼으로 고치면 된다. 【 】까지 지우고 내용만 남긴다. 줄 번호는 12/27 `main` 기준이라 조금 밀릴 수 있다. 그때는 `【`로 찾는다.
+12/28 회의에서 정한 대로 채웠다: 시행일 2026-12-29, 가입하지 않은 사람의 기록 1년, 보호책임자 정현우, 이메일은 팀 공용 메일이 없어 정현우 개인 메일. 공개하는 날이 바뀌면 시행일도 고친다.
 
-| 채울 것 | 파일과 위치 |
-| --- | --- |
-| 시행일 | [`apps/oauth-consent/public/privacy.html`](https://github.com/Pulse-PQRST/PQRST/blob/main/apps/oauth-consent/public/privacy.html?plain=1#L14) 14번째 줄 |
-| 가입하지 않고 나간 사람의 기록 보관 기간(제안: 1년) | [같은 파일](https://github.com/Pulse-PQRST/PQRST/blob/main/apps/oauth-consent/public/privacy.html?plain=1#L69) 69번째 줄 |
-| 개인정보 보호책임자(이름이나 부서명) | [같은 파일](https://github.com/Pulse-PQRST/PQRST/blob/main/apps/oauth-consent/public/privacy.html?plain=1#L92) 92번째 줄 |
-| 팀 공용 이메일 | [같은 파일](https://github.com/Pulse-PQRST/PQRST/blob/main/apps/oauth-consent/public/privacy.html?plain=1#L93) 93번째 줄 |
-| 처리방침 주소. 배포한 다음에 넣는다 | [`apps/mobile/src/lib/legal.ts`](https://github.com/Pulse-PQRST/PQRST/blob/main/apps/mobile/src/lib/legal.ts#L4) 4번째 줄의 `null`을 `'https://…/privacy'`로 |
-
-- 67번째 줄의 【 】는 E를 끝낸 뒤에 지운다. 41, 70번째 줄은 `feat/quality-consent`에서 채웠다. 57번째 줄(관리자 웹 범위)은 Vercel 서버 위치를 확인한 뒤 채운다.
-- 【 】가 하나라도 남아 있으면 처리방침 페이지는 배포에서 저절로 빠진다.
+남은 것
+- 처리방침 주소. 배포한 다음 [`apps/mobile/src/lib/legal.ts`](https://github.com/Pulse-PQRST/PQRST/blob/main/apps/mobile/src/lib/legal.ts#L4) 4번째 줄의 `null`을 `'https://…/privacy'`로 바꾸고 앱을 다시 빌드한다.
 
 ## 스토어 규칙
 

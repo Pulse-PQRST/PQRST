@@ -248,7 +248,7 @@ export default function Settings() {
         </Group>
 
         <T v="tiny" style={{ textAlign: 'center' }}>
-          PQRST {Constants.expoConfig?.version ?? ''} ({String(Constants.expoConfig?.extra?.appVariant ?? '')})
+          Pullin’ {Constants.expoConfig?.version ?? ''} ({String(Constants.expoConfig?.extra?.appVariant ?? '')})
         </T>
       </ScrollView>
 

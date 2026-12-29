@@ -7,17 +7,17 @@ export const guide = {
     title: '텍스트: 선택 → 공유 → 앱 선택',
     limit: '1~2문장, 300자까지',
     select: '다른 앱에서 궁금한 문장을 길게 눌러 선택',
-    androidMenu: "뜨는 메뉴에서 'PQRST에 저장' 선택\n(안 보이면 ⋮ 더보기)",
-    androidShare: "또는 '공유'를 누르고 앱 목록에서 PQRST 선택",
-    iosShare: "'공유…'를 누르고 앱 목록에서 PQRST 선택",
-    iosEnable: "처음엔 목록 끝 '더 보기'에서 PQRST를 켜 주세요",
+    androidMenu: "뜨는 메뉴에서 'Pullin’에 저장' 선택\n(안 보이면 ⋮ 더보기)",
+    androidShare: "또는 '공유'를 누르고 앱 목록에서 Pullin 선택",
+    iosShare: "'공유…'를 누르고 앱 목록에서 Pullin 선택",
+    iosEnable: "처음엔 목록 끝 '더 보기'에서 Pullin을 켜 주세요",
   },
   /** 2. 스크린샷 공유 */
   screenshot: {
     title: '스크린샷: 캡처 → 공유 → 앱 선택',
     capture: '자막이나 글이 보이는 화면을 캡처',
-    androidShare: "캡처 미리보기에서 '공유' → PQRST 선택",
-    iosShare: '썸네일을 눌러 공유 → PQRST 선택',
+    androidShare: "캡처 미리보기에서 '공유' → Pullin 선택",
+    iosShare: '썸네일을 눌러 공유 → Pullin 선택',
     cropTip: '궁금한 부분만 보내면 더 정확해요',
   },
   /** 3. 앱에서 바로 저장 */
@@ -25,6 +25,12 @@ export const guide = {
     title: '앱에서 바로 저장하기',
     how: '홈 입력창에 문장을 붙여넣거나 사진 버튼으로 스크린샷을 골라 보내요',
   },
-  video: '사용법 영상',
-  videoPending: '사용법 영상 준비 중',
+  /** 사용법 영상 — 화면 읽기용 설명 */
+  video: {
+    textIos: '사용법 영상. 문장을 길게 눌러 선택하고 공유를 누른 뒤, 앱 목록에서 이 앱을 누르면 보내져요',
+    textAndroid: '사용법 영상. 문장을 길게 눌러 선택하고, 뜨는 메뉴에서 저장을 누르면 보내져요',
+    screenshotIos: '사용법 영상. 화면을 캡처하고 썸네일을 누른 뒤, 공유를 눌러 앱 목록에서 이 앱을 누르면 보내져요',
+    screenshotAndroid: '사용법 영상. 화면을 캡처하고 미리보기의 공유를 누른 뒤, 앱 목록에서 이 앱을 누르면 보내져요',
+    inApp: '사용법 영상. 홈 입력창에 문장을 붙여넣고 보내기를 누르면 보내져요',
+  },
 };

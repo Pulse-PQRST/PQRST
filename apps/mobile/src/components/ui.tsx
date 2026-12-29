@@ -37,6 +37,7 @@ import { useSettled } from '@/lib/use-settled';
 
 import { type Colors, DARK, inSheet, LIGHT } from './palette';
 import { Text } from './Text';
+import { Wordmark } from './Wordmark';
 
 export type { Colors };
 
@@ -212,7 +213,8 @@ export function TopBar({
   right,
   inModal = false,
 }: {
-  title?: string;
+  /** 글자가 아니면(로고) 가운데에 그대로 놓는다 */
+  title?: ReactNode;
   /** presentation: 'modal' 화면. iOS에서는 카드가 상태바 아래에서 시작해 위 여백을 또 넣지 않는다 */
   inModal?: boolean;
   onBack?: () => void;
@@ -236,7 +238,9 @@ export function TopBar({
           {onBack ? <IconButton name="back" label={t.common.back} onPress={onBack} /> : left ? <BarText action={left} /> : null}
         </View>
         {/* 제목이 없으면 자리만 둔다. 빈 글자를 그리면 VoiceOver가 빈 칸에 멈춘다 */}
-        {title ? (
+        {title && typeof title !== 'string' ? (
+          <View style={{ flex: 1, alignItems: 'center' }}>{title}</View>
+        ) : title ? (
           <T v="item" style={styles.topTitle} numberOfLines={1} maxFontSizeMultiplier={1.5}>
             {title}
           </T>
@@ -931,14 +935,11 @@ export function ProgressBar({ value }: { value: number }) {
   );
 }
 
-export function Logo() {
-  return (
-    <View style={{ flexDirection: 'row', alignItems: 'baseline', gap: 4 }}>
-      <T v="heading" maxFontSizeMultiplier={1.5}>
-        PQRST
-      </T>
-    </View>
-  );
+/** 로고 글자. 홈과 가입·온보딩 왼쪽 위(22), 공유 화면 제목(18) */
+export function Logo({ size = 22 }: { size?: number }) {
+  const c = useColors();
+  const { fontScale } = useWindowDimensions();
+  return <Wordmark size={size * Math.min(fontScale, 1.5)} color={c.text} />;
 }
 
 // ---------------------------------------------------------------------------

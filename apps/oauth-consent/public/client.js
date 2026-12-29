@@ -12,11 +12,11 @@ export function describeClient(redirectUri, name) {
   const web = url?.protocol === "https:" || url?.protocol === "http:";
 
   if (url?.protocol === "https:" && !url.port && CLAUDE_HOSTS.includes(url.hostname)) {
-    return { title: "Claude가 내 PQRST 계정을 쓰려고 해요.", warning: null, target: url.host };
+    return { title: "Claude가 내 Pullin’ 계정을 쓰려고 해요.", warning: null, target: url.host };
   }
   if (web && LOCAL_HOSTS.includes(url.hostname)) {
     return {
-      title: "이 컴퓨터의 앱이 내 PQRST 계정을 쓰려고 해요.",
+      title: "이 컴퓨터의 앱이 내 Pullin’ 계정을 쓰려고 해요.",
       warning: "Claude Code처럼 이 컴퓨터에서 직접 연결을 시작했을 때만 허용하세요.",
       target: `이 컴퓨터 (${url.host})`,
     };
@@ -24,7 +24,7 @@ export function describeClient(redirectUri, name) {
   const target = web ? url.host : url ? `${url.protocol}//${url.host}` : "알 수 없는 곳";
   const said = String(name ?? "").trim().slice(0, 40);
   return {
-    title: `${target}에서 내 PQRST 계정을 쓰려고 해요.`,
+    title: `${target}에서 내 Pullin’ 계정을 쓰려고 해요.`,
     warning: `Claude가 아니에요.${said ? ` 스스로 "${said}"라고 적었지만 확인되지 않았어요.` : ""} 허용하면 내 정보가 ${target}(으)로 전달돼요. 모르는 곳이면 거절하세요.`,
     target,
   };

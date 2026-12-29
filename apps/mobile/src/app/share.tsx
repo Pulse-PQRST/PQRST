@@ -8,7 +8,7 @@ import { router, useIsFocused } from 'expo-router';
 import { useEffect, useRef, useState } from 'react';
 import { ActivityIndicator, AppState, Pressable, StyleSheet, View } from 'react-native';
 
-import { Button, Center, ErrorText, Icon, Input, Page, T, TopBar, useColors } from '@/components/ui';
+import { Button, Center, ErrorText, Icon, Input, Logo, Page, T, TopBar, useColors } from '@/components/ui';
 import { deleteImage, returnToSourceApp, type SharePayload, takePendingShare } from '@/lib/android-share';
 import { appAuth } from '@/lib/app-auth';
 import { captureErrorMessage, type CaptureResult, resendUseless, sendCaptureImage, sendCaptureText } from '@/lib/capture-client';
@@ -136,14 +136,14 @@ export default function ShareScreen() {
     router.back();
     returnToSourceApp();
   };
-  // Android 뒤로 버튼도 '취소'처럼 원래 앱으로 (안 그러면 PQRST 홈이 남음)
+  // Android 뒤로 버튼도 '취소'처럼 원래 앱으로 (안 그러면 Pullin’ 홈이 남음)
   useScreenBack(() => {
     cancel();
     return true;
   });
 
   const closing = phase.kind === 'sent' || (phase.kind === 'error' && !phase.retry);
-  const top = <TopBar title="PQRST" left={{ label: closing ? t.common.close : t.common.cancel, onPress: cancel }} />;
+  const top = <TopBar title={<Logo size={18} />} left={{ label: closing ? t.common.close : t.common.cancel, onPress: cancel }} />;
 
   if (phase.kind === 'sending' || phase.kind === 'sent')
     return (

@@ -244,8 +244,8 @@ insert into public.llm_calls (fn, model, input_tokens, output_tokens, ok, error_
   values ('grade', 'unknown-model', 100, 100, false, 'http_500');
 select pg_temp.check('unknown model → priced as the most expensive one (v21), failed call still recorded',
   (select cost_usd = 0.00006 and not ok from public.llm_calls order by id desc limit 1));
-select pg_temp.check('llm_budget_status: today spent and budget 1.0',
-  (select (s ->> 'spent_usd')::numeric >= 0.07821 and (s ->> 'budget_usd')::numeric = 1.0
+select pg_temp.check('llm_budget_status: today spent and budget 2.0',
+  (select (s ->> 'spent_usd')::numeric >= 0.07821 and (s ->> 'budget_usd')::numeric = 2.0
      from (select public.llm_budget_status() as s) x));
 update public.app_settings set value = '0' where key = 'llm_daily_budget_usd';
 select pg_temp.check('llm_budget_status: budget 0 → spent ≥ budget',

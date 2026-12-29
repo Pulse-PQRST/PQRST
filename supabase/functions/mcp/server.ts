@@ -6,12 +6,12 @@ import { SUPPORTED_LANGS } from "../_shared/prompts/extract_v14.ts";
 import { getLearner, getTodayReview, MAX_EXPRESSIONS, saveExpressions, type ToolDeps, ToolError } from "./tools.ts";
 
 const INSTRUCTIONS =
-  `PQRST is the user's language-learning app: it keeps foreign-language expressions and schedules spaced review.
+  `Pullin’ is the user's language-learning app: it keeps foreign-language expressions and schedules spaced review.
 - Call get_learner first: meanings must be written in the user's native language, and recommended/is_easy/cefr depend on their level.
 - Call save_expressions only when the user asks to save (e.g. "save these", "add to my app"). Save expressions that came up in this conversation.
 - get_today_review gives the cards due today. Use it to quiz the user in conversation; nothing you grade is recorded in the app.`;
 
-const SAVE_RULES = `Save foreign-language expressions from this conversation to the user's PQRST app.
+const SAVE_RULES = `Save foreign-language expressions from this conversation to the user's Pullin’ app.
 Before calling, know the user's native language and level (get_learner). The saved items appear in the app's review list (or the library if auto-save is on).
 
 Rules (same as the app's own extraction)
