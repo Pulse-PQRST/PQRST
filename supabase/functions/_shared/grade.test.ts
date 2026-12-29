@@ -624,3 +624,34 @@ Deno.test("푸는 사이 지운 뜻은 채점하지 않는다", async () => {
   rows.senses.deleted_at = null;
   assertEquals((await load()).lang, "zh");
 });
+
+Deno.test("cloze: 一 may be left out of 一 + measure word right after a verb (zh)", async () => {
+  const grade = async (sentence: string, answer: string, right: string) => {
+    const c = { ...ctx("cloze_ai", [right]), lang: "zh", expression: right };
+    c.item.prompt = { sentence };
+    const calls: ClaudeRequest[] = [];
+    const v = await judge(c, req({ answer_text: answer }), fakeClaude(clozeOk({ grammatical: false }), calls));
+    return [v.is_correct, calls.length];
+  };
+  assertEquals(await grade("外面下雨了，你带___伞吧。", "把", "一把"), [true, 0]);
+  assertEquals(await grade("我昨天买了___书。", "本", "一本"), [true, 0]);
+  // 앱의 규칙으로 정하지 않고 AI에 묻는다
+  assertEquals(await grade("我昨天买了___书。", "个", "一本"), [false, 1]);
+  assertEquals(await grade("教室里只有___人。", "个", "一个"), [false, 1]);
+  assertEquals(await grade("___人来了。", "个", "一个"), [false, 1]);
+  assertEquals(await grade("伞我要___。", "把", "一把"), [false, 1]);
+  assertEquals(await grade("我们要___走。", "起", "一起"), [false, 1]);
+});
+
+Deno.test("cloze: the s of the statement form is wrong in ne ... pas commands (fr)", async () => {
+  const grade = async (sentence: string, answer: string, right: string) => {
+    const c = { ...ctx("cloze_ai", [right]), lang: "fr", expression: right };
+    c.item.prompt = { sentence };
+    return (await judge(c, req({ answer_text: answer }), fakeClaude(clozeOk()))).is_correct;
+  };
+  assertEquals(await grade("Ne ___ pas sans moi !", "t'en vas", "t'en va"), false);
+  assertEquals(await grade("Attends ! Ne ___ jamais seul.", "manges", "mange"), false);
+  assertEquals(await grade("Ne ___ pas sans moi !", "t'en va", "t'en va"), true);
+  assertEquals(await grade("Tu ne ___ pas de viande ?", "manges", "mange"), true, "a statement: ask the LLM");
+  assertEquals(await grade("Ne ___ pas sans moi !", "pars", "t'en va"), true, "another verb: ask the LLM");
+});

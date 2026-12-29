@@ -23,6 +23,8 @@ export interface OnboardingResult {
   /** 언어 → 고른 주제. 없거나 비면 주제 없는 기본 덱 */
   topics: Record<string, Topic[]>;
   autoSave: boolean;
+  /** 하루 문제 개수 */
+  quizSize: number;
   notify: boolean;
   dailyCount: number;
 }
@@ -77,6 +79,7 @@ export async function applyOnboarding(userId: string, r: OnboardingResult): Prom
     .update({
       target_lang: r.langs[0],
       auto_save: r.autoSave,
+      quiz_size: r.quizSize,
       notification_settings: settings,
       onboarded_at: new Date().toISOString(),
     })
@@ -88,6 +91,7 @@ export async function applyOnboarding(userId: string, r: OnboardingResult): Prom
     decks: r.deckLangs,
     topics: Object.fromEntries(r.deckLangs.map((lang) => [lang, r.topics[lang] ?? []])),
     auto_save: r.autoSave,
+    quiz_size: r.quizSize,
     notifications: r.notify,
     daily_count: r.dailyCount,
   });

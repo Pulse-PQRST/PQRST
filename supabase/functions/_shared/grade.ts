@@ -169,6 +169,20 @@ function answerToAsk(ctx: GradeContext, answer: string, cut: string[]): string {
   return extra[0] === "を" || hasHan(typed[0]) || (starts(typed) && !starts(extra)) ? typed : answer;
 }
 
+/** 동사나 了·过 바로 뒤에서는 양사 앞의 一를 뺄 수 있다 (带把伞, 买了本书). 只有一个人처럼 '하나'가 중요한 자리는 넣지 않는다 */
+const BEFORE_MEASURE = /(?:[了过带买要喝吃拿给找借送写做穿换]|(?<![只没仅])有)$/u;
+const MEASURES = /^一([个把本杯张件条只家位瓶碗块份辆双封首部])$/u;
+function dropsYi(lang: string, sentence: string, answer: string, accepted: string[]): string | null {
+  const [before, after] = sentence.split("___");
+  if (lang !== "zh" || !BEFORE_MEASURE.test(before.trim()) || !/^\s*\p{Script=Han}/u.test(after ?? "")) return null;
+  return accepted.find((x) => x.trim().match(MEASURES)?.[1] === answer.trim()) ?? null;
+}
+
+/** 프랑스어 명령문 Ne ___ pas에서 tu의 -er 동사와 aller는 s를 쓰지 않는다 (ne t'en va pas). AI는 가끔 t'en vas도 맞다고 한다 */
+const extraS = (lang: string, sentence: string, answer: string, accepted: string[]) =>
+  lang === "fr" && /(?:^|[.!?…,:«]\s*)(?:ne\s+|n['’])___\s*(?:pas|plus|jamais|rien)(?!\p{L})/iu.test(sentence) &&
+  accepted.some((x) => /[ae]$/i.test(x.trim()) && looseKey(answer) === looseKey(x.trim() + "s"));
+
 export async function judge(ctx: GradeContext, req: GradeRequest, claude: CallClaude | null): Promise<Verdict> {
   if (ctx.item.type === "flashcard") return judgeFlashcard(req);
   const answer = req.answer_text ?? "";
@@ -228,6 +242,11 @@ async function judgeCloze(ctx: GradeContext, answer: string, claude: CallClaude 
       correct_answer: kanji ?? m.match,
       spelling_note: kanji ? `${kanji} (${m.match})` : m.exact ? null : m.match,
     };
+  }
+  const yi = dropsYi(ctx.lang, sentence, answer, item.accepted_answers);
+  if (yi) return { ...no, is_correct: true, rating: Rating.Good, correct_answer: yi, spelling_note: yi };
+  if (extraS(ctx.lang, sentence, answer, item.accepted_answers)) {
+    return { ...no, feedback: { text: "tu에게 하는 명령문에서는 동사 끝에 s를 쓰지 않아요." } };
   }
   // 병음·로마자로 쓴 답은 AI에 묻지 않고 오답 + 정답
   const script = wrongScript(modelAnswer(item), answer, ctx.lang);

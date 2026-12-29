@@ -34,7 +34,14 @@ export const onboarding = {
     changeLater: '설정에서 언제든 바꿀 수 있어요',
   },
 
-  /** 6. 알림 */
+  /** 6. 하루 문제 개수 */
+  goal: {
+    title: '하루에 몇 문제 풀까요?',
+    sub: '이만큼 풀면 연속학습이 이어져요. 설정에서 바꿀 수 있어요.',
+    deckNote: '기본 덱은 하루 10개씩 나와요. 직접 저장한 표현은 바로 더해져요.',
+  },
+
+  /** 7. 알림 */
   notify: {
     webTitle: '복습 알림은\u2028앱에서만 돼요',
     webSub: '웹에서는 홈의 오늘의 학습으로 복습해요',
@@ -48,7 +55,7 @@ export const onboarding = {
     skip: '알림 안 받기',
   },
 
-  /** 알림 예시 (F8 8-1 모양) — 제목·본문은 실제 알림 문구(notify.expressionTitle·expressionBody)를 쓴다 */
+  /** 알림 예시 (F8 8-1 모양) — 제목·본문은 실제 알림 문구(notify.review의 첫 번째)를 쓴다 */
   preview: {
     time: '지금',
     caption: '알림 예시',

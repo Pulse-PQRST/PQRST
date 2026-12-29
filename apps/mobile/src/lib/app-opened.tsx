@@ -22,6 +22,12 @@ function claim(r: Notifications.NotificationResponse): boolean {
   return true;
 }
 
+/** 누른 알림의 문구 번호 (notify-plan의 copy) */
+const copyOf = (r: Notifications.NotificationResponse | null) => {
+  const copy = r?.notification.request.content.data?.copy;
+  return typeof copy === 'string' ? { copy } : {};
+};
+
 function lastResponse(): Notifications.NotificationResponse | null {
   try {
     return Notifications.getLastNotificationResponse();
@@ -61,6 +67,7 @@ function openQuizFrom(response: Notifications.NotificationResponse | null) {
 export function AppOpenedTracker() {
   useEffect(() => {
     let pending: From | null = null;
+    let pendingCopy = {};
     // 리스너보다 먼저 확인한다. 앱을 켠 알림이면 여기서 처리하고, 리스너로 또 오면 무시된다
     const first = lastResponse();
     // 알림이 온 시각은 보지 않는다. 한참 뒤에 눌러도 퀴즈로 간다
@@ -70,7 +77,7 @@ export function AppOpenedTracker() {
     (async () => {
       const url = await Linking.getInitialURL();
       const from: From = tapped ? 'notification' : url?.includes('from=share') ? 'share' : 'direct';
-      logEvent('app_opened', { from, cold: true });
+      logEvent('app_opened', { from, cold: true, ...(tapped ? copyOf(first) : {}) });
       if (tapped) {
         // 첫 화면이 다 뜬 다음에 이동 (루트 내비게이터가 준비되기 전에 push하면 무시된다)
         setTimeout(() => openQuizFrom(first), 400);
@@ -80,6 +87,7 @@ export function AppOpenedTracker() {
     const onResponse = Notifications.addNotificationResponseReceivedListener((r) => {
       if (!claim(r)) return;
       pending = 'notification';
+      pendingCopy = copyOf(r);
       openQuizFrom(r);
     });
     const onUrl = Linking.addEventListener('url', (e) => {
@@ -92,7 +100,7 @@ export function AppOpenedTracker() {
       if (s === 'background') pending = null;
       if (returned(s)) {
         setTimeout(() => {
-          logEvent('app_opened', { from: pending ?? 'direct', cold: false });
+          logEvent('app_opened', { from: pending ?? 'direct', cold: false, ...(pending === 'notification' ? pendingCopy : {}) });
           pending = null;
         }, 600);
       }

@@ -174,7 +174,7 @@ export function StepSlider({
 }
 
 /** 하루 문제 개수 — 5~30, 5 단위 */
-export function QuizSizeSlider({ value, onCommit }: { value: number; onCommit: (v: number) => Promise<boolean> }) {
+export function QuizSizeSlider({ value, onCommit }: { value: number; onCommit: (v: number) => Promise<boolean> | void }) {
   return (
     <StepSlider
       value={value}

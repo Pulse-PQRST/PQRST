@@ -2,7 +2,7 @@ import { deepStrictEqual as assertEquals, ok as assert, rejects, throws } from "
 import { define, parseDefineRequest } from "./define.ts";
 import type { CallClaude, ClaudeRequest } from "./anthropic.ts";
 import { HttpError } from "./http.ts";
-import { buildSystem } from "./prompts/define_v8.ts";
+import { buildSystem } from "./prompts/define_v9.ts";
 
 const ctx = { level: "B1", nativeLang: "ko", userId: "u1" };
 const NULLG = { gender: null, article: null, plural: null, verb_class: null, adj_class: null, measure_word: null };
@@ -198,4 +198,13 @@ Deno.test("define: a noun typed with its article is saved without it (es, fr)", 
   assertEquals(await ask("fr", "la suivre", { pos: "verb" }), [null, undefined]);
   assertEquals(await ask("es", "la mesa", {}, "탁자"), [null, undefined]);
   assertEquals(await ask("en", "la mesa"), [null, undefined]);
+});
+
+Deno.test("define: the gloss follows the headword; the learner's own meaning is kept", async () => {
+  const json = { expression: "better", meaning: "더 좋은", base_form: "good", pos: "adjective", grammar: NULLG };
+  const claude: CallClaude = () => Promise.resolve({ json, model: "m", stopReason: null, usage: null });
+  const r = await define({ expression: "better", sentence: null, lang: "en" }, ctx, claude);
+  assertEquals([r.base_form, r.meaning], ["good", "좋은"]);
+  const own = await define({ expression: "better", sentence: null, lang: "en" }, ctx, claude, "더 좋은");
+  assertEquals(own.meaning, "더 좋은");
 });

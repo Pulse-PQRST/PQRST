@@ -1,9 +1,9 @@
 // 직접 입력 → 뜻 하나 (low). 결과는 /confirm의 senses[].details로 그대로 돌아온다 (SenseDetails)
 import { type CallClaude, WAITING_MS } from "./anthropic.ts";
 import { MAX_READING, MAX_TEXT, type SenseDetails } from "./confirm.ts";
-import { cleanGrammar, LEVELS } from "./prompts/common.ts";
+import { cleanGrammar, LEVELS, plainGloss } from "./prompts/common.ts";
 import { cleanTags } from "./prompts/common.ts";
-import * as p from "./prompts/define_v8.ts";
+import * as p from "./prompts/define_v9.ts";
 import { HttpError } from "./http.ts";
 import { bareNoun, hasHangul } from "./text.ts";
 
@@ -82,7 +82,7 @@ export async function define(
     expression,
     // expression을 읽지 않는 옛 앱도 바른 철자를 기본형으로 보여 주게, 고쳤으면 기본형을 비우지 않는다
     base_form: noun?.word ?? base ?? (fixed ? expression : null),
-    meaning,
+    meaning: known === null ? plainGloss(meaning, s(j?.pos, 20), expression, base) : meaning,
     details: {
       reading: needsReading ? s(j?.reading, MAX_READING) : null,
       cefr: LEVELS.includes(j?.cefr) ? j.cefr : null,

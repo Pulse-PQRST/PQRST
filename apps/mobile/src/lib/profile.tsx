@@ -9,7 +9,7 @@ import { isNetworkError } from './connection';
 import { errorMessage } from './errors';
 import { createQueue } from './in-order';
 import { learningLangs } from './languages';
-import { DAILY_MAX, DAILY_MIN, DEFAULT_QUIET } from './notify-plan';
+import { DAILY_DEFAULT, DAILY_MAX, DAILY_MIN, DEFAULT_QUIET } from './notify-plan';
 import { keepReady } from './profile-state';
 import { forgetRefreshFailure, supabase } from './supabase';
 import { useReconnected } from './use-connection';
@@ -93,7 +93,7 @@ export function normalizeSettings(raw: Partial<Record<string, unknown>> | null |
   return {
     enabled: r.enabled !== false,
     skipped: r.skipped === true,
-    daily_count: Number.isFinite(n) ? Math.min(DAILY_MAX, Math.max(DAILY_MIN, Math.round(n))) : DAILY_MIN,
+    daily_count: Number.isFinite(n) ? Math.min(DAILY_MAX, Math.max(DAILY_MIN, Math.round(n))) : DAILY_DEFAULT,
     quiet: Array.isArray(q) && q.length === 2 && q.every((x) => typeof x === 'string') ? [q[0], q[1]] : DEFAULT_QUIET,
     streak_nudge: r.streak_nudge !== false,
   };

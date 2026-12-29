@@ -1,7 +1,7 @@
 // F8 복습 알림 계획 (순수 함수 — 테스트: notify-plan.test.ts). 예약은 notifications.ts
 //   숫자는 출발점이다. 실제 사용 데이터를 보고 조정한다
 //
-//   9. 일반 알림 — 사용자는 '하루 알림 횟수'(2~5, 기본 2, 상한)와 '방해 금지 시간'(기본 23:00~08:00)만 정한다
+//   9. 일반 알림 — 사용자는 '하루 알림 횟수'(2~5, 기본 3, 상한)와 '방해 금지 시간'(기본 23:00~08:00)만 정한다
 //     알림 가능 구간 = 방해 금지가 끝난 시각 ~ 21:00 (방해 금지가 그 전에 시작하면 그 시각까지)
 //     1) 기준 알림 = 최근 14일 학습 시작 시각(날마다 첫 세션)의 중앙값, 기록이 3일 미만이면 19:30
 //        구간 끝 이후면 구간 끝 1시간 전(21:00 → 20:00), 구간 시작 전이면 구간 시작
@@ -10,10 +10,14 @@
 //     3) 그날 학습(오늘 목표 달성)했으면 남은 알림은 없음. 다만 복습할 카드가 30장 이상 밀려 있으면 한 번만
 //     4) 풀 카드가 없는 날에는 복습 알림 대신 연속학습 알림을 기준 시각에 한 번 보낸다 (추가 학습 한 문제로 이어지는 날)
 //        Streak 알림을 껐거나, 저장한 카드가 없거나, 오늘 이미 학습했으면 보내지 않는다. 밤의 Streak 지키기(10)는 그대로
-//   10. Streak 지키기 — 일반 알림과 따로, 하루 최대 3회(21:00 · 22:30 · 23:30), Streak 3일 이상일 때만
-//     방해 금지가 항상 우선: 세 시각 중 하나라도 방해 금지에 걸리면 방해 금지 시작 30분 전에 한 번만 보낸다
+//   10. Streak 지키기 — 일반 알림과 따로, 하루 최대 4회(21:00 · 22:00 · 23:00 · 23:50), Streak 3일 이상일 때만
+//     방해 금지가 항상 우선: 걸리는 시각은 뺀다. 방해 금지가 시작하는 바로 그 시각이면 5분 당긴다 (기본 23:00 → 22:55)
+//     앞의 셋이 다 걸리면 방해 금지 시작 30분 전에 한 번 보낸다. 23:50은 당기지 않고, 방해 금지가 아닐 때만 보낸다
 //     이 알림과 1시간 안에 겹치는 다른 알림은 뺀다 (방해 금지가 이르면 기준 알림 19:00, 지키기 19:30처럼 연달아 울린다)
-//   같은 날 여러 번 울리면 회차마다 다른 표현. iOS 로컬 알림 대기 64개 한도: 7일 × 5 + Streak 6 = 41개
+//   11. 문구는 상황마다 여러 개를 돌려 쓴다 (i18n notify). 날짜로 순서를 정해서 앱을 열어 다시 예약해도 처음 문구로 돌아가지 않는다
+//     복습 알림 네 번 중 한 번은 시간대에 맞춘 문구
+//     앱을 안 연 지 2일·4일째에는 기준 시각의 복습 알림을 그날 문구로 바꾸고, 7일째에 마지막으로 한 번 보낸 뒤 멈춘다
+//   같은 날 여러 번 울리면 회차마다 다른 표현. iOS 로컬 알림 대기 64개 한도: 7일 × 5 + 마지막 1 + Streak 4 = 40개
 
 import { t } from '../i18n/index.ts';
 import { shorten } from './fit-text.ts';
@@ -32,6 +36,8 @@ export interface PlannedNotification {
   date: Date;
   title: string;
   body: string;
+  /** 어떤 문구인지 (review3, away4-1 …). 누르면 app_opened에 남긴다 */
+  copy: string;
 }
 
 export const DAYS_AHEAD = 7;
@@ -45,6 +51,8 @@ export const BACKLOG_CARDS = 30;
 export const STREAK_MIN_DAYS = 3;
 export const DAILY_MIN = 2;
 export const DAILY_MAX = 5;
+/** 새 사용자의 기본 횟수. DB 기본값(profiles.notification_settings)과 같게 */
+export const DAILY_DEFAULT = 3;
 export const DEFAULT_QUIET: [string, string] = ['23:00', '08:00'];
 
 export const toMin = (hhmm: string) => {
@@ -131,24 +139,61 @@ export function dailySlots(count: number, base: number, win: { start: number; en
   return kept.sort((a, b) => a - b);
 }
 
-const STREAK_SLOTS = [
-  { time: '21:00', title: (_n: number) => t.notify.streak1Title, body: t.notify.streak1Body },
-  { time: '22:30', title: t.notify.streak2Title, body: (_n: number) => t.notify.streak2Body },
-  { time: '23:30', title: (_n: number) => t.notify.streak3Title, body: t.notify.streak3Body },
-];
+/** 달력 날짜의 번호. 하루에 1씩 는다 (서머타임이 있어도) */
+const dayNumber = (d: Date) => Math.round(Date.UTC(d.getFullYear(), d.getMonth(), d.getDate()) / 86400000);
 
-/**
- * Streak 알림 시각·문구.
- *   방해 금지에 하나도 안 걸리면 21:00 · 22:30 · 23:30 세 번.
- *   하나라도 걸리면 방해 금지 시작 30분 전에 한 번만 ('곧 끊겨요' 문구) — 기본 방해 금지 23:00이면 22:30 한 번
- */
-export function streakSlots(quiet: [string, string], streak: number): { time: string; title: string; body: string }[] {
-  if (!STREAK_SLOTS.some((s) => inQuiet(s.time, quiet))) {
-    return STREAK_SLOTS.map((s) => ({ time: s.time, title: s.title(streak), body: s.body(streak) }));
-  }
-  const t = toHHMM(toMin(quiet[0]) - 30);
-  if (inQuiet(t, quiet)) return [];
-  return [{ time: t, title: STREAK_SLOTS[1].title(streak), body: STREAK_SLOTS[1].body(streak) }];
+type Copy = Pick<PlannedNotification, 'title' | 'body' | 'copy'>;
+type Text<A> = { title: (a: A) => string; body: (a: A) => string };
+
+/** 목록에서 i번째(넘으면 처음부터) 문구 */
+function pick<A>(name: string, list: Text<A>[], i: number, arg: A): Copy {
+  const at = i % list.length;
+  return { title: list[at].title(arg), body: list[at].body(arg), copy: `${name}-${at}` };
+}
+
+const timeBand = (hour: number) => (hour < 11 ? 'morning' : hour < 14 ? 'noon' : hour < 18 ? 'afternoon' : 'evening');
+
+/** 복습 알림 문구. i는 날짜와 회차로 정한 번호라 이어지는 알림끼리 문구가 겹치지 않는다 */
+function reviewCopy(i: number, date: Date, expr: string): Copy {
+  const round = Math.floor(i / 4);
+  if (i % 4 < 3) return pick('review', t.notify.review, round * 3 + (i % 4), expr);
+  const band = timeBand(date.getHours());
+  return pick(band, t.notify.byTime[band], round, expr);
+}
+
+/** 연속을 하루 더 하면 이 수가 되는 날은 제목으로 알린다 */
+const MILESTONES = [7, 14, 30, 50, 100, 200, 365];
+
+type StreakSlot = 'streak1' | 'streak2' | 'streak3' | 'streak4';
+
+/** 이어 온 연속(n일)이 있을 때의 문구 */
+function streakCopy(name: 'rest' | StreakSlot, day: Date, n: number): Copy {
+  const c = pick(name, t.notify[name], dayNumber(day), n);
+  // 22시부터는 재촉하는 문구가 먼저다 (같은 제목이 하룻밤에 두 번 나오지도 않는다)
+  if ((name !== 'rest' && name !== 'streak1') || !MILESTONES.includes(n + 1)) return c;
+  return { title: t.notify.milestoneTitle(n + 1), body: t.notify[name][0].body(n), copy: `${name}-goal` };
+}
+
+const STREAK_SLOTS: { time: string; copy: StreakSlot }[] = [
+  { time: '21:00', copy: 'streak1' },
+  { time: '22:00', copy: 'streak2' },
+  { time: '23:00', copy: 'streak3' },
+];
+const LAST_CALL: (typeof STREAK_SLOTS)[number] = { time: '23:50', copy: 'streak4' };
+
+/** 방해 금지가 시작하는 시각과 겹친 알림을 당기는 시간 (분) */
+const QUIET_LEAD_MIN = 5;
+
+/** Streak 알림 시각·문구 (맨 위 10) */
+export function streakSlots(quiet: [string, string], streak: number, day: Date): (Copy & { time: string })[] {
+  const before = (min: number) => toHHMM(toMin(quiet[0]) - min);
+  const slots = STREAK_SLOTS.map((s) => ({
+    ...s,
+    time: s.time === quiet[0] && inQuiet(s.time, quiet) ? before(QUIET_LEAD_MIN) : s.time,
+  })).filter((s) => !inQuiet(s.time, quiet));
+  if (!slots.length && !inQuiet(before(30), quiet)) slots.push({ time: before(30), copy: 'streak2' });
+  if (!inQuiet(LAST_CALL.time, quiet)) slots.push(LAST_CALL);
+  return slots.map((s) => ({ time: s.time, ...streakCopy(s.copy, day, streak) }));
 }
 
 interface PlanInput {
@@ -184,8 +229,7 @@ function restNotification(input: PlanInput, i: number, date: Date): PlannedNotif
   return {
     kind: 'streak',
     date,
-    title: alive ? t.notify.restTitle(input.streak) : t.notify.restStartTitle,
-    body: alive ? t.notify.restBody : t.notify.restStartBody,
+    ...(alive ? streakCopy('rest', date, input.streak) : pick('restStart', t.notify.restStart, dayNumber(date), 0)),
   };
 }
 
@@ -194,8 +238,8 @@ function streakNotifications(input: PlanInput, quiet: [string, string]): Planned
   if (!input.settings.streak_nudge || input.streak < STREAK_MIN_DAYS) return [];
   if (!input.studiedToday && !input.streakAtRisk) return [];
   const day = addDays(input.now, input.studiedToday ? 1 : 0);
-  return streakSlots(quiet, input.streak)
-    .map((s): PlannedNotification => ({ kind: 'streak', date: at(day, s.time), title: s.title, body: s.body }))
+  return streakSlots(quiet, input.streak, day)
+    .map(({ time, ...copy }): PlannedNotification => ({ kind: 'streak', date: at(day, time), ...copy }))
     .filter((n) => n.date > input.now);
 }
 
@@ -225,9 +269,19 @@ export function planNotifications(input: PlanInput): PlannedNotification[] {
     // 오늘 목표를 채웠으면 그만. 많이 밀렸을 때만 한 번
     if (i === 0 && input.studiedToday) times = input.dueCount >= BACKLOG_CARDS ? times.slice(0, 1) : [];
     for (const date of times) {
-      const expr = expressions[n++ % expressions.length];
-      out.push({ kind: 'expression', date, title: t.notify.expressionTitle(shorten(expr)), body: t.notify.expressionBody });
+      const expr = shorten(expressions[n++ % expressions.length]);
+      const hhmm = toHHMM(date.getHours() * 60 + date.getMinutes());
+      const copy =
+        hhmm === toHHMM(base) && t.notify.away[i]
+          ? pick(`away${i}`, t.notify.away[i], dayNumber(day), expr)
+          : reviewCopy(dayNumber(day) * slots.length + slots.indexOf(hhmm), date, expr);
+      out.push({ kind: 'expression', date, ...copy });
     }
+  }
+  // 저장한 표현이 있으면 마지막 인사
+  if (expressions.length) {
+    const date = at(addDays(now, DAYS_AHEAD), toHHMM(base));
+    out.push({ kind: 'expression', date, ...pick(`away${DAYS_AHEAD}`, t.notify.away[DAYS_AHEAD], 0, '') });
   }
   return out.sort((a, b) => a.date.getTime() - b.date.getTime());
 }

@@ -1,8 +1,8 @@
 // F8 복습 알림 — expo-notifications 로컬 예약 (iOS 무료 계정은 원격 푸시 불가)
 //   사용자는 하루 알림 횟수(2~5), 방해 금지 시간, Streak 지키기 알림만 정하고
 //   시각은 최근 14일 학습 시작 시각으로 앱이 계산한다 (notify-plan.ts, 순수 함수)
-//   8-1 일반: "○○, 기억나시나요? 지금 복습하러 가기" (앞으로 7일, 회차마다 다른 표현)
-//   Streak: 21:00 · 22:30 · 23:30 (Streak 3일 이상, 오늘 목표를 아직 못 채웠을 때)
+//   8-1 일반: "○○, 기억나시나요?" 등 (앞으로 7일, 회차마다 다른 표현과 문구. 7일째에 마지막 인사)
+//   Streak: 21:00 · 22:00 · 23:00(기본 방해 금지면 22:55) · 23:50(방해 금지가 아닐 때만) (Streak 3일 이상, 오늘 목표를 아직 못 채웠을 때)
 //   앱이 열릴 때·앞으로 올 때·표현을 저장하거나 지울 때·프로필(streak·마지막 학습일·설정)이 바뀔 때 전부 지우고 다시 예약한다.
 //   → 오늘 목표를 채우면(퀴즈 완료 → 프로필 새로고침) 남은 오늘 알림은 바로 사라짐
 //   시간은 벽시계 시간이라 나라를 옮겨도 다음에 앱을 열 때 그 나라 시계로 다시 예약됨 (위치 권한 불필요)
@@ -131,7 +131,7 @@ export async function reschedule(p: {
   for (const n of plan) {
     if (stale()) return 0;
     await Notifications.scheduleNotificationAsync({
-      content: { title: n.title, body: n.body, data: { url: '/quiz', kind: n.kind } },
+      content: { title: n.title, body: n.body, data: { url: '/quiz', kind: n.kind, copy: n.copy } },
       trigger: { type: Notifications.SchedulableTriggerInputTypes.DATE, date: n.date },
     });
   }

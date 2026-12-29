@@ -33,7 +33,7 @@ export const TOPICS = ["daily", "travel", "work", "media", "news"];
 export const TOPIC_HELP =
   `"daily": set phrases said directly to another person, such as greetings, thanks, encouragement and replies. "travel": transport, airports, hotels, ordering and paying on a trip. "work": jobs, offices, meetings, deadlines, classes and assignments. "media": shows, films, music, games and fan activity. "news": economy, politics and social issues.`;
 
-/** '없음'이 정상인 답이어야 억지로 붙이지 않는다. 추출은 원문 전체를 보므로 문구가 조금 다르다 (extract_v13) */
+/** '없음'이 정상인 답이어야 억지로 붙이지 않는다. 추출은 원문 전체를 보므로 문구가 조금 다르다 (extract_v14) */
 export const TAG_RULES = `
 - "topic": the one topic this expression belongs to, or "none". "none" is a normal answer and the right one for most everyday words. Choose a topic only if the expression itself, in this meaning, clearly belongs to it wherever it appears. Judge the expression, not its sentence: a general word saved from an airport or office sentence is still "none" (make, important, busy, although). If you hesitate, answer "none".
   ${TOPIC_HELP}
@@ -100,5 +100,29 @@ export function cleanGrammar(v: unknown, reading?: string | null): Grammar {
   if (out.gender && !["m", "f", "n"].includes(out.gender)) delete out.gender;
   if (out.article) out.article = cleanArticle(out.article);
   if (!out.article) delete out.article;
+  // 모델이 가끔 관사까지 적는다 (les poêles)
+  if (out.plural) out.plural = out.plural.replace(/^(?:los|las|les|des|unos|unas)\s+/i, "");
   return out;
+}
+
+/** 사전형의 뜻에 이미 '더'가 있는 말 (meilleures의 이름은 meilleur '더 좋은'). 떼지 않는다 */
+const COMPARATIVE = new Set(
+  ("more most plus más less moins menos better mejor meilleur mieux worse peor pire pis mayor menor moindre " +
+    "superior inferior supérieur inférieur further farther latter").split(" "),
+);
+
+/**
+ * 이름이 사전형으로 바뀐 말의 뜻에서 비교와 복수를 뗀다 (better의 이름은 good인데 뜻이 '더 좋은', people은 person인데 '사람들').
+ * 형용사·부사의 '더 ~'와 명사의 '~들'만. prefer '더 좋아하다', '더 이상', '아들'은 그대로
+ */
+export function plainGloss(meaning: string, pos: string | null, expression: string, base: string | null): string {
+  if (!base || base.toLowerCase() === expression.toLowerCase() || COMPARATIVE.has(base.toLowerCase())) return meaning;
+  const parts = meaning.split(/,\s*/).map((x) =>
+    pos === "adjective" || pos === "adverb"
+      ? x.replace(/^더 나은$/, "좋은").replace(/^(?:더|가장|제일)\s+(?!이상)(?=\S)/, "")
+      : pos === "noun"
+      ? x.replace(/(?<=\p{Script=Hangul})(?<!아)들$/u, "")
+      : x
+  );
+  return [...new Set(parts)].join(", ");
 }

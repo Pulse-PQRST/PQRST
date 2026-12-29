@@ -51,7 +51,7 @@ Expo Go는 공유 확장이 안 돼서 쓰지 않는다. `ios/`, `android/`는 �
 - 확장 JS만 번들해 보기: `npx expo export:embed --entry-file targets/share/index.tsx --platform ios --dev false --bundle-output /tmp/share.jsbundle`
 
 ## 시뮬레이터에서 Must 흐름 한 바퀴
-1. 처음 실행하면 온보딩(언어 → 레벨 → 저장하는 법 → 자동 저장 → 알림 → '시작하기')을 지나 홈으로 간다.
+1. 처음 실행하면 온보딩(언어 → 레벨 → 저장하는 법 → 자동 저장 → 하루 문제 개수 → 알림 → '시작하기')을 지나 홈으로 간다.
 2. 홈 붙여넣기 칸에 문장을 넣고 보낸다. Safari에서 Pullin’으로 공유해도 된다. 분석이 끝나면 홈 탭에 배지가 붙는다.
    - `ANTHROPIC_API_KEY`가 없으면 분석은 "분석 서버 설정이 안 돼 있어요"로 실패한다. 이때도 직접 입력으로 저장할 수 있다.
 3. 검토 상세를 본다.

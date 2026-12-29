@@ -1,4 +1,4 @@
-// 추출 프롬프트 v13. analyze가 캡처마다 한 번 호출한다
+// 추출 프롬프트 v14. analyze가 캡처마다 한 번 호출한다
 //   4·5차 피드백을 기준으로 처음부터 다시 썼다. 길게 늘이지 말고 짧은 원칙으로 유지한다.
 //   출력 모양(SCHEMA)과 검사(cleanOutput)는 v3와 같고, 후보 상한만 8 → 20이다.
 //   v5에서 바뀐 것: 프랑스어(지원 언어, 명사의 성·관사·복수), expression은 문장 속 형태 그대로.
@@ -16,15 +16,27 @@
 //   중국어 결과보어(吃饱)는 붙여서 뽑고, 줄 끝에서 하이픈으로 끊긴 낱말은 잇고, 다른 뜻은 그 언어에서 쓰는 뜻만 적는다
 //   v13에서 바뀐 것: 쓴 꼴을 이름으로 두는 것은 여성을 가리키는 명사와 뜻·말투가 달라지는 말만. v12는 '성이 바뀌면'이라고 적어서
 //   형용사까지 simpática, sautées로 저장됐다
+//   v14에서 바뀐 것: 표현의 이름에서 사람은 one's·someone으로 두고, 바꿔 끼울 수 있는 목적어만 뺀다. 목적어를 다 빼라고 적어서
+//   threw me under the bus가 throw under the bus로 저장됐다. 인사말은 말하는 그대로, 〜ちゃう 같은 일본어 어미는 떼고 저장한다
+//   사투리와 거친 말은 표준어로 바꾸지 않고 쓴 말로 저장하고, 표준어는 팁에 적는다 (おもろい가 おもしろい로 저장됐다)
 //   비교는 supabase/scripts/eval-extract.ts, 오타는 eval-typo.ts, 레벨별 추천은 eval-level.ts
 // 프롬프트를 바꾸면 버전을 올리고 새 파일로 (captures.prompt_version·llm_calls.prompt_version에 남음)
 import { nullable } from "../anthropic.ts";
 import { joinLines, kataToHira, straightQuotes } from "../text.ts";
-import { cleanGrammar, cleanTags, type Grammar, LANG_NAMES, LEVELS, TAG_SCHEMA, TOPIC_HELP } from "./common.ts";
+import {
+  cleanGrammar,
+  cleanTags,
+  type Grammar,
+  LANG_NAMES,
+  LEVELS,
+  plainGloss,
+  TAG_SCHEMA,
+  TOPIC_HELP,
+} from "./common.ts";
 
 export type { Grammar };
 
-export const PROMPT_VERSION = "extract-v13";
+export const PROMPT_VERSION = "extract-v14";
 
 /** 앱이 지원하는 학습 언어 — 이 밖의 언어는 "other" */
 export const SUPPORTED_LANGS = ["en", "es", "fr", "ja", "zh"] as const;
@@ -79,12 +91,12 @@ Each sentence that contains a candidate, once, with ids c1, c2, …, copied as w
 
 Spelling
 - A lone word or a word list was typed by the learner, who may have misspelled it. Give the word they meant, in its correct spelling with its accents, as "expression" (recieve → receive, corazon → corazón, brake the ice → break the ice), and fill in every field as if they had typed it correctly. Do not correct slang, abbreviations, deliberate spellings (thicc, gonna), regional spellings (colour) or rare words: they are not mistakes. If what they typed is itself a word, keep it. If it could be a misspelling in more than one language, take ${current}.
-- In a sentence, keep the word as written in "expression" and give the correct spelling in "base_form".
+- In a sentence, keep the word as written in "expression" and give the correct spelling of a mistake in "base_form". Dialect, slang and a word spelled the way it is said (nothin') are not mistakes.
 - Never mention a spelling mistake in a meaning or a tip.
 
 Fields
 - expression: the exact characters of the sentence, in the form they have there, without surrounding punctuation. Never turn it into the dictionary form: from 窓が閉まってて take 閉まってて, from 何も知らずに take 知らず, from 楽しかった take 楽しかった. Only a pattern whose parts stand apart is joined with … (不但…而且, not only … but also); list such patterns too. Lower-case capitals that are there only because of a sentence or line start, a title or button, or emphasis (REALLY good → really); keep capitals for names, the pronoun "I" and acronyms, and mark those with proper_noun.
-- base_form: the headword a dictionary lists (閉まる, 知る, 楽しい), or null if the expression already is one. The card shows this form with the fields below, so they must describe it: a noun for a woman is its own headword (waitress, not waiter), and so is a word whose meaning or tone the headword would lose. For an expression, use one's for a possessive (made up my mind → make up one's mind) and leave objects out (handed the keys over → hand over). Abbreviations stay as written.
+- base_form: the headword a dictionary lists (閉まる, 知る, 楽しい), or null if the expression already is one. The card shows this form with the fields below, so they must describe it: a noun for a woman is its own headword (waitress, not waiter), and so is a word whose meaning the headword would lose, and a dialect, slang or casual word, or one spelled the way it is said: its own dictionary form, never the standard word (cuppa, not cup of tea; ちゃうかった → ちゃう, not 違う) and put the standard word in "tip"; in Japanese, a contracted or helper-verb ending is only conjugation (言ってみた → 言う). For an expression, write one's and someone for the people in it (made up my mind → make up one's mind, gave me a hand → give someone a hand), and leave out only an object that another could replace (handed the keys over → hand over; but cut it out stays). A greeting or another set phrase that is always said this way is its own headword (いってらっしゃい). Abbreviations stay as written.
 - kind: word, phrase (a fixed expression you can work out once you know it) or idiom (figurative). pos: the part of speech; for an expression that is not a verb, "phrase" or "idiom".
 - is_easy: the learner surely knows it already. recommended: they probably do not and it is worth saving; slang and idioms usually are. Never both. A learner at a level is still learning the words of that level, so those are recommended, and words clearly below it are easy. An A1 learner has only just started: apart from greetings, numbers and the most basic function words, every word is new to them, however simple it looks (friend, rain, eat, 映画).
 - senses: the meaning used here first (the only one with in_context true), plus up to two other meanings common in that language if a learner could confuse them. Easy words get only the meaning used here.
@@ -283,6 +295,45 @@ function unshout(s: string, lang: string, properNoun: boolean): string {
   return lang === "en" ? low.replace(/(?<!\p{L})i(?!\p{L})/gu, "I") : low;
 }
 
+/** 숙어에서 빠뜨린 it을 되돌린다 (got it over with → get over with). switch it off 같은 구동사의 it은 바꿔 끼우는 목적어라 뺀 것이 맞다 */
+function withIt(base: string, expression: string, lang: string, kind: unknown): string {
+  const said = expression.toLowerCase().split(/\s+/);
+  const words = base.split(/\s+/);
+  if (lang !== "en" || kind !== "idiom" || said[1] !== "it" || said.length !== words.length + 1) return base;
+  return words.includes("it") ? base : [words[0], "it", ...words.slice(1)].join(" ");
+}
+
+/** 글자가 같아도 일본어와 중국어의 뜻이 다른 말. 모델이 둘째 뜻으로 다른 언어의 뜻을 붙일 때가 있다 */
+const OTHER_LANGUAGE: Record<string, Record<string, RegExp>> = {
+  zh: {
+    手纸: /편지/,
+    老婆: /노파|늙은/,
+    汽车: /기차/,
+    新闻: /신문/,
+    丈夫: /튼튼|건강/,
+    勉强: /공부/,
+    经理: /경리|회계/,
+    告诉: /고소/,
+    床: /마루|바닥/,
+    汤: /온천|뜨거운 물/,
+    猪: /멧돼지/,
+  },
+  ja: {
+    手紙: /휴지|화장지/,
+    老婆: /아내|마누라/,
+    汽車: /자동차/,
+    新聞: /뉴스/,
+    丈夫: /남편/,
+    勉強: /억지|간신히/,
+    経理: /지배인|매니저/,
+    床: /침대/,
+    湯: /^국|수프/,
+    猪: /^돼지/,
+  },
+};
+const isOtherLanguageGloss = (lang: string, word: string, meaning: string) =>
+  OTHER_LANGUAGE[lang]?.[word]?.test(meaning) ?? false;
+
 /**
  * knownSenseIds: 기존 뜻 id → 그 언어. 알아낸 언어의 것이 아닌 matched_sense_id는 null로 (환각·다른 언어 방지)
  * fallbackLang: 모델이 언어를 안 줬을 때 (지금 학습 언어)
@@ -332,7 +383,7 @@ export function cleanOutput(
     };
     const expression = tidy(written);
     if (!expression) continue;
-    const lowerBase = optStr(c?.base_form) ? tidy(c.base_form) : null;
+    const lowerBase = optStr(c?.base_form) ? withIt(tidy(c.base_form), expression, targetLang, c?.kind) : null;
     const sameBase = lowerBase === expression || (proper && lowerBase === expression.toLowerCase());
     const baseForm = sameBase ? null : lowerBase;
     const key = (baseForm ?? expression).toLowerCase();
@@ -341,7 +392,7 @@ export function cleanOutput(
     let senses: SenseOut[] = (Array.isArray(c?.senses) ? c.senses : [])
       // deno-lint-ignore no-explicit-any
       .map((s: any) => ({
-        meaning: str(s?.meaning),
+        meaning: plainGloss(str(s?.meaning), optStr(c?.pos), expression, baseForm),
         reading: optStr(s?.reading),
         cefr: LEVELS.includes(str(s?.cefr)) ? str(s.cefr) : null,
         grammar: cleanGrammar(s?.grammar, optStr(s?.reading)),
@@ -357,7 +408,8 @@ export function cleanOutput(
 
     // in_context는 정확히 1개 (없으면 첫 번째)
     const first = Math.max(0, senses.findIndex((s) => s.in_context));
-    senses = senses.map((s, i) => ({ ...s, in_context: i === first }));
+    senses = senses.map((s, i) => ({ ...s, in_context: i === first }))
+      .filter((s) => s.in_context || !isOtherLanguageGloss(targetLang, baseForm ?? expression, s.meaning));
     // 같은 기존 뜻에 두 번 매칭되면 뒤의 것은 새 뜻으로
     const used = new Set<string>();
     senses = senses.map((s) => {
