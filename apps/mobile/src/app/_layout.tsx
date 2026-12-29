@@ -5,6 +5,8 @@ import { AppState, StyleSheet, useColorScheme, View } from 'react-native';
 import { GestureHandlerRootView } from 'react-native-gesture-handler';
 
 import { AskHost } from '@/components/AskHost';
+import { Curtain } from '@/components/Curtain';
+import { ReportTab } from '@/components/ReportTab';
 import { StartFlow } from '@/components/StartFlow';
 import { Button, Loading, T, ToastProvider, useColors } from '@/components/ui';
 import { forgetAccount } from '@/lib/account';
@@ -15,8 +17,10 @@ import { InboxProvider } from '@/lib/inbox';
 import { useLegacyPrefsUpload } from '@/lib/prefs';
 import { useNotificationSync } from '@/lib/notifications';
 import { ProfileProvider, useProfileState } from '@/lib/profile';
+import { REPORT_ON } from '@/lib/report-context';
 import { SessionProvider, useSessionState } from '@/lib/session';
 import { syncShareBridge } from '@/lib/share-bridge';
+import { useTouring } from '@/lib/touring';
 import { t } from '@/i18n';
 
 SplashScreen.preventAutoHideAsync();
@@ -69,6 +73,7 @@ function Gate() {
 //   검토 목록(F5 5-1)·표현 고르기(5-2)·퀴즈(F6)·표현 상세(9-3)·편집(9-4). 화면 위 막대는 각 화면의 TopBar
 function AppStack({ anonymous }: { anonymous: boolean }) {
   const { state, refresh } = useProfileState();
+  const touring = useTouring();
 
   useEffect(() => {
     if (state.status !== 'loading') SplashScreen.hideAsync();
@@ -77,7 +82,7 @@ function AppStack({ anonymous }: { anonymous: boolean }) {
   if (state.status === 'loading') return <Loading />;
   if (state.status === 'error') return <ErrorView message={state.message} onRetry={refresh} />;
 
-  const onboarded = !!state.profile.onboarded_at && !!state.profile.target_lang;
+  const onboarded = !!state.profile.onboarded_at && !!state.profile.target_lang && !touring;
   const consented = hasConsented(state.profile);
   const ready = onboarded && consented;
   // 가입을 마치지 못한 익명 계정은 처음 화면부터
@@ -88,6 +93,7 @@ function AppStack({ anonymous }: { anonymous: boolean }) {
       <Stack screenOptions={{ headerShown: false }}>
         <Stack.Protected guard={ready}>
           <Stack.Screen name="(tabs)" />
+          <Stack.Screen name="onboarding-replay" options={{ animation: 'none' }} />
           <Stack.Screen name="review" />
           <Stack.Screen name="capture/[id]" />
           <Stack.Screen name="decks" />
@@ -108,6 +114,8 @@ function AppStack({ anonymous }: { anonymous: boolean }) {
           <Stack.Screen name="onboarding" />
         </Stack.Protected>
       </Stack>
+      <Curtain />
+      {REPORT_ON && <ReportTab />}
     </InboxProvider>
   );
 }

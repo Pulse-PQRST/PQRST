@@ -126,6 +126,13 @@ export const settings = {
     failed: '보내지 못했어요. 잠시 뒤 다시 시도해 주세요.',
   },
 
+  /** 신고 손잡이 (테스트용, ReportTab) */
+  report: {
+    title: '이 화면 신고',
+    placeholder: '무엇이 이상했나요? 한 줄만 써도 돼요.',
+    attached: (info: string) => `같이 보내는 정보: ${info}`,
+  },
+
   /** 계정 → 연결된 앱 (Claude에서 허용한 것). 하나도 없으면 메뉴가 안 보인다 */
   apps: {
     title: '연결된 앱',

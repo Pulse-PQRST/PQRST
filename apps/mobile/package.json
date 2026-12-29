@@ -45,6 +45,7 @@
     "start": "expo start",
     "android": "expo run:android",
     "ios": "expo run:ios",
+    "onboarding": "node scripts/replay-onboarding.mjs",
     "lint": "expo lint",
     "typecheck": "tsc --noEmit",
     "i18n:check": "node scripts/check-i18n.mjs",
