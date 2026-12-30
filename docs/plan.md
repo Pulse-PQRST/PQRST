@@ -201,7 +201,10 @@ PQRST/
 ├─ docs/          # plan.md, schema.md, questions.md, questions/
 └─ .github/workflows/ci.yml
 ```
-- PR로 작업하고 `main`은 직접 고치지 않는다. 브랜치는 `feat/…`, `fix/…`.
+- `main`은 배포용, `develop`은 개발용(기본 브랜치)이다(12/30부터). PR로 작업하고 둘 다 직접 고치지 않는다.
+  - 작업 브랜치는 `develop`에서 딴 `feat/…`, `fix/…`이고 `develop`으로 머지한다.
+  - 배포는 `develop`에서 `main`으로 PR을 올려 머지한다.
+  - 급한 수정은 `main`에서 딴 `hotfix/…`로 하고, 머지한 뒤 `develop`에도 반영한다.
 - env 파일
   - `supabase/functions/.env`: 로컬 비밀값
   - `apps/mobile/.env`: `EXPO_PUBLIC_*`만
