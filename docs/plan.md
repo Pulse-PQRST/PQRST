@@ -69,6 +69,7 @@ Android
 - [x] 관리자 웹에 온보딩 퍼널, 주 단위 리텐션, 받은 의견(`feedback`) 화면 추가
 - [ ] 팀원 계정 통계 제외
 - [ ] MCP 연결 테스트
+- [x] README를 12/29 main에 맞춰 다시 쓰기(12/30). 가입이 온보딩보다 먼저인 것, 튜토리얼, 태그, Claude 연동 반영
 - [ ] 개인정보처리방침을 배포한 뒤 앱에 주소 넣기(`apps/oauth-consent/README.md`). 외부 테스트 전까지
   - 할 일은 `docs/privacy-handoff.md`, 동의 문구 초안은 `docs/privacy-consent.md`에 있다
 - [ ] 앱 다시 빌드(expo-haptics, Android share-intent)
@@ -309,7 +310,7 @@ PQRST/
 #### 처음 한 번 준비할 것
 - [ ] 계정 종류(개인, 조직)를 확인한다. 주인은 프로젝트 보조 개발자다(12/25 확정). 개인 계정이면 추가한 사용자는 인증서와 번들 ID를 다룰 수 없어서([Apple 역할 안내](https://developer.apple.com/support/roles/)) 첫 빌드의 Apple 로그인은 계정 주인이 한다. API 키만으로는 App Group이 등록되지 않는다([Expo 문서](https://docs.expo.dev/build-reference/ios-capabilities/)). 그래서 주인이 이 레포를 받아 직접 빌드한다(12/29). 비밀번호나 인증서를 주고받을 일이 없다.
 - [ ] 빌드할 사람의 Expo 계정으로 `eas init`을 돌려 EAS 프로젝트를 연결한다. EAS 빌드는 클라우드에서 돌아서 Mac이 없어도 된다. `app.config.ts`에 아직 `projectId`가 없고, 자동으로 적히지도 않는다. 나온 값을 `extra.eas.projectId`에 손으로 넣고 커밋한다(공개해도 되는 값).
-- [ ] EAS 환경변수 `EXPO_PUBLIC_SUPABASE_URL`, `EXPO_PUBLIC_SUPABASE_PUBLISHABLE_KEY`를 production 환경에 넣는다. 방법은 루트 `README.md`의 Android 절과 같고 `--environment production`만 다르다.
+- [ ] EAS 환경변수 `EXPO_PUBLIC_SUPABASE_URL`, `EXPO_PUBLIC_SUPABASE_PUBLISHABLE_KEY`를 production 환경에 넣는다. 방법은 `apps/mobile/README.md`의 Android APK 절과 같고 `--environment production`만 다르다.
 - [ ] 앱과 공유 확장의 번들 ID, App Group을 그 Apple 팀에 등록한다. `com.pullin.app`을 다른 개발자가 쓰고 있어 막히면 `com.pullinapp.app`으로 바꾼다(`app.config.ts`, `eas.json`).
 
 #### 내부 테스트 (팀원)
