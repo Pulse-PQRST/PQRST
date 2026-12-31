@@ -56,6 +56,9 @@ main { padding-block: clamp(20px, 5vw, 64px) clamp(64px, 8vw, 104px); }
 .install > :first-child { flex: 1 1 420px; }
 .install > :last-child { flex: 1 1 460px; }
 
+.contact > * { flex: 1 1 420px; }
+.lead { margin-top: clamp(16px, 2vw, 24px); font-size: clamp(16px, 1.7vw, 21px); line-height: 1.6; color: var(--sub); }
+
 .tagline { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; margin-top: clamp(16px, 2vw, 24px); font-size: clamp(16px, 1.7vw, 21px); line-height: 1.4; color: var(--sub); }
 .mark { background: var(--lemon); color: var(--ink); padding-inline: 2px; }
 .tagline .mark { padding: 0 0.2em 0 0.14em; font-size: 24px; line-height: 1.2; font-weight: 900; letter-spacing: -0.04em; }
@@ -77,7 +80,9 @@ main { padding-block: clamp(20px, 5vw, 64px) clamp(64px, 8vw, 104px); }
 [data-phone="ios"] [data-pick="ios"], [data-phone="android"] [data-pick="android"] { background: var(--paper); color: var(--ink); }
 .card .phones button { height: 64px; border-color: var(--ink); color: var(--ink); font-size: 20px; }
 [data-phone="ios"] .card [data-pick="ios"], [data-phone="android"] .card [data-pick="android"] { background: var(--ink); color: #fff; }
-.card input[type="email"] { width: 100%; height: 64px; padding: 0 18px; border: 2px solid var(--ink); border-radius: 14px; background: var(--fill); color: var(--ink); font-size: 20px; font-weight: 500; }
+.card input[type="email"], textarea { width: 100%; height: 64px; padding: 0 18px; border: 2px solid var(--ink); border-radius: 14px; background: var(--fill); color: var(--ink); font-size: 20px; font-weight: 500; }
+textarea { display: block; height: auto; min-height: 176px; padding-block: 14px; font: inherit; font-size: 18px; line-height: 1.55; resize: vertical; }
+.hint { margin-bottom: 8px; font-size: 14px; line-height: 1.6; color: #5f5f5b; }
 .card input::placeholder { color: #6b6b66; opacity: 1; }
 .check { display: flex; align-items: flex-start; gap: 10px; padding-block: 6px; font-size: 16px; line-height: 1.5; cursor: pointer; }
 .check input { flex: none; width: 24px; height: 24px; margin: 0; accent-color: var(--ink); }

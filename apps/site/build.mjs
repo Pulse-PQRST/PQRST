@@ -47,7 +47,7 @@ const out = here("./dist/");
 rmSync(out, { recursive: true, force: true });
 mkdirSync(out, { recursive: true });
 cpSync(here("./public/"), out, { recursive: true });
-for (const page of ["index", "install", "guide"]) writeFileSync(new URL(`${page}.html`, out), render(page));
+for (const page of ["index", "install", "guide", "contact"]) writeFileSync(new URL(`${page}.html`, out), render(page));
 writeFileSync(
   new URL("config.js", out),
   `window.PULLIN_CONFIG = ${JSON.stringify({ supabaseUrl: url.replace(/\/$/, ""), publishableKey: key })};\n`,
