@@ -24,15 +24,15 @@ const APK = apk
   : `<button class="big" type="button" disabled>APK 준비 중</button>`;
 const PRIVACY = privacy ? ` <a href="${link(privacy)}">개인정보처리방침</a>` : "";
 
-const video = (_, phone, file, alt) =>
-  `<picture${phone === "both" ? "" : ` class="${phone}"`}><source media="(prefers-reduced-motion: reduce)" srcset="/media/${file}_dark_still.webp">` +
+const video = (_, file, alt) =>
+  `<picture><source media="(prefers-reduced-motion: reduce)" srcset="/media/${file}_dark_still.webp">` +
   `<img src="/media/${file}_dark.webp" width="960" height="840" loading="lazy" alt="${alt}"></picture>`;
 
 function render(page) {
   const html = readFileSync(here(`./public/${page}.html`), "utf8")
     .replace(/<!--#get-app([\s\S]*?)\|\|([\s\S]*?)-->/, (_, ios, android) =>
       partial("get-app").replace("<!--#ios-->", () => ios.trim()).replace("<!--#android-->", () => android.trim()))
-    .replace(/<!--#video (\w+) (\w+) (.+?)-->/g, video)
+    .replace(/<!--#video (\w+) (.+?)-->/g, video)
     .replace("<!--#head-->", () => partial("head"))
     .replace("<!--#header-->", () => partial("header").replace(`href="/${page}"`, `href="/${page}" aria-current="page"`))
     .replace("<!--#footer-->", () => partial("footer"))
