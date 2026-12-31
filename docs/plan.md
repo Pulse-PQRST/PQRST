@@ -63,7 +63,8 @@ Android
 - [ ] iOS 첫 빌드를 올려 팀원끼리 써 보기(TestFlight 내부, §9). 선재가 GitHub 레포를 받아 자기 Apple 계정으로 빌드하는 쪽으로 간다(12/29, 선재 확인 전)
 - [ ] 바로 베타 심사를 넣고, 통과하면 테스터에게 공개 링크 보내기(TestFlight 외부, §9). 7일을 지켜보고 1/9에 발표하려면 테스터가 1/2까지는 깔아야 한다
 - [ ] Android APK 빌드와 설치 확인(은석, §9). GitHub에 올린다
-- [ ] 안내 웹페이지(`apps/site`) 배포하고 APK 주소 넣기. 방법은 `apps/site/README.md`에 있다
+- [x] 안내 웹페이지(`apps/site`) 배포(12/31, https://pullin-app.vercel.app)
+- [ ] 안내 웹페이지에 APK 주소 넣기. 방법은 `apps/site/README.md`에 있다
 - [ ] 설치 안내(`install-guide/install-guide.html`)에 TestFlight 링크와 APK 링크를 넣고 `build.sh`로 PDF를 다시 만들어 테스터에게 보내기
 - [x] 관리자 웹에서 Key Result 3도 판정하게 하기(§6.1)
 - [x] 온보딩 중간 이탈 기록(`install_events`), 리텐션 주 단위 집계(`admin.retention_weekly`), 온보딩 끝에서 회원가입
@@ -71,7 +72,7 @@ Android
 - [ ] 팀원 계정 통계 제외
 - [ ] MCP 연결 테스트
 - [x] README를 12/29 main에 맞춰 다시 쓰기(12/30). 가입이 온보딩보다 먼저인 것, 튜토리얼, 태그, Claude 연동 반영
-- [ ] 개인정보처리방침을 배포한 뒤 앱에 주소 넣기(`apps/oauth-consent/README.md`). 외부 테스트 전까지
+- [x] 개인정보처리방침을 배포하고(12/31) 앱에 주소 넣기. 앱은 다음 빌드부터 링크가 보인다
   - 할 일은 `docs/privacy-handoff.md`, 동의 문구 초안은 `docs/privacy-consent.md`에 있다
 - [ ] 앱 다시 빌드(expo-haptics, Android share-intent)
 - [ ] 시뮬레이터에서 더 볼 화면: 설정 알림, 편집, 영역 다시 지정, 추가 학습, 5-4 뜻 자동 채움, 검토 연필, 6-5 간격, 공유 시트 1-3, 플래시카드 예문·읽기, 라이트·다크

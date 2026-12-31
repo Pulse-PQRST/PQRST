@@ -1,35 +1,43 @@
-import { MESSAGES, requestInvite } from "./invite.js";
+import { MESSAGES, requestInvite, sendInquiry } from "./send.js";
 
-const form = document.getElementById("invite");
-const email = document.getElementById("email");
-const consent = document.getElementById("consent");
-const error = document.getElementById("invite-error");
-const done = document.getElementById("invite-done");
-const button = form.querySelector("button[type=submit]");
+// 오류마다 고칠 칸
+const FIELD = { invalid_email: "email", consent_required: "consent", body_required: "body", body_too_long: "body" };
 
-form.addEventListener("submit", async (e) => {
-  e.preventDefault();
-  if (button.disabled) return;
-  error.textContent = "";
-  email.removeAttribute("aria-invalid");
-  button.disabled = true;
-  button.textContent = "보내는 중";
+function wire(id, send) {
+  const form = document.getElementById(id);
+  if (!form) return;
+  const { email, consent, body } = form.elements;
+  const error = document.getElementById(`${id}-error`);
+  const done = document.getElementById(`${id}-done`);
+  const button = form.querySelector("button[type=submit]");
+  const label = button.textContent;
 
-  const problem = await requestInvite(window.PULLIN_CONFIG, email.value, consent.checked);
+  form.addEventListener("submit", async (e) => {
+    e.preventDefault();
+    if (button.disabled) return;
+    error.textContent = "";
+    form.querySelectorAll("[aria-invalid]").forEach((el) => el.removeAttribute("aria-invalid"));
+    button.disabled = true;
+    button.textContent = "보내는 중";
 
-  button.disabled = false;
-  button.textContent = "초대 받기";
-  if (!problem) {
-    form.hidden = true;
-    done.hidden = false;
-    done.focus();
-    return;
-  }
-  error.textContent = MESSAGES[problem];
-  if (problem === "invalid_email") {
-    email.setAttribute("aria-invalid", "true");
-    email.focus();
-  } else if (problem === "consent_required") {
-    consent.focus();
-  }
-});
+    const problem = await send(window.PULLIN_CONFIG, { email: email.value, consent: consent.checked, body: body?.value });
+
+    button.disabled = false;
+    button.textContent = label;
+    if (!problem) {
+      form.hidden = true;
+      done.hidden = false;
+      done.focus();
+      return;
+    }
+    error.textContent = MESSAGES[problem];
+    const field = form.elements[FIELD[problem]];
+    if (field) {
+      field.setAttribute("aria-invalid", "true");
+      field.focus();
+    }
+  });
+}
+
+wire("invite", requestInvite);
+wire("inquiry", sendInquiry);

@@ -1,6 +1,6 @@
 # 안내 웹페이지
 
-Pullin’의 설치 방법과 사용 방법을 알리는 정적 페이지다. 메인 `/`, 설치 방법 `/install`, 사용 방법 `/guide`가 있다. 설계는 `docs/superpowers/specs/2026-12-31-site-design.md`에 있다.
+Pullin’의 설치 방법과 사용 방법을 알리는 정적 페이지다. 메인 `/`, 설치 방법 `/install`, 사용 방법 `/guide`, 문의 `/contact`가 있다. 설계는 `docs/superpowers/specs/2026-12-31-site-design.md`에 있다.
 
 - `public/`이 페이지, `partials/`가 여러 페이지에 같이 들어가는 조각이다. `node build.mjs`가 둘을 합쳐 `dist/`를 만든다.
 - 영상은 `apps/mobile/assets/onboarding/*_dark*.webp`를 복사한 것이다. 앱의 영상을 바꾸면 여기도 바꾼다.
@@ -14,17 +14,23 @@ Pullin’의 설치 방법과 사용 방법을 알리는 정적 페이지다. �
 | `PRIVACY_URL` | | 개인정보처리방침 주소. 없으면 링크가 빠진다 |
 
 ## 배포 (Vercel CLI)
-`request_invite`가 클라우드 DB에 있어야 신청이 된다. `main`에 머지해 마이그레이션이 올라간 다음에 배포한다.
+`request_invite`와 `send_inquiry`가 클라우드 DB에 있어야 신청과 문의가 된다. `main`에 머지해 마이그레이션이 올라간 다음에 배포한다.
 
 ```sh
 cd apps/site
 npx vercel link                              # 새 프로젝트 만들기
 npx vercel env add SUPABASE_URL production
 npx vercel env add SUPABASE_PUBLISHABLE_KEY production
+npx vercel env add PRIVACY_URL production     # https://pqrst-consent.vercel.app/privacy
 npx vercel --prod
 ```
 
 APK가 나오면 `npx vercel env add APK_URL production`으로 넣고 `npx vercel --prod`를 다시 돌린다. 페이지를 고쳤을 때도 `npx vercel --prod`로 올린다.
+
+공개 주소는 https://pullin-app.vercel.app 이다.
+
+## 문의 처리
+관리자 웹의 '의견'에 앱에서 온 의견과 함께 나온다. 웹에서 온 문의에는 답장받을 이메일이 있다. 답장은 메일로 직접 보낸다. 새 문의가 와도 알림은 없다.
 
 ## 초대 신청 처리
 베타 심사를 통과하기 전이라 내부 테스트로 한 명씩 초대한다(`docs/plan.md` §9). App Store Connect 초대는 계정 소유자, 관리자, 앱 관리자만 보낼 수 있다.

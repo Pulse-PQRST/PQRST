@@ -1544,6 +1544,43 @@ begin
 end;
 $function$;
 
+CREATE OR REPLACE FUNCTION public.send_inquiry(p_email text, p_body text, p_consent boolean)
+ RETURNS void
+ LANGUAGE plpgsql
+ SECURITY DEFINER
+ SET search_path TO ''
+AS $function$
+declare
+  v_email text := lower(btrim(p_email));
+  v_body  text := btrim(p_body, E' \t\r\n');
+begin
+  if p_consent is not true then
+    raise exception 'consent_required' using errcode = '22023';
+  end if;
+  if v_email is null or length(v_email) > 254
+     or v_email !~ '^[^@\s,;<>"]+@[^@\s,;<>"]+\.[^@\s,;<>"]+$' then
+    raise exception 'invalid_email' using errcode = '22023';
+  end if;
+  if coalesce(v_body, '') = '' then
+    raise exception 'body_required' using errcode = '22023';
+  end if;
+  if length(v_body) > 1000 then
+    raise exception 'body_too_long' using errcode = '22023';
+  end if;
+
+  -- 한 번에 하나씩 세야 동시에 불러도 상한을 넘지 않는다. 앱에서 온 의견은 세지 않는다
+  perform pg_advisory_xact_lock(hashtext('public.feedback:web'));
+  if (select count(*) from public.feedback where user_id is null and created_at > now() - interval '1 day') >= 200 then
+    raise exception 'daily_limit' using errcode = 'P0001';
+  end if;
+
+  insert into public.feedback (user_id, body, email, consented_at, platform)
+  select null, v_body, v_email, now(), 'web'
+   where not exists (select 1 from public.feedback f
+                      where f.user_id is null and f.email = v_email and f.body = v_body and f.created_at > now() - interval '1 hour');
+end;
+$function$;
+
 CREATE OR REPLACE FUNCTION public.senses_purge()
  RETURNS trigger
  LANGUAGE plpgsql
