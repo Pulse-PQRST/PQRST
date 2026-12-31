@@ -39,5 +39,12 @@ function wire(id, send) {
   });
 }
 
+const body = document.getElementById("body");
+if (body) {
+  const count = () => { document.getElementById("body-count").textContent = `${body.value.length}/${body.maxLength}자`; };
+  body.addEventListener("input", count);
+  addEventListener("pageshow", count); // 뒤로 가기로 돌아오면 쓰던 글이 남아 있다
+}
+
 wire("invite", requestInvite);
 wire("inquiry", sendInquiry);
