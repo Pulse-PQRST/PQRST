@@ -260,6 +260,8 @@
 
 **install_events**: `id(bigint), install_id, user_id, name, props jsonb, client_ts, created_at`. 계정이 생기기 전(온보딩) 로그다. `install_id`는 앱이 설치마다 만든 임의의 값이고, 계정이 생기면 `user_id`가 채워진다. service_role만 읽고, 쓰기는 `log_install_events` RPC로만 한다. 설치마다 300행, 하루에 전체 20,000행까지다.
 
+**invite_requests**: `id(bigint), email(unique), consented_at, invited_at, created_at`. 안내 웹페이지(`apps/site`)에서 받은 iPhone 초대 신청이다. service_role만 읽고, 쓰기는 `request_invite` RPC로만 한다. 하루에 전체 300개까지다. 초대한 뒤 `invited_at`을 채운다. 계정과 이어지지 않아 계정을 지워도 남는다. 테스트가 끝나면 표를 비운다.
+
 **feedback**: `id(bigint), user_id, body, platform, app_version, created_at`. 설정의 '의견 보내기'다. 1000자까지, 하루에 한 사람 30개까지. 한 시간 안에 같은 글을 다시 보내면 하나만 남는다. 앱은 쓰기만 하고 읽지 못한다. 관리자 웹 `/feedback`에서 본다. 계정을 지우면 같이 지워진다.
 
 **항목 삭제**: 앱이 `dismissed_at`이나 `deleted_at`을 찍으면 DB 트리거가 내용을 바로 지운다. 되돌릴 수 없다.
@@ -345,6 +347,7 @@ CHECK는 없다. 앱은 아는 키만 읽고, 성 표기는 `gender`만 본다.
 | `set_expression_tags(expression, tag_ids)` | 앱 (definer) | 표현의 태그를 목록대로 맞춘다. AI보다 먼저 부르면 AI는 붙이지 않는다. |
 | `apply_auto_tags(user, items)` | service_role (새 문장 생성) | AI가 고른 기본 태그를 붙인다. `auto_tagged_at`이 null인 표현만 |
 | `log_install_events(install_id, events)` | 앱 (로그인 전에도) | 계정 전 로그를 `install_events`에 남긴다. 한 번에 20개, 설치마다 300행까지. 정해진 이름과 props 칸만 받는다. 로그인한 상태로 부르면 그 설치의 주인 없는 행에 user_id를 채운다. |
+| `request_invite(email, consent)` | 안내 웹페이지 (로그인 없이) | iPhone 초대 신청을 `invite_requests`에 남긴다. 이미 신청한 이메일이어도 응답이 같다. 오류는 `consent_required`, `invalid_email`, `daily_limit` |
 | `auth_email_taken(email)` | service_role (`/link-email`) | 그 이메일을 쓰는 계정이 이미 있는지 |
 | `review_due(lang, limit)` | MCP (사용자 토큰) | 오늘 풀 카드(하루 덱과 같은 기준, 오늘 끝낸 카드는 뺀다)를 언어별로 준다. lang이 null이면 지금 언어다. 문제가 없는 카드도 주고, 언어별 기한 카드 수(`due_by_lang`)를 같이 준다. 채점이나 FSRS는 건드리지 않는다. `docs/mcp.md` |
 
@@ -354,7 +357,7 @@ RPC는 `user_id`를 인자로 받지 않고 부모 행에서 꺼내 쓴다. 앱�
 
 ## 5. 보안·권한
 
-- anon은 `log_install_events` RPC 하나만 부를 수 있다(계정 전 로그 쓰기). 표는 읽지도 쓰지도 못한다. service_role(Edge Function)은 RLS를 우회한다.
+- anon은 `log_install_events`(계정 전 로그 쓰기)와 `request_invite`(초대 신청) RPC만 부를 수 있다. 표는 읽지도 쓰지도 못한다. service_role(Edge Function)은 RLS를 우회한다.
 - authenticated(앱)
   - 읽기: 자기 행 전부. llm 테이블, app_settings, feedback은 제외한다.
   - 쓰기: `profiles` update(streak, 마지막 학습일, 가입 시각은 빼고), `user_languages` 전부, `events(name, props, client_ts)` insert, `quiz_sessions` insert, `feedback(body, platform, app_version)` insert, 그리고 칸 단위 update인 `expressions(deleted_at)`, `senses(meaning, tip, deleted_at)`, `captures(reviewed_at, dismissed_at)`. `tags`는 내 태그 delete만

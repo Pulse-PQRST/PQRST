@@ -63,6 +63,7 @@ Android
 - [ ] iOS 첫 빌드를 올려 팀원끼리 써 보기(TestFlight 내부, §9). 선재가 GitHub 레포를 받아 자기 Apple 계정으로 빌드하는 쪽으로 간다(12/29, 선재 확인 전)
 - [ ] 바로 베타 심사를 넣고, 통과하면 테스터에게 공개 링크 보내기(TestFlight 외부, §9). 7일을 지켜보고 1/9에 발표하려면 테스터가 1/2까지는 깔아야 한다
 - [ ] Android APK 빌드와 설치 확인(은석, §9). GitHub에 올린다
+- [ ] 안내 웹페이지(`apps/site`) 배포하고 APK 주소 넣기. 방법은 `apps/site/README.md`에 있다
 - [ ] 설치 안내(`install-guide/install-guide.html`)에 TestFlight 링크와 APK 링크를 넣고 `build.sh`로 PDF를 다시 만들어 테스터에게 보내기
 - [x] 관리자 웹에서 Key Result 3도 판정하게 하기(§6.1)
 - [x] 온보딩 중간 이탈 기록(`install_events`), 리텐션 주 단위 집계(`admin.retention_weekly`), 온보딩 끝에서 회원가입
@@ -298,7 +299,9 @@ PQRST/
 ## 9. 배포 (EAS Build)
 
 ### iOS TestFlight
-팀원은 내부 테스트로, 테스터는 외부 테스트의 공개 링크로 받는다(12/26 결정). 모르는 사람을 한 명씩 App Store Connect 사용자로 초대하기는 번거롭고, 초대가 3일이면 만료돼서다. 둘 다 같은 `production` 빌드를 쓴다. 유료 Apple 계정을 가진 사람의 팀으로 올리고, 번들 ID는 접미사 없는 `com.pullin.app`이다.
+베타 심사를 통과하기 전까지는 테스터도 내부 테스트로 한 명씩 초대한다(12/31 결정). 신청은 안내 웹페이지(`apps/site`)에서 이메일로 받는다. 통과하면 외부 테스트의 공개 링크로 바꾼다.
+
+원래 계획은 팀원은 내부 테스트로, 테스터는 외부 테스트의 공개 링크로 받는 것이다(12/26 결정). 모르는 사람을 한 명씩 App Store Connect 사용자로 초대하기는 번거롭고, 초대가 3일이면 만료돼서다. 둘 다 같은 `production` 빌드를 쓴다. 유료 Apple 계정을 가진 사람의 팀으로 올리고, 번들 ID는 접미사 없는 `com.pullin.app`이다.
 
 | | 내부 테스트 | 외부 테스트 |
 | --- | --- | --- |
