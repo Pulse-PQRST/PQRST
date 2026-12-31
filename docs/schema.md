@@ -58,6 +58,8 @@
 | `20261228130000_feedback_once.sql` | 같은 사람이 한 시간 안에 다시 보낸 같은 의견은 하나만 남김 (답을 받지 못해 다시 누른 것) |
 | `20261229110000_new_account_defaults.sql` | 새 계정의 기본값. 하루 알림 2 → 3번, 하루 문제 20 → 15개. 이미 있는 계정은 그대로 둔다 |
 | `20261229120000_llm_daily_budget_2usd.sql` | 전체 하루 LLM 상한을 $1에서 $2로 올림 |
+| `20261231140000_invite_requests.sql` | 안내 웹페이지의 iPhone 초대 신청. `invite_requests`, `request_invite` |
+| `20261231150000_web_inquiry.sql` | 안내 웹페이지의 문의를 `feedback`에 받음. `feedback.user_id`를 비울 수 있게 하고 `email`, `consented_at` 추가. `send_inquiry` |
 
 테스트는 `supabase/tests/db/`에 있다.
 
@@ -262,7 +264,9 @@
 
 **invite_requests**: `id(bigint), email(unique), consented_at, invited_at, created_at`. 안내 웹페이지(`apps/site`)에서 받은 iPhone 초대 신청이다. service_role만 읽고, 쓰기는 `request_invite` RPC로만 한다. 하루에 전체 300개까지다. 초대한 뒤 `invited_at`을 채운다. 계정과 이어지지 않아 계정을 지워도 남는다. 테스트가 끝나면 표를 비운다.
 
-**feedback**: `id(bigint), user_id, body, platform, app_version, created_at`. 설정의 '의견 보내기'다. 1000자까지, 하루에 한 사람 30개까지. 한 시간 안에 같은 글을 다시 보내면 하나만 남는다. 앱은 쓰기만 하고 읽지 못한다. 관리자 웹 `/feedback`에서 본다. 계정을 지우면 같이 지워진다.
+**feedback**: `id(bigint), user_id, body, platform, app_version, email, consented_at, created_at`. 앱 설정의 '의견 보내기'와 안내 웹페이지의 문의(`/contact`)다. 1000자까지다. 한 시간 안에 같은 글을 다시 보내면 하나만 남는다. 관리자 웹 `/feedback`에서 본다.
+- 앱에서 온 글: `user_id`가 있고 `email`은 없다. 하루에 한 사람 30개까지. 앱은 쓰기만 하고 읽지 못한다. 계정을 지우면 같이 지워진다.
+- 웹에서 온 글: `user_id`가 없고 답장받을 `email`과 `consented_at`이 있다. `platform`은 `web`이다. 쓰기는 `send_inquiry` RPC로만 하고, 하루에 전체 200개까지다. 테스트가 끝나면 지운다.
 
 **항목 삭제**: 앱이 `dismissed_at`이나 `deleted_at`을 찍으면 DB 트리거가 내용을 바로 지운다. 되돌릴 수 없다.
 - 행, 점수, 날짜는 남긴다. 복습 기록까지 지우면 연속학습, 오늘 푼 문제 수, 자동 난이도, 하루 저장 한도, 지표가 틀어진다.
@@ -348,6 +352,7 @@ CHECK는 없다. 앱은 아는 키만 읽고, 성 표기는 `gender`만 본다.
 | `apply_auto_tags(user, items)` | service_role (새 문장 생성) | AI가 고른 기본 태그를 붙인다. `auto_tagged_at`이 null인 표현만 |
 | `log_install_events(install_id, events)` | 앱 (로그인 전에도) | 계정 전 로그를 `install_events`에 남긴다. 한 번에 20개, 설치마다 300행까지. 정해진 이름과 props 칸만 받는다. 로그인한 상태로 부르면 그 설치의 주인 없는 행에 user_id를 채운다. |
 | `request_invite(email, consent)` | 안내 웹페이지 (로그인 없이) | iPhone 초대 신청을 `invite_requests`에 남긴다. 이미 신청한 이메일이어도 응답이 같다. 오류는 `consent_required`, `invalid_email`, `daily_limit` |
+| `send_inquiry(email, body, consent)` | 안내 웹페이지 (로그인 없이) | 문의를 `feedback`에 남긴다. 오류는 `consent_required`, `invalid_email`, `body_required`, `body_too_long`, `daily_limit` |
 | `auth_email_taken(email)` | service_role (`/link-email`) | 그 이메일을 쓰는 계정이 이미 있는지 |
 | `review_due(lang, limit)` | MCP (사용자 토큰) | 오늘 풀 카드(하루 덱과 같은 기준, 오늘 끝낸 카드는 뺀다)를 언어별로 준다. lang이 null이면 지금 언어다. 문제가 없는 카드도 주고, 언어별 기한 카드 수(`due_by_lang`)를 같이 준다. 채점이나 FSRS는 건드리지 않는다. `docs/mcp.md` |
 
@@ -357,7 +362,7 @@ RPC는 `user_id`를 인자로 받지 않고 부모 행에서 꺼내 쓴다. 앱�
 
 ## 5. 보안·권한
 
-- anon은 `log_install_events`(계정 전 로그 쓰기)와 `request_invite`(초대 신청) RPC만 부를 수 있다. 표는 읽지도 쓰지도 못한다. service_role(Edge Function)은 RLS를 우회한다.
+- anon은 `log_install_events`(계정 전 로그 쓰기), `request_invite`(초대 신청), `send_inquiry`(문의) RPC만 부를 수 있다. 표는 읽지도 쓰지도 못한다. service_role(Edge Function)은 RLS를 우회한다.
 - authenticated(앱)
   - 읽기: 자기 행 전부. llm 테이블, app_settings, feedback은 제외한다.
   - 쓰기: `profiles` update(streak, 마지막 학습일, 가입 시각은 빼고), `user_languages` 전부, `events(name, props, client_ts)` insert, `quiz_sessions` insert, `feedback(body, platform, app_version)` insert, 그리고 칸 단위 update인 `expressions(deleted_at)`, `senses(meaning, tip, deleted_at)`, `captures(reviewed_at, dismissed_at)`. `tags`는 내 태그 delete만

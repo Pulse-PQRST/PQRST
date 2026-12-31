@@ -105,7 +105,7 @@ jobs:
       - run: npx expo lint
       - run: npm test # 팔레트 대비 등 (node 내장 테스트)
       - run: node --test ../oauth-consent/client.test.mjs # 동의 페이지: 받는 주소 판단
-      - run: node --test ../site/invite.test.mjs # 안내 웹페이지: 초대 신청
+      - run: node --test ../site/send.test.mjs # 안내 웹페이지: 초대 신청, 문의
       - run: node ../site/build.mjs # 안내 웹페이지: 빌드
         env:
           SUPABASE_URL: http://127.0.0.1:54321

@@ -31,7 +31,7 @@ a { color: inherit; text-underline-offset: 5px; }
 [data-phone="ios"] .android, [data-phone="android"] .ios { display: none; }
 
 h1 { font-size: clamp(36px, 5vw, 62px); line-height: 1.22; font-weight: 900; letter-spacing: -0.05em; }
-h2 { font-size: clamp(26px, 3vw, 38px); line-height: 1.3; font-weight: 900; letter-spacing: -0.04em; }
+h2 { font-size: clamp(26px, 3vw, 38px); line-height: 1.3; font-weight: 800; letter-spacing: -0.02em; }
 
 /* 위아래 */
 .top { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; column-gap: 24px; padding-block: 20px; }
@@ -54,7 +54,10 @@ main { padding-block: clamp(20px, 5vw, 64px) clamp(64px, 8vw, 104px); }
 .home > :last-child { flex: 1 1 380px; }
 .install { row-gap: 48px; }
 .install > :first-child { flex: 1 1 420px; }
-.install > :last-child { flex: 1 1 460px; }
+.install > :last-child { flex: 1 1 460px; container-type: inline-size; }
+
+.contact > * { flex: 1 1 420px; }
+.lead { margin-top: clamp(16px, 2vw, 24px); font-size: clamp(16px, 1.7vw, 21px); line-height: 1.6; color: var(--sub); }
 
 .tagline { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; margin-top: clamp(16px, 2vw, 24px); font-size: clamp(16px, 1.7vw, 21px); line-height: 1.4; color: var(--sub); }
 .mark { background: var(--lemon); color: var(--ink); padding-inline: 2px; }
@@ -71,13 +74,14 @@ main { padding-block: clamp(20px, 5vw, 64px) clamp(64px, 8vw, 104px); }
 
 /* 폰 고르기와 신청 카드 */
 .card { display: flex; flex-direction: column; gap: 24px; padding: clamp(20px, 2.6vw, 32px); border-radius: 24px; background: #fff; color: var(--ink); color-scheme: light; }
-.label { display: block; font-size: 20px; line-height: 1.5; font-weight: 900; letter-spacing: -0.02em; }
+.label { display: block; font-size: 20px; line-height: 1.5; font-weight: 700; letter-spacing: -0.01em; }
 .phones { display: flex; gap: 10px; }
-.phones button { flex: 1 1 0; min-width: 0; height: 56px; border: 2px solid var(--paper); border-radius: 14px; background: transparent; color: var(--paper); font-size: 18px; font-weight: 900; cursor: pointer; }
-[data-phone="ios"] [data-pick="ios"], [data-phone="android"] [data-pick="android"] { background: var(--paper); color: var(--ink); }
-.card .phones button { height: 64px; border-color: var(--ink); color: var(--ink); font-size: 20px; }
-[data-phone="ios"] .card [data-pick="ios"], [data-phone="android"] .card [data-pick="android"] { background: var(--ink); color: #fff; }
-.card input[type="email"] { width: 100%; height: 64px; padding: 0 18px; border: 2px solid var(--ink); border-radius: 14px; background: var(--fill); color: var(--ink); font-size: 20px; font-weight: 500; }
+.phones button { flex: 1 1 0; min-width: 0; height: 64px; border: 2px solid var(--ink); border-radius: 14px; background: transparent; color: var(--ink); font-size: 20px; font-weight: 900; cursor: pointer; }
+[data-phone="ios"] [data-pick="ios"], [data-phone="android"] [data-pick="android"] { background: var(--ink); color: #fff; }
+.card input[type="email"], textarea { width: 100%; height: 64px; padding: 0 18px; border: 2px solid var(--ink); border-radius: 14px; background: var(--fill); color: var(--ink); font-size: 20px; font-weight: 500; }
+textarea { display: block; height: auto; min-height: 176px; padding-block: 14px; font: inherit; font-size: 18px; line-height: 1.55; resize: vertical; }
+.hint { margin-bottom: 8px; font-size: 14px; line-height: 1.6; color: #5f5f5b; }
+#body-count { display: block; font-variant-numeric: tabular-nums; }
 .card input::placeholder { color: #6b6b66; opacity: 1; }
 .check { display: flex; align-items: flex-start; gap: 10px; padding-block: 6px; font-size: 16px; line-height: 1.5; cursor: pointer; }
 .check input { flex: none; width: 24px; height: 24px; margin: 0; accent-color: var(--ink); }
@@ -98,26 +102,28 @@ details p { margin-top: 6px; }
 .sub { margin: 8px 0 24px; font-size: 17px; line-height: 1.6; color: var(--sub); }
 .steps { list-style: none; padding: 0; counter-reset: step; border-bottom: 1px solid var(--line); }
 .steps li { position: relative; padding: 24px 0 24px 46px; border-top: 1px solid var(--line); counter-increment: step; }
-.steps li::before { content: counter(step); position: absolute; left: 0; font-size: 24px; line-height: 1.35; font-weight: 900; }
-.steps h3 { font-size: 22px; line-height: 1.45; font-weight: 900; letter-spacing: -0.03em; }
+.steps li::before { content: counter(step); position: absolute; left: 0; font-size: 22px; line-height: 1.45; font-weight: 700; }
+.steps h3 { font-size: 22px; line-height: 1.45; font-weight: 700; letter-spacing: -0.01em; }
+/* 설명은 모두 두 문장이고 한 줄에 하나씩 둔다. 칸이 좁으면 이어 쓰고, 휴대폰에서는 세 줄 높이로 맞춘다 */
 .steps p { margin-top: 6px; font-size: 17px; line-height: 1.65; color: var(--sub); }
 .steps a { color: var(--paper); }
+@container (max-width: 499px) { .steps br { display: none; } }
+@container (max-width: 419px) { .steps p { min-height: 4.95em; } }
 .qa { display: flex; flex-wrap: wrap; gap: 40px 80px; margin-top: 32px; }
 .qa > * { flex: 1 1 400px; min-width: 0; }
 
 /* 사용 방법 */
-.guide-top { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 28px 80px; }
-.guide-top .phones { flex: 0 1 380px; min-width: min(100%, 300px); }
-.row { display: flex; flex-wrap: wrap; align-items: center; gap: 28px 72px; }
-.shot { flex: 1 1 440px; min-width: 0; }
+.row { display: flex; flex-wrap: wrap; align-items: center; gap: 28px 56px; }
+.shot { flex: 1 1 340px; min-width: 0; max-width: 460px; }
 .shot img { display: block; width: 100%; height: auto; aspect-ratio: 8 / 7; object-fit: cover; border-radius: 24px; background: #232320; }
-.how { flex: 1 1 400px; min-width: 0; display: flex; flex-direction: column; gap: 18px; }
+.how { flex: 1 1 320px; min-width: 0; display: flex; flex-direction: column; gap: 18px; }
 .how ol { padding-left: 24px; font-size: 19px; line-height: 1.55; font-weight: 500; }
 .how li + li { margin-top: 8px; }
 .tip { font-size: 17px; line-height: 1.65; color: var(--sub); }
-.how ol + .tip { margin-top: 0; }
-.how div > .tip { margin-top: 18px; }
+ul.tip { margin: 0; padding: 0; list-style: none; }
+.tip li + li { margin-top: 4px; }
+.tip b { margin-right: 4px; font-weight: 700; color: var(--paper); }
 .after { width: 100%; max-width: 760px; margin-inline: auto; }
 .after .chat { margin-top: 32px; }
-/* 두 칸으로 놓일 때만 글과 영상의 자리를 바꾼다 (440 + 400 + 72 + 양옆 40) */
-@media (min-width: 952px) { .flip .shot { order: 1; } }
+/* 두 칸으로 놓일 때만 글과 영상의 자리를 바꾼다 (340 + 320 + 56 + 양옆 40) */
+@media (min-width: 756px) { .flip .shot { order: 1; } }
