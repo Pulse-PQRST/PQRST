@@ -6,7 +6,8 @@
 #
 # 하는 일: 익명 가입 → 학습 언어 es → 앱 안 텍스트 → capture token 발급 → 공유 텍스트
 #          → 잘못된 토큰 401 → 내 captures 목록 → 분석 끝날 때까지 대기 → /analyze 다시 시도
-#          → /confirm 직접 입력 → 앱 저장 목록·상세 select → today_quiz. 필요: curl, jq, perl
+#          → /confirm 직접 입력 → 앱 저장 목록·상세 select → today_quiz → 계정 삭제. 필요: curl, jq, perl
+#   만든 계정은 끝에 지운다. 중간에 실패해도 지운다.
 #   ANTHROPIC_API_KEY가 함수에 없으면 분석은 failed(llm_missing_api_key)로 끝나는 게 정상.
 #   SMOKE_EXPECT_LLM=1이면 분석 성공(done·duplicate)을 요구한다.
 set -euo pipefail
@@ -25,6 +26,16 @@ expect() { # expect <기대 HTTP 코드> <실제 코드> <본문>
   if [[ "$1" != "$2" ]]; then echo "FAIL: expected $1, got $2: $3"; exit 1; fi
   echo "ok ($2) $3"
 }
+
+JWT=""
+cleanup() { # 중간에 실패했을 때의 뒷정리. 정상으로 끝나면 마지막 단계가 지우고 JWT를 비운다
+  [[ -n "$JWT" && "$JWT" != null ]] || return 0
+  local code
+  code=$(curl -sS -o /dev/null -w '%{http_code}' -X POST "$API/functions/v1/delete-account" \
+    -H "apikey: $KEY" -H "authorization: Bearer $JWT" -H 'content-type: application/json' -d '{}') || true
+  if [[ "$code" == 200 ]]; then echo "뒷정리: 스모크 계정 삭제"; else echo "뒷정리 실패 ($code): 계정 $UID_ 가 남음"; fi
+}
+trap cleanup EXIT
 
 step "익명 가입"
 # 매번 새 익명 사용자(검사가 빈 계정을 가정함). user_metadata.smoke=true로 표시해 관리자 웹·SQL에서 구분할 수 있게
@@ -230,5 +241,13 @@ if [[ "$(jq -r .goal_met <<<"$DONE")" == true ]]; then
 else
   [[ "$(jq -r .streak_days <<<"$DONE")" == 0 ]] || { echo "FAIL: goal not met but streak $DONE"; exit 1; }
 fi
+
+step "계정 삭제 (뒷정리)"
+code=$(curl -sS -o /tmp/smoke.out -w '%{http_code}' -X POST "$API/functions/v1/delete-account" \
+  -H "apikey: $KEY" -H "authorization: Bearer $JWT" -H 'content-type: application/json' -d '{}')
+expect 200 "$code" "$(cat /tmp/smoke.out)"
+code=$(curl -sS -o /tmp/smoke.out -w '%{http_code}' "$API/auth/v1/user" -H "apikey: $KEY" -H "authorization: Bearer $JWT")
+expect 403 "$code" "지운 계정 조회 $(jq -r .error_code /tmp/smoke.out)"
+JWT=""
 
 echo; echo "PASS"
