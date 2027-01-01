@@ -64,7 +64,7 @@ Android
 - [ ] 바로 베타 심사를 넣고, 통과하면 테스터에게 공개 링크 보내기(TestFlight 외부, §9). 7일을 지켜보고 1/9에 발표하려면 테스터가 1/2까지는 깔아야 한다
 - [ ] Android APK 빌드와 설치 확인(은석, §9). GitHub에 올린다
 - [x] 안내 웹페이지(`apps/site`) 배포(12/31, https://pullin-app.vercel.app)
-- [ ] 안내 웹페이지에 APK 주소 넣기. 방법은 `apps/site/README.md`에 있다
+- [x] 안내 웹페이지에 APK 주소 넣기(1/1, GitHub Releases v0.1.0). 방법은 `apps/site/README.md`에 있다
 - [ ] 설치 안내(`install-guide/install-guide.html`)에 TestFlight 링크와 APK 링크를 넣고 `build.sh`로 PDF를 다시 만들어 테스터에게 보내기
 - [x] 관리자 웹에서 Key Result 3도 판정하게 하기(§6.1)
 - [x] 온보딩 중간 이탈 기록(`install_events`), 리텐션 주 단위 집계(`admin.retention_weekly`), 온보딩 끝에서 회원가입

@@ -25,7 +25,17 @@ npx vercel env add PRIVACY_URL production     # https://pqrst-consent.vercel.app
 npx vercel --prod
 ```
 
-APK가 나오면 `npx vercel env add APK_URL production`으로 넣고 `npx vercel --prod`를 다시 돌린다. 페이지를 고쳤을 때도 `npx vercel --prod`로 올린다.
+페이지를 고쳤을 때도 `npx vercel --prod`로 올린다.
+
+### APK
+GitHub Releases에 올린다. `APK_URL`은 최신 릴리스의 `pullin.apk`를 가리키는 `https://github.com/Pulse-PQRST/PQRST/releases/latest/download/pullin.apk`다. 새 버전은 릴리스만 올리면 되고 사이트는 다시 배포하지 않는다.
+
+```sh
+gh release create v0.1.1 pullin.apk --target <빌드한 커밋> --title "Pullin’ 0.1.1 (Android)" --latest
+```
+
+- 파일 이름은 꼭 `pullin.apk`로 한다. APK가 없는 릴리스를 최신으로 올리면 링크가 끊긴다.
+- 같은 키로 서명하고 `versionCode`를 올려야 기존 앱 위에 업데이트된다.
 
 공개 주소는 https://pullin-app.vercel.app 이다.
 
