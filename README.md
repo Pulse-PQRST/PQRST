@@ -86,7 +86,7 @@ APP_VARIANT=<이름> npx expo run:ios       # Android는 run:android
 
 ## 기여하기
 
-`main`에 직접 푸시하지 않고 브랜치에서 PR을 올립니다. 그 전에 `apps/mobile`에서 아래를 돌려 주세요.
+`main`은 배포용, `develop`은 개발용입니다. 둘 다 직접 푸시하지 않고, `develop`에서 딴 브랜치로 `develop`에 PR을 올립니다. 그 전에 `apps/mobile`에서 아래를 돌려 주세요.
 
 ```bash
 npx tsc --noEmit
@@ -95,7 +95,7 @@ npm test
 npm run i18n:check
 ```
 
-- `main`에 머지하면 DB 마이그레이션과 Edge Functions가 개발 서버에 자동 배포
+- 배포할 때 `develop`에서 `main`으로 PR. 머지하면 DB 마이그레이션과 Edge Functions가 개발 서버에 자동 배포
 - 공개 레포이므로 `.env`, secret 키(`sb_secret_…`), 개인정보 커밋 금지
 
 ## 문서

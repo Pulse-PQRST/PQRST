@@ -26,7 +26,10 @@
 
 ## Git
 - 레포는 `Pulse-PQRST/PQRST`(org, public)다. 누구나 볼 수 있으니 전화번호 같은 개인정보도 넣지 않는다. 옛 주소 `HYE0NU/PQRST`는 자동으로 연결된다.
-- `main`은 직접 고치지 않는다. `feat/F1-share-text`, `fix/...` 같은 브랜치에서 PR을 올린다.
+- `main`은 배포용, `develop`은 개발용(기본 브랜치)이다. 둘 다 직접 고치지 않는다.
+  - 작업: `develop`에서 `feat/F1-share-text`, `fix/...` 같은 브랜치를 따고 `develop`으로 PR을 올린다.
+  - 배포: `develop`에서 `main`으로 PR을 올린다. 머지하면 CI가 DB와 Edge Functions를 클라우드에 올린다. `develop`에만 있는 서버 변경은 로컬 `supabase start`로 확인한다.
+  - 급한 수정: `main`에서 `hotfix/...`를 따고 `main`으로 PR을 올린다. 머지한 뒤 `develop`에도 반영한다.
 - 비밀값(.env*, 키, 토큰)은 커밋하지 않는다. 먼저 `.gitignore`를 확인한다.
 
 ## 스택
