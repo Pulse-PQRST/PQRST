@@ -3,13 +3,14 @@
 //   왼쪽으로 밀어 삭제 · 중복은 여기서 표시하지 않음(저장할 때 F7 안내)
 //   위쪽 언어 칩으로 언어별로 볼 수 있다('전체' 포함). 홈 숫자와 탭 배지는 언어와 상관없이 전체 수
 //   분석 실패는 빨간 테두리와 빨간 사유 글씨
-import { router, useFocusEffect, useLocalSearchParams } from 'expo-router';
+import { router, useFocusEffect, useIsFocused, useLocalSearchParams } from 'expo-router';
 import { type ComponentRef, type ReactNode, type RefObject, useCallback, useEffect, useRef, useState } from 'react';
 import { FlatList, Pressable, RefreshControl, ScrollView, StyleSheet, useWindowDimensions, View } from 'react-native';
 import Swipeable, { type SwipeableMethods } from 'react-native-gesture-handler/ReanimatedSwipeable';
 
 import { useDismiss } from '@/components/review/use-dismiss';
 import { Text } from '@/components/Text';
+import { LookingMascot } from '@/components/mascot/Mascot';
 import { Button, Card, Chip, EmptyState, ErrorText, T, TopBar, useColors, useToast } from '@/components/ui';
 import { t } from '@/i18n';
 import { useInbox } from '@/lib/inbox';
@@ -22,6 +23,7 @@ import { relativeTime } from '@/lib/dates';
 import { useNow } from '@/lib/use-now';
 
 export default function Review() {
+  const focused = useIsFocused();
   const c = useColors();
   const { fontScale } = useWindowDimensions();
   const params = useLocalSearchParams<{ saved?: string; lang?: string }>();
@@ -139,7 +141,7 @@ export default function Review() {
           error ? (
             <Button title={t.common.retry} kind="secondary" loading={retrying} onPress={retry} />
           ) : loading ? undefined : (
-            <EmptyState symbol="tray" title={t.review.emptyTitle} caption={t.review.emptyCaption} />
+            <EmptyState symbol="tray" art={<LookingMascot on={focused} />} title={t.review.emptyTitle} caption={t.review.emptyCaption} />
           )
         }
         renderItem={({ item: cap }) => (

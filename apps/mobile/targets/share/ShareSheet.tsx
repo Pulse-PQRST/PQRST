@@ -25,6 +25,7 @@ import { captureErrorMessage, resendUseless, sendCaptureImage, sendCaptureText, 
 import { newClientId } from '../../src/lib/id';
 
 import { DARK, LIGHT } from '../../src/components/palette';
+import { Gulp } from '../../src/components/mascot/Gulp';
 import { Wordmark } from '../../src/components/Wordmark';
 import { t } from '../../src/i18n';
 import { stripSharedUrls } from '../../src/lib/sentences';
@@ -274,6 +275,7 @@ function Sheet(props: ShareProps) {
 
         {phase.kind === 'sent' && (
           <View style={styles.center}>
+            <Gulp color={c.text} eyeColor={c.bg} slipColor={LIGHT.highlight} />
             <View style={[styles.toast, { backgroundColor: c.inverse }]} accessibilityLiveRegion="polite">
               <Text style={[styles.toastText, { color: c.inverseText }]}>
                 {t.common.sent}

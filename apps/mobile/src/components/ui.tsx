@@ -3,7 +3,7 @@
 //   버튼 52 · 입력창 48 · 칩 32 · 리스트 행 68 · radius 4/8/12/999 · 카드 안쪽 16
 import { useFocusEffect } from 'expo-router';
 import { SymbolView, type SymbolViewProps } from 'expo-symbols';
-import { createContext, type ReactNode, type RefObject, useCallback, useContext, useEffect, useMemo, useRef, useState } from 'react';
+import { type ComponentProps, createContext, type ReactNode, type Ref, type RefObject, useCallback, useContext, useEffect, useImperativeHandle, useMemo, useRef, useState } from 'react';
 import {
   ActivityIndicator,
   Animated,
@@ -356,6 +356,7 @@ export function Page({
   overlay,
   locked = false,
   showEnd = false,
+  scroller,
 }: {
   top?: ReactNode;
   children: ReactNode;
@@ -368,6 +369,8 @@ export function Page({
   locked?: boolean;
   /** 본문 끝에 결과가 나왔을 때 그 끝까지 내린다. 손으로 움직이면 그만둔다 */
   showEnd?: boolean;
+  /** 화면이 본문을 직접 움직일 때 (홈을 맨 위로) */
+  scroller?: Ref<ScrollViewInstance | null>;
 }) {
   const c = useColors();
   const insets = useSafeAreaInsets();
@@ -392,6 +395,7 @@ export function Page({
   //   대신 본문이 줄어든 뒤에 입력칸이 가려졌을 때만 그만큼 올린다
   // iOS + footer 없음: 처음 누를 때는 iOS가 올려 주지만, 여러 줄 칸이 쓰는 만큼 커지면 따라오지 않아 같은 방법으로 올린다
   const scrollRef = useRef<ScrollViewInstance>(null);
+  useImperativeHandle<ScrollViewInstance | null, ScrollViewInstance | null>(scroller, () => scrollRef.current, []);
   const scrollY = useRef(0);
   const viewHeight = useRef(0);
   const contentHeight = useRef(0);
@@ -938,10 +942,10 @@ export function ProgressBar({ value }: { value: number }) {
 }
 
 /** 로고 글자. 홈과 가입·온보딩 왼쪽 위(22), 공유 화면 제목(18) */
-export function Logo({ size = 22 }: { size?: number }) {
+export function Logo({ size = 22, ...mark }: { size?: number } & Pick<ComponentProps<typeof Wordmark>, 'markColor' | 'markRef'>) {
   const c = useColors();
   const { fontScale } = useWindowDimensions();
-  return <Wordmark size={size * Math.min(fontScale, 1.5)} color={c.text} />;
+  return <Wordmark size={size * Math.min(fontScale, 1.5)} color={c.text} {...mark} />;
 }
 
 // ---------------------------------------------------------------------------
@@ -1198,14 +1202,16 @@ function ToastView({
   );
 }
 
-/** 빈 화면 — 옅은 회색 큰 아이콘 + 안내 + 캡션 */
+/** 빈 화면 — 옅은 회색 큰 아이콘 + 안내 + 캡션. art를 주면 아이콘 대신 그린다 */
 export function EmptyState({
   symbol,
+  art,
   title,
   caption,
   compact = false,
 }: {
   symbol: SFSymbolName;
+  art?: ReactNode;
   title: string;
   caption?: string;
   compact?: boolean;
@@ -1214,14 +1220,16 @@ export function EmptyState({
   const size = compact ? 40 : 72;
   return (
     <View style={[styles.empty, compact ? { paddingVertical: 16 } : { paddingVertical: 64 }]} accessible accessibilityLabel={[title, caption].filter(Boolean).join('. ')}>
-      <SymbolView
-        name={symbolName(symbol)}
-        size={size}
-        tintColor={c.ghost}
-        style={{ width: size, height: size }}
-        accessibilityElementsHidden
-        importantForAccessibility="no"
-      />
+      {art ?? (
+        <SymbolView
+          name={symbolName(symbol)}
+          size={size}
+          tintColor={c.ghost}
+          style={{ width: size, height: size }}
+          accessibilityElementsHidden
+          importantForAccessibility="no"
+        />
+      )}
       <T v={compact ? 'text' : 'item'} style={{ color: c.sub, textAlign: 'center' }}>
         {title}
       </T>

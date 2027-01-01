@@ -2,21 +2,21 @@
 //   · 앱에서 바로 저장(입력창 + 사진) · 최근 저장
 //   입력창: Figma는 F4 '궁금한 표현 바로 물어보기'지만 F4는 범위 밖이라 같은 자리에서 '앱 안에서 추가'(/capture)
 //   학습 시작: 검토할 표현이 남았으면 먼저 안내(설정 '학습 전 검토 안내', 기본 켬). 오늘 몇 문제 풀었으면 '이어서 학습', 남은 문제가 없으면 '추가 학습하기'
-import { router, useFocusEffect } from 'expo-router';
+import { router, useFocusEffect, useIsFocused, usePathname } from 'expo-router';
 import { useCallback, useEffect, useRef, useState } from 'react';
-import { ActivityIndicator, AppState, Pressable, StyleSheet, View } from 'react-native';
+import { ActivityIndicator, AppState, Pressable, type ScrollViewInstance, StyleSheet, View, type ViewInstance } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 import { QuickAdd } from '@/components/home/QuickAdd';
 import { QuizCard } from '@/components/home/QuizCard';
 import { StreakCard } from '@/components/home/StreakCard';
+import { HEADER_OVERLAP, SleepingMascot, WakingLogo } from '@/components/home/WakingLogo';
 import { SaveGuide } from '@/components/SaveGuide';
 import {
   Button,
   EmptyState,
   Icon,
   ListItem,
-  Logo,
   OfflineBand,
   Page,
   Radio,
@@ -42,6 +42,7 @@ import { fetchTodayStatus, subscribeGraded, type TodayStatus } from '@/lib/quiz'
 import { ask } from '@/lib/ask';
 import { inboxState } from '@/lib/review';
 import { studiedOn } from '@/lib/streak';
+import { useStreakReward } from '@/lib/use-streak-reward';
 import { useReconnected } from '@/lib/use-connection';
 
 export default function Home() {
@@ -127,6 +128,34 @@ export default function Home() {
   }, []);
 
   const studiedToday = studiedOn(profile.last_study_date, localDate());
+  // 마스코트: 오늘 목표를 채우기 전과, 채운 것을 아직 축하하지 않았을 때(reward.due) 잔다
+  const reward = useStreakReward(profile.id, profile.last_study_date);
+  const focused = useIsFocused();
+  const sleeper = useRef<ViewInstance>(null);
+  /** 머리말이 마스코트를 넘겨받은 보상, 로고의 따옴표가 된 보상 */
+  const [woken, setWoken] = useState<string | null>(null);
+  const [landed, setLanded] = useState<string | null>(null);
+  const { due } = reward;
+  const onReady = useCallback(() => setWoken(due), [due]);
+  const onLand = useCallback(() => {
+    setWoken(due);
+    setLanded(due);
+  }, [due]);
+  // 내려 둔 채로 학습하고 오면 깨어나는 모습이 화면 밖에서 끝난다 → 학습 화면이 다 덮은 뒤 홈을 맨 위로 올려 둔다
+  const scroller = useRef<ScrollViewInstance>(null);
+  const studying = usePathname() === '/quiz';
+  useEffect(() => {
+    if (!studying) return;
+    const timer = setTimeout(() => scroller.current?.scrollTo({ y: 0, animated: false }), 600);
+    return () => clearTimeout(timer);
+  }, [studying]);
+  // 홈에 나온 뒤에야 목표를 채운 것을 알았을 때 (작문 채점이 늦게 끝남). 깨어나기 전에 올린다
+  const waking = !!due && !reward.play && focused;
+  useEffect(() => {
+    if (waking) scroller.current?.scrollTo({ y: 0, animated: true });
+  }, [waking]);
+  const awake = due ? landed === due : studiedToday;
+  const asleep = !reward.loading && (due ? woken !== due : !studiedToday);
   const card = quizCard(quiz, failed, recent && recent.length);
   // 고를 표현이 남은 지금 언어 캡처 (분석 실패·자동 저장 확인은 빼고 '고르기'만) — 오늘 퀴즈도 지금 언어만이라
   const toPick = captures.filter((x) => x.lang === profile.target_lang && inboxState(x) === 'pending').length;
@@ -146,18 +175,20 @@ export default function Home() {
     // 덩어리(연속·오늘의 퀴즈 / 앱에서 바로 저장 / 최근 저장) 사이는 32 — 16이면 구분이 잘 안 됨
     <Page
       inTab
-      contentStyle={{ gap: 32 }}
+      scroller={scroller}
+      contentStyle={{ gap: 32, paddingTop: 16 + HEADER_OVERLAP }}
       top={
-        <View style={{ paddingTop: insets.top }}>
+        // 본문이 아래쪽에 조금 겹친다. 로고로 뛰는 마스코트가 본문에 가리지 않게 위에 그린다
+        <View pointerEvents="box-none" style={{ paddingTop: insets.top, marginBottom: -HEADER_OVERLAP, zIndex: 1 }}>
           <OfflineBand />
-          <View style={styles.header}>
-            <Logo />
+          <View style={styles.header} pointerEvents="box-none">
+            <WakingLogo awake={awake} wake={reward.play && landed !== due} sleeper={sleeper} onReady={onReady} onLand={onLand} />
             <Pressable
               onPress={() => setLangSheet(true)}
               disabled={changingTo !== null}
               accessibilityRole="button"
               accessibilityLabel={t.home.changeLang(lang?.label ?? '')}
-              style={[styles.langButton, { borderColor: c.line }, changingTo !== null && { opacity: 0.5 }]}
+              style={[styles.langButton, { borderColor: c.line, backgroundColor: c.bg }, changingTo !== null && { opacity: 0.5 }]}
             >
               <T v="meta" maxFontSizeMultiplier={1.5} style={{ color: c.text, fontWeight: '700' }}>
                 {lang ? `${lang.flag} ${lang.short}` : '—'}
@@ -169,7 +200,12 @@ export default function Home() {
       }
     >
       <View style={{ gap: 16 }}>
-        <StreakCard userId={profile.id} streakDays={profile.streak_days} lastStudyDate={profile.last_study_date} />
+        <StreakCard
+          reward={reward}
+          streakDays={profile.streak_days}
+          lastStudyDate={profile.last_study_date}
+          sleeper={asleep && <SleepingMascot ref={sleeper} on={focused} />}
+        />
 
         <QuizCard
           card={card}

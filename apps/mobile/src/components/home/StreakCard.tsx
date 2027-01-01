@@ -1,6 +1,6 @@
 // 홈의 연속학습 카드 — 풀기 전에는 숫자가 회색, 오늘 목표를 채우면 진해지고 '16일' 아래쪽에 형광펜을 긋는다
 //   학습하고 홈에 처음 돌아왔을 때 하루 한 번 숫자가 넘어간다 (use-streak-reward.ts)
-import { useEffect, useState } from 'react';
+import { type ReactNode, useEffect, useState } from 'react';
 import { StyleSheet, Text, useWindowDimensions, View } from 'react-native';
 import Animated, {
   Easing,
@@ -19,28 +19,42 @@ import { t } from '@/i18n';
 import { localDate } from '@/lib/dates';
 import { successHaptic, tapHaptic } from '@/lib/haptics';
 import { currentStreak, studiedOn } from '@/lib/streak';
-import { takeCelebrated, useStreakReward } from '@/lib/use-streak-reward';
+import { takeCelebrated, type StreakReward } from '@/lib/use-streak-reward';
 
 const SIZE = 36;
 const LINE = 42;
 /** 숫자가 앉는 때. 진동, '오늘 달성!', 형광펜이 여기에 맞춘다 */
 const LAND_MS = 400;
 
-export function StreakCard({ userId, streakDays, lastStudyDate }: { userId: string; streakDays: number; lastStudyDate: string | null }) {
+/** reward: 홈이 로고의 마스코트와 같이 쓴다. sleeper: 카드 위에서 자는 마스코트 */
+export function StreakCard({
+  reward,
+  streakDays,
+  lastStudyDate,
+  sleeper,
+}: {
+  reward: StreakReward;
+  streakDays: number;
+  lastStudyDate: string | null;
+  sleeper: ReactNode;
+}) {
   const today = localDate();
   const streak = currentStreak(streakDays, lastStudyDate, today);
-  const { loading, due, play } = useStreakReward(userId, lastStudyDate);
+  const { loading, due, play } = reward;
   const met = !due && studiedOn(lastStudyDate, today);
   return (
-    <Body
-      // 보상이 아닌데 바뀌면(날이 바뀜) 움직이지 않고 새로 그린다
-      key={due ?? String(met)}
-      from={due ? Math.max(0, streak - 1) : streak}
-      streak={streak}
-      met={met}
-      play={play}
-      hidden={loading}
-    />
+    <View>
+      {sleeper}
+      <Body
+        // 보상이 아닌데 바뀌면(날이 바뀜) 움직이지 않고 새로 그린다
+        key={due ?? String(met)}
+        from={due ? Math.max(0, streak - 1) : streak}
+        streak={streak}
+        met={met}
+        play={play}
+        hidden={loading}
+      />
+    </View>
   );
 }
 
