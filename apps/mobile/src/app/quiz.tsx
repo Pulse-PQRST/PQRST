@@ -2,12 +2,13 @@
 //   today: 하루 덱의 남은 문제(today_quiz) · extra: 추가 학습(extra_quiz, ?mode=extra)
 //   streak은 오늘 목표를 채운 문제를 채점하는 순간 서버가 갱신한다 (중간에 나가도 이어짐)
 //   플래시카드에서 '다시'(1)를 누르면 FSRS Again으로 기록하고, 같은 카드를 이번 세트 맨 뒤에 다시 붙여 오늘 한 번 더 본다
-//   (횟수 제한 없음, 진행 막대 분모도 같이 늘어남). '어려움'·'쉬움'은 FSRS가 정한 날에 다시 나온다
+//   (횟수 제한 없음. 진행 숫자는 카드가 뒤로 간 것처럼 그대로 둔다). '어려움'·'쉬움'은 FSRS가 정한 날에 다시 나온다
 //   세트의 진행은 src/components/quiz/use-quiz-set.ts, 문제·결과 화면도 src/components/quiz/
 import { router, useLocalSearchParams } from 'expo-router';
 import { ActivityIndicator, StyleSheet, View } from 'react-native';
 
 import { QuestionView } from '@/components/quiz/Questions';
+import { progress } from '@/components/quiz/queue';
 import { Result } from '@/components/quiz/Result';
 import { useQuizSet } from '@/components/quiz/use-quiz-set';
 import { Button, Center, ErrorText, ProgressBar, T, TopBar, useColors } from '@/components/ui';
@@ -25,6 +26,7 @@ export default function Quiz() {
   });
   const set = phase.kind === 'running' ? phase.set : null;
   const slot = set?.queue[set.index];
+  const { at, total } = set ? progress(set) : { at: 0, total: 1 };
   const settled = useSettled(slot?.key); // '건너뛰기'를 두 번 눌러도 한 문제만
 
   // 중간에 나가면 확인. 푼 문제는 이미 채점·저장됨, 세션은 완료로 치지 않음(H4 정의)
@@ -78,9 +80,9 @@ export default function Quiz() {
             <>
               {top}
               <View style={styles.progress}>
-                <ProgressBar value={(set.index + 1) / set.queue.length} />
+                <ProgressBar value={at / total} />
                 <T v="meta" maxFontSizeMultiplier={1.5} style={{ fontVariant: ['tabular-nums'] }}>
-                  {set.index + 1} / {set.queue.length}
+                  {at} / {total}
                 </T>
               </View>
             </>

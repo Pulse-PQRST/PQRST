@@ -5,7 +5,7 @@
 //   빈칸: 바로 채점(/grade) → 정답 초록·오답 빨강. 문장 아래에 한국어 번역(정답에 해당하는 말은 굵게)과 뜻
 //   작문: 저장한 문장의 번역(d)이나 상황(e)과 뜻을 보고 쓴다. 써야 할 표현은 힌트를 열어야 나온다
 //     제출하면 AI 채점을 기다리지 않고 '다음'. 채점 결과는 결과 화면에 붙는다
-import { useEffect, useRef, useState } from 'react';
+import { type ReactNode, useEffect, useRef, useState } from 'react';
 import { AccessibilityInfo, Pressable, ScrollView, type StyleProp, StyleSheet, type TextStyle, useWindowDimensions, View } from 'react-native';
 
 import { BigWord } from '@/components/BigWord';
@@ -23,8 +23,9 @@ import { answerWithReading, flashcardSentence, keepKatakana, shownReading } from
 import { withArticle } from '@/lib/grammar';
 import { softHaptic, successHaptic, tapHaptic } from '@/lib/haptics';
 import { markedParts } from '@/lib/marks';
-import { clozeTranslation, composeTranslation, grade, type GradeResult } from '@/lib/quiz';
+import { clozeTranslation, composeTranslation, grade, type GradeResult, type QuizItem } from '@/lib/quiz';
 import { useReportContext } from '@/lib/report-context';
+import { useSettled } from '@/lib/use-settled';
 import { UserError } from '@/lib/user-error';
 
 import { type Outcome, type QProps, since, isCompose, correctedAnswer, modelAnswer, useStartTime, useRequestId } from './model';
@@ -43,21 +44,16 @@ export function QuestionView(props: QProps) {
 
 // 6-1 · 6-2
 function Flashcard({ item, reps, sessionId, top, onNext, onLock }: QProps) {
-  const c = useColors();
   const [flipped, setFlipped] = useState(false);
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const started = useStartTime();
   const requestId = useRequestId();
-  const front = item.prompt.front ?? withArticle(item.expression, item.grammar ?? (item.article ? { article: item.article } : null));
-  const reading = shownReading(item.prompt.reading ?? item.reading, front);
-  const frontSentence = flashcardSentence(item);
-  const furigana = useFurigana(item);
-  // 예문 속 문제 단어: 앞면에서는 읽기를 가리고(읽기도 떠올려야 함), 뒷면에서는 모두 보여 준다
-  const word = flashcardWord(item);
-  const target = frontSentence ? targetRanges(frontSentence, word) : [];
-  const sentenceTranslation = item.context === frontSentence ? item.context_translation : item.prompt.example_translation;
 
+  const flip = () => {
+    tapHaptic();
+    setFlipped(true);
+  };
   // 어느 버튼이든 채점(review_logs)은 보낸다. '다시'를 세트 뒤에 붙이는 건 onNext를 받은 quiz.tsx
   const rate = async (r: 1 | 2 | 3) => {
     tapHaptic();
@@ -95,17 +91,60 @@ function Flashcard({ item, reps, sessionId, top, onNext, onLock }: QProps) {
               ))}
             </View>
           ) : (
-            <Button
-              title={t.quiz.flashcard.flip}
-              settle
-              onPress={() => {
-                tapHaptic();
-                setFlipped(true);
-              }}
-            />
+            <Button title={t.quiz.flashcard.flip} settle onPress={flip} />
           )}
         </>
       }
+    >
+      <FlashcardFace item={item} flipped={flipped} onFlip={flip} round={reps + 1} />
+    </Page>
+  );
+}
+
+/** 누른 채 이보다 움직였으면 누른 것이 아니라 밀거나 내려 읽으려던 것 */
+const TAP_SLOP = 12;
+
+/** 플래시카드의 앞뒤 (카드 연습 app/practice.tsx와 같이 쓴다). 앞면은 카드 아무 데나 눌러도 뒤집힌다.
+ *  round: 앞면 위 'n번째 학습'. 없으면 숨긴다. guide: 카드 맨 아래 한 줄 (카드 연습의 조작 안내) */
+export function FlashcardFace({
+  item,
+  flipped,
+  onFlip,
+  round,
+  guide,
+}: {
+  item: QuizItem;
+  flipped: boolean;
+  onFlip: () => void;
+  round?: number;
+  guide?: ReactNode;
+}) {
+  const c = useColors();
+  /** 누르기 시작한 자리 */
+  const from = useRef([0, 0]);
+  const settled = useSettled(); // 앞 카드에서 두 번 누른 것이 다음 카드를 뒤집지 않게
+  const front = item.prompt.front ?? withArticle(item.expression, item.grammar ?? (item.article ? { article: item.article } : null));
+  const reading = shownReading(item.prompt.reading ?? item.reading, front);
+  const frontSentence = flashcardSentence(item);
+  const furigana = useFurigana(item);
+  // 예문 속 문제 단어: 앞면에서는 읽기를 가리고(읽기도 떠올려야 함), 뒷면에서는 모두 보여 준다
+  const word = flashcardWord(item);
+  const target = frontSentence ? targetRanges(frontSentence, word) : [];
+  const sentenceTranslation = item.context === frontSentence ? item.context_translation : item.prompt.example_translation;
+
+  return (
+    // 화면 읽기는 안의 글을 읽고 아래 '뜻 보기' 버튼으로 뒤집는다
+    <Pressable
+      accessible={false}
+      style={{ flex: 1 }}
+      onPressIn={(e) => {
+        from.current = [e.nativeEvent.pageX, e.nativeEvent.pageY];
+      }}
+      onPress={(e) => {
+        const [x, y] = from.current;
+        const moved = Math.hypot(e.nativeEvent.pageX - x, e.nativeEvent.pageY - y) > TAP_SLOP;
+        if (!flipped && !moved && settled()) onFlip();
+      }}
     >
       <Card style={styles.quizCard}>
         {/* 뜻이나 예문이 길면 카드 안에서 스크롤 (버튼을 덮지 않게).
@@ -113,7 +152,7 @@ function Flashcard({ item, reps, sessionId, top, onNext, onLock }: QProps) {
         <ScrollView key={flipped ? 'back' : 'front'} style={styles.quizCardScroll} contentContainerStyle={styles.quizCardBody}>
           {!flipped ? (
             <>
-              <T v="meta">{t.quiz.flashcard.round(reps + 1)}</T>
+              {round !== undefined && <T v="meta">{t.quiz.flashcard.round(round)}</T>}
               <BigWord size={36} longSize={24} maxScale={BIG_MAX_SCALE} inset={BIG_INSET} style={styles.center}>
                 {front}
               </BigWord>
@@ -161,8 +200,9 @@ function Flashcard({ item, reps, sessionId, top, onNext, onLock }: QProps) {
         </ScrollView>
         {/* 앞뒤 모두 카드 맨 아래 같은 자리 */}
         <FuriganaToggle furigana={furigana} />
+        {guide}
       </Card>
-    </Page>
+    </Pressable>
   );
 }
 
