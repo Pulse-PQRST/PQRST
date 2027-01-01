@@ -14,6 +14,7 @@ export type EventName =
   | 'onboarding_completed' // 온보딩 끝에 한 번. 계정이 끝에 생겨서 단계별 이벤트는 없다
   // 운영 지표 (관리자 웹)
   | 'sense_edited' // {sense_id?, candidate_id?, where: 'review'|'detail', fields?}
+  | 'practice_completed' // {lang, tagged, retry, cards, known} — 카드 연습 한 세트. 복습 기록은 남지 않는다
   | 'sense_deleted' // {sense_id} — 9-4 편집에서 뜻 삭제
   | 'setting_changed' // {key, from, to}
   | 'level_changed' // {lang, from, to, reason: 'manual'} — 자동은 DB evaluate_level이 기록

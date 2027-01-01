@@ -11,6 +11,7 @@ import { lang } from './lang.ts';
 import { library } from './library.ts';
 import { notify } from './notify.ts';
 import { onboarding } from './onboarding.ts';
+import { practice } from './practice.ts';
 import { quiz } from './quiz.ts';
 import { review } from './review.ts';
 import { settings } from './settings.ts';
@@ -37,6 +38,7 @@ export const ko = {
   tutorial,
   consent,
   settings,
+  practice,
   quiz,
   review,
   capture,

@@ -392,6 +392,7 @@ RPC는 `user_id`를 인자로 받지 않고 부모 행에서 꺼내 쓴다. 앱�
 | `sense_deleted` | `sense_id` | 9-4 뜻 삭제 |
 | `resave_detected` | | H4 |
 | `quiz_completed` | `seen, composed, correct, first_today, solved_today, goal, goal_met` | H4 |
+| `practice_completed` | `lang, tagged, retry, cards, known` | 카드 연습 한 세트를 끝낼 때마다. `retry`는 몰랐던 카드만 다시 본 세트라 아는 비율을 볼 때 뺀다. `known`은 처음 나왔을 때 바로 '알아요'를 누른 카드. 연습은 `review_logs`와 `quiz_sessions`에 남지 않아 학습일과 streak에 들어가지 않는다 |
 | `deck_added` | `lang, level, topics, added` | 기본 덱 추가. topics가 `[]`면 고르지 않아서 모든 주제를 섞은 것(12/26 전에는 주제 없는 덱) |
 | `setting_changed` | `key, from, to` | 알림, 설정 |
 | `notification_scheduled` | `count` | 복습 알림을 새로 예약할 때마다. 앱을 열 때도 다시 예약해서 횟수가 많다 |

@@ -7,6 +7,7 @@ import { saveDeckFailure } from './deck-notice';
 import { forgetLevelNotice } from './level-notice';
 import { clearNotifications } from './notifications';
 import { clearPhotoCache } from './photo-cache';
+import { forgetKnown } from './practice-cards';
 import { LEGACY_KEY } from './prefs';
 import { dropEvents, readEvents, readToken, writeToken } from './share-store';
 import { supabase } from './supabase';
@@ -23,6 +24,7 @@ export async function forgetAccount(): Promise<void> {
   await clearPhotoCache();
   await saveDeckFailure([]).catch(() => {});
   await forgetLevelNotice().catch(() => {});
+  await forgetKnown().catch(() => {});
   await AsyncStorage.removeItem(LEGACY_KEY).catch(() => {});
   if (Platform.OS !== 'web') await clearNotifications().catch(() => {});
 }

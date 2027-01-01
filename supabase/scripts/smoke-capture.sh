@@ -173,7 +173,7 @@ expect 200 "$code" "$(jq -c '.items[0] | {expression, outcome}' /tmp/smoke.out)"
 step "앱이 쓰는 저장 목록·표현 상세 select 그대로 (apps/mobile/src/lib/library.ts) — 400이면 실패"
 # select 문자열은 library.ts에서 직접 읽는다 → 앱 select를 바꿔도 스모크가 같이 따라감
 LIB="$(dirname "$0")/../../apps/mobile/src/lib/library.ts"
-cols() { perl -0ne 'if (/export const '"$1"' =\s*((?:\x27[^\x27]*\x27\s*\+?\s*)+);/) { $x=$1; $x=~s/\x27\s*\+\s*\x27//g; $x=~s/\x27//g; print $x }' "$LIB"; }
+cols() { perl -0ne 'if (/export const '"$1"' =\s*((?:\x27[^\x27]*\x27\s*\+?\s*)+);/) { $x=$1; $x=~s/\x27\s*\+\s*\x27//g; $x=~s/\x27//g; print $x }' "${2:-$LIB}"; }
 LIST_COLS=$(cols LIST_COLUMNS); DETAIL_COLS=$(cols DETAIL_COLUMNS)
 [[ -n "$LIST_COLS" && -n "$DETAIL_COLS" ]] || { echo "FAIL: library.ts에서 LIST_COLUMNS·DETAIL_COLUMNS를 못 읽음"; exit 1; }
 code=$(curl -sS -o /tmp/smoke.out -w '%{http_code}' -G "$API/rest/v1/expressions" \
@@ -189,6 +189,17 @@ code=$(curl -sS -o /tmp/smoke.out -w '%{http_code}' -G "$API/rest/v1/expressions
   -H "apikey: $KEY" -H "authorization: Bearer $JWT" \
   --data-urlencode "select=$DETAIL_COLS" --data-urlencode "id=eq.$EXPR_ID")
 expect 200 "$code" "$(jq -c '.[0] | {text, senses: (.senses | length)}' /tmp/smoke.out)"
+
+step "카드 연습이 쓰는 select 그대로 (apps/mobile/src/lib/practice-cards.ts) — 400이면 실패"
+PRACTICE="$(dirname "$0")/../../apps/mobile/src/lib/practice-cards.ts"
+for name in POOL_COLUMNS CARD_COLUMNS; do
+  COLS=$(cols "$name" "$PRACTICE")
+  [[ -n "$COLS" ]] || { echo "FAIL: practice-cards.ts에서 $name를 못 읽음"; exit 1; }
+  code=$(curl -sS -o /tmp/smoke.out -w '%{http_code}' -G "$API/rest/v1/senses" \
+    -H "apikey: $KEY" -H "authorization: Bearer $JWT" \
+    --data-urlencode "select=$COLS" --data-urlencode 'deleted_at=is.null')
+  expect 200 "$code" "$name $(jq length /tmp/smoke.out)개"
+done
 
 step "9-4 뜻 추가 + 예문 (add_sense RPC 하나로, v3) · 7-2 지난 문맥 (contexts → senses!inner로 거름)"
 code=$(curl -sS -o /tmp/smoke.out -w '%{http_code}' -X POST "$API/rest/v1/rpc/add_sense" \
