@@ -10,6 +10,7 @@ import { AccessibilityInfo, Pressable, ScrollView, type StyleProp, StyleSheet, t
 
 import { BigWord } from '@/components/BigWord';
 import { highlightStyle, Marked } from '@/components/Marked';
+import { QUIZ_MASCOT_ROOM, QuizMascot } from '@/components/mascot/Mascot';
 import { Pop, Rise } from '@/components/Pop';
 import { Text } from '@/components/Text';
 import { Button, Card, ErrorText, Icon, Input, Page, T, Toggle, useColors } from '@/components/ui';
@@ -318,40 +319,43 @@ function Cloze({ item, sessionId, top, onNext, onLock }: QProps) {
           </T>
         ) : null}
         {/* 어느 뜻을 묻는지 (D2) */}
-        <T v="caption">{t.quiz.cloze.meaning(item.meaning)}</T>
+        <T v="caption" style={styles.besideMascot}>{t.quiz.cloze.meaning(item.meaning)}</T>
       </View>
-      {result ? (
-        // 입력 칸은 채점한 뒤에는 밀어 볼 수 없어서 긴 답이 잘린 채로 남는다. 정답과 견주게 다 보이는 상자로 바꾼다
-        <View
-          style={[styles.answer, { borderColor: c.line, backgroundColor: c.fill }]}
-          accessible
-          accessibilityLabel={spoken([t.quiz.result.myAnswer, answer.trim() || t.quiz.result.unknown])}
-        >
-          <T style={[styles.answerText, { color: answer.trim() ? c.text : c.hint }]}>{answer.trim() || t.quiz.result.unknown}</T>
-          {ok ? (
-            <Pop>
-              <Icon name="check" size={22} color={c.success} />
-            </Pop>
-          ) : (
-            <Icon name="close" size={20} color={c.error} />
-          )}
-        </View>
-      ) : (
-        <Input
-          value={answer}
-          onChangeText={setAnswer}
-          editable={!checking}
-          placeholder={t.quiz.cloze.placeholder}
-          accessibilityLabel={t.quiz.result.myAnswer}
-          autoCapitalize="none"
-          autoCorrect={false}
-          autoFocus={roomForKeyboard}
-          maxLength={500} // 서버가 채점하는 길이
-          returnKeyType="done"
-          onSubmitEditing={() => answer.trim() && submit(answer)}
-          style={{ fontSize: 15, fontWeight: '500', color: c.text }}
-        />
-      )}
+      <View>
+        <QuizMascot mood={!result ? 'idle' : ok ? 'right' : 'wrong'} />
+        {result ? (
+          // 입력 칸은 채점한 뒤에는 밀어 볼 수 없어서 긴 답이 잘린 채로 남는다. 정답과 견주게 다 보이는 상자로 바꾼다
+          <View
+            style={[styles.answer, { borderColor: c.line, backgroundColor: c.fill }]}
+            accessible
+            accessibilityLabel={spoken([t.quiz.result.myAnswer, answer.trim() || t.quiz.result.unknown])}
+          >
+            <T style={[styles.answerText, { color: answer.trim() ? c.text : c.hint }]}>{answer.trim() || t.quiz.result.unknown}</T>
+            {ok ? (
+              <Pop>
+                <Icon name="check" size={22} color={c.success} />
+              </Pop>
+            ) : (
+              <Icon name="close" size={20} color={c.error} />
+            )}
+          </View>
+        ) : (
+          <Input
+            value={answer}
+            onChangeText={setAnswer}
+            editable={!checking}
+            placeholder={t.quiz.cloze.placeholder}
+            accessibilityLabel={t.quiz.result.myAnswer}
+            autoCapitalize="none"
+            autoCorrect={false}
+            autoFocus={roomForKeyboard}
+            maxLength={500} // 서버가 채점하는 길이
+            returnKeyType="done"
+            onSubmitEditing={() => answer.trim() && submit(answer)}
+            style={{ fontSize: 15, fontWeight: '500', color: c.text }}
+          />
+        )}
+      </View>
       <FuriganaToggle furigana={furigana} />
       {result && (
         <Rise
@@ -445,6 +449,8 @@ function Compose({ item, sessionId, top, onNext, onLock }: QProps) {
 
   const answerText = modelAnswer({ item, result });
   const corrected = correctedAnswer({ item, result, answer });
+  // 채점하지 못했으면 맞은 것도 틀린 것도 아니다
+  const mood = result?.is_correct ? 'right' : result?.is_correct === false ? 'wrong' : submitted && !result && !failed && !removed ? 'reading' : 'idle';
 
   // 화면 읽기: 채점이 늦게 끝나도 알린다. 이미 다음 문제로 넘어갔으면 이 화면이 없어서 읽지 않는다
   useEffect(() => {
@@ -508,7 +514,7 @@ function Compose({ item, sessionId, top, onNext, onLock }: QProps) {
             {translation ? t.quiz.compose.quote(translation) : situation}
           </T>
         ) : null}
-        <T v="sub">{t.quiz.compose.meaning(item.meaning)}</T>
+        <T v="sub" style={styles.besideMascot}>{t.quiz.compose.meaning(item.meaning)}</T>
         {/* 제출한 뒤에는 아래에 '연습할 표현'이 나온다 */}
         {!submitted && (
           <>
@@ -525,27 +531,32 @@ function Compose({ item, sessionId, top, onNext, onLock }: QProps) {
               <T v="sub">{hintOpen ? t.quiz.compose.hideHint : t.quiz.compose.hint}</T>
               <Icon name={hintOpen ? 'up' : 'down'} size={16} color={c.sub} />
             </Pressable>
-            {hintOpen && <T v="sub" style={{ color: c.text, marginTop: -4 }}>{`${item.expression}${reading}`}</T>}
+            {hintOpen && <T v="sub" style={[styles.besideMascot, { color: c.text, marginTop: -4 }]}>{`${item.expression}${reading}`}</T>}
           </>
         )}
       </View>
-      {!submitted ? (
-        <Input
-          value={answer}
-          onChangeText={setAnswer}
-          placeholder={t.quiz.compose.placeholder}
-          autoCapitalize="sentences"
-          autoCorrect={false}
-          multiline
-          containerStyle={short ? { minHeight: 48 } : undefined}
-          autoFocus={roomForKeyboard}
-          maxLength={500} // 서버가 채점하는 길이
-        />
-      ) : (
-        <>
+      <View>
+        <QuizMascot mood={mood} />
+        {!submitted ? (
+          <Input
+            value={answer}
+            onChangeText={setAnswer}
+            placeholder={t.quiz.compose.placeholder}
+            autoCapitalize="sentences"
+            autoCorrect={false}
+            multiline
+            containerStyle={short ? { minHeight: 48 } : undefined}
+            autoFocus={roomForKeyboard}
+            maxLength={500} // 서버가 채점하는 길이
+          />
+        ) : (
           <Card tone="fill">
             <T v="text">{answer.trim()}</T>
           </Card>
+        )}
+      </View>
+      {submitted && (
+        <>
           <View style={styles.gradeRow}>
             {result?.is_correct && (
               <Pop>
@@ -594,6 +605,8 @@ function Compose({ item, sessionId, top, onNext, onLock }: QProps) {
 }
 
 const styles = StyleSheet.create({
+  /** 입력창 바로 위 줄. 오른쪽 끝에 마스코트가 앉아 있다 */
+  besideMascot: { paddingRight: QUIZ_MASCOT_ROOM },
   clozeSentence: { fontSize: 17, fontWeight: '700', lineHeight: 24 },
   center: { textAlign: 'center' },
   example: { fontSize: 14, lineHeight: 20, textAlign: 'center' },
