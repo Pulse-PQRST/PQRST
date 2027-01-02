@@ -12,6 +12,7 @@ import { FlashcardFace } from '@/components/quiz/Questions';
 import { advance, missedCards, newSet, progress, type QuizSet } from '@/components/quiz/queue';
 import { Button, Center, ErrorText, ListItem, Page, ProgressBar, SectionLabel, T, TopBar, useColors } from '@/components/ui';
 import { t } from '@/i18n';
+import { markStudied } from '@/lib/home-visit';
 import { errorMessage } from '@/lib/errors';
 import { logEvent } from '@/lib/events';
 import { tapHaptic } from '@/lib/haptics';
@@ -106,6 +107,7 @@ export default function Practice() {
     const missed = missedCards(outcomes.current);
     const all = new Set(outcomes.current.map((o) => o.item.sense_id)).size;
     logEvent('practice_completed', { lang, tagged: !!tag, retry: retry.current, cards: all, known: all - missed.length });
+    markStudied();
     setPhase({ kind: 'done', all, missed });
   };
 

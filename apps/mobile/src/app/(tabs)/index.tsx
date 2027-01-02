@@ -10,6 +10,7 @@ import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { QuickAdd } from '@/components/home/QuickAdd';
 import { QuizCard } from '@/components/home/QuizCard';
 import { StreakCard } from '@/components/home/StreakCard';
+import { useHomeShow } from '@/components/home/HomeShow';
 import { HEADER_OVERLAP, SleepingMascot, WakingLogo } from '@/components/home/WakingLogo';
 import { SaveGuide } from '@/components/SaveGuide';
 import {
@@ -28,6 +29,7 @@ import {
 import { t } from '@/i18n';
 import { useDeckNotice } from '@/lib/deck-notice';
 import { quizCard } from '@/lib/home-card';
+import { useHomeVisits } from '@/lib/use-home-visits';
 import { useInbox } from '@/lib/inbox';
 import { fetchRecent, type LibraryExpression, meaningsLine, RECENT_LIMIT } from '@/lib/library';
 import { applyChange, useLibraryChanges } from '@/lib/library-changes';
@@ -155,6 +157,8 @@ export default function Home() {
     if (waking) scroller.current?.scrollTo({ y: 0, animated: true });
   }, [waking]);
   const awake = due ? landed === due : studiedToday;
+  const show = useHomeShow();
+  const { waiting, peek } = useHomeVisits({ show, ready: !reward.loading, awake, waking: !!due, focused });
   const asleep = !reward.loading && (due ? woken !== due : !studiedToday);
   const card = quizCard(quiz, failed, recent && recent.length);
   // 고를 표현이 남은 지금 언어 캡처 (분석 실패·자동 저장 확인은 빼고 '고르기'만) — 오늘 퀴즈도 지금 언어만이라
@@ -176,13 +180,15 @@ export default function Home() {
     <Page
       inTab
       scroller={scroller}
+      // 카드와 마스코트가 어긋나지 않게 로고로 돌려보낸다
+      onDrag={show.stop}
       contentStyle={{ gap: 32, paddingTop: 16 + HEADER_OVERLAP }}
       top={
         // 본문이 아래쪽에 조금 겹친다. 로고로 뛰는 마스코트가 본문에 가리지 않게 위에 그린다
         <View pointerEvents="box-none" style={{ paddingTop: insets.top, marginBottom: -HEADER_OVERLAP, zIndex: 1 }}>
           <OfflineBand />
           <View style={styles.header} pointerEvents="box-none">
-            <WakingLogo awake={awake} wake={reward.play && landed !== due} sleeper={sleeper} onReady={onReady} onLand={onLand} />
+            <WakingLogo show={show} awake={awake} waiting={waiting} wake={reward.play && landed !== due} sleeper={sleeper} onReady={onReady} onLand={onLand} />
             <Pressable
               onPress={() => setLangSheet(true)}
               disabled={changingTo !== null}
@@ -204,7 +210,8 @@ export default function Home() {
           reward={reward}
           streakDays={profile.streak_days}
           lastStudyDate={profile.last_study_date}
-          sleeper={asleep && <SleepingMascot ref={sleeper} on={focused} />}
+          sleeper={asleep && <SleepingMascot ref={sleeper} on={focused} peek={peek} />}
+          show={show}
         />
 
         <QuizCard
