@@ -3,7 +3,7 @@
 //   버튼 52 · 입력창 48 · 칩 32 · 리스트 행 68 · radius 4/8/12/999 · 카드 안쪽 16
 import { useFocusEffect } from 'expo-router';
 import { SymbolView, type SymbolViewProps } from 'expo-symbols';
-import { type ComponentProps, createContext, type ReactNode, type Ref, type RefObject, useCallback, useContext, useEffect, useImperativeHandle, useMemo, useRef, useState } from 'react';
+import { createContext, type ReactNode, type Ref, type RefObject, useCallback, useContext, useEffect, useImperativeHandle, useMemo, useRef, useState } from 'react';
 import {
   ActivityIndicator,
   Animated,
@@ -214,11 +214,14 @@ export function TopBar({
   left,
   right,
   inModal = false,
+  line = true,
 }: {
   /** 글자가 아니면(로고) 가운데에 그대로 놓는다 */
   title?: ReactNode;
   /** presentation: 'modal' 화면. iOS에서는 카드가 상태바 아래에서 시작해 위 여백을 또 넣지 않는다 */
   inModal?: boolean;
+  /** 아래의 가는 선. 바로 밑의 그림이 걸치는 화면에서만 끈다 */
+  line?: boolean;
   onBack?: () => void;
   left?: BarAction;
   right?: BarAction | ReactNode;
@@ -235,7 +238,7 @@ export function TopBar({
   return (
     <View style={{ paddingTop: card ? CARD_TOP : insets.top, backgroundColor: c.bg }}>
       <OfflineBand card={card} />
-      <View style={[styles.topBar, { borderBottomColor: c.divider }]}>
+      <View style={[styles.topBar, { borderBottomColor: line ? c.divider : 'transparent' }]}>
         <View style={styles.topSide}>
           {onBack ? <IconButton name="back" label={t.common.back} onPress={onBack} /> : left ? <BarText action={left} /> : null}
         </View>
@@ -357,6 +360,7 @@ export function Page({
   locked = false,
   showEnd = false,
   scroller,
+  onDrag,
 }: {
   top?: ReactNode;
   children: ReactNode;
@@ -371,6 +375,8 @@ export function Page({
   showEnd?: boolean;
   /** 화면이 본문을 직접 움직일 때 (홈을 맨 위로) */
   scroller?: Ref<ScrollViewInstance | null>;
+  /** 손으로 본문을 밀기 시작할 때 */
+  onDrag?: () => void;
 }) {
   const c = useColors();
   const insets = useSafeAreaInsets();
@@ -455,7 +461,10 @@ export function Page({
         contentHeight.current = h;
         requestAnimationFrame(settle);
       }}
-      onScrollBeginDrag={() => (dragged.current = showEnd)}
+      onScrollBeginDrag={() => {
+        dragged.current = showEnd;
+        onDrag?.();
+      }}
       onScroll={ios || inTab ? (e) => (scrollY.current = e.nativeEvent.contentOffset.y) : undefined}
       scrollEventThrottle={16}
       contentInsetAdjustmentBehavior={inTab ? 'automatic' : undefined}
@@ -942,10 +951,10 @@ export function ProgressBar({ value }: { value: number }) {
 }
 
 /** 로고 글자. 홈과 가입·온보딩 왼쪽 위(22), 공유 화면 제목(18) */
-export function Logo({ size = 22, ...mark }: { size?: number } & Pick<ComponentProps<typeof Wordmark>, 'markColor' | 'markRef'>) {
+export function Logo({ size = 22 }: { size?: number }) {
   const c = useColors();
   const { fontScale } = useWindowDimensions();
-  return <Wordmark size={size * Math.min(fontScale, 1.5)} color={c.text} {...mark} />;
+  return <Wordmark size={size * Math.min(fontScale, 1.5)} color={c.text} />;
 }
 
 // ---------------------------------------------------------------------------

@@ -6,6 +6,7 @@ import { AppState, StyleSheet, useWindowDimensions, View } from 'react-native';
 
 import { Button, ErrorText, Icon, ListItem, Page, SectionLabel, T, useColors } from '@/components/ui';
 import { t } from '@/i18n';
+import { markStudied } from '@/lib/home-visit';
 import { localDate } from '@/lib/dates';
 import { useProfile } from '@/lib/profile';
 import { openScreen } from '@/lib/open-screen';
@@ -50,6 +51,7 @@ export function Result({
   const [next, setNext] = useState<Mode | null>(null);
   const unsaved = !!onSaveAgain;
   const [saving, setSaving] = useState(false);
+  useEffect(() => markStudied(), []);
   useEffect(() => {
     const load = () =>
       fetchTodayStatus()

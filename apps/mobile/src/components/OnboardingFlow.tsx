@@ -210,7 +210,7 @@ export function OnboardingFlow({
       <Page
         key="report"
         scroll={false}
-        top={<TopBar onBack={() => !saving && back()} />}
+        top={<TopBar line={false} onBack={() => !saving && back()} />}
         overlay={<ReportStep />}
         footer={
           <>
