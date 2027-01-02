@@ -5,7 +5,6 @@
 //   단계마다 본 것을 install_events에 남긴다 (lib/install-log.ts). 끝나면 onboarding_completed (lib/onboarding.ts)
 //   웹: 알림 단계는 알림 없음 안내. 웹·Android 공유 안내는 SaveGuide가 플랫폼별로
 import { type ReactNode, useEffect, useState } from 'react';
-import { Platform } from 'react-native';
 
 import { Heading } from '@/components/FirstScreen';
 import { type Answers, firstAnswers, orderedLangs, toResult } from '@/components/onboarding/answers';
@@ -17,13 +16,12 @@ import { Button, ErrorText, Page, T, TopBar } from '@/components/ui';
 import { t } from '@/i18n';
 import { useBack } from '@/lib/back';
 import { logInstall } from '@/lib/install-log';
-import { requestPermission } from '@/lib/notifications';
+import { NOTIFY_SUPPORTED, requestPermission } from '@/lib/notifications';
 import type { OnboardingResult } from '@/lib/onboarding';
 import { REPORT_ON } from '@/lib/report-context';
 import { useSettled } from '@/lib/use-settled';
 
 const STEPS = ['lang', 'level', 'topics', 'guide', 'autosave', 'goal', 'notify'] as const;
-const IS_WEB = Platform.OS === 'web';
 
 export function OnboardingFlow({
   initialLangs = [],
@@ -151,7 +149,7 @@ export function OnboardingFlow({
           footer: nextButton(),
         };
       case 'notify':
-        return IS_WEB
+        return !NOTIFY_SUPPORTED
           ? {
               body: (
                 <>

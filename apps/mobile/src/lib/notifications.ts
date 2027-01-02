@@ -7,16 +7,10 @@
 //   → 오늘 목표를 채우면(퀴즈 완료 → 프로필 새로고침) 남은 오늘 알림은 바로 사라짐
 //   시간은 벽시계 시간이라 나라를 옮겨도 다음에 앱을 열 때 그 나라 시계로 다시 예약됨 (위치 권한 불필요)
 import * as Notifications from 'expo-notifications';
-import { useEffect } from 'react';
-import { AppState } from 'react-native';
 
-import { logEvent } from './events';
-import { DAYS_AHEAD, planNotifications } from './notify-plan';
-import { type NotificationSettings, useProfile } from './profile';
-import { fetchTodayStatus } from './quiz';
-import { localDate } from './dates';
-import { studiedOn } from './streak';
-import { supabase } from './supabase';
+import { makePlan, type NotifyProfile, useRescheduling } from './notify-data';
+
+export { resyncNotifications } from './notify-data';
 
 /** 퀴즈를 푸는 중인지 (use-quiz-set). 그때는 "지금 복습하기" 배너를 띄우지 않고 알림 센터에만 둔다 */
 let solving = false;
@@ -33,67 +27,12 @@ Notifications.setNotificationHandler({
   }),
 });
 
-const STUDY_LOOKBACK_DAYS = 14;
-
-/** 지금 언어의 기한이 가까운 표현들과 가장 이른 기한 */
-async function upcoming(lang: string): Promise<{ expressions: string[]; nextDue: Date | null }> {
-  const { data, error } = await supabase
-    .from('cards')
-    .select('due, senses!inner(deleted_at, expressions!inner(text, base_form, deleted_at, lang))')
-    .is('senses.deleted_at', null)
-    .is('senses.expressions.deleted_at', null)
-    .eq('senses.expressions.lang', lang)
-    .order('due')
-    .limit(DAYS_AHEAD * 6);
-  if (error) throw error;
-  const rows = (data ?? []) as unknown as {
-    due: string;
-    senses: { expressions: { text: string; base_form: string | null } };
-  }[];
-  const seen = new Set<string>();
-  for (const r of rows) {
-    const e = r.senses.expressions.base_form ?? r.senses.expressions.text;
-    if (e) seen.add(e);
-  }
-  return { expressions: [...seen], nextDue: rows.length ? new Date(rows[0].due) : null };
-}
-
-/** 최근 14일, 날마다 첫 퀴즈 시작 시각 (분, 기기 시계) — 기준 알림 계산용 */
-export async function recentStudyStarts(): Promise<number[]> {
-  const since = new Date(Date.now() - STUDY_LOOKBACK_DAYS * 86400000).toISOString();
-  const { data, error } = await supabase
-    .from('quiz_sessions')
-    .select('started_at')
-    .gte('started_at', since)
-    .order('started_at')
-    .limit(500);
-  if (error) throw error;
-  const first = new Map<string, number>();
-  for (const r of data ?? []) {
-    const d = new Date(r.started_at as string);
-    const key = localDate(d);
-    if (!first.has(key)) first.set(key, d.getHours() * 60 + d.getMinutes());
-  }
-  return [...first.values()];
-}
-
 // 다시 예약이 겹치지 않게 (권한 창이 떴다 닫히며 앱이 다시 active가 되거나, 설정을 연달아 바꿀 때)
 //   새 예약이 시작되면 앞선 예약은 다음 await 뒤에 멈춘다
 //   필요한 값을 다 불러온 뒤에만 옛 예약을 지운다. 연결이 안 돼 불러오지 못하면(throw) 옛 예약이 그대로 남는다
 let generation = 0;
 
-function yesterday(): string {
-  const d = new Date();
-  d.setDate(d.getDate() - 1);
-  return localDate(d);
-}
-
-export async function reschedule(p: {
-  settings: NotificationSettings;
-  streak: number;
-  lastStudyDate: string | null;
-  targetLang: string | null;
-}): Promise<number> {
+async function reschedule(p: NotifyProfile): Promise<number> {
   const mine = ++generation;
   const stale = () => mine !== generation;
   if (!p.settings.enabled) {
@@ -108,24 +47,7 @@ export async function reschedule(p: {
   }
   if (!perm.granted || stale()) return 0;
 
-  const [dailyStarts, status, { expressions, nextDue }] = await Promise.all([
-    recentStudyStarts(),
-    p.targetLang ? fetchTodayStatus(50) : null,
-    p.targetLang ? upcoming(p.targetLang) : { expressions: [], nextDue: null },
-  ]);
-  // 프로필은 조금 옛것일 수 있다 (마지막 문제를 풀고 바로 앱을 내림) → 서버의 달성 여부도 본다
-  const studiedToday = studiedOn(p.lastStudyDate, localDate()) || status?.goal_met === true;
-  const plan = planNotifications({
-    now: new Date(),
-    settings: p.settings,
-    dailyStarts,
-    studiedToday,
-    streakAtRisk: p.lastStudyDate === yesterday(),
-    streak: p.streak,
-    dueCount: status?.overdue ?? 0,
-    nextDue,
-    expressions,
-  });
+  const plan = await makePlan(p);
   if (stale()) return 0;
   await Notifications.cancelAllScheduledNotificationsAsync();
   for (const n of plan) {
@@ -155,41 +77,17 @@ export async function requestPermission(): Promise<boolean> {
   return r.granted;
 }
 
-let resync: (() => void) | null = null;
-/** 표현이 새로 생기거나 지워지면 부른다. 하나도 없던 사람은 앱을 열 때 예약한 알림이 없고, 지운 표현은 알림 글에 남아 있다 */
-export const resyncNotifications = () => resync?.();
+/** 로그아웃하기 전에. 기기에 예약한 것은 clearNotifications가 지워서 할 일이 없다 (웹은 서버에서 이 기기를 지운다) */
+export async function forgetDevice(): Promise<void> {}
 
-/** 온보딩 뒤 루트에서 한 번 — 프로필이 바뀌거나 앱이 앞으로 오면 다시 예약 */
-export function useNotificationSync() {
-  const { profile } = useProfile();
-  // 프로필을 다시 불러와도 값이 같으면 다시 예약하지 않게 문자열 키로
-  const key = JSON.stringify({
-    settings: profile.notification_settings,
-    streak: profile.streak_days,
-    lastStudyDate: profile.last_study_date,
-    targetLang: profile.target_lang,
-  });
+/** 이 기기에서 알림을 쓸 수 있는지. 웹에서만 아닐 수 있다 */
+export const NOTIFY_SUPPORTED = true;
 
-  useEffect(() => {
-    const p = JSON.parse(key) as {
-      settings: NotificationSettings;
-      streak: number;
-      lastStudyDate: string | null;
-      targetLang: string | null;
-    };
-    const run = () => {
-      reschedule(p)
-        .then((n) => {
-          if (n) logEvent('notification_scheduled', { count: n });
-        })
-        .catch((e) => console.warn('notifications', e));
-    };
-    run();
-    resync = run;
-    const sub = AppState.addEventListener('change', (s) => s === 'active' && run());
-    return () => {
-      sub.remove();
-      if (resync === run) resync = null;
-    };
-  }, [key]);
+/** 기기의 알림 허용 상태. canAsk면 허용 창을 띄울 수 있다 */
+export async function notifyPermission(): Promise<{ granted: boolean; canAsk: boolean; undetermined: boolean }> {
+  const p = await Notifications.getPermissionsAsync();
+  return { granted: p.granted, canAsk: p.canAskAgain, undetermined: p.status === 'undetermined' };
 }
+
+/** 온보딩 뒤 루트에서 한 번 */
+export const useNotificationSync = () => useRescheduling(reschedule);

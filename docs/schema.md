@@ -60,6 +60,7 @@
 | `20261229120000_llm_daily_budget_2usd.sql` | 전체 하루 LLM 상한을 $1에서 $2로 올림 |
 | `20261231140000_invite_requests.sql` | 안내 웹페이지의 iPhone 초대 신청. `invite_requests`, `request_invite` |
 | `20261231150000_web_inquiry.sql` | 안내 웹페이지의 문의를 `feedback`에 받음. `feedback.user_id`를 비울 수 있게 하고 `email`, `consented_at` 추가. `send_inquiry` |
+| `20270103120000_web_push.sql` | 임시 웹앱의 알림. `push_subscriptions`, `push_queue`, `sync_push_plan`, `claim_push`, 5분마다 도는 `push_tick`. `pg_cron`과 `pg_net`을 처음 쓴다 |
 
 테스트는 `supabase/tests/db/`에 있다.
 
@@ -268,6 +269,10 @@
 - 앱에서 온 글: `user_id`가 있고 `email`은 없다. 하루에 한 사람 30개까지. 앱은 쓰기만 하고 읽지 못한다. 계정을 지우면 같이 지워진다.
 - 웹에서 온 글: `user_id`가 없고 답장받을 `email`과 `consented_at`이 있다. `platform`은 `web`이다. 쓰기는 `send_inquiry` RPC로만 하고, 하루에 전체 200개까지다. 테스트가 끝나면 지운다.
 
+**push_subscriptions**: `id(bigint), user_id, endpoint(unique), p256dh, auth, updated_at`. 임시 웹앱에서 알림을 켠 기기의 푸시 주소와 암호화 키다. Apple과 Google의 푸시 서버 주소만 받는다. 한 사람에 5대까지. 알림을 끄거나 로그아웃하면 지우고, 푸시 서버가 없는 주소라고 답하면(404, 410) `/push-send`가 지운다. service_role만 읽는다.
+
+**push_queue**: `id(bigint), user_id, send_at, title, body, kind(expression·streak), copy, sent_at`. 보낼 알림이다. 계획은 기기가 `notify-plan.ts`로 만들어 `sync_push_plan`으로 올린다. 30분 넘게 늦은 것은 보내지 않고 지우며, 보낸 기록은 7일 뒤에 지운다. service_role만 읽는다.
+
 **항목 삭제**: 앱이 `dismissed_at`이나 `deleted_at`을 찍으면 DB 트리거가 내용을 바로 지운다. 되돌릴 수 없다.
 - 행, 점수, 날짜는 남긴다. 복습 기록까지 지우면 연속학습, 오늘 푼 문제 수, 자동 난이도, 하루 저장 한도, 지표가 틀어진다.
 - 검토 목록의 글: 원문, 분석 결과, 앱 이름, 저장하지 않은 후보. 자동 저장된 표현은 저장 목록에서 따로 지운다.
@@ -353,6 +358,10 @@ CHECK는 없다. 앱은 아는 키만 읽고, 성 표기는 `gender`만 본다.
 | `log_install_events(install_id, events)` | 앱 (로그인 전에도) | 계정 전 로그를 `install_events`에 남긴다. 한 번에 20개, 설치마다 300행까지. 정해진 이름과 props 칸만 받는다. 로그인한 상태로 부르면 그 설치의 주인 없는 행에 user_id를 채운다. |
 | `request_invite(email, consent)` | 안내 웹페이지 (로그인 없이) | iPhone 초대 신청을 `invite_requests`에 남긴다. 이미 신청한 이메일이어도 응답이 같다. 오류는 `consent_required`, `invalid_email`, `daily_limit` |
 | `send_inquiry(email, body, consent)` | 안내 웹페이지 (로그인 없이) | 문의를 `feedback`에 남긴다. 오류는 `consent_required`, `invalid_email`, `body_required`, `body_too_long`, `daily_limit` |
+| `save_push_subscription(endpoint, p256dh, auth)`, `delete_push_subscription(endpoint)` | 웹앱 (definer) | 이 기기로 알림을 받는다, 그만 받는다. 마지막 기기를 지우면 보낼 알림도 지운다 |
+| `sync_push_plan(items)` | 웹앱 (definer) | 아직 보내지 않은 알림을 모두 새 계획으로 바꾸고 넣은 수를 돌려준다. 40개까지. 지났거나 9일보다 먼 것은 뺀다. 오류는 `invalid_plan`, `plan_too_long` |
+| `claim_push(limit)` | service_role (`/push-send`) | 시각이 된 알림을 집는다. 집으면 보낸 것으로 적어서 두 번 보내지 않는다 |
+| `push_tick()` | pg_cron (5분마다) | 보낼 것이 있으면 Vault의 `push_send_url`, `push_send_secret`으로 `/push-send`를 부른다. 둘 중 하나라도 없으면 아무것도 하지 않는다 |
 | `auth_email_taken(email)` | service_role (`/link-email`) | 그 이메일을 쓰는 계정이 이미 있는지 |
 | `review_due(lang, limit)` | MCP (사용자 토큰) | 오늘 풀 카드(하루 덱과 같은 기준, 오늘 끝낸 카드는 뺀다)를 언어별로 준다. lang이 null이면 지금 언어다. 문제가 없는 카드도 주고, 언어별 기한 카드 수(`due_by_lang`)를 같이 준다. 채점이나 FSRS는 건드리지 않는다. `docs/mcp.md` |
 
@@ -364,7 +373,7 @@ RPC는 `user_id`를 인자로 받지 않고 부모 행에서 꺼내 쓴다. 앱�
 
 - anon은 `log_install_events`(계정 전 로그 쓰기), `request_invite`(초대 신청), `send_inquiry`(문의) RPC만 부를 수 있다. 표는 읽지도 쓰지도 못한다. service_role(Edge Function)은 RLS를 우회한다.
 - authenticated(앱)
-  - 읽기: 자기 행 전부. llm 테이블, app_settings, feedback은 제외한다.
+  - 읽기: 자기 행 전부. llm 테이블, app_settings, feedback, push 테이블은 제외한다.
   - 쓰기: `profiles` update(streak, 마지막 학습일, 가입 시각은 빼고), `user_languages` 전부, `events(name, props, client_ts)` insert, `quiz_sessions` insert, `feedback(body, platform, app_version)` insert, 그리고 칸 단위 update인 `expressions(deleted_at)`, `senses(meaning, tip, deleted_at)`, `captures(reviewed_at, dismissed_at)`. `tags`는 내 태그 delete만
   - 나머지(카드, 채점, 뜻, 문맥, 문제, 후보 insert 등)는 Edge Function과 RPC로만 쓴다.
 - `admin` 스키마 view는 service_role만 읽는다. 클라우드는 대시보드 Exposed schemas에 `admin`을 추가해야 한다.

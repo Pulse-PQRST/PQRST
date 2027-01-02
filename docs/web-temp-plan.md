@@ -5,8 +5,52 @@
 ## 지금까지
 
 - [x] 웹앱, 단축어 연결 화면
-- [ ] 웹푸시 코드 (서버에 올리기 전까지 알림 켜기는 숨긴다)
-- [ ] iPhone 확인, 단축어 만들기
+- [x] 웹푸시 코드. 서버 설정 전까지 알림 켜기는 숨겨 둔다
+- [x] 확인용 배포: https://pullin-web.vercel.app (`develop`, 테스터에게는 아직 보내지 않는다)
+- [ ] 아래 '남은 일'
+
+## 남은 일 (차례대로)
+
+### 1. iPhone에서 (앱 담당)
+
+지금 서버로 바로 할 수 있다.
+
+1. Safari로 https://pullin-web.vercel.app 을 열고 공유 → '홈 화면에 추가'. 홈 화면 아이콘으로 다시 열어 가입한다.
+2. 앱을 완전히 껐다 켜서 로그인이 남아 있는지 본다.
+3. 글을 저장하고, 검토하고, 오늘의 학습을 끝까지 푼다. 키보드가 입력칸을 가리는지, 마스코트가 버벅이는지 본다.
+4. 설정 → 단축어 연결에서 연결 키를 만들고 복사한다.
+5. 아래 '단축어 만들기'대로 단축어를 만든다. Safari에서 고른 글, 스크린샷, 카메라 사진, 300자 넘는 글, 틀린 키를 하나씩 공유해 본다.
+6. 키 칸을 비운 단축어를 iCloud 링크로 공유한다. 다른 iPhone에서 받아 키를 묻는지, 칸이 비어 있는지 본다.
+7. 그 링크를 Vercel 환경 변수 `EXPO_PUBLIC_SHORTCUT_URL`에 넣고 다시 배포한다. 그러면 '단축어 받기' 버튼이 나온다.
+
+### 2. `develop` → `main` (앱 담당)
+
+머지하면 CI가 DB와 함수를 운영 서버에 올린다. `main`의 CI에서 deploy까지 성공했는지 본다. 비밀 값을 넣기 전에는 알림이 나가지 않는다.
+
+### 3. Supabase 프로젝트를 가진 팀원이 할 일
+
+`main`에 올라간 다음에 한다. 비밀 값은 레포, PR, 메신저에 남기지 않는다.
+
+1. 레포에서 `node supabase/scripts/push-keys.mjs`를 돌린다. 비밀 값 두 개와 공개 값 하나가 나온다.
+2. Supabase 대시보드 → Edge Functions → Secrets에 `VAPID_KEY`(중괄호까지 한 줄 그대로)와 `PUSH_SEND_SECRET`을 넣는다.
+3. SQL Editor에서 아래를 한 번 실행한다. 둘째 줄에는 2번의 `PUSH_SEND_SECRET`과 같은 값을 넣는다.
+   ```sql
+   select vault.create_secret('https://ckddkgjnajlcccfidyok.supabase.co/functions/v1/push-send', 'push_send_url');
+   select vault.create_secret('<PUSH_SEND_SECRET>', 'push_send_secret');
+   ```
+4. 공개 값 `EXPO_PUBLIC_VAPID_KEY`를 앱 담당에게 보낸다. 이것만 보내도 된다.
+5. 개인정보처리방침이 바뀌었다. `apps/oauth-consent`를 다시 배포한다.
+
+### 4. 알림 켜기 (앱 담당)
+
+1. Vercel 환경 변수에 `EXPO_PUBLIC_VAPID_KEY`를 넣고 `main`에서 다시 배포한다. 온보딩의 알림 단계와 설정의 알림이 나타난다.
+2. iPhone 홈 화면 앱에서 설정 → 복습 알림을 켠다. 앱을 닫아 두고 알림이 오는지, 누르면 퀴즈가 열리는지 본다.
+3. 오지 않으면 SQL Editor에서 `select status_code, content from net._http_response order by id desc limit 5;`를 본다. 401이면 두 곳의 비밀 값이 다르고, 503이면 함수에 비밀 값이 없다.
+
+### 5. 테스터에게 (팀)
+
+1. 안내 페이지 `pullin-app.vercel.app`에 'iPhone에서 시작하기' 버튼을 더한다(`apps/site`, 아직 안 했다). 안내 페이지를 가진 팀원이 다시 배포한다.
+2. iPhone 테스터에게 안내한다.
 
 ## 정한 것
 
@@ -81,14 +125,15 @@ iOS 16.4부터, 홈 화면에 추가한 웹앱에서만 온다. 허용은 버튼
 | RPC `sync_push_plan` | 그 사람의 아직 안 보낸 것을 모두 지우고 새로 넣는다. 한 번에 40개까지, 글 길이 제한 |
 | Edge Function `push-send` | 시간이 된 것을 집어 보낸다. 30분 넘게 늦은 것은 버린다. 사라진 구독(404, 410)은 지운다 |
 | 정기 실행 | `pg_cron`과 `pg_net`으로 5분마다([Supabase](https://supabase.com/docs/guides/functions/schedule-functions)). 이 레포에서는 처음 쓴다 |
-| 비밀 값 | VAPID 키, 함수 호출용 비밀 값. 레포에 넣지 않고 Supabase 비밀 저장소에 둔다 |
+| 비밀 값 | `VAPID_KEY`, `PUSH_SEND_SECRET`. 레포에 넣지 않고 Supabase에만 둔다 |
 | 서비스 워커 | 알림을 띄우고, 누르면 `/quiz`를 연다. 어떤 문구였는지 `app_opened`에 남긴다 |
 
 - 구독 주소는 사용자가 보낸 값이다. 서버가 아무 곳에나 요청하지 않게 Apple과 Google의 푸시 주소만 받는다.
 - 오늘 목표를 채우면 웹앱이 다시 계산해 올려서 남은 오늘 알림이 사라진다.
 - 몇 분 늦게 올 수 있다. 밤 알림(22:55)은 방해 금지가 시작하기 전에 도착하는지 본다.
-- 온보딩의 알림 단계와 설정의 알림 묶음은 웹에서 숨겨 두었다. 다시 보이게 한다.
-- 개인정보처리방침과 동의 화면에 구독 주소를 더한다.
+- 온보딩의 알림 단계와 설정의 알림 묶음은 `EXPO_PUBLIC_VAPID_KEY`가 있을 때만 보인다.
+- 개인정보처리방침과 동의 화면에 구독 주소를 더했다.
+- 한 번 집은 알림은 보내기에 실패해도 다시 보내지 않는다. 두 번 울리는 것보다 낫다.
 
 ## 순서
 
@@ -111,7 +156,16 @@ iOS 16.4부터, 홈 화면에 추가한 웹앱에서만 온다. 허용은 버튼
 
 ## Vercel
 
-조직 레포라 무료 계정에서는 GitHub 연결이 막힐 수 있어, 안내 페이지처럼 `main`을 받은 PC에서 CLI로 올린다. 환경 변수는 `EXPO_PUBLIC_SUPABASE_URL`과 `EXPO_PUBLIC_SUPABASE_PUBLISHABLE_KEY`다. 둘 다 앱에 들어가는 공개 값이다. 차례대로 따라 할 설명은 코드가 끝난 뒤에 쓴다.
+조직 레포라 무료 계정에서는 GitHub 연결이 막힐 수 있어, 안내 페이지처럼 `main`을 받은 PC에서 CLI로 올린다. 환경 변수는 `EXPO_PUBLIC_SUPABASE_URL`과 `EXPO_PUBLIC_SUPABASE_PUBLISHABLE_KEY`다. 둘 다 앱에 들어가는 공개 값이다. 프로젝트는 `pullin-web`이고 두 값은 넣어 두었다. 레포 맨 위가 아니라 `apps/mobile`에서 올린다.
+
+```bash
+cd apps/mobile
+npx vercel link --project pullin-web      # 처음 한 번
+npx vercel env add EXPO_PUBLIC_VAPID_KEY production   # 값이 생겼을 때
+npx vercel deploy --prod
+```
+
+`vercel link`가 만드는 `.env.local`은 지운다. 로컬 앱 설정과 섞인다.
 
 ## TestFlight가 열리면
 

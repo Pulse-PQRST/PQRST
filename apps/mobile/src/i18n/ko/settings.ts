@@ -75,6 +75,7 @@ export const settings = {
     /** 기기 알림이 꺼져 있을 때 — 플랫폼마다 설정 앱 이름 */
     osOffAndroid: '휴대폰 설정에서 알림이 꺼져 있어요',
     osOffIos: '아이폰 설정에서 알림이 꺼져 있어요',
+    osOffWeb: '이 기기에서 알림을 허용하지 않았어요. 껐다 켜거나 아이폰 설정에서 허용해 주세요',
     /** 알림을 켜려는데 권한이 없을 때 (Alert) */
     permissionTitle: '알림이 꺼져 있어요',
     permissionBody: '설정 앱에서 알림을 허용해 주세요.',
