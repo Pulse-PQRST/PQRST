@@ -10,8 +10,10 @@
  */
 export type IphoneWeb = 'ready' | 'safari' | 'kakao' | 'other';
 
+export const isIphone = (userAgent: string) => /iPhone|iPod/.test(userAgent);
+
 export function iphoneWeb(userAgent: string, standalone: boolean): IphoneWeb {
-  if (standalone || !/iPhone|iPod/.test(userAgent)) return 'ready';
+  if (standalone || !isIphone(userAgent)) return 'ready';
   if (/KAKAOTALK/i.test(userAgent)) return 'kakao';
   // Chrome(CriOS) 같은 브라우저와 앱 안의 브라우저. 앱 안의 브라우저에는 'Safari/'가 없다
   if (!/Safari\//.test(userAgent) || /CriOS|FxiOS|EdgiOS|OPiOS|OPT\/|Whale|NAVER|Instagram|FBAN|FBAV|Line\//i.test(userAgent)) return 'other';

@@ -7,6 +7,7 @@ import { useReducedMotion } from 'react-native-reanimated';
 
 import { AccordionHeader, Card, T, useColors } from '@/components/ui';
 import { t } from '@/i18n';
+import { SHORTCUT_ON } from '@/lib/shortcut';
 
 const HAS_SHARE_SHEET = Platform.OS === 'ios' || Platform.OS === 'android';
 const ANDROID = Platform.OS === 'android';
@@ -38,7 +39,7 @@ export function SaveGuide({ inOrder = false }: { inOrder?: boolean }) {
       )}
       {!HAS_SHARE_SHEET && (
         <Guide n={1} title={t.guide.shortcut.title} open={open === 1} onToggle={() => toggle(1)}>
-          <Steps items={t.guide.shortcut.steps} note={t.guide.shortcut.note} />
+          <Steps items={[inOrder && SHORTCUT_ON ? t.guide.shortcut.connectSoon : t.guide.shortcut.connect, ...t.guide.shortcut.steps]} note={t.guide.shortcut.note} />
         </Guide>
       )}
       <Guide
