@@ -7,6 +7,7 @@ import { errors } from './errors.ts';
 import { expression } from './expression.ts';
 import { guide } from './guide.ts';
 import { home } from './home.ts';
+import { install } from './install.ts';
 import { lang } from './lang.ts';
 import { library } from './library.ts';
 import { notify } from './notify.ts';
@@ -25,6 +26,7 @@ import { tutorial } from './tutorial.ts';
 export const ko = {
   common,
   errors,
+  install,
   lang,
   time,
   tabs,

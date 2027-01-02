@@ -1,6 +1,7 @@
 {
-  "name": "PQRST",
-  "short_name": "PQRST",
+  "id": "/",
+  "name": "Pullin",
+  "short_name": "Pullin",
   "description": "다른 앱에서 본 외국어 표현을 저장하고 복습해요",
   "lang": "ko",
   "start_url": "/",

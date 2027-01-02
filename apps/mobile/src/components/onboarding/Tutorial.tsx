@@ -3,7 +3,7 @@
 //   서버를 부르거나 기기에 저장하지 않는다. 눌러야 할 것만 진하게 보이고 나머지는 흐리고 눌리지 않는다
 import { SymbolView } from 'expo-symbols';
 import { type ComponentRef, type ReactNode, useCallback, useEffect, useRef, useState } from 'react';
-import { type Image, StyleSheet, useWindowDimensions, View } from 'react-native';
+import { type Image, Platform, StyleSheet, useWindowDimensions, View } from 'react-native';
 import Animated, { interpolate, useAnimatedStyle, useReducedMotion, useSharedValue, withDelay, withTiming } from 'react-native-reanimated';
 
 import { BigWord } from '@/components/BigWord';
@@ -146,7 +146,8 @@ function Intro({ onNext, onBack, onSkip, saving, error, onPlace }: Props & { onP
                   numberOfLines={1}
                   adjustsFontSizeToFit
                   maxFontSizeMultiplier={1.3}
-                  style={[styles.hello, { height: line, lineHeight: undefined }]}
+                  // 웹에는 textAlignVertical이 없다
+                  style={[styles.hello, { height: line, lineHeight: Platform.OS === 'web' ? line : undefined }]}
                   accessibilityElementsHidden={asking !== (i === 1)}
                   importantForAccessibility={asking === (i === 1) ? 'auto' : 'no'}
                 >

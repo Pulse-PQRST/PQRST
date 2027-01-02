@@ -51,7 +51,7 @@
 - UI 문구는 `apps/mobile/src/i18n/ko/<영역>.ts`에 모은다. 화면 코드에는 문구를 직접 쓰지 않고 `t.<영역>.<키>`로 꺼낸다. 여러 화면이 같이 쓰는 말은 `common.ts`에 둔다. CI의 `npm run i18n:check`가 남은 한국어 문구를 잡는다. 개발자만 보는 문구에는 `i18n-ignore`를 단다.
 - Claude용 원격 MCP 서버는 `supabase/functions/mcp`에 있다. 로그인은 Supabase OAuth 2.1 서버가 하고, 동의 페이지는 `apps/oauth-consent`(정적, 따로 배포)다. 설계는 `docs/mcp.md`에 있다.
 - 설치·사용 안내 웹페이지는 `apps/site`에 있다(정적, 따로 배포). iPhone 초대 신청은 `request_invite`, 문의는 `send_inquiry` RPC로 받는다.
-- 사용자 웹(Expo web)은 TestFlight 배포가 끝나기 전까지만 iPhone 테스터용으로 임시 배포한다(1/3 팀 결정, `docs/web-temp-plan.md`). 아직 계획 단계다. 12월에 배포했던 옛 버전은 보관 레포 `HYE0NU/PQRST_web_legacy`에만 있다. 웹 대체 코드는 `apps/mobile/legacy/web`에 남아 있고, 되살리기 전까지 배포·CI 대상이 아니다.
+- 사용자 웹(Expo web)은 TestFlight 배포가 끝나기 전까지만 iPhone 테스터용으로 임시 배포한다(1/3 팀 결정, `docs/web-temp-plan.md`). `apps/mobile`을 웹으로 내보낸다. 웹 전용 코드는 `*.web.tsx`와 `public/`에 있다. 12월에 배포했던 옛 버전은 보관 레포 `HYE0NU/PQRST_web_legacy`에만 있다.
 
 ## 확인
 - 기능을 끝냈다고 하기 전에 시뮬레이터에서 그 흐름을 실제로 돌려 본다. 공유는 시뮬레이터의 Safari와 사진 앱에서 해 본다.

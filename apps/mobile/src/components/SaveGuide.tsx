@@ -1,5 +1,5 @@
 // 저장하는 법 (Figma 0-5) — 온보딩 0-5와 홈 '저장하는 법 보기' 시트가 같이 씀
-//   하나를 펼치면 나머지는 접힌다. 공유 안내는 iOS 공유 확장, Android 공유·텍스트 선택 메뉴. 웹은 '앱에서 바로 저장하기'만
+//   하나를 펼치면 나머지는 접힌다. 공유 안내는 iOS 공유 확장, Android 공유·텍스트 선택 메뉴, 임시 웹앱은 단축어
 import { Image } from 'expo-image';
 import { type ReactNode, useState } from 'react';
 import { Platform, StyleSheet, useColorScheme, View } from 'react-native';
@@ -14,7 +14,7 @@ const ANDROID = Platform.OS === 'android';
 /** inOrder(온보딩): 1을 펼친 채 시작하고, 접으면 다음 것이 펼쳐진다. 마지막을 접으면 모두 접힌다 */
 export function SaveGuide({ inOrder = false }: { inOrder?: boolean }) {
   const [open, setOpen] = useState(inOrder ? 1 : 0);
-  const toggle = (n: number) => setOpen(open !== n ? n : inOrder && n < 3 ? n + 1 : 0);
+  const toggle = (n: number) => setOpen(open !== n ? n : inOrder && n < 3 ? (HAS_SHARE_SHEET ? n + 1 : 3) : 0);
   return (
     <>
       {HAS_SHARE_SHEET && (
@@ -36,10 +36,15 @@ export function SaveGuide({ inOrder = false }: { inOrder?: boolean }) {
       </Guide>
       </>
       )}
+      {!HAS_SHARE_SHEET && (
+        <Guide n={1} title={t.guide.shortcut.title} open={open === 1} onToggle={() => toggle(1)}>
+          <Steps items={t.guide.shortcut.steps} note={t.guide.shortcut.note} />
+        </Guide>
+      )}
       <Guide
-        n={HAS_SHARE_SHEET ? 3 : 1}
+        n={HAS_SHARE_SHEET ? 3 : 2}
         title={t.guide.inApp.title}
-        open={open === 3 || !HAS_SHARE_SHEET}
+        open={open === 3}
         onToggle={() => toggle(3)}
       >
         <T v="text">{t.guide.inApp.how}</T>

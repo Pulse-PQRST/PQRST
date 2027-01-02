@@ -116,6 +116,13 @@ jobs:
           EXPO_PUBLIC_SUPABASE_URL: http://127.0.0.1:54321
           EXPO_PUBLIC_SUPABASE_PUBLISHABLE_KEY: sb_publishable_ci
         run: npx expo export --platform ios --output-dir /tmp/expo-export
+      # 임시 웹앱 (docs/web-temp-plan.md) — Vercel과 같은 명령. 웹에서 안 되는 부품이 섞이면 여기서 깨진다
+      - name: Bundle web
+        env:
+          APP_VARIANT: web
+          EXPO_PUBLIC_SUPABASE_URL: http://127.0.0.1:54321
+          EXPO_PUBLIC_SUPABASE_PUBLISHABLE_KEY: sb_publishable_ci
+        run: npx expo export --platform web --output-dir /tmp/expo-web && test -f /tmp/expo-web/manifest.json
 
   # main에 머지되면 클라우드 Supabase에 반영. 저장소 변수 SUPABASE_PROJECT_REF를 넣기 전까진 건너뜀.
   deploy:

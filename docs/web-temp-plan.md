@@ -2,7 +2,11 @@
 
 2027-01-03 팀 결정: **TestFlight 배포가 끝나기 전까지 임시 Vercel 웹앱으로 돌아간다.** 12/17의 "웹은 배포하지 않는다"를 대신한다. TestFlight 외부 심사를 기다리는 중이고 발표는 1/9(토) 14시다.
 
-아직 계획이다. 코드는 바꾸지 않았다.
+## 지금까지
+
+- [x] 웹앱, 단축어 연결 화면
+- [ ] 웹푸시 코드 (서버에 올리기 전까지 알림 켜기는 숨긴다)
+- [ ] iPhone 확인, 단축어 만들기
 
 ## 정한 것
 
@@ -27,12 +31,10 @@
 
 ## 1. 웹앱
 
-시험 삼아 지금 코드로 `expo export --platform web`을 돌리니 빌드되고, 로그인 전 화면의 로고가 움직였다. 로그인한 뒤의 화면은 아직 보지 않았다.
-
 - `legacy/web/public`을 `apps/mobile/public`으로 돌리고, 이름(Pullin), 아이콘(먹색 따옴표), 탭 막대 색을 지금 앱에 맞춘다.
 - `app.config.ts`의 `web`과 `vercel.json`을 되살린다(`bf8ccb7`에 있다). CI의 웹 번들 단계도 되살린다.
-- `app-opened.web.tsx`는 되살리고, `notifications.web.ts`는 새로 쓴다. 옛 파일은 없어진 `typicalTime`을 쓴다.
-- iPhone Safari에서 열면 로그인 대신 '홈 화면에 추가' 안내가 나온다.
+- `app-opened.web.tsx`는 되살리고, `notifications.web.ts`는 새로 쓴다. 탭 막대는 `(tabs)/_layout.web.tsx`에 따로 그린다.
+- iPhone Safari에서 열면 로그인 대신 '홈 화면에 추가' 안내가 나온다(`InstallGate.web.tsx`). 카카오톡 안에서 열면 Safari로 여는 버튼이 나온다.
 - 저장하는 법(`SaveGuide.tsx`)은 웹에서 공유 안내를 숨긴다. 그 자리에 단축어 안내를 넣는다.
 - 진동은 없다. 공유 시트에도 나오지 않는다.
 

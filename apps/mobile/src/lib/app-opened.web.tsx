@@ -16,3 +16,6 @@ export function AppOpenedTracker() {
   }, []);
   return null;
 }
+
+/** 알림으로 퀴즈를 여는 일이 아직 없다 */
+export function useQuizOpen(_onTap: () => void) {}

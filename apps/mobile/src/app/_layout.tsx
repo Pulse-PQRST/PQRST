@@ -5,6 +5,7 @@ import { AppState, StyleSheet, useColorScheme, View } from 'react-native';
 import { GestureHandlerRootView } from 'react-native-gesture-handler';
 
 import { AskHost } from '@/components/AskHost';
+import { InstallGate } from '@/components/InstallGate';
 import { Curtain } from '@/components/Curtain';
 import { ReportTab } from '@/components/ReportTab';
 import { StartFlow } from '@/components/StartFlow';
@@ -58,7 +59,7 @@ function Gate() {
   if (state.status === 'loading') return <Loading />;
   if (state.status === 'offline') return <ErrorView message={t.errors.offline} onRetry={retry} />;
   // 아직 계정 없음 → 처음 화면. 동의하고 가입을 눌러야 계정을 만든다 (session.tsx)
-  if (state.status === 'none') return <StartFlow />;
+  if (state.status === 'none') return <InstallGate><StartFlow /></InstallGate>;
 
   return (
     // key: 계정이 바뀌면 전 계정의 프로필·검토 목록을 비우고 처음부터 불러온다
