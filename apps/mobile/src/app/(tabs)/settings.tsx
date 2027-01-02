@@ -276,7 +276,7 @@ export default function Settings() {
       />
       <TagManager visible={sheet === 'tags'} onClose={() => setSheet(null)} />
 
-      {Platform.OS === 'web' && <ShortcutSheet visible={sheet === 'shortcut'} onClose={() => setSheet(null)} userId={session.user.id} />}
+      {Platform.OS === 'web' && <ShortcutSheet visible={sheet === 'shortcut'} onClose={() => setSheet(null)} userId={session.user.id} lang={profile.target_lang} />}
       <ConsentSheet visible={sheet === 'consent'} onClose={() => setSheet(null)} error={error} report={report} />
       <FeedbackSheet visible={sheet === 'feedback'} onClose={() => setSheet(null)} />
 

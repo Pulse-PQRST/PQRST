@@ -8,6 +8,7 @@ import { ActivityIndicator, AppState, Pressable, type ScrollViewInstance, StyleS
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 import { QuickAdd } from '@/components/home/QuickAdd';
+import { ShortcutCard } from '@/components/home/ShortcutCard';
 import { QuizCard } from '@/components/home/QuizCard';
 import { StreakCard } from '@/components/home/StreakCard';
 import { useHomeShow } from '@/components/home/HomeShow';
@@ -224,12 +225,15 @@ export default function Home() {
         />
       </View>
 
-      <QuickAdd
-        onSent={() => {
-          toast.show(t.common.sent);
-          refreshInbox();
-        }}
-      />
+      <View style={{ gap: 12 }}>
+        <QuickAdd
+          onSent={() => {
+            toast.show(t.common.sent);
+            refreshInbox();
+          }}
+        />
+        <ShortcutCard userId={profile.id} lang={profile.target_lang} />
+      </View>
 
       <View style={{ gap: 8 }}>
         <T v="item">{t.home.recent.title}</T>

@@ -1,5 +1,11 @@
 // 홈 탭 (app/(tabs)/index.tsx) — 학습 언어 칩 · 연속 · 오늘의 학습 · 앱에서 바로 저장 · 최근 저장
 export const home = {
+  /** 단축어 연결 카드 (임시 웹앱, 아직 연결하지 않은 사람만) */
+  shortcut: {
+    title: '다른 앱에서 바로 저장하기',
+    sub: '단축어를 한 번만 연결하면 돼요',
+  },
+
   /** 우상단 학습 언어 버튼 — 화면 읽기 */
   changeLang: (label: string) => `학습 언어 ${label} 바꾸기`,
   langSheetTitle: '학습 언어',
