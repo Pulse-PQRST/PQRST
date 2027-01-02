@@ -92,6 +92,8 @@
 - 로그아웃하면 키도 끊는다. 다른 계정으로 로그인했는데 글이 전 계정으로 가면 안 된다.
 
 ### 단축어 만들기 (iPhone에서 한 번)
+주소는 `https://ckddkgjnajlcccfidyok.supabase.co/functions/v1/capture`, `apikey`는 `apps/mobile/.env.example`의 `EXPO_PUBLIC_SUPABASE_PUBLISHABLE_KEY`다. 이름은 웹앱의 안내와 같게 **Pullin에 저장**으로 한다.
+
 1. 공유 시트에서 보기를 켜고, 받는 종류는 텍스트와 이미지만.
 2. 텍스트 동작 하나에 연결 키를 둔다. 이 칸을 **가져오기 질문**으로 지정한다("Pullin에서 복사한 연결 키를 붙여넣어 주세요").
 3. 이미지면: JPEG로 바꾸고 긴 변을 1600px로 줄인 뒤, `URL 콘텐츠 가져오기`로 POST, 본문은 양식. `source=share_image`, `image=파일`.
