@@ -44,7 +44,7 @@ export type FinishFrame = {
 };
 
 /** 정해진 때마다 정해진 값으로. 그 사이는 부드럽게 잇는다 */
-const tween = (t: number, list: [number, number][]) => {
+export const tween = (t: number, list: [number, number][]) => {
   'worklet';
   if (t <= list[0][0]) return list[0][1];
   for (let i = 1; i < list.length; i++) {

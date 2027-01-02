@@ -1,5 +1,5 @@
 // 마스코트 — 로고의 따옴표에 눈을 붙인 것. 몸 눌림·기울기, 눈길·깜빡임, 꼬리 말기를 값으로 받아 그린다
-//   크기: 퀴즈 20, 홈과 결과 화면 18, 빈 화면과 공유 화면 28. 한 화면에 한 마리만 둔다
+//   크기: 퀴즈 20, 홈과 결과 화면 18, 튜토리얼 22(첫 인사 30), 빈 화면과 공유 화면 28. 한 화면에 한 마리만 둔다
 //   장식이라 화면 읽기에서는 뺀다. '동작 줄이기'를 켜면 withTiming이 바로 끝 모습이 된다
 import { useEffect, useMemo } from 'react';
 import { type StyleProp, View, type ViewStyle } from 'react-native';

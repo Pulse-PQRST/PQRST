@@ -1,18 +1,22 @@
 // 온보딩 뒤 튜토리얼 — 가짜 화면에서 검토할 표현 → 저장 → 학습 → 저장 목록을 한 번 눌러 본다
+//   마스코트가 인사하고, 장면마다 말풍선으로 안내한다 (GuideMascot.tsx)
 //   서버를 부르거나 기기에 저장하지 않는다. 눌러야 할 것만 진하게 보이고 나머지는 흐리고 눌리지 않는다
 import { SymbolView } from 'expo-symbols';
-import { type ReactNode, useEffect, useState } from 'react';
-import { StyleSheet, useWindowDimensions, View } from 'react-native';
-import Animated, { interpolate, useAnimatedStyle, useSharedValue, withTiming } from 'react-native-reanimated';
+import { type ComponentRef, type ReactNode, useCallback, useEffect, useRef, useState } from 'react';
+import { type Image, StyleSheet, useWindowDimensions, View } from 'react-native';
+import Animated, { interpolate, useAnimatedStyle, useReducedMotion, useSharedValue, withDelay, withTiming } from 'react-native-reanimated';
 
 import { BigWord } from '@/components/BigWord';
 import { Marked } from '@/components/Marked';
+import { type Act, GUIDE_LAND, GuideMascot, HelloMascot, type Look, type OnPlace, type Place } from '@/components/onboarding/GuideMascot';
 import { Pop, Rise } from '@/components/Pop';
 import { Pulse } from '@/components/Pulse';
 import { ROLL } from '@/components/RollingWordmark';
 import { Button, Card, Checkbox, Icon, Input, ListItem, Page, ProgressBar, T, TopBar, useColors } from '@/components/ui';
+import { Wordmark } from '@/components/Wordmark';
 import { t } from '@/i18n';
 import { softHaptic, successHaptic, tapHaptic } from '@/lib/haptics';
+import { ASK_AT, LEAP_AT } from '@/lib/mascot-hello';
 import { useSettled } from '@/lib/use-settled';
 
 export const SCENES = ['intro', 'inbox', 'pick', 'start', 'front', 'back', 'cloze', 'library'] as const;
@@ -41,7 +45,21 @@ export function Tutorial(props: Props) {
   const picks = props.picks ?? [word.word];
   const settled = useSettled(scene); // 장면이 바뀐 직후의 누름은 무시한다
   const next = () => settled() && onNext();
-  const frame = { ...props, scene, onSkip: () => settled() && onSkip() };
+  /** 마스코트가 마지막으로 선 자리. 다음 장면에서 거기서부터 뛰어온다 */
+  const place = useRef<Place | null>(null);
+  const onPlace = useCallback((to: Place) => {
+    const from = place.current;
+    place.current = to;
+    return from;
+  }, []);
+  /** 표현을 고르거나 뺐을 때 마스코트의 반응 */
+  const [act, setAct] = useState<Act>();
+  const pick = (list: string[]) => {
+    if (list.length > picks.length) setAct({ kind: 'nod' });
+    else if (!list.length) setAct({ kind: 'puzzled' });
+    onPick(list);
+  };
+  const frame = { ...props, scene, onPlace, onSkip: () => settled() && onSkip() };
   switch (scene) {
     case 'intro':
       return <Intro key={scene} {...frame} onNext={next} />;
@@ -52,7 +70,7 @@ export function Tutorial(props: Props) {
       return <Cloze key={scene} frame={frame} word={word} onNext={next} />;
     default:
       return (
-        <Frame key={scene} {...frame} footer={
+        <Frame key={scene} {...frame} act={scene === 'pick' ? act : undefined} footer={
             scene === 'library' && (
               <Pulse on={!saving}>
                 <Button title={t.tutorial.done} loading={saving} onPress={next} />
@@ -60,7 +78,7 @@ export function Tutorial(props: Props) {
             )
           }>
           {scene === 'inbox' && <HomeCard pending onPress={next} />}
-          {scene === 'pick' && <Pick word={word} picks={picks} onChange={onPick} onSave={next} />}
+          {scene === 'pick' && <Pick word={word} picks={picks} onChange={pick} onSave={next} />}
           {scene === 'start' && <HomeCard onPress={next} />}
           {scene === 'library' && <Library word={word} picks={picks} />}
         </Frame>
@@ -68,24 +86,35 @@ export function Tutorial(props: Props) {
   }
 }
 
-/** 인사를 보여 주는 시간 */
+/** '동작 줄이기'를 켰을 때 인사를 보여 주는 시간 */
 const HELLO_MS = 2000;
-const HELLO_LINE = 42;
+const LINE = 54;
+const LOGO = 44;
 
-/** 첫 화면 로고(RollingWordmark)처럼 '안녕하세요!'가 그 자리에서 위로 넘어가 '사용법을 알아볼까요?'가 된다. 버튼은 그 뒤에 나온다 */
-function Intro({ onNext, onBack, onSkip, saving, error }: Props) {
+/** 로고의 따옴표가 마스코트로 깨어나 뛰어내리고, 글이 위로 넘어가며 인사한 뒤 사용법을 볼지 묻는다. 버튼은 그 뒤에 나온다 */
+function Intro({ onNext, onBack, onSkip, saving, error, onPlace }: Props & { onPlace: OnPlace }) {
+  const c = useColors();
+  const still = useReducedMotion();
   const [asking, setAsking] = useState(false);
-  const line = HELLO_LINE * Math.min(useWindowDimensions().fontScale, 1.3);
-  const turn = useSharedValue(0);
+  const scale = Math.min(useWindowDimensions().fontScale, 1.3);
+  const line = LINE * scale;
+  const mark = useRef<ComponentRef<typeof Image>>(null);
+  /** 위로 넘어간 줄 수: 로고, 인사, 질문 */
+  const turn = useSharedValue(still ? 1 : 0);
+  const shown = useSharedValue(0);
   useEffect(() => {
+    const askAt = still ? HELLO_MS : ASK_AT;
+    shown.set(withTiming(1, { duration: 420 }));
+    if (!still) turn.set(withDelay(LEAP_AT, withTiming(1, ROLL)));
     const timer = setTimeout(() => {
       setAsking(true);
-      turn.value = withTiming(1, ROLL);
-    }, HELLO_MS);
+      turn.set(withTiming(2, ROLL));
+    }, askAt);
     return () => clearTimeout(timer);
-  }, [turn]);
+  }, [turn, shown, still]);
+  const fade = useAnimatedStyle(() => ({ opacity: shown.value }));
   const cards = useAnimatedStyle(() => ({ transform: [{ translateY: -turn.value * line }] }));
-  const buttons = useAnimatedStyle(() => ({ opacity: interpolate(turn.value, [0.6, 1], [0, 1], 'clamp') }));
+  const buttons = useAnimatedStyle(() => ({ opacity: interpolate(turn.value, [1.6, 2], [0, 1], 'clamp') }));
   return (
     <Page
       scroll={false}
@@ -104,31 +133,50 @@ function Intro({ onNext, onBack, onSkip, saving, error }: Props) {
       }
     >
       <View style={styles.intro}>
-        <Rise duration={420} y={16} style={{ height: line, overflow: 'hidden' }}>
-          <Animated.View style={cards}>
-            {[t.tutorial.intro.hello, t.tutorial.intro.title].map((x, i) => (
-              <T
-                key={x}
-                numberOfLines={1}
-                adjustsFontSizeToFit
-                maxFontSizeMultiplier={1.3}
-                style={[styles.hello, { height: line, lineHeight: undefined }]}
-                accessibilityElementsHidden={asking !== (i === 1)}
-                importantForAccessibility={asking === (i === 1) ? 'auto' : 'no'}
-              >
-                {x}
-              </T>
-            ))}
-          </Animated.View>
-        </Rise>
+        <Animated.View style={fade}>
+          <View style={{ height: line, overflow: 'hidden' }}>
+            <Animated.View style={cards}>
+              {/* 따옴표 자리에는 마스코트가 있다. 그림은 자리만 재고 바탕색으로 숨긴다 */}
+              <View style={[styles.logo, { height: line }]} accessibilityElementsHidden importantForAccessibility="no-hide-descendants">
+                <Wordmark size={LOGO * scale} color={c.text} markColor={c.bg} markRef={mark} />
+              </View>
+              {[t.tutorial.intro.hello, t.tutorial.intro.title].map((x, i) => (
+                <T
+                  key={x}
+                  numberOfLines={1}
+                  adjustsFontSizeToFit
+                  maxFontSizeMultiplier={1.3}
+                  style={[styles.hello, { height: line, lineHeight: undefined }]}
+                  accessibilityElementsHidden={asking !== (i === 1)}
+                  importantForAccessibility={asking === (i === 1) ? 'auto' : 'no'}
+                >
+                  {x}
+                </T>
+              ))}
+            </Animated.View>
+          </View>
+          <HelloMascot mark={mark} onPlace={onPlace} />
+        </Animated.View>
       </View>
     </Page>
   );
 }
 
-type FrameProps = Props & { scene: Scene };
+type FrameProps = Props & { scene: Scene; onPlace: OnPlace };
 
-/** 장면의 틀: 진행 막대, 안내, 가짜 화면, 아래 버튼. fill: 가짜 화면이 아래 버튼까지 채운다 */
+/** 말풍선 옆에서 누를 곳을 보는 눈길. 첫 인사에서는 쓰지 않는다 */
+const LOOK: Record<Scene, Look> = {
+  intro: { x: 0, y: 44 },
+  inbox: { x: 30, y: 38 },
+  pick: { x: 19, y: 43 },
+  start: { x: 34, y: 35 },
+  front: { x: 12, y: 45 },
+  back: { x: 12, y: 45 },
+  cloze: { x: 37, y: 31 },
+  library: { x: 12, y: 45 },
+};
+
+/** 장면의 틀: 진행 막대, 마스코트의 말풍선 안내, 가짜 화면, 아래 버튼. fill: 가짜 화면이 아래 버튼까지 채운다 */
 function Frame({
   at,
   scene,
@@ -140,8 +188,23 @@ function Frame({
   footer,
   fill = false,
   showEnd,
+  onPlace,
+  act,
+  look = LOOK[scene],
+  typing = false,
   children,
-}: FrameProps & { sub?: string; footer?: ReactNode; fill?: boolean; showEnd?: boolean; children: ReactNode }) {
+}: FrameProps & {
+  sub?: string;
+  footer?: ReactNode;
+  fill?: boolean;
+  showEnd?: boolean;
+  act?: Act;
+  look?: Look;
+  /** 답을 적는 동안에는 재촉하듯 콩콩하지 않는다 */
+  typing?: boolean;
+  children: ReactNode;
+}) {
+  const c = useColors();
   const step = scene === 'intro' || scene === 'cloze' ? null : t.tutorial.steps[scene];
   return (
     <Page
@@ -169,10 +232,16 @@ function Frame({
         ) : undefined
       }
     >
-      <Rise style={{ gap: 8 }}>
-        <T v="display">{step?.title ?? t.tutorial.steps.cloze.title}</T>
-        <T v="text">{sub ?? step?.sub}</T>
-      </Rise>
+      <View style={styles.say}>
+        <GuideMascot scene={scene} look={look} act={act} nudge={!typing} onPlace={onPlace} />
+        {/* 첫 인사 자리에서 멀리 뛰어올 때는 다 온 다음에 말한다 */}
+        <Rise delay={scene === 'inbox' ? GUIDE_LAND : undefined} style={[styles.bubble, { backgroundColor: c.fill }]}>
+          <View style={[styles.beak, { backgroundColor: c.fill }]} />
+          {/* 제목의 줄바꿈은 넓은 화면에 맞춘 것이라 말풍선에서는 이어 쓴다 */}
+          <T v="heading">{(step?.title ?? t.tutorial.steps.cloze.title).replace('\u2028', ' ')}</T>
+          <T v="sub">{sub ?? step?.sub}</T>
+        </Rise>
+      </View>
       <Rise delay={200} duration={320} y={16} style={fill ? { flex: 1 } : undefined}>
         {children}
       </Rise>
@@ -315,16 +384,22 @@ function Cloze({ frame, word, onNext }: { frame: FrameProps; word: Word; onNext:
   const [answer, setAnswer] = useState('');
   /** 채점한 답. '모르겠어요'면 빈 글 */
   const [graded, setGraded] = useState<string | null>(null);
+  const [act, setAct] = useState<Act>();
   const ok = graded !== null && plain(graded) === plain(word.word);
   const submit = (value: string) => {
     if (plain(value) === plain(word.word)) successHaptic();
     else if (value.trim()) softHaptic();
     setGraded(value);
+    setAct({ kind: plain(value) === plain(word.word) ? 'nod' : 'puzzled' });
   };
   return (
     <Frame
       {...frame}
       sub={t.tutorial.steps.cloze.sub(word.word)}
+      act={act}
+      typing={graded === null}
+      // 적는 동안에는 글자를 따라가고, 채점한 뒤에는 '다음' 버튼을 본다
+      look={graded !== null ? LOOK.library : answer ? { x: Math.min(answer.length * 6, 54) - 10, y: 38 } : undefined}
       showEnd={graded !== null}
       footer={
         graded !== null ? (
@@ -439,6 +514,11 @@ const styles = StyleSheet.create({
   flash: { flex: 1, marginBottom: 8, alignItems: 'center', justifyContent: 'center', gap: 16, padding: 24 },
   row: { flexDirection: 'row', gap: 8 },
   intro: { flex: 1, justifyContent: 'center' },
+  logo: { alignItems: 'center', justifyContent: 'center' },
+  // zIndex: 첫 인사 자리에서 뛰어올 때 아래 카드에 가리지 않게
+  say: { flexDirection: 'row', alignItems: 'flex-end', gap: 14, zIndex: 1 },
+  bubble: { flex: 1, borderRadius: 16, paddingHorizontal: 16, paddingVertical: 14, gap: 4 },
+  beak: { position: 'absolute', left: -4, bottom: 16, width: 10, height: 10, borderRadius: 2, transform: [{ rotate: '45deg' }] },
   hello: { fontSize: 30, fontWeight: '700', textAlign: 'center', textAlignVertical: 'center', includeFontPadding: false },
   blank: { fontSize: 17, fontWeight: '700', lineHeight: 24 },
   answer: { minHeight: 48, borderWidth: 1, borderRadius: 12, paddingHorizontal: 16, paddingVertical: 12, flexDirection: 'row', alignItems: 'center', gap: 12 },
