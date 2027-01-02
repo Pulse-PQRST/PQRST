@@ -1,5 +1,5 @@
 // 첫 화면 로고 — 따옴표는 그대로 있고 앞의 이름만 언어마다 위로 넘어간다
-//   Pullin에서 3초, 나머지는 1.1초 멈춘다. '동작 줄이기'를 켜면 Pullin’에 멈춰 있다
+//   Pullin에서 2.2초, 나머지는 1.1초 멈춘다. '동작 줄이기'를 켜면 Pullin’에 멈춰 있다
 import { useEffect, useState } from 'react';
 import { StyleSheet, Text, useWindowDimensions, View } from 'react-native';
 import Animated, { Easing, type SharedValue, useAnimatedStyle, useReducedMotion, useSharedValue, withTiming } from 'react-native-reanimated';
@@ -8,7 +8,7 @@ import { useColors } from './ui';
 import { LINE, Wordmark } from './Wordmark';
 
 const WORDS = [
-  { text: 'Pullin', hold: 3000 },
+  { text: 'Pullin', hold: 2200 },
   { text: 'プルイン', hold: 1100 },
   { text: '普林', hold: 1100 },
   { text: 'Пуллин', hold: 1100 },

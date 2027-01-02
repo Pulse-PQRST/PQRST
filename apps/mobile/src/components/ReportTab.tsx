@@ -59,6 +59,24 @@ const watch = (f: () => void) => {
   };
 };
 
+/** 손잡이의 가운데가 이보다 위로 못 간다. 0이면 기본 한계만 있다 */
+let highest = 0;
+/** 이 화면에 있는 동안 손잡이를 center보다 위로 못 올리게 한다 (온보딩 안내의 그림 자리) */
+export function useReportLimit(center: number) {
+  useEffect(() => {
+    highest = center;
+    watchers.forEach((f) => f());
+    return () => {
+      highest = 0;
+      watchers.forEach((f) => f());
+    };
+  }, [center]);
+}
+
+/** 손잡이를 누른 횟수. 온보딩의 마스코트들이 누를 때마다 쳐다본다 */
+let touches = 0;
+export const useReportTouches = () => useSyncExternalStore(watch, () => touches);
+
 /** 올라온 키보드의 높이. 없으면 0 */
 function useKeyboardHeight() {
   const [kb, setKb] = useState(() => (Keyboard.isVisible() ? (Keyboard.metrics()?.height ?? 0) : 0));
@@ -76,12 +94,13 @@ function useKeyboardHeight() {
 /** 손잡이의 위쪽 끝과 가운데. 키보드가 올라오면 그 위로 비켰다가, 내려가면 제자리로 돌아온다 */
 export function useReportPlace() {
   const at = useSyncExternalStore(watch, () => place);
+  const limit = useSyncExternalStore(watch, () => highest);
   const { height } = useWindowDimensions();
   const insets = useSafeAreaInsets();
   const kb = useKeyboardHeight();
   // Android의 키보드 높이에는 아래 내비게이션 막대가 빠져 있다
   const floor = kb ? height - kb - insets.bottom - 12 : height - insets.bottom - 60;
-  const top = Math.min(floor - HEIGHT, Math.max(insets.top + 60, at * height));
+  const top = Math.min(floor - HEIGHT, Math.max(insets.top + 60, limit - HEIGHT / 2, at * height));
   return { top, center: top + HEIGHT / 2, width: WIDTH };
 }
 
@@ -115,11 +134,13 @@ export function ReportTab() {
               onResponderGrant={(e) => {
                 drag.current = { y: e.nativeEvent.pageY, top, moved: false };
                 setPressed(true);
+                touches += 1;
+                watchers.forEach((f) => f());
               }}
               onResponderMove={(e) => {
                 const dy = e.nativeEvent.pageY - drag.current.y;
                 if (Math.abs(dy) > SLOP) drag.current.moved = true;
-                if (drag.current.moved) move((drag.current.top + dy) / height);
+                if (drag.current.moved) move(Math.max(highest - HEIGHT / 2, drag.current.top + dy) / height);
               }}
               onResponderRelease={() => {
                 setPressed(false);
