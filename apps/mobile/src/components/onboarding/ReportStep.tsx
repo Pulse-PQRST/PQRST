@@ -6,7 +6,7 @@ import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 import { BugHunt, HAZARD, TAPE } from '@/components/onboarding/BugHunt';
 import { Rise } from '@/components/Pop';
-import { useReportPlace } from '@/components/ReportTab';
+import { useReportLimit, useReportPlace } from '@/components/ReportTab';
 import { Icon, T, useColors } from '@/components/ui';
 import { t } from '@/i18n';
 import { HUNT_W } from '@/lib/mascot-bugs';
@@ -18,9 +18,16 @@ export function ReportStep() {
   const c = useColors();
   const { center, width } = useReportPlace();
   const [textHeight, setTextHeight] = useState(0);
+  const [signHeight, setSignHeight] = useState(32);
+  const insets = useSafeAreaInsets();
+  const scale = 0.9 * Math.min(useWindowDimensions().width / HUNT_W, 1.15);
+  const floor = insets.top + BACK_BOTTOM + PHONE_TOP * scale;
+  // 손잡이를 올리면 글도 따라 올라온다. 글이 표지판 밑에 닿는 데까지만 올라가게 한다
+  const highest = floor + TAPE + HANG + signHeight + GAP + textHeight / 2;
+  useReportLimit(highest);
   return (
     <>
-      {textHeight > 0 && <Site textTop={center - textHeight / 2} />}
+      {textHeight > 0 && center > highest - 1 && <Site floor={floor} scale={scale} onSign={setSignHeight} />}
       <View pointerEvents="none" style={[styles.row, { top: center - ROOM / 2, right: width + 6 }]}>
         <View style={styles.text} onLayout={(e) => setTextHeight(e.nativeEvent.layout.height)}>
           <Rise delay={120} duration={420} y={16}>
@@ -45,16 +52,13 @@ export function ReportStep() {
 const PHONE_TOP = 62;
 const BACK_BOTTOM = 44;
 const HANG = 12;
+/** 표지판과 글 사이 */
+const GAP = 12;
 
-/** 벌레 잡는 그림과 그 아래에 매단 표지판. 글과 겹칠 만큼 좁으면 (손잡이를 위로 옮겼거나 글씨가 크면) 그리지 않는다 */
-function Site({ textTop }: { textTop: number }) {
+/** 벌레 잡는 그림과 그 아래에 매단 표지판. 글을 더 내릴 수 없을 만큼 좁으면 (작은 화면에 큰 글씨) 그리지 않는다 */
+function Site({ floor, scale, onSign }: { floor: number; scale: number; onSign: (height: number) => void }) {
   const c = useColors();
   const dark = useColorScheme() === 'dark';
-  const insets = useSafeAreaInsets();
-  const scale = 0.9 * Math.min(useWindowDimensions().width / HUNT_W, 1.15);
-  const [signHeight, setSignHeight] = useState(32);
-  const floor = insets.top + BACK_BOTTOM + PHONE_TOP * scale;
-  if (floor + TAPE + HANG + signHeight + 12 > textTop) return null;
   return (
     <View pointerEvents="none" style={[styles.site, { top: floor }]}>
       <BugHunt scale={scale} />
@@ -62,7 +66,7 @@ function Site({ textTop }: { textTop: number }) {
         <View style={[styles.strap, { left: 16 }]} />
         <View style={[styles.strap, { right: 16 }]} />
         <View
-          onLayout={(e) => setSignHeight(e.nativeEvent.layout.height)}
+          onLayout={(e) => onSign(e.nativeEvent.layout.height)}
           style={[styles.sign, { backgroundColor: dark ? '#111111' : c.bg }]}
         >
           <T v="item" style={{ fontSize: 14, color: dark ? HAZARD : c.text }}>
