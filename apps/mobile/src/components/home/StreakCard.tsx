@@ -21,29 +21,34 @@ import { successHaptic, tapHaptic } from '@/lib/haptics';
 import { currentStreak, studiedOn } from '@/lib/streak';
 import { takeCelebrated, type StreakReward } from '@/lib/use-streak-reward';
 
+import type { HomeShow } from './HomeShow';
+
 const SIZE = 36;
 const LINE = 42;
 /** 숫자가 앉는 때. 진동, '오늘 달성!', 형광펜이 여기에 맞춘다 */
 const LAND_MS = 400;
 
-/** reward: 홈이 로고의 마스코트와 같이 쓴다. sleeper: 카드 위에서 자는 마스코트 */
+/** reward: 홈이 로고의 마스코트와 같이 쓴다. sleeper: 카드 위에서 자는 마스코트. show: 채운 뒤에 마스코트가 숫자와 체크를 건드린다 */
 export function StreakCard({
   reward,
   streakDays,
   lastStudyDate,
   sleeper,
+  show,
 }: {
   reward: StreakReward;
   streakDays: number;
   lastStudyDate: string | null;
   sleeper: ReactNode;
+  show: HomeShow;
 }) {
   const today = localDate();
   const streak = currentStreak(streakDays, lastStudyDate, today);
   const { loading, due, play } = reward;
   const met = !due && studiedOn(lastStudyDate, today);
+  const { card } = show.spots;
   return (
-    <View>
+    <View ref={card} collapsable={false}>
       {sleeper}
       <Body
         // 보상이 아닌데 바뀌면(날이 바뀜) 움직이지 않고 새로 그린다
@@ -53,13 +58,14 @@ export function StreakCard({
         met={met}
         play={play}
         hidden={loading}
+        show={show}
       />
     </View>
   );
 }
 
 /** met: 처음부터 채운 모습 / play: from → streak으로 넘어가며 채운다 */
-function Body({ from, streak, met, play, hidden }: { from: number; streak: number; met: boolean; play: boolean; hidden: boolean }) {
+function Body({ from, streak, met, play, hidden, show }: { from: number; streak: number; met: boolean; play: boolean; hidden: boolean; show: HomeShow }) {
   const c = useColors();
   const { fontScale } = useWindowDimensions();
   const still = useReducedMotion();
@@ -100,6 +106,14 @@ function Body({ from, streak, met, play, hidden }: { from: number; streak: numbe
     return () => clearTimeout(timer);
   }, [play, still, pos, squash, ink, pen]);
 
+  const { frame, playing } = show;
+  const { number, check } = show.spots;
+  const bounce = useAnimatedStyle(() => ({ transform: [{ translateY: frame.value.number }] }));
+  const stamp = useAnimatedStyle(() => {
+    const k = frame.value.check;
+    return { transform: [{ translateY: k.y }, { scaleX: 1 + k.squash * 0.7 }, { scaleY: 1 - k.squash }] };
+  });
+  const beside = useAnimatedStyle(() => ({ transform: [{ translateY: frame.value.check.y }] }));
   const mark = useAnimatedStyle(() => ({ transform: [{ scaleX: pen.value }] }));
   const done = met || landed;
   const now = done ? streak : from;
@@ -117,7 +131,9 @@ function Body({ from, streak, met, play, hidden }: { from: number; streak: numbe
           <Animated.View
             style={[styles.pen, { top: LINE * 0.56 * scale, bottom: 3 * scale, backgroundColor: c.streakPen }, mark]}
           />
-          <RollNumber from={from} to={streak} size={SIZE * scale} line={LINE * scale} pos={pos} squash={squash} ink={ink} colors={[c.sub, c.text]} />
+          <Animated.View ref={number} collapsable={false} style={bounce}>
+            <RollNumber from={from} to={streak} size={SIZE * scale} line={LINE * scale} pos={pos} squash={squash} ink={ink} colors={[c.sub, c.text]} />
+          </Animated.View>
           <Text allowFontScaling={false} style={word}>
             {t.home.streakUnit}
           </Text>
@@ -127,23 +143,49 @@ function Body({ from, streak, met, play, hidden }: { from: number; streak: numbe
         </Text>
       </View>
       <View style={[styles.sub, hidden && styles.hidden]} accessibilityElementsHidden importantForAccessibility="no-hide-descendants">
-        {done &&
-          (landed ? (
-            <Pop>
-              <Icon name="check" size={16} />
-            </Pop>
-          ) : (
-            <Icon name="check" size={16} />
-          ))}
-        <T v="sub" style={[styles.subText, done && { color: c.text, fontWeight: '700' }]}>
-          {done ? t.home.metToday : sub}
-        </T>
+        {done && (
+          <View ref={check} collapsable={false}>
+            <Animated.View style={stamp}>
+              {landed ? (
+                <Pop>
+                  <Icon name="check" size={16} />
+                </Pop>
+              ) : (
+                <Icon name="check" size={16} />
+              )}
+            </Animated.View>
+            {playing === 'stamp' && <Spark frame={frame} color={c.text} />}
+          </View>
+        )}
+        <Animated.View style={[styles.subText, beside]}>
+          <T v="sub" style={done && { color: c.text, fontWeight: '700' }}>
+            {done ? t.home.metToday : sub}
+          </T>
+        </Animated.View>
       </View>
     </Card>
   );
 }
 
+/** 체크를 밟을 때 퍼지는 선. [x, y, 각도], 체크 한가운데 기준 */
+const RAYS = [[-17, -5, 20], [-14, 10, -45], [0, 15, 90], [14, 10, 45], [17, -5, -20]];
+function Spark({ frame, color }: { frame: HomeShow['frame']; color: string }) {
+  const burst = useAnimatedStyle(() => {
+    const u = frame.value.check.spark;
+    return { opacity: u > 0 ? 1 - u : 0, transform: [{ scale: 0.7 + 0.6 * u }] };
+  });
+  return (
+    <Animated.View pointerEvents="none" style={[styles.spark, burst]}>
+      {RAYS.map(([x, y, turn]) => (
+        <View key={turn} style={[styles.ray, { backgroundColor: color, transform: [{ translateX: x }, { translateY: y }, { rotate: `${turn}deg` }] }]} />
+      ))}
+    </Animated.View>
+  );
+}
+
 const styles = StyleSheet.create({
+  spark: { position: 'absolute', left: 8, top: 8, width: 0, height: 0 },
+  ray: { position: 'absolute', left: -3, top: -1, width: 6, height: 2, borderRadius: 1 },
   card: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', padding: 20, gap: 8 },
   stacked: { flexDirection: 'column', alignItems: 'flex-start' },
   hidden: { opacity: 0 },
