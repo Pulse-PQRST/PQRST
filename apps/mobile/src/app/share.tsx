@@ -8,7 +8,8 @@ import { router, useIsFocused } from 'expo-router';
 import { useEffect, useRef, useState } from 'react';
 import { ActivityIndicator, AppState, Pressable, StyleSheet, View } from 'react-native';
 
-import { Button, Center, ErrorText, Icon, Input, Logo, Page, T, TopBar, useColors } from '@/components/ui';
+import { Gulp } from '@/components/mascot/Gulp';
+import { Button, Center, ErrorText, Input, Logo, Page, T, TopBar, useColors } from '@/components/ui';
 import { deleteImage, returnToSourceApp, type SharePayload, takePendingShare } from '@/lib/android-share';
 import { appAuth } from '@/lib/app-auth';
 import { captureErrorMessage, type CaptureResult, resendUseless, sendCaptureImage, sendCaptureText } from '@/lib/capture-client';
@@ -153,7 +154,7 @@ export default function ShareScreen() {
             <ActivityIndicator />
           ) : (
             <>
-              <Icon name="check" size={40} color={c.success} />
+              <Gulp color={c.text} eyeColor={c.bg} slipColor={c.highlight} />
               <T v="heading">{t.common.sent}</T>
               <T v="sub" style={{ textAlign: 'center' }}>{t.share.sentSub}</T>
             </>

@@ -6,7 +6,8 @@
 #
 # 하는 일: 익명 가입 → 학습 언어 es → 앱 안 텍스트 → capture token 발급 → 공유 텍스트
 #          → 잘못된 토큰 401 → 내 captures 목록 → 분석 끝날 때까지 대기 → /analyze 다시 시도
-#          → /confirm 직접 입력 → 앱 저장 목록·상세 select → today_quiz. 필요: curl, jq, perl
+#          → /confirm 직접 입력 → 앱 저장 목록·상세 select → today_quiz → 계정 삭제. 필요: curl, jq, perl
+#   만든 계정은 끝에 지운다. 중간에 실패해도 지운다.
 #   ANTHROPIC_API_KEY가 함수에 없으면 분석은 failed(llm_missing_api_key)로 끝나는 게 정상.
 #   SMOKE_EXPECT_LLM=1이면 분석 성공(done·duplicate)을 요구한다.
 set -euo pipefail
@@ -25,6 +26,16 @@ expect() { # expect <기대 HTTP 코드> <실제 코드> <본문>
   if [[ "$1" != "$2" ]]; then echo "FAIL: expected $1, got $2: $3"; exit 1; fi
   echo "ok ($2) $3"
 }
+
+JWT=""
+cleanup() { # 중간에 실패했을 때의 뒷정리. 정상으로 끝나면 마지막 단계가 지우고 JWT를 비운다
+  [[ -n "$JWT" && "$JWT" != null ]] || return 0
+  local code
+  code=$(curl -sS -o /dev/null -w '%{http_code}' -X POST "$API/functions/v1/delete-account" \
+    -H "apikey: $KEY" -H "authorization: Bearer $JWT" -H 'content-type: application/json' -d '{}') || true
+  if [[ "$code" == 200 ]]; then echo "뒷정리: 스모크 계정 삭제"; else echo "뒷정리 실패 ($code): 계정 $UID_ 가 남음"; fi
+}
+trap cleanup EXIT
 
 step "익명 가입"
 # 매번 새 익명 사용자(검사가 빈 계정을 가정함). user_metadata.smoke=true로 표시해 관리자 웹·SQL에서 구분할 수 있게
@@ -162,7 +173,7 @@ expect 200 "$code" "$(jq -c '.items[0] | {expression, outcome}' /tmp/smoke.out)"
 step "앱이 쓰는 저장 목록·표현 상세 select 그대로 (apps/mobile/src/lib/library.ts) — 400이면 실패"
 # select 문자열은 library.ts에서 직접 읽는다 → 앱 select를 바꿔도 스모크가 같이 따라감
 LIB="$(dirname "$0")/../../apps/mobile/src/lib/library.ts"
-cols() { perl -0ne 'if (/export const '"$1"' =\s*((?:\x27[^\x27]*\x27\s*\+?\s*)+);/) { $x=$1; $x=~s/\x27\s*\+\s*\x27//g; $x=~s/\x27//g; print $x }' "$LIB"; }
+cols() { perl -0ne 'if (/export const '"$1"' =\s*((?:\x27[^\x27]*\x27\s*\+?\s*)+);/) { $x=$1; $x=~s/\x27\s*\+\s*\x27//g; $x=~s/\x27//g; print $x }' "${2:-$LIB}"; }
 LIST_COLS=$(cols LIST_COLUMNS); DETAIL_COLS=$(cols DETAIL_COLUMNS)
 [[ -n "$LIST_COLS" && -n "$DETAIL_COLS" ]] || { echo "FAIL: library.ts에서 LIST_COLUMNS·DETAIL_COLUMNS를 못 읽음"; exit 1; }
 code=$(curl -sS -o /tmp/smoke.out -w '%{http_code}' -G "$API/rest/v1/expressions" \
@@ -178,6 +189,17 @@ code=$(curl -sS -o /tmp/smoke.out -w '%{http_code}' -G "$API/rest/v1/expressions
   -H "apikey: $KEY" -H "authorization: Bearer $JWT" \
   --data-urlencode "select=$DETAIL_COLS" --data-urlencode "id=eq.$EXPR_ID")
 expect 200 "$code" "$(jq -c '.[0] | {text, senses: (.senses | length)}' /tmp/smoke.out)"
+
+step "카드 연습이 쓰는 select 그대로 (apps/mobile/src/lib/practice-cards.ts) — 400이면 실패"
+PRACTICE="$(dirname "$0")/../../apps/mobile/src/lib/practice-cards.ts"
+for name in POOL_COLUMNS CARD_COLUMNS; do
+  COLS=$(cols "$name" "$PRACTICE")
+  [[ -n "$COLS" ]] || { echo "FAIL: practice-cards.ts에서 $name를 못 읽음"; exit 1; }
+  code=$(curl -sS -o /tmp/smoke.out -w '%{http_code}' -G "$API/rest/v1/senses" \
+    -H "apikey: $KEY" -H "authorization: Bearer $JWT" \
+    --data-urlencode "select=$COLS" --data-urlencode 'deleted_at=is.null')
+  expect 200 "$code" "$name $(jq length /tmp/smoke.out)개"
+done
 
 step "9-4 뜻 추가 + 예문 (add_sense RPC 하나로, v3) · 7-2 지난 문맥 (contexts → senses!inner로 거름)"
 code=$(curl -sS -o /tmp/smoke.out -w '%{http_code}' -X POST "$API/rest/v1/rpc/add_sense" \
@@ -230,5 +252,13 @@ if [[ "$(jq -r .goal_met <<<"$DONE")" == true ]]; then
 else
   [[ "$(jq -r .streak_days <<<"$DONE")" == 0 ]] || { echo "FAIL: goal not met but streak $DONE"; exit 1; }
 fi
+
+step "계정 삭제 (뒷정리)"
+code=$(curl -sS -o /tmp/smoke.out -w '%{http_code}' -X POST "$API/functions/v1/delete-account" \
+  -H "apikey: $KEY" -H "authorization: Bearer $JWT" -H 'content-type: application/json' -d '{}')
+expect 200 "$code" "$(cat /tmp/smoke.out)"
+code=$(curl -sS -o /tmp/smoke.out -w '%{http_code}' "$API/auth/v1/user" -H "apikey: $KEY" -H "authorization: Bearer $JWT")
+expect 403 "$code" "지운 계정 조회 $(jq -r .error_code /tmp/smoke.out)"
+JWT=""
 
 echo; echo "PASS"

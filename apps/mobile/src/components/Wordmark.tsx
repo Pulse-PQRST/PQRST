@@ -1,6 +1,6 @@
 // 로고 글자 — Pullin 뒤에 앱 아이콘과 같은 모양의 따옴표 하나
 //   iOS 공유 확장(targets/share)도 쓴다. 그래서 react-native 말고는 아무것도 가져오지 않는다
-import type { ReactNode } from 'react';
+import type { ComponentRef, ReactNode, Ref } from 'react';
 import { type ColorValue, Image, Platform, StyleSheet, Text, View } from 'react-native';
 
 export const NAME = 'Pullin’';
@@ -15,8 +15,23 @@ export const LINE = 1.2;
 /** 줄 맨 위에서 대문자 P의 윗선까지 (글자 크기 대비) */
 const CAP_TOP = Platform.OS === 'ios' ? 0.25 : 0.23;
 
-/** children을 주면 이름 대신 그것을 그린다 (첫 화면에서 언어마다 바뀌는 글자) */
-export function Wordmark({ size, color, children }: { size: number; color: ColorValue; children?: ReactNode }) {
+/**
+ * children을 주면 이름 대신 그것을 그린다 (첫 화면에서 언어마다 바뀌는 글자)
+ * markColor, markRef: 따옴표만 따로 (홈에서 마스코트가 뛰어올라 따옴표가 된다)
+ */
+export function Wordmark({
+  size,
+  color,
+  children,
+  markColor = color,
+  markRef,
+}: {
+  size: number;
+  color: ColorValue;
+  children?: ReactNode;
+  markColor?: ColorValue;
+  markRef?: Ref<ComponentRef<typeof Image>>;
+}) {
   return (
     <View style={styles.row} accessible accessibilityRole="text" accessibilityLabel={NAME}>
       {children ?? (
@@ -25,6 +40,7 @@ export function Wordmark({ size, color, children }: { size: number; color: Color
         </Text>
       )}
       <Image
+        ref={markRef}
         source={{ uri: MARK }}
         fadeDuration={0}
         style={{
@@ -32,7 +48,7 @@ export function Wordmark({ size, color, children }: { size: number; color: Color
           height: size * 0.4,
           marginTop: size * CAP_TOP,
           marginLeft: size * 0.06,
-          tintColor: color,
+          tintColor: markColor,
         }}
       />
     </View>

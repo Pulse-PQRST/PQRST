@@ -66,6 +66,14 @@ export const newSet = (sessionId: string, items: QuizItem[], reps: Record<string
   reps,
 });
 
+/**
+ * 화면에 보일 진행 'at / total'. '다시'는 카드를 맨 뒤로 옮긴 것으로 보여 준다: 전체 수는 처음 장수 그대로이고, at은 늘지 않는다
+ */
+export function progress(set: QuizSet): { at: number; total: number } {
+  const total = new Set(set.queue.map((s) => s.item.quiz_item_id)).size;
+  return { at: set.index + 1 - (set.queue.length - total), total };
+}
+
 export const isLast = (set: QuizSet) => set.index + 1 >= set.queue.length;
 
 /** 지금 문제를 넘긴 다음의 세트. 마지막 문제였으면 null. outcome이 없으면 건너뛴 것 */
@@ -84,3 +92,12 @@ export function advance(set: QuizSet, outcome?: Outcome): QuizSet | null {
 /** 문제(quiz_item_id)마다 첫 결과만. 다시 붙은 카드는 첫 결과가 '다시'라 틀린 문제에 남는다 */
 export const firstAttempts = (outcomes: Outcome[]): Outcome[] =>
   outcomes.filter((o, i) => outcomes.findIndex((x) => x.item.quiz_item_id === o.item.quiz_item_id) === i);
+
+/** '다시'를 누른 카드와 누른 횟수. 많이 누른 것부터, 같으면 나온 순서 */
+export function missedCards(outcomes: Outcome[]): { item: QuizItem; times: number }[] {
+  const missed = new Map<string, { item: QuizItem; times: number }>();
+  for (const { item, rating } of outcomes) {
+    if (rating === 1) missed.set(item.quiz_item_id, { item, times: (missed.get(item.quiz_item_id)?.times ?? 0) + 1 });
+  }
+  return [...missed.values()].sort((a, b) => b.times - a.times);
+}

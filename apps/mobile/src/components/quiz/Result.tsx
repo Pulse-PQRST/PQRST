@@ -15,6 +15,7 @@ import { answerWithReading } from '@/lib/text-match';
 import { useReconnected } from '@/lib/use-connection';
 
 import { type Outcome, type Mode, correctedAnswer, isCompose, isUngraded, modelAnswer } from './model';
+import { FinishShow } from './FinishShow';
 import { firstAttempts } from './queue';
 import { StreakRoll } from './StreakRoll';
 
@@ -121,6 +122,8 @@ export function Result({
       <View style={{ gap: 16 }}>
         {firstGoal && summary ? (
           <StreakRoll streak={summary.streak_days} />
+        ) : mode === 'extra' && !unsaved ? (
+          <FinishShow words={seen.map((o) => o.item.expression)} />
         ) : (
           <View style={[styles.celebrate, { backgroundColor: c.fill }]}>
             <Icon name="check" size={56} color={c.success} />

@@ -49,3 +49,4 @@ export function useStreakReward(userId: string, lastStudyDate: string | null) {
   }, [due, play, onHome]);
   return { loading, due, play };
 }
+export type StreakReward = ReturnType<typeof useStreakReward>;

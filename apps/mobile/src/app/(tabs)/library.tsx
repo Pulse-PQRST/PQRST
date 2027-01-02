@@ -1,9 +1,10 @@
 // F9 9-1 저장 목록 · 9-2 정렬 드롭다운
-//   언어 칩(학습 언어들) → 검색(표현·뜻·문맥, 표현 일치가 맨 위) → 태그 칩(이 언어의 표현에 붙은 것만, 하나씩) → 'N개' + 정렬 → 표현 목록(다음 복습 '내일·3일 후')
-import { type Href, useFocusEffect } from 'expo-router';
+//   언어 칩(학습 언어들) → 검색(표현·뜻·문맥, 표현 일치가 맨 위) → 태그 칩(이 언어의 표현에 붙은 것만, 하나씩) → 카드 연습 → 'N개' + 정렬 → 표현 목록(다음 복습 '내일·3일 후')
+import { type Href, useFocusEffect, useIsFocused } from 'expo-router';
 import { type ComponentRef, useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { AppState, FlatList, Keyboard, Modal, Pressable, RefreshControl, ScrollView, StyleSheet, useWindowDimensions, View } from 'react-native';
 
+import { LookingMascot } from '@/components/mascot/Mascot';
 import { Button, Chip, EmptyState, ErrorText, Icon, Input, ListItem, LoadingBlock, T, TopBar, useColors, useTabToastInset } from '@/components/ui';
 import { fetchLibrary, type LibraryExpression, meaningsLine, searchLibrary, type SortKey, SORTS, sortLibrary } from '@/lib/library';
 import { applyChange, useLibraryChanges } from '@/lib/library-changes';
@@ -22,6 +23,7 @@ import { a11yState } from '@/lib/a11y';
 export default function Library() {
   const c = useColors();
   const { fontScale } = useWindowDimensions();
+  const focused = useIsFocused();
   useTabToastInset();
   const { profile, languages } = useProfile();
   useFreshProfile();
@@ -211,6 +213,13 @@ export default function Library() {
               </ScrollView>
             )}
 
+            {!!list?.length && lang && !query.trim() && (
+              <Button
+                title={picked ? t.practice.startTag(tagLabel(picked)) : t.practice.start}
+                onPress={() => open({ pathname: '/practice', params: activeTag ? { lang, tag: activeTag } : { lang } })}
+              />
+            )}
+
             <View style={styles.bar}>
               <T v="meta" maxFontSizeMultiplier={1.5} style={{ fontSize: 13, flex: 1 }}>
                 {list ? t.common.count(shown.length) : ''}
@@ -246,7 +255,7 @@ export default function Library() {
           ) : query.trim() ? (
             <EmptyState symbol="magnifyingglass" title={t.library.noMatch} />
           ) : (
-            <EmptyState symbol="books.vertical" title={t.library.emptyTitle} caption={t.library.emptyCaption} />
+            <EmptyState symbol="books.vertical" art={<LookingMascot on={focused} />} title={t.library.emptyTitle} caption={t.library.emptyCaption} />
           )
         }
         renderItem={({ item: e, index }) => (
