@@ -269,6 +269,13 @@
       "import_map": "./functions/delete-account/deno.json",
       "entrypoint": "./functions/delete-account/index.ts"
     },
+    // pg_cron이 비밀 값으로 부른다 (임시 웹앱의 알림)
+    "push-send": {
+      "enabled": true,
+      "verify_jwt": false,
+      "import_map": "./functions/push-send/deno.json",
+      "entrypoint": "./functions/push-send/index.ts"
+    },
     // 로그인 전 OAuth 메타데이터 요청도 받아야 해서 false (토큰은 함수 코드가 확인)
     "mcp": {
       "enabled": true,

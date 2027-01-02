@@ -1,11 +1,10 @@
 // 로그아웃 · 계정 삭제, 그리고 기기에 남은 이 계정의 것 치우기
 import AsyncStorage from '@react-native-async-storage/async-storage';
-import { Platform } from 'react-native';
 
 import { clearImages } from './android-share';
 import { saveDeckFailure } from './deck-notice';
 import { forgetLevelNotice } from './level-notice';
-import { clearNotifications } from './notifications';
+import { clearNotifications, forgetDevice } from './notifications';
 import { clearPhotoCache } from './photo-cache';
 import { forgetKnown } from './practice-cards';
 import { LEGACY_KEY } from './prefs';
@@ -28,7 +27,7 @@ export async function forgetAccount(): Promise<void> {
   await forgetLevelNotice().catch(() => {});
   await forgetKnown().catch(() => {});
   await AsyncStorage.removeItem(LEGACY_KEY).catch(() => {});
-  if (Platform.OS !== 'web') await clearNotifications().catch(() => {});
+  await clearNotifications().catch(() => {});
 }
 
 const REVOKE_WAIT_MS = 3000;
@@ -48,7 +47,10 @@ async function revokeShareToken(): Promise<void> {
 
 /** 이 기기에서만 로그아웃한다. 세션을 기기에서 먼저 지우므로 인터넷이 없어도 된다 → 루트가 첫 화면으로 바꾼다 */
 export async function logout(): Promise<void> {
-  await revokeShareToken();
+  await Promise.all([
+    revokeShareToken(),
+    Promise.race([forgetDevice().catch((e) => console.warn('push device', String(e))), new Promise((r) => setTimeout(r, REVOKE_WAIT_MS))]),
+  ]);
   const { error } = await supabase.auth.signOut({ scope: 'local' });
   if (error) console.warn('logout', error.message);
 }

@@ -5,7 +5,6 @@
 //   계정: 익명 계정에 이메일을 연결하면 같은 기록이 이메일 계정으로 백업된다. 시트에 로그아웃(이메일 계정만), 맨 아래에 계정 삭제(확인 창 한 번)
 //   연결된 앱: Claude에서 허용한 것. 하나도 없으면 줄이 안 보인다
 import Constants from 'expo-constants';
-import * as Notifications from 'expo-notifications';
 import * as WebBrowser from 'expo-web-browser';
 import { useFocusEffect } from 'expo-router';
 import { type ReactNode, useCallback, useEffect, useRef, useState } from 'react';
@@ -29,7 +28,7 @@ import { useHapticsSetting } from '@/lib/haptics';
 import { logSettingChanged } from '@/lib/events';
 import { languageOf, learningLangs, levelLabel } from '@/lib/languages';
 import { PRIVACY_URL } from '@/lib/legal';
-import { requestPermission } from '@/lib/notifications';
+import { NOTIFY_SUPPORTED, notifyPermission, requestPermission } from '@/lib/notifications';
 import { useSaveSetting } from '@/lib/prefs';
 import { learningRows, type NotificationSettings, type UserLanguage, useProfile } from '@/lib/profile';
 import { useSession } from '@/lib/session';
@@ -39,7 +38,11 @@ import { useFreshProfile } from '@/lib/use-fresh-profile';
 type SheetKind = 'account' | 'apps' | 'langs' | 'level' | 'quiet' | 'appLang' | 'feedback' | 'tags' | 'consent' | 'shortcut' | null;
 
 /** 기기 알림이 꺼져 있을 때 — 플랫폼마다 설정 앱 이름 */
-const OS_OFF = Platform.OS === 'android' ? t.settings.notifications.osOffAndroid : t.settings.notifications.osOffIos;
+const OS_OFF = Platform.select({
+  android: t.settings.notifications.osOffAndroid,
+  web: t.settings.notifications.osOffWeb,
+  default: t.settings.notifications.osOffIos,
+});
 
 /** '영어 중급' · 자동이면 '영어 자동(입문)' */
 function levelText(l: UserLanguage): string {
@@ -81,13 +84,12 @@ export default function Settings() {
   const ns = profile.notification_settings;
   const langs = learningLangs(languages, profile.target_lang);
 
-  // 기기(iOS) 알림 권한 — 설정 앱에서 바꾸고 돌아올 수 있어 앞으로 올 때마다 다시 봄. null = 아직 모름·웹
+  // 기기(iOS) 알림 권한 — 설정 앱에서 바꾸고 돌아올 수 있어 앞으로 올 때마다 다시 봄. null = 아직 모름
   const [osNotify, setOsNotify] = useState<boolean | null>(null);
   useEffect(() => {
-    if (Platform.OS === 'web') return;
     const check = () =>
-      Notifications.getPermissionsAsync()
-        .then((p) => setOsNotify(p.granted || p.status === 'undetermined'))
+      notifyPermission()
+        .then((p) => setOsNotify(p.granted || p.undetermined))
         .catch(() => {});
     check();
     const sub = AppState.addEventListener('change', (st) => st === 'active' && check());
@@ -117,9 +119,11 @@ export default function Settings() {
 
   const toggleNotifications = async (on: boolean) => {
     if (on) {
-      const perm = await Notifications.getPermissionsAsync();
-      const granted = perm.granted || (perm.canAskAgain && (await requestPermission()));
-      if (!granted) {
+      const perm = await notifyPermission();
+      const granted = perm.granted || (perm.canAsk && (await requestPermission()));
+      // 웹에서는 설정 앱을 열 수 없다. 켠 것으로 저장하고 아래에 이유를 보여 준다
+      if (Platform.OS === 'web') setOsNotify(granted);
+      else if (!granted) {
         const n = t.settings.notifications;
         if (!(await ask(n.permissionTitle, n.permissionBody, n.openSettings, { cancel: t.common.close }))) return false;
         // 켠 것으로 먼저 저장한다. 설정 앱에서 허용하고 돌아오면 바로 예약되고, 허용하지 않으면 '기기 알림 꺼짐'으로 보인다
@@ -206,8 +210,7 @@ export default function Settings() {
           <Row title={t.tags.manage} sub={t.tags.manageSub} onPress={() => setSheet('tags')} />
         </Group>
 
-        {/* 웹은 로컬 알림 없음 */}
-        {Platform.OS !== 'web' && (
+        {NOTIFY_SUPPORTED && (
         <Group title={t.settings.groups.notifications}>
           <Row
             title={t.settings.notifications.review}
@@ -215,7 +218,7 @@ export default function Settings() {
             right={<Toggle label={t.settings.notifications.review} value={ns.enabled} onChange={toggleNotifications} />}
             last={!ns.enabled}
           />
-          {osOff && (
+          {osOff && Platform.OS !== 'web' && (
             <View style={[styles.row, { borderBottomColor: c.divider }]}>
               <Button title={t.settings.notifications.openSettings} kind="secondary" style={{ flex: 1 }} onPress={() => Linking.openSettings()} />
             </View>

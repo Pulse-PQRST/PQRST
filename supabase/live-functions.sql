@@ -602,6 +602,30 @@ begin
   end if;
 end $function$;
 
+CREATE OR REPLACE FUNCTION public.claim_push(p_limit integer)
+ RETURNS TABLE(subscription_id bigint, endpoint text, p256dh text, auth text, title text, body text, kind text, copy text)
+ LANGUAGE plpgsql
+ SET search_path TO ''
+AS $function$
+begin
+  delete from public.push_queue q
+   where (q.sent_at is null and q.send_at < now() - interval '30 minutes') or q.sent_at < now() - interval '7 days';
+  return query
+  with due as (
+    select q.id from public.push_queue q
+     where q.sent_at is null and q.send_at <= now()
+     order by q.send_at, q.id
+     limit p_limit
+       for update skip locked
+  ), hit as (
+    update public.push_queue q set sent_at = now() from due where q.id = due.id
+    returning q.user_id, q.title, q.body, q.kind, q.copy
+  )
+  select s.id, s.endpoint, s.p256dh, s.auth, h.title, h.body, h.kind, h.copy
+    from hit h join public.push_subscriptions s on s.user_id = h.user_id;
+end;
+$function$;
+
 CREATE OR REPLACE FUNCTION public.complete_quiz_session(p_session_id uuid)
  RETURNS jsonb
  LANGUAGE plpgsql
@@ -724,6 +748,25 @@ begin
   insert into public.capture_tokens (user_id, token_hash, label)
   values (v_uid, encode(sha256(convert_to(v_token, 'UTF8')), 'hex'), left(p_label, 40));
   return v_token;
+end;
+$function$;
+
+CREATE OR REPLACE FUNCTION public.delete_push_subscription(p_endpoint text)
+ RETURNS void
+ LANGUAGE plpgsql
+ SECURITY DEFINER
+ SET search_path TO ''
+AS $function$
+declare
+  v_uid uuid := auth.uid();
+begin
+  if v_uid is null then
+    raise exception 'not authenticated' using errcode = '42501';
+  end if;
+  delete from public.push_subscriptions where user_id = v_uid and endpoint = p_endpoint;
+  if not exists (select 1 from public.push_subscriptions where user_id = v_uid) then
+    delete from public.push_queue where user_id = v_uid and sent_at is null;
+  end if;
 end;
 $function$;
 
@@ -1342,6 +1385,31 @@ AS $function$
    limit 100;
 $function$;
 
+CREATE OR REPLACE FUNCTION public.push_tick()
+ RETURNS void
+ LANGUAGE plpgsql
+ SET search_path TO ''
+AS $function$
+declare
+  v_url    text;
+  v_secret text;
+begin
+  if not exists (select 1 from public.push_queue where sent_at is null and send_at <= now()) then
+    return;
+  end if;
+  select decrypted_secret into v_url from vault.decrypted_secrets where name = 'push_send_url';
+  select decrypted_secret into v_secret from vault.decrypted_secrets where name = 'push_send_secret';
+  if v_url is null or v_secret is null then
+    return;
+  end if;
+  perform net.http_post(
+    url := v_url,
+    headers := jsonb_build_object('content-type', 'application/json', 'x-push-secret', v_secret),
+    body := '{}'::jsonb,
+    timeout_milliseconds := 30000);
+end;
+$function$;
+
 CREATE OR REPLACE FUNCTION public.quiz_cards(p_card_ids uuid[])
  RETURNS jsonb
  LANGUAGE sql
@@ -1506,6 +1574,29 @@ AS $function$
   update public.capture_tokens set revoked_at = now()
    where user_id = (select auth.uid()) and revoked_at is null
      and token_hash = encode(sha256(convert_to(p_token, 'UTF8')), 'hex')
+$function$;
+
+CREATE OR REPLACE FUNCTION public.save_push_subscription(p_endpoint text, p_p256dh text, p_auth text)
+ RETURNS void
+ LANGUAGE plpgsql
+ SECURITY DEFINER
+ SET search_path TO ''
+AS $function$
+declare
+  v_uid uuid := auth.uid();
+begin
+  if v_uid is null then
+    raise exception 'not authenticated' using errcode = '42501';
+  end if;
+  insert into public.push_subscriptions (user_id, endpoint, p256dh, auth)
+  values (v_uid, p_endpoint, p_p256dh, p_auth)
+  on conflict (endpoint) do update
+    set user_id = excluded.user_id, p256dh = excluded.p256dh, auth = excluded.auth, updated_at = now();
+  delete from public.push_subscriptions s
+   where s.user_id = v_uid
+     and s.id not in (select x.id from public.push_subscriptions x where x.user_id = v_uid
+                       order by (x.endpoint = p_endpoint) desc, x.updated_at desc, x.id desc limit 5);
+end;
 $function$;
 
 CREATE OR REPLACE FUNCTION public.save_tag(p_name text, p_id uuid DEFAULT NULL::uuid)
@@ -1767,6 +1858,38 @@ AS $function$
             join public.review_logs rl on rl.session_id = qs.id
            where qs.user_id = p_user and qs.local_date = p_date) l
    group by l.card_id
+$function$;
+
+CREATE OR REPLACE FUNCTION public.sync_push_plan(p_items jsonb)
+ RETURNS integer
+ LANGUAGE plpgsql
+ SECURITY DEFINER
+ SET search_path TO ''
+AS $function$
+declare
+  v_uid   uuid := auth.uid();
+  v_count integer;
+begin
+  if v_uid is null then
+    raise exception 'not authenticated' using errcode = '42501';
+  end if;
+  if jsonb_typeof(p_items) is distinct from 'array' then
+    raise exception 'invalid_plan' using errcode = '22023';
+  end if;
+  if jsonb_array_length(p_items) > 40 then
+    raise exception 'plan_too_long' using errcode = '22023';
+  end if;
+  -- 두 번 겹쳐 불러도 계획이 두 벌 남지 않게
+  perform pg_advisory_xact_lock(hashtext('public.push_queue'), hashtext(v_uid::text));
+  delete from public.push_queue where user_id = v_uid and sent_at is null;
+  insert into public.push_queue (user_id, send_at, title, body, kind, copy)
+  select v_uid, i.at, i.title, i.body, i.kind, i.copy
+    from jsonb_to_recordset(p_items) as i(at timestamptz, title text, body text, kind text, copy text)
+   where i.at between now() and now() + interval '9 days'
+     and exists (select 1 from public.push_subscriptions s where s.user_id = v_uid);
+  get diagnostics v_count = row_count;
+  return v_count;
+end;
 $function$;
 
 CREATE OR REPLACE FUNCTION public.sync_user_language_from_profile()
