@@ -214,11 +214,14 @@ export function TopBar({
   left,
   right,
   inModal = false,
+  line = true,
 }: {
   /** 글자가 아니면(로고) 가운데에 그대로 놓는다 */
   title?: ReactNode;
   /** presentation: 'modal' 화면. iOS에서는 카드가 상태바 아래에서 시작해 위 여백을 또 넣지 않는다 */
   inModal?: boolean;
+  /** 아래의 가는 선. 바로 밑의 그림이 걸치는 화면에서만 끈다 */
+  line?: boolean;
   onBack?: () => void;
   left?: BarAction;
   right?: BarAction | ReactNode;
@@ -235,7 +238,7 @@ export function TopBar({
   return (
     <View style={{ paddingTop: card ? CARD_TOP : insets.top, backgroundColor: c.bg }}>
       <OfflineBand card={card} />
-      <View style={[styles.topBar, { borderBottomColor: c.divider }]}>
+      <View style={[styles.topBar, { borderBottomColor: line ? c.divider : 'transparent' }]}>
         <View style={styles.topSide}>
           {onBack ? <IconButton name="back" label={t.common.back} onPress={onBack} /> : left ? <BarText action={left} /> : null}
         </View>
