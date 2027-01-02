@@ -10,6 +10,7 @@ import { clearPhotoCache } from './photo-cache';
 import { forgetKnown } from './practice-cards';
 import { LEGACY_KEY } from './prefs';
 import { dropEvents, readEvents, readToken, writeToken } from './share-store';
+import { disconnectShortcut, forgetShortcut } from './shortcut';
 import { supabase } from './supabase';
 
 /**
@@ -20,6 +21,7 @@ export async function forgetAccount(): Promise<void> {
   // 공유 확장이 전 계정으로 보내지 않게, 다음 계정에 옛 이벤트가 섞이지 않게
   writeToken(null);
   dropEvents(readEvents().length);
+  await forgetShortcut();
   clearImages();
   await clearPhotoCache();
   await saveDeckFailure([]).catch(() => {});
@@ -33,6 +35,8 @@ const REVOKE_WAIT_MS = 3000;
 
 /** 공유 토큰을 서버에서도 못 쓰게 한다. 로그인이 있어야 되므로 로그아웃 전에. 인터넷이 없으면 기기에서만 지운다 */
 async function revokeShareToken(): Promise<void> {
+  // 임시 웹앱의 단축어 키도. 둘이 같이 있는 기기는 없다
+  await Promise.race([disconnectShortcut().catch((e) => console.warn('shortcut key', String(e))), new Promise((r) => setTimeout(r, REVOKE_WAIT_MS))]);
   const stored = readToken();
   if (!stored) return;
   const revoke = supabase.rpc('revoke_capture_token', { p_token: stored.token }).then(({ error }) => {

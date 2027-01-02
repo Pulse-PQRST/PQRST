@@ -25,7 +25,7 @@ export default ({ config }: ConfigContext): ExpoConfig => ({
     bundleIdentifier: bundleId,
     // Xcode 서명 팀 (사람마다 다름) — .env.local의 APPLE_TEAM_ID. prebuild가 ios/를 새로 만들어도 남게 (expo-targets 확장도 같은 값)
     appleTeamId: process.env.APPLE_TEAM_ID?.trim() || undefined,
-    // 먹색 바탕에 흰색 따옴표 — scripts/render-icon.swift로 만듦, 바꾸면 Android·시작 화면도 같이 (옛 웹 아이콘은 legacy/web/public)
+    // 먹색 바탕에 흰색 따옴표 — scripts/render-icon.swift로 만듦, 바꾸면 Android·웹(public/)·시작 화면도 같이
     icon: './assets/images/icon.png',
     supportsTablet: false,
     // 신고가 필요한 암호화는 안 씀(HTTPS만) — TestFlight에 올릴 때마다 묻는 암호화 질문을 생략. 자체 암호화를 넣으면 다시 확인
@@ -74,7 +74,8 @@ export default ({ config }: ConfigContext): ExpoConfig => ({
       },
     ],
   ],
-  // 웹(Expo web)은 배포하지 않는다. 웹 대체 코드와 public/은 legacy/web에 있다
+  // 임시 웹앱 (docs/web-temp-plan.md): 한 페이지 앱(SPA)으로 내보내 Vercel에. 틀은 public/index.html, 홈 화면 아이콘은 public/manifest.json
+  web: { output: 'single', bundler: 'metro', name: 'Pullin', shortName: 'Pullin', lang: 'ko', favicon: './public/favicon.png' },
   experiments: { typedRoutes: true, reactCompiler: true },
   extra: { appVariant: variant, appGroup: `group.${bundleId}` },
 });

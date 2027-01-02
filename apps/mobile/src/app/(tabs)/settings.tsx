@@ -18,6 +18,7 @@ import { ConnectedAppsSheet } from '@/components/settings/ConnectedAppsSheet';
 import { ConsentSheet } from '@/components/settings/ConsentSheet';
 import { LanguagesSheet } from '@/components/settings/LanguagesSheet';
 import { LevelSheet } from '@/components/settings/LevelSheet';
+import { ShortcutSheet } from '@/components/settings/ShortcutSheet';
 import { QuizSizeSlider } from '@/components/StepSlider';
 import { TagManager } from '@/components/Tags';
 import { Button, Icon, ListItem, Radio, Sheet, T, Toggle, TopBar, useColors, useTabToastInset, useToast } from '@/components/ui';
@@ -35,7 +36,7 @@ import { useSession } from '@/lib/session';
 import { dots } from '@/lib/text-match';
 import { useFreshProfile } from '@/lib/use-fresh-profile';
 
-type SheetKind = 'account' | 'apps' | 'langs' | 'level' | 'quiet' | 'appLang' | 'feedback' | 'tags' | 'consent' | null;
+type SheetKind = 'account' | 'apps' | 'langs' | 'level' | 'quiet' | 'appLang' | 'feedback' | 'tags' | 'consent' | 'shortcut' | null;
 
 /** 기기 알림이 꺼져 있을 때 — 플랫폼마다 설정 앱 이름 */
 const OS_OFF = Platform.OS === 'android' ? t.settings.notifications.osOffAndroid : t.settings.notifications.osOffIos;
@@ -201,6 +202,7 @@ export default function Settings() {
             sub={dots(learningRows(languages, profile.target_lang).map(levelText))}
             onPress={() => setSheet('level')}
           />
+          {Platform.OS === 'web' && <Row title={t.settings.shortcut.title} sub={t.settings.shortcut.sub} onPress={() => setSheet('shortcut')} />}
           <Row title={t.tags.manage} sub={t.tags.manageSub} onPress={() => setSheet('tags')} />
         </Group>
 
@@ -243,11 +245,14 @@ export default function Settings() {
         )}
 
         <Group title={t.settings.groups.app}>
-          <Row
-            title={t.settings.haptics.title}
-            sub={t.settings.haptics.sub}
-            right={<Toggle label={t.settings.haptics.title} value={haptics.value} onChange={haptics.change} />}
-          />
+          {/* 웹은 진동이 없다 */}
+          {Platform.OS !== 'web' && (
+            <Row
+              title={t.settings.haptics.title}
+              sub={t.settings.haptics.sub}
+              right={<Toggle label={t.settings.haptics.title} value={haptics.value} onChange={haptics.change} />}
+            />
+          )}
           <Row title={t.settings.appLang.title} sub={t.settings.appLang.current} onPress={() => setSheet('appLang')} />
           <Row title={t.consent.title} sub={t.consent.viewSub} onPress={() => setSheet('consent')} />
           {PRIVACY_URL && <Row title={t.consent.policy} onPress={() => WebBrowser.openBrowserAsync(PRIVACY_URL!)} />}
@@ -268,6 +273,7 @@ export default function Settings() {
       />
       <TagManager visible={sheet === 'tags'} onClose={() => setSheet(null)} />
 
+      {Platform.OS === 'web' && <ShortcutSheet visible={sheet === 'shortcut'} onClose={() => setSheet(null)} userId={session.user.id} />}
       <ConsentSheet visible={sheet === 'consent'} onClose={() => setSheet(null)} error={error} report={report} />
       <FeedbackSheet visible={sheet === 'feedback'} onClose={() => setSheet(null)} />
 

@@ -29,7 +29,7 @@ Must 범위 코드는 모두 들어갔고, 시뮬레이터와 실기기(iPhone 1
 | 앱 (Expo SDK 58) | F0, F1, F2, F5~F9, 앱 안 추가, 태그(12/26). 12/29에 #177까지의 main을 iOS 시뮬레이터에서 돌려 봤다(온보딩·튜토리얼, 퀴즈, Safari 글 공유, 신고, 다크 모드). 실기기에서 진동·알림 도착·스크린샷 공유를 보는 일이 남았다 |
 | 앱 배포 | 아직 없음. EAS 프로젝트도 연결 전이다(`app.config.ts`에 `projectId` 없음) |
 | 관리자 웹 | 별도 개인 레포 `HYE0NU/PQRST_admin`. 가설 판정, 온보딩 퍼널, 주 단위 리텐션, 받은 의견 |
-| 사용자 웹 | 배포 안 함. 임시 버전은 보관 레포 `HYE0NU/PQRST_web_legacy`에만 |
+| 사용자 웹 | TestFlight 배포 전까지만 임시 배포(`web-temp-plan.md`). 12월의 옛 버전은 보관 레포 `HYE0NU/PQRST_web_legacy`에 |
 | Claude 연동 (F3) | JSON 가져오기 대신 MCP 서버로 구현, 배포함. 연결 테스트 남음(`mcp.md`) |
 | 안 함 (Should) | F4 즉석 질문, Android 분석 완료 푸시, 관리자 '다시 분석' |
 
@@ -129,7 +129,7 @@ Android
 | Must (배포) | iOS TestFlight, Android APK | 같은 Expo 코드, 같은 UI. Android도 공유 받기 있음 (§9) |
 | Should | F3 Claude 연동(MCP) | JSON 가져오기 대신 구현. 저장, 오늘 복습할 카드 조회 (`mcp.md`) |
 | Should | F4 즉석 질문, Android 분석 완료 푸시 | 안 함 |
-| 제외 | 오늘의 추천 탭, 홈 위젯, Voice to text, 새 콘텐츠 추천, 햄버거 메뉴, 6-5 플래시카드 평가 고치기, 사용자 웹(대체 코드는 `apps/mobile/legacy/web`) | |
+| 제외 | 오늘의 추천 탭, 홈 위젯, Voice to text, 새 콘텐츠 추천, 햄버거 메뉴, 6-5 플래시카드 평가 고치기, 사용자 웹(1/3에 임시로 되살림, `web-temp-plan.md`) | |
 
 F 번호는 Notion User Flow를 묶은 순서라 사용 순서와 다르다. Figma, 브랜치, 코드가 모두 이 번호를 써서 그대로 둔다. 사용 순서는 F0 → F1·F2·앱 안 추가 → F5 → F7 → F6 → F8 → F9다.
 
