@@ -1,7 +1,7 @@
 // 마스코트 — 로고의 따옴표에 눈을 붙인 것. 몸 눌림·기울기, 눈길·깜빡임, 꼬리 말기를 값으로 받아 그린다
 //   크기: 퀴즈 20, 홈과 결과 화면 18, 빈 화면과 공유 화면 28. 한 화면에 한 마리만 둔다
 //   장식이라 화면 읽기에서는 뺀다. '동작 줄이기'를 켜면 withTiming이 바로 끝 모습이 된다
-import { useEffect, useMemo } from 'react';
+import { type ReactNode, useEffect, useMemo } from 'react';
 import { type StyleProp, View, type ViewStyle } from 'react-native';
 import Animated, {
   cancelAnimation,
@@ -67,7 +67,8 @@ export function usePose(start: { tilt?: number; lookX?: number; lookY?: number; 
   return pose;
 }
 
-export function Mascot({ width, pose, style }: { width: number; pose: Pose; style?: StyleProp<ViewStyle> }) {
+/** children: 몸과 같이 눌리고 기우는 것 (안전모) */
+export function Mascot({ width, pose, style, children }: { width: number; pose: Pose; style?: StyleProp<ViewStyle>; children?: ReactNode }) {
   const c = useColors();
   const parts = partStyles(width, c.text, c.bg);
   const body = useAnimatedStyle(() => ({
@@ -91,6 +92,7 @@ export function Mascot({ width, pose, style }: { width: number; pose: Pose; styl
           <View style={parts.eyeLeft} />
           <View style={parts.eyeRight} />
         </Animated.View>
+        {children}
       </Animated.View>
     </View>
   );

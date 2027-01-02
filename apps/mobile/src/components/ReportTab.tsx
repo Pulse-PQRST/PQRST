@@ -59,6 +59,10 @@ const watch = (f: () => void) => {
   };
 };
 
+/** 손잡이를 누른 횟수. 온보딩의 마스코트들이 누를 때마다 쳐다본다 */
+let touches = 0;
+export const useReportTouches = () => useSyncExternalStore(watch, () => touches);
+
 /** 올라온 키보드의 높이. 없으면 0 */
 function useKeyboardHeight() {
   const [kb, setKb] = useState(() => (Keyboard.isVisible() ? (Keyboard.metrics()?.height ?? 0) : 0));
@@ -115,6 +119,8 @@ export function ReportTab() {
               onResponderGrant={(e) => {
                 drag.current = { y: e.nativeEvent.pageY, top, moved: false };
                 setPressed(true);
+                touches += 1;
+                watchers.forEach((f) => f());
               }}
               onResponderMove={(e) => {
                 const dy = e.nativeEvent.pageY - drag.current.y;
